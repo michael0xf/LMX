@@ -29,6 +29,15 @@ ed('kernel/modifier_marks.lm2',[('''        arena_block_name_to_ref_ref:
                     return: 0
                 return: ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word (cast: (@) address))
         ---
+        address_to_ref:
+            address :@
+            return: @
+            # compiled code takes the address of a number inside an immutable value, by a written path: the translator knows that it stands there and hands the address of that `@` alone through here. The address itself; 0 where memory is short (nothing unmarked goes out)
+            given:
+                if: ModifierMarks\\arena_word_address_to_int\\add(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) ModifierMarks\\words\\immutable_word address) != 0
+                    return: 0
+                return: address
+        ---
         arena_address_to_int:
             arena :@KernelArena
             address :@byte
@@ -130,19 +139,26 @@ one('''                if: WalkText\\arena_slot_to_int\\value_text(arena place t
                 return: 1
             path:
 ''')
+one('''                if: LowerOut\\text_lmx_to_int\\add(text Operations\\list_name_to_ref_lmx\\sign(state\\ops Names\\arena_slot\\lookup(arena slot))) != 0 || LowerOut\\text_char_to_int\\put(text \'(\') != 0
+''','''                operand :@@ (cast: (@@) holder\\storage)
+                while: Printer\\arena_place\\field(arena operand) = Printer\\field\\group && length((cast: (@KernelLmx) operand@)) = 1U
+                    operand := (cast: (@@) ((cast: (@KernelLmx) operand@))\\storage)
+                address_before :@@ state\\address_of
+                addressed :@@ 0
+                if: Walk\\lmx_text_to_int\\among(Operations\\list_name_to_ref_lmx\\sign(state\\ops Names\\arena_slot\\lookup(arena slot)) "@") != 0
+                    addressed := operand
+                    marked :int Walk\\state_slot_text_to_int\\marked_address(state operand text)
+                    if: marked >= 0
+                        return: marked
+                if: LowerOut\\text_lmx_to_int\\add(text Operations\\list_name_to_ref_lmx\\sign(state\\ops Names\\arena_slot\\lookup(arena slot))) != 0 || LowerOut\\text_char_to_int\\put(text \'(\') != 0
+''')
 one('''                outcome :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
                 if: outcome != 0
                     return: outcome
                 if: LowerOut\\text_char_to_int\\put(text \')\') != 0
                     return: 2
                 return: 0
-            # an operation of one after its operand''','''                operand :@@ (cast: (@@) holder\\storage)
-                while: Printer\\arena_place\\field(arena operand) = Printer\\field\\group && length((cast: (@KernelLmx) operand@)) = 1U
-                    operand := (cast: (@@) ((cast: (@KernelLmx) operand@))\\storage)
-                address_before :@@ state\\address_of
-                state\\address_of := 0
-                if: Walk\\lmx_text_to_int\\among(Operations\\list_name_to_ref_lmx\\sign(state\\ops Names\\arena_slot\\lookup(arena slot)) "@") != 0
-                    state\\address_of := operand
+            # an operation of one after its operand''','''                state\\address_of := addressed
                 outcome :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
                 state\\address_of := address_before
                 if: outcome != 0
@@ -151,6 +167,49 @@ one('''                outcome :int Walk\\state_slot_text_to_int\\node(state (ca
                     return: 2
                 return: 0
             # an operation of one after its operand''')
+one('''                if: at = 45U
+                    return: "Names\\\\entry_index_bytes_count_zero_to_int"
+''','''                if: at = 45U
+                    return: "Names\\\\entry_index_bytes_count_zero_to_int"
+                if: at = 46U
+                    return: "ModifierMarks\\\\address_to_ref"
+''')
+one('''            # a path that names a constant of the program is the literal that constant was written with''','''            # `@(path)` of a number that stands under `immutable`, slot the operand: compiled code hands the address through the kernel's method, which marks it, so that a pointer that goes to the interpreter from
+            # here is known there (LMX_semantics 9.3.2). -1 where the path names no such number, and nothing is written; else 0, 1 refused, 2 where memory is short
+            marked_address:
+                arena :@KernelArena state\\arena
+                if: state\\flat = 0 || Walk\\arena_slot_to_int\\path(arena slot) = 0
+                    return: -1
+                cell :@WalkType Walk\\state_to_ref_type\\cell(state)
+                if: cell = 0
+                    return: -1
+                outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place :@@ cell\\path_cell
+                place_owner :@KernelLmx cell\\path_owner
+                place_type :@KernelLmx cell\\type
+                state\\top := state\\top - 1U
+                if: outcome != 0 || place = 0 || place_type = 0 || Printer\\arena_place\\field(arena place) != Printer\\field\\record || Walk\\state_immutable_to_int\\holds(state place_owner) = 0
+                    return: -1
+                marker :@KernelLmx Walk\\state_text_text_text_to_ref_lmx\\library(state "ModifierMarks" "address_to_ref" "given")
+                if: marker = 0
+                    return: -1
+                if: LowerOut\\text_word_to_int\\add(text "((cast: (@") != 0 || Walk\\state_model_text_to_int\\spelled(state place_type text) != 0 || LowerOut\\text_word_to_int\\add(text ") ") != 0
+                    return: 2
+                kept_callee :@KernelLmx state\\callee
+                state\\callee := marker
+                named :int Walk\\state_slot_text_to_int\\named_path(state 0 text)
+                state\\callee := kept_callee
+                if: named != 0 || LowerOut\\text_word_to_int\\add(text "((cast: (@) @(") != 0
+                    return: 2
+                address_before :@@ state\\address_of
+                state\\address_of := slot
+                said :int Walk\\state_slot_text_to_int\\node(state slot text)
+                state\\address_of := address_before
+                if: said != 0
+                    return: said
+                return: (cast: (int) (LowerOut\\text_word_to_int\\add(text ")))))") != 0)) * 2
+            # a path that names a constant of the program is the literal that constant was written with''')
 ed('kernel/layout.lm2',[('''        WalkState:
             arena :@KernelArena
 ''','''        WalkState:

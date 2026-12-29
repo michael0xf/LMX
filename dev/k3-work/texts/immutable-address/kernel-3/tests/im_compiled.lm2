@@ -1,0 +1,65 @@
+# an address inside an immutable value, taken by compiled code and handed to the interpreter in the same Thread, is known there: the write through it is refused by the words; one of a free value is written
+include: "<string.h>"
+ImmutableCompiled:
+    import: @layout
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+    ---
+    Free:
+        n :int 3
+    ---
+    Held:
+        p :@int 0
+    ---
+    text_to_int:
+        text :@char
+        words :@char
+        return: int
+        # 1 where the last method of the text answers 1, or is refused by the words
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: rule != 0
+                Platform\text\line(rule)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = 1ULL))
+            else:
+                right := (cast: (int) (flow != Interpreter\flows\returned && rule != 0 && c.strcmp(rule words) = 0))
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        const: words :@char "the place is immutable: nothing writes it (LMX_semantics 9.3.2)"
+        text :@char "Probe:\n    return: int\n    run:\n        p :@int ImmutableCompiled\\Held\\p\n        p@ := 9\n        return: 1\n"
+        ImmutableCompiled\Held\p := @(ImmutableCompiled\immutable\Data\n)
+        read :@int ImmutableCompiled\Held\p
+        if: read@ != 7
+            return: 1
+        if: ImmutableCompiled\text_to_int\gives(text words) = 0
+            return: 2
+        ImmutableCompiled\Held\p := @(ImmutableCompiled\immutable\Data\row[1])
+        if: ImmutableCompiled\text_to_int\gives(text words) = 0
+            return: 3
+        ImmutableCompiled\Held\p := @(ImmutableCompiled\Free\n)
+        if: ImmutableCompiled\text_to_int\gives(text 0) = 0
+            return: 4
+        if: ImmutableCompiled\Free\n != 9
+            return: 5
+        if: ImmutableCompiled\immutable\Data\n != 7
+            return: 6
+        return: 0

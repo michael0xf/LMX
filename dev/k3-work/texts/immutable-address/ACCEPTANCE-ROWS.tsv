@@ -11,3 +11,4 @@ im_write_free	../programs/im_write_free.lm2	Probe\run	9	what stands beside the b
 im_write_free_letter	../programs/im_write_free_letter.lm2	-	9	what stands beside the block is written as before (LMX_semantics 9.3.2; the interpreter, by a letter)
 immutable_address_structure	../programs/immutable_address_structure.lm2	Probe\run	7	the address of the immutable Structure is taken and read (LMX_semantics 9.3.2)
 immutable_address_structure_letter	../programs/immutable_address_structure_letter.lm2	-	7	the address of the immutable Structure is taken and read (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_compiled	im_compiled.lm2	ImmutableCompiled\run	0	an address inside an immutable value taken by compiled code and given to the interpreter of the same Thread is known there: the write is refused; one of a free value is written (LMX_semantics 9.3.2)

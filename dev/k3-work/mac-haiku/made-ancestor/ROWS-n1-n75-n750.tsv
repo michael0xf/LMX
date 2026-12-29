@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+made_ancestor_n1_t	made_ancestor_n1.lm2	Probe\run	-	N=1, translator road: the answer is the printed lines (reader length 3, absent 1, named 2, f0 1000 per mac-opus; quiet not printed)
+made_ancestor_n1_l	made_ancestor_n1_letter.lm2	-	-	N=1, letter road: the answer is recorded
+made_ancestor_n75_t	made_ancestor_n75.lm2	Probe\run	-	N=75, translator road: the answer is recorded
+made_ancestor_n75_l	made_ancestor_n75_letter.lm2	-	-	N=75, letter road: the answer is recorded
+made_ancestor_n750_t	made_ancestor_n750.lm2	Probe\run	-	N=750, translator road: the answer is recorded
+made_ancestor_n750_l	made_ancestor_n750_letter.lm2	-	-	N=750, letter road: the answer is recorded

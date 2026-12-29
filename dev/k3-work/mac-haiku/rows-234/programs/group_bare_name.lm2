@@ -1,0 +1,11 @@
+# group_bare_name.lm2 (rows-234, mac-haiku). Row note: a bare name of a member of a type group, refused at translation (expected refused:11).
+# Book sentences followed: the element paths of a grouped form are only the TYPE paths S\int\a and S\int\b (docs/spec/LMX_grammar.en.md:108;
+# docs/spec/LMX_semantics.en.md:419 "The paths are S\int\x and S\int\y"). The bare form S\a is not one of them, so this program writes it;
+# the refusal comes from the translator, as the row note says, not from a sentence that names it in words.
+GroupTypeBareNamePack:
+    int: a := 7, b := 8
+GroupTypeBareName:
+    import: @layout
+    return: int
+    run:
+        return: GroupTypeBareNamePack\a

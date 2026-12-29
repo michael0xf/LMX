@@ -1,0 +1,16 @@
+# group_contiguous.lm2 (rows-234, mac-haiku). Row note: dense group of int; the address of a, indexed by 1, is b (8): the members are contiguous.
+# Book sentences followed: a grouped form `int: a := 1, b := 2` is a dense [2]int with paths S\int\a and S\int\b, values contiguous
+# (docs/spec/LMX_grammar.en.md:108; docs/spec/LMX_semantics.en.md:419 "Its values are contiguous"); `@(S\x)` takes the address of the ready field x
+# (docs/spec/LMX_semantics.en.md:741); `(@encoded)[i]` indexes the pointer, and `@(S\field)` takes the address of a whole path result
+# (docs/spec/LMX_grammar.en.md:1067).
+# So the address of the first member a, indexed by 1, is the second member b, which holds 8: (@(S\int\a))[1] is 8.
+# run returns 1 where it is not 8, and 0 where it is.
+S:
+    int: a := 7, b := 8
+GroupTypeContiguous:
+    import: @layout
+    return: int
+    run:
+        if: (@(S\int\a))[1] != 8
+            return: 1
+        return: 0

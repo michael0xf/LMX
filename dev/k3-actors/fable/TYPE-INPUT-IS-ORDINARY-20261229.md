@@ -40,6 +40,32 @@ docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_RE
 5. And then: «Поэтому вернул ты identity(type(x) x) правильно, она законна, а вот найдёт ли группировщик тип для identity
    -- ещё не факт. По контексту не видно же».
 
+9. And, correcting himself: «Поправлю себя. Общее правило не позволяет держать неявную передачу в приоритете если
+   делается явная. Поэтому выражение подставляет своё T, да, но при явной передаче этого не происходит».
+
+**T10: THE WHOLE PARAGRAPH, the text in force; it replaces T9 (both editions).** One rule of priority: the explicit pass
+before anything implicit. My sentence of T9 that a lexical binding comes before the computed type is withdrawn.
+
+- «**When does the translator supply the type?** Suppose a method declares an input `T :lmx`. A call can always pass the
+  type itself, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`; an explicit pass always comes
+  first, and nothing implicit takes its place. Where a call does not pass `T`, the expression supplies its own: the type
+  the grouper has computed, for an ordinary call as for the sides of an operator. This is no separate mechanism — an
+  input that a call does not pass is filled implicitly everywhere in the language — and it is done at translation. The
+  grouper is a system function, no part of the lexical environment. `depth` is bound lexically, or written at the call
+  by the modifier `.(d)` ([6.2.4](#operation-depth)). Registered operators know nothing of these bindings and follow
+  their own rules, which is why they are registered separately: in an application of a registered operator form the
+  grouper determines the common type of the supplied sides and passes it first, and the sides follow under the ordinary
+  call rules.»
+- «**Когда тип подставляет транслятор?** Пусть метод объявляет вход `T :lmx`. Вызов всегда может передать тип сам, по
+  позиции или по имени: `identity(type(x) x)`, `identity(T := type(x), x)`; явная передача всегда первая, и ничто
+  неявное её не заменяет. Если вызов `T` не передал, выражение подставляет своё: тип, который вычислил группировщик,
+  для обычного вызова так же, как для сторон оператора. Отдельного механизма здесь нет — вход, который вызов не
+  передал, заполняется неявно везде в языке, — и происходит это при трансляции. Группировщик — системная функция, а не
+  часть лексического окружения. `depth` связывается лексически или записывается при вызове модификатором `.(d)`
+  ([6.2.4](#operation-depth)). Зарегистрированные операторы этих связываний не знают и живут по своим правилам, поэтому
+  они и регистрируются отдельно: в применении зарегистрированной формы оператора группировщик определяет общий тип
+  поданных сторон и передаёт его первым, а стороны следуют по обычным правилам вызова.»
+
 8. And: «Там есть ещё лексическое связывание и оно -- тоже контракт. Все случаи в его пользу. Зарегистрированные же
    операторы ничего этого не знают и живут по своим правилам, поэтому отдельно и регистрируются».
 

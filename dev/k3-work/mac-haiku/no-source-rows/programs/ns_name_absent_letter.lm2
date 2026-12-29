@@ -1,0 +1,28 @@
+# Absent name: ru 293 (3.4) says the absence of a name differs from the empty and the two-backquote names; sys.priority with no argument, expectation refusal.
+Probe:
+    return: int
+    run:
+        return: sys.priority()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,9 @@
+# Map depth above the rank: ru 721 (6.2.4) says a depth d greater than the rank K is an error; the stage is not named, so the expectation is refusal.
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[2][3]int [1 2 3 4 5 6]
+        b :[2][3]int [1 1 1 1 1 1]
+        p :[2][3]int (a .(3)+ b)
+        return: p[0][0] + p[1][2]

@@ -1,0 +1,9 @@
+# Axis sizes must match: ru 727 (6.2.4): the traversed axes of arrays must have equal sizes; [2]int against [3]int is refused.
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[2]int [1 2]
+        b :[3]int [1 2 3]
+        p :[2]int (a + b)
+        return: p[0] + p[1]

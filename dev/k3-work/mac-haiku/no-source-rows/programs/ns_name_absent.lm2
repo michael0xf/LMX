@@ -1,0 +1,5 @@
+# Absent name: ru 293 (3.4) says the absence of a name differs from the empty and the two-backquote names; sys.priority with no argument, expectation refusal.
+Probe:
+    return: int
+    run:
+        return: sys.priority()

@@ -1,0 +1,5 @@
+# Name of length 0: ru 293 (3.4) says a name of length 0 is a representation of its own; sys.priority of the empty key has no operation, expectation refusal.
+Probe:
+    return: int
+    run:
+        return: sys.priority("")

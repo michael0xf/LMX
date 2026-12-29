@@ -1,0 +1,9 @@
+# Negative Map depth: ru 721 (6.2.4) says a negative depth in the Map is an error; the stage is not named, so the expectation is refusal.
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[2][3]int [1 2 3 4 5 6]
+        b :[2][3]int [1 1 1 1 1 1]
+        p :[2][3]int (a .(-1)+ b)
+        return: p[0][0] + p[1][2]

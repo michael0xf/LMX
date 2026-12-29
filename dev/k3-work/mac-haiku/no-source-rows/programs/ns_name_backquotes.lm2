@@ -1,0 +1,5 @@
+# Name of two backquotes: ru 293 (3.4) says a name of two backquotes differs from the other names; sys.priority of that key has no operation, expectation refusal.
+Probe:
+    return: int
+    run:
+        return: sys.priority("``")

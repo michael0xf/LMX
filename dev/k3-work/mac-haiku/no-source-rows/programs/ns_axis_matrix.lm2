@@ -1,0 +1,9 @@
+# Axis sizes must match, two axes: ru 727 (6.2.4): [2][3]int against [3][2]int is refused.
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[2][3]int [1 2 3 4 5 6]
+        b :[3][2]int [1 1 1 1 1 1]
+        p :[2][3]int (a + b)
+        return: p[0][0] + p[1][2]

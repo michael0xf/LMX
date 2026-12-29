@@ -1,0 +1,14 @@
+# imm_R4_read.lm2 (mac-haiku, the rows of section 1 of dev/k3-work/mac-sonnet/immutable-in-code/FORM.md, e84e8da8e0). Expected: 9. form 4: const: immutable: q reads 9
+Other:
+    tag :int 23
+immutable:
+    Frozen:
+        tag :int 9
+    Frozen2:
+        tag :int 7
+Probe:
+    return: int
+    run:
+        const: immutable: q :@Other @Frozen
+        return: q\tag
+end: Probe

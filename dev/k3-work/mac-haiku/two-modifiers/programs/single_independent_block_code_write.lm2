@@ -1,0 +1,9 @@
+# single_independent_block_code_write.lm2 (mac-haiku, one modifier in CODE for mac-sonnet, 30 December 2026). one independent: in CODE, block form; write: book 9.3.3: independent sets a new root's parent to 0 and protects nothing, so the write is allowed
+Probe:
+    return: int
+    run:
+        independent:
+            x :int 5
+        x := 6
+        return: x
+end: Probe

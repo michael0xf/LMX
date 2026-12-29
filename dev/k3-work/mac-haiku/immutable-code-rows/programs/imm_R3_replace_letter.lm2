@@ -1,0 +1,38 @@
+# imm_R3_replace.lm2 (mac-haiku, the rows of section 1 of dev/k3-work/mac-sonnet/immutable-in-code/FORM.md, e84e8da8e0). Expected: 7. form 3: p := @Frozen2 replaces the pointer and is allowed; reads 7
+Other:
+    tag :int 23
+immutable:
+    Frozen:
+        tag :int 9
+    Frozen2:
+        tag :int 7
+Probe:
+    return: int
+    run:
+        immutable: p :@Other @Frozen
+        p := @Frozen2
+        return: p\tag
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

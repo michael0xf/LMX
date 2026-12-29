@@ -1,0 +1,14 @@
+# imm_R2_read.lm2 (mac-haiku, the rows of section 1 of dev/k3-work/mac-sonnet/immutable-in-code/FORM.md, e84e8da8e0). Expected: 1. form 2: the Array reads 1
+Other:
+    tag :int 23
+immutable:
+    Frozen:
+        tag :int 9
+    Frozen2:
+        tag :int 7
+Probe:
+    return: int
+    run:
+        immutable: a :[]int [1 2 3]
+        return: a[0]
+end: Probe

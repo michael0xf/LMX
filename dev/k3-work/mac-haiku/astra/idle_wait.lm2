@@ -1,0 +1,14 @@
+# idle_wait.lm2 (mac-haiku, pkt 71 item 5): the thread awaits a letter that never comes for the milliseconds given (__MS__ is 1 or 10000).
+# A timeout gives 0. The process's CPU time during the wait is the 10000 ms run less the 1 ms control.
+Idle:
+    import: @layout
+    return: int
+    run:
+        item :@KernelLmx Thread\ref_lmx\current()
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+        box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+        if: box = 0
+            return: 30
+        if: Post\box_milliseconds_to_int\await(box __MS__) != Post\status\ok
+            return: 0
+        return: 1

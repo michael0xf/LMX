@@ -1,0 +1,9 @@
+# mod_const_immutable_line_data_write.lm2 (mac-haiku, two modifiers for mac-sonnet and mac-opus 234, 30 December 2026). const then immutable, line form, data place, write (book 9.3: const prevents writes to a binding, immutable protects the value)
+Holder:
+    const: immutable: x :int 5
+Probe:
+    return: int
+    run:
+        Holder\x := 6
+        return: Holder\x
+end: Probe

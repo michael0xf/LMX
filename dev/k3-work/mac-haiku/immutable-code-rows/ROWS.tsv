@@ -1,0 +1,29 @@
+# case	test file	entry	expected	note
+imm_R1_read	imm_R1_read.lm2	Probe\run	5	form 1: immutable: n :int 5 declares, its value reads 5
+imm_R1_read_letter	imm_R1_read_letter.lm2	-	5	letter road: form 1: immutable: n :int 5 declares, its value reads 5
+imm_R1_write	imm_R1_write.lm2	Probe\run	refused	form 1: n := 6 is refused
+imm_R1_write_letter	imm_R1_write_letter.lm2	-	refused	letter road: form 1: n := 6 is refused
+imm_R2_read	imm_R2_read.lm2	Probe\run	1	form 2: the Array reads 1
+imm_R2_read_letter	imm_R2_read_letter.lm2	-	1	letter road: form 2: the Array reads 1
+imm_R2_write_name	imm_R2_write_name.lm2	Probe\run	refused	form 2: a[0] := 9 by name is refused
+imm_R2_write_name_letter	imm_R2_write_name_letter.lm2	-	refused	letter road: form 2: a[0] := 9 by name is refused
+imm_R2_write_ptr	imm_R2_write_ptr.lm2	Probe\run	refused	form 2: a[0] := 9 through a pointer is refused
+imm_R2_write_ptr_letter	imm_R2_write_ptr_letter.lm2	-	refused	letter road: form 2: a[0] := 9 through a pointer is refused
+imm_R3_read	imm_R3_read.lm2	Probe\run	9	form 3: p points to the immutable Frozen, reads 9
+imm_R3_read_letter	imm_R3_read_letter.lm2	-	9	letter road: form 3: p points to the immutable Frozen, reads 9
+imm_R3_write_target	imm_R3_write_target.lm2	Probe\run	refused	form 3: p\tag := 1 writes the immutable target and is refused
+imm_R3_write_target_letter	imm_R3_write_target_letter.lm2	-	refused	letter road: form 3: p\tag := 1 writes the immutable target and is refused
+imm_R3_replace	imm_R3_replace.lm2	Probe\run	7	form 3: p := @Frozen2 replaces the pointer and is allowed; reads 7
+imm_R3_replace_letter	imm_R3_replace_letter.lm2	-	7	letter road: form 3: p := @Frozen2 replaces the pointer and is allowed; reads 7
+imm_R4_read	imm_R4_read.lm2	Probe\run	9	form 4: const: immutable: q reads 9
+imm_R4_read_letter	imm_R4_read_letter.lm2	-	9	letter road: form 4: const: immutable: q reads 9
+imm_R4_write_replace	imm_R4_write_replace.lm2	Probe\run	refused	form 4: const forbids q := @Frozen2 and it is refused
+imm_R4_write_replace_letter	imm_R4_write_replace_letter.lm2	-	refused	letter road: form 4: const forbids q := @Frozen2 and it is refused
+imm_R5_read	imm_R5_read.lm2	Probe\run	23	form 5: const: r reads the mutable Other, 23
+imm_R5_read_letter	imm_R5_read_letter.lm2	-	23	letter road: form 5: const: r reads the mutable Other, 23
+imm_R5_write_place	imm_R5_write_place.lm2	Probe\run	refused	form 5: const forbids the place write r := @Frozen
+imm_R5_write_place_letter	imm_R5_write_place_letter.lm2	-	refused	letter road: form 5: const forbids the place write r := @Frozen
+imm_R5_write_target	imm_R5_write_target.lm2	Probe\run	1	form 5: r\tag := 1 writes the mutable Other and is allowed; reads 1
+imm_R5_write_target_letter	imm_R5_write_target_letter.lm2	-	1	letter road: form 5: r\tag := 1 writes the mutable Other and is allowed; reads 1
+imm_R6_decl	imm_R6_decl.lm2	Probe\run	refused	form 6: the DECLARATION is refused with "a branch under immutable: refers to what is not immutable" (Other is mutable)
+imm_R6_decl_letter	imm_R6_decl_letter.lm2	-	refused	letter road: form 6: the DECLARATION is refused with "a branch under immutable: refers to what is not immutable" (Other is mutable)

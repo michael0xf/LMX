@@ -1,0 +1,8 @@
+# single_immutable_line_code_write.lm2 (mac-haiku, one modifier in CODE for mac-sonnet, 30 December 2026). one immutable: in CODE, line form; write: book 9.3.2: a write to an immutable value is refused
+Probe:
+    return: int
+    run:
+        immutable: x :int 5
+        x := 6
+        return: x
+end: Probe

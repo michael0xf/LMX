@@ -1,0 +1,30 @@
+# single_immutable_line_code_read.lm2 (mac-haiku, one modifier in CODE for mac-sonnet, 30 December 2026). one immutable: in CODE, line form; read gives 5 by the book; mac-sonnet: a single immutable: refuses on both roads (recorded as is)
+Probe:
+    return: int
+    run:
+        immutable: x :int 5
+        return: x
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

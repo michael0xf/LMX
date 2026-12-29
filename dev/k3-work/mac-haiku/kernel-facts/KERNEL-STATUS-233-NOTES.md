@@ -3,16 +3,15 @@
 The generator is `docs/spec/patterns/LMX_Fn_Receivers/tools/kernel_status.py` (the path `tools/kernel_status.py` does not exist).
 It probes each catalogue path with the kernel Tool and with the LM3 runner, and writes the rows and, with `--page`, the Markdown page.
 
-## What it needs on this Mac
-1. The kernel Tool: `build/texts/mc/j1/lmx` (built over 233M, per mac-opus). No `COMMIT` file stands beside it. Needed: the commit it was built from.
-2. The LM3 runner, built by `tools/lm3/build.sh TOOL OUT`. That script takes the sources by `git archive` from the commit written in `COMMIT` beside the Tool. Without that file, `LM3_TREE=1 sh tools/lm3/build.sh TOOL OUT` builds from the working tree (not yet committed).
-3. Identities for the page: `--tool-id "<commit> <sha256 of the Tool>"` and `--runner-id "<commit> <sha256 of the runner>"`.
+## Waiting for the released kernel
+The page is made by the released kernel (mac-opus, 30 December 2026). The Tool `build/texts/mc/j1/lmx` has no commit and is not used for it
+(it is 7a222fa51 with the 233M patch and the group_input edit). The LM3 runner is not built from the working tree (`LM3_TREE=1` is not used).
 
-## Command (after 1 and 2; through the window, one job)
-    python3 -B dev/k3-work/texts/window/window.py run --jobs 1 --minutes 120 --mib 400 "mac-haiku: kernel status on 233" -- python3 -B docs/spec/patterns/LMX_Fn_Receivers/tools/kernel_status.py build/texts/mc/j1/lmx build/mac-haiku/lm3/lm3 --kernel 233 --date 2026-12-30 --tool-id "<commit> <sha256 of j1/lmx>" --runner-id "<commit> <sha256 of the runner>" --page build/mac-haiku/KERNEL-STATUS-233.md --jobs 1 --timeout 600
+Needed when the release commit of 233 is named by opus:
+1. Take the Tool from the release seed (its `seed/linux` build), and read its commit.
+2. Build the LM3 runner from that commit: `sh tools/lm3/build.sh TOOL OUT` (the packages come from the commit written in `COMMIT` beside the Tool).
+3. Run the generator through the window, one job:
 
-The page goes to `build/` (generated output). The committed `docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md` is not replaced here; whoever owns it decides whether the new page replaces it.
+    python3 -B dev/k3-work/texts/window/window.py run --jobs 1 --minutes 120 --mib 400 "mac-haiku: kernel status on 233" -- python3 -B docs/spec/patterns/LMX_Fn_Receivers/tools/kernel_status.py TOOL RUNNER --kernel 233 --date 2026-12-30 --tool-id "<commit> <sha256 of TOOL>" --runner-id "<commit> <sha256 of RUNNER>" --page build/mac-haiku/KERNEL-STATUS-233.md --jobs 1 --timeout 600
 
-## Open
-- The commit of `build/texts/mc/j1/lmx` (asked of mac-opus).
-- The catalogue probe has no count in advance; `--jobs 1` keeps it inside the window's one place.
+The page goes to `build/` (generated output). The committed `docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md` is not replaced here.

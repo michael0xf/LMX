@@ -1,0 +1,40 @@
+# imm_R2_write_ptr.lm2 (mac-haiku, the rows of section 1 of dev/k3-work/mac-sonnet/immutable-in-code/FORM.md, e84e8da8e0). Expected: refused. form 2: a[0] := 9 through a pointer is refused
+Other:
+    tag :int 23
+immutable:
+    Frozen:
+        tag :int 9
+    Frozen2:
+        tag :int 7
+Probe:
+    return: int
+    run:
+        immutable: a :[]int [1 2 3]
+        pa :@[]int
+        pa := @a
+        pa[0] := 9
+        return: a[0]
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

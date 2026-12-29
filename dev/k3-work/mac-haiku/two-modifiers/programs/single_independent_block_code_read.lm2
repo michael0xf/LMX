@@ -1,0 +1,8 @@
+# single_independent_block_code_read.lm2 (mac-haiku, one modifier in CODE for mac-sonnet, 30 December 2026). one independent: in CODE, block form; read gives 5 by the book; mac-sonnet: a single independent: refuses on both roads (recorded as is)
+Probe:
+    return: int
+    run:
+        independent:
+            x :int 5
+        return: x
+end: Probe

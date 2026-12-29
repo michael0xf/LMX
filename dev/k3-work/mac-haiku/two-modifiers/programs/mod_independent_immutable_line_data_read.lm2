@@ -1,0 +1,8 @@
+# mod_independent_immutable_line_data_read.lm2 (mac-haiku, two modifiers for mac-sonnet and mac-opus 234, 30 December 2026). independent then immutable, line form, data place, read (book 9.3: const prevents writes to a binding, immutable protects the value)
+Holder:
+    independent: immutable: x :int 5
+Probe:
+    return: int
+    run:
+        return: Holder\x
+end: Probe

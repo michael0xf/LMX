@@ -1,0 +1,12 @@
+cbo_store Probe\run
+cbo_store_letter -
+cbo_value Probe\run
+cbo_value_letter -
+cbo_scalar Probe\run
+cbo_scalar_letter -
+cbo_swap Probe\run
+cbo_swap_letter -
+cbo_order Probe\run
+cbo_order_letter -
+cbo_ptrs Probe\run
+cbo_ptrs_letter -

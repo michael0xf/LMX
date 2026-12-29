@@ -1,0 +1,7 @@
+v :[][]int [1 2 3; 4 5 6]
+BrPick:
+    x :int
+    return: int
+    of:
+        return: x
+BrPick\of(v[0][0] * 1 + v[0][1] * 2 + v[0][2] * 3 + v[1][0] * 4 + v[1][1] * 5 + v[1][2] * 6 + length(v))

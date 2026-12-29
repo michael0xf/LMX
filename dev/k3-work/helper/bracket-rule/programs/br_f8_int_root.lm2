@@ -1,0 +1,11 @@
+a :int 1
+b :int 2
+c :int 3
+v :[2][3]int [0 0 0 0 0 0]
+v[1][:] := [a b c]
+BrPick:
+    x :int
+    return: int
+    of:
+        return: x
+BrPick\of(v[0][0] * 1 + v[0][1] * 2 + v[0][2] * 3 + v[1][0] * 4 + v[1][1] * 5 + v[1][2] * 6 + length(v))

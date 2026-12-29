@@ -257,6 +257,21 @@ the journal entry is gone (16–17 December: read from git history, 89c85100a~1)
 | c4ed3a0e0 (17 Dec), grammar 6.1 | «Standalone `\` denotes that scope and `@\` takes its address.» | added: «So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.» | Ours, from two sentences of the book. **Second list.** |
 | e8e8707a8, the row `if` | «Evaluate the condition once; execute the body when true.» | added: «The condition is the first complete expression of the arguments, as for `while` and `until`; it is a value position, also inside a round group…» | Ours; his words of 24 Dec agree («if… примет нечто после первого аргумента-условия»). **Second list.** |
 
+## P. The last groups, after finder's words (dev/k3-work/finder/BOOK-EDITS-WORDS-20261229.tsv, 05e47727d)
+
+Primary sources: the diff of each commit, opened in this pass; finder's rows; my WALK-NOTES 62, 65, 72 for the grounds.
+
+| Commit | His sentence, or the book's | Ours | Verdict |
+| --- | --- | --- | --- |
+| 15f509477 (17 Dec), overflow | «In interpreted integer operations an exact result that does not fit its type is refused» | the low bits are kept, as on the JVM | **HIS**: 17 Dec «переполнение используется в алгоритмах везде, какую еще операцию вы запретили? Число 13 не запретили?»; 18 Dec «Оно везде используется в алгоритмах -- компилируем с ключом который позволяет его». |
+| 15f509477, a narrowing conversion | «`u16(256) → u8` fails for range rather than wrapping to zero» | «…keeps the low bits of the value and does not fail, as on the JVM: `u16(256) → u8` gives 0» | **OURS; it REPLACED the book's sentence.** No word of his on a conversion; drawn from his «no more checks than the JVM» (16 Dec) and from the words on overflow. **To him, first list (20).** |
+| 30066a184 (15 Dec, «html») | «System operations live under the ordinary group `sys.*`; their member names are not globally reserved words» | removed | Nothing of his lost: «кладите их в sys\» (7 Dec) stands in the book everywhere; «not reserved words» was an agent's line. |
+| e59991dae (27 Dec), guide and two examples | «In `throws`, `ReceiverIndex` names a possible indexing failure.» and `ReceiverIndex` in two `throws:` lines | «In L3 and in interpreted L2 an index out of range is an implicit failure: the language raises it itself under the name `interpreter`, so `throws` needs no line for it and catching it is optional.» | **OURS (WALK-NOTES 72); it REPLACED a sentence of the guide**, on the ground of the book's 10.x (in the book since 14 Dec): «When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`». No word of his. **To him, first list (21).** |
+| 04754b894 (26 Dec), «as C99» | «The result agrees with translating the expression and compiling the generated code as C99.» | added: «…the code generated after the operand types are selected, not the source text copied into C. So `0.1 + 0.2`, two unsuffixed numbers, is exactly 0.3…» | His in substance (17 Dec, «после трансляции, а не просто скопированное», cited in WALK-NOTES 65 from the journal entry now in history); the example is ours. Kept. |
+| 04754b894, `bool` | «The built-in conversion between integer types keeps the low bits…» | added: «A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1.» | **OURS** (C's `_Bool`; what the kernel does). **Second list (22).** |
+| 3455af5a0 (26 Dec) | «`unit` is an empty Structure; `void` means no cell content.» | «The unit value, a value with no content of its own, is an empty Structure, written `()`; …» | Ours: the word `unit` stood nowhere else in the three books as a name. **Second list (23).** |
+| 492aa4d12 (26 Dec), the table of precedence | «User operators … Highest precedence class» | «…; two-sided forms: Left» | Ours (WALK-NOTES 62). The commit says «the author's yes, 26 December»; **neither the question nor the yes is found in any record.** **Second list (24).** |
+
 ## TURNED BY THE AUTHOR (29 December, late, my chat, on the list below)
 
 - **`success` (H, a2eeacef8).** «так там он самозакрываться должен по success!!! И что, теперь без отказа значит закрыться уже?»
@@ -274,19 +289,28 @@ the journal entry is gone (16–17 December: read from git history, 89c85100a~1)
   a refusal by words is owed, NOT made before the count is shown to him
   (dev/k3-work/mac-numbers/NAMES-BELOW-20261229.tsv; values under `@` in a column of their own, not touched).
 
+- **The root and `success` (asked with H).** «Success делайте как ты описал, да, пускай бесконечно hi печатает»; «При
+  запуске скрипт никто не предлагал считать актором. ЭТО MESSAGE интерпретатору !!! То же самое при трансляции -- актор
+  должен создаваться явно»; «Где сказано что R0 это актор? Хочет - запустит актор.»; «Правь, я такого никогда не говорил»;
+  «…r0… это ваш термин который я понял как первый актор… message это база, а не актор». The book's sentences that made the
+  root an actor (redaction of 14 Dec) are replaced: SCRIPT-IS-A-MESSAGE-20261229.md, S1–S6, read by me in the html.
+- **A name under `@` declared below.** «Почему не трогаешь? Передвинь вниз, ошибка в коде Astra.» My ruling of 26 Dec
+  (WALK-NOTES 71) is withdrawn; the places are being moved; the refusal after the count.
+- **The type input (item 17, e8e8707a8 and my ruling B of 16 Dec).** «откуда вы взяли этот костыль? Кто вам разрешил
+  скрывать аргумент?…» The row `identity(type(x) x)` returns and the paragraph of the automatic type is rewritten:
+  TYPE-INPUT-IS-ORDINARY-20261229.md, T1, T2. The kernel's automatic `T` in ordinary calls leaves after the count.
+- **Condition 3 of the builder.** «Путь через \ законен в любую сторону, очевидно, я это сто раз говорил». The condition
+  stands, for an explicit path; a bare name below is not found (7.1). One sentence after it in the contract (mac-opus).
+- **Still with him:** item 16 (the head `var++`), items 1, 2, 5, 6, 8, 9 of the first list, the second list.
+
 ## THE WHOLE LIST (found on 29 Dec late: finder's table holds only commits that REMOVED or CHANGED a sentence)
 
 `git log --since=2026-12-19 -- html/LMX_semantics.*.md html/LMX_grammar.*.md html/LMX_semantics_guide.*.md`, Astra's
 patches left out, gives about 75 commits. Judged above: A (with 0ab340c60, d3ac1bd82), B, C (with e4b265a9f), D, E, F,
 G, H, I, J, K, L, M, N — every commit of the list but the four below.
 
-**Not yet judged (29 Dec, late):**
-- groups 10 (e59991dae, an index out of range is the implicit failure `interpreter`), 11 (3455af5a0, `unit`),
-  13 (04754b894, «as C99»; a conversion to bool gives 0 or 1), 14 (492aa4d12, user operations group from the left):
-  his words are asked of finder (`dev/k3-work/finder/BOOK-EDITS-WORDS-20261229.tsv`, the next part);
-- Opus's five lines of 1–18 December (15f509477 twice, 6e91c7f8f, 30066a184, 38cf1e32a): asked of finder with them;
-- the grammar (52 en lines) and the guide (261) of finder's part 2 — only as far as the commits above did not cover
-  them (Astra's patches are his own text).
+**Nothing of the list is left unjudged** (the four groups and Opus's lines are in section P; Opus's half of 1–18
+December is in section O and in his page).
 
 ## The short list for the author (ours, not his words; each with his text beside it)
 
@@ -294,6 +318,11 @@ Shown to him in chat on 29 December, late. **Answered and turned: 3, 4, 7** (see
 it from Opus's half: 16 (08f8b425e, the head `var++` in place of his `++`) and 17 (e8e8707a8, `identity(x)` in place of
 the book's `identity(type(x) x)`) to the first list; 18 (c4ed3a0e0, `a\ b` is an error) and 19 (e8e8707a8, the
 condition is the first complete expression) to the second.
+
+Added from section P: 20 (15f509477, `u16(256) → u8` gives 0 in place of «fails for range») and 21 (e59991dae, an index
+out of range is the implicit failure `interpreter`, in place of `ReceiverIndex`) to the first list; 22 (a conversion to
+`bool` gives 0 or 1), 23 (`unit` → «the unit value… written `()`») and 24 (two-sided user operations group from the
+left; the yes is not on record) to the second.
 
 **First list: our sentence narrows, widens or replaces a sentence of his.**
 1. d01f6d53f, 11.x — the two sides of an assignment have no defined order (his sentence spoke of the actuals of a call).

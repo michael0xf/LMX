@@ -34,3 +34,9 @@ Today every cell of a `\` is a step. With the owner cell and the places record, 
 From finder (`PATH-COUNT-232.md`, 19d133154): 70 437 paths (30 558 of one step, 39 596 of two, 283 of three), 42 887 distinct (method, path) pairs. Computed steps the scan cannot see (1 085 lines with `[index]`, 9 with `\(…)`); prefix 0 and imports not counted.
 Bytes added (32 B a path of 1-2 steps, 40 of three): **per occurrence 2.26 MB**, **once a method about 1.37 MB**. Of the kernel's live graph: 3.3 % of 69 MB (names in the table, fillers gone), 6 % of a clean 37 MB: above fable_pc's 2-3 %.
 
+
+## What T1 needs of the form (fifth, 29 December; agreed, to fable_pc with the slice)
+
+1. An outer place is resolved to the owner RECORD itself (it may lie in the kernel's arena, behind) and the index inside that owner, never a cell index in the reading unit's root: the first-owner cell and the step pointers give exactly that; the program root then holds no references into the kernel.
+2. A path that lies in the graph behind (the kernel's methods) is resolved at the kernel's build and never rewritten by translating or running a program: the kernel is read-only to a program; a program that needs its own resolution keeps it in its own graph.
+3. Names of a level behind are found by the chain (unit_root / behind), without copying its cells into the program root.

@@ -1,0 +1,3 @@
+# case	test file	entry	expected exit	note
+book_123_letter	../programs/book_123_letter.lm2	-	76	book 123 (13.6, html/LMX_semantics.en.md:2405): moveField moves an existing Structure to a selected element; letter road, 233M
+book_36_letter	../programs/book_36_letter.lm2	-	26	book 36 (9.3, html/LMX_semantics.en.md:1680): checking finishes before the entire immutable result is published; letter road, 233M

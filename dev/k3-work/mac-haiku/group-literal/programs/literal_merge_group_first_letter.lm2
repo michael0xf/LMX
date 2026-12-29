@@ -1,0 +1,35 @@
+# group-literal (232), item 1: the written group first: merge((a :int 5), @Pair): the first source is the model; the later @Pair replaces its a, and its b is appended (html/LMX_semantics.en.md:1622)
+# expected 12: a = 1 (the later compatible field replaces the written 5), b = 2 (appended): 1 * 10 + 2
+# the reads by record index follow copy_literal; the order of the records is to be checked on the run
+Pair:
+    a :int 1
+    b :int 2
+Probe:
+    return: int
+    run:
+        x :@ (merge((a :int 5), @Pair))
+        p :@int (cast: (@int) x[0])
+        q :@int (cast: (@int) x[1])
+        return: p@ * 10 + q@
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

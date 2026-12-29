@@ -1,0 +1,22 @@
+# group-literal (232), item 2: computed fields: a local, a method call, a field of another structure
+# expected 81: a = n + 1 = 7 (n is 6); m = Two\two() + 5 = 2 + 5 = 7; o = s\value + 3 = 1 + 3 = 4 (rule 1); 70 + 7 + 4
+Leaf:
+    value :int 1
+Two:
+    return: int
+    two:
+        return: 2
+Probe:
+    return: int
+    run:
+        n :int 6
+        a :@Leaf
+        m :@Leaf
+        s :@Leaf
+        o :@Leaf
+        a := (merge(@Leaf, (value :int n + 1)))
+        m := (merge(@Leaf, (value :int Two\two() + 5)))
+        s := (merge(@Leaf, (value :int 1)))
+        o := (merge(@Leaf, (value :int s\value + 3)))
+        return: a\value * 10 + m\value + o\value
+end: Probe

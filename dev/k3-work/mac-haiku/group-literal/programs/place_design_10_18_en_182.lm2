@@ -1,0 +1,11 @@
+# place: docs/spec/patterns/LMX_Design_Patterns10-18.en.md:182 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in `run`
+# expected 55: merge gives the written field 5 (rule 1); 5 + 50
+Leaf:
+    value :int 1
+Probe:
+    return: int
+    run:
+        c :@Leaf
+        c := (merge(@Leaf, (value :int 5)))
+        return: c\value + 50
+end: Probe

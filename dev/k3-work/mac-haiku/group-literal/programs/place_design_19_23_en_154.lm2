@@ -1,0 +1,15 @@
+# place: docs/spec/patterns/LMX_Design_Patterns19-23.en.md:154 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in the method `make`
+# expected 61: the merge of (value :int 1) into Button gives 1, returned as a Structure (rule 2); 1 + 60
+Button:
+    value :int 0
+Maker:
+    return: @
+    make:
+        return: (merge(@Button, (value :int 1)))
+Probe:
+    return: int
+    run:
+        one :lmx Maker\make()
+        cell :@int (cast: (@int) one[0])
+        return: cell@ + 60
+end: Probe

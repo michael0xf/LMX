@@ -1,0 +1,14 @@
+# group-literal (232), item 1 of mac-opus's list: merge(@S, (field :int 1)) replaces the written field and keeps the others of the source
+# expected 69: x = merge(@Pair, (a :int 5)) gives a 5 and b 2 (52); y = merge(@Pair, (b :int 7)) gives a 1 and b 7 (17); 52 + 17
+Pair:
+    a :int 1
+    b :int 2
+Probe:
+    return: int
+    run:
+        x :@Pair
+        y :@Pair
+        x := (merge(@Pair, (a :int 5)))
+        y := (merge(@Pair, (b :int 7)))
+        return: x\a * 10 + x\b + y\a * 10 + y\b
+end: Probe

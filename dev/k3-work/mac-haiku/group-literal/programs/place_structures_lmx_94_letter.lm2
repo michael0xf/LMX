@@ -1,0 +1,35 @@
+# place: docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx:94 (COPY-OF-GROUP.tsv, copy-group-literal): the line word for word, in the method `fresh`
+# expected 41: copy((value :int 0)) gives value 0 at each run (rule 2); 0 + 41
+Counter:
+    return: @
+    fresh:
+        position :@ (copy((value :int 0)))
+        return: position
+Probe:
+    return: int
+    run:
+        one :lmx Counter\fresh()
+        cell :@int (cast: (@int) one[0])
+        return: cell@ + 41
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

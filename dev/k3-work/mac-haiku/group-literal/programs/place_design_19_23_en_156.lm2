@@ -1,0 +1,15 @@
+# place: docs/spec/patterns/LMX_Design_Patterns19-23.en.md:156 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in the method `make`
+# expected 70: the merge of (value :int 10) into Frame gives 10, returned as a Structure (rule 2); 10 + 60
+Frame:
+    value :int 0
+Maker:
+    return: @
+    make:
+        return: (merge(@Frame, (value :int 10)))
+Probe:
+    return: int
+    run:
+        one :lmx Maker\make()
+        cell :@int (cast: (@int) one[0])
+        return: cell@ + 60
+end: Probe

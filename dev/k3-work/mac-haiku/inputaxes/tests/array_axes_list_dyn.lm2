@@ -1,0 +1,10 @@
+# array_axes_list_dyn: the list xs :[1][][2]int [b] has a free middle size, taken from b of [3][2]int; xs[0][2][1] * 10 + xs[0][0][0] = 61
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        b :[3][2]int [1 2 3 4 5 6]
+        xs :[1][][2]int [b]
+        return: xs[0][2][1] * 10 + xs[0][0][0]
+end: Probe

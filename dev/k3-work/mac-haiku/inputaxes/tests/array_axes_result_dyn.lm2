@@ -1,0 +1,15 @@
+# array_axes_result_dyn: the method Make\make returns [][2]int, its first size free, and its body returns b of [3][2]int; the receiver is p :[][]int; 61
+include: "<stddef.h>"
+Make:
+    n :int
+    return: [][2]int
+    make:
+        b :[3][2]int [1 2 3 4 5 6]
+        return: b
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        p :[][]int Make\make(1)
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

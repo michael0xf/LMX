@@ -1,0 +1,20 @@
+# two Arrays of Structures changed by one group assignment: the fields of the instances change places
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[1]Model
+        ys :[1]Model
+        xs[0]\detail\n := 9
+        xs[0]\flat := 1
+        (xs ys) := (ys xs)
+        a :int (cast: (int) xs[0]\detail\n)
+        b :int (cast: (int) ys[0]\detail\n)
+        d :int (cast: (int) xs[0]\flat)
+        return: a * 10 + b + d
+end: Probe

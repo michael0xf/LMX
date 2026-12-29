@@ -12,8 +12,14 @@ BOOK='''<a id="written-group-per-execution"></a>
 A group written in code as an expression is evaluated at each execution: a new Structure of the frame is made after the written text, with records of its own, and the text in the graph does not change. This is how a source of `copy` and `merge` is written: `position :@ (copy((value :int 0)))`, `m :@ (merge(@Leaf, (value :int 2)))`. A computed field, such as `value :int n + 1`, is computed once at that execution, in the order written, and its value stands in the record of the new Structure. Two executions of `copy((value :int 0))` therefore give two Structures with two distinct records: `copy` stays shallow, but its source has just been made and belongs to nobody else. What is made lives like anything made in the frame: unless published explicitly, it goes with the frame.
 
 '''
+BOOK_RU='''<a id="written-group-per-execution"></a>
+Группа, записанная в коде как выражение, вычисляется при каждом исполнении: по записанному тексту создаётся новая Структура кадра с собственными записями, а текст в графе не меняется. Так пишут источник `copy` и `merge`: `position :@ (copy((value :int 0)))`, `m :@ (merge(@Leaf, (value :int 2)))`. Вычисляемое поле, например `value :int n + 1`, считается при этом исполнении один раз, в порядке записи, и его значение стоит в записи новой Структуры. Поэтому два исполнения `copy((value :int 0))` дают две Структуры с двумя разными записями: `copy` остаётся поверхностным, но его источник создан только что и больше никому не принадлежит. Созданное живёт как всё созданное в кадре: если его не опубликовать явно, оно уходит вместе с кадром.
+
+'''
 a='<a id="merge-graph-copy"></a>\n### Deep graph copying belongs to merge\n'
-ed('provenance/semantics-book.md',[(a,BOOK+a)])
+b='<a id="merge-graph-copy"></a>\n### Глубокое копирование графа относится к merge\n'
+# the source of both editions; docs/spec/LMX_semantics.{en,ru}.md are built from it: python3 tools/build_semantics.py
+ed('provenance/semantics-book.md',[(b,BOOK_RU+b),(a,BOOK+a)])
 a='''copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 '''

@@ -1,0 +1,19 @@
+# a pointer into the Model leads into the instance, a pointer outside stays
+Out:
+    k :int 2
+Model:
+    detail:
+        n :int 7
+    into :@Model\detail @Model\detail
+    outer :@Out @Out
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\into\n := 9
+        xs[0]\outer\k := 4
+        a :int (cast: (int) xs[0]\detail\n)
+        b :int (cast: (int) xs[1]\detail\n)
+        d :int (cast: (int) xs[1]\outer\k)
+        return: a * 10 + b + d + Model\detail\n + Out\k
+end: Probe

@@ -1,0 +1,16 @@
+# a bare name of a Structure in the list asks a new instance too, by the same maker
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[]Model [Model @Model]
+        xs[0]\detail\n := 9
+        a :int (cast: (int) xs[0]\detail\n)
+        b :int (cast: (int) xs[1]\detail\n)
+        return: a * 10 + b + Model\detail\n
+end: Probe

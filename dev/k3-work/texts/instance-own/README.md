@@ -1,15 +1,20 @@
-# instance-own: an element of `xs :[2]Model` is a reference, and no declaration makes a Structure for it
+# instance-own: a place with a Structure TYPE holds a new instance, made by merge's copier alone
 
-The author, 29 December 2026: «Это пример не двух Model, а массива указателей на совместимые с Model структуры» (docs/DECISIONS.md#array-of-structure-holds-references; plan item 64). The rule in full by fable_pc:
-a place without a source has no target, the step through it stops by the words of the null pointer on both roads; `sys.resize` adds such places; `[]Model` and `[]@Model` mean the same, `type` answers the
-TYPE as written; `xs[1] := @Other` turns the reference, `xs[0] := Other` writes the fields by position into the target; Structures of its own the program writes itself, `merge(@Model, ())`.
+The author, 29 December 2026: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров, только делайте это без таких жестоких багов!!!!! Скажи всем это и правьте»
+(docs/DECISIONS.md#structure-type-makes-new-instances; plan item 64). It replaces the sentence of two hours before («массив указателей»). Astra's case: `xs :[2]Model`, `xs[0]\detail\n := 9`, `ys :[1]Model`:
+xs[1], Model and ys[0] were 9 too, silently, in 230 and 231.
 
-**Kernel 232, this part.** `python3 apply.py KERNEL` over the joined tree (dev/k3-work/opus/base232). The hidden copies of the kernels up to 231 stay for flat Models; where the Model holds a Structure of data or
-an Array, whose storage every copy would share with the Model silently, the one maker (arrays.lm2 `instance_owner_to_ref_lmx\bare`: declarations and growth, both roads) stops the program by words. No program
-of the table, the libraries or the applications has such a Model in an Array without a source (45 declarations, mac-finder 97e0086d5); only the drafts of docs/runtime_server/sljit write one.
-`contract.py ROOT`: the paragraph «An Array of Structures» (fable_pc) and the debt of the kernel, in one commit with the kernel.
+`python3 apply.py KERNEL` over the joined tree of 232 (dev/k3-work/opus/base232). What it changes:
 
-**Kernel 233, item 64.** Places without a target, the check of the step in compiled code (its price counted), `xs[1] := @Other` on both roads, one road for `[]Model` and `[]@Model` (31 branches:
-dev/k3-work/finder/ELEMENT-INSTANCES-232.tsv), our programs rewritten, the makers gone. A bare name of a declared Structure in a list, `[Model Model]`: decided by fable_pc after the count.
+1. **One maker.** arrays.lm2 `instance_owner_to_ref_lmx\merged(structure owner)`: `merged_source_to_ref_lmx\made`, the road `merge(@X, ())` takes, then the owner as parent. Asked by a declaration, by the
+   growth of `sys.resize`, by a bare name in a written list, and by the interpreter. Both makers that copied cell by cell are gone (arrays.lm2 `bare`, `named`; interpreter.lm2 `cloned`).
+2. **The assignment by position** (`xs[0] := Other`, `Pair\left := Pair\right`, `A := B`) and **the copies held before it** wrote the header of a nested Structure or Array and shared its storage: the question of the
+   bytes stood before the question of a Structure. A nested Structure is taken field by field, an Array element by element; a pointer stays the pointer it is; a method is written by no assignment. That is a
+   snapshot of values, not an instance, so it is not merge. `(xs ys) := (ys xs)` of Arrays of Structures holds the values of the instances.
+3. The refusal of the translator «an Array field with a written value in a Structure held by value is not filled yet» is gone: merge's copier fills it.
+
+`contract.py ROOT`: the paragraph «An Array of Structures» (fable_pc). `refusal/`: the reserve of the same night, a refusal by words of such a Model; not to be laid where this part is.
+A variable `m :Model` is no form of the language: the refusal of the kernel is the book's own sentence (LMX_semantics :487; fable_pc).
+Open, with fable_pc: an Array of Structures handed to a call by value: the elements are the same Structures.
 
 State: being proven.

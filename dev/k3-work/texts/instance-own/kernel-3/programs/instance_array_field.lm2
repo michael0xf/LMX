@@ -1,4 +1,4 @@
-# the same of a Model with an Array of its own
+# an Array of the Model with a written value: each instance has its own, filled
 Model:
     flat :int 3
     row :[2]int [4 5]
@@ -6,5 +6,9 @@ Probe:
     return: int
     run:
         xs :[2]Model
-        return: xs[1]\flat
+        xs[0]\row[0] := 9
+        a :int (cast: (int) xs[0]\row[0])
+        b :int (cast: (int) xs[1]\row[0])
+        d :int (cast: (int) xs[1]\row[1])
+        return: a * 10 + b + d + Model\row[0]
 end: Probe

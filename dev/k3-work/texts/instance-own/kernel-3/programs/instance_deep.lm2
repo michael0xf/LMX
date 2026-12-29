@@ -1,0 +1,21 @@
+# the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\detail\n := 9
+        xs[1]\detail\deep\m := 1
+        ys :[1]Model
+        a :int (cast: (int) xs[0]\detail\n)
+        b :int (cast: (int) xs[1]\detail\n)
+        d :int (cast: (int) ys[0]\detail\n)
+        e :int (cast: (int) xs[0]\detail\deep\m)
+        f :int (cast: (int) ys[0]\detail\deep\m)
+        return: a * 10 + b + d + e + f + Model\detail\n + Model\detail\deep\m
+end: Probe

@@ -1,0 +1,15 @@
+# a flat Model with a method: the instance is what merge gives
+Model:
+    n :int 7
+    twice:
+        return: int
+        of:
+            k :int 2
+            return: Model\n * k
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\n := 9
+        return: xs[0]\n * 10 + xs[1]\n + Model\n + Model\twice\of()
+end: Probe

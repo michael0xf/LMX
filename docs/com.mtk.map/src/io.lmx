@@ -477,14 +477,6 @@ MapIO:
     write :@ @(MapIOWrite\write)
     read :@ @(MapIORead\read)
 
-MapReader:
-    start :@ @(MapLegacyReaderStart\start)
-    begin :@ @(MapLegacyReaderBegin\begin)
-    end :@ @(MapLegacyReaderEnd\end)
-    text :@ @(MapLegacyReaderText\text)
-    finish :@ @(MapLegacyReaderFinish\finish)
-    properties :@ @(MapLegacyProperties\read)
-    rename :@ @(MapLegacyRename\rename)
 
 # Optional legacy property-line adapter. JSON syntax is admitted by one explicit
 # caller-supplied decode method; this module does not invent a second JSON/LMX parser.
@@ -550,3 +542,11 @@ MapLegacyRename:
         if: colon > 0
             MapTag\rename(tag, MapKeySlice\subKey(tag\key, 0, colon))
         return: tag
+MapReader:
+    start :@ @(MapLegacyReaderStart\start)
+    begin :@ @(MapLegacyReaderBegin\begin)
+    end :@ @(MapLegacyReaderEnd\end)
+    text :@ @(MapLegacyReaderText\text)
+    finish :@ @(MapLegacyReaderFinish\finish)
+    properties :@ @(MapLegacyProperties\read)
+    rename :@ @(MapLegacyRename\rename)

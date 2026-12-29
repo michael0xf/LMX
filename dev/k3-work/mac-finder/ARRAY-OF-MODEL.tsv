@@ -1,160 +1,239 @@
-file	decl_line	decl	category	use_line	use_text	independence_lines	acceptance_rows
-lmx-dev/kernel-3/tests/each_by_value.lm2	9	gs :[2]Ge	д	-	-	-	each_by_value
-lmx-dev/kernel-3/tests/empty_value.lm2	11	models :[]Model []	а	11	[]	-	empty_value
-lmx-dev/kernel-3/tests/admit_array_model.lm2	24	xs :[2]Model	в	10	return: xs[0]\n + xs[1]\n	-	admit_array_model
-lmx-dev/kernel-3/tests/type_block_of_structure.lm2	20	xs :[3]Model	б	21	xs[1]\n := 4	-	type_block_of_structure
-lmx-dev/kernel-3/tests/const_table_refused.lm2	41	numbers :[]Row [[nobody 0]]\n"))	а	41	[[nobody 0]]\n"))	-	const_table_refused
-lmx-dev/kernel-3/tests/array_listed_structures.lm2	14	same :[]Model [@Model @Model]	а	14	[@Model @Model]	-	array_listed_structures
-lmx-dev/kernel-3/tests/array_listed_structures.lm2	20	own :[]Model [Model Model]	а	20	[Model Model]	-	array_listed_structures
-lmx-dev/kernel-3/tests/array_listed_structures.lm2	24	mixed :[]Model [@Model Model]	а	24	[@Model Model]	-	array_listed_structures
-lmx-dev/kernel-3/tests/interpreter_elem_model_grow.lm2	33	xs :[]Model \n        sys.resize(xs, 2)\n        if: length(xs) != 2 || xs[0]\\n != 7 || xs[	а	33	\n        sys.resize(xs, 2)\n        if: length(xs) != 2 || xs[0]\\n != 7 || xs[	-	interpreter_elem_model_grow
-lmx-dev/kernel-3/tests/admit_array_model_bare.lm2	13	xs :[2]Model	в	10	return: xs[0]\n - 7	-	admit_array_model_bare
-lmx-dev/kernel-3/tests/element_copy.lm2	10	xs :[2]Model	б	11	xs[1]\n := 9	-	element_copy
-lmx-dev/kernel-3/tests/array_grown.lm2	10	xs :[]Point	в	15	if: length(xs) != 3 || xs[0]\x != 1 || xs[2]\y != 9	-	array_grown
-lmx-dev/kernel-3/tests/array_grown.lm2	11	ys :[3]Point	б	12	ys[0]\x := 1	-	array_grown
-lmx-dev/kernel-3/tests/elem_model_assign.lm2	8	a :[3]Model	б	9	a[2]\n := 30	-	elem_model_assign
-lmx-dev/kernel-3/tests/elem_model_assign.lm2	10	xs :[]Model	г	12	if: length(xs) != 3 || xs[2]\n != 30	-	elem_model_assign
-lmx-dev/kernel-3/tests/type_from_actual.lm2	65	both :[2]Model [Model Model]	а	65	[Model Model]	-	type_from_actual
-lmx-dev/kernel-3/tests/array_of_structures.lm2	11	xs :[2]Model	в	14	if: xs[0]\n != 7	-	array_of_structures
-lmx-dev/kernel-3/tests/interpreter_empty_value.lm2	40	models :[]Model []\n    unfilled :[]char\n    unfilled_ints :[]int\n    filled :[]char\n    take	а	40	[]\n    unfilled :[]char\n    unfilled_ints :[]int\n    filled :[]char\n    take	-	interpreter_empty_value
-lmx-dev/kernel-3/tests/const_table_call.lm2	41	calls :[]Row [[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: i	а	41	[[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: i	-	const_table_call
-lmx-dev/kernel-3/tests/interpreter_array_model.lm2	33	xs :[2]Model \n        v :int frame\\of(@xs)\n        return: v * 100 + xs[1]\\n\n" 1609ULL) 	а	33	\n        v :int frame\\of(@xs)\n        return: v * 100 + xs[1]\\n\n" 1609ULL) 	-	interpreter_array_model
-lmx-dev/kernel-3/tests/array_assign.lm2	30	xs :[2]Model	в	35	if: xs[0]\n != 9 || xs[1]\n != 7	-	array_assign
-lmx-dev/kernel-3/tests/array_assign.lm2	31	ys :[2]Model	б	32	ys[0]\n := 9	-	array_assign
-lmx-dev/kernel-3/tests/interpreter_check.lm2	400	xs :[2]Model \n        if: length(xs) != 2\n            return: 1\n        if: xs[0]\\n != 7 	а	400	\n        if: length(xs) != 2\n            return: 1\n        if: xs[0]\\n != 7 	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	401	xs :[2]Model \n        xs[1]\\n := 9\n        if: xs[1]\\n != 9\n            return: 1\n     	а	401	\n        xs[1]\\n := 9\n        if: xs[1]\\n != 9\n            return: 1\n     	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	402	xs :[2]Model \n        p :@Model @xs[1]\n        p\\n := 11\n        if: xs[1]\\n != 11\n    	а	402	\n        p :@Model @xs[1]\n        p\\n := 11\n        if: xs[1]\\n != 11\n    	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	403	xs :[2]Model \n        xs[1]\\n := 9\n        xs[0] := xs[1]\n        if: xs[0]\\n != 9\n    	а	403	\n        xs[1]\\n := 9\n        xs[0] := xs[1]\n        if: xs[0]\\n != 9\n    	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	404	xs :[2]Model \n        xs[0]\\n := 9\n        p :@Model @xs[0]\n        xs[0] := Model\n     	а	404	\n        xs[0]\\n := 9\n        p :@Model @xs[0]\n        xs[0] := Model\n     	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	405	xs :[2]Point \n        xs[0]\\x := 1\n        xs[0]\\y := 2\n        xs[1]\\x := 3\n        x	а	405	\n        xs[0]\\x := 1\n        xs[0]\\y := 2\n        xs[1]\\x := 3\n        x	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	406	xs :[]Point \n        if: length(xs) != 0\n            return: 1\n        return: 0\n" 0 0)	а	406	\n        if: length(xs) != 0\n            return: 1\n        return: 0\n" 0 0)	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	407	xs :[]Point \n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	а	407	\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	407	ys :[3]Point \n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	а	407	\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	413	xs :[]Point \n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	а	413	\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	413	ys :[3]Point \n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	а	413	\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	-	interpreter_check
-lmx-dev/kernel-3/tests/interpreter_check.lm2	418	mixed :[]Model [@Model Model]\n        mixed[0]\\n := 4\n        if: Model\\n != 4 || mixed[1]\	а	418	[@Model Model]\n        mixed[0]\\n := 4\n        if: Model\\n != 4 || mixed[1]\	-	interpreter_check
-lmx-dev/kernel-3/tests/translate_asked.lm2	51	xs :[2]Model [0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1	а	51	[0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1	-	translate_asked
-lmx-dev/kernel-3/tests/group_elements.lm2	10	xs :[2]Point	б	11	xs[0]\x := 1	-	group_elements
-lmx-dev/kernel-3/tests/element_list.lm2	10	xs :[2]Model [Model Model]	а	10	[Model Model]	-	element_list
-lmx-dev/kernel-3/tests/element_list.lm2	14	ys :[]Model [xs[0] Model]	а	14	[xs[0] Model]	-	element_list
-lmx-dev/kernel-3/tests/const_table_sum.lm2	41	numbers :[]Row [[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\	а	41	[[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\	-	const_table_sum
-lmx-dev/kernel-3/tests/array_links_copy.lm2	16	ys :[]Model [Model Model]	а	16	[Model Model]	-	array_links_copy
-lmx-dev/kernel-3/tests/array_links_copy.lm2	18	xs :[]Model ys	а	18	ys	-	array_links_copy
-lmx-dev/kernel-3/tests/interpreter_elem_model_assign.lm2	33	a :[3]Model \n        a[2]\\n := 30\n        xs :[]Model\n        xs := a\n        if: lengt	а	33	\n        a[2]\\n := 30\n        xs :[]Model\n        xs := a\n        if: lengt	-	interpreter_elem_model_assign
-lmx-dev/kernel-3/tests/interpreter_elem_model_assign.lm2	33	xs :[]Model \n        xs := a\n        if: length(xs) != 3 || xs[2]\\n != 30\n            re	а	33	\n        xs := a\n        if: length(xs) != 3 || xs[2]\\n != 30\n            re	-	interpreter_elem_model_assign
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	73	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	77	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	81	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	86	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	91	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family
-lmx-dev/kernel-3/tests/family/arrays_family.lm2	96	arr :[]Model [Model Model]	а	96	[Model Model]	-	arrays_family
-lmx-dev/kernel-3/tests/single/arrays_growth_structure_m20.lm2	10	xs :[]Model	б	12	xs[0]\n := 6	-	arrays_growth_structure_m20
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	73	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	77	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	81	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	86	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	91	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control
-lmx-dev/kernel-3/tests/control/arrays_control.lm2	96	arr :[]Model [Model Model]	а	96	[Model Model]	-	arrays_control
-lmx-dev/kernel-3/programs/pointer_index_array.lm2	8	bodies :[2]Body	б	9	bodies[1]\n := 9	-	pointer_index_array
-lmx-dev/kernel-3/programs/book/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047
-lmx-dev/kernel-3/kernel/walk.lm2	22088	xs :[2]Model ), is not written in this position yet.")	а	22088	), is not written in this position yet.")	-	-
-docs/com.mtk.map/world/check/check.lm2	157	tickets :[2]Ticket	д	-	-	-	-
-docs/com.mtk.map/world/check/check.lm2	236	twin :[1]Ticket	д	-	-	-	-
-docs/com.mtk.map/world/check/check.lm2	267	images :[4]Image	д	-	-	-	-
-docs/com.mtk.map/world/check/check.lm2	268	children :[2]Document	д	-	-	-	-
-docs/com.mtk.map/world/check/check.lm2	269	values :[2]Field	д	-	-	-	-
-docs/com.mtk.map/lmx_commander/native/tests/paths.lm2	114	docs :[3]Document	б	117	docs[i]\issuer := 1	-	-
-docs/com.mtk.map/lmx_commander/native/tests/paths.lm2	139	docs :[7]Document	б	117	docs[i]\issuer := 1	-	-
-docs/com.mtk.map/rights/check/check.lm2	50	tickets :[3]Ticket	б	51	tickets[1]\slot := 1	-	-
-docs/runtime_server/sljit/ARRAYS.md	12	a :[3]Point	б	13	a[1]\x := 10	-	-
-docs/runtime_server/sljit/ARRAYS.md	15	b :[3]Point	в	18	return: b[0]\x + b[1]\x + b[2]\y	-	-
-docs/runtime_server/sljit/ARRAYS.md	108	a :[2][3]Point	б	13	a[1]\x := 10	-	-
-docs/runtime_server/sljit/ARRAYS.md	121	a :[2][3]Point	б	13	a[1]\x := 10	-	-
-docs/runtime_server/sljit/ARRAYS.md	122	b :[2][3]Point Copy\run(a)	а	122	Copy\run(a)	-	-
-docs/runtime_server/sljit/RETURNS.md	23	a :[2]Point	в	24	a[1]\inner\y += 4	-	-
-docs/runtime_server/sljit/check/returns.lm2	48	a :[2]Point \n        a[1]\\inner\\y += 4\n        return: a\nRelay:\n    return: []Point\n 	а	48	\n        a[1]\\inner\\y += 4\n        return: a\nRelay:\n    return: []Point\n 	104,153	-
-docs/runtime_server/sljit/check/returns.lm2	48	list :[]Point \n    return: int\n    run:\n        list[0]\\inner\\y += 1\n        return: lis	а	48	\n    return: int\n    run:\n        list[0]\\inner\\y += 1\n        return: lis	-	-
-docs/runtime_server/sljit/check/returns.lm2	48	a :[2]Point Build\\run()\n        alias :@Point @(a[1])\n        a := Relay\\run()\n        	а	48	Build\\run()\n        alias :@Point @(a[1])\n        a := Relay\\run()\n        	104,153	-
-docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n      	а	68	\n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n      	63,91	-
-docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n	а	68	\n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n	63,91	-
-docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n         	а	68	\n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n         	63,91	-
-docs/runtime_server/sljit/check/combined.lm2	68	b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            ret	а	68	f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            ret	63	-
-docs/runtime_server/sljit/check/multidim.lm2	117	a :[2][2][2]Point \n        a[1][0][1]\\x := 7\n        q :@Point @(a[1][1][0])\n        a[1][1][0	а	117	\n        a[1][0][1]\\x := 7\n        q :@Point @(a[1][1][0])\n        a[1][1][0	42	-
-docs/runtime_server/sljit/check/multidim.lm2	122	a :[2][3]Point \n        i :int 0\n        a[i++][i++]\\x += 8\n        a[1][a[0][0]\\x]\\x := 	а	122	\n        i :int 0\n        a[i++][i++]\\x += 8\n        a[1][a[0][0]\\x]\\x := 	42	-
-docs/runtime_server/sljit/check/multidim.lm2	126	a :[6]Point \n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n      	а	126	\n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n      	42	-
-docs/runtime_server/sljit/check/multidim.lm2	126	b :[][3]Point a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n   	а	126	a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n   	-	-
-docs/runtime_server/sljit/check/multidim.lm2	126	c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x *	а	126	b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x *	42	-
-docs/runtime_server/sljit/check/multidim.lm2	126	d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 +	а	126	a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 +	42	-
-docs/runtime_server/sljit/check/multidim.lm2	129	a :[6]Point \n        d :[][]Point a\n        return: d[1][0]\\x\n"	а	129	\n        d :[][]Point a\n        return: d[1][0]\\x\n"	42	-
-docs/runtime_server/sljit/check/multidim.lm2	129	d :[][]Point a\n        return: d[1][0]\\x\n"	а	129	a\n        return: d[1][0]\\x\n"	42	-
-docs/runtime_server/sljit/check/multidim.lm2	132	a :[0][3]Point \n        return: a[0][0]\\x\n"	а	132	\n        return: a[0][0]\\x\n"	42	-
-docs/runtime_server/sljit/check/multidim.lm2	135	a :[2][2][2]Point \n        return: a[0][1]\\x\n"	а	135	\n        return: a[0][1]\\x\n"	42	-
-docs/runtime_server/sljit/check/multidim.lm2	139	a :[2][3]Point \n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        	а	139	\n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        	42	-
-docs/runtime_server/sljit/check/multidim.lm2	139	b :[3][2]Point \n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"	а	139	\n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"	-	-
-docs/runtime_server/sljit/check/multidim.lm2	144	a :[2][3]Point \n    return: [2][3]Point\n    run:\n        a[1][0]\\x += 30\n        return: a	а	144	\n    return: [2][3]Point\n    run:\n        a[1][0]\\x += 30\n        return: a	42	-
-docs/runtime_server/sljit/check/multidim.lm2	144	a :[2][3]Point \n        b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]	а	144	\n        b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]	42	-
-docs/runtime_server/sljit/check/multidim.lm2	144	b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]\\x\n"	а	144	Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]\\x\n"	-	-
-docs/runtime_server/sljit/check/arrays.lm2	10	a :[3]Point	б	11	a[1]\x := 10	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	13	b :[3]Point	в	16	return: b[0]\x + b[1]\x + b[2]\y	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	p :[3]Point \n    i :int\n    return: int\n    run:\n        p[i]\\x += 20\n        return: 	а	57	\n    i :int\n    return: int\n    run:\n        p[i]\\x += 20\n        return: 	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	p :[]Point \n    i :int\n    return: int\n    run:\n        q :[3]Point p\n        q[i]\\x 	а	57	\n    i :int\n    return: int\n    run:\n        q :[3]Point p\n        q[i]\\x 	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	q :[3]Point p\n        q[i]\\x += 5\n        return: 100 * p[i]\\x + q[i]\\x\nOne:\n    p :P	а	57	p\n        q[i]\\x += 5\n        return: 100 * p[i]\\x + q[i]\\x\nOne:\n    p :P	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	a :[3]Point \n        a[1]\\x := 2\n        result :int Move\\run(@a 1)\n        result += V	а	57	\n        a[1]\\x := 2\n        result :int Move\\run(@a 1)\n        result += V	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	a :[3]Point \n        a[1]\\x := 8\n        b :[]Point\n        b := a\n        place :@Poin	а	57	\n        a[1]\\x := 8\n        b :[]Point\n        b := a\n        place :@Poin	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	b :[]Point \n        b := a\n        place :@Point @(b[0])\n        b[0] := b[1]\n        b	а	57	\n        b := a\n        place :@Point @(b[0])\n        b[0] := b[1]\n        b	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	a :[2]Nested \n        a[1]\\part\\z += 1\n        b :[]Nested a\n        b[1]\\part\\z += 2\	а	57	\n        a[1]\\part\\z += 1\n        b :[]Nested a\n        b[1]\\part\\z += 2\	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	57	b :[]Nested a\n        b[1]\\part\\z += 2\n        return: a[0]\\part\\z * 100 + a[1]\\part\	а	57	a\n        b[1]\\part\\z += 2\n        return: a[0]\\part\\z * 100 + a[1]\\part\	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	149	a :[]Point \n    x :int\n    return: int\n    run:\n        return: a[0]\\x * 100 + x\nSnap	а	149	\n    x :int\n    return: int\n    run:\n        return: a[0]\\x * 100 + x\nSnap	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	149	a :[1]Point \n        alias :@[]Point @a\n        return: Observe\\run(a Change\\run(alias))	а	149	\n        alias :@[]Point @a\n        return: Observe\\run(a Change\\run(alias))	-	arrays
-docs/runtime_server/sljit/check/arrays.lm2	149	a :[65536]Point \n        return: a[0]\\x\n"	а	149	\n        return: a[0]\\x\n"	-	arrays
-docs/spec/LMX_semantics_guide.ru.md	268	var :[2]Struct [a b]	а	268	[a b]	-	-
-docs/spec/LMX_semantics_guide.ru.md	269	var :[]Struct [a b]	а	269	[a b]	-	-
-docs/spec/LMX_semantics.en.md	2893	var :[2]Struct [a b]	а	2893	[a b]	1048,1499,1509,2245	-
-docs/spec/LMX_semantics.en.md	2894	var :[]Struct [a b]	а	2894	[a b]	1048,1499,1509,2245	-
-docs/spec/CORE_SEQUENCES_REGEX.ru.md	71	var :[2]Struct [a b]	а	71	[a b]	-	-
-docs/spec/CORE_SEQUENCES_REGEX.ru.md	72	var :[]Struct [a b]	а	72	[a b]	-	-
-docs/spec/ARRAY_STORAGE.en.md	128	var :[2]Struct [a b]	а	128	[a b]	-	-
-docs/spec/ARRAY_STORAGE.en.md	129	var :[]Struct [a b]	а	129	[a b]	-	-
-docs/spec/LMX_grammar.en.md	1577	var :[2]Struct [a b]	а	1577	[a b]	-	-
-docs/spec/LMX_grammar.en.md	1578	var :[]Struct [a b]	а	1578	[a b]	-	-
-docs/spec/LMX_grammar.en.md	1606	var :[2]Struct [a b] # sized typed declaration	а	1606	[a b] # sized typed declaration	-	-
-docs/spec/LMX_grammar.ru.md	1581	var :[2]Struct [a b]	а	1581	[a b]	-	-
-docs/spec/LMX_grammar.ru.md	1582	var :[]Struct [a b]	а	1582	[a b]	-	-
-docs/spec/LMX_grammar.ru.md	1610	var :[2]Struct [a b] # sized typed declaration	а	1610	[a b] # sized typed declaration	-	-
-docs/spec/TYPE_DECLARATION_FORMS.md	112	arr :[]Model [@Model @Model]	а	112	[@Model @Model]	294	-
-docs/spec/TYPE_DECLARATION_FORMS.md	499	var :[2]Struct [a b]	а	499	[a b]	122	-
-docs/spec/TYPE_DECLARATION_FORMS.md	500	var :[]Struct [a b]	а	500	[a b]	122	-
-docs/spec/ARRAY_STORAGE.ru.md	128	var :[2]Struct [a b]	а	128	[a b]	-	-
-docs/spec/ARRAY_STORAGE.ru.md	129	var :[]Struct [a b]	а	129	[a b]	-	-
-docs/spec/LMX_semantics.ru.md	2853	var :[2]Struct [a b]	а	2853	[a b]	-	-
-docs/spec/LMX_semantics.ru.md	2854	var :[]Struct [a b]	а	2854	[a b]	-	-
-docs/spec/CORE_SEQUENCES_REGEX.en.md	72	var :[2]Struct [a b]	а	72	[a b]	-	-
-docs/spec/CORE_SEQUENCES_REGEX.en.md	73	var :[]Struct [a b]	а	73	[a b]	-	-
-docs/spec/LMX_semantics_guide.en.md	265	var :[2]Struct [a b]	а	265	[a b]	-	-
-docs/spec/LMX_semantics_guide.en.md	266	var :[]Struct [a b]	а	266	[a b]	-	-
-docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_29.lmx	3	alternatives :[]Pattern [literal("cat") literal("dog")]	а	3	[literal("cat") literal("dog")]	-	-
-docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_30b.lmx	3	parts :[]Pattern	д	-	-	-	-
-docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_35.lmx	7	arrayParts :[]Parts	д	-	-	-	-
-docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_33.lmx	4	copied :[]Pattern [copy(source)]	а	4	[copy(source)]	-	-
-html/LMX_semantics_guide.ru.md	1135	arr :[]Model	д	-	-	-	-
-html/LMX_semantics_guide.ru.md	1137	arr :[]Model [@Model @Model]	а	1137	[@Model @Model]	-	-
-html/LMX_semantics_guide.ru.md	1180	var :[2]Struct [a b]	а	1180	[a b]	-	-
-html/LMX_semantics_guide.ru.md	1181	var :[]Struct [a b]	а	1181	[a b]	-	-
-html/LMX_grammar.en.md	889	arr :[]Model [@Model @Model]	а	889	[@Model @Model]	-	-
-html/LMX_grammar.ru.md	889	arr :[]Model [@Model @Model]	а	889	[@Model @Model]	-	-
-html/LMX_semantics_guide.en.md	1135	arr :[]Model	д	-	-	1130,1829	-
-html/LMX_semantics_guide.en.md	1137	arr :[]Model [@Model @Model]	а	1137	[@Model @Model]	1130,1829	-
-html/LMX_semantics_guide.en.md	1180	var :[2]Struct [a b]	а	1180	[a b]	-	-
-html/LMX_semantics_guide.en.md	1181	var :[]Struct [a b]	а	1181	[a b]	-	-
-dev/k3-work/examples/kernel-3/tests/type_block_of_structure.lm2	20	xs :[3]Model	б	21	xs[1]\n := 4	-	type_block_of_structure
-dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	14	same :[]Model [@Model @Model]	а	14	[@Model @Model]	-	array_listed_structures
-dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	20	own :[]Model [Model Model]	а	20	[Model Model]	-	array_listed_structures
-dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	24	mixed :[]Model [@Model Model]	а	24	[@Model Model]	-	array_listed_structures
-dev/k3-work/examples/kernel-3/tests/type_from_actual.lm2	65	both :[2]Model [Model Model]	а	65	[Model Model]	-	type_from_actual
-dev/k3-work/examples/kernel-3/tests/array_links_copy.lm2	16	ys :[]Model [Model Model]	а	16	[Model Model]	-	array_links_copy
-dev/k3-work/examples/kernel-3/tests/array_links_copy.lm2	18	xs :[]Model ys	а	18	ys	-	array_links_copy
-dev/k3-work/examples/book-rows/lmx-dev/kernel-3/programs/book/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047
-dev/k3-work/examples/programs/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047
-dev/k3-work/examples/generic-cases/p_t_model.lm2	17	xs :[2]Model [Model Model]	а	17	[Model Model]	-	-
-dev/k3-work/examples/generic-cases/p_t_points.lm2	17	ys :[]Model [Model Model]	а	17	[Model Model]	-	-
-dev/k3-work/examples/generic-cases/p_t_points.lm2	18	xs :[]Model ys	а	18	ys	-	-
+file	decl_line	decl	category	use_line	use_text	independence_lines	acceptance_rows	bare_name
+lmx-dev/kernel-3/tests/each_by_value.lm2	9	gs :[2]Ge	д	-	-	-	each_by_value	-
+lmx-dev/kernel-3/tests/empty_value.lm2	11	models :[]Model []	а	11	[]	-	empty_value	-
+lmx-dev/kernel-3/tests/admit_array_model.lm2	24	xs :[2]Model	в	10	return: xs[0]\n + xs[1]\n	-	admit_array_model	-
+lmx-dev/kernel-3/tests/type_block_of_structure.lm2	20	xs :[3]Model	б	21	xs[1]\n := 4	-	type_block_of_structure	-
+lmx-dev/kernel-3/tests/const_table_refused.lm2	41	numbers :[]Row [[nobody 0]]\n"))	а	41	[[nobody 0]]\n"))	-	const_table_refused	-
+lmx-dev/kernel-3/tests/array_listed_structures.lm2	14	same :[]Model [@Model @Model]	а	14	[@Model @Model]	-	array_listed_structures	-
+lmx-dev/kernel-3/tests/array_listed_structures.lm2	20	own :[]Model [Model Model]	а	20	[Model Model]	-	array_listed_structures	yes
+lmx-dev/kernel-3/tests/array_listed_structures.lm2	24	mixed :[]Model [@Model Model]	а	24	[@Model Model]	-	array_listed_structures	yes
+lmx-dev/kernel-3/tests/interpreter_elem_model_grow.lm2	33	xs :[]Model \n        sys.resize(xs, 2)\n        if: length(xs) != 2 || xs[0]\\n != 7 || xs[	а	33	\n        sys.resize(xs, 2)\n        if: length(xs) != 2 || xs[0]\\n != 7 || xs[	-	interpreter_elem_model_grow	-
+lmx-dev/kernel-3/tests/admit_array_model_bare.lm2	13	xs :[2]Model	в	10	return: xs[0]\n - 7	-	admit_array_model_bare	-
+lmx-dev/kernel-3/tests/element_copy.lm2	10	xs :[2]Model	б	11	xs[1]\n := 9	-	element_copy	-
+lmx-dev/kernel-3/tests/array_grown.lm2	10	xs :[]Point	в	15	if: length(xs) != 3 || xs[0]\x != 1 || xs[2]\y != 9	-	array_grown	-
+lmx-dev/kernel-3/tests/array_grown.lm2	11	ys :[3]Point	б	12	ys[0]\x := 1	-	array_grown	-
+lmx-dev/kernel-3/tests/elem_model_assign.lm2	8	a :[3]Model	б	9	a[2]\n := 30	-	elem_model_assign	-
+lmx-dev/kernel-3/tests/elem_model_assign.lm2	10	xs :[]Model	г	12	if: length(xs) != 3 || xs[2]\n != 30	-	elem_model_assign	-
+lmx-dev/kernel-3/tests/type_from_actual.lm2	65	both :[2]Model [Model Model]	а	65	[Model Model]	-	type_from_actual	yes
+lmx-dev/kernel-3/tests/array_of_structures.lm2	11	xs :[2]Model	в	14	if: xs[0]\n != 7	-	array_of_structures	-
+lmx-dev/kernel-3/tests/interpreter_empty_value.lm2	40	models :[]Model []\n    unfilled :[]char\n    unfilled_ints :[]int\n    filled :[]char\n    take	а	40	[]\n    unfilled :[]char\n    unfilled_ints :[]int\n    filled :[]char\n    take	-	interpreter_empty_value	-
+lmx-dev/kernel-3/tests/const_table_call.lm2	41	calls :[]Row [[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: i	а	41	[[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: i	-	const_table_call	-
+lmx-dev/kernel-3/tests/interpreter_array_model.lm2	33	xs :[2]Model \n        v :int frame\\of(@xs)\n        return: v * 100 + xs[1]\\n\n" 1609ULL) 	а	33	\n        v :int frame\\of(@xs)\n        return: v * 100 + xs[1]\\n\n" 1609ULL) 	-	interpreter_array_model	-
+lmx-dev/kernel-3/tests/array_assign.lm2	30	xs :[2]Model	в	35	if: xs[0]\n != 9 || xs[1]\n != 7	-	array_assign	-
+lmx-dev/kernel-3/tests/array_assign.lm2	31	ys :[2]Model	б	32	ys[0]\n := 9	-	array_assign	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	400	xs :[2]Model \n        if: length(xs) != 2\n            return: 1\n        if: xs[0]\\n != 7 	а	400	\n        if: length(xs) != 2\n            return: 1\n        if: xs[0]\\n != 7 	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	401	xs :[2]Model \n        xs[1]\\n := 9\n        if: xs[1]\\n != 9\n            return: 1\n     	а	401	\n        xs[1]\\n := 9\n        if: xs[1]\\n != 9\n            return: 1\n     	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	402	xs :[2]Model \n        p :@Model @xs[1]\n        p\\n := 11\n        if: xs[1]\\n != 11\n    	а	402	\n        p :@Model @xs[1]\n        p\\n := 11\n        if: xs[1]\\n != 11\n    	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	403	xs :[2]Model \n        xs[1]\\n := 9\n        xs[0] := xs[1]\n        if: xs[0]\\n != 9\n    	а	403	\n        xs[1]\\n := 9\n        xs[0] := xs[1]\n        if: xs[0]\\n != 9\n    	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	404	xs :[2]Model \n        xs[0]\\n := 9\n        p :@Model @xs[0]\n        xs[0] := Model\n     	а	404	\n        xs[0]\\n := 9\n        p :@Model @xs[0]\n        xs[0] := Model\n     	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	405	xs :[2]Point \n        xs[0]\\x := 1\n        xs[0]\\y := 2\n        xs[1]\\x := 3\n        x	а	405	\n        xs[0]\\x := 1\n        xs[0]\\y := 2\n        xs[1]\\x := 3\n        x	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	406	xs :[]Point \n        if: length(xs) != 0\n            return: 1\n        return: 0\n" 0 0)	а	406	\n        if: length(xs) != 0\n            return: 1\n        return: 0\n" 0 0)	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	407	xs :[]Point \n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	а	407	\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	407	ys :[3]Point \n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	а	407	\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	413	xs :[]Point \n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	а	413	\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	413	ys :[3]Point \n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	а	413	\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: le	-	interpreter_check	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	418	mixed :[]Model [@Model Model]\n        mixed[0]\\n := 4\n        if: Model\\n != 4 || mixed[1]\	а	418	[@Model Model]\n        mixed[0]\\n := 4\n        if: Model\\n != 4 || mixed[1]\	-	interpreter_check	-
+lmx-dev/kernel-3/tests/translate_asked.lm2	51	xs :[2]Model [0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1	а	51	[0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1	-	translate_asked	-
+lmx-dev/kernel-3/tests/group_elements.lm2	10	xs :[2]Point	б	11	xs[0]\x := 1	-	group_elements	-
+lmx-dev/kernel-3/tests/element_list.lm2	10	xs :[2]Model [Model Model]	а	10	[Model Model]	-	element_list	yes
+lmx-dev/kernel-3/tests/element_list.lm2	14	ys :[]Model [xs[0] Model]	а	14	[xs[0] Model]	-	element_list	-
+lmx-dev/kernel-3/tests/const_table_sum.lm2	41	numbers :[]Row [[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\	а	41	[[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\	-	const_table_sum	-
+lmx-dev/kernel-3/tests/array_links_copy.lm2	16	ys :[]Model [Model Model]	а	16	[Model Model]	-	array_links_copy	yes
+lmx-dev/kernel-3/tests/array_links_copy.lm2	18	xs :[]Model ys	а	18	ys	-	array_links_copy	-
+lmx-dev/kernel-3/tests/interpreter_elem_model_assign.lm2	33	a :[3]Model \n        a[2]\\n := 30\n        xs :[]Model\n        xs := a\n        if: lengt	а	33	\n        a[2]\\n := 30\n        xs :[]Model\n        xs := a\n        if: lengt	-	interpreter_elem_model_assign	-
+lmx-dev/kernel-3/tests/interpreter_elem_model_assign.lm2	33	xs :[]Model \n        xs := a\n        if: length(xs) != 3 || xs[2]\\n != 30\n            re	а	33	\n        xs := a\n        if: length(xs) != 3 || xs[2]\\n != 30\n            re	-	interpreter_elem_model_assign	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	73	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	77	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	81	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	86	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	91	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_family	-
+lmx-dev/kernel-3/tests/family/arrays_family.lm2	96	arr :[]Model [Model Model]	а	96	[Model Model]	-	arrays_family	yes
+lmx-dev/kernel-3/tests/single/arrays_growth_structure_m20.lm2	10	xs :[]Model	б	12	xs[0]\n := 6	-	arrays_growth_structure_m20	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	73	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	77	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	81	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	86	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	91	xs :[2]Model	б	74	xs[1]\n := 5	-	arrays_control	-
+lmx-dev/kernel-3/tests/control/arrays_control.lm2	96	arr :[]Model [Model Model]	а	96	[Model Model]	-	arrays_control	yes
+lmx-dev/kernel-3/programs/pointer_index_array.lm2	8	bodies :[2]Body	б	9	bodies[1]\n := 9	-	pointer_index_array	-
+lmx-dev/kernel-3/programs/book/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047	-
+lmx-dev/kernel-3/kernel/walk.lm2	22088	xs :[2]Model ), is not written in this position yet.")	а	22088	), is not written in this position yet.")	-	-	-
+docs/com.mtk.map/world/check/check.lm2	157	tickets :[2]Ticket	д	-	-	-	-	-
+docs/com.mtk.map/world/check/check.lm2	236	twin :[1]Ticket	д	-	-	-	-	-
+docs/com.mtk.map/world/check/check.lm2	267	images :[4]Image	д	-	-	-	-	-
+docs/com.mtk.map/world/check/check.lm2	268	children :[2]Document	д	-	-	-	-	-
+docs/com.mtk.map/world/check/check.lm2	269	values :[2]Field	д	-	-	-	-	-
+docs/com.mtk.map/lmx_commander/native/tests/paths.lm2	114	docs :[3]Document	б	117	docs[i]\issuer := 1	-	-	-
+docs/com.mtk.map/lmx_commander/native/tests/paths.lm2	139	docs :[7]Document	б	117	docs[i]\issuer := 1	-	-	-
+docs/com.mtk.map/rights/check/check.lm2	50	tickets :[3]Ticket	б	51	tickets[1]\slot := 1	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	12	a :[3]Point	б	13	a[1]\x := 10	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	15	b :[3]Point	в	18	return: b[0]\x + b[1]\x + b[2]\y	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	108	a :[2][3]Point	б	13	a[1]\x := 10	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	121	a :[2][3]Point	б	13	a[1]\x := 10	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	122	b :[2][3]Point Copy\run(a)	а	122	Copy\run(a)	-	-	-
+docs/runtime_server/sljit/RETURNS.md	23	a :[2]Point	в	24	a[1]\inner\y += 4	-	-	-
+docs/runtime_server/sljit/check/returns.lm2	48	a :[2]Point \n        a[1]\\inner\\y += 4\n        return: a\nRelay:\n    return: []Point\n 	а	48	\n        a[1]\\inner\\y += 4\n        return: a\nRelay:\n    return: []Point\n 	104,153	-	-
+docs/runtime_server/sljit/check/returns.lm2	48	list :[]Point \n    return: int\n    run:\n        list[0]\\inner\\y += 1\n        return: lis	а	48	\n    return: int\n    run:\n        list[0]\\inner\\y += 1\n        return: lis	-	-	-
+docs/runtime_server/sljit/check/returns.lm2	48	a :[2]Point Build\\run()\n        alias :@Point @(a[1])\n        a := Relay\\run()\n        	а	48	Build\\run()\n        alias :@Point @(a[1])\n        a := Relay\\run()\n        	104,153	-	-
+docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n      	а	68	\n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n      	63,91	-	-
+docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n	а	68	\n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n	63,91	-	-
+docs/runtime_server/sljit/check/combined.lm2	68	a :[2][3]Point \n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n         	а	68	\n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n         	63,91	-	-
+docs/runtime_server/sljit/check/combined.lm2	68	b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            ret	а	68	f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            ret	63	-	-
+docs/runtime_server/sljit/check/multidim.lm2	117	a :[2][2][2]Point \n        a[1][0][1]\\x := 7\n        q :@Point @(a[1][1][0])\n        a[1][1][0	а	117	\n        a[1][0][1]\\x := 7\n        q :@Point @(a[1][1][0])\n        a[1][1][0	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	122	a :[2][3]Point \n        i :int 0\n        a[i++][i++]\\x += 8\n        a[1][a[0][0]\\x]\\x := 	а	122	\n        i :int 0\n        a[i++][i++]\\x += 8\n        a[1][a[0][0]\\x]\\x := 	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	126	a :[6]Point \n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n      	а	126	\n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n      	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	126	b :[][3]Point a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n   	а	126	a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n   	-	-	-
+docs/runtime_server/sljit/check/multidim.lm2	126	c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x *	а	126	b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x *	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	126	d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 +	а	126	a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 +	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	129	a :[6]Point \n        d :[][]Point a\n        return: d[1][0]\\x\n"	а	129	\n        d :[][]Point a\n        return: d[1][0]\\x\n"	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	129	d :[][]Point a\n        return: d[1][0]\\x\n"	а	129	a\n        return: d[1][0]\\x\n"	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	132	a :[0][3]Point \n        return: a[0][0]\\x\n"	а	132	\n        return: a[0][0]\\x\n"	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	135	a :[2][2][2]Point \n        return: a[0][1]\\x\n"	а	135	\n        return: a[0][1]\\x\n"	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	139	a :[2][3]Point \n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        	а	139	\n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	139	b :[3][2]Point \n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"	а	139	\n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"	-	-	-
+docs/runtime_server/sljit/check/multidim.lm2	144	a :[2][3]Point \n    return: [2][3]Point\n    run:\n        a[1][0]\\x += 30\n        return: a	а	144	\n    return: [2][3]Point\n    run:\n        a[1][0]\\x += 30\n        return: a	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	144	a :[2][3]Point \n        b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]	а	144	\n        b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]	42	-	-
+docs/runtime_server/sljit/check/multidim.lm2	144	b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]\\x\n"	а	144	Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]\\x\n"	-	-	-
+docs/runtime_server/sljit/check/arrays.lm2	10	a :[3]Point	б	11	a[1]\x := 10	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	13	b :[3]Point	в	16	return: b[0]\x + b[1]\x + b[2]\y	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	p :[3]Point \n    i :int\n    return: int\n    run:\n        p[i]\\x += 20\n        return: 	а	57	\n    i :int\n    return: int\n    run:\n        p[i]\\x += 20\n        return: 	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	p :[]Point \n    i :int\n    return: int\n    run:\n        q :[3]Point p\n        q[i]\\x 	а	57	\n    i :int\n    return: int\n    run:\n        q :[3]Point p\n        q[i]\\x 	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	q :[3]Point p\n        q[i]\\x += 5\n        return: 100 * p[i]\\x + q[i]\\x\nOne:\n    p :P	а	57	p\n        q[i]\\x += 5\n        return: 100 * p[i]\\x + q[i]\\x\nOne:\n    p :P	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	a :[3]Point \n        a[1]\\x := 2\n        result :int Move\\run(@a 1)\n        result += V	а	57	\n        a[1]\\x := 2\n        result :int Move\\run(@a 1)\n        result += V	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	a :[3]Point \n        a[1]\\x := 8\n        b :[]Point\n        b := a\n        place :@Poin	а	57	\n        a[1]\\x := 8\n        b :[]Point\n        b := a\n        place :@Poin	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	b :[]Point \n        b := a\n        place :@Point @(b[0])\n        b[0] := b[1]\n        b	а	57	\n        b := a\n        place :@Point @(b[0])\n        b[0] := b[1]\n        b	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	a :[2]Nested \n        a[1]\\part\\z += 1\n        b :[]Nested a\n        b[1]\\part\\z += 2\	а	57	\n        a[1]\\part\\z += 1\n        b :[]Nested a\n        b[1]\\part\\z += 2\	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	57	b :[]Nested a\n        b[1]\\part\\z += 2\n        return: a[0]\\part\\z * 100 + a[1]\\part\	а	57	a\n        b[1]\\part\\z += 2\n        return: a[0]\\part\\z * 100 + a[1]\\part\	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	149	a :[]Point \n    x :int\n    return: int\n    run:\n        return: a[0]\\x * 100 + x\nSnap	а	149	\n    x :int\n    return: int\n    run:\n        return: a[0]\\x * 100 + x\nSnap	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	149	a :[1]Point \n        alias :@[]Point @a\n        return: Observe\\run(a Change\\run(alias))	а	149	\n        alias :@[]Point @a\n        return: Observe\\run(a Change\\run(alias))	-	arrays	-
+docs/runtime_server/sljit/check/arrays.lm2	149	a :[65536]Point \n        return: a[0]\\x\n"	а	149	\n        return: a[0]\\x\n"	-	arrays	-
+docs/spec/LMX_semantics_guide.ru.md	268	var :[2]Struct [a b]	а	268	[a b]	-	-	variable
+docs/spec/LMX_semantics_guide.ru.md	269	var :[]Struct [a b]	а	269	[a b]	-	-	variable
+docs/spec/LMX_semantics.en.md	2893	var :[2]Struct [a b]	а	2893	[a b]	1048,1499,1509,2245	-	variable
+docs/spec/LMX_semantics.en.md	2894	var :[]Struct [a b]	а	2894	[a b]	1048,1499,1509,2245	-	variable
+docs/spec/CORE_SEQUENCES_REGEX.ru.md	71	var :[2]Struct [a b]	а	71	[a b]	-	-	variable
+docs/spec/CORE_SEQUENCES_REGEX.ru.md	72	var :[]Struct [a b]	а	72	[a b]	-	-	variable
+docs/spec/ARRAY_STORAGE.en.md	128	var :[2]Struct [a b]	а	128	[a b]	-	-	variable
+docs/spec/ARRAY_STORAGE.en.md	129	var :[]Struct [a b]	а	129	[a b]	-	-	variable
+docs/spec/LMX_grammar.en.md	1577	var :[2]Struct [a b]	а	1577	[a b]	-	-	variable
+docs/spec/LMX_grammar.en.md	1578	var :[]Struct [a b]	а	1578	[a b]	-	-	variable
+docs/spec/LMX_grammar.en.md	1606	var :[2]Struct [a b] # sized typed declaration	а	1606	[a b] # sized typed declaration	-	-	variable
+docs/spec/LMX_grammar.ru.md	1581	var :[2]Struct [a b]	а	1581	[a b]	-	-	variable
+docs/spec/LMX_grammar.ru.md	1582	var :[]Struct [a b]	а	1582	[a b]	-	-	variable
+docs/spec/LMX_grammar.ru.md	1610	var :[2]Struct [a b] # sized typed declaration	а	1610	[a b] # sized typed declaration	-	-	variable
+docs/spec/TYPE_DECLARATION_FORMS.md	112	arr :[]Model [@Model @Model]	а	112	[@Model @Model]	294	-	-
+docs/spec/TYPE_DECLARATION_FORMS.md	499	var :[2]Struct [a b]	а	499	[a b]	122	-	variable
+docs/spec/TYPE_DECLARATION_FORMS.md	500	var :[]Struct [a b]	а	500	[a b]	122	-	variable
+docs/spec/ARRAY_STORAGE.ru.md	128	var :[2]Struct [a b]	а	128	[a b]	-	-	variable
+docs/spec/ARRAY_STORAGE.ru.md	129	var :[]Struct [a b]	а	129	[a b]	-	-	variable
+docs/spec/LMX_semantics.ru.md	2853	var :[2]Struct [a b]	а	2853	[a b]	-	-	variable
+docs/spec/LMX_semantics.ru.md	2854	var :[]Struct [a b]	а	2854	[a b]	-	-	variable
+docs/spec/CORE_SEQUENCES_REGEX.en.md	72	var :[2]Struct [a b]	а	72	[a b]	-	-	variable
+docs/spec/CORE_SEQUENCES_REGEX.en.md	73	var :[]Struct [a b]	а	73	[a b]	-	-	variable
+docs/spec/LMX_semantics_guide.en.md	265	var :[2]Struct [a b]	а	265	[a b]	-	-	variable
+docs/spec/LMX_semantics_guide.en.md	266	var :[]Struct [a b]	а	266	[a b]	-	-	variable
+docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_29.lmx	3	alternatives :[]Pattern [literal("cat") literal("dog")]	а	3	[literal("cat") literal("dog")]	-	-	-
+docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_30b.lmx	3	parts :[]Pattern	д	-	-	-	-	-
+docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_35.lmx	7	arrayParts :[]Parts	д	-	-	-	-	-
+docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_33.lmx	4	copied :[]Pattern [copy(source)]	а	4	[copy(source)]	-	-	-
+html/LMX_semantics_guide.ru.md	1135	arr :[]Model	д	-	-	-	-	-
+html/LMX_semantics_guide.ru.md	1137	arr :[]Model [@Model @Model]	а	1137	[@Model @Model]	-	-	-
+html/LMX_semantics_guide.ru.md	1180	var :[2]Struct [a b]	а	1180	[a b]	-	-	variable
+html/LMX_semantics_guide.ru.md	1181	var :[]Struct [a b]	а	1181	[a b]	-	-	variable
+html/LMX_grammar.en.md	889	arr :[]Model [@Model @Model]	а	889	[@Model @Model]	-	-	-
+html/LMX_grammar.ru.md	889	arr :[]Model [@Model @Model]	а	889	[@Model @Model]	-	-	-
+html/LMX_semantics_guide.en.md	1135	arr :[]Model	д	-	-	1130,1829	-	-
+html/LMX_semantics_guide.en.md	1137	arr :[]Model [@Model @Model]	а	1137	[@Model @Model]	1130,1829	-	-
+html/LMX_semantics_guide.en.md	1180	var :[2]Struct [a b]	а	1180	[a b]	-	-	variable
+html/LMX_semantics_guide.en.md	1181	var :[]Struct [a b]	а	1181	[a b]	-	-	variable
+dev/k3-work/examples/kernel-3/tests/type_block_of_structure.lm2	20	xs :[3]Model	б	21	xs[1]\n := 4	-	type_block_of_structure	-
+dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	14	same :[]Model [@Model @Model]	а	14	[@Model @Model]	-	array_listed_structures	-
+dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	20	own :[]Model [Model Model]	а	20	[Model Model]	-	array_listed_structures	yes
+dev/k3-work/examples/kernel-3/tests/array_listed_structures.lm2	24	mixed :[]Model [@Model Model]	а	24	[@Model Model]	-	array_listed_structures	yes
+dev/k3-work/examples/kernel-3/tests/type_from_actual.lm2	65	both :[2]Model [Model Model]	а	65	[Model Model]	-	type_from_actual	yes
+dev/k3-work/examples/kernel-3/tests/array_links_copy.lm2	16	ys :[]Model [Model Model]	а	16	[Model Model]	-	array_links_copy	yes
+dev/k3-work/examples/kernel-3/tests/array_links_copy.lm2	18	xs :[]Model ys	а	18	ys	-	array_links_copy	-
+dev/k3-work/examples/book-rows/lmx-dev/kernel-3/programs/book/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047	-
+dev/k3-work/examples/programs/g047.lm2	12	arr :[]Model [@Model @Model]	а	12	[@Model @Model]	-	block_g047	-
+dev/k3-work/examples/generic-cases/p_t_model.lm2	17	xs :[2]Model [Model Model]	а	17	[Model Model]	-	-	yes
+dev/k3-work/examples/generic-cases/p_t_points.lm2	17	ys :[]Model [Model Model]	а	17	[Model Model]	-	-	yes
+dev/k3-work/examples/generic-cases/p_t_points.lm2	18	xs :[]Model ys	а	18	ys	-	-	-
+lmx-dev/kernel-3/tests/p0_right_tail.lm2	21	-	вход вызова	-	myIndex([j])	-	variable	-
+lmx-dev/kernel-3/tests/admit_array_model.lm2	7	xs : xs :@[]Model	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/admit_array_model.lm2	12	xs : xs :@[]Model	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/admit_array_model.lm2	18	xs : xs :@[]Model	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/interpreter_elem_pointer_grow.lm2	33	ys : if: InterpreterElemPointerGrow\text_expected\gives("main:\n    import: @layout\n	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/interpreter_elem_model_grow.lm2	33	xs : if: InterpreterElemModelGrow\text_expected\gives("main:\n    import: @layout\n  	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/parser_set.lm2	247	-	вход вызова	-	a([i])	-	variable	-
+lmx-dev/kernel-3/tests/admit_array_model_bare.lm2	7	xs : xs :@[]Model	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/interpreter_array_model.lm2	33	xs : if: InterpreterArrayModel\text_expected\gives("Model:\n    n :int 7\nframe:\n   	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/elem_pointer_grow.lm2	8	ys : ys :[]@Model	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/physical.lm2	35	primary : primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/physical.lm2	553	primary : primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/tests/physical.lm2	588	after : after :[]@KernelLmx [grown\meta grown\size grown\pointer grown\structure grown\c	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/programs/pointer_input_called.lm2	12	ys : ys :[]@IaM [@IaM @IaM]	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/programs/pointer_input_value.lm2	5	xs : xs :[]@IaM	указатель-элемент	-	-	-	-	-
+lmx-dev/kernel-3/programs/pointer_input_value.lm2	12	ys : ys :[]@IaM [@IaM @IaM]	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	29	p : | `p :@[]Point` | Передаётся исходный массив. Изменения полей видны вызывающему.	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	32	p : | `b :[]Point a` и `p :@[]Point @a` | Локальная копия и локальная ссылка соответ	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	34	p : Фактический массив представляет собой `@KernelLmx` из арены текущего Thread. В е	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	114	a : a :@[]Point	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/ARRAYS.md	126	p : Если исходное `x` равно 1, то `Main` возвращает 311. `Copy` меняет свою копию и 	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/IMPORTS.md	63	a : a :@[]Point	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/returns.lm2	48	list : source :@char "Point:\n    x :int 3\n    inner:\n        y :int 9\nMove:\n    p 	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/combined.lm2	10	a : source :@char "Library:\n    Point:\n        x :int 3\n    Bump:\n        p :Poi	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/combined.lm2	68	p : source :@char "Library:\n    Point:\n        x :int 3\n    Edit:\n        a :[2]	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/multidim.lm2	139	view : source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[2	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/multidim.lm2	144	a : source := "Point:\n    x :int 1\nCopy:\n    a :[2][3]Point\n    return: [2][3]Po	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/arrays.lm2	57	p : source :@char "Point:\n    x :int 1\n    y :int 3\nOther:\n    x :int 1\n    y :	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/arrays.lm2	57	p : source :@char "Point:\n    x :int 1\n    y :int 3\nOther:\n    x :int 1\n    y :	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/arrays.lm2	149	a : source := "Point:\n    x :int 1\nChange:\n    a :@[]Point\n    return: int\n    	указатель-элемент	-	-	-	-	-
+docs/runtime_server/sljit/check/arrays.lm2	149	alias : source := "Point:\n    x :int 1\nChange:\n    a :@[]Point\n    return: int\n    	указатель-элемент	-	-	-	-	-
+docs/spec/LMX_semantics_guide.ru.md	986	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/L1_spec_ru.md	318	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/L1_spec_ru.md	319	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/L2_spec_en.md	682	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_semantics.en.md	235	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/LMX_semantics.en.md	237	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_semantics.en.md	2549	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_semantics.en.md	2563	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/BRACKET_SUBPARSER.en.md	16	-	вход вызова	-	callable([a b])	-	variable	-
+docs/spec/LMX_grammar.en.md	455	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_grammar.en.md	638	-	вход вызова	-	callable([a b c])	-	variable	-
+docs/spec/kernel-implementation.en.md	1150	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/kernel-implementation.en.md	1159	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/kernel-implementation.en.md	1188	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/LMX_grammar.ru.md	455	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_grammar.ru.md	638	-	вход вызова	-	callable([a b c])	-	variable	-
+docs/spec/TYPE_DECLARATION_FORMS.md	175	modelsPtr : | `@[]Model` | `modelsPtr :@[]Model` | Reference to an array with the complete M	указатель-элемент	-	-	-	-	-
+docs/spec/INTERPRETER_AND_NATIVE.md	191	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/kernel-implementation.ru.md	1070	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/kernel-implementation.ru.md	1079	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/kernel-implementation.ru.md	1107	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/BRACKET_SUBPARSER.ru.md	16	-	вход вызова	-	callable([a b])	-	variable	-
+docs/spec/LMX_semantics.ru.md	235	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/LMX_semantics.ru.md	237	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_semantics.ru.md	2508	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/LMX_semantics.ru.md	2522	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/CORE.md	273	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/CORE.md	861	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/CORE.md	865	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/L2_spec_ru.md	682	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/L1_spec_en.md	325	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/L1_spec_en.md	326	-	вход вызова	-	translate([@S])	-	-	-
+docs/spec/LMX_semantics_guide.en.md	1000	-	вход вызова	-	compile([@S])	-	-	-
+docs/spec/comparision/perl_comparison/library_comparisons/PI07_comparision.md	479	-	вход вызова	-	sequence([@_])	-	-	-
+html/REVIEW-2026-12-11.md	19	-	вход вызова	-	sys\compile([@S])	-	-	-
+html/textbook/Kukushka_Martyshka.lmx	117	segments : segments :[]@Segment []	указатель-элемент	-	-	-	-	-
+html/textbook/Kukushka_Martyshka.lmx	151	moves : moves :[]@StepInput []	указатель-элемент	-	-	-	-	-
+html/textbook/Kukushka_Martyshka.lmx	214	tracks : tracks :[]@Track []	указатель-элемент	-	-	-	-	-
+html/textbook/Kukushka_Martyshka.lmx	300	handlers : handlers :[]@KeyInput []	указатель-элемент	-	-	-	-	-
+html/textbook/textbook.ru.md	1200	segments : segments :[]@Segment []	указатель-элемент	-	-	-	-	-
+html/textbook/textbook.ru.md	1208	segments : Разберём запись `segments :[]@Segment []`. Мы отводим место для массива. Тип каж	указатель-элемент	-	-	-	-	-
+html/textbook/textbook.ru.md	1266	moves : moves :[]@StepInput []	указатель-элемент	-	-	-	-	-
+html/textbook/textbook.ru.md	1444	tracks : tracks :[]@Track []	указатель-элемент	-	-	-	-	-
+html/textbook/textbook.ru.md	1686	handlers : handlers :[]@KeyInput []	указатель-элемент	-	-	-	-	-
+html/operators/math-transform.ru.md	394	-	вход вызова	-	fft([x y])	-	variable	-
+html/operators/math-transform.en.md	412	-	вход вызова	-	fft([x y])	-	variable	-
+dev/k3-work/examples/NEXT.md	9	u : - Not written by the translator, unchanged by this part: elementwise signs over 	указатель-элемент	-	-	-	-	-
+dev/k3-work/examples/array-result/README.md	1	a : # `return: a@` for `[]T` where `a :@[]T` (mac-opus, 26 December; the last line o	указатель-элемент	-	-	-	-	-

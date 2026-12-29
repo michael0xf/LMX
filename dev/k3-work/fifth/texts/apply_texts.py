@@ -67,6 +67,30 @@ mend("builder.lm2", [
 """),
 ])
 
+# the step of the cells that stood before `from` and wait, a method of its own: `graph` calls it, and `appended` calls it after a piece
+path = os.path.join(kernel, "builder.lm2")
+raw = io.open(path, encoding="utf-8", newline="").read()
+nl = "\r\n" if "\r\n" in raw else "\n"
+text = raw.replace("\r\n", "\n")
+head = text.index("        arena_root_from:\n")
+first = text.index("            graph:\n", head)
+a = text.index("                # the cells that stood before `from` and wait", first)
+b = text.index("                while: count != 0U && failed = 0\n", a)
+block = text[a:b]
+assert block.count("lost = 0\n") == 1 and "waiting_cells" in block, "the waiting block"
+block = block.replace("                lost :int arena\\waiting_lost\n", "")
+method = """            owing:
+                failed :int 0
+                gone :int arena\\waiting_lost
+""" + block.replace("if: from != 0U && lost = 0\n", "if: from != 0U && gone = 0\n") + """                return: failed
+"""
+call = """                lost :int arena\\waiting_lost
+                if: owing() != 0
+                    failed := 1
+"""
+text = text[:first] + method + text[first:a] + call + text[b:]
+io.open(path, "w", encoding="utf-8", newline="").write(text.replace("\n", nl))
+
 # the lexical lookup: after the text's own root, the owner's
 path = os.path.join(kernel, "builder.lm2")
 raw = io.open(path, encoding="utf-8", newline="").read()
@@ -142,7 +166,6 @@ mend("l1_graph.lm2", [("""        read:
                 if: more != 0 && Builder\\arena_root\\graph(builder more) = 0
                     made := Emit\\from_to_root_to_ref_lmx\\graph(builder arena more)
                 Arena\\arena\\release(builder)
-                Platform\\heap\\given_back()
                 if: made = 0
                     return: 1
                 if: length(made) = 0U
@@ -163,7 +186,9 @@ mend("l1_graph.lm2", [("""        read:
                     if: fields\\family = Types\\arena_to_ref_lmx\\structure(arena) || fields\\family = Types\\arena_to_ref_lmx\\characters(arena)
                         sys.changeParent((cast: (@KernelLmx) cells[at]) root)
                     at := at + 1U
-                return: 0
+                # a declaration of an earlier piece that waits for a Model of this one is settled now, as `continued` settles it for a text appended
+                settled :size_t 0U
+                return: Builder\\arena_root_from\\owing(arena root old @settled)
         ---
         read:
             arena :@KernelArena
@@ -185,17 +210,34 @@ mend("stub.lm2", [("""                    kernel :@KernelLmx L1Graph\\arena_byte
                             kernel := 0
                         taken := piece
 """)])
-# A TRIAL ONLY (--switch): with the environment variable LMX_WHOLE set the kernel part is read whole, as before, so that one tool gives both products to compare
+# A TRIAL ONLY (--switch): LMX_WHOLE reads the kernel part whole; LMX_PIECE=N takes pieces of at least N bytes; LMX_PIECE=0 ends a piece after each root item that is
+# a group `immutable:` (comments and includes go with the group that follows)
 if "--switch" in sys.argv:
-    mend("stub.lm2", [("""                    while: taken < split && taken < 262144U
-""", """                    while: taken < split && taken < 262144U
-""")])
     mend("stub.lm2", [("""                    size_t: taken := 0U, piece := 0U
                     while: taken < split && taken < 262144U
-""", """                    size_t: taken := 0U, piece := 0U
+                        taken := Splice\\text_count_start_to_size_t_item\\item(text split taken)
+""", """                    size_t: taken := 0U, piece := 0U, least := 262144U, start := 0U
+                    group :int 0
+                    told :@char c.getenv("LMX_PIECE")
+                    if: told != 0
+                        least := (cast: (size_t) c.strtoul(told c.NULL 10))
+                        if: least = 0U
+                            group := 1
                     if: c.getenv("LMX_WHOLE") != 0
-                        taken := split
-                    while: taken < split && taken < 262144U
+                        least := split
+                        group := 0
+                    while: taken < split && (taken < least || group != 0)
+                        start := taken
+                        taken := Splice\\text_count_start_to_size_t_item\\item(text split taken)
+                        if: group != 0 && Memory\\left_right_count\\compare(text + start "immutable:" 10U) = 0
+                            break
+"""), ("""                        while: piece < split && piece - taken < 262144U
+                            piece := Splice\\text_count_start_to_size_t_item\\item(text split piece)
+""", """                        while: piece < split && (piece - taken < least || group != 0)
+                            start := piece
+                            piece := Splice\\text_count_start_to_size_t_item\\item(text split piece)
+                            if: group != 0 && Memory\\left_right_count\\compare(text + start "immutable:" 10U) = 0
+                                break
 """)])
-    print("trial switch LMX_WHOLE")
+    print("trial switch LMX_WHOLE, LMX_PIECE")
 print("applied: the builder reads one text at a time")

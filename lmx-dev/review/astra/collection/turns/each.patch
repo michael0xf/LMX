@@ -1,0 +1,45 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -9388,20 +9388,10 @@
+                     return: Interpreter\state_rule_to_int\refuse(state "an each: of this form is not interpreted yet")
+                 # on the way to the statement that a suspended activation goes on after, the source and the round are those kept among its places
+                 resumed :int (cast: (int) (state\seek_list != 0))
+-                of_name :@KernelLmx Names\arena_bytes_count\intern(arena "each:of" 7U)
+-                at_name :@KernelLmx Names\arena_bytes_count\intern(arena "each:at" 7U)
+-                if: of_name = 0 || at_name = 0
+-                    return: Interpreter\flows\memory
+                 source :@byte 0
+-                kept_of :@@ 0
+-                kept_at :@@ 0
+-                if: resumed != 0
+-                    kept_of := Interpreter\state_slot_name_to_ref_ref\held(state cells of_name)
+-                    kept_at := Interpreter\state_slot_name_to_ref_ref\held(state cells + 1U at_name)
+-                    if: kept_of = 0 || kept_at = 0
+-                        return: Interpreter\state_rule_to_int\refuse(state "the statement that a suspended activation goes on after is not found")
+-                    source := (cast: (@byte) ((cast: (@@) kept_of@))@)
+-                else:
++                # The source can close a turn. Intern the private names only once it has
++                # returned. A resumed loop reads the saved source without evaluating it.
++                if: resumed = 0
+                     source := Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
+                     # an Array that a root or an outer level declares stands in the graph
+                     if: source = 0 && Printer\arena_place\field(arena cells + 1U) = Printer\field\atom
+@@ -9415,6 +9405,18 @@
+                         if: Interpreter\state_type_to_ref_lmx\element(state state\answer\type) = 0
+                             return: Interpreter\state_rule_to_int\refuse(state "an each: over what is no Array is not interpreted yet")
+                         source := (cast: (@byte) (cast: (uintptr_t) state\answer\magnitude))
++                of_name :@KernelLmx Names\arena_bytes_count\intern(arena "each:of" 7U)
++                at_name :@KernelLmx Names\arena_bytes_count\intern(arena "each:at" 7U)
++                if: of_name = 0 || at_name = 0
++                    return: Interpreter\flows\memory
++                kept_of :@@ 0
++                kept_at :@@ 0
++                if: resumed != 0
++                    kept_of := Interpreter\state_slot_name_to_ref_ref\held(state cells of_name)
++                    kept_at := Interpreter\state_slot_name_to_ref_ref\held(state cells + 1U at_name)
++                    if: kept_of = 0 || kept_at = 0
++                        return: Interpreter\state_rule_to_int\refuse(state "the statement that a suspended activation goes on after is not found")
++                    source := (cast: (@byte) ((cast: (@@) kept_of@))@)
+                 each_kind :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(source))
+                 if: each_kind = 0
+                     return: Interpreter\state_rule_to_int\refuse(state "an each: over what is no Array of a system TYPE or of pointers is not interpreted yet")

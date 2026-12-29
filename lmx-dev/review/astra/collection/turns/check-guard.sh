@@ -12,7 +12,7 @@ root=$(realpath "$1"); tree=$(realpath "$2"); tool=$(realpath "$3")
 table=$(realpath "$4"); temp=$(realpath -m "$5"); shift 5
 case "$temp" in /tmp/?*) ;; *) echo 'choose a new directory under /tmp' >&2; exit 2;; esac
 mkdir "$temp"
-export TMPDIR=$temp LMX_GUARD="$temp/guard.so" LMX_CASE_WAY=short LMX_PRODUCT_VMEM_KIB=8388608
+export TMPDIR=$temp LMX_GUARD="$temp/guard.so" LMX_CASE_WAY=${LMX_CASE_WAY:-short} LMX_PRODUCT_VMEM_KIB=8388608
 export LMX_PACKAGES="$root/lmx-dev/libraries" LMX_LIBRARIES="$root/third_party/lmx_c99_compact/vendor"
 export CPATH="$root/third_party/sljit/sljit_src${CPATH:+:$CPATH}"
 export LMX_LIST_PORTION=${LMX_LIST_PORTION:-30}

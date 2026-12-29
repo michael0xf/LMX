@@ -42,10 +42,18 @@ if [[ ${2:-} != --without-models ]]; then
     git apply "$here/models.patch"
     tests+=(models)
 fi
+git apply "$here/each.patch" "$here/launch-success.patch"
 python3 "$m/check-boundary.py" "$k/kernel"
 sed 's/the arena of a run of the interpreter is not collected under it/an active interpreter keeps its places through a collection/' "$out/ports/cases.tsv" > "$out/cases.tsv"
 for t in "${tests[@]}"; do
     cp "$here/$t.lm2" "$k/tests/turn_$t.lm2"
     printf 'interpreter_%s_turn\tturn_%s.lm2\tTest\\run\t0\tInterpreter roots across nested turns (%s)\n' "$t" "$t" "$t" >> "$out/cases.tsv"
 done
+judge=dev/k3-work/texts/collect-turns/tests
+git -C "$root" archive 207e64e8bf9c42b1a0c57bccde627f0f469679d4 "$judge" | tar -xf - -C "$out/repo"
+cp "$out/repo/$judge/"*.lm2 "$k/tests/"
+printf '%s\t%s\t%s\t0\tCollect turns\n' \
+    each_over_turn each_over_turn.lm2 'EachOverTurn\run' \
+    leap_over_run leap_over_run.lm2 'LeapOverRun\run' \
+    idle_l11 idle_l11.lm2 'IdleLarge\run' > "$out/judge.tsv"
 echo "Prepared $out/tree and $out/cases.tsv"

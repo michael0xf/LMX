@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+probe_call_alone	probe_call_alone.lm2	Probe\run	0	probe A: the call alone (plain: no packages note)
+probe_call_field_graph	probe_call_field_graph.lm2	Probe\run	0	probe B: the same call with a field graph in Other (plain)
+made_ancestor_n1	made_ancestor_n1.lm2	Probe\run	0	made-ancestor N=1 (plain, as the refused row was)

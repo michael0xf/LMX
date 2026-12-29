@@ -1,0 +1,27 @@
+ExitCheck:
+    import: @layout
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        child:
+            if: Stub\code\report(53) != 0
+                return: 1
+            success := 1
+            return: 0
+    ---
+    return: int
+    run:
+        parent :@KernelLmx Thread\ref_lmx\current()
+        home :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+        arena :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home) 8192U)
+        if: arena = 0
+            return: 2
+        graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+        child :@KernelLmx Thread\arena_graph_limit\create(arena graph Schedule\defaults\silence)
+        if: child = 0 || Thread\arena_parent_child\add(home parent child) != 0 || Thread\item_entry\bind(child lexical\child) != 0
+            return: 3
+        home\exchange := (cast: (@) @(Exchange\item_end\turned))
+        slot :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+        if: Schedule\item_now\wait(slot Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena slot) != 0
+            return: 4
+        return: 6

@@ -1,0 +1,47 @@
+Driver:
+    turns :int 0
+    Driver\turns := Driver\turns + 1
+    if: Driver\turns = 3
+        success := 1
+Forever:
+    turns :int 0
+    Forever\turns := Forever\turns + 1
+Broken:
+    two :[2]int [1 2]
+    three :[3]int
+    Broken\three := Broken\two
+Lifetime:
+    import: @layout
+    return: int
+    run:
+        started :ulong Clock\ulong\now()
+        idle :@KernelLmx sys.thread(@Forever)
+        child :@KernelLmx sys.thread(@Driver)
+        bad :@KernelLmx sys.thread(@Broken)
+        if: idle = 0 || child = 0 || bad = 0
+            return: 1
+        while: Settle\item\ready(child) = 0 || Settle\item\ready(bad) = 0
+            if: Clock\ulong\now() - started > 2000U
+                return: 2
+            Platform\ms\milliseconds(1U)
+        if: Clock\ulong\now() - started < 350U
+            return: 3
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+        failed :@ThreadFields Thread\item_to_ref_ThreadFields\fields(bad)
+        if: Memory\flag\load(fields\success) = 0 || (fields\turn)@ != 3U
+            return: 4
+        if: Memory\flag\load(failed\success) != 0 || (failed\body_status)@ = 0 || (failed\turn)@ != 1U
+            return: 5
+        if: Thread\item_to_int\running(idle) = 0
+            return: 6
+        if: Thread\item_now_deadline\request(idle Clock\ulong\now() 0U) != 0
+            return: 7
+        while: Settle\item\ready(idle) = 0
+            if: Clock\ulong\now() - started > 3000U
+                return: 8
+            Platform\ms\milliseconds(1U)
+        stopped :@ThreadFields Thread\item_to_ref_ThreadFields\fields(idle)
+        if: Memory\flag\load(stopped\success) != 0 || (stopped\turn)@ < 2U || (stopped\turn)@ > 8U
+            return: 9
+        Platform\text\line("lifetime PASS")
+        return: 0

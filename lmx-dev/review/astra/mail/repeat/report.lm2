@@ -1,0 +1,40 @@
+Driver:
+    turns :int 0
+    maker :@ 0
+    mark :int 0
+    begin:
+        who :@
+        note:
+            Driver\maker := who
+            Driver\mark := Driver\turns
+    Driver\turns := Driver\turns + 1
+    if: Driver\turns = 2
+        sys.endturn()
+        Driver\mark := 99
+    if: Driver\turns = 3
+        success := 1
+        up :@ Driver\maker
+        post:
+            ask:
+                up\Receipt\value\accept(Driver\mark, Driver\turns)
+Receipt:
+    value:
+        int: between count
+        accept:
+            if: between = 1 && count = 3
+                Platform\text\line("third")
+                Stub\code\report(37)
+Launch:
+    import: @layout
+    return: int
+    run:
+        Platform\text\line("once")
+        child :@KernelLmx sys.thread(@Driver)
+        if: child = 0
+            return: 1
+        post:
+            ask:
+                child\begin\note(Thread\ref_lmx\current())
+        sys.endturn()
+        return: 2
+end: Launch

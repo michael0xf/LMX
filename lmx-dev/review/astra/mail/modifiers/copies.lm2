@@ -1,0 +1,28 @@
+Extra:
+    n :int 1
+CheckCopies:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        joined :@ (merge(@Sample @Extra))
+        if: joined = 0 || Judge\check(arena (cast: (@KernelLmx) joined)) != 0
+            return: 11
+        donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        sample :@KernelLmx (cast: (@KernelLmx) @Sample)
+        session :@KernelLmx 0
+        letter :@KernelLmx GraphTransfer\letter_root\copy(arena donor sample @session)
+        if: letter = 0 || GraphTransfer\letter\close(@session 0) != 0 || Judge\check(donor letter) != 0
+            return: 12
+        Ownership\arena\release(donor)
+        child :@KernelLmx sys.thread(@Sample)
+        if: child = 0
+            return: 13
+        if: Thread\item_now_deadline\request(child Clock\ulong\now() 0U) != 0
+            return: 14
+        while: Settle\item\ready(child) = 0
+            Platform\ms\milliseconds(1U)
+        if: Judge\check(Thread\item_to_ref_KernelArena\arena(child) Thread\item_to_ref_lmx\graph(child)) != 0
+            return: 15
+        return: 0
+end: CheckCopies

@@ -1,0 +1,264 @@
+diff --git a/lmx-dev/kernel-3/kernel/executor.lm2 b/lmx-dev/kernel-3/kernel/executor.lm2
+index f86cef0..e8bc827 100644
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -254,9 +254,13 @@ immutable:
+                         continue
+                     if: Executor\root_end\running(thread) = 0
+                         continue
+-                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0 && (own\turn_ended != 0 || own\main_due != 0)
+-                        Post\box_milliseconds_to_int\await(box 1U)
+-                        continue
++                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0
++                        if: own\main_due = 1 || (own\main_due = 2 && box != 0 && Post\box_to_size_t\inbox(box) != 0U)
++                            continue
++                        if: own\main_due = 0 && own\turn_ended != 0
++                            Post\box_milliseconds_to_int\await(box 1U)
++                            continue
++                        ---
+                     Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 Thread\item\make_current(previous)
+                 # a refused turn of R0 refuses the run
+diff --git a/lmx-dev/kernel-3/kernel/interpreter_post.lm2 b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+index ac8b81a..3d7ed3f 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter_post.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+@@ -101,8 +101,7 @@ immutable:
+             arena :@KernelArena
+             item :@KernelLmx
+             return: int
+-            # ONE TURN OF THE MAIN ALGORITHM, from its first line, its locals anew: after `sys.endturn()` another is due, when the letters have had theirs; once it returns there is none, and the Thread lives for its letters. A failure that nobody
+-            # catches stops the Thread (:1707). 0 the turn is over; 2 it failed
++            # Both return and endturn leave another ordinary entry after a chance to serve one letter. A failed turn stops the Thread.
+             turned:
+                 graph :@KernelLmx Thread\item_to_ref_lmx\graph(item)
+                 value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+@@ -114,8 +113,7 @@ immutable:
+                 words :@char 0
+                 flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena graph graph 0 value @words 0 0)
+                 if: flow = Interpreter\flows\returned || flow = Interpreter\flows\ended
+-                    if: arena\turn_ended != 0
+-                        arena\main_due := 2
++                    arena\main_due := 2
+                     Memory\address\free(value\rule)
+                     Memory\address\free(value)
+                     return: 0
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 136d197..f9bb0b9 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -352,7 +352,7 @@ immutable:
+             leaving_last :@
+             # how the turns of the program's own Thread exchange letters (Exchange item_end turned), laid by its first `post:`: a program that writes none has 0 here, and nothing of the exchange is in it
+             exchange :@
+-            # the main algorithm of a made Thread, the CODE of its own Structure: 1 its turn is due, 2 due when the box is empty (the last turn was its own, and the letters go between), 0 there is none, or it has returned; and
++            # the main algorithm of a made Thread, the CODE of its own Structure: 1 its turn is due, 2 due when the box is empty (the last turn was its own, and the letters go between), 0 there is none; and
+             # 1 in `turn_ended` where the turn that runs was ended by `sys.endturn()`
+             main_due :int
+             turn_ended :int
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index f7e434c..05544df 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -89,13 +89,15 @@ immutable:
+                     # it waits for a letter or a stop, each of which rings the bell of the box, for its period at the longest; a stop asked during the step waits not
+                     if: Thread\item_to_int\running(owner) = 0
+                         continue
+-                    # THE PERIOD IS FOR A THREAD WITH NOTHING TO DO (fable_pc, 28 December). A turn ended by sys.endturn(), or a letter's turn before the main algorithm,
+-                    # leaves the main algorithm due: the next step follows at once - unless the Thread awaits an answer or a document, or its turn is lent
+                     own :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+-                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0 && (own\main_due != 0 || own\turn_ended != 0)
+-                        # a short sleep as in 230, ended by the bell: «на endturn он засыпает но не на долго» (the author, 17 December)
+-                        Post\box_milliseconds_to_int\rest(box 1U)
+-                        continue
++                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0
++                        # After a letter the main turn is due. After a main turn an already queued letter need not ring twice.
++                        if: own\main_due = 1 || (own\main_due = 2 && box != 0 && Post\box_to_size_t\inbox(box) != 0U)
++                            continue
++                        if: own\main_due = 0 && own\turn_ended != 0
++                            Post\box_milliseconds_to_int\rest(box 1U)
++                            continue
++                        ---
+                     Post\box_milliseconds_to_int\rest(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                 # still running is left to the parent, which steps or settles it
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 84aed0e..784629d 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -26,9 +26,7 @@ immutable:
+             set:
+                 return: Thread\item_landing_to_int\set(thread point)
+             ---
+-        # ANOTHER TURN OF THE ROOT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): the written `main` asks after each turn of R0. 0 where the turn was not
+-        # lent: the program ends as ever. Else the letter goes to the runner, the turn is waited for until the runner gives it back, and 1: R0 starts again at its entry
+-        # and reads from its own graph where it stands
++        # Dispatch a lent turn without ever re-entering the launch Message.
+         another:
+             thread :@KernelLmx
+             return: int
+@@ -62,57 +60,52 @@ immutable:
+                     if: mine = 0
+                         return: 0
+                     Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) 0 Clock\ulong\now()))
+-                return: 1
++                return: 0
+         ---
+-        # AFTER A TURN THAT `sys.endturn()` ENDED (THREAD-OF-A-PROGRAM, slice 2; fable_pc, 23 December): 1 where the root gets its next turn, at the entry (book
+-        # 17.7); 0 where it stops: `success` is set (15.9, the exit is 0) or `running` is 0. A turn that was lent is run first
++        # A launched text is a single Message, even at endturn. Complete a lent turn before the sender leaves.
+         again:
+             thread :@KernelLmx
+             return: int
+             turn:
+-                if: Stub\another\turn(thread) != 0
+-                    return: 1
++                Stub\another\turn(thread)
++                return: 0
++        supervisor:
++            thread :@KernelLmx
++            return: int
++            live:
++                at :size_t 0U
++                count :size_t Thread\item_to_size_t\count(thread)
++                while: at < count
++                    if: Settle\item\ready(Thread\item_index\at(thread at)) = 0
++                        return: 1
++                    at += 1U
++                return: 0
++            listen:
+                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+-                if: fields = 0
+-                    return: 0
+                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+-                turned :@Exchange\Turned 0
+-                if: arena != 0
+-                    turned := (cast: (@Exchange\Turned) arena\exchange)
+-                # the turn of the root ends as every Thread's does (kernel/turn.lm2; the author, 21 December: «в арене на endturn в любом случае должен запускаться сборщик
+-                # мусора»): what it staged leaves or is dropped, its letters are sent, its children are polled and its arena is collected. The kernel's items are sealed
+-                # and the collector does not judge them (kernel/stub.lm2 program_to_ref_lmx read)
+-                if: (fields\mail)@ != 0
++                if: fields = 0 || arena = 0 || arena\exchange = 0
++                    return: 0
++                turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
++                box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
++                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
++                while: Thread\item_to_int\running(thread) != 0
++                    # Publish the text or the last callback, acknowledge the children and collect at the boundary.
+                     if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+-                        Platform\text\line("the boundary of the turn of the program refused: the program ends")
++                        return: 1
++                    if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                         return: 0
+-                else:
+-                    if: turned != 0
+-                        turned(thread, 1)
+-                if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+-                    return: 0
+-                # one letter of the box, one turn, then the CODE at its entry, so that neither starves the other
+-                if: turned != 0
++                    # Check the final handoff before the last look in the box. A child can post on its last turn.
++                    waiting :int Stub\supervisor\live(thread)
+                     if: turned(thread, 0) != 0
+-                        if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+-                            return: 0
+-                        # a Door has a turn only where one is set (kernel/door.lm2 turned asks it first): read its method of the kernel's graph only then
+-                        if: arena != 0 && arena\door != 0
+-                            # an own product carries no graph of the kernel: a door found set there stops by words, not by a read through no graph
+-                            if: arena\kernel_end = 0U
+-                                Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+-                            Door\item_to_int\turned(thread)
+-                        return: 1
+-                # a document of an agent has a turn of its own as a letter has
+-                if: arena != 0 && arena\door != 0
+-                    if: arena\kernel_end = 0U
+-                        Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+-                    if: Door\item_to_int\turned(thread) != 0
+-                        return: 1
+-                # the turn ended by sys.endturn(): the program has its own work and goes on at once. Only one that awaits an answer or a document sleeps (the author, 17
+-                # December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md), and the answer's letter wakes it by the bell of the box
+-                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
+-                return: 1
++                        continue
++                    if: arena\door != 0 && arena\kernel_end != 0U
++                        if: Door\item_to_int\turned(thread) != 0
++                            continue
++                        ---
++                    if: waiting = 0
++                        return: 0
++                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule arena Clock\ulong\now()))
++                return: 0
+         ---
+         arena_record_to_int:
+             arena :@KernelArena
+@@ -189,6 +182,52 @@ immutable:
+                     return: 0
+                 return: made
+         ---
++        # The launch Thread is the stable return address of this program. Any of its actors can report on its behalf.
++        # A donor keeps the typed letter alive after the reporting actor's arena has gone away.
++        code:
++            code :int
++            return: int
++            report:
++                me :@KernelLmx Thread\ref_lmx\current()
++                if: me = 0
++                    return: 1
++                owner :@KernelLmx me
++                above :@KernelLmx Thread\item_to_ref_lmx\parent(owner)
++                while: above != 0
++                    owner := above
++                    above := Thread\item_to_ref_lmx\parent(owner)
++                if: Thread\item_to_ref_lmx\launch(owner) = 0
++                    return: 1
++                own :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
++                donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(own) own\chunk_size)
++                if: donor = 0
++                    return: 1
++                payload :@KernelLmx ExecutorMail\arena_code_output_output_count_error_error_count\create(donor code 0 0U 0 0U)
++                letter :@KernelLmx ExecutorMail\arena_sender_payload\create(donor owner payload)
++                if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(owner) owner letter donor Post\lane\inbox) != Post\status\ok
++                    Ownership\arena\release(donor)
++                    return: 1
++                return: 0
++        ---
++        # Exchange has served its last call and refused pending requests. Only a typed exit addressed by this program overrides its result.
++        thread_answer:
++            thread :@KernelLmx
++            answer :int
++            return: int
++            read:
++                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
++                while: ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 0U
++                    letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\inbox)
++                    message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
++                    if: message = 0
++                        return: answer
++                    payload :@KernelLmx ExecutorMail\item_out_err_code\arena_graph_sender\exit(arena (cast: (@KernelLmx) (message\graph)@) thread)
++                    if: payload != 0
++                        result :@ExecutorExitFields (cast: (@ExecutorExitFields) payload\storage)
++                        return: (result\code)@
++                    ---
++                return: answer
++        ---
+         finish:
+             thread :@KernelLmx
+             result :int
+@@ -201,11 +240,17 @@ immutable:
+                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
+                 if: arena != 0
++                    if: arena\exchange != 0 && (arena\turn_ended != 0 || Thread\item_to_size_t\count(thread) != 0U)
++                        if: Stub\supervisor\listen(thread) != 0
++                            Platform\text\line("the boundary of the launch Message refused")
++                            result := 70
++                        ---
+                     # a document of an agent that came too late is refused, and not run
+                     Door\arena_to_size_t\ended(arena)
+                     if: arena\exchange != 0
+                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                         turned(thread, 2)
++                    result := Stub\thread_answer\read(thread result)
+                 if: arena = 0
+                     Thread\item_to_int\leave(thread)
+                     return: result

@@ -65,86 +65,98 @@ static void nc_test_gif(void) {
         break;
     case 8:
         nc_test_gif_frame(2,4,300,blue);
-        nc_test_key(SDLK_RIGHT,0);
+        nc_test_key(SDLK_F2,0);
+        nc_test_key(SDLK_TAB,0);
         break;
     case 9:
+        nc_test_assert(nc_test_has("текущий кадр в RGBA8") && nc_test_has("a-paint.png"),
+                       "GIF tab offers PNG frame export");
+        nc_test_key(SDLK_RETURN,0);
+        break;
+    case 10:
+        nc_test_gif_frame(2,4,300,blue);
+        nc_test_assert(nc_test_has("Кадр сохранён отдельно") && nc_paint_dirty(),
+                       "PNG frame export leaves GIF edits pending");
+        nc_test_key(SDLK_RIGHT,0);
+        break;
+    case 11:
         /* The original green frame has retained its own delay. */
         nc_test_gif_frame(3,4,200,green);
         nc_test_key(SDLK_DELETE,0);
         break;
-    case 10:
+    case 12:
         nc_test_gif_frame(3,3,170,green);
         nc_test_text(" ");
         break;
-    case 11:
+    case 13:
         /* Let playback wrap to the first frame without injecting a seek. */
         if (!nc_test_has("GIF 1/3")) return;
         nc_test_gif_frame(1,3,100,red);
         nc_test_text(" ");
         break;
-    case 12:
+    case 14:
         if (!paused) paused=now;
         nc_test_gif_frame(1,3,100,red);
         if (now-paused<250) return;
         nc_test_key(SDLK_F3,0);
         break;
-    case 13:
+    case 15:
         nc_test_assert(nc_test_has("F8 Взять цвет"),"GIF back to drawing");
         nc_test_paint_click(0,0,0,SDL_BUTTON_LEFT);
         break;
-    case 14:
+    case 16:
         nc_test_assert(brush.image.data[0]==brush.ink && photo.shown.pixels[0]==red,
                        "GIF stroke leaves source untouched");
         nc_test_paint_chord(SDL_SCANCODE_Z,SDL_KMOD_CTRL);
         break;
-    case 15:
+    case 17:
         nc_test_gif_frame(1,3,100,red);
         nc_test_assert(nc_paint_dirty(),"GIF stroke undo kept frame edits");
         nc_test_key(SDLK_F2,0);
         nc_test_paint_text("out.gif");
         break;
-    case 16:
+    case 18:
         nc_test_assert(nc_test_has("Копия сохранена") && !nc_paint_dirty(),"GIF save");
         nc_test_key(SDLK_ESCAPE,0);
         break;
-    case 17:
+    case 19:
         nc_test_assert(!nc_paint_active() && !nc_picture_active() && nc_test_has("out.gif"),
                        "GIF direct F4 returns to files");
         nc_test_key(SDLK_END,0);
         nc_test_key(SDLK_F4,0);
         break;
-    case 18:
+    case 20:
         if (photo.worker) return;
         nc_test_gif_frame(1,3,100,red);
         nc_test_key(SDLK_F3,0);
         nc_test_key(SDLK_RIGHT,0);
         break;
-    case 19:
+    case 21:
         nc_test_gif_frame(2,3,300,blue);
         nc_test_key(SDLK_RIGHT,0);
         break;
-    case 20:
+    case 22:
         nc_test_gif_frame(3,3,170,green);
         nc_test_key(SDLK_DELETE,0);
         break;
-    case 21:
+    case 23:
         nc_test_gif_frame(2,2,300,blue);
         nc_test_key(SDLK_DELETE,0);
         break;
-    case 22:
+    case 24:
         nc_test_gif_frame(1,1,100,red);
         nc_test_key(SDLK_DELETE,0);
         break;
-    case 23:
+    case 25:
         nc_test_gif_frame(1,1,100,red);
         nc_test_key(SDLK_F3,0);
         nc_test_key(SDLK_ESCAPE,0);
         break;
-    case 24:
+    case 26:
         nc_test_assert(nc_test_has("Сбросить изменения"),"GIF discard prompt");
         nc_test_text("y");
         break;
-    case 25:
+    case 27:
         nc_test_assert(!nc_paint_active() && !nc_picture_active(),"GIF closed");
         puts("PASS SDL GIF frames, timing, playback, reorder, duplicate, delete, draw, undo and reopen");
         nc_test_key(SDLK_F10,0);

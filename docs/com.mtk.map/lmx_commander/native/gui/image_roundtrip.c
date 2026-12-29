@@ -136,8 +136,34 @@ static int multipage(void) {
            reject_page(two_pages, sizeof two_pages - 1, 1);
 }
 
+/* Only the first image has a graphic control extension. It displays red
+   and marks palette index 0 transparent. The next image uses that index
+   for opaque blue, with no delay or transparency of its own. */
+static int gif_frame_controls(void) {
+    static const unsigned char gif[] = {
+        'G','I','F','8','9','a', 1,0,1,0,0x80,0,0, 0,0,255, 255,0,0,
+        0x21,0xf9,4,5,10,0,0,0,
+        0x2c,0,0,0,0,1,0,1,0,0, 2,2,0x4c,1,0,
+        0x2c,0,0,0,0,1,0,1,0,0, 2,2,0x44,1,0, 0x3b
+    };
+    int w, h, *delays = NULL;
+    unsigned **frames = NULL;
+    int count = nc_gif_read(gif, sizeof gif, &w, &h, &frames, &delays);
+    int ok = count == 2 && w == 1 && h == 1 && frames && delays &&
+             frames[0][0] == 0xffff0000u && frames[1][0] == 0xff0000ffu &&
+             delays[0] == 10 && delays[1] == 0;
+    for (int i = 0; i < count; ++i) free(frames[i]);
+    free(frames);
+    free(delays);
+    return ok;
+}
+
 int main(void) {
     if (!nc_pdf_check()) return 1;
+    if (!gif_frame_controls()) {
+        fprintf(stderr, "GIF frame inherited transparency or delay\n");
+        return 1;
+    }
     unsigned samples[257] = {0};
     int failed = 0;
     if (!reject_write(".unknown", samples, 1, 1) || !reject_write(".png", NULL, 1, 1) ||

@@ -16,7 +16,7 @@ case $(uname -s) in
         set -- "$runtime/nc_image.dll"
         case "$compiler" in
             *tcc|*tcc.exe)
-                printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source > "$out/nc_image.def"
+                printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source nc_gif_read > "$out/nc_image.def"
                 set -- "$out/nc_image.def" ;;
         esac ;;
     *) set -- "$runtime/libnc_image.so" ;;

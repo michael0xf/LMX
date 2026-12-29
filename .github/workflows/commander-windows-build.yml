@@ -104,6 +104,8 @@ jobs:
           sha256sum -c SHA256SUMS
           zip="LMX-Commander-Window-$LMX_VERSION-windows-x64.zip"
           unzip -tq "$zip"
+          "$WINDOWS_CC" -std=c99 -static-libgcc -o image_roundtrip.exe \
+            "$GITHUB_WORKSPACE/docs/com.mtk.map/lmx_commander/native/gui/image_roundtrip.c" "$SDL_RUNTIME/nc_image.dll"
           python3 - "$zip" <<'PY'
           from zipfile import ZipFile
           from pathlib import Path
@@ -185,5 +187,9 @@ jobs:
               throw "Embedded database client checks failed in $mode"
             }
           }
+          $probe = Join-Path $dist 'image_roundtrip.exe'
+          Copy-Item -LiteralPath .\window\nc_image.dll -Destination $dist
+          & $probe
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged image codecs failed round-trip checks' }
           python -B $checker .\window --open
           if ($LASTEXITCODE -ne 0) { throw 'Opening a desktop SDL window failed' }

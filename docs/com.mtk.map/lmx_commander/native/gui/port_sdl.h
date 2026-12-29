@@ -125,7 +125,7 @@ int nc_paint_format(char *line,int step);
 int nc_paint_encode(const char *line);
 char *nc_paint_data(void);
 void nc_paint_dispose(void);
-void nc_paint_saved(void);
+int nc_paint_saved(const char *path);
 char *nc_paint_info(int line);
 int nc_math_begin(int left,int refresh);
 void nc_math_dot(double x,double y,int size,int color);

@@ -74,7 +74,7 @@ NcPaint:
                 return: 1
             bytes :int c.nc_paint_encode(line)
             if: bytes = -2
-                State\notice := "Для нескольких кадров выберите .gif"
+                State\notice := "Выберите .gif для анимации или .png для кадра"
                 return: 1
             if: bytes = -1
                 State\notice := "Для ICO нужен холст до 256 × 256. Уменьшите изображение по F5"
@@ -98,10 +98,12 @@ NcPaint:
                     State\notice := "Файл уже существует. Выберите другое имя"
                     State\replace := 1
                 return: 1
-            c.nc_paint_saved()
             State\dialog := 0
             State\saved := 1
-            State\notice := "Копия сохранена"
+            if: c.nc_paint_saved(line)
+                State\notice := "Копия сохранена"
+            else:
+                State\notice := "Кадр сохранён отдельно. F2 → GIF для анимации"
             return: 1
     file:
         p :@CmdFiles.Path
@@ -413,8 +415,12 @@ NcPaint:
                         title := "Задержка кадра · сотые секунды (10 = 100 мс)"
                     if: State\dialog = 4
                         title := "Копия в том же каталоге   Tab или ← → — сменить формат"
-                        NcConsole\line\put(5 0 w 4 "PNG  JPG  WebP  GIF  BMP  TIFF  PDF  SVG  ICO")
-                        NcConsole\line\put(6 0 w 4 "QOI  TGA  PSD  HDR  PBM  PGM  PPM  PNM  PAM")
+                        if: c.nc_paint_frames() > 1
+                            NcConsole\line\put(5 0 w 4 "GIF — вся анимация")
+                            NcConsole\line\put(6 0 w 4 "PNG — только текущий кадр в RGBA8")
+                        else:
+                            NcConsole\line\put(5 0 w 4 "PNG  JPG  WebP  GIF  BMP  TIFF  PDF  SVG  ICO")
+                            NcConsole\line\put(6 0 w 4 "QOI  TGA  PSD  HDR  PBM  PGM  PPM  PNM  PAM")
                         hint := "Enter — сохранить   Esc — отменить   Формат по расширению"
                     if: State\dialog = 1
                         title := "Изображение   Ширина и высота через пробел или только ширина для сохранения пропорций"

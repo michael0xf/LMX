@@ -52,4 +52,5 @@ mkdir Gif
     printf '\213\030\063\152\334\150\060\040\000\073'
 } > Gif/a.gif
 LMX_LEFT=Gif LMX_SDL_GIF=1 SDL_VIDEO_DRIVER=dummy "$out/bin/$app"
+test -s Gif/a-paint.png
 test -s Gif/out.gif

@@ -14,7 +14,7 @@ static int nc_gif_palette(int flags) {
    byte inside compressed data. Read the original centiseconds here so
    a frame with no graphic control block never inherits a prior delay. */
 static int nc_gif_scan(const unsigned char *p, int n, int w, int h, int *ticks, int *restore) {
-    int pos = 13 + nc_gif_palette(p[10]), count = 0, delay = 0;
+    int pos = 13 + nc_gif_palette(p[10]), count = 0, delay = -1;
     int limit = NC_IMAGE_RASTER / (4 * w * h);
     while (pos < n) {
         int tag = p[pos++];
@@ -35,8 +35,12 @@ static int nc_gif_scan(const unsigned char *p, int n, int w, int h, int *ticks, 
             pos += 9 + nc_gif_palette(p[pos+8]);
             if (n - pos < 2 || p[pos] < 2 || p[pos] > 8 || !p[pos+1]) return 0;
             ++pos; /* LZW minimum code size */
-            ticks[count++] = delay;
-            delay = 0;
+            /* A missing control block differs from an explicit zero delay.
+               stb retains the last transparency index and disposal method
+               in that case. The frame reader below resets both. */
+            if (count && delay < 0) *restore = 1;
+            ticks[count++] = delay < 0 ? 0 : delay;
+            delay = -1;
         } else return 0;
         for (;;) {
             if (pos >= n) return 0;

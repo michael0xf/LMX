@@ -193,6 +193,7 @@ int nc_paint_format(char *line,int step) {
     if (!ext || ext==line) ext=line+strlen(line);
     if (ext==line) { strcpy(line,"drawing"); ext=line+7; }
     const char *next=nc_formats[i<0 ? 0 : (i+count+step)%count];
+    if (brush.count>1) next=i>=0 && !strcmp(nc_formats[i],".gif")?".png":".gif";
     if (ext-line+strlen(next)>=256) return 0;
     strcpy(ext,next);
     return 1;
@@ -202,7 +203,7 @@ int nc_paint_encode(const char *line) {
     int i=nc_format(line);
     if (i<0) return 0;
     if (brush.animated && !strcmp(nc_formats[i],".gif")) return nc_strip_encode();
-    if (brush.count>1) return -2;
+    if (brush.count>1 && strcmp(nc_formats[i],".png")) return -2;
     NcBitmap b=brush.image;
     if (!strcmp(nc_formats[i],".ico") && (b.w>256 || b.h>256)) return -1;
     /* A successful save clears dirty even after a change. Only an exact
@@ -216,9 +217,13 @@ int nc_paint_encode(const char *line) {
     return nc_image_encode_source(nc_formats[i],b.data,b.w,b.h,jpeg,&brush.encoded);
 }
 char *nc_paint_data(void) { return (char *)brush.encoded; }
-void nc_paint_saved(void) {
+int nc_paint_saved(const char *path) {
+    /* A frame export does not save the other frames or their timing. */
+    int i=nc_format(path);
+    if (brush.animated && i>=0 && strcmp(nc_formats[i],".gif")) return 0;
     brush.image.dirty=0;
     brush.undo.dirty=1;
+    return 1;
 }
 #define NC_RGBA(c) (((c)>>16)&255),(((c)>>8)&255),((c)&255),((c)>>24)
 char *nc_paint_info(int line) {

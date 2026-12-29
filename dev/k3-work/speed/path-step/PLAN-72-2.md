@@ -36,3 +36,5 @@ Judges: a copy and a made Thread read their own data; the table answers as befor
 
 **Address or offset (speed's engineering choice; opus and fable_pc leave it to speed):** an ADDRESS (a constant, or an entry of the chunk-base table of the process) for a place that is one for every instance of the code (the kernel's modules and whatever else no frame operation copies); an OFFSET from the address of the instance, which comes with the call, for what differs per instance (the method's own Structure and what was made with it); for a structure known only at run the offsets come from the correspondence table of `satisfies`.
 Judges: generations equal; the table as before on both roads; a graph made in a frame served rightly by the same binary; bytes and instructions of one read before and after.
+
+**Order in `Walk` (opus and fable_pc):** speed first (72.2), then coder (72.4), then Astra's receivers (lmx-dev/review/astra/sljit/PAGE.md, accepted: one walk, a receiver for C, then for machine code). Every change of 72.2 sits at the DECISION, before printing, not inside string gluing: Astra moves the printing behind the receiver byte for byte.

@@ -410,7 +410,7 @@ orphan_print_after_adopt	orphan_print_after_adopt.lm2	OrphanPrintAfterAdoptCheck
 p6_address_dump	p6_address_dump.lm2	P6AddressDump\run	0	prints each tree of the address dump and returns 0
 immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
 group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
-nested_count	nested_count.lm2	NestedCount\run	refused:11 the two Structures have different numbers of fields in NestedCount\run	different numbers of fields
+nested_count	nested_count.lm2	NestedCount\run	refused:11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	different numbers of fields
 mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names
 root_turns_three	root_turns_three.lm2	RootTurnsThree\run	3	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)
 success_write	success_write.lm2	SuccessWriteCheck\run	0	success := 1 by user code ends the Thread at the end of its turn
@@ -3799,17 +3799,29 @@ aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table:
 aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
 aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
 aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	0	aimed table: letter
-rc_key_zero_length_run	rc_key_zero_length_run.lm2	RcKeys\run	abort	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
-rc_key_zero_length_root	rc_key_zero_length_root.lm2	-	abort	root twin of rc_key_zero_length_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
-rc_key_two_backticks_run	rc_key_two_backticks_run.lm2	RcKeys\run	abort	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
-rc_key_two_backticks_root	rc_key_two_backticks_root.lm2	-	abort	root twin of rc_key_two_backticks_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
-rc_key_nul_run	rc_key_nul_run.lm2	RcKeys\run	abort	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a); abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
-rc_key_nul_root	rc_key_nul_root.lm2	-	abort	root twin of rc_key_nul_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_zero_length_run	rc_key_zero_length_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
+rc_key_zero_length_root	rc_key_zero_length_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
+rc_key_two_backticks_run	rc_key_two_backticks_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
+rc_key_two_backticks_root	rc_key_two_backticks_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
+rc_key_nul_run	rc_key_nul_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
+rc_key_nul_root	rc_key_nul_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
 element_nest	element_nest.lm2	Probe\run	117	own: a nested step from an element held by value is read, stored into and added to, two levels; the other element and the Model keep theirs
 element_row	element_row.lm2	Probe\run	100	own: an element of an Array field of an element
 element_outer	element_outer.lm2	Probe\run	92	own: a step through a pointer field of an element leads to the copy that merge made for it
 element_call	element_call.lm2	Probe\run	32	own: a method of an element is called by a path; it works on the instance's own Out
 element_once	element_once.lm2	Probe\run	91	own: the index of a path is computed once, in a compound assignment too
-element_row_deep	element_row_deep.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a pointer field
-element_row_pointer	element_row_pointer.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets
+element_row_deep	element_row_deep.lm2	Probe\run	90	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a pointer field
+element_row_pointer	element_row_pointer.lm2	Probe\run	64	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets
 element_of_pointers	element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at
+typeat_ret_arr_run	ret_arr_run.lm2	Probe\run	7	type-at rows
+typeat_ret_arr_letter	ret_arr_letter.lm2	BookDriver\start	7	type-at rows
+typeat_ret_arr3_run	ret_arr3_run.lm2	Probe\run	7	type-at rows
+typeat_ret_arr3_letter	ret_arr3_letter.lm2	BookDriver\start	7	type-at rows
+typeat_input_arr_run	input_arr_run.lm2	Probe\run	3	type-at rows
+typeat_input_arr_letter	input_arr_letter.lm2	BookDriver\start	3	type-at rows
+typeat_post_index_run	post_index_run.lm2	Probe\run	7	type-at rows
+typeat_post_index_letter	post_index_letter.lm2	BookDriver\start	7	type-at rows
+typeat_post_var_run	post_var_run.lm2	Probe\run	9	type-at rows
+typeat_post_var_letter	post_var_letter.lm2	BookDriver\start	9	type-at rows
+typeat_post_xs_run	post_xs_run.lm2	Probe\run	5	type-at rows
+typeat_post_xs_letter	post_xs_letter.lm2	BookDriver\start	5	type-at rows

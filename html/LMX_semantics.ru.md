@@ -2577,7 +2577,7 @@ SharingProbe:
         return: copied\right\value * 100 + SharedValue\value
 ```
 
-`SharingProbe\run()` возвращает **2121**. У `copied` новые слоты, но оба хранят адреса прежних целей. Запись через `copied\left` меняет `SharedValue\value`; чтение через `copied\right` и прямо через `SharedValue` получает одно и то же 21. [Полный разбор общих целей](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses).
+`SharingProbe\run()` возвращает **2121**. У `copied` новые слоты, но оба хранят адреса прежних целей. Запись через `copied\left` меняет `SharedValue\value`; чтение через `copied\right` и прямо через `SharedValue` получает одно и то же 21. [Полный разбор общих целей](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses). Поле-указатель — такая же запись со своим значением, поэтому присваивание `copied\left := @Other` меняет общую запись указателя: к `Other` после него ведёт и `SharedPair\left`. Чтобы повернуть только копию, заменяют её слот или берут `merge`.
 
 ![После изменения через copied\left та же запись доступна через copied\right и SharedValue.](figures/LMX_semantics-twopaths.ru.svg)
 

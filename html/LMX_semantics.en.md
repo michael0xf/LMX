@@ -2577,7 +2577,7 @@ SharingProbe:
         return: copied\right\value * 100 + SharedValue\value
 ```
 
-`SharingProbe\run()` returns **2121**. `copied` has new slots, but both retain their original target addresses. Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 21. [Full explanation of shared targets](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses).
+`SharingProbe\run()` returns **2121**. `copied` has new slots, but both retain their original target addresses. Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 21. [Full explanation of shared targets](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses). A pointer field is a record with a value of its own like any other, so the assignment `copied\left := @Other` changes the shared pointer record: `SharedPair\left` leads to `Other` after it as well. To turn the copy alone, replace its slot or take `merge`.
 
 ![After the write through copied\left the same record is visible via copied\right and SharedValue.](figures/LMX_semantics-twopaths.en.svg)
 

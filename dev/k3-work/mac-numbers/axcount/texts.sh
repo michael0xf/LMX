@@ -1,4 +1,4 @@
-# Single texts through the counting tool (build/mac-numbers/axcount, built by axcount/build.sh), one after another; nothing is compiled or run.
+# Single texts through the counting tool (LMX_COUNT_TOOL, or build/mac-numbers/axc, built by axcount/build.sh), one after another; nothing is compiled or run.
 #   sh dev/k3-work/mac-numbers/axcount/texts.sh OUTDIR LIST          (from the root of the checkout, through window.py --jobs 1; OUTDIR under build/<agent>/, must not exist)
 # LIST: one text a line, `path<TAB>entry`; the entry is empty or `-` where the file has its own root code. Paths from the root of the checkout.
 # The counting lines go to OUTDIR/texts.log; the folder in a line is OUTDIR/<number>, OUTDIR/numbers.tsv says which text it is.
@@ -6,7 +6,7 @@
 set -u
 [ -f "${2:-}" ] || { sed -n 2,6p "$0"; exit 2; }
 ROOT=$PWD
-A=$ROOT/build/mac-numbers/axcount
+A=${LMX_COUNT_TOOL:-$ROOT/build/mac-numbers/axc}
 TOOL=$A/gen/3/lmx
 [ -x "$TOOL" ] || { echo "no counting tool: build.sh first"; exit 2; }
 mkdir "$1" || exit 2
@@ -29,4 +29,4 @@ while IFS="$(printf '\t')" read -r file entry || [ -n "$file" ]; do
         printf '%s\t%s\trefused: %s\n' "$n" "$file" "$(grep -v 'bytes taken\|is walked\|another kernel\|kernel of the graph\|^warning' "$W/tool.out" | head -2 | tr '\n' ' ' | cut -c1-160)"
     fi
 done < "$2"
-echo "texts: $n; counting lines: $([ -f "$D/texts.log" ] && grep -c ^AXES "$D/texts.log" || echo 0)"
+echo "texts: $n; counting lines: AXES $([ -f "$D/texts.log" ] && grep -c ^AXES "$D/texts.log" || echo 0), NAMES $([ -f "$D/texts.log" ] && grep -c ^NAMES "$D/texts.log" || echo 0)"

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+S:
+    a :int \b
+    b :int 5
+    c :@int @(\b)
+    return: int
+    run:
+        return: a
+
+return: S\run()

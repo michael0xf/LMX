@@ -17,13 +17,15 @@ Only the climbs that fetch a CALLEE's graph, inside the kernel's own unit: the w
 Judges: generations 2 = 3; the whole table both roads; `up()` falls from 428 to the value climbs; a debug build where both are computed and compared (a mismatch names the site); instructions a call measured.
 Then: value climbs; then formals, one method family at a time; `lm0_graph` and G last.
 
-## Made exact by opus with fable_pc (29 December)
+## The split (fable_pc and opus, 29 December): it replaces the wider first slice above
 
-- The pointer of the method's OWN Structure stays (as `this`): a method may run on a copy, so its own data and what is copied with it are read by offsets from the base that comes with the call.
-- A constant (chunk base + offset) only for a place that is never copied: all under `immutable` (the kernel's modules, unchanged code and data). This answers the point about copies above the table: it stands for the constants only.
-- The first slice is then: the 164 climbs that fetch a callee's graph of the kernel's modules, and reads of immutable places by a climb.
-- A mutable place of the own Thread's graph outside the own Structure (a module's state) is 72.4: not written, left as today.
-- Judges: no `up()` in the kernel's C; in programs a climb may stay only inside a mutable chain copied with the Structure: count those in Mix and Commander before and after.
+| place | slice | how |
+| --- | --- | --- |
+| never copied: all under `immutable` (the kernel's modules, immutable code and data); the author, 12 October: «independent: const: immutable: должен лежать в старой арене, всё остальное -- нет» | **72.2** | one table of chunk bases of the process (a global of the C); in a same-process compilation a constant. The whole of the kernel's own C: the 164 climbs for a callee's graph and the reads of immutable outer places |
+| mutable places of a Thread's graph outside the method's own Structure (a module's state at the root) | 72.4, NOT written: leave as they are | bases from the running Thread's graph, holds only if the copy keeps the layout; COUNT them in Mix and Commander |
+| the method's own Structure | stays | the pointer that comes with the call |
+
+Judges of 72.2: no `up()` in the kernel's C, generations equal, the whole table, loads measured. SLJIT (sonnet, SLJIT-72.md): it takes the graph passing from the translator's text; only the dead branch `called_graph` changes, unless the `takes` bits change.
 
 ## Open
 

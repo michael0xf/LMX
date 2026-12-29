@@ -1,0 +1,11 @@
+# a copy of an empty group is an empty Structure of its own (LMX_semantics :2598, «one empty Structure is still one source for copy»)
+Probe:
+    return: int
+    run:
+        a :@ (copy(()))
+        b :@ copy(())
+        @: one := a, two := b
+        first :lmx one
+        second :lmx two
+        return: 40 + (cast: (int) length(first)) + (cast: (int) length(second)) + (cast: (int) (one != two)) * 2 + (cast: (int) (one != 0))
+end: Probe

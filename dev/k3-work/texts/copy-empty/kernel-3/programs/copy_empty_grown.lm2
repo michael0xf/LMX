@@ -1,0 +1,12 @@
+# the library's use of it: a sequence that begins empty and takes its values one by one
+Probe:
+    return: int
+    run:
+        out :lmx copy(())
+        n :int 0
+        while: n < 3
+            sys.resize(out, length(out) + 1)
+            n += 1
+        other :lmx copy(())
+        return: (cast: (int) length(out)) * 10 + (cast: (int) length(other))
+end: Probe

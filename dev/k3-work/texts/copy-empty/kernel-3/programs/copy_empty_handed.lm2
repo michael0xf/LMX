@@ -1,0 +1,18 @@
+# the same where the copy is an input of a call and the result of a method
+Take:
+    given :@
+    return: int
+    of:
+        held :lmx given
+        if: given = 0
+            return: 100
+        return: (cast: (int) length(held)) + 7
+Make:
+    return: @
+    fresh:
+        return: copy(())
+Probe:
+    return: int
+    run:
+        return: Take\of(copy(())) * 10 + Take\of(Make\fresh())
+end: Probe

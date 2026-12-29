@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "ZIP_CHECK"
+                action: "zip_check"
+                caption: "Проверка ZIP"
+            item:
                 key: "JSON_LINES"
                 action: "json_lines"
                 caption: "JSON Lines"
@@ -419,6 +423,9 @@ document:
             item:
                 key: "JSON_LINES"
                 caption: "JSON Lines"
+            item:
+                key: "ZIP_CHECK"
+                caption: "Проверка ZIP"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

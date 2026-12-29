@@ -1,0 +1,270 @@
+include: "<port_zip_check.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# Preserve central-directory order. Names need not be unique.
+NcZipCheck:
+    State:
+        zip :@c.NcZc 0
+        names :@@char 0
+        result :@byte 0
+        count :int 0
+        cursor :int 0
+        top :int 0
+        index :int 0
+        good :int 0
+        problems :int 0
+        active :int 0
+        reading :int 0
+        cancelled :int 0
+        error :@char 0
+        note :@char ""
+    ---
+    entry:
+        i :int
+        return: @char
+        status:
+            if: State\active && i = State\index
+                return: "Чтение"
+            code :int State\result[i]
+            if: code = 1
+                return: "OK"
+            if: code = 2
+                return: "Каталог"
+            if: code = 3
+                return: "Зашифровано"
+            if: code = 4
+                return: "Не поддерживается"
+            if: code = 5
+                return: "Лимит 256 МиБ"
+            if: code = 6
+                return: "Лимит 1 ГиБ"
+            if: code = 7
+                return: "Ошибка CRC32"
+            if: code = 8
+                return: "Ошибка данных"
+            return: "Не проверено"
+    session:
+        return: int
+        release:
+            c.nc_zc_free(State\zip)
+            NcArchive.rows\close(State\names)
+            c.free(State\result)
+            State\zip := 0
+            State\names := 0
+            State\result := 0
+            State\count := 0
+            State\cursor := 0
+            State\top := 0
+            State\index := 0
+            State\good := 0
+            State\problems := 0
+            State\active := 0
+            State\reading := 0
+            State\cancelled := 0
+            State\error := 0
+            State\note := ""
+            return: 1
+        open:
+            session\release()
+            path :@char NcReadView.target\file()
+            if: path = 0
+                State\error := "Выберите локальный файл ZIP"
+                return: 1
+            z :@c.NcZc c.nc_zc_open(path)
+            if: z = 0
+                State\error := c.nc_zc_error()
+                return: 1
+            State\zip := z
+            n :int 0
+            State\names := NcArchive.directory\list(c.nc_zc_zip(z) @n)
+            if: State\names = 0 || n != z\count
+                session\release()
+                State\error := "Недопустимые имена или превышен предел каталога"
+                return: 1
+            State\result := (cast: (@byte) c.calloc((cast: (size_t) (n + 1)) 1U))
+            if: State\result = 0
+                session\release()
+                State\error := "Недостаточно памяти для списка"
+                return: 1
+            State\count := n
+            State\active := n > 0
+            return: 1
+        invalidate:
+            session\release()
+            State\error := "Архив изменён или недоступен. F5 Обновить"
+            return: 1
+        current:
+            if: State\zip = 0 || State\error != 0
+                return: 0
+            if: c.nc_zc_current(State\zip)
+                return: 1
+            session\invalidate()
+            return: 0
+        busy:
+            return: State\active
+        tick:
+            if: State\active = 0
+                return: 0
+            z :@c.NcZc State\zip
+            i :int State\index
+            before :ulonglong z\total
+            code :int 0
+            if: State\reading
+                code := c.nc_zc_step(z)
+            else:
+                code := c.nc_zc_begin(z i)
+            if: code = 0
+                State\reading := 1
+                return: (before >> 22) != (z\total >> 22)
+            if: code = 9
+                return: session\invalidate()
+            State\reading := 0
+            State\result[i] := (cast: (byte) code)
+            if: code = 1
+                State\good += 1
+            if: code > 2
+                State\problems += 1
+            State\index += 1
+            if: code = 6
+                while: State\index < State\count
+                    State\result[State\index] := 6
+                    State\problems += 1
+                    State\index += 1
+            if: State\index = State\count
+                State\active := 0
+                if: session\current() = 0
+                    return: 1
+                c.nc_zc_stop(z)
+                return: 1
+            return: (State\index & 63) = 0
+    find:
+        step :int
+        return: int
+        problem:
+            i :int State\cursor + step
+            while: i >= 0 && i < State\count
+                if: State\result[i] > 2
+                    State\cursor := i
+                    return: 1
+                i += step
+            State\note := "Других проблем в этом направлении нет"
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            State\note := ""
+            if: k = 27
+                if: State\active
+                    State\active := 0
+                    State\cancelled := 1
+                    c.nc_zc_stop(State\zip)
+                    return: 1
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            p :@NcWindow.Page NcPair.page\main()
+            if: k = 1202
+                if: NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                    index :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
+                    return: NcPair.event\press(1003 + index + (index > 0))
+                if: NcPair.page\current() = p
+                    row :int NcConsole.device\mouseY() - p\y - 1
+                    if: row >= 0 && State\top + row < State\count
+                        State\cursor := State\top + row
+                return: 1
+            if: State\count = 0
+                return: 1
+            if: k = 1006 || k = 1007
+                return: find\problem(2 * (k - 1006) - 1)
+            State\cursor := NcCells.motion\row(State\cursor State\count (p\h - 1) k)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            title :@char "ZIP · Записи"
+            if: main = 0
+                title := "ZIP · Сведения"
+            if: NcReadView.panel\begin(p selected title) = 0
+                return: 1
+            if: session\current() = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Не удалось открыть ZIP")
+                NcConsole.line\put(p\y + 2 p\x p\w 4 State\error)
+                return: 1
+            if: State\count = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Пустой архив")
+                return: 1
+            if: main = 0
+                return: surface\details(p selected)
+            State\top := NcCells.track\follow(State\cursor State\top (p\h - 1))
+            i :int State\top
+            while: i < State\count && i - State\top < p\h - 1
+                line :[1200]char
+                c.snprintf(@line[0] 1200U "%5d  %s  %s" (i + 1) entry\status(i) State\names[i])
+                style :int 0
+                if: State\result[i] > 2
+                    style := 4
+                if: i = State\cursor
+                    style := 1
+                NcConsole.line\put(p\y + 1 + i - State\top p\x p\w style @line[0])
+                i += 1
+            return: 1
+        details:
+            z :@c.NcZc State\zip
+            i :int State\cursor
+            if: c.nc_zc_info(z i) = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Не удалось прочитать сведения")
+                return: 1
+            label :[1200]char
+            buf :@char @label[0]
+            c.snprintf(buf 1200U "%d / %d  %s" (i + 1) State\count State\names[i])
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            NcConsole.line\put(p\y + 2 p\x p\w 1 entry\status(i))
+            if: p\h >= 4
+                c.snprintf(buf 1200U "Размер %llu байт" z\unpacked)
+                NcConsole.line\put(p\y + 3 p\x p\w 0 buf)
+            if: p\h >= 5
+                c.snprintf(buf 1200U "В архиве %llu байт" z\packed)
+                NcConsole.line\put(p\y + 4 p\x p\w 0 buf)
+            if: p\h >= 6
+                c.snprintf(buf 1200U "Метод %d" z\method)
+                if: z\method = 0
+                    c.strcpy(buf "Без сжатия")
+                if: z\method = 8
+                    c.strcpy(buf "DEFLATE")
+                NcConsole.line\put(p\y + 5 p\x p\w 0 buf)
+            if: p\h >= 7
+                c.snprintf(buf 1200U "CRC32 по каталогу %08x" z\crc)
+                NcConsole.line\put(p\y + 6 p\x p\w 0 buf)
+            if: p\h >= 8
+                c.snprintf(buf 1200U "Прочитано данных %llu байт" z\total)
+                NcConsole.line\put(p\y + 7 p\x p\w 6 buf)
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            label :[200]char
+            buf :@char @label[0]
+            c.snprintf(buf 200U "Проверено %d · проблем %d" State\good State\problems)
+            if: State\active
+                c.snprintf(buf 200U "Проверка %d / %d · проблем %d   Esc Прервать" (State\index + 1) State\count State\problems)
+            if: State\cancelled
+                c.snprintf(buf 200U "Проверка прервана · проверено %d · проблем %d" State\good State\problems)
+            if: State\error != 0
+                c.strcpy(buf "F5 Обновить   Esc Выход")
+            if: State\note[0] != 0
+                buf := State\note
+            NcConsole.line\put(y 0 w 6 buf)
+            bottom :int NcConsole.device\height() - 1
+            NcConsole.line\put(bottom 0 w / 4 46 "F3 Размер")
+            NcConsole.line\put(bottom w / 4 w / 2 - w / 4 46 "F5 Обновить")
+            NcConsole.line\put(bottom w / 2 w * 3 / 4 - w / 2 46 "F6 Проблема ↑")
+            NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "F7 Проблема ↓")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

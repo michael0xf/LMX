@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check)
 
 <a id="applications"></a>
 ## Applications
@@ -185,3 +185,14 @@ Select a log and choose **Alt+Y → JSON Lines**. One pane lists the records and
 **F7** finds the next error and **F6** the previous one. The status line shows the line number and byte position within the line, both starting at one. **Tab** switches panes. In the tree, **Space** or **F2** toggles a branch. Press **Enter** to see the source line at the selected value or error. Press **Enter** again to return to the list.
 
 **F5** reloads the log. The viewer accepts UTF-8 files up to 4 MiB. A blank line between records is an error. A final line ending adds no extra record. For a single document spanning multiple lines, use the [JSON navigator](#json).
+
+<a id="zip-check"></a>
+### ZIP verification
+
+Select an archive and choose **Alt+Y → Проверка ZIP**. Commander reads each entry in blocks without extracting files to disk. Select a row to see the original and compressed sizes, the compression method and the expected CRC32. Entries with identical names have distinct numbers.
+
+**OK** means the entry was read to the end and its size and CRC32 matched the central directory. The problem count includes damaged, encrypted and unsupported entries and those skipped because of size limits. Directories are listed separately from verified files.
+
+**F7** finds the next problem and **F6** the previous one. **Esc** stops reading and keeps the results on screen. **F5** restarts verification. Replacing the archive invalidates the old results.
+
+The checker supports stored and DEFLATE entries. It processes up to 256 MiB of uncompressed data per file and 1 GiB in total. The archive may contain up to 10,000 entries. The central directory is limited to 32 MiB of memory. Each name may use up to 1,024 bytes, with a combined limit of 1 MiB including null terminators.

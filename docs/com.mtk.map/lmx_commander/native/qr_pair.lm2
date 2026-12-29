@@ -49,6 +49,8 @@ NcPair:
                 NcMarkdown.session\release()
             if: State\kind = 17
                 NcStats.session\release()
+            if: State\kind = 22
+                NcZipCheck.session\release()
             if: State\kind = 20
                 NcChecksums.session\release()
             if: State\kind = 19
@@ -97,6 +99,8 @@ NcPair:
                 return: 1
             if: kind = 17 && NcStats.session\open()
                 return: 1
+            if: kind = 22 && NcZipCheck.session\open()
+                return: 1
             if: kind = 20 && NcChecksums.session\open()
                 return: 1
             if: kind = 19 && NcBytes.session\open()
@@ -131,6 +135,8 @@ NcPair:
                 return: NcMarkdown.surface\paint(p selected)
             if: State\kind = 17
                 return: NcStats.surface\paint(p selected)
+            if: State\kind = 22
+                return: NcZipCheck.surface\paint(p selected)
             if: State\kind = 20
                 return: NcChecksums.surface\paint(p selected)
             if: State\kind = 19
@@ -161,6 +167,8 @@ NcPair:
                 return: NcMarkdown.bar\paint(w y)
             if: State\kind = 17
                 return: NcStats.bar\paint(w y)
+            if: State\kind = 22
+                return: NcZipCheck.bar\paint(w y)
             if: State\kind = 20
                 return: NcChecksums.bar\paint(w y)
             if: State\kind = 19
@@ -239,6 +247,8 @@ NcPair:
                 return: NcMarkdown.key\press(k)
             if: State\kind = 17
                 return: NcStats.key\press(k)
+            if: State\kind = 22
+                return: NcZipCheck.key\press(k)
             if: State\kind = 20
                 return: NcChecksums.key\press(k)
             if: State\kind = 19

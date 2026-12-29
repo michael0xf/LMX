@@ -27,10 +27,10 @@ Left > Tools > Приложения                                             
  24  Сравнение байтов
  25  Контрольные суммы
  26  JSON Lines
- 27  📱   Устройство
- 28  Пример  [orange]
+ 27  Проверка ZIP
+ 28  📱   Устройство
+ 29  Пример  [orange]
 
 
-
- 1 / 28  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 29  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

@@ -29,6 +29,7 @@ AppsCheck:
             check.line\has(0 "Пакетная обработка фото")
             check.line\has(0 "Статистика текста")
             check.line\has(0 "Навигатор XML")
+            check.line\has(0 "Проверка ZIP")
             check.line\has(0 "JSON Lines")
             check.line\has(0 "Контрольные суммы")
             check.line\has(0 "Сравнение байтов")

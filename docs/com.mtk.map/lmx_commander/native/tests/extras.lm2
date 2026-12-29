@@ -254,9 +254,47 @@ ExtraChecks:
             check.screen\step("\033[15~" "Пустой журнал")
             check.screen\step("\033" "log.jsonl")
             return: check.terminal\close()
+        zipCheck:
+            if: Panels.folder\prepare("zipcheck") = 0
+                return: 1
+            zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: CheckZip.target\begin(@zip "Left/check.zip") = 0
+                return: 1
+            if: CheckZip.item\add(@zip "sample.txt" "abc" 0) = 0 || CheckZip.item\add(@zip "inside/" "" 0) = 0
+                return: 1
+            if: CheckZip.item\add(@zip "inside/empty" "" 0) = 0 || CheckZip.item\add(@zip "inside/log" "Commander ZIP Commander ZIP Commander ZIP Commander ZIP" 6) = 0
+                return: 1
+            if: CheckZip.finish\write(@zip) = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "check.zip")
+            tools\open(18 "Проверено 3 · проблем 0")
+            check.line\has(0 "1 / 4  sample.txt")
+            check.line\has(0 "CRC32 по каталогу 352441c2")
+            check.line\has(0 "Каталог  inside/")
+            check.screen\step("\033[B\033[B" "3 / 4  inside/empty")
+            check.line\has(0 "Размер 0 байт")
+            check.screen\step("\033[B" "DEFLATE")
+            check.screen\step("\033[18~" "Других проблем в этом направлении нет")
+            check.screen\step("\t\033OR" "ZIP · Сведения")
+            check.line\lacks(0 "ZIP · Записи")
+            check.screen\step("\033" "ZIP · Записи")
+            Panels.expect\that((c.access("Left/sample.txt" c.F_OK) != 0 && c.access("Left/inside" c.F_OK) != 0 && c.access("inside" c.F_OK) != 0) "ZIP checker extracted a file" "check.zip")
+            if: c.truncate("Left/check.zip" 8) != 0
+                return: 1
+            check.screen\step("\t" "Архив изменён")
+            check.line\lacks(0 "Проверено 3")
+            check.screen\step("\033[15~" "Не удалось открыть ZIP")
+            if: CheckZip.series\make("Left/check.zip" 0 "" "") = 0
+                return: 1
+            check.screen\step("\033[15~" "Пустой архив")
+            check.screen\step("\033" "check.zip")
+            return: check.terminal\close()
     start:
         return: int
         run:
+            if: cases\zipCheck()
+                return: 1
             if: cases\journal()
                 return: 1
             if: cases\checksums()

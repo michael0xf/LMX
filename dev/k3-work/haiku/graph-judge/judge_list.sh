@@ -160,7 +160,8 @@ while IFS= read -r name; do
     esac
 done < "$ROWS"
 
-M=$(awk -F '\t' 'NR > 1 {m++} END {print m + 0}' "$OUT/judge.tsv")
+# the judged rows: the records with a verdict (a detail with a line break adds physical lines; the skipped rows have none)
+M=$(awk -F '\t' 'NR > 1 && $2 != "" {m++} END {print m + 0}' "$OUT/judge.tsv")
 NOWN=$(awk -F '\t' 'NR > 1 && $2 == "own-equal" {n++} END {print n + 0}' "$OUT/judge.tsv")
 NDIF=$(awk -F '\t' 'NR > 1 && $2 == "own-differs" {n++} END {print n + 0}' "$OUT/judge.tsv")
 NREF=$(awk -F '\t' 'NR > 1 && $2 == "refused-both" {n++} END {print n + 0}' "$OUT/judge.tsv")

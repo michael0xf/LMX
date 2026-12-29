@@ -40,6 +40,29 @@ docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_RE
 5. And then: «Поэтому вернул ты identity(type(x) x) правильно, она законна, а вот найдёт ли группировщик тип для identity
    -- ещё не факт. По контексту не видно же».
 
+7. To my question in its right words (does the grouper compute the common type for the arguments of an ordinary call as
+   it does for the sides of an operator): «Там имелось в виду что для обычного вызова тоже, но это может конфликтовать с
+   переменной. Разрешите этот конфликт в пользу выбранного юзером контракта, и всё. Ты понял тут?»
+
+**T8 (after T5–T7; the paragraph and the row in their last form), both editions:**
+- The paragraph, its second sentence: «…the translator supplies it to that method where the grouper has computed it; where
+  it has not, the call writes the type.» → «Where a call does not pass `T` explicitly, the translator supplies it to that
+  method: the grouper computes it for an ordinary call as it does for the sides of an operator. Where this meets a
+  variable of the user's, the contract the user chose decides: what the call passes itself is taken as passed.»
+- «…транслятор подставляет его этому методу, когда группировщик его вычислил; если нет, тип пишет сам вызов.» → «Если
+  вызов не передаёт `T` явно, транслятор подставляет его этому методу: для обычного вызова группировщик вычисляет его
+  так же, как для сторон оператора. Если подстановка расходится с переменной пользователя, решает контракт, который
+  выбрал пользователь: переданное самим вызовом берётся как передано.»
+- The row `identity(T arg)`: both forms again (the text of T4): «Return `arg` with declared type `T`. The type may be
+  passed first, as in `identity(type(x) x)`; where the call does not pass it, the translator supplies it, as in
+  `identity(x)`.» / «Вернуть `arg` объявленного типа `T`. Тип можно передать первым аргументом, как в
+  `identity(type(x) x)`; если вызов его не передаёт, транслятор подставляет его сам, как в `identity(x)`.»
+- The paragraph «Only arguments supplied to inputs of type `T`… determine `T`…» stays: it says how the grouper computes it.
+
+**For the kernel (D, mine, told to him in these words; he may turn it):** the first argument by position fills `T` when
+it is itself a type (a value of TYPE `lmx`), as the method's contract writes its inputs; otherwise `T` was not passed,
+the grouper computes it and the arguments fill the inputs that follow. The count of arguments is not used.
+
 6. Of my word «finds»: «Как группировщик может найти T? Если он сам его вычисляет». The grouper COMPUTES `T`, the common
    type of what it groups; it looks for nothing. T6 says «computed», not «found»; in T5 «`T` comes from the grouper»
    stands. The open question in its right words: does the grouper compute the common type for the ARGUMENTS of an

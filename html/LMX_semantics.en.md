@@ -1084,7 +1084,7 @@ sumPtr :@SumSignature @(SumContext\sum)
 `sumPtr(α := 2, β := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
 
 <a id="fn-satisfies"></a>
-### 7.5. Matching a signature and using its labels
+### 7.5. Matching a signature
 
 To check a callable Structure C against a signature, `satisfies` reads its input and result declarations from the actual `parent(C)`. It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupies its position. The comparison includes complete LMX requirements, such as reference targets, Array elements and result structure, rather than only machine-value size or a type tag.
 
@@ -1113,9 +1113,9 @@ priority_fn :@PrioritySignature @(Priorities\lookup)
 The structural template requires no lookup field. When checking the full Priorities with a Consumer, the fields used by that Consumer are checked. PrioritySignature compares the callable's ordered input and result types; its inputs belong to its parent, not to fields physically inside lookup. A merge composition preserves the copied method's corresponding parent through its shared map without executing lookup when reading the source.
 
 <a id="fn-public-labels"></a>
-#### 7.5.1. Public labels map to positions
+#### 7.5.1. The names of a signature are ignored
 
-A **public label** is an input name in a [signature](#fn-signature). In a call through a pointer the label selects a position in the signature. The method receives the value at that position. This gives an input two possible names, one for callers using the signature and one for direct calls to the method.
+From the description given to `::` only the types are taken, in their order, as if it were a list of types. The names written there are ignored entirely, as in C; nested Structures are ignored too. A call through a pointer therefore passes its arguments by position.
 
 ```lmx
 SelectSignature :: (count :int; text :[]char; return: int)
@@ -1130,11 +1130,7 @@ First:
 chosen :@SelectSignature @(First\select)
 ```
 
-In `chosen(text := "x", count := 3)` the caller supplies `text` first. Its position in the signature is second, so `s` receives the string. The label `count` sends `3` to the first input, `n`. Each expression runs once. The method returns `3`.
-
-![The names count and text select positions 1 and 2. The method sees n = 3 and s = "x".](figures/LMX_semantics-labels.en.svg)
-
-A direct call uses the names in `First`. Thus `First\select(s := "x", n := 3)` gives the same result. A call through `chosen` cannot use `n` because `SelectSignature` has no such label. See also [adding two numbers through a signature](LMX_semantics_guide.en.md#fn-signature).
+`chosen(3 "x")` gives `n` the value `3` and `s` the string, and the method returns `3`. The names `count` and `text` tell a reader what the positions mean and take no part in the call: `chosen(text := "x", count := 3)` is refused, because a call through a pointer has no names to match an argument by. A direct call uses the names of `First`: `First\select(s := "x", n := 3)`. See also [adding two numbers through a signature](LMX_semantics_guide.en.md#fn-signature).
 
 Swapping the types in `First` would break the match. The signature requires `int` first, then `[]char`. For two inputs of type `int`, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.
 
@@ -1149,7 +1145,7 @@ A DATA description and a type-token description produce the same kind of signatu
 
 Compatibility compares input count, order, full input requirements, result presence, and full result requirement. Formal labels, defaults, requiredness, throws, and body do not become signature identity. Names inside a structural input model still belong to that model's requirement.
 
-Public parameter labels map named actuals to positions. A target with different labels can match positionally; synthetic p0-style labels are presentation only. Describing either signature does not execute it. A signature match supplies no template defaults to the actual candidate.
+The names in a signature are ignored: a target with other names matches by position; synthetic p0-style names are presentation only. Describing either signature does not execute it. A signature match supplies no template defaults to the actual candidate.
 
 <a id="signature-arrow"></a>
 The canonical type-token constructor is `->`. Its operand form takes one left TYPE and one right occurrence. `A0 -> (A1 R)` reads the left type followed by that group's types: inputs A0, A1, then result R. `A -> R` has one input. `A -> (B -> C)` has one A input and a callable result B→C; that nested signature stays one TYPE.
@@ -1194,7 +1190,7 @@ Variable declarations in the target DATA order its own inputs. Nested Structure 
 
 Suppose `f` declares inputs `a`, `b`, `c` in that order. The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input. Even though only one input is left at the end, the last argument still needs `c :=`.
 
-A direct call uses a name from the method declaration, a call through a pointer uses a [public label](#fn-public-labels). With repeated names, `(i)a := value` specifies the occurrence. Positional arguments remain available under the ordering rule above.
+A direct call uses a name from the method declaration; a call through a pointer passes by position only ([7.5.1](#fn-public-labels)). With repeated names, `(i)a := value` specifies the occurrence. Positional arguments remain available under the ordering rule above.
 
 If the first input of `f` is `a`, the call `f(1, a := 2)` fails. The positional argument already supplies `1` to `a`, and the named argument tries to supply `2` to the same input. An unknown label or an extra argument also causes an error.
 
@@ -2868,7 +2864,7 @@ Dense Arrays, reference sequences and byte storage retain their layouts and requ
 
 An adapter is a callable that arranges a call to another target F, for example by binding some of its arguments in advance or changing their order. Preserving behavior requires more than the signature's types: it also needs F's actual input declarations, including defaults, requiredness, `context` permissions, positional mapping, implicit-binding names and computed-description contexts. Defaults from another compatible model do not replace F's defaults.
 
-For unchanged positions the adapter keeps ordinary input behavior. `partial` applies it to residual positions after accepting its prefix. `flip` and permute move each declaration's policy with its type and position. Public labels belong to the adapter interface; implicit binding still uses the original candidate's names.
+For unchanged positions the adapter keeps ordinary input behavior. `partial` applies it to residual positions after accepting its prefix. `flip` and permute move each declaration's policy with its type and position. An adapter's interface is positional; implicit binding still uses the original candidate's names.
 
 A wrapper follows the [usual binding order](#binding-autofill). An explicit argument overrides the initializer. An incompatible argument rejects the call. An omission preserves an existing value, a deferred default or a binding to active lexical DATA. An input marked `context` may then obtain a value from the caller. With no source, the place stays uninitialized.
 
@@ -2948,7 +2944,7 @@ A native implementation is installed by explicit compilation and must match the 
 | A default records an event | Construction, reflection, satisfies, and an unread branch do not start it. A real read uses the ordinary count/order; explicit actual suppresses it. |
 | One adapter is called from two permitted dynamic contexts | Each call uses its own current source, without creation-time capture or engine-name substitution. |
 | An input marked `required` received no explicit argument in the current call | Failure regardless of defaults or retained DATA values. An input mark is checked before CODE; a `required` inside CODE is checked when reached. |
-| A named requirement uses different public labels | Actuals map by position; autofill and defaults belong to the candidate. |
+| A named requirement writes other names | Actuals map by position; autofill and defaults belong to the candidate. |
 | Declaration actual has an effectful initializer | Its Structure, mapping, and ordinary execution moment remain intact. |
 | Prefix is empty, complete, or too long | Empty preserves direct behavior; complete remains delayed nullary; invalid length refuses before F runs. |
 | `once` hits its cache after an explicit effectful actual | The actual is prepared normally; F and unrequested omitted defaults are skipped. |

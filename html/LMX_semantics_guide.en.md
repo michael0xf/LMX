@@ -795,11 +795,11 @@ sumPtr :@SumSignature @(SumContext\sum)
 In the declaration of sumPtr, `@SumSignature` checks the already selected method sum for two int inputs and an int result. The method's own data remain in SumContext. The signature matches complete requirements by position, so its names α and β can differ from lhs and rhs:
 
 ```lmx
-sumPtr(β := 3, α := 2)
+sumPtr(2 3)
 SumContext\sum(rhs := 3, lhs := 2)
 ```
 
-Both calls return 5. Through sumPtr, public name β selects the second position, rhs, and α selects the first, lhs. Each right-hand side is evaluated once; the order between them is not defined, as in C. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
+Both calls return 5. Through sumPtr the arguments go by position: 2 to lhs, 3 to rhs. The names α and β of the signature take no part in the call, and lhs and rhs are not names for calls through sumPtr.
 
 Order is significant even when names match:
 

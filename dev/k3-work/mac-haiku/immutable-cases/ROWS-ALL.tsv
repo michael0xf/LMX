@@ -48,3 +48,4 @@ mh2_merge_imm_t	../programs/mh2_merge_imm.lm2	Probe\run	refused	mac-opus form m 
 mh2_merge_imm_l	../programs/mh2_merge_imm_letter.lm2	-	refused	the same, letter road
 mh2_merge_free_t	../programs/mh2_merge_free.lm2	Probe\run	8	control: a free branch takes the write through m
 mh2_merge_free_l	../programs/mh2_merge_free_letter.lm2	-	8	the same, letter road
+merge_retain_beside	../programs/merge_retain_beside.lm2	MERGE_RETAIN_BESIDE\run	0	an empty `immutable:` beside the branch says nothing of it (9.3.4): one qualifier, copied

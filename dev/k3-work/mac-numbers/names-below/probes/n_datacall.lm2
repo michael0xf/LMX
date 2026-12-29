@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+S:
+    a :int helper()
+    helper:
+        return: 2
+    return: int
+    run:
+        return: a
+
+return: S\run()

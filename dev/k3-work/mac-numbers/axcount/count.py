@@ -7,20 +7,19 @@ has another number of axes: a declaration, an assignment, an input, a result, a 
 
 kind: open1 where the place has one axis with no written count (`[]int` from `[2][3]int`; fable_pc settles it), else axes.
 
-A SECOND COUNT (opus, the same day; the author: «запрет смотреть вперёд это общее правило и в кадре и в графе», «code знает поля своего
-data так как будто они у него в шапке», «Путь через \\ законен в любую сторону»): a name that looks forward, one line in the same file:
+A SECOND COUNT (DECISIONS #initial-value-names-what-is-above; the author, 29 December: a name is sought backward on its own level, and on
+every side through the levels above; a path through `\\` is lawful in any direction): only a name of the SAME level written below.
 
-    NAMES|<class>|<0, or outer:<level> where the name is declared before on an enclosing level>|<level>|<declared name>|<named>|<folder>|<statement>
+    NAMES|<class>|<0, or outer:<level> where the name is also declared before on a level above>|<level>|<declared name>|<named>|<folder>|<statement>
 
-A  a bare name in an initial value of DATA, declared below on the same level: an error, to be moved.
-B  the same under `@`.
-C  a method's code names, bare, what its own data declares below it: lawful.
-D  a name in an initial value written through a path (`\\name`, `name\\…`): lawful. Paths in code are not reported.
-E  `catch` and other operators with an order of their own: lawful; not reported.
-F  code names, bare, what is written below on an outer level, or a local before its declaration: a list for fable_pc, untouched.
+A       a bare name in an initial value, written below on the same level
+B       the same under `@`
+A-type  the TYPE of a field names a Structure of the same level written below
+U       (lawful, for the second column) a bare name in an initial value whose declaration stands on a level above, written below
+U-type  (lawful) the same for the TYPE of a field
 
-The names of a path after its first step, the input named on the left of `:=` in a call, and the TYPE of a declaration are not asked.
-A program's text inside a string of a test and whatever is not translated is not seen.
+Not counted: paths, anything a level above, statements that are not declarations (a method's locals before declaration the translator
+refuses already; a call in root code to a method written below is not looked for). A text inside a string and what is not translated is not seen.
 
     python3 count.py <folder lmx-dev/kernel-3/kernel of a base tree>
 """
@@ -84,7 +83,24 @@ added = lines(16,
 text = text.replace(anchor, anchor + added)
 
 # the second count: a walk of the whole graph at the root, once; the names are asked of the walk's own scan of a level
-method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `declared`, at cell seen of level, leads to; 0 where none
+method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit defines a method of that name (the walk's scan of declarations does not see one)
+        state_method_named_to_int:
+            state :@WalkState
+            level :@KernelLmx
+            named :@KernelLmx
+            limit :size_t
+            return: int
+            found:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) level\storage)
+                seen :size_t 0U
+                while: seen < length(level) && seen < limit
+                    if: Names\arena_slot\lookup(arena cells + seen) = named && UnitDeclarations\arena_slot_to_int\is_method(arena cells + seen) != 0
+                        return: 1
+                    seen := seen + 1U
+                return: 0
+        ---
+        # COUNTING ONLY: the Structure that the TYPE of the field `declared`, at cell seen of level, leads to; 0 where none
         state_type_model_to_ref_lmx:
             state :@WalkState
             level :@KernelLmx
@@ -106,103 +122,7 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
                     return: (cast: (@KernelLmx) 0)
                 return: Walk\state_model_to_ref_lmx\of_type(state met\type 0)
         ---
-        # COUNTING ONLY: the TYPE of a declaration names a Structure defined further on (fable_pc, 29 December: under the rule, class A-type); a
-        # circle (the Structure leads back by its own TYPEs) is marked: it is mended by a path `:@\Later`, never by a move
-        state_type_below_to_int:
-            state :@WalkState
-            level :@KernelLmx
-            seen :size_t
-            declared :@KernelLmx
-            model :@KernelLmx
-            depth :size_t
-            return: int
-            noted:
-                arena :@KernelArena state\arena
-                logged :@char c.getenv("LMX_AXES_LOG")
-                if: logged = 0 || declared = 0 || level = 0
-                    return: 0
-                target :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state level seen declared)
-                if: target = 0
-                    return: 0
-                here :@KernelLmx level
-                placed :size_t seen
-                climbed :size_t 0U
-                while: here != 0 && climbed < 64U
-                    if: here = target
-                        return: 0
-                    if: target\parent = here
-                        where_defined :size_t Records\arena_list_child_to_size_t\position(arena here target)
-                        if: where_defined <= placed
-                            return: 0
-                        circle :int Walk\state_type_below_to_int\reaches(state level seen declared target 0U)
-                        sink :@c.FILE c.fopen(logged "a")
-                        if: sink = 0
-                            return: 0
-                        column :@char "A-type"
-                        if: circle != 0
-                            column := "A-type-circle"
-                        c.fprintf(sink "NAMES|%s|" column)
-                        if: here = level
-                            c.fputs("0|" sink)
-                        else:
-                            c.fputs("outer|" sink)
-                        of_level :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
-                        if: of_level != 0
-                            c.fprintf(sink "%.*s" (cast: (int) length(of_level)) (cast: (@char) of_level\storage))
-                        c.fprintf(sink "|%.*s|" (cast: (int) length(declared)) (cast: (@char) declared\storage))
-                        of_target :@KernelLmx Names\arena_address\lookup(arena (cast: (@) target))
-                        if: of_target != 0
-                            c.fprintf(sink "%.*s" (cast: (int) length(of_target)) (cast: (@char) of_target\storage))
-                        c.fprintf(sink "|%s|\n" c.getenv("PWD"))
-                        c.fclose(sink)
-                        return: 0
-                    upper :@KernelLmx here\parent
-                    if: upper != 0
-                        placed := Records\arena_list_child_to_size_t\position(arena upper here)
-                    here := upper
-                    climbed := climbed + 1U
-                return: 0
-            # 1 where model holds a field whose TYPE leads back to level
-            reaches:
-                arena :@KernelArena state\arena
-                if: depth > 6U || model = 0 || Records\value\type_of((cast: (@byte) model)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                cells :@@ (cast: (@@) model\storage)
-                walked :size_t 0U
-                while: walked < length(model)
-                    member :@KernelLmx 0
-                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + walked @member) = 0
-                        member := 0
-                        if: Printer\arena_place\field(arena cells + walked) = Printer\field\record
-                            member := Names\arena_slot\lookup(arena cells + walked)
-                    if: member != 0
-                        onward :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state model walked member)
-                        if: onward != 0 && onward != model
-                            if: onward = level
-                                return: 1
-                            if: Walk\state_type_below_to_int\reaches(state level seen declared onward depth + 1U) != 0
-                                return: 1
-                    walked := walked + 1U
-                return: 0
-        ---
-        # COUNTING ONLY: 1 where a cell of the data before limit defines a method of that name (the walk's scan of declarations does not see one)
-        state_method_named_to_int:
-            state :@WalkState
-            level :@KernelLmx
-            named :@KernelLmx
-            limit :size_t
-            return: int
-            found:
-                arena :@KernelArena state\arena
-                cells :@@ (cast: (@@) level\storage)
-                seen :size_t 0U
-                while: seen < length(level) && seen < limit
-                    if: Names\arena_slot\lookup(arena cells + seen) = named && UnitDeclarations\arena_slot_to_int\is_method(arena cells + seen) != 0
-                        return: 1
-                    seen := seen + 1U
-                return: 0
-        ---
-        # COUNTING ONLY: an initial value of DATA that names what is declared only below it on the same level (classes A, B, D)
+        # COUNTING ONLY (the author, 29 December): a name of the SAME level written below; all that stands a level above is seen on every side
         state_names_below_to_int:
             state :@WalkState
             level :@KernelLmx
@@ -230,27 +150,20 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
                         if: Printer\arena_place\field(arena cells + seen) = Printer\field\record
                             field_name := Names\arena_slot\lookup(arena cells + seen)
                     if: field_name != 0
-                        typed_noted :int Walk\state_type_below_to_int\noted(state level seen field_name)
+                        typed_noted :int Walk\state_names_below_to_int\typed(state level 0U seen field_name)
                     child :@KernelLmx (cast: (@KernelLmx) (cells + seen)@)
                     if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena)
                         held_name :@KernelLmx 0
                         declaration :int 0
                         if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + seen @held_name) != 0 && held_name != 0
                             declaration := 1
-                        code :int 0
-                        if: declaration = 0 && UnitDeclarations\arena_slot_to_int\is_method(arena cells + seen) != 0
-                            if: Unit\state_slot_to_int\holds_method(state cells + seen) = 0 && Walk\state_cell_check_to_int\form(state cells + seen) = 0
-                                code := 1
-                        if: code != 0
-                            coded :int Walk\state_code_names_to_int\scanned(state child)
-                        else:
-                            if: declaration != 0 && length(child) > 2U
-                                parts :@@ (cast: (@@) child\storage)
-                                part :size_t 2U
-                                while: part < length(child)
-                                    noted :int Walk\state_names_below_to_int\used(state level 0U seen held_name 0 cells + seen 0 parts + part 0 0U)
-                                    part := part + 1U
-                            inner :int Walk\state_names_below_to_int\counted(state child depth + 1U)
+                        if: declaration != 0 && length(child) > 2U
+                            parts :@@ (cast: (@@) child\storage)
+                            part :size_t 2U
+                            while: part < length(child)
+                                noted :int Walk\state_names_below_to_int\used(state level 0U seen held_name 0 cells + seen 0 parts + part 0 0U)
+                                part := part + 1U
+                        inner :int Walk\state_names_below_to_int\counted(state child depth + 1U)
                     seen := seen + 1U
                 return: 0
             # one value cell of the declaration at position `at` of level. kind: 0 ordinary, 1 a field step of a path, 2 the head of a longer path,
@@ -298,7 +211,7 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
             # kind: 1 under `@`, 10 written through a path
             asked:
                 arena :@KernelArena state\arena
-                if: named = 0 || declared = 0 || named = declared
+                if: named = 0 || declared = 0 || named = declared || kind / 10 = 1
                     return: 0
                 kept_wanted :@KernelLmx state\wanted
                 kept_found :@KernelLmx state\found
@@ -316,7 +229,36 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
                     Walk\state_container_limit_into_to_int\scan(state level (cast: (size_t) -1) @everywhere)
                     if: everywhere\hits = 0 && Walk\state_method_named_to_int\found(state level named (cast: (size_t) -1)) != 0
                         everywhere\hits := 1
-                if: above\hits != 0 || everywhere\hits = 0
+                upward :int 0
+                if: above\hits = 0 && everywhere\hits = 0
+                    inner_level :@KernelLmx level
+                    upper_level :@KernelLmx level\parent
+                    steps :size_t 0U
+                    while: upper_level != 0 && steps < 64U
+                        stop_at :size_t (cast: (size_t) -1)
+                        up_cells :@@ (cast: (@@) upper_level\storage)
+                        turn :size_t 0U
+                        while: turn < length(upper_level)
+                            if: (cast: (@KernelLmx) (up_cells + turn)@) = inner_level
+                                stop_at := turn + 1U
+                            turn := turn + 1U
+                        early :c.NameHit sys.c\zero(c.NameHit)
+                        early\level := 2
+                        state\found := 0
+                        Walk\state_container_limit_into_to_int\scan(state upper_level stop_at @early)
+                        if: early\hits != 0 || Walk\state_method_named_to_int\found(state upper_level named stop_at) != 0
+                            break
+                        later :c.NameHit sys.c\zero(c.NameHit)
+                        later\level := 2
+                        state\found := 0
+                        Walk\state_container_limit_into_to_int\scan(state upper_level (cast: (size_t) -1) @later)
+                        if: later\hits != 0 || Walk\state_method_named_to_int\found(state upper_level named (cast: (size_t) -1)) != 0
+                            upward := 1
+                            break
+                        inner_level := upper_level
+                        upper_level := upper_level\parent
+                        steps := steps + 1U
+                if: above\hits != 0 || (everywhere\hits = 0 && upward = 0)
                     state\wanted := kept_wanted
                     state\found := kept_found
                     return: 0
@@ -350,8 +292,8 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
                 letter :@char "A"
                 if: kind % 10 = 1
                     letter := "B"
-                if: kind / 10 = 1
-                    letter := "D"
+                if: upward != 0
+                    letter := "U"
                 c.fprintf(sink "NAMES|%s|" letter)
                 if: outer_of = 0
                     c.fputs("0|" sink)
@@ -382,220 +324,47 @@ method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `
                 c.fputc('\n' sink)
                 c.fclose(sink)
                 return: 0
-        ---
-        # COUNTING ONLY: a bare name in a method's code that is declared only further on (classes C, F)
-        state_code_names_to_int:
-            state :@WalkState
-            method :@KernelLmx
-            names :@@KernelLmx
-            count :@size_t
-            top :size_t
-            value :@@
-            input :int
-            deep :size_t
-            named :@KernelLmx
-            return: int
-            scanned:
+            # the TYPE of the field `declared`, at cell at of level, names a Structure written below it: of this level (A-type) or of a level above (U-type)
+            typed:
                 arena :@KernelArena state\arena
-                cells :@@ (cast: (@@) method\storage)
-                list :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(4096U sizeof(@)))
-                if: list = 0
+                logged :@char c.getenv("LMX_AXES_LOG")
+                if: logged = 0 || declared = 0 || level = 0
                     return: 0
-                list_count :size_t 0U
-                seen :size_t 0U
-                while: seen < length(method)
-                    field_name :@KernelLmx 0
-                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + seen @field_name) = 0
-                        field_name := 0
-                        if: Printer\arena_place\field(arena cells + seen) = Printer\field\record
-                            field_name := Names\arena_slot\lookup(arena cells + seen)
-                    if: field_name != 0
-                        typed_noted :int Walk\state_type_below_to_int\noted(state method seen field_name)
-                    noted :int Walk\state_code_names_to_int\used(state method list @list_count seen cells + seen 0 0U)
-                    kept :int Walk\state_code_names_to_int\declare(state method list @list_count seen cells + seen 0)
-                    seen := seen + 1U
-                Memory\address\free(list)
-                return: 0
-            # one cell of the statement number top. input: 1 an argument of a call (the left of `:=` names an input), 2 a step of a path after its
-            # first; 3 (declare) an `name := value` of `T: a := x, b := y`. What a block declares stands only inside it: the count goes back on leaving
-            used:
-                arena :@KernelArena state\arena
-                if: deep > 80U || value = 0
+                target :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state level at declared)
+                if: target = 0
                     return: 0
-                word :@KernelLmx Names\arena_slot\lookup(arena value)
-                below :@KernelLmx (cast: (@KernelLmx) value@)
-                if: below != 0 && Records\value\type_of((cast: (@byte) below)) = Types\arena_to_ref_lmx\structure(arena)
-                    path :int 0
-                    assigns :int 0
-                    calling :int 0
-                    typed :int 0
-                    if: word != 0 && (Printer\arena_name_word\equals(arena word "catch") != 0 || Printer\arena_name_word\equals(arena word "catch:") != 0)
-                        return: 0
-                    if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0
-                        path := 1
-                    if: word != 0 && Printer\arena_name_word\equals(arena word ":=") != 0
-                        assigns := 1
-                    # `T: a := x, b := y` declares a and b; the Frame of such a line is named `T`
-                    if: word != 0 && length(word) > 1U
-                        if: Printer\arena_name\composite(arena word) != 0 || ((cast: (@char) word\storage))[0U] = '@'
-                            typed := 3
-                    if: word != 0 && (Printer\arena_name_word\equals(arena word "int") != 0 || Printer\arena_name_word\equals(arena word "size_t") != 0 || Printer\arena_name_word\equals(arena word "char") != 0 || Printer\arena_name_word\equals(arena word "longlong") != 0 || Printer\arena_name_word\equals(arena word "ulonglong") != 0 || Printer\arena_name_word\equals(arena word "long") != 0 || Printer\arena_name_word\equals(arena word "uint") != 0 || Printer\arena_name_word\equals(arena word "byte") != 0 || Printer\arena_name_word\equals(arena word "double") != 0)
-                        typed := 3
-                    start :size_t 0U
-                    local_name :@KernelLmx 0
-                    if: Builder\arena_place_declared_to_ref_lmx\head(arena value @local_name) != 0 && local_name != 0
-                        start := 2U
-                    else:
-                        if: path = 0 && assigns = 0 && typed = 0 && input != 2 && word != 0
-                            asked_head :int Walk\state_code_names_to_int\asked(state method names count top value 0 0U word)
-                    entry :size_t count@
-                    items :@@ (cast: (@@) below\storage)
-                    item :size_t start
-                    while: item < length(below)
-                        holds :@KernelLmx (cast: (@KernelLmx) items[item])
-                        nested :int 1
-                        if: holds = 0 || Records\value\type_of((cast: (@byte) holds)) != Types\arena_to_ref_lmx\structure(arena)
-                            nested := 0
-                        skipped :int 0
-                        handed :int calling
-                        if: path != 0
-                            if: nested = 0
-                                skipped := 1
-                            if: item > 0U
-                                handed := 2
-                        # the left of a nested `:=` is mostly the name of an input of the callee; only a statement of the method writes to a place
-                        if: assigns != 0 && item = 0U && deep != 0U && nested = 0
-                            skipped := 1
-                        if: skipped = 0
-                            noted :int Walk\state_code_names_to_int\used(state method names count top items + item handed deep + 1U)
-                        kept :int Walk\state_code_names_to_int\declare(state method names count top items + item typed)
-                        item := item + 1U
-                    # (what a `T: a := x` line declares stands on for the lines below it)
-                    if: typed = 0
-                        count@ := entry
-                    return: 0
-                if: input = 2 || word = 0 || Printer\arena_place\field(arena value) != Printer\field\atom
-                    return: 0
-                bare :@KernelLmx word
-                if: length(word) > 1U && ((cast: (@char) word\storage))[length(word) - 1U] = '['
-                    bare := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                return: Walk\state_code_names_to_int\asked(state method names count top value 0 0U bare)
-            declare:
-                arena :@KernelArena state\arena
-                if: value = 0
-                    return: 0
-                added :@KernelLmx 0
-                cell_kind :int Printer\arena_place\field(arena value)
-                if: cell_kind = Printer\field\declaration || cell_kind = Printer\field\record
-                    added := Names\arena_slot\lookup(arena value)
-                if: cell_kind = Printer\field\frame || cell_kind = Printer\field\group
-                    local_head :@KernelLmx 0
-                    if: Builder\arena_place_declared_to_ref_lmx\head(arena value @local_head) != 0
-                        added := local_head
-                    if: added = 0 && input = 3
-                        pair :@KernelLmx (cast: (@KernelLmx) value@)
-                        pair_word :@KernelLmx Names\arena_slot\lookup(arena value)
-                        if: pair != 0 && pair_word != 0 && Printer\arena_name_word\equals(arena pair_word ":=") != 0 && length(pair) != 0U
-                            added := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
-                if: added != 0 && count@ < 4096U
-                    names[count@] := added
-                    count@ := count@ + 1U
-                return: 0
-            asked:
-                arena :@KernelArena state\arena
-                if: named = 0
-                    return: 0
-                have :size_t 0U
-                while: have < count@
-                    if: names[have] = named
-                        return: 0
-                    have := have + 1U
-                kept_wanted :@KernelLmx state\wanted
-                kept_found :@KernelLmx state\found
-                state\wanted := named
-                letter :@char 0
-                here :c.NameHit sys.c\zero(c.NameHit)
-                here\level := 2
-                state\found := 0
-                Walk\state_container_limit_into_to_int\scan(state method top + 1U @here)
-                settled :int (cast: (int) (here\hits != 0))
-                if: settled = 0
-                    whole :c.NameHit sys.c\zero(c.NameHit)
-                    whole\level := 2
-                    state\found := 0
-                    Walk\state_container_limit_into_to_int\scan(state method (cast: (size_t) -1) @whole)
-                    if: whole\hits != 0
-                        settled := 1
-                        letter := "F"
-                inside :@KernelLmx method
-                holder :@KernelLmx method\parent
-                own :int 1
+                here :@KernelLmx level
+                placed :size_t at
                 climbed :size_t 0U
-                while: settled = 0 && holder != 0 && climbed < 64U
-                    held_cells :@@ (cast: (@@) holder\storage)
-                    limit_in :size_t (cast: (size_t) -1)
-                    look :size_t 0U
-                    while: look < length(holder)
-                        if: (cast: (@KernelLmx) (held_cells + look)@) = inside
-                            limit_in := look + 1U
-                        look := look + 1U
-                    near :c.NameHit sys.c\zero(c.NameHit)
-                    near\level := 2
-                    state\found := 0
-                    Walk\state_container_limit_into_to_int\scan(state holder limit_in @near)
-                    if: near\hits = 0 && Walk\state_method_named_to_int\found(state holder named limit_in) != 0
-                        near\hits := 1
-                    if: near\hits != 0
-                        settled := 1
-                    else:
-                        far :c.NameHit sys.c\zero(c.NameHit)
-                        far\level := 2
-                        state\found := 0
-                        Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @far)
-                        if: far\hits = 0 && Walk\state_method_named_to_int\found(state holder named (cast: (size_t) -1)) != 0
-                            far\hits := 1
-                        if: far\hits != 0
-                            settled := 1
-                            letter := "F"
-                            if: own != 0
-                                letter := "C"
-                    own := 0
-                    inside := holder
-                    holder := holder\parent
+                while: here != 0 && climbed < 64U
+                    if: here = target
+                        return: 0
+                    if: target\parent = here
+                        where_defined :size_t Records\arena_list_child_to_size_t\position(arena here target)
+                        if: where_defined <= placed
+                            return: 0
+                        sink :@c.FILE c.fopen(logged "a")
+                        if: sink = 0
+                            return: 0
+                        column :@char "A-type"
+                        if: here != level
+                            column := "U-type"
+                        c.fprintf(sink "NAMES|%s|0|" column)
+                        of_level :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
+                        if: of_level != 0
+                            c.fprintf(sink "%.*s" (cast: (int) length(of_level)) (cast: (@char) of_level\storage))
+                        c.fprintf(sink "|%.*s|" (cast: (int) length(declared)) (cast: (@char) declared\storage))
+                        of_target :@KernelLmx Names\arena_address\lookup(arena (cast: (@) target))
+                        if: of_target != 0
+                            c.fprintf(sink "%.*s" (cast: (int) length(of_target)) (cast: (@char) of_target\storage))
+                        c.fprintf(sink "|%s|\n" c.getenv("PWD"))
+                        c.fclose(sink)
+                        return: 0
+                    upper :@KernelLmx here\parent
+                    if: upper != 0
+                        placed := Records\arena_list_child_to_size_t\position(arena upper here)
+                    here := upper
                     climbed := climbed + 1U
-                state\wanted := kept_wanted
-                state\found := kept_found
-                if: letter = 0
-                    return: 0
-                sink :@c.FILE c.fopen(c.getenv("LMX_AXES_LOG") "a")
-                if: sink = 0
-                    return: 0
-                c.fprintf(sink "NAMES|%s|0|" letter)
-                of_data :@KernelLmx 0
-                if: method\parent != 0
-                    of_data := Names\arena_address\lookup(arena (cast: (@) method\parent))
-                if: of_data != 0
-                    c.fprintf(sink "%.*s\\" (cast: (int) length(of_data)) (cast: (@char) of_data\storage))
-                of_method :@KernelLmx Names\arena_address\lookup(arena (cast: (@) method))
-                if: of_method != 0
-                    c.fprintf(sink "%.*s" (cast: (int) length(of_method)) (cast: (@char) of_method\storage))
-                c.fprintf(sink "||%.*s|%s|" (cast: (int) length(named)) (cast: (@char) named\storage) c.getenv("PWD"))
-                one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
-                if: one != 0
-                    of_one :@@ (cast: (@@) one\storage)
-                    of_one[0] := ((cast: (@@) method\storage))[top]
-                    shown :@KernelLmx Writer\arena_structure\text(arena one)
-                    if: shown != 0
-                        chars :@char (cast: (@char) shown\storage)
-                        k :size_t 0U
-                        while: k < length(shown) && k < 200U
-                            if: chars[k] = '\n'
-                                c.fputc('~' sink)
-                            else:
-                                c.fputc((cast: (int) chars[k]) sink)
-                            k := k + 1U
-                c.fputc('\n' sink)
-                c.fclose(sink)
                 return: 0
         ---
 """

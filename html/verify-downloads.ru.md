@@ -2,7 +2,9 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](https://michael0xf.github.io/LMX/)
 
-Для каждого ZIP есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/229-r3/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
+Для [Commander 233-r1 с Клавой](read.html?doc=keyboard&lang=ru) доступны [контрольные суммы SHA-256](downloads/233-r1/SHA256SUMS). Эти два архива не подписаны. Совпадение суммы подтверждает целостность загрузки, но не удостоверяет издателя.
+
+Для каждого ZIP версии 229-r3 есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/229-r3/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r3-linux-x86_64.zip.sig

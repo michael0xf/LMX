@@ -2,7 +2,9 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/229-r3/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+[Commander 233-r1 with Klava](read.html?doc=keyboard&lang=en) has [SHA-256 checksums](downloads/233-r1/SHA256SUMS). Both archives are unsigned. Matching checksums verify download integrity but do not authenticate the publisher.
+
+Each 229-r3 ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/229-r3/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r3-linux-x86_64.zip.sig

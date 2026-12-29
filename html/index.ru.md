@@ -31,6 +31,7 @@
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
 13. <a id="downloads"></a>**Скачать LMX Commander** · [Подписи и контрольные суммы](verify-downloads.ru.md)
+    - **Commander 233-r1 с Клавой** · без подписи · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS) · [Как запустить](read.html?doc=keyboard&lang=ru)
     - Полная графическая версия — [Linux x86-64 · 229-r3 · ZIP 18,15 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · после распаковки 55,78 МБ
     - Полная графическая версия — [Windows x64 · 229-r3 · ZIP 16,53 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · после распаковки 50,10 МБ
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)

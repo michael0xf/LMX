@@ -2,6 +2,8 @@
 
 Клава — экранная клавиатура в графическом окне [LMX Commander](read.html?doc=commander&lang=ru). Выберите текстовый файл, например `notes.txt`, и откройте его по **F4**. Нажмите **Alt+K** или жёлтую кнопку **⌨** справа в поле поиска. Если панель слишком низкая для строки поиска, кнопка появится в заголовке. Клава займёт половину панели редактора. Курсор останется в тексте.
 
+В верхнем ряду справа **⌫** (Backspace) удаляет символ слева от курсора. Крайняя справа **Del** удаляет символ под курсором.
+
 [Размер и положение](#panel) · [Ввод в терминале](#terminal) · [Раскладки](#layouts) · [Символы](#symbols) · [Сочетания клавиш](#shortcuts) · [Опечатки](#typos)
 
 <a id="panel"></a>
@@ -86,6 +88,10 @@
 
 Чтобы подключить отдельного агента, задайте обе переменные окружения. В `LMX_KEYBOARD_URL` укажите адрес службы, в `LMX_KEYBOARD_MODEL` — имя модели. Если указана только одна переменная или одна из них пуста, корректор останется выключенным. Чтобы вернуться к настройкам чата, удалите обе переменные и перезапустите Commander.
 
-Клава входит в [графический Commander для Linux и Windows](verify-downloads.ru.md#commander). [Исходный код](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui).
+**Commander 233-r1 с Клавой** · без подписи · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS)
+
+Распакуйте папку целиком. В Linux запустите `./window/lmx_commander`, в Windows откройте `window\lmx_commander.exe`. Для работы в терминале выберите программу из папки `terminal`. В этих архивах есть SQLite. Для внешних клиентов баз данных и сетевого комплекта `mix` скачайте [полную версию](verify-downloads.ru.md#commander).
+
+[Исходный код](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/keyboard.lm2)
 
 [LMX Tools](read.html?doc=tools&lang=ru#applications) · [LMX Commander](read.html?doc=commander&lang=ru)

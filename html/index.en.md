@@ -31,6 +31,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 13. <a id="downloads"></a>**Download LMX Commander** · [Signatures and checksums](verify-downloads.en.md)
+    - **Commander 233-r1 with Klava** · unsigned · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS) · [How to run](read.html?doc=keyboard&lang=en)
     - Full graphical edition — [Linux x86-64 · 229-r3 · ZIP 18.15 MB](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · 55.78 MB unpacked
     - Full graphical edition — [Windows x64 · 229-r3 · ZIP 16.53 MB](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · 50.10 MB unpacked
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)

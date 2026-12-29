@@ -2,6 +2,8 @@
 
 Klava is the on-screen keyboard in the graphical version of [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the yellow **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
 
+At the right end of the top row, **⌫** (Backspace) removes the character before the cursor. The rightmost key, **Del**, removes the character under it.
+
 [Size and position](#panel) · [Terminal input](#terminal) · [Layouts](#layouts) · [Symbols](#symbols) · [Shortcuts](#shortcuts) · [Typos](#typos)
 
 <a id="panel"></a>
@@ -86,6 +88,10 @@ Eligible words contain 5–32 lowercase letters from one alphabet and at least o
 
 To use a separate agent, set both environment variables. Use `LMX_KEYBOARD_URL` for the service address and `LMX_KEYBOARD_MODEL` for the model name. If only one variable is set or either is empty, correction stays off. To use the chat settings again, unset both variables and restart Commander.
 
-Klava comes with [graphical Commander for Linux and Windows](verify-downloads.en.md#commander). [Source code](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui).
+**Commander 233-r1 with Klava** · unsigned · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS)
+
+Extract the entire folder. On Linux run `./window/lmx_commander`. On Windows open `window\lmx_commander.exe`. For terminal mode run the program in `terminal`. These archives include SQLite. For external database clients and the `mix` networking kit, download the [full edition](verify-downloads.en.md#commander).
+
+[Source code](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/keyboard.lm2)
 
 [LMX Tools](read.html?doc=tools&lang=en#applications) · [LMX Commander](read.html?doc=commander&lang=en)

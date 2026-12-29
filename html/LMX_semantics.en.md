@@ -2603,7 +2603,7 @@ Merge copies the complete used graph, including required references and lexical 
 
 If Holder contains a reference to Model, `(merge(@Model @Holder))` directs the copied reference to the established copy of Model. It does not retain the original mutable Model or create a third independent copy. An ordinary `Struct1: Struct2` contains a reference occurrence, which is copied as a reference relationship rather than treated as a textual subtree.
 
-The group collecting the result is an ordinary LMX Array. Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure. To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot alone. Receiving the fields into another DATA namespace preserves the method’s parent and lexical scope.
+The group collecting the result is an ordinary LMX Array. Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure. To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot alone. An assignment by a path, such as `m\link := @Other`, replaces no slot: it changes the copied record, and a method of the copy sees the new value. Receiving the fields into another DATA namespace preserves the method’s parent and lexical scope.
 
 Mutable used graph material receives distinct storage, with two retention rules:
 

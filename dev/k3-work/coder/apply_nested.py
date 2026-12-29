@@ -54,6 +54,12 @@ swap(r'''        ---
                     name :@KernelLmx Names\arena_slot\lookup(arena operands)
                     if: name = 0 || Walk\state_name_to_ref_lmx\structure(state name) != 0
                         return: 0
+                    # the name of a Structure that holds the method is no variable: `Program\plain\fa` inside Program
+                    above :@KernelLmx state\group
+                    while: above != 0
+                        if: Names\arena_address\lookup(arena (cast: (@) above)) = name
+                            return: 0
+                        above := above\parent
                     kept_wanted :@KernelLmx state\wanted
                     kept_found :@KernelLmx state\found
                     state\wanted := name
@@ -187,6 +193,9 @@ swap(r'''                        element_outcome :int 0
                         if: required_model != 0 && Walk\state_admission_to_int\admits(state required_model (cast: (@@) element_cells[stored])) = 0
                             LowerOut\text_to_int\release(element_text)
                             Memory\address\free(element_cells)
+                            # what was noted on the way here (the square, as an expression) is not the reason
+                            state\form := 0
+                            state\form_sentence := 0
                             state\wanted := name
                             return: Walk\state_form_to_int\note(state "an element of an Array takes a target of its Model's own layout: this one is not told to be one" 0)
                         element_outcome :int 0
@@ -209,7 +218,7 @@ swap(r'''                        if: target_model != 0 && Walk\state_admission_t
 swap(r'''                        block_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
                         if: block_model != 0 && Walk\state_model_path_to_ref_lmx\blocks(state block_model holder) != 0
 ''', r'''                        block_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
-                        if: block_model != 0 && Walk\arena_type_to_int\pointer(arena state\found) != 0 && Walk\state_model_path_to_ref_lmx\blocks(state block_model holder) != 0
+                        if: block_model != 0 && Walk\state_reference_to_ref_lmx\model(state holder) != 0 && Walk\state_model_path_to_ref_lmx\blocks(state block_model holder) != 0
 ''', "reference only")
 io.open(path, "w", encoding="utf-8", newline="").write(s)
 print("ok a step through a reference loads")

@@ -31,3 +31,5 @@ Judges: a copy and a made Thread read their own data; the table answers as befor
 - A program built over the kernel: one table of bases or two.
 
 **coder's slice 1a (order of fields), the same kind of addressing:** target known at translation (a local declared `@S`): the offset from S, a translation constant; target known only at run (parameter, reassigned local, element, graph field, result): the field is found by name once a target, the found address and the target are held in the frame, found again when the target changes (the rule of 26 December). Nothing is written into the graph. The place stays «instance address + offset».
+
+**Where the offsets come from for another structure (the author, 29 December; docs/DECISIONS.md#graph-holds-addresses-not-names):** «С каких пор код собранный для одной структуры не будет работать на другой такой же при известных ему смещениях????», «Смещения даёт таблица соответствия после satisfies !!! Всё!!!». For 72.2/72.4: a structure of the same layout takes the code's offsets as they are; a structure known only at run takes them from the correspondence table that `satisfies` gives (coder's slice 1a is that case).

@@ -4395,3 +4395,31 @@ an intern through `work` finds the spelling in the graph's arena first and adds 
 graph's arena behind it in the chain of contexts. T2's table: dev/k3-work/mac-sonnet/t2/T2-TABLE.tsv (0edaea69d), 303
 places: work 197, product 35, the interpreter's 59, to be checked 12. Instances: mac-opus's
 `instance_owner_to_ref_lmx\merged` over merge's maker; both byte makers gone; generations and rows running.
+
+**Section 107, the third silent sharing, `First := Second`, and an Array of Structures handed by value (29 Dec ~05:20;
+Opus and mac-opus; D where marked; nothing run by me).**
+Found by mac-opus in the code, run by Opus (interpreter, 230–232): after `First := Second`, both with a nested
+`detail`, a write to `First\detail\n` changes Second; the same in the copy held before a group assignment and in
+`(xs ys) := (ys xs)`. mac-opus's mend, accepted: values field by field to any depth, a pointer stays a pointer,
+methods are not overwritten; a snapshot, not merge. Grounds: semantics #group-assign — «A bare name of a declared
+Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by
+position»; the consumer «obtains and retains every demanded RHS value … before the first store». A nested declared
+Structure on both sides is the same sentence again. Rows asked: a method between two value fields; two levels.
+**`f(xs :[2]Model)` given an Array (D, mine; not for 232; told to the author as a consequence):** semantics ru :3723
+«Поле DATA типа Array создаётся по собственным правилам; последующий аргумент-массив копирует элементы в уже
+существующее хранилище этого поля. Для передачи ссылки служит совместимый указательный формал»; :1602 «An Array formal
+receives copied elements; a pointer formal retains a shared target». So the formal is the call's own Array, made by
+its declaration — its elements are new instances of its own (the author's order) — and the actual's elements are
+assigned into them by the group assignment above. A write inside f is not seen outside, whether the caller's elements
+were instances or references; nobody tells them apart at the formal. The caller's Structures are reached by
+`xs :@[]Model` or `xs :[]@Model`. Where the kernel needs «instance or reference» (printer, `sys.toLmx`), the mark is
+the parent. Cost: n instances by merge's road and n group assignments at each call by value; making each instance
+straight from the actual's element is a later optimization with numbers.
+
+**Section 107, turned by the author at once (29 Dec ~05:30, my chat, word for word):** «independent надо делать, если
+нужны буфера такие». My consequence for `f(xs :[2]Model)` (the formal owns new instances and takes values) is
+WITHDRAWN. An Array of Structures handed by value keeps the ordinary passing the kernel has today (9.3.3: «Переданный
+Array сохраняет размеры и обычный способ передачи»); a method that needs buffers of its own asks for them by
+`independent` (ru :1686: «создаёт корень с parent = 0, сохраняя его поля и внутренние связи»). Nothing is built; a
+probe of what the kernel does with `independent:` on such a formal is asked of Opus, not for 232. The part on
+`First := Second` stands.

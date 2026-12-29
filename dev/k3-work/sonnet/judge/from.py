@@ -9,20 +9,24 @@ for line in subprocess.run(["nm", "-n", "--defined-only", sys.argv[1]], capture_
 starts = [a for a, n in table]
 shapes = collections.Counter()
 size = collections.Counter()
-for line in open(sys.argv[2], encoding="utf-8", errors="replace"):
+# a walk ends with its line `GAPS unreached by kind`: the lines of the last walk are those behind the walk before it
+lines = open(sys.argv[2], encoding="utf-8", errors="replace").read().split("\n")
+ends = [i for i, line in enumerate(lines) if "GAPS unreached by kind" in line]
+for line in lines[(ends[-2] + 1 if len(ends) > 1 else 0):]:
     if not line.startswith("GAP_FROM "):
         continue
     words = line.split()
     chain = []
-    for word in words[3:]:
+    inside = int(words[2]) != int(words[1]) or int(words[3]) != 0
+    for word in words[4:]:
         if not word.startswith("0x"):
             chain.append(word)
             continue
         i = bisect.bisect_right(starts, int(word, 16)) - 1
         name = table[i][1] if i >= 0 else word
-        if not name.startswith(("lm_", "Arena_", "Records_arena_description", "Graph_arena_parent_count", "Types_arena_family")):
+        if not name.startswith(("lm_", "Arena_arena_count_alignment")):
             chain.append(name)
-    key = " < ".join(chain[:5])
+    key = ("part of an allocation: " if inside else "") + " < ".join(chain[:6])
     shapes[key] += 1
     size[key] += int(words[1])
 for key, count in shapes.most_common():

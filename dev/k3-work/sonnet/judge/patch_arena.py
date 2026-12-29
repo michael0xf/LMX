@@ -127,10 +127,10 @@ static void lm_note_alloc(void * arena, void * p, size_t n) {
 static void lm_from(const void * a, uintptr_t at, size_t len) {
     for (size_t i = lm_an; i-- > 0; )
         if (lm_allocs[i].arena == a && lm_allocs[i].p <= at && at < lm_allocs[i].p + lm_allocs[i].n) {
-            printf("GAP_FROM %zu %zu", len, lm_allocs[i].n);
+            printf("GAP_FROM %zu %zu %zu", len, lm_allocs[i].n, (size_t) (at - lm_allocs[i].p));
             for (int k = 0; k < 8 && lm_allocs[i].from[k]; k++) printf(" %p", lm_allocs[i].from[k]);
             printf("\\n"); return; }
-    printf("GAP_FROM %zu 0 unknown\\n", len);
+    printf("GAP_FROM %zu 0 0 unknown\\n", len);
 }
 static void lm_mark(const void * at, size_t bytes) {
     lm_cm * c = at ? lm_cm_of((uintptr_t) at) : 0;
@@ -219,6 +219,10 @@ static void lm_gaps(KernelArena * a, KernelRootFields * r, uintptr_t * queue, si
                     if (rf->family == fam_struct && rf->bytes && *rf->bytes) {
                         printf(" structure length=%zu parent_reached=%d", rec->length, rec->parent ? lm_has(seen, (uintptr_t) rec->parent) : -1);
                         for (size_t q = 0; q < rec->length && q < 4; q++) { uintptr_t w = ((uintptr_t *) rec->storage)[q]; printf(" cell%zu_reached=%d", q, w ? lm_has(seen, w) : -1); }
+                    } else if (rf->family == fam_chars) {
+                        printf(" characters length=%zu parent_reached=%d text=\"", rec->length, rec->parent ? lm_has(seen, (uintptr_t) rec->parent) : -1);
+                        for (size_t q = 0; q < rec->length && q < 60; q++) { unsigned char ch = ((unsigned char *) rec->storage)[q]; putchar(ch >= 32 && ch < 127 ? ch : '.'); }
+                        printf("\"");
                     } else printf(" value bytes=%zu", rf->bytes ? *rf->bytes : 0);
                     printf("\\n");
                 }

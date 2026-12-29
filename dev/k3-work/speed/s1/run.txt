@@ -1,0 +1,154 @@
+== tg2 callgrind exit 2 total 5259281077
+-- self
+586,966,007 (11.16%)  l_Names_arena_slot_lookup
+248,400,095 ( 4.72%)  l_Builder_arena_root_from_graph
+191,008,552 ( 3.63%)  l_Operations_list_name_to_ref_sign_row
+161,311,731 ( 3.07%)  l_Text_value_is_word_byte
+139,408,931 ( 2.65%)  l_Arena_arena_count_alignment_owner_behind
+132,658,864 ( 2.52%)  l_Reader_state_at_stop_to_size_t_closer
+127,458,722 ( 2.42%)  l_Names_text_count_to_size_t_hash
+127,358,438 ( 2.42%)  l_Arena_arena_count_alignment_owner_behind
+124,554,001 ( 2.37%)  ./malloc/./malloc/malloc.c:_int_malloc
+120,529,309 ( 2.29%)  l_Printer_arena_place_field
+119,842,160 ( 2.28%)  l_Names_name_table_text_find
+117,750,022 ( 2.24%)  l_Printer_arena_name_word_equals
+-- with callees
+5,259,006,495 (99.99%)  ???:(below main)
+5,259,006,483 (99.99%)  ./csu/../csu/libc-start.c:__libc_start_main@@GLIBC_2.34
+5,259,005,486 (99.99%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main)
+5,259,003,915 (99.99%)  main
+5,259,003,915 (99.99%)  main
+5,257,107,192 (99.96%)  l_Stub_load_graph
+5,257,102,658 (99.96%)  l_Stub_program_to_ref_lmx_read
+4,607,369,203 (87.60%)  l_L1Graph_arena_bytes_count_refusal_read
+3,465,571,731 (65.89%)  l_Reader_arena_source_count_read
+3,465,571,717 (65.89%)  l_Reader_arena_source_count_list_read
+3,416,744,054 (64.97%)  l_Reader_state_to_int_run
+3,416,052,997 (64.95%)  l_Reader_state_to_int_line
+3,308,331,319 (62.90%)  l_Reader_state_run_first_indent_stop_end_t
+2,853,155,441 (54.25%)  l_Reader_state_stop_to_int_elements
+2,810,075,781 (53.43%)  l_Reader_state_at_stop_to_int_element
+1,299,734,027 (24.71%)  l_Builder_arena_root_from_graph
+1,142,028,177 (21.71%)  l_Builder_arena_root_graph
+1,076,282,553 (20.46%)  l_Reader_state_at_stop_to_int_piece
+  929,329,085 (17.67%)  l_Reader_state_list_to_int_close
+  902,804,840 (17.17%)  l_Reader_state_list_to_ref_lmx_made
+  790,519,142 (15.03%)  l_Reader_state_at_stop_to_int_sign
+  620,152,386 (11.79%)  l_Names_arena_slot_lookup
+  562,177,443 (10.69%)  l_Reader_state_at_past_to_int_word
+  524,093,307 ( 9.97%)  l_Reader_state_at_stop_to_int_shut
+  486,213,578 ( 9.24%)  l_Reader_state_at_past_to_ref_byte_value
+  450,865,786 ( 8.57%)  l_Fold_list_to_int_run
+  450,631,103 ( 8.57%)  l_NativeRows_arena_root_from_to_to_int_bou
+  436,328,182 ( 8.30%)  l_NativeRows_arena_base_bytes_count_from_t
+  403,388,837 ( 7.67%)  l_Reader_state_level_first_to_int_enter
+  400,904,901 ( 7.62%)  l_Reader_state_level_first_to_int_reach
+  385,618,766 ( 7.33%)  l_Operations_list_name_to_int_infix
+  382,148,191 ( 7.27%)  l_Names_arena_address_record_bind
+  373,979,722 ( 7.11%)  l_Printer_arena_place_field
+  364,196,620 ( 6.92%)  l_Names_arena_bytes_count_intern
+  329,767,268 ( 6.27%)  l_Reader_state_at_past_to_ref_byte_atom
+  313,721,681 ( 5.97%)  l_Fold_list_values_slot_operand_to_int_fol
+  308,612,119 ( 5.87%)  l_Records_arena_description_source_write
+  295,645,634 ( 5.62%)  l_Records_arena_description_bytes_alignmen
+-- arenas at the peak
+released arenas: 16328, 118.0 MB in all, the greatest one 68.3 MB; peak of asked bytes at one time 104.8 MB (counts taken at 98.0 MB); notes lost 0
+askers	count	bytes	padding	owned
+Records_arena_description_parent_count_c < Arrays_arena_description_parent_count_so < RowTable_arena_kind_parent_next_width_ro	5	33718272	40	5
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_past_spelled_to_int	104468	19222112	24077	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create	472387	15116384	139506	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_open	51743	9520712	6230	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Operations_list_name_count_to_ref_lmx_ma	208882	3392664	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Reader_state_list_to_ref_lmx_made	189413	2950648	0	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_computed	14969	2754296	1146	0
+Records_arena_description_fresh < Reader_state_at_past_to_ref_byte_atom	304147	2433176	95150	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_declaration	12201	2244984	1028	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm	9252	1101764	9252	9252
+Literal_arena_family_type_source_record < Numbers_arena_text_count_to_ref_byte_aut	43313	519756	173252	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text	19216	614912	23726	0
+== kinds
+name rows                                    0     0.0 MB
+name tables                                  0     0.0 MB
+absent fillers                               0     0.0 MB
+Structures (header, storage)            920492    22.4 MB
+root rows of the Builder                     0     0.0 MB
+kernel tables                                0     0.0 MB
+values, texts, type records, rest       717989    76.3 MB
+all live                               1638481    98.7 MB
+== sonnets1 callgrind exit 2 total 8213409149
+-- self
+885,193,410 (10.78%)  l_Arena_head_address_count_to_ref_KernelCh
+567,778,861 ( 6.91%)  l_Names_arena_slot_lookup
+250,958,251 ( 3.06%)  l_Builder_arena_root_from_graph
+237,158,439 ( 2.89%)  l_Memory_cell_acquire
+210,193,417 ( 2.56%)  l_Arena_arena_count_alignment_owner_behind
+209,230,507 ( 2.55%)  l_RowTable_table_width_key_to_ref_ref_find
+203,741,277 ( 2.48%)  ./string/../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:__memset_avx2_unaligned_erms
+191,985,177 ( 2.34%)  l_Operations_list_name_to_ref_sign_row
+187,614,779 ( 2.28%)  l_Arena_arena_count_alignment_owner_behind
+163,758,952 ( 1.99%)  l_Names_text_count_to_size_t_hash
+162,163,071 ( 1.97%)  l_Text_value_is_word_byte
+133,683,388 ( 1.63%)  l_Reader_state_at_stop_to_size_t_closer
+-- with callees
+8,213,133,873 (100.0%)  ???:(below main)
+8,213,133,861 (100.0%)  ./csu/../csu/libc-start.c:__libc_start_main@@GLIBC_2.34
+8,213,132,864 (100.0%)  ./csu/../sysdeps/nptl/libc_start_call_main.h:(below main)
+8,213,131,293 (100.0%)  main
+8,213,131,293 (100.0%)  main
+8,211,217,999 (99.97%)  l_Stub_load_graph
+8,211,213,465 (99.97%)  l_Stub_program_to_ref_lmx_read
+7,611,578,442 (92.67%)  l_L1Graph_arena_bytes_count_refusal_read
+3,469,710,220 (42.24%)  l_Reader_arena_source_count_read
+3,469,710,206 (42.24%)  l_Reader_arena_source_count_list_read
+3,420,742,728 (41.65%)  l_Reader_state_to_int_run
+3,420,049,731 (41.64%)  l_Reader_state_to_int_line
+3,312,043,026 (40.32%)  l_Reader_state_run_first_indent_stop_end_t
+2,972,011,943 (36.18%)  l_Emit_from_to_root_to_ref_lmx_graph
+2,859,518,516 (34.82%)  l_Reader_state_stop_to_int_elements
+2,816,214,159 (34.29%)  l_Reader_state_at_stop_to_int_element
+1,297,605,845 (15.80%)  l_Builder_arena_root_from_graph
+1,295,981,352 (15.78%)  l_Arena_arena_address_owns_value
+1,246,816,638 (15.18%)  l_Arena_arena_address_count_owns
+1,136,484,119 (13.84%)  l_Builder_arena_root_graph
+1,107,479,016 (13.48%)  l_Arena_head_address_count_to_ref_KernelCh
+1,081,471,585 (13.17%)  l_Reader_state_at_stop_to_int_piece
+1,042,392,637 (12.69%)  l_Emit_emit_to_int_filled
+1,032,748,042 (12.57%)  l_Emit_emit_value_made_to_int_filled
+  920,647,040 (11.21%)  l_Reader_state_list_to_int_close
+  892,543,297 (10.87%)  l_Reader_state_list_to_ref_lmx_made
+  792,562,900 ( 9.65%)  l_Reader_state_at_stop_to_int_sign
+  707,978,773 ( 8.62%)  l_Emit_emit_value_to_int_met
+  693,941,034 ( 8.45%)  l_Names_arena_address_record_bind
+  602,658,100 ( 7.34%)  l_Names_arena_slot_lookup
+  602,502,984 ( 7.34%)  l_Emit_emit_to_int_referred
+  582,408,053 ( 7.09%)  l_Emit_emit_value_to_int_referred
+  563,336,000 ( 6.86%)  l_Reader_state_at_past_to_int_word
+  547,225,528 ( 6.66%)  l_Emit_emit_value_to_ref_byte_mapped
+  544,831,058 ( 6.63%)  l_Emit_emit_to_int_contained
+  518,784,589 ( 6.32%)  l_Reader_state_at_stop_to_int_shut
+  507,514,042 ( 6.18%)  l_Graph_arena_parent_count_create
+  493,306,490 ( 6.01%)  l_Records_arena_description_parent_count_c
+-- arenas at the peak
+released arenas: 16409, 176.1 MB in all, the greatest one 68.1 MB; peak of asked bytes at one time 125.9 MB (counts taken at 125.1 MB); notes lost 0
+askers	count	bytes	padding	owned
+Records_arena_description_parent_count_c < Arrays_arena_description_parent_count_so < RowTable_arena_kind_parent_next_width_ro	7	67280896	56	7
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create	917041	29345312	432081	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Emit_emit_value_to_ref_byte_record	388763	6428176	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Operations_list_name_count_to_ref_lmx_ma	235402	3836208	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Reader_state_list_to_ref_lmx_made	210589	3295672	0	0
+Records_arena_description_fresh < Reader_state_at_past_to_ref_byte_atom	341238	2729904	105084	0
+Records_arena_description_parent_count_c < Emit_emit_value_to_ref_byte_record < Emit_emit_to_int_created	18380	1409142	18471	18380
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm	10102	1207151	10102	10102
+Records_arena_description_parent_count_c < Arrays_arena_description_parent_count_so < Names_arena_table_to_int_widened_spellin	10	1015808	80	10
+Emit_emit_value_to_ref_byte_record < Emit_emit_to_int_created	69238	834939	38030	0
+Builder_arena_root_from_graph < Builder_arena_root_graph < L1Graph_arena_bytes_count_refusal_read	25770	824640	24124	0
+Literal_arena_family_type_source_record < Numbers_arena_text_count_to_ref_byte_aut	48901	586812	195596	0
+== kinds
+name rows                                    0     0.0 MB
+name tables                                  0     0.0 MB
+absent fillers                               0     0.0 MB
+Structures (header, storage)           1806718    44.2 MB
+root rows of the Builder                 25770     0.8 MB
+kernel tables                                0     0.0 MB
+values, texts, type records, rest       730173    81.5 MB
+all live                               2562661   126.6 MB

@@ -1,0 +1,10 @@
+OrProbe:
+    return: int
+    S:
+        a :int b
+        b :int 5
+        return: int
+        get:
+            return: a * 10 + b
+    run:
+        return: S\get()

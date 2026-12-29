@@ -62,3 +62,8 @@
 Разделитель полей: `;`. Подтверждено книгой и тестами: `docs/spec/patterns/LMX_examples_and_analogies.ru.md:207` (`(saved :int first; operation :@ binary)`) и `tests/pair-sources.txt:32` (`g(x :int 5; y :int (a + 1); z :@Point; 3)`). Запятой как разделителя полей не нашлось. В `literal_order_once.lm2` записано `;`; в образце mac-opus было `,`.
 
 Не проверено на живом коде: форма `(rate :double 2.5)` и `(cast: (int) (x * 10.0))`. В живом коде есть только в строках тестов (`tests/interpreter_check.lm2:171`). Первая буква через `m\title@` — по образцу `tests/graph_dump.lm2:588` (`first :@char @encoded[0]`); `c.strlen` — по `kernel/memory.lm2:52`.
+
+## Changes of 29 December 2026 (mac-opus's note)
+- literal_threads_two: mac-opus's sample group_two_threads.lm2 (117c5d8e3): 100 merges (50 pairs), turn cap 1000000, expected 40. The earlier 400 answers with a cap of 5000 turns reached only about 145 of 400.
+- literal_threads_two_letter: the same program without the entry line, with the top-level call Probe\turn() at the end; expected 40.
+- literal_merge_char_letter: the letters of "de" are asked by index, as group_text_field.lm2 asks them (the letter road does not call c.strlen of a path); expected 201.

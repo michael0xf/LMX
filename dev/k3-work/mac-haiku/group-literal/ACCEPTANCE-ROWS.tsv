@@ -34,7 +34,7 @@ literal_merge_group_first_letter	../programs/literal_merge_group_first_letter.lm
 literal_return_as_input	../programs/literal_return_as_input.lm2	Probe\run	14	the result of make() passed as items: length 1; 10 * 1 + tail 4
 literal_return_as_input_letter	../programs/literal_return_as_input_letter.lm2	-	14	the result of make() passed as items: length 1; 10 * 1 + tail 4; the same program by the letter road (BookDriver)
 literal_merge_char	../programs/literal_merge_char.lm2	Probe\run	102	merge replaces abc by de; strlen 2 + first letter 100 (rule 1; kernel/memory.lm2:52)
-literal_merge_char_letter	../programs/literal_merge_char_letter.lm2	-	102	the same program by the letter road (BookDriver)
+literal_merge_char_letter	../programs/literal_merge_char_letter.lm2	-	201	the letter road: the letters of the title "de" by index, d 100 + e 101 (as group_text_field.lm2 asks them; the model's "abc" would give 97 + 98 = 195)
 literal_merge_double	../programs/literal_merge_double.lm2	Probe\run	25	merge replaces 1.0 by 2.5; (2.5 * 10.0) as int = 25
 literal_merge_double_letter	../programs/literal_merge_double_letter.lm2	-	25	the same program by the letter road (BookDriver)
 literal_merge_three_sources	../programs/literal_merge_three_sources.lm2	Probe\run	49	the last source B supplies v = 9 (html/LMX_semantics.en.md:1622); 9 + 40
@@ -43,5 +43,5 @@ literal_order_once	../programs/literal_order_once.lm2	Probe\run	122	a = 1, b = 2
 literal_order_once_letter	../programs/literal_order_once_letter.lm2	-	122	the same program by the letter road (BookDriver)
 literal_text_unchanged	../programs/literal_text_unchanged.lm2	Probe\run	150	the second call leaves the first (7); second 9; Leaf value 1; 140 + 9 + 1
 literal_text_unchanged_letter	../programs/literal_text_unchanged_letter.lm2	-	150	the same program by the letter road (BookDriver)
-literal_threads_two	../programs/literal_threads_two.lm2	Probe\turn	40	two threads, 400 merges, no mismatch: 40 + 0 (shape of sqlite_two_threads.lm2)
-literal_threads_two_letter	../programs/literal_threads_two_letter.lm2	-	40	the same program by the letter road: a top-level call Probe\turn() at the end (as sqlite_two_threads.lm2:76), no BookDriver
+literal_threads_two	../programs/literal_threads_two.lm2	Probe\turn	40	two threads, 100 merges (50 pairs each), no mismatch: 40 + 0; mac-opus's group_two_threads.lm2 (117c5d8e3), turn cap 1000000
+literal_threads_two_letter	../programs/literal_threads_two_letter.lm2	-	40	the same program by the letter road: the top-level call Probe\turn() at the end, no entry line

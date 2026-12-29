@@ -1,5 +1,5 @@
-# group-literal (232), item 1 (mac-opus, 29 December 2026): merge(@Named, (title :@char "de")) replaces the model's title "abc"; the answer is strlen of the title plus its first letter
-# expected 102: strlen("de") = 2 (c.strlen as in kernel/memory.lm2:52); the first letter 'd' = 100 (the deref @, as in tests/graph_dump.lm2:588); 2 + 100
+# group-literal (232), item 1 (mac-opus, 29 December 2026), the letter road: the letters of the text are asked by index, as group_text_field.lm2 asks them; c.strlen of a path is not called here
+# merge(@Named, (title :@char "de")) replaces the model's title "abc" by "de"; the answer is the letter 'd' = 100 plus the letter 'e' = 101: expected 201 (the model's "abc" would give 97 + 98 = 195)
 Named:
     title :@char "abc"
 Probe:
@@ -7,9 +7,9 @@ Probe:
     run:
         m :@Named
         m := (merge(@Named, (title :@char "de")))
-        chars :int (cast: (int) c.strlen(m\title))
-        letter :int (cast: (int) ((m\title)@))
-        return: chars + letter
+        one_letter :int (cast: (int) (m\title[0]))
+        two_letter :int (cast: (int) (m\title[1]))
+        return: one_letter + two_letter
 BookDriver:
     turns :int 0
     result :int 126

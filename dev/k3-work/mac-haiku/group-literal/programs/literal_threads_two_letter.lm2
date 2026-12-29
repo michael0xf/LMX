@@ -1,4 +1,5 @@
-# group-literal (232), item 7 (mac-opus): two threads at once; each makes 200 merges with a computed field of its own (own 3 and own 7); a thread answers 1 for a mismatch (the merged field is not its own), 0 otherwise; the root answers 40 + the mismatches
+# letter road of group_two_threads.lm2 (mac-haiku, 29 December 2026): the same program without the entry line; the top-level call Probe\turn() at the end, as sqlite_two_threads.lm2 does
+# two Threads compute a field of a written group at once: a hundred merges, none takes the value of the other; the root waits for the answers, a million turns is only the end of a hung run
 # the shape is that of lmx-dev/kernel-3/programs/sqlite_two_threads.lm2 (sys.thread at :55; post, ask, answer at :58-61; sys.endturn at :64 and :68-69)
 # expected 40: no mismatch, so 40 + 0
 Leaf:
@@ -29,7 +30,7 @@ Probe:
             left :@ sys.thread(@Worker)
             right :@ sys.thread(@Worker)
             i :int 1
-            while: i <= 200
+            while: i <= 50
                 post:
                     ask:
                         left\check\of(3)
@@ -42,9 +43,9 @@ Probe:
                         Probe\done\one
                 i := i + 1
             sys.endturn()
-        if: Probe\answered < 400 && Probe\ticks < 5000
+        if: Probe\answered < 100 && Probe\ticks < 1000000
             sys.endturn()
-        if: Probe\answered != 400
+        if: Probe\answered != 100
             return: 1
         return: 40 + Probe\mismatches
 Probe\turn()

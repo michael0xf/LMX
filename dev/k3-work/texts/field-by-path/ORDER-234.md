@@ -15,3 +15,5 @@ block_computed_sum change their expectation to refused:11 with the words of 5.
 Proved over the release 233 (d17032612, its kernel/ is 233M file for file), macOS, parts 1-5 and 7: three generations equal, C 264d0bc9b8f1451d, pointers clean; the tables answer as the climb on 506 230 addresses
 of 506 230; the rows of the parts 71 of 71; 105 neighbours (view_, element_, group_): 104, and group_computed_worded by its new words. The start with the graph of the kernel: 12.02-12.04 thousand million instructions
 before, 12.14 with 1-5 (+0.9 %), 12.43 with 7 too (+3.4 %): the price of 7 is being looked at by mac-sonnet. Not run: the whole table, Linux.
+
+The tests that hold the words of a refusal: texts/field-by-path/tests_234.py (KERNEL3) after the parts: interpreter_books, refused_rows_a, refused_rows_c.

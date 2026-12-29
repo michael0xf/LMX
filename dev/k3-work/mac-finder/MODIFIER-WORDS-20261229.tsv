@@ -1,0 +1,29 @@
+word	file_line	sentence	marks
+const	html/LMX_semantics.en.md:1649	| `const` | Prevents writes to a binding |	одно связывание (привязка)
+const	html/LMX_semantics.en.md:1657	`const` protects a binding in a frame or namespace. A declared Structure name has a constant binding without `const`.	одно связывание в кадре/пространстве, не поддерево
+const	html/LMX_semantics.en.md:1659	For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	одно связывание (указатель), не цель
+const	docs/spec/LMX_semantics.en.md:812	Modifiers `context`, `required`, `const`, `immutable` and `independent` apply their contracts through that same mechanism; declarations they mark count as root declarations…	метка; объявления под ней — корневые
+immutable	html/LMX_semantics.en.md:1650	| `immutable` | Protects the value through every reference |	значение целиком через все ссылки
+immutable	html/LMX_semantics.en.md:1663	`immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements. Protection covers the whole constructed value, including its type description.	всё поддерево (построенное значение)
+immutable	html/LMX_semantics.en.md:1672	| Stored reference to an external object | Require an already immutable target; do not traverse it |	внешняя цель: не обходится (не поддерево)
+independent	html/LMX_semantics.en.md:1651	| `independent` | Sets a new root's parent to 0 |	один объект (корень), его родитель
+independent	html/LMX_semantics.en.md:1686	`independent` constructs a root with parent = 0, retaining its fields and internal links.	корень; поля и внутренние связи сохраняются
+independent	html/LMX_semantics.en.md:1688	A method inside an independent Structure accesses its fields through internal links and uses explicit references, permitted `context` inputs and Messages.	методы внутри корня: поля через внутренние связи
+context	html/LMX_semantics.en.md:988	A modifier such as `const`, `context`, `required`, `immutable` or `independent` preserves the root declaration meaning of the item it modifies, while its own written node remains in the graph.	объект, которого касается (сам узел помечен)
+context	html/LMX_semantics.en.md:1607	`context` permits caller lookup; `required` demands explicit input supply on every call.	разрешает поиск у вызывающего (не поддерево)
+context	lmx-dev/redesign/astra/01-LMX-rules.ru.md:124	`context` сохраняет назначение контекстного связывания и требует явно указанного типа.	связывание с контекстом вызывающего (одно имя)
+required	html/LMX_semantics.en.md:1607	`required` demands explicit input supply on every call.	вход: явная передача при каждом вызове
+required	html/LMX_semantics.en.md:1242	An input's `required` checks explicit supply during call selection.	вход (один)
+required	lmx-dev/redesign/astra/01-LMX-rules.ru.md:177	`required` сохраняет проверку обязательности при обычном вызове и исполняемую проверку в CODE.	вход (один), проверка при вызове
+case	html/LMX_semantics.en.md:2313	The `case` modifier applies only to its direct children: `double:` and `float:` here are ordinary branch Structures	только непосредственные дети
+uninit	html/LMX_semantics.en.md:3936	The type check on use detects an uninitialized `uninit:T` value.	это тип (`uninit:T`), не модификатор; описание значения
+uninit	html/LMX_semantics.en.md:3882	Its new place retains the distinct `uninit:int` type	тип-слово, не модификатор
+immutable/const/independent (combined)	html/LMX_semantics.en.md:1694	With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.	каждый из перечисленных аргументов по порядку
+all (scope of marks)	html/LMX_semantics.en.md:1653	For each modifier the arena stores only marked addresses, meaning true; absence means false.	адрес помечен/нет: один бит на адрес
+# words in one source and absent in another
+# uninit: only in html/LMX_semantics.en|ru, docs/spec/LMX_semantics.en.md, kernel-implementation.en.md; absent from redesign/astra/01-LMX-rules.ru.md and LMX_grammar
+# independent: absent from LMX_grammar.* and 01-LMX-rules.ru.md
+# immutable: absent from LMX_grammar.*, 01-LMX-rules.ru.md
+# case: named as a modifier only in the book (html/LMX_semantics.en.md:2313); not in 01-LMX-rules.ru.md as a modifier
+# const, context, required: present in all listed sources except where stated in the spec
+# note: 'context' and 'required' and 'case' also occur as ordinary English words; only the modifier sentences were taken

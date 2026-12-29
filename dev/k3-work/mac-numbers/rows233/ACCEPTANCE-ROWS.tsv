@@ -72,9 +72,7 @@ pp_pp_long_path_letter	pp_pp_long_path_letter.lm2	-	12	233: a field behind an el
 pp_pp_long_path_root	pp_pp_long_path_root.lm2	-	12	233: a field behind an element taken by two indexes
 pp_pp_write_read_translator	pp_pp_write_read_translator.lm2	BrProbe\run	9	233: a field behind an element taken by two indexes
 pp_pp_write_read_letter	pp_pp_write_read_letter.lm2	-	9	233: a field behind an element taken by two indexes
-pp_pp_refusal_translator	pp_pp_refusal_translator.lm2	BrProbe\run	refused:15	233: a field behind an element taken by two indexes
 pp_pp_refusal_letter	pp_pp_refusal_letter.lm2	-	126	233: a field behind an element taken by two indexes
-pp_pp_refusal_root	pp_pp_refusal_root.lm2	-	refused:15	233: a field behind an element taken by two indexes
 pb_a_initial_translator	pb_a_initial_translator.lm2	Probe\run	5	233: the address of a path below a pointer
 pb_a_initial_letter	pb_a_initial_letter.lm2	-	5	233: the address of a path below a pointer
 pb_c_later_field_translator	pb_c_later_field_translator.lm2	Probe\run	5	233: the address of a path below a pointer

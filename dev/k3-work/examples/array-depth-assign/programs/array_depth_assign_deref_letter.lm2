@@ -1,0 +1,32 @@
+# `p := u@` of a pointer to an Array: the Array's elements, 34
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+        a :[2]int [3 4]
+        u :@[2]int @a
+        p :[2]int [0 0]
+        p := u@
+        return: p[0] * 10 + p[1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

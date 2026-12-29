@@ -1,0 +1,14 @@
+# `p := Give\it()`, a method that answers a pointer to an Array: its elements, 98
+Box:
+    xs :[]int [9 8]
+Give:
+    return: @[]int
+    it:
+        return: @(Box\xs)
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+        p :[2]int [0 0]
+        p := Give\it()
+        return: p[0] * 10 + p[1]

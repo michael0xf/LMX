@@ -1,0 +1,11 @@
+# `Box\xs := a + b`, the destination a field: 8
+Box:
+    xs :[2][2]int [0 0 0 0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        Box\xs := a + b
+        return: Box\xs[0][1]

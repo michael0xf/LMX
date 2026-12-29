@@ -1,0 +1,41 @@
+# an assignment into an Array of a sign with a written depth, and every value that may answer an Array (examples, 28 December 2026, for 231); over refs/opus/graph5
+array_depth_assign_mul	../programs/array_depth_assign_mul.lm2	Probe\run	12	`p := a .(0)* b`
+array_depth_assign_mul_letter	../programs/array_depth_assign_mul_letter.lm2	-	12	`p := a .(0)* b` (the interpreter, by a letter)
+array_depth_assign_mul_axes	../programs/array_depth_assign_mul_axes.lm2	Probe\run	32	`p := a .(2)* b`
+array_depth_assign_mul_axes_letter	../programs/array_depth_assign_mul_axes_letter.lm2	-	32	`p := a .(2)* b` (the interpreter, by a letter)
+array_depth_assign_add	../programs/array_depth_assign_add.lm2	Probe\run	12	`p := a .(0)+ b`
+array_depth_assign_add_letter	../programs/array_depth_assign_add_letter.lm2	-	12	`p := a .(0)+ b` (the interpreter, by a letter)
+array_depth_assign_compare	../programs/array_depth_assign_compare.lm2	Probe\run	10	`p := a .(0)= b` into bool
+array_depth_assign_compare_letter	../programs/array_depth_assign_compare_letter.lm2	-	10	`p := a .(0)= b` into bool (the interpreter, by a letter)
+array_depth_assign_cells_whole	../programs/array_depth_assign_cells_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)* b` leaves cells whole
+array_depth_assign_cells_whole_letter	../programs/array_depth_assign_cells_whole_letter.lm2	-	126	`p := a .(1)* b` leaves cells whole (the interpreter, by a letter)
+array_depth_assign_no_depth	../programs/array_depth_assign_no_depth.lm2	Probe\run	12	`p := a * b`
+array_depth_assign_no_depth_letter	../programs/array_depth_assign_no_depth_letter.lm2	-	12	`p := a * b` (the interpreter, by a letter)
+array_depth_assign_product	../programs/array_depth_assign_product.lm2	Probe\run	22	`p := a [*] b`
+array_depth_assign_product_letter	../programs/array_depth_assign_product_letter.lm2	-	22	`p := a [*] b` (the interpreter, by a letter)
+array_depth_assign_grouped	../programs/array_depth_assign_grouped.lm2	Probe\run	refused:15 An operator applied to a whole Array is not written yet.	`p := (a * b)`
+array_depth_assign_grouped_letter	../programs/array_depth_assign_grouped_letter.lm2	-	12	`p := (a * b)` (the interpreter, by a letter)
+array_depth_assign_field	../programs/array_depth_assign_field.lm2	Probe\run	98	`p := Box\xs`
+array_depth_assign_field_letter	../programs/array_depth_assign_field_letter.lm2	-	98	`p := Box\xs` (the interpreter, by a letter)
+array_depth_assign_slice	../programs/array_depth_assign_slice.lm2	Probe\run	refused:15 A name that is not declared here is not written yet.	`p := a[0:2]`
+array_depth_assign_slice_letter	../programs/array_depth_assign_slice_letter.lm2	-	56	`p := a[0:2]` (the interpreter, by a letter)
+array_depth_assign_filled	../programs/array_depth_assign_filled.lm2	Probe\run	77	`p := 7` fills
+array_depth_assign_filled_letter	../programs/array_depth_assign_filled_letter.lm2	-	77	`p := 7` fills (the interpreter, by a letter)
+array_depth_assign_deref	../programs/array_depth_assign_deref.lm2	Probe\run	refused:15 A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.	`p := u@` of a pointer to an Array
+array_depth_assign_deref_letter	../programs/array_depth_assign_deref_letter.lm2	-	34	`p := u@` of a pointer to an Array (the interpreter, by a letter)
+array_depth_assign_field_depth	../programs/array_depth_assign_field_depth.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	into a field
+array_depth_assign_field_depth_letter	../programs/array_depth_assign_field_depth_letter.lm2	-	126	into a field (the interpreter, by a letter)
+array_depth_assign_field_plus	../programs/array_depth_assign_field_plus.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	`+` into a field
+array_depth_assign_field_plus_letter	../programs/array_depth_assign_field_plus_letter.lm2	-	126	`+` into a field (the interpreter, by a letter)
+array_depth_assign_input_depth	../programs/array_depth_assign_input_depth.lm2	Probe\run	12	into an input
+array_depth_assign_input_depth_letter	../programs/array_depth_assign_input_depth_letter.lm2	-	12	into an input (the interpreter, by a letter)
+array_depth_assign_input_plus	../programs/array_depth_assign_input_plus.lm2	Probe\run	8	`+` into an input
+array_depth_assign_input_plus_letter	../programs/array_depth_assign_input_plus_letter.lm2	-	8	`+` into an input (the interpreter, by a letter)
+array_depth_assign_plus	../programs/array_depth_assign_plus.lm2	Probe\run	8	`p := a + b`
+array_depth_assign_plus_letter	../programs/array_depth_assign_plus_letter.lm2	-	8	`p := a + b` (the interpreter, by a letter)
+array_depth_assign_add_whole	../programs/array_depth_assign_add_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)+ b` leaves cells whole
+array_depth_assign_add_whole_letter	../programs/array_depth_assign_add_whole_letter.lm2	-	126	`p := a .(1)+ b` leaves cells whole (the interpreter, by a letter)
+array_depth_assign_from_result	../programs/array_depth_assign_from_result.lm2	Probe\run	98	a pointer a method answers
+array_depth_assign_from_result_letter	../programs/array_depth_assign_from_result_letter.lm2	-	98	a pointer a method answers (the interpreter, by a letter)
+array_depth_assign_address	../programs/array_depth_assign_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	an address into an int Array
+array_depth_assign_address_letter	../programs/array_depth_assign_address_letter.lm2	-	126	an address into an int Array (the interpreter, by a letter)

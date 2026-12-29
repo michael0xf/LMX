@@ -1,0 +1,9 @@
+# `p := @x`, an address into the elements of an int Array: words, never a filled address
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+        x :int 5
+        p :[2]int [0 0]
+        p := @x
+        return: p[0]

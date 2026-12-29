@@ -42,4 +42,13 @@ about −2 G stands; the unknown is making that Thread at the start before the k
 Agreed before code with speed (one chunk: the Reader writes as a stream; the bound of 4 bytes of live memory a byte of source, tail returned) and fifth (72.1: one method for the
 tool and the start).
 
+**A refusal (fable_pc's question; to agree with fifth).** No arena of a new kind: a text's graph is built as a letter's is, in a private donor («A letter has a private donor. If
+preparation fails its owner will discard that donor», `graph_transfer.lm2:1676`). Success is the ordinary join of the donor into the owner (`ownership.lm2`: the donor's names bound
+into the owner's table, its chunks linked, no record copied). A refusal discards the donor, the way of a letter that never leaves: the owner's arena is byte for byte as before and no
+spelling of the refused text is in its table.
+
+**Queue (opus).** Steps 0 and 1 now. `builder.lm2` is fifth's until the places of compilation and start coincide (72.1), then mine to the end of R; step 3 is fifth's, over my tree; 72.3
+does not begin while R runs. Steps 2 to 5 on the released 234. After each step, against one base: generations equal, the graph printed byte for byte as the step before, start, peak,
+rest.
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

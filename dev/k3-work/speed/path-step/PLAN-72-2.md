@@ -45,3 +45,11 @@ Judges: generations equal; the table as before on both roads; a graph made in a 
 2. **walk.lm2** (:43047, `owner_step "owner_above_to_ref"` and the index steps): where the target is the graph of a callee that lies in the graph being compiled, write `base[k] + offset` instead of the chain; otherwise the chain as today.
 3. **unit / stub**: where the base table lives. A field of the arena record costs 3 loads (thread → arena → bases → entry), a file-scope pointer of the C costs 2: whether L2 can declare one is NOT checked.
 4. **Stands on 72.1** (fifth): the offsets at compile and at start must be the same graph; fifth's probe says 2000 of 2000 records at equal offsets under ASLR. The chunk ORDINALS were not part of that line as told: to check before the slice.
+
+## The base is the instance (opus, 29 December; replaces point 3 above)
+
+- **The kernel's own graph** (one, only read): `base[k] + offset`, the bases set once at start (a file-scope pointer is allowed here and only here).
+- **A program's graph**, which an actor may hold in another copy: the SAME offsets from the address of ITS root, which comes with the call: «экземпляр бинарника должен вычислять адреса по старым смещениям в точности как в си при экземпляре структуры» (DECISIONS #graph-holds-addresses-not-names).
+- **Question for this to hold:** a program's graph in ONE chunk? Emit knows the size; with several chunks an instance needs a base a chunk. To ask fifth/sonnet (Emit).
+- **The remainder «as today»** (where the target is not in the compiled graph, or lies where no base reaches) must be listed by places and counted, and become zero: not a second way. Count: to be taken from finder's table of the 164 climbs.
+- Checks: chunk ordinals in the judge's text (helper); file scope in L2 (fifth).

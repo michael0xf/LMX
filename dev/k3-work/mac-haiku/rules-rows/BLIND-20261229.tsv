@@ -1,0 +1,17 @@
+# name	blind value (book, blind + verifier)	verifier	corrected	kernel a3	writer	deriver	note
+s113_a	99	confirmed	99	99	39	39	
+s113_a_letter	99	confirmed	99	99	39	39	
+s14_b_letter	refused	confirmed	refused	32	refused	refused	CANDIDATE silent-wrong: the kernel differs from the blind value
+s72_a	58607	confirmed	58607	239	58297	58297	
+s72_a_letter	58607	confirmed	58607	239	58297	58297	
+s83_a_letter	203	confirmed	203	203	204	204	
+s84_a_letter	115	confirmed	115	115	116	116	
+s88_a_letter	69	confirmed	69	69	70	70	
+s89_a_letter	108	confirmed	108	108	109	109	
+s89_b_letter	114	confirmed	114	114	174	174	
+s90_a_letter	71	confirmed	71	71	81	81	
+s91_a_letter	148	confirmed	148	148	158	158	
+s93_a_letter	55	refuted	65	65	75	75	
+s94_a_letter	101	confirmed	101	101	111	111	
+s96_a_letter	100	confirmed	100	104	100	100	CANDIDATE silent-wrong: the kernel differs from the blind value
+s97_a_letter	108	confirmed	108	108	105	108	

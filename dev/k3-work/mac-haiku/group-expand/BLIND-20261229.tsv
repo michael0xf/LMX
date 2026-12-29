@@ -1,0 +1,16 @@
+# name	blind value	verifier	corrected	examples	note
+whole	78	confirmed	78	78	
+swap	12	confirmed	12	12	
+nested	56	confirmed	56	56	
+group_left	78	confirmed	78	78	
+group_right	56	confirmed	56	56	
+path	78	confirmed	78	78	
+elem_model	73	confirmed	73	73	
+elem_elem	23	confirmed	23	23	
+elem_swap	21	confirmed	21	21	
+pointer	92	confirmed	92	92	
+array_field	41	refuted	0 for the file as written: no root code reaches Probe\\run(), so the root's exit value is 0 (line 3654). 41 holds only if a host makes an explicit external call	41	
+copy_call	78	confirmed	78	78	
+shape_bad	refused	unsure	No integer is returned: the run stops at line 13 (A := B) before return: A\a, and A\a stays 1 because nothing is stored. The label is "refused" only if the stat	refused	
+count_bad	refused	confirmed	refused (Probe\run yields no integer; the run stops at line 14, so line 15 is never reached)	refused	
+method_between	refused	confirmed	refused: A := B stops before any store, field x of A stays 1 and field y of A stays 2, and Probe run fails with no value (78 is not supported by the book)	-	

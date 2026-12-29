@@ -223,3 +223,10 @@ Select a file up to 8 MiB and choose **Alt+Y → Base64**. The panels show the s
 **F2** saves a copy in the other panel’s directory. Commander appends `.b64` when encoding or `.bin` when decoding. It leaves existing files untouched. If the source changes, press **F5** and check the result before saving.
 
 **Tab** selects a panel and **Ctrl+U** swaps the panels. **F3** expands the selected panel. **Esc** restores the split view or closes the preview without saving.
+
+<a id="json-format"></a>
+### JSON formatter
+
+Select a JSON file and choose **Alt+Y → Форматирование JSON**. The first panel keeps the source text and the second shows a two-space indented result. Press **F4** for compact output and **F5** to reload the file.
+
+**F2** saves a copy in the other panel’s directory with the `.pretty.json` or `.compact.json` suffix. Number lexemes and strings are preserved, the source is never changed, and an existing name is not replaced. Invalid JSON and files larger than 8 MiB are rejected.

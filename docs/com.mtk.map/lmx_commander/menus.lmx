@@ -265,6 +265,10 @@ document:
                 action: "base64"
                 caption: "Base64"
             item:
+                key: "JSON_FORMAT"
+                action: "json_format"
+                caption: "Форматирование JSON"
+            item:
                 key: "IMAGE_STATS"
                 action: "image_stats"
                 caption: "Сведения об изображении"

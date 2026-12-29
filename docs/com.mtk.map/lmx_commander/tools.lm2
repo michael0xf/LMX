@@ -54,6 +54,8 @@ MixaTools:
                 return: 16
             if: MixaData\word\same(op "base64")
                 return: 26
+            if: MixaData\word\same(op "json_format")
+                return: 27
             if: MixaData\word\same(op "image_stats")
                 return: 25
             if: MixaData\word\same(op "histogram")

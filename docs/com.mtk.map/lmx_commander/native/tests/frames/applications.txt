@@ -30,7 +30,7 @@ Left > Tools > Приложения                                             
  27  Проверка ZIP
  28  Гистограмма байтов
  29  Сведения об изображении
- 30  📱   Устройство
- 31  Пример  [orange]
- 1 / 31  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 30  Base64
+ 31  📱   Устройство
+ 1 / 32  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

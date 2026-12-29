@@ -995,6 +995,8 @@ NcWindow:
                 return: 0
             if: c.strcmp(pending "JSON_TREE") = 0
                 return: 0
+            if: c.strcmp(pending "BASE64") = 0
+                return: 0
             if: c.strcmp(pending "IMAGE_STATS") = 0
                 return: 0
             if: c.strcmp(pending "HISTOGRAM") = 0
@@ -2565,7 +2567,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 25
+            if: action >= 9 && action <= 26
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)

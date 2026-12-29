@@ -1,0 +1,235 @@
+include: "<mbedtls/base64.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+NcBase64:
+    State:
+        decode :int 0
+        path :@char 0
+        leaf :@char 0
+        mark :@ 0
+        src :@byte 0
+        size :int 0
+        dst :@byte 0
+        length :int 0
+        error :@char 0
+        note :@char 0
+    ---
+    session:
+        return: int
+        release:
+            c.free(State\path)
+            c.free(State\leaf)
+            c.free(State\mark)
+            c.free(State\src)
+            c.free(State\dst)
+            State\path := 0
+            State\leaf := 0
+            State\mark := 0
+            State\src := 0
+            State\dst := 0
+            State\size := 0
+            State\length := 0
+            State\error := 0
+            State\note := 0
+            return: 1
+        open:
+            State\decode := 0
+            return: session\reload()
+        reload:
+            session\release()
+            path :@char NcReadView.target\file()
+            State\error := "Выберите локальный файл"
+            if: path = 0 || path[0] = 0
+                return: 1
+            p :@NcWindow.Page NcPair.page\main()
+            State\path := c.strdup(path)
+            State\leaf := c.strdup(NcDirectory.row\name(p\folder p\focus))
+            State\error := "Недостаточно памяти"
+            if: State\path = 0 || State\leaf = 0
+                return: 1
+            State\mark := NcTableFile.version\capture(State\path)
+            State\error := "Файл недоступен"
+            if: State\mark = 0
+                return: 1
+            stamp :@c.CmdFsStat (cast: (@c.CmdFsStat) State\mark)
+            if: stamp\st_size > 8388608
+                State\error := "Лимит 8 МиБ"
+                return: 1
+            data :@byte 0
+            n :int NcPairFile.input\read(State\path @data 8388608)
+            if: n < 0
+                State\error := "Ошибка чтения"
+                return: 1
+            if: NcTableFile.match\current(State\mark State\path) = 0
+                c.free(data)
+                State\error := "Файл изменён · F5 Обновить"
+                return: 1
+            State\src := data
+            State\size := n
+            return: session\convert()
+        convert:
+            c.free(State\dst)
+            State\dst := 0
+            State\length := 0
+            State\note := 0
+            State\error := "Недостаточно памяти"
+            n :int State\size
+            capacity :size_t (cast: (size_t) (((n + 2) / 3) * 4 + 1))
+            if: State\decode
+                capacity := (cast: (size_t) (n + 1))
+            State\dst := (cast: (@byte) c.malloc(capacity))
+            if: State\dst = 0
+                return: 1
+            written :size_t 0U
+            rc :int 0
+            if: State\decode
+                clean :@byte (cast: (@byte) c.malloc(capacity))
+                if: clean = 0
+                    return: 1
+                input :@byte State\src
+                used :int 0
+                i :int 0
+                while: i < n
+                    ch :byte input[i]
+                    if: ch != 32 && ch != 9 && ch != 10 && ch != 13
+                        clean[used] := ch
+                        used += 1
+                    i += 1
+                rc := c.mbedtls_base64_decode(State\dst capacity @written clean (cast: (size_t) used))
+                c.free(clean)
+            else:
+                rc := c.mbedtls_base64_encode(State\dst capacity @written State\src (cast: (size_t) n))
+            if: rc != 0
+                State\error := "Ошибка Base64"
+                return: 1
+            State\length := (cast: (int) written)
+            State\error := 0
+            return: 1
+        save:
+            if: State\error != 0
+                return: 1
+            if: NcTableFile.match\current(State\mark State\path) = 0
+                State\error := "Файл изменён · F5 Обновить"
+                return: 1
+            p :@NcWindow.Page NcPair.page\other()
+            State\note := "Нужен соседний локальный каталог"
+            if: p\mode != 0 || p\folder = 0
+                return: 1
+            suffix :@char ".b64"
+            if: State\decode
+                suffix := ".bin"
+            leaf :[1024]char
+            n :int c.snprintf(@leaf[0] 1024U "%s%s" State\leaf suffix)
+            State\note := "Не удалось сохранить"
+            if: n <= 0 || n >= 1024
+                return: 1
+            target :@char NcDirectory.child\join(p\folder @leaf[0])
+            if: target = 0 || target[0] = 0 || NcDirectory.check\safe(target) = 0
+                return: 1
+            rc :int NcPairFile.guarded\write(target State\dst State\length 0 State\path State\mark)
+            if: rc = -3
+                State\error := "Файл изменён · F5 Обновить"
+            if: rc = -2
+                State\note := "Имя занято · файл не заменён"
+            if: rc = 1
+                State\note := "Сохранено"
+                NcWindow.listing\refresh(p)
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                return: NcReadView.exit\close()
+            if: k = 1202 && NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                w :int NcConsole.device\width()
+                x :int NcConsole.device\mouseX()
+                if: x < w / 4
+                    return: session\save()
+                if: x < w / 2
+                    return: NcPair.event\press(1003)
+                if: x >= 3 * w / 4
+                    return: session\reload()
+                return: key\press(1004)
+            if: k = 1002
+                return: session\save()
+            if: k = 1004
+                State\decode := 1 - State\decode
+                if: State\src != 0 && State\mark != 0 && NcTableFile.match\current(State\mark State\path)
+                    return: session\convert()
+                return: session\reload()
+            if: k = 1005
+                return: session\reload()
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            source :int p = NcPair.page\main()
+            title :@char "Результат"
+            if: source
+                title := "Исходник"
+            if: NcReadView.panel\begin(p selected title) = 0
+                return: 1
+            data :@byte State\dst
+            n :int State\length
+            if: source
+                data := State\src
+                n := State\size
+            if: State\error != 0 && (source = 0 || State\src = 0)
+                NcConsole.line\put(p\y + 1 p\x p\w 4 State\error)
+                return: 1
+            line :[1200]char
+            buf :@char @line[0]
+            if: State\leaf != 0
+                suffix :@char ""
+                if: source = 0
+                    suffix := ".b64"
+                    if: State\decode
+                        suffix := ".bin"
+                c.snprintf(buf 1200U "%s · %s%s" title State\leaf suffix)
+                NcConsole.line\put(p\y p\x p\w selected buf)
+            c.snprintf(buf 1200U "Байт %d" n)
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            hex :int source != State\decode
+            i :int 0
+            y :int 2
+            while: i < n && i < 256 && y < p\h
+                used :int 0
+                while: i < n && i < 256 && used + 3 <= p\w && used < 96
+                    v :int (cast: (int) data[i])
+                    if: hex
+                        used += c.snprintf(buf + used 8U "%02X " v)
+                    else:
+                        if: v < 32 || v > 126
+                            v := 46
+                        buf[used] := (cast: (char) v)
+                        used += 1
+                    i += 1
+                buf[used] := 0
+                NcConsole.line\put(p\y + y p\x p\w 6 buf)
+                y += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            message :@char "Base64 · Кодирование · Esc Назад"
+            if: State\decode
+                message := "Base64 · Декодирование · Esc Назад"
+            if: State\note != 0
+                message := State\note
+            if: State\error != 0
+                message := State\error
+            NcConsole.line\put(y 0 w 6 message)
+            row :int NcConsole.device\height() - 1
+            NcConsole.line\put(row 0 w / 4 46 "F2 Сохранить")
+            NcConsole.line\put(row w / 4 (w / 2 - w / 4) 46 "F3 Размер")
+            NcConsole.line\put(row w / 2 (3 * w / 4 - w / 2) 46 "F4 Направление")
+            NcConsole.line\put(row (3 * w / 4) (w - 3 * w / 4) 46 "F5 Обновить")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

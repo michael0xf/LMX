@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "BASE64"
+                action: "base64"
+                caption: "Base64"
+            item:
                 key: "IMAGE_STATS"
                 action: "image_stats"
                 caption: "Сведения об изображении"
@@ -440,6 +444,9 @@ document:
             item:
                 key: "IMAGE_STATS"
                 caption: "Сведения об изображении"
+            item:
+                key: "BASE64"
+                caption: "Base64"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

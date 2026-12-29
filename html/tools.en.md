@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram) · [Image information](#image-stats)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram) · [Image information](#image-stats) · [Base64](#base64)
 
 <a id="applications"></a>
 ## Applications
@@ -214,3 +214,12 @@ Select a picture and choose **Alt+Y → Сведения об изображен
 The mean color is shown as three RGB values, one each for red, green and blue on a scale from 0 to 255. Partially transparent and opaque pixels contribute equally. Each channel is rounded to the nearest integer. Fully transparent pixels are excluded. A fully transparent picture has no mean color.
 
 **Tab** selects a panel, **Ctrl+U** swaps the panels and **F3** toggles the selected panel between full and split view. **Esc** cancels analysis and **F5** reloads the files. Commander leaves the originals unchanged and creates no copies. The limits are 64 MiB per file and 128 MiB per decoded frame.
+
+<a id="base64"></a>
+### Base64
+
+Select a file up to 8 MiB and choose **Alt+Y → Base64**. The panels show the size and first bytes of the input and output. Binary data appears in hexadecimal. Press **F4** to switch between encoding and decoding. The decoder ignores spaces, tabs and line breaks. **F5** reloads the file.
+
+**F2** saves a copy in the other panel’s directory. Commander appends `.b64` when encoding or `.bin` when decoding. It leaves existing files untouched. If the source changes, press **F5** and check the result before saving.
+
+**Tab** selects a panel and **Ctrl+U** swaps the panels. **F3** expands the selected panel. **Esc** restores the split view or closes the preview without saving.

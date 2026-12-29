@@ -58,6 +58,8 @@ NcPair:
                 NcMarkdown.session\release()
             if: State\kind = 17
                 NcStats.session\release()
+            if: State\kind = 25
+                NcBase64.session\release()
             if: State\kind = 24
                 NcImageStats.session\release()
             if: State\kind = 23
@@ -112,6 +114,8 @@ NcPair:
                 return: 1
             if: kind = 17 && NcStats.session\open()
                 return: 1
+            if: kind = 25 && NcBase64.session\open()
+                return: 1
             if: kind = 24 && NcImageStats.session\open()
                 return: 1
             if: kind = 23 && NcHistogram.session\open()
@@ -152,6 +156,8 @@ NcPair:
                 return: NcMarkdown.surface\paint(p selected)
             if: State\kind = 17
                 return: NcStats.surface\paint(p selected)
+            if: State\kind = 25
+                return: NcBase64.surface\paint(p selected)
             if: State\kind = 24
                 return: NcImageStats.surface\paint(p selected)
             if: State\kind = 23
@@ -188,6 +194,8 @@ NcPair:
                 return: NcMarkdown.bar\paint(w y)
             if: State\kind = 17
                 return: NcStats.bar\paint(w y)
+            if: State\kind = 25
+                return: NcBase64.bar\paint(w y)
             if: State\kind = 24
                 return: NcImageStats.bar\paint(w y)
             if: State\kind = 23
@@ -272,6 +280,8 @@ NcPair:
                 return: NcMarkdown.key\press(k)
             if: State\kind = 17
                 return: NcStats.key\press(k)
+            if: State\kind = 25
+                return: NcBase64.key\press(k)
             if: State\kind = 24
                 return: NcImageStats.key\press(k)
             if: State\kind = 23
@@ -304,6 +314,16 @@ NcPairFile:
         stamp :@
         return: int
         write:
+            return: NcPairFile.guarded\write(path data n stamp 0 0)
+    guarded:
+        path :@char
+        data :@byte
+        n :int
+        stamp :@
+        source :@char
+        version :@
+        return: int
+        write:
             if: path = 0 || data = 0 || n < 0
                 return: 0
             temp :c.NcSheetTemp sys.c\zero(c.NcSheetTemp)
@@ -318,7 +338,10 @@ NcPairFile:
                         fd :int c.nc_tf_reopen(@temp)
                         if: fd >= 0
                             c.close(fd)
-                            rc := c.nc_tf_commit(@temp path stamp)
+                            if: source != 0 && NcTableFile.match\current(version source) = 0
+                                rc := -3
+                            else:
+                                rc := c.nc_tf_commit(@temp path stamp)
             c.nc_tf_release(@temp)
             return: rc
     # Negative return for an invalid input, a changed file or a size limit.

@@ -298,6 +298,22 @@ ExtraChecks:
             check.screen\step("\033[15~" "Пустой архив")
             check.screen\step("\033" "check.zip")
             return: check.terminal\close()
+        base64:
+            if: Panels.folder\prepare("base64") = 0
+                return: 1
+            if: Panels.file\put("Left/data" "foo") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "data")
+            check.screen\step("\033[B\033y\007base64\t\r\r" "Zm9v")
+            check.line\has(0 "66 6F 6F")
+            check.screen\step("\033OS" "Ошибка Base64")
+            check.screen\step("\033OS" "Zm9v")
+            check.screen\step("\033OQ" "Сохранено")
+            check.screen\step("\033OQ" "Имя занято")
+            check.screen\step("\033" "data.b64")
+            Panels.expect\that(Panels.file\same("Right/data.b64" "Zm9v") "Wrong Base64" "data.b64")
+            Panels.expect\that(Panels.file\same("Left/data" "foo") "Changed input" "data")
+            return: check.terminal\close()
         imageStats:
             if: Panels.folder\prepare("image_stats") = 0
                 return: 1
@@ -349,6 +365,8 @@ ExtraChecks:
     start:
         return: int
         run:
+            if: cases\base64()
+                return: 1
             if: cases\imageStats()
                 return: 1
             if: cases\histogram()

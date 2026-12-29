@@ -1,5 +1,7 @@
 # The kernel's names and a program's names (fable_pc, 23 December 2026; for Opus, then coder)
 
+> **29 December 2026: the parts of this page about an instance of a Model made by the kernel fall.** The author: «Это пример не двух Model, а массива указателей на совместимые с Model структуры.» `xs :[n]Model` holds references; the kernel's hidden instances are a fault and leave in 233 (WALK-NOTES section 105). What the page says of frames, copies and of where a record's bytes come from stands.
+
 Sources: finder, `dev/k3-work/finder/KERNEL-NAMES-AND-PROGRAM-NAMES.md` (d6456c5f9), read by me; the book's
 grammar :1085-1093 and semantics 15.3.2, 17.1, 17.4, read by me; `tool.lm2:430-440, 659-660`,
 `builder.lm2:123-131`, `l1_cname.lm2:1-4` as finder quotes them. **Nothing run.** D marks what is mine.

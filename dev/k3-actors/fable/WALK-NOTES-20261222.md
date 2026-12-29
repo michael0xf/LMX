@@ -4305,3 +4305,36 @@ only is the kernel's debt. `ptr :@[]char g[0]` loads; `label :[]char g[0]` fails
 pointer → Array, section 103) and the program writes `g[0]@`; mac-sonnet's fx_library_names.lm2 :7 is our program and
 is rewritten. Open on facts: what each road does at an unnamed field (the typed absence) — rows asked, not ruled.
 Owed after the part is green: «by name or by index» in :1547, both editions.
+
+**Section 105, `xs :[2]Model` holds references; hidden instances are the fault. WITHDRAWN: section 60 point 2 and the
+`[]Model` part of point 3; section 27's «no list, new instances» and «`Model` bare, a new instance» (29 Dec ~03:00;
+the author's own sentence; D where it goes beyond it; nothing run).**
+The case (Astra, through the author; repeated by Opus on 230, 231, 232, the interpreter): `Model: detail: n :int 7`,
+`xs :[2]Model`, `xs[0]\detail\n := 9`, then `xs[1]\detail\n`, `Model\detail\n` and another Array's element are all 9.
+The kernel's cause: arrays.lm2 `instance_owner_to_ref_lmx\bare` writes each field by a record of its own, so a nested
+Structure's header is copied, its storage shared, its parent still Model.
+**The author, 29 December, word for word:** «Это пример не двух Model, а массива указателей на совместимые с Model
+структуры. Какой тут на самом деле баг?» With it: the author, 19 Dec («В L2 я не помню никаких вложений по значению
+сложней чем примитивы, только массивы присваиваются копированием storage»); semantics ru :487 («наличие её головы не
+объявляет переменную типа Model. Для переменных со структурными значениями используются типизированные указатели и
+`lmx`»); the guide 6.2 («References to Model retain the same target»); 12.1.6, the table (`v :T @ColoredPoint`:
+`type(v)` = `Point`, `type@(v)` = `ColoredPoint`). finder (INSTANCE-OWNS-20261229, 509a77a7f, aac65fe7c): no sentence
+makes an element an instance.
+**My error:** section 43 kept the point open («the kernel makes an instance per element … asked of nobody»); section
+60 closed it by «A structural element is nested under its Array» (12.1.1) — a sentence about the `parent` of a
+Structure WRITTEN in the Array's list, which I read as a licence to make instances. An open point «asked of nobody»
+is closed by a sentence that says the thing, or by the author; not by a neighbouring sentence.
+**The rule (his sentence applied):** (1) `xs :[2]Model` with no source: two reference places with the requirement
+Model and no target; the kernel fills 0 as for `[]@Model`; `xs[0]\n` is the null pointer's stop with its ordinary
+words on both roads; `type(xs[0])` Model, `type@(xs[0])` nil. (2) `sys.resize`: added places alike; shorter and longer
+again — no target. (3) `[]Model` and `[]@Model` stay two written TYPEs (`type` answers differ; :2115), with the same
+storage, steps and `:=` by the right side's form (11.3). (4) «nested under its Array» is the parent of a Structure
+written in the list; a reference keeps its target's parent (13.6). (5) Structures of one's own are written:
+`merge(@Model, ())` per element or groups in the list; not `copy(@Model)` (shallow, the guide en :1590).
+**The actual fault:** the kernel fills such places with hidden half-copies of Model.
+**232:** the hidden instances stay as in 230 and 231 except the silently wrong case (a Model with a nested Structure):
+refusal by words on both roads or, if the counts show many places, a warning by words and a line in the release text.
+**233:** places with no source have no target; our programs rewritten by (5); the makers leave (arrays.lm2
+`instance_owner_to_ref_lmx\bare`, `\made`, `…\owns`, the branches of walk and interpreter, the name rows of each
+instance). Falls with it in my other pages: INSTANCE-IN-ONE-PIECE-20261226 («an instance of a Model», «`[n]Model` as a
+slab»); KERNEL-NAMES-AND-PROGRAM-NAMES-20261223, the last section (the rows of instances).

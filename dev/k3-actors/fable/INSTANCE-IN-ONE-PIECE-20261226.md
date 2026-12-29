@@ -1,5 +1,7 @@
 # An instance made whole comes from one piece of the arena (fable_pc, 26 December 2026; for Opus, mac-opus, speed)
 
+> **29 December 2026: the parts of this page about an instance of a Model made by the kernel fall.** The author: «Это пример не двух Model, а массива указателей на совместимые с Model структуры.» `xs :[n]Model` holds references; the kernel's hidden instances are a fault and leave in 233 (WALK-NOTES section 105). What the page says of frames, copies and of where a record's bytes come from stands.
+
 Asked by Opus for mac-opus: when an instance is made whole (an Array of Structures, `copy`, a frame), may its
 header, its table of addresses and its value records come from one piece of the arena, in that order? Measured by
 cloud-sonnet-3 (dev/k3-work/cloud-sonnet-3/CAUSES.md, 1б): a node of three fields takes 527 bytes against 24 in C,

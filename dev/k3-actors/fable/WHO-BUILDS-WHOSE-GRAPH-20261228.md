@@ -213,3 +213,46 @@ before; the translator's working data and the C it printed lie in the translator
 where everything it makes is made; a lookup uses a `find` that does not add. **Order:** the lookups — mechanical, right
 after S1 (with «the reads that allocate», which they are); the translator's own arena — the next work of this kind after
 S1, its slices to be cut when S1 is green.
+
+## The translator's own arena: the slices (29 December ~03:30; D, mine; nothing run)
+
+**Input.** sonnet's judge on 232r (S1 with the second half): right after every Emit 0 dead rows of the name table, at
+the start and for a program; after the TRANSLATION of a 7-line program 18 437 dead records (Structure 5 825, values
+5 573, atoms 7 027, strings 12). Their makers, by his counter: the translator reads its own unit back by the Reader
+into the owner's arena (translator.lm2 :263, :277, :373 — read by me: `Reader\arena_source_count\read(arena …)` and
+`Builder\arena_root\graph(arena …)` on the declarations and the methods of the unit the walk wrote), about 12 900 atoms
+and values; the settle after that reading, about 4 100 Structures; `Operations` prefix/infix, about 1 270; and 24 rows
+left when the tool cuts the cells of its program file off its OWN root (tool.lm2 :1881, `onto\length := items`; not
+read by me). The book, semantics ru :239 (finder, TRANSLATOR-AS-THREAD-WORDS-20261228, 8b178007f): «Транслятор и
+интерпретатор работают в отдельных L3 Thread и используют общие для процесса таблицы типов… До передачи графа на
+компиляцию должны быть доступны описания, на которые ссылаются его готовые записи.» The contract, ARRAY_STORAGE.en.md
+:243: a Thread's own arena is «the only arena that a Thread writes or whose tables it reads».
+
+**The form.** A translation is given two arenas: the graph's, which it only reads, and its own (`work`), opened by the
+caller for this translation and given back whole when the result is out. Everything the translator makes is made in
+`work`. Only the result outlives it, and it is made once, where the caller says (for the tool: the file). This is the
+shape a translator Thread of its own will have (its arena is `work`, the graph handed for compilation is read); the
+Thread and its letters are NOT designed here — the mail's tools come first, by the author's order.
+
+**Slices, each a part with numbers of its own:**
+- **T0, lookups do not write.** `find` beside `Names\arena_bytes_count\intern`, sharing the walk of the chain of
+  contexts; the places that only look up (haiku's and finder's catalogue, dev/k3-work/haiku/intern-places: 70 look up,
+  125 create, 39 unclear to be decided one by one) call `find`. Judge: the count of spellings of the graph's arena is
+  the same before and after a translation and after an interpreted run. Mechanical: haiku or helper.
+- **T1, the program's graph in an arena of its own.** The tool stops building the program onto its own root and
+  cutting it off: the builder's Emit is aimed at an arena opened for that program, the tool keeps a reference. Judge:
+  the tool's root, its count of cells and its name table are the same before and after a translation; the 24 rows are
+  gone. No «forget the names of what was cut» in the tool: that would be a special case; whether the collector drops
+  the name rows of the records it frees is asked of sonnet, and if it does not, that is one line in the collector.
+- **T2, the translator's working graph in `work`.** The methods of `Translator` that read the unit back and build it
+  (:240-300, :362-380) and what settles it take `work` for everything they make; the signs table and the list of
+  operations of the walk's state (walk.lm2 :30-34) and `Operations` prefix/infix are made in `work`. Judge: after a
+  translation the graph's arena has the bytes allocated, the records and the rows it had before, to the byte; `work`
+  is given back whole (with the chunks taken from the system the resident memory returns).
+- **T3, the product.** The printed C and the text records of literals (53 MB of the graph's arena at the peak of the
+  kernel translating itself, speed's account) are made in `work`, or go to the file as they are printed; the result is
+  made once where the caller says. Judge: the peak of the kernel translating itself, and the rest after it.
+**Order:** T0 and T1 side by side at once; T2; T3. T0 and T1 do not wait for T2.
+**Not decided here:** whether reading the unit back is needed at all (it is the translator's check of its own text;
+its cost is to be measured before anyone removes it); the translator as a Thread of its own with the graph handed by a
+letter.

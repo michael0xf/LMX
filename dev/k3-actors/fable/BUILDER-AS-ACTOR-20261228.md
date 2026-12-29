@@ -224,3 +224,21 @@ by one append; if so, the sum over the whole start decides between «a large sto
 when replaced» (fifth's mechanism for tables, b538754e0) now and a plan line. Time and peak accepted; the release text
 may say «the builder does not write into the graph it builds» only with 0 at (a) and 0 at the start, both numbers
 beside it.
+
+## S1 on 232s: the builder's condition holds on both halves (sonnet, 29 Dec ~08:40; nothing run by me)
+
+Main 131da0f47. **Rows:** 0 dead rows right after every Emit, at the start and for a program (reported earlier).
+**Records, at the same point:** 981 563 B unreachable at the start, 989 889 B after a program: ownership records
+689 880 (one for the storage of each Array — the arena's own service records for the collector, in the base too),
+TYPE 9 464, old storages of the root about 56 KB, about 226 KB not analysed yet. The waiting list (838 KB) is no
+longer in the graph's arena: its nodes lie in an arena of the builder's own (`arena\waiting_arena`), which leaves with
+the graph's arena and at a collection; the graph's arena holds only the pointer to its head. The collector drops the
+name rows of the records it frees itself (collection.lm2 :720, `swept`). **Memory:** peak 111.6 MB against 114.1 of
+the base jw232; at rest with the graph loaded 46.5 against 71.5 MB. **Time:** 3.71 s against 2.73 s at the start
+(+36 %), being analysed with Opus. **A fault of his own found and mended:** a chunk cache skipped a record of zero
+length at the end of a chunk and a pointer to the freed builder stayed in the owner's graph; a missed builder record
+is now an explicit refusal.
+**Judged (D, mine):** accepted; before the release text — the 226 KB named by kind and maker (nothing of the
+builder's may hide there) and the time explained; a judge «after the builder's arena leaves no pointer of the owner's
+graph leads into freed memory»; plan lines, not S1: the form of the ownership records, and the waiting list kept for
+appends of which none ever settled one (25 653 waiting).

@@ -4567,3 +4567,38 @@ path Structure hold in the kernel today (a ready pointer or name atoms) and ever
 If atoms: the part begins at the builder under the four conditions. **232:** the interim is the ancestor's table kept
 in position with 0 in the cells of unused members and no records (8 bytes a name instead of 24), the debt named; the
 judge «the price does not depend on unused names» goes to 233 with this part. Opus decides by mac-opus's findings.
+
+**Section 115, a copy whose code uses nothing above has parent 0 (29 Dec ~08:20; mac-opus's question; D, mine).**
+`Model: n :int 7`, `m :@Model (merge(@Model, ()))`: the kernel gives the copy a shell of the root with empty cells as
+its parent. Ruled: parent(m) = 0, for a Model without `independent` too; no empty shell «so that a parent is seen» (a
+record for nothing); the former ancestor by reference is against :2606. Ground: :2606's measure («используемый»,
+«необходимые», «необходимые») and the author's word («только используемую в указанной структуре часть дерева»): an
+ancestor nothing uses is not required; the chain is copied to a zero parent as far as it is needed. The difference
+between a plain Model and an `independent` one stays where it belongs: a plain one may name outer things and then the
+chain with the used members is copied. Use of an ancestor: a step by a written name upward (that member; the
+ancestors between as links with the used cells only); `parent(...)` of its own node, an ancestor's address leaving,
+text of it, `length`, an index — the ancestor whole. Methods added to the copy LATER that look upward find nothing: the
+copy is apart from the original's surroundings. Rows: a plain Model with no outer names costs what it costs under
+`independent`; a method naming `Out\k` — a chain with one cell; code taking its own `parent` — the ancestor whole.
+
+**Section 116, Astra writes merge; her plan judged; the letter is the unit of copying (29 Dec ~09:10; D where marked;
+nothing run by me).** The author to me: «Астра пишет merge, вы вместо него делали фиг знает что». Relayed to Opus:
+nobody builds a second copier; mac-opus stops at what 232 needs; speed's half waits for her design.
+**Her PLAN.md (lmx-dev/review/astra/merge-copier/, fa4b0bde7), read against :2606, :2614 and the rule of «used»:
+right.** The sources whole; a written path's step marks the place and the needed places up the owners; one record a
+Structure for several paths; whole where the owner's address leaves, at a whole operation, a run-time search, any
+index; the address registered before the links (cycles); `independent` ends the chain; a checked `independent
+immutable` branch keeps its address; a partly used owner gets the chosen places only, in source order; one scheme a
+making; the price aimed at 4 700 instructions, judged at 10 and 750 names. Asked to be stated: the scheme's tables lie
+in the copier's own arena, nothing of them in the result's; the intermediate list of a single source goes.
+**The contract she asks of the maker of the written path** is the same thing speed's half needs: one page. The book:
+13.1 (the path is a Structure headed by `\`, steps in source order, a static step holds a ready pointer, no parallel
+table) and the four conditions. A reader must get for a static step without a search over the owner's width: the
+target, the owner (the step before; for the first step the Structure at whose level the name was found — not held by
+the path as 13.1 describes it), the place (the index in the owner's storage). Where the first owner and the index
+live: the page's proposal with bytes a step and with what survives `sys.resize` (an index does, a cell's address does
+not) and `moveField` (stale until explicit compilation). Written by speed with sonnet after finder's PATH-STEPS-232.
+**`post` with two inputs to one target (mail_alias.lm2, 849811b27): one copy — the unit is the LETTER.** 14.3.3 «Одна
+общая карта охватывает все источники и поля: одна исходная цель получает одну копию»; ru :105 «Ссылка сохраняет
+идентичность своей цели»; :3151 «Единая карта сохраняет совместное использование и циклы». exchange.lm2 :418 and :436
+copying each actual by a map of its own is the fault; laid with her copier, not in 232.

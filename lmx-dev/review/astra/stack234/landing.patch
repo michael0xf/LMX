@@ -1,0 +1,45 @@
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -67,6 +67,14 @@
+             thread :@KernelLmx
+             return: int
+             turn:
++                # A nonlocal end of the single launch leaves the supervisor running.
++                # None of the skipped frames owns a place or a guard in the next letter.
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
++                if: fields != 0
++                    (fields\owners)@ := 0
++                    (fields\catching)@ := 0
++                    (fields\held_guard)@ := 0
++                    (fields\leap_stop)@ := 0
+                 Stub\another\turn(thread)
+                 return: 0
+         supervisor:
+--- a/lmx-dev/kernel-3/kernel/exchange.lm2
++++ b/lmx-dev/kernel-3/kernel/exchange.lm2
+@@ -1071,9 +1071,13 @@
+                             turn :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                             outer :@ 0
+                             guarding :@ 0
++                            active_owners :@ 0
++                            held_guard :@ 0
+                             if: turn != 0
+                                 outer := (turn\landing)@
+                                 guarding := (turn\catching)@
++                                active_owners := (turn\owners)@
++                                held_guard := (turn\held_guard)@
+                             left :int 0
+                             called :int -1
+                             point :c.jmp_buf
+@@ -1085,7 +1089,11 @@
+                             if: outer != 0
+                                 (turn\landing)@ := outer
+                             if: left != 0 && turn != 0
++                                # The native call left without popping the places of its C frames.
+                                 (turn\catching)@ := guarding
++                                (turn\owners)@ := active_owners
++                                (turn\held_guard)@ := held_guard
++                                (turn\leap_stop)@ := 0
+                             if: left != 0
+                                 arena\turn_ended := 1
+                                 served := Exchange\served\done

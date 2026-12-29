@@ -1,0 +1,14 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -30169,9 +30169,9 @@
+                     return: "Names\\entry_index_bytes_count_zero_to_int"
+                 if: at = 46U
+                     return: "ModifierMarks\\address_to_ref"
+-                if: at = 46U
++                if: at = 47U
+                     return: "Schedule\\current_setting"
+-                if: at = 47U
++                if: at = 48U
+                     return: "Schedule\\current_setting_value"
+                 return: 0
+         ---

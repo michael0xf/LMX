@@ -1,0 +1,41 @@
+--- a/lmx-dev/kernel-3/tests/post_main.lm2
++++ b/lmx-dev/kernel-3/tests/post_main.lm2
+@@ -1,5 +1,5 @@
+-# A THREAD WHOSE STRUCTURE HAS CODE OF ITS OWN (fable_pc, THREAD-OF-A-PROGRAM-20261223; html/LMX_semantics 17.1: the R0 of every Thread «runs from its beginning as CODE»; 17.7; 15.5.1): the CODE is the main algorithm of the Thread. It runs at the first
+-# turn, and again from its first line after `sys.endturn()`, its locals anew, the Structures as they were left; a letter has a turn of its own between; when it returns, the Thread lives for its letters. A method in it is no entry
++# A made Thread starts the main algorithm again after both endturn and an ordinary return.
++# Each new turn has fresh locals. Letters must still run between the turns.
+ MainCounter:
+     Box:
+         turns :int 0
+@@ -21,12 +21,14 @@
+         sys.endturn()
+ MainSeen:
+     said :int 0
+-    same :int 0
++    replies :int 0
++    wrong :int 0
+     take:
+         value :int
+         state:
+-            if: value = MainSeen\said
+-                MainSeen\same := MainSeen\same + 1
++            if: value <= MainSeen\said || value % 100 != 50
++                MainSeen\wrong := 1
++            MainSeen\replies := MainSeen\replies + 1
+             MainSeen\said := value
+ PostMain:
+     import: @layout
+@@ -42,8 +44,10 @@
+             PostMain\worker := sys.thread(@MainCounter)
+         if: arena\waits != 0
+             sys.endturn()
+-        # three turns of the main algorithm and no more, however often it is asked: 3 * 100 + 5 * 10
+-        if: MainSeen\said = 350 && MainSeen\same > 5
++        # The first two turns yield, the third returns. Observe further turns.
++        if: MainSeen\wrong != 0
++            return: 8
++        if: MainSeen\said >= 450 && MainSeen\replies >= 7
+             return: 0
+         asked :@ PostMain\worker
+         post:

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# From the checked-out project on Linux x86-64. Plain tests and the short guarded audit.
+set -euo pipefail
+[[ $# = 1 ]] || { echo "usage: bash $0 TOOL" >&2; exit 2; }
+tool=$(realpath "$1")
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$(git -C "$here" rev-parse --show-toplevel)"
+export CPATH="$PWD/third_party/sljit/sljit_src${CPATH:+:$CPATH}"
+mail="$here/../mail"
+gc="$here/../collection/turns"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+ulimit -s 65536
+gcc -O2 -fPIC -shared dev/k3-work/helper/guard/guard.c -o "$tmp/guard.so"
+for x in lifetime return endturn native-exit copies; do bash "$mail/check-actor.sh" "$tool" "$x"; done
+for x in gate-close handoff stress idle; do bash "$mail/stress.sh" "$tool" "$x"; done
+bash "$mail/timers/check.sh" "$tool"
+LMX_GUARD="$tmp/guard.so" bash "$gc/check-turns.sh" "$tool"
+bash "$gc/check-release.sh" "$tool"

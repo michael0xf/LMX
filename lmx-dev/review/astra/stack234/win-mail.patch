@@ -1,0 +1,23 @@
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -568,13 +568,18 @@
+                     return: int
+                     add:
+                         return: (cast: (int) c.InterlockedExchangeAdd((cast: (@c.LONG) word) delta))
++                mail_pair:
++                    block :@byte
++                    return: int
++                    condition:
++                        c.InitializeConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
++                        return: 0
+                 mail_native:
+                     block :@byte
+                     return: int
+                     init:
+                         c.InitializeSRWLock((cast: (@c.SRWLOCK) block))
+-                        c.InitializeConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
+-                        return: 0
++                        return: Platform\mail_pair\condition(block)
+                     destroy:
+                         return: 0
+                     lock:

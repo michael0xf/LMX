@@ -1,0 +1,1364 @@
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -11,6 +11,29 @@
+ immutable:
+     Builder:
+         import: @layout
++        # The debug entrance to sys.fromLmx. The same reader, builder, emission
++        # and platform pass run in order. Only this read retains source offsets.
++        arena_bytes_count_map:
++            arena :@KernelArena
++            const: bytes :@char
++            count :size_t
++            map :@ReadMap
++            return: @KernelLmx
++            read:
++                if: map != 0
++                    Reader\map\close(map)
++                if: arena = 0 || (bytes = 0 && count != 0U)
++                    return: 0
++                refusal :@P0Document 0
++                graph :@KernelLmx L1Graph\arena_bytes_count_refusal_map\read(arena bytes count @refusal map)
++                if: refusal != 0
++                    Document\document\close(refusal)
++                if: graph = 0 || Literal\arena_structure_to_int_platformed\read(arena graph) != 0
++                    if: map != 0
++                        Reader\map\close(map)
++                    return: 0
++                return: graph
++        ---
+         arena_root:
+             arena :@KernelArena
+             root :@KernelLmx
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -29,6 +29,42 @@
+             root :@KernelLmx
+             behind :@KernelLmx
+             first :size_t
++            return: @KernelLmx
++            made:
++                return: Emit\from_to_root_behind_map\made(from to root behind first 0)
++        ---
++        emit_map_to_int:
++            emit :@KernelEmit
++            map :@ReadMap
++            return: int
++            # Only the final graph survives the builder. Discard lists that
++            # disappeared during settlement (for example a literal's TYPE tail).
++            remap:
++                size_t: at := 0U, kept := 0U
++                while: at < map\count
++                    row :@ReadRange map\entries + at
++                    old :@byte (cast: (@byte) row\list)
++                    if: Emit\emit_value_to_int\indexed(emit old) != 0
++                        list :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit old))
++                        if: emit\failed != 0 || list = 0 || row\index >= length(list)
++                            return: 1
++                        row\list := list
++                        if: kept != at
++                            Memory\destination_source_count\copy(map\entries + kept row sizeof(ReadRange))
++                        kept += 1U
++                    at += 1U
++                if: kept < map\count
++                    Memory\destination_value_count\fill(map\entries + kept 0 (map\count - kept) * sizeof(ReadRange))
++                map\count := kept
++                return: 0
++        ---
++        from_to_root_behind_map:
++            from :@KernelArena
++            to :@KernelArena
++            root :@KernelLmx
++            behind :@KernelLmx
++            first :size_t
++            map :@ReadMap
+             return: @KernelLmx
+             made:
+                 emit :@KernelEmit (cast: (@KernelEmit) Memory\count_size\allocate(1U sizeof(KernelEmit)))
+@@ -67,6 +103,8 @@
+                         Emit\emit_to_int\modified(emit)
+                     if: emit\failed = 0
+                         made := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) root)))
++                if: made != 0 && map != 0 && Emit\emit_map_to_int\remap(emit map) != 0
++                    made := 0
+                 Emit\emit_to_int\released(emit)
+                 return: made
+         ---
+--- a/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
+@@ -8,6 +8,290 @@
+ immutable:
+     InterpreterDebug:
+         import: @layout
++        # The source and all ranges are in the actor that will execute the
++        # program. The editor only sends offsets into its immutable snapshot.
++        source:
++            arena :@KernelArena
++            text :@KernelLmx
++            run :int
++            ranges :@KernelLmx
++            return: @KernelLmx
++            open:
++                if: arena = 0 || arena\debug_map != 0 || text = 0 || run <= 0 || arena != Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                    return: 0
++                session_now :@DebugRun (cast: (@DebugRun) Memory\count_size\allocate(1U sizeof(DebugRun)))
++                if: session_now = 0
++                    return: 0
++                session_now\run := run
++                session_now\map := (cast: (@ReadMap) Memory\count_size\allocate(1U sizeof(ReadMap)))
++                graph :@KernelLmx 0
++                if: session_now\map != 0
++                    graph := Builder\arena_bytes_count_map\read(arena (cast: (@char) text\storage) length(text) session_now\map)
++                if: graph = 0 || InterpreterDebug\points\prepare(arena session_now graph) != 0 || InterpreterDebug\breaks\replace(session_now ranges) != 0
++                    InterpreterDebug\dispose\release(session_now)
++                    return: 0
++                arena\debug_map := session_now
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
++                if: fields != 0 && fields\marked != 0 && (fields\marked)@ = 0 && session_now\count != 0U
++                    (fields\marked)@ := 2
++                return: graph
++        ---
++        dispose:
++            session_now :@DebugRun
++            release:
++                if: session_now != 0
++                    Reader\map\close(session_now\map)
++                    Memory\address\free(session_now\map)
++                    Memory\address\free(session_now\points)
++                    if: session_now\report != 0
++                        LowerOut\text_to_int\release(session_now\report)
++                    Memory\address\free(session_now)
++        ---
++        session:
++            thread :@KernelLmx
++            close:
++                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
++                if: arena != 0 && arena\debug_map != 0
++                    fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
++                    if: fields != 0 && fields\marked != 0 && (fields\marked)@ = 2
++                        (fields\marked)@ := 0
++                    InterpreterDebug\dispose\release(arena\debug_map)
++                    arena\debug_map := 0
++        ---
++        completion:
++            thread :@KernelLmx
++            value :@StaticValue
++            flow :int
++            finish:
++                status :int Exchange\served\refused
++                if: flow = Interpreter\flows\returned
++                    status := Exchange\served\done
++                InterpreterDebug\thread_value_to_int\ended(thread value status)
++                InterpreterDebug\session\close(thread)
++        ---
++        points:
++            arena :@KernelArena
++            session_now :@DebugRun
++            graph :@KernelLmx
++            return: int
++            # The reader records every cell. Keep only lists which can have
++            # statement events, never the operands of one instruction.
++            prepare:
++                map :@ReadMap session_now\map
++                walking :@WalkState Walk\arena_to_ref_state\open(arena)
++                if: walking = 0
++                    return: 1
++                at :size_t 0U
++                keep :size_t 0U
++                while: at < map\count
++                    row :@ReadRange map\entries + at
++                    if: row\list != 0 && row\index < length(row\list) && row\start < row\end && row\end <= map\bytes && InterpreterDebug\point_cell\visible(walking graph row) != 0
++                        if: keep != at
++                            Memory\destination_source_count\copy(map\entries + keep row sizeof(ReadRange))
++                        keep := keep + 1U
++                    at := at + 1U
++                if: keep < map\count
++                    Memory\destination_value_count\fill(map\entries + keep 0 (map\count - keep) * sizeof(ReadRange))
++                map\count := keep
++                Walk\state_to_int\release(walking)
++                return: 0
++        ---
++        point_cell:
++            walking :@WalkState
++            graph :@KernelLmx
++            row :@ReadRange
++            return: int
++            visible:
++                arena :@KernelArena walking\arena
++                owner :@KernelLmx row\list
++                slot :@@ (cast: (@@) owner\storage) + row\index
++                field :int Printer\arena_place\field(arena slot)
++                if: field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\mark || field = Printer\field\string_mark || Walk\state_slot_to_int\disabled(walking slot) != 0
++                    return: 0
++                # step_list passes over the body just before the until that runs it.
++                if: row\index + 1U < length(owner) && Printer\arena_place\field(arena slot + 1U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot + 1U) "until") != 0
++                    walking\method := owner
++                    if: Walk\state_closed_to_int\block(walking slot) != 0
++                        return: 0
++                while: owner != graph
++                    parent :@KernelLmx owner\parent
++                    if: parent = 0
++                        return: 0
++                    index :size_t Records\arena_list_child_to_size_t\position(arena parent owner)
++                    if: index >= length(parent)
++                        return: 0
++                    cell :@@ (cast: (@@) parent\storage) + index
++                    if: Walk\state_slot_to_int\disabled(walking cell) != 0
++                        return: 0
++                    kind :int Printer\arena_place\field(arena cell)
++                    if: kind = Printer\field\frame
++                        name :@KernelLmx Names\arena_slot\lookup(arena cell)
++                        if: name != 0 && (Operations\list_name_to_ref_sign\row(walking\ops name) != 0 || Walk\lmx_text_to_int\among(name "return yield throw until break continue import required throws") != 0)
++                            return: 0
++                        if: name != 0 && Walk\lmx_text_to_int\among(name "if while for each") != 0 && owner = row\list
++                            return: 0
++                    else:
++                        if: kind != Printer\field\group
++                            return: 0
++                    owner := parent
++                return: 1
++        ---
++        point_index:
++            points :@@ReadRange
++            count :size_t
++            list :@KernelLmx
++            index :size_t
++            return: size_t
++            # Lower bound in the set of selected (list, index) pairs. The address
++            # orders two local keys only, and never serves as a client's id.
++            find:
++                low :size_t 0U
++                high :size_t count
++                while: low < high
++                    mid :size_t low + (high - low) / 2U
++                    spot :@ReadRange points[mid]
++                    if: (cast: (uintptr_t) spot\list) < (cast: (uintptr_t) list) || (spot\list = list && spot\index < index)
++                        low := mid + 1U
++                    else:
++                        high := mid
++                return: low
++        ---
++        ranges:
++            ranges :@KernelLmx
++            offset :@size_t
++            return: size_t
++            # Strict unsigned decimal. A partial pair or an overflowing offset is invalid.
++            number:
++                bytes :@char (cast: (@char) ranges\storage)
++                at :size_t offset@
++                value :size_t 0U
++                limit :size_t (cast: (size_t) -1)
++                if: at >= length(ranges) || bytes[at] < '0' || bytes[at] > '9'
++                    return: limit
++                while: at < length(ranges) && bytes[at] >= '0' && bytes[at] <= '9'
++                    digit :size_t (cast: (size_t) (bytes[at] - '0'))
++                    if: value > (limit - digit) / 10U
++                        return: limit
++                    value := value * 10U + digit
++                    at := at + 1U
++                if: at < length(ranges)
++                    if: bytes[at] != ' ' || at + 1U = length(ranges)
++                        return: limit
++                    at := at + 1U
++                offset@ := at
++                return: value
++        ---
++        breaks:
++            session_now :@DebugRun
++            ranges :@KernelLmx
++            return: int
++            # Build both the report for the editor and the lookup set off to
++            # the side. Even a bad last pair leaves all previous points armed.
++            replace:
++                if: ranges = 0
++                    return: 1
++                map :@ReadMap session_now\map
++                count :size_t 0U
++                room :size_t 0U
++                selected :@@ReadRange 0
++                detail :@LowerText LowerOut\to_ref_text\new()
++                if: detail = 0
++                    return: 1
++                failed :int 0
++                offset :size_t 0U
++                while: offset < length(ranges)
++                    first :size_t InterpreterDebug\ranges\number(ranges @offset)
++                    last :size_t InterpreterDebug\ranges\number(ranges @offset)
++                    if: first >= last || last > map\bytes
++                        failed := 1
++                        break
++                    LowerOut\text_word_to_int\add(detail "breakpoint: ")
++                    LowerOut\text_number_to_int\write(detail first)
++                    LowerOut\text_word_to_int\add(detail " ")
++                    LowerOut\text_number_to_int\write(detail last)
++                    any :int 0
++                    at :size_t 0U
++                    while: at < map\count
++                        row :@ReadRange map\entries + at
++                        if: row\start < last && row\end > first
++                            if: any = 0
++                                LowerOut\text_word_to_int\add(detail " spots")
++                                any := 1
++                            LowerOut\text_word_to_int\add(detail " ")
++                            LowerOut\text_number_to_int\write(detail at + 1U)
++                            if: detail\used > 65536U || detail\failed != 0
++                                failed := 1
++                                break
++                            where :size_t InterpreterDebug\point_index\find(selected count row\list row\index)
++                            if: where = count || selected[where]\list != row\list || selected[where]\index != row\index
++                                if: count = room
++                                    room := room * 2U + 8U
++                                    if: room > map\count
++                                        room := map\count
++                                    more :@@ReadRange (cast: (@@ReadRange) Memory\count_size\allocate(room sizeof(@)))
++                                    if: more = 0
++                                        failed := 1
++                                        break
++                                    Memory\destination_source_count\copy(more selected count * sizeof(@))
++                                    Memory\address\free(selected)
++                                    selected := more
++                                if: where < count
++                                    Memory\destination_source_count\move(selected + where + 1U selected + where (count - where) * sizeof(@))
++                                selected[where] := row
++                                count := count + 1U
++                        at := at + 1U
++                    if: any = 0
++                        LowerOut\text_word_to_int\add(detail " none")
++                    LowerOut\text_word_to_int\add(detail "\n")
++                    if: detail\used > 65536U || detail\failed != 0 || failed != 0
++                        failed := 1
++                        break
++                if: failed != 0
++                    LowerOut\text_to_int\release(detail)
++                    Memory\address\free(selected)
++                    return: 1
++                if: session_now\report != 0
++                    LowerOut\text_to_int\release(session_now\report)
++                Memory\address\free(session_now\points)
++                session_now\points := selected
++                session_now\count := count
++                session_now\report := detail
++                return: 0
++        ---
++        point_report:
++            state :@InterpreterState
++            text :@LowerText
++            show:
++                session_now :@DebugRun state\arena\debug_map
++                map :@ReadMap session_now\map
++                LowerOut\text_word_to_int\add(text "run: ")
++                LowerOut\text_number_to_int\write(text (cast: (size_t) session_now\run))
++                LowerOut\text_word_to_int\add(text "\n")
++                frame :@InterpreterFrame state\frame
++                at :size_t 0U
++                while: frame != 0 && at < map\count
++                    row :@ReadRange map\entries + at
++                    if: row\list = frame\at_list && row\index = frame\at
++                        LowerOut\text_word_to_int\add(text "spot: ")
++                        LowerOut\text_number_to_int\write(text at + 1U)
++                        LowerOut\text_word_to_int\add(text "\nfrom: ")
++                        LowerOut\text_number_to_int\write(text row\start)
++                        LowerOut\text_word_to_int\add(text "\nto: ")
++                        LowerOut\text_number_to_int\write(text row\end)
++                        LowerOut\text_word_to_int\add(text "\n")
++                        break
++                    at := at + 1U
++                LowerOut\text_word_to_int\add(text "reason:")
++                if: session_now\paused != 0
++                    LowerOut\text_word_to_int\add(text " pause")
++                if: session_now\stepped != 0
++                    LowerOut\text_word_to_int\add(text " step")
++                if: session_now\hit != 0
++                    LowerOut\text_word_to_int\add(text " breakpoint")
++                LowerOut\text_word_to_int\add(text "\n")
++                if: session_now\report != 0 && session_now\report\used != 0U
++                    LowerOut\text_bytes_count_to_int\add(text session_now\report\bytes session_now\report\used)
++        ---
+         thread_to_int:
+             thread :@KernelLmx
+             return: int
+@@ -56,6 +340,49 @@
+                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                 if: fields = 0 || fields\stands = 0
+                     return: Interpreter\flows\next
++                # marked = 1 asks for this point. 2 checks the set without
++                # stopping on a miss. UntilBreak keeps a letter independently.
++                session_now :@DebugRun state\arena\debug_map
++                waiting :@KernelLmx 0
++                if: session_now != 0
++                    frame :@InterpreterFrame state\frame
++                    if: frame != 0 && frame\at_list != 0 && frame\at + 1U < length(frame\at_list)
++                        cell :@@ (cast: (@@) frame\at_list\storage) + frame\at
++                        if: Interpreter\state_slot_to_int\postcondition(state cell + 1U) != 0
++                            walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
++                            if: walking != 0 && Walk\state_closed_to_int\block(walking cell) != 0
++                                return: Interpreter\flows\next
++                    session_now\hit := 0
++                    if: frame != 0 && session_now\count != 0U
++                        index :size_t InterpreterDebug\point_index\find(session_now\points session_now\count frame\at_list frame\at)
++                        if: index < session_now\count
++                            row :@ReadRange (session_now\points)[index]
++                            if: row\list = frame\at_list && row\index = frame\at
++                                session_now\hit := 1
++                    session_now\paused := 0
++                    session_now\stepped := 0
++                    if: (fields\marked)@ = 1
++                        if: session_now\motion = 1
++                            session_now\stepped := 1
++                        else:
++                            session_now\paused := 1
++                    # Only a pause can interrupt a pending move. Take it before
++                    # replying, so both callers see one stand with all reasons.
++                    while: Memory\flag\load(fields\control) != 0
++                        waiting := Control\letter\take(thread)
++                        if: waiting = 0
++                            break
++                        request :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\word(state\arena waiting "action")
++                        if: request != 0 && Printer\arena_name_word\equals(state\arena request "pause") != 0
++                            session_now\paused := 1
++                            break
++                        if: session_now\motion = 0 && (session_now\paused != 0 || session_now\hit != 0)
++                            break
++                        Control\letter_answer\reply(thread waiting InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "the run is moving"))
++                        waiting := 0
++                    if: session_now\hit = 0 && session_now\paused = 0 && session_now\stepped = 0
++                        return: Interpreter\flows\next
++                    session_now\motion := 0
+                 (fields\stands)@ := (fields\stands)@ + 1U
+                 # the call whose reply waits for this stand
+                 if: (fields\asked)@ != 0
+@@ -63,6 +390,8 @@
+                     (fields\asked)@ := 0
+                     Control\letter_answer\reply(thread asked InterpreterDebug\state_to_ref_lmx\observed(state))
+                 (fields\marked)@ := 0
++                if: waiting != 0 && InterpreterDebug\state_letter_to_int\served(state waiting) != 0
++                    return: Interpreter\flows\next
+                 while: 1
+                     if: Thread\item_to_int\running(thread) = 0
+                         return: Interpreter\flows\ended
+@@ -88,15 +417,46 @@
+                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "observe") != 0
+                     Control\letter_answer\reply(thread letter InterpreterDebug\state_to_ref_lmx\observed(state))
+                     return: 0
++                session_now :@DebugRun state\arena\debug_map
++                marks :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
++                if: action != 0 && Printer\arena_name_word\equals(state\arena action "breaks") != 0
++                    if: session_now = 0 || InterpreterDebug\arena_letter_name_to_size_t\exact(state\arena letter "run") != (cast: (size_t) session_now\run) || InterpreterDebug\arena_letter_name_to_size_t\exact(state\arena letter "stand") != (marks\stands)@
++                        Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "another run or stand"))
++                        return: 0
++                    ranges :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\quoted(state\arena letter "ranges")
++                    if: InterpreterDebug\breaks\replace(session_now ranges) != 0
++                        Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "invalid source ranges"))
++                        return: 0
++                    Control\letter_answer\reply(thread letter InterpreterDebug\state_to_ref_lmx\observed(state))
++                    return: 0
++                if: action != 0 && Printer\arena_name_word\equals(state\arena action "untilBreak") != 0
++                    if: session_now = 0 || InterpreterDebug\thread_letter_to_int\kept(thread letter) = 0
++                        Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "no map or a move is pending"))
++                        return: 0
++                    session_now\motion := 2
++                    (marks\marked)@ := 0
++                    if: session_now\count != 0U
++                        (marks\marked)@ := 2
++                    return: 1
+                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "next") != 0
+                     # the reply leaves when the run stands again
++                    if: session_now != 0
++                        session_now\motion := 1
+                     if: InterpreterDebug\thread_letter_to_int\kept(thread letter) = 0
+                         Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "a call that waits for a stand is kept already"))
+                         return: 0
+                     return: 1
+                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "continue") != 0
++                    if: session_now != 0 && session_now\count != 0U
++                        (marks\marked)@ := 2
+                     Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\outcome(state\arena "outcome: running"))
+                     return: 1
++                if: action != 0 && Printer\arena_name_word\equals(state\arena action "elements") != 0
++                    Control\letter_answer\reply(thread letter InterpreterDebug\state_letter_array_to_ref_lmx\elements(state letter 0))
++                    return: 0
++                if: action != 0 && Printer\arena_name_word\equals(state\arena action "writeElement") != 0
++                    Control\letter_answer\reply(thread letter InterpreterDebug\state_letter_array_to_ref_lmx\elements(state letter 1))
++                    return: 0
+                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "write") != 0
+                     Control\letter_answer\reply(thread letter InterpreterDebug\state_letter_to_ref_lmx\written(state letter))
+                     return: 0
+@@ -401,6 +761,14 @@
+                     bytes := bytes + 1
+                     size := size - 2U
+                 return: Names\arena_bytes_count\intern(arena bytes size)
++            quoted:
++                said :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter name)
++                if: said = 0 || length(said) < 2U
++                    return: 0
++                bytes :@char (cast: (@char) said\storage)
++                if: bytes[0] != '"' || bytes[length(said) - 1U] != '"'
++                    return: 0
++                return: ExecutorMail\arena_parent_bytes_count\create(arena letter bytes + 1U length(said) - 2U)
+         ---
+         arena_letter_name_to_size_t:
+             arena :@KernelArena
+@@ -419,6 +787,23 @@
+                     value := value * 10U + (cast: (size_t) (digits[at] - '0'))
+                     at := at + 1U
+                 return: value
++            exact:
++                said :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter name)
++                maximum :size_t (cast: (size_t) -1)
++                if: said = 0 || length(said) = 0U
++                    return: maximum
++                digits :@char (cast: (@char) said\storage)
++                value :size_t 0U
++                at :size_t 0U
++                while: at < length(said)
++                    if: digits[at] < '0' || digits[at] > '9'
++                        return: maximum
++                    digit :size_t (cast: (size_t) (digits[at] - '0'))
++                    if: value > (maximum - digit) / 10U
++                        return: maximum
++                    value := value * 10U + digit
++                    at := at + 1U
++                return: value
+         ---
+         arena_word_to_ref_lmx:
+             arena :@KernelArena
+@@ -457,6 +842,8 @@
+                 LowerOut\text_number_to_int\write(text stood)
+                 LowerOut\text_word_to_int\add(text "\n")
+                 frame :@InterpreterFrame state\frame
++                if: state\arena\debug_map != 0
++                    InterpreterDebug\point_report\show(state text)
+                 # where it stands: the place of the innermost activation
+                 while: frame != 0 && (frame\block != 0 || frame\method = 0 || frame\at_list = 0)
+                     frame := frame\caller
+@@ -551,12 +938,22 @@
+                 LowerOut\text_name_to_int\add(text name)
+                 LowerOut\text_word_to_int\add(text " :")
+                 LowerOut\text_bytes_count_to_int\add(text (cast: (@char) type_text\storage) length(type_text))
+-                if: frame\unmade = 0 || (cast: (int) (frame\unmade)[at]) = 0
++                array :@KernelLmx InterpreterDebug\state_record_to_ref_lmx\array(state record)
++                # Keep the compact rendering of a small numeric Array. A row
++                # reference is followed by elements, never printed as an address.
++                printable :int 1
++                if: array != 0
++                    kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                    if: length(array) > 32U || kind = 0 || Types\item_to_ref_lmx\numeric(kind) = 0 || array != (cast: (@KernelLmx) record)
++                        printable := 0
++                if: printable != 0 && (frame\unmade = 0 || (cast: (int) (frame\unmade)[at]) = 0)
+                     value_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record Printer\part\value 0U)
+                     if: value_text != 0 && length(value_text) != 0U
+                         LowerOut\text_word_to_int\add(text " ")
+                         LowerOut\text_bytes_count_to_int\add(text (cast: (@char) value_text\storage) length(value_text))
+                 LowerOut\text_word_to_int\add(text "\n")
++                if: array != 0
++                    return: InterpreterDebug\state_frame_array_text_to_int\metadata(state frame record array text at name)
+                 return: 0
+         ---
+         state_lmx_text_to_int:
+@@ -575,3 +972,369 @@
+                 if: name != 0
+                     LowerOut\text_name_to_int\add(text name)
+                 return: 0
++        # Array requests address one place by its number in one live activation. Only
++        # a decimal path crosses the mail boundary. No reference in a reply is live.
++        state_record_to_ref_lmx:
++            state :@InterpreterState
++            record :@byte
++            return: @KernelLmx
++            array:
++                if: record = 0
++                    return: 0
++                type :@KernelLmx Records\value\type_of(record)
++                if: Interpreter\state_type_to_ref_lmx\behind(state type) != 0
++                    record := (cast: (@byte) ((cast: (@@) record))@)
++                    if: record = 0 || Arena\arena_address\held_record(state\arena record) = 0
++                        return: 0
++                if: Arrays\query_source_to_ref_lmx\described((cast: (@) record)) = 0
++                    return: 0
++                return: (cast: (@KernelLmx) record)
++        ---
++        state_array_to_ref_lmx:
++            state :@InterpreterState
++            array :@KernelLmx
++            return: @KernelLmx
++            kind:
++                return: Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) array)))
++            # Follow TYPEs, never the first element: zero rows and empty axes are valid.
++            leaf:
++                type :@KernelLmx kind()
++                while: type != 0
++                    nested :@KernelLmx Interpreter\state_type_to_ref_lmx\behind(state type)
++                    if: nested = 0
++                        return: type
++                    type := Interpreter\state_type_to_ref_lmx\element(state nested)
++                return: 0
++            label:
++                type :@KernelLmx leaf()
++                if: type = 0
++                    return: 0
++                return: Types\arena_type_to_ref_lmx\system_name(state\arena type)
++        ---
++        state_frame_record_to_int:
++            state :@InterpreterState
++            frame :@InterpreterFrame
++            record :@byte
++            return: int
++            # Use the stopped call's bindings, including its enclosing const block.
++            fixed:
++                name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) record))
++                one :@KernelLmx InterpreterDebug\arena_name_to_ref_lmx\atom(state\arena name)
++                if: one = 0 || length(one) != 1U
++                    return: 1
++                kept_frame :@InterpreterFrame state\frame
++                kept_block :@KernelLmx state\running_block
++                state\frame := frame
++                state\running_block := frame\at_list
++                found :@@ Interpreter\state_name_to_ref_ref\visible(state name)
++                constant :int 1
++                if: found != 0 && found@ = (cast: (@) record)
++                    constant := Interpreter\state_cell_to_int_const\bound(state (cast: (@@) one\storage))
++                state\frame := kept_frame
++                state\running_block := kept_block
++                return: constant
++        ---
++        array_axis_text_to_int:
++            array :@KernelLmx
++            axis :size_t
++            text :@LowerText
++            return: int
++            axes:
++                rank :size_t 0U
++                extent :size_t 0U
++                while: Arrays\query_source_axis_to_int\held((cast: (@) array) axis @rank @extent) = 0
++                    LowerOut\text_word_to_int\add(text " ")
++                    LowerOut\text_number_to_int\write(text extent)
++                    axis := axis + 1U
++                    if: axis = rank
++                        return: 0
++                LowerOut\text_word_to_int\add(text " unknown")
++                return: 1
++        ---
++        state_array_offset_to_ref_lmx:
++            state :@InterpreterState
++            array :@KernelLmx
++            offset :size_t
++            return: @KernelLmx
++            # One []@[]T row, possibly shorter than its neighbour or absent.
++            row:
++                if: offset >= length(array) || array\storage = 0
++                    return: 0
++                kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                if: Interpreter\state_type_to_ref_lmx\behind(state kind) = 0
++                    return: 0
++                child :@byte (cast: (@byte) ((cast: (@@) array\storage))[offset])
++                if: child = 0 || Arena\arena_address\held_record(state\arena child) = 0 || Arrays\query_source_to_ref_lmx\described((cast: (@) child)) = 0
++                    return: 0
++                return: (cast: (@KernelLmx) child)
++        ---
++        state_array_path_to_ref_lmx:
++            state :@InterpreterState
++            array :@KernelLmx
++            path :@KernelLmx
++            @size_t: axis offset
++            return: @KernelLmx
++            # A prefix ends just before the next axis. A complete path leaves axis
++            # at the rank of the final Array. Check every extent before flattening.
++            selected:
++                if: array = 0 || path = 0
++                    return: 0
++                digits :@char (cast: (@char) path\storage)
++                size_t: at := 0U, rank := 0U, extent := 0U, maximum := (cast: (size_t) -1)
++                axis@ := 0U
++                offset@ := 0U
++                while: at < length(path)
++                    if: digits[at] < '0' || digits[at] > '9'
++                        return: 0
++                    index :size_t 0U
++                    while: at < length(path) && digits[at] >= '0' && digits[at] <= '9'
++                        digit :size_t (cast: (size_t) (digits[at] - '0'))
++                        if: index > (maximum - digit) / 10U
++                            return: 0
++                        index := index * 10U + digit
++                        at := at + 1U
++                    if: at < length(path)
++                        if: digits[at] != ',' || at + 1U = length(path)
++                            return: 0
++                        at := at + 1U
++                    if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis@ @rank @extent) != 0 || index >= extent
++                        return: 0
++                    if: offset@ > (maximum - index) / extent
++                        return: 0
++                    offset@ := offset@ * extent + index
++                    axis@ := axis@ + 1U
++                    if: axis@ = rank
++                        if: offset@ >= length(array) || array\storage = 0
++                            return: 0
++                        kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                        if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
++                            array := InterpreterDebug\state_array_offset_to_ref_lmx\row(state array offset@)
++                            if: array = 0
++                                return: 0
++                            axis@ := 0U
++                            offset@ := 0U
++                return: array
++        ---
++        state_frame_array_text_to_int:
++            state :@InterpreterState
++            frame :@InterpreterFrame
++            record :@byte
++            array :@KernelLmx
++            text :@LowerText
++            slot :size_t
++            name :@KernelLmx
++            return: int
++            metadata:
++                kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\leaf(state array)
++                label :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\label(state array)
++                LowerOut\text_word_to_int\add(text "            array: slot ")
++                LowerOut\text_number_to_int\write(text slot)
++                LowerOut\text_word_to_int\add(text " name ")
++                LowerOut\text_name_to_int\add(text name)
++                LowerOut\text_word_to_int\add(text " type ")
++                if: label = 0
++                    LowerOut\text_word_to_int\add(text "unknown")
++                else:
++                    LowerOut\text_name_to_int\add(text label)
++                LowerOut\text_word_to_int\add(text " axes")
++                known :int InterpreterDebug\array_axis_text_to_int\axes(array 0U text)
++                if: known != 0 || kind = 0 || Types\item_to_ref_lmx\numeric(kind) = 0 || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
++                    LowerOut\text_word_to_int\add(text " read 0 write 0\n")
++                    return: 0
++                if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0 || ModifierMarks\arena_address_to_int\guarded(state\arena (cast: (@byte) array\storage)) != 0 || length(array) = 0U
++                    LowerOut\text_word_to_int\add(text " read 1 write 0\n")
++                else:
++                    LowerOut\text_word_to_int\add(text " read 1 write 1\n")
++                return: 0
++        ---
++        state_letter_array_path_to_ref_lmx:
++            state :@InterpreterState
++            @KernelLmx: letter array path
++            size_t: axis offset
++            return: @KernelLmx
++            page:
++                arena :@KernelArena state\arena
++                size_t: rank := 0U, extent := 0U
++                if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis @rank @extent) != 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "elements needs a prefix ending before an axis")
++                start :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "start")
++                count :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "count")
++                if: start > extent || count = 0U || count = (cast: (size_t) -1)
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a page needs an in-range start and a positive count")
++                if: count > 64U
++                    count := 64U
++                if: count > extent - start
++                    count := extent - start
++                kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                label :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\label(state array)
++                if: label = 0 || kind = 0 || length(path) > 1024U
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an Array page needs a scalar element TYPE and a short path")
++                text :@LowerText LowerOut\to_ref_text\new()
++                rows :@LowerText LowerOut\to_ref_text\new()
++                if: text = 0 || rows = 0
++                    if: text != 0
++                        LowerOut\text_to_int\release(text)
++                    if: rows != 0
++                        LowerOut\text_to_int\release(rows)
++                    return: 0
++                LowerOut\text_word_to_int\add(text "outcome: standing\nstand: ")
++                LowerOut\text_number_to_int\write(text InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "stand"))
++                LowerOut\text_word_to_int\add(text "\ncall: ")
++                LowerOut\text_number_to_int\write(text InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "call"))
++                LowerOut\text_word_to_int\add(text "\nslot: ")
++                LowerOut\text_number_to_int\write(text InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "slot"))
++                LowerOut\text_word_to_int\add(text "\npath: \"")
++                if: length(path) != 0U
++                    LowerOut\text_bytes_count_to_int\add(text (cast: (@char) path\storage) length(path))
++                LowerOut\text_word_to_int\add(text "\"\ntype: ")
++                LowerOut\text_name_to_int\add(text label)
++                LowerOut\text_word_to_int\add(text "\nlength: ")
++                LowerOut\text_number_to_int\write(text extent)
++                index :size_t start
++                while: index - start < count
++                    before :size_t rows\used
++                    LowerOut\text_word_to_int\add(rows "    element: ")
++                    LowerOut\text_number_to_int\write(rows index)
++                    if: axis + 1U < rank
++                        LowerOut\text_word_to_int\add(rows " axes")
++                        InterpreterDebug\array_axis_text_to_int\axes(array axis + 1U rows)
++                    else:
++                        if: offset > ((cast: (size_t) -1) - index) / extent
++                            break
++                        cell :size_t offset * extent + index
++                        if: cell >= length(array) || array\storage = 0
++                            break
++                        if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
++                            child :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\row(state array cell)
++                            if: child = 0
++                                LowerOut\text_word_to_int\add(rows " absent")
++                            else:
++                                LowerOut\text_word_to_int\add(rows " axes")
++                                InterpreterDebug\array_axis_text_to_int\axes(child 0U rows)
++                        else:
++                            value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element cell)
++                            if: value = 0 || length(value) = 0U
++                                break
++                            LowerOut\text_word_to_int\add(rows " value ")
++                            LowerOut\text_bytes_count_to_int\add(rows (cast: (@char) value\storage) length(value))
++                    LowerOut\text_word_to_int\add(rows "\n")
++                    if: rows\used + text\used > 4032U
++                        rows\used := before
++                        break
++                    index := index + 1U
++                LowerOut\text_word_to_int\add(text "\nnext: ")
++                LowerOut\text_number_to_int\write(text index)
++                LowerOut\text_word_to_int\add(text "\nelements:")
++                if: count = 0U
++                    LowerOut\text_word_to_int\add(text " ()\n")
++                else:
++                    LowerOut\text_word_to_int\add(text "\n")
++                    if: rows\used > 0U
++                        LowerOut\text_bytes_count_to_int\add(text rows\bytes rows\used)
++                answer :@KernelLmx 0
++                if: count != 0U && index = start
++                    answer := InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the next element cannot be shown on one page")
++                else:
++                    if: rows\failed = 0 && text\failed = 0
++                        answer := InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
++                LowerOut\text_to_int\release(rows)
++                LowerOut\text_to_int\release(text)
++                return: answer
++        ---
++        state_letter_array_to_ref_lmx:
++            state :@InterpreterState
++            letter :@KernelLmx
++            writing :int
++            return: @KernelLmx
++            elements:
++                arena :@KernelArena state\arena
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(state\began)
++                stand :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "stand")
++                if: fields = 0 || fields\stands = 0 || stand = 0U || stand != (fields\stands)@
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the request is of another stand than the present one")
++                call :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "call")
++                frame :@InterpreterFrame state\frame
++                while: frame != 0 && (frame\block != 0 || frame\number != call)
++                    frame := frame\caller
++                if: frame = 0 || frame\places = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the call has ended")
++                slot :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "slot")
++                if: slot >= frame\used || (frame\level != 0 && (frame\level)[slot] = 0) || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place has no live value")
++                cells :@@ (cast: (@@) frame\places\storage)
++                record :@byte (cast: (@byte) cells[slot])
++                root :@KernelLmx InterpreterDebug\state_record_to_ref_lmx\array(state record)
++                path :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\quoted(arena letter "path")
++                if: root = 0 || path = 0 || length(path) > 1024U
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an Array and a path of indices are required")
++                size_t: axis := 0U, offset := 0U
++                array :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state root path @axis @offset)
++                if: array = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an index is outside the Array or a row is absent")
++                leaf :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\leaf(state array)
++                if: leaf = 0 || Types\item_to_ref_lmx\numeric(leaf) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "only numeric Array elements are accessible")
++                if: writing = 0
++                    return: InterpreterDebug\state_letter_array_path_to_ref_lmx\page(state letter array path axis offset)
++                shape :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state Records\value\type_of((cast: (@byte) array)))
++                if: shape = 0 || axis != length(shape) || axis = 0U || offset >= length(array)
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs one index per axis")
++                if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a const place is not written")
++                target :@byte (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf)
++                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
++                seen_cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "seen")
++                seen :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "seen")
++                if: seen_cell = 0 || seen = 0 || seen_cell@ = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs the typed value last seen")
++                former :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                if: former = 0 || length(former) != length(seen) || Memory\left_right_count\compare(former\storage seen\storage length(seen)) != 0
++                    return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena former)
++                seen_type :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) seen_cell@))
++                if: seen_type != leaf
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "seen has another TYPE than the element")
++                supplied :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "value")
++                given :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "value")
++                if: supplied = 0 || given = 0 || InterpreterDebug\arena_text_to_int\written(arena given) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a write names the new value, written as a value")
++                # Convert off the Array, with exactly the scalar assignment route.
++                temp :@byte Records\arena_description_source\write(arena leaf 0)
++                if: temp = 0
++                    return: 0
++                words :@char InterpreterDebug\state_type_record_to_ref_char\put(state leaf temp supplied)
++                if: words != 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
++                # Check the selected element again after conversion, before the only store.
++                size_t: again_axis := 0U, again_offset := 0U
++                if: stand != (fields\stands)@ || slot >= frame\used || (cast: (@@) frame\places\storage)[slot] != (cast: (@) record)
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place has changed")
++                again :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state InterpreterDebug\state_record_to_ref_lmx\array(state record) path @again_axis @again_offset)
++                if: again != array || again_axis != axis || again_offset != offset || InterpreterDebug\state_array_to_ref_lmx\kind(state again) != leaf || (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf) != target
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the element has changed")
++                current :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                if: current = 0 || length(current) != length(seen) || Memory\left_right_count\compare(current\storage seen\storage length(seen)) != 0
++                    return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena current)
++                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
++                now :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena temp Printer\part\value 0U)
++                if: now = 0
++                    return: 0
++                text :@LowerText LowerOut\to_ref_text\new()
++                if: text = 0
++                    return: 0
++                LowerOut\text_word_to_int\add(text "outcome: standing\nstand: ")
++                LowerOut\text_number_to_int\write(text stand)
++                LowerOut\text_word_to_int\add(text "\nformer: ")
++                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) former\storage) length(former))
++                LowerOut\text_word_to_int\add(text "\nvalue: ")
++                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) now\storage) length(now))
++                LowerOut\text_word_to_int\add(text "\n")
++                answer :@KernelLmx 0
++                if: text\failed = 0
++                    answer := InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
++                LowerOut\text_to_int\release(text)
++                if: answer != 0
++                    Memory\destination_source_count\copy(target temp Types\item\bytes(leaf))
++                return: answer
++        ---
+--- a/lmx-dev/kernel-3/kernel/l1_graph.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+@@ -94,6 +94,16 @@
+             count :size_t
+             refusal :@@P0Document
+             return: @KernelLmx
++            read:
++                return: L1Graph\arena_bytes_count_refusal_map\read(arena bytes count refusal 0)
++        ---
++        arena_bytes_count_refusal_map:
++            arena :@KernelArena
++            const: bytes :@char
++            count :size_t
++            refusal :@@P0Document
++            map :@ReadMap
++            return: @KernelLmx
+             # THE ONE METHOD THAT READS A TEXT FOR THE TRANSLATOR: the Reader reads the text into its parser document, and the Builder
+             # then makes the clean graph in the same arena, with no child Thread. Every route that gives a text to the kernel's translator
+             # calls it — the tool (kernel/tool.lm2: the recipe and the sources); the start of a program from the text beside it
+@@ -121,7 +131,7 @@
+                 if: ConversionTable\arena_child_to_int\inherited(actor builder) != 0
+                     Arena\arena\release(builder)
+                     return: 0
+-                document :@P0Document Reader\arena_source_count_actor\read(builder bytes count actor)
++                document :@P0Document Reader\arena_source_count_list_actor_map\read(builder bytes count 0 actor map)
+                 if: document = 0
+                     Arena\arena\release(builder)
+                     return: 0
+@@ -136,7 +146,7 @@
+                 Document\document\close(document)
+                 made :@KernelLmx 0
+                 if: graph != 0 && Builder\arena_root\graph(builder graph) = 0
+-                    made := Emit\from_to_root_to_ref_lmx\graph(builder arena graph)
++                    made := Emit\from_to_root_behind_map\made(builder arena graph 0 0U map)
+                 Arena\arena\release(builder)
+                 return: made
+         ---
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -123,6 +123,23 @@
+             type_words :@KernelLmx
+             # the cell of this actor's Array of registered operators, `sys.operators` (a dynamic Array of references), empty until it is first named
+             operators :@@
++        # Retained only by a debug read. Offsets are bytes of the original UTF-8,
++        # including CR bytes. An index names a cell after the list is finished.
++        ReadRange:
++            list :@KernelLmx
++            index :size_t, start :size_t, end :size_t
++        ReadMap:
++            entries :@ReadRange
++            count :size_t, room :size_t, bytes :size_t
++        # A debug read alone has these scratch rows. ReadList itself does not grow.
++        ReadCapture:
++            map :@ReadMap
++            offsets :@size_t
++            top :@ReadTrail
++        ReadTrail:
++            list :@ReadList, next :@ReadTrail
++            starts :@size_t, ends :@size_t
++            room :size_t
+         # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
+         # when the source is read
+         P0Document:
+@@ -137,6 +154,7 @@
+         # top of the stack of open lists, the columns that made the levels (a deeper indent makes one level whatever its width; a bracket's levels begin after its own),
+         # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)
+         ReadState:
++            capture :@ReadCapture
+             text :@char, end :size_t
+             at :size_t, line :size_t
+             arena :@KernelArena, scratch :@KernelArena
+@@ -308,11 +326,23 @@
+             behind :@KernelLmx
+             first :size_t
+             failed :int
++        # Optional state of one source read by the stopped actor. No cell is
++        # added to Thread or a frame. No entry contains a cross-arena address.
++        DebugRun:
++            map :@ReadMap
++            run :int
++            points :@@ReadRange
++            count :size_t
++            report :@LowerText
++            motion :int
++            paused :int, stepped :int, hit :int
+         KernelArena:
+             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
+             # the bytes of the chunk that holds the kernel's graph, the base of its places (0: none), set once where the graph is built
+             graph_base :@byte
+             run :int
++            # the recipe's `start`: 0 none (the walk decides), 1 full, 2 compact
++            start_mode :int
+             chunk_size :size_t
+             root :@KernelLmx
+             ready :int
+@@ -434,8 +464,8 @@
+             own_product :int, own_candidate :int
+             # not 0 while the writer writes a view of the root's cells (splice.lm2 joined): the true root
+             writer_root :@KernelLmx
+-            # the recipe's `start`: 0 none (the walk decides), 1 full, 2 compact
+-            start_mode :int
++            # Source positions live only for the duration of a mapped run.
++            debug_map :@DebugRun
+             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
+             memo :@
+             # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -27,6 +27,233 @@
+             comment :int 3
+             raw_comment :int 4
+         ---
++        map:
++            map :@ReadMap
++            close:
++                if: map != 0
++                    Memory\address\free(map\entries)
++                    map\entries := 0
++                    map\count := 0U
++                    map\room := 0U
++                    map\bytes := 0U
++        ---
++        # A zeroed map belongs to the caller, its rows survive the reader's
++        # scratch and are released at the end of this debug run.
++        state_map_source_to_int:
++            state :@ReadState
++            map :@ReadMap
++            const: source :@char
++            return: int
++            begin:
++                trace :@ReadCapture (cast: (@ReadCapture) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadCapture) sys.alignof(ReadCapture)))
++                if: trace = 0
++                    return: 1
++                state\capture := trace
++                trace\map := map
++                trace\top := 0
++                trace\offsets := 0
++                # Only the reader that removed CR needs the inverse translation.
++                # Exclusive ends use the last byte actually consumed, plus one.
++                if: state\text != source && state\end != 0U
++                    if: state\end > (cast: (size_t) -1) / sizeof(size_t)
++                        return: 1
++                    trace\offsets := (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch state\end * sizeof(size_t) sys.alignof(size_t)))
++                    if: trace\offsets = 0
++                        return: 1
++                    size_t: cursor := 0U, at := 0U
++                    while: at < state\end
++                        while: cursor < map\bytes && source[cursor] = '\r'
++                            cursor += 1U
++                        if: cursor >= map\bytes
++                            return: 1
++                        trace\offsets[at] := cursor
++                        at += 1U
++                        cursor += 1U
++                return: 0
++        ---
++        state_list_to_ref_trail:
++            state :@ReadState
++            list :@ReadList
++            return: @ReadTrail
++            existing:
++                trail :@ReadTrail state\capture\top
++                while: trail != 0 && trail\list != list
++                    trail := trail\next
++                return: trail
++            # One pending row per root of the open expression list. No pointer
++            # into the movable storage of Operations is kept.
++            ready:
++                trail :@ReadTrail existing()
++                if: trail = 0
++                    trail := (cast: (@ReadTrail) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadTrail) sys.alignof(ReadTrail)))
++                    if: trail = 0
++                        return: 0
++                    trail\list := list
++                    trail\next := state\capture\top
++                    state\capture\top := trail
++                    trail\room := 0U
++                if: trail\room >= list\ops\root_count
++                    return: trail
++                if: list\ops\root_room > (cast: (size_t) -1) / (2U * sizeof(size_t))
++                    return: 0
++                room :size_t list\ops\root_room
++                rows :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch room * 2U * sizeof(size_t) sys.alignof(size_t)))
++                if: rows = 0
++                    return: 0
++                Memory\destination_value_count\fill(rows 0 room * 2U * sizeof(size_t))
++                if: trail\room != 0U
++                    Memory\destination_source_count\copy(rows trail\starts trail\room * sizeof(size_t))
++                    Memory\destination_source_count\copy(rows + room trail\ends trail\room * sizeof(size_t))
++                trail\starts := rows
++                trail\ends := rows + room
++                trail\room := room
++                return: trail
++        ---
++        state_first_to_int_map:
++            state :@ReadState
++            first :size_t
++            return: int
++            # The Reader has just consumed one element. A bracket's closing
++            # delimiter is seen in its parent and thus includes continuations.
++            # A Frame spans its header and inline tail, never its vertical body.
++            note:
++                if: state\text[first] = ',' || state\text[first] = ';' || state\text[first] = '{' || state\text[first] = '}'
++                    return: 0
++                list :@ReadList state\open
++                if: list\below != 0 && list\opened >= first && (list\kind = Reader\kind\bracket || list\kind = Reader\kind\body)
++                    list := list\below
++                while: list != 0
++                    index :size_t list\ops\root_index
++                    if: index < list\ops\root_count
++                        trail :@ReadTrail Reader\state_list_to_ref_trail\ready(state list)
++                        if: trail = 0
++                            return: Reader\state_code_at_message\refuse(state 1 0U "out of memory for the source map")
++                        if: trail\ends[index] = 0U
++                            trail\starts[index] := first
++                        trail\ends[index] := state\at
++                    # An indented list that fills an operand is a continuation
++                    # of that expression, not a new block of statements.
++                    if: list\kind = Reader\kind\anon && list\pholder != 0
++                        list := list\below
++                        continue
++                    if: list\kind != Reader\kind\body || list\line != state\line
++                        break
++                    list := list\below
++                return: 0
++        ---
++        trace_list_index_start_end_to_int:
++            trace :@ReadCapture
++            list :@KernelLmx
++            size_t: index start end
++            return: int
++            append:
++                if: end <= start
++                    return: 0
++                map :@ReadMap trace\map
++                if: map\count = map\room
++                    if: map\room > (cast: (size_t) -1) / (2U * sizeof(ReadRange))
++                        return: 1
++                    room :size_t map\room * 2U
++                    if: room = 0U
++                        room := 32U
++                    rows :@ReadRange (cast: (@ReadRange) Memory\count_size\allocate(room sizeof(ReadRange)))
++                    if: rows = 0
++                        return: 1
++                    Memory\destination_source_count\copy(rows map\entries map\count * sizeof(ReadRange))
++                    Memory\address\free(map\entries)
++                    map\entries := rows
++                    map\room := room
++                row :@ReadRange map\entries + map\count
++                row\list := list
++                row\index := index
++                if: trace\offsets != 0
++                    row\start := trace\offsets[start]
++                    row\end := trace\offsets[end - 1U] + 1U
++                else:
++                    row\start := start
++                    row\end := end
++                map\count += 1U
++                return: 0
++        ---
++        state_list_made_begin_count_to_int:
++            state :@ReadState
++            list :@ReadList
++            made :@KernelLmx
++            size_t: begin count
++            return: int
++            # Settlement replaces a declaration pair by a single record. Compare
++            # the original roots with the final slots, keeping both tokens' span.
++            bind:
++                trail :@ReadTrail Reader\state_list_to_ref_trail\existing(state list)
++                if: trail = 0
++                    return: 0
++                cells :@@ (cast: (@@) made\storage)
++                size_t: at := 0U, before := begin
++                while: at < length(made) && before < begin + count
++                    last :size_t before
++                    if: begin + count - before > length(made) - at
++                        if: cells[at] != list\ops\roots[before] || (Builder\arena_slot_to_int\declaring(state\arena list\ops\roots + before + 1U) != 0 && (at + 1U = length(made) || cells[at + 1U] != list\ops\roots[before + 1U]))
++                            last += 1U
++                    if: before < trail\room && trail\ends[before] != 0U
++                        end :size_t trail\ends[before]
++                        if: last < trail\room && trail\ends[last] > end
++                            end := trail\ends[last]
++                        if: Reader\trace_list_index_start_end_to_int\append(state\capture made at trail\starts[before] end) != 0
++                            return: Reader\state_code_at_message\refuse(state 1 0U "out of memory for the source map")
++                    before := last + 1U
++                    at += 1U
++                return: 0
++        ---
++        state_list_from_last_to:
++            state :@ReadState
++            list :@ReadList
++            size_t: from last to
++            # A semicolon puts several roots into a block. The unparted item's
++            # bytes also identify the new cell of the outer list.
++            moved:
++                trail :@ReadTrail Reader\state_list_to_ref_trail\existing(state list)
++                if: trail != 0 && to < trail\room
++                    if: from < trail\room
++                        trail\starts[to] := trail\starts[from]
++                        trail\ends[to] := trail\ends[from]
++                        if: last < trail\room && trail\ends[last] > trail\ends[to]
++                            trail\ends[to] := trail\ends[last]
++                    else:
++                        trail\ends[to] := 0U
++        ---
++        state_list_position_to_int:
++            state :@ReadState
++            list :@ReadList
++            position :size_t
++            return: int
++            # A Mix mark moved before a declaration shifts every following
++            # root by one. A mark itself has no statement range.
++            inserted:
++                trail :@ReadTrail Reader\state_list_to_ref_trail\ready(state list)
++                if: trail = 0
++                    return: 1
++                j :size_t list\ops\root_count - 1U
++                while: j > position
++                    trail\starts[j] := trail\starts[j - 1U]
++                    trail\ends[j] := trail\ends[j - 1U]
++                    j -= 1U
++                trail\ends[position] := 0U
++                return: 0
++        ---
++        state_list_to_int_done:
++            state :@ReadState
++            list :@ReadList
++            return: int
++            finished:
++                link :@@ReadTrail @(state\capture\top)
++                while: link@ != 0
++                    trail :@ReadTrail link@
++                    if: trail\list = list
++                        link@ := trail\next
++                        break
++                    link := @(trail\next)
++                return: 0
++        ---
+         arena_source_count:
+             arena :@KernelArena
+             const: source :@char
+@@ -64,11 +291,25 @@
+             given :@OperationList
+             actor :@KernelArena
+             return: @P0Document
++            read:
++                return: Reader\arena_source_count_list_actor_map\read(arena source count given actor 0)
++        ---
++        arena_source_count_list_actor_map:
++            arena :@KernelArena
++            const: source :@char
++            count :size_t
++            given :@OperationList
++            actor :@KernelArena
++            map :@ReadMap
++            return: @P0Document
+             # given: the list of the signs of a read that stands open in this arena, which a read nested in it (a square, a path, a quoted part) takes as its own;
+             # 0: this read makes the table of the signs, and gives it back. The table is the language's, the same words in one arena
+             # the whole text read once. A line ends with LF and CR is ignored (LMX_grammar 7.1: «A line ends with LF; CR is ignored.»): where the text holds a CR byte,
+             # the reader reads a copy of it without those bytes, so that no CR counts as a character, a line or a place of the graph
+             read:
++                if: map != 0
++                    Reader\map\close(map)
++                    map\bytes := count
+                 input :@char (cast: (@char) source)
+                 if: input = 0
+                     input := ""
+@@ -104,6 +345,9 @@
+                 state\arena := arena
+                 state\actor := actor
+                 state\scratch := document\scratch
++                if: map != 0 && Reader\state_map_source_to_int\begin(state map source) != 0
++                    Document\document_to_int\out_of_memory(document)
++                    return: document
+                 state\columns := columns
+                 state\column_count := 1U
+                 state\column_room := 8U
+@@ -1006,6 +1250,8 @@
+                 while: i < count
+                     value :@ ops\roots[i]
+                     if: (flags[i] & 1) != 0 || (flags[i] & 8) = 0 || Names\arena_address\lookup(arena value) = hash
++                        if: state\capture != 0 && placed != i
++                            Reader\state_list_from_last_to\moved(state list i i placed)
+                         out[placed] := value
+                         placed := placed + 1U
+                         i := i + 1U
+@@ -1034,6 +1280,11 @@
+                         Memory\address\free(out)
+                         Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                         return: 1
++                    if: state\capture != 0
++                        if: Reader\state_list_made_begin_count_to_int\bind(state list block i last - i + 1U) != 0
++                            Memory\address\free(out)
++                            return: 1
++                        Reader\state_list_from_last_to\moved(state list i last placed)
+                     out[placed] := (cast: (@) block)
+                     placed := placed + 1U
+                     i := last + 1U
+@@ -1088,6 +1339,8 @@
+                 while: at < ops\root_count
+                     field :int Printer\arena_place\field(arena ops\roots + at)
+                     if: field != Printer\field\mark
++                        if: state\capture != 0 && kept != at
++                            Reader\state_list_from_last_to\moved(state list at at kept)
+                         ops\roots[kept] := ops\roots[at]
+                         kept := kept + 1U
+                     else:
+@@ -1099,6 +1352,8 @@
+                             j := j - 1U
+                         parent\roots[before] := ops\roots[at]
+                         parent\root_count := parent\root_count + 1U
++                        if: state\capture != 0 && Reader\state_list_position_to_int\inserted(state below before) != 0
++                            return: 1
+                         # what the list below keeps by the number of a root moves with its roots
+                         if: parent\holder = 0 && parent\index >= before
+                             parent\index := parent\index + 1U
+@@ -1160,6 +1415,10 @@
+                 if: Builder\arena_structure\settle(arena made) != 0
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
++                if: state\capture != 0
++                    if: Reader\state_list_made_begin_count_to_int\bind(state list made 0U ops\root_count) != 0
++                        return: 0
++                    Reader\state_list_to_int_done\finished(state list)
+                 Operations\list_to_int\release(ops)
+                 list\ops := 0
+                 return: made
+@@ -1981,6 +2240,8 @@
+                         return: 0
+                     size_t: before := state\at
+                     if: Reader\state_at_stop_to_int\element(state state\at limit) != 0
++                        return: 1
++                    if: state\capture != 0 && Reader\state_first_to_int_map\note(state before) != 0
+                         return: 1
+                     # a quoted text or an exact name, its first byte a quote, a backquote or the L of a wide text, or a computed TYPE behind its colon, goes on over the lines after this one
+                     if: state\code = 0 && state\at > limit && (text[before] = '"' || text[before] = '\'' || text[before] = '`' || text[before] = 'L' || text[before] = ':')

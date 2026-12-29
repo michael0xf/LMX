@@ -1,0 +1,14 @@
+--- a/lmx-dev/review/astra/mail/base233/migrate.pl
++++ b/lmx-dev/review/astra/mail/base233/migrate.pl
+@@ -33,6 +33,11 @@
+ my ($module,$method)=($1,$2);
+ $text =~ s/^end: \Q$module\E\s*\z//m;
+ $text =~ s/\s*\z/\n/;
++# Some rows select BookDriver explicitly even though the same final call
++# is present in the file. The preparer already supplies that call.
++if (defined $external && $target eq 'BookDriver\start') {
++    $text =~ s/^BookDriver\\start\(\)\s*\z//m;
++}
+ my $original = template('original');
+ $original =~ s/ORIGINAL/$module/g;
+ my $pin = $text =~ s/^        if: BookDriver\\turns = 100\n            BookDriver\\result := Probe\\run\(\)\n//m;

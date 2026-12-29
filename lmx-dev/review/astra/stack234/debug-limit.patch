@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/programs/debug_slice.lm2
++++ b/lmx-dev/kernel-3/programs/debug_slice.lm2
+@@ -145,6 +145,9 @@
+     go:
+         Client\turns := Client\turns + 1
+         if: Client\turns = 1
++            # A stand waits inside one turn for all of its control messages.
++            # Allow this diagnostic sequence to run longer than a normal turn.
++            sys.actor\limit := 8000
+             Client\worker := sys.thread(@Worker)
+             other :@ Client\worker
+             post:

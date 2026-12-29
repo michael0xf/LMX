@@ -1,12 +1,12 @@
 case	source	words
-book_118_letter	none	NO-WORDS
-book_119_letter	none	NO-WORDS
-book_121_letter	none	NO-WORDS
+book_118_letter	result.tsv	PASS (no words: a passing letter prints none; corrected 30 December, see letters-126)
+book_119_letter	result.tsv	PASS (no words: a passing letter prints none; corrected 30 December, see letters-126)
+book_121_letter	result.tsv	PASS (no words: a passing letter prints none; corrected 30 December, see letters-126)
 book_122_letter	run.out	a call of a post was not made: a change of the parent that would make a Structure its own ancestor
 book_123_letter	run.out	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
 book_124_letter	run.out	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
 book_125_letter	run.out	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
-book_126_letter	none	NO-WORDS
+book_126_letter	result.tsv	PASS (no words: a passing letter prints none; corrected 30 December, see letters-126)
 book_127_letter	run.out	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
 book_128_letter	run.out	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
 book_20_letter	run.out	a call of a post was not made: a group describes its result once: a second return: stands in its DATA

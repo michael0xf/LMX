@@ -25,6 +25,8 @@ sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" viewer records notes
 ```
 
 После добавления панели проверьте поиск команды в меню и запуск приложений.
+Вложенное меню **Приложения** должно содержать Base64, форматирование JSON,
+переносы строк, URL-кодирование и Hex-дамп.
 
 ```sh
 sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" names apps extras

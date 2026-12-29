@@ -31,6 +31,10 @@ Left > Tools > Приложения                                             
  28  Гистограмма байтов
  29  Сведения об изображении
  30  Base64
- 31  📱   Устройство
- 1 / 32  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 31  Форматирование JSON
+ 32  Переносы строк
+ 33  URL-кодирование
+ 34  Hex-дамп
+ 35  📱   Устройство
+ 1 / 36  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

@@ -464,6 +464,18 @@ document:
                 key: "BASE64"
                 caption: "Base64"
             item:
+                key: "JSON_FORMAT"
+                caption: "Форматирование JSON"
+            item:
+                key: "LINE_ENDINGS"
+                caption: "Переносы строк"
+            item:
+                key: "URL_CODEC"
+                caption: "URL-кодирование"
+            item:
+                key: "HEX_DUMP"
+                caption: "Hex-дамп"
+            item:
                 key: "DEVICE"
                 caption: "📱  Устройство"
             item:

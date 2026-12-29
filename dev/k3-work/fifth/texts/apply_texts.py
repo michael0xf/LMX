@@ -4,7 +4,9 @@
 # record finds its name), and in it a SHADOW of the Structure appended to: the pointers of the owner's cells, then the cells of the new text. Every look goes as it did
 # (one level, old and new cells counted together, the root's rules, the same positions for system_end); the pass does not go into the old cells and takes no step over
 # them. The new cells are made once in the owner's arena by the Emit and go behind the owner's; then the cells that waited there are settled, as before.
-# Where the owner's list of waiting cells is gone (a collection), the text is read the old way. The stub reads the kernel part in pieces of whole root items.
+# Where the owner's list of waiting cells is gone (a collection), the text is read the old way. The stub reads the kernel part in pieces of whole root items, and the
+# cells that wait are settled ONCE, after the last piece (sonnet, 29 December: looked at after every piece they were 170 845 retries of four steps, and none of them
+# was closed by a later piece); `--per-piece` keeps the look after every piece, to compare.
 import io, os, sys
 
 tree = sys.argv[1]
@@ -12,6 +14,7 @@ kernel = os.path.join(tree, "lmx-dev", "kernel-3", "kernel")
 if not os.path.exists(os.path.join(kernel, "emit.lm2")):
     sys.exit("apply_texts.py: apply_s1.py of sonnet lies first: " + kernel)
 trial = "--switch" in sys.argv
+once = "--per-piece" not in sys.argv
 
 
 def load(name):
@@ -41,11 +44,17 @@ mend("layout.lm2", [("""            journal :@
             # Structure (kernel/builder.lm2 continued); 0 elsewhere
             shadow :@KernelLmx
             shadow_of :@KernelLmx
+            # a text read in pieces: 1 while the cells that wait are not looked at after each piece; and the root's length after the first piece, from which the
+            # one look after the last piece takes the names that were brought (kernel/stub.lm2)
+            owing_held :int
+            owing_from :size_t
 """)])
 mend("arena.lm2", [("""                arena\\journal := 0
 """, """                arena\\journal := 0
                 arena\\shadow := 0
                 arena\\shadow_of := 0
+                arena\\owing_held := 0
+                arena\\owing_from := 0U
 """)])
 
 text, nl = load("builder.lm2")
@@ -104,6 +113,22 @@ block = one(block, """                        kept := (cast: (@@) kept[1])
                         Memory\\address\\free(brought\\met)
                         Memory\\address\\free(brought\\table)
                         Memory\\address\\free(brought)
+""")
+block = one(block, """                        while: failed = 0 && k < length(root)
+                            if: k < from
+                                if: root_cells[k] != 0 && AddressTable\\table_address\\find(olds root_cells[k]) < 0
+                                    failed := AddressTable\\table_address\\put(olds root_cells[k])
+                            else:
+                                said :@KernelLmx Names\\arena_slot\\lookup(arena root_cells + k)
+""", """                        # the cells that bring names: from `from` on, or, for the one look after a text read in pieces, from the end of its first piece
+                        brings :size_t from
+                        if: arena\\owing_from != 0U
+                            brings := arena\\owing_from
+                        while: failed = 0 && k < length(root)
+                            if: k < from && root_cells[k] != 0 && AddressTable\\table_address\\find(olds root_cells[k]) < 0
+                                failed := AddressTable\\table_address\\put(olds root_cells[k])
+                            if: failed = 0 && k >= brings
+                                said :@KernelLmx Names\\arena_slot\\lookup(arena root_cells + k)
 """)
 method = """            owing:
                 failed :int 0
@@ -210,7 +235,7 @@ apart = """            apart:
                     return: 1
                 # the owner's cells that waited for a name that this text brings
                 settled :size_t 0U
-                if: Builder\\arena_root_from\\owing(arena root old @settled) != 0
+                if: arena\\owing_held = 0 && Builder\\arena_root_from\\owing(arena root old @settled) != 0
                     return: 1
                 settled_out@ := settled_out@ + settled
                 return: 0
@@ -237,6 +262,10 @@ if trial:
 pieces += """                    while: taken < split && taken < least
                         taken := Splice\\text_count_start_to_size_t_item\\item(text split taken)
                     kernel :@KernelLmx L1Graph\\arena_bytes_count_refusal\\read(arena text taken @refusal)
+                    first_cells :size_t 0U
+                    if: kernel != 0
+                        first_cells := length(kernel)
+                    ONCE
                     while: kernel != 0 && taken < split
                         piece := taken
                         while: piece < split && piece - taken < least
@@ -245,7 +274,19 @@ pieces += """                    while: taken < split && taken < least
                         if: Builder\\arena_root_bytes_count_refusal\\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
                             kernel := 0
                         taken := piece
+                    # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
+                    if: arena\\owing_held != 0
+                        arena\\owing_held := 0
+                        if: kernel != 0 && arena\\waiting_lost = 0
+                            late :size_t 0U
+                            arena\\owing_from := first_cells
+                            if: Builder\\arena_root_from\\owing(arena kernel length(kernel) @late) != 0
+                                kernel := 0
+                            arena\\owing_from := 0U
 """
+held = """if: kernel != 0 && taken < split
+                        arena\\owing_held := 1""" if once else "# looked at after every piece (--per-piece)"
+pieces = pieces.replace("ONCE", held)
 mend("stub.lm2", [("""                    kernel :@KernelLmx L1Graph\\arena_bytes_count_refusal\\read(arena text split @refusal)
 """, pieces)])
 print("applied: every text is built apart, one at a time" + (" (trial switches LMX_DIRECT, LMX_WHOLE)" if trial else ""))

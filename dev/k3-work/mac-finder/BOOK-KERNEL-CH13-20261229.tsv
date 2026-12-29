@@ -1,6 +1,6 @@
 # Ядро на main (lmx-dev/kernel-3/kernel) для 12 механизмов главы 13, по просьбе mac-sonnet. Только чтение, ничего не прогонялось. Ответ «да» — есть проверка или путь исполнения в проверенном месте; «частично» — не по всем путям (native, интерпретатор); «не найдено» — по указанным словам нет.
 пункт	вопрос	исполняет_ли_ядро	файл:строка	где	замечание
-a	шаг записанного пути хранит имя или адрес	да (адрес; имя ищется по адресу)	lmx-dev/kernel-3/kernel/walk.lm2:849	main	step_name := Names\arena_address\lookup(arena (cast) step)
+a	шаг записанного пути хранит имя или адрес	да (шаг пути — имя поля)	lmx-dev/kernel-3/kernel/walk.lm2:6061	main	поправка: walk.lm2:849 печатает имена предков по адресам, это не шаг пути; шаг — имя поля: «a step of a path is the name of a field» (walk.lm2:6061)
 b	вычисляемый шаг пути: структура в слоте исполняется и даёт указатель	частично: интерпретатор проверяет результат	lmx-dev/kernel-3/kernel/interpreter.lm2:1887–1899; 902–903	main	refuse «a computed step of a path gives no pointer»; нативный путь — не найдено	—
 c	object\choose как буквальное поле	не найдено	lmx-dev/kernel-3/kernel/walk.lm2:31339	main	choose — служебное слово (chooser_word), не буквальное поле в проверенных местах	—
 d	(i)name / name\(i): номер вхождения; отказ или выбор для голого повторённого имени	да	lmx-dev/kernel-3/kernel/interpreter.lm2:691, 705, 872; walk.lm2:712, 893	main	голое повторённое имя: refuse «declared more than once at this level; write (i)name»; счёт вхождений — state_holder_name_to_size_t\occurrence	—

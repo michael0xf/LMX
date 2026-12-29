@@ -3180,7 +3180,7 @@ For an executing Message, user code sets `success`. The system does so in one ca
 
 An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.
 
-A child polls its parent and begins orderly closure after sustained lack of response. Forced closure from above provides an emergency path. The time after which silence counts as absence is finite for every Thread, R0 included. The child sets its own timeout, which defaults to one minute. Each actor sets its idle sleep period, which defaults to five seconds. An incoming letter or a stop request interrupts sleep. Each parent services only the physical addressees in its own `Thread.children`; each child repeats that cascade for its descendants.
+A child polls its parent and begins orderly closure after sustained lack of response. Forced closure from above provides an emergency path. The time after which silence counts as absence is finite for every Thread, R0 included. The child sets its own timeout, which defaults to one second. Each actor sets its idle sleep period, which defaults to 200 ms. An incoming letter or a stop request interrupts sleep. Each parent services only the physical addressees in its own `Thread.children`; each child repeats that cascade for its descendants.
 
 <a id="thread-poll-native"></a>
 The same liveness mechanism applies to native execution and eventually removes a stuck or nonworking Thread and arena. This is lifecycle management, not a check on every native L2 operation. It does not repair memory, restore a graph, or make native undefined behavior a catchable `throw`. The supervision parent remains distinct from a structural parent that may be zero.

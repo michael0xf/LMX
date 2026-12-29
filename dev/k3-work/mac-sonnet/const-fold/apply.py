@@ -368,28 +368,68 @@ GROUPS = r'''        ---
 
 p = pathlib.Path(sys.argv[1]) / 'builder.lm2'
 s = p.read_text(encoding='utf-8')
-if 'arena_list_constant_to_int' in s:
-    sys.exit('already applied')
-
 def once(old, new):
     global s
     if s.count(old) != 1:
         sys.exit('not found exactly once: ' + old.strip()[:90])
     s = s.replace(old, new)
 
-for who in ('holder index', 'at declared_at'):
-    call = 'failed := Builder\\arena_structure_at_to_int\\aimed(arena %s)\n' % who
-    if s.count(call) != 1:
-        sys.exit('not found exactly once: ' + call.strip())
-    a = s.index(call)
-    indent = s[s.rfind('\n', 0, a) + 1:a]
-    s = s[:a + len(call)] + indent[:-4] + 'if: failed = 0\n' + indent + 'failed := Builder\\arena_structure_at_to_int\\folded(arena %s)\n' % who + s[a + len(call):]
+if 'arena_list_constant_to_int' not in s:
+    for who in ('holder index', 'at declared_at'):
+        call = 'failed := Builder\\arena_structure_at_to_int\\aimed(arena %s)\n' % who
+        if s.count(call) != 1:
+            sys.exit('not found exactly once: ' + call.strip())
+        a = s.index(call)
+        indent = s[s.rfind('\n', 0, a) + 1:a]
+        s = s[:a + len(call)] + indent[:-4] + 'if: failed = 0\n' + indent + 'failed := Builder\\arena_structure_at_to_int\\folded(arena %s)\n' % who + s[a + len(call):]
 
-ANCHOR = '            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA\n'
-once(ANCHOR, METHOD + ANCHOR)
-# the floating constant is written as a number is, by c.snprintf
-if 'include: "<stdio.h>"' not in s:
-    once('include: "<stddef.h>"\n', 'include: "<stddef.h>"\ninclude: "<stdio.h>"\n')
-once('    end: Builder\n', GROUPS + '    end: Builder\n')
+    ANCHOR = '            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA\n'
+    once(ANCHOR, METHOD + ANCHOR)
+    # the floating constant is written as a number is, by c.snprintf
+    if 'include: "<stdio.h>"' not in s:
+        once('include: "<stddef.h>"\n', 'include: "<stddef.h>"\ninclude: "<stdio.h>"\n')
+    once('    end: Builder\n', GROUPS + '    end: Builder\n')
+    print('const: a named constant is ready in the graph')
+
+# a pair of TYPEs with a receiver in the actor's table (coder, plan 74; `sys.conversions`): no number is put for it, the record stays as written and the receiver
+# is called where the declaration is executed (fable_pc, semantics :191). Laid where the tree has the method; run again after coder's apply_receiver.py
+table = pathlib.Path(sys.argv[1]) / 'conversion_table.lm2'
+if table.exists() and 'arena_from_to_to_ref' in table.read_text(encoding='utf-8') and 'arena_from_to_to_int' not in s:
+    once('                        made := Fold\\arena_value_to_ref_byte\\finished(arena held)\n',
+         '                        from :@KernelLmx held\\type\n'
+         '                        if: from = 0 && held\\floating != 0\n'
+         '                            from := Types\\arena_bytes_description\\get(arena "double" 6U)\n'
+         '                        if: from != 0 && from != type && Builder\\arena_from_to_to_int\\received(arena from type) != 0\n'
+         '                            Memory\\address\\free(held)\n'
+         '                            return: 0\n'
+         '                        made := Fold\\arena_value_to_ref_byte\\finished(arena held)\n')
+    once('                    if: source != type\n',
+         '                    if: source != type && Builder\\arena_from_to_to_int\\received(arena source type) != 0\n'
+         '                        return: 0\n'
+         '                    if: source != type\n')
+    once('                        if: status = 1\n                            Memory\\destination_source_count\\copy(value result sizeof(StaticValue))\n',
+         '                        # a typed operand of a floating operation is converted into double: a pair with a receiver is left to execution\n'
+         '                        if: status = 1 && result\\floating != 0\n'
+         '                            taken :@KernelLmx Types\\arena_bytes_description\\get(arena "double" 6U)\n'
+         '                            if: first_type != 0 && first_type != taken && Builder\\arena_from_to_to_int\\received(arena first_type taken) != 0\n'
+         '                                status := 0\n'
+         '                            if: second_type != 0 && second_type != taken && Builder\\arena_from_to_to_int\\received(arena second_type taken) != 0\n'
+         '                                status := 0\n'
+         '                        if: status = 1\n                            Memory\\destination_source_count\\copy(value result sizeof(StaticValue))\n')
+    once('    end: Builder\n', '        ---\n'
+         '        arena_from_to_to_int:\n'
+         '            arena :@KernelArena\n'
+         '            @KernelLmx: from to\n'
+         '            return: int\n'
+         '            # whether the table of the actor that reads gives the pair a receiver: the text is built in the arena of the builder, whose tables are the standard ones\n'
+         '            received:\n'
+         '                actor :@KernelArena arena\n'
+         '                current :@KernelLmx Thread\\ref_lmx\\current()\n'
+         '                if: current != 0\n'
+         '                    mine :@KernelArena Thread\\item_to_ref_KernelArena\\arena(current)\n'
+         '                    if: mine != 0 && mine\\root != 0\n'
+         '                        actor := mine\n'
+         '                return: (cast: (int) (ConversionTable\\arena_from_to_to_ref\\receiver(actor from to) != 0))\n'
+         '    end: Builder\n')
+    print('const: a pair with a receiver is left to execution')
 p.write_text(s, encoding='utf-8', newline='\n')
-print('const: a named constant is ready in the graph')

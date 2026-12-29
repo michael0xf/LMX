@@ -19,3 +19,8 @@ stands as the number written with a fraction, and the conversion table refuses i
 
 A rare case (mac-opus, 29 December): a `double` constant into a `float` place goes through its 17 digits, and at an exact midpoint of two floats may round otherwise than a direct
 cast would. Not checked.
+
+**With the receiver of a conversion row** (coder, plan 74). Where the tree has `ConversionTable\arena_from_to_to_ref\receiver`, no number is put for a pair of TYPEs that the
+table of the READING actor gives a receiver: the record stays as written. The builder's arena has the standard tables, so the actor's is asked (as coder does for operators).
+Order: coder's `apply_receiver.py` first, then this `apply.py`; run again over a tree that already has the constant, it lays that step alone. Test `const_receiver`.
+

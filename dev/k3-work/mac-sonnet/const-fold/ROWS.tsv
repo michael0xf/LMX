@@ -1,1 +1,2 @@
 field_path_const_double_same	../programs/field_path_const_double_same.lm2	Probe\run	5	a floating constant into a place of its own TYPE is ready in the graph
+const_receiver	const_receiver.lm2	ConstReceiver\run	0	plan 74: no constant is put for a pair of TYPEs with a receiver; a tree with coder's apply_receiver.py (without it 1); the file goes into kernel-3/tests/

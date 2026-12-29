@@ -1,0 +1,1 @@
+for M in $(ls -td /tmp/k3-speed-mixq.* | head -2); do echo "== $M"; grep -m2 "MapVectorCreate_MapVectorCre" $M/out/lmx.c | cut -c1-220; grep -m3 "return: @\[\]@\|MapVectorCreate" $M/src/examples/mix.lm2 | head -2; done

@@ -1,0 +1,2 @@
+T=/tmp/k3-coder-fast-t232H/generations/tool-gcc/lmx; all="contracts collections bytes placement storage cursor values dictionary tags scope anchors persistence_marks api io factory bunch_metadata concurrency transfer"
+for drop in $all; do rest=$(for n in $all; do [ $n != $drop ] && echo $n; done); echo "-$drop: $(bash /mnt/c/Nyasha_Planet/LMX/dev/k3-work/speed/reader/mix.sh $T $rest 2>&1 | grep -v '^$' | tail -4 | tr '\n' ' ' | cut -c1-200)"; done

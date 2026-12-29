@@ -12,28 +12,28 @@ edit("operations.lm2", "                list\\sign_count := count\n", """       
                 if: list\\seen_signs != 0
                     Memory\\destination_value_count\\fill(list\\seen_signs 0 512U * sizeof(@))
 """)
-edit("operations.lm2", """                base :@KernelLmx Operations\\list_name_to_ref_lmx\\sign(list name)
-                at :size_t 0U
+edit("operations.lm2", """                at :size_t 0U
                 while: at < list\\sign_count
                     if: list\\signs[at]\\name = base
                         return: list\\signs + at
                     at += 1U
-                return: 0
-""", """                base :@KernelLmx Operations\\list_name_to_ref_lmx\\sign(list name)
-                seen :@@ list\\seen_signs
+""", """                seen :@@ list\\seen_signs
                 slot :size_t ((((cast: (size_t) (cast: (uintptr_t) base)) >> 4) ^ ((cast: (size_t) (cast: (uintptr_t) base)) >> 12)) & 255U) * 2U
-                if: seen != 0 && base != 0 && seen[slot] = (cast: (@) base)
-                    return: (cast: (@ExpressionSign) seen[slot + 1U])
                 found :@ExpressionSign 0
+                asked :int 0
+                if: seen != 0 && base != 0 && seen[slot] = (cast: (@) base)
+                    found := (cast: (@ExpressionSign) seen[slot + 1U])
+                    asked := 1
                 at :size_t 0U
-                while: found = 0 && at < list\\sign_count
+                while: asked = 0 && found = 0 && at < list\\sign_count
                     if: list\\signs[at]\\name = base
                         found := list\\signs + at
                     at += 1U
-                if: seen != 0 && base != 0
+                if: asked = 0 && seen != 0 && base != 0
                     seen[slot] := (cast: (@) base)
                     seen[slot + 1U] := (cast: (@) found)
-                return: found
+                if: found != 0
+                    return: found
 """)
 edit("reader.lm2", """                size_t: depth := 0U, j := at
                 while: j < stop && Text\\value\\is_line_break(text[j]) = 0

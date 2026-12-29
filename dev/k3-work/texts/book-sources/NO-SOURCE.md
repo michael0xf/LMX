@@ -24,3 +24,14 @@ does not say that the kernel lacks the thing. The kernel was read on 232K. A cha
 (schedule.lm2, `fields\period`), the number he named before that.
 
 Every other line was searched again on 29 December in the whole of quotes.tsv (the journal, DECISIONS, dev/k3-actors/fable).
+
+## Told by fable_pc (29 December)
+
+883 and 887 go out of the book and the contracts: a mode with a ban, no way to turn it on, not in the kernel. The others stand: the kernel carries them out, and rows
+exist. For 720, 726 and the three names of 3.4 rows are to be written; where the kernel answers otherwise than the book, the answer goes to fable_pc. 3814 stays, a limit on
+an optimisation.
+
+**13.1, «Обычный шаг хранит готовый указатель»** (57ee70ed4b, 14 December): no word of his says so. The nearest is his «да» of 25 December to «После копирования слота
+путь destination\x, уже записанный в исходнике, остаётся привязан к первому слоту» (WALK-NOTES, section 38): a written path is bound to its place, which the translation
+does without a pointer in the graph. His «Путь остаётся как есть» (24 December) speaks against a pointer put into the step. The sentence describes an implementation,
+and not the present one: the steps of the clean graph are the written names.

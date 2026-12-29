@@ -41,13 +41,13 @@
 @@ -181,2 +181,2 @@
 -      "bytes": 555262,
 -      "sha256": "ea26e2871384be5991c6fc89e516207662ab666292b8578a3ba2b1d7b36a0c15"
-+      "bytes": 557607,
-+      "sha256": "eb170fbe39ffe6e86968d1d9b4a44a5b5dd02f33baefa7de62e281c7f3585a48"
++      "bytes": 557452,
++      "sha256": "c1adb0d523c26bfa4fb8e6be6fc5532092cba1fc0bd880d674ccf628524c65be"
 @@ -186,2 +186,2 @@
 -      "bytes": 933540,
 -      "sha256": "74b544689de166536fed8b32cbf11a5c853640ff1e5a55f96a414ad82ca96520"
-+      "bytes": 937319,
-+      "sha256": "c6d3e9123d631f256386570b2ed782333a2ed425bac1e44390b21e08b735d5e4"
++      "bytes": 936940,
++      "sha256": "2f6e40bc84b56c2c6aa9735d838aaef386b99ad81e701abac398e1c9ef0b517f"
 @@ -191,2 +191,2 @@
 -      "bytes": 108260,
 -      "sha256": "d6507392a764490db9adb00c5392dd5a13044cab10451fe81f6c7dbc133dcb68"
@@ -84,8 +84,8 @@
 +      "bytes": 239933,
 +      "sha256": "8d427aa6096ac5cab7ce7d73a802dbbf8e19b6818ce8783bbb7184b017fe12fb"
 diff -U0 -r before/spec/CORE.md docs/spec/CORE.md
---- before/spec/CORE.md	2026-12-29 09:40:16
-+++ docs/spec/CORE.md	2026-12-29 09:40:16
+--- before/spec/CORE.md	2026-12-29 09:56:06
++++ docs/spec/CORE.md	2026-12-29 09:56:07
 @@ -66 +66 @@
 -| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, the parameters of the launch come to it in [the first Message](kernel-implementation.en.md#launch-and-exit), and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 +| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root of the launched text, which an actor under the supervising stub runs once: it has no DATA and no user arguments, the parameters of the launch come in [the first Message](kernel-implementation.en.md#launch-and-exit) to the actor that runs it, and the pointer to the graph is its local. The text is a Message to the interpreter and no actor; the actor that runs it is an actor like any other, only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
@@ -108,19 +108,19 @@ diff -U0 -r before/spec/CORE.md docs/spec/CORE.md
 +built with them on L2, and a program may use them; a program that shares data between its Threads and writes it
 +does so at its own risk, and the kernel neither tracks nor forbids it.
 diff -U0 -r before/spec/FABLE_CLARIFICATIONS.md docs/spec/FABLE_CLARIFICATIONS.md
---- before/spec/FABLE_CLARIFICATIONS.md	2026-12-29 09:40:15
-+++ docs/spec/FABLE_CLARIFICATIONS.md	2026-12-29 09:40:16
+--- before/spec/FABLE_CLARIFICATIONS.md	2026-12-29 09:56:06
++++ docs/spec/FABLE_CLARIFICATIONS.md	2026-12-29 09:56:07
 @@ -23,0 +24 @@
 +- The next item is superseded on 2026-12-29: a launched text is a Message, no actor ([DECISIONS](../DECISIONS.md#a-launched-text-is-a-message)).
 diff -U0 -r before/spec/INTEGRATION_REPORT.md docs/spec/INTEGRATION_REPORT.md
---- before/spec/INTEGRATION_REPORT.md	2026-12-29 09:40:15
-+++ docs/spec/INTEGRATION_REPORT.md	2026-12-29 09:40:16
+--- before/spec/INTEGRATION_REPORT.md	2026-12-29 09:56:05
++++ docs/spec/INTEGRATION_REPORT.md	2026-12-29 09:56:07
 @@ -4,0 +5,2 @@
 +> What this page says of the launch is superseded on 2026-12-29: a launched text is a Message, no actor ([DECISIONS](../DECISIONS.md#a-launched-text-is-a-message)).
 +
 diff -U0 -r before/spec/L1_spec_en.md docs/spec/L1_spec_en.md
---- before/spec/L1_spec_en.md	2026-12-29 09:40:16
-+++ docs/spec/L1_spec_en.md	2026-12-29 09:40:16
+--- before/spec/L1_spec_en.md	2026-12-29 09:56:06
++++ docs/spec/L1_spec_en.md	2026-12-29 09:56:07
 @@ -131,2 +131,3 @@
 -Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
 -and executes its CODE from the beginning. R0 has no DATA or user actuals; there
@@ -128,14 +128,14 @@ diff -U0 -r before/spec/L1_spec_en.md docs/spec/L1_spec_en.md
 +is a Message to the interpreter, and its root, R0, executes once as CODE from the
 +beginning; the same holds when the text is translated. R0 has no DATA or user actuals; there
 diff -U0 -r before/spec/L1_spec_ru.md docs/spec/L1_spec_ru.md
---- before/spec/L1_spec_ru.md	2026-12-29 09:40:13
-+++ docs/spec/L1_spec_ru.md	2026-12-29 09:40:16
+--- before/spec/L1_spec_ru.md	2026-12-29 09:56:03
++++ docs/spec/L1_spec_ru.md	2026-12-29 09:56:07
 @@ -135 +135 @@
 -Запуск программы всегда начинает R0 как обычный L3 Thread под родителем-заглушкой и исполняет его CODE с начала. У R0 нет DATA и пользовательских фактических аргументов; искусственных `data = code`, пустой служебной Structure DATA или поля `data` нет. Внутренние параметры запуска Thread — не пользовательские фактические аргументы и не скрытые исходные поля, а родитель-заглушка Thread не становится родителем DATA в исходном графе.
 +Родитель-заглушка запускает актор, который исполняет запущенный текст. Сам текст — не актор, а Message интерпретатору: его корень, R0, исполняется один раз как CODE, с начала; то же верно, когда текст транслируется. У R0 нет DATA и пользовательских фактических аргументов; искусственных `data = code`, пустой служебной Structure DATA или поля `data` нет. Внутренние параметры запуска Thread — не пользовательские фактические аргументы и не скрытые исходные поля, а родитель-заглушка Thread не становится родителем DATA в исходном графе.
 diff -U0 -r before/spec/L2_L3_CODING_INSTRUCTION.md docs/spec/L2_L3_CODING_INSTRUCTION.md
---- before/spec/L2_L3_CODING_INSTRUCTION.md	2026-12-29 09:40:16
-+++ docs/spec/L2_L3_CODING_INSTRUCTION.md	2026-12-29 09:40:16
+--- before/spec/L2_L3_CODING_INSTRUCTION.md	2026-12-29 09:56:06
++++ docs/spec/L2_L3_CODING_INSTRUCTION.md	2026-12-29 09:56:07
 @@ -551,2 +551,3 @@
 -Startup always starts R0 as an ordinary L3 Thread beneath the stub parent and
 -executes its CODE from the beginning. R0 has no DATA and no user actual arguments.
@@ -143,8 +143,8 @@ diff -U0 -r before/spec/L2_L3_CODING_INSTRUCTION.md docs/spec/L2_L3_CODING_INSTR
 +is a Message to the interpreter, and its root, R0, executes once as CODE from the
 +beginning; the same holds when the text is translated. R0 has no DATA and no user actual arguments.
 diff -U0 -r before/spec/L2_spec_en.md docs/spec/L2_spec_en.md
---- before/spec/L2_spec_en.md	2026-12-29 09:40:13
-+++ docs/spec/L2_spec_en.md	2026-12-29 09:40:16
+--- before/spec/L2_spec_en.md	2026-12-29 09:56:03
++++ docs/spec/L2_spec_en.md	2026-12-29 09:56:07
 @@ -347 +347 @@
 -The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system sets it for a Thread that ends because its main algorithm came to its end without a failure, and never resets it to zero. `handoff_ready` permits storage handoff. `graph` refers to the language root.
 +The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; only user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system never resets it to zero and sets it only for a plain letter, at its delivery. `handoff_ready` permits storage handoff. `graph` refers to the language root.
@@ -160,8 +160,8 @@ diff -U0 -r before/spec/L2_spec_en.md docs/spec/L2_spec_en.md
 +call after startup. The stub starts the actor that
 +runs the text as any other actor and sends it the first Message with the parameters of the launch as an LMX
 diff -U0 -r before/spec/L2_spec_ru.md docs/spec/L2_spec_ru.md
---- before/spec/L2_spec_ru.md	2026-12-29 09:40:16
-+++ docs/spec/L2_spec_ru.md	2026-12-29 09:40:16
+--- before/spec/L2_spec_ru.md	2026-12-29 09:56:06
++++ docs/spec/L2_spec_ru.md	2026-12-29 09:56:07
 @@ -359,2 +359,2 @@
 -`success = 1` устанавливается пользовательским кодом и достаточно для остановки Thread на границе хода; система ставит
 -его Thread, который закончился потому, что его основной алгоритм дошёл до конца без отказа, и никогда не сбрасывает в нуль. `handoff_ready` разрешает передачу хранилища. `graph` ссылается на языковой корень.
@@ -174,8 +174,8 @@ diff -U0 -r before/spec/L2_spec_ru.md docs/spec/L2_spec_ru.md
 -Заглушка запускает корень как любого другого актора и посылает ему первый Message с параметрами запуска в виде графа LMX; программа, которой есть что сообщить, отвечает финальным Message ([запуск и выход](kernel-implementation.ru.md#launch-and-exit)). С пользовательскими фактическими аргументами заглушка R0 не вызывает. См. [общий набросок активации](kernel-implementation.ru.md#root-activation).
 +Заглушка запускает актор, который исполняет текст, как любой другой актор, и посылает ему первый Message с параметрами запуска в виде графа LMX; программа, которой есть что сообщить, отвечает финальным Message ([запуск и выход](kernel-implementation.ru.md#launch-and-exit)). С пользовательскими фактическими аргументами заглушка R0 не вызывает. См. [общий набросок активации](kernel-implementation.ru.md#root-activation).
 diff -U0 -r before/spec/LMX_semantics.en.md docs/spec/LMX_semantics.en.md
---- before/spec/LMX_semantics.en.md	2026-12-29 09:40:13
-+++ docs/spec/LMX_semantics.en.md	2026-12-29 09:40:17
+--- before/spec/LMX_semantics.en.md	2026-12-29 09:56:03
++++ docs/spec/LMX_semantics.en.md	2026-12-29 09:56:07
 @@ -64 +64 @@
 -A file is also a Structure. Once its environment and graph are ready, the program executes this structure from the beginning as an ordinary L3 Thread. This root entry is called **R0**; there is no separate `main` function. The names `Main` and `start`, a service profile or a host-selected method do not designate another process entry. In `.lm2`, the root contains the implied `L2:` record.
 +A file is also a Structure. Once its environment and graph are ready, this structure is executed once, from the beginning. A launched text is not an actor: it is a Message to the interpreter, and the same holds when the text is translated. An actor appears only where the program creates one explicitly. The root of the launched text is called **R0**; there is no separate `main` function. The names `Main` and `start`, a service profile or a host-selected method do not designate another process entry. In `.lm2`, the root contains the implied `L2:` record.
@@ -194,6 +194,12 @@ diff -U0 -r before/spec/LMX_semantics.en.md docs/spec/LMX_semantics.en.md
 @@ -1721 +1721 @@
 -**Null parent.** `parent` equal to 0 is an ordinary state of a Structure, not a property of R0 alone. The R0 of every Thread has it, a Structure built under `independent` has it, and so does any other Structure that has no parent. One set of rules governs `parent`, DATA and the lexical context when the parent is null: there is no special Root type, no fictitious parent substituted for the null one (the calling or the parent Thread is not put in place of a null `parent`), and no separate «R0 without a parent» mode; contextual binding and explicit arguments keep their existing contracts, and nothing is added for the binder.
 +**Null parent.** `parent` equal to 0 is an ordinary state of a Structure, not a property of R0 alone. The root of every Thread's graph has it, a Structure built under `independent` has it, and so does any other Structure that has no parent. One set of rules governs `parent`, DATA and the lexical context when the parent is null: there is no special Root type, no fictitious parent substituted for the null one (the calling or the parent Thread is not put in place of a null `parent`), and no separate «R0 without a parent» mode; contextual binding and explicit arguments keep their existing contracts, and nothing is added for the binder.
+@@ -3145 +3145 @@
+-A selected pure expression profile admits only operations with declared pure contracts; the general expression mechanism also supports the reached assignments and effectful calls described in §9. `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, rounding and arithmetic may have such wrappers. Effectful operations remain valid high-level methods but do not become pure by being written in an expression. L3 does not prohibit effects generally or derive authority solely from a level number.
++Expressions admit both the reached assignments and the effectful calls described in §9. For `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, rounding and arithmetic the contract of the selected method determines purity. Effectful operations remain valid high-level methods but do not become pure by being written in an expression. L3 does not prohibit effects generally or derive authority solely from a level number.
+@@ -3149 +3149 @@
+-A `real` context may define precision, rounding, status, traps and exactness requirements; `decimal` additionally includes exponent limits and quantization. Context is explicitly reachable data or fixed profile configuration, not hidden global state. Exact context method names remain profile-specific. A deterministic profile must exclude dependence on unspecified platform settings.
++A `real` context may define precision, rounding, status, traps and exactness requirements; `decimal` additionally includes exponent limits and quantization. Context is explicitly reachable data or fixed profile configuration, not hidden global state. Exact context method names remain profile-specific.
 @@ -3376 +3376 @@
 -Its owner retains every created occurrence until the entire owning arena is destroyed, even if the ordinary surrounding graph later ceases to reference it. For the initial lexically known module, R0's ownership of that arena gives process-long storage. The qualification itself neither selects a global owner nor defines unloading of a future module. Neither of the two qualifications alone establishes this sharing contract.
 +Its owner retains every created occurrence until the entire owning arena is destroyed, even if the ordinary surrounding graph later ceases to reference it. For the initial lexically known module, the ownership of that arena by the actor that runs the launched text gives process-long storage. The qualification itself neither selects a global owner nor defines unloading of a future module. Neither of the two qualifications alone establishes this sharing contract.
@@ -219,8 +225,8 @@ diff -U0 -r before/spec/LMX_semantics.en.md docs/spec/LMX_semantics.en.md
 -An executing Message's `success` is set only by user code: the system never resets it to 0, not even on failure, and never sets it to 1 itself; `success = 1` is a sufficient condition for stopping the Thread at end turn. The system sets `success = 1` only for a plain letter, at its delivery. An empty mailbox is not success. Once `success` is set, the Message's main algorithm receives no next turn; finishing local child maintenance depends on implementation. `running = 0` during execution may be a stop request: physical storage-handoff safety is established by a separate protocol, not inferred from one flag.
 +An executing Message's `success` is set only by user code: the system never resets it to 0, not even on failure, and never sets it to 1 itself; `success = 1` is a sufficient condition for stopping the Thread at end turn. The system sets `success = 1` only for a plain letter, at its delivery. An empty mailbox is not success. Once `success` is set, the Message's main algorithm receives no next turn. Until then the main algorithm of an actor is started again at every turn, from its ordinary entry: the end of its code ends the turn, not the actor; finishing local child maintenance depends on implementation. `running = 0` during execution may be a stop request: physical storage-handoff safety is established by a separate protocol, not inferred from one flag.
 diff -U0 -r before/spec/LMX_semantics.ru.md docs/spec/LMX_semantics.ru.md
---- before/spec/LMX_semantics.ru.md	2026-12-29 09:40:16
-+++ docs/spec/LMX_semantics.ru.md	2026-12-29 09:40:17
+--- before/spec/LMX_semantics.ru.md	2026-12-29 09:56:06
++++ docs/spec/LMX_semantics.ru.md	2026-12-29 09:56:07
 @@ -64 +64 @@
 -Файл тоже является Structure. После подготовки окружения и графа программа исполняет её с начала как обычный L3 Thread. Этот корневой вход называется **R0**; отдельной функции `main` нет. Имена `Main` и `start`, профиль сервиса и выбор метода хостом не назначают другую точку входа. В `.lm2` корень содержит подразумеваемую запись `L2:`.
 +Файл тоже является Structure. После подготовки окружения и графа она исполняется один раз, с начала. Запущенный текст — не актор: это Message интерпретатору, и то же верно, когда текст транслируется. Актор появляется только там, где программа создаёт его явно. Корень запущенного текста называется **R0**; отдельной функции `main` нет. Имена `Main` и `start`, профиль сервиса и выбор метода хостом не назначают другую точку входа. В `.lm2` корень содержит подразумеваемую запись `L2:`.
@@ -239,6 +245,12 @@ diff -U0 -r before/spec/LMX_semantics.ru.md docs/spec/LMX_semantics.ru.md
 @@ -1680 +1680 @@
 -**Нулевой родитель.** `parent`, равный 0, — обычное состояние Structure, а не свойство одного R0. Он есть у R0 каждого Thread, у Structure, построенной под `independent`, и у любой другой Structure без родителя. Один набор правил управляет `parent`, DATA и лексическим контекстом, когда родитель нулевой: особого типа Root нет, вымышленного родителя вместо нулевого нет (вызывающий или родительский Thread не ставится на место нулевого `parent`), отдельного режима «R0 без родителя» нет; контекстное связывание и явные аргументы действуют по существующим контрактам, для связывания ничего не добавляется.
 +**Нулевой родитель.** `parent`, равный 0, — обычное состояние Structure, а не свойство одного R0. Он есть у корня графа каждого Thread, у Structure, построенной под `independent`, и у любой другой Structure без родителя. Один набор правил управляет `parent`, DATA и лексическим контекстом, когда родитель нулевой: особого типа Root нет, вымышленного родителя вместо нулевого нет (вызывающий или родительский Thread не ставится на место нулевого `parent`), отдельного режима «R0 без родителя» нет; контекстное связывание и явные аргументы действуют по существующим контрактам, для связывания ничего не добавляется.
+@@ -3108 +3108 @@
+-Выбранный чистый профиль выражений допускает только операции с объявленным чистым контрактом; общий механизм выражений также поддерживает достигнутые присваивания и эффектные вызовы, описанные в §9. `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, округление и арифметика могут иметь такие обёртки. Эффектные операции остаются допустимыми высокоуровневыми принимающими выражениями, но не становятся чистыми из-за записи в выражении. L3 не запрещает эффекты вообще и не определяет права доступа одним номером уровня.
++Выражения допускают и достигнутые присваивания, и вызовы с эффектами, описанные в §9. Для `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, округления и арифметики чистоту задаёт контракт выбранного метода. Эффектные операции остаются допустимыми высокоуровневыми принимающими выражениями, но не становятся чистыми из-за записи в выражении. L3 не запрещает эффекты вообще и не определяет права доступа одним номером уровня.
+@@ -3112 +3112 @@
+-Контекст `real` может задавать точность, округление, статусы, traps и требования точности результата; `decimal` — также пределы экспоненты и квантование. Контекст является явно достижимыми данными или фиксированной конфигурацией профиля, не скрытым глобальным состоянием. Конкретные имена принимающих выражений контекста остаются профильными. Детерминированный профиль обязан исключать зависимость результата от неоговорённых платформенных настроек.
++Контекст `real` может задавать точность, округление, статусы, traps и требования точности результата; `decimal` — также пределы экспоненты и квантование. Контекст является явно достижимыми данными или фиксированной конфигурацией профиля, не скрытым глобальным состоянием. Конкретные имена принимающих выражений контекста остаются профильными.
 @@ -3339 +3339 @@
 -Владелец удерживает каждое её созданное вхождение до уничтожения всей своей арены, даже если обычный окружающий граф позже перестал на него ссылаться. Для начального лексически известного модуля владение ареной R0 даёт срок хранения до завершения процесса. Сама квалификация не выбирает глобального владельца и не определяет выгрузку будущего модуля. Ни одна из двух квалификаций отдельно не даёт этого контракта общего использования.
 +Владелец удерживает каждое её созданное вхождение до уничтожения всей своей арены, даже если обычный окружающий граф позже перестал на него ссылаться. Для начального лексически известного модуля владение этой ареной актором, который исполняет запущенный текст, даёт срок хранения до завершения процесса. Сама квалификация не выбирает глобального владельца и не определяет выгрузку будущего модуля. Ни одна из двух квалификаций отдельно не даёт этого контракта общего использования.
@@ -264,8 +276,8 @@ diff -U0 -r before/spec/LMX_semantics.ru.md docs/spec/LMX_semantics.ru.md
 -`success` исполняемого Message ставит только пользовательский код: система никогда не сбрасывает его в 0, даже при ошибке, и не ставит 1 сама; `success = 1` — достаточное условие остановки Thread на end turn. Система ставит `success = 1` только простому письму при его доставке. Пустой ящик успехом не является. После установки `success` основной алгоритм Message не получает следующий такт; завершение локального обслуживания детей зависит от реализации. `running = 0` во время работы может быть запросом остановки: физическая безопасность передачи хранилища устанавливается отдельным протоколом, не угадывается по одному флагу.
 +`success` исполняемого Message ставит только пользовательский код: система никогда не сбрасывает его в 0, даже при ошибке, и не ставит 1 сама; `success = 1` — достаточное условие остановки Thread на end turn. Система ставит `success = 1` только простому письму при его доставке. Пустой ящик успехом не является. После установки `success` основной алгоритм Message не получает следующий такт. До этого основной алгоритм актора запускается заново на каждом ходу, с обычного входа: конец его кода завершает ход, а не актор; завершение локального обслуживания детей зависит от реализации. `running = 0` во время работы может быть запросом остановки: физическая безопасность передачи хранилища устанавливается отдельным протоколом, не угадывается по одному флагу.
 diff -U0 -r before/spec/LMX_semantics_guide.en.md docs/spec/LMX_semantics_guide.en.md
---- before/spec/LMX_semantics_guide.en.md	2026-12-29 09:40:16
-+++ docs/spec/LMX_semantics_guide.en.md	2026-12-29 09:40:16
+--- before/spec/LMX_semantics_guide.en.md	2026-12-29 09:56:06
++++ docs/spec/LMX_semantics_guide.en.md	2026-12-29 09:56:07
 @@ -583 +583 @@
 -Startup always executes the root as an ordinary L3 Thread, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send the root an ordinary Message. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries.
 +A launched program is not an actor: its text is a Message to the interpreter, which runs it once from the beginning, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send an ordinary Message to the actor that runs it. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries.
@@ -273,8 +285,8 @@ diff -U0 -r before/spec/LMX_semantics_guide.en.md docs/spec/LMX_semantics_guide.
 -retranslation. Tables are not silently added to arbitrary S; R0 is one particular Thread, not the only persistent
 +retranslation. Tables are not silently added to arbitrary S; the actor that runs a launched text is one particular Thread, not the only persistent
 diff -U0 -r before/spec/LMX_semantics_guide.ru.md docs/spec/LMX_semantics_guide.ru.md
---- before/spec/LMX_semantics_guide.ru.md	2026-12-29 09:40:13
-+++ docs/spec/LMX_semantics_guide.ru.md	2026-12-29 09:40:16
+--- before/spec/LMX_semantics_guide.ru.md	2026-12-29 09:56:03
++++ docs/spec/LMX_semantics_guide.ru.md	2026-12-29 09:56:07
 @@ -588 +588 @@
 -Запуск всегда исполняет корень как обычный L3 Thread без DATA и пользовательских фактических аргументов. Локальные места CODE и вызовы используют общий механизм исполнения. Родитель-заглушка со значениями для доставки может отправить корню обычное сообщение. Альтернативного входа, выбираемого хостом через Main или тело библиотеки, нет. Опубликованный тестовый вызов вида `Example\run()` — обычный последующий вызов уже работающего кода корня или достигнутого обработчика сообщения; фрагменты DATA и зависимости не являются заменяющими входами.
 +Запущенная программа — не актор: её текст — это Message интерпретатору, и тот исполняет его один раз с начала, без DATA и пользовательских фактических аргументов. Локальные места CODE и вызовы используют общий механизм исполнения. Родитель-заглушка со значениями для доставки может отправить обычное сообщение актору, который её исполняет. Альтернативного входа, выбираемого хостом через Main или тело библиотеки, нет. Опубликованный тестовый вызов вида `Example\run()` — обычный последующий вызов уже работающего кода корня или достигнутого обработчика сообщения; фрагменты DATA и зависимости не являются заменяющими входами.
@@ -282,8 +294,8 @@ diff -U0 -r before/spec/LMX_semantics_guide.ru.md docs/spec/LMX_semantics_guide.
 -без повторной трансляции. Таблицы не добавляются молча в произвольную S; R0 — один конкретный Thread, а не единственный
 +без повторной трансляции. Таблицы не добавляются молча в произвольную S; актор, который исполняет запущенный текст, — один конкретный Thread, а не единственный
 diff -U0 -r before/spec/REVIEW_NOTES.md docs/spec/REVIEW_NOTES.md
---- before/spec/REVIEW_NOTES.md	2026-12-29 09:40:16
-+++ docs/spec/REVIEW_NOTES.md	2026-12-29 09:40:16
+--- before/spec/REVIEW_NOTES.md	2026-12-29 09:56:06
++++ docs/spec/REVIEW_NOTES.md	2026-12-29 09:56:07
 @@ -175,2 +175,3 @@
 -The [R0 entry rule](LMX_semantics.en.md#root-entry) starts the root as an ordinary
 -L3 Thread beneath the stub parent and executes its CODE from the beginning.
@@ -291,8 +303,8 @@ diff -U0 -r before/spec/REVIEW_NOTES.md docs/spec/REVIEW_NOTES.md
 +an actor that runs the launched text. The text is a Message to the interpreter and no actor; its
 +root executes once as CODE from the beginning.
 diff -U0 -r before/spec/implementation-notes.en.md docs/spec/implementation-notes.en.md
---- before/spec/implementation-notes.en.md	2026-12-29 09:40:15
-+++ docs/spec/implementation-notes.en.md	2026-12-29 09:40:16
+--- before/spec/implementation-notes.en.md	2026-12-29 09:56:06
++++ docs/spec/implementation-notes.en.md	2026-12-29 09:56:07
 @@ -42,2 +42,3 @@
 -DATA-load startup interpretation: startup always executes R0 as an ordinary L3
 -Thread without DATA or user actuals. Named cases are ordinary later calls; the
@@ -306,8 +318,8 @@ diff -U0 -r before/spec/implementation-notes.en.md docs/spec/implementation-note
 +is a Message to the interpreter, and its root, R0, executes once as CODE from the
 +beginning; the same holds when the text is translated. It has no DATA, user actuals, artificial
 diff -U0 -r before/spec/implementation-notes.ru.md docs/spec/implementation-notes.ru.md
---- before/spec/implementation-notes.ru.md	2026-12-29 09:40:15
-+++ docs/spec/implementation-notes.ru.md	2026-12-29 09:40:16
+--- before/spec/implementation-notes.ru.md	2026-12-29 09:56:06
++++ docs/spec/implementation-notes.ru.md	2026-12-29 09:56:07
 @@ -42 +42 @@
 -Последнее уточнение автора также вытесняет любое историческое толкование запуска через выбранную точку входа или загрузку DATA: запуск всегда исполняет R0 как обычный L3 Thread без DATA и пользовательских фактических аргументов. Именованные случаи — обычные более поздние вызовы; действуют текущий [контрольный пример корня](#root-role-control) и [набросок реализации](kernel-implementation.ru.md#root-activation).
 +Последнее уточнение автора также вытесняет любое историческое толкование запуска через выбранную точку входа или загрузку DATA: запущенный текст — Message интерпретатору, а не актор, и его корень, R0, исполняется один раз, с начала, без DATA и пользовательских фактических аргументов. Именованные случаи — обычные более поздние вызовы; действуют текущий [контрольный пример корня](#root-role-control) и [набросок реализации](kernel-implementation.ru.md#root-activation).
@@ -315,8 +327,8 @@ diff -U0 -r before/spec/implementation-notes.ru.md docs/spec/implementation-note
 -Запуск всегда начинает R0 как обычный L3 Thread под родителем-заглушкой и исполняет его CODE с начала. У него нет DATA, пользовательских фактических аргументов, искусственного связывания self и пустого объекта DATA. [Правило входа R0](LMX_semantics.ru.md#root-entry) сохраняет обычные локальные объявления, ссылки, произвольные вызовы, диспетчеризацию и выходы. Общая активация принимает необязательный настоящий родитель DATA; его отсутствие пропускает только проход входов, а подготовка пространства имён CODE и достигнутое исполнение остаются обычными. Родитель Thread — заглушка — не является родителем DATA в исходном графе.
 +Родитель-заглушка запускает актор, который исполняет запущенный текст. Сам текст — не актор, а Message интерпретатору: его корень, R0, исполняется один раз как CODE, с начала; то же верно, когда текст транслируется. У него нет DATA, пользовательских фактических аргументов, искусственного связывания self и пустого объекта DATA. [Правило входа R0](LMX_semantics.ru.md#root-entry) сохраняет обычные локальные объявления, ссылки, произвольные вызовы, диспетчеризацию и выходы. Общая активация принимает необязательный настоящий родитель DATA; его отсутствие пропускает только проход входов, а подготовка пространства имён CODE и достигнутое исполнение остаются обычными. Родитель Thread — заглушка — не является родителем DATA в исходном графе.
 diff -U0 -r before/spec/kernel-implementation.en.md docs/spec/kernel-implementation.en.md
---- before/spec/kernel-implementation.en.md	2026-12-29 09:40:15
-+++ docs/spec/kernel-implementation.en.md	2026-12-29 09:40:16
+--- before/spec/kernel-implementation.en.md	2026-12-29 09:56:06
++++ docs/spec/kernel-implementation.en.md	2026-12-29 09:56:07
 @@ -59,3 +59,3 @@
 -selection, reception, binding, execution, and result mechanism. Program startup always starts
 -R0 as an ordinary L3 Thread beneath the stub parent, without DATA or user actuals, and executes
@@ -348,8 +360,8 @@ diff -U0 -r before/spec/kernel-implementation.en.md docs/spec/kernel-implementat
 +of an actor that a program created with `sys.thread` is not started again after it has returned: by the norm it is
 +started at every turn until its own code sets `success := 1` ([norm](../../html/LMX_semantics.en.md#lifecycle)).
 diff -U0 -r before/spec/kernel-implementation.ru.md docs/spec/kernel-implementation.ru.md
---- before/spec/kernel-implementation.ru.md	2026-12-29 09:40:15
-+++ docs/spec/kernel-implementation.ru.md	2026-12-29 09:40:16
+--- before/spec/kernel-implementation.ru.md	2026-12-29 09:56:06
++++ docs/spec/kernel-implementation.ru.md	2026-12-29 09:56:07
 @@ -53 +53 @@
 -и результата. Запуск программы всегда начинает R0 как обычный L3 Thread под родителем-заглушкой, без DATA и пользовательских фактических аргументов, и исполняет его CODE с начала. `name :: data` объявляет именованную
 +и результата. Запущенный текст — Message интерпретатору, а не актор: родитель-заглушка запускает актор, который его исполняет, и корень текста, R0, исполняется один раз как CODE, с начала, без DATA и пользовательских фактических аргументов. `name :: data` объявляет именованную

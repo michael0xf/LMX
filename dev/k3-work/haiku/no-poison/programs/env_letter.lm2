@@ -1,0 +1,20 @@
+# env_letter.lm2 (haiku, 29 December 2026; opus's order: a program asks the environment for a variable that is set and for one that is not, and prints both).
+# The run sets LMX_HAIKU_SET_PROBE to yes; LMX_HAIKU_UNSET_PROBE is not set. Exit 0: the set variable came back, the unset one is empty.
+include: "<stdio.h>"
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+set_value :@char sys.platform\name\environment("LMX_HAIKU_SET_PROBE")
+unset_value :@char sys.platform\name\environment("LMX_HAIKU_UNSET_PROBE")
+v :int 0
+if: set_value = 0
+    v := 1
+if: unset_value != 0
+    v := 2
+if: set_value != 0
+    c.printf("set: %s\n" set_value)
+if: unset_value = 0
+    c.printf("unset: none\n")
+Pick\of(v)

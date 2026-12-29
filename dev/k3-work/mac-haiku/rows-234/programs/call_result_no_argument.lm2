@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# call_result_no_argument.lm2 (rows-234, mac-haiku). Row note: no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors.
+# Book sentences followed: "a formal without its own default is written `arg :int`" and "failure to fill a required place is an error" (html/LMX_semantics.en.md:414);
+# "if the common rules cannot fill a required place, the call fails" (docs/spec/LMX_semantics.en.md:421); "if no argument fills an input of type T, the call
+# writes the type itself" (html/LMX_semantics.en.md:645). T is written, but the input `arg :T` is not filled, so the call is refused (refused:11).
+# The Identity block is docs/spec/LMX_semantics.en.md:906-915.
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+CallResultNoArgument:
+    import: @layout
+    return: int
+    run:
+        got :int Identity\identity()
+        return: 0

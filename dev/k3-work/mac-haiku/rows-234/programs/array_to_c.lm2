@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# array_to_c.lm2 (rows-234, mac-haiku). Row note: an array handed bare to a C function (c.strcmp(text ...)), refused by the translator.
+# Book sentences followed: `c.name` selects a foreign C symbol, and its adapter defines the arguments, result and ownership (docs/spec/L2_spec_en.md:944);
+# `c.*` is a gateway from L2 to C whose arguments use the common LMX parser and translator (docs/spec/LMX_semantics.en.md:107).
+# The program hands the local array `text :[8]char "abc"` bare as the first argument of c.strcmp. The book does not name a bare array in words;
+# the refusal is the translator's, as the row note says: exit 15 (refused:15). run returns 0 where the text is "abc", else 1 (not reached while refused).
+
+ArrayToC:
+    import: @layout
+    return: int
+    run:
+        text :[8]char "abc"
+        if: c.strcmp(text "abc") != 0
+            return: 1
+        return: 0

@@ -1,0 +1,20 @@
+# group_local_int.lm2 (rows-234, mac-haiku). Row note: a local dense group of int in a method: two members read, one written and read back.
+# Book sentences followed: a grouped form `int: a := 1, b := 2` defines a dense [2]int with contiguous values (docs/spec/LMX_grammar.en.md:108);
+# the members of a type group are exposed to the frame under the common visibility rules (html/LMX_semantics.en.md:426); a bare `b := 3`
+# writes the selected frame place (docs/spec/LMX_semantics.en.md:546).
+# Checks in order: a and b of the local group; write b := 3; a and b again. run returns the number of the first check that fails, and 0 where all hold.
+GroupLocalInt:
+    import: @layout
+    return: int
+    run:
+        int: a := 7, b := 8
+        if: a != 7
+            return: 1
+        if: b != 8
+            return: 2
+        b := 3
+        if: a != 7
+            return: 3
+        if: b != 3
+            return: 4
+        return: 0

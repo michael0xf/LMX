@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# call_result_by_position.lm2 (rows-234, mac-haiku). Row note: an extra argument would give T by position: refused into errors.
+# Book sentences followed: "an explicit pass always comes first, and nothing implicit takes its place", and a call can pass the type "by position or by name"
+# (html/LMX_semantics.en.md:643); "only arguments supplied to inputs of type T ... determine T" (html/LMX_semantics.en.md:645). The Identity block is
+# docs/spec/LMX_semantics.en.md:906-915, where `T :lmx` describes the type of arg and the result.
+# x fills arg; the extra argument 3 would be the positional pass for T, so the call is refused into errors (refused:11).
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+CallResultByPosition:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        got :double Identity\identity(x, 3)
+        return: 0

@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# group_local_two_groups.lm2 (rows-234, mac-haiku). Row note: two local groups in one method: an int group and a size_t group.
+# Book sentences followed: each grouped form defines a dense group of its own TYPE with contiguous values (docs/spec/LMX_grammar.en.md:108;
+# docs/spec/LMX_semantics.en.md:419); the members of both groups are exposed to the frame under the common visibility rules (html/LMX_semantics.en.md:426).
+# Checks in order: a and b of the int group; n and m of the size_t group. run returns 1 to 4 at the first wrong check, and 0 where all hold.
+GroupLocalTwoGroups:
+    import: @layout
+    return: int
+    run:
+        int: a := 1, b := 2
+        size_t: n := 3U, m := 4U
+        if: a != 1
+            return: 1
+        if: b != 2
+            return: 2
+        if: n != 3U
+            return: 3
+        if: m != 4U
+            return: 4
+        return: 0

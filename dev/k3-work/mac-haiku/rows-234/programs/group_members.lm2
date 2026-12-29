@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# group_members.lm2 (rows-234, mac-haiku). Row note: dense group of int, hand-built: Array record of int [2] = 7, 8 from Arrays create; names a and b
+# bound to the element addresses (Names bind and lookup); held 7 and 8, length 2, step sizeof(int); Builder value not called.
+# Book sentences followed: a grouped form `int: a := 7, b := 8` is a dense [2]int with contiguous values and element names from the common
+# address -> name table (docs/spec/LMX_grammar.en.md:108; html/LMX_semantics.en.md:426); the book states at docs/spec/LMX_semantics.en.md:389 that
+# a named dense pointer element uses its own element address for its name, and that is the rule the two names follow; length(S) is the element
+# count (docs/spec/LMX_semantics.en.md:274).
+# The record is made by Arrays create from one axis of 2 over int; its elements are at storage and storage + sizeof(int); the names a and b are bound
+# to those addresses by Names arena_address_record bind, and read back by Names arena_address lookup. The Builder member method is not called.
+# run returns 0, or the number of the first wrong check: 1 the names at the two element addresses are a and b; 2 the values held at the element
+# addresses are 7 and 8; 3 the length of the record is 2; 4 the next element's address is the first one plus sizeof(int). 5 and 6 are set-up failures.
+GroupMembers:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(512U)
+        if: arena = 0
+            Platform\text\line("group_members: no arena")
+            return: 5
+        if: Types\arena_to_int\start(arena) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the types of the arena did not start")
+            return: 5
+        source :[]int [7 8]
+        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        axes :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: integer = 0 || axes = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: no int and no shape")
+            return: 6
+        two :size_t 2U
+        fields :@@ (cast: (@@) axes\storage)
+        fields[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @two)
+        if: fields[0] = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: no size for the axis")
+            return: 6
+        description :@KernelLmx Types\arena_element_axes\intern(arena integer axes)
+        record :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 2U @source[0])
+        if: description = 0 || record = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the Array record was not made")
+            return: 6
+        first_address :@byte (cast: (@byte) record\storage)
+        second_address :@byte (cast: (@byte) record\storage) + sizeof(int)
+        name_a :@KernelLmx Names\arena_bytes_count\intern(arena "a" 1U)
+        name_b :@KernelLmx Names\arena_bytes_count\intern(arena "b" 1U)
+        if: name_a = 0 || name_b = 0 || Names\arena_address_record\bind(arena first_address name_a) != 0 || Names\arena_address_record\bind(arena second_address name_b) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the names were not bound")
+            return: 6
+        # 1. the names found at the two element addresses are a and b
+        if: Names\arena_address\lookup(arena first_address) != name_a || Names\arena_address\lookup(arena second_address) != name_b
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the names at the element addresses are not a and b")
+            return: 1
+        # 2. the values held at the two element addresses are 7 and 8
+        held_0 :@int (cast: (@int) first_address)
+        held_1 :@int (cast: (@int) second_address)
+        if: held_0@ != 7 || held_1@ != 8
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the values held are not 7 and 8")
+            return: 2
+        # 3. the record has two elements
+        if: length(record) != 2U
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the length is not 2")
+            return: 3
+        # 4. the next element's address is the first one plus sizeof(int)
+        if: (cast: (size_t) ((cast: (@byte) second_address) - (cast: (@byte) first_address))) != sizeof(int)
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the next address is not the first plus sizeof(int)")
+            return: 4
+        Arena\arena\release(arena)
+        return: 0

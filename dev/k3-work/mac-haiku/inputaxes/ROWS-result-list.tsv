@@ -1,0 +1,3 @@
+# case	test file	entry	expected exit	note
+array_axes_result_refused	array_axes_result_refused.lm2	Probe\run	refused:15	result, refused: Make\make returns [3][2]int, body returns a [2][3]int Array (translator road)
+array_axes_list_refused	array_axes_list_refused.lm2	Probe\run	refused:15	list, refused: xs :[1][3][2]int [a] with a [2][3]int Array (translator road)

@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        m :[2][3]int
+        m[1][:] := 4
+        return: m[1][2] * 10 + m[0][0]
+end: Probe

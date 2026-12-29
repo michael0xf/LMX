@@ -1,11 +1,32 @@
-# import-copy-neighbours.tsv (mac-haiku, 29 December 2026): part B (six modules; tree set on h3, one run; c2409cf9d; translation only, no C, no network) and part A status (neighbours of import-inside and copy-empty, 481 rows, k3)
-part	item	name	count	where	six_modules	relation	status	note
-B	tree-h3	server	1	keys.lm2:92,156 (MixPins); shared.lm2:31; link.lm2:131; crypto/crypto.lm2:36; wwm/documents.lm2:139; http.lm2:44 (c2409)	MixPins (keys.lm2)	not analysed: the tool prints the name only	not confirmed by sites	not in the static prediction
-B	tree-h3	State	21	wwm/persistence.lm2:24 (MixJournal); wwm/store.lm2:31 (MixData); modules/channel.lm2:25 (TreeChannel); modules/keys.lm2:16 (MixPins); modules/guard.lm2:20 (MixGuard); modules/registry.lm2:13 (MixRoster); modules/link.lm2:128; modules/tree.lm2:378; modules/vault.lm2:13; wwm/history.lm2:17	MixJournal, TreeChannel, MixPins, MixGuard, MixRoster	MixJournal, TreeChannel, MixGuard, MixRoster: direct with store.MixData (static); MixPins: no import of MixData, not explained by the static check; link, tree, vault, history: not analysed	not confirmed by sites	State is declared in ten files of the set, not only in the six
-B	tree-h3	pair	2	crypto/crypto.lm2:21 (sodium); modules/keys.lm2:74 and :170 (MixPins); modules/address.lm2:32	MixPins (keys.lm2)	keys.lm2:170 against sodium.pair: direct (static); keys.lm2:74 and address.lm2:32: not analysed	not confirmed by sites	
-B	tree-h3	cast (L1Unit)	1	wwm/route.lm2:91 (cast: (@Doc)); wwm/presence.lm2:55 (cast: (@Anchor)) and others	none	"not a name clash: ""a cast TYPE that is not one system TYPE name is not written in this slice"" (a slice limit of h3)"	h3 refuses the set	the tool ends with exit 11
-B	static-prediction	six modules	-	my list: State in MixJournal, TreeChannel, MixGuard, MixRoster; setup in MixJournal; start, session, pair in MachinePair and MixPins	-	setup, start and session are predicted but are not in the tool output by name	mismatch	the prediction covered only the six modules and not http.* or the rest of the set
-B	pair-set	pair set (MachinePair)	-	not run	-	-	cancelled	231 and h3 runs of the pair and tree sets were cancelled as mac-opus asked; one run of tree on h3 was kept
-A	smoke	four rows on 231	4	build/mac-haiku/nb-smoke-231	-	-	4 PASS	mechanics checked: arrays_growth_int_m07, builder_pair, occurrences, parser_set (reads the tree)
-A	part-01	group 3, 40 rows on k3	40	build/mac-haiku/nb-k3-part-01-g3	-	-	39 PASS, 1 non-PASS	printf_forms: TCC cannot find sljitLir.c (environment); its reds on 231 are queued
-A	part-02..15	the rest of the 481 rows	441	build/mac-haiku/nb-k3-part-NN-*	-	-	queued in chain A, not run yet	the reds of each part are re-run on 231
+# import-copy-neighbours.tsv (mac-haiku, 29 December 2026). Part B: the six modules as the tree set (c2409cf9d) under h3, one run; each refusal with the place on its next line ("in MODULE\group\method"). Part A: status of the 481 neighbour rows on k3
+part	item	name	module	group_method	count	kind	note
+B	tree-h3	State	lmx_file_persistence	MixJournal\setup\set	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\setup\set"""
+B	tree-h3	State	TreeChannel	listener\setup	1	direct (store.MixData)	"refusal line: ""in TreeChannel\listener\setup"""
+B	tree-h3	State	MixGuard	request\dispatch	1	direct (store.MixData)	"refusal line: ""in MixGuard\request\dispatch"""
+B	tree-h3	State	TreeChannel	inbound\run	1	direct (store.MixData)	"refusal line: ""in TreeChannel\inbound\run"""
+B	tree-h3	State	TreeChannel	site\handle	1	direct (store.MixData)	"refusal line: ""in TreeChannel\site\handle"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\restore\load	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\restore\load"""
+B	tree-h3	State	MixGuard	answer\accepted	1	direct (store.MixData)	"refusal line: ""in MixGuard\answer\accepted"""
+B	tree-h3	State	MixGuard	start\init	1	direct (store.MixData)	"refusal line: ""in MixGuard\start\init"""
+B	tree-h3	State	TreeChannel	forward\send	1	direct (store.MixData)	"refusal line: ""in TreeChannel\forward\send"""
+B	tree-h3	State	TreeChannel	message\handle	1	direct (store.MixData)	"refusal line: ""in TreeChannel\message\handle"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\input\read	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\input\read"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\row\apply	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\row\apply"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\record\save	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\record\save"""
+B	tree-h3	State	MixGuard	transaction\decide	1	direct (store.MixData)	"refusal line: ""in MixGuard\transaction\decide"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\io\write	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\io\write"""
+B	tree-h3	State	MixRoster	slot\current	1	direct (store.MixData)	"refusal line: ""in MixRoster\slot\current"""
+B	tree-h3	State	MixGuard	action\apply	1	direct (store.MixData)	"refusal line: ""in MixGuard\action\apply"""
+B	tree-h3	State	MixRoster	issue\create	1	direct (store.MixData)	"refusal line: ""in MixRoster\issue\create"""
+B	tree-h3	State	MixGuard	historical\read	1	direct (store.MixData)	"refusal line: ""in MixGuard\historical\read"""
+B	tree-h3	State	MixGuard	record\save	1	direct (store.MixData)	"refusal line: ""in MixGuard\record\save"""
+B	tree-h3	State	lmx_file_persistence	MixJournal\reply\local	1	direct (store.MixData)	"refusal line: ""in lmx_file_persistence\MixJournal\reply\local"""
+B	tree-h3	pair	MixPins (keys.lm2)	session\open	1	direct (crypto.sodium)	"refusal line: ""in MixPins\session\open"""
+B	tree-h3	pair	MixPins (keys.lm2)	destination\open	1	direct (crypto.sodium)	"refusal line: ""in MixPins\destination\open"""
+B	tree-h3	server	MixShared (shared.lm2)	service\start	1	direct (http.*)	"refusal line: ""in MixShared\service\start""; next to import: http.*"
+B	tree-h3	cast (L1Unit)	-	at the name cast	1	consequence of the refusals above (per mac-opus)	"tool: exit 11; ""a cast TYPE that is not one system TYPE name is not written in this slice"""
+B	static-prediction	setup, start, session	MixJournal; MixPins	-	0	predicted, not reported	the prediction named them; the output has no such refusal (MixPins: only pair)
+B	verdict	all refusals	four modules with State, MixPins with pair, MixShared with server	-	24	all direct imports; the refusal is correct	verdict of mac-opus (their reading of the output); no per-module runs needed
+A	smoke	four rows on 231	-	-	4	-	build/mac-haiku/nb-smoke-231: 4 PASS (mechanics checked)
+A	part-01	group 3, 40 rows on k3	-	-	40	-	39 PASS; printf_forms: TCC cannot find sljitLir.c. The note of the row was lost in the neighbour table (the driver reads packages/library from the note); the row is re-asked with its own note by mac_acceptance.sh (pending)
+A	part-02..15	the rest of the 481 rows	-	-	441	-	the tables of these parts are being given their own notes (pending); results to follow

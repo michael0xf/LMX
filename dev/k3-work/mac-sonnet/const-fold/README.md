@@ -9,8 +9,10 @@ blocks count with their Structure, `independent` bounds, a `copy`, a `merge`, an
 **Where it departs from the letter of the form.** A `const` block that stands below is read into its declarations when it is looked in (the pass would do the same later). Where
 the TYPE does not take the constant, its record stands in the value in place of the name, so the declaration is refused as one with a written number is.
 
-**Price.** A list of operations with no table is opened for each numeric declaration of DATA whose value names something; the table of the signs is built only where the value holds an
-operation. Not measured. Want of memory, at the early reading of a block too, reaches `folded` as -1 and fails the pass.
+**Price** (the start with the kernel graph, the long way, unoptimized; 29 December, mac-opus asked). Tree f50 12,132 M instructions; with this share 12,235 M (+0,85 %), of which 72 M
+is the building of the graph of the added source (measured with the call never made) and 31 M (+0,26 %) is the running of the step. The step is called by `aimed` for a
+declaration that is no pointer, looks at the shape of the value first (a call, a number and the like end there), then climbs to see that the Structure is DATA, and only then looks
+the names up: a lookup reads the modifier blocks of each level anew (`settle`), so it comes last.
 
 **Fixed the same day** (mac-opus's run over f44: the step never fired). The TYPE is read from its cell, not by `pointed`, which answers 0 for a TYPE with no `@`; and the record of
 a constant is named by its field, not by digits, so its value is read from the record. A floating constant named alone is copied into a place of its own TYPE; into another it

@@ -8,18 +8,15 @@ METHOD = r'''            # «A numeric constant under `const` with a finished re
             # a declaration of DATA `name :T value`, T a numeric TYPE of the system, whose value holds the name of such a constant, becomes its finished record. A variable, a call, a
             # user operator, a name not found and two declarations of the name on one level leave the declaration as written. 0, or 1 where memory is short
             folded:
+                # `aimed` calls it with a declaration of three cells in hand
                 slot :@@ (cast: (@@) structure\storage) + at
-                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: length(body) != 3U
-                    return: 0
-                declared :@KernelLmx 0
-                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
-                    return: 0
                 cells :@@ (cast: (@@) body\storage)
                 # a written number stays with the maker that read it: only a value that names something is looked at
                 if: Printer\arena_place\field(arena cells + 2U) = Printer\field\literal
+                    return: 0
+                # the shape of the value is read before anything is looked up: a call, a number alone and the like end here (mac-opus, 29 December: the price)
+                if: Builder\arena_value_slot_to_int\arithmetic(arena cells + 2U) != 1
                     return: 0
                 # the TYPE is the cell that names it: a record of a name; a pointer's `@` block is none of the numbers
                 if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\name(arena)
@@ -364,6 +361,47 @@ GROUPS = r'''        ---
                 if: arena\emits = 0 && ModifierMarks\arena_block_to_int\laid(arena level) != 0
                     return: -1
                 return: 0
+        ---
+        arena_value_slot_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # what the value at slot is written of, asked of its cells alone: 1 numbers, operators and at least one name or path; 2 numbers and operators alone; 0
+            # anything else
+            arithmetic:
+                kind :int Printer\arena_place\field(arena slot)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: kind = Printer\field\group
+                    group :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: group = 0 || length(group) != 1U
+                        return: 0
+                    return: Builder\arena_value_slot_to_int\arithmetic(arena (cast: (@@) group\storage))
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 2
+                if: kind != Printer\field\frame
+                    # a written name is a cell of a name; a number's record bears the field's name and is none
+                    if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\name(arena)
+                        return: 2
+                    if: Scan\character\is_word_start_byte(((cast: (@char) name\storage))[0]) = 0
+                        return: 2
+                    return: 1
+                if: Printer\arena_name_word\equals(arena name "\\") != 0
+                    return: 1
+                frame :@KernelLmx (cast: (@KernelLmx) slot@)
+                parts :@@ (cast: (@@) frame\storage)
+                count :size_t length(frame)
+                if: (count != 1U && count != 2U) || Static\arena_name_to_int\operator(arena name) = Static\operators\none
+                    return: 0
+                best :int 2
+                part :size_t 0U
+                while: part < count
+                    got :int Builder\arena_value_slot_to_int\arithmetic(arena parts + part)
+                    if: got = 0
+                        return: 0
+                    if: got = 1
+                        best := 1
+                    part := part + 1U
+                return: best
 '''
 
 p = pathlib.Path(sys.argv[1]) / 'builder.lm2'
@@ -375,14 +413,12 @@ def once(old, new):
     s = s.replace(old, new)
 
 if 'arena_list_constant_to_int' not in s:
-    for who in ('holder index', 'at declared_at'):
-        call = 'failed := Builder\\arena_structure_at_to_int\\aimed(arena %s)\n' % who
-        if s.count(call) != 1:
-            sys.exit('not found exactly once: ' + call.strip())
-        a = s.index(call)
-        indent = s[s.rfind('\n', 0, a) + 1:a]
-        s = s[:a + len(call)] + indent[:-4] + 'if: failed = 0\n' + indent + 'failed := Builder\\arena_structure_at_to_int\\folded(arena %s)\n' % who + s[a + len(call):]
-
+    once('                if: bare = 0 && (word = 0 || marks != 1U || CDoor\\arena_name_to_int\\door(arena word) != 0)\n                    return: 0\n',
+         '                if: bare = 0 && (word = 0 || marks != 1U || CDoor\\arena_name_to_int\\door(arena word) != 0)\n'
+         '                    # a declaration that is no pointer: a named numeric constant in its value is computed here, where the cell is already read\n'
+         '                    if: marks = 0U\n'
+         '                        return: Builder\\arena_structure_at_to_int\\folded(arena structure at)\n'
+         '                    return: 0\n')
     ANCHOR = '            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA\n'
     once(ANCHOR, METHOD + ANCHOR)
     # the floating constant is written as a number is, by c.snprintf

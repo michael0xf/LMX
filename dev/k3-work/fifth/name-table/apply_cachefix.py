@@ -69,4 +69,13 @@ mend("names.lm2", [
                             behind := 0
 """),
 ])
-print("ok the look goes down the chain of tables, each Array read as it is now: layout, arena, names")
+# a names table may grow by a put that does not go through `bind` (the Emit writes names into the owner's table itself): every growth passes `given_back`, so there the
+# arena's own words are read again where the old Array is the one they name
+mend("row_table.lm2", [("""            given_back:
+                if: Types\\arena_to_ref_KernelArena\\canonical(arena) = arena
+""", """            given_back:
+                if: arena\\names_slots != 0 && (cast: (@@) old\\storage) = arena\\names_slots
+                    Names\\arena_names_to_int\\cached(arena)
+                if: Types\\arena_to_ref_KernelArena\\canonical(arena) = arena
+""")])
+print("ok the look goes down the chain of tables, each Array read as it is now, and a growth of its own refreshes the words: layout, arena, names, row_table")

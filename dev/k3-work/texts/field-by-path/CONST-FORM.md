@@ -26,3 +26,10 @@ What is NOT made: a partial replacement (`x + B` keeps `B`), constants of other 
 - three generations equal; the C of the kernel before and after compared: which of its own fields changed, by a list;
 - the price: instructions of a start with the graph of the kernel, before and after;
 - `sys.toLmx` of such a field prints the number, as for `(2 + 2)`.
+
+---
+
+# Owed beside it (29 December): `Xs\row[0]\n`
+
+`Xs: row :[2]Box`, the path `Xs\row[0]\n`: the translator writes `Xs->row[0]->n`, C that does not compile, on 233D and on 233M alike. With brackets, `(Xs\row[0])\n`, it refuses: «the place has no value to be read: it is
+declared without one». Which answer is right, that refusal or the field of an instance, is to be asked of the book first (an Array of Structures declared in DATA with no value); the raw C is wrong in either case.

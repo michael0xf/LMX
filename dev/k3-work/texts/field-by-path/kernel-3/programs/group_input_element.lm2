@@ -9,10 +9,9 @@ Box:
         add:
             return: a * 10 + b
     ---
-Xs:
-    row :[2]Box
 Probe:
     return: int
     run:
-        return: Xs\row[0]\addition\a
+        xs :[2]Box
+        return: xs[0]\addition\a
 end: Probe

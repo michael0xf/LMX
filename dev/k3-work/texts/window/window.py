@@ -84,16 +84,20 @@ def tickets(own=None):
     """Every live ticket in the order of arrival; one whose owner is gone is taken away. Under the desk's lock."""
     found = []
     for path in sorted(PLACE.glob("*.ticket")):
-        if path != own:
-            with open(path, "r+") as probe:
-                try:
-                    fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    pass
-                else:
-                    path.unlink()
-                    continue
-        found.append((path, json.loads(path.read_text(encoding="utf-8"))))
+        # a run that ends takes its ticket away without the desk's lock: a ticket may be gone between the listing and any step here
+        try:
+            if path != own:
+                with open(path, "r+") as probe:
+                    try:
+                        fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        pass
+                    else:
+                        path.unlink(missing_ok=True)
+                        continue
+            found.append((path, json.loads(path.read_text(encoding="utf-8"))))
+        except FileNotFoundError:
+            continue
     return found
 
 

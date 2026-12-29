@@ -25,8 +25,8 @@ A	30	Untyped `[]` therefore provides byte storage into which arbitrary flat data
 A	30	Untyped `[]` therefore provides byte storage into which arbitrary flat data can be copied bytewise.	letter	s30_a_letter	203	203	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
 A	31	Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local des	translator	s31_a	книга не говорит	6	6	книга не говорит; ядро 6	РАСХОЖДЕНИЕ выводов: книга не говорит / 6
 A	31	Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local des	letter	s31_a_letter	книга не говорит	6	6	книга не говорит; ядро 6	РАСХОЖДЕНИЕ выводов: книга не говорит / 6
-A	32	For typed Arrays, assignment copies admitted elements into destination storage.	translator	s32_a	161	161	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 161	
-A	32	For typed Arrays, assignment copies admitted elements into destination storage.	letter	s32_a_letter	161	161	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+A	32	For typed Arrays, assignment copies admitted elements into destination storage.	translator	s32_a	161	161	refused	отказ словами (ожидалось 161)	
+A	32	For typed Arrays, assignment copies admitted elements into destination storage.	letter	s32_a_letter	161	161	161	верно	
 A	33	It preserves descriptor, parent, and TypeRef.	translator	s33_a	52	52	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 52	
 A	33	It preserves descriptor, parent, and TypeRef.	letter	s33_a_letter	52	52	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
 A	35	To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input.	translator	s35_a	110	110	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 110	
@@ -61,90 +61,90 @@ B	51	Raw addresses into backing retain ordinary relocation limitations after a r
 B	51	Raw addresses into backing retain ordinary relocation limitations after a resize.	letter	s51_a_letter	книга не говорит	книга не говорит	40	книга не говорит; ядро 40	
 B	52	A View keeps its validated instance access context in its system parent, separately from immutable TYPE and reserve.	translator	s52_a	книга не говорит	книга не говорит	3	книга не говорит; ядро 3	
 B	52	A View keeps its validated instance access context in its system parent, separately from immutable TYPE and reserve.	letter	s52_a_letter	книга не говорит	книга не говорит	3	книга не говорит; ядро 3	
-B	53	Direct low-level descriptor writes must preserve the same invariants.	translator	s53_a	22	22	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 22	
-B	53	Direct low-level descriptor writes must preserve the same invariants.	letter	s53_a_letter	22	22	нет	нет прогона	
-B	55	They do not independently check each coordinate.	translator	s55_a	12	12	нет	нет прогона	
-B	55	They do not independently check each coordinate.	letter	s55_a_letter	12	12	нет	нет прогона	
-B	55	They do not independently check each coordinate.	translator	s55_b	15	15	нет	нет прогона	
-B	55	They do not independently check each coordinate.	letter	s55_b_letter	15	15	нет	нет прогона	
-B	56	Index computation must not wrap an invalid mathematical result into a valid element.	translator	s56_a	refused	refused	нет	нет прогона	
-B	56	Index computation must not wrap an invalid mathematical result into a valid element.	letter	s56_a_letter	refused	refused	нет	нет прогона	
-B	56	Index computation must not wrap an invalid mathematical result into a valid element.	translator	s56_b	refused	refused	нет	нет прогона	
-B	56	Index computation must not wrap an invalid mathematical result into a valid element.	letter	s56_b_letter	refused	refused	нет	нет прогона	
-B	57	Intermediate coordinate steps create no row descriptors.	translator	s57_a	книга не говорит	книга не говорит	нет	нет прогона	
-B	57	Intermediate coordinate steps create no row descriptors.	letter	s57_a_letter	книга не говорит	книга не говорит	нет	нет прогона	
-B	58	This replaces the address stored in destination slot 0.	translator	s58_a	18	18	нет	нет прогона	
-B	58	This replaces the address stored in destination slot 0.	letter	s58_a_letter	18	18	нет	нет прогона	
-B	59	The slot's own address stays unchanged; the pointed record is shared, not cloned or reparented.	translator	s59_a	28	28	нет	нет прогона	
-B	59	The slot's own address stays unchanged; the pointed record is shared, not cloned or reparented.	letter	s59_a_letter	28	28	нет	нет прогона	
-B	60	Ordinary dense elements hold their declared T values.	translator	s60_a	48	48	нет	нет прогона	
-B	60	Ordinary dense elements hold their declared T values.	letter	s60_a_letter	48	48	нет	нет прогона	
-B	65	Machine element types retain their C99 target-profile meaning, including plain `char` signedness.	translator	s65_a	5	5	нет	нет прогона	
-B	65	Machine element types retain their C99 target-profile meaning, including plain `char` signedness.	letter	s65_a_letter	5	5	нет	нет прогона	
-C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	translator	s66_a	78	78	нет	нет прогона	
-C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	letter	s66_a_letter	78	78	нет	нет прогона	
-C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	translator	s66_b	refused	refused	нет	нет прогона	
-C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	letter	s66_b_letter	refused	refused	нет	нет прогона	
-C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	translator	s67_a	3897	3897	нет	нет прогона	
-C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	letter	s67_a_letter	3897	3897	нет	нет прогона	
-C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	translator	s67_b	396	396	нет	нет прогона	
-C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	letter	s67_b_letter	396	396	нет	нет прогона	
-C	68	Copy transfers the address held in each source slot.	translator	s68_a	3152	3152	нет	нет прогона	
-C	68	Copy transfers the address held in each source slot.	letter	s68_a_letter	3152	3152	нет	нет прогона	
-C	69	It neither transfers the source slot's own address nor creates another copy of the pointed value record.	translator	s69_a	2727	2727	нет	нет прогона	
-C	69	It neither transfers the source slot's own address nor creates another copy of the pointed value record.	letter	s69_a_letter	2727	2727	нет	нет прогона	
-C	70	The new slot has its own identity; the field name is read from the shared value address.	translator	s70_a	443	443	нет	нет прогона	
-C	70	The new slot has its own identity; the field name is read from the shared value address.	letter	s70_a_letter	443	443	нет	нет прогона	
-C	71	Copying the reference creates no separate name binding for the receiving slot.	translator	s71_a	638	638	нет	нет прогона	
-C	71	Copying the reference creates no separate name binding for the receiving slot.	letter	s71_a_letter	638	638	нет	нет прогона	
-C	72	Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.	translator	s72_a	58297	58297	нет	нет прогона	
-C	72	Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.	letter	s72_a_letter	58297	58297	нет	нет прогона	
-C	73	Copied receives new slots that initially hold Original's addresses.	translator	s73_a	525	525	нет	нет прогона	
-C	73	Copied receives new slots that initially hold Original's addresses.	letter	s73_a_letter	525	525	нет	нет прогона	
-C	74	The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it.	translator	s74_a	книга не говорит	85	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 85
-C	74	The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it.	letter	s74_a_letter	книга не говорит	85	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 85
-C	75	Inspecting the source or parsing it does not perform the operation.	translator	s75_a	68	68	нет	нет прогона	
-C	75	Inspecting the source or parsing it does not perform the operation.	letter	s75_a_letter	68	68	нет	нет прогона	
-C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	translator	s76_a	69	69	нет	нет прогона	
-C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	letter	s76_a_letter	69	69	нет	нет прогона	
-C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	translator	s76_b	refused	книга не говорит	нет	нет прогона	РАСХОЖДЕНИЕ выводов: refused / книга не говорит
-C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	letter	s76_b_letter	refused	книга не говорит	нет	нет прогона	РАСХОЖДЕНИЕ выводов: refused / книга не говорит
-C	77	Copying an lmx value retains its target address; the target's header belongs to the actual Structure.	translator	s77_a	7	7	нет	нет прогона	
-C	77	Copying an lmx value retains its target address; the target's header belongs to the actual Structure.	letter	s77_a_letter	7	7	нет	нет прогона	
-C	78	return: copied\right\value * 100 + SharedValue\value	translator	s78_a	4343	4343	нет	нет прогона	
-C	78	return: copied\right\value * 100 + SharedValue\value	letter	s78_a_letter	4343	4343	нет	нет прогона	
-C	79	`copied` has new slots, but both retain their original target addresses.	translator	s79_a	5858	5858	нет	нет прогона	
-C	79	`copied` has new slots, but both retain their original target addresses.	letter	s79_a_letter	5858	5858	нет	нет прогона	
-C	80	Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 2	translator	s80_a	3636	3636	нет	нет прогона	
-C	80	Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 2	letter	s80_a_letter	3636	3636	нет	нет прогона	
-D1	83	The first source of one merge supplies the model layout.	translator	s83_a	204	204	нет	нет прогона	
-D1	83	The first source of one merge supplies the model layout.	letter	s83_a_letter	204	204	нет	нет прогона	
-D1	84	A later compatible named field replaces its matching model slot; unmatched fields append in source order.	translator	s84_a	116	116	нет	нет прогона	
-D1	84	A later compatible named field replaces its matching model slot; unmatched fields append in source order.	letter	s84_a_letter	116	116	нет	нет прогона	
-D1	88	A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, ta	translator	s88_a	70	70	нет	нет прогона	
-D1	88	A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, ta	letter	s88_a_letter	70	70	нет	нет прогона	
-D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	translator	s89_a	109	109	нет	нет прогона	
-D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	letter	s89_a_letter	109	109	нет	нет прогона	
-D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	translator	s89_b	174	174	нет	нет прогона	
-D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	letter	s89_b_letter	174	174	нет	нет прогона	
-D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	translator	s90_a	81	81	нет	нет прогона	
-D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	letter	s90_a_letter	81	81	нет	нет прогона	
-D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	translator	s90_b	100	100	нет	нет прогона	
-D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	letter	s90_b_letter	100	100	нет	нет прогона	
-D1	91	Parent links and internal references use that same map.	translator	s91_a	158	158	нет	нет прогона	
-D1	91	Parent links and internal references use that same map.	letter	s91_a_letter	158	158	нет	нет прогона	
-D1	92	Required copied ancestors do not become extra visible result fields.	translator	s92_a	книга не говорит	119	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 119
-D1	92	Required copied ancestors do not become extra visible result fields.	letter	s92_a_letter	книга не говорит	119	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 119
-D1	93	If Holder contains a reference to Model, `(merge(@Model @Holder))` directs the copied reference to the established copy of Model.	translator	s93_a	75	75	нет	нет прогона	
-D1	93	If Holder contains a reference to Model, `(merge(@Model @Holder))` directs the copied reference to the established copy of Model.	letter	s93_a_letter	75	75	нет	нет прогона	
-D1	94	It does not retain the original mutable Model or create a third independent copy.	translator	s94_a	111	111	нет	нет прогона	
-D1	94	It does not retain the original mutable Model or create a third independent copy.	letter	s94_a_letter	111	111	нет	нет прогона	
-D1	95	An ordinary `Struct1: Struct2` contains a reference occurrence, which is copied as a reference relationship rather than treated as a textual	translator	s95_a	104	104	нет	нет прогона	
-D1	95	An ordinary `Struct1: Struct2` contains a reference occurrence, which is copied as a reference relationship rather than treated as a textual	letter	s95_a_letter	104	104	нет	нет прогона	
-D1	96	Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure.	translator	s96_a	100	100	нет	нет прогона	
-D1	96	Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure.	letter	s96_a_letter	100	100	нет	нет прогона	
-D1	97	To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot al	translator	s97_a	105	108	нет	нет прогона	РАСХОЖДЕНИЕ выводов: 105 / 108
-D1	97	To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot al	letter	s97_a_letter	105	108	нет	нет прогона	РАСХОЖДЕНИЕ выводов: 105 / 108
+B	53	Direct low-level descriptor writes must preserve the same invariants.	translator	s53_a	22	22	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 22	
+B	53	Direct low-level descriptor writes must preserve the same invariants.	letter	s53_a_letter	22	22	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+B	55	They do not independently check each coordinate.	translator	s55_a	12	12	12	верно	
+B	55	They do not independently check each coordinate.	letter	s55_a_letter	12	12	12	верно	
+B	55	They do not independently check each coordinate.	translator	s55_b	15	15	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 15	
+B	55	They do not independently check each coordinate.	letter	s55_b_letter	15	15	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+B	56	Index computation must not wrap an invalid mathematical result into a valid element.	translator	s56_a	refused	refused	139	сбой (139)	
+B	56	Index computation must not wrap an invalid mathematical result into a valid element.	letter	s56_a_letter	refused	refused	0	МОЛЧА НЕВЕРНО (ожидался отказ, ядро дало 0)	
+B	56	Index computation must not wrap an invalid mathematical result into a valid element.	translator	s56_b	refused	refused	160	МОЛЧА НЕВЕРНО (ожидался отказ, ядро дало 160)	
+B	56	Index computation must not wrap an invalid mathematical result into a valid element.	letter	s56_b_letter	refused	refused	0	МОЛЧА НЕВЕРНО (ожидался отказ, ядро дало 0)	
+B	57	Intermediate coordinate steps create no row descriptors.	translator	s57_a	книга не говорит	книга не говорит	6	книга не говорит; ядро 6	
+B	57	Intermediate coordinate steps create no row descriptors.	letter	s57_a_letter	книга не говорит	книга не говорит	6	книга не говорит; ядро 6	
+B	58	This replaces the address stored in destination slot 0.	translator	s58_a	18	18	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 18	
+B	58	This replaces the address stored in destination slot 0.	letter	s58_a_letter	18	18	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+B	59	The slot's own address stays unchanged; the pointed record is shared, not cloned or reparented.	translator	s59_a	28	28	refused	отказ по форме программы (не по смыслу; переписать) — ожидалось 28	
+B	59	The slot's own address stays unchanged; the pointed record is shared, not cloned or reparented.	letter	s59_a_letter	28	28	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+B	60	Ordinary dense elements hold their declared T values.	translator	s60_a	48	48	48	верно	
+B	60	Ordinary dense elements hold their declared T values.	letter	s60_a_letter	48	48	48	верно	
+B	65	Machine element types retain their C99 target-profile meaning, including plain `char` signedness.	translator	s65_a	5	5	5	верно	
+B	65	Machine element types retain their C99 target-profile meaning, including plain `char` signedness.	letter	s65_a_letter	5	5	5	верно	
+C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	translator	s66_a	78	78	78	верно	
+C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	letter	s66_a_letter	78	78	78	верно	
+C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	translator	s66_b	refused	refused	refused	отказ словами (верно)	
+C	66	[`copy`](LMX_semantics_guide.en.md#field-streams) takes one structural source, [`merge`](LMX_semantics_guide.en.md#copy-relations) at least 	letter	s66_b_letter	refused	refused	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	translator	s67_a	3897	3897	refused	отказ словами (ожидалось 57)	
+C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	letter	s67_a_letter	3897	3897	57	верно	
+C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	translator	s67_b	396	396	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 140	
+C	67	Pass a named Structure whole as a pointer: `copy(@Source)` or `merge(@Model @Values)`.	letter	s67_b_letter	396	396	140	верно	
+C	68	Copy transfers the address held in each source slot.	translator	s68_a	3152	3152	refused	отказ словами (ожидалось 80)	
+C	68	Copy transfers the address held in each source slot.	letter	s68_a_letter	3152	3152	80	верно	
+C	69	It neither transfers the source slot's own address nor creates another copy of the pointed value record.	translator	s69_a	2727	2727	167	верно	
+C	69	It neither transfers the source slot's own address nor creates another copy of the pointed value record.	letter	s69_a_letter	2727	2727	167	верно	
+C	70	The new slot has its own identity; the field name is read from the shared value address.	translator	s70_a	443	443	refused	отказ словами (ожидалось 187)	
+C	70	The new slot has its own identity; the field name is read from the shared value address.	letter	s70_a_letter	443	443	187	верно	
+C	71	Copying the reference creates no separate name binding for the receiving slot.	translator	s71_a	638	638	127	верно	
+C	71	Copying the reference creates no separate name binding for the receiving slot.	letter	s71_a_letter	638	638	127	верно	
+C	72	Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.	translator	s72_a	58297	58297	239	МОЛЧА НЕВЕРНО (ожидалось 185, ядро 239)	
+C	72	Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.	letter	s72_a_letter	58297	58297	239	МОЛЧА НЕВЕРНО (ожидалось 185, ядро 239)	
+C	73	Copied receives new slots that initially hold Original's addresses.	translator	s73_a	525	525	refused	отказ словами (ожидалось 13)	
+C	73	Copied receives new slots that initially hold Original's addresses.	letter	s73_a_letter	525	525	13	верно	
+C	74	The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it.	translator	s74_a	книга не говорит	85	85	книга не говорит; ядро 85	РАСХОЖДЕНИЕ выводов: книга не говорит / 85
+C	74	The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it.	letter	s74_a_letter	книга не говорит	85	85	книга не говорит; ядро 85	РАСХОЖДЕНИЕ выводов: книга не говорит / 85
+C	75	Inspecting the source or parsing it does not perform the operation.	translator	s75_a	68	68	68	верно	
+C	75	Inspecting the source or parsing it does not perform the operation.	letter	s75_a_letter	68	68	68	верно	
+C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	translator	s76_a	69	69	69	верно	
+C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	letter	s76_a_letter	69	69	69	верно	
+C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	translator	s76_b	refused	книга не говорит	refused	отказ словами (верно)	РАСХОЖДЕНИЕ выводов: refused / книга не говорит
+C	76	A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the resul	letter	s76_b_letter	refused	книга не говорит	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	РАСХОЖДЕНИЕ выводов: refused / книга не говорит
+C	77	Copying an lmx value retains its target address; the target's header belongs to the actual Structure.	translator	s77_a	7	7	refused	отказ словами (ожидалось 7)	
+C	77	Copying an lmx value retains its target address; the target's header belongs to the actual Structure.	letter	s77_a_letter	7	7	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+C	78	return: copied\right\value * 100 + SharedValue\value	translator	s78_a	4343	4343	247	верно	
+C	78	return: copied\right\value * 100 + SharedValue\value	letter	s78_a_letter	4343	4343	247	верно	
+C	79	`copied` has new slots, but both retain their original target addresses.	translator	s79_a	5858	5858	226	верно	
+C	79	`copied` has new slots, but both retain their original target addresses.	letter	s79_a_letter	5858	5858	226	верно	
+C	80	Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 2	translator	s80_a	3636	3636	52	верно	
+C	80	Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 2	letter	s80_a_letter	3636	3636	52	верно	
+D1	83	The first source of one merge supplies the model layout.	translator	s83_a	204	204	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 204	
+D1	83	The first source of one merge supplies the model layout.	letter	s83_a_letter	204	204	203	МОЛЧА НЕВЕРНО (ожидалось 204, ядро 203)	
+D1	84	A later compatible named field replaces its matching model slot; unmatched fields append in source order.	translator	s84_a	116	116	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 116	
+D1	84	A later compatible named field replaces its matching model slot; unmatched fields append in source order.	letter	s84_a_letter	116	116	115	МОЛЧА НЕВЕРНО (ожидалось 116, ядро 115)	
+D1	88	A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, ta	translator	s88_a	70	70	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 70	
+D1	88	A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, ta	letter	s88_a_letter	70	70	69	МОЛЧА НЕВЕРНО (ожидалось 70, ядро 69)	
+D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	translator	s89_a	109	109	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 109	
+D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	letter	s89_a_letter	109	109	108	МОЛЧА НЕВЕРНО (ожидалось 109, ядро 108)	
+D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	translator	s89_b	174	174	refused	отказ словами (ожидалось 174)	
+D1	89	Merge copies the complete used graph, including required references and lexical chains to a zero parent.	letter	s89_b_letter	174	174	114	МОЛЧА НЕВЕРНО (ожидалось 174, ядро 114)	
+D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	translator	s90_a	81	81	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 81	
+D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	letter	s90_a_letter	81	81	71	МОЛЧА НЕВЕРНО (ожидалось 81, ядро 71)	
+D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	translator	s90_b	100	100	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 100	
+D1	90	One shared map covers all sources and fields, so one source target becomes one copied target and cycles remain cycles.	letter	s90_b_letter	100	100	100	верно	
+D1	91	Parent links and internal references use that same map.	translator	s91_a	158	158	refused	отказ словами (ожидалось 158)	
+D1	91	Parent links and internal references use that same map.	letter	s91_a_letter	158	158	148	МОЛЧА НЕВЕРНО (ожидалось 158, ядро 148)	
+D1	92	Required copied ancestors do not become extra visible result fields.	translator	s92_a	книга не говорит	119	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось книга не говорит	РАСХОЖДЕНИЕ выводов: книга не говорит / 119
+D1	92	Required copied ancestors do not become extra visible result fields.	letter	s92_a_letter	книга не говорит	119	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	РАСХОЖДЕНИЕ выводов: книга не говорит / 119
+D1	93	If Holder contains a reference to Model, `(merge(@Model @Holder))` directs the copied reference to the established copy of Model.	translator	s93_a	75	75	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 75	
+D1	93	If Holder contains a reference to Model, `(merge(@Model @Holder))` directs the copied reference to the established copy of Model.	letter	s93_a_letter	75	75	65	МОЛЧА НЕВЕРНО (ожидалось 75, ядро 65)	
+D1	94	It does not retain the original mutable Model or create a third independent copy.	translator	s94_a	111	111	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 111	
+D1	94	It does not retain the original mutable Model or create a third independent copy.	letter	s94_a_letter	111	111	101	МОЛЧА НЕВЕРНО (ожидалось 111, ядро 101)	
+D1	95	An ordinary `Struct1: Struct2` contains a reference occurrence, which is copied as a reference relationship rather than treated as a textual	translator	s95_a	104	104	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 104	
+D1	95	An ordinary `Struct1: Struct2` contains a reference occurrence, which is copied as a reference relationship rather than treated as a textual	letter	s95_a_letter	104	104	126	нет ответа (126: программа не выдала результат; слов отказа не получено)	
+D1	96	Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure.	translator	s96_a	100	100	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 100	
+D1	96	Its slots differ from those of copied lexical owners, even when references in both reach the same nested Structure.	letter	s96_a_letter	100	100	104	МОЛЧА НЕВЕРНО (ожидалось 100, ядро 104)	
+D1	97	To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot al	translator	s97_a	105	108	refused	отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось 105	РАСХОЖДЕНИЕ выводов: 105 / 108
+D1	97	To update a copied method's state, select its actual copied DATA or lexical owner; replacing a slot in the output group changes that slot al	letter	s97_a_letter	105	108	108	МОЛЧА НЕВЕРНО (ожидалось 105, ядро 108)	РАСХОЖДЕНИЕ выводов: 105 / 108
 D2	98	Receiving the fields into another DATA namespace preserves the method’s parent and lexical scope.	translator	s98_a	46	46	нет	нет прогона	
 D2	98	Receiving the fields into another DATA namespace preserves the method’s parent and lexical scope.	letter	s98_a_letter	46	46	нет	нет прогона	
 D2	99	Mutable used graph material receives distinct storage, with two retention rules:	translator	s99_a	61	61	нет	нет прогона	
@@ -153,7 +153,7 @@ D2	99	Mutable used graph material receives distinct storage, with two retention 
 D2	99	Mutable used graph material receives distinct storage, with two retention rules:	letter	s99_b_letter	41	41	нет	нет прогона	
 D2	99	Mutable used graph material receives distinct storage, with two retention rules:	translator	s99_c	refused	refused	нет	нет прогона	
 D2	99	Mutable used graph material receives distinct storage, with two retention rules:	letter	s99_c_letter	refused	refused	нет	нет прогона	
-D2	100	Arbitrary raw pointer arrays are not assumed to be valid LMX graphs.	translator	s100_a	книга не говорит	46	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 46
+D2	100	Arbitrary raw pointer arrays are not assumed to be valid LMX graphs.	translator	s100_a	книга не говорит	46	46	книга не говорит; ядро 46	РАСХОЖДЕНИЕ выводов: книга не говорит / 46
 D2	100	Arbitrary raw pointer arrays are not assumed to be valid LMX graphs.	letter	s100_a_letter	книга не говорит	46	нет	нет прогона	РАСХОЖДЕНИЕ выводов: книга не говорит / 46
 D2	101	The copying map does not capture caller frames, bind arguments, create defaults from a checked template, or alter dynamic-input priority.	translator	s101_a	21	21	нет	нет прогона	
 D2	101	The copying map does not capture caller frames, bind arguments, create defaults from a checked template, or alter dynamic-input priority.	letter	s101_a_letter	21	21	нет	нет прогона	

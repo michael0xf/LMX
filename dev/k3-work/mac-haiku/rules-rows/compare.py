@@ -41,15 +41,31 @@ def results(path):
         res[key] = (result, r[3] if len(r) > 3 else '')
     return res
 
-FORM_WORDS = ('not written yet', 'no C header form', 'splits the head', 'declares no variables of its own TYPE', 'rules of the operations refuse', 'names its element')
-def verdict(w, d, k):
+NOT_WRITTEN_WORDS = ('not written yet',)
+FORM_WORDS = ('no C header form', 'splits the head', 'declares no variables of its own TYPE', 'rules of the operations refuse', 'names its element')
+WORDS = {}
+def load_words():
+    path = RESULTS / 'words.tsv' if RESULTS else None
+    if path and path.exists():
+        with open(path, encoding='utf-8') as f:
+            for r in csv.reader(f, delimiter='\t'):
+                if len(r) >= 6 and r[0] != 'batch': WORDS[(r[0], r[1])] = (r[4], r[5])
+def verdict(w, d, k, batch=None, name=None, road=None):
     if k is None: return 'нет ответа (нет прогона)'
     kres, words = k
     if kres == 'no answer': return 'нет ответа'
+    fw = WORDS.get((batch, name), ('', ''))
+    if kres == '0' and road == 'letter' and 'Thread stops' in fw[1]:
+        return 'отказ словами (буквенная: exit 0, Thread stops)'
+    if kres == '126' and fw[0] and 'translated, exit 126' in fw[0]:
+        msg = fw[0].split('exit 126', 1)[1].strip()
+        if msg: return 'отказ словами (буквенная: exit 126, ' + msg[:120] + ')'
     if kres == '126': return 'нет ответа (126: программа не выдала результат; слов отказа не получено)'
     if kres == '134': return 'abort (134)'
     if kres == '139': return 'сбой (139)'
     if kres == 'refused':
+        if any(x in words for x in NOT_WRITTEN_WORDS):
+            return 'отказ словами: форма не записана в 232 (ограничение переводчика, не ответ по смыслу) — ожидалось ' + w
         if any(x in words for x in FORM_WORDS):
             return 'отказ по форме программы (не по смыслу; переписать) — ожидалось ' + w
         if w == 'refused': return 'отказ словами (верно)'
@@ -62,6 +78,7 @@ def verdict(w, d, k):
 
 def main():
     global FIX
+    load_words()
     FIX = results(RESULTS / 'fix.tsv') if RESULTS and (RESULTS / 'fix.tsv').exists() else {}
     sent = sentences()
     out_rows = []
@@ -82,7 +99,7 @@ def main():
             wx, dx = exit_expect(w, n), exit_expect(d, n)
             if re.fullmatch(r'\d+', wx) and wx in ('0', '126', '134', '139'):
                 div = (div + '; ' if div else '') + 'ожидание ' + wx + ' совпадает с sentinel/abort: переписать программу'
-            out_rows.append([batch, num, sent.get(num, ('', '', ''))[2], road, n, w, d, (k[0] if k else 'нет'), verdict(wx, dx, k) if k else 'нет прогона', div])
+            out_rows.append([batch, num, sent.get(num, ('', '', ''))[2], road, n, w, d, (k[0] if k else 'нет'), verdict(wx, dx, k, batch, n, road) if k else 'нет прогона', div])
     header = ['batch', 'sentence', 'sentence text', 'road', 'program', 'writer', 'deriver', 'kernel', 'verdict', 'divergence']
     with open(ROOT / 'VERDICTS.tsv', 'w', encoding='utf-8') as f:
         f.write('\t'.join(header) + '\n')

@@ -1,4 +1,4 @@
-# a method called through an instance writes the field of that instance
+# a method called through an instance starts from the field of that instance; the write of the bare name is the place of the call, the graph keeps 7 (LMX_semantics, per-call places)
 Model:
     n :int 7
     up:

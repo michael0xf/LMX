@@ -1,0 +1,8 @@
+S:
+    v :int 7
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :[]@KernelLmx
+        return: 0

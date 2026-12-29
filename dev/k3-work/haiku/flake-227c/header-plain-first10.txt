@@ -1,0 +1,6 @@
+label plain
+tool /tmp/k3-coder-fast-j227c/generations/tool-gcc/lmx sha16 3f508459039dd655
+text /tmp/k3-coder-fast-j227c/generations/tool-gcc/lmx.lmx sha16 42c714eb9e356e8f
+tree /tmp/k3-tree-opus-j227c (commit none, generations equal)
+way seen by the preparer: unset (long)
+started 15:03:34

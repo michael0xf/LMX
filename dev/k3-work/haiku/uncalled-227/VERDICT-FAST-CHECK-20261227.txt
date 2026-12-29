@@ -1,0 +1,15 @@
+checkout=/tmp/k3-haiku-uncalled/mod
+commit=none
+tcc_sha256=fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89
+libatomic_sha256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
+generation1=/home/mtk/k3-tool/lmx 3f508459039dd655b59a9464aa60bd81e0637640ead02bd36f32780044c9386e
+step: --- product 1, by generation 1: exit 0, the greatest resident set 588604 KiB, 111.43 s
+step: --- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 15724 KiB, 0.65 s
+step: --- product 2, by product 1: exit 0, the greatest resident set 587068 KiB, 280.19 s
+step: --- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 15740 KiB, 0.56 s
+step: --- product 3, by product 2: exit 0, the greatest resident set 593204 KiB, 249.73 s
+a/2: C 755fe484cbeea87a1229eb961f26b329f72d4cdab339728591fcf2921db0d871 (7146607 bytes), text 25f1014d3a1425aea30c2e4ba5a1e9108d1aa9c8c1644bbbc818160a241a970e (6205186 bytes)
+b/3: C 3987304ff626eb8f4caeee10c0ae74f2b4bab3ea5c8af60d7af7a6a29fcaab5d (7146607 bytes), text 25f1014d3a1425aea30c2e4ba5a1e9108d1aa9c8c1644bbbc818160a241a970e (6205186 bytes)
+b/4: C 3987304ff626eb8f4caeee10c0ae74f2b4bab3ea5c8af60d7af7a6a29fcaab5d (7146607 bytes), text 25f1014d3a1425aea30c2e4ba5a1e9108d1aa9c8c1644bbbc818160a241a970e (6205186 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+verdict=GENERATIONS EQUAL

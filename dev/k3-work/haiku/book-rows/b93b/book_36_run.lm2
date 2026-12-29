@@ -1,0 +1,22 @@
+# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    immutable(held :Other)
+    outside :@Other @held
+    values :[4]int
+    Part:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    immutable(box :Part)
+    return: int
+    run:
+        return: box\inner\v

@@ -1,0 +1,30 @@
+# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values, the moved count is read through Dest, and the three values are summed.
+Other:
+    mark :int 61
+    cells :[3]int
+Source:
+    anchor :int 37
+    tail :int 53
+    weight :int 71
+    carried:
+        count :int 47
+        inner:
+            deep :int 29
+        link :@Other @Other
+        ---
+        return: int
+        peek:
+            return: weight
+Dest:
+    weight :int 59
+    spare:
+        hold :int 73
+    filler:
+        hold :int 67
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        Dest\moveField(@Source\carried, 2)
+        return: Source\anchor + Source\tail + Dest\carried\count

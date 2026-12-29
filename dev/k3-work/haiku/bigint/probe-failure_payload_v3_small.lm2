@@ -1,0 +1,18 @@
+# probe v3 (haiku for coder): the smallest declared failure with an int payload and a catch with a one-line body
+Fails:
+    Bad
+Thrower:
+    return: int
+    give:
+        throws: copy(@Fails)
+        value :int 5
+        throw: Bad(value)
+        return: value
+Probe:
+    return: int
+    run:
+        catch:
+            code :int
+            Bad:
+                return: 7
+        return: Thrower\give()

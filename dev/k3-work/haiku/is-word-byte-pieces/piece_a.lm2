@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        structure :@char " \t\r\n,;()[]{}#`\"'"
+        return: (cast: (int) structure[0])

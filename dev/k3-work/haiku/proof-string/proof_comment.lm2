@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        s :@char "ab" # note
+        return: (cast: (int) s[0])

@@ -1,0 +1,5 @@
+Record: {color: red} value :double 2.5 {end: red}
+Probe:
+    return: int
+    run:
+        return: (cast: (int) (Record\value * 2.0))

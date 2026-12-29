@@ -1,5 +1,5 @@
-# probe_mix (haiku, 28 Dec 2026; opus's probe: the three programs of rank 16 through gives, printing the words of each refusal, and the kinds of the
-# root cells and of the slots of Record in s3215/01a). Read by the words only: no generations needed.
+# probe_mix (haiku, 28 Dec 2026; opus's probe, v4): the kinds of the slots of a root group, and of the cells of a declaration found among them
+# (Record's `value :int 7 {end: red}` in s3215/01a; D's `field :int Meter\f()` in s3921/04b and 03a). Names by the Printer's kinds.
 ProbeMix:
     import: @layout
     text_expected:
@@ -34,9 +34,9 @@ ProbeMix:
             Memory\address\free(value)
             return: right
     return: int
-        # the kinds of the root cells, and of the slots of each group: which cell the interpreter counts (opus, 28 December)
-    kinds_of:
+    kinds_at:
         text :@char
+        index :size_t
         return: int
         probe:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -45,28 +45,93 @@ ProbeMix:
             if: graph = 0
                 return: 0
             cells :@@ (cast: (@@) graph\storage)
+            if: index >= length(graph)
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) cells[index])
+            slots :@@ (cast: (@@) group\storage)
             at :size_t 0U
-            while: at < length(graph)
-                kind :int Printer\arena_place\field(arena cells + at)
-                c.printf("root cell %d kind %d\n", (int) at, kind)
-                if: kind = Printer\field\frame
-                    group :@KernelLmx (cast: (@KernelLmx) cells[at])
-                    inner :@@ (cast: (@@) group\storage)
-                    slot :size_t 0U
-                    while: slot < length(group)
-                        slot_kind :int Printer\arena_place\field(arena inner + slot)
-                        c.printf("  slot %d kind %d\n", (int) slot, slot_kind)
-                        slot := slot + 1U
+            while: at < length(group)
+                kind :int Printer\arena_place\field(arena slots + at)
+                if: kind = 0
+                    Platform\text\line("slot kind atom")
+                if: kind = 1
+                    Platform\text\line("slot kind literal")
+                if: kind = 2
+                    Platform\text\line("slot kind skip")
+                if: kind = 3
+                    Platform\text\line("slot kind comment")
+                if: kind = 4
+                    Platform\text\line("slot kind record")
+                if: kind = 5
+                    Platform\text\line("slot kind group")
+                if: kind = 6
+                    Platform\text\line("slot kind square")
+                if: kind = 7
+                    Platform\text\line("slot kind mark")
+                if: kind = 8
+                    Platform\text\line("slot kind string_mark")
+                if: kind = 9
+                    Platform\text\line("slot kind disabled_group")
+                if: kind = 10
+                    Platform\text\line("slot kind disabled_square")
+                if: kind = 11
+                    Platform\text\line("slot kind disabled_mark")
+                if: kind = 12
+                    Platform\text\line("slot kind depth")
+                if: kind = 13
+                    Platform\text\line("slot kind frame")
+                if: kind = 14
+                    Platform\text\line("slot kind declaration")
+                if: kind = 15
+                    Platform\text\line("slot kind composite")
+                if: kind = 14
+                    Platform\text\line("  its cells:")
+                    decl :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                    sub_slots :@@ (cast: (@@) decl\storage)
+                    sub :size_t 0U
+                    while: sub < length(decl)
+                        sub_kind :int Printer\arena_place\field(arena sub_slots + sub)
+                        if: sub_kind = 0
+                            Platform\text\line("    cell atom")
+                        if: sub_kind = 1
+                            Platform\text\line("    cell literal")
+                        if: sub_kind = 2
+                            Platform\text\line("    cell skip")
+                        if: sub_kind = 3
+                            Platform\text\line("    cell comment")
+                        if: sub_kind = 4
+                            Platform\text\line("    cell record")
+                        if: sub_kind = 5
+                            Platform\text\line("    cell group")
+                        if: sub_kind = 6
+                            Platform\text\line("    cell square")
+                        if: sub_kind = 7
+                            Platform\text\line("    cell mark")
+                        if: sub_kind = 8
+                            Platform\text\line("    cell string_mark")
+                        if: sub_kind = 9
+                            Platform\text\line("    cell disabled_group")
+                        if: sub_kind = 10
+                            Platform\text\line("    cell disabled_square")
+                        if: sub_kind = 11
+                            Platform\text\line("    cell disabled_mark")
+                        if: sub_kind = 12
+                            Platform\text\line("    cell depth")
+                        if: sub_kind = 13
+                            Platform\text\line("    cell frame")
+                        if: sub_kind = 14
+                            Platform\text\line("    cell declaration")
+                        if: sub_kind = 15
+                            Platform\text\line("    cell composite")
+                        sub := sub + 1U
                 at := at + 1U
-            return: 0
+            return: 1
         ---
     run:
-        c.printf("== s3215/01a\n")
-        r1 :int ProbeMix\text_expected\gives("Record:\n    {color: red} value :int 7 {end: red}\nProbe:\n    return: int\n    run:\n        return: Record\\value\n" 0)
-        c.printf("== s3921/03a\n")
-        r2 :int ProbeMix\text_expected\gives("Meter:\n    calls :int 0\n    return: int\n    f:\n        \\calls += 1\n        return: 5\nD:\n    field :int Meter\\f()\n    return: int\n    read:\n        description :lmx D\\field\n        return: Meter\\calls\nProbe:\n    return: int\n    run:\n        return: D\\read()\n" 0)
-        c.printf("== s3921/04b\n")
-        r3 :int ProbeMix\text_expected\gives("D:\n    field :int Meter\\f()\nMeter:\n    calls :int 0\n    return: int\n    f:\n        \\calls += 10\n        return: 5\nPick:\n    return: @D\n    get:\n        Meter\\calls += 1\n        return: @D\nProbe:\n    return: int\n    run:\n        record :lmx D\\field\n        return: Meter\\calls\n" 0)
-        c.printf("== kinds of s3215/01a\n")
-        r4 :int ProbeMix\kinds_of\probe("Record:\n    {color: red} value :int 7 {end: red}\nProbe:\n    return: int\n    run:\n        return: Record\\value\n")
+        Platform\text\line("== comment after value: Record slot 0")
+        if: ProbeMix\kinds_at\probe("Record:\n    value :int 7 # c\n    other :int 8\n" 0) = 0
+            Platform\text\line("   (no graph)")
+        Platform\text\line("== mark after value: Record slot 0")
+        if: ProbeMix\kinds_at\probe("Record:\n    value :int 7 {end: red}\n    other :int 8\n" 0) = 0
+            Platform\text\line("   (no graph)")
         return: 77

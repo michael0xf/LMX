@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        value :char '#'
+        structure :@char " \t\r\n,;()[]{}#`\"'"
+        i :size_t 0U
+        while: structure[i] != 0
+            if: structure[i] = value
+                return: (cast: (int) i)
+            i := i + 1U
+        return: 99

@@ -1,0 +1,7 @@
+# expr_lead.lm2 (haiku, 28 Dec 2026; the row: a mark before the single value, and a group mark around the declaration. The value is the same 7 as in
+# expr_lead_plain.lm2, so the cells with their mark stay in the declaration and the record is made beside it. Expected 7.)
+Record: {color: red} value :int {color: b} 7 {end: b} {end: red}
+Probe:
+    return: int
+    run:
+        return: Record\value

@@ -1,0 +1,7 @@
+# expr_lead_plain.lm2 (haiku, 28 Dec 2026; opus: the control of the mark-first row. `value :int 7` without marks gives 7; the row with a mark
+# before the single value must give the same, since a refusal is right only where this line is refused too. Expected 7.)
+Record: value :int 7
+Probe:
+    return: int
+    run:
+        return: Record\value

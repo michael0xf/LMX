@@ -1,0 +1,23 @@
+# book 40: It does not change an existing object's parent; expected 68: after independent(root :box) the existing box still reads probe_base and n through its parent Probe.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    probe_base :int 45
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        reach:
+            return: n + probe_base
+    independent(root :box)
+    return: int
+    run:
+        return: box\reach()

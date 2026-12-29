@@ -1,0 +1,46 @@
+# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: two calls with different base values give their own extents and cells, and the nested default and the stored default twice are added (book line 2009).
+Other:
+    stored :int 11
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 37
+Probe:
+    mid :Mid
+    slots :[4]int
+    link :@Other @Other
+    return: int
+    window:
+        base :int
+        cells :[base * 2 + 1]int
+        cells[1] := base + 31
+        cells[base] := base + 41
+        return: cells[1] + cells[base]
+    return: int
+    run:
+        outside :@Other @Other
+        return: Probe\window(4) + Probe\window(5) + Probe\mid\deep + Probe\link\stored + outside\peek()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

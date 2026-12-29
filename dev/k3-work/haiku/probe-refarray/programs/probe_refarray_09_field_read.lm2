@@ -1,0 +1,10 @@
+Box:
+    a :[]lmx
+S:
+    v :int 7
+Probe:
+    return: int
+    run:
+        sys.resize(Box\a 1)
+        Box\a[0] := @S
+        return: Box\a[0]\v

@@ -1,0 +1,4 @@
+line	name	dangerous	action	reason	group_lines_moved
+156	buf	yes	not-same-parent	Not moved: the listed later declaration of buf (line 384) is in key.press, not in the parent block of this line (view.paint while/if/else), and the line is also bound today to the outer buf at line 149 (dangerous).	0
+160	buf	yes	not-same-parent	Not moved: the listed later declaration of buf (line 384) is in key.press, not in the parent block of this line (view.paint while/if/else), and the line is also bound today to the outer buf at line 149 (dangerous).	0
+164	row	yes	not-same-parent	Not moved: the listed later declaration of row (line 250) is in transfer.send, not in the parent block of this line (view.paint if focused), and the line is also bound today to the outer row at line 150 (dangerous).	0

@@ -1,0 +1,27 @@
+# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 56: the write made before the refused immutable construction is still there after catch.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    held :Other
+    spare :Other
+    outside :@Other @held
+    values :[4]int
+    Bad:
+        link :@Other @spare
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    run:
+        spare\weight := 56
+        catch:
+            immutable(bad :Bad)
+        return: spare\weight

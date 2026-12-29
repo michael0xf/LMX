@@ -1,0 +1,5 @@
+# line	name	dangerous	action	reason	group_lines_moved
+288	MapRecipeRun	no	not-same-parent	The group is one line inside the block of MapFactory (line 281), while the declaration MapRecipeRun (line 325) sits at file root level, so they do not share one parent block and the line is not moved.	0
+289	MapRecipeApply	no	not-same-parent	The group is one line inside the block of MapFactory (line 281), while the declaration MapRecipeApply (line 302) sits at file root level, so they do not share one parent block and the line is not moved.	0
+290	MapFactorySetRun	no	not-same-parent	The group is one line inside the block of MapFactory (line 281), while the declaration MapFactorySetRun (line 409) sits at file root level, so they do not share one parent block and the line is not moved.	0
+291	MapFactoryMethod	no	not-same-parent	The group is one line inside the block of MapFactory (line 281), while the declaration MapFactoryMethod (line 423) sits at file root level, so they do not share one parent block and the line is not moved.	0

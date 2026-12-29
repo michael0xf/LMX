@@ -1,0 +1,41 @@
+file	line	class	reason
+kernel/unit.lm2	336	find	compared (target = 0); passed to includes and registries, which never read the parameter in their bodies (unit_declarations.lm2:391-474)
+kernel/unit.lm2	1071	text	the intern fallback text "no text in the base grammar" is only printed into the C text (LowerOut put, lines 1073-1081)
+kernel/unit.lm2	2975	text	the intern fallback text is only printed into the C text (shown_chars cast, LowerOut put, lines 2977-2984)
+kernel/unit.lm2	3133	text	the intern fallback text is only printed into the C text (shown_chars cast, LowerOut add, lines 3135-3137)
+kernel/walk.lm2	8788	text	kept is only returned as its text (return of the char storage, line 8792): the C text of a conversion message; the row is made by the call
+kernel/walk.lm2	9243	find	compared by among (text) and passed to Walk\state_kernel_word_to_int\hides, which only compares and looks up (27297-27308)
+kernel/walk.lm2	12192	intern	literal is stored into state\wanted (line 12302) when the value is not a literal; otherwise only compared and read as text
+kernel/walk.lm2	12203	intern	literal is stored into state\wanted (line 12302) when the value is not a literal; otherwise only compared and read as text
+kernel/walk.lm2	14955	find	colons is only compared with slot labels (lines 15014, 15053)
+kernel/walk.lm2	14956	find	stars is only compared with a slot label (line 15019)
+kernel/walk.lm2	27638	find	colons_word is only compared with a slot label (line 27661)
+kernel/walk.lm2	28012	find	colons is only compared with slot labels (lines 28026, 28035, 28042); level\colons is a field, not this name
+kernel/walk.lm2	28013	find	stars is only compared with a field name (line 28052)
+kernel/walk.lm2	31069	text	kept is only read as its text: words of the refusal message (lines 31071, 31074)
+kernel/walk.lm2	31474	find	passed_word is only compared (line 31497); no store
+kernel/walk.lm2	31510	text	grp_kept is only read as its text: grp_words of the refusal message (lines 31512, 31515)
+kernel/walk.lm2	32056	intern	member is stored into state\byvalue_name (line 32106)
+kernel/walk.lm2	33955	find	returns is only compared with a slot label (line 33970); no store
+kernel/walk.lm2	37154	find	the intern result is only compared with element_name in the condition (line 37154)
+kernel/walk.lm2	37161	find	the intern result is only compared with element_name in the condition (line 37161)
+kernel/walk.lm2	41574	find	word is aliased to holder (line 41577), whose cells are only read (length, index, lines 41575-41639); no store
+kernel/interpreter.lm2	11766	find	aside result compared only (aside_label = 0); callers of aside: 11766 compare, 12216 passes beside to frame_name_to_ref_ref\place, whose body only compares its name with the slot labels (interpreter.lm2:97-108)
+kernel/builder.lm2	2399	intern	marked result is bound to a new record: Names\arena_address_record\bind(arena value word) (builder.lm2:2416); the caller in plain keeps the row
+kernel/unit.lm2	1539	intern	target result stored into state\target (unit.lm2:1252) and state\target again (unit.lm2:1849)
+kernel/walk.lm2	2837	text	written_digits result printed by slot_text\node (walk.lm2:34230, LowerOut bytes add); huge, bigint, real and decimal literal callers only read its text (21307, 21325, 21432, 21467)
+kernel/walk.lm2	2996	intern	pointer_word result stored into state\wanted (walk.lm2:5506, 16991, 36983, 37013, 37022, 37030)
+kernel/walk.lm2	6822	intern	place_name\of result stored into state\wanted at 16 call sites (walk.lm2:3924 to 13961, finder's table rows 11-26)
+kernel/walk.lm2	19884	find	bracketed result compared only (walk.lm2:27, read_only: bracket = 0); its one caller is state_slot_name_to_int_array\read_only
+kernel/walk.lm2	24240	intern	piece\spelled result stored into state\piece_left (walk.lm2:24268)
+kernel/walk.lm2	25753	intern	held_call\key result stored into state\call_held (walk.lm2:32040)
+kernel/walk.lm2	26753	intern	auto\spelling result stored into state\auto_type (walk.lm2:32008) and state\call_bound (32037)
+kernel/walk.lm2	27257	unclear	auto_word\spelled result: c_word returns it (text, see c_word) and view\classify passes it to the builder's head status classify (walk.lm2:7947); the chain above view\classify is pending
+kernel/walk.lm2	27738	text	c_word result (header_word) printed by its callers: 35 block_declares (LowerOut add), 36 declaration (word printed at 14402), 37 written_type (head_word printed at 14627), 38 written_type\else (typed_part printed at 14671), 40 holder\own (result_name printed at 14946), 41 holder\result_type (15185); 39 header_typed compared only; caller 34 (slot_at written) pending
+kernel/walk.lm2	27757	text	same as 27738 (c_word returns record_word; its callers print it or compare it)
+kernel/walk.lm2	27770	text	same as 27738 (c_word returns text_made; its callers print it or compare it)
+kernel/walk.lm2	27967	text	typedef result printed by its callers: 42 (word printed at 14402), 43 (cast_word printed at 14491), 44 (alias_typedef printed at 14586)
+kernel/walk.lm2	28090	find	aliased result compared or read as text by its seven callers (interpreter 1820, 1863, 3169; walk 2960, 9225, 27872, 30739); 27878 and 30746 copy a tail into a new row, which is that call's own intern
+kernel/walk.lm2	30007	intern	named result stored into state\wanted (walk.lm2:30142, 30568)
+kernel/walk.lm2	32239	text	asked result: named_result becomes result_name, printed (walk.lm2:14946, 15185); caller 52 slot_at written pending
+kernel/walk.lm2	8788	unclear	routeless returns the kept text as char storage; the caller of state_types_to_ref_char is pending

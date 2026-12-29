@@ -1,0 +1,3 @@
+piece_a	piece_a.lm2	Probe\run	32	is_word_byte piece a: the kernel's own text, first character
+piece_b	piece_b.lm2	Probe\run	12	is_word_byte piece b: the loop over the kernel's text, '#' at 12
+piece_c	piece_c.lm2	Check\run	1	is_word_byte piece c: a call beside two comparisons

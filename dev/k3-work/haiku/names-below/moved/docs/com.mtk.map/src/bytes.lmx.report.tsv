@@ -1,0 +1,2 @@
+# line	name	dangerous	action	reason	group_lines_moved
+925	MapBytesIndexIn	no	not-same-parent	The row's line 925 holds view :@ @(MapBytesView\view), while the naming text sits at line 921 inside the MapBytes: block (line 920) and the declaration MapBytesIndexIn: (line 971, not 975) is at file level, so they share no parent block and nothing moves; the table's line numbers run 4 high, so the scope table looks stale.	0

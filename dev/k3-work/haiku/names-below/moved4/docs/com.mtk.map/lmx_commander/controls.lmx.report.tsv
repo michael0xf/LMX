@@ -1,0 +1,2 @@
+# name	text	dangerous	action	reason
+index	hits :@ index\matches(page query)	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved

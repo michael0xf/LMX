@@ -1,0 +1,4 @@
+probe3_name_parent	../programs/probes2/probe3_name_parent.lm2	ProbeFromLmx\run	84	book 'interpreter road' of array_address_interp: the text sees the running program by name; with graph parent set
+probe3_name_noparent	../programs/probes2/probe3_name_noparent.lm2	ProbeFromLmx\run	84	book 'interpreter road' of array_address_interp: the text sees the running program by name; with graph parent set
+probe3_ref_parent	../programs/probes2/probe3_ref_parent.lm2	ProbeFromLmx\run	84	book 'interpreter road' of array_address_interp: the method passed as a reference (target := @Percent); with graph parent set
+probe3_ref_noparent	../programs/probes2/probe3_ref_noparent.lm2	ProbeFromLmx\run	84	book 'interpreter road' of array_address_interp: the method passed as a reference (target := @Percent); with graph parent set

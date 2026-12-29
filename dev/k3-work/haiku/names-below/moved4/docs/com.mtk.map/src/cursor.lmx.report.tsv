@@ -1,0 +1,4 @@
+# name	text	dangerous	action	reason
+MapCursorPrepare	prepare :@ @(MapCursorPrepare\prepare)	no	moved	group MapCursor moved under the last declaration it names (MapCursorPrepare, declared under root)
+MapCursorPrepareAt	prepareAt :@ @(MapCursorPrepareAt\prepareAt)	no	already-below	every naming line is already below the declarations of the name
+MapSpanPublish	publish :@ @(MapSpanPublish\publish)	no	moved	group MapSpan moved under the last declaration it names (MapSpanPublish, declared under root)

@@ -1,0 +1,7 @@
+Check:
+    return: int
+    is_sign:
+        return: 0
+    run:
+        value :char 'a'
+        return: value != 0 && is_sign() = 0

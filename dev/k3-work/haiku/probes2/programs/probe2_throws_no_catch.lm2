@@ -1,0 +1,10 @@
+Fails:
+    ReceiverIndex
+Probe:
+    return: int
+    m:
+        throws: copy(@Fails)
+        throw: ReceiverIndex()
+    run:
+        Probe\m()
+        return: 0

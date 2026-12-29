@@ -1,0 +1,9 @@
+S:
+    v :int 7
+Probe:
+    return: int
+    run:
+        a :[]lmx
+        sys.resize(a 1)
+        a[0] := @S
+        return: length(a)

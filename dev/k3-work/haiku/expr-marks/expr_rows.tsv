@@ -1,0 +1,5 @@
+expr_plain	expr_plain.lm2	Probe\run	8	control: value :int 7 + 1 without marks (haiku, 28 December)
+expr_marks	expr_marks.lm2	Probe\run	8	value :int 7 {color: b} + {end: b} 1 in a group with its mark (opus, 28 December)
+expr_gives	expr_gives.lm2	ExprGives\run	77	the interpreter road: both texts give 8 (1 = plain fails, 2 = marked text fails)
+expr_lead_plain	expr_lead_plain.lm2	Probe\run	7	control: value :int 7 without marks (haiku, 28 December)
+expr_lead	expr_lead.lm2	Probe\run	7	value :int {color: b} 7 {end: b}: a mark before the single value (opus rule, 28 December)

@@ -1,0 +1,102 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# row8.lm2 (haiku, 28 December 2026; fifth's chain; DEBUG-STAND-AND-STEP section 6, row 8): `next` over a call of a compiled method is one step.
+# main reads Worker\zero, so it is interpreted; it calls twice(4), a pure method (its formal only, no data of a group: machine code).
+# Stands: 1 at the entry, 2 on the line of the call, 3 on the next statement of main (`total := total + 1`), not inside twice.
+# Checked: the reply of the stand 3 has no «twice» (no call stands inside the called method) and shows main; the value of the run is 9: 8 + 0 + 1.
+# Exit 0 = every answer as the page says; else the number of the first answer that is not.
+Worker:
+    zero :int 0
+    pure:
+        int: a
+        return: int
+        twice:
+            return: a + a
+    calc:
+        return: int
+        main:
+            total :int 0
+            total := Worker\pure\twice(4) + Worker\zero
+            total := total + 1
+            return: total
+Seen:
+    import: @layout
+    step :int 0
+    bad :int 0
+    value :int 0
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("%d: %s\n", Seen\step, said)
+            ok :int 0
+            if: Seen\step = 1
+                ok := (cast: (int) (c.strstr(said, "stand: 1") != 0))
+            if: Seen\step = 2
+                ok := (cast: (int) (c.strstr(said, "outcome: standing") != 0))
+            if: Seen\step = 3
+                ok := (cast: (int) (c.strstr(said, "outcome: standing") != 0 && c.strstr(said, "twice") = 0 && c.strstr(said, "main") != 0))
+            if: Seen\step = 4
+                ok := (cast: (int) (c.strstr(said, "outcome: running") != 0))
+            if: ok = 0 && Seen\bad = 0
+                Seen\bad := Seen\step
+            other :@ Client\worker
+            # the first `next` stands on the line of the call; the second is one step over the call of twice
+            if: Seen\step < 3
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 3
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\main()
+                answer:
+                    Seen\result\take
+        if: (Seen\done = 0 || Seen\step < 4) && Client\turns < 400
+            sys.endturn()
+        c.printf("answers %d, value %d, first wrong %d\n", Seen\step, Seen\value, Seen\bad)
+        if: Seen\bad != 0
+            return: Seen\bad
+        if: Seen\step != 4 || Seen\value != 9
+            return: 99
+        return: 0
+Client\go()

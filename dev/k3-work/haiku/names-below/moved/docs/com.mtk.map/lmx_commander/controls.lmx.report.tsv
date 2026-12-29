@@ -1,0 +1,1 @@
+54	index	yes	not-same-parent	Line 54 sits inside find: (line 50), but the index declaration is a child of the MixaControls body (line 66; the table's later_decl_line 67 is host :@), so the parent blocks differ and the line stays; index also stands earlier at line 49, and lines 55 and 61 name index inside find: without a table row.	0

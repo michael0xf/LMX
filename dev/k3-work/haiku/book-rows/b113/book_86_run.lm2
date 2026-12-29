@@ -1,0 +1,26 @@
+# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: the supplied actual is used, the default call never runs so the counter keeps its start value, and the other reads are added (book line 2005).
+Other:
+    stored :int 19
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 23
+Probe:
+    mid :Mid
+    slots :[4]int
+    link :@Other @Other
+    calls :int 5
+    return: int
+    bump:
+        Probe\calls += 1
+        return: 7
+    return: int
+    scale:
+        amount :int Probe\bump()
+        return: amount + Probe\calls
+    return: int
+    run:
+        outside :@Other @Other
+        Probe\slots[1] := 31
+        return: Probe\scale(52) + Probe\calls + Probe\slots[1] + Probe\mid\deep + Probe\link\stored + outside\peek()

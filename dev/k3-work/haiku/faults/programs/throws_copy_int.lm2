@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        return: 12

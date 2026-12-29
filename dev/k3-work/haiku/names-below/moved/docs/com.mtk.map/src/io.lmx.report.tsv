@@ -1,0 +1,6 @@
+# line	name	dangerous	action	reason	group_lines_moved
+487	MapLegacyProperties	no	not-same-parent	Naming line is file line 486 (table says 487), a child of MapReader (file line 480); declaration MapLegacyProperties: is file line 491 (table says 492) at root level, so the two do not share one parent block and the group was not moved (group is 1 line).	0
+488	MapLegacyRename	no	not-same-parent	Naming line is file line 487 (table says 488), a child of MapReader (file line 480); declaration MapLegacyRename: is file line 544 (table says 545) at root level, so the two do not share one parent block and the group was not moved (group is 1 line).	0
+# note: the table's line numbers for this file are one more than the file's own (file lines 486, 487, 491, 544; table 487, 488, 492, 545); the file has no CR or other control characters, so rows were matched by text.
+# note: file line 442 (inside MapLegacyReaderEnd, end: body) is a call MapLegacyRename\rename(tag) that also names MapLegacyRename; it is not a scope row and was not touched.
+# note: no row moved, so the modified file is an unchanged copy of the source.

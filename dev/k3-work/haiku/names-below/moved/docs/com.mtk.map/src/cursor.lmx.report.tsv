@@ -1,0 +1,4 @@
+# line	name	dangerous	action	reason	group_lines_moved
+516	MapCursorPrepare	no	not-same-parent	Group of 1 line stands in the block MapCursor: (line 515, top level) and the declaration MapCursorPrepare: (line 578) is top level, so they do not share one parent block and the line is not moved.	0
+517	MapCursorPrepareAt	no	not-same-parent	Group of 1 line stands in the block MapCursor: (line 515, top level) and the declaration MapCursorPrepareAt: (line 599) is top level, so they do not share one parent block and the line is not moved.	0
+562	MapSpanPublish	no	not-same-parent	Group of 1 line stands in the block MapSpan: (line 561, top level) and the declaration MapSpanPublish: (line 613) is top level, so they do not share one parent block and the line is not moved.	0

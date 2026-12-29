@@ -1,0 +1,18 @@
+# book 28: An existing immutable value retains protection; immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: the book says Plain stays mutable, so the write of 79 is accepted and the total is 79 + 71 = 150.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Plain:
+    tag :int 73
+immutable: Plain
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        Plain\tag := 79
+        return: Plain\tag + Probe\get()

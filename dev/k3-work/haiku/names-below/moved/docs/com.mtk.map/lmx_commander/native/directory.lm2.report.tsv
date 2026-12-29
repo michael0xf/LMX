@@ -1,0 +1,3 @@
+# line	name	dangerous	action	reason	group_lines_moved
+49	items	yes	not-same-parent	Not moved: value :@ items[index] sits in restore: under heap:, while the declaration items :@@ at line 60 is in order:, so the two do not share one parent block; the line also binds today to the outer items at line 45, so a move would rebind it.	0
+69	items	yes	not-same-parent	Not moved: high :@ items[0] sits in the while: block under sort: in order:, while the declaration items :@@ 0 at line 95 is in open: under path:, so the two do not share one parent block; the line also binds today to the outer items at line 60 in order:, so a move would rebind it.	0

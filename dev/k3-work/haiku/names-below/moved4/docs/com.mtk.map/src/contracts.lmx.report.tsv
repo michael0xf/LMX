@@ -1,0 +1,4 @@
+# name	text	dangerous	action	reason
+MapNodeModel	first :@MapNodeModel MapNil	no	circle	the group and the declaration name each other: for fable_pc
+MapNodeModel	last :@MapNodeModel MapNil	no	circle	the group and the declaration name each other: for fable_pc
+MapSpanModel	scope :@MapSpanModel MapNil	no	circle	the group and the declaration name each other: for fable_pc

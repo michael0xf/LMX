@@ -1,0 +1,4 @@
+# line	name	dangerous	action	reason	group_lines_moved
+35	MapNodeModel	no	not-same-parent	Line 35 is a field of MapDocumentModel (line 30), while the declaration MapNodeModel (line 55) is a top-level structure, so the group and the declaration do not share one parent block and nothing was moved.	0
+36	MapNodeModel	no	not-same-parent	Line 36 is a field of MapDocumentModel (line 30), while the declaration MapNodeModel (line 55) is a top-level structure, so the group and the declaration do not share one parent block and nothing was moved.	0
+85	MapSpanModel	no	not-same-parent	Line 85 is a field of MapCursorModel (line 77), while the declaration MapSpanModel (line 155) is a top-level structure, so the group and the declaration do not share one parent block and nothing was moved.	0

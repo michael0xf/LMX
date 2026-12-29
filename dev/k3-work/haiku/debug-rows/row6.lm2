@@ -1,0 +1,176 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# row6.lm2 (haiku, 28 December 2026; fifth's chain; DEBUG-STAND-AND-STEP section 6, row 6): recursion with one local name. v4: the write into call 2 is made
+# at its stand 7 (after `k := n`, which the stand 6 would have been overwritten by); the stands are 1 at the pause, then one per `next`. The steps are a small
+# machine: Seen\phase is the answer expected next; each answer is checked by its words, and the request for the next answer is made from the same reply.
+# Checks: two numbers, each with its own k (k :int 1 outer, k :int 0 inner); the write into call 2 at stand 7 is seen (k :int 7) and leaves call 1
+# (k :int 1); after call 2 has ended, a write by its number is refused «the call has ended»; the second inner call has number 3 and k :int 0 at stand 10.
+# The value of the run is 8: 1 + 7 + 0. Exit 0 = every answer as the page says; else the phase of the first answer that is not (1 to 12).
+Worker:
+    zero :int 0
+    rec:
+        int: n
+        return: int
+        down:
+            k :int 0
+            k := n
+            if: n > 0
+                return: k + Worker\rec\down(n - 1) + Worker\rec\down(n - 1)
+            return: k + Worker\zero
+Seen:
+    import: @layout
+    step :int 0
+    phase :int 1
+    stands :int 1
+    bad :int 0
+    value :int 0
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            current :int Seen\phase
+            c.printf("%d (phase %d, stand %d): %s\n", Seen\step, current, Seen\stands, said)
+            ok :int 1
+            request :int 0
+            two :int (cast: (int) (c.strstr(said, "number(2)") != 0))
+            three :int (cast: (int) (c.strstr(said, "number(3)") != 0))
+            if: current = 1
+                # the pause: stand 1
+                ok := (cast: (int) (c.strstr(said, "stand: 1") != 0))
+                Seen\stands := 1
+                Seen\phase := 2
+                request := 1
+            if: current = 2
+                # stepping into the first inner call (number 2): entered at stand 5, where the outer k is 1
+                if: two != 0
+                    ok := (cast: (int) (c.strstr(said, "k :int 1") != 0))
+                    Seen\phase := 3
+                request := 1
+            if: current = 3
+                # stand 6: inside the first inner call, after k := n its k is 0
+                ok := (cast: (int) (two != 0 && c.strstr(said, "k :int 0") != 0 && c.strstr(said, "k :int 1") != 0))
+                Seen\phase := 4
+                request := 1
+            if: current = 4
+                # stand 7: the same call at `if: n > 0`, its k still 0: the write goes here
+                ok := (cast: (int) (two != 0 && c.strstr(said, "k :int 0") != 0))
+                Seen\phase := 5
+                request := 3
+            if: current = 5
+                # the write into call 2 at stand 7 is not refused
+                ok := (cast: (int) (c.strstr(said, "refused") = 0))
+                Seen\phase := 6
+                request := 2
+            if: current = 6
+                # call 2 has k 7 now, call 1 keeps k 1
+                ok := (cast: (int) (c.strstr(said, "k :int 7") != 0 && c.strstr(said, "k :int 1") != 0))
+                Seen\phase := 7
+                request := 1
+            if: current = 7
+                # stepping to the second inner call (number 3); the first one (number 2) must have ended by then
+                if: three != 0
+                    ok := (cast: (int) (two = 0))
+                    Seen\phase := 8
+                    request := 4
+                else:
+                    request := 1
+                    if: Seen\step > 60
+                        ok := 0
+            if: current = 8
+                # the write by the number of the ended call is refused
+                ok := (cast: (int) (c.strstr(said, "the call has ended") != 0))
+                Seen\phase := 9
+                request := 2
+            if: current = 9
+                # the second inner call (number 3) has entered at its first stand: its k is not declared yet
+                ok := (cast: (int) (three != 0 && two = 0))
+                Seen\phase := 10
+                request := 1
+            if: current = 10
+                # one step into the second inner call: its k is 0; call 2 is gone; then the run is continued
+                ok := (cast: (int) (three != 0 && two = 0 && c.strstr(said, "k :int 0") != 0))
+                Seen\phase := 11
+                request := 5
+            if: current = 11
+                ok := (cast: (int) (c.strstr(said, "outcome: running") != 0))
+                Seen\phase := 12
+            if: ok = 0 && Seen\bad = 0
+                Seen\bad := current
+            other :@ Client\worker
+            if: request = 1 && Seen\bad = 0
+                Seen\stands := Seen\stands + 1
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: request = 2 && Seen\bad = 0
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "observe")
+                    answer:
+                        Seen\reply\show
+            if: request = 3 && Seen\bad = 0
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := Seen\stands, call := 2, place := "k", seen := 0, value := 7)
+                    answer:
+                        Seen\reply\show
+            if: request = 4 && Seen\bad = 0
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := Seen\stands, call := 2, place := "k", seen := 7, value := 9)
+                    answer:
+                        Seen\reply\show
+            if: request = 5 && Seen\bad = 0
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\rec\down(1)
+                answer:
+                    Seen\result\take
+        if: Seen\done = 0 && Seen\bad = 0 && Client\turns < 400
+            sys.endturn()
+        c.printf("answers %d, value %d, first wrong phase %d\n", Seen\step, Seen\value, Seen\bad)
+        if: Seen\bad != 0
+            return: Seen\bad
+        if: Seen\value != 8
+            return: 99
+        return: 0
+Client\go()

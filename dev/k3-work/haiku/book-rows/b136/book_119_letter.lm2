@@ -1,0 +1,46 @@
+# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight, and count is added.
+Other:
+    mark :int 61
+    cells :[5]int
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: weight
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @Branch)
+        Branch\weight := 88
+        return: Leaf\peek() + Leaf\count
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

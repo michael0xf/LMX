@@ -1,0 +1,24 @@
+# book 39: independent constructs a root whose parent link is removed, retaining its fields and internal links; expected 35: the root keeps n and its internal link own_link reaches the weight of its own part.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        own :Other
+        own_link :@Other @own
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    independent(root :box)
+    return: int
+    run:
+        return: root\n + root\own_link@\weight

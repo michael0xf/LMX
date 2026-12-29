@@ -1,0 +1,42 @@
+Percent:
+    base :int
+    pct :int
+    return: int
+    addPercent:
+        return: base + base * pct / 100
+ReadThread:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    got :int 0
+    seen:
+        value :int
+        note:
+            ReadThread\got := value
+    return: int
+    turn:
+        ReadThread\turns := ReadThread\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: ReadThread\turns = 1
+            source :@char "A:\n    n :int 5\nProbe:\n    fn :lmx\n    return: int\n    run:\n        return: fn(80 5)\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0 || length(graph) < 2U
+                return: 1
+            cells :@@ (cast: (@@) graph\storage)
+            branch :@KernelLmx (cast: (@KernelLmx) cells[1])
+            branch\fn := @Percent\addPercent
+            ReadThread\worker := sys.thread(branch)
+            asked :@ ReadThread\worker
+            if: asked = 0
+                return: 2
+            post:
+                ask:
+                    asked\run()
+                answer:
+                    ReadThread\seen\note
+        if: ReadThread\turns < 400 && arena\waits != 0
+            sys.endturn()
+        return: ReadThread\got
+end: ReadThread

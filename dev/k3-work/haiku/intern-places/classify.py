@@ -140,6 +140,9 @@ def row_class(row, callees):
     for cls, why in classes:
         if cls == "intern":
             return "intern", why
+    for cls, why in classes:
+        if cls == "text":
+            return "text", why
     if all(cls == "find" for cls, _ in classes):
         return "find", classes[0][1]
     first = next(why for cls, why in classes if cls == "unclear")

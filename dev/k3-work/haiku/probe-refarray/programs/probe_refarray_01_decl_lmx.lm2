@@ -1,0 +1,7 @@
+S:
+    v :int 7
+Probe:
+    return: int
+    run:
+        a :[]lmx
+        return: 0

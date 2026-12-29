@@ -1,0 +1,10 @@
+probe_refarray_01_decl_lmx	../programs/probe_refarray/probe_refarray_01_decl_lmx.lm2	Probe\run	0	a :[]lmx declared in a run, nothing else
+probe_refarray_02_resize_space	../programs/probe_refarray/probe_refarray_02_resize_space.lm2	Probe\run	0	sys.resize(a 1) with the arguments separated by a space
+probe_refarray_03_resize_comma	../programs/probe_refarray/probe_refarray_03_resize_comma.lm2	Probe\run	0	sys.resize(a, 1) with a comma, as the book writes it in prose
+probe_refarray_04_assign_lmx	../programs/probe_refarray/probe_refarray_04_assign_lmx.lm2	Probe\run	0	a[0] := @S after resize
+probe_refarray_05_length_lmx	../programs/probe_refarray/probe_refarray_05_length_lmx.lm2	Probe\run	1	return length(a) after resize and assignment
+probe_refarray_06_read_lmx	../programs/probe_refarray/probe_refarray_06_read_lmx.lm2	Probe\run	7	return a[0]\v: the field v of the referenced Structure
+probe_refarray_07_decl_kernel	../programs/probe_refarray/probe_refarray_07_decl_kernel.lm2	Probe\run	0	a :[]@KernelLmx with import: @layout
+probe_refarray_08_assign_kernel	../programs/probe_refarray/probe_refarray_08_assign_kernel.lm2	Probe\run	0	a[0] := @S into []@KernelLmx (a Structure, not a KernelLmx: refusal expected by the book's types)
+probe_refarray_09_field_read	../programs/probe_refarray/probe_refarray_09_field_read.lm2	Probe\run	7	Box\a as a field of a Structure: resize, assign, read Box\a[0]\v
+probe_refarray_10_field_length	../programs/probe_refarray/probe_refarray_10_field_length.lm2	Probe\run	1	Box\a as a field of a Structure: length(Box\a)

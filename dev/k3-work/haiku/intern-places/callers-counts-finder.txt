@@ -1,0 +1,19 @@
+calls per method (graph3p, lmx-dev/kernel-3/**; text `Group\method(`):
+  Builder\arena_slot_to_ref_lmx\marked: 3
+  Interpreter\arena_label_to_ref_lmx\aside: 2
+  Walk\state_slot_to_ref_lmx\written_digits: 5
+  Walk\state_place_name_to_ref_lmx\of: 16
+  Walk\state_name_to_ref_lmx_array\bracketed: 1
+  Walk\state_word_size_size_to_ref_lmx_piece\spelled: 2
+  Walk\state_held_call_to_ref_lmx\key: 1
+  Walk\state_auto_to_ref_lmx\spelling: 1
+  Walk\state_auto_word_to_ref_lmx\spelled: 2
+  Walk\state_name_to_ref_lmx\c_word: 8
+  Walk\state_name_to_ref_lmx\typedef: 3
+  Walk\state_name_to_ref_lmx\aliased: 7
+  Walk\state_slot_origin_to_ref_lmx\asked: 3
+  Unit\arena_lmx_to_ref_lmx\target: 5
+  Walk\state_path_to_ref_lmx\pointer_word: 8
+  Walk\state_slot_shape_to_ref_lmx_yield\named: 4
+total calls: 71
+note: builder marked is called as Builder\arena_slot_to_ref_lmx\marked(; names of methods in the list were taken as written by haiku; a call written with another group path would not be counted here.

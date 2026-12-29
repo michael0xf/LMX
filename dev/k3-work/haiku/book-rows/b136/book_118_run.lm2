@@ -1,0 +1,22 @@
+# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
+Other:
+    mark :int 61
+    cells :[3]int
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: Leaf\count
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @Branch)
+        return: Leaf\count + Branch\weight

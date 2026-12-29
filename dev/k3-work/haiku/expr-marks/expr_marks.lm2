@@ -1,0 +1,7 @@
+# expr_marks.lm2 (haiku, 28 Dec 2026; opus: the row. The same expression with a mark behind the operator and a group mark around the declaration:
+# the cells stay with their marks, no record is made, and the walk and the interpreter compute 7 + 1 passing over the marks. Expected 8.)
+Record: {color: red} value :int 7 {color: b} + {end: b} 1 {end: red}
+Probe:
+    return: int
+    run:
+        return: Record\value

@@ -1,0 +1,7 @@
+faults_literal_kernel	../programs/faults/fault_literal_kernel.lm2	Probe\run	refused:15 source	translator fault (haiku, Opus 3): a text literal declared @KernelLmx; 230 writes the literal into a KernelLmx * and TCC refuses; the row wants a refusal by words (exit 15 provisional, the word of the name)
+faults_throws_none	../programs/faults/throws_none.lm2	Probe\run	refused:11 ReceiverIndex	control: the [*] call with no throws line: the refusal of the failure ReceiverIndex is expected
+faults_throws_name_only	../programs/faults/throws_name_only.lm2	Probe\run	12	control: throws names ReceiverIndex alone, the [*] call, p[0][0][0] = 12
+faults_throws_copy_only	../programs/faults/throws_copy_only.lm2	Probe\run	12	control: throws is the copy of the [*] throws alone, p[0][0][0] = 12
+faults_throws_copy_name	../programs/faults/throws_copy_name.lm2	Probe\run	12	the book's form (Opus 4): copy and the name ReceiverIndex in one throws line; if refused, for coder
+faults_throws_name_int	../programs/faults/throws_name_int.lm2	Probe\run	12	control (no operation): throws names ReceiverIndex, return 12; if refused, the name of the throws line is not accepted by 230
+faults_throws_copy_int	../programs/faults/throws_copy_int.lm2	Probe\run	12	control (no operation): throws is the copy of the [*] throws, return 12; if refused, the copy form is not accepted by 230

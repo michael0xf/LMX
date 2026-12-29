@@ -1,0 +1,16 @@
+# book 21: const: immutable combines both protections; expected 11: the book says the combined pointer keeps both protections, so the write through it to its immutable target is refused and exits 11.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        const: immutable: seal :@Other @Other
+        seal\tag := 31
+        return: seal\tag + Probe\get()

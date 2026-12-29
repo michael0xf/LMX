@@ -1,0 +1,4 @@
+# name	text	dangerous	action	reason
+workspace	current :@ workspace\whole	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
+workspace	held :@ workspace\left	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+workspace	trail :@ workspace\left	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved

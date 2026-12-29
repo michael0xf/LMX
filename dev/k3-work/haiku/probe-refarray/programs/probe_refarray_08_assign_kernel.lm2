@@ -1,0 +1,10 @@
+S:
+    v :int 7
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :[]@KernelLmx
+        sys.resize(a 1)
+        a[0] := @S
+        return: 0

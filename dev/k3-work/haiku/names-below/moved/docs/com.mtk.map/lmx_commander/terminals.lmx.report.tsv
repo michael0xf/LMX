@@ -1,0 +1,5 @@
+# line	name	dangerous	action	reason	group_lines_moved
+128	ws	yes	not-same-parent	The group sits in submit: (line 126) while the ws declaration at line 139 is a field of MixaProcess, so the two share no parent block (ws is also declared at lines 125 and 154 on that level).	0
+132	ws	yes	not-same-parent	The group sits in submit: (line 126) while the ws declaration at line 139 is a field of MixaProcess, so the two share no parent block (ws is also declared at lines 125 and 154 on that level).	0
+143	ws	yes	not-same-parent	The group sits in start: (line 141) while the ws declaration at line 154 is a field of MixaProcess, so the two share no parent block (ws is also declared at lines 125 and 139 on that level).	0
+145	host	yes	not-same-parent	The group sits in start: (line 141) while the host declaration at line 153 is a field of MixaProcess, so the two share no parent block (host is also declared at lines 124 and 138 on that level).	0

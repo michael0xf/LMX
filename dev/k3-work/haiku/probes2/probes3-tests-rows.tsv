@@ -1,0 +1,4 @@
+probe3_name_parent	probe3_name_parent.lm2	ProbeFromLmx\run	84	tests-form: the text sees Percent\addPercent by name, graph parent set
+probe3_name_noparent	probe3_name_noparent.lm2	ProbeFromLmx\run	84	tests-form: the same by name without the graph parent
+probe3_ref_parent	probe3_ref_parent.lm2	ProbeFromLmx\run	84	tests-form: the method passed by a reference (target := @Percent), graph parent set
+probe3_ref_noparent	probe3_ref_noparent.lm2	ProbeFromLmx\run	84	tests-form: the reference without the graph parent

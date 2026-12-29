@@ -1,0 +1,19 @@
+# name	text	dangerous	action	reason
+MapVectorIndexBy	indexBy :@ @(MapVectorIndexBy\indexBy)	no	moved	group MapVector moved under the last declaration it names (MapVectorIndexBy, declared under root)
+MapVectorOffset	offset :@ @(MapVectorOffset\offset)	no	already-below	every naming line is already below the declarations of the name
+MapVectorAddElement	addElement :@ @(MapVectorAddElement\addElement)	no	already-below	every naming line is already below the declarations of the name
+MapVectorSetExtended	setExtended :@ @(MapVectorSetExtended\setExtended)	no	already-below	every naming line is already below the declarations of the name
+MapVectorCopyTo	copyTo :@ @(MapVectorCopyTo\copyTo)	no	already-below	every naming line is already below the declarations of the name
+MapVectorReserve	reserve :@ @(MapVectorReserve\reserve)	no	already-below	every naming line is already below the declarations of the name
+MapVectorCapacity	capacity :@ @(MapVectorCapacity\capacity)	no	already-below	every naming line is already below the declarations of the name
+MapVectorOptional	optional :@ @(MapVectorOptional\optional)	no	already-below	every naming line is already below the declarations of the name
+MapVectorEnsureSlot	ensureSlot :@ @(MapVectorEnsureSlot\ensureSlot)	no	already-below	every naming line is already below the declarations of the name
+MapTableRemoveAt	removeAt :@ @(MapTableRemoveAt\removeAt)	no	moved	group MapTable moved under the last declaration it names (MapTableRemoveAt, declared under root)
+MapTableErase	erase :@ @(MapTableErase\erase)	no	already-below	every naming line is already below the declarations of the name
+MapTablePop	pop :@ @(MapTablePop\pop)	no	already-below	every naming line is already below the declarations of the name
+MapTableTruncate	truncate :@ @(MapTableTruncate\truncate)	no	already-below	every naming line is already below the declarations of the name
+MapIteratorSnapshot	snapshot :@ @(MapIteratorSnapshot\snapshot)	no	already-below	every naming line is already below the declarations of the name
+MapIteratorDispose	dispose :@ @(MapIteratorDispose\dispose)	no	moved	group MapIterator moved under the last declaration it names (MapIteratorDispose, declared under root)
+MapIteratorToFirst	toFirst :@ @(MapIteratorToFirst\toFirst)	no	already-below	every naming line is already below the declarations of the name
+MapIteratorToLast	toLast :@ @(MapIteratorToLast\toLast)	no	already-below	every naming line is already below the declarations of the name
+MapNumberHash	hash :@ @(MapNumberHash\hash)	no	moved	group MapNumber moved under the last declaration it names (MapNumberHash, declared under root)

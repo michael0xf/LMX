@@ -1,0 +1,13 @@
+run copies (not sources), dedent lines in them: 8
+files with a structure line mixing tabs and spaces: 0 []
+files: 38613; lmx blocks in html/ and docs/: 2380
+outside brackets: 8
+   dev/k3-work/astra-web/books/g0427/01b.lm2:4, dev/pointer_forms/helper/p2911/probes/wide7/wm_line1.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line2.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line3.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line4.lm3:10, steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:6, tests/doc_examples/site/fragments/REVIEW_NOTES_4c8a534f719f.lmx:3, docs/spec/REVIEW_NOTES.md@287:3
+inside brackets: 2
+   dev/k3-actors/fable/probes/p_group_nested.lm2:3, steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:5
+negative tests: 7
+   tests/parser/current/group_shallow_line_refused.lmx:3, tests/parser/current/group_shallow_line_refused.lmx:4, tests/parser/current/resume_nested.lmx:5, tests/parser/current/resume_nested.lmx:6, tests/parser/imported/01-old-worked/tests/test4.lmx:18, tests/parser/imported/01-old-worked/tests/test4.lmx:22, tests/parser/imported/01-old-worked/tests/test4.lmx:28
+positive: dedent outside brackets 16, inside brackets 2; negative tests 7
+outside brackets: dev/k3-work/astra-web/books/g0427/01b.lm2:4, dev/k3-work/helper/run/reader_check-m86-dbg.lm2:440, dev/k3-work/helper/run/reader_check-m86-dbg.lm2:441, dev/k3-work/helper/run/merged-own-check/layout.lm2:911, dev/k3-work/helper/run/merged-own-check/layout.lm2:915, dev/k3-work/helper/run/merged-own-check/layout.lm2:916, dev/k3-work/helper/run/merged-own-check/walk.lm2:2175, dev/k3-work/helper/run/merged-own-check/walk.lm2:2177, dev/k3-work/helper/run/merged-own-check/walk.lm2:2197, dev/pointer_forms/helper/p2911/probes/wide7/wm_line1.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line2.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line3.lm3:8, dev/pointer_forms/helper/p2911/probes/wide7/wm_line4.lm3:10, steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:6, tests/doc_examples/site/fragments/REVIEW_NOTES_4c8a534f719f.lmx:3, docs/spec/REVIEW_NOTES.md@287:3
+inside brackets: dev/k3-actors/fable/probes/p_group_nested.lm2:3, steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:5
+negative tests: tests/parser/current/group_shallow_line_refused.lmx:3, tests/parser/current/group_shallow_line_refused.lmx:4, tests/parser/current/resume_nested.lmx:5, tests/parser/current/resume_nested.lmx:6, tests/parser/imported/01-old-worked/tests/test4.lmx:18, tests/parser/imported/01-old-worked/tests/test4.lmx:22, tests/parser/imported/01-old-worked/tests/test4.lmx:28

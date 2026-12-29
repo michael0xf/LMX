@@ -1,0 +1,3 @@
+# name	text	dangerous	action	reason
+buf	c.snprintf(@buf[0] 4128U "%s Group (%d) %s" planTitle\name() CmdMarks\list\count(State\side) State\target)	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
+buf	c.snprintf(@buf[0] 4128U "%s %s %s" planTitle\name() State\source State\target)	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name

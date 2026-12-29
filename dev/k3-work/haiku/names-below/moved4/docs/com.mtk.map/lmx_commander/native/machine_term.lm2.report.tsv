@@ -1,0 +1,4 @@
+# name	text	dangerous	action	reason
+buf	got :size_t MixaVTerm.line\read(vt row State\cols @buf[0] 16383U)	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
+buf	NcConsole.line\put((y + 1 + row) x w 3 @buf[0])	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
+row	MixaVTerm.cursor\read(vt @row @col)	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name

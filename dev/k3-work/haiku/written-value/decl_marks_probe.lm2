@@ -1,0 +1,5 @@
+# decl_marks_probe.lm2 (haiku, 28 Dec 2026; opus: a probe, not a row: an expression with marks inside a declaration, `value :int 7 {color: b} + {end: b} 1`.
+# The closing mark is `{end: b}` (LMX_grammar 2.8.1: each `{...}` is a separate document; `/b` is no LMX). By check_file first, then by gives with
+# expected 8 (see decl_marks_gives.lm2). Words are a find; another number is a fault.)
+Record: {color: red} value :int 7 {color: b} + {end: b} 1
+Probe run: return: Record\value

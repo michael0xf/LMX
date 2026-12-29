@@ -1,0 +1,15 @@
+Fails:
+    ReceiverIndex
+Probe:
+    return: int
+    m:
+        throws: copy(@Fails)
+        throw: ReceiverIndex()
+    run:
+        r :int 0
+        Probe\m()
+        catch:
+            reason :@char
+            ReceiverIndex:
+                r := 1
+        return: r

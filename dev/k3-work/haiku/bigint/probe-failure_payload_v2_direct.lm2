@@ -1,0 +1,21 @@
+# probe v2 (haiku for coder): no thread, no post: a direct call of a method that throws a declared int failure, caught in the same method
+BigFails:
+    BigFail
+Thrower:
+    give:
+        value :int 5
+        return: int
+        made:
+            throws: copy(@BigFails)
+            throw: BigFail(value)
+            return: value
+Counted:
+    seen :int 0
+    return: int
+    go:
+        catch:
+            code :int
+            BigFail:
+                Counted\seen := code
+        return: Counted\seen
+Counted\go()

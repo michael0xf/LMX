@@ -1,0 +1,2 @@
+row6	../programs/row6.lm2	-	0	recursion with one local name: two numbers, a write into one leaves the other, a write by the number of an ended call is refused, the same method called again has a new number (section 6, row 6)
+row8	../programs/row8.lm2	-	0	next over a call of a compiled method is one step: the stand is on the next statement of the interpreted main, not inside the called method (section 6, row 8)

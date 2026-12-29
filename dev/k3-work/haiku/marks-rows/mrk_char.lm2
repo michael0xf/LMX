@@ -1,0 +1,5 @@
+Record: {color: red} value :char 'a' {end: red}
+Probe:
+    return: int
+    run:
+        return: (cast: (int) Record\value)

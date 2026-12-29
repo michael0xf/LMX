@@ -22,6 +22,9 @@ printf '%s\t%s\t%s\t%s\t%s\n' probe_mix probe_mix.lm2 'ProbeMix\run' 77 'probe, 
 LMX_CASE_WAY=long sh "$T/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$T" "$TOOL" "$OUT" --jobs 1 --list probe_mix > "$OUT.log" 2>&1
 echo "runner exit $?"
 find "$OUT" -name results.tsv -exec cut -c1-240 {} \; 2>/dev/null
-echo "== probe output (every line the case printed):"
-grep -rh "==\|root cell\|  slot \|Record\|refused\|a group\|written\|is not\|interpret" "$OUT" 2>/dev/null | head -n 120 | cut -c1-240
+echo "== the case output (files that print the kinds, not the copied sources):"
+for f in $(grep -rl "slot kind" "$OUT" 2>/dev/null | grep -v "[.]lm2$" | head -n 4); do
+    echo "-- $f"
+    grep -h "slot kind\|interpret\|a named\|a group\|no answer\|refused\|written\|stops" "$f" | head -n 60 | cut -c1-240
+done
 echo "run-probe done $(date +%H:%M:%S)"

@@ -1,0 +1,17 @@
+# book 30: This is an immutable-construction rule, separate from checking used fields through satisfies; expected 11: the book says a stored reference needs an immutable target even when the field type fits, so the refusal exits 11.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Guarded:
+    immutable:
+        hold :@Other @Other
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        return: Guarded\immutable\hold\tag + Probe\get()

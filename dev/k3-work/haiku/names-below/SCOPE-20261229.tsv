@@ -1,0 +1,142 @@
+# area	file	line	name	later_decl_line	dangerous	action	text
+other	html/LMX_grammar.en.md	735	x	738	no	other	@x
+other	html/LMX_grammar.en.md	1162	Pair	1163	no	other	(a b) := (copy(@Pair))
+other	html/LMX_grammar.ru.md	735	x	738	no	other	@x
+other	html/LMX_grammar.ru.md	1162	Pair	1163	no	other	(a b) := (copy(@Pair))
+other	docs/spec/GENERIC_OPERATIONS.md	346	RxArrayPrepare	401	no	other	prepare :@ @(RxArrayPrepare\make)
+Commander	docs/com.mtk.map/lmx_commander/controls.lmx	54	index	67	yes	move	hits :@ index\matches(page query)
+Commander	docs/com.mtk.map/lmx_commander/model.lmx	179	workspace	205	yes	move	current :@ workspace\whole
+Commander	docs/com.mtk.map/lmx_commander/model.lmx	219	workspace	240	yes	move	held :@ workspace\left
+Commander	docs/com.mtk.map/lmx_commander/model.lmx	228	workspace	240	yes	move	trail :@ workspace\left
+Commander	docs/com.mtk.map/lmx_commander/native/directory.lm2	49	items	60	yes	move	value :@ items[index]
+Commander	docs/com.mtk.map/lmx_commander/native/directory.lm2	69	items	95	yes	move	high :@ items[0]
+Commander	docs/com.mtk.map/lmx_commander/native/machine_term.lm2	156	buf	384	yes	move	got :size_t MixaVTerm.line\read(vt row State\cols @buf[0] 16383U)
+Commander	docs/com.mtk.map/lmx_commander/native/machine_term.lm2	160	buf	384	yes	move	NcConsole.line\put((y + 1 + row) x w 3 @buf[0])
+Commander	docs/com.mtk.map/lmx_commander/native/machine_term.lm2	164	row	250	yes	move	MixaVTerm.cursor\read(vt @row @col)
+Commander	docs/com.mtk.map/lmx_commander/native/window.lm2	2008	buf	2302	yes	move	c.snprintf(@buf[0] 4128U "%s Group (%d) %s" planTitle\name() CmdMarks\list\count(State\side) State\target)
+Commander	docs/com.mtk.map/lmx_commander/native/window.lm2	2010	buf	2302	yes	move	c.snprintf(@buf[0] 4128U "%s %s %s" planTitle\name() State\source State\target)
+Commander	docs/com.mtk.map/lmx_commander/terminals.lmx	128	ws	139	yes	move	line :@ ws\terminal\current()
+Commander	docs/com.mtk.map/lmx_commander/terminals.lmx	132	ws	139	yes	move	prefix :@ ws\terminal\consumePrefix(take)
+Commander	docs/com.mtk.map/lmx_commander/terminals.lmx	143	ws	154	yes	move	state :@ ws\sessions
+Commander	docs/com.mtk.map/lmx_commander/terminals.lmx	145	host	153	yes	move	app :@ host\openPty(profile, state\serial, host\workingDirectory(ws))
+Mix	docs/com.mtk.map/src/bytes.lmx	925	MapBytesIndexIn	975	no	move	indexIn :@ @(MapBytesIndexIn\indexIn)
+Mix	docs/com.mtk.map/src/collections.lmx	599	MapVectorIndexBy	1289	no	move	indexBy :@ @(MapVectorIndexBy\indexBy)
+Mix	docs/com.mtk.map/src/collections.lmx	600	MapVectorOffset	1282	no	move	offset :@ @(MapVectorOffset\offset)
+Mix	docs/com.mtk.map/src/collections.lmx	601	MapVectorAddElement	905	no	move	addElement :@ @(MapVectorAddElement\addElement)
+Mix	docs/com.mtk.map/src/collections.lmx	602	MapVectorSetExtended	914	no	move	setExtended :@ @(MapVectorSetExtended\setExtended)
+Mix	docs/com.mtk.map/src/collections.lmx	603	MapVectorCopyTo	924	no	move	copyTo :@ @(MapVectorCopyTo\copyTo)
+Mix	docs/com.mtk.map/src/collections.lmx	605	MapVectorReserve	667	no	move	reserve :@ @(MapVectorReserve\reserve)
+Mix	docs/com.mtk.map/src/collections.lmx	606	MapVectorCapacity	678	no	move	capacity :@ @(MapVectorCapacity\capacity)
+Mix	docs/com.mtk.map/src/collections.lmx	607	MapVectorOptional	685	no	move	optional :@ @(MapVectorOptional\optional)
+Mix	docs/com.mtk.map/src/collections.lmx	608	MapVectorEnsureSlot	695	no	move	ensureSlot :@ @(MapVectorEnsureSlot\ensureSlot)
+Mix	docs/com.mtk.map/src/collections.lmx	641	MapTableRemoveAt	958	no	move	removeAt :@ @(MapTableRemoveAt\removeAt)
+Mix	docs/com.mtk.map/src/collections.lmx	642	MapTableErase	972	no	move	erase :@ @(MapTableErase\erase)
+Mix	docs/com.mtk.map/src/collections.lmx	643	MapTablePop	986	no	move	pop :@ @(MapTablePop\pop)
+Mix	docs/com.mtk.map/src/collections.lmx	644	MapTableTruncate	1001	no	move	truncate :@ @(MapTableTruncate\truncate)
+Mix	docs/com.mtk.map/src/collections.lmx	657	MapIteratorSnapshot	1015	no	move	snapshot :@ @(MapIteratorSnapshot\snapshot)
+Mix	docs/com.mtk.map/src/collections.lmx	658	MapIteratorDispose	1028	no	move	dispose :@ @(MapIteratorDispose\dispose)
+Mix	docs/com.mtk.map/src/collections.lmx	659	MapIteratorToFirst	1039	no	move	toFirst :@ @(MapIteratorToFirst\toFirst)
+Mix	docs/com.mtk.map/src/collections.lmx	660	MapIteratorToLast	1048	no	move	toLast :@ @(MapIteratorToLast\toLast)
+Mix	docs/com.mtk.map/src/collections.lmx	887	MapNumberHash	936	no	move	hash :@ @(MapNumberHash\hash)
+Mix	docs/com.mtk.map/src/contracts.lmx	35	MapNodeModel	55	no	move	first :@MapNodeModel MapNil
+Mix	docs/com.mtk.map/src/contracts.lmx	36	MapNodeModel	55	no	move	last :@MapNodeModel MapNil
+Mix	docs/com.mtk.map/src/contracts.lmx	85	MapSpanModel	155	no	move	scope :@MapSpanModel MapNil
+Mix	docs/com.mtk.map/src/cursor.lmx	516	MapCursorPrepare	578	no	move	prepare :@ @(MapCursorPrepare\prepare)
+Mix	docs/com.mtk.map/src/cursor.lmx	517	MapCursorPrepareAt	599	no	move	prepareAt :@ @(MapCursorPrepareAt\prepareAt)
+Mix	docs/com.mtk.map/src/cursor.lmx	562	MapSpanPublish	613	no	move	publish :@ @(MapSpanPublish\publish)
+Mix	docs/com.mtk.map/src/factory.lmx	288	MapRecipeRun	325	no	move	recipe :@ @(MapRecipeRun\run)
+Mix	docs/com.mtk.map/src/factory.lmx	289	MapRecipeApply	302	no	move	step :@ @(MapRecipeApply\apply)
+Mix	docs/com.mtk.map/src/factory.lmx	290	MapFactorySetRun	409	no	move	setAndRun :@ @(MapFactorySetRun\run)
+Mix	docs/com.mtk.map/src/factory.lmx	291	MapFactoryMethod	423	no	move	method :@ @(MapFactoryMethod\get)
+Mix	docs/com.mtk.map/src/io.lmx	487	MapLegacyProperties	492	no	move	properties :@ @(MapLegacyProperties\read)
+Mix	docs/com.mtk.map/src/io.lmx	488	MapLegacyRename	545	no	move	rename :@ @(MapLegacyRename\rename)
+Mix	docs/com.mtk.map/src/native/pages.lm2	14	Page	28	no	move	first :@Page 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	15	Page	28	no	move	last :@Page 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	16	Place	37	no	move	place :@Place 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	25	Anchor	43	no	move	fresh :@Anchor 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	26	Receipt	61	no	move	receipt :@Receipt 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	41	Anchor	43	no	move	head :@Anchor 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	42	Anchor	43	no	move	tail :@Anchor 0
+Mix	docs/com.mtk.map/src/native/pages.lm2	199	leaf	204	yes	move	links :@@ leaf\anchors
+Mix	docs/com.mtk.map/src/native/pages.lm2	208	leaf	285	yes	move	links :@@ leaf\anchors
+Mix	docs/com.mtk.map/src/native/pages.lm2	313	cells	343	yes	move	c.memcpy(tail @cells[16] 16U * sizeof(@))
+Mix	docs/com.mtk.map/src/storage.lmx	857	MapStorageAdmitValue	877	no	move	admitValue :@ @(MapStorageAdmitValue\admitValue)
+Mix	docs/com.mtk.map/src/storage.lmx	858	MapStorageAdmitValues	893	no	move	admitValues :@ @(MapStorageAdmitValues\admitValues)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	1693	FxAsOperand	7639	no	other	const: bind :@ FxAsOperand\asOperand(@(FxListBind\bind), @(FxOperatorTemplates\binary))
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4635	RxTextPrepareSource	5067	no	other	prepare :@ @(RxTextPrepareSource\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4652	RxPreparedSource	4994	no	other	prepared :@RxPreparedSource 0
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4659	RxPreparedSource	4994	no	other	prepared :@RxPreparedSource 0
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4661	RxPreparedSource	4994	no	other	Pattern :: (source :@RxPreparedSource; position :int; captures :@; return: @)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5002	RxArrayPrepare	5054	no	other	prepare :@ @(RxArrayPrepare\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5048	RxArrayRangeUnit	5085	no	other	rangeUnit :@ @(RxArrayRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5049	RxArraySourceSlice	5102	no	other	slice :@ @(RxArraySourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5052	RxTextRangeUnit	5091	no	other	rangeUnit :@ @(RxTextRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5053	RxTextSourceSlice	5110	no	other	slice :@ @(RxTextSourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5135	source	5141	yes	other	validate :@ source\domain\literalUnits
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	16	RxArrayPrepare	68	no	other	prepare :@ @(RxArrayPrepare\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	62	RxArrayRangeUnit	99	no	other	rangeUnit :@ @(RxArrayRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	63	RxArraySourceSlice	116	no	other	slice :@ @(RxArraySourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	66	RxTextRangeUnit	105	no	other	rangeUnit :@ @(RxTextRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	67	RxTextSourceSlice	124	no	other	slice :@ @(RxTextSourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	149	source	155	yes	other	validate :@ source\domain\literalUnits
+other	docs/spec/comparision/perl_comparison/library_comparisons/shared_dependencies.lmx	1340	RxSourceDomain	1572	no	other	domain :@RxSourceDomain 0
+other	docs/spec/comparision/perl_comparison/library_comparisons/shared_dependencies.lmx	1560	source	1566	yes	other	validate :@ source\domain\literalUnits
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	1693	FxAsOperand	7639	no	other	const: bind :@ FxAsOperand\asOperand(@(FxListBind\bind), @(FxOperatorTemplates\binary))
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4635	RxTextPrepareSource	5067	no	other	prepare :@ @(RxTextPrepareSource\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4652	RxPreparedSource	4994	no	other	prepared :@RxPreparedSource 0
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4659	RxPreparedSource	4994	no	other	prepared :@RxPreparedSource 0
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4661	RxPreparedSource	4994	no	other	Pattern :: (source :@RxPreparedSource; position :int; captures :@; return: @)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5002	RxArrayPrepare	5054	no	other	prepare :@ @(RxArrayPrepare\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5048	RxArrayRangeUnit	5085	no	other	rangeUnit :@ @(RxArrayRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5049	RxArraySourceSlice	5102	no	other	slice :@ @(RxArraySourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5052	RxTextRangeUnit	5091	no	other	rangeUnit :@ @(RxTextRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5053	RxTextSourceSlice	5110	no	other	slice :@ @(RxTextSourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5135	source	5141	yes	other	validate :@ source\domain\literalUnits
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	16	RxArrayPrepare	68	no	other	prepare :@ @(RxArrayPrepare\make)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	62	RxArrayRangeUnit	99	no	other	rangeUnit :@ @(RxArrayRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	63	RxArraySourceSlice	116	no	other	slice :@ @(RxArraySourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	66	RxTextRangeUnit	105	no	other	rangeUnit :@ @(RxTextRangeUnit\get)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	67	RxTextSourceSlice	124	no	other	slice :@ @(RxTextSourceSlice\copyValue)
+other	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	149	source	155	yes	other	validate :@ source\domain\literalUnits
+other	dev/k3-work/astra-web/books/s0896/03b.lm2	2	later	3	no	other	first :@ @later
+other	lmx-dev/libraries/catalogue/catalogue.lm2	31	db	254	no	other	import: @db.sqlite
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	150	KernelArena	293	no	move	arena :@KernelArena, scratch :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	150	KernelArena	293	no	move	arena :@KernelArena, scratch :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	163	KernelArena	293	no	move	arena :@KernelArena, scratch :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	163	KernelArena	293	no	move	arena :@KernelArena, scratch :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	164	ReadList	183	no	move	open :@ReadList
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	167	OperationList	982	no	move	template :@OperationList
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	190	OperationList	982	no	move	ops :@OperationList
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	260	KernelArena	293	no	move	donor :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	269	KernelArena	293	no	move	donor :@KernelArena
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	299	KernelContext	438	no	move	context :@KernelContext
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	304	KernelPages	402	no	move	pages :@KernelPages
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	366	LowerText	1632	no	move	catalogue :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	677	OperationList	982	no	move	signs :@OperationList
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	714	LowerText	1632	no	move	body :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	739	LowerText	1632	no	move	run :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	877	InterpreterFrame	934	no	move	supplied_to :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	879	InterpreterFrame	934	no	move	declare_from :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	881	InterpreterFrame	934	no	move	joining :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	882	InterpreterFrame	934	no	move	declare_into :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	885	InterpreterFrame	934	no	move	skip_to :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	897	OperationList	982	no	move	list :@OperationList
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	898	InterpreterFrame	934	no	move	frame :@InterpreterFrame
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	922	WalkState	1206	no	move	names :@WalkState
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	948	InterpreterLink	967	no	move	links :@InterpreterLink
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1235	LowerText	1632	no	move	rows :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1250	LowerText	1632	no	move	unit :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1279	LowerText	1632	no	move	left_out :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1287	LowerText	1632	no	move	c_keys :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1289	LowerText	1632	no	move	outside :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1329	LowerText	1632	no	move	protos :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1347	LowerText	1632	no	move	field_shapes :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1464	LowerText	1632	no	move	graph_text :@LowerText
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1566	LowerText	1632	no	move	literal_text :@LowerText, literal_indent :size_t
+kernel	lmx-dev/kernel-3/kernel/layout.lm2	1589	LowerText	1632	no	move	heads :@LowerText
+kernel	lmx-dev/kernel-3/kernel/service.lm2	232	slots	271	yes	move	Memory\destination_source_count\move(@slots[at + 1U], @slots[at], ((fields\count)@ - at) * sizeof(@))
+kernel	lmx-dev/kernel-3/kernel/service.lm2	232	slots	271	yes	move	Memory\destination_source_count\move(@slots[at + 1U], @slots[at], ((fields\count)@ - at) * sizeof(@))
+kernel	lmx-dev/kernel-3/kernel/writer.lm2	606	slot	662	yes	move	entry :@@ slot
+kernel	lmx-dev/kernel-3/kernel/writer.lm2	849	state	934	yes	move	slot :@@ state\walk\slot
+kernel	lmx-dev/kernel-3/kernel/writer.lm2	945	form	1036	yes	move	slot :@@ form\slot
+kernel	lmx-dev/kernel-3/kernel/writer.lm2	1426	state	1652	yes	move	slot :@@ state\walk\slot

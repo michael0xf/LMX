@@ -1,0 +1,5 @@
+#!/bin/sh
+# lmx (haiku, 28 December 2026; the Android trial): the tool for the acceptance, as the wrapper of the NDK binary under the user-mode emulator
+# qemu-aarch64 (the emulator is /home/mtk/.local/opt/qemu/usr/bin/qemu-aarch64-static, the binary is /tmp/k3-coder-haiku-android/lmx-android, whose text
+# lmx-android.lmx stands beside it). The arguments are those of the acceptance: recipe, sources, program, product.
+exec /home/mtk/.local/opt/qemu/usr/bin/qemu-aarch64-static /tmp/k3-coder-haiku-android/lmx-android "$@"

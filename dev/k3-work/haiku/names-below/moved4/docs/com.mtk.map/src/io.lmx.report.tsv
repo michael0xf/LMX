@@ -1,0 +1,3 @@
+# name	text	dangerous	action	reason
+MapLegacyProperties	properties :@ @(MapLegacyProperties\read)	no	moved	group MapReader moved under the last declaration it names (MapLegacyProperties, declared under root)
+MapLegacyRename	rename :@ @(MapLegacyRename\rename)	no	already-below	every naming line is already below the declarations of the name

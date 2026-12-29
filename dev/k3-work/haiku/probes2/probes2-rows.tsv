@@ -1,0 +1,5 @@
+probe2_fromlmx_name	../programs/probes2/probe2_fromlmx_name.lm2	ReadThread\turn	84	coder's question: the text read by sys.fromLmx calls Percent\addPercent by name; a thread runs its Probe; 84 is the answer, 0 is no answer
+probe2_fromlmx_ref	../programs/probes2/probe2_fromlmx_ref.lm2	ReadThread\turn	84	the method passed by a reference into the read graph (field fn of Probe, set before the thread is made)
+probe2_throws_fails_declared	../programs/probes2/probe2_throws_fails_declared.lm2	Probe\run	1	control: a method declares the failure (throws: copy(@Fails)), raises it, the caller catches it; 1 = caught
+probe2_throws_name_only	../programs/probes2/probe2_throws_name_only.lm2	Probe\run	1	control: the method declares the name alone (throws: ReceiverIndex), no list; the caller catches it
+probe2_throws_no_catch	../programs/probes2/probe2_throws_no_catch.lm2	Probe\run	refused:11 neither caught nor declared	control: the caller neither catches nor declares the failure; the call is refused by words (book 10.3)

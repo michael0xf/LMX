@@ -1,0 +1,7 @@
+# expr_plain.lm2 (haiku, 28 Dec 2026; opus: the control of the expression row. `value :int 7 + 1` without marks gives 8 on both roads;
+# a refusal of the row with marks is right only where this line is refused too. Expected 8.)
+Record: value :int 7 + 1
+Probe:
+    return: int
+    run:
+        return: Record\value

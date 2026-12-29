@@ -1,0 +1,5 @@
+# name	text	dangerous	action	reason
+ws	line :@ ws\terminal\current()	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+ws	prefix :@ ws\terminal\consumePrefix(take)	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+ws	state :@ ws\sessions	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+host	app :@ host\openPty(profile, state\serial, host\workingDirectory(ws))	yes	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved

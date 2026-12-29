@@ -1,0 +1,5 @@
+# name	text	dangerous	action	reason
+MapRecipeRun	recipe :@ @(MapRecipeRun\run)	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+MapRecipeApply	step :@ @(MapRecipeApply\apply)	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+MapFactorySetRun	setAndRun :@ @(MapFactorySetRun\run)	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+MapFactoryMethod	method :@ @(MapFactoryMethod\get)	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved

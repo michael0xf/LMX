@@ -1,0 +1,27 @@
+# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: the final write to held is refused, a refusal.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    immutable(held :Other)
+    spare :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    run:
+        alias_ptr :@Other @held
+        alias_ptr := @spare
+        peeked :int held\peek()
+        merged :Other merge(held)
+        held\weight := 99
+        return: held\weight

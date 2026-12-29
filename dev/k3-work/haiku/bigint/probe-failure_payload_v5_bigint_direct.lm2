@@ -1,0 +1,22 @@
+# probe v5 (haiku for coder): as v2 but the payload is bigint: a direct call, no thread, no post, caught in the same method
+BigFails:
+    BigFail
+Thrower:
+    return: bigint
+    give:
+        value :bigint 123456789012345678901234567890
+        return: bigint
+        made:
+            throws: copy(@BigFails)
+            throw: BigFail(value)
+            return: value
+Counted:
+    seen :int 0
+    return: int
+    go:
+        catch:
+            code :bigint
+            BigFail:
+                Counted\seen := 1
+        return: Counted\seen
+Counted\go()

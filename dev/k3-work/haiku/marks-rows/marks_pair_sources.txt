@@ -1,0 +1,37 @@
+== Record: {color: red} value :double 2.5 {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         return: (cast: (int) (Record\value * 2.0))
+== Record: {color: red} value :char 'a' {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         return: (cast: (int) Record\value)
+== Record: {color: red} value :@char "text" {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         return: (cast: (int) Record\value[0])
+== Record: {color: red} value :int 0x1F {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         return: Record\value
+== Record: {color: red} value :int -7 {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         return: Record\value + 10
+== Record: {color: red} value :int 0x1F {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         Record\value := 8
+=+         return: Record\value
+== Record: {color: red} value :int 0x1F {end: red}
+=+ Probe:
+=+     return: int
+=+     run:
+=+         p :@int @Record\value
+=+         return: p@

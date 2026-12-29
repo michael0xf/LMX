@@ -1,0 +1,8 @@
+# merge_empty_group (mac-haiku, 30 December 2026; opus's 234 list via mac-numbers): merge with a source and the empty group (). The group is a source; the merged n is that of S, 7. Book: LMX_semantics.en.md:2532 (copy takes one structural source, merge at least two); :2603 (a written group is a Structure, so () is a source).
+S:
+    n :int 7
+Probe:
+    return: int
+    run:
+        m :@ (merge(@S ()))
+        return: m\n

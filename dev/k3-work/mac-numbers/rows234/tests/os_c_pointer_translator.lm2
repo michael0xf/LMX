@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+Probe:
+    c :@int @(\b)
+    b :int 5
+    return: int
+    run:
+        return: c@
+end: Probe

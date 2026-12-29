@@ -672,13 +672,15 @@ A transparent place uses the caller's actual cell; admitted writes and initializ
 
 ## 9. Visibility and evaluation timing
 
-DATA declarations — variables, const, named Structures and callables — are visible from their declaration onward in their DATA scope and below. CODE locals remain within their activation and its nested control blocks; the namespace walker never looks forward, and bare names do not resolve to a later
-declaration. Namespace preparation does not expose future CODE locals or walk unentered branches.
+DATA declarations — variables, const, named Structures and callables — are visible on their own level from their declaration onward, and from the levels
+below whole: a name is sought backward, and through the level above in any direction
+(the author, 29 December 2026). CODE locals remain within their activation and its nested
+control blocks; a bare name does not resolve to a later declaration of its own level. Namespace preparation does not expose future CODE locals or walk unentered branches.
 
 A name is visible at a use when the walker has passed its declaration by the time that use is reached.
 The walker passes the whole DATA of an owner before it calls its CODE, and the translator builds the code
 accordingly. So a method may call by its short name a sibling method described later in that DATA.
-A reference atom inside DATA, such as `A: B` before the declaration of B, does not get the later B.
+A reference atom inside DATA, such as `A: B` before the declaration of B on the same level, does not get the later B.
 R0 has no DATA: its declarations are CODE and appear as execution reaches them.
 
 A nested declaration shadows the outer same-name declaration and may have a

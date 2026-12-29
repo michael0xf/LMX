@@ -827,8 +827,8 @@ needed and then calls the selected function. A direct source path only inspects 
 it neither obtains a transformed namespace result nor runs a method. A computed declaration `field :int f()` is
 stored at `D\field`.
 
-DATA variables, const and Structure/callable declarations become visible from their declaration onward in the lexical DATA scope and below. A reached CODE local is visible in its scope and to a lexically nested call while its frame is active; a nested call’s own declaration shadows it. Bare-name two-way visibility exists neither in DATA nor in CODE. A new branch local does not escape
-the branch. Previously written code does not resolve a bare name to a later declaration; a written forward reference
+DATA variables, const and Structure/callable declarations are visible on their own level from their declaration onward, and from the levels below whole. A reached CODE local is visible in its scope and to a lexically nested call while its frame is active; a nested call’s own declaration shadows it. A bare name is sought backward, and through the level above in any direction. A new branch local does not escape
+the branch. A bare name does not resolve to a later declaration of its own level; a written forward reference
 or cycle is built only by direct hops from an accessible base over fields/slots, e.g.
 
 `S\(n)x`; the ordinary graph builder collects those fields.

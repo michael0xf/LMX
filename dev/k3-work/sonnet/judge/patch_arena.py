@@ -398,7 +398,8 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
     KernelLmx * fam_struct = ((KernelTypeFields *) t_struct->storage)->family, * fam_chars = ((KernelTypeFields *) t_chars->storage)->family;
     size_t used = 0, owned = 0, chunks = 0;
     for (KernelChunk * c = a->first; c; c = c->next) { used += c->used; owned += c->owned; chunks++; }
-    for (KernelChunk * c = a->eternal_first; c; c = c->next) { used += c->used; owned += c->owned; chunks++; }
+    size_t sealed_chunks = 0, sealed_used = 0, sealed_room = 0;
+    for (KernelChunk * c = a->eternal_first; c; c = c->next) { used += c->used; owned += c->owned; chunks++; sealed_chunks++; sealed_used += c->used; sealed_room += c->capacity; }
     lm_set seen = { 0 };
     size_t cap = 4096, n = 0;
     uintptr_t * queue = malloc(cap * sizeof(uintptr_t));
@@ -584,6 +585,7 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
     if (getenv("LM_GAPS")) lm_gaps(a, r, queue, n, &seen, &typed, fam_struct, fam_chars);
     printf("BESIDE types=%zu type_bytes=%zu waiting=%zu waiting_bytes=%zu aimed=%zu owner_entry_bytes=%zu\n", types, type_bytes, waiting, 32 * waiting, aimed, 24 * owned);
     printf("OWNER chunks=%zu used=%zu owner_entries=%zu made_bytes=%zu\n", chunks, used, owned, used + owned * 24);
+    printf("OWNER sealed chunks=%zu used=%zu room=%zu\n", sealed_chunks, sealed_used, sealed_room);
     printf("REACH records=%zu typeref=%zu structures=%zu slots=%zu atoms=%zu strings=%zu values_and_headers=%zu bytes=%zu\n", n, 8 * n, structures, slots, atoms, strings, values, reach);
     printf("NAMES rows=%zu reached=%zu dead=%zu (structure=%zu string=%zu value=%zu atom=%zu)\n", rows, live, rows - live, dead[0], dead[1], dead[2], dead[3]);
     printf("TABLES rows_bytes=%zu spellings=%zu spellings_bytes=%zu\n", rows_bytes, spelled, spelled_bytes);

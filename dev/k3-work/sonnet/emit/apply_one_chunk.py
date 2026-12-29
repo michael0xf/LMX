@@ -174,12 +174,13 @@ change("platform.lm2", [
 
 change("stub.lm2", [
     (
-        """                    Names\\arena_donor_to_int\\joined(arena older_names older_strings)
-                    # ONE TEXT AT A TIME""",
-        """                    Names\\arena_donor_to_int\\joined(arena older_names older_strings)
-                    # the kernel's graph in one chunk: an upper bound by the text's length, its unused tail given back below (a short bound means more chunks)
+        """                if: sealing != 0
+                    roots :@KernelRootFields""",
+        """                if: sealing != 0
+                    # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
+                    # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
                     reserved :int Arena\\arena_bytes_to_int\\reserve(arena 8U * split + Arena\\chunks\\system)
-                    # ONE TEXT AT A TIME""",
+                    roots :@KernelRootFields""",
         1,
     ),
     (

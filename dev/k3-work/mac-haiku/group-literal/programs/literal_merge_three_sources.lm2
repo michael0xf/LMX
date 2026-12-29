@@ -1,0 +1,13 @@
+# group-literal (232), item 1 (mac-opus): merge(@A, (v :int 2), @B) with v in all three: the later compatible field replaces the earlier ones, so the last source B supplies v (html/LMX_semantics.en.md:1622)
+# expected 49: v = 9 from B; 9 + 40
+A:
+    v :int 1
+B:
+    v :int 9
+Probe:
+    return: int
+    run:
+        r :@A
+        r := (merge(@A, (v :int 2), @B))
+        return: r\v + 40
+end: Probe

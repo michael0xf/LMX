@@ -1,0 +1,13 @@
+# group-literal (232), item 1 (mac-opus, 29 December 2026): merge(@Named, (title :@char "de")) replaces the model's title "abc"; the answer is strlen of the title plus its first letter
+# expected 102: strlen("de") = 2 (c.strlen as in kernel/memory.lm2:52); the first letter 'd' = 100 (the deref @, as in tests/graph_dump.lm2:588); 2 + 100
+Named:
+    title :@char "abc"
+Probe:
+    return: int
+    run:
+        m :@Named
+        m := (merge(@Named, (title :@char "de")))
+        chars :int (cast: (int) c.strlen(m\title))
+        letter :int (cast: (int) (m\title@))
+        return: chars + letter
+end: Probe

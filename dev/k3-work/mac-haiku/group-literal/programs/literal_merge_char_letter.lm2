@@ -1,0 +1,34 @@
+# group-literal (232), item 1 (mac-opus, 29 December 2026): merge(@Named, (title :@char "de")) replaces the model's title "abc"; the answer is strlen of the title plus its first letter
+# expected 102: strlen("de") = 2 (c.strlen as in kernel/memory.lm2:52); the first letter 'd' = 100 (the deref @, as in tests/graph_dump.lm2:588); 2 + 100
+Named:
+    title :@char "abc"
+Probe:
+    return: int
+    run:
+        m :@Named
+        m := (merge(@Named, (title :@char "de")))
+        chars :int (cast: (int) c.strlen(m\title))
+        letter :int (cast: (int) (m\title@))
+        return: chars + letter
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

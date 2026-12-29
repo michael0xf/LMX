@@ -133,6 +133,16 @@ SHARED = r'''                return: Walk\state_name_to_ref_lmx\structure(state 
                     label := asked\name
                 if: label = 0
                     return: 2
+                # a method between the fields is no field: it is neither a place nor a value of the group, and nothing writes over it
+                under :@KernelLmx Builder\arena_level_name_to_ref_lmx\only(arena structure label)
+                if: under != 0
+                    steps :@@ (cast: (@@) under\storage)
+                    at :size_t 0U
+                    while: at < length(under)
+                        head :@KernelLmx Names\arena_slot\lookup(arena steps + at)
+                        if: head != 0 && Printer\arena_name_word\equals(arena head "return") != 0
+                            return: 1
+                        at := at + 1U
                 out[0] := (cast: (@) label)
                 return: 0
         ---

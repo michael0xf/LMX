@@ -1,0 +1,7 @@
+name	file	entry	expected	ran	note
+kw_addr_translator	programs/kw_addr.lm2	Probe\run	refused:11	no	a write through an address into a place of the kernel under `immutable` (the node is not in the program's arena)
+kw_addr_letter	programs/kw_addr_letter.lm2	-	126	no	a write through an address into a place of the kernel under `immutable` (the node is not in the program's arena); the letter road
+eternal_path_translator	programs/eternal_path.lm2	Probe\run	refused:11	no	a path write into the branch qualified independent and immutable, which a Model inherits through its pointer field table
+eternal_path_letter	programs/eternal_path_letter.lm2	-	126	no	a path write into the branch qualified independent and immutable, which a Model inherits through its pointer field table; the letter road
+eternal_addr_translator	programs/eternal_addr.lm2	Probe\run	refused:11	no	an address write into the same branch, taken as the address of its place Table\k
+eternal_addr_letter	programs/eternal_addr_letter.lm2	-	126	no	an address write into the same branch, taken as the address of its place Table\k; the letter road

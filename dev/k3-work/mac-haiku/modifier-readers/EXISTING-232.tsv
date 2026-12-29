@@ -1,0 +1,18 @@
+# table 232 (base232 acceptance_cases-232.tsv) rows that already check a refused or aborted write into immutable;
+# copied from dev/k3-work/mac-finder/IMMUTABLE-WRITE-CASES-20261229.tsv (mac-finder, 29 December 2026)
+line	name	program	road	expected	note
+494	kw_dot	../programs/kw_dot.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
+495	kw_dot_compound	../programs/kw_dot_compound.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
+496	kw_bare	../programs/kw_bare.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it	a place of the kernel under `immutable` is written by the backslash path: the rule refuses
+497	kw_bare_compound	../programs/kw_bare_compound.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it	a compound write of a place of the kernel under `immutable`: the rule refuses
+2910	store_name_immutable	../programs/store_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	a field under `immutable`: words, nothing is written
+2973	group_by_name_immutable	../programs/group_by_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	the group stands under `immutable`
+2987	compound_name_immutable	../programs/compound_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	a field under immutable: words
+3050	step_under_immutable	../programs/step_under_immutable.lm2	переводчик/интерпретатор (entry)	refused:11 a step of a path takes a physical field	the same under `immutable`
+3051	step_under_immutable_letter	../programs/step_under_immutable_letter.lm2	буква	126	the same under `immutable` (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+3065	merge_held_mutable	../programs/merge_held_mutable.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+3066	merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+3183	immutable_build_plain	../programs/immutable_build_plain.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+3184	immutable_build_path	../programs/immutable_build_path.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+3185	immutable_build_nested	../programs/immutable_build_nested.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+3186	immutable_build_one_line	../programs/immutable_build_one_line.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line

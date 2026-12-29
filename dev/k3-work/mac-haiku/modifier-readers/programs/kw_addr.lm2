@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+Probe:
+    import: @layout
+    return: int
+    run:
+        ok :@int @(Thread\status\ok)
+        ok@ := 5
+        return: 0
+end: Probe

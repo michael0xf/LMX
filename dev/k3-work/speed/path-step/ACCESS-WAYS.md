@@ -10,3 +10,15 @@
 | 6. A piece's context (a block handed to an operator) | the pieces' header `lm_piece (context :@; failure :@size_t)` (:15730 area) | `fnptr: lm_piece (context :@; failure :@size_t) int` |
 
 Calls of methods of other modules by name are not places. Not looked at: the interpreter (no compiled code), SLJIT's own loads (`sys.translate`).
+
+## How often each way stands in the C (static places, not runtime; the kernel's generation-3 lmx.c of jm232; `shares.py`)
+
+| way | places in the C |
+| --- | --- |
+| 1. climb and cell number | 172 chains of climbs (428 `up()` calls; 150 `index_to_ref` reads, some of them walks down) |
+| 3. hidden formals used (`lm_name[0]`, without the thunks' `lm_out`) | 580 |
+| 4. a place held by a local at the head (`lm_hN`) | 2 |
+| 5. an owner's active frame | 0 here |
+| 6. a piece's context | 0 here |
+
+(2, the graph pointer handed on, 196, is where way 1 starts, not an access.) So of the outer accesses about three quarters go through hidden formals and about a quarter climb by cell numbers. A program with pieces or held frames would differ; only the kernel's C was counted.

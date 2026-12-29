@@ -7,3 +7,12 @@ conv_later_change: form not in the book: sys.conversions, sys.length, route poin
 common_types: form not in the book: sys.commonTypes, sys.length; run and letter both expected 1: the common-type table is a table of pairs beside the conversion table and ordinary LMX data whose machine rows are the C99 rules (html/LMX_semantics.en.md:640), so the written row (int, double, double) is the C99 pair with double as common type; the table is data, so both roads read the grown count at once; the program returns after minus before, because no book fact fixes the standard count of common types (the coder doc's "7 общих TYPE" is an estimate, not a book fact)
 driver: form not in the book: me :@ Thread.ref_lmx\current(); the BookDriver block of book_118_letter.lm2, copied verbatim into every letter file (a harness form of ours; no ref_lmx in html/)
 cell meaning (coder, 29 Dec, his answer to these notes): 0 in the first cell of a row = a free (removed) row; 0 in the third cell = a built-in conversion with no receiver; the route rows above follow this reading.
+
+# acceptance on the 232 tool (room, 30 December 2026; 18 rows, run and letter): 0 of 18 PASS
+- run road, refused before any run (tool exit 11 or 15), words verbatim:
+  - sys.conversions (conv_add_row, conv_child_at_creation, conv_later_change, conv_replace_row, conv_retarget): 'the package has no such member: sys.conversions' (exit 11);
+  - sys.commonTypes (common_types): 'the package has no such member: sys.commonTypes' (exit 11);
+  - conv_remove_int_double: 'a pointer place takes a target of its Model's own layout: this one is not told to be one worker' (exit 15);
+  - probe1_field_path: 'A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet.' (exit 15): kernel debt, TYPE by a path in a field;
+  - probe3_local_path: 'A statement that is a bare word is not written yet. x' (exit 15): a fault of this probe's text (the statement `if: x\n = 3`), not of the path; to be rewritten.
+- letter road: exit 126 (no answer) for all nine: the twin of a refusal answers nothing (opus's convention); the expected letter values stay as the design values until the run road translates.

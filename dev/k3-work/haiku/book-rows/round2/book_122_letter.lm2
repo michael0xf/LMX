@@ -1,4 +1,4 @@
-# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inner) (the bare block form was refused as a named block with no value), a form the book says is refused.
+# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants (13.6); expected 16: the book's refusal is the words of run.err, "a change of the parent that would make a Structure its own ancestor", and nothing catches it, so the run exits with the implicit failure 16 (opus's rule); the parent passed is the nested inner of Leaf.
 Other:
     mark :int 61
     cells :[3]int

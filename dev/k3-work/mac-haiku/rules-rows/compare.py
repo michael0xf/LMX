@@ -4,6 +4,7 @@ import csv, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent
 LIST = pathlib.Path('/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-finder/SEMANTICS-BEHAVIOUR-12-14.md')
 RESULTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+PREFIX = sys.argv[2] if len(sys.argv) > 2 else ''
 NONE = 'книга не говорит'
 # expectations are full values; the exit status is the value modulo 256; ADJUST lists the programs re-encoded with + 1
 ADJUST = {'s71_a': 1, 's71_a_letter': 1}
@@ -79,14 +80,17 @@ def verdict(w, d, k, batch=None, name=None, road=None):
 def main():
     global FIX
     load_words()
-    FIX = results(RESULTS / 'fix.tsv') if RESULTS and (RESULTS / 'fix.tsv').exists() else {}
+    FIX = results(RESULTS / (PREFIX + 'fix.tsv')) if RESULTS and (RESULTS / (PREFIX + 'fix.tsv')).exists() else {}
     sent = sentences()
     out_rows = []
     for batch in ('A', 'B', 'C', 'D1', 'D2'):
         bdir = ROOT / batch
         W = {r[0]: r for r in read_tsv(bdir / 'expect-writer.tsv')}
         D = {r[0]: r for r in read_tsv(bdir / 'expect-deriver.tsv')}
-        K = results(RESULTS / (batch + '.tsv')) if RESULTS else {}
+        K = results(RESULTS / (PREFIX + batch + '.tsv')) if RESULTS else {}
+        for key, val in K.items(): WORDS.setdefault((batch, key), (val[1], ''))
+        for r in read_tsv(RESULTS / (PREFIX + batch + '.tsv')) if RESULTS else []:
+            if len(r) >= 5: WORDS[(batch, r[0] if r[1] != 'letter' or r[0].endswith('_letter') else r[0] + '_letter')] = (r[3], r[4])
         names = sorted(set(W) | set(D), key=lambda s: (int(re.match(r's(\d+)', s).group(1)), s))
         for n in names:
             w = norm(W[n][3]) if n in W else 'нет строки'
@@ -101,7 +105,8 @@ def main():
                 div = (div + '; ' if div else '') + 'ожидание ' + wx + ' совпадает с sentinel/abort: переписать программу'
             out_rows.append([batch, num, sent.get(num, ('', '', ''))[2], road, n, w, d, (k[0] if k else 'нет'), verdict(wx, dx, k, batch, n, road) if k else 'нет прогона', div])
     header = ['batch', 'sentence', 'sentence text', 'road', 'program', 'writer', 'deriver', 'kernel', 'verdict', 'divergence']
-    with open(ROOT / 'VERDICTS.tsv', 'w', encoding='utf-8') as f:
+    out_name = 'VERDICTS-' + PREFIX.strip('-') + '.tsv' if PREFIX else 'VERDICTS.tsv'
+    with open(ROOT / out_name, 'w', encoding='utf-8') as f:
         f.write('\t'.join(header) + '\n')
         for r in out_rows: f.write('\t'.join(str(x) for x in r) + '\n')
     print('rows:', len(out_rows), '; divergences:', sum(1 for r in out_rows if r[-1]), '; with verdict:', sum(1 for r in out_rows if r[-2] != 'нет прогона'))

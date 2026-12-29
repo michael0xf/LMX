@@ -12,16 +12,16 @@ Probe:
         a\out\flat := 107
         ys :[1]Model
         c1 :int (cast: (int) a\out\flat)
-        if: c1 != 107
+        if: c1 != 13
             return: 1
         c2 :int (cast: (int) Model\out\flat)
-        if: c2 != 107
+        if: c2 != 13
             return: 2
         c3 :int (cast: (int) b\out\flat)
-        if: c3 != 107
+        if: c3 != 13
             return: 3
         c4 :int (cast: (int) ys[0]\out\flat)
-        if: c4 != 107
+        if: c4 != 13
             return: 4
         return: 100
 end: Probe

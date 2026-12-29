@@ -3790,9 +3790,9 @@ conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
 conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
 common_types_run	common_types_run.lm2	Probe\run	1	run road
 common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
-book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
-book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
-book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.
+book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
+book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
+book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
 emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
 conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
 aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run

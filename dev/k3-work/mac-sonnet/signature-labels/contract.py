@@ -1,4 +1,4 @@
-# contract.py ROOT [--no-comparisons]: a call through a place with a signature is by position (mac-sonnet, 29 December 2026; mac-opus, fable_pc). The «public labels» of the
+# contract.py ROOT: a call through a place with a signature is by position (mac-sonnet, 29 December 2026; mac-opus, fable_pc). The «public labels» of the
 # redaction of 3 December leave the books and contracts: the author, 1 December, item 11: in what is passed into `::` only the types are taken, as if it were an
 # enumeration of types, the names are wholly ignored (as in C), substructures too. Laid after the contract.py of copy-empty, group-literal, instance-own and
 # launched-text; then tools/build_semantics.py. Every replacement asks that its place is exactly one.
@@ -157,7 +157,7 @@ ed('docs/spec/kernel-implementation.ru.md', [
 ed('docs/spec/kernel-implementation.en.md', [('Only the written outer actual label uses\nthe public-name/position map through signature interfaces.', 'Through a signature interface there are no names:\nactuals go by position alone.')])
 ed('docs/spec/kernel-implementation.ru.md', [('Отображение публичных имён и позиций через интерфейсы сигнатур использует только записанная внешняя метка фактического аргумента.', 'Через интерфейс сигнатуры имён нет: фактические аргументы там идут только по позиции.')])
 
-# the examples for the tests
+# the examples for the tests (the comparisons with other languages and the guide of examples: comparisons.py, a commit of its own)
 X = 'docs/spec/patterns/LMX_regression_examples.to_fable.en.md'
 ed(X, [
     ('Named actuals through that requirement use its public labels and then map by position to the real candidate.', 'Through that requirement actuals go by position alone; a named actual there is refused.'),
@@ -173,6 +173,64 @@ ed(X, [
      'Reject `chosen(publicValue := 0)` and `chosen(actualValue := 3)`: through a signature there are no names; direct `Backend\\read(actualValue := 3)` returns 3.'),
     ('Supplying `publicValue := 3` passes the positional actual explicitly.', '`chosen(3)` passes the actual explicitly, by position.'),
 ])
+def every(f, old, new):
+    p, nl, s = load(f)
+    if old not in s:
+        sys.exit('%s: no place of %r' % (f, old[:110]))
+    open(p, 'w', encoding='utf-8', newline='').write(s.replace(old, new).replace('\n', nl))
+
+
+ed(X, [
+    ('; [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).',
+     '; [a call through a signature](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection).'),
+    ('- `selected(text := "abc", count := 6)` returns 6.', '- `selected(6 "abc")` returns 6; `selected(text := "abc", count := 6)` is refused: through a signature there are no names.'),
+])
+every(X, '[public labels](../LMX_semantics.en.md#fn-public-labels)', '[a call through a signature](../LMX_semantics.en.md#fn-public-labels)')
+
+# the sentences of the old rule that do not say «label» (found by «public name», «signature names»)
+ed('docs/spec/CORE.md', [('A subsequent `sumPtr(first := 2, second := 3)` maps the public signature names\nto positions and then to the candidate\'s `a` and `b`. Named passing does not\nrename the candidate or change RHS effect order.',
+                         'A call through `sumPtr` is by position: `sumPtr(2 3)` passes 2 to `a` and 3 to `b`.\nThe names `first` and `second` take no part, and `sumPtr(first := 2, second := 3)`\nis refused.')])
+ed('docs/spec/L2_L3_CODING_INSTRUCTION.md', [
+    ('A call through a signature-constrained reference uses the public signature names to\nselect argument positions. Those positions map to the candidate\'s corresponding\nparameters even if its names differ.',
+     'A call through a signature-constrained reference is by position: the signature gives\nthe input types in order and the result type, its names take no part, and a named\nactual there is refused.'),
+    ('; matching does not rename the candidate.', '.'),
+    ('| Signatures | Positional types, public signature names, candidate names/defaults,', '| Signatures | Positional types, a named actual refused, candidate names/defaults,'),
+])
+ed('docs/spec/L2_spec_en.md', [
+    ('Only that outer label uses a signature interface\'s public-name-to-position map;\nthe declaration\'s internal name', 'Through a signature interface there are no names, actuals go by position alone;\nthe declaration\'s internal name'),
+    ('The public-name-to-position mapping used by\ncalls through a signature-constrained reference is retained without reordering actual effects.', 'A call through\na signature-constrained reference is by position, without reordering actual effects.'),
+])
+ed('docs/spec/L2_spec_ru.md', [
+    ('Отображение публичного имени в позицию интерфейса сигнатуры использует только эта внешняя метка;', 'Через интерфейс сигнатуры имён нет, фактические аргументы там идут только по позиции;'),
+    ('Отображение публичного\nимени в позицию, которое используют вызовы через ссылку с ограничением сигнатуры, сохраняется без перестановки фактических эффектов.', 'Вызов через\nссылку с ограничением сигнатуры идёт по позиции, без перестановки фактических эффектов.'),
+])
+ed(G + '.en.md', [('reference, an explicit outer public name follows the ordinary public-name → position → candidate-place map;\nthe declaration\'s internal name does not participate.', 'reference a named actual is refused: there are positions alone;\nthe declaration\'s internal name does not participate.')])
+ed(G + '.ru.md', [('сигнатурой, явное внешнее публичное имя следует обычному отображению «публичное имя → позиция → место-кандидат»; внутреннее имя объявления в нём не участвует.', 'сигнатурой, именованный фактический аргумент отвергается: туда передают только по позиции; внутреннее имя объявления не участвует.')])
+ed('docs/spec/SIGNATURE_EXPRESSION_REVIEW.md', [('Публичные имена для именованной передачи не переставляют типы при сопоставлении и не становятся частью типового тождества.', 'Имена, записанные в сигнатуре, в вызове не участвуют и не входят в типовое тождество.')])
+ed(B, [
+    ('`p(a := 1, b := 2)` | Сопоставление сигнатуры положительно; кандидат получает b = 1, a = 2, без перестановки по именам |',
+     '`p(1 2)` | Сопоставление сигнатуры положительно; кандидат получает b = 1, a = 2, без перестановки по именам; `p(a := 1, b := 2)` отвергается |'),
+    ('| C30 | Именованные actuals записаны в обратном порядке', '| C30 | В прямом вызове именованные actuals записаны в обратном порядке'),
+    ('допустимый p() использует default кандидата 2, p(x := 3) передаёт 3 в y |', 'допустимый p() использует default кандидата 2, p(3) передаёт 3 в y |'),
+    ('`p(a := 1, b := 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names |',
+     '`p(1 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names; `p(a := 1, b := 2)` is refused |'),
+    ('| C30 | The named actuals are written in the reverse order', '| C30 | In a direct call the named actuals are written in the reverse order'),
+    ('an admissible `p()` uses the default 2 of the candidate, `p(x := 3)` passes 3 into `y` |', 'an admissible `p()` uses the default 2 of the candidate, `p(3)` passes 3 into `y` |'),
+])
+
+ed(B, [
+    ('| F03 | Именованные actuals переданы через ссылку с требованием сигнатуры | Имена интерфейса сигнатуры переводятся в позиции кандидата; прежний счётчик действует; вычисляемые actuals исполняются по одному разу |',
+     '| F03 | Именованные actuals переданы через ссылку с требованием сигнатуры | Отказ словами на обеих дорогах: через сигнатуру имён нет |'),
+    ('| F03 | Named actuals are passed through a reference with a signature requirement | The names of the signature interface are translated into the positions of the candidate; the former counter acts; computed actuals are executed once |',
+     '| F03 | Named actuals are passed through a reference with a signature requirement | Refused by words on both roads: through a signature there are no names |'),
+    ('| C28 | Именованный actual использует только внутреннее имя n, которого нет в интерфейсе сигнатуры chosen | Отказ по неизвестному внешнему имени; прямой вызов First\\select с n допустим |',
+     '| C28 | Именованный actual с внутренним именем n передан через chosen | Отказ: через сигнатуру имён нет; прямой вызов First\\select с n допустим |'),
+    ('| C28 | A named actual uses only the inner name `n`, which is not in the signature interface of `chosen` | Refusal by the unknown external name; the direct call `First\\select` with `n` is allowed |',
+     '| C28 | A named actual with the inner name `n` is passed through `chosen` | Refused: through a signature there are no names; the direct call `First\\select` with `n` is allowed |'),
+    ('| A13 | Вызов через именованное требование с метками, отличными от собственных имён F;', '| A13 | Вызов через именованное требование, имена которого отличны от собственных имён F;'),
+    ('| A13 | A call through a named requirement with labels different from F\'s own names;', '| A13 | A call through a named requirement whose names differ from F\'s own;'),
+])
+
 P = 'docs/spec/patterns/LMX_Fn_Receivers/'
 ed(P + 'src/regex/support.lmx', [('pattern(source := source, position := position, captures := captures)', 'pattern(source position captures)')])
 ed(P + 'examples/fn_and_assignment.lmx', [('oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples)', 'oldStyle(9 2.0 @FxFnReadySamples)')])
@@ -189,12 +247,4 @@ def builder(path, *args):
 
 
 builder(P + 'tools/assemble.py')
-if '--no-comparisons' not in sys.argv:
-    H = 'docs/spec/comparision/haskell_comparision/source/lmx/'
-    for f in ('H02.lm3', 'procedural/H02.lm3'):
-        ed(H + f, [('selected(a := 2, b := 7)', 'selected(2 7)')])
-    # these three also bring what their sources changed since they were last built (on an untouched main: Perl 9 files, Haskell 3, the guide of examples 10 lines)
-    builder('docs/spec/comparision/haskell_comparision/tools/rebuild.py')
-    builder('docs/spec/comparision/tools/select_variants.py', '--guide-only')
-    builder('docs/spec/comparision/perl_comparison/tools/rebuild.py')
 print('signature calls are by position')

@@ -1,0 +1,14 @@
+# an element replaced by an address, and the others as they were
+Model:
+    n :int 7
+Other:
+    n :int 5
+Probe:
+    return: int
+    run:
+        xs :[3]Model
+        xs[1] := @Model
+        xs[0]\n := 1
+        xs[2]\n := 2
+        return: xs[1]\n * 10 + xs[0]\n + xs[2]\n + Model\n
+end: Probe

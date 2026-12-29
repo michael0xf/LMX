@@ -1,0 +1,13 @@
+# the growth reads the Model as it stands at that growth
+Model:
+    n :int 7
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        Model\n := 3
+        xs[0]\n := 1
+        sys.resize(xs 4)
+        return: xs[0]\n * 100 + xs[1]\n * 10 + xs[2]\n + xs[3]\n - 100
+end: Probe

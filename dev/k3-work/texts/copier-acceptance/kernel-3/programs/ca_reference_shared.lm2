@@ -1,0 +1,15 @@
+# two fields of a Model that refer to one outer Structure lead to one copy of it in an instance, and to another in the next
+Out:
+    k :int 2
+Model:
+    a :@Out @Out
+    b :@Out @Out
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        p :@Model @xs[0]
+        q :@Model @xs[1]
+        p\a\k := 9
+        return: p\b\k * 10 + q\a\k + Out\k
+end: Probe

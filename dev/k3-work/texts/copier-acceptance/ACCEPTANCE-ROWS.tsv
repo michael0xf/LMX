@@ -1,0 +1,7 @@
+ca_outer_later	../programs/ca_outer_later.lm2	Probe\run	41	own: an outer name that stands neither first in its owner nor first in the root: the compiled method reads by position
+ca_open_array	../programs/ca_open_array.lm2	Probe\run	62	own: a Model with an Array of an open axis: each instance has its own, which grows alone
+ca_grown_changed	../programs/ca_grown_changed.lm2	Probe\run	76	own: the growth reads the Model as it stands at that growth
+ca_many	../programs/ca_many.lm2	Probe\run	67	own: three hundred instances, each apart, the last as the first
+ca_two_sources	../programs/ca_two_sources.lm2	Probe\run	43	own: merge of two sources: a method of the model names an outer Structure, a field is replaced by the name
+ca_reference_shared	../programs/ca_reference_shared.lm2	Probe\run	94	own: two fields of a Model that refer to one outer Structure lead to one copy of it in an instance, and to another in the next
+ca_instance_replaced	../programs/ca_instance_replaced.lm2	Probe\run	80	own: an element replaced by an address, and the others as they were

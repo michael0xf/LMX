@@ -1,0 +1,16 @@
+# a Model with an Array of an open axis: each instance has its own, which grows alone
+Model:
+    n :int 7
+    row :[]int [1 2]
+Probe:
+    return: int
+    run:
+        xs :[3]Model
+        a :@Model @xs[1]
+        b :@Model @xs[2]
+        sys.resize(a\row 4)
+        a\row[3] := 9
+        a\row[0] := 5
+        t :size_t length(a\row) * 10U + length(b\row) + length(Model\row)
+        return: (cast: (int) t) + a\row[3] + a\row[0] + b\row[0] + Model\row[0] + a\row[1]
+end: Probe

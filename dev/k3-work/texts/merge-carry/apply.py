@@ -27,15 +27,41 @@ s=one(f,s,'''                if: made != 0 && model_owner != 0
 ''')
 s=one(f,s,'''                    if: parent(old) != 0
                         parent :@byte context_value\\copy(session, (cast: (@byte) old\\parent), 1)
-''','''                    # a merge does not climb past an `independent` block: no name above it is read below it (LMX_semantics 9.3.3)
-                    cut :int 0
-                    if: (fields\\keeps)@ != 0 && link != 0 && parent(old) != 0
-                        wrapping :@KernelLmx Names\\arena_address\\lookup(source_arena (cast: (@) old))
-                        cut := (cast: (int) (wrapping != 0 && Printer\\arena_name_word\\equals(source_arena wrapping "independent") != 0))
+''','''                    # a merge does not climb into an `independent` block: the root of a value made under it has no parent (LMX_semantics 9.3.3)
+                    cut :int (cast: (int) ((fields\\keeps)@ != 0 && link != 0 && GraphTransfer\\arena_node_to_int_retained\\rootless(source_arena old) != 0))
                     if: cut != 0
                         sys.changeParent(copied, (cast: (@KernelLmx) 0))
                     if: parent(old) != 0 && cut = 0
                         parent :@byte context_value\\copy(session, (cast: (@byte) old\\parent), 1)
+''')
+s=one(f,s,'''                if: made != 0 && model\\parent != 0
+                    above :@byte''','''                rootless :int GraphTransfer\\arena_node_to_int_retained\\rootless(source_arena model)
+                if: made != 0 && rootless != 0
+                    sys.changeParent(made, (cast: (@KernelLmx) 0))
+                if: made != 0 && model\\parent != 0 && rootless = 0
+                    above :@byte''')
+s=one(f,s,'''            # 1 where the Structure stands under both `independent` and `immutable`: each is a Structure above it, or an empty one beside it or beside a Structure above it
+''','''            # 1 where the Structure is written in an `independent` block, blocks of other qualifiers between them or not, or beside an empty `independent`: a value made of it has no parent
+            rootless:
+                here :@KernelLmx node
+                while: here != 0 && here\\parent != 0
+                    cells :@@ (cast: (@@) here\\parent\\storage)
+                    at :size_t 0U
+                    while: at < length(here\\parent)
+                        beside :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: beside != 0 && beside != here
+                            word :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) beside))
+                            if: word != 0 && Printer\\arena_name_word\\equals(arena word "independent") != 0 && length(beside) = 0U
+                                return: 1
+                        at := at + 1U
+                    wrapping :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) here\\parent))
+                    if: wrapping = 0 || Modifiers\\arena_name_to_int\\modifier(arena wrapping) = 0
+                        return: 0
+                    if: Printer\\arena_name_word\\equals(arena wrapping "independent") != 0
+                        return: 1
+                    here := here\\parent
+                return: 0
+            # 1 where the Structure stands under both `independent` and `immutable`: each is a Structure above it, or an empty one beside it or beside a Structure above it
 ''')
 wr(f,s)
 print('merge-carry lies')

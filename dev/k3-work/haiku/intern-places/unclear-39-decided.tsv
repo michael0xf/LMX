@@ -1,0 +1,41 @@
+# n, file, line, class (find | make), the line that proves it (graph3p file:line), the reason; the class make is the intern class of catalog.tsv
+# the 39 unclear rows of unclear-39.tsv, decided by haiku (29 December 2026) from the uses in graph3p
+1	kernel/builder.lm2	2399	make	builder.lm2:2401 return: answer	returned: the name is the answer of marked
+2	kernel/interpreter.lm2	12161	make	interpreter.lm2:12163 return: named	returned
+3	kernel/unit.lm2	336	make	unit.lm2:352 if: target = 0 || ...; :355 target passed to includes	the target name is the key of the target table; absent, the walk takes the skip path
+4	kernel/unit.lm2	1071	make	unit.lm2:1072-1073 if: r0shown != 0; r0chars from r0shown\storage	the message text is read from the name; absent, the message is dropped (a text operation would replace it)
+5	kernel/unit.lm2	1539	make	unit.lm2:1539 return: Names\arena_bytes_count\intern	returned
+6	kernel/unit.lm2	2975	make	unit.lm2:2976-2977 if: shown != 0; shown_chars from shown\storage	the message text is read from the name (as row 4)
+7	kernel/unit.lm2	3133	make	unit.lm2:3134-3135 if: shown != 0; shown_chars from shown\storage	the message text is read from the name (as row 4)
+8	kernel/walk.lm2	2837	make	walk.lm2:2839 return: interned	returned
+9	kernel/walk.lm2	2996	make	walk.lm2:2996 return: Names\arena_bytes_count\intern	returned
+10	kernel/walk.lm2	6822	make	walk.lm2:6824 return: name	returned
+11	kernel/walk.lm2	8788	make	walk.lm2:8790-8792 if: kept = 0 return the fixed message; else return kept\storage	the answer is the name's own text; absent, the fixed message comes instead
+12	kernel/walk.lm2	9243	make	walk.lm2:9245 among(typed_word "Thread Message")	the word's characters are read by among; a 0 is not a word
+13	kernel/walk.lm2	12192	make	walk.lm2:12206 if: literal != 0 && length(literal) >= 2U	the literal's text is parsed; absent, the parse is skipped
+14	kernel/walk.lm2	12203	make	walk.lm2:12206 if: literal != 0 && length(literal) >= 2U	the literal's text is parsed; absent, the parse is skipped
+15	kernel/walk.lm2	14955	make	walk.lm2:15014 Names\arena_slot\lookup(arena cells + at) = colons	compared with a lookup that gives 0 for unnamed cells: an absent "::" would match them
+16	kernel/walk.lm2	14956	make	walk.lm2:15019 Names\arena_slot\lookup(arena given) = stars	as row 15 for "@"
+17	kernel/walk.lm2	19884	make	walk.lm2:19886 return: made	returned
+18	kernel/walk.lm2	24240	make	walk.lm2:24242 return: name	returned
+19	kernel/walk.lm2	25753	make	walk.lm2:25756 return: made	returned
+20	kernel/walk.lm2	26753	make	walk.lm2:26755 return: text_made	returned
+21	kernel/walk.lm2	27257	make	walk.lm2:27259 return: text_made	returned
+22	kernel/walk.lm2	27638	make	walk.lm2:27661 Names\arena_slot\lookup(arena held + j) = colons_word	compared with a lookup that gives 0 for unnamed cells (as row 15)
+23	kernel/walk.lm2	27738	make	walk.lm2:27740 return: header_word	returned
+24	kernel/walk.lm2	27757	make	walk.lm2:27759 return: record_word	returned
+25	kernel/walk.lm2	27770	make	walk.lm2:27772 return: text_made	returned
+26	kernel/walk.lm2	27967	make	walk.lm2:27969 return: made	returned
+27	kernel/walk.lm2	28012	make	walk.lm2:28026 if: Names\arena_slot\lookup(arena cells + seen) = colons	compared with a lookup that gives 0 for unnamed cells (as row 15)
+28	kernel/walk.lm2	28013	make	walk.lm2:28052 while: asked\kind = frame && asked\name = stars	compared with a name that may be 0: an absent "@" would match it
+29	kernel/walk.lm2	28090	make	walk.lm2:28093 return: joined	returned
+30	kernel/walk.lm2	30007	make	walk.lm2:30007 return: Names\arena_bytes_count\intern	returned
+31	kernel/walk.lm2	31069	make	walk.lm2:31070-31071 if: kept != 0; words from kept\storage	the refusal's words are the name's text; absent, the words are lost
+32	kernel/walk.lm2	31474	find	walk.lm2:31497 if: group_word != 0 && group_word != passed_word	passed_word is only compared with a non-zero group name; absent, the answer is the same (no group holds it); the only uses are 31474 and 31497
+33	kernel/walk.lm2	31510	make	walk.lm2:31511-31512 if: grp_kept != 0; grp_words from grp_kept\storage	the refusal's words are the name's text (as row 31)
+34	kernel/walk.lm2	32056	make	walk.lm2:32057 if: member = 0 return the note "An index named by a name..."	absent, the walk gives another answer (the note)
+35	kernel/walk.lm2	32239	make	walk.lm2:32241 return: text_made	returned
+36	kernel/walk.lm2	33955	make	walk.lm2:33970 Names\arena_slot\lookup(arena under_cells + below) = returns	compared with a lookup that gives 0 for unnamed cells (as row 15)
+37	kernel/walk.lm2	37154	find	walk.lm2:37148 if: element_name != 0; :37154 intern(...) = element_name	compared only with the non-zero element_name: an absent spelling is not it, and the answer is the same
+38	kernel/walk.lm2	37161	find	walk.lm2:37160 element_name != 0; :37161 if: intern(...) = element_name	as row 37
+39	kernel/walk.lm2	41574	make	walk.lm2:41577 holder := word	the word becomes the holder of the Structure's cells: it must be a name of the graph

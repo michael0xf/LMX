@@ -29,3 +29,5 @@ Judges: a copy and a made Thread read their own data; the table answers as befor
 
 - The order of chunks under T1's arena of the program (fifth).
 - A program built over the kernel: one table of bases or two.
+
+**coder's slice 1a (order of fields), the same kind of addressing:** target known at translation (a local declared `@S`): the offset from S, a translation constant; target known only at run (parameter, reassigned local, element, graph field, result): the field is found by name once a target, the found address and the target are held in the frame, found again when the target changes (the rule of 26 December). Nothing is written into the graph. The place stays «instance address + offset».

@@ -1,0 +1,13 @@
+# prepare: program af79e83b0e8d5bea (prepare program af79e83b0e8d5bea built by the given tool (tool a8cc7134bece8928) in 28 s (key 2bebf696ea357de8); table 29 s)
+fx_array	PASS
+fx_array_letter	PASS
+fx_library_foldl	REFUSED the tool's exit 11: a failure of the method called is neither caught nor declared in the throws of the caller FxCallFailure
+fx_library_names	REFUSED the tool's exit 15: a step after a call through a field that holds a method Digits
+fx_library_names_count	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. FxKernelFailure
+fxk_accepts	PASS
+fxk_accepts_model	PASS
+fxk_fieldnames	PASS
+fxk_frameslot	PASS
+fxk_not_imported	PASS
+fxk_raise	PASS
+fxk_signature	PASS

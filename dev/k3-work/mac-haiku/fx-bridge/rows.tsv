@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+small_foldl	small_foldl.lm2	Probe\run	0	fx refusal 1, small
+small_foldl_letter	small_foldl_letter.lm2	-	0	interpreter twin
+small_count	small_count.lm2	Probe\run	0	fx refusal 3, small
+small_count_letter	small_count_letter.lm2	-	0	interpreter twin

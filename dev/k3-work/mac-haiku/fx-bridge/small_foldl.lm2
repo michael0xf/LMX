@@ -1,0 +1,13 @@
+# fx refusal 1, small (mac-haiku for opus): a failure of the method called is neither caught nor declared in the caller.
+# The book (LMX_semantics.en.md:1817): a caller provides a catch or declares the propagation in its own throws, else the call is rejected.
+Fail:
+    return: int
+    run:
+        throws: Bad
+        throw: Bad()
+        return: 1
+Probe:
+    return: int
+    run:
+        x :int Fail\run()
+        return: x

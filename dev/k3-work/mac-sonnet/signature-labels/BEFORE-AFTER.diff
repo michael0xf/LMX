@@ -1,0 +1,277 @@
+--- was/L2_spec_en.md
++++ now/L2_spec_en.md
+@@ -481,3 +481,3 @@
+-A signature-constrained callable keeps the established public-label-to-position
+-mapping. Names may label explicit actuals, but neither names nor defaults reorder
+-or change the signature's type positions. Defaults, requiredness, `context` policy
++A call through a signature is by position: the signature gives the input types in
++order and the result type, its names take no part (as in C), and a named actual there is
++refused. Neither names nor defaults reorder the type positions. Defaults, requiredness, `context` policy
+--- was/L2_spec_ru.md
++++ now/L2_spec_ru.md
+@@ -495,3 +495,3 @@
+-Указатель с ограничением сигнатуры сохраняет принятое отображение публичных
+-меток в позиции. Имена могут обозначать actual, но имена и defaults не меняют
+-и не переставляют типовые позиции сигнатуры. Defaults, requiredness,
++Вызов через сигнатуру идёт по позиции: из сигнатуры берутся типы входов по порядку
++и тип результата, имена не участвуют (как в C), именованный аргумент там
++отвергается. Имена и defaults не переставляют типовые позиции. Defaults, requiredness,
+--- was/LMX_semantics.en.md
++++ now/LMX_semantics.en.md
+@@ -550 +550 @@
+-Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and a signature-constrained reference also applies its public-label/position map. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
++Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and through a signature-constrained reference the actuals are given by position alone. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
+@@ -1798 +1798 @@
+-`sumPtr(a := 2, b := 3)` calls the selected implementation through its positional signature and yields 5. Direct `SumContext\sum(a := 2, b := 3)` uses its own input labels. Formal names may support explicit named-actual mapping, but do not enter type equality or reorder types to make a match. Defaults, requiredness, context input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
++`sumPtr(2 3)` calls the selected implementation through its positional signature and yields 5; `sumPtr(a := 2, b := 3)` is refused: through a signature there are no names. Direct `SumContext\sum(a := 2, b := 3)` uses its own input names. Formal names do not enter type equality or reorder types to make a match. Defaults, requiredness, context input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
+@@ -1834 +1834 @@
+-#### Public labels and the candidate's own contract
++#### The names of a signature are ignored
+@@ -1836 +1836,2 @@
+-On a call through a reference constrained by a signature, the signature's formal names are the public labels of explicit actuals. Normal positional/named mapping first identifies a signature position; that position maps to the candidate input at the same index. The candidate's own names are used by direct calls and are not fallback aliases of the public interface. Actual expressions evaluate once. Declaration-form actuals use that same external map without changing the preserved form's internal name ([declaration arguments](#declaration-arguments)).
++<!-- the redaction of 3 December with «public labels» is withdrawn by the author's words of 1 December: the names in a signature are wholly ignored -->
++From the description given to `::` only the types are taken, in their order, as if it were a list of types. The names written there are ignored entirely, as in C; nested Structures are ignored too. A call through a pointer therefore passes its arguments by position.
+@@ -1858 +1859 @@
+-In CODE, `chosen(text := "x", count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x", n := 3)` is also valid. Direct `Reordered\select(count := 3, text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
++`chosen(3 "x")` gives `n` the value `3` and `s` the string, and the method returns `3`. The names `count` and `text` tell a reader what the positions mean and take no part in the call: `chosen(text := "x", count := 3)` is refused on both roads, because a call through a pointer has no names to match an argument by. A direct call uses the names of `First`: `First\select(s := "x", n := 3)`.
+@@ -1859,0 +1861,2 @@
++Swapping the types in `First` would break the match. The signature requires `int` first, then `[]char`. For two inputs of type `int`, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.
++
+@@ -1862 +1865 @@
+-Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature labels. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
++Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature's names. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
+@@ -1896 +1899 @@
+-A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position; direct calls use the candidate's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
++A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference such an actual is refused: actuals there go by position alone ([the names of a signature are ignored](#fn-public-labels)); direct calls use the method's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
+@@ -1939 +1942 @@
+-For a method with reference inputs `a`, then `b`, `g(b :int producer())` supplies the declaration Structure to **`a`**, even though a receiving input named `b` exists. Its internal name is still `b`; `producer()` has not run. A following unnamed argument uses the next position normally. To put that same form into `b`, write `g(b := b :int producer())`. The outer name selects `b`; changing the internal name to `item` changes the retained declaration, not the selected receiving variable. Through a signature-constrained reference, only the ordinary outer actual name uses the public-label-to-position map.
++For a method with reference inputs `a`, then `b`, `g(b :int producer())` supplies the declaration Structure to **`a`**, even though a receiving input named `b` exists. Its internal name is still `b`; `producer()` has not run. A following unnamed argument uses the next position normally. To put that same form into `b`, write `g(b := b :int producer())`. The outer name selects `b`; changing the internal name to `item` changes the retained declaration, not the selected receiving variable. Through a signature-constrained reference no named form is passed: there are positions alone.
+@@ -2007 +2010 @@
+-#### Required observations A01–G01: declaration arguments, import and signature labels
++#### Required observations A01–G01: declaration arguments, import and a call through a signature
+@@ -2089 +2092 @@
+-A signature-constrained pointer maps its public labels to the known target positions and checks their ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
++A call through a signature-constrained pointer is by position and checks the ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
+@@ -2145 +2148 @@
+-| C27 | `chosen(text := "x", count := 3)` from the section on public labels | The supply through the external labels of the signature; candidate `n = 3`, `s = "x"`; the result 3 |
++| C27 | `chosen(text := "x", count := 3)` from the section on a call through a signature | Refused by words on both roads: through a signature there are no names; `chosen(3 "x")` yields 3 |
+@@ -2151 +2154 @@
+-| C33 | The signature label `x`, the real name of the candidate `y`; the caller has only `x` | The signature label by itself creates no autofill for `y` |
++| C33 | The signature's name `x`, the candidate's real name `y`; the caller has only `x` | The signature's name fills nothing: through a signature the actuals go by position |
+@@ -2618 +2621 @@
+-Public-label-to-position mapping is resolved while preparing a known call without reordering argument effects. A prepared direct call uses ordinary parameters and required hidden arguments without retraversing the graph or packing every argument into a graph frame. The program's explicit graph accesses continue to work.
++Through a signature the actuals take their positions as written, and this is settled while preparing a known call without reordering argument effects. A prepared direct call uses ordinary parameters and required hidden arguments without retraversing the graph or packing every argument into a graph frame. The program's explicit graph accesses continue to work.
+@@ -4066 +4069 @@
+-Written public parameter names retain the current named-actual-to-position map.
++Parameter names written in a signature take no part in a call: through a signature the actuals go by position.
+@@ -4388 +4391 @@
+-the public names of actuals are mapped to positions by the earlier rules, and
++the actuals go by position, and
+--- was/LMX_semantics.ru.md
++++ now/LMX_semantics.ru.md
+@@ -1757 +1757 @@
+-`sumPtr(a := 2, b := 3)` вызывает выбранную реализацию через позиционную сигнатуру и даёт 5. Прямой `SumContext\sum(a := 2, b := 3)` использует собственные метки входов. Имена формалов могут служить явному именованному отображению актуалов, но не входят в равенство типов и не переставляют типы для совпадения. Значения по умолчанию, `required`, правила `context` и тело принадлежат выбранной реализации, а не произвольному шаблону сигнатуры. У сигнатуры нет собственного исполнимого тела и native-входа.
++`sumPtr(2 3)` вызывает выбранную реализацию через позиционную сигнатуру и даёт 5; `sumPtr(a := 2, b := 3)` отвергается: через сигнатуру имён нет. Прямой `SumContext\sum(a := 2, b := 3)` использует собственные имена входов. Имена формалов не входят в равенство типов и не переставляют типы для совпадения. Значения по умолчанию, `required`, правила `context` и тело принадлежат выбранной реализации, а не произвольному шаблону сигнатуры. У сигнатуры нет собственного исполнимого тела и native-входа.
+@@ -1793 +1793 @@
+-#### Публичные метки и собственный контракт кандидата
++#### Имена сигнатуры игнорируются
+@@ -1795 +1795,2 @@
+-При вызове через ссылку, ограниченную сигнатурой, формальные имена сигнатуры являются публичными метками явных фактических аргументов. Обычное позиционное и именованное отображение сначала определяет позицию сигнатуры; эта позиция отображается на вход кандидата с тем же индексом. Собственные имена кандидата используются прямыми вызовами и не являются запасными псевдонимами публичного интерфейса. Фактические выражения вычисляются один раз. Фактические аргументы в форме объявления используют то же внешнее отображение, не меняя внутреннего имени сохранённой формы ([аргументы в форме объявления](#declaration-arguments)).
++<!-- редакция 3 декабря с «публичными метками» снята по слову автора от 1 декабря: имена в сигнатуре полностью игнорируются -->
++Из описания, данного `::`, берутся только типы, по порядку, как будто это перечисление типов. Записанные там имена полностью игнорируются, как в C; вложенные структуры тоже игнорируются. Поэтому вызов через указатель передаёт аргументы по позиции.
+@@ -1817 +1818 @@
+-В CODE `chosen(text := "x", count := 3)` отображает text на позицию 2 (`s`) и count на позицию 1 (`n`) и возвращает 3. Прямой вызов `First\select(s := "x", n := 3)` также допустим. Прямой вызов `Reordered\select(count := 3, text := "x")` может быть допустим, но присваивание этого вызываемого `chosen` завершается ошибкой: `[Array<char>, int]` не совпадает с `[int, Array<char>]`. Если бы оба типа были `int`, переименованные или переставленные метки не изменили бы позиционного отображения: публичные `a=1, b=2` по-прежнему попадают в позиции кандидата 1 и 2.
++`chosen(3 "x")` даёт `n` значение `3`, а `s` — строку, и метод возвращает `3`. Имена `count` и `text` поясняют читателю смысл позиций и в вызове не участвуют: `chosen(text := "x", count := 3)` отвергается на обеих дорогах, потому что у вызова через указатель нет имён, по которым сопоставить аргумент. Прямой вызов использует имена из `First`: `First\select(s := "x", n := 3)`.
+@@ -1818,0 +1820,2 @@
++Если переставить типы входов в `First`, кандидат перестанет соответствовать сигнатуре. Она требует сначала `int`, затем `[]char`. У двух входов типа `int` перестановка имён совместимость сохранит. При передаче по-прежнему первая позиция соответствует первой, вторая — второй.
++
+@@ -1821 +1824 @@
+-Сопоставление сигнатур извлекает форму типа; оно не переносит из шаблона ни значений по умолчанию, ни требований обязательности, ни throw, ни политики выполнения. `StepSignature :: (step :int 1)` описывает один вход int и отсутствие результата, но его 1 не становится значением по умолчанию кандидата. Совместимый кандидат с обязательным входом может отвергнуть опущенный фактический аргумент, несмотря на положительное сопоставление сигнатур; скрытое автозаполнение не может спасти его во время выбора. После явной подстановки неявное связывание использует реальные имена кандидата, его объявления и принимающее разрешение `context`, а не метки сигнатуры. Положительное сравнение сигнатур никогда не доказывает идентичность алгоритмов или допустимость каждого будущего набора фактических аргументов.
++Сопоставление сигнатур извлекает форму типа; оно не переносит из шаблона ни значений по умолчанию, ни требований обязательности, ни throw, ни политики выполнения. `StepSignature :: (step :int 1)` описывает один вход int и отсутствие результата, но его 1 не становится значением по умолчанию кандидата. Совместимый кандидат с обязательным входом может отвергнуть опущенный фактический аргумент, несмотря на положительное сопоставление сигнатур; скрытое автозаполнение не может спасти его во время выбора. После явной подстановки неявное связывание использует реальные имена кандидата, его объявления и принимающее разрешение `context`, а не имена сигнатуры. Положительное сравнение сигнатур никогда не доказывает идентичность алгоритмов или допустимость каждого будущего набора фактических аргументов.
+@@ -1855 +1858 @@
+-Самостоятельный фактический аргумент `a := value` выбирает формальный `a` и поставляет правую часть по его принимающему контракту. Через ссылку, ограниченную сигнатурой, `a` является публичной меткой этой сигнатуры и отображается на позицию кандидата; прямые вызовы используют собственные имена кандидата. `f(a := a(5))` вычисляет явный внутренний вызов один раз. Обычный фактический аргумент `a(5)` или `a: 5` — это вызов, результат которого поставляется позиционно, а не именованный фактический аргумент лишь потому, что его головная часть совпадает с формальным. Простое имя вызываемого — это ссылка, и оно ничего не вызывает.
++Самостоятельный фактический аргумент `a := value` выбирает формальный `a` и поставляет правую часть по его принимающему контракту. Через ссылку, ограниченную сигнатурой, такой аргумент отвергается: там передают только по позиции ([вызов имена сигнатуры игнорируются](#fn-public-labels)); прямые вызовы используют собственные имена метода. `f(a := a(5))` вычисляет явный внутренний вызов один раз. Обычный фактический аргумент `a(5)` или `a: 5` — это вызов, результат которого поставляется позиционно, а не именованный фактический аргумент лишь потому, что его головная часть совпадает с формальным. Простое имя вызываемого — это ссылка, и оно ничего не вызывает.
+@@ -1898 +1901 @@
+-Для получателя со входами-ссылками `a`, затем `b`, вызов `g(b :int producer())` подаёт Structure объявления в **`a`**, хотя принимающий вход с именем `b` существует. Его внутреннее имя по-прежнему `b`; `producer()` не выполнялся. Следующий безымянный аргумент нормально использует следующую позицию. Чтобы поместить ту же форму в `b`, пишут `g(b := b :int producer())`. Внешнее имя выбирает `b`; смена внутреннего имени на `item` меняет сохраняемое объявление, но не выбранную принимающую переменную. Через ссылку, ограниченную сигнатурой, отображение «публичная метка → позиция» использует только обычное внешнее имя фактического аргумента.
++Для получателя со входами-ссылками `a`, затем `b`, вызов `g(b :int producer())` подаёт Structure объявления в **`a`**, хотя принимающий вход с именем `b` существует. Его внутреннее имя по-прежнему `b`; `producer()` не выполнялся. Следующий безымянный аргумент нормально использует следующую позицию. Чтобы поместить ту же форму в `b`, пишут `g(b := b :int producer())`. Внешнее имя выбирает `b`; смена внутреннего имени на `item` меняет сохраняемое объявление, но не выбранную принимающую переменную. Через ссылку, ограниченную сигнатурой, именованная форма не передаётся: там только позиции.
+@@ -1966 +1969 @@
+-#### Требуемые наблюдения A01–G01: аргументы-объявления, import и метки сигнатуры
++#### Требуемые наблюдения A01–G01: аргументы-объявления, import и вызов через сигнатуру
+@@ -2048 +2051 @@
+-Указатель с требованием сигнатуры отображает публичные метки на известные позиции цели и проверяет упорядоченные требования типов. Имена и defaults цель не выбирают. Native-варианты разрешённого вызова используют прежнюю диспетчеризацию исполнения; это не языковые перегрузки.
++Через указатель с требованием сигнатуры аргументы передаются только по позиции; проверяются упорядоченные требования типов. Имена и defaults цель не выбирают. Native-варианты разрешённого вызова используют прежнюю диспетчеризацию исполнения; это не языковые перегрузки.
+@@ -2104 +2107 @@
+-| C27 | `chosen(text := "x", count := 3)` из раздела о публичных метках сигнатуры | Подача через внешние метки сигнатуры; candidate n = 3, s = "x"; результат 3 |
++| C27 | `chosen(text := "x", count := 3)` из раздела о вызове через сигнатуру | Отказ словами на обеих дорогах: через сигнатуру имён нет; `chosen(3 "x")` даёт 3 |
+@@ -2110 +2113 @@
+-| C33 | Метка сигнатуры x, реальное имя кандидата y; caller содержит только x | Метка сигнатуры сама по себе не создаёт autofill для y |
++| C33 | Имя в сигнатуре x, реальное имя кандидата y; caller содержит только x | Имя в сигнатуре ничего не заполняет: через сигнатуру передают только по позиции |
+@@ -3962 +3965 @@
+-Записанные публичные имена параметров сохраняют текущее отображение именованных фактических аргументов на позиции. Синтетические метки вроде `p0` — локальные метки представления, а не дополнительная идентичность типа. Именованное вызываемое с другими именами параметров по-прежнему подходит по существующему позиционному правилу. Ни одна из форм не становится исполняемой лишь оттого, что описывает сигнатуру, а существующая диспетчеризация именованной сигнатуры и call не меняется.
++Имена параметров, записанные в сигнатуре, в вызове не участвуют: через сигнатуру аргументы передают по позиции. Синтетические метки вроде `p0` — локальные метки представления, а не дополнительная идентичность типа. Именованное вызываемое с другими именами параметров по-прежнему подходит по существующему позиционному правилу. Ни одна из форм не становится исполняемой лишь оттого, что описывает сигнатуру, а существующая диспетчеризация именованной сигнатуры и call не меняется.
+@@ -4197 +4200 @@
+-Значения по умолчанию не берутся из произвольного именованного шаблона сигнатуры: шаблон не заменяет правил фактического кандидата. При вызове через именованное требование публичные имена фактических аргументов отображаются на позиции по прежним правилам, а разрешённое автозаполнение использует собственные имена и объявления кандидата, а не случайные `pN` генератора. `Name :: DATA` и `->` остаются описаниями одного вида сигнатуры; публичный `fn` не возвращается; существующее отношение именованной сигнатуры с `call` не переписывается.
++Значения по умолчанию не берутся из произвольного именованного шаблона сигнатуры: шаблон не заменяет правил фактического кандидата. При вызове через именованное требование фактические аргументы передаются по позиции, а разрешённое автозаполнение использует собственные имена и объявления кандидата, а не случайные `pN` генератора. `Name :: DATA` и `->` остаются описаниями одного вида сигнатуры; публичный `fn` не возвращается; существующее отношение именованной сигнатуры с `call` не переписывается.
+--- was/LMX_semantics_guide.en.md
++++ now/LMX_semantics_guide.en.md
+@@ -613 +613 @@
+-may differ from the signature's a/b. A call through the typed reference uses its public labels:
++may differ from the signature's a/b. A call through the typed reference goes by position; the names of the signature take no part in it, and lhs/rhs are not names for calls through sumPtr:
+@@ -616 +616 @@
+-sumPtr(b := 3, a := 2)
++sumPtr(2 3)
+@@ -620,2 +620,2 @@
+-Both return 5. The first maps b → position 2 → rhs and a → position 1 → lhs. Each RHS is evaluated once in written
+-order, so a call that supplies effectful b before a keeps that effect order. Naming at the current formal position
++Both return 5. `sumPtr(b := 3, a := 2)` is refused: through a signature there is no name to match. In the direct call each RHS
++is evaluated once in written order, so a call that supplies an effectful `rhs` first keeps that effect order. Naming at the current formal position
+@@ -623 +622,0 @@
+-The map does not rename the candidate or give its own formal names a second public alias.
+@@ -655 +654 @@
+-PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context, `priorityCall(name := "+")` maps name to the candidate's query. Ordinary `satisfies` with PrioritiesTemplate matches used fields by name. If the receiving expression uses `name`, PriorityProvider's `query` does not meet that requirement even though lookup's signature matches. When Consumer explicitly calls lookup, the requirements of that call are checked at every accessed nesting level. The template does not replace the selected method's parent.
++PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context, `priorityCall("+")` passes `"+"` to the candidate's query; `priorityCall(name := "+")` is refused. Ordinary `satisfies` with PrioritiesTemplate matches used fields by name. If the receiving expression uses `name`, PriorityProvider's `query` does not meet that requirement even though lookup's signature matches. When Consumer explicitly calls lookup, the requirements of that call are checked at every accessed nesting level. The template does not replace the selected method's parent.
+@@ -715 +714 @@
+-A signature-constrained pointer maps its public labels to the known target positions and checks their ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
++A call through a signature-constrained pointer is by position and checks the ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
+@@ -1360 +1359 @@
+-labels may differ, but count, order, complete requirements and the result must
++names may differ, but count, order, complete requirements and the result must
+--- was/LMX_semantics_guide.ru.md
++++ now/LMX_semantics_guide.ru.md
+@@ -617 +617 @@
+-lhs/rhs могут отличаться от a/b сигнатуры. Вызов через типизированную ссылку использует её публичные имена:
++lhs/rhs могут отличаться от a/b сигнатуры. Вызов через типизированную ссылку идёт по позиции: имена a и b из сигнатуры в вызове не участвуют, а lhs и rhs не являются именами для вызовов через sumPtr:
+@@ -620 +620 @@
+-sumPtr(b := 3, a := 2)
++sumPtr(2 3)
+@@ -624,2 +624,2 @@
+-Оба вызова возвращают 5. Первое отображает b → позиция 2 → rhs, а a → позиция 1 → lhs. Каждая правая часть вычисляется
+-один раз в записанном порядке, поэтому вызов, который подаёт эффектный b раньше a, сохраняет этот порядок эффектов.
++Оба вызова возвращают 5. `sumPtr(b := 3, a := 2)` отвергается: через сигнатуру имени для сопоставления нет. В прямом вызове каждая правая часть
++вычисляется один раз в записанном порядке, поэтому вызов, который подаёт эффектный `rhs` первым, сохраняет этот порядок эффектов.
+@@ -627,2 +627 @@
+-после чего все фактические аргументы должны быть именованы. Отображение не переименовывает кандидата и не даёт его
+-собственным формальным именам второго публичного псевдонима.
++после чего все фактические аргументы должны быть именованы.
+@@ -662 +661 @@
+-PrioritySignature принимает lookup по его единственному входу `Array<char>` и результату int. В исполняемом контексте `priorityCall(name := "+")` отображает name на query кандидата. Обычный `satisfies` с PrioritiesTemplate сопоставляет используемые поля по именам. Если принимающее выражение использует `name`, поле `query` в PriorityProvider не выполняет это требование, хотя сигнатура lookup совпадает. При явном обращении Consumer к lookup проверяются требования этого вызова на всех затронутых уровнях вложенности. Шаблон не подменяет родителя выбранного метода.
++PrioritySignature принимает lookup по его единственному входу `Array<char>` и результату int. В исполняемом контексте `priorityCall("+")` передаёт `"+"` в query кандидата; `priorityCall(name := "+")` отвергается. Обычный `satisfies` с PrioritiesTemplate сопоставляет используемые поля по именам. Если принимающее выражение использует `name`, поле `query` в PriorityProvider не выполняет это требование, хотя сигнатура lookup совпадает. При явном обращении Consumer к lookup проверяются требования этого вызова на всех затронутых уровнях вложенности. Шаблон не подменяет родителя выбранного метода.
+@@ -721 +720 @@
+-Указатель с требованием сигнатуры отображает публичные метки на известные позиции цели и проверяет упорядоченные требования типов. Имена и defaults цель не выбирают. Native-варианты разрешённого вызова используют прежнюю диспетчеризацию исполнения; это не языковые перегрузки.
++Через указатель с требованием сигнатуры аргументы передаются только по позиции; проверяются упорядоченные требования типов. Имена и defaults цель не выбирают. Native-варианты разрешённого вызова используют прежнюю диспетчеризацию исполнения; это не языковые перегрузки.
+@@ -1328 +1327 @@
+-описания сигнатур с одним позиционным правилом совместимости: метки входов могут различаться, но число, порядок,
++описания сигнатур с одним позиционным правилом совместимости: имена входов могут различаться, но число, порядок,
+--- was/implementation-notes.en.md
++++ now/implementation-notes.en.md
+@@ -109,2 +109,2 @@
+-even if a direct named call could supply its parameters in another order. A reference constrained
+-by a signature accepts its public actual labels and maps positions to the candidate. Defaults,
++even if a direct named call could supply its parameters in another order. Through a reference constrained
++by a signature the actuals are given by position alone. Defaults,
+--- was/implementation-notes.ru.md
++++ now/implementation-notes.ru.md
+@@ -103,2 +103,2 @@
+-его параметры в другом порядке. Ссылка, ограниченная сигнатурой, принимает публичные фактические метки сигнатуры и сопоставляет
+-позиции с кандидатом. Значения по умолчанию, признак required, throws и скрытое связывание остаются теми же, что у
++его параметры в другом порядке. Через ссылку, ограниченную сигнатурой, аргументы передают
++только по позиции. Значения по умолчанию, признак required, throws и скрытое связывание остаются теми же, что у
+--- was/kernel-implementation.en.md
++++ now/kernel-implementation.en.md
+@@ -710,3 +710,3 @@
+-A signature-constrained callable keeps the established public-label-to-position
+-mapping. Names may label explicit actuals, but neither names nor defaults reorder
+-or change the signature's type positions. Defaults, requiredness, `context` policy
++A call through a signature is by position: the signature gives the input types in
++order and the result type, its names take no part (as in C), and a named actual there is
++refused. Neither names nor defaults reorder the type positions. Defaults, requiredness, `context` policy
+@@ -805,2 +805,2 @@
+-supply or replace another input's description by name. Only the written outer actual label uses
+-the public-name/position map through signature interfaces. Interpreter reception and native lowering
++supply or replace another input's description by name. Through a signature interface there are no names:
++actuals go by position alone. Interpreter reception and native lowering
+@@ -1020 +1020 @@
+-**What the kernel does not do yet.** The start puts the words, each as a separate
++**What the kernel does not do yet.** Kernels 232 and 233 still accept the signature's names in a call through a signature ([the names of a signature are ignored](LMX_semantics.en.md#fn-public-labels)); this goes away after 233. The start puts the words, each as a separate
+@@ -1242,2 +1242,2 @@
+-must retain the common semantics of §6.3. The signature public-label-to-position map can be resolved
+-before emission without searching names at every native call or reordering actual effects.
++must retain the common semantics of §6.3. Through a signature the actuals take their positions as written:
++nothing is mapped at the native call and no actual effect is reordered.
+--- was/kernel-implementation.ru.md
++++ now/kernel-implementation.ru.md
+@@ -772 +772 @@
+-сохраняет форму, а не как вызов, исполняемый при передаче аргумента. Объявление — обычный фактический аргумент-Structure, а не вычисленное значение его инициализатора. Без внешнего именованного присваивания оно подаётся на текущий позиционный вход по обычному допуску. Внешнее `formal := declaration` выбирает этот формальный параметр и подаёт ту же целую форму. Внутреннее объявленное имя среди принимающих входов не ищется никогда, даже если оно совпадает с одним из них, не перенаправляет позиционную подачу и не заменяет описание другого входа по имени. Отображение публичных имён и позиций через интерфейсы сигнатур использует только записанная внешняя метка фактического аргумента. У приёма в интерпретаторе и нативного понижения нет ветви «найденное имя / отсутствующее имя» для внутреннего имени объявления. Общая последовательность аргументов и парсер сохраняются; передача формы DATA не выполняет инициализатор.
++сохраняет форму, а не как вызов, исполняемый при передаче аргумента. Объявление — обычный фактический аргумент-Structure, а не вычисленное значение его инициализатора. Без внешнего именованного присваивания оно подаётся на текущий позиционный вход по обычному допуску. Внешнее `formal := declaration` выбирает этот формальный параметр и подаёт ту же целую форму. Внутреннее объявленное имя среди принимающих входов не ищется никогда, даже если оно совпадает с одним из них, не перенаправляет позиционную подачу и не заменяет описание другого входа по имени. Через интерфейс сигнатуры имён нет: фактические аргументы там идут только по позиции. У приёма в интерпретаторе и нативного понижения нет ветви «найденное имя / отсутствующее имя» для внутреннего имени объявления. Общая последовательность аргументов и парсер сохраняются; передача формы DATA не выполняет инициализатор.
+@@ -939 +939 @@
+-**Чего ядро пока не делает.** При запуске слова, каждое отдельным текстом, и окружение кладутся в запись запуска Thread `{mainArgs, environment}` и как LMX не читаются. Взять первый Message программа не может, потому что `receive` ещё не написан как форма программы; послать финальный она тоже не может. Код выхода сегодня — выходное значение корня. Основной алгоритм актора, который программа создала через `sys.thread`, после возврата заново не запускается: по норме он запускается на каждом ходу, пока его собственный код не поставит `success := 1` ([норма](../../html/LMX_semantics.ru.md#lifecycle)).
++**Чего ядро пока не делает.** Ядра 232 и 233 ещё принимают имена сигнатуры в вызове через сигнатуру ([имена сигнатуры игнорируются](LMX_semantics.ru.md#fn-public-labels)); это уходит после 233. При запуске слова, каждое отдельным текстом, и окружение кладутся в запись запуска Thread `{mainArgs, environment}` и как LMX не читаются. Взять первый Message программа не может, потому что `receive` ещё не написан как форма программы; послать финальный она тоже не может. Код выхода сегодня — выходное значение корня. Основной алгоритм актора, который программа создала через `sys.thread`, после возврата заново не запускается: по норме он запускается на каждом ходу, пока его собственный код не поставит `success := 1` ([норма](../../html/LMX_semantics.ru.md#lifecycle)).
+@@ -1134,3 +1134,3 @@
+-контракт, включая скрытые режимы места. Прямые варианты C и мосты должны сохранять общую семантику §6.3. Отображение
+-публичной метки сигнатуры в позицию можно разрешить до выдачи, без поиска имён при каждом native-вызове и без переупорядочения
+-эффектов фактических аргументов.
++контракт, включая скрытые режимы места. Прямые варианты C и мосты должны сохранять общую семантику §6.3. Через сигнатуру
++аргументы занимают позиции в написанном порядке: на native-вызове ничего не сопоставляется, и эффекты фактических аргументов
++не переупорядочиваются.
+--- was/patterns/LMX_regression_examples.to_fable.en.md
++++ now/patterns/LMX_regression_examples.to_fable.en.md
+@@ -73 +73 @@
+-An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Named actuals through that requirement use its public labels and then map by position to the real candidate.
++An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Through that requirement actuals go by position alone; a named actual there is refused.
+@@ -400 +400 @@
+-### B-10 — Named-signature external labels map by position, even when candidate names are swapped
++### B-10 — Through a signature the actuals go by position, even when candidate names are swapped
+@@ -415 +415 @@
+-        return: chosen(left := 2, right := 7)
++        return: chosen(2 7)
+@@ -418 +418 @@
+-Expect **27**, not 72. The signature's `left` is external position 1, which maps to candidate `right`; signature `right` maps to candidate `left`. A direct `Backend\encode(left := 2, right := 7)` returns **72** because it uses the candidate's own labels.
++Expect **27**, not 72: position 1 is the candidate's `right`, position 2 its `left`; the signature's names take no part. `chosen(left := 2, right := 7)` is refused. A direct `Backend\encode(left := 2, right := 7)` returns **72** because it uses the candidate's own names.
+@@ -422 +422 @@
+-**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [public labels](../LMX_semantics.en.md#fn-public-labels); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
++**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [a call through a signature](../LMX_semantics.en.md#fn-public-labels).
+@@ -424 +424 @@
+-### B-11 — A signature supplies type shape and public labels, not its default
++### B-11 — A signature supplies type shape, not names and not its default
+@@ -439 +439 @@
+-        int: a := chosen(), b := chosen(publicValue := 0)
++        int: a := chosen(), b := chosen(0)
+@@ -443 +443 @@
+-Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
++Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(publicValue := 0)` and `chosen(actualValue := 3)`: through a signature there are no names; direct `Backend\read(actualValue := 3)` returns 3.
+@@ -445 +445 @@
+-Variant with `required: context: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
++Variant with `required: context: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. `chosen(3)` passes the actual explicitly, by position.
+--- was/patterns/LMX_Fn_Receivers/src/regex/support.lmx
++++ now/patterns/LMX_Fn_Receivers/src/regex/support.lmx
+@@ -190 +190 @@
+-        return: pattern(source := source, position := position, captures := captures)
++        return: pattern(source position captures)
+--- was/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx
++++ now/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx
+@@ -56 +56 @@
+-        sys.assert(oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples) = 9)
++        sys.assert(oldStyle(9 2.0 @FxFnReadySamples) = 9)
+--- was/patterns/LMX_Fn_Receivers/examples/fn_equivalence.lmx
++++ now/patterns/LMX_Fn_Receivers/examples/fn_equivalence.lmx
+@@ -27 +27 @@
+-        sys.assert(acceptsGenerated(amount := 2, factor := 1.5, suffix := "abc") = 6.0)
++        sys.assert(acceptsGenerated(2 1.5 "abc") = 6.0)
+@@ -45 +45 @@
+-        oldAcceptsNewProcedure(amount := 3, suffix := "xy")
++        oldAcceptsNewProcedure(3 "xy")
+--- was/comparision/haskell_comparision/source/lmx/H02.lm3
++++ now/comparision/haskell_comparision/source/lmx/H02.lm3
+@@ -13 +13 @@
+-        return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
++        return: selected(2 7) * 100 + Candidate\encode(a := 2, b := 7)
+--- was/comparision/haskell_comparision/source/lmx/procedural/H02.lm3
++++ now/comparision/haskell_comparision/source/lmx/procedural/H02.lm3
+@@ -14 +14 @@
+-            first := selected(a := 2, b := 7)
++            first := selected(2 7)
+--- was/examples/array_expressions/matrix_bridge_models.lm3
++++ now/examples/array_expressions/matrix_bridge_models.lm3
+@@ -19 +19 @@
+-        view\access := reverseAxisAccess(array := @values, axis := 1)
++        view\access := reverseAxisAccess(@values 1)

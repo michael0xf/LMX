@@ -34,3 +34,17 @@ Calls of methods of other modules by name are not places. Not looked at: the int
 So a climb is almost never a data read: it fetches the callee's own graph (its identity), which no hidden formal carries today (the caller is not inside the callee's module).
 
 **Way 3 at the outermost caller**: the pointers come from the owner itself — its own locals, passed by address or as they are (e.g. `Types_arena_to_int_start` passes its own `arena, meta, …`); no climb and no lookup at the entry.
+
+## What the methods that receive `lm0_graph` do with it (`graphuse.py`, the same C)
+
+| class | methods |
+| --- | --- |
+| 1. nothing | 5 |
+| 2. only hands a graph (its own or a climbed one) to a callee | 41 |
+| 3. reads a place through it | 2 (`Tool_arena_launch_run`, `Tool_arena_recipe_sources_program_produc`) |
+| 4. hands it to the kernel as a value | 0 |
+
+48 methods receive it; after the closure over the handing (a method that hands to one that needs it needs it too) **3 of 48 need it**.
+
+**What breaks if the first actual is passed only where needed** (by reading, not tried): (a) a call through a pointer with a signature: all methods behind one signature must take the same first actual, so «needs graph» is a property of the SIGNATURE (any implementor needs → all take); (b) the interpreter's thunks and the shape keys carry the word `G` for the graph: the thunk of a method without it must not pass it; (c) `sys.translate` (SLJIT) builds calls by the same key; (d) a method compiled with the kernel fixes its ABI at the kernel's build: a program calling it must read the mark from the stored kernel, not decide it again.
+**Instructions saved per such call, an ESTIMATE**: three `up()` and three index reads, not inlined under TinyCC, about 40-70 instructions a call; not measured.

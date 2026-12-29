@@ -4527,3 +4527,26 @@ instance's own copy; an `independent: immutable` branch → the same address in 
 declared `independent` asked as a column before the numbers go to him. For 233 (Opus's form, accepted): one walk of
 the used graph, a plan, n copies by it; the plan lives for ONE making (one declaration's n elements or one
 `sys.resize`), not across executions, since the graph may be changed between them.
+
+**Section 113, the written `independent` Model keeps its written parent; what merge «uses» (29 Dec ~07:50; Opus's two
+questions; the author's word to Opus on merge; D where marked; nothing run by me).**
+**(1) Astra's row `parent(source) = 0`.** Wrong as a row: the contract, docs/spec/LMX_semantics.en.md :1482 («A
+modifier takes effect when its written form is consumed under the method's contract. The parser itself retains
+`const`, `immutable`, `independent` and their arguments in the graph; it neither executes them, freezes the source
+node nor changes its parent»); 9.3.3 («создаёт корень с parent = 0… Parent существующего объекта он не меняет»);
+:988; the graph lies as written (24 Dec). `parent(@Model)` of the written one answers the modifier's own node. The
+value made when the declaration is consumed has parent 0: merge's copy (mac-opus: 132 bytes instead of 12 312), a
+call's DATA root (no outer names). Her row keeps `parent(root) = 0` for the copy. I had begun to derive the opposite
+from 9.3.3's first sentence alone; the contract's sentence settles it.
+**(2) The author to Opus:** «Копировщик merge должен трогать только используемую в указанной структуре часть дерева,
+вы же ничего не отслеживаете вообще — это баг». The code after the first mend: outer names of the methods followed;
+an ancestor copied as a shell with an absent record for every cell (750 cells of the root, 12 KB an instance); a named
+outer Structure copied whole. **Ruled with Opus's reading (D):** 14.3.3 says the measure three times — «весь
+ИСПОЛЬЗУЕМЫЙ граф», «НЕОБХОДИМЫЕ ссылки», «НЕОБХОДИМЫЕ скопированные предки». A step by a written name uses that
+member and its owner as owner; a Structure is used WHOLE where its address leaves, where an operation takes it whole
+(`length`, `each`, `sys.toLmx`, `copy`, `merge`, a group assignment), where a member is found at run, and — my
+tightening — at ANY step by index. A partly used ancestor's copy holds the used members only, in written order, its
+parent by the map; no absent records, no cells for unused members. Judge: bytes and instructions of a merge do not
+depend on names the Model does not use (a root of 10 cells or of 750). The tracking: one walk of the Structure's code
+— the «plan» of 233; for 232 at each merge; keeping the used set from the build on is a proposal with bytes, not
+decided.

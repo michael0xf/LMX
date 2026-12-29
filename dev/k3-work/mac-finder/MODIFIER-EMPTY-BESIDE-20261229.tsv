@@ -1,0 +1,9 @@
+file	line	word	text	above	below	last_in_block_or_file	empty_word_used	source
+lmx-dev/kernel-3/programs/merge_retain_beside.lm2	4	immutable	immutable:	independent:	Branch:	да	нет	программа (lmx-dev/kernel-3/programs)
+lmx-dev/kernel-3/programs/merge_held_twice.lm2	3	immutable	immutable:	independent:	Branch:	да	нет	программа (lmx-dev/kernel-3/programs)
+dev/k3-work/astra-web/books/s2560/01a.lm2	2	immutable	immutable:	independent:	Branch:	да	нет	копия в dev/k3-work (программа)
+dev/k3-work/texts/merge-held/kernel-3/programs/merge_held_twice.lm2	3	immutable	immutable:	independent:	Branch:	да	нет	копия в dev/k3-work (программа)
+dev/k3-work/examples/merge-retain/programs/s2560_01a.lm2	2	immutable	immutable:	independent:	Branch:	да	нет	копия в dev/k3-work (программа)
+dev/k3-work/examples/merge-retain/programs/independent_empty_beside.lm2	3	independent	independent:	immutable:	Branch:	да	нет	копия в dev/k3-work (программа)
+dev/k3-work/examples/merge-retain/lmx-dev/kernel-3/programs/merge_retain_beside.lm2	4	immutable	immutable:	independent:	Branch:	да	нет	копия в dev/k3-work (программа)
+# Проверено: bare-строки `independent:`/`immutable:`/`const:`/`context:`/`required:`/`case:` с нулём глубже в .lm2/.lm3/.lmx/.md (fence) по всему репозиторию кроме build*, .git, .venv. Найдено 7 строк (все `immutable:` / `independent:` над Structure `Branch:` того же уровня; ни одной последней в блоке или файле). Вне scope: dev/k3-work/mac-finder/SKIPPED-POSITIONS-REFS.md:1128 — ложное срабатывание от ``` в md.

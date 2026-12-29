@@ -7,6 +7,13 @@ funcs = {}
 for m in re.finditer(r"^static [^\n;=]*?\b(l_[A-Za-z0-9_]+)\(([^\n;]*)\)\n\{\n(.*?)\n\}\n", s, re.M | re.S):
     name, params, body = m.group(1), m.group(2), m.group(3)
     if "lm0_graph" in params: funcs[name] = body
+def outer_commas(x):
+    d = 0; n = 0
+    for ch in x:
+        if ch == "(": d += 1
+        elif ch == ")": d -= 1
+        elif ch == "," and d == 0: n += 1
+    return n
 def consumer(t, at):
     depth = 0; i = at - 1
     while i >= 0:
@@ -29,7 +36,7 @@ for name, body in funcs.items():
             callee, between = consumer(t, m.start())
             plain_chain = re.search(r"owner_(above_to_ref_up|index_to_ref_read|to_ref_lmx_present)", t[max(0, m.start() - 400):m.start()]) is not None
             read_through = after.startswith("->") or re.search(r"\*\s*\(\(\(\(?(int|size_t|char|unsigned|KernelLmx)\b[^;]{0,120}$", t[:m.start()]) is not None
-            first = between.count(",") == 0
+            first = outer_commas(between) == 0
             if callee and callee in funcs and first: hands[name].add(callee); level = max(level, 2)
             elif callee and callee.startswith("l_") and first: level = max(level, 2)
             elif read_through and not (callee and first): level = max(level, 3)

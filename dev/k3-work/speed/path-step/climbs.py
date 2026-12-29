@@ -21,6 +21,13 @@ print("by function (top 25):", collections.Counter(r[0] for r in rows).most_comm
 for r in rows[:6]: print(r)
 
 kinds = collections.Counter(); ex = collections.defaultdict(list); fn = None
+def outer_commas(x):
+    d = 0; n = 0
+    for ch in x:
+        if ch == "(": d += 1
+        elif ch == ")": d -= 1
+        elif ch == "," and d == 0: n += 1
+    return n
 def consumer(t, at):
     depth = 0; i = at - 1
     while i >= 0:
@@ -42,7 +49,7 @@ for line in s.split("\n"):
         name, between = consumer(t, m.start())
         head = t[:m.start()]
         deref = re.search(r"\(\*\(\(\(\([A-Za-z_ ]+\*", head[-200:]) is not None
-        first = between.count(",") == 0
+        first = outer_commas(between) == 0
         if name and first: k = "the graph of a callee, the first actual of its call"
         elif name: k = "an actual of a call that is not the first"
         elif deref: k = "a value of an outer place read or written"

@@ -48,3 +48,15 @@ So a climb is almost never a data read: it fetches the callee's own graph (its i
 
 **What breaks if the first actual is passed only where needed** (by reading, not tried): (a) a call through a pointer with a signature: all methods behind one signature must take the same first actual, so «needs graph» is a property of the SIGNATURE (any implementor needs → all take); (b) the interpreter's thunks and the shape keys carry the word `G` for the graph: the thunk of a method without it must not pass it; (c) `sys.translate` (SLJIT) builds calls by the same key; (d) a method compiled with the kernel fixes its ABI at the kernel's build: a program calling it must read the mark from the stored kernel, not decide it again.
 **Instructions saved per such call, an ESTIMATE**: three `up()` and three index reads, not inlined under TinyCC, about 40-70 instructions a call; not measured.
+
+## Judge 1: programs (the same scripts; `programs.sh`; C of Mix by the 232H trial tool, of the Commander by 231)
+
+| | kernel | Mix (whole C / program's own methods) | Commander (whole C) |
+| --- | --- | --- | --- |
+| methods receiving `lm0_graph` | 48 | 92 / 44 | 1 268 |
+| need it after the closure | **3** | **24** / **21** | **1 145** |
+| climb chains | 172 | 320 | 12 164 |
+| of them for a callee's graph | 164 | 256 | 5 227 |
+| reads or writes of an outer value | 8 | 18 (+38 taken into a local) | 5 475 (+1 462 as other actuals or locals) |
+
+The mark removes nearly everything in the kernel, about three quarters of the methods in Mix, and about one method in ten in the Commander: its methods read the module's state at the root (`…[10][7]`, `…[855][1][13]`), which is data through the graph. Class «4, hands it as a value» in `graphuse.py` is in truth such reads passed as actuals. Static places in the text, not runtime.

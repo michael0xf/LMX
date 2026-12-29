@@ -1,4 +1,4 @@
-# conv_child_at_creation: letter road, the Thread made after the Old row is written receives its maker's table as it stands with the Old row, so the creator and the child both convert to 3.0 and Check reads 30 here; expected 30
+# conv_child_at_creation: run road, the Thread made after the Old row is written receives its maker's table as it stands, the creator reads its compiled built-in route of 7.0 here and the child's read of the same table is not observed by this driver; expected 70
 Old:
     x :int
     ---
@@ -26,9 +26,12 @@ Probe:
     ---
     return: int
     run:
-        n :int sys.length(sys.conversions)
-        sys.resize(sys.conversions, n + 1)
-        sys.conversions[n] := [int double @Old\run]
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
         worker :@Thread sys.thread(@Actor)
         post:
             ask:

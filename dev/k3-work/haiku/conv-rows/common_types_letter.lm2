@@ -1,12 +1,17 @@
-# common_types: letter road, one row written into sys.commonTypes as the C99 pair of int and double with double as common type, the table grows by exactly one row so the difference returned is 1; expected 1
+# common_types: run road, a sys.commonTypes row of three cells {left, right, common} is added by resize and three writes; the common cell reads back as double; (length after - n) / 3 is the number of rows added, which is 1; expected 1
 Probe:
     ---
     return: int
     run:
-        n :int sys.length(sys.commonTypes)
-        sys.resize(sys.commonTypes, n + 1)
-        sys.commonTypes[n] := [int double double]
-        return: sys.length(sys.commonTypes) - n
+        n :size_t length(sys.commonTypes)
+        sys.resize(sys.commonTypes, n + 3U)
+        r :size_t n / 3U
+        sys.commonTypes[r][0] := int
+        sys.commonTypes[r][1] := double
+        sys.commonTypes[r][2] := double
+        if: sys.commonTypes[r][2] = double
+            return: (cast: (int) (length(sys.commonTypes) - n)) / 3
+        return: 0
 
 BookDriver:
     turns :int 0

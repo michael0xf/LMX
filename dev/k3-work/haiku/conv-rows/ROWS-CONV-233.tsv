@@ -1,0 +1,19 @@
+# rows for the acceptance of the corrected conversion rows and the kernel-debt probes (haiku, 30 December 2026): name, file in tests/, entry, expected, note
+conv_retarget_run	conv_retarget_run.lm2	Probe\run	70	run road
+conv_retarget_letter	conv_retarget_letter.lm2	BookDriver\start	60	letter road
+conv_add_row_run	conv_add_row_run.lm2	Probe\run	1	run road
+conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
+conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
+conv_replace_row_letter	conv_replace_row_letter.lm2	BookDriver\start	60	letter road
+conv_remove_int_double_run	conv_remove_int_double_run.lm2	Probe\run	70	run road
+conv_remove_int_double_letter	conv_remove_int_double_letter.lm2	BookDriver\start	70	letter road
+conv_child_at_creation_run	conv_child_at_creation_run.lm2	Probe\run	70	run road
+conv_child_at_creation_letter	conv_child_at_creation_letter.lm2	BookDriver\start	30	letter road
+conv_later_change_run	conv_later_change_run.lm2	Probe\run	70	run road
+conv_later_change_letter	conv_later_change_letter.lm2	BookDriver\start	60	letter road
+common_types_run	common_types_run.lm2	Probe\run	1	run road
+common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
+probe1_field_path_run	probe1_field_path_run.lm2	Probe\run	1	run road
+probe1_field_path_letter	probe1_field_path_letter.lm2	BookDriver\start	1	letter road
+probe3_local_path_run	probe3_local_path_run.lm2	Probe\run	1	run road
+probe3_local_path_letter	probe3_local_path_letter.lm2	BookDriver\start	1	letter road

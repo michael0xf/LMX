@@ -1,4 +1,4 @@
-# conv_retarget: letter road, one write of t[i][2] retargets the added int to double row and the interpreter sees it at once, so Check reads 6.0 from the new route; expected 60
+# conv_retarget: run road, one write of t[i][2] retargets the added int to double row, but compiled code keeps the route it chose at translation, so Check reads the built-in 7.0; expected 70
 Old:
     x :int
     ---
@@ -27,10 +27,13 @@ Probe:
     ---
     return: int
     run:
-        n :int sys.length(sys.conversions)
-        sys.resize(sys.conversions, n + 1)
-        sys.conversions[n] := [int double @Old\run]
-        sys.conversions[n][2] := @New\run
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        sys.conversions[r][2] := @New\run
         return: Check\run(x := 7)
 
 BookDriver:

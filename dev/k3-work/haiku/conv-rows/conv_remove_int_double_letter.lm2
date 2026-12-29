@@ -1,4 +1,4 @@
-# conv_remove_int_double: letter road, the actor zeroes the first cell of each int to double row in its own copy so its conversion is refused, while the creator still converts with the standard row and Check reads 7.0; expected 70
+# conv_remove_int_double: run road, the actor zeroes the first cell of each int to double row in its own copy so its conversion is refused, while the creator still converts with the built-in route and Check reads 7.0; expected 70
 Check:
     x :double
     ---
@@ -15,11 +15,11 @@ Actor:
     ---
     return: int
     drop:
-        i :int sys.length(sys.conversions) - 1
-        while: i >= 0
-            if: sys.conversions[i][0] = int && sys.conversions[i][1] = double
-                sys.conversions[i][0] := 0
-            i := i - 1
+        r :size_t 0U
+        while: r < length(sys.conversions) / 3U
+            if: sys.conversions[r][0] = int && sys.conversions[r][1] = double
+                sys.conversions[r][0] := 0
+            r := r + 1U
         return: Check\run(x := 7)
 Probe:
     ---

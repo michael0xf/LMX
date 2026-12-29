@@ -1,0 +1,42 @@
+# field_type_path: run road, field f has TYPE @\Model written by a path and value name MapNil; f is no input of any method; Probe\run checks the declared MapNil, writes @(Model) and reads it back, returns 1 if f reads back as written; expected 1
+MapAbsent:
+    absent :int 1
+const:
+    MapNil :@ @MapAbsent
+Model:
+    value :int 5
+Holder:
+    f :@\Model MapNil
+Probe:
+    ---
+    return: int
+    run:
+        if: Holder\f != MapNil
+            return: 0
+        Holder\f := @(Model)
+        if: Holder\f = @(Model)
+            return: 1
+        return: 0
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

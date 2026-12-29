@@ -33,19 +33,30 @@ Actor:
     ---
     return: int
     change:
-        last :int sys.length(sys.conversions) - 1
-        sys.conversions[last][2] := @Other\run
+        r :size_t 0U
+        found :size_t 0U
+        hit :int 0
+        while: r < length(sys.conversions) / 3U
+            if: sys.conversions[r][0] = int && sys.conversions[r][1] = double
+                found := r
+                hit := 1
+            r := r + 1U
+        if: hit != 0
+            sys.conversions[found][2] := @Other\run
         return: Check\run(x := 7)
 Probe:
     ---
     return: int
     run:
-        n :int sys.length(sys.conversions)
-        sys.resize(sys.conversions, n + 1)
-        sys.conversions[n] := [int double @Old\run]
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
         worker :@Thread sys.thread(@Actor)
         post:
             ask:
                 worker\change()
-        sys.conversions[n][2] := @New\run
+        sys.conversions[r][2] := @New\run
         return: Check\run(x := 7)

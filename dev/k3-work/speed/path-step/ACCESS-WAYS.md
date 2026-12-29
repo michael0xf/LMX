@@ -22,3 +22,15 @@ Calls of methods of other modules by name are not places. Not looked at: the int
 | 6. a piece's context | 0 here |
 
 (2, the graph pointer handed on, 196, is where way 1 starts, not an access.) So of the outer accesses about three quarters go through hidden formals and about a quarter climb by cell numbers. A program with pieces or held frames would differ; only the kernel's C was counted.
+
+## The 172 climbs by what they are for (`climbs.py`, the same C)
+
+| class | chains | examples |
+| --- | --- | --- |
+| the graph of the CALLEE, climbed for and handed as the first actual of its call (not a data access: the callee's code identity, a method group of another module) | 164 | `Stub_again_turn → Door_item_to_int_turned(climb…)`, `Thread_arena_lexical_result_letters → InterpreterPost…turned(climb…)` |
+| a value of a place of the root read or compared (`(*(…int*)…)`) | 8 | `Tool_arena_launch_run` |
+| a write of an outer place; entered from outside compiled code (thunk, letter) | 0 seen | |
+
+So a climb is almost never a data read: it fetches the callee's own graph (its identity), which no hidden formal carries today (the caller is not inside the callee's module).
+
+**Way 3 at the outermost caller**: the pointers come from the owner itself — its own locals, passed by address or as they are (e.g. `Types_arena_to_int_start` passes its own `arena, meta, …`); no climb and no lookup at the entry.

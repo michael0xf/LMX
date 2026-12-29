@@ -100,28 +100,6 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
                     seen := seen + 1U
                 return: 0
         ---
-        # COUNTING ONLY: the Structure that the TYPE of the field `declared`, at cell seen of level, leads to; 0 where none
-        state_type_model_to_ref_lmx:
-            state :@WalkState
-            level :@KernelLmx
-            seen :size_t
-            declared :@KernelLmx
-            return: @KernelLmx
-            modelled:
-                arena :@KernelArena state\arena
-                kept_wanted :@KernelLmx state\wanted
-                kept_found :@KernelLmx state\found
-                state\wanted := declared
-                state\found := 0
-                met :c.NameHit sys.c\zero(c.NameHit)
-                met\level := 2
-                Walk\state_container_limit_into_to_int\scan(state level seen + 1U @met)
-                state\wanted := kept_wanted
-                state\found := kept_found
-                if: met\hits = 0 || met\type = 0
-                    return: (cast: (@KernelLmx) 0)
-                return: Walk\state_model_to_ref_lmx\of_type(state met\type 0)
-        ---
         # COUNTING ONLY (the author, 29 December): a name of the SAME level written below; all that stands a level above is seen on every side
         state_names_below_to_int:
             state :@WalkState
@@ -324,26 +302,64 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
                 c.fputc('\n' sink)
                 c.fclose(sink)
                 return: 0
-            # the TYPE of the field `declared`, at cell at of level, names a Structure written below it: of this level (A-type) or of a level above (U-type)
+            # the TYPE of the field `declared`, at cell at of level, as written: each name in it that a level holds as a Structure
             typed:
                 arena :@KernelArena state\arena
                 logged :@char c.getenv("LMX_AXES_LOG")
                 if: logged = 0 || declared = 0 || level = 0
                     return: 0
-                target :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state level at declared)
-                if: target = 0
+                held :@@ (cast: (@@) level\storage)
+                field :@KernelLmx (cast: (@KernelLmx) (held + at)@)
+                if: field = 0 || Records\value\type_of((cast: (@byte) field)) != Types\arena_to_ref_lmx\structure(arena) || length(field) < 2U
+                    return: 0
+                of_field :@@ (cast: (@@) field\storage)
+                return: Walk\state_names_below_to_int\typed_in(state level 0U at declared 0 0 0 of_field + 1 0 0U)
+            typed_in:
+                arena :@KernelArena state\arena
+                if: deep > 8U || value = 0
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena value)
+                below :@KernelLmx (cast: (@KernelLmx) value@)
+                if: below != 0 && Records\value\type_of((cast: (@byte) below)) = Types\arena_to_ref_lmx\structure(arena)
+                    if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0
+                        return: 0
+                    items :@@ (cast: (@@) below\storage)
+                    item :size_t 0U
+                    while: item < length(below)
+                        inner :int Walk\state_names_below_to_int\typed_in(state level 0U at declared 0 0 0 items + item 0 deep + 1U)
+                        item := item + 1U
+                if: word = 0 || length(word) = 0U
+                    return: 0
+                letters :@char (cast: (@char) word\storage)
+                skip :size_t 0U
+                while: skip < length(word) && (letters[skip] = '@' || letters[skip] = '[' || letters[skip] = ']' || (letters[skip] >= '0' && letters[skip] <= '9'))
+                    skip := skip + 1U
+                if: skip >= length(word)
+                    return: 0
+                bare :@KernelLmx Names\arena_bytes_count\intern(arena letters + skip length(word) - skip)
+                return: Walk\state_names_below_to_int\typed_probe(state level 0U at declared bare)
+            typed_probe:
+                arena :@KernelArena state\arena
+                if: named = 0
                     return: 0
                 here :@KernelLmx level
                 placed :size_t at
                 climbed :size_t 0U
                 while: here != 0 && climbed < 64U
-                    if: here = target
-                        return: 0
-                    if: target\parent = here
-                        where_defined :size_t Records\arena_list_child_to_size_t\position(arena here target)
-                        if: where_defined <= placed
+                    of_here :@@ (cast: (@@) here\storage)
+                    found :size_t (cast: (size_t) -1)
+                    turn :size_t 0U
+                    while: turn < length(here) && found = (cast: (size_t) -1)
+                        one :@KernelLmx (cast: (@KernelLmx) (of_here + turn)@)
+                        if: one != 0 && Records\value\type_of((cast: (@byte) one)) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena of_here + turn) = named
+                            its_name :@KernelLmx 0
+                            if: Builder\arena_place_declared_to_ref_lmx\head(arena of_here + turn @its_name) = 0
+                                found := turn
+                        turn := turn + 1U
+                    if: found != (cast: (size_t) -1)
+                        if: found <= placed
                             return: 0
-                        sink :@c.FILE c.fopen(logged "a")
+                        sink :@c.FILE c.fopen(c.getenv("LMX_AXES_LOG") "a")
                         if: sink = 0
                             return: 0
                         column :@char "A-type"
@@ -353,11 +369,7 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
                         of_level :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
                         if: of_level != 0
                             c.fprintf(sink "%.*s" (cast: (int) length(of_level)) (cast: (@char) of_level\storage))
-                        c.fprintf(sink "|%.*s|" (cast: (int) length(declared)) (cast: (@char) declared\storage))
-                        of_target :@KernelLmx Names\arena_address\lookup(arena (cast: (@) target))
-                        if: of_target != 0
-                            c.fprintf(sink "%.*s" (cast: (int) length(of_target)) (cast: (@char) of_target\storage))
-                        c.fprintf(sink "|%s|\n" c.getenv("PWD"))
+                        c.fprintf(sink "|%.*s|%.*s|%s|\n" (cast: (int) length(declared)) (cast: (@char) declared\storage) (cast: (int) length(named)) (cast: (@char) named\storage) c.getenv("PWD"))
                         c.fclose(sink)
                         return: 0
                     upper :@KernelLmx here\parent

@@ -1,12 +1,14 @@
-# `xs[1] := Maker\make()` with `xs :[2]Model`: make is written in the book's form (return: lmx on Maker, make: return: @Model; docs/spec/LMX_semantics_guide.en.md 1264-1273) and returns a reference to Model, whose stated n is 7, so the element reads 7. Expected 7 on both roads.
+# `xs[1] := Maker\make()` with `xs :[2]Model` (examples, 30 December 2026): make returns the address of a Structure whose n is 9, not the default 7; expected 9. Book form: return: lmx on Maker, make: return: @Nine (docs/spec/LMX_semantics_guide.en.md:1264-1275)
 Model:
     n :int 7
 Other:
     n :int 1
+Nine:
+    n :int 9
 Maker:
     return: lmx
     make:
-        return: @Model
+        return: @Nine
 Probe:
     return: int
     run:

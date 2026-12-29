@@ -1,4 +1,4 @@
-# `xs[1] := xs[0]` with `xs :[2]Model`: an element of a user Structure type is a new instance with the default fields (book 12.1.1, line 2077), so xs[0] has n 7 and the element reads 7. Expected 7 on both roads.
+# `xs[1] := xs[0]` with `xs :[2]Model` (examples, 30 December 2026): xs[0] is set to 3 before the copy, so the copy of an element gives 3 (book 12.1.1, line 2077: an element is a new instance; line 2445: assignment stores the value)
 Model:
     n :int 7
 Other:
@@ -7,6 +7,7 @@ Probe:
     return: int
     run:
         xs :[2]Model
+        xs[0]\n := 3
         xs[1] := xs[0]
         return: xs[1]\n
 

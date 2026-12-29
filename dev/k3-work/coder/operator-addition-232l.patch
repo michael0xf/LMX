@@ -1,0 +1,574 @@
+diff -ruN a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2	2026-12-29 02:46:30.584078200 -0300
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2	2026-12-29 02:46:32.560201300 -0300
+@@ -213,7 +213,10 @@
+                         base := Interpreter\state_name_to_ref_lmx\begun(state part)
+                         first := 0
+                     else:
+-                        base := Interpreter\state_base_name_to_ref_lmx\stepped(state base part)
++                        holder :@KernelLmx base
++                        base := Interpreter\state_base_name_to_ref_lmx\stepped(state holder part)
++                        if: base = 0
++                            base := NativeRows\arena_holder_part_to_ref_lmx\member(arena holder part)
+                     if: base = 0 || end >= size
+                         return: base
+                     at := end + 1U
+diff -ruN a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+--- a/lmx-dev/kernel-3/kernel/layout.lm2	2026-12-29 02:46:30.421315100 -0300
++++ b/lmx-dev/kernel-3/kernel/layout.lm2	2026-12-29 02:46:32.175562700 -0300
+@@ -147,7 +147,7 @@
+             # the level of the block text that was the last item, plus one, 0 where the last item was none: the marks of a line that no item follows stay in its block
+             block_level :size_t
+             # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
+-            users :@@KernelLmx, user_count :size_t
++            users :@@KernelLmx, user_count :size_t, user_used :@@KernelLmx, used_count :size_t
+         # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
+         # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
+         # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
+diff -ruN a/lmx-dev/kernel-3/kernel/native_rows.lm2 b/lmx-dev/kernel-3/kernel/native_rows.lm2
+--- a/lmx-dev/kernel-3/kernel/native_rows.lm2	2026-12-28 23:16:36.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/native_rows.lm2	2026-12-29 02:46:32.440201200 -0300
+@@ -208,6 +208,38 @@
+                 Memory\address\free(modules)
+                 return: failed
+         ---
++        arena_holder_part_to_ref_lmx:
++            arena :@KernelArena
++            holder :@KernelLmx
++            part :@KernelLmx
++            return: @KernelLmx
++            # the Structure that the member `part` of `holder` is, or whose method's address a field of that name holds (an alias, `plus :@ @(P\m)`); 0 where there is
++            # none
++            member:
++                if: holder = 0 || Records\value\type_of((cast: (@byte) holder)) != Types\arena_to_ref_lmx\structure(arena)
++                    return: 0
++                cells :@@ (cast: (@@) holder\storage)
++                i :size_t 0U
++                while: i < length(holder)
++                    slot :@@ cells + i
++                    i += 1U
++                    value :@byte (cast: (@byte) slot@)
++                    if: value = 0
++                        continue
++                    if: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
++                        if: Names\arena_address\lookup(arena (cast: (@) value)) = part || Names\arena_slot\lookup(arena slot) = part
++                            return: (cast: (@KernelLmx) value)
++                        continue
++                    if: Names\arena_slot\lookup(arena slot) != part || Walk\arena_type_to_int\pointer(arena Records\value\type_of(value)) = 0
++                        continue
++                    address :@ (cast: (@@) value)@
++                    if: address = 0
++                        return: 0
++                    if: Arena\arena_address\held_value(arena address) = 0
++                        return: NativeRows\arena_address_to_ref_lmx\coded(arena address)
++                    return: (cast: (@KernelLmx) address)
++                return: 0
++        ---
+         arena_address_to_ref_lmx:
+             arena :@KernelArena
+             address :@
+diff -ruN a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+--- a/lmx-dev/kernel-3/kernel/reader.lm2	2026-12-29 02:46:30.468862400 -0300
++++ b/lmx-dev/kernel-3/kernel/reader.lm2	2026-12-29 02:46:32.463150600 -0300
+@@ -98,6 +98,9 @@
+                 if: state\template != 0 && state\hold != 0
+                     if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
+                         document\root := Reader\state_to_ref_lmx\root(state)
++                        if: document\root != 0 && state\used_count != 0U && Reader\state_to_int_shadow\defined(state document\root) != 0
++                            document\root := 0
++                            Reader\state_code_at_message\refuse(state 1 0U "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx")
+                 else:
+                     Document\document_to_int\out_of_memory(document)
+                     memory_short := 1
+@@ -380,12 +383,13 @@
+                         continue
+                     if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+                         continue
+-                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
++                    path :@KernelLmx operation
+                     if: path = 0
+                         continue
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+-                        if: state\users = 0
++                        state\user_used := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
++                        if: state\users = 0 || state\user_used = 0
+                             return: 1
+                     known :size_t 0U
+                     while: known < state\user_count && state\users[known] != path
+@@ -505,7 +509,10 @@
+                 if: name = 0
+                     return: -1
+                 found :size_t 0U
+-                while: found < state\user_count && state\users[found] != name
++                method :@KernelLmx Reader\state_path_to_ref_lmx\resolved(state name)
++                if: method = 0
++                    return: -1
++                while: found < state\user_count && state\users[found] != method
+                     found += 1U
+                 if: found >= state\user_count
+                     return: -1
+@@ -530,10 +537,78 @@
+                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                 if: outcome != 0
+                     return: Reader\state_ops_to_int\refused(state ops outcome at)
++                if: state\used_count < 256U
++                    state\user_used[state\used_count] := name
++                    state\used_count := state\used_count + 1U
+                 state\open\mark := 1
+                 state\at := past
+                 return: 0
+         ---
++        state_path_to_ref_lmx:
++            state :@ReadState
++            name :@KernelLmx
++            return: @KernelLmx
++            # THE METHOD that the written path `name` reaches from the running actor's graph, also through a field that holds a method's address (an alias): the
++            # operator is the method, not its spelling (LMX_semantics 6.2). 0 where it reaches none
++            resolved:
++                thread :@KernelLmx Thread\ref_lmx\current()
++                if: thread = 0
++                    return: 0
++                level :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
++                bytes :@char (cast: (@char) name\storage)
++                at :size_t 0U
++                node :@KernelLmx 0
++                while: at < length(name)
++                    end :size_t at
++                    while: end < length(name) && bytes[end] != '\\'
++                        end += 1U
++                    part :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes + at end - at)
++                    if: part = 0
++                        return: 0
++                    if: at = 0U
++                        while: level != 0 && node = 0
++                            node := Reader\state_member_to_ref_lmx\named(state level part)
++                            level := level\parent
++                    else:
++                        node := Reader\state_member_to_ref_lmx\named(state node part)
++                    if: node = 0
++                        return: 0
++                    at := end + 1U
++                return: node
++        ---
++        state_member_to_ref_lmx:
++            state :@ReadState
++            holder :@KernelLmx
++            part :@KernelLmx
++            return: @KernelLmx
++            # the Structure that the member `part` of `holder` is, or holds the address of; 0 where there is none
++            named:
++                return: NativeRows\arena_holder_part_to_ref_lmx\member(state\arena holder part)
++        ---
++        state_to_int_shadow:
++            state :@ReadState
++            root :@KernelLmx
++            return: int
++            # 1 where a path that was taken as an operator begins with a name that the text's own root defines: the call would reach the text's method
++            defined:
++                cells :@@ (cast: (@@) root\storage)
++                i :size_t 0U
++                while: i < state\used_count
++                    path :@KernelLmx state\user_used[i]
++                    bytes :@char (cast: (@char) path\storage)
++                    size :size_t 0U
++                    while: size < length(path) && bytes[size] != '\\'
++                        size += 1U
++                    first :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes size)
++                    k :size_t 0U
++                    while: k < length(root)
++                        child :@KernelLmx (cast: (@KernelLmx) cells[k])
++                        if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(state\arena) && Names\arena_address\lookup(state\arena (cast: (@) child)) = first
++                            return: 1
++                        k += 1U
++                    i += 1U
++                return: 0
++        ---
+         state_list_index_to_int:
+             state :@ReadState
+             list :@ReadList
+diff -ruN a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+--- a/lmx-dev/kernel-3/kernel/walk.lm2	2026-12-29 02:46:30.545163500 -0300
++++ b/lmx-dev/kernel-3/kernel/walk.lm2	2026-12-29 02:46:32.529157100 -0300
+@@ -13585,6 +13585,8 @@
+                         return: 0
+                 if: said = Builder\cells\word_return
+                     if: Walk\arena_list_to_size_t\operands(arena body) > 1U
++                        if: Walk\state_list_to_int_own_operator\used(state body) != 0
++                            return: Walk\state_rule_to_int\refuse(state "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx")
+                         return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
+                     # a value given by `return: x` has nowhere to go where the group of the method declares no result: «`return: int` in DATA describes the requirement for an int result. Each activation
+                     # obtains its own result when `return: value` executes in CODE» (html LMX_semantics, 1265), and a group with no result description gives none («No result can be obtained», :949): the
+@@ -24103,6 +24105,8 @@
+                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                     body :@KernelLmx (cast: (@KernelLmx) slot@)
+                     if: Walk\arena_list_to_size_t\operands(arena body) > 1U
++                        if: Walk\state_list_to_int_own_operator\used(state body) != 0
++                            return: Walk\state_rule_to_int\refuse(state "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx")
+                         return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
+                     if: Walk\arena_list_to_size_t\operands(arena body) = 1U
+                         if: state\piece_value_type = 0
+@@ -31544,19 +31548,17 @@
+             return: @KernelLmx
+             # the head of a node that a registered user operator wrote is the path of its method, `P\m` : `container` gives the
+             # Structure that holds the method, found from the level of the group outward, and `last` the name of the method in it
+-            container:
++            method:
+                 arena :@KernelArena state\arena
+                 bytes :@char (cast: (@char) name\storage)
+                 size :size_t length(name)
+                 at :size_t 0U
+                 found :@KernelLmx 0
+                 first :int 1
+-                while: at < size
++                while: at <= size
+                     end :size_t at
+                     while: end < size && bytes[end] != '\\'
+                         end += 1U
+-                    if: end >= size
+-                        break
+                     part :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at end - at)
+                     if: part = 0
+                         return: 0
+@@ -31566,25 +31568,103 @@
+                             state\named := 0
+                             found := Walk\state_holder_name_to_ref_lmx\level(state holder part)
+                             if: state\named != 1
+-                                found := 0
++                                found := NativeRows\arena_holder_part_to_ref_lmx\member(arena holder part)
+                             holder := holder\parent
+                         first := 0
+                     else:
++                        base :@KernelLmx found
+                         state\named := 0
+-                        found := Walk\state_holder_name_to_ref_lmx\level(state found part)
++                        found := Walk\state_holder_name_to_ref_lmx\level(state base part)
+                         if: state\named != 1
+-                            found := 0
+-                    if: found = 0
+-                        return: 0
++                            found := NativeRows\arena_holder_part_to_ref_lmx\member(arena base part)
++                    if: found = 0 || end >= size
++                        return: found
+                     at := end + 1U
+-                return: found
++                return: 0
++            # the Structure that holds the method that the path reaches, and the method's name in it
++            container:
++                reached :@KernelLmx method(state name)
++                if: reached = 0
++                    return: 0
++                return: reached\parent
+             last:
++                reached :@KernelLmx method(state name)
++                if: reached = 0
++                    return: 0
++                return: Names\arena_address\lookup(state\arena (cast: (@) reached))
++        ---
++        state_list_to_int_own_operator:
++            state :@WalkState
++            list :@KernelLmx
++            return: int
++            # 1 where a part that stands between others in the written list is a path that a root `sys.operators:` of the same text registers: an operator is not
++            # used in the text that defines it (LMX_semantics 6.2)
++            used:
+                 arena :@KernelArena state\arena
+-                bytes :@char (cast: (@char) name\storage)
+-                at :size_t length(name)
+-                while: at > 0U && bytes[at - 1U] != '\\'
+-                    at -= 1U
+-                return: Names\arena_bytes_count\intern(arena bytes + at length(name) - at)
++                if: list = 0 || length(list) < 3U
++                    return: 0
++                # the root of the text being translated (a list's `parent` is a header, not containment: it does not lead to the root)
++                top :@KernelLmx state\code_root
++                if: top = 0
++                    return: 0
++                parts :@@ (cast: (@@) list\storage)
++                blocks :@@ (cast: (@@) top\storage)
++                i :size_t 1U
++                while: i + 1U < length(list)
++                    name :@KernelLmx Names\arena_slot\lookup(arena parts + i)
++                    if: name != 0 && Printer\arena_name_word\equals(arena name "\\") != 0
++                        k :size_t 0U
++                        while: k < length(top)
++                            block :@KernelLmx Names\arena_slot\lookup(arena blocks + k)
++                            if: block != 0 && Printer\arena_name_word\equals(arena block "sys.operators") != 0
++                                if: Walk\state_path_to_int_own\written(state (cast: (@KernelLmx) blocks[k]) (cast: (@KernelLmx) parts[i]) 0U) != 0
++                                    return: 1
++                            k := k + 1U
++                    i := i + 1U
++                return: 0
++        ---
++        state_path_to_int_own:
++            state :@WalkState
++            within :@KernelLmx
++            path :@KernelLmx
++            depth :size_t
++            return: int
++            # 1 where `within` writes, at any level, the path that `path` writes
++            written:
++                arena :@KernelArena state\arena
++                if: within = 0 || depth > 32U || Records\value\type_of((cast: (@byte) within)) != Types\arena_to_ref_lmx\structure(arena)
++                    return: 0
++                cells :@@ (cast: (@@) within\storage)
++                i :size_t 0U
++                while: i < length(within)
++                    child :@KernelLmx (cast: (@KernelLmx) cells[i])
++                    if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena)
++                        word :@KernelLmx Names\arena_slot\lookup(arena cells + i)
++                        if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0 && Walk\state_paths_to_int_same\same(state child path) != 0
++                            return: 1
++                        if: written(state child path depth + 1U) != 0
++                            return: 1
++                    i := i + 1U
++                return: 0
++        ---
++        state_paths_to_int_same:
++            state :@WalkState
++            left :@KernelLmx
++            right :@KernelLmx
++            return: int
++            # 1 where the two paths write the same names step by step
++            same:
++                arena :@KernelArena state\arena
++                if: left = 0 || right = 0 || length(left) != length(right)
++                    return: 0
++                a :@@ (cast: (@@) left\storage)
++                b :@@ (cast: (@@) right\storage)
++                k :size_t 0U
++                while: k < length(left)
++                    if: Names\arena_slot\lookup(arena a + k) != Names\arena_slot\lookup(arena b + k)
++                        return: 0
++                    k := k + 1U
++                return: 1
+         ---
+         state_step_out_to_int:
+             state :@WalkState
+diff -ruN a/lmx-dev/kernel-3/tests/operator_read_interp.lm2 b/lmx-dev/kernel-3/tests/operator_read_interp.lm2
+--- a/lmx-dev/kernel-3/tests/operator_read_interp.lm2	2026-12-29 02:46:30.713811100 -0300
++++ b/lmx-dev/kernel-3/tests/operator_read_interp.lm2	2026-12-29 02:46:32.563276200 -0300
+@@ -1,5 +1,6 @@
+ # operator_read_interp.lm2 (coder, 28 December 2026; plan 48 (a)): an operator that the running program registers in `sys.operators` groups a text that it reads
+-# afterwards, and the interpreter calls the method. The registered method stands between its two operands by its path
++# afterwards, and the interpreter calls the method. The registered method stands between its two operands by its path, above the signs of the language, left to
++# right; two registrations of one method are one operator; a record of 0 and 0 sides is none
+ include: "<stddef.h>"
+ Percent:
+     base :int
+@@ -12,6 +13,21 @@
+     template:
+         left :int 1
+         right :int 1
++# a record of no side is no operator (LMX_Fn_Receivers: 0 and 0)
++Other:
++    x :int
++    y :int
++    return: int
++    plus:
++        return: x + y
++NoSide:
++    operation :@ @(Other\plus)
++    template:
++        left :int 0
++        right :int 0
++# an alias of the registered method: the operator is the method, not its spelling (LMX_semantics 6.2)
++Alias:
++    plus :@ @(Percent\addPercent)
+ OperatorReadInterp:
+     import: @layout
+     text_expected:
+@@ -42,12 +58,30 @@
+             return: right
+     return: int
+     run:
+-        registration :@ @Registration
+-        at :size_t length(sys.operators)
+-        sys.resize(sys.operators, at + 1U)
+-        sys.operators[at] := registration
++        sys.resize(sys.operators, 3U)
++        sys.operators[0] := @Registration
++        sys.operators[1] := @Registration
++        sys.operators[2] := @NoSide
+         if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\n", (cast: (ulonglong) 84)) = 0
+             return: 1
+         if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        n :int 200\n        return: n Percent\\addPercent 10\n", (cast: (ulonglong) 220)) = 0
+             return: 2
++        # the operator of a user stands above the signs of the language (LMX_semantics :621)
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 1 + 80 Percent\\addPercent 5\n", (cast: (ulonglong) 85)) = 0
++            return: 3
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5 * 2\n", (cast: (ulonglong) 168)) = 0
++            return: 4
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: (80 Percent\\addPercent 5) + 1\n", (cast: (ulonglong) 85)) = 0
++            return: 5
++        # left to right
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 100 Percent\\addPercent 10 Percent\\addPercent 10\n", (cast: (ulonglong) 121)) = 0
++            return: 6
++        # an alias written in the text resolves to the registered method; a method of the same path that the text itself defines does not
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Alias\\plus 5\n", (cast: (ulonglong) 84)) = 0
++            return: 8
++        if: OperatorReadInterp\text_expected\gives("Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base * rate\nP:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\n", (cast: (ulonglong) 400)) != 0
++            return: 9
++        # a record of no side is no operator: the text is not grouped, and it is refused
++        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Other\\plus 5\n", (cast: (ulonglong) 85)) != 0
++            return: 7
+         return: 0
+diff -ruN a/lmx-dev/kernel-3/tests/operator_same_text.lm2 b/lmx-dev/kernel-3/tests/operator_same_text.lm2
+--- a/lmx-dev/kernel-3/tests/operator_same_text.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/operator_same_text.lm2	2026-12-29 02:46:32.566360500 -0300
+@@ -0,0 +1,26 @@
++# operator_same_text.lm2 (coder, 28 December 2026; plan 48 (a), s0618/01a): a text that registers an operator in its root `sys.operators:` does not use it: the
++# translation of such a text is refused by words that say why
++include: "<string.h>"
++OperatorSameText:
++    import: @layout
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        source :@char "Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base + base * rate / 100\nBinary:\n    left :int 1\n    right :int 1\nsys.operators:\n    item_1:\n        operation :@ @(Percent\\addPercent)\n        template :lmx @Binary\nProbe:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\nProbe\\run()\n"
++        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
++        graph :@KernelLmx sys.fromLmx(arena text)
++        if: graph = 0
++            return: 1
++        made :@KernelLmx sys.translate(graph)
++        if: made = 0
++            return: 2
++        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
++        if: length(answer\errors) = 0U
++            return: 3
++        items :@@ (cast: (@@) answer\errors\storage)
++        row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
++        words :@char Tool\word\text(row\rule)
++        if: c.strcmp(words "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx") != 0
++            Platform\text\line(words)
++            return: 4
++        return: 0
+diff -ruN a/lmx-dev/kernel-3/tests/operator_shadow.lm2 b/lmx-dev/kernel-3/tests/operator_shadow.lm2
+--- a/lmx-dev/kernel-3/tests/operator_shadow.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/operator_shadow.lm2	2026-12-29 02:46:32.567885800 -0300
+@@ -0,0 +1,31 @@
++# operator_shadow.lm2 (coder, 29 December 2026; plan 48): a text read by the running program that has its own method of a path registered as an operator is
++# refused at reading (LMX_semantics 6.2): the call would reach the text's method, not the operator. Exit 4 where refused.
++
++include: "<string.h>"
++Percent:
++    base :int
++    rate :int
++    return: int
++    addPercent:
++        return: base + base * rate / 100
++Registration:
++    operation :@ @(Percent\addPercent)
++    template:
++        left :int 1
++        right :int 1
++
++OperatorShadow:
++    import: @layout
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        registration :@ @Registration
++        at :size_t length(sys.operators)
++        sys.resize(sys.operators, at + 1U)
++        sys.operators[at] := registration
++        source :@char "Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base + base * rate / 100\nP:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\nP\\run()\n"
++        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
++        graph :@KernelLmx sys.fromLmx(arena text)
++        if: graph = 0
++            return: 4
++        return: 1
+diff -ruN a/lmx-dev/kernel-3/tests/operator_sljit_outer.lm2 b/lmx-dev/kernel-3/tests/operator_sljit_outer.lm2
+--- a/lmx-dev/kernel-3/tests/operator_sljit_outer.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/operator_sljit_outer.lm2	2026-12-29 02:46:32.571482100 -0300
+@@ -0,0 +1,90 @@
++# with: sljit_emit.lm2;
++# plan 48, the sys.translate road, the program's own method (sonnet, 28 December): an operator registered in the running program groups a text read afterwards, and the machine code
++# of sys.translate calls its method: 80 Percent\addPercent 5 is 84. Exit 0 where right.
++
++Percent:
++    base :int
++    rate :int
++    return: int
++    addPercent:
++        return: base + base * rate / 100
++Registration:
++    operation :@ @(Percent\addPercent)
++    template:
++        left :int 1
++        right :int 1
++
++SljitOperator:
++    import: @layout
++    # the unit's own root method: it calls the entry with every formal filled as the static start fills them
++    ShapeEntry:
++        thread :@
++        own :@
++        return: int
++    Entry :: @ShapeEntry
++    # a program that ends its turn (`sys.endturn()`) begins again at the first line of the root, and that is this method: the code and the graph made once are kept
++    kept_code :@ 0
++    kept_graph :@ 0
++    return: int
++    judged:
++        again :@Entry SljitOperator\kept_code
++        answered :int again((cast: (@) Thread\ref_lmx\current()), SljitOperator\kept_graph)
++        if: answered != 0
++            c.printf("SLJIT-OTHER %d\n" answered)
++            return: 7
++        c.printf("SLJIT-SAME\n")
++        return: 0
++    run:
++        if: SljitOperator\kept_code != 0
++            return: SljitOperator\judged()
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        registration :@ @Registration
++        at :size_t length(sys.operators)
++        sys.resize(sys.operators, at + 1U)
++        sys.operators[at] := registration
++        source :@char "P:\n    return: int\n    run:\n        n :int 200\n        if: 80 Percent\\addPercent 5 != 84\n            return: 1\n        if: n Percent\\addPercent 10 != 220\n            return: 2\n        return: 0\nP\\run()\n"
++        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
++        graph :@KernelLmx sys.fromLmx(arena text)
++        if: graph = 0
++            return: 2
++        graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
++        before :long (cast: (long) c.clock())
++        made :@KernelLmx sys.translate(graph)
++        c.printf("SLJIT-TIME translated in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
++        c.fflush(c.stdout)
++        if: made = 0
++            return: 3
++        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
++        if: length(answer\errors) != 0U
++            items :@@ (cast: (@@) answer\errors\storage)
++            refusal :@KernelLmx (cast: (@KernelLmx) items[0])
++            said :@SysDiagnosticFields (cast: (@SysDiagnosticFields) refusal\storage)
++            why :@char Tool\word\text(said\rule)
++            c.printf("SLJIT-REFUSED %s\n" why)
++            return: 4
++        if: answer\l1 = 0
++            return: 4
++        # CENSUS_L1=<file> in the environment: the text of the unit is written there
++        wanted_file :@char c.getenv("CENSUS_L1")
++        if: wanted_file != 0
++            text_file :@c.FILE c.fopen(wanted_file "wb")
++            if: text_file != 0
++                c.fwrite((cast: (@) (answer\l1)\storage) 1U length(answer\l1) text_file)
++                c.fclose(text_file)
++        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
++        if: lowered = 0
++            return: 5
++        fault :int 0
++        before := (cast: (long) c.clock())
++        code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
++        c.printf("SLJIT-TIME machine code in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
++        c.fflush(c.stdout)
++        if: code = 0 || fault != 0
++            c.printf("SLJIT-NOCODE %d\n" fault)
++            return: 6
++        SljitOperator\kept_graph := (cast: (@) graph)
++        SljitOperator\kept_code := code
++        before := (cast: (long) c.clock())
++        outcome :int SljitOperator\judged()
++        c.printf("SLJIT-TIME ran in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
++        return: outcome

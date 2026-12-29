@@ -269,9 +269,10 @@ helpers = """        state_list_to_int_own_operator:
                 arena :@KernelArena state\\arena
                 if: list = 0 || length(list) < 3U
                     return: 0
-                top :@KernelLmx list
-                while: top\\parent != 0
-                    top := top\\parent
+                # the root of the text being translated (a list's `parent` is a header, not containment: it does not lead to the root)
+                top :@KernelLmx state\\code_root
+                if: top = 0
+                    return: 0
                 parts :@@ (cast: (@@) list\\storage)
                 blocks :@@ (cast: (@@) top\\storage)
                 i :size_t 1U

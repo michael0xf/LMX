@@ -1,0 +1,31 @@
+# operator_shadow.lm2 (coder, 29 December 2026; plan 48): a text read by the running program that has its own method of a path registered as an operator is
+# refused at reading (LMX_semantics 6.2): the call would reach the text's method, not the operator. Exit 4 where refused.
+
+include: "<string.h>"
+Percent:
+    base :int
+    rate :int
+    return: int
+    addPercent:
+        return: base + base * rate / 100
+Registration:
+    operation :@ @(Percent\addPercent)
+    template:
+        left :int 1
+        right :int 1
+
+OperatorShadow:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        registration :@ @Registration
+        at :size_t length(sys.operators)
+        sys.resize(sys.operators, at + 1U)
+        sys.operators[at] := registration
+        source :@char "Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base + base * rate / 100\nP:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\nP\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 4
+        return: 1

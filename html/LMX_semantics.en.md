@@ -3384,7 +3384,7 @@ This application request uses ordinary Frames. The new PlusOne has input x, int 
 `copy(@Source)` uses an already prepared source without a text round trip. It creates receiving slots with the original stored target addresses and parents. `(copy(@Source))` can collect its fields when placement requires a group. The destination is no implicit model. Demanded computations run once; inspection and grammatical parsing do not execute them. Multi-source merge instead deep-copies the used graph with one map and copied lexical/DATA relationships.
 
 <a id="edit-api-placement"></a>
-Placement writes the admitted result on the owner's lane. `sys.resize` can change a variable Structure's length/storage while preserving its descriptor; an element assignment does not append. Raw L2 storage addresses retain relocation limits, while L3 element references use descriptor plus index.
+Placement writes the admitted result on the owner's lane. `sys.resize` can change the length and storage of a Structure whose storage is dynamic, preserving its descriptor; storage is fixed only where the TYPE writes every extent. An element assignment does not append. Raw L2 storage addresses retain relocation limits, while L3 element references use descriptor plus index.
 
 Writing a value into the graph changes the existing `value` bytes in a `{type value}` record. An uninitialized primitive leaf has no value cell to receive such a write. Physical indexed replacement performs a different operation: it changes a reference in storage. Neither operation publishes local activation assignments. The general graph-assignment rules also permit replacing method Structures such as if, for, copy, merge, or import and their arguments. The chosen place keeps its type.
 

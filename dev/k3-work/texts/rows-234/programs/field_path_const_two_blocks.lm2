@@ -1,0 +1,13 @@
+# two const blocks: B in the block above Inner, C in the block below it; a is B + C, both constants (CONST-FORM.md, What is made, item 6)
+Probe:
+    return: int
+    const:
+        B :int 2
+    Inner:
+        a :int B + C
+    ---
+    const:
+        C :int 3
+    run:
+        return: Probe\Inner\a
+end: Probe

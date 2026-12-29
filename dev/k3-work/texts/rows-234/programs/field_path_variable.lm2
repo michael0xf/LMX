@@ -1,0 +1,10 @@
+# a path reads the record of a computed declaration and computes nothing: where a number is due it is refused by words
+Probe:
+    return: int
+    B :int 5
+    Inner:
+        a :int B
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

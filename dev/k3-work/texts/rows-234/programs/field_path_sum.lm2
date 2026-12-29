@@ -1,0 +1,10 @@
+# the same, an expression of variables
+Probe:
+    return: int
+    B :int 5
+    Inner:
+        a :int B + 1
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

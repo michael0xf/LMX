@@ -1,0 +1,11 @@
+# the same, an expression of a constant
+Probe:
+    return: int
+    const:
+        B :int 4
+    Inner:
+        a :int B + 1
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

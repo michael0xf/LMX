@@ -1,0 +1,13 @@
+# the address of the immutable Structure itself is taken, and its fields are read through it
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        d :lmx @(Top\immutable\Data)
+        v :int d\n
+        return: v
+end: Probe

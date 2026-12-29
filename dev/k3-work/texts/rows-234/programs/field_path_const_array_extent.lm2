@@ -1,0 +1,14 @@
+# [B]int with B a constant: the extent is not folded (CONST-FORM.md, What is NOT made); the row records what the tool does today
+Probe:
+    return: int
+    const:
+        B :int 3
+    Inner:
+        a :[B]int [1 2 3]
+        return: int
+        get:
+            return: a[2]
+    ---
+    run:
+        return: Probe\Inner\get()
+end: Probe

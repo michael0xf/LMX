@@ -1,0 +1,12 @@
+# a constant of a constant: C holds the name of the constant B, and a reads C (CONST-FORM.md, What is made, item 2)
+Probe:
+    return: int
+    const:
+        B :int 5
+        C :int B
+    Inner:
+        a :int C
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

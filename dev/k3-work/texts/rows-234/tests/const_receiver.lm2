@@ -1,0 +1,55 @@
+# const_receiver.lm2 (mac-sonnet, 29 December 2026; plan 74): no constant is put for a pair of TYPEs that the actor's table gives a receiver (coder's `sys.conversions`
+# row): the record stays as written. The exit is the number of the two builds of one text that did not answer as expected; a tree without the receiver gives 1
+include: "<stddef.h>"
+include: "<stdio.h>"
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+ConstReceiver:
+    import: @layout
+    text_flow:
+        text :@char
+        return: int
+        # what the text returns, 0 where it is not run through (its words are printed)
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                Platform\text\line("the text is refused")
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            got :int 0
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                got := (cast: (int) value\magnitude)
+            if: rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: got
+    return: int
+    run:
+        wrong :int 0
+        if: ConstReceiver\text_flow\gives("P:\n    return: int\n    const:\n        B :int 7\n    Inner:\n        a :double B\n    ---\n    run:\n        if: P\\Inner\\a = 7.0\n            return: 30\n        return: 70\n") != 30
+            c.printf("without the receiver the constant is not put\n")
+            wrong := wrong + 1
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        if: ConstReceiver\text_flow\gives("P:\n    return: int\n    const:\n        B :int 7\n    Inner:\n        a :double B\n    ---\n    run:\n        if: P\\Inner\\a = 7.0\n            return: 30\n        return: 70\n") != 0
+            c.printf("with the receiver a number was put\n")
+            wrong := wrong + 1
+        return: wrong

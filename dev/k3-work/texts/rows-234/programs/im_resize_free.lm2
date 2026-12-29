@@ -1,0 +1,13 @@
+# a free Array beside it grows as before
+H:
+    immutable:
+        items :[]int [1 2]
+Free:
+    items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        sys.resize(Free\items, 3)
+        Free\items[2] := 7
+        return: (cast: (int) length(Free\items)) * 10 + Free\items[2]
+end: Probe

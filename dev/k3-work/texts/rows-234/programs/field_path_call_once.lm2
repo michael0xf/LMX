@@ -1,0 +1,20 @@
+# the value of `a :int f()` is computed by the method that is entered, once, and by nothing before
+Count:
+    n :int 0
+F:
+    return: int
+    f:
+        Count\n := Count\n + 1
+        return: 5
+Inner:
+    a :int F\f()
+    return: int
+    get:
+        return: a
+Probe:
+    return: int
+    run:
+        before :int Count\n
+        got :int Inner\get()
+        return: before * 100 + Count\n * 10 + got
+end: Probe

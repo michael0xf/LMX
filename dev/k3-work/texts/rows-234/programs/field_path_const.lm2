@@ -1,0 +1,11 @@
+# a DATA value that names a constant is ready in the graph (2.6, known to the builder): the path gives it
+Probe:
+    return: int
+    const:
+        B :int 5
+    Inner:
+        a :int B
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

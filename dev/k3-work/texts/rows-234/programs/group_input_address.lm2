@@ -1,0 +1,17 @@
+# the same through the address of an element
+Box:
+    n :int 5
+    addition:
+        k :int 4
+        a :int
+        b :int
+        return: int
+        add:
+            return: a * 10 + b
+    ---
+Probe:
+    return: int
+    run:
+        xs :[2]Box
+        return: (@xs[0])\addition\a
+end: Probe

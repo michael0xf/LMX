@@ -1,40 +1,48 @@
 # Doubled names in the Commander (for 231; haiku, 28 December 2026)
 
-A name that a module declares at its own level and also gets from an `import:` of another module is refused by 231
-(LMX_semantics 5.4.1, 7.1). 230 took the module's own one. The fix writes the bare first step of the own name by its module:
-`State\mode` becomes `NcGpsUi\State\mode`, `session\busy()` becomes `NcGpsUi\session\busy()`.
+231 refuses a bare first step of a name that the level of its module meets more than once ("the name is declared more than once at this
+level; write (i)name NAME", LMX_semantics 5.4.1, 7.1). The level of a module holds its own declarations and the names of each `import: @Other`,
+and of the imports of Other too (NcGpsUi sees NcGrid's `filter` through `import: @NcGpsPlan`). For each doubled name the bare first step is
+written by its owner (Opus, 28 December): the module itself when it declares the name, else the one direct import that declares it:
+`State\mode` becomes `NcGpsUi\State\mode`, `filter\set(line)` in NcGpsUi becomes `NcGpsPlan\filter\set(line)` (230 took that one).
 
 ## The files
 
-- `apply.py ROOT [--check]`: finds the doubled names itself (own names of a module, child groups at four spaces under the header
-  `Module:`, and the own names of each module named by `import: @Other`), and writes the change in place. Changes only a name that
-  is the first step of a path (followed by `\`) or a call (followed by `(`), outside strings and comments, not after `\`, `.`
-  or `(i)`, and not where a block nested in the module declares a local or a group of that name. Idempotent: a second run changes
-  nothing. `--check` only reports. Modules that head two files (alternatives of the build) are each fixed on their own file.
-- `check_lines.py BEFORE_NATIVE AFTER_NATIVE`: checks the change line by line, independently of apply.py: the same files and line
-  counts; removing `Module\` from each changed line gives the original line; no inserted prefix stands inside a string or after `#`.
+- `apply.py ROOT [--check]`: finds the doubled names itself (the level of each module, transitively through its imports; a declaration is
+  its module and name, so the same declaration reached twice counts once), and writes the change in place. Changes only a bare first step
+  (followed by `\` or `(`), outside strings and comments, not after `\`, `.` or `(i)`, and not where a block nested in the module declares a
+  local or a group of that name. Idempotent: a second run changes nothing. A name with two direct imports that both declare it is reported,
+  not written. `--check` only reports. A name that heads two files (alternatives of the build) is fixed in each file.
+- `check_lines.py BEFORE_NATIVE AFTER_NATIVE`: checks the change line by line, independently of apply.py: the same files and line counts;
+  every changed line differs from the original only by insertions of `Module\` (a module of the folder) at the start of a path, outside a
+  string and before any `#`, each followed by a bare name; nothing is replaced or deleted.
 - `method_compare.py BEFORE_C AFTER_C`: compares two translations block by block (a block starts at a line `/*@ KIND NAME`).
 
-## The count (commit 214283dcb; the head of main at the run)
+## The count (commit 214283dcb, the head of main at the run)
 
-apply.py changes 7 files, 726 lines (a line counts when it differs from the same line of the original; `check_lines.py` reports the same):
+apply.py changes 7 files, 729 lines, 898 prefixes (`check_lines.py` reports the same; a second run changes nothing):
 
-| file | module | changed lines |
-| --- | --- | --- |
-| audio_plot.lm2 | NcAudioPlot | 40 |
-| audio_ui.lm2 | NcAudioUi | 167 |
-| gps_plot.lm2 | NcGpsPlot | 200 |
-| gps_ui.lm2 | NcGpsUi | 101 |
-| pdf_ui.lm2 | NcPdfUi | 111 |
-| rename_ui.lm2 | NcRenameUi | 104 |
-| tables/file.lm2 | NcTableFile | 3 |
+| file | module | changed lines | prefixes |
+| --- | --- | --- | --- |
+| audio_plot.lm2 | NcAudioPlot | 40 | 51 |
+| audio_ui.lm2 | NcAudioUi | 167 | 201 |
+| gps_plot.lm2 | NcGpsPlot | 200 | 281 |
+| gps_ui.lm2 | NcGpsUi | 104 | 119 (of them `NcGpsPlan\filter` on two lines) |
+| pdf_ui.lm2 | NcPdfUi | 111 | 123 |
+| rename_ui.lm2 | NcRenameUi | 104 | 120 |
+| tables/file.lm2 | NcTableFile | 3 | 3 |
 
-The other modules of the list (NcDatabase, NcMachine, NcBatch, NcGpsPlan, NcWindow-related) already carry the full paths of
-commander.patch (a24715a10): apply.py finds their doubled names and finds nothing left to write.
+The modules of the list that carry full paths already from commander.patch (a24715a10: NcDatabase, NcMachine, NcBatch, NcGpsPlan, NcWindow
+users) need nothing more. `tables/file_check.lm2` (module FileCheck: `compare` and `input` met through two direct imports) is not in the product:
+the build copies only tables/{sheet,view,changes,workbook,file}.lm2; the script reports it and writes nothing there.
 
-`check_lines.py` on the result: 726 changed lines, 0 problems (no insertion inside a string, none after `#`, every change a prefix).
+## The proof (28 December)
 
-## The proof (in progress)
-
-Speed's `dev/k3-work/speed/release231/commander.sh` was run four times on the two trees of 214283dcb (before, and after = before
-with apply.py): 230 on both, 231 on both. The results are reported with the method comparison in the message of the run.
+- Trees: one archive of 214283dcb (docs/com.mtk.map, tools, lmx-dev/libraries, third_party, LICENSE); before = that archive; after = before
+  with apply.py on its native folder.
+- 230 (`/home/mtk/k3-tool`) with speed's `dev/k3-work/speed/release231/commander.sh`, CC=gcc: before and after. The methods of the two C files
+  (6546 definition blocks, prototypes, tables, text blocks) are equal: 0 differing. Only the tool's lmx.lmx differs (654 lines: the names
+  of the source text, expected).
+- 231 by tg6 (`/tmp/k3-coder-fast-tg6/generations/tool-gcc`, C 4428bd932a7302d9): before exits 11 (the names declared twice, as expected);
+  after exits 11 with the first version of apply.py (`NcGpsUi\field\apply`, `NcGpsUi\menu\run`: `filter`; that was a missing transitive import).
+  The version here writes `NcGpsPlan\filter`; the result of its run is in the message of the run (commander-runs3.out).

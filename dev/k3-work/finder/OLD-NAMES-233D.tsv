@@ -1,0 +1,135 @@
+file	line	name	context
+lmx-dev/kernel-3/kernel/builder.lm2	3125	Builder\cells\word_return	                    return  Builder\cells\word_return
+lmx-dev/kernel-3/kernel/builder.lm2	3127	Builder\cells\word_if	                    return  Builder\cells\word_if
+lmx-dev/kernel-3/kernel/builder.lm2	3129	Builder\cells\word_else	                    return  Builder\cells\word_else
+lmx-dev/kernel-3/kernel/builder.lm2	3131	Builder\cells\word_while	                    return  Builder\cells\word_while
+lmx-dev/kernel-3/kernel/builder.lm2	3133	Builder\cells\word_other	                    return  Builder\cells\word_other
+lmx-dev/kernel-3/kernel/builder.lm2	3135	Builder\cells\word_l	                    return  Builder\cells\word_l2
+lmx-dev/kernel-3/kernel/builder.lm2	3147	Builder\cells\declaration	                    return  Builder\cells\declaration
+lmx-dev/kernel-3/kernel/builder.lm2	3152	Builder\cells\declaration	                        return  Builder\cells\declaration
+lmx-dev/kernel-3/kernel/builder.lm2	3154	Builder\cells\block	                    return  Builder\cells\block
+lmx-dev/kernel-3/kernel/builder.lm2	3156	Builder\cells\value	                    return  Builder\cells\value
+lmx-dev/kernel-3/kernel/builder.lm2	3157	Builder\arena_word_to_int\statement	                word  int Builder\arena_word_to_int\statement(arena name)
+lmx-dev/kernel-3/kernel/builder.lm2	3161	Builder\cells\operation	                    return  Builder\cells\operation
+lmx-dev/kernel-3/kernel/builder.lm2	3162	Builder\cells\call	                return  Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	3344	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list lines + at) = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	5734	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	5735	Builder\cells\declaration	                if  what = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	5737	Builder\cells\word_return	                if  what = Builder\cells\word_return || what = Builder\cells\word_if || what = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/interpreter.lm2	5742	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	5749	Builder\cells\block	                if  what != Builder\cells\block && field != Printer\field\square
+lmx-dev/kernel-3/kernel/interpreter.lm2	5766	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\list slot) != Builder\cells\block && Printer\arena_place\field(arena slot) != Printer\field\group
+lmx-dev/kernel-3/kernel/interpreter.lm2	5776	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	5778	Builder\cells\declaration	                if  what = Builder\cells\declaration || (what != Builder\cells\block && field != Printer\field\square)
+lmx-dev/kernel-3/kernel/interpreter.lm2	5789	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list item) = Builder\cells\block || Printer\arena_place\field(arena item) = Printer\field\square
+lmx-dev/kernel-3/kernel/interpreter.lm2	5801	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\list slot) = Builder\cells\block
+lmx-dev/kernel-3/kernel/interpreter.lm2	5815	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\list slot) = Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	6545	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list slot) = Builder\cells\declaration || Interpreter\state_block_to_ref_lmx\body(state slot) !
+lmx-dev/kernel-3/kernel/interpreter.lm2	6684	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	6688	Builder\cells\declaration	                if  what = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	6692	Builder\cells\word_if	                if  what = Builder\cells\word_if
+lmx-dev/kernel-3/kernel/interpreter.lm2	6706	Builder\cells\word_while	                if  what = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/interpreter.lm2	6708	Builder\cells\word_return	                if  what = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	6714	Builder\cells\operation	                if  what = Builder\cells\operation && (Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++v
+lmx-dev/kernel-3/kernel/interpreter.lm2	6721	Builder\cells\call	                if  (what = Builder\cells\call || (what = Builder\cells\operation && Printer\arena_name_word\equals(arena word "\\") != 0)) && state\root_statem
+lmx-dev/kernel-3/kernel/interpreter.lm2	6726	Builder\cells\call	                if  what = Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	6728	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	6919	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	6921	Builder\cells\declaration	                if  what = Builder\cells\declaration && Names\arena_slot\lookup(arena slot) != 0
+lmx-dev/kernel-3/kernel/interpreter.lm2	6929	Builder\cells\value	                if  what = Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter.lm2	7033	Builder\cells\block	                if  what = Builder\cells\block
+lmx-dev/kernel-3/kernel/interpreter.lm2	7038	Builder\cells\call	                if  what = Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	7040	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	7660	Builder\list_place_to_int\cell	                            if  Builder\list_place_to_int\cell(state\list (cast  (@@) entry[0])) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	7937	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	7938	Builder\cells\value	                if  what = Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter.lm2	7940	Builder\cells\block	                if  what = Builder\cells\block
+lmx-dev/kernel-3/kernel/interpreter.lm2	7945	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	7978	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	7979	Builder\cells\value	                if  what != Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter.lm2	8241	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list written_value) = Builder\cells\declaration && (Printer\arena_name_word\equals(arena head "
+lmx-dev/kernel-3/kernel/interpreter.lm2	8243	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list value_at) = Builder\cells\block && length((cast  (@KernelLmx) value_at@)) > 1U && Printer\
+lmx-dev/kernel-3/kernel/interpreter.lm2	9161	Builder\list_place_to_int\cell	                if  named_item = 0 || Builder\list_place_to_int\cell(state\list element_at) != Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	9455	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\list given_cells) = Builder\cells\block && length((cast  (@KernelLmx) given_cells@)) > 1U
+lmx-dev/kernel-3/kernel/interpreter.lm2	9940	Builder\list_place_to_int\cell	                    what  int Builder\list_place_to_int\cell(state\list cells)
+lmx-dev/kernel-3/kernel/interpreter.lm2	9941	Builder\cells\value	                    if  what = Builder\cells\value || Printer\arena_place\field(arena cells) = Printer\field\group
+lmx-dev/kernel-3/kernel/interpreter.lm2	9943	Builder\cells\operation	                    if  what = Builder\cells\operation && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) "\\") = 0 && Printer\arena_n
+lmx-dev/kernel-3/kernel/interpreter.lm2	10049	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	10050	Builder\cells\declaration	                if  what = Builder\cells\declaration || what = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	10052	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	10355	Builder\list_place_to_int\cell	                        if  at < length(code) && Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\word_else
+lmx-dev/kernel-3/kernel/interpreter.lm2	10438	Builder\list_place_to_int\cell	                    what  int Builder\list_place_to_int\cell(state\list cells + at)
+lmx-dev/kernel-3/kernel/interpreter.lm2	10443	Builder\cells\word_else	                    if  state\frame != 0 && state\frame\rooted != 0 && (what != Builder\cells\word_else || taken = 0)
+lmx-dev/kernel-3/kernel/interpreter.lm2	10455	Builder\cells\word_else	                    if  what = Builder\cells\word_else
+lmx-dev/kernel-3/kernel/interpreter.lm2	10462	Builder\cells\word_l	                        if  what = Builder\cells\word_l2
+lmx-dev/kernel-3/kernel/interpreter.lm2	10468	Builder\cells\word_if	                            if  what = Builder\cells\word_if
+lmx-dev/kernel-3/kernel/interpreter.lm2	10511	Builder\cells\declaration	                        gives_none  int (cast  (int) (what = Builder\cells\declaration || what = Builder\cells\word_while || what = Builder\cells\word_return ||
+lmx-dev/kernel-3/kernel/interpreter.lm2	10515	Builder\cells\operation	                        if  what = Builder\cells\operation && assign_word != 0 && length(assign_word) > 1U && ((cast  (@char) assign_word\storage))[length(assig
+lmx-dev/kernel-3/kernel/interpreter.lm2	10676	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(stat
+lmx-dev/kernel-3/kernel/interpreter.lm2	10718	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(stat
+lmx-dev/kernel-3/kernel/interpreter.lm2	10913	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	10954	Builder\list_place_to_int\cell	                    what  int Builder\list_place_to_int\cell(state\list cells + at)
+lmx-dev/kernel-3/kernel/interpreter.lm2	10956	Builder\cells\declaration	                    if  what = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	10958	Builder\cells\declaration	                    if  what = Builder\cells\declaration && marker != 0
+lmx-dev/kernel-3/kernel/interpreter.lm2	10971	Builder\cells\declaration	                    if  what = Builder\cells\declaration && marker = 0
+lmx-dev/kernel-3/kernel/interpreter.lm2	10982	Builder\cells\declaration	                    if  what != Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	10985	Builder\cells\declaration	                    if  body = 0 && what != Builder\cells\declaration && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Interpreter\state_
+lmx-dev/kernel-3/kernel/interpreter.lm2	11033	Builder\cells\word_return	                    if  what = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	11063	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + over) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	11175	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + counted) = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/interpreter.lm2	11575	Builder\list_place_to_int\cell	                            what  int Builder\list_place_to_int\cell(state\list cells + at)
+lmx-dev/kernel-3/kernel/interpreter.lm2	11576	Builder\cells\word_if	                            if  what = Builder\cells\word_if || what = Builder\cells\word_while || what = Builder\cells\word_else
+lmx-dev/kernel-3/kernel/interpreter.lm2	11578	Builder\cells\operation	                            if  straight != 0 && what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/interpreter.lm2	11645	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\list slot)
+lmx-dev/kernel-3/kernel/interpreter.lm2	11646	Builder\cells\value	                if  what = Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter.lm2	11696	Builder\cells\call	                if  word = name && word != 0 && what = Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	11698	Builder\cells\call	                if  word != 0 && what = Builder\cells\call
+lmx-dev/kernel-3/kernel/interpreter.lm2	11750	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	11767	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	11805	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	11832	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	11976	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(stat
+lmx-dev/kernel-3/kernel/interpreter.lm2	12032	Builder\list_place_to_int\cell	                            if  Builder\list_place_to_int\cell(state\list inner + each) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter.lm2	12083	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
+lmx-dev/kernel-3/kernel/interpreter_post.lm2	157	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter_post.lm2	416	Builder\list_place_to_int\cell	                        if  Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+lmx-dev/kernel-3/kernel/interpreter_post.lm2	469	Builder\list_place_to_int\cell	                    if  Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+lmx-dev/kernel-3/kernel/walk.lm2	2654	Builder\list_place_to_int\cell	                        what  int Builder\list_place_to_int\cell(state\ops member_cells + member_at)
+lmx-dev/kernel-3/kernel/walk.lm2	2655	Builder\cells\call	                        if  what = Builder\cells\call || what = Builder\cells\block
+lmx-dev/kernel-3/kernel/walk.lm2	2678	Builder\list_place_to_int\cell	                        what  int Builder\list_place_to_int\cell(state\ops body + step)
+lmx-dev/kernel-3/kernel/walk.lm2	2679	Builder\cells\word_return	                        if  what = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/walk.lm2	2685	Builder\cells\call	                            if  what != Builder\cells\call && inner != 0 && inner\parent = holder && Walk\state_holder_to_int\returns_value(state inner) != 0
+lmx-dev/kernel-3/kernel/walk.lm2	4976	Builder\list_place_to_int\cell	                if  Builder\list_place_to_int\cell(state\ops cell) != Builder\cells\declaration
+lmx-dev/kernel-3/kernel/walk.lm2	14396	Builder\arena_word_to_int\statement	                said  int Builder\arena_word_to_int\statement(arena name)
+lmx-dev/kernel-3/kernel/walk.lm2	14462	Builder\cells\word_return	                if  state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != Builder\cells\word_return
+lmx-dev/kernel-3/kernel/walk.lm2	14486	Builder\cells\word_l	                    if  said = Builder\cells\word_l2
+lmx-dev/kernel-3/kernel/walk.lm2	14499	Builder\cells\word_return	                if  said = Builder\cells\word_return && Walk\arena_list_to_size_t\operands(arena body) = 1U && state\list = state\method && Printer\arena_place\
+lmx-dev/kernel-3/kernel/walk.lm2	14502	Builder\cells\word_return	                if  said = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/walk.lm2	14756	Builder\cells\word_l	                if  said = Builder\cells\word_l2
+lmx-dev/kernel-3/kernel/walk.lm2	14761	Builder\cells\word_else	                if  said = Builder\cells\word_else
+lmx-dev/kernel-3/kernel/walk.lm2	14899	Builder\cells\word_if	                if  said = Builder\cells\word_if || said = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/walk.lm2	14931	Builder\cells\word_while	                    if  said = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/walk.lm2	14942	Builder\cells\word_while	                    if  said = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/walk.lm2	14969	Builder\cells\word_while	                    if  said = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/walk.lm2	14987	Builder\cells\word_while	                    if  said = Builder\cells\word_while && in_pieces != 0
+lmx-dev/kernel-3/kernel/walk.lm2	15000	Builder\cells\word_while	                    if  said = Builder\cells\word_while && in_pieces != 0
+lmx-dev/kernel-3/kernel/walk.lm2	15003	Builder\cells\word_while	                    if  said = Builder\cells\word_while
+lmx-dev/kernel-3/kernel/walk.lm2	21535	Builder\arena_word_to_int\statement	                    if  label != 0 && Builder\arena_word_to_int\statement(arena label) = 0
+lmx-dev/kernel-3/kernel/walk.lm2	28759	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\ops slot)
+lmx-dev/kernel-3/kernel/walk.lm2	28760	Builder\cells\declaration	                if  what = Builder\cells\declaration || what = Builder\cells\word_return
+lmx-dev/kernel-3/kernel/walk.lm2	28762	Builder\cells\operation	                if  what = Builder\cells\operation
+lmx-dev/kernel-3/kernel/walk.lm2	28769	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\ops slot)
+lmx-dev/kernel-3/kernel/walk.lm2	28770	Builder\cells\value	                if  what = Builder\cells\value || field = Printer\field\atom
+lmx-dev/kernel-3/kernel/walk.lm2	28827	Builder\cells\operation	                    if  field = Printer\field\frame && (sign = 0 || what != Builder\cells\operation || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = !=
+lmx-dev/kernel-3/kernel/walk.lm2	28836	Builder\list_place_to_int\cell	                if  Printer\arena_place\field(state\arena slot) != Printer\field\frame || Builder\list_place_to_int\cell(state\ops slot) != Builder\cells\operat
+lmx-dev/kernel-3/kernel/walk.lm2	28843	Builder\list_place_to_int\cell	                what  int Builder\list_place_to_int\cell(state\ops slot)
+lmx-dev/kernel-3/kernel/walk.lm2	28844	Builder\cells\value	                if  what = Builder\cells\value || field = Printer\field\atom
+lmx-dev/kernel-3/kernel/walk.lm2	28866	Builder\cells\operation	                if  field != Printer\field\frame || what != Builder\cells\operation
+lmx-dev/kernel-3/kernel/walk.lm2	41573	Builder\arena_word_to_int\statement	                            if  field = Printer\field\frame && label != 0 && Builder\arena_word_to_int\statement(arena label) = 0
+lmx-dev/kernel-3/kernel/walk.lm2	42538	Builder\arena_word_to_int\statement	                said  int Builder\arena_word_to_int\statement(arena name)
+lmx-dev/kernel-3/kernel/walk.lm2	42539	Builder\cells\word_if	                if  said = Builder\cells\word_if && length(holder) != 0U
+lmx-dev/kernel-3/kernel/walk.lm2	42541	Builder\cells\word_return	                if  said = Builder\cells\word_return && length(holder) = 1U
+lmx-dev/kernel-3/kernel/walk.lm2	42548	Builder\cells\word_while	                if  said = Builder\cells\word_while && length(holder) != 0U && Walk\state_slot_to_int_fails\inside(state cells) != 0
+lmx-dev/kernel-3/kernel/walk.lm2	43923	Builder\arena_word_to_int\statement	                    if  field != Printer\field\frame || name = 0 || Builder\arena_word_to_int\statement(arena name) != 0 || Types\arena_spelling\system(arena na
+# tests and tests/ folders: no uses; recipe.lm2 (kernel-3/recipe.lm2, kernel/recipe.lm2, tests/recipe.lm2): no mention of builder
+# tools/build_from_seed.sh: no explicit list of kernel files (it uses target_row.sh); tools/layout_src.sh:26 graph) echo "graph builder fold ..." — builder.lm2 listed as a component of 'graph'

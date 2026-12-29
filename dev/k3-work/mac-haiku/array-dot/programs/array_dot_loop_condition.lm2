@@ -1,0 +1,12 @@
+# copy of dev/k3-work/examples/array-dot/programs/array_dot_loop_condition.lm2 (array-dot probe): a product in the condition of a while, which has no place before the loop
+# in the condition of a loop there is no place before it: refused by words (the interpreter computes)
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[3]int [4 5 6]
+        i :int 0
+        while: i < (v [*] w)
+            i += 1
+        return: i

@@ -1,0 +1,9 @@
+# array_dot_field (mac-haiku, 29 December 2026): a field of a group, Box\v, as the left vector of `v [*] w`; source: the array-dot probes (ARRAY_EXPRESSIONS :183) and Box\units of array_deref_operand_field; expected 32
+Box:
+    v :[3]int [1 2 3]
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        w :[3]int [4 5 6]
+        return: Box\v [*] w

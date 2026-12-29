@@ -1,0 +1,37 @@
+# letter twin of dev/k3-work/examples/array-dot/programs/array_dot_open_differ.lm2: the same body, then the BookDriver block of dev/k3-work/mac-haiku/group-literal/programs/literal_merge_char_letter.lm2 (a product of two open vectors of different lengths)
+# open vectors of different lengths fail as the program runs
+Dot:
+    a :[]int
+    b :[]int
+    return: int
+    of:
+        return: a [*] b
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        x :[]int [1 2 3]
+        y :[]int [4 5]
+        return: Dot\of(x y)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

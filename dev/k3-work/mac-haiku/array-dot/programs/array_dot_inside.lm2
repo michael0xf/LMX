@@ -1,0 +1,9 @@
+# copy of dev/k3-work/examples/array-dot/programs/array_dot_inside.lm2 (array-dot probe): a product inside an expression, (v [*] w) * 2 - 1
+# a product of vectors inside an expression: (v [*] w) * 2 - 1 = 63
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[3]int [4 5 6]
+        return: (v [*] w) * 2 - 1

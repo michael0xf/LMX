@@ -1,0 +1,21 @@
+# name	file	entry	expected	note
+array_dot_assigned	../programs/array_dot_assigned.lm2	Probe\run	32	the first line gives 32: 1*4 + 2*5 + 3*6 assigned to x
+array_dot_assigned_letter	../programs/array_dot_assigned_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_beside	../programs/array_dot_beside.lm2	Probe\run	33	the first line gives 33 for s[0]: a[0] = 1 plus the product 32 (the 0 in s[0] is an index)
+array_dot_beside_letter	../programs/array_dot_beside_letter.lm2	-	33	the interpreter, by a letter: same expected as the translator row
+array_dot_condition	../programs/array_dot_condition.lm2	Probe\run	3	the first line gives 3: n += 1 from the if, n += 2 from the lazy side of &&
+array_dot_condition_letter	../programs/array_dot_condition_letter.lm2	-	3	the interpreter, by a letter: same expected as the translator row
+array_dot_declared	../programs/array_dot_declared.lm2	Probe\run	33	the first line gives 33: x is the product 32 and the return is x + 1
+array_dot_declared_letter	../programs/array_dot_declared_letter.lm2	-	33	the interpreter, by a letter: same expected as the translator row
+array_dot_inside	../programs/array_dot_inside.lm2	Probe\run	63	the first line gives 63: 32 * 2 - 1
+array_dot_inside_letter	../programs/array_dot_inside_letter.lm2	-	63	the interpreter, by a letter: same expected as the translator row
+array_dot_loop_condition	../programs/array_dot_loop_condition.lm2	Probe\run	refused:15	no integer on the first line; apply.py's note 'A product of two vectors is not written in this place yet.' (array_form): a form not written
+array_dot_loop_condition_letter	../programs/array_dot_loop_condition_letter.lm2	-	refused:15	the interpreter, by a letter: same expected as the translator row
+array_dot_open	../programs/array_dot_open.lm2	Probe\run	32	the first line gives 32: the open lengths are measured as the program runs (3 and 3)
+array_dot_open_letter	../programs/array_dot_open_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_open_differ	../programs/array_dot_open_differ.lm2	Probe\run	abort	derived, no integer on the first line: x has 3 elements and y has 2, so the open product fails as the program runs: abort (as open_operand_short_traversed)
+array_dot_open_differ_letter	../programs/array_dot_open_differ_letter.lm2	-	abort	the interpreter, by a letter: same expected as the translator row
+array_dot_return	../programs/array_dot_return.lm2	Probe\run	32	the first line gives 32: the return of the product of two vectors
+array_dot_return_letter	../programs/array_dot_return_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_sizes_differ	../programs/array_dot_sizes_differ.lm2	Probe\run	refused:11 the sizes of the axes of the matrix product do not agree	no integer on the first line; written lengths 3 and 2 differ, so apply.py refuses by words (the refuse call of the lifted road)
+array_dot_sizes_differ_letter	../programs/array_dot_sizes_differ_letter.lm2	-	refused:11 the sizes of the axes of the matrix product do not agree	the interpreter, by a letter: same expected as the translator row

@@ -1,0 +1,15 @@
+# copy of dev/k3-work/examples/array-dot/programs/array_dot_open.lm2 (array-dot probe): a product of two vectors whose lengths are not written, as inputs of a function
+# vectors whose length is not written, as inputs: 32
+Dot:
+    a :[]int
+    b :[]int
+    return: int
+    of:
+        return: a [*] b
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        x :[]int [1 2 3]
+        y :[]int [4 5 6]
+        return: Dot\of(x y)

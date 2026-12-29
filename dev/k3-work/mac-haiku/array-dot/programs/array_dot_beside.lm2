@@ -1,0 +1,11 @@
+# copy of dev/k3-work/examples/array-dot/programs/array_dot_beside.lm2 (array-dot probe): a product beside an elementwise sign, s = a + (v [*] w)
+# beside an elementwise sign: s = a + (v [*] w), s[0] = 33
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[3]int [4 5 6]
+        a :[3]int [1 1 1]
+        s :[3]int (a + (v [*] w))
+        return: s[0]

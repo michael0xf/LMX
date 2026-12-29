@@ -1,0 +1,29 @@
+# name	file	entry	expected	note
+array_dot_assigned	../programs/array_dot_assigned.lm2	Probe\run	32	the first line gives 32: 1*4 + 2*5 + 3*6 assigned to x
+array_dot_assigned_letter	../programs/array_dot_assigned_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_beside	../programs/array_dot_beside.lm2	Probe\run	33	the first line gives 33 for s[0]: a[0] = 1 plus the product 32 (the 0 in s[0] is an index)
+array_dot_beside_letter	../programs/array_dot_beside_letter.lm2	-	33	the interpreter, by a letter: same expected as the translator row
+array_dot_condition	../programs/array_dot_condition.lm2	Probe\run	3	the first line gives 3: n += 1 from the if, n += 2 from the lazy side of &&
+array_dot_condition_letter	../programs/array_dot_condition_letter.lm2	-	3	the interpreter, by a letter: same expected as the translator row
+array_dot_declared	../programs/array_dot_declared.lm2	Probe\run	33	the first line gives 33: x is the product 32 and the return is x + 1
+array_dot_declared_letter	../programs/array_dot_declared_letter.lm2	-	33	the interpreter, by a letter: same expected as the translator row
+array_dot_inside	../programs/array_dot_inside.lm2	Probe\run	63	the first line gives 63: 32 * 2 - 1
+array_dot_inside_letter	../programs/array_dot_inside_letter.lm2	-	63	the interpreter, by a letter: same expected as the translator row
+array_dot_loop_condition	../programs/array_dot_loop_condition.lm2	Probe\run	refused:15	no integer on the first line; apply.py's note 'A product of two vectors is not written in this place yet.' (array_form): a form not written
+array_dot_loop_condition_letter	../programs/array_dot_loop_condition_letter.lm2	-	refused:15	the interpreter, by a letter: same expected as the translator row
+array_dot_open	../programs/array_dot_open.lm2	Probe\run	32	the first line gives 32: the open lengths are measured as the program runs (3 and 3)
+array_dot_open_letter	../programs/array_dot_open_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_open_differ	../programs/array_dot_open_differ.lm2	Probe\run	abort	derived, no integer on the first line: x has 3 elements and y has 2, so the open product fails as the program runs: abort (as open_operand_short_traversed)
+array_dot_open_differ_letter	../programs/array_dot_open_differ_letter.lm2	-	abort	the interpreter, by a letter: same expected as the translator row
+array_dot_return	../programs/array_dot_return.lm2	Probe\run	32	the first line gives 32: the return of the product of two vectors
+array_dot_return_letter	../programs/array_dot_return_letter.lm2	-	32	the interpreter, by a letter: same expected as the translator row
+array_dot_sizes_differ	../programs/array_dot_sizes_differ.lm2	Probe\run	refused:11 the sizes of the axes of the matrix product do not agree	no integer on the first line; written lengths 3 and 2 differ, so apply.py refuses by words (the refuse call of the lifted road)
+array_dot_sizes_differ_letter	../programs/array_dot_sizes_differ_letter.lm2	-	refused:11 the sizes of the axes of the matrix product do not agree	the interpreter, by a letter: same expected as the translator row
+array_dot_field	../programs/array_dot_field.lm2	Probe\run	32	derived, not run: Box\v [*] w is a dot of two rank-1 int Arrays (apply.py element and lifted, ARRAY_EXPRESSIONS :183): 1*4 + 2*5 + 3*6. Not sure the walker types a plain group field as an Array operand of [*]; only a pointer field is proven (array_deref_operand_field, 95).
+array_dot_field_letter	../programs/array_dot_field_letter.lm2	-	32	derived, not run: the interpreter, by a letter: same expected as the translator row. A plain group field as an operand of [*] is not seen on this road; the pointer field is (array_deref_operand_field_letter, 95).
+array_dot_slice	../programs/array_dot_slice.lm2	Probe\run	14	derived, not run: v[0:2] is [1 2] (the end is not taken, as a[0:2] in slice_operand); its count is written, so the open road (Arrays routine, 15) is not taken. Not sure element() reads a slice's extent: 1*4 + 2*5 = 14.
+array_dot_slice_letter	../programs/array_dot_slice_letter.lm2	-	14	derived, not run: the interpreter, by a letter: same expected as the translator row. Slices as operands of the signs and of [*] are a row on this road (slice_operand_letter).
+array_dot_deref	../programs/array_dot_deref.lm2	Probe\run	32	derived, not run: u :@[3]int is a pointer to a vector of a written length, so u@ is a rank-1 Array of three (sized pointers: array_deref_operand_product, array_deref_operand_matrix_vector). The open u :@[]int is refused by 15 (array_deref_operand_open) and is not used: 1*4 + 2*5 + 3*6 = 32.
+array_dot_deref_letter	../programs/array_dot_deref_letter.lm2	-	32	derived, not run: the interpreter, by a letter: same expected as the translator row. A sized pointer input of Array type is an operand on this road (array_deref_operand_input_letter).
+array_dot_double	../programs/array_dot_double.lm2	Probe\run	7	derived, not run: double is a system TYPE (fx_array uses []double), so the dot is a number of TYPE double (apply.py element, system_name): 0.5*4.0 + 1.5*2.0 + 2.0*1.0 = 7.0. The check x != 7.0 is used, with no cast, since a double into an int place is refused (idx6c_double_tr). Not sure the translator writes the double sum as a local.
+array_dot_double_letter	../programs/array_dot_double_letter.lm2	-	7	derived, not run: the interpreter, by a letter: same expected as the translator row. No row in the tree shows a dot of double elements on this road; the one-cell sum of the alone path (apply.py) is read back, and a double answer is not verified. If the interpreter keeps no double answer, this row fails.

@@ -1,0 +1,11 @@
+# array_dot_double (mac-haiku, 29 December 2026): a product of two vectors of double elements, x :double (v [*] w), checked against 7.0 and then returned as 7; source: the array-dot probes (ARRAY_EXPRESSIONS :183) and fx_array (`[]double`); expected 7
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]double [0.5 1.5 2.0]
+        w :[3]double [4.0 2.0 1.0]
+        x :double (v [*] w)
+        if: x != 7.0
+            return: 1
+        return: 7

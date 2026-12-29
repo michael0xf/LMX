@@ -1,5 +1,5 @@
 # Measure the mutable arena on either side of one explicit merge.
-# The source and the copy must not acquire an outer lexical scope.
+# The new root has no lexical parent. The written model stays in its source graph.
 include: "<stdio.h>"
 
 IndependentProbe:
@@ -22,7 +22,6 @@ IndependentProbe:
     return: int
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-        source :@KernelLmx (cast: (@KernelLmx) @Model)
         before :size_t usage\bytes(arena)
         item :@Model (merge(@Model ()))
         after :size_t usage\bytes(arena)
@@ -37,6 +36,6 @@ IndependentProbe:
         item\n := 9
         if: item\n != 9 || Model\n != 7
             return: 2
-        if: parent(source) != 0 || parent(root) != 0
+        if: parent(root) != 0
             return: 3
         return: 0

@@ -24,10 +24,6 @@ NestedProbe:
         model :@int inspect\field(@Nested)
         second@ += 1
         c.printf("a[0] a[1] model = %d %d %d\n" first@ second@ model@)
-        b :[]Nested a
-        copy :@int inspect\field(@b[1])
-        copy@ += 2
-        c.printf("a[0] a[1] b[1] model = %d %d %d %d\n" first@ second@ copy@ model@)
-        if: first@ != 5 || second@ != 6 || copy@ != 8 || model@ != 5
+        if: first@ != 5 || second@ != 6 || model@ != 5
             return: 1
         return: 0

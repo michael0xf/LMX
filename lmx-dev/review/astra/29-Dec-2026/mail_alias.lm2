@@ -1,0 +1,51 @@
+include: "<stdio.h>"
+Parcel:
+    detail:
+        n :int 17
+Taker:
+    pair:
+        p :lmx
+        q :lmx
+        return: int
+        it:
+            prior :int p\detail\n
+            p\detail\n := prior + 14
+            first :int p\detail\n
+            second :int q\detail\n
+            return: first * 100 + second
+Seen:
+    got :int 0
+    take:
+        value :int
+        accept:
+            Seen\got := value
+Letter:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        Letter\turns += 1
+        if: Letter\turns > 400
+            return: 9
+        if: Letter\turns = 1
+            local :int Taker\pair\it(@Parcel @Parcel)
+            c.printf("local %d\n" local)
+            if: local != 3131 || Parcel\detail\n != 31
+                return: 1
+            Parcel\detail\n := 17
+            worker :@KernelLmx sys.thread(@Taker)
+            post:
+                ask:
+                    worker\pair\it(@Parcel @Parcel)
+                answer:
+                    Seen\take\accept
+            Parcel\detail\n := 39
+        if: Seen\got = 0
+            sys.endturn()
+        c.printf("receiver %d sender %d\n" Seen\got Parcel\detail\n)
+        if: Seen\got != 3131
+            return: 2
+        if: Parcel\detail\n != 39
+            return: 3
+        return: 0
+end: Letter

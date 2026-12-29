@@ -13,7 +13,7 @@ run_probe() {
     mkdir -p "$dir/src/test" "$dir/out"
     cp "$here/$1.lm2" "$dir/src/test/"
     printf 'recipe:\n    packages: test\n    product: "lmx.c"\n    checks:\n' > "$dir/recipe.lm2"
-    printf '%s.run()\n' "$2" > "$dir/program.lm2"
+    printf '%s.%s()\n' "$2" "${3:-run}" > "$dir/program.lm2"
     echo "$1"
     "$tool" "$dir/recipe.lm2" "$dir/src" "$dir/program.lm2" "$dir/out"
     "${CC:-gcc}" $CFLAGS -o "$dir/out/lmx" "$dir/out/lmx.c" $LIBS
@@ -22,7 +22,16 @@ run_probe() {
     echo "exit $result"
     if [ "$result" -ne 0 ]; then failed=1; fi
 }
-run_probe independent_merge IndependentProbe
-run_probe nested_array NestedProbe
-run_probe subscriber ReceiverProbe
+case "${2:-models}" in
+    models)
+        run_probe independent_merge IndependentProbe
+        run_probe nested_array NestedProbe
+        run_probe subscriber ReceiverProbe
+        ;;
+    mail)
+        run_probe mail_alias Letter turn
+        run_probe mail_kept Letter turn
+        ;;
+    *) echo "Choose models or mail." >&2; exit 2 ;;
+esac
 exit "$failed"

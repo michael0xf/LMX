@@ -918,7 +918,7 @@ MapBytesHtmlFind:
         return: begin + found
 
 MapBytes:
-    indexIn :@ @(\MapBytesIndexIn\indexIn)
+    indexIn :@ @(MapBytesIndexIn\indexIn)
     divideAt :@ @(MapBytesDivideAt\divideAt)
     takeWord :@ @(MapBytesTakeWord\takeWord)
     htmlFind :@ @(MapBytesHtmlFind\htmlFind)

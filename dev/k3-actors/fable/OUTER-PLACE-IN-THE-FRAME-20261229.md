@@ -343,3 +343,59 @@ offsets, one base); and whether the builder's layout is the same from run to run
 только на endturn и до него считается что граф не мутировал. ЭТО СЛОЖНЫЙ СЛУЧАЙ СИ СТРУКТУРЫ !!!!!» The page of the
 form is written from this and from nothing else: for native code the built graph is a C structure — its address and
 its offsets, taken at the compilation, which runs at `endturn`. No question on it goes to him again.
+
+## THE FORM FOR PLAN 72 (29 December, from his rule and the facts below; D, mine; nothing run by me)
+
+**The rule, his:** the graph is a C structure, a complex case of one; all dynamics live in the frame; the compilation
+runs on the built graph and only at `endturn`, the graph counted as unmutated until then; native code knows the
+address of the structure and its offsets.
+
+**What the kernel does instead (speed, STATIC-STRUCTURE.md 08da3e248, by reading):** the compile graph and the run graph
+are not the same graph — the tool compiles on a graph built from the SOURCES joined (with the dead drafts of
+declarations: 137 802 name rows), the product runs on a graph built at its start from the written text `lmx.lmx`
+(stub.lm2 :341), in a later process. For one text and one kernel the layout repeats (a record is a chunk ordinal and
+an offset; chunks come from malloc, offsets only from the sequence of allocations), but between those two graphs it
+does not. So the translator cannot use what it has in hand, and hands the graph pointer and climbs instead. Only SLJIT
+compiles in the process that runs, and it already writes addresses as constants.
+
+**72.1. The compilation runs on the graph that will run.** The tool writes the text first, reads it back and builds
+the graph from it exactly as the product will at its start, and compiles on THAT graph. Then every record has in the
+product the chunk ordinal and offset it had at the compilation. Price: one more building of the graph in the compile
+process (seconds and MB to be measured). Judge: a self-check that compares (ordinal, offset) of sampled records written
+at the compilation with those found at the start — equal for the kernel, Mix and Commander; the generations equal.
+
+**72.2. A place in the C is a chunk base plus an offset.** The code reads the table of chunk bases once (about two
+dozen words for the kernel; the count is to be measured) and then reads a place by one load. Where the compilation and
+the run are one process (SLJIT, any compilation at `endturn` in a running program) the address is a constant. What
+goes: `lm0_graph` handed from call to call, the writer of climbs, the hidden formals that carry the owners' places,
+the local at the head, the letter G of a shape. Judges: generations 2 = 3; the whole table on both roads with the same
+answers; no `up()` in the kernel's C (428 today); the loads of one read measured, from 7 loads and 5 calls (TinyCC, a
+climb of 3 up and 2 down) to 1–2; the time of the self-build and the instructions of the acceptance before and after.
+
+**72.3. The builder writes the address into the step of a written path.** The name stays only in the table address →
+name. Judges: the bytes of the kernel's graph (up to 2.65 MB less, speed's upper bound) measured; the interpreter
+makes no lookup by name on a written path; `sys.toLmx` gives the same text as before. Still to come from speed and
+finder: who reads a step's name today, and the steps that cannot take an address at the building.
+
+**72.4. What a frame makes is another structure — NOT written in detail yet.** A copy made in a frame (a `merge`, an
+instance of an Array, the graph of a made actor) has its own address; its methods are given the Structure they run on
+and read its fields by the same offsets; a place that was not copied is the place of the original. Where the layout of
+a value is not the one the code was compiled for — his witness of October: `Model.x` in slot 0, `Later.x` in slot 2,
+the code of `Later` over the result of `merge(Model; Later)` must reach the physical `result.x` — the correspondence
+answers: identity where the layouts coincide, the table otherwise. It is established at the reception and belongs to
+it (the contract, L2_spec 14: «It belongs to the reception or traversal that obtained it… The arena has no persistent
+store of these concrete field maps»), which is his «вся динамика только в кадре». His words of 12 October («мы делали
+таблицы соответствия адресов для каждого такого implements=true») and the old code (`lmx_implements_exec_register`,
+`lmx_implements_exec_slot`, dev/l2src_sandbox, 58aff8998c; mac-finder's IMPLEMENTS-TABLE-20261229.md) stand behind
+it; the October paragraph («selected code addresses fields through that table») and today's contract differ in where
+the table lives, not in what it does — nothing is changed in the contract. Before this part is written: finder's
+CORRESPONDENCE-TABLE-20261229.tsv (what kernel-3 has of it today), and his words of 12 October on native code: «Ссылки
+на нативную реализацию копируются только для тела которое не менялось».
+
+**Order and hands.** 72.1, then 72.2, then 72.3; all after 233; 72.4 is designed while they go. The translator and the
+tool: Opus gives the executor on the third step of the chain (speed read it and holds the numbers; fifth holds T1 and
+the arenas). The listings and the mechanical counts: finder, haiku, helper. Each slice reports its judges' numbers to
+me.
+
+**For him later, as a list and not a change:** semantics :3609 «R0's graph pointer is local; there is no permanent
+global root pointer or static C mirror of the program data» (redaction) against his rule.

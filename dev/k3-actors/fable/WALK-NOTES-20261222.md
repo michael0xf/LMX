@@ -4338,3 +4338,15 @@ refusal by words on both roads or, if the counts show many places, a warning by 
 `instance_owner_to_ref_lmx\bare`, `\made`, `…\owns`, the branches of walk and interpreter, the name rows of each
 instance). Falls with it in my other pages: INSTANCE-IN-ONE-PIECE-20261226 («an instance of a Model», «`[n]Model` as a
 slab»); KERNEL-NAMES-AND-PROGRAM-NAMES-20261223, the last section (the rows of instances).
+
+**Section 105, continued: the two writings mean the same (29 Dec ~03:45; the author, my chat, word for word):**
+«Много ли в коде мест, где заводятся экземпляры для [2]Model? У вас возникла сложность потому, что [2]@Model означает
+то же самое?» Answered: the makers are few (arrays.lm2 `instance_owner_to_ref_lmx\bare`, called at the making and at
+`sys.resize`; a second one in the interpreter), about thirty special branches grew around them (comment and refusal
+words: walk.lm2 18 lines, arrays.lm2 6, interpreter.lm2 5, layout.lm2 1), and 35 of mac-finder's 159 declarations live
+on hidden instances (ARRAY-OF-MODEL.tsv 97e0086d5: 26 write through an element given no source, 8 read, 1 mixed;
+three of them Astra's). And yes: my error of 26 Dec was «two writings, so two things», hence «by value», hence
+instances. **Point 3 of this section is sharpened (D, told to him, to be corrected if he sees another difference):**
+`[]Model` and `[]@Model` have one meaning; `type` answers the TYPE as written (12.1.6); storage, steps and `:=` are the
+same; one is admitted where the other is required. The kernel's two descriptions and its refusal of one for the other
+leave in 233 with the instances. Sent to Opus; the list of the thirty branches is the first step of that part.

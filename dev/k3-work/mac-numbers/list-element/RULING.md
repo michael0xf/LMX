@@ -1,18 +1,12 @@
-# An Array by its name as a row of a typed list: the ruling (fable_pc, 29 December 2026; put here by opus)
+# An Array by its name inside a typed list: WITHDRAWN by the author's word, 29 December 2026
 
-Variant Б, after 233. It follows from rules that stand: a bare name of an Array is its value (DECISIONS #array-address-is-written); a place of an Array TYPE
-takes an Array value by copying its elements, the shape checked (semantics 12.1.3; ARRAY_STORAGE 2.2); a row of a typed rectangle is such a place
-(ARRAY_EXPRESSIONS :83, ARRAY_STORAGE :750). What :83 says of `[arr2]`, one whole reference without flattening, is said of the untyped list and stays.
+The author: «за счёт чего элемент из одного массива "а" станет заявленным типом? Если a -- структура lmx, то группировщик и вычислитель выражений что-то вернут
+и станет понятно. Почему было не написать `xs :[1][3][2]int a` ???»
 
-The boundary:
+So there is no form of its own for `xs :[1][3][2]int [a]`. `[a]` is a group of one item, the item is an Array and not an `int`: the general rules of the grouper,
+of the evaluator and of admission answer it, and they refuse. The whole Array is given as the value: `xs :[1][3][2]int a`.
+Variant Б (one item is one row, its elements copied) is not built. The words of the refusal name the way: «write `xs :[1][3][2]int a`».
 
-1. One item fills exactly one position of the list's first axis. Its value is admitted to the TYPE of the remaining axes by the rule of assignment: a `[6]int`
-   into a row `[3][2]int`: yes, six elements; five or seven are refused by the words of today.
-2. Where the remaining TYPE is the element itself (`xs :[2]int [a]`): refused by words that name the way, «write `xs :[2]int a`».
-3. A pointer in a row (`[u]`, `[@a]`) is no Array value: refused, the program writes `u@`.
-4. Mixed rows are ordinary: `[a [7 8; 9 10; 11 12]]` for `[2][3][2]int`.
-
-Rows, both roads: the page's own case; a mixed list; a wrong count; `[2]int [a]`; a pointer item; `a` unchanged after a write into `xs`.
-The sentence of the book goes in when the part is green: «A row may also be given as an Array value whose shape is admitted to the remaining axes; its elements are copied.»
-
-233: the refusal by exact words, which name what to write today.
+What is left to settle (fable_pc): `xs :[1][3][2]int a` with `a :[3][2]int` is refused today, in 231 as well, by words that speak of the count though both have six
+elements; from `a :[6]int` it is taken. By ARRAY-SHAPE-ALGORITHM-20261223, steps 3: 1 and 3, both written, differ. By its general sentence («the source's own
+grouping does not contradict the receiver's written extents») an axis of length 1 contradicts nothing.

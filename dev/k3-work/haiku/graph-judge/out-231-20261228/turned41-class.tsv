@@ -1,0 +1,41 @@
+TEST	reader_check	the Reader's graphs against the references; its last line `wrong N`
+TEST	built_graph	own: a graph built from a document and used (Builder\arena_root\graph)
+PROGRAM	merge_two	examples: merge of several sources in code (semantics 14.3)
+TEST	empty_value	a written empty value is written back, an Array never filled is not; read back, copied, as
+PROGRAM	bare_value_missing	no field of the name fails at the access, by its words
+PROGRAM	kept_type	one place, a field of another TYPE in the second Structure: an int read plainly, a short b
+PROGRAM	mark_round_trip	toLmx, fromLmx, toLmx: the same text
+TEST	copy_address	an address the copier does not place is carried as a number
+TEST	graph_copy_bytes	a graph built from its text and built by the tool's commands print the same bytes by toLmx
+TEST	merge_model	`merge(@Model ())`: a copy, the model unchanged
+TEST	merge_twice	two copies are apart (412)
+TEST	merge_shared	sharing kept inside the copy (507); green with and without apply221
+TEST	view_own_copy	the prototype and a copy of it through one method: the fields are those of the Structure t
+TEST	view_left_copy	the same input of a copy: the value of the copy, not of the prototype
+TEST	view_sibling_copy	the method calls a method of a neighbour group: each with the fields of the Structure the 
+TEST	view_merged	an object made by merge and its prototype through the same methods, each with its own fiel
+TEST	array_view_merged	an object made by merge and its prototype: each method call takes the Array of its own
+PROGRAM	fromlmx_typed	the result of sys.fromLmx taken into a typed place and read
+PROGRAM	fromlmx_step_refused	a step by name into the graph built while running, and its length
+PROGRAM	merge_three	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_same	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_last	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_pointer	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_one_map	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_to_model	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_other_type	examples: merge of several sources in code (semantics 14.3)
+PROGRAM	merge_retain_beside	the branch is kept; refused at the merge before
+PROGRAM	merge_retain_nested	the branch is kept; refused at the merge before
+PROGRAM	merge_retain_one_source	the branch is kept; refused at the merge before
+PROGRAM	merge_copy_independent	examples: one qualifier alone is no retention: the branch is copied
+PROGRAM	merge_copy_one_source	examples: one source with no qualifier: a copy, as before
+PROGRAM	merge_copy_one_independent	examples: one source, one qualifier: copied
+PROGRAM	aim_merge_store	a merge of a Structure with a method is stored into by its field, the source stays 3
+PROGRAM	unnamed_field_merged	merge copies the complete used graph, the target with it (LMX_semantics.en.md:2597)
+PROGRAM	merge_held_link	a branch under `independent: immutable:` stays: the copy refers to the original
+PROGRAM	merge_held_inside	a Structure inside the branch
+PROGRAM	merge_held_own_link	a branch with a reference inside itself
+PROGRAM	merge_held_one_only	what is `immutable` alone is copied
+PROGRAM	merge_held_read	the branch is read through the copy; the rest of the copy is its own
+PROGRAM	merge_held_twice	two references to one branch stay one
+PROGRAM	merge_held_immutable_target	it refers to another immutable Structure: kept

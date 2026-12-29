@@ -1,0 +1,9 @@
+own-equal (the program's own methods, table entries, lines and groups identical in both tools): 194 of 364 rows
+own-equal-but-indexes (only numbers differ in the program's own bodies: the kernel's indexes): 62 of 364 rows
+own-differs: 45 of 364 rows (their causes in own-differs.tsv: numbers only, called names, lines, groups)
+refused by both: 43 of 364 rows (the table's own refusal: 9; the others are refused by both for a reason to be read)
+one side refuses or gives no answer: 3 of 364 rows
+start by mode, base (j231b) against new (tg5): turned compact to whole: 41 rows [reader_check built_graph merge_two empty_value bare_value_missing kept_type mark_round_trip copy_address graph_copy_bytes merge_model merge_twice merge_shared view_own_copy view_left_copy view_sibling_copy view_merged array_view_merged fromlmx_typed fromlmx_step_refused merge_three merge_same merge_last merge_pointer merge_one_map merge_to_model merge_other_type merge_retain_beside merge_retain_nested merge_retain_one_source merge_copy_independent merge_copy_one_source merge_copy_one_independent aim_merge_store unnamed_field_merged merge_held_link merge_held_inside merge_held_own_link merge_held_one_only merge_held_read merge_held_twice merge_held_immutable_target ]; turned whole to compact: 0 rows []
+modes in judge.tsv: columns base_mode and new_mode (compact, whole, none)
+not judged (packages and libraries, skipped.tsv): 17
+base: /tmp/k3-coder-fast-j231b/generations/b/3/lmx (1aa54d42ca0a207c), new: /tmp/k3-coder-fast-tg5/generations/tool-gcc/lmx (501ab99a4a39e7ac); tree: /tmp/k3-coder-haiku-judge231/tree5; list starts: base exit 0, new exit 0

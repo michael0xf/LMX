@@ -9,3 +9,21 @@
 **4. SLJIT** (docs/runtime_server/sljit, not in the kernel): YES, it puts addresses as constants: `SLJIT_IMM, (uintptr_t)` of records, rows, literals, bodies and contracts (links.lm2 :230, :515-519, :570-601). The graph exists when it compiles, so a place is a constant there.
 
 **5. Stale code.** The book: an edit leaves native entries in place; an update is guaranteed only after explicit compilation followed by `endturn` (semantics :1546, :2465, :3390). The kernel today keeps no mark of staleness on a method (not found in sys, native_rows, splice); code changes only by compiling again. A call of a method with no code is refused by words (interpreter.lm2 :4866, :12565). So a constant address in code is not endangered by edits: the code is rebuilt only by explicit compilation; what moves cells without compiling (a graph edit that replaces a Structure the code names) keeps the OLD address in the code, which is what the book states (the code does not see the mutation before a new compile).
+
+(Point 3 above answered a wrong question: the author, «ЧЕМ построение графа при fromLmx отличается от статичного? НИЧЕМ»; static data as C initialisers is not the direction.)
+
+## A. Build paths (by reading; not yet agreed with fifth)
+
+| path | graph built by | compiled by | run | built addresses alive at run |
+| --- | --- | --- | --- | --- |
+| kernel self-build (generations) | the running tool, from all sources of the recipe + program into ONE graph (tool.lm2 :15) | cc, another process | later process: reads `lmx.lmx` again (stub.lm2 :341) | no |
+| product by the tool and cc | same | cc, another process | later process | no |
+| TinyCC from the installer | same (the tool emits C) | tcc, another process | later process (no `tcc -run`/libtcc found in the kernel) | no |
+| SLJIT (docs/runtime_server) | the running program | in the same process | same process | yes: constants (SLJIT_IMM) |
+
+## B. Is the layout the same from run to run? (by reading; no run)
+
+- Chunks come from malloc (16-aligned); offsets inside a chunk depend only on the sequence of allocations. Ordinary chunks start at the arena's size (4096 U) and double to a cap of 16 MB (arena.lm2 `growth\cap`); a large object gets its own chunk, put before the others. So for the SAME text built by the SAME kernel, record = (chunk ordinal, offset) repeats. The environment is not read by the build (tool.lm2); addresses of the process do not enter the offsets.
+- **But the two graphs are not built by the same sequence**: the compile runs on the graph built from the SOURCES joined (with dead drafts of declarations, 137 802 name rows of them), the run builds from the written text `lmx.lmx`. Offsets of the compile graph therefore do NOT hold at run. They would if the compile ran on a graph read back from the very text that is written (one more read in the compile process; cost: a second build of the graph), or if the run built from the same sources the same way.
+- Chunk count of the kernel's graph: NOT measured. ESTIMATE from 152.6 MB live at start: about 13 doubling chunks (4 KB … 16 MB, ~32 MB) plus ~8 of 16 MB, plus one per large object (the name tables among them). Commander: not measured.
+- What the code would read once: one chunk-base table (about two dozen words for the kernel), then base + offset; with a single base only if the graph is in one contiguous block.

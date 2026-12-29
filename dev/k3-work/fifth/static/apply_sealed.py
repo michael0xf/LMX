@@ -95,7 +95,7 @@ METHOD = """        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way fo
                 if: loaded != 0
                     root := Graph\\arena_parent_count\\create(arena 0 length(loaded))
                 if: root != 0
-                    Memory\\destination_source_count\\copy(root\\storage read\\storage length(loaded) * sizeof(@))
+                    Memory\\destination_source_count\\copy(root\\storage loaded\\storage length(loaded) * sizeof(@))
                     cells :@@ (cast: (@@) root\\storage)
                     at :size_t 0U
                     while: at < length(root)

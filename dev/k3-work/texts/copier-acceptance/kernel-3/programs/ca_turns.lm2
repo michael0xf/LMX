@@ -1,0 +1,32 @@
+# sixty turns of the root: each makes three hundred instances, whose memory the end of the turn gives back; every field is found by its name at the run, so a stale name at a reused address would show
+Model:
+    n :int 7
+    detail:
+        m :int 5
+Count:
+    turns :int 0
+    bad :int 0
+    return: int
+    start:
+        Count\turns += 1
+        size :size_t 300U
+        xs :[]Model
+        sys.resize(xs size)
+        i :size_t 0U
+        while: i < size
+            p :lmx @xs[i]
+            a :int p\n
+            d :lmx p\detail
+            b :int d\m
+            if: a != 7 || b != 5
+                Count\bad := 1
+            p\n := (cast: (int) i)
+            i += 1U
+        q :lmx @xs[299]
+        z :int q\n
+        if: z != 299 || Model\n != 7
+            Count\bad := 2
+        if: Count\turns < 60 && Count\bad = 0
+            sys.endturn()
+        return: Count\bad * 100 + Count\turns
+end: Count

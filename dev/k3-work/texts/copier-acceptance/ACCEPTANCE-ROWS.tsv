@@ -6,3 +6,4 @@ ca_two_sources	../programs/ca_two_sources.lm2	Probe\run	43	own: merge of two sou
 ca_reference_shared	../programs/ca_reference_shared.lm2	Probe\run	94	own: two fields of a Model that refer to one outer Structure lead to one copy of it in an instance, and to another in the next
 ca_instance_replaced	../programs/ca_instance_replaced.lm2	Probe\run	refused:15 a copy into an element of an Array of Structures held by value	own: an element replaced by an address, and the others as they were; 80 when `xs[1] := @Model` is written (233)
 ca_broken_branch	../programs/ca_broken_branch.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable	own: a Model that leads to a broken `independent: immutable` branch is refused before anything is made of it (9.3.2)
+ca_turns	../programs/ca_turns.lm2	Count\start	60	own: sixty turns, three hundred instances each, given back at the end of the turn: no stale name at a reused address

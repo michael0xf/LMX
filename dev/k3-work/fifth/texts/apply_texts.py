@@ -79,6 +79,60 @@ b = text.index("                while: count != 0U && failed = 0\n", a)
 block = text[a:b]
 assert block.count("lost = 0\n") == 1 and "waiting_cells" in block, "the waiting block"
 block = block.replace("                lost :int arena\\waiting_lost\n", "")
+# the two linear looks of the block become two tables of addresses, made once a call: the root cells before `from` (where a holder still stands) and the names of the
+# cells from `from` (a word that the new text brings)
+def one(text, old, new):
+    assert text.count(old) == 1, (text.count(old), old)
+    return text.replace(old, new)
+
+
+block = one(block, """                    while: kept != 0 && failed = 0
+""", """                    olds :@AddressTableFields 0
+                    brought :@AddressTableFields 0
+                    if: kept != 0
+                        olds := (cast: (@AddressTableFields) Memory\\count_size\\allocate(1U sizeof(AddressTableFields)))
+                        brought := (cast: (@AddressTableFields) Memory\\count_size\\allocate(1U sizeof(AddressTableFields)))
+                        if: olds = 0 || brought = 0
+                            failed := 1
+                        k :size_t 0U
+                        while: failed = 0 && k < length(root)
+                            if: k < from
+                                if: root_cells[k] != 0 && AddressTable\\table_address\\find(olds root_cells[k]) < 0
+                                    failed := AddressTable\\table_address\\put(olds root_cells[k])
+                            else:
+                                said :@KernelLmx Names\\arena_slot\\lookup(arena root_cells + k)
+                                if: said != 0 && AddressTable\\table_address\\find(brought (cast: (@) said)) < 0
+                                    failed := AddressTable\\table_address\\put(brought (cast: (@) said))
+                            k := k + 1U
+                    while: kept != 0 && failed = 0
+""")
+block = one(block, """                        fresh :size_t from
+                        while: named = 0 && fresh < length(root)
+                            if: Names\\arena_slot\\lookup(arena root_cells + fresh) = word
+                                named := 1
+                            fresh := fresh + 1U
+""", """                        if: named = 0 && AddressTable\\table_address\\find(brought (cast: (@) word)) >= 0
+                            named := 1
+""")
+block = one(block, """                        found :size_t 0U
+                        while: top != 0 && top\\parent = root && stands = 0 && found < from
+                            if: root_cells[found] = (cast: (@) top)
+                                stands := 1
+                            found := found + 1U
+""", """                        if: top != 0 && top\\parent = root && AddressTable\\table_address\\find(olds (cast: (@) top)) >= 0
+                            stands := 1
+""")
+block = one(block, """                        kept := (cast: (@@) kept[1])
+""", """                        kept := (cast: (@@) kept[1])
+                    if: olds != 0
+                        Memory\\address\\free(olds\\met)
+                        Memory\\address\\free(olds\\table)
+                        Memory\\address\\free(olds)
+                    if: brought != 0
+                        Memory\\address\\free(brought\\met)
+                        Memory\\address\\free(brought\\table)
+                        Memory\\address\\free(brought)
+""")
 method = """            owing:
                 failed :int 0
                 gone :int arena\\waiting_lost

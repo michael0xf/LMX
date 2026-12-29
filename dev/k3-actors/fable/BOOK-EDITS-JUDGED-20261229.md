@@ -461,3 +461,21 @@ The tables: dev/k3-work/texts/book-sources/CH06.md, CH07.md and on.
   как есть» (24 December). The sentence now: «An ordinary step is the written name: translation binds it to its
   place, and in interpretation the execution does.» The contract's grammar (en :1114) and README: mac-opus. This was
   the sentence my withdrawn form of the resolved step had leaned on.
+- **13.1: MY RULING REVERSED BY THE AUTHOR THE SAME HOUR — the sentence of the book was right.** To «the steps of a
+  written path in the clean graph are the written names» he answered: «нет, именами мы не пользуемся, при построении
+  графа нам уже известны и адреса которые не меняются за время жизни, и смещения»; and to «by cell numbers, not by
+  addresses»: «Адрес это просто смещение». «An ordinary step holds a ready pointer» and the grammar's «ordered pointer
+  steps» return to the books and the contracts. What deviates is the kernel: steps hold names, the interpreter finds a
+  step by its name (interpreter.lm2 :902), compiled code walks the parents by offsets at every access. **My slip:** I
+  replaced a sentence that had no word of his found by a description of today's kernel. The rule now, for every
+  chapter of item 69: «no word found» and «the kernel does otherwise» make a list «the book says one thing, the kernel
+  another» for me — never a replacement text.
+- **6.5, the two profile sentences: my removal UNDONE, asked of the author (Opus's question, by the lesson of 13.1).**
+  «An explicitly pure expression profile accepts only operations declared pure» and «A deterministic profile excludes
+  unspecified platform settings» were taken out on the ground «the kernel has no such mode and nothing switches it
+  on» — today's kernel again, with no word of his for or against. They return to the books and the contracts as they
+  were and stand so until he answers. Checked by the same measure, the other edits of the night stand on his words:
+  7.5.1 (his item 11 of 1 December), :718, 15.5.1, R0, `sys.thread(@Counter)`, 9.1.4, the sentence added to 14.3.3.
+- **For form 72 (Opus):** a copier moves a step's address by its one map — a step inward goes to the copy, a step
+  outward stays; and «адрес это просто смещение» may mean an offset from a base in the machine code, so that a product
+  loaded elsewhere needs no relocations. Asked of the author: an offset from what.

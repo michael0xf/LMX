@@ -1,7 +1,7 @@
-# the library's `position :@ (copy((value :int 0)))` (docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx :94): a Structure of its own at each run
+# the library's `position :@ (copy((value :int 0)))` (docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx :94): a Structure with a record of its own at each run
 Counter:
+    return: @
     fresh:
-        return: @
         position :@ (copy((value :int 5)))
         return: position
 Probe:

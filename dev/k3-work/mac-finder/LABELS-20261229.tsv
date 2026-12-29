@@ -20,7 +20,7 @@ docs/spec/L2_spec_en.md	587	must be named. Only that outer label uses a signatur
 docs/spec/L2_spec_en.md	588	the declaration's internal name is neither rewritten nor used as an actual label. The ordinary	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	label
 docs/spec/L2_spec_en.md	769	implementations are also retained as terminal machine references. A label,	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	label
 docs/spec/REVISION_2026-12-02_DRAFT_REVIEW_V5.md	149	[заметкой Astra](../../design/astra/ARRAY_DESCRIPTOR_REUSE_2026-12-02_V5.md).	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	метк
-docs/spec/LMX_semantics.en.md	550	Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`	про имена в сигнатуре: публичные метки/имена формалов сигнатуры	label
+docs/spec/LMX_semantics.en.md	550	Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`	не про это: связь фактического входа с формалом без слова о метках (проверено по тексту, 550)	label
 docs/spec/LMX_semantics.en.md	1089	A head that names nothing and holds only a loop or a `retryable` block is a [label](#transfer-labels).	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	label
 docs/spec/LMX_semantics.en.md	1501	An ordinary value already constructed as mutable cannot later be relabelled immutable. Thus `immutable: Existing` is rej	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	label
 docs/spec/LMX_semantics.en.md	1675	remains DATA; choosing its input by position or an explicit outer label does not	не про это (метка Mix, грамматика, слово «метка» в другом смысле)	label

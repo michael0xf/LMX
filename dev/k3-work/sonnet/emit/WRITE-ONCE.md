@@ -11,3 +11,7 @@
 5. A direction: the Reader's words and the operator temporaries are known to be replaced when they are made and can go to the scratch arena; the lists and values the Builder keeps go
    straight to the graph's. What stays dead: replaced lists and the negative literals' TYPEs, unless their makers are changed too. Not yet known: how many of the whole 165 820 each takes
    (needs a full, linear account: my judge's reference search is quadratic) and whether any pointer from a kept record into scratch survives the walk (the judge and the quarantine say).
+   None of this is small.
+6. **The small and safe one, written over 233D** (`apply_presize.py`): the walk's own tables are made once, by the allocations the builder's arena served (a record is 1.98 to 2.35 of
+   them), instead of doubling and rehashing. Start 13 327 → 13 190 M instructions (−137 M, 1.0 % of the start, 7 % of the growth by S1), `Emit` 2 496 → 2 357 M, peak 106.1 → 99.6 MB;
+   generations equal. The old growth stays for a count above the estimate.

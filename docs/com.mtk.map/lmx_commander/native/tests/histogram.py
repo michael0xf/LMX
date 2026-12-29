@@ -1,6 +1,7 @@
 """Exercise byte counts, cancellation and file replacement through a real PTY."""
 from collections import Counter
 from pathlib import Path
+import os
 import re
 import sys
 from tempfile import TemporaryDirectory
@@ -8,7 +9,7 @@ from time import monotonic
 
 from terminal import Terminal
 
-OPEN = '\033y\033[F' + '\033[A' * 19 + '\r'
+OPEN = '\033y\007гистограмма\t\r\r'
 F4, F5, ESC = '\033OS', '\033[15~', '\033'
 
 
@@ -71,9 +72,62 @@ def run(exe, root):
         t.close()
 
 
+def compare(exe, root):
+    a, b = root / 'Left/a.bin', root / 'Right/b.bin'
+    for path, data in ((a, b'AABA'), (b, b'ABBA')):
+        path.parent.mkdir()
+        path.write_bytes(data)
+    stamps = [p.stat().st_mtime_ns for p in (a, b)]
+    t = Terminal(exe, root)
+    try:
+        t.resize(156, 36)
+        t.wait('b.bin', timeout=45)
+        t.send('\033[B\t\033[B\t' + OPEN)
+        t.wait('Разных 2', occurrences=2)
+        t.send(F4)
+        frame = t.wait('Только встреченные')
+        bars = re.findall(r'4[12]  \d  \d+\.\d+% +(#+)', frame)
+        assert len(bars) == 4, frame
+        # Left counts are 3:1. Both right counts are at their own peak.
+        assert len(bars[0]) // 3 == len(bars[2]) and bars[0] == bars[1] == bars[3], frame
+        for value in ('41  3  75.00%', '41  2  50.00%', '42  1  25.00%', '42  2  50.00%'):
+            assert value in frame, frame
+        t.send('\033[18~')
+        t.wait('Байт 42')
+        t.send('\025\033OR')
+        frame = t.wait('Гистограмма · a.bin')
+        assert 'b.bin' not in frame, frame
+        t.send('\t')
+        t.wait('Гистограмма · b.bin')
+        assert b.read_bytes() == b'ABBA' and b.stat().st_mtime_ns == stamps[1]
+        # Replace only the peer. Neither size nor mtime reveals this change.
+        new = b.with_suffix('.new')
+        new.write_bytes(b'BAAA')
+        os.utime(new, ns=(stamps[1], stamps[1]))
+        new.replace(b)
+        frame = t.wait('Файл изменён')
+        assert '50.00%' not in frame, frame
+        t.send(F5)
+        t.wait('Разных 2')
+        t.send(F4)
+        frame = t.wait('Только встреченные')
+        assert '41  3  75.00%' in frame and '42  1  25.00%' in frame, frame
+        t.send('\033[18~')
+        t.wait('Других различий')
+        assert a.read_bytes() == b'AABA' and b.read_bytes() == b'BAAA'
+        assert [p.stat().st_mtime_ns for p in (a, b)] == stamps
+        assert all(list(p.parent.iterdir()) == [p] for p in (a, b))
+        t.send(ESC)
+        t.wait('a.bin')
+    finally:
+        t.close()
+
+
 if __name__ == '__main__':
     if not __debug__ or len(sys.argv) != 2:
         raise SystemExit('python3 histogram.py /path/to/lmx_commander')
     with TemporaryDirectory() as tmp:
         run(Path(sys.argv[1]).resolve(), Path(tmp))
-    print('PASS all 256 bins, boundary, empty file, replacement, cancel and retry')
+    with TemporaryDirectory() as tmp:
+        compare(Path(sys.argv[1]).resolve(), Path(tmp))
+    print('PASS all 256 bins, boundary, empty file, replacement, cancel, retry and peer replacement')

@@ -41,6 +41,6 @@ InterpreterWhole:
             return: 1
         if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)") = 0
             return: 2
-        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the conversion table has no route from double to int (LMX_semantics 2.6: a loss is written, cast:)") = 0
             return: 3
         return: 0

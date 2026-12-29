@@ -1,0 +1,9 @@
+# Ядро на main (lmx-dev/kernel-3/kernel) по разделам главы 2, для суда mac-sonnet. Только чтение, ничего не прогонял. «да» — место в ядре; «частично» — не по всем путям; «нет» не ставлю без пути от программы.
+тема	исполняет_ли_ядро	файл:строка	где
+2.1 значения и описания типов	да	lmx-dev/kernel-3/kernel/types.lm2 (канонические описания); records.lm2 (запись значения {type value})	main
+2.2 пустое значение и отсутствие значения	да	lmx-dev/kernel-3/kernel/types.lm2:1445 (absent_pointer); operations.lm2:54 (list absent)	main
+2.3 где находится тип значения	частично	lmx-dev/kernel-3/kernel/records.lm2 (тип в записи перед значением); проверено не полностью	main
+2.4 описание и преобразование значений	да	lmx-dev/kernel-3/kernel/conversion_table.lm2:1 (таблица преобразований канонических TYPE); conversion_index.lm2	main
+2.5 числа с плавающей точкой	да	lmx-dev/kernel-3/kernel/numbers.lm2:8–10 (таблица целых/вещественных строк)	main
+2.6 выбор преобразования	да	lmx-dev/kernel-3/kernel/conversion_table.lm2 + conversion_index.lm2 (выбор строки)	main
+2.7 общие типы и разрешённые преобразования	частично	lmx-dev/kernel-3/kernel/conversion_table.lm2; общий тип по группировщику не проверял в kernel	main

@@ -1,0 +1,8 @@
+# rules-ch6 row (helper, 29 December 2026): LMX_semantics 721: the traversal of Map rejects a negative depth; here d = -1 on a rank-2 Array. Expected: refused.
+RcProbe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        r :[2][3]int [0 0 0 0 0 0]
+        r := m .(-1)+ m
+        return: r[1][2]

@@ -1,0 +1,9 @@
+# rules-ch6 row (helper, 29 December 2026; opus's request for fable_pc). LMX_semantics 721: the traversal of Map rejects d greater than K.
+# Here K = 2 (the rank of m) and d = 3. Expected: refused (the sentence gives no code).
+RcProbe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        r :[2][3]int [0 0 0 0 0 0]
+        r := m .(3)+ m
+        return: r[1][2]

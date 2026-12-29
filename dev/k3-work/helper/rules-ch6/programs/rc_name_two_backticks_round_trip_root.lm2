@@ -1,0 +1,12 @@
+# the root twin of rc_name_two_backticks_round_trip_run (the same statements at root). Expected: 0.
+RcDoc:
+    `` :int 4
+    x :int 7
+text :[]char sys.toLmx(@RcDoc)
+doc :@RcDoc sys.fromLmx(text)
+RcPick:
+    x :int
+    return: int
+    of:
+        return: x
+RcPick\of((doc\`` - 4) * 10 + (doc\x - 7))

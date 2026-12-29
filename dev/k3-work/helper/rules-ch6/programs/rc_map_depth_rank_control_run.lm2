@@ -1,0 +1,9 @@
+# rules-ch6 control (helper, 29 December 2026): LMX_semantics 721: on a rank-K Array, d = K selects all K axes, so the cells are scalars and the
+# elementwise sum doubles every value: r[1][2] = 6 + 6. Expected: 12 (from the sentence).
+RcProbe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        r :[2][3]int [0 0 0 0 0 0]
+        r := m .(2)+ m
+        return: r[1][2]

@@ -1,0 +1,15 @@
+# rules-ch6 (helper, 29 December 2026; opus's request, for fable_pc): acceptance rows for the book sentences that have no row. Expected answers come from the
+# sentences, never from the kernel. Test file: ../programs/ beside tests/ (copy programs/ into kernel-3/programs/ of the probe tree). Entry: RcProbe\run
+# (compiled) or - (root twin). Expected exit: refused where the sentence gives a refusal (no code from the book).
+rc_map_depth_above_k_run	../programs/rc_map_depth_above_k_run.lm2	RcProbe\run	refused	Map rejects d > K (LMX_semantics 721): K = 2, d = 3
+rc_map_depth_above_k_root	../programs/rc_map_depth_above_k_root.lm2	-	refused	root twin of rc_map_depth_above_k_run
+rc_map_negative_depth_run	../programs/rc_map_negative_depth_run.lm2	RcProbe\run	refused	Map rejects a negative depth (721): d = -1
+rc_map_negative_depth_root	../programs/rc_map_negative_depth_root.lm2	-	refused	root twin of rc_map_negative_depth_run
+rc_map_axes_mismatch_run	../programs/rc_map_axes_mismatch_run.lm2	RcProbe\run	refused	the traversed axis extents must match (727): [2][3] against [2][4] at depth 2
+rc_map_axes_mismatch_root	../programs/rc_map_axes_mismatch_root.lm2	-	refused	root twin of rc_map_axes_mismatch_run
+rc_map_depth_rank_control_run	../programs/rc_map_depth_rank_control_run.lm2	RcProbe\run	12	control: d = K = 2 selects all axes (721): r[1][2] = 6 + 6
+rc_map_depth_rank_control_root	../programs/rc_map_depth_rank_control_root.lm2	-	12	root twin of the control
+rc_map_axes_equal_control_run	../programs/rc_map_axes_equal_control_run.lm2	RcProbe\run	12	control: equal extents [2][3] and [2][3] at depth 2 (727): r[1][2] = 6 + 6
+rc_map_axes_equal_control_root	../programs/rc_map_axes_equal_control_root.lm2	-	12	root twin of the control
+rc_name_two_backticks_round_trip_run	../programs/rc_name_two_backticks_round_trip_run.lm2	RcNameRoundTrip\run	0	LMX_semantics 3034 (15.3.3): the name of two backticks stays apart through sys.toLmx and sys.fromLmx: 4 and 7 read back
+rc_name_two_backticks_round_trip_root	../programs/rc_name_two_backticks_round_trip_root.lm2	-	0	root twin of the round trip

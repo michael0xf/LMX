@@ -1,0 +1,13 @@
+# rules-ch6 row (helper, 29 December 2026): LMX_semantics 3034 (section 15.3.3): a name of two backticks remains distinct from the other names through
+# sys.toLmx and sys.fromLmx. The name is the exact identifier written as two backtick characters (LMX_grammar, backtick names: two backticks alone form
+# a two-byte name). Field x is another name. Expected: 0 (the field of the two-backtick name reads back 4, the field x reads back 7).
+RcDoc:
+    `` :int 4
+    x :int 7
+RcNameRoundTrip:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@RcDoc)
+        doc :@RcDoc sys.fromLmx(text)
+        return: (doc\`` - 4) * 10 + (doc\x - 7)

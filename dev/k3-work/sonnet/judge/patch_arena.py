@@ -8,14 +8,14 @@ import sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
 last = [m.end() for m in re.finditer(r"(?m)^typedef struct (\w+) \1;$", text)][-1]
-text = text[:last] + ("\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\nstatic void lm_report(KernelArena * a, KernelLmx * root);\nstatic void lm_rel(KernelArena * b);\nstatic void lm_who(uintptr_t key);\nstatic void * lm_value_of(void * made);\n"
+text = text[:last] + ("\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\nstatic void lm_report(KernelArena * a, KernelLmx * root);\nstatic void lm_rel(KernelArena * b);\nstatic void lm_end_if(KernelArena * a);\nstatic void lm_who(uintptr_t key);\nstatic void * lm_value_of(void * made);\n"
                       "static int lm_root_from(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out);\n") + text[last:]
 m = re.search(r"(?m)^static int (l_Emit_emit_to_int_released_[0-9a-f]{16})\(KernelEmit \* emit\)\n\{\n", text)
 if m:
     field = "emit->map ? emit->map->met_count : 0" if "emit->map" in text else "emit->count"
     text = text[:m.end()] + "    fprintf(stderr, \"EMIT made=%zu spellings=%zu\\n\", " + field + ", emit->spellings ? emit->spellings->met_count : 0);\n" + text[m.end():]
 tracer = """
-typedef struct { uintptr_t key; void * from[6]; } lm_put_note;
+typedef struct { uintptr_t key; void * from[24]; } lm_put_note;
 static lm_put_note * lm_notes;
 #define LM_NOTES (1u << 22)
 static void lm_note_put(void * key)
@@ -26,7 +26,7 @@ static void lm_note_put(void * key)
     while (lm_notes[at].key && lm_notes[at].key != (uintptr_t) key) at = (at + 1) & (LM_NOTES - 1);
     lm_notes[at].key = (uintptr_t) key;
     void ** frame = (void **) __builtin_frame_address(0);
-    for (int i = 0; i < 6; i++) { lm_notes[at].from[i] = 0; if (frame) { lm_notes[at].from[i] = frame[1]; frame = (void **) frame[0]; } }
+    for (int i = 0; i < 24; i++) { lm_notes[at].from[i] = 0; if (frame) { lm_notes[at].from[i] = frame[1]; void ** up = (void **) frame[0]; frame = up > frame && (uintptr_t) up - (uintptr_t) frame < (1u << 24) && ((uintptr_t) up & 7) == 0 ? up : 0; } }
 }
 static void lm_who(uintptr_t key)
 {
@@ -34,7 +34,7 @@ static void lm_who(uintptr_t key)
     size_t at = (((key) >> 3) * 2654435761u) & (LM_NOTES - 1);
     while (lm_notes[at].key && lm_notes[at].key != key) at = (at + 1) & (LM_NOTES - 1);
     if (!lm_notes[at].key) { printf("WHO unknown\\n"); return; }
-    printf("WHO %p %p %p %p %p %p\\n", lm_notes[at].from[0], lm_notes[at].from[1], lm_notes[at].from[2], lm_notes[at].from[3], lm_notes[at].from[4], lm_notes[at].from[5]);
+    printf("WHO"); for (int i = 0; i < 24 && lm_notes[at].from[i]; i++) printf(" %p", lm_notes[at].from[i]); printf("\\n");
 }
 """
 put = re.search(r"(?m)^static int (l_RowTable_arena_table_width_key_word_to_i_[0-9a-f]{16})\(KernelArena \* arena, KernelLmx \* table, size_t width, void \* (\w+), void \* \w+\)\n\{\n", text)
@@ -94,6 +94,10 @@ if put and met and filled:
     first = min(met.start(), re.search(r"(?m)^static int l_Emit_emit_value_made_to_int_filled_[0-9a-f]{16}\(KernelEmit \* \w+, [^)]*\)\n\{\n", text).start())
     text = text[:first] + meet.replace("LM_NOTES", "(1u << 22)") + text[first:]
     print("meets traced")
+for pattern in (r"(?m)^static int (l_Arena_arena_release_[0-9a-f]{16})\(KernelArena \* (\w+)\)\n\{\n", r"(?m)^static int (l_Ownership_arena_release_[0-9a-f]{16})\(KernelArena \* (\w+)\)\n\{\n"):
+    found = re.search(pattern, text)
+    if found:
+        text = text[:found.end()] + "    lm_end_if(%s);\n" % found.group(2) + text[found.end():]
 released = len(re.findall(r"\bl_Arena_arena_release_[0-9a-f]{16}\(builder\)", text))
 text = re.sub(r"\b(l_Arena_arena_release_[0-9a-f]{16})\(builder\)", r"(lm_rel(builder), \1(builder))", text)
 # where the builder reads a text in a shadow (fifth), the owner's arena is met by `owing` alone
@@ -358,7 +362,32 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
     fflush(stdout);
 }
 '''
+wrapper += """
+static KernelArena * lm_end_arena;
+static KernelLmx * lm_end_root;
+static void lm_end(void)
+{
+    if (!lm_end_arena) return;
+    KernelArena * a = lm_end_arena;
+    lm_end_arena = 0;
+    fprintf(stderr, "APPEND end\\n");
+    fflush(stderr);
+    lm_report(a, lm_end_root);
+    fflush(stdout);
+}
+static void lm_end_if(KernelArena * a)
+{
+    if (a == lm_end_arena) lm_end();
+}
+static void lm_keep(KernelArena * a, KernelLmx * root)
+{
+    static int registered;
+    lm_end_arena = a;
+    lm_end_root = root;
+    if (!registered) { registered = 1; atexit(lm_end); }
+}
+"""
 wrapper += ("\nstatic int %s(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out)\n{\n    int lm_r = lm_root_from(arena, root, from, settled_out);\n"
-            "    if (from != 0U%s) { KernelLmx * top = root; while (top->parent) top = top->parent; fprintf(stderr, \"APPEND from=%%zu length=%%zu nested=%%d\\n\", from, root->length, top != root); lm_report(arena, top); }\n    return lm_r;\n}\n") % (name, " && arena->shadow == 0" if owing else "")
+            "    if (from != 0U%s) { KernelLmx * top = root; while (top->parent) top = top->parent; fprintf(stderr, \"APPEND from=%%zu length=%%zu nested=%%d\\n\", from, root->length, top != root); lm_report(arena, top); lm_keep(arena, top); }\n    return lm_r;\n}\n") % (name, " && arena->shadow == 0" if owing else "")
 open(path, "w", encoding="utf-8").write(text + wrapper)
 print("patched", name, "release calls", released)

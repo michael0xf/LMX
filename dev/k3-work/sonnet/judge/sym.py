@@ -17,9 +17,10 @@ for line in open(sys.argv[2], encoding="utf-8", errors="replace"):
             break
         i = bisect.bisect_right(starts, int(word, 16)) - 1
         chain.append(table[i][1] if i >= 0 else word)
-    counts[" < ".join(chain)] += 1
+    outer = chain[1:2] + [c for c in chain[2:] if not c.startswith(("Reader_state", "Names_", "RowTable"))]
+    counts[" < ".join(outer)] += 1
 for chain, count in counts.most_common():
-    print(count, chain[:300])
+    print(count, chain[:420])
 
 # the chains of the dead records: the record, then who holds it, up to the first reachable one
 chains = collections.OrderedDict()

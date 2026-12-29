@@ -31,14 +31,12 @@ mend(kernel / "layout.lm2", [("""        KernelArena:
             met :@@
             made :@@
             names :@@
-            types :@@
-            base :@size_t
-            word :@size_t
-            low :uintptr_t, high :uintptr_t
+            base :@uint
+            word :@uint
             count :size_t, made_room :size_t
-            slots :@size_t
+            slots :@uint
             slots_room :size_t
-            kids :@size_t
+            kids :@uint
             kids_count :size_t, kids_room :size_t
             spellings :@AddressTableFields
             texts :@@, atoms :@@
@@ -56,6 +54,31 @@ mend(kernel / "layout.lm2", [("""        KernelArena:
             first :size_t
             failed :int
         KernelArena:
+""")])
+
+# what waits for a name is the builder's working data: its nodes stand in an arena of the builder's own, which goes with the graph's arena (fable_pc, 29 December)
+mend(kernel / "layout.lm2", [("""            waiting_lost :int
+""", """            waiting_lost :int
+            # the arena that holds the nodes of `waiting_cells` (kernel/emit.lm2); 0 where no cell has waited
+            waiting_arena :@KernelArena
+""")])
+mend(kernel / "arena.lm2", [("""                arena\\waiting_lost := 0
+""", """                arena\\waiting_lost := 0
+                arena\\waiting_arena := 0
+"""), ("""                if: release_attached() != 0
+                    return: 1
+""", """                if: release_attached() != 0
+                    return: 1
+                if: arena\\waiting_arena != 0
+                    Arena\\arena\\release(arena\\waiting_arena)
+                    arena\\waiting_arena := 0
+""")])
+mend(kernel / "builder.lm2", [("""Arena\\arena_count_alignment\\allocate(arena 4U * sizeof(@) sys.alignof(@)))""", """Arena\\arena_count_alignment\\allocate(Emit\\arena_to_ref_KernelArena\\waiting(arena) 4U * sizeof(@) sys.alignof(@)))""")])
+mend(kernel / "collection.lm2", [("""                    arena\\waiting_cells := 0
+""", """                    arena\\waiting_cells := 0
+                    if: arena\\waiting_arena != 0
+                        Arena\\arena\\release(arena\\waiting_arena)
+                        arena\\waiting_arena := 0
 """)])
 
 mend(kernel / "l1_graph.lm2", [("""                document :@P0Document Reader\\arena_source_count\\read(arena bytes count)

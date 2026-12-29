@@ -86,7 +86,7 @@ immutable:
                 mask :size_t emit\slots_room - 1U
                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
                 while: emit\slots[at] != 0U
-                    k :size_t emit\slots[at] - 1U
+                    k :size_t (cast: (size_t) emit\slots[at]) - 1U
                     if: emit\met[k] = (cast: (@) value)
                         return: (cast: (int) k) + 1
                     at := (at + 1U) & mask
@@ -98,19 +98,15 @@ immutable:
             met:
                 if: value = 0 || emit\failed != 0
                     return: 0
-                if: emit\behind != 0 && ((cast: (uintptr_t) value) < emit\low || (cast: (uintptr_t) value) >= emit\high)
-                    chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 1U)
-                    if: chunk = 0
-                        return: 0
-                    emit\low := (cast: (uintptr_t) chunk\bytes)
-                    emit\high := emit\low + chunk\capacity
+                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
+                    return: 0
                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
                     return: 0
                 mask :size_t emit\slots_room - 1U
                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
                 k :size_t 0U
                 while: emit\slots[at] != 0U
-                    k := emit\slots[at] - 1U
+                    k := (cast: (size_t) emit\slots[at]) - 1U
                     if: emit\met[k] = (cast: (@) value)
                         return: (cast: (int) k) + 1
                     at := (at + 1U) & mask
@@ -121,9 +117,8 @@ immutable:
                 if: type = 0
                     Emit\emit_text_to_int\fail(emit "a record with no TYPE")
                     return: 0
-                emit\slots[at] := k + 1U
+                emit\slots[at] := (cast: (uint) k) + 1U
                 emit\met[k] := (cast: (@) value)
-                emit\types[k] := (cast: (@) type)
                 emit\names[k] := (cast: (@) Names\arena_address\lookup(emit\from (cast: (@) value)))
                 emit\count := k + 1U
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
@@ -138,14 +133,14 @@ immutable:
                     return: 0
                 if: emit\kids_count + length(old) > emit\kids_room && Emit\emit_more_to_int\lengthened(emit length(old)) != 0
                     return: 0
-                emit\base[k] := emit\kids_count
+                emit\base[k] := (cast: (uint) emit\kids_count)
                 emit\kids_count := emit\kids_count + length(old)
                 emit\open[emit\open_count] := (cast: (@) value)
                 emit\next[emit\open_count] := 0U
                 # the root of an appended text: its own cells begin at `first`
                 if: emit\behind != 0 && k = 0U
                     emit\next[emit\open_count] := emit\first
-                emit\opened_base[emit\open_count] := emit\base[k]
+                emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])
                 emit\open_count := emit\open_count + 1U
                 return: 0
             # what a pointer holds is met: a record, or the Array whose storage holds the place
@@ -158,7 +153,7 @@ immutable:
                 return: met()
             # what the record number `current` refers to apart from its cells is met: its parent, its TYPE, what it points at
             referred:
-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
+                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
                 if: type = emit\t_meta
                     return: 0
                 from :@KernelArena emit\from
@@ -233,7 +228,7 @@ immutable:
                 return: (cast: (@byte) held\storage) + (value - region\start)
             # the record of the value number `current`, its cells empty; 0 for a TYPE value, which is made with the TYPEs
             record:
-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
+                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
                 if: type = emit\t_meta
                     return: 0
                 from :@KernelArena emit\from
@@ -243,7 +238,7 @@ immutable:
                 if: Types\item\bytes(type) = 0U
                     if: type != emit\t_name
                         return: Records\arena_description\fresh(to type)
-                    w :size_t emit\word[emit\current]
+                    w :size_t (cast: (size_t) emit\word[emit\current])
                     if: w = 0U
                         return: Records\arena_description\fresh(to emit\t_atom)
                     if: emit\atoms[w - 1U] = 0
@@ -259,7 +254,7 @@ immutable:
                     return: Records\arena_description_source\write(to type value)
                 text :@KernelLmx (cast: (@KernelLmx) value)
                 if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U
-                    return: (cast: (@byte) emit\texts[emit\word[emit\current] - 1U])
+                    return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
                 element :@KernelLmx Arrays\arena_description\stored(from type)
                 if: element = 0
                     element := (cast: (@KernelLmx) (fields\target)@)
@@ -314,7 +309,7 @@ immutable:
                 room :size_t 8192U
                 if: emit\slots_room != 0U
                     room := 2U * emit\slots_room
-                made :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                made :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
                 if: made = 0
                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
                 mask :size_t room - 1U
@@ -324,7 +319,7 @@ immutable:
                     at := (((cast: (size_t) (cast: (uintptr_t) emit\met[i])) >> 3U) * 2654435761U) & mask
                     while: made[at] != 0U
                         at := (at + 1U) & mask
-                    made[at] := i + 1U
+                    made[at] := (cast: (uint) i) + 1U
                     i += 1U
                 Memory\address\free(emit\slots)
                 emit\slots := made
@@ -336,29 +331,25 @@ immutable:
                 met :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
                 made :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
                 names :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
-                types :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
-                base :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
-                word :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
-                if: met = 0 || made = 0 || names = 0 || types = 0 || base = 0 || word = 0
+                base :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
+                word :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
+                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0
                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
                 if: emit\count != 0U
                     Memory\destination_source_count\copy(met emit\met emit\count * sizeof(@))
                     Memory\destination_source_count\copy(made emit\made emit\count * sizeof(@))
                     Memory\destination_source_count\copy(names emit\names emit\count * sizeof(@))
-                    Memory\destination_source_count\copy(types emit\types emit\count * sizeof(@))
-                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(size_t))
-                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(size_t))
+                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(uint))
+                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(uint))
                 Memory\address\free(emit\met)
                 Memory\address\free(emit\made)
                 Memory\address\free(emit\names)
-                Memory\address\free(emit\types)
                 Memory\address\free(emit\base)
                 Memory\address\free(emit\word)
                 emit\word := word
                 emit\met := met
                 emit\made := made
                 emit\names := names
-                emit\types := types
                 emit\base := base
                 emit\made_room := wider
                 return: 0
@@ -401,7 +392,7 @@ immutable:
                     place := emit\opened_base[top] + i
                     cells := (cast: (@@) old\storage)
                     number := Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))
-                    emit\kids[place] := (cast: (size_t) number)
+                    emit\kids[place] := (cast: (uint) number)
                 return: 0
             # what stands beside the graph in the builder's arena and goes with it: the native rows (their key and descriptor), the Methods aimed, the cells that wait
             listed:
@@ -465,10 +456,10 @@ immutable:
                     if: name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
                         found := AddressTable\table_address\find(emit\spellings (cast: (@) name))
                         if: found >= 0
-                            emit\word[at] := (cast: (size_t) found) + 1U
+                            emit\word[at] := (cast: (uint) found) + 1U
                     if: found < 0 && name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
                         k := emit\spellings\met_count
-                        emit\word[at] := k + 1U
+                        emit\word[at] := (cast: (uint) k) + 1U
                         if: k = emit\spellings_room
                             wider :size_t 2U * emit\spellings_room + 1024U
                             texts :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
@@ -501,7 +492,7 @@ immutable:
                 while: at < emit\count && emit\failed = 0
                     emit\current := at
                     made := Emit\emit_value_to_ref_byte\record(emit (cast: (@byte) emit\met[at]))
-                    if: made = 0 && (cast: (@KernelLmx) emit\types[at]) != emit\t_meta
+                    if: made = 0 && (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@) != emit\t_meta
                         return: Emit\emit_text_to_int\fail(emit "a record that is not made")
                     emit\made[at] := (cast: (@) made)
                     at += 1U
@@ -513,7 +504,7 @@ immutable:
                 if: emit\behind != 0
                     at := 1U
                 while: at < emit\count && emit\failed = 0
-                    type := (cast: (@KernelLmx) emit\types[at])
+                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
                     if: type = emit\t_meta
                         emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) emit\met[at])))
                     else:
@@ -530,7 +521,7 @@ immutable:
                 at :size_t 0U
                 type :@KernelLmx 0
                 while: at < emit\count && emit\failed = 0
-                    type := (cast: (@KernelLmx) emit\types[at])
+                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
                     if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)
                         named += 1U
                     at += 1U
@@ -618,13 +609,15 @@ immutable:
                 child :@KernelLmx 0
                 family :@KernelLmx 0
                 while: i < more && emit\failed = 0
-                    number := emit\kids[emit\base[0] + first + i]
+                    number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])
                     if: number = 0U
+                        if: brought[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) brought[i])) != 0
+                            return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
                         cells[old + i] := brought[i]
                     else:
                         cells[old + i] := emit\made[number - 1U]
                         child := (cast: (@KernelLmx) emit\made[number - 1U])
-                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) emit\types[number - 1U])\storage)\family
+                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@)\storage)\family
                         if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]
                             child\parent := target
                     i += 1U
@@ -684,7 +677,7 @@ immutable:
                 made :@@ 0
                 node :@@ (cast: (@@) from\waiting_cells)
                 while: node != 0
-                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 4U * sizeof(@) sys.alignof(@)))
+                    made := (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(to) 4U * sizeof(@) sys.alignof(@)))
                     if: made = 0
                         return: 1
                     made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
@@ -710,7 +703,6 @@ immutable:
                 Memory\address\free(emit\met)
                 Memory\address\free(emit\made)
                 Memory\address\free(emit\names)
-                Memory\address\free(emit\types)
                 Memory\address\free(emit\base)
                 Memory\address\free(emit\word)
                 Memory\address\free(emit\slots)
@@ -734,15 +726,25 @@ immutable:
             return: int
             lengthened:
                 wider :size_t 2U * emit\kids_room + more + 8192U
-                kids :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                kids :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
                 if: kids = 0
                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
                 if: emit\kids_count != 0U
-                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(size_t))
+                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(uint))
                 Memory\address\free(emit\kids)
                 emit\kids := kids
                 emit\kids_room := wider
                 return: 0
+        ---
+        arena_to_ref_KernelArena:
+            arena :@KernelArena
+            return: @KernelArena
+            # the arena of the builder's own that keeps, from one text to the next, what waits for a name: nothing of it stands in the graph's arena. Made when
+            # the first cell waits; it goes with `arena`, and at a collection, which drops the list. 0 where memory is short
+            waiting:
+                if: arena\waiting_arena = 0
+                    arena\waiting_arena := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+                return: arena\waiting_arena
         ---
         emit_value_made_to_int:
             emit :@KernelEmit
@@ -751,7 +753,7 @@ immutable:
             return: int
             # the record made for the value number `current` takes its name, its parent, its cells, what it points at
             filled:
-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
+                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
                 if: type = emit\t_meta
                     return: 0
                 from :@KernelArena emit\from
@@ -760,7 +762,7 @@ immutable:
                 if: name != 0 && (name != (cast: (@KernelLmx) value) || type != emit\t_characters)
                     carried :@KernelLmx 0
                     if: name != (cast: (@KernelLmx) value) && emit\word[emit\current] != 0U
-                        carried := (cast: (@KernelLmx) emit\texts[emit\word[emit\current] - 1U])
+                        carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
                     else:
                         carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
                     if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0
@@ -793,17 +795,19 @@ immutable:
                 into :@@ (cast: (@@) copy\storage)
                 i :size_t 0U
                 if: fields\family = emit\t_structure
-                    places :@size_t emit\kids + emit\base[emit\current]
+                    places :@uint emit\kids + emit\base[emit\current]
                     number :size_t 0U
                     child :@KernelLmx 0
                     while: i < length(held)
-                        number := places[i]
+                        number := (cast: (size_t) places[i])
                         if: number = 0U
+                            if: cells[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) cells[i])) != 0
+                                return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
                             into[i] := cells[i]
                         else:
                             into[i] := emit\made[number - 1U]
                             # a literal's parent is its place in the graph (a spelling is one for all and has none)
-                            if: (cast: (@KernelLmx) emit\types[number - 1U]) = emit\t_characters && emit\names[number - 1U] != cells[i]
+                            if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]
                                 child := (cast: (@KernelLmx) emit\made[number - 1U])
                                 child\parent := copy
                         i += 1U

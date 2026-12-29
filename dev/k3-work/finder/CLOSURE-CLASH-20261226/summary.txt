@@ -1,0 +1,21 @@
+closure_clash: rows 2187, traced 2187, missing 0, sanity mismatches with the rule's closure 0
+folders (rows per folder): programs 256, programs/book 91, programs/platform 4, programs/rules 512, tests 1302, tests/control 6, tests/family 6, tests/single 10
+decisions by reason: TAKEN 174, declared-by-first 2282, declared-by-taken 411, inner-of-first 160, inner-of-user 1
+rows with a TAKEN decision: 79; TAKEN decisions: 174
+CLASH rows (a TAKEN name with 2+ declarers): 29; distinct first files of clash rows: 28; distinct clash names: 6
+(first file, owner) pairs over clashes, i.e. the `with:` entries the first-line form needs: 29
+TAKEN for a name the first file declares or holds under other heads (must be 0): 0
+TAKEN for a name the kernel declares at its root: 3 decisions in 3 rows
+
+the named cases (array_changed_by_address, printer):
+  printer (printer.lm2): 8 decisions
+    printer.lm2                  Pair                   declarers=item10_p11_tr.lm2;item10_p1_in.lm2;item10_p1_tr.lm2;item10_p4_in.lm2;item10_p4_tr.lm2;item10_p5_in.lm2;item10_p5_tr.lm2;item10_p6_in.lm2;item10_p6_tr.lm2;item10_p9_in.lm2;item10_p9_tr.lm2;pair.lm2;sig_one_of_two.lm2 owner=item10_p11_tr.lm2          TAKEN
+    printer.lm2                  ParserStreamCheck      declarers=parser_stream.lm2                             owner=parser_stream.lm2          TAKEN
+    printer.lm2                  PrinterCheck           declarers=printer.lm2                                   owner=printer.lm2                declared-by-first
+    printer.lm2                  TestFile               declarers=test_file.lm2                                 owner=test_file.lm2              TAKEN
+    parser_stream.lm2            GraphDump              declarers=graph_dump.lm2                                owner=graph_dump.lm2             TAKEN
+    parser_stream.lm2            ParserStreamCheck      declarers=parser_stream.lm2                             owner=parser_stream.lm2          declared-by-taken
+    parser_stream.lm2            TestFile               declarers=test_file.lm2                                 owner=test_file.lm2              declared-by-taken
+    item10_p11_tr.lm2            Pair                   declarers=item10_p11_tr.lm2;item10_p1_in.lm2;item10_p1_tr.lm2;item10_p4_in.lm2;item10_p4_tr.lm2;item10_p5_in.lm2;item10_p5_tr.lm2;item10_p6_in.lm2;item10_p6_tr.lm2;item10_p9_in.lm2;item10_p9_tr.lm2;pair.lm2;sig_one_of_two.lm2 owner=item10_p11_tr.lm2          declared-by-taken
+  array_changed_by_address (array_changed_by_address.lm2): 1 decisions
+    array_changed_by_address.lm2 Box                    declarers=answer_add.lm2;answer_step.lm2;at_declared_names.lm2;bug1_exact.lm2;bug1_exact_size.lm2;lmx_number_stored.lm2;lmx_structure_taken.lm2;reader_heads_code.lm2;va_w1.lm2;va_y1.lm2;va_y2.lm2 owner=answer_add.lm2             inner-of-first

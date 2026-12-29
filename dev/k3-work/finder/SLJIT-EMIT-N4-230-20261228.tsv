@@ -1,0 +1,74 @@
+line	method	kind	text
+118	load	сравнение	if: n[4] != 1U && n[9] = 1U && (cast: (size_t) place) < n[1]
+132	store	сравнение	if: n[4] != 1U && n[9] = 1U && (cast: (size_t) place) < n[1]
+239	kind	сравнение	if: held = 6 || held = 7 || ((held = 13 || held = 14 || held = 15) && n[4] != 2U)
+241	kind	сравнение	if: n[4] = 1U || (n[4] = 2U && (held = 4 || held = 5))
+250	kind	сравнение	if: n[4] = 0U && (leaf = 4 || leaf = 5)
+827	emit	сравнение	if: a = 4 && b = 5 && n[4] = 1U
+834	emit	сравнение	if: a = 5 && b = 4 && n[4] = 1U
+1191	form	сравнение	if: n[4] = 0U
+1202	form	сравнение	if: n[4] != 2U || made = 0 || Static\arena_type_negative_magnitude_to_int\fits(arena number_type negative magnitude) != 0
+1211	form	сравнение	if: n[4] = 2U && field = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "\\") != 0
+1277	form	сравнение	if: n[4] != 1U
+1341	form	сравнение	if: SljitEmit\kind\held(wanted) = 3 && (source = 1 || source = 2) && n[4] = 2U && sizeof(@) = 8U
+1345	form	сравнение	if: (source = 4 || source = 5) && (target = 1 || target = 2) && n[4] = 2U
+1348	form	сравнение	if: n[4] != 1U || SljitEmit\kind\held(wanted) >= 9 || SljitEmit\kind\without_sign(wanted) != 0
+1364	form	сравнение	if: n[4] = 2U && operands = 2U && s[203] != 0
+1481	emit	сравнение	if: n[4] != 2U && (SljitEmit\kind\without_sign(left_type) != 0 || SljitEmit\kind\without_sign(other_type) != 0)
+1508	emit	сравнение	if: (divide != 0 && n[4] = 0U) || (power != 0 && n[4] != 1U)
+1535	emit	сравнение	if: (code = Static\operators\add || code = Static\operators\subtract) && n[4] = 0U
+1557	emit	прочее	if: shift != 0 && SljitEmit\shift\check(s n[4] right joint waiting) != 0
+1581	emit	сравнение	if: divide != 0 && n[4] = 2U
+1592	emit	сравнение	if: shift != 0 && n[4] = 2U
+1613	written	сравнение	if: n[4] = 2U
+1623	written	сравнение	if: n[4] != 1U || s[203] = 0
+1647	declared	сравнение	if: n[4] = 1U && SljitEmit\kind\held(type) = 7
+1690	declared	сравнение	if: n[4] != 2U
+1734	declared	сравнение	if: n[4] = 1U && type_of_it = 0 && Printer\arena_place\field(arena parts + 1U) = Printer\field\atom
+1780	emit	сравнение	if: n[4] = 1U
+2027	check	сравнение	if: n[4] = 1U
+2057	emit	сравнение	if: n[4] = 0U
+2068	emit	сравнение	if: width != 4 && width != 8 && (n[4] != 2U || (width != 1 && width != 2))
+2101	emit	сравнение	if: scale != 4 && scale != 8 && (n[4] != 2U || scale = 0)
+2141	written	сравнение	if: n[4] != 1U || depth != 0 || right = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+2157	written	сравнение	if: n[4] = 0U
+2160	written	сравнение	if: step_by != 4 && step_by != 8 && (n[4] != 2U || step_by = 0)
+2270	read	сравнение	if: count@ >= 32U || (n[4] = 1U && count@ >= 4U) || SljitEmit\admitted\kind(n formal) = 0
+2339	placed	сравнение	if: n[4] != 2U || count >= 31U
+2371	placed	сравнение	if: n[4] = 2U
+2409	placed	сравнение	if: n[4] != 1U && (many != 0 || SljitEscapes\address\taken(body 0) != 0)
+2465	else	запись	n[4] := 0U
+2612	declared	сравнение	if: type != 0 || n[4] != 2U || Printer\arena_place\field(arena typed) != Printer\field\atom
+3179	address	сравнение	if: n[4] != 1U || chain = 0 || length(chain) < 2U || length(chain) > 33U
+3435	emit	сравнение	if: n[4] != 1U || s[203] = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+3851	emit	сравнение	if: n[4] != 1U || (length(node) != 2U && length(node) != 3U)
+3955	address	сравнение	if: n[4] != 1U
+4516	emit	сравнение	if: n[4] = 2U && SljitForeign\cell_is\called(slot) != 0
+4833	made	запись	n[4] := 2U
+4896	of_unit	сравнение	if: s[203] = 0 || n[4] = 1U
+5750	address	сравнение	if: n[4] = 1U || SljitRecords\place\counted(lowered record field_name @place @widest @found) != 0
+
+line	method	key	text
+892	leave	s4	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_S4, 0)
+900	check	s4	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_S4, 0)
+943	shift	guard	guarded :size_t
+952	check	guard	if: guarded = 2U
+957	check	guard	if: guarded = 1U
+3480	emit	s4	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_S4, 0)
+3527	emit	guard	SljitArrays\guard\check(s)
+3754	SljitArrays	guard	guard:
+3770	emit	s4	c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_S4, 0)
+3779	emit	guard	SljitArrays\guard\check(s)
+3993	address	n[7]	start :size_t n[7]
+3994	address	n[8]	offset :size_t n[8] + start * sizeof(ptrdiff_t)
+4002	address	n[7]	n[7] := start + rank
+4018	address	n[7]	n[7] := start
+4029	address	guard	SljitArrays\guard\check(s)
+
+line	method	pattern	text
+1557	emit	shift\\check	if: shift != 0 && SljitEmit\shift\check(s n[4] right joint waiting) != 0
+490	form	indexed\\address	indexed_place :int SljitArrays\indexed\address(s n slot depth element)
+3184	address	indexed\\address	indexed :int SljitArrays\indexed\address(s n steps depth @under)
+485	form	path\\address	of_record :int SljitRecords\path\address(s n (cast: (@KernelLmx) slot@) depth element)
+488	form	path\\address	return: SljitStructures\path\address(s n (cast: (@KernelLmx) slot@) depth element)
+1270	form	path\\address	of_field :int SljitRecords\path\address(s n (cast: (@KernelLmx) pointed_at@) (depth + 1) @stood_field)

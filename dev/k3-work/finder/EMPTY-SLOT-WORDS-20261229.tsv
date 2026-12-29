@@ -1,0 +1,201 @@
+part	file	line	method	text
+A_absent_code	lmx-dev/kernel-3/kernel/admission.lm2	447	immutable\Admission\arena_type\uninitialized	absent :@KernelLmx Types\arena_item\absent(arena type)
+A_absent_code	lmx-dev/kernel-3/kernel/admission.lm2	448	immutable\Admission\arena_type\uninitialized	if: absent = 0
+A_absent_code	lmx-dev/kernel-3/kernel/admission.lm2	450	immutable\Admission\arena_type\uninitialized	return: Records\arena_description\fresh(arena absent)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/arrays.lm2	100	immutable\Arrays\query_known_extent_to_ref_lmx\made	if: cells[0] = 0 || cells[1] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/arrays.lm2	558	immutable\Arrays\constant_type_to_ref_lmx\described	if: cells[at] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/arrays.lm2	969	immutable\Arrays\value_header_to_ref_lmx\made	if: cells[0] = 0 || cells[1] = 0 || cells[2] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/arrays.lm2	1344	immutable\Arrays\nested_levels_axes_count_to_ref_lmx\array	if: slots[0] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	317	immutable\Builder\arena_level_index_to_int\typed	if: Printer\arena_place\field(arena two) != Printer\field\atom || two[1] = 0 || Records\value\type_of((cast: (@byte) two[1])) = type
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	436	immutable\Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made	if: written_cells[0] = 0 || Names\arena_slot_record\rename(arena written_cells field_name) != 0 || Tables\arena_key_value\native(arena (cast: (@) method_record) written_in) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1042	immutable\Builder\arena_root_cells_to_int\seen_by_program	if: Names\arena_slot\lookup(arena cells + at) = name && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1201	immutable\Builder\arena_package_to_ref_lmx\reached	if: kept != 0 && slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1206	immutable\Builder\arena_package_to_ref_lmx\reached	if: slot != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1272	immutable\Builder\arena_levels_slot_to_size_t\place	while: levels\sources_slot[at] != 0 && levels\sources_slot[at] != (cast: (@) slot)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1307	immutable\Builder\arena_levels_slot_to_int\kept	if: old_slots[k] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	1317	immutable\Builder\arena_levels_slot_to_int\kept	if: levels\sources_slot[at] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/builder.lm2	2057	immutable\Builder\arena_level_place_to_int\declares	return: (cast: (int) (row\names[mark] != 0 && row\places[mark] != 0U))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/collection.lm2	379	immutable\Collection\set_value_to_size_t\place	while: set\slots[at] != 0 && set\slots[at] != value
+B_slot_zero_check	lmx-dev/kernel-3/kernel/collection.lm2	688	immutable\Collection\state_table_to_int\named	if: slots[at * width] != 0 && state_address\reached(state slots[at * width]) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/collection.lm2	707	immutable\Collection\state_table_to_int\swept	if: slots[at * width] != 0 && numbers = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/collection.lm2	709	immutable\Collection\state_table_to_int\swept	if: slots[at * width] != 0 && numbers != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/control.lm2	96	immutable\Control\arena_letter_to_ref_lmx\written	if: cells[count] = 0 || cells[count + 1U] = 0 || to_name = 0 || wait_name = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/door.lm2	578	immutable\Door\arena_name_record_words_line_column\document	if: slots[at] = 0 || Names\arena_slot_bytes_count\bind(arena slots + at, "refused", 7U) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/door.lm2	583	immutable\Door\arena_name_record_words_line_column\document	if: slots[at] = 0 || Names\arena_slot_bytes_count\bind(arena slots + at, "line", 4U) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/door.lm2	587	immutable\Door\arena_name_record_words_line_column\document	if: slots[at] = 0 || Names\arena_slot_bytes_count\bind(arena slots + at, "column", 6U) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	258	immutable\Exchange\arena_kind_wait_path_inputs_value\payload	if: slots[Exchange\fields\kind] = 0 || slots[Exchange\fields\wait] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	306	immutable\Exchange\ask_text\name	if: slots[ask\named] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	321	immutable\Exchange\ask_name\step	if: slots[ask\named] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	370	immutable\Exchange\ask_type_place\given	if: slots[ask\given] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	387	immutable\Exchange\ask_negative_magnitude_exponent\given	if: slots[ask\given] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	915	immutable\Exchange\arena_root_path\method	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	1046	immutable\Exchange\arena_method_group_inputs_value_words\by_row\else	while: places[count] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/exchange.lm2	1570	immutable\Exchange\arena_wait_pair\caught	if: slot = 0 || value = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_put.lm2	327	immutable\GraphPut\put_type_count_parent\make	if: cells[index] = 0
+A_absent_code	lmx-dev/kernel-3/kernel/graph_put.lm2	1073	immutable\GraphPut\arena_axes_size_t_size_t_int	absent :int
+A_absent_code	lmx-dev/kernel-3/kernel/graph_put.lm2	1080	immutable\GraphPut\arena_axes_size_t_size_t_int\axis	if: absent != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_put.lm2	1084	immutable\GraphPut\arena_axes_size_t_size_t_int\axis	return: (cast: (int) (cells[at] = 0))
+A_absent_code	lmx-dev/kernel-3/kernel/graph_transfer.lm2	446	immutable\GraphTransfer\context_value\copy	absent :@byte Records\arena_description\fresh(destination carried_type)
+A_absent_code	lmx-dev/kernel-3/kernel/graph_transfer.lm2	447	immutable\GraphTransfer\context_value\copy	if: absent = 0 || context_source_value_description_bytes\append(session source absent carried_type 0U) != 0
+A_absent_code	lmx-dev/kernel-3/kernel/graph_transfer.lm2	450	immutable\GraphTransfer\context_value\copy	return: absent
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_transfer.lm2	803	immutable\GraphTransfer\context_merge\merged	if: values[j] != 0 && cells[k] != 0 && Records\value\type_of((cast: (@byte) values[j])) != Records\value\type_of((cast: (@byte) cells[k]))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_transfer.lm2	860	immutable\GraphTransfer\context_merge\merged\else	if: owners[at] != 0 && GraphTransfer\context_cell\named(context (cast: (@KernelArena) owners[at]) (cast: (@@) slots[at]) (into + at)) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_transfer.lm2	998	immutable\GraphTransfer\arena_level_name_to_ref_lmx_above\named	if: Names\arena_slot\lookup(arena cells + at) = name && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/graph_transfer.lm2	1219	immutable\GraphTransfer\free_carry\carried	if: fields[cell] != 0 && GraphTransfer\context_value\copy(context (cast: (@byte) fields[cell]) 0) = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	430	immutable\Interpreter\state_name_to_ref_ref\visible	if: (of\joined & ((cast: (ulonglong) 1) << of_at)) != 0ULL && of\level[of_at] != 0 && Names\arena_slot\lookup(state\arena of_slots + of_at) = name
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	2889	immutable\Interpreter\state_cell_to_int_const\bound	return: (cast: (int) (state\bound_cells[at + at + 1U] != 0))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	3655	immutable\Interpreter\state_to_ref_lmx\carried	if: cells[at] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	4324	immutable\Interpreter\state_slot_type_to_int_sized\computed	if: cells[axis] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	9519	immutable\Interpreter\state_named_block_to_int\valued	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	11647	immutable\Interpreter\state_group_label_marker_to_int\is_type\else	if: Names\arena_slot\lookup(arena cells + at) = label && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	11765	immutable\Interpreter\state_group_method_to_int\started	if: head\slots[at] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	11966	immutable\Interpreter\arena_code_deep_named_sum_to_ulonglong\added	if: cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	12117	immutable\Interpreter\state_group_method_head_to_int\below	if: known != 0 && head\kinds[each - 1U] = 0 && head\slots[each - 1U] = (cast: (@) (cells + at))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	12285	immutable\Interpreter\state_level_to_ref_InterpreterOuter\asked	if: made\blocks[at] = 0 && Interpreter\arena_slot_to_int_context\typed(arena cells + at) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter.lm2	12389	immutable\Interpreter\state_group_method_code_head_to_int\gathered	if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/interpreter_numbers.lm2	230	immutable\InterpreterNumbers\state_type_value_to_int\placed	if: big = 0 && value\floating = 2 && value\slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/l1_graph.lm2	525	immutable\L1Graph\control_visible\visible	if: arena = 0 || code = 0 || list = 0 || slot = 0 || name = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/l1_headers.lm2	92	immutable\L1Headers\arena_unit\tls	while: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/l1_headers.lm2	108	immutable\L1Headers\arena_registry_word_count\tls_field	while: slot != 0
+A_absent_code	lmx-dev/kernel-3/kernel/layout.lm2	1070	immutable\layout\OperationList	absent :@KernelLmx, structure :@KernelLmx, question :@KernelLmx, step :@KernelLmx
+B_slot_zero_check	lmx-dev/kernel-3/kernel/manager.lm2	75	immutable\Manager\item_schedule\add	if: fields = 0 || slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/manager.lm2	108	immutable\Manager\item_to_ref_lmx\take	if: slot = 0 || (slot\lane)@ = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/manager.lm2	136	immutable\Manager\item_now\step	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	239	immutable\Names\name_table_text\find	while: slots[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	261	immutable\Names\table_spelling_to_size_t\placed	while: slots[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	399	immutable\Names\arena_slot\lookup	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	415	immutable\Names\arena_slot\lookup	while: slots[2U * at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	425	immutable\Names\arena_slot\held	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	477	immutable\Names\structure_bytes_count_kept_to_ref_ref\step	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	487	immutable\Names\structure_bytes_count_kept_to_ref_ref\held	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	500	immutable\Names\structure_bytes_count_kept_to_ref_ref\aimed	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	522	immutable\Names\structure_slot_to_size_t\number	if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = of_group && (cast: (@) slot) = (cast: (@) ((cast: (@@) (cast: (@KernelLmx) cells[at])\storage) + 1U))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	555	immutable\Names\arena_structure_name_to_ref_ref\grouped	if: sign != 0 && cells[at] != 0 && Names\arena_address\lookup(arena cells[at]) = sign
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	580	immutable\Names\arena_structure_bytes_count\step	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	582	immutable\Names\arena_structure_bytes_count\step	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	597	immutable\Names\arena_structure_bytes_count\step	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	1280	immutable\Names\arena_slot_bytes_count\bind	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	1291	immutable\Names\arena_slot_record\bind	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/names.lm2	1298	immutable\Names\arena_slot_record\rename	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/native_rows.lm2	35	immutable\NativeRows\arena_base_bytes_count_from_to_found_met\reached	if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/native_rows.lm2	46	immutable\NativeRows\arena_base_bytes_count_from_to_found_met\reached	if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells
+B_slot_zero_check	lmx-dev/kernel-3/kernel/native_rows.lm2	51	immutable\NativeRows\arena_base_bytes_count_from_to_found_met\reached	if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])
+B_slot_zero_check	lmx-dev/kernel-3/kernel/native_rows.lm2	95	immutable\NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed	if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+A_absent_code	lmx-dev/kernel-3/kernel/operand.lm2	7	immutable\Operand\class	absent :int 0
+A_absent_code	lmx-dev/kernel-3/kernel/operations.lm2	54	immutable\Operations\arena_signs_count_to_ref_list\open	list\absent := Types\arena_to_ref_lmx\absent_pointer(arena)
+A_absent_code	lmx-dev/kernel-3/kernel/operations.lm2	67	immutable\Operations\arena_signs_count_to_ref_list\open	if: list\absent = 0 || list\structure = 0 || list\question = 0 || list\step = 0 || list\increment = 0 || list\decrement = 0 || list\address = 0
+A_absent_code	lmx-dev/kernel-3/kernel/operations.lm2	798	immutable\Operations\list_node_index_to_int\empty	return: slots[index] = 0 || Records\value\type_of((cast: (@byte) slots[index])) = list\absent
+B_slot_zero_check	lmx-dev/kernel-3/kernel/operations.lm2	802	immutable\Operations\list_node_index_to_int\skipped	if: slots[index] = 0
+A_absent_code	lmx-dev/kernel-3/kernel/operations.lm2	803	immutable\Operations\list_node_index_to_int\skipped	slots[index] := Records\arena_description\fresh(list\arena list\absent)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/operations.lm2	804	immutable\Operations\list_node_index_to_int\skipped	if: slots[index] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/ownership.lm2	209	immutable\Ownership\destination_source_scratch_plan_handed_count_to_int\words	if: pair[0] != 0 && Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan pair) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/ownership.lm2	222	immutable\Ownership\destination_source_scratch_plan_handed_count_to_int\words	if: held_pair[0] != 0 && Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan held_pair) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/ownership.lm2	234	immutable\Ownership\destination_source_scratch_plan_slot_to_int\word	if: slot = 0 || Ownership\plan_value_to_ref\stands(plan slot@) = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/parser_service.lm2	199	immutable\ParserService\payload_count\whole	if: cells[i] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/parser_service.lm2	296	immutable\ParserService\arena_asker_service_number\awaited	if: cursor = 0 || slot = 0
+A_absent_code	lmx-dev/kernel-3/kernel/reader.lm2	150	immutable\Reader\expression_absent_operand\walk	absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+A_absent_code	lmx-dev/kernel-3/kernel/reader.lm2	156	immutable\Reader\expression_absent_operand\walk	if: operation != 0 && Records\value\type_of((cast: (@byte) item)) = absent
+A_absent_code	lmx-dev/kernel-3/kernel/reader.lm2	3099	immutable\Reader\state_ops_to_int\refused	words := "the first branch of a conditional is absent"
+A_absent_code	lmx-dev/kernel-3/kernel/reader.lm2	3101	immutable\Reader\state_ops_to_int\refused	words := "the second branch of a conditional is absent"
+B_slot_zero_check	lmx-dev/kernel-3/kernel/row_table.lm2	85	immutable\RowTable\table_width_key_to_size_t\placed	while: slots[at * width] != 0 && slots[at * width] != key
+B_slot_zero_check	lmx-dev/kernel-3/kernel/row_table.lm2	109	immutable\RowTable\table_width_key_to_ref_ref\find	while: slots[at * width] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/running_lane.lm2	9	immutable\RunningLane\schedule\ended	if: slot = 0 || (slot\lane)@ = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/running_lane.lm2	18	immutable\RunningLane\schedule\join	if: slot = 0 || (slot\lane)@ = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/running_lane.lm2	34	immutable\RunningLane\arena_schedule\start	if: slot = 0 || (slot\owner)@ = 0 || (slot\arena)@ != arena
+B_slot_zero_check	lmx-dev/kernel-3/kernel/running_lane.lm2	63	immutable\RunningLane\payload\begin	if: slot = 0 || (slot\owner)@ = 0
+A_absent_code	lmx-dev/kernel-3/kernel/square_parts.lm2	9	immutable\SquareParts\status	absent :int 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/stub.lm2	40	immutable\Stub\another\turn	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	160	immutable\Thread\item_to_ref_KernelArena\arena	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	224	immutable\Thread\arena_graph_limit_view\create	if: mail = 0 || slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	250	immutable\Thread\arena_item_graph_mail_schedule_view\bind	if: fields = 0 || slot = 0 || length(mail) != sizeof(PostFields) / sizeof(@)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	750	immutable\Thread\item_to_int\retire	if: slot != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\overdue
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	874	immutable\Thread\item_now\poll_children	if: slot != 0 && (slot\limit)@ != 0U
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	1034	immutable\Thread\item_ticks_now\within	if: outcome = status\ok && (slot = 0 || Memory\cell\acquire(slot\runner) = 0)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	1076	immutable\Thread\item_entry\bind	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/thread.lm2	1110	immutable\Thread\item_entry\dispatch	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/translator.lm2	301	immutable\Translator\arena_made_errors_declarations_methods_to_ref_lmx\attempt	if: slots[count] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/translator.lm2	412	immutable\Translator\arena_made_rule_node_to_ref_lmx\refused	if: slots[0] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/translator.lm2	424	immutable\Translator\arena_made_rule_node_to_ref_lmx\faulted	if: slots[0] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/turn.lm2	183	immutable\Turn\item_now_body_status\finish\else	if: slot != 0 && (slot\limit)@ != 0U
+A_absent_code	lmx-dev/kernel-3/kernel/types.lm2	149	immutable\Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build	absent := Records\arena_description_bytes_alignment_source\write(arena absent_size 0U 1U 0)
+A_absent_code	lmx-dev/kernel-3/kernel/types.lm2	150	immutable\Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build	if: axes = 0 || axis_slots = 0 || absent = 0
+A_absent_code	lmx-dev/kernel-3/kernel/types.lm2	156	immutable\Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build	axis_values[0] := absent
+A_absent_code	lmx-dev/kernel-3/kernel/types.lm2	297	immutable\Types\arena_to_int\start	roots\absent_pointer := Types\arena_item\absent(arena pointer)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/types.lm2	360	immutable\Types\arena_to_int\system	if: slots[i] = 0 || Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/types.lm2	564	immutable\Types\arena_to_int\spelled_numeric\mark	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/types.lm2	585	immutable\Types\arena_to_int\spelled_description\put	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/types.lm2	592	immutable\Types\arena_to_int\spelled_other\alias	if: slot != 0
+A_absent_code	lmx-dev/kernel-3/kernel/types.lm2	1595	immutable\Types\arena_item	absent:
+B_slot_zero_check	lmx-dev/kernel-3/kernel/unit_declarations.lm2	329	immutable\UnitDeclarations\arena_groups_count_text_to_int\spelled	while: table[place] != 0 && table[place] != called
+B_slot_zero_check	lmx-dev/kernel-3/kernel/unit_declarations.lm2	342	immutable\UnitDeclarations\arena_groups_count_text_to_int\spelled	while: table[place] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/unit_declarations.lm2	495	immutable\UnitDeclarations\arena_holder_to_int\holds_prototypes	if: lines[line] != 0 && UnitDeclarations\arena_slot_to_int\is_method(arena lines + line) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/unit_declarations.lm2	550	immutable\UnitDeclarations\arena_groups_count_to_ref_lmx\mixed	if: cells[at] != 0
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	1823	immutable\Walk\state_copy_source_to_int\gives	if: Walk\state_container_name_to_int\absent(state holder state\copy_word) != 0 && Walk\state_container_name_to_int\absent(state holder state\merge_word) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	6751	immutable\Walk\state_unset_to_int\arrayed	if: slot = 0
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	7061	immutable\Walk\state_slot_indent_text_to_int_sliced\stored\else	absent :char '0'
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	7063	immutable\Walk\state_slot_indent_text_to_int_sliced\stored\else	absent := '1'
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	7064	immutable\Walk\state_slot_indent_text_to_int_sliced\stored\else	if: LowerOut\text_char_to_int\put(text absent) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	9256	immutable\Walk\rows_name_to_ref_ref\at	while: rows[3U * slot] != 0 && rows[3U * slot] != (cast: (@) name)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	9496	immutable\Walk\state_word_to_int\elsewhere	return: (cast: (int) (row[0] != 0 && (row[2] != 0 || row[1] != (cast: (@) state\form_slot))))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	10291	immutable\Walk\state_places_get\get	while: state\places[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	10333	immutable\Walk\state_places_grow\grow	if: state\places[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	10336	immutable\Walk\state_places_grow\grow	while: table[slot] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	10809	immutable\Walk\state_places_forget\run	if: state\places[at] != 0
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	10908	immutable\Walk\state_container_name_to_int	absent:
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	12081	immutable\Walk\state_slot_indent_text_to_int\array_local\else	absent :char '0'
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	12083	immutable\Walk\state_slot_indent_text_to_int\array_local\else	absent := '1'
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	12084	immutable\Walk\state_slot_indent_text_to_int\array_local\else	if: LowerOut\text_char_to_int\put(text absent) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	16966	immutable\Walk\state_path_index_name_text_to_int\lexical	while: owner != 0 && slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	16968	immutable\Walk\state_path_index_name_text_to_int\lexical	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	16970	immutable\Walk\state_path_index_name_text_to_int\lexical	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	17136	immutable\Walk\state_field_kind_to_int\of	if: state\flat = 0 || slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Names\arena_slot\lookup(arena slot) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") 
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	17180	immutable\Walk\state_field_array_to_int\assigned	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	17288	immutable\Walk\state_path_steps_index_name_text_to_int\stepped	if: slot = 0 && index = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	17297	immutable\Walk\state_path_steps_index_name_text_to_int\stepped	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	20291	immutable\Walk\state_slot_to_int_array\held	if: slot = 0 || slot@ = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	20300	immutable\Walk\state_slot_to_int_array\numbers	if: slot = 0 || slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\record
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	23979	immutable\Walk\state_slot_to_int_supplied\place	while: state\supplied_set[at] != 0 && state\supplied_set[at] != (cast: (@) slot)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	24018	immutable\Walk\state_slot_to_int_supplied\asked	return: (cast: (int) (state\supplied_set[place(state slot)] != 0))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	26859	immutable\Walk\state_type_read_to_int\input_of	if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\atom
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	27281	immutable\Walk\state_root_own_to_ref_lmx\structure	if: label != 0 && Printer\arena_name\composite(arena label) = 0 && length(label) = length(name) && Memory\left_right_count\compare((cast: (@char) label\storage) (cast: (@char) name\storage) length(name)) = 0 && cells[at]
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	27306	immutable\Walk\state_kernel_word_to_int\hides	if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	27852	immutable\Walk\state_name_to_ref_lmx\connected	if: Walk\state_container_name_to_int\absent(state top module_word) != 0
+A_absent_code	lmx-dev/kernel-3/kernel/walk.lm2	27857	immutable\Walk\state_name_to_ref_lmx\connected	if: laid_word = 0 || Walk\state_container_name_to_int\absent(state top laid_word) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	28459	immutable\Walk\state_text_to_int_cells\local_cells	input :int (cast: (int) (state\cell_inputs[at] != 0))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29441	immutable\Walk\state_list_at_kind_to_int_restart\held	if: (field = Printer\field\frame || field = Printer\field\group) && cells[number] != 0 && Walk\state_list_at_kind_to_int_restart\region(state list number kind) = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29527	immutable\Walk\state_slot_region_from_indent_text_to_int_restart\headed	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29697	immutable\Walk\state_list_at_to_int_label\built	if: Printer\arena_place\field(arena cells + at) != Printer\field\frame || cells[at] = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29779	immutable\Walk\state_list_at_label_word_to_int_label\asked	if: field = Printer\field\frame && name != 0 && cells[number] != 0 && Printer\arena_name_word\equals(arena name word) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29783	immutable\Walk\state_list_at_label_word_to_int_label\asked	if: (field = Printer\field\frame || field = Printer\field\group) && cells[number] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29901	immutable\Walk\state_list_slot_count_to_int_yield\numbered	if: (field = Printer\field\frame || field = Printer\field\group) && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29922	immutable\Walk\state_list_word_to_int_yield\holds	if: (field = Printer\field\frame || field = Printer\field\group) && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	29962	immutable\Walk\state_list_found_room_count_to_int_yield\gathered	if: (field = Printer\field\frame || field = Printer\field\group || field = Printer\field\declaration || field = Printer\field\square) && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	30359	immutable\Walk\state_list_to_size_t_yield\marks	if: (field = Printer\field\frame || field = Printer\field\group) && cells[at] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	36534	immutable\Walk\state_slot_text_to_int\hidden	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	36595	immutable\Walk\state_slot_text_to_int\hidden	if: slot != 0 && slot = state\view_frame
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	36668	immutable\Walk\state_slot_text_to_int\hidden	if: foreign != 0 && slot != 0 && Walk\state_owner_group_to_int_active\reached(state above caller) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	36831	immutable\Walk\state_slot_text_to_int\hidden	if: slot != 0 && state\callee != 0 && Walk\state_callee_to_int\guarded(state state\callee) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	38388	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	behind_pointer :int (cast: (int) (slot != 0 && slot = state\view_frame))
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	40373	immutable\Walk\state_name_taker_callee_serial_indent_text_to_int\delivered	if: taker != 0 && place_type != 0 && place_type != given && values\texts[from - 1U] != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	41859	immutable\Walk\state_slot_passed_text_to_int\fault	if: slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	41880	immutable\Walk\state_slot_passed_text_to_int\fault	if: slot = 0 && state\record_making != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/walk.lm2	41892	immutable\Walk\state_slot_passed_text_to_int\fault	if: slot = 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/writer.lm2	664	immutable\Writer\state_to_int_unnamed\entered	if: slot = 0 || slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\record || Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\pointer(arena)
+B_slot_zero_check	lmx-dev/kernel-3/kernel/writer.lm2	820	immutable\Writer\state_holder_slot_target_mention_to_int\pathed	if: slot != 0 && NativeRows\arena_address_to_ref_lmx\declared(arena slot@) != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/writer.lm2	905	immutable\Writer\state_holder_slot_target_mention_to_int\pathed\else\else	if: below != 0U && mention = 0 && slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/writer.lm2	909	immutable\Writer\state_holder_slot_target_mention_to_int\pathed\else\else	if: state\saved != 0 && slot != 0
+B_slot_zero_check	lmx-dev/kernel-3/kernel/writer.lm2	932	immutable\Writer\state_holder_slot_target_mention_to_int\pathed	if: slot = 0 || mention != 0 || Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 head @told_here) != up[index] || told_here != 1
+C_double_separator	lmx-dev/kernel-3/tests/parser_random.lm2	1751	lmx-dev/kernel-3/tests	text_str\add(",,")
+C_double_separator	lmx-dev/kernel-3/tests/parser_random.lm2	2959	lmx-dev/kernel-3/tests	# 2.3: repeated separators keep a skipped position: ;; and ;, (a comma before a semicolon is flat, flat_skip above)
+C_double_separator	lmx-dev/kernel-3/tests/parser_random.lm2	2962	lmx-dev/kernel-3/tests	text_str\add(";;")
+C_double_separator	lmx-dev/kernel-3/tests/parser_set.lm2	283	lmx-dev/kernel-3/tests	if: text_expected\differs("f(a,, -c)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    PositionalSkip atom \"\"\n    frame head=\"-\" body=structure fields=1\n      atom \"c\"\n") !=
+C_double_separator	html/LMX_grammar.en.md	410	html	Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every writt
+C_double_separator	html/LMX_grammar.ru.md	410	html	Разделители вложенной области принадлежат ей. Один завершающий разделитель допустим, включая корень файла. Повторные разделители `a,,c`, `a;;c`, `a,;c` и `a;,c` сохраняют пропущенную позицию в любой форме записи, на одно
+C_double_separator	html/operators/archive--archives.en.md	978	html	Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
+C_double_separator	html/operators/archive--archives.ru.md	983	html	То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
+C_double_separator	html/operators/archive--decompression.en.md	3717	html	for (;;) switch (state) {
+C_double_separator	html/operators/archive--decompression.ru.md	3407	html	for (;;) switch (state) {
+C_double_separator	html/operators/archive--support.en.md	2287	html	or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
+C_double_separator	html/operators/archive--support.ru.md	2282	html	Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
+C_double_separator	html/operators/net--sockets.ru.md	233	html	token подключения защищен примитивом AEAD (https://en.wikipedia.org/wiki/Authenticated_encryption),, что означает, что token не может быть изменен или подделан до тех пор, пока не произойдет утечка `shared_secret_key`. В
+C_double_separator	html/operators/text.ru.md	4489	html	Urlencode — string, как определено в http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1,, возвращающая результат из пула.

@@ -1,0 +1,22 @@
+BrModel:
+    n :int 0
+BrA:
+    n :int 1
+BrB:
+    n :int 2
+BrC:
+    n :int 3
+BrD:
+    n :int 4
+BrE:
+    n :int 5
+BrF:
+    n :int 6
+BrZ:
+    n :int 0
+
+BrProbe:
+    return: int
+    run:
+        v :[][3]@BrModel [@BrA @BrB @BrC @BrD @BrE @BrF]
+        return: (v[0][0]\n) * 1 + (v[0][1]\n) * 2 + (v[0][2]\n) * 3 + (v[1][0]\n) * 4 + (v[1][1]\n) * 5 + (v[1][2]\n) * 6 + length(v)

@@ -1,0 +1,43 @@
+Model:
+    n :int 0
+A:
+    n :int 1
+B:
+    n :int 2
+C:
+    n :int 3
+D:
+    n :int 4
+E:
+    n :int 5
+F:
+    n :int 6
+
+LkProbe:
+    return: int
+    run:
+        v :[][]@Model [@A @B @C; @D @E @F]
+        return: v[0][1]\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\LkProbe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

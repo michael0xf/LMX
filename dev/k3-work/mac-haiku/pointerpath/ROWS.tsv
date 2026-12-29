@@ -1,0 +1,11 @@
+name	file	entry	expected	note
+pp_br_f1_at_run	programs/br_f1_at_run.lm2	BrProbe\run	97	helper br_f1_at_run (copy): six elements, sum 91 plus length 6
+pp_br_f5_at_root	programs/br_f5_at_root.lm2	-	97	helper br_f5_at_root (copy): the root twin of the same sum
+pp_long_path_translator	programs/long_path_run.lm2	BrProbe\run	12	long path past an element: v[0][1]\inner\n reads BrB.inner.n = 12
+pp_long_path_letter	programs/long_path_run_letter.lm2	-	12	the same long path on the letter road
+pp_long_path_root	programs/long_path_root.lm2	-	12	root twin: BrPick\of(v[0][1]\inner\n) = 12
+pp_write_read_translator	programs/write_read_run.lm2	BrProbe\run	9	write v[1][2]\n := 9, read the same Structure by its name BrF\n = 9
+pp_write_read_letter	programs/write_read_run_letter.lm2	-	9	the same write and read on the letter road
+pp_refusal_translator	programs/refusal_run.lm2	BrProbe\run	refused:11	open [][]@BrModel and the path v[0][1]\n: refusal; the words are read from the run
+pp_refusal_letter	programs/refusal_run_letter.lm2	-	refused:11	the same refusal on the letter road
+pp_refusal_root	programs/refusal_root.lm2	-	refused:11	root twin of the refusal

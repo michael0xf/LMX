@@ -1,0 +1,20 @@
+Model:
+    n :int 0
+A:
+    n :int 1
+B:
+    n :int 2
+C:
+    n :int 3
+D:
+    n :int 4
+E:
+    n :int 5
+F:
+    n :int 6
+
+LkProbe:
+    return: int
+    run:
+        v :[][]@Model [[@A @B @C] [@D @E @F]]
+        return: v[0][1]\n

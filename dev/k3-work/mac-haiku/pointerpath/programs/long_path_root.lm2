@@ -1,0 +1,36 @@
+BrModel:
+    n :int 0
+    inner:
+        n :int 0
+BrA:
+    n :int 1
+    inner:
+        n :int 11
+BrB:
+    n :int 2
+    inner:
+        n :int 12
+BrC:
+    n :int 3
+    inner:
+        n :int 13
+BrD:
+    n :int 4
+    inner:
+        n :int 14
+BrE:
+    n :int 5
+    inner:
+        n :int 15
+BrF:
+    n :int 6
+    inner:
+        n :int 16
+
+v :[2][3]@BrModel [@BrA @BrB @BrC @BrD @BrE @BrF]
+BrPick:
+    x :int
+    return: int
+    of:
+        return: x
+BrPick\of(v[0][1]\inner\n)

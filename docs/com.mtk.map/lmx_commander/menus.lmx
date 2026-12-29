@@ -273,6 +273,10 @@ document:
                 action: "line_endings"
                 caption: "Переносы строк"
             item:
+                key: "URL_CODEC"
+                action: "url_codec"
+                caption: "URL-кодирование"
+            item:
                 key: "IMAGE_STATS"
                 action: "image_stats"
                 caption: "Сведения об изображении"

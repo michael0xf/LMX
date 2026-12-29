@@ -237,3 +237,10 @@ Select a JSON file and choose **Alt+Y → Форматирование JSON**. T
 Select a text file and choose **Alt+Y → Переносы строк**. Commander recognizes mixed line endings and shows a copy in the selected format. **F4** cycles through LF, CRLF and CR; **F5** reloads the source.
 
 **F2** saves a copy in the other panel’s directory with the `.lf.txt`, `.crlf.txt` or `.cr.txt` suffix. All other bytes are preserved, the source is never changed, and an existing name is not replaced. The file-size limit is 8 MiB.
+
+<a id="url-codec"></a>
+### URL encoding
+
+Select a file and choose **Alt+Y → URL-кодирование**. The first panel keeps the source and the second shows the percent-encoded result. Press **F4** to switch between encoding and decoding and **F5** to reload the file.
+
+**F2** saves a copy in the other panel’s directory: `.url.txt` when encoding and `.decoded.txt` when decoding. Source bytes are never changed and an existing name is not replaced. The file-size limit is 8 MiB.

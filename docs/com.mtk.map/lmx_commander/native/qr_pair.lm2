@@ -64,6 +64,8 @@ NcPair:
                 NcJsonFormat.session\release()
             if: State\kind = 27
                 NcLineEndings.session\release()
+            if: State\kind = 28
+                NcUrlCodec.session\release()
             if: State\kind = 24
                 NcImageStats.session\release()
             if: State\kind = 23
@@ -124,6 +126,8 @@ NcPair:
                 return: 1
             if: kind = 27 && NcLineEndings.session\open()
                 return: 1
+            if: kind = 28 && NcUrlCodec.session\open()
+                return: 1
             if: kind = 24 && NcImageStats.session\open()
                 return: 1
             if: kind = 23 && NcHistogram.session\open()
@@ -170,6 +174,8 @@ NcPair:
                 return: NcJsonFormat.surface\paint(p selected)
             if: State\kind = 27
                 return: NcLineEndings.surface\paint(p selected)
+            if: State\kind = 28
+                return: NcUrlCodec.surface\paint(p selected)
             if: State\kind = 24
                 return: NcImageStats.surface\paint(p selected)
             if: State\kind = 23
@@ -212,6 +218,8 @@ NcPair:
                 return: NcJsonFormat.bar\paint(w y)
             if: State\kind = 27
                 return: NcLineEndings.bar\paint(w y)
+            if: State\kind = 28
+                return: NcUrlCodec.bar\paint(w y)
             if: State\kind = 24
                 return: NcImageStats.bar\paint(w y)
             if: State\kind = 23
@@ -302,6 +310,8 @@ NcPair:
                 return: NcJsonFormat.key\press(k)
             if: State\kind = 27
                 return: NcLineEndings.key\press(k)
+            if: State\kind = 28
+                return: NcUrlCodec.key\press(k)
             if: State\kind = 24
                 return: NcImageStats.key\press(k)
             if: State\kind = 23

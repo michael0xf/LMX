@@ -1,0 +1,33 @@
+PASS page index: 40320 orders, 322560 removals, shared pages, wrap, missing entries
+JOURNAL count=1 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=plain count=1 initial_rows=512 names_checked=2 interrupted_at=0
+JOURNAL count=1 depth=2 words=0 positions=2 releases=0 other=2 used=96 reserved=2048
+PASS mode=outer count=1 initial_rows=512 names_checked=2 interrupted_at=0
+JOURNAL count=2 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=plain count=2 initial_rows=512 names_checked=4 interrupted_at=0
+JOURNAL count=2 depth=2 words=0 positions=4 releases=0 other=2 used=96 reserved=2048
+PASS mode=outer count=2 initial_rows=512 names_checked=4 interrupted_at=0
+JOURNAL count=128 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=plain count=128 initial_rows=512 names_checked=256 interrupted_at=0
+JOURNAL count=128 depth=2 words=0 positions=256 releases=0 other=2 used=96 reserved=2048
+PASS mode=outer count=128 initial_rows=512 names_checked=256 interrupted_at=0
+JOURNAL count=129 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=plain count=129 initial_rows=512 names_checked=258 interrupted_at=0
+JOURNAL count=129 depth=2 words=0 positions=0 releases=1 other=2 used=96 reserved=2048
+PASS mode=outer count=129 initial_rows=512 names_checked=258 interrupted_at=0
+JOURNAL count=1000 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=plain count=1000 initial_rows=512 names_checked=2000 interrupted_at=0
+JOURNAL count=1000 depth=2 words=0 positions=0 releases=1 other=2 used=96 reserved=2048
+PASS mode=outer count=1000 initial_rows=512 names_checked=2000 interrupted_at=0
+JOURNAL count=100 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=inner count=100 initial_rows=512 names_checked=200 interrupted_at=50
+JOURNAL count=100 depth=2 words=0 positions=200 releases=0 other=2 used=96 reserved=2048
+PASS mode=nested count=100 initial_rows=512 names_checked=200 interrupted_at=50
+JOURNAL count=100 depth=2 words=0 positions=200 releases=0 other=2 used=96 reserved=2048
+PASS mode=keep count=100 initial_rows=512 names_checked=200 interrupted_at=0
+JOURNAL count=1000 depth=1 words=0 positions=0 releases=0 other=0 used=0 reserved=0
+PASS mode=inner count=1000 initial_rows=512 names_checked=2000 interrupted_at=500
+JOURNAL count=1000 depth=2 words=0 positions=0 releases=1 other=2 used=96 reserved=2048
+PASS mode=nested count=1000 initial_rows=512 names_checked=2000 interrupted_at=500
+JOURNAL count=1000 depth=2 words=0 positions=0 releases=1 other=2 used=96 reserved=2048
+PASS mode=keep count=1000 initial_rows=512 names_checked=2000 interrupted_at=0

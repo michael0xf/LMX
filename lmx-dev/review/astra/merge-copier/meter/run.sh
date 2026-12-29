@@ -7,6 +7,13 @@ python3 "$here/meter/count.py" instrument
 gcc -no-pie -o counted counted.s $LIBS
 cp lmx.lmx counted.lmx
 unset METER_GRAPH METER_INDEPENDENT METER_NAMED METER_COUNT
+if [ "$label" = fast ]; then
+    for n in 0 1000 1000 1000 1 2 128 129 300 10000; do
+        METER_COUNT=$n ./counted
+    done
+    . "$here/fast/check.sh"
+    return 0
+fi
 if [ "$label" = reserve ]; then
     for n in 1000 0 128 129 300 1000 1000; do
         METER_COUNT=$n ./counted

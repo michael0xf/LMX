@@ -1,0 +1,803 @@
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2
+@@ -450,9 +450,20 @@
+                     element_fields :@KernelTypeFields (cast: (@KernelTypeFields) ((cast: (@KernelLmx) (description_fields\target)@))\storage)
+                     model :@KernelLmx (cast: (@KernelLmx) (element_fields\target)@)
+                     slots :@@ (cast: (@@) item\storage)
+-                    if: GraphTransfer\instances\make(arena, model, slots + filled, count - filled) != 0 || Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
++                    # The capacity entry already exists. Only an exact fill
++                    # needs to remove it. With an outer checkpoint that
++                    # removal can fail, so do it inside the transfer.
++                    retire :@KernelLmx 0
++                    if: count = new_capacity && arena\journal != 0
++                        retire := item
++                    if: GraphTransfer\instances\make(arena, model, slots + filled, count - filled, retire) != 0
+                         Memory\destination_value_count\fill(slots + filled, 0, (count - filled) * sizeof(@))
+                         return: 1
++                    if: count = new_capacity && retire = 0
++                        # No open checkpoint. Removing an existing reserve
++                        # neither allocates nor writes a journal.
++                        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                        RowTable\arena_table_width_key_to_int\remove(arena (cast: (@KernelLmx) (roots\reserves)@) 2U (cast: (@) item))
+                     item\length := count
+                     return: 0
+                 if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
+@@ -648,7 +659,7 @@
+                 if: made = 0
+                     return: 0
+                 elements :@@ (cast: (@@) made\storage)
+-                if: count != 0U && GraphTransfer\instances\make(arena structure elements count) != 0
++                if: count != 0U && GraphTransfer\instances\make(arena structure elements count 0) != 0
+                     return: 0
+                 return: made
+         ---
+@@ -680,24 +691,24 @@
+                 fields :@TransferFields (cast: (@TransferFields) context\storage)
+                 pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)
+                 scratch :@KernelArena (cast: (@KernelArena) (fields\scratch)@)
++                plan :@InstancePlan (cast: (@InstancePlan) (fields\batch)@)
++                if: count = 1U && plan\used = 0U
++                    return: 0
+                 room :size_t length(pairs)
+-                plan :@InstancePlan (cast: (@InstancePlan) Arrays\instance_space\zeroed(scratch 1U sizeof(InstancePlan)))
+-                if: plan = 0
+-                    return: 1
+                 plan\index := (cast: (@AddressTableFields) Arrays\instance_space\zeroed(scratch 1U sizeof(AddressTableFields)))
+-                plan\parts := (cast: (@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(InstancePart)))
+-                plan\arrays := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
+-                plan\methods := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
+                 plan\names := (cast: (@InstanceName) Arrays\instance_space\zeroed(scratch room sizeof(InstanceName)))
+-                status :int 1
+-                if: plan\index != 0 && plan\parts != 0 && plan\arrays != 0 && plan\methods != 0 && plan\names != 0
+-                    status := Arrays\instance_scheme\prepare(arena scratch plan pairs result)
+-                    if: status = 0
+-                        status := Arrays\instance_run\fill(arena context plan slots count)
++                if: plan\index = 0 || plan\names = 0
++                    return: 1
++                if: count > 1U
++                    plan\parts := (cast: (@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(InstancePart)))
++                    plan\arrays := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
++                    plan\methods := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
++                    if: plan\parts = 0 || plan\arrays = 0 || plan\methods = 0
++                        return: 1
+                     ---
+-                if: plan\named != 0U
+-                    Names\arena_names_to_int\cached(arena)
+-                return: status
++                if: Arrays\instance_scheme\prepare(arena scratch plan pairs result) != 0
++                    return: 1
++                return: Arrays\instance_run\fill(arena context plan slots count)
+         ---
+         # Each part is a record, starting with its TYPE prefix. A Structure's
+         # slots immediately follow it. An Array keeps its own registered backing.
+@@ -839,6 +850,10 @@
+                     return: 1
+                 table\table_room := room
+                 table\met_room := capacity
++                # One element only needs its distinct bindings. It never
++                # constructs an image, relocation list or storage plan.
++                if: plan\parts = 0
++                    return: one()
+                 rows :@@ (cast: (@@) pairs\storage)
+                 at :size_t 0U
+                 while: at < length(pairs)
+@@ -852,6 +867,21 @@
+                     at += 1U
+                 if: table\met_count = 0U
+                     return: 1
++                # Convert the pending pairs to one spelling per distinct
++                # value. The same address reached twice must have one name.
++                pending :@@ plan\pending
++                at := 0U
++                while: at < plan\used
++                    number :int AddressTable\table_address\find(table pending[at])
++                    if: number < 0
++                        return: 1
++                    index :size_t (cast: (size_t) number)
++                    chosen :@InstanceName (plan\names + index)
++                    held :@KernelLmx (cast: (@KernelLmx) pending[at + 1U])
++                    if: chosen\name != 0 && chosen\name != held
++                        return: 1
++                    chosen\name := held
++                    at += 2U
+                 plan\fixes := (cast: (@InstanceFix) Arrays\instance_space\zeroed(scratch plan\room sizeof(InstanceFix)))
+                 plan\image := (cast: (@byte) Arrays\instance_space\zeroed(scratch plan\bytes 1U))
+                 if: plan\fixes = 0 || plan\image = 0
+@@ -865,8 +895,18 @@
+                         plan\root := off
+                     Memory\destination_source_count\copy(plan\image + off - sizeof(@), old - sizeof(@), part\bytes + sizeof(@))
+                     named :@KernelLmx Names\arena_address\lookup(arena old)
++                    staging :@InstanceName (plan\names + at)
++                    staged :@KernelLmx staging\name
++                    if: named != 0 && staged != 0 && named != staged
++                        return: 1
++                    newly :@byte 0
++                    if: named = 0 && staged != 0
++                        named := staged
++                        newly := old
++                        plan\deferred += 1U
+                     if: named != 0
+                         bind :@InstanceName (plan\names + plan\named)
++                        bind\first := newly
+                         bind\offset := off
+                         bind\name := named
+                         number :int AddressTable\table_address\find(table named)
+@@ -903,6 +943,34 @@
+                         i += 1U
+                     at += 1U
+                 return: (cast: (int) (plan\root = 0U))
++            one:
++                table :@AddressTableFields plan\index
++                pending :@@ plan\pending
++                at :size_t 0U
++                while: at < plan\used
++                    key :@ pending[at]
++                    name :@KernelLmx (cast: (@KernelLmx) pending[at + 1U])
++                    number :int AddressTable\table_address\find(table key)
++                    if: number < 0
++                        if: table\met_count >= table\met_room || AddressTable\table_address\put(table key) != 0
++                            return: 1
++                        number := (cast: (int) table\met_count) - 1
++                        plan\named += 1U
++                    chosen :@InstanceName (plan\names + (cast: (size_t) number))
++                    if: chosen\name = 0
++                        existing :@KernelLmx Names\arena_address\lookup(arena key)
++                        if: existing = 0
++                            chosen\first := (cast: (@byte) key)
++                            plan\deferred += 1U
++                        else:
++                            if: existing != name
++                                return: 1
++                        chosen\name := name
++                    else:
++                        if: chosen\name != name
++                            return: 1
++                    at += 2U
++                return: 0
+         ---
+         instance_extras:
+             arena :@KernelArena
+@@ -944,47 +1012,134 @@
+             count :size_t
+             return: int
+             fill:
+-                names :@KernelLmx 0
+-                if: plan\named != 0U
+-                    names := Names\arena_name_table\made(arena 512U)
+-                    if: names = 0
+-                        return: 1
+-                    ---
++                if: count = 1U
++                    if: plan\deferred = 0U
++                        return: 0
++                    return: publish()
++                # Every block remains an ordinary, separately addressable
++                # arena allocation. Use the consecutive space of the open
++                # chunk only until a buffer or a method may change its tail.
++                size_t: stride := 0U, available := 0U
++                base :@byte 0
++                if: plan\buffers = 0U && plan\calls = 0U && plan\bytes <= arena\chunk_size && plan\alignment - 1U <= arena\chunk_size - plan\bytes
++                    stride := (plan\bytes + plan\alignment - 1U) & (0U - plan\alignment)
+                 at :size_t 1U
+                 while: at < count
+-                    base :@byte Arena\arena_count_alignment\allocate(arena plan\bytes plan\alignment)
+-                    if: base = 0
+-                        return: 1
++                    if: available = 0U
++                        base := Arena\arena_count_alignment\allocate(arena plan\bytes plan\alignment)
++                        if: base = 0
++                            return: 1
++                        if: stride != 0U
++                            available := Arena\consecutive\more(arena stride count - at - 1U)
++                        ---
++                    else:
++                        base := base + stride
++                        available := available - 1U
+                     Memory\destination_source_count\copy(base plan\image plan\bytes)
+-                    if: plan\buffers != 0U && Arrays\instance_extras\arrays(arena context plan base) != 0
++                    i :size_t 0U
++                    if: plan\buffers = 0U
++                        while: i < plan\links
++                            fix :@InstanceFix (plan\fixes + i)
++                            (cast: (@@) (base + fix\place))@ := base + fix\target
++                            i += 1U
++                    else:
++                        if: Arrays\instance_extras\arrays(arena context plan base) != 0
++                            return: 1
++                        while: i < plan\links
++                            fix :@InstanceFix (plan\fixes + i)
++                            from :@byte base
++                            target :@byte base
++                            if: fix\from_array != 0U
++                                from := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\from_array)))\storage)
++                            if: fix\to_array != 0U
++                                target := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\to_array)))\storage)
++                            (cast: (@@) (from + fix\place))@ := target + fix\target
++                            i += 1U
++                    ---
++                    if: plan\calls != 0U && Arrays\instance_extras\methods(arena context plan base) != 0
++                        return: 1
++                    slots[at] := base + plan\root
++                    at += 1U
++                if: plan\named = 0U
++                    return: 0
++                return: publish()
++            # Only fresh, distinct addresses. The first merge has interned
++            # the spellings. All fallible work precedes publication.
++            publish:
++                names :@KernelLmx Names\arena_name_table\made(arena 512U)
++                if: names = 0
++                    return: 1
++                cells :@@ (cast: (@@) names\storage)
++                counted :@size_t (cast: (@size_t) cells[1])
++                limit :size_t (cast: (size_t) -1)
++                if: plan\deferred > limit - counted@ || count - 1U > (limit - counted@ - plan\deferred) / plan\named
++                    return: 1
++                added :size_t (count - 1U) * plan\named + plan\deferred
++                needed :size_t counted@ + added
++                capacity :size_t RowTable\table_width_to_size_t\capacity(names 2U)
++                room :size_t capacity
++                while: needed > (room / 4U) * 3U
++                    if: room = 0U || room > limit / 2U
++                        return: 1
++                    room := room * 2U
++                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
++                undo :@@ 0
++                if: room != capacity
++                    # The plan outlives this point. At the last open point
++                    # it can return the old storage after keep, without a log.
++                    defer :@@KernelLmx 0
++                    if: journal != 0 && journal\depth = 1U
++                        defer := @(plan\retired)
++                    if: RowTable\hash_space\rehash(arena names 2U room defer) != 0
+                         return: 1
++                    ---
++                else:
++                    # An enclosing trial can still roll back this very storage.
++                    if: journal != 0 && journal\depth > 1U
++                        undo := RowTable\fresh_rows\track(journal names added)
++                        if: undo = 0
++                            return: 1
++                    ---
++                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
++                data :@@ (cast: (@@) rows\storage)
++                if: data != arena\names_slots
++                    Names\arena_names_to_int\cached(arena)
++                mask :size_t room - 1U
++                first :size_t 0U
++                while: first < plan\named
++                    seed :@InstanceName (plan\names + first)
++                    if: seed\first != 0
++                        place :size_t Names\address_to_size_t\hash(seed\first) & mask
++                        while: data[place * 2U] != 0
++                            place := (place + 1U) & mask
++                        data[place * 2U + 1U] := (cast: (@) seed\name)
++                        if: undo != 0
++                            undo@ := (cast: (@) (data + place * 2U))
++                            undo := undo + 1U
++                        data[place * 2U] := seed\first
++                    first += 1U
++                at :size_t 1U
++                while: at < count
++                    base :@byte (cast: (@byte) slots[at]) - plan\root
+                     i :size_t 0U
+-                    while: i < plan\links
+-                        fix :@InstanceFix (plan\fixes + i)
+-                        from :@byte base
+-                        target :@byte base
+-                        if: fix\from_array != 0U
+-                            from := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\from_array)))\storage)
+-                        if: fix\to_array != 0U
+-                            target := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\to_array)))\storage)
+-                        (cast: (@@) (from + fix\place))@ := target + fix\target
+-                        i += 1U
+-                    # The spelling was interned by the first copy. Journal every
+-                    # new address in the normal table, without scanning it again.
+-                    i := 0U
+                     while: i < plan\named
+                         bind :@InstanceName (plan\names + i)
++                        key :@byte base + bind\offset
++                        slot :size_t Names\address_to_size_t\hash(key) & mask
++                        while: data[slot * 2U] != 0
++                            slot := (slot + 1U) & mask
+                         spelling :@KernelLmx bind\name
+                         if: bind\local != 0U
+                             spelling := (cast: (@KernelLmx) (base + bind\local))
+-                        if: RowTable\arena_table_width_key_word_to_int\put(arena, names, 2U, base + bind\offset, (cast: (@) spelling)) != 0
+-                            return: 1
++                        data[slot * 2U + 1U] := (cast: (@) spelling)
++                        if: undo != 0
++                            undo@ := (cast: (@) (data + slot * 2U))
++                            undo := undo + 1U
++                        data[slot * 2U] := key
+                         i += 1U
+-                    arena\binds := arena\binds + plan\named
+-                    if: plan\calls != 0U && Arrays\instance_extras\methods(arena context plan base) != 0
+-                        return: 1
+-                    slots[at] := base + plan\root
+                     at += 1U
++                counted@ := needed
++                arena\binds += added
+                 return: 0
+         ---
+         arena_field_to_int:
+@@ -1193,7 +1348,7 @@
+                 if: Records\value\type_of((cast: (@byte) source)) = Types\arena_to_ref_lmx\structure(arena)
+                     entry :@ (cast: (@) source)
+                     why :int 0
+-                    single :@KernelLmx GraphTransfer\from_list\merged(arena arena @entry 1U @why 0 1U)
++                    single :@KernelLmx GraphTransfer\from_list\merged(arena arena @entry 1U @why 0 1U 0)
+                     return: Arrays\merge_result\checked(single why)
+                 made :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena arena source 0)
+                 if: made = 0
+--- a/lmx-dev/kernel-3/kernel/graph_transfer.lm2
++++ b/lmx-dev/kernel-3/kernel/graph_transfer.lm2
+@@ -136,6 +136,7 @@
+                 fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
+                 fields\selected := RuntimeRecords\arena_value_to_ref_ref\make(scratch 0)
+                 fields\positional := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
++                fields\batch := RuntimeRecords\arena_value_to_ref_ref\make(scratch 0)
+                 if: RuntimeRecords\item\complete(item) = 0
+                     Memory\address\free(table)
+                     return: 0
+@@ -877,7 +878,39 @@
+                     spelled := Names\arena_slot\held(owner from)
+                 if: spelled != 0
+                     carried :@KernelLmx GraphTransfer\context_named\carry(context spelled)
+-                    if: carried = 0 || Names\arena_slot_record\bind((cast: (@KernelArena) (fields\destination)@) into carried) != 0
++                    destination :@KernelArena (cast: (@KernelArena) (fields\destination)@)
++                    plan :@InstancePlan (cast: (@InstancePlan) (fields\batch)@)
++                    # Only the records actually copied into this batch. A shared
++                    # value, a localized TYPE or a string naming itself still
++                    # goes through bind, including its existing-name check.
++                    if: plan != 0 && carried != 0 && into@ != 0 && into@ != from@ && into@ != (cast: (@) carried) && Records\value\type_of((cast: (@byte) into@)) != Types\arena_to_ref_lmx\meta(destination)
++                        if: Names\arena_spelled_to_int\noted(destination carried) != 0
++                            (fields\error)@ := 1
++                            return: 1
++                        # Two words per occurrence in scratch. No Array
++                        # descriptors, reserve rows or growth in the target.
++                        if: plan\used = plan\capacity
++                            if: plan\capacity > (cast: (size_t) -1) / sizeof(@) / 2U
++                                (fields\error)@ := 1
++                                return: 1
++                            wider :size_t plan\capacity * 2U
++                            if: wider = 0U
++                                wider := 4U
++                            scratch :@KernelArena (cast: (@KernelArena) (fields\scratch)@)
++                            words :@@ (cast: (@@) Arena\arena_count_alignment\allocate(scratch wider * sizeof(@) sys.alignof(@)))
++                            if: words = 0
++                                (fields\error)@ := 1
++                                return: 1
++                            if: plan\used != 0U
++                                Memory\destination_source_count\copy(words plan\pending plan\used * sizeof(@))
++                            plan\pending := words
++                            plan\capacity := wider
++                        plan\pending[plan\used] := into@
++                        plan\pending[plan\used + 1U] := (cast: (@) carried)
++                        plan\used += 2U
++                        return: 0
++                    ---
++                    if: carried = 0 || Names\arena_slot_record\bind(destination into carried) != 0
+                         (fields\error)@ := 1
+                         return: 1
+                     ---
+@@ -1558,13 +1591,14 @@
+             merged:
+                 if: sources = 0
+                     return: 0
+-                return: GraphTransfer\from_list\merged(source destination (cast: (@@) sources\storage) length(sources) why 0 1U)
++                return: GraphTransfer\from_list\merged(source destination (cast: (@@) sources\storage) length(sources) why 0 1U 0)
+         ---
+         instances:
+             arena :@KernelArena
+             model :@KernelLmx
+             slots :@@
+             count :size_t
++            retire :@KernelLmx
+             return: int
+             make:
+                 if: count = 0U
+@@ -1573,7 +1607,7 @@
+                     return: 1
+                 entry :@ (cast: (@) model)
+                 why :int 0
+-                made :@KernelLmx GraphTransfer\from_list\merged(arena arena @entry 1U @why slots count)
++                made :@KernelLmx GraphTransfer\from_list\merged(arena arena @entry 1U @why slots count retire)
+                 if: made = 0
+                     return: 1
+                 slots[0] := (cast: (@) made)
+@@ -1586,6 +1620,7 @@
+             why :@int
+             slots :@@
+             count :size_t
++            retire :@KernelLmx
+             return: @KernelLmx
+             merged:
+                 if: source = 0 || destination = 0 || list = 0 || source_count = 0U || source\ready = 0 || destination\ready = 0
+@@ -1603,26 +1638,37 @@
+                 context := scratch_source_destination_eternal_roots\create(scratch source destination 0)
+                 result :@KernelLmx
+                 result := 0
++                plan :@InstancePlan 0
+                 if: owner != 0 && checkpoint != 0 && context != 0
+                     held_fields :@TransferFields (cast: (@TransferFields) context\storage)
+                     (held_fields\keeps)@ := 1
+                     (held_fields\lexical)@ := 1
+-                    result := GraphTransfer\context_merge\merged(context list source_count why)
++                    if: slots != 0
++                        plan := (cast: (@InstancePlan) Arrays\instance_space\zeroed(scratch 1U sizeof(InstancePlan)))
++                        (held_fields\batch)@ := (cast: (@) plan)
++                    if: slots = 0 || plan != 0
++                        result := GraphTransfer\context_merge\merged(context list source_count why)
+                     if: result != 0 && GraphTransfer\env\pointers(context) != 0
+                         result := 0
+                     ---
+-                    if: result != 0 && count > 1U
+-                        slots[0] := (cast: (@) result)
+-                        if: Arrays\instance_batch\repeat(destination context result slots count) != 0
+-                            result := 0
+                     if: (held_fields\error)@ = 5
+                         why@ := 5
+                         result := 0
++                    if: result != 0 && retire != 0
++                        roots :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
++                        if: RowTable\arena_table_width_key_to_int\remove(destination (cast: (@KernelLmx) (roots\reserves)@) 2U (cast: (@) retire)) != 0
++                            result := 0
++                    if: result != 0 && slots != 0
++                        if: Arrays\instance_batch\repeat(destination context result slots count) != 0
++                            result := 0
+                     ---
+                 if: result = 0 && checkpoint != 0
+                     Checkpoint\arena_point\revert(destination checkpoint)
+                 if: result != 0 && checkpoint != 0
+                     Checkpoint\arena_point\keep(destination checkpoint)
++                    if: plan != 0 && plan\retired != 0
++                        RowTable\arena_array_to_int\freed(destination plan\retired)
++                    ---
+                 GraphTransfer\context_map\close(context)
+                 Ownership\arena\release(scratch)
+                 return: result
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -429,6 +429,8 @@
+             rows :@KernelLmx
+         KernelTableJournal:
+             # four words a written cell: the table, the storage of its Array then, the cell, the word that stood
++            # null table: return its old Array on commit. Non-null table
++            # with null cell: a run of newly occupied address/name positions.
+             entries :@@
+             count :size_t, room :size_t, depth :size_t
+         KernelTypeIndex:
+@@ -474,6 +476,8 @@
+             selected :@@
+             # Temporary compatibility with C methods using source positions.
+             positional :@int
++            # A scratch plan only when making instances.
++            batch :@@
+         TransferPairFields:
+             source :@@, value :@@, description :@@
+             bytes :@size_t
+@@ -734,10 +738,14 @@
+             place :size_t, target :size_t
+             from_array :size_t, to_array :size_t
+         InstanceName:
++            first :@byte
+             offset :size_t, local :size_t
+             name :@KernelLmx
+         InstancePlan:
+             index :@AddressTableFields
++            pending :@@
++            used :size_t, capacity :size_t, deferred :size_t
++            retired :@KernelLmx
+             parts :@InstancePart
+             arrays :@@InstancePart
+             methods :@@InstancePart
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -106,6 +106,31 @@
+             allocate:
+                 return: Arena\arena_count_alignment_owner_behind\allocate(arena count alignment 0 0U)
+         ---
++        # After a normal allocation, advance the same cursor by as
++        # many equal strides as fit. No collective owner, padding after the
++        # last value, or change to the chunk policy.
++        consecutive:
++            arena :@KernelArena
++            size_t: stride limit
++            return: size_t
++            more:
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail = 0 || tail\own != 0 || stride = 0U
++                    return: 0U
++                top :size_t tail\capacity
++                if: tail\owned != 0U
++                    top := top - top % sizeof(@) - tail\owned * sizeof(KernelOwned)
++                if: top <= tail\used
++                    return: 0U
++                count :size_t (top - tail\used) / stride
++                if: count > limit
++                    count := limit
++                tail\used += count * stride
++                arena\allocated += count
++                return: count
++        ---
+         arena_count_alignment_owner_behind:
+             arena :@KernelArena
+             size_t: count alignment
+@@ -369,9 +394,11 @@
+                     arena\last := previous
+                 if: arena\eternal_last = chunk
+                     arena\eternal_last := previous
++                # Only this chunk left. Other chunks may cover the same page.
++                if: arena\pages != 0 && Arena\pages_chunk_to_int\leave(arena\pages chunk) != 0
++                    Arena\arena\reindex(arena)
+                 Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
+                 Memory\address\free(chunk)
+-                Arena\arena\reindex(arena)
+                 return: 0
+         ---
+         chunk:
+@@ -496,6 +523,35 @@
+                     page += 1U
+                 ---
+         ---
++        pages_chunk_to_int:
++            pages :@KernelPages
++            chunk :@KernelChunk
++            return: int
++            # Delete by both page and chunk, closing the probe chain across
++            # the gap. A missing entry asks the caller to rebuild the index.
++            leave:
++                uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 16U
++                mask :size_t pages\mask
++                while: page <= (start + chunk\capacity) >> 16U
++                    gap :size_t Arena\page_shift_to_size_t\slot(page pages\shift mask)
++                    while: pages\keys[gap] != 0U && (pages\keys[gap] != page || pages\chunks[gap] != chunk)
++                        gap := (gap + 1U) & mask
++                    if: pages\keys[gap] = 0U
++                        return: 1
++                    scan :size_t (gap + 1U) & mask
++                    while: pages\keys[scan] != 0U
++                        home :size_t Arena\page_shift_to_size_t\slot(pages\keys[scan] pages\shift mask)
++                        if: ((scan - home) & mask) >= ((scan - gap) & mask)
++                            pages\keys[gap] := pages\keys[scan]
++                            pages\chunks[gap] := pages\chunks[scan]
++                            gap := scan
++                        scan := (scan + 1U) & mask
++                    pages\keys[gap] := 0U
++                    pages\chunks[gap] := 0
++                    pages\count := pages\count - 1U
++                    page += 1U
++                return: 0
++        ---
+         arena_chunk:
+             arena :@KernelArena
+             chunk :@KernelChunk
+--- a/lmx-dev/kernel-3/kernel/row_table.lm2
++++ b/lmx-dev/kernel-3/kernel/row_table.lm2
+@@ -5,8 +5,8 @@
+ # next, only where there is one (the kernel's, built once and never written by an actor). A row is cells of that Array and nothing else: no Structure, header, TypeRef or
+ # link. The dense TYPE is `@` where every cell of a row is an address, `size_t` otherwise, and it is the caller's to give. Width 1 to 4, the first cell the key.
+ # TWO USES: found by hashing the first cell (put, find, remove, settle; a free row has the key 0; open addressing, linear probing, never more than three rows of four
+-# taken; the capacity a power of two), or appended in order (append, prepend). While a checkpoint is open (arena journal) every write into a row is recorded with what
+-# stood, so that a return undoes the trial's own writes and not the whole table. A table that actors of other threads read (the canonical arena's) is made with room for all
++# taken; the capacity a power of two), or appended in order (append, prepend). The journal saves changed words. A committed batch of new names
++# only needs the positions it filled if an outer point can still restore the same Array. A table that actors of other threads read (the canonical arena's) is made with room for all
+ # it will hold: a growth replaces its Array, and the old one is the collector's. The canonical arena's tables of names are complete at its start and are never written after.
+ # A new Array is filled before the table is given it, and a row's words are written before its key
+ immutable:
+@@ -118,6 +118,52 @@
+                     one := after
+                 return: 0
+         ---
++        journal_entry:
++            journal :@KernelTableJournal
++            return: @@
++            next:
++                if: journal\count = journal\room
++                    limit :size_t (cast: (size_t) -1) / (4U * sizeof(@))
++                    if: journal\room > (limit - 64U) / 2U
++                        return: 0
++                    wider :size_t 2U * journal\room + 64U
++                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 4U sizeof(@)))
++                    if: grown = 0
++                        return: 0
++                    if: journal\count != 0U
++                        Memory\destination_source_count\copy(grown journal\entries journal\count * 4U * sizeof(@))
++                    Memory\address\free(journal\entries)
++                    journal\entries := grown
++                    journal\room := wider
++                entry :@@ journal\entries + 4U * journal\count
++                journal\count += 1U
++                return: entry
++        ---
++        # The outer point can undo an inner publication into its own Array.
++        # Only the positions, one word per new binding, in a single run.
++        fresh_rows:
++            journal :@KernelTableJournal
++            table :@KernelLmx
++            count :size_t
++            return: @@
++            track:
++                if: count >= (cast: (size_t) -1) / sizeof(@)
++                    return: 0
++                positions :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
++                if: positions = 0
++                    return: 0
++                entry :@@ RowTable\journal_entry\next(journal)
++                if: entry = 0
++                    Memory\address\free(positions)
++                    return: 0
++                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
++                entry[0] := (cast: (@) table)
++                entry[1] := (cast: (@) rows\storage)
++                entry[2] := 0
++                entry[3] := (cast: (@) positions)
++                positions[count] := 0
++                return: positions
++        ---
+         # a word written into a row of the table: what stood goes into the open journal first. 0, or 1 where memory is short
+         arena_table_cell_word_to_int:
+             arena :@KernelArena
+@@ -128,23 +174,14 @@
+             written:
+                 if: arena\journal != 0
+                     journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+-                    if: journal\count = journal\room
+-                        wider :size_t 2U * journal\room + 64U
+-                        grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 4U sizeof(@)))
+-                        if: grown = 0
+-                            return: 1
+-                        if: journal\count != 0U
+-                            Memory\destination_source_count\copy(grown journal\entries journal\count * 4U * sizeof(@))
+-                        Memory\address\free(journal\entries)
+-                        journal\entries := grown
+-                        journal\room := wider
++                    entry :@@ RowTable\journal_entry\next(journal)
++                    if: entry = 0
++                        return: 1
+                     rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+-                    entry :@@ journal\entries + 4U * journal\count
+                     entry[0] := (cast: (@) table)
+                     entry[1] := (cast: (@) rows\storage)
+                     entry[2] := (cast: (@) cell)
+                     entry[3] := cell@
+-                    journal\count := journal\count + 1U
+                 cell@ := word
+                 return: 0
+         ---
+@@ -169,22 +206,13 @@
+                 return: 0
+             noted:
+                 journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+-                if: journal\count = journal\room
+-                    wider :size_t 2U * journal\room + 64U
+-                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 4U sizeof(@)))
+-                    if: grown = 0
+-                        return: 1
+-                    if: journal\count != 0U
+-                        Memory\destination_source_count\copy(grown journal\entries journal\count * 4U * sizeof(@))
+-                    Memory\address\free(journal\entries)
+-                    journal\entries := grown
+-                    journal\room := wider
+-                entry :@@ journal\entries + 4U * journal\count
++                entry :@@ RowTable\journal_entry\next(journal)
++                if: entry = 0
++                    return: 1
+                 entry[0] := 0
+                 entry[1] := (cast: (@) old)
+                 entry[2] := 0
+                 entry[3] := 0
+-                journal\count := journal\count + 1U
+                 return: 0
+         ---
+         # a hashed table: a new row of key and word, or the word of the key replaced (the width 2 of names and native; width 1 is a set of keys, the word is not used; the
+@@ -266,26 +294,10 @@
+             return: int
+             # a hashed table gets an Array twice as long and its rows are put into it; the old Array is garbage of the arena (make the table with room for what is known)
+             grow:
+-                held :@@ (cast: (@@) table\storage)
+-                old :@KernelLmx (cast: (@KernelLmx) held[0])
+-                capacity :size_t length(old) / width
+-                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
+-                if: grown = 0
++                capacity :size_t RowTable\table_width_to_size_t\capacity(table width)
++                if: capacity > (cast: (size_t) -1) / 2U
+                     return: 1
+-                Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
+-                from :@@ (cast: (@@) old\storage)
+-                into :@@ (cast: (@@) grown\storage)
+-                mask :size_t 2U * capacity - 1U
+-                at :size_t 0U
+-                while: at < capacity
+-                    if: from[at * width] != 0
+-                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
+-                        while: into[to * width] != 0
+-                            to := (to + 1U) & mask
+-                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
+-                    at := at + 1U
+-                held[0] := (cast: (@) grown)
+-                return: RowTable\arena_array_to_int\given_back(arena old)
++                return: RowTable\hash_space\rehash(arena table width 2U * capacity 0)
+             # after an owner set the keys of dead rows to 0 (not journalled: a collection runs at the end of a turn, a trial ends inside it), the others are put again
+             settle:
+                 rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+@@ -307,6 +319,42 @@
+                 Memory\address\free(kept)
+                 return: 0
+         ---
++        hash_space:
++            arena :@KernelArena
++            table :@KernelLmx
++            size_t: width room
++            retired :@@KernelLmx
++            return: int
++            # Reuse exactly the same rehash for ordinary growth and a known batch.
++            rehash:
++                if: width = 0U || room = 0U || (room & (room - 1U)) != 0U || room > (cast: (size_t) -1) / sizeof(@) / width
++                    return: 1
++                held :@@ (cast: (@@) table\storage)
++                old :@KernelLmx (cast: (@KernelLmx) held[0])
++                capacity :size_t length(old) / width
++                if: room <= capacity
++                    return: 1
++                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table room * width 0)
++                if: grown = 0
++                    return: 1
++                Memory\destination_value_count\fill(grown\storage 0 room * width * sizeof(@))
++                from :@@ (cast: (@@) old\storage)
++                into :@@ (cast: (@@) grown\storage)
++                mask :size_t room - 1U
++                at :size_t 0U
++                while: at < capacity
++                    if: from[at * width] != 0
++                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
++                        while: into[to * width] != 0
++                            to := (to + 1U) & mask
++                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
++                    at := at + 1U
++                held[0] := (cast: (@) grown)
++                if: retired != 0
++                    retired@ := old
++                    return: 0
++                return: RowTable\arena_array_to_int\given_back(arena old)
++        ---
+         # an appended table: the row (width words) behind the last, the Array twice as long where it is full. The number of the row, or -1 where memory is short
+         arena_table_width_row_to_long:
+             arena :@KernelArena
+@@ -440,7 +488,18 @@
+                     if: table = 0
+                         continue
+                     rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+-                    if: (cast: (@) rows\storage) = entry[1]
+-                        cell :@@ (cast: (@@) entry[2])
+-                        cell@ := entry[3]
++                    if: entry[2] = 0
++                        positions :@@ (cast: (@@) entry[3])
++                        if: (cast: (@) rows\storage) = entry[1]
++                            i :size_t 0U
++                            while: positions[i] != 0
++                                row :@@ (cast: (@@) positions[i])
++                                row[0] := 0
++                                row[1] := 0
++                                i += 1U
++                        Memory\address\free(positions)
++                    else:
++                        if: (cast: (@) rows\storage) = entry[1]
++                            cell :@@ (cast: (@@) entry[2])
++                            cell@ := entry[3]
+                 return: 0
+--- a/lmx-dev/kernel-3/kernel/checkpoint.lm2
++++ b/lmx-dev/kernel-3/kernel/checkpoint.lm2
+@@ -183,6 +183,9 @@
+                         if: Arena\arena_storage\released(arena (cast: (@byte) old\storage)) = 0
+                             old\storage := 0
+                             old\length := 0U
++                    else:
++                        if: entry[2] = 0
++                            Memory\address\free(entry[3])
+                     at := at + 1U
+                 Memory\address\free(journal\entries)
+                 Memory\address\free(journal)

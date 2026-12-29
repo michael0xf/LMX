@@ -32,7 +32,7 @@ run_probe() {
     gcc $CFLAGS -o "$dir/out/lmx" "$dir/out/lmx.c" $LIBS
     case "$label" in
         paths) sh "$here/tests/all.sh" "$dir/out/lmx" ;;
-        meter|detail|reserve) (cd "$dir/out" && . "$here/meter/run.sh") ;;
+        meter|detail|reserve|fast) (cd "$dir/out" && . "$here/meter/run.sh") ;;
         *) "$dir/out/lmx" ;;
     esac
 }
@@ -50,7 +50,7 @@ for label in "$@"; do
         compiled) run_probe compiled compiled Compiled.run ;;
         storage)  run_probe storage cost/instance_storage Probe.run ;;
         threshold) run_probe threshold cost/name-threshold NameThreshold.run ;;
-        meter|detail|reserve) run_probe "$label" meter/meter MeterProbe.run ;;
+        meter|detail|reserve|fast) run_probe "$label" meter/meter MeterProbe.run ;;
         *) echo "unknown test $label" >&2 ; exit 2 ;;
     esac
 done

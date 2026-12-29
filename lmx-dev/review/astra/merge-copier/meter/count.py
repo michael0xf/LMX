@@ -20,17 +20,20 @@ static size_t initial_binds, initial_mask;
     ):
         source, n = re.subn(r'printf\("METER_' + mark + r'(?:\\012|\\n)"\);', lambda _: body, source)
         assert n == 2, mark
-    # Include the whole binding loop (two new addresses per instance)
-    # and the single rebuild of the lookup cache in the name subtotal.
-    for routine, begin, end in [
-        ("instance_run_fill", "    i = 0U;\n    while (i < (plan->named))", "    if (((plan->calls)"),
-        ("instance_batch_repeat", "    l_Names_arena_names_to_int_cached_", "\n    }"),
-    ]:
-        fn = source.index("/*@ definition l_Arrays_" + routine)
-        a = source.index(begin, fn)
-        b = source.index(end, a)
-        source = (source[:a] + '\n    __asm__ volatile ("# begin_names");\n' +
-                  source[a:b] + '\n    __asm__ volatile ("# end_names");\n' + source[b:])
+    # The batch publishes all names in one method. Count that method
+    # from entry through return. Keep the old boundaries for the baseline.
+    if "/*@ definition l_Arrays_instance_run_publish_" not in source:
+        # Include the whole binding loop (two new addresses per instance)
+        # and the single rebuild of the lookup cache in the name subtotal.
+        for routine, begin, end in [
+            ("instance_run_fill", "    i = 0U;\n    while (i < (plan->named))", "    if (((plan->calls)"),
+            ("instance_batch_repeat", "    l_Names_arena_names_to_int_cached_", "\n    }"),
+        ]:
+            fn = source.index("/*@ definition l_Arrays_" + routine)
+            a = source.index(begin, fn)
+            b = source.index(end, a)
+            source = (source[:a] + '\n    __asm__ volatile ("# begin_names");\n' +
+                      source[a:b] + '\n    __asm__ volatile ("# end_names");\n' + source[b:])
     Path("count.c").write_text(source)
 
 
@@ -64,6 +67,8 @@ def instrument():
         emit()
         if line.startswith("l_GraphTransfer_recorded_step_place_") and line.rstrip().endswith(":"):
             category = "steps"
+        elif line.startswith("l_Arrays_instance_run_publish_") and line.rstrip().endswith(":"):
+            category = "names"
         elif line.startswith("l_GraphTransfer_arena_node_to_int_retained_") and line.rstrip().endswith(":"):
             category = "modifiers"
         else:

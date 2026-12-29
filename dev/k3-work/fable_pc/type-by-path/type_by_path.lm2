@@ -1,0 +1,12 @@
+# a TYPE named by a path through `\`: two models that name each other (haiku's six circles of Mix, 29 December)
+List:
+    first :@\Node 0
+    last :@\Node 0
+Node:
+    next :@\Node 0
+    owner :@\List 0
+    value :int 0
+Probe:
+    return: int
+    run:
+        return: 0

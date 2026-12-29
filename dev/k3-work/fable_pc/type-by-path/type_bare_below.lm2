@@ -1,0 +1,12 @@
+# the same two models with the bare name of the TYPE declared below: the writing of today
+List:
+    first :@Node 0
+    last :@Node 0
+Node:
+    next :@Node 0
+    owner :@List 0
+    value :int 0
+Probe:
+    return: int
+    run:
+        return: 0

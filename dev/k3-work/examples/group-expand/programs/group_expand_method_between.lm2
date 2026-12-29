@@ -1,0 +1,19 @@
+A:
+    x :int 1
+    m:
+        return: int
+        run:
+            return: 5
+    y :int 2
+B:
+    x :int 7
+    m:
+        return: int
+        run:
+            return: 6
+    y :int 8
+Probe:
+    return: int
+    run:
+        A := B
+        return: A\x * 10 + A\y

@@ -1,0 +1,14 @@
+A:
+    a :int 1
+    s:
+        b :int 2
+        c :int 3
+B:
+    a :int 4
+    b :int 5
+    c :int 6
+Probe:
+    return: int
+    run:
+        A := B
+        return: A\a

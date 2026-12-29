@@ -1,0 +1,15 @@
+T:
+    n :int 5
+U:
+    n :int 9
+A:
+    p :@T @T
+    k :int 1
+B:
+    p :@T @U
+    k :int 2
+Probe:
+    return: int
+    run:
+        A := B
+        return: A\p\n * 10 + A\k

@@ -1,0 +1,12 @@
+Pair:
+    left:
+        x :int 1
+        y :int 2
+    right:
+        x :int 7
+        y :int 8
+Probe:
+    return: int
+    run:
+        Pair\left := Pair\right
+        return: Pair\left\x * 10 + Pair\left\y

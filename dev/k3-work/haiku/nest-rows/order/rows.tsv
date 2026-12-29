@@ -8,3 +8,8 @@ order_c_run	../programs/order_c_run.lm2	Probe\run	54	c) p\n := 5 lands in Scramb
 order_c_root	../programs/order_c_root.lm2	-	54	the root twin of order_c_run
 order_d1_run	../programs/order_d1_run.lm2	Probe\run	11	d) Bad has no n: p :@Model @Bad is a refusal in words by the book
 order_d2_run	../programs/order_d2_run.lm2	Probe\run	11	d) xs :[2]@Model [@Model @Bad], xs[1]\n: a refusal in words by the book
+order_a_letter	../programs/order_a_letter.lm2	-	9	the letter twin of order_a_run: the same program through the BookDriver (the interpreter road)
+order_b_letter	../programs/order_b_letter.lm2	-	9	the letter twin of order_b_run: the same program through the BookDriver (the interpreter road)
+order_c_letter	../programs/order_c_letter.lm2	-	54	the letter twin of order_c_run: the same program through the BookDriver (the interpreter road)
+order_d1_letter	../programs/order_d1_letter.lm2	-	11	the letter twin of order_d1_run: the same program through the BookDriver (the interpreter road)
+order_d2_letter	../programs/order_d2_letter.lm2	-	11	the letter twin of order_d2_run: the same program through the BookDriver (the interpreter road)

@@ -10,3 +10,8 @@ nest_method_run	../programs/nest_method_run.lm2	Probe\run	37	a method of a neste
 nest_method_root	../programs/nest_method_root.lm2	-	37	the root twin of nest_method_run
 nest_default_run	../programs/nest_default_run.lm2	Probe\run	47	an input with a pointer default: the default @Other gives 4
 nest_default_root	../programs/nest_default_root.lm2	-	47	the root twin of nest_default_run
+nest2_letter	../programs/nest2_letter.lm2	-	17	the letter twin of nest2_run: the same program through the BookDriver (the interpreter road)
+nest_array_letter	../programs/nest_array_letter.lm2	-	63	the letter twin of nest_array_run: the same program through the BookDriver (the interpreter road)
+nest_arg_letter	../programs/nest_arg_letter.lm2	-	27	the letter twin of nest_arg_run: the same program through the BookDriver (the interpreter road)
+nest_method_letter	../programs/nest_method_letter.lm2	-	37	the letter twin of nest_method_run: the same program through the BookDriver (the interpreter road)
+nest_default_letter	../programs/nest_default_letter.lm2	-	47	the letter twin of nest_default_run: the same program through the BookDriver (the interpreter road)

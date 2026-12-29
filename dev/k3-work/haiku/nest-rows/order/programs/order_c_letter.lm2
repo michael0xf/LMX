@@ -1,0 +1,37 @@
+# the letter twin of order_c_run (haiku, 29 December 2026): the same program with the BookDriver of array_deref_operand_local_letter.lm2 at the end; entry -; expected 54
+# c) a write through the pointer: p\n := 5 lands in Scrambled (n = 5), then Scrambled\n and Scrambled\k are read: 5 * 10 + 4 = 54
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Scrambled
+        p\n := 5
+        return: Scrambled\n * 10 + Scrambled\k
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

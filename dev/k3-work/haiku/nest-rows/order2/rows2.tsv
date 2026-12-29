@@ -5,3 +5,8 @@ order_f_run	../programs/order_f_run.lm2	Probe\run	9	f) H\ref := @Scrambled insid
 order_g_run	../programs/order_g_run.lm2	Probe\run	9	g) p :@Model @Model, p := @Scrambled inside a method, then p\n (or a refusal in words)
 order_i1_run	../programs/order_i1_run.lm2	Probe\run	9	i1) Maker\make()\n: a method with return: @Model returns @Scrambled (or a refusal in words)
 order_i2_run	../programs/order_i2_run.lm2	Probe\run	9	i2) q :@Model Maker\make(), then q\n
+order_e_letter	../programs/order_e_letter.lm2	-	9	the letter twin of order_e_run: the same program through the BookDriver (the interpreter road)
+order_f_letter	../programs/order_f_letter.lm2	-	9	the letter twin of order_f_run: the same program through the BookDriver (the interpreter road)
+order_g_letter	../programs/order_g_letter.lm2	-	9	the letter twin of order_g_run: the same program through the BookDriver (the interpreter road)
+order_i1_letter	../programs/order_i1_letter.lm2	-	9	the letter twin of order_i1_run: the same program through the BookDriver (the interpreter road)
+order_i2_letter	../programs/order_i2_letter.lm2	-	9	the letter twin of order_i2_run: the same program through the BookDriver (the interpreter road)

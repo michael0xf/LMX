@@ -1,4 +1,4 @@
 строка	ждали	с частью mac-opus	без неё	чья	примечание
-kernel_lines	0	1	PASS (с LMX_KERNEL_TEST_ROOT и LMX_KERNEL_TEST_MODULES)	неравные условия, переспрашивается (mac-opus)	моя проба шла драйвером acceptance_by_tool_wsl.sh и задала LMX_KERNEL_TEST_ROOT (корень копии) и LMX_KERNEL_TEST_MODULES (ядро и тесты через «;»); короткий путь rows.py этих переменных не задаёт, и его прогон давал 1; строка читает файлы дерева, поэтому зависит от переменных; итог на своём дереве пришлёт mac-opus; инструмент build/mac/final/3/lmx, исходники копия j2
+kernel_lines	0	1	PASS (с LMX_KERNEL_TEST_ROOT и LMX_KERNEL_TEST_MODULES)	неравные условия, итог mac-opus: общей и моей красноты нет	моя проба шла драйвером acceptance_by_tool_wsl.sh и задала LMX_KERNEL_TEST_ROOT (корень копии) и LMX_KERNEL_TEST_MODULES (ядро и тесты через «;»); короткий путь rows.py этих переменных не задаёт, и его прогон давал 1; итог mac-opus: на его дереве с LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES и образцами 231 строка даёт 0; инструмент build/mac/final/3/lmx, исходники копия j2
 post_main_fails	0	2	-	разобрана (правка ожидания, mac)	не повторялась по указанию mac-opus
-parser_set	0	7	-	разобрана (корпуса парсера)	не повторялась по указанию mac-opus
+parser_set	0	7	-	разобрана (корпуса парсера); итог mac-opus: на его дереве даёт 0	не повторялась по указанию mac-opus; общей и моей красноты нет

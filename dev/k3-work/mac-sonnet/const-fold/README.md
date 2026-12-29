@@ -1,0 +1,13 @@
+# A named constant is ready in the graph (mac-sonnet, for 234; mac-opus, 29 December)
+
+`apply.py KERNELFOLDER` over `build/texts/mc/f41`, `builder.lm2` only. The form: [CONST-FORM](../../texts/field-by-path/CONST-FORM.md).
+
+**Why the lookup is its own walk and not the one method.** `lexical` and `scanned` answer «name → Structure»: of a declared place they say only that the level has one, not at
+which cell it is declared nor whether it stands directly in a block of `const`, and that is all a constant is asked for. The walk here keeps their rules of a level (modifier
+blocks count with their Structure, `independent` bounds, a `copy`, a `merge`, an `os` or an import that brings the name make it not static) and asks `scanned` for them.
+
+**Where it departs from the letter of the form.** A `const` block that stands below is read into its declarations when it is looked in (the pass would do the same later). Where
+the TYPE does not take the constant, its record stands in the value in place of the name, so the declaration is refused as one with a written number is.
+
+**Price.** A list of operations with no table is opened for each numeric declaration of DATA whose value names something; the table of the signs is built only where the value holds an
+operation. Not measured. Want of memory, at the early reading of a block too, reaches `folded` as -1 and fails the pass.

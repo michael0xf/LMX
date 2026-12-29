@@ -1,309 +1,157 @@
-# apply.py KERNELFOLDER: a DATA value that names a numeric constant under `const` is ready in the graph (mac-sonnet, 29 December; mac-opus, for 234;
-# dev/k3-work/texts/field-by-path/CONST-FORM.md). Base: build/texts/mc/f41 (233D, the modifier tables, the modifier readers, immutable-address). builder.lm2 only.
-# The step `folded` runs after `aimed` in both loops of the pass; a lower `const` block is read into its declarations when it is looked in; a TYPE that does not
-# take the constant gets its record in place of the name, so that the declaration is refused as one with a written number is.
-import pathlib, sys
+# apply.py KERNELFOLDER, over 219 (7c4fa9e4ae) with books-bc. NOT PROVEN yet.
+# `const` protects a binding (LMX_semantics :1640, :1648): nothing writes it by its bare name, in both roads; a path `\` and a write through a
+# pointer follow the slot's and the target's rules. A method inside `const:` is written into the C like any other.
+import sys, os
 
-METHOD = r'''            # «A numeric constant under `const` with a finished record is also known to the builder» (LMX_semantics #primitive-graph-values; dev/k3-work/texts/field-by-path/CONST-FORM.md):
-            # a declaration of DATA `name :T value`, T a numeric TYPE of the system, whose value holds the name of such a constant, becomes its finished record. A variable, a call, a
-            # user operator, a name not found and two declarations of the name on one level leave the declaration as written. 0, or 1 where memory is short
-            folded:
-                slot :@@ (cast: (@@) structure\storage) + at
-                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                body :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: length(body) != 3U
-                    return: 0
-                declared :@KernelLmx 0
-                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
-                    return: 0
-                cells :@@ (cast: (@@) body\storage)
-                # a written number stays with the maker that read it: only a value that names something is looked at
-                if: Printer\arena_place\field(arena cells + 2U) = Printer\field\literal
-                    return: 0
-                marks :size_t 0U
-                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
-                if: word = 0 || marks != 0U || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
-                    return: 0
-                type :@KernelLmx Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
-                if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
-                    return: 0
-                # the code of a method computes its own values: only DATA takes the finished record
-                above :@KernelLmx structure
-                while: above != 0 && above\parent != 0
-                    held_above :@ (cast: (@) above)
-                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena above) = 0
-                        return: 0
-                    above := above\parent
-                signs_count :size_t 0U
-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
-                if: signs = 0
-                    return: 1
-                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
-                met :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
-                computed_status :int -1
-                if: list != 0 && met != 0
-                    computed_status := Builder\arena_list_declaration_to_int\computed(list met structure at)
-                if: met != 0
-                    Memory\address\free(met\met)
-                    Memory\address\free(met\table)
-                    Memory\address\free(met)
-                if: list != 0
-                    Operations\list_to_int\release(list)
-                Memory\address\free(signs)
-                if: computed_status < 0
-                    return: 1
-                return: 0
-'''
 
-GROUPS = r'''        ---
-        # the constants: a declaration that stands directly in a block of `const` (LMX_semantics 9.3)
-        arena_level_constant_to_int:
-            arena :@KernelArena
-            level :@KernelLmx
+def lay(name, old, new, count=1):
+    path = os.path.join(sys.argv[1], name)
+    text = open(path, encoding='utf-8', newline='').read()
+    assert text.count(old) == count, (name, text.count(old), old[:140])
+    open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
+
+
+# the one question, asked by the walk and by the interpreter
+lay('walk.lm2', '''        state_name_to_int:
+            state :@WalkState
+            holder :@KernelLmx
             name :@KernelLmx
-            held :int
-            holder :@@KernelLmx
-            index :@size_t
-            directly :@int
             return: int
-            # how many declarations of name stand in level, in its blocks of modifiers too; the last goes to holder and index, and directly says it stands in a block of `const`
-            # (held: level is such a block)
-            counted:
-                cells :@@ (cast: (@@) level\storage)
-                count :int 0
-                at :size_t 0U
-                while: at < length(level)
-                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                    if: label != 0
-                        structured :int (cast: (int) (Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)))
-                        if: label = name
-                            count := count + 1
-                            holder@ := level
-                            index@ := at
-                            directly@ := held
-                            kind :int Printer\arena_place\field(arena cells + at)
-                            declared :@KernelLmx 0
-                            # a Structure of the name that is no declaration of a value is no constant
-                            if: structured != 0 && kind != Printer\field\declaration && kind != Printer\field\record && Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared) = 0
-                                directly@ := 0
-                        else: if: structured != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0
-                            inner_held :int (cast: (int) (Printer\arena_name_word\equals(arena label "const") != 0))
-                            block :@KernelLmx (cast: (@KernelLmx) cells[at])
-                            # a block that stands below may not be read into its declarations yet: the pair `name` `:T value` becomes its one cell here (the pass does the same later)
-                            if: Builder\arena_structure\settle(arena block) != 0
-                                return: 2
-                            count := count + Builder\arena_level_constant_to_int\counted(arena block name inner_held holder index directly)
-                    at := at + 1U
-                return: count
-            # the nearest declaration of name from level upward: 1 where it is the only one of its level and stands directly under `const`, else 0
-            nearest:
-                here :@KernelLmx level
-                while: here != 0
-                    cut_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
-                    bounded :int (cast: (int) (cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0))
-                    # a block of a modifier is no level of its own
-                    if: bounded = 0 && here\parent != 0 && cut_name != 0 && Modifiers\arena_name_to_int\modifier(arena cut_name) != 0
-                        here := here\parent
-                        continue
-                    found :@KernelLmx 0
-                    matches :size_t 0U
-                    reason :int 0
-                    seen :int Builder\arena_scope_cells_to_int\scanned(arena here name @found @matches @reason)
-                    # a copy, a merge or an os on the way: what the name means is not static
-                    if: reason != 0
-                        return: 0
-                    count :int Builder\arena_level_constant_to_int\counted(arena here name 0 holder index directly)
-                    if: count != 0
-                        return: (cast: (int) (count = 1 && directly@ != 0))
-                    if: seen % 2 != 0 && Builder\arena_level_name_to_int\imported(arena here name) != 0
-                        return: 0
-                    if: bounded != 0
-                        return: 0
-                    here := here\parent
-                return: 0
+            forwards:
+''', '''        state_name_to_int_const:
+            state :@WalkState
+            name :@KernelLmx
+            return: int
+            # 1 where the declaration that binds name here stands in a `const:` block
+            bound:
+                if: name = 0
+                    return: 0
+                arena :@KernelArena state\\arena
+                kept :@KernelLmx state\\wanted
+                state\\wanted := name
+                met :c.NameHit sys.c\\zero(c.NameHit)
+                found :int Walk\\state_into_to_int\\find(state @met)
+                state\\wanted := kept
+                if: (found != 1 && found != 2) || met\\owner = 0
+                    return: 0
+                label :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) met\\owner))
+                return: (cast: (int) (label != 0 && Printer\\arena_name_word\\equals(arena label "const") != 0))
         ---
-        # the value of a constant expression, by the signs and the operations of the fold (Fold, Static); met holds the declarations already asked, so that a circle ends
-        arena_list_constant_to_int:
-            list :@OperationList
-            met :@AddressTableFields
-            level :@KernelLmx
-            position :size_t
-            slot :@@
-            value :@StaticValue
+        state_name_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
             return: int
-            # the number that the value at slot, written in level, is: 1 and in value, 0 where the builder does not know it, -1 where memory is short
-            known:
-                arena :@KernelArena list\arena
-                if: Fold\list_slot_value_to_int\known(list slot value) = Static\states\known
-                    return: 1
-                kind :int Printer\arena_place\field(arena slot)
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: kind = Printer\field\group
-                    group :@KernelLmx (cast: (@KernelLmx) slot@)
-                    if: group = 0 || length(group) != 1U
-                        return: 0
-                    return: Builder\arena_list_constant_to_int\known(list met level position (cast: (@@) group\storage) value)
-                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+            forwards:
+''')
+# the translator: a write by a bare name, one target or a group of them
+lay('walk.lm2', '''                # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+''', '''                # `const` protects a binding: nothing writes it by its bare name (LMX_semantics :1640, :1648)
+                if: Walk\\lmx_text_to_int\\among(word ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0 && length(body) != 0U
+                    written :@@ inner
+                    named_count :size_t 1U
+                    if: Printer\\arena_place\\field(arena inner) = Printer\\field\\group
+                        several :@KernelLmx (cast: (@KernelLmx) inner@)
+                        written := (cast: (@@) several\\storage)
+                        named_count := length(several)
+                    each_named :size_t 0U
+                    while: each_named < named_count
+                        if: Printer\\arena_place\\field(arena written + each_named) = Printer\\field\\atom && Walk\\state_name_to_int_const\\bound(state Names\\arena_slot\\lookup(arena written + each_named)) != 0
+                            state\\wanted := Names\\arena_slot\\lookup(arena written + each_named)
+                            return: Walk\\state_rule_to_int\\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                        each_named := each_named + 1U
+                # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+''')
+# a method inside a modifier block is a method like any other
+lay('l1_emit_fn.lm2', '''                    else:
+                        if: L1EmitDecl\\code_child\\check(arena member) != 0''', '''                    else:
+                        # a method inside `const:` or `immutable:` is a method like any other: the block's own members are pushed
+                        if: L1EmitDecl\\modifier\\kind(arena member) != 0
+                            if: L1EmitFn\\pushing\\children(unit (cast: (@KernelLmx) member@)) != 0
+                                return: 1
+                        if: L1EmitDecl\\code_child\\check(arena member) != 0''')
+# the one place of the kernel that wrote a `const:` binding: the answer's writer took over its input `words`
+lay('door.lm2', '''                # a decimal is written by the way back of its encoder (Printer); an infinity and what is no number have no spelling that reads back
+''', '''                said :@char words
+                # a decimal is written by the way back of its encoder (Printer); an infinity and what is no number have no spelling that reads back
+''')
+lay('door.lm2', '''                            words := "a decimal that is an infinity or no number has no text"
+''', '''                            said := "a decimal that is an infinity or no number has no text"
+''')
+lay('door.lm2', '''                if: words != 0
+                    count := count + 1U
+''', '''                if: said != 0
+                    count := count + 1U
+''')
+lay('door.lm2', '''                if: words != 0
+                    slots[at] := (cast: (@) Literal\\arena_bytes_count\\text(arena words Memory\\text\\measure(words)))
+''', '''                if: said != 0
+                    slots[at] := (cast: (@) Literal\\arena_bytes_count\\text(arena said Memory\\text\\measure(said)))
+''')
+# the interpreter asks the same question; the answer of a write cell is kept, so that a loop does not ask the walk again
+lay('layout.lm2', '''            stored_into :@KernelLmx
+''', '''            stored_into :@KernelLmx
+            # for const: the write cells already asked about, pairs of cell and answer, 1024 of them, found by the cell's address; 0 until the first
+            bound_cells :@@
+''')
+lay('interpreter.lm2', '''                state\\stored_into := 0
+                state\\structured_count := 0U
+''', '''                state\\stored_into := 0
+                state\\bound_cells := 0
+                state\\structured_count := 0U
+''')
+lay('interpreter.lm2', '''        # a pointer of TYPE given into a place of TYPE place: the one TYPE, or either of them the universal pointer `@` (as C passes `void *`)
+''', '''        state_cell_to_int_const:
+            state :@InterpreterState
+            cell :@@
+            return: int
+            # 1 where the bare name at cell writes a const binding, as the translator's walk tells it (LMX_semantics :1640, :1648)
+            bound:
+                if: Printer\\arena_place\\field(state\\arena cell) != Printer\\field\\atom
                     return: 0
-                holder :@KernelLmx 0
-                index :size_t 0U
-                directly :int 0
-                if: kind != Printer\field\frame
-                    if: Scan\character\is_word_start_byte(((cast: (@char) name\storage))[0]) = 0
+                if: state\\bound_cells = 0
+                    state\\bound_cells := (cast: (@@) Memory\\count_size\\allocate(2048U sizeof(@)))
+                    if: state\\bound_cells = 0
                         return: 0
-                    if: Builder\arena_level_constant_to_int\nearest(arena level name 0 @holder @index @directly) = 0
-                        return: 0
-                    return: Builder\arena_list_declared_to_int\declared(list met holder index value)
-                frame :@KernelLmx (cast: (@KernelLmx) slot@)
-                parts :@@ (cast: (@@) frame\storage)
-                count :size_t length(frame)
-                if: Printer\arena_name_word\equals(arena name "\\") != 0
-                    # a path `a\b`: its Structures by the lexical levels, its last step a constant of the Structure reached
-                    if: count < 2U
-                        return: 0
-                    first_step :@KernelLmx Names\arena_slot\lookup(arena parts)
-                    if: first_step = 0
-                        return: 0
-                    told :int 0
-                    reached :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena level position 0 1 first_step @told)
-                    if: told != 1
-                        return: 0
-                    step :size_t 1U
-                    while: reached != 0 && step + 1U < count
-                        reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena parts + step))
-                        step := step + 1U
-                    last :@KernelLmx Names\arena_slot\lookup(arena parts + count - 1U)
-                    if: reached = 0 || last = 0
-                        return: 0
-                    if: Builder\arena_level_constant_to_int\counted(arena reached last 0 @holder @index @directly) != 1 || directly = 0
-                        return: 0
-                    return: Builder\arena_list_declared_to_int\declared(list met holder index value)
-                sign :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
-                if: sign = 0 || (count != 1U && count != 2U)
+                    Memory\\destination_value_count\\fill(state\\bound_cells 0 2048U * sizeof(@))
+                at :size_t ((cast: (size_t) (cast: (uintptr_t) cell)) >> 3) % 1024U
+                if: state\\bound_cells[at + at] = (cast: (@) cell)
+                    return: (cast: (int) (state\\bound_cells[at + at + 1U] != 0))
+                walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                if: walking = 0
                     return: 0
-                if: Static\arena_name_to_int\operator(arena name) = Static\operators\none
-                    return: 0
-                values :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(4U sizeof(StaticValue)))
-                if: values = 0
-                    return: -1
-                Memory\destination_value_count\fill(values 0 4U * sizeof(StaticValue))
-                first :@StaticValue values
-                second :@StaticValue values + 1U
-                result :@StaticValue values + 2U
-                status :int Builder\arena_list_constant_to_int\known(list met level position parts first)
-                two :@StaticValue 0
-                if: status = 1 && count = 2U
-                    two := second
-                    status := Builder\arena_list_constant_to_int\known(list met level position parts + 1U second)
-                if: status = 1
-                    @KernelLmx: first_type := first\type, second_type := 0
-                    if: two != 0
-                        second_type := two\type
-                    if: Static\arena_sign_left_right_result_to_int\applied(arena sign first two result) != Static\outcomes\known
-                        status := 0
-                    if: status = 1 && result\floating = 0 && (first_type != 0 || second_type != 0)
-                        if: Fold\arena_sign_values_to_int\agreed(arena sign first two result values + 3U first_type second_type) = 0
-                            status := 0
-                    if: status = 1
-                        Memory\destination_source_count\copy(value result sizeof(StaticValue))
-                Memory\address\free(values)
-                return: status
+                # the walk looks from a list and a place in it: the method's own list with its DATA, the level the write stands in
+                kept_list :@KernelLmx walking\\list
+                kept_index :size_t walking\\index
+                walking\\list := walking\\method
+                walking\\index := 0U
+                if: walking\\method != 0
+                    walking\\index := length(walking\\method)
+                answer :int Walk\\state_name_to_int_const\\bound(walking Names\\arena_slot\\lookup(state\\arena cell))
+                walking\\list := kept_list
+                walking\\index := kept_index
+                state\\bound_cells[at + at] := (cast: (@) cell)
+                state\\bound_cells[at + at + 1U] := 0
+                if: answer != 0
+                    state\\bound_cells[at + at + 1U] := (cast: (@) cell)
+                return: answer
         ---
-        arena_list_declared_to_int:
-            list :@OperationList
-            met :@AddressTableFields
-            level :@KernelLmx
-            position :size_t
-            value :@StaticValue
-            return: int
-            # the value of the constant declared at position of level: its declaration is computed first where it waits for another constant
-            declared:
-                arena :@KernelArena list\arena
-                cells :@@ (cast: (@@) level\storage)
-                if: AddressTable\table_address\find(met (cast: (@) (cells + position))) < 0
-                    if: AddressTable\table_address\put(met (cast: (@) (cells + position))) != 0
-                        return: -1
-                    if: Builder\arena_list_declaration_to_int\computed(list met level position) < 0
-                        return: -1
-                return: (cast: (int) (Fold\list_slot_value_to_int\known(list cells + position value) = Static\states\known))
-        ---
-        arena_list_declaration_to_int:
-            list :@OperationList
-            met :@AddressTableFields
-            level :@KernelLmx
-            position :size_t
-            return: int
-            # the declaration at position of level takes the finished record of its value where the builder knows it: 0, or -1 where memory is short
-            computed:
-                arena :@KernelArena list\arena
-                place :@@ (cast: (@@) level\storage) + position
-                if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                body :@KernelLmx (cast: (@KernelLmx) place@)
-                if: length(body) != 3U
-                    return: 0
-                named :@KernelLmx 0
-                if: Builder\arena_place_declared_to_ref_lmx\head(arena place @named) = 0
-                    return: 0
-                inner :@@ (cast: (@@) body\storage)
-                marks :size_t 0U
-                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena inner + 1U @marks)
-                if: word = 0 || marks != 0U || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
-                    return: 0
-                type :@KernelLmx Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
-                if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
-                    return: 0
-                held :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
-                if: held = 0
-                    return: -1
-                Memory\destination_value_count\fill(held 0 sizeof(StaticValue))
-                made :@byte 0
-                status :int 0
-                # a number as written is left to the maker that read it
-                if: Fold\list_slot_value_to_int\known(list inner + 2U held) != Static\states\known
-                    status := Builder\arena_list_constant_to_int\known(list met level position inner + 2U held)
-                    if: status = 1
-                        made := Fold\arena_value_to_ref_byte\finished(arena held)
-                Memory\address\free(held)
-                if: status < 0
-                    return: -1
-                if: made = 0
-                    return: 0
-                record :@byte Builder\arena_slots_count_type\value(arena (cast: (@@) @made) 1U type)
-                if: record = 0
-                    # the TYPE does not take it: the constant stands where its name stood, and is refused as a written number is
-                    inner[2] := (cast: (@) made)
-                    return: 0
-                place@ := (cast: (@) record)
-                if: Names\arena_slot_record\rename(arena place named) != 0
-                    return: -1
-                if: arena\emits = 0 && ModifierMarks\arena_block_to_int\laid(arena level) != 0
-                    return: -1
-                return: 0
-'''
-
-p = pathlib.Path(sys.argv[1]) / 'builder.lm2'
-s = p.read_text(encoding='utf-8')
-if 'arena_list_constant_to_int' in s:
-    sys.exit('already applied')
-
-def once(old, new):
-    global s
-    if s.count(old) != 1:
-        sys.exit('not found exactly once: ' + old.strip()[:90])
-    s = s.replace(old, new)
-
-for who in ('holder index', 'at declared_at'):
-    call = 'failed := Builder\\arena_structure_at_to_int\\aimed(arena %s)\n' % who
-    if s.count(call) != 1:
-        sys.exit('not found exactly once: ' + call.strip())
-    a = s.index(call)
-    indent = s[s.rfind('\n', 0, a) + 1:a]
-    s = s[:a + len(call)] + indent[:-4] + 'if: failed = 0\n' + indent + 'failed := Builder\\arena_structure_at_to_int\\folded(arena %s)\n' % who + s[a + len(call):]
-
-ANCHOR = '            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA\n'
-once(ANCHOR, METHOD + ANCHOR)
-once('    end: Builder\n', GROUPS + '    end: Builder\n')
-p.write_text(s, encoding='utf-8', newline='\n')
-print('const: a named constant is ready in the graph')
+        # a pointer of TYPE given into a place of TYPE place: the one TYPE, or either of them the universal pointer `@` (as C passes `void *`)
+''')
+CONSTANT = '''Interpreter\\state_rule_to_int\\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")'''
+lay('interpreter.lm2', '''                    flow := Interpreter\\state_slot_to_int\\targeted(state left_cells + at)
+''', '''                    flow := Interpreter\\state_slot_to_int\\targeted(state left_cells + at)
+                    if: flow = Interpreter\\flows\\next && Interpreter\\state_cell_to_int_const\\bound(state left_cells + at) != 0
+                        flow := ''' + CONSTANT + '''
+''')
+lay('interpreter.lm2', '''                aimed :int Interpreter\\state_slot_to_int\\targeted(state cells)
+''', '''                if: Interpreter\\state_cell_to_int_const\\bound(state cells) != 0
+                    return: ''' + CONSTANT + '''
+                aimed :int Interpreter\\state_slot_to_int\\targeted(state cells)
+''')
+lay('interpreter.lm2', '''                aimed :int Interpreter\\state_slot_to_int\\targeted(state (cast: (@@) holder\\storage))
+''', '''                if: Interpreter\\state_cell_to_int_const\\bound(state (cast: (@@) holder\\storage)) != 0
+                    return: ''' + CONSTANT + '''
+                aimed :int Interpreter\\state_slot_to_int\\targeted(state (cast: (@@) holder\\storage))
+''')
+print('const laid')

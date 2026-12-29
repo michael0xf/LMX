@@ -1,0 +1,71 @@
+name	road	result	words	expected
+inst_decl_arr	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_decl_arr_letter	letter	100		100
+inst_decl_in	translator	refused	refused: a computed step after a step that runs 100	100
+inst_decl_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_decl_meth	translator	refused	refused: This kind of path step is not written yet. set	100
+inst_decl_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_decl_nest	translator	refused	refused: an operation whose operands only a conversion joins \	100
+inst_decl_nest_letter	letter	100		100
+inst_decl_out	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_decl_out_letter	letter	100		100
+inst_grow_arr	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_grow_arr_letter	letter	100		100
+inst_grow_in	translator	refused	refused: a computed step after a step that runs xs	100
+inst_grow_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_grow_meth	translator	refused	refused: This kind of path step is not written yet. set	100
+inst_grow_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_grow_nest	translator	refused	refused: an operation whose operands only a conversion joins \	100
+inst_grow_nest_letter	letter	100		100
+inst_grow_out	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_grow_out_letter	letter	100		100
+inst_inner_arr	translator	refused	refused: a whole element of an Array of Structures held by value ys	100
+inst_inner_arr_letter	letter	126	a call of a post was not made: a path whose Structure is not found is not interpreted yet	100
+inst_inner_in	translator	refused	refused: a computed step after a step that runs 100	100
+inst_inner_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_inner_meth	translator	refused	refused: This kind of path step is not written yet. set	100
+inst_inner_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_inner_nest	translator	refused	refused: a named block that has no value stands where a value is due Outer	100
+inst_inner_nest_letter	letter	126	a call of a post was not made: a path whose Structure is not found is not interpreted yet	100
+inst_inner_out	translator	refused	refused: a whole element of an Array of Structures held by value ys	100
+inst_inner_out_letter	letter	126	a call of a post was not made: a path whose Structure is not found is not interpreted yet	100
+inst_listbare_arr	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_listbare_arr_letter	letter	100		100
+inst_listbare_in	translator	refused	refused: a computed step after a step that runs Model	100
+inst_listbare_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_listbare_meth	translator	refused	refused: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	100
+inst_listbare_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_listbare_nest	translator	refused	refused: an operation whose operands only a conversion joins \	100
+inst_listbare_nest_letter	letter	100		100
+inst_listbare_out	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_listbare_out_letter	letter	100		100
+inst_listptr_arr	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_listptr_arr_letter	letter	100		100
+inst_listptr_in	translator	refused	refused: a computed step after a step that runs Model	100
+inst_listptr_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_listptr_meth	translator	refused	refused: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	100
+inst_listptr_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_listptr_nest	translator	refused	refused: an operation whose operands only a conversion joins \	100
+inst_listptr_nest_letter	letter	100		100
+inst_listptr_out	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_listptr_out_letter	letter	100		100
+inst_regrow_arr	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_regrow_arr_letter	letter	100		100
+inst_regrow_in	translator	refused	refused: a computed step after a step that runs xs	100
+inst_regrow_in_letter	letter	126	a call of a post was not made: a computed step after a step that runs is not interpreted yet	100
+inst_regrow_meth	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_regrow_meth_letter	letter	126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	100
+inst_regrow_nest	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_regrow_nest_letter	letter	100		100
+inst_regrow_out	translator	refused	refused: a whole element of an Array of Structures held by value xs	100
+inst_regrow_out_letter	letter	100		100
+inst_text_arr	translator	refused	refused: a whole element of an Array of Structures held by value ys	100
+inst_text_arr_letter	letter	100		100
+inst_text_in	translator	refused	refused: A name that is not declared here is not written yet. link	100
+inst_text_in_letter	letter	126	a call of a post was not made: a name that no place of the method has is not interpreted yet	100
+inst_text_meth	translator	refused	refused: a place of a group of methods behind a pointer to its Structure n	100
+inst_text_meth_letter	letter	100		100
+inst_text_nest	translator	refused	refused: a whole element of an Array of Structures held by value ys	100
+inst_text_nest_letter	letter	100		100
+inst_text_out	translator	refused	refused: a whole element of an Array of Structures held by value ys	100
+inst_text_out_letter	letter	126	a call of a post was not made: a dereference of a null pointer	100

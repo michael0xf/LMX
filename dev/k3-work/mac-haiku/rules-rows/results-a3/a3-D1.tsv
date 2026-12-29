@@ -1,0 +1,29 @@
+name	road	result	words	run_err
+s83_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s83_a_letter	letter	203	translated, exit 203 	
+s84_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s84_a_letter	letter	115	translated, exit 115 	
+s88_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s88_a_letter	letter	69	translated, exit 69 	
+s89_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s89_a_letter	letter	108	translated, exit 108 	
+s89_b	translator	refused	refused: a form that is not written, and the walk names no rule of it +	
+s89_b_letter	letter	114	translated, exit 114 	
+s90_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s90_a_letter	letter	71	translated, exit 71 	
+s90_b	translator	refused	refused: a field read through a bare pointer, whose Structure is not named at the place, is not written yet +	
+s90_b_letter	letter	100	translated, exit 100 	
+s91_a	translator	refused	refused: a form that is not written, and the walk names no rule of it +	
+s91_a_letter	letter	148	translated, exit 148 	
+s92_a	translator	refused	refused: a field read through a bare pointer, whose Structure is not named at the place, is not written yet m	
+s92_a_letter	letter	119	translated, exit 119 	
+s93_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s93_a_letter	letter	65	translated, exit 65 	
+s94_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s94_a_letter	letter	101	translated, exit 101 	
+s95_a	translator	refused	refused: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. v	
+s95_a_letter	letter	126	translated, exit 126 a call of a post was not made: a path that names no one value is not interpreted yet	
+s96_a	translator	refused	refused: This kind of path step is not written yet. peek	
+s96_a_letter	letter	104	translated, exit 104 	
+s97_a	translator	refused	refused: This kind of path step is not written yet. bump	
+s97_a_letter	letter	108	translated, exit 108 	

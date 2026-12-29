@@ -1,0 +1,45 @@
+name	road	result	words	run_err
+s100_a	translator	46	translated, exit 46 	
+s100_a_letter	letter	46	translated, exit 46 	
+s101_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s101_a_letter	letter	21	translated, exit 21 	
+s102_a	translator	refused	refused: a field read through a bare pointer, whose Structure is not named at the place, is not written yet alias	
+s102_a_letter	letter	85	translated, exit 85 	
+s103_a	translator	4	translated, exit 4 	
+s103_a_letter	letter	4	translated, exit 4 	
+s104_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s104_a_letter	letter	64	translated, exit 64 	
+s105_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s105_a_letter	letter	15	translated, exit 15 	
+s106_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s106_a_letter	letter	46	translated, exit 46 	
+s107_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s107_a_letter	letter	14	translated, exit 14 	
+s107_b	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s107_b_letter	letter	10	translated, exit 10 	
+s108_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s108_a_letter	letter	16	translated, exit 16 	
+s109_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s109_a_letter	letter	0	translated, exit 0 	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter 
+s110_a	translator	76	translated, exit 76 	
+s110_a_letter	letter	76	translated, exit 76 	
+s110_b	translator	76	translated, exit 76 	
+s110_b_letter	letter	76	translated, exit 76 	
+s111_a	translator	33	translated, exit 33 	
+s111_a_letter	letter	33	translated, exit 33 	
+s111_b	translator	66	translated, exit 66 	
+s111_b_letter	letter	66	translated, exit 66 	
+s112_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s112_a_letter	letter	62	translated, exit 62 	
+s113_a	translator	99	translated, exit 99 	
+s113_a_letter	letter	99	translated, exit 99 	
+s114_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s114_a_letter	letter	10	translated, exit 10 	
+s98_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s98_a_letter	letter	46	translated, exit 46 	
+s99_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s99_a_letter	letter	61	translated, exit 61 	
+s99_b	translator	41	translated, exit 41 	
+s99_b_letter	letter	41	translated, exit 41 	
+s99_c	translator	refused	refused: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)	
+s99_c_letter	letter	refused	refused: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)	

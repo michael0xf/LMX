@@ -1,0 +1,37 @@
+name	road	result	words	run_err
+s66_a	translator	78	translated, exit 78 	
+s66_a_letter	letter	78	translated, exit 78 	
+s66_b	translator	refused	refused: copy takes one source Src	
+s66_b_letter	letter	126	translated, exit 126 a call of a post was not made: a call of what is not one method of the program is not interpreted yet	
+s67_a	translator	refused	refused: a place of a group of methods behind a pointer to its Structure n	
+s67_a_letter	letter	57	translated, exit 57 	
+s67_b	translator	refused	refused: a field read through a bare pointer, whose Structure is not named at the place, is not written yet +	
+s67_b_letter	letter	140	translated, exit 140 	
+s68_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s68_a_letter	letter	80	translated, exit 80 	
+s69_a	translator	167	translated, exit 167 	
+s69_a_letter	letter	167	translated, exit 167 	
+s70_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s70_a_letter	letter	187	translated, exit 187 	
+s71_a	translator	127	translated, exit 127 	
+s71_a_letter	letter	127	translated, exit 127 	
+s72_a	translator	239	translated, exit 239 	
+s72_a_letter	letter	239	translated, exit 239 	
+s73_a	translator	refused	refused: a form that is not written, and the walk names no rule of it	
+s73_a_letter	letter	13	translated, exit 13 	
+s74_a	translator	85	translated, exit 85 	
+s74_a_letter	letter	85	translated, exit 85 	
+s75_a	translator	68	translated, exit 68 	
+s75_a_letter	letter	68	translated, exit 68 	
+s76_a	translator	69	translated, exit 69 	
+s76_a_letter	letter	69	translated, exit 69 	
+s76_b	translator	refused	refused: a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x	
+s76_b_letter	letter	126	translated, exit 126 a call of a post was not made: a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))`	
+s77_a	translator	refused	refused: a named block that has no value stands where a value is due Target	
+s77_a_letter	letter	126	translated, exit 126 a call of a post was not made: this signature is not interpreted yet	
+s78_a	translator	247	translated, exit 247 	
+s78_a_letter	letter	247	translated, exit 247 	
+s79_a	translator	226	translated, exit 226 	
+s79_a_letter	letter	226	translated, exit 226 	
+s80_a	translator	52	translated, exit 52 	
+s80_a_letter	letter	52	translated, exit 52 	

@@ -1,0 +1,19 @@
+name	road	result	words	run_err
+s32_a	translator	refused	refused: a method behind a pointer to its Structure that is named and not called 0	
+s32_a_letter	letter	161	translated, exit 161 	
+s33_a	translator	refused	refused: a method behind a pointer to its Structure that is named and not called 4	
+s33_a_letter	letter	52	translated, exit 52 	
+s35_a	translator	refused	refused: A path that starts at the address of a pointer is not written yet. m	
+s35_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: int	
+s37_a	translator	refused	refused: a method behind a pointer to its Structure that is named and not called 0	
+s37_a_letter	letter	95	translated, exit 95 	
+s38_a	translator	refused	refused: A path that starts at the address of a pointer is not written yet. m	
+s38_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s39_a	translator	refused	refused: A path that starts at the address of a pointer is not written yet. m	
+s39_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s42_b	translator	refused	refused: an Array of a written shape takes exactly the count of its extents v	
+s42_b_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s58_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) donor	
+s58_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Donor	
+s59_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) donor	
+s59_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Donor	

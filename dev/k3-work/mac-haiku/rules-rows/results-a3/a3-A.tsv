@@ -1,0 +1,51 @@
+name	road	result	words	run_err
+s14_a	translator	61	translated, exit 61 	
+s14_a_letter	letter	61	translated, exit 61 	
+s14_b	translator	refused	refused: an Array of a written shape takes exactly the count of its extents m	
+s14_b_letter	letter	32	translated, exit 32 	
+s1_a	translator	3	translated, exit 3 	
+s1_a_letter	letter	3	translated, exit 3 	
+s25_a	translator	63	translated, exit 63 	
+s25_a_letter	letter	63	translated, exit 63 	
+s25_b	translator	refused	refused: the Array does not take that shape: its written extents and the source's differ m	
+s25_b_letter	letter	126	translated, exit 126 a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	
+s26_a	translator	66	translated, exit 66 	
+s26_a_letter	letter	66	translated, exit 66 	
+s26_b	translator	refused	refused: the Array does not take that shape: its written extents and the source's differ a	
+s26_b_letter	letter	126	translated, exit 126 a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	
+s28_a	translator	refused	refused: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)	
+s28_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s28_b	translator	refused	refused: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)	
+s28_b_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s29_a	translator	refused	refused: /private/tmp/claude-501/s/090774407979/scratchpad/try/s29_a.89993/sources/test/s29_a.lm2:6: an expression that the rules of the operations refuse	
+s29_a_letter	letter	refused	refused: /private/tmp/claude-501/s/090774407979/scratchpad/try/s29_a_letter.90247/sources/program.lm2:6: an expression that the rules of the operations refuse	
+s2_a	translator	96	translated, exit 96 	
+s2_a_letter	letter	96	translated, exit 96 	
+s30_a	translator	refused	refused: an Array TYPE names its element; a space after the square splits the head raw	
+s30_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	
+s31_a	translator	6	translated, exit 6 	
+s31_a_letter	letter	6	translated, exit 6 	
+s32_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s32_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s33_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s33_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s35_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s35_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s36_a	translator	62	translated, exit 62 	
+s36_a_letter	letter	62	translated, exit 62 	
+s36_b	translator	134	translated, exit 134 	lmx: an assignment of an Array: the source has 5 elements, the receiver's written extents make 6 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit 
+s36_b_letter	letter	0	translated, exit 0 	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter 
+s37_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s37_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s38_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s38_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s39_a	translator	refused	refused: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) m	
+s39_a_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet: Model	
+s40_a	translator	5	translated, exit 5 	
+s40_a_letter	letter	5	translated, exit 5 	
+s41_a	translator	254	translated, exit 254 	
+s41_a_letter	letter	254	translated, exit 254 	
+s42_a	translator	51	translated, exit 51 	
+s42_a_letter	letter	51	translated, exit 51 	
+s42_b	translator	134	translated, exit 134 	lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit 
+s42_b_letter	letter	126	translated, exit 126 a call of a post was not made: a place of this TYPE is not interpreted yet	

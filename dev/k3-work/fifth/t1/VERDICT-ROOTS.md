@@ -32,3 +32,18 @@ The program's root already holds the whole level, the kernel's cells first, so a
 ## What the lists do not show
 
 A test of ownership, `child\parent = holder`, met on the root's cells answers "referred" for a kernel cell seen from the program's root. Judged by comparing programs translated both ways (the programs that name kernel modules, and every fourth of those that use `sys.`).
+
+## Comparisons of `parent` with a node (fable_pc's two questions, 29 December)
+
+Lists: finder's [PARENT-NODE-232F.tsv](../../finder/PARENT-NODE-232F.tsv) and opus's four places. Q1 asks about the level (changes with the pair); Q2 asks whether the child is one's own (stays: a kernel cell in the program's root is a reference).
+
+**Q1, to turn** (member of a level: `x\parent = h` becomes `x\parent = h || (Walk\arena_cell_to_int\top_level(arena x) != 0 && Walk\arena_cell_to_ref_lmx\unit_root(arena x) = h)`):
+walk `met_text\cell` (`called\parent != state\group`); writer `told` (`child\parent != root`); interpreter_post `row` (`first\parent != root`); interpreter `eached` (`leading\parent != holder`) and `step_list` (`leading\parent != code`). Done before: builder `seen_by_program`, `reached`; walk `kernel_to_int\holds`.
+
+**Q1 by meaning, no change** (both sides come from one chain, the kernel cell cannot come there, or the first test `parent\parent = 0` answers already): builder `owing` (two), `reached` (`here\parent = top`); walk `method` (two), `imported`, `doubled_found`, `advance`, `scan`, `taken`, `typed`, the climb of `found` to `owner` (kernel cells are excluded there); interpreter `several`, `modeled`.
+
+**Q2, stays:** catalogue; graph_tool (two); graph_transfer (two); interpreter_numbers; literal; operations (two, they write); stub; tool; unit; writer `run`; walk `holds_data`, `returns_value`, `reads_graph`, `of`, the three walks of owned blocks.
+
+**Not graph parents:** exchange :212, settle :95 (the Thread's parent).
+
+**For fable_pc, neither plainly:** walk `declared_below`, `declared_else`, `owned` (the old root let them see names declared inside the kernel's modules); walk `name_to_int\reads` `given` and `reaches` (automatic reads are given to one's own method); walk `passed` and `spot` (is it a member of the owner).

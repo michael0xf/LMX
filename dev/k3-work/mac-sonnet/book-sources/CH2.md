@@ -15,11 +15,11 @@ DECISIONS.md. **Nothing is against his words.** «kernel» is mac-finder's colum
 | 173, 182, 184, 213–215 | `double` as in C99; a number keeps its typed writing until the representation is chosen | 29 November: «посмотрите есть ли в документации тип double, внесите»; D: a number in an expression is stored in its typed writing, not as `double` | yes |
 | 186, 193–195 | numbers without a suffix take the type that holds them exactly, operations on them are exact; a typed initialiser takes literals at once | D: one table gives a number its type, operations are exact (17 and 20 December) | yes |
 | 191, 207, 209 | the builder computes known primitives at building, runs no user code | 26 December: «исходник уходит в граф, пусть и с предвычислениями»; D: the builder runs no operators | yes |
-| 217, 219 | a free number atom's name is its whole writing; a computed one gets the canonical name; a named leaf is reached by its name | 12 December: «a standalone ready result receives its canonical name: `2 + 2` is named `4`»; D: the table «address → name» takes number atoms; D: a named primitive leaf is reached by name | part |
+| 217, 219 | a free number atom's name is its whole writing; a computed one gets the canonical name; a named leaf is reached by its name | D: the table «address → name» is one for every kind of name, number atoms too; D: a named primitive leaf is reached by name | part |
 | 223, 225, 247 | the conversion table gives compatibility and conversion; a converter is chosen by types and runs only at a conversion; an argument before the body, the result after | D: the table of conversions; 5 December: «результат satisfies кешируется» | yes |
-| 227 | conversions between integers keep the low bits, as in the JVM; a lossy conversion needs an explicit rule | 23 December: «keeps the low bits of the value and does not fail, as on the JVM»; 26 December: «1.5 → i32 … requires an explicit numeric-profile rule» | yes |
-| 231 | each executing L3 thread has its graph and its permissions | 6 December: «A child actor inherits its parent's conversion table» | yes |
-| 239 | the translator and the interpreter share the process's type tables; a new requirement finds or makes its description | 22 December: «the same mechanism finds or creates its complete type description» | part |
+| 227 | conversions between integers keep the low bits, as in the JVM; a lossy conversion needs an explicit rule | D: conversions are set by the table of conversions (30 November); D: an integer overflow keeps the low bits (17 December); D: our sentences he agreed to as a list (29 December: «Все остальное согласен»): `u16(256) → u8` gives 0 | yes |
+| 231 | each executing L3 thread has its graph and its permissions | D: a new Thread gets its own copy of the structure in its own arena (23 December) | yes |
+| 239 | the translator and the interpreter share the process's type tables; a new requirement finds or makes its description | D: a type field is the address of a description; «тип это просто адрес дескриптора» | part |
 | 245 | `T :lmx` is an ordinary input whose value other inputs take as a type | D: `T :lmx`: the explicit passing always first; an unpassed type is put by the expression | part |
 
 ## No word of his found
@@ -31,3 +31,8 @@ no content), 197 (the translator groups again with the requirements of variables
 ## The book says one thing, the kernel does another
 
 Nothing proved.
+
+## Corrected the same day
+
+Some quotations first given here as his words are sentences of the book that the notes of the agents quote; the automatic index of quotations had marked them as
+his. They are not counted as his word. What stood on them alone is named here as without a word: 219 (a computed number gets the canonical name), 231 (each executing thread has its own permissions for conversions), 239 (the translator and the interpreter share the tables of types of the process).

@@ -105,7 +105,9 @@ NcZipCheck:
             return: State\active
         tick:
             if: State\active = 0
-                return: 0
+                if: State\zip = 0 || NcPair.session\pollDue() = 0
+                    return: 0
+                return: session\current() = 0
             z :@c.NcZc State\zip
             i :int State\index
             before :ulonglong z\total
@@ -126,11 +128,6 @@ NcZipCheck:
             if: code > 2
                 State\problems += 1
             State\index += 1
-            if: code = 6
-                while: State\index < State\count
-                    State\result[State\index] := 6
-                    State\problems += 1
-                    State\index += 1
             if: State\index = State\count
                 State\active := 0
                 if: session\current() = 0

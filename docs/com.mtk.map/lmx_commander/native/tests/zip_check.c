@@ -144,12 +144,13 @@ int main(void) {
     assert(nc_zc_step(z)==9);
     nc_zc_free(z);
 
-    Entry limits[]={entries[1],entries[1],entries[0]};
-    build(limits,3);
+    Entry limits[]={entries[1],entries[1],entries[0],entries[3],entries[5],entries[6]};
+    build(limits,6);
     save(path);
     z=nc_zc_open(path);
     assert(z && run(z,0)==1 && run(z,1)==1 && z->total==NC_ZC_TOTAL_LIMIT);
     assert(run(z,2)==6 && z->total==NC_ZC_TOTAL_LIMIT);
+    assert(run(z,3)==2 && run(z,4)==3 && run(z,5)==4 && z->total==NC_ZC_TOTAL_LIMIT);
     nc_zc_free(z);
 
     /* Only the remaining budget may be consumed in a partial entry. */

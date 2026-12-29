@@ -108,7 +108,9 @@ static char *nc_sum_edit(NcSum *s,int key,const char *text) {
     return s->input;
 }
 static int nc_sum_check(NcSum *s,int i) {
-    if (!nc_sum_valid(s) || strlen(s->input)!=strlen(s->digest[i]) ||
+    if (!nc_sum_valid(s)) return 0;
+    s->verdict[i]=0;
+    if (strlen(s->input)!=strlen(s->digest[i]) ||
         strspn(s->input,nm_digits)!=strlen(s->input)) return 0;
     s->verdict[i]=strcmp(s->input,s->digest[i])?-1:1;
     return s->verdict[i];

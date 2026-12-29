@@ -40,6 +40,7 @@ int main(void) {
     nc_sum_edit(x,1,"2");
     assert(nc_sum_check(x,2)==1 && nc_sum_result(x,2)==1);
     assert(check(x,1,"44BC2CF5AD770999")==1 && check(x,0,SHA_ABC)==1);
+    assert(!check(x,2,"xx") && !nc_sum_result(x,2) && nc_sum_result(x,0)==1);
     nc_sum_free(y);
 
     /* Replace the finished file with identical bytes in a different inode. */

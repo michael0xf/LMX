@@ -53,9 +53,9 @@ NcBytes:
         busy:
             return: State\direction != 0
         tick:
-            if: State\direction = 0
-                return: 0
             d :@c.NcBd State\pair
+            if: State\direction = 0
+                return: d != 0 && d\count > 0 && d\failed = 0 && NcPair.session\pollDue() && c.nc_bd_current(d) = 0
             rc :int c.nc_bd_scan(d @(State\scan) State\direction)
             if: rc = 0
                 return: (State\scan & 8388607LL) = 0LL || (State\scan & 8388607LL) = 8388607LL
@@ -182,6 +182,7 @@ NcBytes:
                 NcConsole.line\put(p\y + 1 p\x p\w 4 State\message)
                 return: 1
             if: c.nc_bd_current(d) = 0
+                State\input := 0
                 State\direction := 0
                 NcConsole.line\put(p\y + 1 p\x p\w 4 "Файл изменён или недоступен. F5 Обновить")
                 return: 1

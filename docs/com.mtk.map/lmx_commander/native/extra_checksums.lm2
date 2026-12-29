@@ -30,6 +30,8 @@ NcChecksums:
         return: int
         busy:
             return: s != 0 && s\state = 0
+        invalidated:
+            return: s != 0 && s\state = 1 && c.nc_sum_valid(s) = 0
         cancel:
             if: stream\busy(s)
                 c.nc_sum_stop(s -2)
@@ -62,10 +64,19 @@ NcChecksums:
         busy:
             return: stream\busy(State\primary) || stream\busy(State\peer)
         tick:
-            if: session\busy() = 0
-                return: 0
-            changed :int c.nc_sum_step(State\primary)
-            return: c.nc_sum_step(State\peer) || changed
+            changed :int 0
+            if: NcPair.session\pollDue()
+                changed := stream\invalidated(State\primary)
+                if: stream\invalidated(State\peer)
+                    changed := 1
+                if: changed
+                    State\note := ""
+            if: session\busy()
+                if: c.nc_sum_step(State\primary)
+                    changed := 1
+                if: c.nc_sum_step(State\peer)
+                    changed := 1
+            return: changed
     layout:
         w :int
         i :int
@@ -200,7 +211,7 @@ NcChecksums:
                 NcConsole.line\put(y p\x p\w 6 summary)
                 y += 1
             verdict :int c.nc_sum_result(s State\algorithm)
-            if: verdict && y < endY
+            if: verdict && y < endY && (State\input = 0 || p != NcPair.page\current())
                 result :@char "Образец не совпадает"
                 if: verdict > 0
                     result := "Образец совпадает"

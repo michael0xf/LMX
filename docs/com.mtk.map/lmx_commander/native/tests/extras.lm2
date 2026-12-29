@@ -180,6 +180,13 @@ ExtraChecks:
             if: Panels.file\put("Right/two.bin" "ABCDEF") = 0
                 return: 1
             tools\open(13 "Файлы одинаковы")
+            check.screen\step("\033OS" "Смещение (10")
+            if: Panels.file\put("Right/two.bin" "X") = 0
+                return: 1
+            check.screen\step("" "Файл изменён")
+            check.line\lacks(0 "Файлы одинаковы")
+            check.line\lacks(0 "Смещение (10")
+            check.screen\step("\033[15~" "Смещение 0 · 0x58")
             check.screen\step("\033" "two.bin")
             return: check.terminal\close()
         checksums:
@@ -199,6 +206,7 @@ ExtraChecks:
             check.screen\step("352441C2\r" "Образец совпадает · CRC32")
             check.screen\step("\033OS352441C3\r" "Образец не совпадает · CRC32")
             check.screen\step("\033OSzz\r" "Нужно 8 шестнадцатеричных цифр")
+            check.line\lacks(0 "Образец не совпадает")
             check.screen\step("\033" "F4 Сверить")
             check.screen\step("\033OQ" "Сумма скопирована")
             check.screen\step("\033OS\026\r" "Образец совпадает · CRC32")
@@ -210,7 +218,7 @@ ExtraChecks:
             check.screen\step("\033" "Контрольные суммы · one")
             if: Panels.file\put("Right/two" "") = 0
                 return: 1
-            check.screen\step("\t" "Файл изменён")
+            check.screen\step("" "Файл изменён")
             check.line\lacks(0 "Суммы совпадают")
             check.screen\step("\033[15~" "Суммы различаются")
             check.line\has(0 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
@@ -282,7 +290,7 @@ ExtraChecks:
             Panels.expect\that((c.access("Left/sample.txt" c.F_OK) != 0 && c.access("Left/inside" c.F_OK) != 0 && c.access("inside" c.F_OK) != 0) "ZIP checker extracted a file" "check.zip")
             if: c.truncate("Left/check.zip" 8) != 0
                 return: 1
-            check.screen\step("\t" "Архив изменён")
+            check.screen\step("" "Архив изменён")
             check.line\lacks(0 "Проверено 3")
             check.screen\step("\033[15~" "Не удалось открыть ZIP")
             if: CheckZip.series\make("Left/check.zip" 0 "" "") = 0

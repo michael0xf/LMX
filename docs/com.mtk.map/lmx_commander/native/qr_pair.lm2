@@ -1,6 +1,7 @@
 include: "<photo/port_photo_job.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
+include: "<time.h>"
 include: "<string.h>"
 include: "<port_table_file.h>"
 
@@ -11,6 +12,7 @@ include: "<port_table_input.h>"
 NcPair:
     State:
         kind :int 0
+        checked :longlong 0LL
         home :@ 0
         full :int 0
         chat :@ 0
@@ -31,6 +33,13 @@ NcPair:
             return: 1
     session:
         return: int
+        # Only the active tool polls its sources. Idle ticks may run every millisecond.
+        pollDue:
+            now :longlong (cast: (longlong) c.time(0))
+            if: State\checked = now
+                return: 0
+            State\checked := now
+            return: 1
         close:
             if: State\kind = 0
                 return: 1

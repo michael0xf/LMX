@@ -164,7 +164,7 @@ If parsing fails, Commander shows the reason, the line number and the byte posit
 
 Select a file in each directory pane and choose **Alt+Y → Сравнение байтов**. Commander highlights the first difference. Press **F7** for the next difference or **F6** for the previous one. Both panes show bytes at matching offsets. A `--` marks a missing byte past the end of the shorter file.
 
-Move by one byte with **←** and **→** or by one row with **↑** and **↓**. To jump to a zero-based offset, press **F4**, enter a value such as `16` or `0x10` and press **Enter**. **Esc** cancels the prompt or stops a search. **F5** reloads the files.
+Move by one byte with **←** and **→** or by one row with **↑** and **↓**. To jump to a zero-based offset, press **F4**, enter a value such as `16` or `0x10` and press **Enter**. **Esc** cancels the prompt or stops a search. If either file changes, Commander clears the comparison. Press **F5** to reload both files.
 
 To inspect one file, leave the cursor in the other pane on a directory. That pane will show the selected byte in decimal, hexadecimal and binary.
 
@@ -175,7 +175,7 @@ Select a file and choose **Alt+Y → Контрольные суммы**. Comman
 
 To verify a published value, select the algorithm with **↑** or **↓**. Press **F4**, type or paste the value without the filename and press **Enter**. Use 64 hexadecimal digits for SHA-256, 16 for XXH64 or 8 for CRC32. Letters can be uppercase or lowercase.
 
-**F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, press **F5** to reload the files.
+**F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, Commander automatically clears its checksums and the comparison result. Press **F5** to reload the files.
 
 <a id="json-lines"></a>
 ### JSON Lines
@@ -191,7 +191,7 @@ Select a log and choose **Alt+Y → JSON Lines**. One pane lists the records and
 
 Select an archive and choose **Alt+Y → Проверка ZIP**. Commander reads each entry in blocks without extracting files to disk. Select a row to see the original and compressed sizes, the compression method and the expected CRC32. Entries with identical names have distinct numbers.
 
-**OK** means the entry was read to the end and its size and CRC32 matched the central directory. The problem count includes damaged, encrypted and unsupported entries and those skipped because of size limits. Directories are listed separately from verified files.
+**OK** means the entry was read to the end and its size and CRC32 matched the central directory. The problem count includes damaged, encrypted and unsupported entries and those skipped because of size limits. Directories never count as problems, even after the checker reaches the 1 GiB limit.
 
 **F7** finds the next problem and **F6** the previous one. **Esc** stops reading and keeps the results on screen. **F5** restarts verification. Replacing the archive invalidates the old results.
 

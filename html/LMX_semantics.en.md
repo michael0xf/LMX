@@ -639,9 +639,7 @@ This is one ordinary body with the common argument and result rules. Ordinary ca
 
 The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions. Which type is common to a pair is given by a table of pairs that lies beside the conversion table and is ordinary LMX data; for machine types its rows are the rules of C99. A pair without a row, such as `decimal` and `double`, has no common type, and the program writes the conversion.
 
-**When does a method receive a type automatically?** Suppose it has an input `T :lmx`. If another input in the same DATA uses `T` as its type, as in `left :T`, `T: left right`, `items :[]T` or `p :@T`, the method receives the type descriptor automatically. This also works for an [ordinary call](operators/call.en.md#base-call-forms). An automatic input takes no argument position. With `return: T` alone, `T` remains an ordinary input.
-
-Only arguments supplied to inputs of type `T` determine `T`. An input of a separate type converts its argument to that type and takes no part in inference. An omitted argument supplies no type information. If all inputs of type `T` are omitted, specify the type explicitly, for example `T := type(x)`.
+**Where the grouper supplies the type.** In an application of a registered operator form the grouper determines the common type of the supplied sides by the ordinary rules and puts its descriptor into the first input of a generic method, `T :lmx`; the sides then fill their inputs under the ordinary call rules. An omitted side supplies no type, and a method without such an input receives only its sides. In an ordinary call nothing is supplied for the program: `T :lmx` is an ordinary input in its position, and the call writes the type itself, as in `identity(type(x) x)`.
 
 Pass an explicit [operation depth](#operation-depth) as the last ordinary argument `depth := val`. Its expression is evaluated once in the original frame.
 
@@ -2704,7 +2702,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `permute` | Reorder any finite interface and its actual positions together. |
 | `compose` | Construct a callable whose inner accepts arbitrary arity and whose outer consumes its one result; preserve final R. |
 | `pipe` | Pass one whole typed value through the selected stages and return the exact final result. |
-| `identity(T arg)` | Return `arg` with declared type `T`. `T` is supplied automatically from `arg`, as in `identity(x)`; a call may name it: `identity(T := type(x), x)`. |
+| `identity(T arg)` | Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`. |
 | `fix` | Turn F(self, T0..Tn)→R into T0..Tn→R. |
 | `adapter` | Relate arbitrary external/internal arities under an explicitly supplied new exact contract. |
 | `overload` | Use explicit pure predicates to select exactly one branch under the full external signature. |

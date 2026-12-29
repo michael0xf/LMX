@@ -1,0 +1,46 @@
+# Extract from docs/com.mtk.map/p0/subscriber.lmx. The draft has an
+# untyped receiver, here we give the translator the type explicitly.
+include: "<stdio.h>"
+MapAbsent:
+    absent :int 1
+const: MapNil :@ @MapAbsent
+P0MixNoticeReceiver:
+    State:
+        session :@ MapNil
+        subscriberId :int 0
+
+ReceiverProbe:
+    import: @layout
+    inspect:
+        value :@P0MixNoticeReceiver
+        return: @int
+        cell:
+            root :@KernelLmx (cast: (@KernelLmx) value)
+            state :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) root\storage))[0])
+            if: parent(state) != root
+                return: 0
+            return: (cast: (@int) ((cast: (@@) state\storage))[1])
+    ---
+    return: int
+    run:
+        receiver :@P0MixNoticeReceiver (merge(@P0MixNoticeReceiver ()))
+        sibling :@P0MixNoticeReceiver (merge(@P0MixNoticeReceiver ()))
+        first :@int inspect\cell(receiver)
+        second :@int inspect\cell(sibling)
+        model :@int inspect\cell(@P0MixNoticeReceiver)
+        if: first = 0 || second = 0 || model = 0
+            return: 1
+        if: first = second || first = model || second = model
+            return: 2
+        first@ := 41
+        second@ := 42
+        a :int receiver\State\subscriberId
+        b :int sibling\State\subscriberId
+        c.printf("named reads %d %d\n" a b)
+        receiver\State\subscriberId := 115
+        c.printf("cells after write %d %d %d\n" first@ second@ model@)
+        if: first@ != 115 || second@ != 42 || model@ != 0
+            return: 3
+        if: a != 41 || b != 42
+            return: 4
+        return: 0

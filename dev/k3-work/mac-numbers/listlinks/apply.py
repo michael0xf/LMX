@@ -125,8 +125,19 @@ text = text.replace(chain, chain.split("\n")[0] + "\n" + lines(20,
     "    state\\wanted := kept_name",
     "    state\\found := kept_type",
     "    if: several != 0",
-    '        return: Walk\\state_rule_to_int\\refuse(state "one index of an Array of several axes is one element, and a written list is not one element: a row is written `x[i][:] := [...]`")') + chain.split("\n", 1)[1])
+    '        return: Walk\\state_rule_to_int\\refuse(state "one index of an Array is one element, and a written list is not one element: a row of a matrix is written `x[i][:] := [...]`")') + chain.split("\n", 1)[1])
 walk.write_text(text)
+
+# 7. the interpreter took such a list into the one element in silence (232 too): the same words
+interp = root / "lmx-dev" / "kernel-3" / "kernel" / "interpreter.lm2"
+text = interp.read_text()
+before = lines(16, "copied_over :int 0",
+               "pointee_of :@KernelLmx Interpreter\\state_type_to_ref_lmx\\behind(state of_record)")
+assert text.count(before) == 1, text.count(before)
+text = text.replace(before, lines(16,
+    'if: Printer\\arena_name_word\\equals(arena word ":=") != 0 && Printer\\arena_place\\field(arena cells + 1U) = Printer\\field\\square && Interpreter\\state_slot_to_int\\subscript(state cells) != 0 && Interpreter\\state_type_to_ref_lmx\\element(state of_record) = 0 && Interpreter\\state_type_to_int\\pointered(state of_record) = 0',
+    '    return: Interpreter\\state_rule_to_int\\refuse(state "one index of an Array is one element, and a written list is not one element: a row of a matrix is written `x[i][:] := [...]`")') + before)
+interp.write_text(text)
 print("a written list is assigned to a whole Array of links")
 
 here = pathlib.Path(__file__).resolve().parent

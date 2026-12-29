@@ -11,5 +11,5 @@ copy_two_sources_t	copy_two_sources.lm2	Probe\run	refused	copy with two sources:
 copy_two_sources_l	copy_two_sources_letter.lm2	-	126	copy with two sources: refused (copy takes exactly one) (letter road: a refusal at run time is 126)
 copy_one_source_t	copy_one_source.lm2	Probe\run	7	copy with one source (control): the copied n is that of S, 7 (translator road)
 copy_one_source_l	copy_one_source_letter.lm2	-	7	copy with one source (control): the copied n is that of S, 7 (letter road: a refusal at run time is 126)
-import_no_source_t	import_no_source.lm2	Probe\run	refused	import with no source: refused (import takes at least one source; the book sentence is to be found by mac-finder) (translator road)
-import_no_source_l	import_no_source_letter.lm2	-	126	import with no source: refused (import takes at least one source; the book sentence is to be found by mac-finder) (letter road: a refusal at run time is 126)
+import_no_source_t	import_no_source.lm2	Probe\run	refused	import with no source: refused (import takes at least one source: LMX_semantics.en.md:2532 and :1220) (translator road)
+import_no_source_l	import_no_source_letter.lm2	-	126	import with no source: refused (import takes at least one source: LMX_semantics.en.md:2532 and :1220) (letter road: a refusal at run time is 126)

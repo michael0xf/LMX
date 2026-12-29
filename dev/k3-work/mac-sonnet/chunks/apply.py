@@ -1,7 +1,8 @@
 # apply.py KERNELFOLDER: the chunks of an arena (mac-sonnet, 28 December; the rule #memory-limits of docs/DECISIONS.md, the form of fable_pc). Lies over the
-# joined tree of 232 (dev/k3-work/mac-numbers/slices232/assemble.sh).
-#  1. No doubling: an arena's first chunk has the arena's own size, every following one is of 64 KiB (or the arena's size where that is more); a request that no
-#     ordinary chunk holds has a chunk of its own, as before.
+# joined tree of 232 (dev/k3-work/mac-numbers/slices232/assemble.sh), after fifth's release/apply_release.py and giveback/apply_giveback.py where they are laid:
+# every place that frees a chunk's bytes is given the one pair (Arena\chunk_bytes\take, Arena\chunk_bytes_capacity\give).
+#  1. No doubling: an arena's first chunk has the arena's own size, every following one is of 64 KiB (or the arena's size where that is more). A request larger
+#     than the arena's own size has a chunk of its own, as before (so fifth's release gives it back at once).
 #  2. The bytes of a chunk of 64 KiB or more are taken from the system (mmap, VirtualAlloc) and given back to it; smaller ones are the C library's.
 #  3. The page index keys 64 KiB, not 4 KiB, and the readers that walked the chains ask it for the current Thread's own arena.
 #  4. A collection gives its scratch arena back where it grew past one small chunk.
@@ -89,21 +90,18 @@ swap('arena.lm2', '''        # the most a chunk grows to by doubling: a chain of
                 return: 0
         ---
 ''')
-swap('arena.lm2', '''                large :int (cast: (int) (count + extra > arena\\chunk_size))
-''', '''                # the size of the ordinary chunk that would be taken now: the arena's own for its first, 64 KiB or more for every following one
-                ordinary :size_t arena\\chunk_size
-                if: (arena\\first != 0 || arena\\eternal_first != 0) && ordinary < Arena\\chunks\\system
-                    ordinary := Arena\\chunks\\system
-                large :int (cast: (int) (count + extra > ordinary))
-''')
 p = K / 'arena.lm2'
 s = p.read_bytes().decode('utf-8')
 a = s.index('                # each next ordinary chunk holds twice what the last ordinary one does')
 b = s.index('                if: capacity < count + extra\n', a)
 s = s[:a] + '''                # a Thread or a Message of little data takes its own size once; an arena that grows by itself then takes equal chunks
-                capacity :size_t ordinary
+                # WHAT IS LARGE stays as it was (more than the arena's own size): such a chunk is its object's alone and goes back with it (release of fifth)
+                capacity :size_t arena\\chunk_size
                 if: large != 0
                     capacity := count + extra
+                else:
+                    if: (arena\\first != 0 || arena\\eternal_first != 0) && capacity < Arena\\chunks\\system
+                        capacity := Arena\\chunks\\system
 ''' + s[b:]
 p.write_bytes(s.encode('utf-8'))
 swap('arena.lm2', '''                bytes :@byte Memory\\bytes\\allocate(capacity)
@@ -118,13 +116,18 @@ swap('arena.lm2', '''                    Memory\\address\\free(bytes)
                     Memory\\address\\free(chunk)
                     return: 0
 ''')
-swap('arena.lm2', '                    Memory\\address\\free(chunk\\bytes)\n                    Memory\\address\\free(chunk)\n                if: dropped != 0\n',
-     '                    Arena\\chunk_bytes_capacity\\give(chunk\\bytes chunk\\capacity)\n                    Memory\\address\\free(chunk)\n                if: dropped != 0\n')
-swap('arena.lm2', '                    Memory\\address\\free(chunk\\bytes)\n                    Memory\\address\\free(chunk)\n                    chunk := next_chunk\n',
-     '                    Arena\\chunk_bytes_capacity\\give(chunk\\bytes chunk\\capacity)\n                    Memory\\address\\free(chunk)\n                    chunk := next_chunk\n')
 swap('arena.lm2', '                arena\\grown := 0U\n', '')
-for name in ('checkpoint.lm2', 'collection.lm2'):
-    swap(name, 'Memory\\address\\free(chunk\\bytes)\n', 'Arena\\chunk_bytes_capacity\\give(chunk\\bytes chunk\\capacity)\n')
+# one pair: every place that gives a chunk's bytes back, whoever wrote it (the release of a large storage too), gives them by their size
+given = 0
+for p in sorted(K.glob('*.lm2')):
+    text = p.read_bytes().decode('utf-8')
+    n = text.count('Memory\\address\\free(chunk\\bytes)')
+    if n:
+        p.write_bytes(text.replace('Memory\\address\\free(chunk\\bytes)', 'Arena\\chunk_bytes_capacity\\give(chunk\\bytes chunk\\capacity)').encode('utf-8'))
+        given += n
+if given < 4:
+    sys.exit('the bytes of a chunk are freed in %d places, 4 or more expected' % given)
+print('chunk bytes given back by their size at %d places' % given)
 
 # the page index keys 64 KiB
 swap('arena.lm2', '(((start + chunk\\capacity) >> 12U) - (start >> 12U))', '(((start + chunk\\capacity) >> 16U) - (start >> 16U))')

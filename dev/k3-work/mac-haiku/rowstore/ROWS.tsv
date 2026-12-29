@@ -12,9 +12,9 @@ fill_row_letter	programs/fill_row_letter.lm2	-	40	m[1][:] := 4 fills the row; m[
 step_assign	programs/step_assign.lm2	Probe\run	78	m[1][0:3:2] := c writes indexes 0 and 2 (78); the translator road
 step_assign_letter	programs/step_assign_letter.lm2	-	78	m[1][0:3:2] := c writes indexes 0 and 2 (78); the letter road (BookDriver)
 count_abort	programs/count_abort.lm2	Probe\run	abort:134	m[1][0:3] := c with two elements against three: abort at run time; the translator road
-count_abort_letter	programs/count_abort_letter.lm2	-	abort	m[1][0:3] := c with two elements against three: abort at run time; the letter road (BookDriver)
+count_abort_letter	programs/count_abort_letter.lm2	-	126	m[1][0:3] := c with two elements against three: the interpreter refuses at run time, exit 126 (the run convention, not the book); the letter road (BookDriver)
 outside_abort	programs/outside_abort.lm2	Probe\run	abort:134	m[2][:] := u on [2][3]: row 2 is outside the Array: abort at run time; the translator road
-outside_abort_letter	programs/outside_abort_letter.lm2	-	abort	m[2][:] := u on [2][3]: row 2 is outside the Array: abort at run time; the letter road (BookDriver)
+outside_abort_letter	programs/outside_abort_letter.lm2	-	0	m[2][:] := u on [2][3]: row 2 is outside the Array: run.err says «a Thread stops» for the interpreter, exit 0 (the run convention, not the book); the letter road (BookDriver)
 chain_read	programs/chain_read.lm2	Probe\run	4	m[0][3] is the element m[1][0] (book ARRAY_STORAGE :540): 4; the translator road
 chain_read_letter	programs/chain_read_letter.lm2	-	4	m[0][3] is the element m[1][0] (book ARRAY_STORAGE :540): 4; the letter road (BookDriver)
 chain_write	programs/chain_write.lm2	Probe\run	9	m[0][3] := 9 writes m[1][0] (the same k = 3): 9; the translator road

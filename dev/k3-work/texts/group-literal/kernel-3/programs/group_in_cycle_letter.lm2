@@ -1,0 +1,37 @@
+# the condition of a cycle is computed at every turn: the interpreter gives 43; the translator refuses by words (a debt of the kernel); by a letter: the interpreter
+Leaf:
+    value :int 1
+Taken:
+    given :@Leaf
+    return: int
+    of:
+        return: given\value
+Probe:
+    return: int
+    run:
+        n :int 0
+        while: Taken\of(merge(@Leaf, (value :int n + 1))) < 4
+            n := n + 1
+        return: n + 40
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

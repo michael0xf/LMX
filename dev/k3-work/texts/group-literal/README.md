@@ -31,9 +31,10 @@ itself, which knows the TYPE of the input and the kind of the group (walk.lm2, `
 
 Judge: two runs in a loop give two addresses and two records; `sys.toLmx` of the method prints the text as it was after the run; a computed field in two Threads does not interfere; the 53 places
 green on both roads. The sentence for the book is written by fable_pc when the part is green.
-(The state below is of the first version, 117c5d8e3; the version with `?:` and the refusal of an inner computed field by the interpreter is being proven.)
-
-State (29 December, 01:40, macOS): three generations equal, C c87ecc8347e53450, 48, pointers clean. Own rows 5 of 5, with their twins in the interpreter; 43 of mac-haiku's 46 (dev/k3-work/mac-haiku/
-group-literal), 19 of 19 of import-inside and copy-empty. The three red ones are no fault of this part: literal_threads_two and its letter count 5000 turns as time (without a written group, and in 231, the
-same: about 145 answers of 400 by then), group_two_threads asks the same rightly; literal_merge_char_letter calls c.strlen of a path, which the interpreter refuses without a group too, group_text_field asks
-the text. Neighbours: being asked.
+State (29 December, 01:51, macOS, over c2409cf9d + import-inside + copy-empty): three generations equal, C 3317be470bf19f09, 48, pointers clean; 79 of 79 rows: 14 of this part, mac-haiku's 46
+(dev/k3-work/mac-haiku/group-literal, two of them mended: a count of turns was taken for time, c.strlen of a path is refused by the interpreter), 19 of import-inside and copy-empty.
+A branch of `?:` not taken: 230 and 231 gave 123 for array_in_branch (the call in the literal was made), now the translator refuses and the interpreter gives 23. No such branch stands in the libraries, the
+applications, the kernel or docs/spec (395 branches of 4380 files, by two passes, line by line).
+The example of the book (group_book_example): 25 on both roads. Neighbours (880 rows): being asked by mac-haiku with this tool.
+For 233: the lines of a literal and of a group go under the condition of their operand, as those of `&&` and `||` with a body do (walk.lm2, the marks \005 \006 \007), for `?:`, `&&`, `||` and choose alike;
+then nothing is refused. By reading, about a day with the proof.

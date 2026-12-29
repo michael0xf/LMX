@@ -8,3 +8,7 @@ group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an 
 group_in_branch	../programs/group_in_branch.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: a branch not taken
 group_in_cycle	../programs/group_in_cycle.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: the condition of a cycle
 group_book_example	../programs/group_book_example.lm2	Probe\run	25	own: the example of the book
+group_in_branch_letter	../programs/group_in_branch_letter.lm2	-	23	own: the same by a letter: the branch not taken computes nothing
+group_in_cycle_letter	../programs/group_in_cycle_letter.lm2	-	43	own: the same by a letter
+array_in_branch	../programs/array_in_branch.lm2	Probe\run	refused:15 an Array actual that is no named Array	own: an Array literal with a call in a branch not taken
+array_in_branch_letter	../programs/array_in_branch_letter.lm2	-	23	own: the same by a letter

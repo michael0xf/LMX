@@ -1,4 +1,4 @@
-# an Array literal with a call in a branch that is not taken: the counter stays (231 computed it silently: 323)
+# an Array literal with a call in a branch that is not taken: the counter stays (230 and 231 computed it silently: 123); the translator refuses by words (a debt of the kernel)
 Log:
     n :int 0
 Step:

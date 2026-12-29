@@ -1,0 +1,41 @@
+# an Array literal with a call in a branch that is not taken: the counter stays (230 and 231 computed it silently: 123); the translator refuses by words (a debt of the kernel); by a letter: the interpreter
+Log:
+    n :int 0
+Step:
+    return: int
+    next:
+        Log\n := Log\n + 1
+        return: Log\n
+Sum:
+    xs :[2]int
+    return: int
+    of:
+        return: xs[0] + xs[1]
+Probe:
+    return: int
+    run:
+        n :int 6
+        r :int (n > 7 ? Sum\of([Step\next() 2]) : 2)
+        return: r * 10 + 3 + Log\n * 100
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

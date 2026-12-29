@@ -1,0 +1,44 @@
+# a branch that is not taken computes nothing: the interpreter gives 23; the translator, which would compute the group before the statement, refuses by words (a debt of the kernel); by a letter: the interpreter
+Leaf:
+    value :int 1
+Log:
+    n :int 0
+Step:
+    return: int
+    next:
+        Log\n := Log\n + 1
+        return: Log\n
+Taken:
+    given :@Leaf
+    return: int
+    of:
+        return: given\value
+Probe:
+    return: int
+    run:
+        n :int 6
+        r :int (n > 7 ? Taken\of(merge(@Leaf, (value :int Step\next()))) : 2)
+        q :int (n > 5 ? 3 : Taken\of(merge(@Leaf, (value :int Step\next()))))
+        return: r * 10 + q + Log\n * 100
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

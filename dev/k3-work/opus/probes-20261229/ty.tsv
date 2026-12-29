@@ -1,0 +1,6 @@
+ty_omit	../programs/ty_omit.lm2	Probe\run	42	p
+ty_omit_letter	../programs/ty_omit_letter.lm2	-	42	p
+ty_pos	../programs/ty_pos.lm2	Probe\run	42	p
+ty_pos_letter	../programs/ty_pos_letter.lm2	-	42	p
+ty_name	../programs/ty_name.lm2	Probe\run	42	p
+ty_name_letter	../programs/ty_name_letter.lm2	-	42	p

@@ -1,0 +1,4 @@
+im_write	../programs/im_write.lm2	Probe\run	7	probe
+im_write_letter	../programs/im_write_letter.lm2	-	7	probe
+im_read	../programs/im_read.lm2	Probe\run	8	probe
+im_read_letter	../programs/im_read_letter.lm2	-	8	probe

@@ -1,0 +1,12 @@
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        x :int 41
+        got :int Identity\identity(type(x) x)
+        return: got + 1

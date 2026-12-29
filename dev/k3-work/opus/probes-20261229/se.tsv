@@ -1,0 +1,6 @@
+se_semi	se_semi.lm2	Probe\run	62	[1 2 3; 4 5 6]
+se_paren	se_paren.lm2	Probe\run	62	[(1 2 3) (4 5 6)]
+se_square	se_square.lm2	Probe\run	62	[[1 2 3] [4 5 6]]
+se_named	se_named.lm2	Probe\run	62	[Row1 Row2]
+se_mixed	se_mixed.lm2	Probe\run	62	[Row1; 4 5 6]
+se_mixed2	se_mixed2.lm2	Probe\run	62	[Row1 (4 5 6)]

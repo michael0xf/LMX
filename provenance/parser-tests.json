@@ -814,7 +814,7 @@
     {
       "path": "tests/parser/imported/01-old-worked/tests/disabled_raw_comment.lmx",
       "original_path": "tests/disabled_raw_comment.lmx",
-      "sha256": "c62814da96796b52ec063d49182c099f13f083e2962a3316b38da3478dac9387",
+      "sha256": "34ec636e36aad2bb44298b4fed8fcf38dfe0a3b26ed07890f6453ae097148ee9",
       "bytes": 93,
       "role": "p0-fixture",
       "origins": [
@@ -838,7 +838,17 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/disabled_raw_comment.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "c62814da96796b52ec063d49182c099f13f083e2962a3316b38da3478dac9387",
+      "original_import_bytes": 93,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/disabled_raw_comment.lmx",
+        "sha256": "c62814da96796b52ec063d49182c099f13f083e2962a3316b38da3478dac9387"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/empty_bounded_structure_body.lmx",
@@ -1617,7 +1627,7 @@
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmx",
       "original_path": "tests/invalid_disabled_raw_comment_fence_too_long.lmx",
-      "sha256": "64144bc502c452144454992a8ec8521a87aa4086dc87f2ddb992b408cb36fb98",
+      "sha256": "87fc64bdf7ac48104f9035d1491a034f782a7835b855d0f432803787b461ca60",
       "bytes": 183,
       "role": "p0-fixture",
       "origins": [
@@ -1641,12 +1651,22 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_disabled_raw_comment_fence_too_long.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "64144bc502c452144454992a8ec8521a87aa4086dc87f2ddb992b408cb36fb98",
+      "original_import_bytes": 183,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmx",
+        "sha256": "64144bc502c452144454992a8ec8521a87aa4086dc87f2ddb992b408cb36fb98"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmx",
       "original_path": "tests/invalid_disabled_raw_comment_hash.lmx",
-      "sha256": "7839acf3b2024c29fbdf70abcd0814e8542e958a7477c223a9d907959664211c",
+      "sha256": "34dafc6a317648a48e81453fcda628b65a62fb3556db8b191907fbff8d99d66b",
       "bytes": 40,
       "role": "p0-fixture",
       "origins": [
@@ -1670,7 +1690,17 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_disabled_raw_comment_hash.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "7839acf3b2024c29fbdf70abcd0814e8542e958a7477c223a9d907959664211c",
+      "original_import_bytes": 40,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmx",
+        "sha256": "7839acf3b2024c29fbdf70abcd0814e8542e958a7477c223a9d907959664211c"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_block.lmx",
@@ -1994,7 +2024,7 @@
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmx",
       "original_path": "tests/invalid_raw_comment_fence_too_long.lmx",
-      "sha256": "8cf29b4e130449699b634c1ff29d7bbf5dd8a28b6d4a91f53df155fab153e189",
+      "sha256": "159c27903a5786de22622a85855ce8f7b2cfd5dbf6d619328cfd122391524143",
       "bytes": 82,
       "role": "p0-fixture",
       "origins": [
@@ -2018,12 +2048,22 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_raw_comment_fence_too_long.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "8cf29b4e130449699b634c1ff29d7bbf5dd8a28b6d4a91f53df155fab153e189",
+      "original_import_bytes": 82,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmx",
+        "sha256": "8cf29b4e130449699b634c1ff29d7bbf5dd8a28b6d4a91f53df155fab153e189"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmx",
       "original_path": "tests/invalid_raw_comment_hash.lmx",
-      "sha256": "1d63c7592077ca250e9cd674722967b1c2f57e2b9f343c628dd02bd5692390a5",
+      "sha256": "b37f9c1b8532e06ead2a2364cd4b9ea1fd9615046398c816d7b5255a620ab254",
       "bytes": 15,
       "role": "p0-fixture",
       "origins": [
@@ -2047,12 +2087,22 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_raw_comment_hash.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "1d63c7592077ca250e9cd674722967b1c2f57e2b9f343c628dd02bd5692390a5",
+      "original_import_bytes": 15,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmx",
+        "sha256": "1d63c7592077ca250e9cd674722967b1c2f57e2b9f343c628dd02bd5692390a5"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmx",
       "original_path": "tests/invalid_raw_comment_trailing_text.lmx",
-      "sha256": "3b12a42344f242cc9301007ff1dbb542e2699f3f8f802523aa8f1560dab176d8",
+      "sha256": "86398bd548b23c4ecb301d6cbd623bea4e9838e890ff8c3957e1554ada15c07d",
       "bytes": 10,
       "role": "p0-fixture",
       "origins": [
@@ -2076,12 +2126,22 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_raw_comment_trailing_text.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "3b12a42344f242cc9301007ff1dbb542e2699f3f8f802523aa8f1560dab176d8",
+      "original_import_bytes": 10,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmx",
+        "sha256": "3b12a42344f242cc9301007ff1dbb542e2699f3f8f802523aa8f1560dab176d8"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmx",
       "original_path": "tests/invalid_raw_comment_unclosed.lmx",
-      "sha256": "b8c7d5d2d262425e0ad5413312f5f87c5fa5d5edc23fc1272f311fc380e0fd66",
+      "sha256": "b9c111eed42ad73546ba393e55f9318a5011dc0e13f93fb93ececfb4c9cf648d",
       "bytes": 18,
       "role": "p0-fixture",
       "origins": [
@@ -2105,7 +2165,17 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/invalid_raw_comment_unclosed.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "b8c7d5d2d262425e0ad5413312f5f87c5fa5d5edc23fc1272f311fc380e0fd66",
+      "original_import_bytes": 18,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmx",
+        "sha256": "b8c7d5d2d262425e0ad5413312f5f87c5fa5d5edc23fc1272f311fc380e0fd66"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/invalid_string_newline.lmx",
@@ -3534,7 +3604,7 @@
     {
       "path": "tests/parser/imported/01-old-worked/tests/raw_comment.lmx",
       "original_path": "tests/raw_comment.lmx",
-      "sha256": "193beea9af2f41c77ab2cfe445f22e7e6335ac9508af0063b015bca4e1589c84",
+      "sha256": "743bb029e704eab882a62119691327cc8350201542a2cb7e61ffa22cb5295e33",
       "bytes": 59,
       "role": "p0-fixture",
       "origins": [
@@ -3558,7 +3628,17 @@
           "root": "C:\\Nyasha_Planet\\lingvamyxa_prev",
           "path": "tests/raw_comment.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "193beea9af2f41c77ab2cfe445f22e7e6335ac9508af0063b015bca4e1589c84",
+      "original_import_bytes": 59,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/01-old-worked/tests/raw_comment.lmx",
+        "sha256": "193beea9af2f41c77ab2cfe445f22e7e6335ac9508af0063b015bca4e1589c84"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/01-old-worked/tests/raw_encoding_examples.lmx",
@@ -6201,7 +6281,7 @@
     {
       "path": "tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx",
       "original_path": "tests/p0_tree_contract/F_star_fence.lmx",
-      "sha256": "0c93a3558cfab190f1095e5c6dcd6c6b4344660b16832351298df548afc2df0e",
+      "sha256": "3688fb4bd0809d1ee8246eef1dbf1e5fa274beabf966901261e5a09fc953fd57",
       "bytes": 37,
       "role": "p0-fixture",
       "origins": [
@@ -6215,7 +6295,17 @@
           "root": "C:\\Nyasha_Planet\\L1",
           "path": "tests/p0_tree_contract/F_star_fence.lmx"
         }
-      ]
+      ],
+      "original_import_sha256": "0c93a3558cfab190f1095e5c6dcd6c6b4344660b16832351298df548afc2df0e",
+      "original_import_bytes": 37,
+      "revised_by": "tests/REVISION_2026-12-28.md",
+      "revision": "2026-12-28",
+      "source_revision_before_repair": {
+        "commit": "5765431c5ce716a83504a47b94ebfab9ed4a41fd",
+        "path": "tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx",
+        "sha256": "0c93a3558cfab190f1095e5c6dcd6c6b4344660b16832351298df548afc2df0e"
+      },
+      "execution": "NOT_RUN"
     },
     {
       "path": "tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.meta.txt",

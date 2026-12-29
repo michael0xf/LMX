@@ -1,0 +1,8 @@
+element_nest	../programs/element_nest.lm2	Probe\run	117	own: a nested step from an element held by value is read, stored into and added to, two levels; the other element and the Model keep theirs
+element_row	../programs/element_row.lm2	Probe\run	100	own: an element of an Array field of an element
+element_outer	../programs/element_outer.lm2	Probe\run	92	own: a step through a pointer field of an element leads to the copy that merge made for it
+element_call	../programs/element_call.lm2	Probe\run	32	own: a method of an element is called by a path; it works on the instance's own Out
+element_once	../programs/element_once.lm2	Probe\run	91	own: the index of a path is computed once, in a compound assignment too
+element_row_deep	../programs/element_row_deep.lm2	Probe\run	90	own: an element of an Array field two steps away, through a block and through a pointer field
+element_row_pointer	../programs/element_row_pointer.lm2	Probe\run	64	own: the same steps from a pointer and from an address in brackets
+element_of_pointers	../programs/element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at

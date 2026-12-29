@@ -21,6 +21,10 @@ Rule (fable_pc, 29 December 2026, from the author's words of 24 and 25 December,
 - The interpreter does the same by the same methods of `Arrays`.
 - Not here: a group handed to a pointer input (the rule's point 4).
 
+The count for point 4 (mac-finder, ed3dad70c, dev/k3-work/mac-finder/GROUP-TO-POINTER-INPUT.tsv): 270 groups written as an actual, 111 of them at an input that is or may be a pointer; by the text alone 15 are
+decided (2 constant and only read; 13 with a computed field, the receiver not decided), 96 are not, and no receiver that writes or keeps was found for certain. To be counted by the translator
+itself, which knows the TYPE of the input and the kind of the group (walk.lm2, `given_data`): a debug line over the table and the libraries, after 232.
+
 Judge: two runs in a loop give two addresses and two records; `sys.toLmx` of the method prints the text as it was after the run; a computed field in two Threads does not interfere; the 53 places
 green on both roads. The sentence for the book is written by fable_pc when the part is green.
 State: the rule and three programs; no code yet.

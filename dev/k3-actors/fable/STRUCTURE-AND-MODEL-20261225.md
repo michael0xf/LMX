@@ -320,3 +320,15 @@ by name again. By :1516 the book's answer is the matched record. No row of the a
 method given `@Model`'s own layout and a tier-1 candidate in one program; the view handed on twice; a store of the
 handed pointer into a graph field, 15 by words; a result `:@Model` of it, 15; a candidate without `y`, 15; a
 program with no such admission: its C and the kernel's ready C byte-equal.
+
+## 29 December 2026: a place with no candidate is read by the step by name, not refused (coder, slice 1a)
+
+The page's tier 3 says «not written yet» for a place whose candidate the translator cannot know (an Array element, a
+graph field, a result). coder asked to read such a place by the general step by name that finds the field once — the
+rule the author approved on 26 December, after this page: semantics en :1545 («A step by name through a place whose
+Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses
+the address it found») and :1547 (the type compared once; no route — the access fails and names the field and both
+types). In the kernel since 230 for `p :@`. **Agreed: it supersedes the refusal of tier 3.** Kept: found once for the
+TARGET the place holds (found again when the reference is turned); a field the target lacks fails at that access by
+name; position only where an admission proved the Model's layout at translation — the declared `@Model` alone proves
+nothing. Nothing run by me.

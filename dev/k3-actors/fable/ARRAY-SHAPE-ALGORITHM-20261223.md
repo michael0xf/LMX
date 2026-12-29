@@ -1,5 +1,8 @@
 # The one check of an Array's shape, for initialization and for assignment (fable_pc, 23 December 2026)
 
+> **READ FIRST (29 December 2026).** The premise of this page is wrong and the book's own sentence answers it. The author's text of 12.1.4, as it stood before our commit 6f79a698a of 23 December and as Opus restored it word for word (771ede25c): «Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. The length of a flat six-element Array alone does not imply the shape `[2][3]`.» Our commit had replaced the last sentence by its opposite. His «плоский из шести» of 23 December was said of his examples, written LISTS, some of them parted into groups by `;` — «Причём цитируемый-то список с безымянными структурами ещё и явно разделён на группы!!! А вы его сделали принятием плоского типа [6]int». A list has no TYPE; an Array has one and the TYPEs are compared. What stands of this page is in its LAST sections; the table of cases with typed sources of another rank is void.
+
+
 A design the author asked of me. Sources: finder, `dev/k3-work/finder/ARRAY-SHAPE-CHECK.md`; mac-finder,
 `dev/k3-work/mac-finder/AXES-LIMITS-20261223.md`; html/LMX_semantics.en.md 6.4, 12.1, 13 (:699, :1902-2017, :2346),
 read by me; `kernel/admission.lm2:156-347`, read by me; LMX_blog of 29 Nov, 1, 2 and 23 Dec; Astra's review,
@@ -261,8 +264,10 @@ the book and DECISIONS on 29 December (5d45266c5, 0ab340c60; #open-axes-accept-b
 typed Arrays. Step 4 («where either runs out of levels») does not apply to a typed source at all. The kernel takes
 these until 233: a fault, named in DECISIONS. mac-numbers counts first which of our programs hand a typed Array of
 another rank.
-**Not decided by his words, asked of him by me:** an open receiver of ONE axis from a typed Array of several,
-`u :[]int` ← `b :[2][3]int` (the kernel takes it today, length 6): is «наоборот всегда принимается» said of the same
-number of axes only?
+**`u :[]int` ← `b :[2][3]int` (the kernel takes it today, length 6): answered by the book, my question to him is
+withdrawn.** The restored 12.1.4 names exactly this pair: a pointer `@[]int` may point to a `[2][3]int`, which «retains
+both axes», and that «does not guarantee that the Arrays can be assigned to each other»; «Assignment checks the
+destination shape». With his «по одному совпадению числа элементов нельзя судить о размерности»: another number of axes
+is refused in an assignment, either way; «наоборот всегда принимается» is said of the same shape, open against written.
 **The lesson:** I generalised one sentence of his about a list into a rule for every source and called it «his
 general form». A general form is his only when he states it or confirms it for the kinds of things it covers.

@@ -1,0 +1,11 @@
+# d) Bad has no n (only m): p :@Model @Bad is a refusal in words by the book (the reading of p\n has no place); the expected entry is the refusal
+Model:
+    n :int 7
+    k :int 3
+Bad:
+    m :int 2
+Probe:
+    return: int
+    run:
+        p :@Model @Bad
+        return: p\n

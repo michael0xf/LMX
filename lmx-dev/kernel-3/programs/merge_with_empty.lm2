@@ -1,0 +1,12 @@
+# an empty group supplies nothing to a merge; of empty groups alone the merge is an empty Structure
+Box:
+    a :int 4
+    b :int 5
+Probe:
+    return: int
+    run:
+        one :lmx merge((), @Box)
+        two :lmx merge(@Box, ())
+        none :lmx merge((), ())
+        return: (cast: (int) length(one)) * 100 + (cast: (int) length(two)) * 10 + (cast: (int) length(none))
+end: Probe

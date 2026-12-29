@@ -1,0 +1,40 @@
+# the letter twin of nest_arg_run (haiku, 29 December 2026): the same program with the BookDriver of array_deref_operand_local_letter.lm2 at the end; entry -; expected 27
+# a method with a pointer input f(p :@Model) called with @Other: the read p\detail\n takes Other's 2 (not Model's 7); exit 27 = 2 * 10 + 7
+Model:
+    detail:
+        n :int 7
+Other:
+    detail:
+        n :int 2
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\detail\n
+Probe:
+    return: int
+    run:
+        return: Reader\get(@Other) * 10 + Model\detail\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

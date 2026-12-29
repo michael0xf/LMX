@@ -43,8 +43,10 @@ ENVLAUNCH=0
 # --list (27 December, speed; fable_pc, TOOL-START-COST-20261227.md, B1): every row is prepared, then ONE start of the tool translates them all by its list road
 # (tool.lm2 list_road: it reads its graph once and forks a child a case, --jobs places at once, 9 at most), then each product is compiled and run as before
 LISTROAD=0
+# --starts FILE (opus, 28 December 2026): the starts of this run against FILE, the starts of the last release (tools/lmx_dev/acceptance_starts.tsv)
+STARTS=""
 if [ "$#" -lt 3 ]; then
-    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--list] [--table FILE] [<case> …]" >&2
+    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--list] [--table FILE] [--starts FILE] [<case> …]" >&2
     exit 2
 fi
 shift 3
@@ -54,6 +56,7 @@ while [ "$#" -gt 0 ]; do
         --table) TABLE="$2"; shift 2 ;;
         --env-launch) ENVLAUNCH=1; shift ;;
         --list) LISTROAD=1; shift ;;
+        --starts) STARTS="$2"; shift 2 ;;
         *) CASES="$CASES $1"; shift ;;
     esac
 done
@@ -141,7 +144,7 @@ export LMX_CASE_PACKAGES
 # a row whose note begins `library: FOLDER;` (27 December, the examples' request through opus) names a folder of the checkout: prepare_case.sh copies
 # its whole tree beside the case (LMX_CASE_LIBRARY); the folder is from the checkout root
 LMX_CASE_LIBRARY=
-case "${5:-}" in "library: "*";"*) LMX_CASE_LIBRARY=${5#library: }; LMX_CASE_LIBRARY=${LMX_CASE_LIBRARY%%;*} ;; esac
+case "${5:-}" in "library: "*";"*|*"; library: "*";"*) LMX_CASE_LIBRARY=${5#*library: }; LMX_CASE_LIBRARY=${LMX_CASE_LIBRARY%%;*} ;; esac
 case "$LMX_CASE_LIBRARY" in ""|/*) ;; *) LMX_CASE_LIBRARY="$CHECKOUT/$LMX_CASE_LIBRARY" ;; esac
 export LMX_CASE_LIBRARY
 # the preparation of a case: prepare_case.sh with LMX_PREPARE set to the table's program (26 December: the one way)
@@ -161,6 +164,8 @@ mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
 # LMX_KEEP=0, the default (the usage above): what a green case does not keep goes when the case ends, however it ends
 drop_green() {
+    # c.sha: the C of the product without the lines that hold the lengths and hashes of its texts: two tables compared by it say which rows a new tool writes otherwise
+    [ ! -f "$folder/product/lmx.c" ] || grep -a -v '^/\* text ' "$folder/product/lmx.c" | sha256sum | cut -c1-64 > "$folder/c.sha"
     [ "${LMX_KEEP:-0}" = 0 ] || return 0
     # the C of these is read once more after the table, by win32_check.sh below
     case "$name" in callback|executor_mail|held_bytes|deadline_expiry) return 0 ;; esac
@@ -461,6 +466,25 @@ for prod_c in "$OUT"/*/product/lmx.c; do
     if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then prod_whole=$((prod_whole + 1)); else prod_compact=$((prod_compact + 1)); fi
 done
 echo "=== products of the table: $prod_whole start whole, $prod_compact start compact ($((prod_whole + prod_compact)) products)"
+# the start of every row, whole or compact, by the rule of the count above (opus, 28 December 2026): OUT/starts.tsv (row, whole|compact).
+# With --starts FILE, the rows that turned against that file (the last release's, beside the table) are told in one line each way.
+: > "$OUT/starts.tsv"
+for prod_c in "$OUT"/*/product/lmx.c; do
+    [ -f "$prod_c" ] || continue
+    row_of_product=$(basename "$(dirname "$(dirname "$prod_c")")")
+    if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then row_start=whole; else row_start=compact; fi
+    printf '%s\t%s\n' "$row_of_product" "$row_start" >> "$OUT/starts.tsv"
+done
+echo "=== starts of the rows: $(awk -F'\t' '$2 == "whole" { n++ } END { print n + 0 }' "$OUT/starts.tsv") whole, $(awk -F'\t' '$2 == "compact" { n++ } END { print n + 0 }' "$OUT/starts.tsv") compact (OUT/starts.tsv)"
+if [ -n "$STARTS" ]; then
+    if [ -f "$STARTS" ]; then
+        turned_up=$(awk -F'\t' 'FNR == NR { if ($0 !~ /^#/) release[$1] = $2; next } ($1 in release) && release[$1] == "compact" && $2 == "whole" { printf "%s ", $1 }' "$STARTS" "$OUT/starts.tsv")
+        turned_down=$(awk -F'\t' 'FNR == NR { if ($0 !~ /^#/) release[$1] = $2; next } ($1 in release) && release[$1] == "whole" && $2 == "compact" { printf "%s ", $1 }' "$STARTS" "$OUT/starts.tsv")
+        echo "=== starts against $STARTS: turned compact to whole: $(printf '%s' "$turned_up" | wc -w) rows [$turned_up]; turned whole to compact: $(printf '%s' "$turned_down" | wc -w) rows [$turned_down]"
+    else
+        echo "=== starts: no file $STARTS to compare with"
+    fi
+fi
 # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
 numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
 echo "refusals told by the number alone: $numonly"

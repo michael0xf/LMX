@@ -1,0 +1,16 @@
+# a method with a pointer input f(p :@Model) called with @Other: the read p\detail\n takes Other's 2 (not Model's 7); exit 27 = 2 * 10 + 7
+Model:
+    detail:
+        n :int 7
+Other:
+    detail:
+        n :int 2
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\detail\n
+Probe:
+    return: int
+    run:
+        return: Reader\get(@Other) * 10 + Model\detail\n

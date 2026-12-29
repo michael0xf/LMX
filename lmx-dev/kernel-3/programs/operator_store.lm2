@@ -1,0 +1,27 @@
+# `sys.operators` is this actor's Array of registered operators (plan 48 (a)): a length of 0 before anything is registered, grown by `sys.resize` and written by
+# `[at] :=` as the registration of LMX_Fn_Receivers does, and kept between calls. 0, or the number of the first part that is wrong
+First:
+    v :int 7
+Second:
+    v :int 8
+Table:
+    one :@
+    return: int
+    add_one:
+        at :size_t length(sys.operators)
+        sys.resize(sys.operators, at + 1U)
+        sys.operators[at] := one
+        return: (cast: (int) at)
+Probe:
+    return: int
+    run:
+        if: length(sys.operators) != 0U
+            return: 1
+        if: Table\add_one(@First) != 0
+            return: 2
+        if: Table\add_one(@Second) != 1
+            return: 3
+        if: length(sys.operators) != 2U
+            return: 4
+        return: 0
+Probe\run()

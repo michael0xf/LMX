@@ -1,0 +1,11 @@
+# a method whose result is a pointer to an Array of pointers, its address taken: its prototype and its thunk are C (found by the library Mix on 232K)
+Vec:
+    return: @[]@
+    create:
+        return: (copy(()))
+---
+Probe:
+    return: int
+    run:
+        f :@ @(Vec\create)
+        return: 7

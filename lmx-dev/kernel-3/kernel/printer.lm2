@@ -26,6 +26,8 @@ immutable:
             declaration :int 14
             # a glued TYPE standing as a value: the Structure of its parts, named by that very Structure (a bare word is named by itself the same way)
             composite :int 15
+            # a slot that holds no value: a state of the Structure itself, and no omission, which is a record (LMX_semantics :3358, «empty slots»)
+            empty :int 16
         ---
         arena_slot_to_ref_byte:
             arena :@KernelArena
@@ -906,6 +908,42 @@ immutable:
             arena :@KernelArena
             place :@@
             return: int
+            # 1 where the place holds a group in brackets of written fields, `(value :int 2)`, `(4 5)`, `(x :int n + 1, 7)`: records, literals, declarations and such groups. One
+            # field alone is a group where it is named: a bare value in brackets is that value (LMX_semantics, expression and array boundaries)
+            written_group:
+                if: field() != Printer\field\group
+                    return: 0
+                node :@KernelLmx (cast: (@KernelLmx) place@)
+                while: length(node) = 1U && Printer\arena_place\field(arena (cast: (@@) node\storage)) = Printer\field\group
+                    node := (cast: (@KernelLmx) ((cast: (@@) node\storage))[0])
+                if: Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                fields :size_t 0U
+                named :size_t 0U
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind = Printer\field\comment || kind = Printer\field\mark || kind = Printer\field\string_mark
+                        at := at + 1U
+                        continue
+                    if: kind = Printer\field\group
+                        if: Printer\arena_place\written_group(arena cells + at) = 0
+                            return: 0
+                    else:
+                        if: kind != Printer\field\record && kind != Printer\field\literal && kind != Printer\field\declaration
+                            return: 0
+                        if: kind != Printer\field\literal
+                            named := named + 1U
+                    fields := fields + 1U
+                    at := at + 1U
+                return: (cast: (int) (fields > 1U || named != 0U))
+            # 1 where the place holds a group in brackets with nothing in it, `()`; a call without inputs, `f()`, has a head and is none
+            empty_group:
+                held :@byte (cast: (@byte) place@)
+                if: held = 0 || Records\value\type_of(held) != Types\arena_to_ref_lmx\structure(arena) || length((cast: (@KernelLmx) held)) != 0U
+                    return: 0
+                return: (cast: (int) (Names\arena_slot\lookup(arena place) = 0))
             # what the field of a slot is
             field:
                 # THE ANSWER REMEMBERED (fable_pc and Opus, 24 December): the kind is a pure answer of the slot, the value in it, that value's TYPE, the relation of

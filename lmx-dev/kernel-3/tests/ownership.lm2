@@ -1004,7 +1004,8 @@ OwnershipCheck:
             while: scenario < 6
                 size_t: room := 0U, refused := 0U
                 result :int 0
-                while: room <= 2048U
+                # 4096: the first TYPE an actor's arena makes lays a table of about 216 bytes where a row of 24 stood
+                while: room <= 4096U
                     result := canonical_scenario_room\run(canonical scenario room)
                     if: result != 0
                         break

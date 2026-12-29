@@ -1,0 +1,8 @@
+# a computed field of a group inside a written group is refused by words on both roads (a debt of the kernel, not a rule of the language)
+Probe:
+    return: int
+    run:
+        n :int 6
+        one :lmx copy((a :int 1; (b :int n + 1; c :int 2)))
+        return: (cast: (int) length(one)) + 40
+end: Probe

@@ -24,27 +24,36 @@ ConversionCheck:
         # the arithmetic pairs have no row of the table: the rule answers them (haiku, 23 December 2026). What leaves int is
         # the row that forbids it to void, and nothing else: the newest row of int leads to void
         roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-        from_row :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index int_type)
-        if: from_row = 0
+        rows :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
+        at :size_t RowTable\table_to_size_t\counted(rows)
+        newest :long -1L
+        while: at > 0U && newest < 0L
+            at := at - 1U
+            left :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U at 0U)
+            if: left@ = (cast: (@) int_type)
+                newest := (cast: (long) at)
+        if: newest < 0L
             return: 20
-        from_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) from_row\storage)
-        newest :@KernelLmx (cast: (@KernelLmx) from_fields\value)
-        newest_fields :@KernelConversionFields (cast: (@KernelConversionFields) newest\storage)
-        if: newest_fields\to != void_type
+        right :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U (cast: (size_t) newest) 1U)
+        if: right@ != (cast: (@) void_type)
             return: 21
-        if: ConversionTable\row\find(arena int_type int_type) != 0
+        if: ConversionTable\row\find(arena int_type int_type) >= 0L
             return: 22
-        if: ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index long_type) != 0
-            return: 23
-        if: ConversionTable\row\find(arena int_type long_type) != 0
+        at := RowTable\table_to_size_t\counted(rows)
+        while: at > 0U
+            at := at - 1U
+            from_cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U at 0U)
+            if: from_cell@ = (cast: (@) long_type)
+                return: 23
+        if: ConversionTable\row\find(arena int_type long_type) >= 0L
             return: 6
         if: ConversionTable\admits\allowed(arena int_type long_type) != 1
             return: 7
-        if: ConversionTable\row\find(arena void_type int_type) = 0
+        if: ConversionTable\row\find(arena void_type int_type) < 0L
             return: 8
         if: ConversionTable\admits\allowed(arena int_type missing) != 0
             return: 9
-        if: ConversionTable\row\find(arena missing int_type) != 0
+        if: ConversionTable\row\find(arena missing int_type) >= 0L
             return: 10
         if: ConversionTable\admits\allowed(arena void_type int_type) != 0
             return: 11
@@ -72,7 +81,7 @@ ConversionCheck:
             return: 18
         if: ConversionTable\admits\allowed(arena int_type uchar_type) != 1 || ConversionTable\admits\allowed(arena uchar_type int_type) != 1
             return: 19
-        if: ConversionTable\row\find(arena int_type uchar_type) != 0
+        if: ConversionTable\row\find(arena int_type uchar_type) >= 0L
             return: 24
         # the rows of an address, written with the bare pointer of the closed set: an address into a size_t, a size_t into an address, and no other (neither an int into an address nor an address into an int has a row, an
         # address into a uchar or a long has none)
@@ -117,7 +126,7 @@ ConversionCheck:
         (long_fields\bytes)@ := int_width + int_width
         if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 0
             return: 28
-        if: ConversionTable\row\find(arena int_type long_type) != 0 || ConversionTable\row\find(arena long_type int_type) != 0
+        if: ConversionTable\row\find(arena int_type long_type) >= 0L || ConversionTable\row\find(arena long_type int_type) >= 0L
             return: 29
         if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
             return: 30

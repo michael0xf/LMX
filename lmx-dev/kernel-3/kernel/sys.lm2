@@ -242,6 +242,24 @@ immutable:
                 c.abort()
                 return: 0
         ---
+        # `sys.operators` (LMX_semantics 6.2; OPERATOR_REGISTRATION_MIGRATION): this actor's Array of registered operators, references to records of `operation` and
+        # `template`. One per actor, held by its arena, made empty at the first naming, so a read of its length alone gives 0. A program names it with no call
+        # (walk.lm2 writes the call)
+        operator_table:
+            arena :@KernelArena
+            return: @KernelLmx
+            operator_table:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+                if: table = 0
+                    shape :@KernelLmx Builder\arena_element_count_to_ref_lmx\array(arena Literal\arena_spelled\system(arena "lmx") 1U 0)
+                    if: shape != 0
+                        table := Arrays\arena_description_parent_count_source\create(arena shape 0 0U 0)
+                    (roots\operators)@ := table
+                if: table = 0
+                    Platform\text\warn("sys.operators: memory is short")
+                    c.abort()
+                return: table
         # `sys.capacity(S)` (the page's table; LMX_semantics :2142 and the section on Arrays): a dynamic Array's capacity, its length where no reserve is recorded; a fixed Array has none,
         # so the program is stopped by words, as `sys.priority` stops it
         capacity:

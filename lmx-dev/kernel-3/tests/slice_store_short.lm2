@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# a list of two into three places: refused as the program runs
+Probe:
+    return: int
+    run:
+        a :[]int [1 2 3 4 5]
+        a[0:3] := [1 2]
+        return: 9

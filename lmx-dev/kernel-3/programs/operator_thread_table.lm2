@@ -1,0 +1,60 @@
+# A made Thread starts with a copy of its maker's `sys.operators` and nothing is shared afterwards: the child counts the two records registered before it was
+# made, adds one of its own and counts three, and the maker still counts two. 0, or the number of the first part that is wrong
+First:
+    v :int 7
+Counting:
+    table:
+        return: int
+        count:
+            return: (cast: (int) length(sys.operators))
+        add_one:
+            at :size_t length(sys.operators)
+            sys.resize(sys.operators, at + 1U)
+            sys.operators[at] := sys.operators[0]
+            return: (cast: (int) length(sys.operators))
+Got:
+    one :int 0
+    two :int 0
+    first:
+        v :int
+        put:
+            Got\one := v
+    second:
+        v :int
+        put:
+            Got\two := v
+Probe:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        Probe\n := Probe\n + 1
+        if: Probe\n = 1
+            sys.resize(sys.operators, 2U)
+            sys.operators[0] := @First
+            sys.operators[1] := @First
+            Probe\worker := sys.thread(@Counting)
+            asked :@ Probe\worker
+            post:
+                ask:
+                    asked\table\count()
+                answer:
+                    Got\first\put
+            ---
+            ---
+                post:
+                    ask:
+                        asked\table\add_one()
+                    answer:
+                        Got\second\put
+            ---
+        if: Probe\n < 400 && (Got\one = 0 || Got\two = 0)
+            sys.endturn()
+        if: Got\one != 2
+            return: 1
+        if: Got\two != 3
+            return: 2
+        if: length(sys.operators) != 2U
+            return: 3
+        return: 0
+Probe\go()

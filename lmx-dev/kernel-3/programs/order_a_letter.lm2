@@ -1,0 +1,36 @@
+# the letter twin of order_a_run (haiku, 29 December 2026): the same program with the BookDriver of array_deref_operand_local_letter.lm2 at the end; entry -; expected 9
+# a) Scrambled has the same fields in another order: p :@Model @Scrambled, p\n holds Scrambled's n, which is 9 (not the layout of Model); expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Scrambled
+        return: p\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

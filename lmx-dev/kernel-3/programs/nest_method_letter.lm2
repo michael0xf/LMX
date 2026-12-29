@@ -1,0 +1,42 @@
+# the letter twin of nest_method_run (haiku, 29 December 2026): the same program with the BookDriver of array_deref_operand_local_letter.lm2 at the end; entry -; expected 37
+# a method of a nested structure called through a reference: p\detail\read() runs in Other's detail (3, not Model's 7); exit 37 = 3 * 10 + 7
+Model:
+    detail:
+        n :int 7
+        return: int
+        read:
+            return: n
+Other:
+    detail:
+        n :int 3
+        return: int
+        read:
+            return: n
+Probe:
+    return: int
+    run:
+        p :@Model @Other
+        return: p\detail\read() * 10 + Model\detail\read()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

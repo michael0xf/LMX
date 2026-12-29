@@ -1,0 +1,17 @@
+# admit_c1_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
+Model:
+    s:
+        n :int 7
+Other:
+    s:
+        n :int 1
+Bad:
+    s:
+        m :int 2
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @Other
+        return: p\s\n
+end: Probe

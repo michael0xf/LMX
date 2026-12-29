@@ -1,0 +1,12 @@
+# place: docs/spec/comparision/perl_comparison/P22_comparision.md:56 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in `run`
+# expected 73: the written field is the local `initial` (3), computed at the run (rule 1); 3 + 70
+Counter:
+    value :int 0
+Probe:
+    return: int
+    run:
+        initial :int 3
+        first :@Counter
+        first := (merge(@Counter, (value :int initial)))
+        return: first\value + 70
+end: Probe

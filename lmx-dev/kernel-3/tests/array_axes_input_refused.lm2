@@ -1,0 +1,14 @@
+# array_axes_input_refused: a [2][3]int Array a is given where Take takes [3][2]int; refused by the translator (refused:15)
+include: "<stddef.h>"
+Take:
+    v :[3][2]int
+    return: int
+    take:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2][3]int [11 12 13 14 15 16]
+        return: Take\take(a)
+end: Probe

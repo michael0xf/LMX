@@ -1,0 +1,11 @@
+# two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
+Model:
+    a :int 1
+Probe:
+    return: int
+    run:
+        xs :[1]Model
+        ys :[1]Model
+        (xs ys) := (ys xs)
+        return: xs[0]\a
+end: Probe

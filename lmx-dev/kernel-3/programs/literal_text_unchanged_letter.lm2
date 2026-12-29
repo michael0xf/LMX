@@ -1,0 +1,39 @@
+# group-literal (232), item 6 (mac-opus): the same method called twice, with a computed field for different n: the second answer does not depend on the first, and the group Leaf keeps its value
+# expected 150: first = 6 + 1 = 7 (kept after the second call), second = 8 + 1 = 9, Leaf\value = 1; 7 * 20 + 9 + 1
+Leaf:
+    value :int 1
+Maker:
+    n :int
+    return: @
+    make:
+        return: (merge(@Leaf, (value :int n + 1)))
+Probe:
+    return: int
+    run:
+        one :lmx Maker\make(6)
+        two :lmx Maker\make(8)
+        first :@int (cast: (@int) one[0])
+        second :@int (cast: (@int) two[0])
+        return: first@ * 20 + second@ + Leaf\value
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

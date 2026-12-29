@@ -1,0 +1,18 @@
+# the root of a copy of a Model written under `independent` has no parent, another qualifier between them or not (LMX_semantics 9.3.3; the case of Astra); nor has a copy of a plain Model whose code uses nothing above it
+Owner:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+        const:
+            Held:
+                n :int 5
+    Plain:
+        n :int 3
+    return: int
+    run:
+        a :@Model (merge(@Model, ()))
+        b :@Held (merge(@Held, ()))
+        c :@Plain (merge(@Plain, ()))
+        return: (cast: (int) (parent((cast: (@KernelLmx) a)) = 0)) * 100 + (cast: (int) (parent((cast: (@KernelLmx) b)) = 0)) * 50 + (cast: (int) (parent((cast: (@KernelLmx) c)) = 0)) * 20 + a\n
+end: Owner

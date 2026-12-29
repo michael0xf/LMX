@@ -1,0 +1,22 @@
+# the interpreted twin of nest_method_run: exit 37 = 3 * 10 + 7
+Model:
+    detail:
+        n :int 7
+        return: int
+        read:
+            return: n
+Other:
+    detail:
+        n :int 3
+        return: int
+        read:
+            return: n
+p :@Model 0
+p := @Other
+v :int p\detail\read() * 10 + Model\detail\read()
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

@@ -1,0 +1,40 @@
+# group-literal (232), item 4: copy((value :int 0)) in a loop, as in docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx:85-100
+# expected 170: lap 1 gets its own record, set to 7; lap 2 gets a fresh record of 0; the two records differ (rules 2, 3): 7 * 10 + 0 + 100
+Probe:
+    return: int
+    run:
+        first :@int
+        second :@int
+        turn :int 0
+        while: turn < 2
+            position :@ (copy((value :int 0)))
+            cell :@int (cast: (@int) position[0])
+            if: turn = 0
+                first := cell
+                cell@ := 7
+            if: turn = 1
+                second := cell
+            turn := turn + 1
+        return: first@ * 10 + second@ + (cast: (int) (first != second)) * 100
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

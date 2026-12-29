@@ -1,0 +1,19 @@
+# the interpreted twin of nest_arg_run: exit 27 = 2 * 10 + 7
+Model:
+    detail:
+        n :int 7
+Other:
+    detail:
+        n :int 2
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\detail\n
+v :int Reader\get(@Other) * 10 + Model\detail\n
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

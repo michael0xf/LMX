@@ -1,0 +1,25 @@
+# the failure of the second member: the first is computed, what follows is not
+May:
+    a :int
+    return: int
+    fail:
+        throws: Bad
+        if: a < 0
+            throw: Bad()
+        return: a + 1
+Asked:
+    v :int
+    return: int
+    go:
+        int:
+            x := May\fail(v + 2)
+            y := May\fail(v)
+        return: x + y
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) * 10 + Asked\go(-1)
+end: Probe

@@ -1,0 +1,14 @@
+# admit_c1_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; p pointer, p := @Other (a pointer to a compatible group)
+Model:
+    n :int 7
+Other:
+    n :int 1
+Bad:
+    m :int 2
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @Other
+        return: p\n
+end: Probe

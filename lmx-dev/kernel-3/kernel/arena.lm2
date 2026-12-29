@@ -30,7 +30,6 @@ immutable:
                 arena\mark_used := 0U
                 arena\mark_owned := 0U
                 arena\pages := 0
-                arena\grown := 0U
                 arena\binds := 0U
                 arena\prototyped := 0
                 arena\memo := 0
@@ -59,12 +58,46 @@ immutable:
                 arena\code_hidden := 0
                 arena\lent := 0
                 arena\journal := 0
+                arena\names_slots := 0
+                arena\names_mask := 0U
+                arena\names_behind := 0
                 return: arena
         ---
-        # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of
-        # the last one is less than this
-        growth:
-            cap :size_t 16777216U
+        # the size of every chunk after an arena's first, and the size from which a chunk's bytes are the system's and not the C library's (fable_pc, 28 December:
+        # beyond its live data a process keeps one chunk an arena, and what is freed does not stay with it)
+        chunks:
+            system :size_t 65536U
+            # the room left empty before and after the bytes of a chunk, inside what the system gives: the address one past a chunk, and the one where its bytes
+            # begin, are no other block's (a value is asked by the word before its address, so without it the arena claims the block that lies right after the chunk)
+            spare :size_t 16U
+        ---
+        chunk_bytes:
+            capacity :size_t
+            return: @byte
+            take:
+                asked :size_t capacity + 2U * Arena\chunks\spare
+                made :@byte 0
+                if: asked >= Arena\chunks\system
+                    made := (cast: (@byte) Platform\pages_bytes\take(asked))
+                else:
+                    made := Memory\bytes\allocate(asked)
+                if: made = 0
+                    return: 0
+                return: made + Arena\chunks\spare
+        ---
+        chunk_bytes_capacity:
+            bytes :@byte
+            capacity :size_t
+            return: int
+            give:
+                if: bytes = 0
+                    return: 0
+                asked :size_t capacity + 2U * Arena\chunks\spare
+                taken :@byte bytes - Arena\chunks\spare
+                if: asked >= Arena\chunks\system
+                    return: Platform\pages_address_bytes\give((cast: (@) taken) asked)
+                Memory\address\free(taken)
+                return: 0
         ---
         arena_count_alignment:
             arena :@KernelArena
@@ -72,6 +105,31 @@ immutable:
             return: @byte
             allocate:
                 return: Arena\arena_count_alignment_owner_behind\allocate(arena count alignment 0 0U)
+        ---
+        # After a normal allocation, advance the same cursor by as
+        # many equal strides as fit. No collective owner, padding after the
+        # last value, or change to the chunk policy.
+        consecutive:
+            arena :@KernelArena
+            size_t: stride limit
+            return: size_t
+            more:
+                tail :@KernelChunk arena\last
+                if: arena\run != 0
+                    tail := arena\eternal_last
+                if: tail = 0 || tail\own != 0 || stride = 0U
+                    return: 0U
+                top :size_t tail\capacity
+                if: tail\owned != 0U
+                    top := top - top % sizeof(@) - tail\owned * sizeof(KernelOwned)
+                if: top <= tail\used
+                    return: 0U
+                count :size_t (top - tail\used) / stride
+                if: count > limit
+                    count := limit
+                tail\used += count * stride
+                arena\allocated += count
+                return: count
         ---
         arena_count_alignment_owner_behind:
             arena :@KernelArena
@@ -115,28 +173,22 @@ immutable:
                             return: available
                         ---
                 ---
-                # each next ordinary chunk holds twice what the last ordinary one does, up to the cap: the chains then have few members, and finding the chunk of an address
-                # by walking them is short for any reader. The first is the arena's own size, so a Thread or a Message of little data pays nothing; a chunk made for one
-                # large object is no step of this growth
+                # a Thread or a Message of little data takes its own size once; an arena that grows by itself then takes equal chunks
+                # WHAT IS LARGE stays as it was (more than the arena's own size): such a chunk is its object's alone and goes back with it (release of fifth)
                 capacity :size_t arena\chunk_size
                 if: large != 0
                     capacity := count + extra
                 else:
-                    if: arena\grown >= capacity
-                        capacity := arena\grown
-                        if: capacity < Arena\growth\cap
-                            capacity := capacity * 2U
-                        if: capacity > Arena\growth\cap
-                            capacity := Arena\growth\cap
-                        ---
-                    ---
+                    # the system is asked for a chunk of exactly its own size: the two spare rooms stand inside it
+                    if: capacity = Arena\chunks\system || ((arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system)
+                        capacity := Arena\chunks\system - 2U * Arena\chunks\spare
                 if: capacity < count + extra
                     capacity := count + extra
                 chunk :@KernelChunk
                 chunk := Memory\count_size\allocate(1U sizeof(KernelChunk))
                 if: chunk = 0
                     return: 0
-                bytes :@byte Memory\bytes\allocate(capacity)
+                bytes :@byte Arena\chunk_bytes\take(capacity)
                 if: bytes = 0
                     Memory\address\free(chunk)
                     return: 0
@@ -149,11 +201,9 @@ immutable:
                 chunk\owned := 0U
                 result :@byte Arena\arena_count_alignment_owner_behind\chunk\take(chunk)
                 if: result = 0
-                    Memory\address\free(bytes)
+                    Arena\chunk_bytes_capacity\give(bytes capacity)
                     Memory\address\free(chunk)
                     return: 0
-                if: large = 0
-                    arena\grown := capacity
                 # THE CHUNK OF A LARGE OBJECT STANDS BEFORE THE OTHERS, as a joined chunk does: the open chunk stays the last one and its room is not left behind.
                 # A rewind and a revert free what came to stand before the chunk that was first at their point
                 if: large != 0 && tail != 0
@@ -293,7 +343,7 @@ immutable:
                 while: arena\first != arena\mark_first
                     chunk := arena\first
                     arena\first := chunk\next
-                    Memory\address\free(chunk\bytes)
+                    Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
                     Memory\address\free(chunk)
                 if: dropped != 0
                     reindex()
@@ -344,25 +394,20 @@ immutable:
                     arena\last := previous
                 if: arena\eternal_last = chunk
                     arena\eternal_last := previous
-                Memory\address\free(chunk\bytes)
+                # Only this chunk left. Other chunks may cover the same page.
+                if: arena\pages != 0 && Arena\pages_chunk_to_int\leave(arena\pages chunk) != 0
+                    Arena\arena\reindex(arena)
+                Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
                 Memory\address\free(chunk)
-                Arena\arena\reindex(arena)
                 return: 0
         ---
         chunk:
             chunk :@KernelChunk
             release:
-                # a chain of chunks goes back to the heap. The debug switch LMX_POISON_FREED (off by default) overwrites the bytes of each
-                # released chunk with 0xAA before the free, so that a read or a write after a release shows in a run (the executor's close
-                # touched a freed arena that way until the repair of 17 December)
-                poison :int 0
-                if: Platform\name\environment("LMX_POISON_FREED") != 0
-                    poison := 1
+                # a chain of chunks goes back to the heap.
                 while: chunk != 0
                     next_chunk :@KernelChunk chunk\next
-                    if: poison != 0
-                        c.memset(chunk\bytes 170 chunk\capacity)
-                    Memory\address\free(chunk\bytes)
+                    Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
                     Memory\address\free(chunk)
                     chunk := next_chunk
         ---
@@ -427,9 +472,9 @@ immutable:
             chunk :@KernelChunk
             return: size_t
             pages:
-                # the 4 KiB pages that its bytes and their end cover
+                # the 64 KiB granules that its bytes and their end cover
                 start :uintptr_t (cast: (uintptr_t) chunk\bytes)
-                return: (cast: (size_t) (((start + chunk\capacity) >> 12U) - (start >> 12U))) + 1U
+                return: (cast: (size_t) (((start + chunk\capacity) >> 16U) - (start >> 16U))) + 1U
             ---
         head_to_size_t:
             head :@KernelChunk
@@ -460,8 +505,8 @@ immutable:
             pages :@KernelPages
             chunk :@KernelChunk
             enter:
-                uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 12U
-                while: page <= (start + chunk\capacity) >> 12U
+                uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 16U
+                while: page <= (start + chunk\capacity) >> 16U
                     slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                     while: pages\keys[slot] != 0U
                         slot := (slot + 1U) & pages\mask
@@ -470,6 +515,35 @@ immutable:
                     pages\count := pages\count + 1U
                     page += 1U
                 ---
+        ---
+        pages_chunk_to_int:
+            pages :@KernelPages
+            chunk :@KernelChunk
+            return: int
+            # Delete by both page and chunk, closing the probe chain across
+            # the gap. A missing entry asks the caller to rebuild the index.
+            leave:
+                uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 16U
+                mask :size_t pages\mask
+                while: page <= (start + chunk\capacity) >> 16U
+                    gap :size_t Arena\page_shift_to_size_t\slot(page pages\shift mask)
+                    while: pages\keys[gap] != 0U && (pages\keys[gap] != page || pages\chunks[gap] != chunk)
+                        gap := (gap + 1U) & mask
+                    if: pages\keys[gap] = 0U
+                        return: 1
+                    scan :size_t (gap + 1U) & mask
+                    while: pages\keys[scan] != 0U
+                        home :size_t Arena\page_shift_to_size_t\slot(pages\keys[scan] pages\shift mask)
+                        if: ((scan - home) & mask) >= ((scan - gap) & mask)
+                            pages\keys[gap] := pages\keys[scan]
+                            pages\chunks[gap] := pages\chunks[scan]
+                            gap := scan
+                        scan := (scan + 1U) & mask
+                    pages\keys[gap] := 0U
+                    pages\chunks[gap] := 0
+                    pages\count := pages\count - 1U
+                    page += 1U
+                return: 0
         ---
         arena_chunk:
             arena :@KernelArena
@@ -570,7 +644,7 @@ immutable:
                     if: walked = 0
                         walked := Arena\head_address_count_to_ref_KernelChunk\find(arena\eternal_first address count)
                     return: walked
-                uintptr_t: at := (cast: (uintptr_t) address), page := at >> 12U
+                uintptr_t: at := (cast: (uintptr_t) address), page := at >> 16U
                 slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                 while: pages\keys[slot] != 0U
                     if: pages\keys[slot] = page
@@ -583,18 +657,30 @@ immutable:
                     slot := (slot + 1U) & pages\mask
                 return: 0
             ---
+        arena_address_count_to_ref_KernelChunk_any:
+            arena :@KernelArena
+            address :@byte
+            count :size_t
+            return: @KernelChunk
+            find:
+                # the arena of the current Thread answers by its page index; any other one is walked by its chains
+                if: arena = 0 || address = 0
+                    return: 0
+                current :@KernelLmx Thread\ref_lmx\current()
+                if: current != 0 && Thread\item_to_ref_KernelArena\arena(current) = arena
+                    return: Arena\arena_address_count_to_ref_KernelChunk\probe(arena address count)
+                chunk :@KernelChunk Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\first)) address count)
+                if: chunk = 0
+                    chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\eternal_first)) address count)
+                return: chunk
+        ---
         arena_address_count:
             arena :@KernelArena
             address :@byte
             count :size_t
             return: int
             owns:
-                # asked by any reader: a walk of both chains
-                if: arena = 0 || address = 0
-                    return: 0
-                if: Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\first)) address count) != 0
-                    return: 1
-                return: (cast: (int) (Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\eternal_first)) address count) != 0))
+                return: (cast: (int) (Arena\arena_address_count_to_ref_KernelChunk_any\find(arena address count) != 0))
             held:
                 return: (cast: (int) (Arena\arena_address_count_to_ref_KernelChunk\probe(arena address count) != 0))
             ---
@@ -614,9 +700,7 @@ immutable:
                 if: arena = 0 || address = 0
                     return: 0
                 chunk :@KernelChunk
-                chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\first)) address 0U)
-                if: chunk = 0
-                    chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@(arena\eternal_first)) address 0U)
+                chunk := Arena\arena_address_count_to_ref_KernelChunk_any\find(arena address 0U)
                 if: chunk = 0
                     return: 0
                 return: Arena\chunk_address_to_ref_KernelOwned\find(chunk address)

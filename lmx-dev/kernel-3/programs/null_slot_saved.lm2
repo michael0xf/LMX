@@ -1,0 +1,17 @@
+# sys.toLmx saves the null slots of a Structure (docs/spec/kernel-implementation 8): what is read back has the same length and the same empty slots
+Record:
+    a :int 4
+    b :int 5
+Probe:
+    import: @layout
+    return: int
+    run:
+        sys.resize(@Record, 4)
+        held :lmx @Record
+        held[3] := held[0]
+        text :@KernelLmx sys.toLmx(@Record)
+        if: text = 0
+            return: 77
+        again :lmx sys.fromLmx(text)
+        return: (cast: (int) length(again)) * 10 + (cast: (int) (again[2] = 0)) + (cast: (int) (held[2] = 0)) * 2
+end: Probe

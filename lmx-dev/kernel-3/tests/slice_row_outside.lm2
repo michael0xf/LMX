@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# a row beyond the Array: refused as the program runs
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        i :int 2
+        r :[]int a[i][:]
+        return: 9

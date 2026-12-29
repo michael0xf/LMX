@@ -196,8 +196,8 @@ immutable:
             run:
                 # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
                 # here and nowhere before
-                # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
-                # arena is gone
+                # Settling a child can call Exchange by address. Its entry reads the current Thread's program graph.
+                # Keep the root current until its children have settled, then leave before releasing its arena.
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
                 if: arena != 0
@@ -206,14 +206,16 @@ immutable:
                     if: arena\exchange != 0
                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
                         turned(thread, 2)
-                Thread\item_to_int\leave(thread)
                 if: arena = 0
+                    Thread\item_to_int\leave(thread)
                     return: result
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
                 # the Threads the root still holds are stopped and settled before the arenas they stand in go
                 if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0
+                    Thread\item_to_int\leave(thread)
                     Platform\text\line("the program ends with a Thread of its own still at work: its memory is not given back")
                     return: result
+                Thread\item_to_int\leave(thread)
                 Ownership\arena\release(arena)
                 if: canonical != 0
                     Ownership\arena\release(canonical)

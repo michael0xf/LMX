@@ -1,0 +1,14 @@
+# an input with a default that is a pointer: Reader\get() takes its default @Other (4, not Model's 7); exit 47 = 4 * 10 + 7
+Model:
+    n :int 7
+Other:
+    n :int 4
+Reader:
+    q :@Model @Other
+    return: int
+    get:
+        return: q\n * 10
+Probe:
+    return: int
+    run:
+        return: Reader\get() + Model\n

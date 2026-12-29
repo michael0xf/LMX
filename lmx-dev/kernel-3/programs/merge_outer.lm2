@@ -1,0 +1,17 @@
+# a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keeps 2
+Out:
+    k :int 2
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        m\bump\run()
+        return: Out\k * 10 + m\n
+end: Probe

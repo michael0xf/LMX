@@ -1,0 +1,21 @@
+# two methods that name one outer Structure share its one copy
+Out:
+    k :int 2
+Model:
+    n :int 7
+    up:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+    down:
+        return: int
+        run:
+            return: Out\k
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        m\up\run()
+        return: m\down\run() * 10 + Out\k
+end: Probe

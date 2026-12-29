@@ -1,0 +1,37 @@
+# `u@` of a pointer to an Array of a written length, `u :@[3]int`, that is a method input: the Array it names is an operand of a sign in the method body. Expected: 77
+Offset:
+    u :@[3]int
+    return: int
+    of:
+        a :[3]int [10 20 30]
+        s :[3]int (u@ + a)
+        return: s[0] + s[2] * 2
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        b :[3]int [1 2 3]
+        t :int Offset\of(@b)
+        return: t
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

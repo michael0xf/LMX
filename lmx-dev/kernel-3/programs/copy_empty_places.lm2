@@ -1,0 +1,22 @@
+# the places where the library writes it: in brackets as an input, in a declaring block, in an assignment, as a result
+Given:
+    given :@
+    return: int
+    counted:
+        held :lmx given
+        return: (cast: (int) length(held)) + 1
+Fresh:
+    return: @
+    one:
+        return: (copy(()))
+Probe:
+    return: int
+    run:
+        @: a := 0, b := (copy(()))
+        a := (copy(()))
+        c :lmx a
+        d :lmx b
+        e :lmx Fresh\one()
+        sum :int (cast: (int) (length(c) + length(d) + length(e)))
+        return: Given\counted((copy(()))) * 40 + sum * 100 + (cast: (int) (a != b)) + (cast: (int) (a != 0)) * 2
+end: Probe

@@ -1,0 +1,21 @@
+# a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+Out:
+    k :int 2
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\bump\run()
+        x :int a\bump\run()
+        y :int b\bump\run()
+        return: x * 10 + y * 5 + Out\k
+end: Probe

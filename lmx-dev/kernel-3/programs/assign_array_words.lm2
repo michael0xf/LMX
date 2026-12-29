@@ -1,0 +1,11 @@
+# a Structure with an Array field is assigned: the field takes the elements (up to 232K the program stopped here by words)
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0] := Model
+        return: xs[0]\flat
+end: Probe

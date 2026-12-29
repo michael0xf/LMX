@@ -91,6 +91,9 @@ immutable:
                     if: signs != 0
                         state\template := Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
                 state\hold := Graph\arena_parent_count\create(arena 0 0U)
+                if: Reader\state_to_int_users\gathered(state) != 0
+                    Document\document_to_int\out_of_memory(document)
+                    return: document
                 memory_short :int 0
                 if: state\template != 0 && state\hold != 0
                     if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
@@ -347,6 +350,188 @@ immutable:
                     ops\index := 0U
                 Operations\list_to_int\release(list\ops)
                 list\ops := 0
+                return: 0
+        ---
+        state_to_int_users:
+            state :@ReadState
+            return: int
+            # THE OPERATORS OF THE ACTOR THAT READS: each record of `sys.operators` whose `operation` holds a method of a named Structure and whose `template`
+            # writes `left` and `right` both 1 puts the method's path, as a text spells it (`P\m`), into the table. 0, or 1 where memory is short or more than
+            # 256 are registered
+            gathered:
+                if: state\arena = 0 || state\arena\root = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
+                if: roots\operators = 0
+                    return: 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+                if: table = 0
+                    return: 0
+                entries :@@KernelLmx (cast: (@@KernelLmx) table\storage)
+                i :size_t 0U
+                while: i < length(table)
+                    record :@KernelLmx entries[i]
+                    i += 1U
+                    if: record = 0
+                        continue
+                    operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                    template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+                    if: operation = 0 || template = 0
+                        continue
+                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+                        continue
+                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
+                    if: path = 0
+                        continue
+                    if: state\users = 0
+                        state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                        if: state\users = 0
+                            return: 1
+                    known :size_t 0U
+                    while: known < state\user_count && state\users[known] != path
+                        known += 1U
+                    if: known < state\user_count
+                        continue
+                    if: state\user_count >= 256U
+                        return: 1
+                    state\users[state\user_count] := path
+                    state\user_count := state\user_count + 1U
+                return: 0
+        ---
+        state_record_to_ref_lmx:
+            state :@ReadState
+            record :@KernelLmx
+            name :@char
+            return: @KernelLmx
+            # the Structure or method that the field `name` of the record holds, 0 where it holds none
+            held:
+                cells :@@ (cast: (@@) record\storage)
+                i :size_t 0U
+                while: i < length(record)
+                    slot :@@ cells + i
+                    i += 1U
+                    bound :@KernelLmx Names\arena_slot\lookup(state\arena slot)
+                    if: bound = 0 || Printer\arena_name\composite(state\arena bound) != 0 || Printer\arena_name_word\equals(state\arena bound name) = 0
+                        continue
+                    value :@byte (cast: (@byte) slot@)
+                    if: value = 0
+                        return: 0
+                    if: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(state\arena)
+                        return: (cast: (@KernelLmx) value)
+                    address :@ (cast: (@@) value)@
+                    if: address = 0
+                        return: 0
+                    # a field declared with a method holds the address of its machine code: the method is the one that code was made from (NativeRows)
+                    if: Arena\arena_address\held_value(state\arena address) = 0
+                        return: NativeRows\arena_address_to_ref_lmx\coded(state\arena address)
+                    return: (cast: (@KernelLmx) address)
+                return: 0
+        ---
+        state_record_to_int:
+            state :@ReadState
+            form :@KernelLmx
+            name :@char
+            return: int
+            # the int that the field `name` of the form writes, -1 where the form writes none
+            side:
+                cells :@@ (cast: (@@) form\storage)
+                i :size_t 0U
+                while: i < length(form)
+                    slot :@@ cells + i
+                    i += 1U
+                    bound :@KernelLmx Names\arena_slot\lookup(state\arena slot)
+                    if: bound = 0 || Printer\arena_name\composite(state\arena bound) != 0 || Printer\arena_name_word\equals(state\arena bound name) = 0
+                        continue
+                    value :@byte (cast: (@byte) slot@)
+                    if: value = 0 || Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(state\arena)
+                        return: -1
+                    return: (cast: (@int) value)@
+                return: -1
+        ---
+        state_method_to_ref_lmx:
+            state :@ReadState
+            method :@KernelLmx
+            return: @KernelLmx
+            # the path of `method` as a text spells it, its name after the names of the Structures that hold it; 0 where a level has no name or it stands at the
+            # root (a root method is not written as a path: a part of its own)
+            path:
+                level :@KernelLmx method
+                total :size_t 0U
+                levels :size_t 0U
+                while: level != 0 && level\parent != 0 && levels < 64U
+                    word :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) level))
+                    if: word = 0 || Printer\arena_name\composite(state\arena word) != 0
+                        return: 0
+                    total += length(word) + 1U
+                    levels += 1U
+                    level := level\parent
+                if: levels < 2U
+                    return: 0
+                total -= 1U
+                spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch total 1U))
+                if: spelled = 0
+                    return: 0
+                at :size_t total
+                level := method
+                while: level != 0 && level\parent != 0
+                    part :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) level))
+                    at -= length(part)
+                    Memory\destination_source_count\copy(spelled + at (cast: (@char) part\storage) length(part))
+                    level := level\parent
+                    if: level != 0 && level\parent != 0
+                        at -= 1U
+                        spelled[at] := '\\'
+                return: Names\arena_bytes_count\intern(state\arena spelled total)
+        ---
+        state_at_stop_to_int_user:
+            state :@ReadState
+            size_t: at stop
+            return: int
+            # a registered user operator at `at`, its path written whole and not as a call, between two operands (LMX_semantics :621, :650): -1 where there is
+            # none, so the word is read as any other; 0, or 1 where the reading is refused
+            operator:
+                text :@char state\text
+                past :size_t at
+                going :int 1
+                while: going != 0
+                    next :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop past)
+                    going := 0
+                    if: next > past
+                        past := next
+                        if: past + 1U < stop && text[past] = '\\' && Scan\character\is_word_start_byte(text[past + 1U]) != 0
+                            past := past + 1U
+                            going := 1
+                name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+                if: name = 0
+                    return: -1
+                found :size_t 0U
+                while: found < state\user_count && state\users[found] != name
+                    found += 1U
+                if: found >= state\user_count
+                    return: -1
+                if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '\\' || text[past] = '@')
+                    return: -1
+                k :size_t past
+                while: k < stop && Text\value\is_horizontal_space(text[k]) != 0
+                    k += 1U
+                right :int 0
+                if: k < stop && Text\value\is_line_break(text[k]) = 0
+                    ahead_byte :char text[k]
+                    if: Scan\character\is_word_start_byte(ahead_byte) != 0 || Text\value\is_decimal_digit(ahead_byte) != 0 || ahead_byte = '"' || ahead_byte = '\'' || ahead_byte = '`' || ahead_byte = '(' || ahead_byte = '[' || ahead_byte = '@' || ahead_byte = '\\'
+                        right := 1
+                    if: (ahead_byte = '-' || ahead_byte = '!' || ahead_byte = '~' || ahead_byte = '+') && k + 1U < stop && Text\value\is_field_space(text[k + 1U]) = 0 && Text\value\is_line_break(text[k + 1U]) = 0 && text[k + 1U] != '='
+                        right := 1
+                ops :@OperationList state\open\ops
+                left :int (cast: (int) (ops\last != 0 && ops\waiting = 0))
+                if: left = 0 || right = 0
+                    return: -1
+                outcome :int Operations\list_name_to_int\infix(ops name)
+                if: outcome < 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: outcome != 0
+                    return: Reader\state_ops_to_int\refused(state ops outcome at)
+                state\open\mark := 1
+                state\at := past
                 return: 0
         ---
         state_list_index_to_int:
@@ -2012,6 +2197,10 @@ immutable:
                     return: address()
                 if: c != '.' && Text\value\is_sign(c) != 0
                     return: sign()
+                if: state\user_count != 0U && Scan\character\is_word_start_byte(c) != 0
+                    taken :int Reader\state_at_stop_to_int_user\operator(state at stop)
+                    if: taken >= 0
+                        return: taken
                 return: piece()
             # A disabled Structure (LMX_grammar 2.7 :626-632): the `#` glued stays in its name, `#skip:` or `#block: a b` with the fields as for any head, `#(a b)` or just `#`,
             # `#f(a)` a call, `#a[i]` an index. `#abc` with nothing that makes a Structure of it, and `#)`, are errors

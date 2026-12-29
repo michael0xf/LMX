@@ -1,0 +1,40 @@
+# group-literal (232), item 3: a written group in a loop: two laps give two addresses and two records; a write into one is not seen in the other
+# expected 159: keep (lap 1) and g (lap 2) differ, 1 * 100; keep's value stays 5, 5 * 10; g's value is 9 (rule 2, 3); 100 + 50 + 9
+Leaf:
+    value :int 1
+Probe:
+    return: int
+    run:
+        keep :@Leaf
+        g :@Leaf
+        turn :int 0
+        while: turn < 2
+            g := (merge(@Leaf, (value :int 5)))
+            if: turn = 0
+                keep := g
+            if: turn = 1
+                g\value := 9
+            turn := turn + 1
+        return: (cast: (int) (keep != g)) * 100 + keep\value * 10 + g\value
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

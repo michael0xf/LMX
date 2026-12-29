@@ -1,0 +1,13 @@
+# fx refusal 2, control (mac-haiku for opus): the same local call with its result bound first, then the step.
+NameOf:
+    source :@[]int
+    return: @[]int
+    names:
+        return: source
+Probe:
+    return: int
+    run:
+        face :@ @(NameOf\names)
+        arr :[3]int [4 5 6]
+        got :@[]int face(@arr)
+        return: got[0]

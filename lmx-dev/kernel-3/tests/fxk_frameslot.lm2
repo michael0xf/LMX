@@ -1,0 +1,11 @@
+import: fx.*
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            p :@ FxKernel\frameSlot(frame := 0, index := 0, demand := 0)
+            catch:
+                FxKernelFailure:
+                    got := 9
+        return: got

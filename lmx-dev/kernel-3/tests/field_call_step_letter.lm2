@@ -1,0 +1,44 @@
+# A step after a call through a field that holds a method (opus, 28 December 2026; found by mac-haiku): the call is a call as any other and its result has its TYPE,
+# so an index after it follows from the general rule. Returns 4 where every read holds, else the number of the read that does not
+NameOf:
+    source :@[]int
+    return: @[]int
+    names:
+        return: source
+Probe:
+    return: int
+    run:
+        face :@ @(NameOf\names)
+        arr :[3]int [4 5 6]
+        label :int face(@arr)[0]
+        if: label != 4
+            return: 1
+        if: face(@arr)[2] != 6
+            return: 2
+        other :int face(@arr)[1] + face(@arr)[0]
+        if: other != 9
+            return: 3
+        return: face(@arr)[0]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,19 @@
+# the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra)
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\detail\n := 9
+        b\detail\deep\m := 1
+        ys :[1]Model
+        c :@Model @ys[0]
+        return: a\detail\n * 10 + b\detail\n + c\detail\n + a\detail\deep\m + c\detail\deep\m + Model\detail\n + Model\detail\deep\m + 1
+end: Probe

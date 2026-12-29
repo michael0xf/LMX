@@ -1,0 +1,22 @@
+# the library's own method, word for word (docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx :1283): an empty sequence, grown to two cells and filled
+FxTwo:
+    @: first second
+    return: @
+    make:
+        out :@ (copy(()))
+        sys.resize(out 2)
+        out[0] := first
+        out[1] := second
+        return: out
+Pair:
+    x :int 3
+    y :int 4
+Probe:
+    return: int
+    run:
+        made :lmx FxTwo\make(@(Pair\x), @(Pair\y))
+        back :@int (cast: (@int) made[0])
+        after :@int (cast: (@int) made[1])
+        again :lmx FxTwo\make(@(Pair\y), @(Pair\x))
+        return: (cast: (int) length(made)) * 40 + back@ * 10 + after@ + (cast: (int) (again = made)) * 100
+end: Probe

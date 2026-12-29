@@ -4,7 +4,7 @@ include: "<stddef.h>"
 # It holds the pairs whose common TYPE is a choice of ours: a TYPE that C does not have beside another. The pairs of two machine TYPEs are no choice: C99's usual arithmetic
 # conversions compute them by the widths of the platform that is counted (Static arithmetic), and rows for them would be that rule written out once a platform. Operations typed
 # asks here first; where there is no row and both are machine numbers, C's rule answers; else there is no common TYPE for the two. `decimal` with float or double has no row: the
-# program writes the conversion. A row is its two TYPEs, their common one and the older row; the arena's roots hold the newest.
+# program writes the conversion. The table is a dense table of the arena (kernel/row_table.lm2) of three words a row {left, right, common}, appended only.
 immutable:
     CommonTable:
         import: @layout
@@ -20,17 +20,21 @@ immutable:
                     made := Types\arena_spelled_description\get(arena common)
                 if: first = 0 || second = 0 || made = 0
                     return: 1
-                record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelCommonFields) / sizeof(@))
-                if: record = 0
-                    return: 1
-                fields :@KernelCommonFields (cast: (@KernelCommonFields) record\storage)
-                fields\left := first
-                fields\right := second
-                fields\common := made
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                fields\next := (cast: (@KernelLmx) (roots\common_rows)@)
-                (roots\common_rows)@ := record
-                return: 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
+                if: table = 0
+                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 3U 16U)
+                    if: table = 0
+                        return: 1
+                    (roots\common_rows)@ := table
+                number :long RowTable\arena_table_width_to_long\opened(arena table 3U)
+                if: number < 0L
+                    return: 1
+                at :size_t (cast: (size_t) number)
+                failed :int RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U) (cast: (@) first))
+                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U) (cast: (@) second))
+                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U) (cast: (@) made))
+                return: failed
         ---
         arena_left_right_to_ref_lmx:
             arena :@KernelArena
@@ -41,12 +45,15 @@ immutable:
                 if: arena = 0 || left = 0 || right = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
-                while: row != 0
-                    fields :@KernelCommonFields (cast: (@KernelCommonFields) row\storage)
-                    if: fields\left = left && fields\right = right
-                        return: fields\common
-                    row := fields\next
+                table :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
+                at :size_t RowTable\table_to_size_t\counted(table)
+                while: at > 0U
+                    at := at - 1U
+                    one :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U)
+                    two :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U)
+                    if: one@ = (cast: (@) left) && two@ = (cast: (@) right)
+                        both :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U)
+                        return: (cast: (@KernelLmx) both@)
                 return: 0
         ---
         build:

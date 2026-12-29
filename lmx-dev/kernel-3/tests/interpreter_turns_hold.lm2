@@ -75,8 +75,8 @@ TurnsHold:
                 return: 2
             if: own\interpreted != 0
                 return: 3
-            # the first measure is taken after the third turn on every machine: a block may be filled to the brim by the first turns
-            if: n = 3
+            # the first measure is taken after the tenth turn: by then an arena's first chunk of 64 KiB has been filled and given back, and no turn adds to what is held
+            if: n = 10
                 after_three := TurnsHold\arena\held(own)
         after_all :size_t TurnsHold\arena\held(own)
         c.printf("bytes held: after 3 turns %llu, after 40 turns %llu\n" (cast: (ulonglong) after_three) (cast: (ulonglong) after_all))

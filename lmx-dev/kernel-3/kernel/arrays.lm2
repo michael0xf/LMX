@@ -169,7 +169,7 @@ immutable:
             arena :@KernelArena
             description :@KernelLmx
             return: int
-            # 1 where the element TYPE is a Model with no pointer level (`[]Model`): the storage holds the addresses of the Array's OWN instances, whose parent is the Array
+            # 1 where the element TYPE is a Model with no pointer level (`[]Model`): the storage holds the addresses of its instances
             owns:
                 if: description = 0
                     return: 0
@@ -392,9 +392,43 @@ immutable:
                     return: 1
                 item\storage := backing
                 return: 0
+            # a Structure: its table of fields moves whole where it must, the header and the values stay; an added field is empty until it is written. A name belongs to the
+            # value, so none is bound anew. The room beyond the length is kept in the table of reserves, as an Array's is
+            structure:
+                room :size_t length(item)
+                noted :@size_t 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: (roots\reserves)@ != 0
+                    noted := Arrays\arena_item\find(arena item)
+                if: noted != 0 && noted@ > room
+                    room := noted@
+                if: count > room
+                    wide :size_t count
+                    if: room <= (cast: (size_t) -1) / 2U && wide < room * 2U
+                        wide := room * 2U
+                    if: wide > (cast: (size_t) -1) / sizeof(@)
+                        return: 1
+                    moved :@byte Arena\arena_count_alignment_owner_behind\allocate(arena, wide * sizeof(@), sizeof(@), item 0U)
+                    if: moved = 0
+                        return: 1
+                    if: length(item) != 0U
+                        Memory\destination_source_count\copy(moved, item\storage, length(item) * sizeof(@))
+                    # the whole room beyond the length is empty: a path by a number past the length reads no stray bytes
+                    Memory\destination_value_count\fill(moved + length(item) * sizeof(@), 0, (wide - length(item)) * sizeof(@))
+                    item\storage := moved
+                    room := wide
+                if: Arrays\arena_item_capacity_count\put(arena item room count) != 0
+                    return: 1
+                held :size_t length(item)
+                item\length := count
+                if: count > held
+                    Memory\destination_value_count\fill((cast: (@byte) item\storage) + held * sizeof(@), 0, (count - held) * sizeof(@))
+                return: 0
             resize:
                 if: arena = 0 || item = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) item)) = 0
                     return: 1
+                if: Records\value\type_of((cast: (@byte) item)) = Types\arena_to_ref_lmx\structure(arena)
+                    return: structure()
                 description :@KernelLmx Records\value\type_of((cast: (@byte) item))
                 size_t: product := 0U, unknown := 0U
                 if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U || arena_description_count\admits(arena description count) = 0
@@ -408,30 +442,34 @@ immutable:
                 new_capacity :size_t 0U
                 if: arena_item_result\read(arena item @new_capacity) != 0
                     return: 1
-                if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
-                    return: 1
                 filled :size_t length(item)
-                item\length := count
-                if: count <= filled
-                    return: 0
-                # the added cells: of an Array that owns its instances, new instances of the Model; of every other, empty (an element of a value TYPE is uninitialized, a pointer has no target)
-                if: Arrays\arena_description_to_int\owns(arena description) != 0
+                if: count > filled && Arrays\arena_description_to_int\owns(arena description) != 0
+                    # Do not expose the unwritten suffix to a model that refers
+                    # back to this Array. The old length stays until all succeed.
                     description_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                     element_fields :@KernelTypeFields (cast: (@KernelTypeFields) ((cast: (@KernelLmx) (description_fields\target)@))\storage)
                     model :@KernelLmx (cast: (@KernelLmx) (element_fields\target)@)
                     slots :@@ (cast: (@@) item\storage)
-                    at :size_t filled
-                    while: at < count
-                        one :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena model item)
-                        if: one = 0
-                            return: 1
-                        slots[at] := one
-                        at += 1U
-                    at := filled
-                    while: at < count
-                        if: Arrays\arena_instance_to_int\named(arena model (cast: (@KernelLmx) slots[at])) != 0
-                            return: 1
-                        at += 1U
+                    # The capacity entry already exists. Only an exact fill
+                    # needs to remove it. With an outer checkpoint that
+                    # removal can fail, so do it inside the transfer.
+                    retire :@KernelLmx 0
+                    if: count = new_capacity && arena\journal != 0
+                        retire := item
+                    if: GraphTransfer\instances\make(arena, model, slots + filled, count - filled, retire) != 0
+                        Memory\destination_value_count\fill(slots + filled, 0, (count - filled) * sizeof(@))
+                        return: 1
+                    if: count = new_capacity && retire = 0
+                        # No open checkpoint. Removing an existing reserve
+                        # neither allocates nor writes a journal.
+                        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                        RowTable\arena_table_width_key_to_int\remove(arena (cast: (@KernelLmx) (roots\reserves)@) 2U (cast: (@) item))
+                    item\length := count
+                    return: 0
+                if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
+                    return: 1
+                item\length := count
+                if: count <= filled
                     return: 0
                 stored :@KernelLmx Arrays\arena_description\stored(arena description)
                 if: stored = 0
@@ -606,7 +644,7 @@ immutable:
                     return: 0
                 return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
         ---
-        # `[]Model`: every element is an instance of the Array's own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
+        # `[]Model`: every element is a new instance, what `merge(@Model, ())` gives and nothing else (14.3.3), with the parent merge gives it: the Array is not its parent. The storage holds the
         # addresses of the instances, and the element TYPE of the description is the Model with no pointer level
         structure_instances_axes_count_to_ref_lmx:
             structure :@KernelLmx
@@ -621,66 +659,532 @@ immutable:
                 if: made = 0
                     return: 0
                 elements :@@ (cast: (@@) made\storage)
-                at :size_t 0U
-                while: at < count
-                    instance :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena structure made)
-                    if: instance = 0
-                        return: 0
-                    elements[at] := instance
-                    at := at + 1U
-                at := 0U
-                while: at < count
-                    if: Arrays\arena_instance_to_int\named(arena structure (cast: (@KernelLmx) elements[at])) != 0
-                        return: 0
-                    at := at + 1U
+                if: count != 0U && GraphTransfer\instances\make(arena structure elements count 0) != 0
+                    return: 0
                 return: made
         ---
-        # one instance of its own of the Model, its parent owner, its places copied with their values and their names: the declaration of an Array of instances and its growth make
-        # their elements by this one method
-        instance_owner_to_ref_lmx:
-            arena :@KernelArena
-            structure :@KernelLmx
-            owner :@KernelLmx
-            return: @KernelLmx
-            bare:
-                if: arena = 0 || structure = 0 || owner = 0
+        # Raw, dense work arrays. All of them die with the transfer.
+        instance_space:
+            scratch :@KernelArena
+            size_t: count width
+            return: @byte
+            zeroed:
+                if: width = 0U || count > (cast: (size_t) -1) / width
                     return: 0
-                fields :@@ (cast: (@@) structure\storage)
-                instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) owner length(structure))
-                if: instance = 0
-                    return: 0
-                instance\length := length(structure)
-                into :@@ (cast: (@@) instance\storage)
-                index :size_t 0U
-                while: index < length(structure)
-                    child :@byte (cast: (@byte) fields[index])
-                    if: child = 0
-                        into[index] := 0
-                    else:
-                        kind :@KernelLmx Records\value\type_of(child)
-                        if: Types\item\bytes(kind) = 0U
-                            into[index] := Records\arena_description\fresh(arena kind)
-                        else:
-                            into[index] := Records\arena_description_source\write(arena kind child)
-                        if: into[index] = 0
-                            return: 0
-                    index := index + 1U
-                return: instance
+                bytes :size_t count * width
+                block :@byte Arena\arena_count_alignment\allocate(scratch bytes sys.alignof(@))
+                if: block != 0
+                    Memory\destination_value_count\fill(block 0 bytes)
+                return: block
         ---
-        # the names of the places of an instance that `bare` made, taken from the Model cell by cell. 0, or 1 where memory is short
-        arena_instance_to_int:
+        # The first instance comes from GraphTransfer. Its finished map tells us
+        # exactly what to replicate. Neither the source graph nor the lexical
+        # ancestors are walked again, and the plan dies before the checkpoint.
+        instance_batch:
             arena :@KernelArena
-            structure :@KernelLmx
-            instance :@KernelLmx
+            context :@KernelLmx
+            result :@KernelLmx
+            slots :@@
+            count :size_t
             return: int
-            named:
-                fields :@@ (cast: (@@) structure\storage)
-                into :@@ (cast: (@@) instance\storage)
-                index :size_t 0U
-                while: index < length(structure)
-                    name :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
-                    if: name != 0 && Names\arena_slot_record\bind(arena @into[index] name) != 0
+            repeat:
+                fields :@TransferFields (cast: (@TransferFields) context\storage)
+                pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)
+                scratch :@KernelArena (cast: (@KernelArena) (fields\scratch)@)
+                plan :@InstancePlan (cast: (@InstancePlan) (fields\batch)@)
+                if: count = 1U && plan\used = 0U
+                    return: 0
+                room :size_t length(pairs)
+                plan\index := (cast: (@AddressTableFields) Arrays\instance_space\zeroed(scratch 1U sizeof(AddressTableFields)))
+                plan\names := (cast: (@InstanceName) Arrays\instance_space\zeroed(scratch room sizeof(InstanceName)))
+                if: plan\index = 0 || plan\names = 0
+                    return: 1
+                if: count > 1U
+                    plan\parts := (cast: (@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(InstancePart)))
+                    plan\arrays := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
+                    plan\methods := (cast: (@@InstancePart) Arrays\instance_space\zeroed(scratch room sizeof(@)))
+                    if: plan\parts = 0 || plan\arrays = 0 || plan\methods = 0
                         return: 1
+                    ---
+                if: Arrays\instance_scheme\prepare(arena scratch plan pairs result) != 0
+                    return: 1
+                return: Arrays\instance_run\fill(arena context plan slots count)
+        ---
+        # Each part is a record, starting with its TYPE prefix. A Structure's
+        # slots immediately follow it. An Array keeps its own registered backing.
+        instance_part:
+            arena :@KernelArena
+            plan :@InstancePlan
+            value :@byte
+            return: int
+            add:
+                description :@KernelLmx Records\value\type_of(value)
+                if: description = Types\arena_to_ref_lmx\meta(arena)
+                    return: 0
+                table :@AddressTableFields plan\index
+                if: AddressTable\table_address\find(table value) >= 0
+                    return: 0
+                # The table lives in scratch. Never let put grow or free it.
+                if: table\met_count >= table\met_room || 2U * (table\met_count + 1U) > table\table_room
+                    return: 1
+                part :@InstancePart (plan\parts + table\met_count)
+                if: AddressTable\table_address\put(table value) != 0
+                    return: 1
+                part\value := value
+                limit :size_t (cast: (size_t) -1)
+                align :size_t Types\item\alignment(description)
+                if: align < sys.alignof(@)
+                    align := sys.alignof(@)
+                if: align > plan\alignment
+                    plan\alignment := align
+                if: plan\bytes > limit - sizeof(@) - (align - 1U)
+                    return: 1
+                part\offset := (plan\bytes + sizeof(@) + (align - 1U)) & (0U - align)
+                part\bytes := Types\item\bytes(description)
+                if: part\bytes > limit - part\offset
+                    return: 1
+                plan\bytes := part\offset + part\bytes
+                kind :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                family :@KernelLmx kind\family
+                if: family = Types\arena_to_ref_lmx\pointer(arena)
+                    part\kind := 1
+                    part\pointers := 1U
+                if: family = Types\arena_to_ref_lmx\structure(arena) || family = Types\arena_to_ref_lmx\characters(arena)
+                    item :@KernelLmx (cast: (@KernelLmx) value)
+                    part\contents := (cast: (@byte) item\storage)
+                    if: Tables\arena_key\native(arena item) != 0
+                        plan\methods[plan\calls] := part
+                        plan\calls += 1U
+                    if: family = Types\arena_to_ref_lmx\structure(arena)
+                        part\kind := 2
+                        if: length(item) > (limit - plan\bytes) / sizeof(@)
+                            return: 1
+                        part\pointers := length(item)
+                        part\space := length(item) * sizeof(@)
+                        plan\bytes += part\space
+                    else:
+                        part\kind := 3
+                        if: item\storage != 0
+                            owned :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(arena part\contents)
+                            if: owned = 0 || owned\owner != item
+                                return: 1
+                            element :@KernelLmx Arrays\arena_description\stored(arena description)
+                            if: element = 0
+                                return: 1
+                            part\space := owned\bytes
+                            part\align := Types\item\alignment(element)
+                            if: Records\arena_type_to_int\character(arena element) != 0
+                                part\behind := Types\item\bytes(element)
+                            mode :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                            if: mode\family = Types\arena_to_ref_lmx\pointer(arena)
+                                part\pointers := length(item)
+                            plan\arrays[plan\buffers] := part
+                            plan\buffers += 1U
+                        ---
+                    ---
+                if: part\pointers > limit - 2U || plan\room > limit - 2U - part\pointers
+                    return: 1
+                plan\room += part\pointers + 2U
+                return: 0
+        ---
+        # All non-array locations are offsets into the image. An interior
+        # pointer keeps its byte displacement, including one past an Array.
+        instance_link:
+            plan :@InstancePlan
+            place :size_t
+            backing :size_t
+            target :@byte
+            return: int
+            add:
+                if: target = 0
+                    return: 0
+                table :@AddressTableFields plan\index
+                fix :@InstanceFix (plan\fixes + plan\links)
+                fix\place := place
+                fix\from_array := backing
+                found :int AddressTable\table_address\find(table target)
+                if: found >= 0
+                    located :@InstancePart (plan\parts + (cast: (size_t) found))
+                    fix\target := located\offset
+                    plan\links += 1U
+                    return: 0
+                i :size_t 0U
+                while: i < table\met_count
+                    part :@InstancePart (plan\parts + i)
+                    if: part\bytes != 0U && Arena\address_start_bytes_storage\inside((cast: (uintptr_t) target) (cast: (uintptr_t) part\value) part\bytes 0) != 0
+                        fix\target := part\offset + (cast: (size_t) (target - part\value))
+                        plan\links += 1U
+                        return: 0
+                    if: part\space != 0U && Arena\address_start_bytes_storage\inside((cast: (uintptr_t) target) (cast: (uintptr_t) part\contents) part\space 1) != 0
+                        fix\target := (cast: (size_t) (target - part\contents))
+                        if: part\kind = 3
+                            fix\to_array := part\offset
+                        else:
+                            fix\target += part\offset + part\bytes
+                        plan\links += 1U
+                        return: 0
+                    i += 1U
+                # Retained by the transfer, e.g. qualified independent immutable.
+                return: 0
+        ---
+        instance_scheme:
+            arena :@KernelArena
+            scratch :@KernelArena
+            plan :@InstancePlan
+            pairs :@KernelLmx
+            result :@KernelLmx
+            return: int
+            prepare:
+                table :@AddressTableFields plan\index
+                # The finished map gives an upper bound. Reserve it once,
+                # avoiding AddressTable's initial 1024+1024 words for small models.
+                capacity :size_t length(pairs)
+                if: capacity = 0U || capacity > (cast: (size_t) -1) / 4U
+                    return: 1
+                room :size_t 2U
+                while: room < 2U * capacity
+                    room := room * 2U
+                table\met := (cast: (@@) Arrays\instance_space\zeroed(scratch capacity sizeof(@)))
+                table\table := (cast: (@size_t) Arrays\instance_space\zeroed(scratch room sizeof(size_t)))
+                if: table\met = 0 || table\table = 0
+                    return: 1
+                table\table_room := room
+                table\met_room := capacity
+                # One element only needs its distinct bindings. It never
+                # constructs an image, relocation list or storage plan.
+                if: plan\parts = 0
+                    return: one()
+                rows :@@ (cast: (@@) pairs\storage)
+                at :size_t 0U
+                while: at < length(pairs)
+                    entry :@KernelLmx (cast: (@KernelLmx) rows[at])
+                    pair :@TransferPairFields (cast: (@TransferPairFields) entry\storage)
+                    value :@byte (cast: (@byte) (pair\value)@)
+                    if: (pair\description)@ != 0 && (pair\source)@ != (pair\value)@
+                        if: Arrays\instance_part\add(arena plan value) != 0
+                            return: 1
+                        ---
+                    at += 1U
+                if: table\met_count = 0U
+                    return: 1
+                # Convert the pending pairs to one spelling per distinct
+                # value. The same address reached twice must have one name.
+                pending :@@ plan\pending
+                at := 0U
+                while: at < plan\used
+                    number :int AddressTable\table_address\find(table pending[at])
+                    if: number < 0
+                        return: 1
+                    index :size_t (cast: (size_t) number)
+                    chosen :@InstanceName (plan\names + index)
+                    held :@KernelLmx (cast: (@KernelLmx) pending[at + 1U])
+                    if: chosen\name != 0 && chosen\name != held
+                        return: 1
+                    chosen\name := held
+                    at += 2U
+                plan\fixes := (cast: (@InstanceFix) Arrays\instance_space\zeroed(scratch plan\room sizeof(InstanceFix)))
+                plan\image := (cast: (@byte) Arrays\instance_space\zeroed(scratch plan\bytes 1U))
+                if: plan\fixes = 0 || plan\image = 0
+                    return: 1
+                at := 0U
+                while: at < table\met_count
+                    part :@InstancePart (plan\parts + at)
+                    old :@byte part\value
+                    off :size_t part\offset
+                    if: old = (cast: (@byte) result)
+                        plan\root := off
+                    Memory\destination_source_count\copy(plan\image + off - sizeof(@), old - sizeof(@), part\bytes + sizeof(@))
+                    named :@KernelLmx Names\arena_address\lookup(arena old)
+                    staging :@InstanceName (plan\names + at)
+                    staged :@KernelLmx staging\name
+                    if: named != 0 && staged != 0 && named != staged
+                        return: 1
+                    newly :@byte 0
+                    if: named = 0 && staged != 0
+                        named := staged
+                        newly := old
+                        plan\deferred += 1U
+                    if: named != 0
+                        bind :@InstanceName (plan\names + plan\named)
+                        bind\first := newly
+                        bind\offset := off
+                        bind\name := named
+                        number :int AddressTable\table_address\find(table named)
+                        if: number >= 0
+                            local_name :@InstancePart (plan\parts + (cast: (size_t) number))
+                            bind\local := local_name\offset
+                        plan\named += 1U
+                    place :size_t off
+                    backing :size_t 0U
+                    contents :@@ (cast: (@@) old)
+                    if: part\kind >= 2
+                        item :@KernelLmx (cast: (@KernelLmx) old)
+                        if: Arrays\instance_link\add(plan off 0U (cast: (@byte) item\parent)) != 0
+                            return: 1
+                        contents := (cast: (@@) part\contents)
+                        if: part\kind = 2
+                            if: part\space != 0U
+                                place := off + part\bytes
+                                Memory\destination_source_count\copy(plan\image + place, part\contents, part\space)
+                                fix :@InstanceFix (plan\fixes + plan\links)
+                                fix\place := off + sizeof(KernelLmx) - sizeof(@)
+                                fix\target := place
+                                plan\links += 1U
+                            ---
+                        else:
+                            backing := off
+                            place := 0U
+                        ---
+                    i :size_t 0U
+                    while: i < part\pointers
+                        if: Arrays\instance_link\add(plan place backing (cast: (@byte) contents[i])) != 0
+                            return: 1
+                        place += sizeof(@)
+                        i += 1U
+                    at += 1U
+                return: (cast: (int) (plan\root = 0U))
+            one:
+                table :@AddressTableFields plan\index
+                pending :@@ plan\pending
+                at :size_t 0U
+                while: at < plan\used
+                    key :@ pending[at]
+                    name :@KernelLmx (cast: (@KernelLmx) pending[at + 1U])
+                    number :int AddressTable\table_address\find(table key)
+                    if: number < 0
+                        if: table\met_count >= table\met_room || AddressTable\table_address\put(table key) != 0
+                            return: 1
+                        number := (cast: (int) table\met_count) - 1
+                        plan\named += 1U
+                    chosen :@InstanceName (plan\names + (cast: (size_t) number))
+                    if: chosen\name = 0
+                        existing :@KernelLmx Names\arena_address\lookup(arena key)
+                        if: existing = 0
+                            chosen\first := (cast: (@byte) key)
+                            plan\deferred += 1U
+                        else:
+                            if: existing != name
+                                return: 1
+                        chosen\name := name
+                    else:
+                        if: chosen\name != name
+                            return: 1
+                    at += 2U
+                return: 0
+        ---
+        instance_extras:
+            arena :@KernelArena
+            context :@KernelLmx
+            plan :@InstancePlan
+            base :@byte
+            return: int
+            arrays:
+                i :size_t 0U
+                while: i < plan\buffers
+                    part :@InstancePart plan\arrays[i]
+                    item :@KernelLmx (cast: (@KernelLmx) (base + part\offset))
+                    storage :@byte Arena\arena_count_alignment_owner_behind\allocate(arena part\space part\align item part\behind)
+                    if: storage = 0
+                        return: 1
+                    item\storage := storage
+                    Memory\destination_source_count\copy(storage part\contents part\space)
+                    if: part\behind != 0U
+                        Memory\destination_value_count\fill(storage + part\space, 0, part\behind)
+                    i += 1U
+                return: 0
+            methods:
+                i :size_t 0U
+                while: i < plan\calls
+                    part :@InstancePart plan\methods[i]
+                    old :@KernelLmx (cast: (@KernelLmx) part\value)
+                    made :@KernelLmx (cast: (@KernelLmx) (base + part\offset))
+                    body :@ 0
+                    if: Tables\arena_key_body\read(arena old @body) != 0 || (body != 0 && GraphTransfer\context_copied_body\carry(context made body) != 0) || NativeRows\source_destination_from_to_to_int\carried(arena arena old made) != 0
+                        return: 1
+                    i += 1U
+                return: 0
+        ---
+        instance_run:
+            arena :@KernelArena
+            context :@KernelLmx
+            plan :@InstancePlan
+            slots :@@
+            count :size_t
+            return: int
+            fill:
+                if: count = 1U
+                    if: plan\deferred = 0U
+                        return: 0
+                    return: publish()
+                # Every block remains an ordinary, separately addressable
+                # arena allocation. Use the consecutive space of the open
+                # chunk only until a buffer or a method may change its tail.
+                size_t: stride := 0U, available := 0U
+                base :@byte 0
+                if: plan\buffers = 0U && plan\calls = 0U && plan\bytes <= arena\chunk_size && plan\alignment - 1U <= arena\chunk_size - plan\bytes
+                    stride := (plan\bytes + plan\alignment - 1U) & (0U - plan\alignment)
+                at :size_t 1U
+                while: at < count
+                    if: available = 0U
+                        base := Arena\arena_count_alignment\allocate(arena plan\bytes plan\alignment)
+                        if: base = 0
+                            return: 1
+                        if: stride != 0U
+                            available := Arena\consecutive\more(arena stride count - at - 1U)
+                        ---
+                    else:
+                        base := base + stride
+                        available := available - 1U
+                    Memory\destination_source_count\copy(base plan\image plan\bytes)
+                    i :size_t 0U
+                    if: plan\buffers = 0U
+                        while: i < plan\links
+                            fix :@InstanceFix (plan\fixes + i)
+                            (cast: (@@) (base + fix\place))@ := base + fix\target
+                            i += 1U
+                    else:
+                        if: Arrays\instance_extras\arrays(arena context plan base) != 0
+                            return: 1
+                        while: i < plan\links
+                            fix :@InstanceFix (plan\fixes + i)
+                            from :@byte base
+                            target :@byte base
+                            if: fix\from_array != 0U
+                                from := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\from_array)))\storage)
+                            if: fix\to_array != 0U
+                                target := (cast: (@byte) ((cast: (@KernelLmx) (base + fix\to_array)))\storage)
+                            (cast: (@@) (from + fix\place))@ := target + fix\target
+                            i += 1U
+                    ---
+                    if: plan\calls != 0U && Arrays\instance_extras\methods(arena context plan base) != 0
+                        return: 1
+                    slots[at] := base + plan\root
+                    at += 1U
+                if: plan\named = 0U
+                    return: 0
+                return: publish()
+            # Only fresh, distinct addresses. The first merge has interned
+            # the spellings. All fallible work precedes publication.
+            publish:
+                names :@KernelLmx Names\arena_name_table\made(arena 512U)
+                if: names = 0
+                    return: 1
+                cells :@@ (cast: (@@) names\storage)
+                counted :@size_t (cast: (@size_t) cells[1])
+                limit :size_t (cast: (size_t) -1)
+                if: plan\deferred > limit - counted@ || count - 1U > (limit - counted@ - plan\deferred) / plan\named
+                    return: 1
+                added :size_t (count - 1U) * plan\named + plan\deferred
+                needed :size_t counted@ + added
+                capacity :size_t RowTable\table_width_to_size_t\capacity(names 2U)
+                room :size_t capacity
+                while: needed > (room / 4U) * 3U
+                    if: room = 0U || room > limit / 2U
+                        return: 1
+                    room := room * 2U
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                undo :@@ 0
+                if: room != capacity
+                    # The plan outlives this point. At the last open point
+                    # it can return the old storage after keep, without a log.
+                    defer :@@KernelLmx 0
+                    if: journal != 0 && journal\depth = 1U
+                        defer := @(plan\retired)
+                    if: RowTable\hash_space\rehash(arena names 2U room defer) != 0
+                        return: 1
+                    ---
+                else:
+                    # An enclosing trial can still roll back this very storage.
+                    if: journal != 0 && journal\depth > 1U
+                        undo := RowTable\fresh_rows\track(journal names added)
+                        if: undo = 0
+                            return: 1
+                    ---
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                data :@@ (cast: (@@) rows\storage)
+                if: data != arena\names_slots
+                    Names\arena_names_to_int\cached(arena)
+                mask :size_t room - 1U
+                first :size_t 0U
+                while: first < plan\named
+                    seed :@InstanceName (plan\names + first)
+                    if: seed\first != 0
+                        place :size_t Names\address_to_size_t\hash(seed\first) & mask
+                        while: data[place * 2U] != 0
+                            place := (place + 1U) & mask
+                        data[place * 2U + 1U] := (cast: (@) seed\name)
+                        if: undo != 0
+                            undo@ := (cast: (@) (data + place * 2U))
+                            undo := undo + 1U
+                        data[place * 2U] := seed\first
+                    first += 1U
+                at :size_t 1U
+                while: at < count
+                    base :@byte (cast: (@byte) slots[at]) - plan\root
+                    i :size_t 0U
+                    while: i < plan\named
+                        bind :@InstanceName (plan\names + i)
+                        key :@byte base + bind\offset
+                        slot :size_t Names\address_to_size_t\hash(key) & mask
+                        while: data[slot * 2U] != 0
+                            slot := (slot + 1U) & mask
+                        spelling :@KernelLmx bind\name
+                        if: bind\local != 0U
+                            spelling := (cast: (@KernelLmx) (base + bind\local))
+                        data[slot * 2U + 1U] := (cast: (@) spelling)
+                        if: undo != 0
+                            undo@ := (cast: (@) (data + slot * 2U))
+                            undo := undo + 1U
+                        data[slot * 2U] := key
+                        i += 1U
+                    at += 1U
+                counted@ := needed
+                arena\binds += added
+                return: 0
+        ---
+        arena_field_to_int:
+            arena :@KernelArena
+            value :@byte
+            # the place of the field, whose name the words say; 0 where nothing asks for them
+            slot :@@
+            return: int
+            # what a field holds: 1 a Structure of data, 2 an Array, 3 a method or another piece of code, which no assignment of fields writes, 0 a record of a value
+            nested:
+                kind :@KernelLmx Records\value\type_of(value)
+                size_t: product := 0U, unknown := 0U
+                if: Arrays\arena_description_product_unknown\read(arena kind @product @unknown) = 0
+                    return: 2
+                if: kind != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: Arrays\arena_field_to_int\code(arena value 0) != 0
+                    return: 3
+                return: 1
+            # what no assignment of a Structure writes yet, a nested Structure, stops the program by words, before its header would be copied and its storage shared
+            unwritten:
+                kind :int Arrays\arena_field_to_int\nested(arena value slot)
+                if: kind = 1
+                    name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
+                    if: name != 0 && Printer\arena_name\composite(arena name) = 0
+                        c.fprintf(c.stderr ": %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
+                    Platform\text\abort("\n")
+                return: kind
+            # 1 where a word stands in the Structure, or a `return:`: data holds records, Arrays and Structures of data alone
+            code:
+                node :@KernelLmx (cast: (@KernelLmx) value)
+                fields :@@ (cast: (@@) node\storage)
+                index :size_t 0U
+                while: index < length(node)
+                    child :@byte (cast: (@byte) fields[index])
+                    if: child != 0
+                        kind :@KernelLmx Records\value\type_of(child)
+                        if: kind = Types\arena_to_ref_lmx\name(arena)
+                            return: 1
+                        name :@KernelLmx Names\arena_slot\lookup(arena fields + index)
+                        if: name != 0 && length(name) = 6U && Memory\left_right_count\compare(name\storage "return" 6U) = 0
+                            return: 1
+                        if: kind = Types\arena_to_ref_lmx\structure(arena) && Arrays\arena_field_to_int\code(arena child 0) != 0
+                            return: 1
                     index := index + 1U
                 return: 0
         ---
@@ -700,7 +1204,20 @@ immutable:
                 while: index < length(destination) && index < length(source)
                     target :@byte (cast: (@byte) into[index])
                     held :@byte (cast: (@byte) from[index])
-                    if: target != 0 && held != 0
+                    field :int 3
+                    if: target != 0 && held != 0 && target != held
+                        field := Arrays\arena_field_to_int\unwritten(arena target @into[index])
+                    if: field = 2
+                        # an Array takes an Array of the same elements, as `u := b` does; a length that the written extents do not admit ends there by its own words
+                        taking :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(target)\storage)
+                        giving :@KernelTypeFields 0
+                        if: Arrays\arena_field_to_int\nested(arena held 0) = 2
+                            giving := (cast: (@KernelTypeFields) Records\value\type_of(held)\storage)
+                        if: giving = 0 || (taking\target)@ != (giving\target)@
+                            Platform\text\abort("lmx: an Array field of a Structure is assigned a value of another TYPE\n")
+                        if: Arrays\elements_destination_source_to_int\copy((cast: (@KernelLmx) target), (cast: (@KernelLmx) held), 0) != 0
+                            Platform\no_local_memory\end()
+                    if: field = 0
                         kind :@KernelLmx Records\value\type_of(target)
                         if: Records\value\type_of(held) = kind
                             bytes :size_t Types\item\bytes(kind)
@@ -726,6 +1243,16 @@ immutable:
                     Platform\no_local_memory\end()
                 return: made
         ---
+        # an Array held before the first store of a group assignment: a duplicate. One whose elements are Structures would hold the same Structures, not their values: by words
+        held_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena != 0 && source != 0 && Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) source))) != 0
+                    Platform\text\abort("lmx: a group assignment of Arrays of Structures is not written yet\n")
+                return: Arrays\duplicate_source_to_ref_lmx\made(source)
+        ---
         # a new Structure of the shape of source with the values and the names it holds, its inner Structures duplicated too, its parent owner; 0 where memory is short
         # `copy` and `merge` called in CODE (semantics 14.3; dev/k3-actors/fable/LANGUAGE-METHODS-BY-NAME-20261225.md, section 2): the value is a new Structure in
         # the arena of the Thread that executes. copy: new slots holding the SAME stored addresses (14.3.1)
@@ -750,6 +1277,75 @@ immutable:
                 if: made = 0
                     Platform\text\abort("lmx: copy: the copy could not be made\n")
                 return: made
+        # A GROUP WRITTEN IN CODE as the source of `copy` or `merge` (dev/k3-work/texts/group-literal/README.md): the Structure of this run, with a record of its own for each field; the
+        # written one is not touched. A field whose value is computed keeps the cell of its declaration until `placed` puts the record of its value there
+        group_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            fresh:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                made :@KernelLmx 0
+                if: arena != 0 && source != 0
+                    made := Graph\arena_parent_count\create(arena 0 length(source))
+                if: made = 0
+                    Platform\text\abort("lmx: a written group: there is no memory for its Structure\n")
+                made\length := length(source)
+                from :@@ (cast: (@@) source\storage)
+                into :@@ (cast: (@@) made\storage)
+                at :size_t 0U
+                while: at < length(source)
+                    child :@byte (cast: (@byte) from[at])
+                    into[at] := (cast: (@) child)
+                    if: child != 0
+                        name :@KernelLmx Names\arena_slot\lookup(arena from + at)
+                        kind :@KernelLmx Records\value\type_of(child)
+                        own :@byte 0
+                        if: kind = Types\arena_to_ref_lmx\structure(arena)
+                            # an inner group is made anew; the cell of a declaration, which its name tells, waits for its value
+                            if: name = 0
+                                own := (cast: (@byte) Arrays\group_source_to_ref_lmx\fresh((cast: (@KernelLmx) child)))
+                        else:
+                            if: Types\item\bytes(kind) = 0U
+                                own := (cast: (@byte) Records\arena_description\fresh(arena kind))
+                            else:
+                                own := (cast: (@byte) Records\arena_description_source\write(arena kind child))
+                            if: own = 0
+                                Platform\text\abort("lmx: a written group: there is no memory for a field\n")
+                        if: own != 0
+                            into[at] := (cast: (@) own)
+                            if: name != 0 && Names\arena_slot_record\bind(arena into + at name) != 0
+                                Platform\text\abort("lmx: a written group: there is no memory for a name\n")
+                    at := at + 1U
+                return: made
+        ---
+        group_at_cell_to_int:
+            group :@KernelLmx
+            at :size_t
+            cell :@
+            return: int
+            # the record of a computed field into its slot, under the name of the declaration that stood there
+            placed:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@@ (cast: (@@) group\storage)
+                name :@KernelLmx Names\arena_slot\lookup(arena into + at)
+                into[at] := cell
+                if: name != 0 && Names\arena_slot_record\bind(arena into + at name) != 0
+                    Platform\text\abort("lmx: a written group: there is no memory for a name\n")
+                return: 0
+        ---
+        empty_to_ref_lmx:
+            return: @KernelLmx
+            # an empty Structure of its own in the arena of the current Thread: what `copy(())` gives («one empty Structure is still one source for copy», 14.3). The group is
+            # written in code and stands in no Structure of the program, so the copy has no parent
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                made :@KernelLmx 0
+                if: arena != 0
+                    made := Graph\arena_parent_count\create(arena 0 0U)
+                if: made = 0
+                    Platform\text\abort("lmx: copy: the copy could not be made\n")
+                return: made
+        ---
         # merge of one model and nothing more: deep, by one source-to-copy map that keeps sharing, cycles and the parents of the copies (14.3.3), which is the
         # copy of a graph between arenas with both arenas the Thread's own
         merged_source_to_ref_lmx:
@@ -760,12 +1356,10 @@ immutable:
                 if: arena = 0 || source = 0
                     Platform\text\abort("lmx: merge: there is nothing to copy from\n")
                 if: Records\value\type_of((cast: (@byte) source)) = Types\arena_to_ref_lmx\structure(arena)
-                    one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
-                    if: one = 0
-                        Platform\text\abort("lmx: merge: there is no memory for its sources\n")
-                    cells :@@ (cast: (@@) one\storage)
-                    cells[0] := (cast: (@) source)
-                    return: Arrays\merged_list_to_ref_lmx\made(one)
+                    entry :@ (cast: (@) source)
+                    why :int 0
+                    single :@KernelLmx GraphTransfer\from_list\merged(arena arena @entry 1U @why 0 1U 0)
+                    return: Arrays\merge_result\checked(single why)
                 made :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena arena source 0)
                 if: made = 0
                     Platform\text\abort("lmx: merge: the copy could not be made\n")
@@ -812,6 +1406,13 @@ immutable:
             made:
                 why :int 0
                 made :@KernelLmx Arrays\merged_list_why_to_ref_lmx\made(list @why)
+                return: Arrays\merge_result\checked(made why)
+        ---
+        merge_result:
+            made :@KernelLmx
+            why :int
+            return: @KernelLmx
+            checked:
                 if: made = 0
                     if: why = 1
                         Platform\text\abort("lmx: merge: a later source gives a name another TYPE\n")
@@ -826,15 +1427,14 @@ immutable:
         ---
         # the elements a slice selects of an Array (LMX_semantics :752-758): flags 1 a start is written, 2 a stop; a bound below zero counts from the last element; a forward start and a stop may be the
         # length, a reverse start is an element
-        slice_source_flags_bounds_to_size_t:
-            source :@KernelLmx
+        slice_length_flags_bounds_to_size_t:
+            have :longlong
             flags :int
             start :longlong
             stop :longlong
             step :longlong
             return: size_t
             first:
-                have :longlong (cast: (longlong) length(source))
                 if: step = 0LL
                     Platform\text\abort("lmx: a slice step of zero\n")
                 # a bound below zero counts from the end and is then clipped to the interval of the step's direction, [0, N] or [-1, N - 1] (TERNARY_AND_SLICES section 8)
@@ -857,8 +1457,7 @@ immutable:
                 return: (cast: (size_t) from)
             ---
             count:
-                have :longlong (cast: (longlong) length(source))
-                from :longlong (cast: (longlong) Arrays\slice_source_flags_bounds_to_size_t\first(source flags start stop step))
+                from :longlong (cast: (longlong) Arrays\slice_length_flags_bounds_to_size_t\first(have flags start stop step))
                 to :longlong have
                 if: step < 0LL
                     to := -1LL
@@ -884,6 +1483,71 @@ immutable:
                     else:
                         selected := 1LL + (from - to - 1LL) / (0LL - step)
                 return: (cast: (size_t) selected)
+        ---
+        slice_source_flags_bounds_to_size_t:
+            source :@KernelLmx
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            return: size_t
+            first:
+                return: Arrays\slice_length_flags_bounds_to_size_t\first((cast: (longlong) length(source)) flags start stop step)
+            ---
+            count:
+                return: Arrays\slice_length_flags_bounds_to_size_t\count((cast: (longlong) length(source)) flags start stop step)
+        ---
+        # `a[i][s:e]` a row and `a[s:e][j]` a column of an Array of two axes: `inner` is the extent of the second axis, `rowed` is 1 where the second suffix is the slice. The scalar
+        # may not be negative, and only the row-major index of an element is checked, as for a chain of scalars (TERNARY_AND_SLICES.en.md:114-119)
+        chain_source_inner_scalar_flags_bounds_to_longlong:
+            source :@KernelLmx
+            inner :size_t
+            rowed :int
+            scalar :longlong
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            return: longlong
+            over:
+                if: scalar < 0LL || scalar > (cast: (longlong) length(source))
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: an index outside the Array\n", 1)
+                if: rowed != 0
+                    return: (cast: (longlong) inner)
+                if: inner = 0U
+                    return: 0LL
+                return: (cast: (longlong) (length(source) / inner))
+            ---
+            offset:
+                axis :longlong Arrays\chain_source_inner_scalar_flags_bounds_to_longlong\over(source inner rowed scalar flags start stop step)
+                first :longlong (cast: (longlong) Arrays\slice_length_flags_bounds_to_size_t\first(axis flags start stop step))
+                if: rowed != 0
+                    return: scalar * (cast: (longlong) inner) + first
+                return: first * (cast: (longlong) inner) + scalar
+            ---
+            count:
+                axis :longlong Arrays\chain_source_inner_scalar_flags_bounds_to_longlong\over(source inner rowed scalar flags start stop step)
+                return: (cast: (longlong) Arrays\slice_length_flags_bounds_to_size_t\count(axis flags start stop step))
+        ---
+        chain_destination_source_width_count_offset_stride_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            width :size_t
+            count :size_t
+            offset :longlong
+            stride :longlong
+            return: int
+            copied:
+                into :@byte (cast: (@byte) destination\storage)
+                of :@byte (cast: (@byte) source\storage)
+                done :size_t 0U
+                while: done < count
+                    at :longlong offset + (cast: (longlong) done) * stride
+                    if: at < 0LL || at >= (cast: (longlong) length(source))
+                        Thread\raise_to_int\failed("lmx: the failure interpreter: an index outside the Array\n", 1)
+                    Memory\destination_source_count\copy(into + done * width, of + (cast: (size_t) at) * width, width)
+                    done := done + 1U
+                return: 0
         ---
         slice_destination_source_width_flags_bounds_to_int:
             destination :@KernelLmx
@@ -973,6 +1637,44 @@ immutable:
                 return: (cast: (@LmxDescriptor) made)
         ---
         # an Array of a computed shape that takes a written list: the count of its elements is that of the list
+        # a slice given to an Array of a written extent: the same words as the translation gives for a written list
+        source_count_to_int_written:
+            source :@KernelLmx
+            count :size_t
+            return: int
+            checked:
+                if: source = 0 || length(source) != count
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: the Array does not take that shape: its written extents and the source's differ\n", 1)
+                return: 0
+        ---
+        # the same comparisons of an operand of an operation over Arrays whose length is known as the program runs, with the interpreter's words
+        source_count_to_int_traversed:
+            source :@KernelLmx
+            count :size_t
+            return: int
+            checked:
+                if: source = 0 || length(source) != count
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: the sizes of the axes of the traversal do not agree\n", 1)
+                return: 0
+        ---
+        sources_to_int_traversed:
+            source :@KernelLmx
+            other :@KernelLmx
+            return: int
+            checked:
+                if: source = 0 || other = 0 || length(source) != length(other)
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: the sizes of the axes of the traversal do not agree\n", 1)
+                return: 0
+        ---
+        source_count_to_int_multiplied:
+            source :@KernelLmx
+            count :size_t
+            return: int
+            checked:
+                if: source = 0 || length(source) != count
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: the sizes of the axes of the matrix product do not agree\n", 1)
+                return: 0
+        ---
         source_count_to_int_computed:
             source :@KernelLmx
             count :size_t
@@ -1004,6 +1706,32 @@ immutable:
                     return: 0U
                 return: (cast: (size_t) size)
         ---
+        # an Array of its own with the elements of the source; where the Array owns its instances (`[]Model`), each is a duplicate of the one that stands there. 0 where memory is short
+        duplicate_array_owner_to_ref_lmx:
+            source :@KernelLmx
+            owner :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                description :@KernelLmx Records\value\type_of((cast: (@byte) source))
+                if: Arrays\arena_description_to_int\owns(arena description) = 0
+                    return: Arrays\arena_description_parent_count_source\create(arena description owner length(source) source\storage)
+                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description owner length(source) 0)
+                if: made = 0
+                    return: 0
+                into :@@ (cast: (@@) made\storage)
+                from :@@ (cast: (@@) source\storage)
+                at :size_t 0U
+                while: at < length(source)
+                    one :@KernelLmx (cast: (@KernelLmx) from[at])
+                    into[at] := Arrays\duplicate_fields_owner_to_ref_lmx\made(one, one)
+                    if: into[at] = 0
+                        return: 0
+                    at := at + 1U
+                return: made
+        ---
         duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx
             owner :@KernelLmx
@@ -1022,7 +1750,14 @@ immutable:
                 while: index < length(source)
                     child :@byte (cast: (@byte) from[index])
                     into[index] := from[index]
+                    field :int 3
                     if: child != 0
+                        field := Arrays\arena_field_to_int\unwritten(arena child @from[index])
+                    if: field = 2
+                        into[index] := Arrays\duplicate_array_owner_to_ref_lmx\made((cast: (@KernelLmx) child), instance)
+                        if: into[index] = 0
+                            return: 0
+                    if: child != 0 && field = 0
                         kind :@KernelLmx Records\value\type_of(child)
                         if: Types\item\bytes(kind) != 0U
                             into[index] := Records\arena_description_source\write(arena kind child)

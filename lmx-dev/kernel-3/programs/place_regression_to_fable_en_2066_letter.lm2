@@ -1,0 +1,32 @@
+# place: docs/spec/patterns/LMX_regression_examples.to_fable.en.md:2066 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in `run`
+# expected 51: merge gives the written field 1, which replaces the source's 0 (rule 1); 1 + 50
+Weight:
+    value :int 0
+Probe:
+    return: int
+    run:
+        a :@Weight
+        a := (merge(@Weight, (value :int 1)))
+        return: a\value + 50
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

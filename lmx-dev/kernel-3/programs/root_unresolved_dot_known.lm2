@@ -1,4 +1,4 @@
-# a dotted name that the tool does not resolve never reaches C (Astra, 24 December, point 4)
+# `sys.operators` is known since 232: the actor's table of operators, empty at the start (it was a name that is not resolved, Astra, 24 December; root_unresolved_dot keeps that rule)
 Try:
     return: int
     run:

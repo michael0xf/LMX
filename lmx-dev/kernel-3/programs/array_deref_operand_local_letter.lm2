@@ -1,0 +1,32 @@
+# `u@` of a local pointer to an Array of a written shape is that Array under a sign. Expected: 62
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[3]int [1 2 3]
+        u :@[3]int @a
+        s :[3]int (u@ + a)
+        d :[3]int (a * u@)
+        return: s[2] + d[2] + s[0] * 10 + d[1] * 6 + 3
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

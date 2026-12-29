@@ -1,0 +1,14 @@
+# two levels of nesting through a pointer whose TYPE is Model and whose target is Other: the read takes the target's field (1), not the TYPE's (7); exit 17 = 1 * 10 + 7
+Model:
+    outer:
+        inner:
+            n :int 7
+Other:
+    outer:
+        inner:
+            n :int 1
+Probe:
+    return: int
+    run:
+        p :@Model @Other
+        return: p\outer\inner\n * 10 + Model\outer\inner\n

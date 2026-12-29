@@ -1,0 +1,15 @@
+# an open Array field takes the length and the elements of the source; a write into one side is not seen in the other
+Pair:
+    First:
+        used :int 1
+        row :[]int [4 5]
+    Second:
+        used :int 2
+        row :[]int [6 7 8]
+Probe:
+    return: int
+    run:
+        Pair\First := Pair\Second
+        Pair\First\row[2] := 9
+        return: (cast: (int) length(Pair\First\row)) * 50 + Pair\First\row[2] + Pair\Second\row[2] + Pair\First\row[0] + Pair\First\used
+end: Probe

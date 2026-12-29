@@ -1,0 +1,18 @@
+# what an imported module imports itself is its frame and no declaration of its root (LMX_semantics 5.4.1): Probe has one `filter`, the one of PlanB
+GridA:
+    filter:
+        return: int
+        set:
+            return: 3
+PlanB:
+    import: @GridA
+    filter:
+        return: int
+        set:
+            return: 5
+Probe:
+    import: @PlanB
+    return: int
+    run:
+        return: filter\set()
+end: Probe

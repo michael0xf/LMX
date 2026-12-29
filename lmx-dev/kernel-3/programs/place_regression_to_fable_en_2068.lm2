@@ -1,0 +1,11 @@
+# place: docs/spec/patterns/LMX_regression_examples.to_fable.en.md:2068 (COPY-OF-GROUP.tsv, merge-group-literal): the line word for word, in `run`
+# expected 56: merge gives the written field 6 (rule 1); 6 + 50
+Weight:
+    value :int 0
+Probe:
+    return: int
+    run:
+        c :@Weight
+        c := (merge(@Weight, (value :int 6)))
+        return: c\value + 50
+end: Probe

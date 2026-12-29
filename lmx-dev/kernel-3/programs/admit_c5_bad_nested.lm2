@@ -1,0 +1,17 @@
+# admit_c5_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
+Model:
+    s:
+        n :int 7
+Other:
+    s:
+        n :int 1
+Bad:
+    s:
+        m :int 2
+Probe:
+    return: int
+    run:
+        xs :[2]Model [@Model @Bad]
+        xs[1] := @Other
+        return: xs[1]\s\n
+end: Probe

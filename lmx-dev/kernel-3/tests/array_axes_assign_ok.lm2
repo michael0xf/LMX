@@ -1,0 +1,11 @@
+# array_axes_assign_ok: p :[3][2]int takes b of the same shape by p := b; p[2][1] * 10 + p[0][0] = 61
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        b :[3][2]int [1 2 3 4 5 6]
+        p :[3][2]int [0 0 0 0 0 0]
+        p := b
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

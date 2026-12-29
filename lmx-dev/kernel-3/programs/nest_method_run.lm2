@@ -1,0 +1,18 @@
+# a method of a nested structure called through a reference: p\detail\read() runs in Other's detail (3, not Model's 7); exit 37 = 3 * 10 + 7
+Model:
+    detail:
+        n :int 7
+        return: int
+        read:
+            return: n
+Other:
+    detail:
+        n :int 3
+        return: int
+        read:
+            return: n
+Probe:
+    return: int
+    run:
+        p :@Model @Other
+        return: p\detail\read() * 10 + Model\detail\read()

@@ -1,0 +1,40 @@
+# group-literal (232), item 5 (mac-opus): the computed fields of a written group are each computed once, in the written order: Step\next() runs for a, then for b. The fields are separated by ';' (html sample: (saved :int first; operation :@ binary), tests/pair-sources.txt:32); the sample of mac-opus had ','
+# expected 122: a = 1, b = 2, Log\n = 2 (each call ran once); 1 * 100 + 2 * 10 + 2
+Log:
+    n :int 0
+Step:
+    return: int
+    next:
+        Log\n := Log\n + 1
+        return: Log\n
+Pair:
+    a :int 0
+    b :int 0
+Probe:
+    return: int
+    run:
+        p :@Pair
+        p := (merge(@Pair, (a :int Step\next(); b :int Step\next())))
+        return: p\a * 100 + p\b * 10 + Log\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

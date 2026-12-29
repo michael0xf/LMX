@@ -1,0 +1,11 @@
+# group-literal (232), item 1: merge(@Gauge, (rate :double 2.5)) replaces the model's rate 1.0; the answer is the rate times ten, cast to int
+# expected 25: (2.5 * 10.0) = 25.0, cast to int = 25; a merge that did not replace would answer 10. The :double field and the cast (cast: (int) (x * 10.0)) are not in live code yet (only in test strings, tests/interpreter_check.lm2:171): check on the run
+Gauge:
+    rate :double 1.0
+Probe:
+    return: int
+    run:
+        m :@Gauge
+        m := (merge(@Gauge, (rate :double 2.5)))
+        return: (cast: (int) (m\rate * 10.0))
+end: Probe

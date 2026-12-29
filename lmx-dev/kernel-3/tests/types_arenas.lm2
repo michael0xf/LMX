@@ -2,7 +2,7 @@ include: "<stddef.h>"
 
 # Where a TYPE description lives (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, cases 2 to 8; 9: a description kept through a collection; 10: every TypeRef of a graph read and of its
 # copy lies in the prepared set or in its arena; 11: a Structure whose field points to its own TYPE; 13: a description that a sealed record names keeps its row). The exit code is the number of the
-# case that fails; 100 where there is no memory. Run with LMX_POISON_FREED set, a description that is read after its arena is released reads as 0xAA.
+# case that fails; 100 where there is no memory.
 TypesArenas:
     import: @layout
     return: int
@@ -356,13 +356,7 @@ TypesArenas:
         # the rows of the descriptions that arena made itself
         rows:
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
-            count :size_t 0U
-            while: row != 0
-                count := count + 1U
-                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                row := (cast: (@KernelLmx) (link\next)@)
-            return: count
+            return: RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@))
     ---
     arena_type_wide_to_int:
         arena :@KernelArena

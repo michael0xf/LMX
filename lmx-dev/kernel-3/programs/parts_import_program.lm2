@@ -1,0 +1,5 @@
+import: parts.*
+Probe:
+    return: int
+    run:
+        return: Parser\read()

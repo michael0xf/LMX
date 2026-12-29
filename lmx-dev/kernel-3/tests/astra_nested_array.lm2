@@ -1,0 +1,29 @@
+# Inspect the fields separately from the compiler's lowering of nested paths.
+include: "<stdio.h>"
+
+NestedProbe:
+    import: @layout
+    independent:
+        Nested:
+            part:
+                z :int 5
+    ---
+    inspect:
+        value :@Nested
+        return: @int
+        field:
+            root :@KernelLmx (cast: (@KernelLmx) value)
+            part :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) root\storage))[0])
+            return: (cast: (@int) ((cast: (@@) part\storage))[0])
+    ---
+    return: int
+    run:
+        a :[2]Nested
+        first :@int inspect\field(@a[0])
+        second :@int inspect\field(@a[1])
+        model :@int inspect\field(@Nested)
+        second@ += 1
+        c.printf("a[0] a[1] model = %d %d %d\n" first@ second@ model@)
+        if: first@ != 5 || second@ != 6 || model@ != 5
+            return: 1
+        return: 0

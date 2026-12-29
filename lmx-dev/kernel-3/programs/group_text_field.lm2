@@ -1,0 +1,11 @@
+# a text and a fraction in a written group, a constant and a computed one
+Named:
+    title :@char "abc"
+    rate :double 1.0
+Probe:
+    return: int
+    run:
+        half :double 0.5
+        m :@Named (merge(@Named, (title :@char "de"; rate :double half + 2.0)))
+        return: m\title[0] + (cast: (int) (m\rate * 10.0)) + (cast: (int) (Named\title[0] = 'a')) + (cast: (int) (m\title[2] = 0))
+end: Probe

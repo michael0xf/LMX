@@ -1,0 +1,16 @@
+# admit_c2_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; array of pointers from a list with @Other
+Model:
+    s:
+        n :int 7
+Other:
+    s:
+        n :int 1
+Bad:
+    s:
+        m :int 2
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @Other]
+        return: xs[1]\s\n
+end: Probe

@@ -1,0 +1,11 @@
+# d) the same through an Array of pointers: xs :[2]@Model [@Model @Bad], xs[1]\n: a refusal in words by the book
+Model:
+    n :int 7
+    k :int 3
+Bad:
+    m :int 2
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @Bad]
+        return: xs[1]\n

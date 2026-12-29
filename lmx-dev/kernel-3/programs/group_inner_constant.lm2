@@ -1,0 +1,17 @@
+# the inner group of a written one is made anew too: a store into one does not reach the other
+Make:
+    return: @
+    one:
+        return: copy((a :int 1; (b :int 5; c :int 2)))
+Probe:
+    return: int
+    run:
+        first :lmx Make\one()
+        second :lmx Make\one()
+        inner :lmx first[1]
+        other :lmx second[1]
+        cell :@int (cast: (@int) inner[0])
+        cell@ := 9
+        same :@int (cast: (@int) other[0])
+        return: cell@ * 10 + same@ + (cast: (int) length(inner)) * 20 + (cast: (int) (inner != other)) * 3
+end: Probe

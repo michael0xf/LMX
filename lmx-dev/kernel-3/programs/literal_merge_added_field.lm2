@@ -1,0 +1,15 @@
+# group-literal (232), item 1: a field the source does not have is appended (html/LMX_semantics.en.md:1622: the first source is the model; a new field is appended)
+# expected 129: x = merge(@Pair, (c :int 9)) has records a 1, b 2 and c 9 (appended): 1 * 100 + 2 * 10 + 9
+# the reads by record index (x[0], x[1], x[2]) follow copy_literal; the order of the records is to be checked on the run
+Pair:
+    a :int 1
+    b :int 2
+Probe:
+    return: int
+    run:
+        x :@ (merge(@Pair, (c :int 9)))
+        p :@int (cast: (@int) x[0])
+        q :@int (cast: (@int) x[1])
+        r :@int (cast: (@int) x[2])
+        return: p@ * 100 + q@ * 10 + r@
+end: Probe

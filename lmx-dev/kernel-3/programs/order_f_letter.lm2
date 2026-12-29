@@ -1,0 +1,41 @@
+# the letter twin of order_f_run (haiku, 29 December 2026): the same program with the BookDriver of array_deref_operand_local_letter.lm2 at the end; entry -; expected 9
+# f) a field ref :@Model @Model of Structure H, assigned @Scrambled inside a method of H, then H\ref\n: expected 9 (or a refusal in words)
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+H:
+    ref :@Model @Model
+    return: int
+    fill:
+        H\ref := @Scrambled
+        return: H\ref\n
+Probe:
+    return: int
+    run:
+        return: H\fill()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

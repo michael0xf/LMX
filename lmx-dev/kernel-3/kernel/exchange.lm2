@@ -344,13 +344,12 @@ immutable:
                 record :@byte 0
                 if: state != 0
                     state\arena := ask\donor
-                    record := Exchange\arena_state_value_to_ref_byte\travelled(arena state value)
+                    record := Exchange\letter_actual\travelled(arena state value @(ask\transfer))
                 Memory\address\free(state)
                 ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) record)
                 if: record = 0
                     ask\failed := 1
-                ask\given := ask\given + 1U
-                return: ask\failed
+                return: Exchange\ask\advanced(ask)
         ---
         ask_type_place:
             ask :@ExchangeAsk
@@ -364,13 +363,12 @@ immutable:
                 slots :@@ (cast: (@@) ask\inputs\storage)
                 said :@KernelLmx Literal\arena_spelled\system(ask\donor type)
                 made :@byte Records\arena_description_source\write(ask\donor, said, place)
-                if: Exchange\source_destination_record_type_to_int_held\moved(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor made said) != 0
+                if: Exchange\source_destination_record_type_to_int_held\moved(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor made said @(ask\transfer)) != 0
                     made := 0
                 slots[ask\given] := (cast: (@) made)
                 if: slots[ask\given] = 0
                     ask\failed := 1
-                ask\given := ask\given + 1U
-                return: ask\failed
+                return: Exchange\ask\advanced(ask)
         ---
         ask_negative_magnitude_exponent:
             ask :@ExchangeAsk
@@ -386,8 +384,7 @@ immutable:
                 slots[ask\given] := (cast: (@) Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(ask\donor Types\arena_to_ref_lmx\written_decimal(ask\donor) negative magnitude exponent))
                 if: slots[ask\given] = 0
                     ask\failed := 1
-                ask\given := ask\given + 1U
-                return: ask\failed
+                return: Exchange\ask\advanced(ask)
         ---
         ask_text_count:
             ask :@ExchangeAsk
@@ -404,8 +401,7 @@ immutable:
                 ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) made)
                 if: made = 0
                     ask\failed := 1
-                ask\given := ask\given + 1U
-                return: ask\failed
+                return: Exchange\ask\advanced(ask)
         ---
         ask_lmx:
             ask :@ExchangeAsk
@@ -415,16 +411,23 @@ immutable:
             given:
                 if: ask = 0 || ask\failed != 0
                     return: 1
-                record :@byte Exchange\source_destination_value_to_ref_byte\carried(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor value)
+                record :@byte Exchange\letter_value\carried(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor value @(ask\transfer))
                 ((cast: (@@) ask\inputs\storage))[ask\given] := (cast: (@) record)
                 if: record = 0
                     ask\failed := 1
-                ask\given := ask\given + 1U
-                return: ask\failed
+                return: Exchange\ask\advanced(ask)
         ---
         source_destination_value_to_ref_byte:
             @KernelArena: source destination
             value :@KernelLmx
+            return: @byte
+            carried:
+                return: Exchange\letter_value\carried(source destination value 0)
+        ---
+        letter_value:
+            @KernelArena: source destination
+            value :@KernelLmx
+            session :@@KernelLmx
             return: @byte
             # WHAT A LETTER CARRIES OF A GRAPH: nothing by its address, for a Message owns its graph alone (15.5), but a Thread, which is an addressee and no part of a graph (15.8). An Array and a Structure go as a deep
             # copy with one map, whose parent is 0 (14.3.3); an Array stands in the cell itself, of a Structure the cell holds the pointer. 0 where it cannot be copied or memory is short
@@ -433,7 +436,7 @@ immutable:
                     return: Records\arena_description_source\write(destination, Types\arena_to_ref_lmx\pointer(destination), @value)
                 if: Message\item_to_int\is_thread(value) != 0
                     return: Records\arena_description_source\write(destination, Types\arena_to_ref_lmx\thread_pointer(destination), @value)
-                copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination value 0)
+                copied :@KernelLmx GraphTransfer\letter_root\copy(source destination value session)
                 if: copied = 0
                     return: 0
                 if: Records\value\type_of((cast: (@byte) copied)) != Types\arena_to_ref_lmx\structure(destination)
@@ -460,6 +463,13 @@ immutable:
         ask:
             ask :@ExchangeAsk
             return: int
+            # All forms of actual pass here, including a scalar following
+            # a graph. Finish before storing a response across turns.
+            advanced:
+                ask\given += 1U
+                if: ask\transfer != 0 && (ask\failed != 0 || ask\given = length(ask\inputs))
+                    ask\failed := GraphTransfer\letter\close(@(ask\transfer) ask\failed)
+                return: ask\failed
             # the first actual is left for the value of the reply
             kept:
                 if: ask != 0
@@ -468,6 +478,8 @@ immutable:
             # an ask that is not sent, or an answer that was called
             released:
                 if: ask != 0
+                    if: ask\transfer != 0
+                        GraphTransfer\letter\close(@(ask\transfer) 1)
                     if: ask\donor != 0
                         Ownership\arena\release(ask\donor)
                     Memory\address\free(ask)
@@ -945,6 +957,8 @@ immutable:
                 if: signs != 0 && state != 0
                     state\arena := arena
                     state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
+                    if: state\list != 0
+                        state\list\user_row := 0
                     cells :@@ (cast: (@@) method\parent\storage)
                     at :size_t 0U
                     while: state\list != 0 && at < length(method\parent)
@@ -1278,12 +1292,13 @@ immutable:
             record :@byte
             type :@KernelLmx
             return: int
+            session :@@KernelLmx
             # a value held as a reference to an Array goes with its Array: the cell at `record`, which stands in destination, takes a copy of the Array that
             # stands in source. 0, or 1 where memory is short
             moved:
                 if: record = 0 || type = 0 || Types\arena_type_to_int\held_array(destination type) = 0 || (cast: (@@) record)@ = 0
                     return: 0
-                array :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination (cast: (@KernelLmx) (cast: (@@) record)@) 0)
+                array :@KernelLmx GraphTransfer\letter_root\copy(source destination (cast: (@KernelLmx) (cast: (@@) record)@) session)
                 if: array = 0
                     return: 1
                 (cast: (@@) record)@ := (cast: (@) array)
@@ -1293,6 +1308,15 @@ immutable:
             arena :@KernelArena
             state :@InterpreterState
             value :@StaticValue
+            return: @byte
+            travelled:
+                return: Exchange\letter_actual\travelled(arena state value 0)
+        ---
+        letter_actual:
+            arena :@KernelArena
+            state :@InterpreterState
+            value :@StaticValue
+            session :@@KernelLmx
             return: @byte
             # A VALUE THAT LEAVES ITS THREAD, a result or one that was thrown, as a record in the arena of state, which is the letter's: a number as it is; an Array, a text among them, by a copy, for the value holds the address of
             # its header; the address of a Structure as a copy of it, and that of a Thread as it is. Any other address of this Thread is nothing in another one: 0
@@ -1306,14 +1330,14 @@ immutable:
                 if: value\type = 0
                     return: 0
                 if: Walk\arena_type_to_int\array(arena value\type) != 0
-                    return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                    return: Exchange\letter_value\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)) session)
                 if: Interpreter\state_type_to_int\pointered(state value\type) = 0
                     carried_cell :@byte Interpreter\state_type_value_to_ref_byte\record(state value\type value)
-                    if: Exchange\source_destination_record_type_to_int_held\moved(arena state\arena carried_cell value\type) != 0
+                    if: Exchange\source_destination_record_type_to_int_held\moved(arena state\arena carried_cell value\type session) != 0
                         return: 0
                     return: carried_cell
                 if: Exchange\arena_type_to_int\travels(arena value\type) != 0
-                    return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
+                    return: Exchange\letter_value\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)) session)
                 return: 0
         ---
         arena_donor_values_to_ref_lmx:
@@ -1322,6 +1346,7 @@ immutable:
             return: @KernelLmx
             # the values of a throw in their order, for the letter; 0 where one of them cannot leave its Thread, or memory is short
             thrown:
+                session :@KernelLmx 0
                 count :size_t 0U
                 if: values != 0
                     count := length(values)
@@ -1340,14 +1365,16 @@ immutable:
                         kind :@KernelLmx Records\value\type_of(held)
                         record :@byte 0
                         if: Walk\arena_type_to_int\array(arena kind) != 0
-                            record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) held))
+                            record := Exchange\letter_value\carried(arena donor (cast: (@KernelLmx) held) @session)
                         else:
                             if: Interpreter\state_record_value_to_int\loaded(state held value) = 0
-                                record := Exchange\arena_state_value_to_ref_byte\travelled(arena state value)
+                                record := Exchange\letter_actual\travelled(arena state value @session)
                         into[at] := (cast: (@) record)
                         if: record = 0
                             made := 0
                         at := at + 1U
+                if: GraphTransfer\letter\close(@session (cast: (int) (made = 0))) != 0
+                    made := 0
                 Memory\address\free(value)
                 Memory\address\free(state)
                 return: made
@@ -1745,6 +1772,8 @@ immutable:
                 if: signs != 0 && state != 0
                     state\arena := arena
                     state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
+                    if: state\list != 0
+                        state\list\user_row := 0
                     if: state\list != 0
                         has := (cast: (int) Interpreter\state_group_label_to_size_t\inputs(state group 0))
                         if: state\names != 0

@@ -1,0 +1,32 @@
+# a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)
+Owner:
+    import: @layout
+    Out:
+        k :int 2
+    Data:
+        n :int 7
+        deep:
+            m :int 5
+    Own:
+        n :int 3
+        up:
+            return: int
+            run:
+                n += 1
+                return: n
+    Names:
+        n :int 3
+        up:
+            return: int
+            run:
+                return: Out\k
+    return: int
+    run:
+        a :@Data (merge(@Data, ()))
+        b :@Own (merge(@Own, ()))
+        c :@Names (merge(@Names, ()))
+        x :int (cast: (int) (parent((cast: (@KernelLmx) a)) = 0))
+        y :int (cast: (int) (parent((cast: (@KernelLmx) b)) = 0))
+        z :int (cast: (int) (parent((cast: (@KernelLmx) c)) != 0))
+        return: x * 100 + y * 50 + z * 20 + b\up\run()
+end: Owner

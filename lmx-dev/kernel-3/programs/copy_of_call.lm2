@@ -1,0 +1,15 @@
+# a call without inputs is no empty group: `copy(f())` copies what the call gives
+Box:
+    a :int 4
+    b :int 5
+Give:
+    return: @
+    box:
+        return: @Box
+Probe:
+    return: int
+    run:
+        one :lmx copy(Give\box())
+        two :lmx (copy(Give\box()))
+        return: (cast: (int) length(one)) * 10 + (cast: (int) length(two)) + (cast: (int) (one != two)) * 100
+end: Probe

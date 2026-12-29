@@ -1,0 +1,32 @@
+# `u@` on the right of a sign: `a - u@` of a pointer to an Array of a written length; the order of the operands changes the result. Expected: 43
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[3]int [30 20 10]
+        b :[3]int [1 2 3]
+        u :@[3]int @b
+        s :[3]int (a - u@)
+        return: s[0] + s[2] * 2
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

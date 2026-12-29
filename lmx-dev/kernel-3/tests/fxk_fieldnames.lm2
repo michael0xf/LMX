@@ -1,0 +1,15 @@
+import: fx.*
+Pair:
+    alpha :int 1
+    second :int 2
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            names :@ FxKernel\fieldNames(source := @Pair)
+            got := (cast: (int) length(names))
+            catch:
+                FxKernelFailure:
+                    got := 99
+        return: got

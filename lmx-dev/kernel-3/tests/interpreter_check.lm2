@@ -704,8 +704,10 @@ InterpreterCheck:
         rule :@char
         return: int
         program:
-            own :@KernelArena Arena\chunk_size\create(4096U)
-            if: own = 0 || Types\arena_to_int\start(own) != 0
+            # beside the canonical arena of the Thread, as the arena of a program is: the values of a canonical one are shared, and merge copies none of them
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            if: own = 0
                 return: 1
             document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
             if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0

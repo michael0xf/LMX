@@ -1,0 +1,17 @@
+# the root twin of order_c_run: expected 54
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+p :@Model 0
+p := @Scrambled
+p\n := 5
+v :int Scrambled\n * 10 + Scrambled\k
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

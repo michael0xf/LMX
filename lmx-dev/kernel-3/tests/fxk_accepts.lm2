@@ -1,0 +1,13 @@
+import: fx.*
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            same :int FxKernel\acceptsRequirement(candidate := 0, requirement := 0)
+            catch:
+                FxTypeToken:
+                    got := 11
+                FxKernelFailure:
+                    got := 12
+        return: got

@@ -52,11 +52,12 @@ PhysicalCheck:
                 i += 1U
             if: roots\message = roots\thread_type || roots\structure = roots\message
                 return: 20
+            counted_before :size_t RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@))
             @KernelLmx:
                 types_before := (cast: (@KernelLmx) (roots\type_rows)@)
                 a := Records\arena_description_parent_count\create(arena roots\structure arena\root 7U)
                 b := Records\arena_description_parent_count\create(arena roots\structure arena\root 51U)
-            if: a = 0 || b = 0 || length(a) != 7U || length(b) != 51U || (roots\type_rows)@ != types_before
+            if: a = 0 || b = 0 || length(a) != 7U || length(b) != 51U || (roots\type_rows)@ != types_before || RowTable\table_to_size_t\counted(types_before) != counted_before
                 return: 21
             if: a\storage = b\storage || Arena\arena_address\owns_address(arena, (cast: (@byte) a\storage)) = 0
                 return: 22

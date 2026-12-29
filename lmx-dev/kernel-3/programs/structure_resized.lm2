@@ -1,0 +1,19 @@
+# sys.resize of a Structure: the descriptor stays, the fields stand under their names, an added field is empty, a shorter length and a longer one again
+Box:
+    a :int 4
+    b :int 5
+Probe:
+    return: int
+    run:
+        one :lmx copy(@Box)
+        before :@ one
+        sys.resize(one, 5)
+        fresh :int (cast: (int) (one[2] = 0)) + (cast: (int) (one[4] = 0))
+        first :@int (cast: (@int) one[0])
+        second :@int (cast: (@int) one[1])
+        one[4] := one[0]
+        sys.resize(one, 3)
+        sys.resize(one, 5)
+        again :int (cast: (int) (one[4] = 0))
+        return: (cast: (int) (before = one)) * 100 + first@ * 10 + second@ + fresh + again + (cast: (int) length(@Box))
+end: Probe

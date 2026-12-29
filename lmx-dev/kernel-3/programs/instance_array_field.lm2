@@ -1,0 +1,13 @@
+# an Array of the Model with a written value: each instance has its own, filled
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\row[0] := 9
+        return: a\row[0] * 10 + b\row[0] + b\row[1] + Model\row[0]
+end: Probe

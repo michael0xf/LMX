@@ -1,0 +1,15 @@
+# i1) a method with return: @Model that returns @Scrambled, read directly as Maker\make()\n: expected 9 (or a refusal in words)
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Maker:
+    return: @Model
+    make:
+        return: @Scrambled
+Probe:
+    return: int
+    run:
+        return: Maker\make()\n

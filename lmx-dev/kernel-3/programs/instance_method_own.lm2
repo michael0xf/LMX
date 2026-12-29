@@ -1,0 +1,16 @@
+# a method called through an instance writes the field of that instance
+Model:
+    n :int 7
+    up:
+        return: int
+        run:
+            n += 1
+            return: n
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        b :@Model @xs[1]
+        y :int b\up\run()
+        return: y * 10 + xs[0]\n + Model\n
+end: Probe

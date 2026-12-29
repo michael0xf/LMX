@@ -1,0 +1,41 @@
+# group-literal (232), item 6: the result of a method is passed as the input of another method (group_values.lm2:8, :27: the fields of a group are its inputs; a pointer input takes the Structure, length is its fields)
+# expected 14: Maker\make() returns merge(@Button, (value :int 1)), a Structure of one field (rule 2); Receive\count(one 4): length(items) = 1, so 10 * 1 + 4
+Button:
+    value :int 0
+Maker:
+    return: @
+    make:
+        return: (merge(@Button, (value :int 1)))
+Receive:
+    items :@
+    tail :int
+    return: int
+    count:
+        return: (cast: (int) (10 * length(items))) + tail
+Probe:
+    return: int
+    run:
+        one :lmx Maker\make()
+        return: Receive\count(one 4)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

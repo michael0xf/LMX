@@ -1,0 +1,11 @@
+# array_axes_assign_refused: p :[3][2]int is set by p := a, a [2][3]int Array; refused by the translator (refused:15)
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2][3]int [11 12 13 14 15 16]
+        p :[3][2]int [0 0 0 0 0 0]
+        p := a
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

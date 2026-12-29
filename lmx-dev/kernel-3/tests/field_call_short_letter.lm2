@@ -1,0 +1,37 @@
+# fx refusal 2, library form (mac-haiku for opus): a typed local takes a call through a field that holds a method, then a step
+# (the library's `label :[]char graph.names(@Digits)[0]`, fx_library_names.lm2 line 7). small_names2 wrote the step under return: and got a different refusal.
+NameOf:
+    source :@[]int
+    return: @[]int
+    names:
+        return: source
+Probe:
+    return: int
+    run:
+        f :@ @(NameOf\names)
+        arr :[3]int [4 5 6]
+        label :int f(@arr)[0]
+        return: label
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

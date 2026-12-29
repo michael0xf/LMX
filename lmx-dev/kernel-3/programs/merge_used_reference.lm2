@@ -1,0 +1,13 @@
+# a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it
+Holder:
+    k :int 4
+    Model:
+        n :int 7
+        up :@Holder @Holder
+Probe:
+    return: int
+    run:
+        m :@Holder\Model (merge(@Holder\Model, ()))
+        m\up\k := 9
+        return: m\up\k * 10 + Holder\k
+end: Probe

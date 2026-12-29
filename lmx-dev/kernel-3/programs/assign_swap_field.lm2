@@ -1,0 +1,14 @@
+# two Structures with an Array field change places: the right side is held before the first store
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        p :@Model @xs[0]
+        q :@Model @xs[1]
+        p\row[1] := 9
+        (xs[0] xs[1]) := (xs[1] xs[0])
+        return: q\row[1] * 10 + p\row[1]
+end: Probe

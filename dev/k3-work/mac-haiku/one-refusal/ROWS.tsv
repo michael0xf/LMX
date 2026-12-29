@@ -1,0 +1,4 @@
+# name	file	entry	expectation	note
+one_refusal_walk_and_cast	../programs/one_refusal_walk_and_cast.lm2	Probe\run	refused:11 return: value in a method whose group describes no result return in Named\get	Named\get returns value; Named describes no result (mac-sonnet, or_a)
+one_refusal_two_walk	../programs/one_refusal_two_walk.lm2	Probe\run	refused:11 return: value in a method whose group describes no result return in First\get return: value in a method whose group describes no result return in Second\take	two methods, each returning value from a group that describes no result (mac-sonnet, or_b)
+one_refusal_cast	../programs/one_refusal_cast.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE y in Probe\run	a cast to a declared TYPE y the conversion table has no route for (mac-sonnet, or_c)

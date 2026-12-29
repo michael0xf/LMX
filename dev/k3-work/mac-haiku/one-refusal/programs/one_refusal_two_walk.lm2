@@ -1,0 +1,14 @@
+First:
+    value :int 7
+    get:
+        return: value
+Second:
+    other :int 9
+    take:
+        return: other
+Probe:
+    return: int
+    run:
+        First\get()
+        Second\take()
+        return: 0

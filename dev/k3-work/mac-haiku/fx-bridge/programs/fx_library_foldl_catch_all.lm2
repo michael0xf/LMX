@@ -1,0 +1,18 @@
+# fx_library_foldl, catch all (mac-haiku, for opus, 29 December 2026): foldl declares four failures (docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx:100), so the caller catches each one; the answer for the one raised, FxKernelFailure, stays 99
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            r :@ foldl(0 0 0)
+            got := 1
+            catch:
+                FxCallFailure:
+                    got := 97
+                FxKernelFailure:
+                    got := 99
+                FxTypeToken:
+                    got := 98
+                ReceiverIndex:
+                    got := 96
+        return: got

@@ -8,7 +8,7 @@ Probe:
         m :@Named
         m := (merge(@Named, (title :@char "de")))
         chars :int (cast: (int) c.strlen(m\title))
-        letter :int (cast: (int) (m\title@))
+        letter :int (cast: (int) ((m\title)@))
         return: chars + letter
 BookDriver:
     turns :int 0

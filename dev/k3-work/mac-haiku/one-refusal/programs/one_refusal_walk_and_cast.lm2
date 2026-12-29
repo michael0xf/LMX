@@ -1,0 +1,15 @@
+Named:
+    value :int 7
+    get:
+        return: value
+Casted:
+    return: int
+    take:
+        x :int 3
+        y :int (cast: (@int) x)
+        return: y
+Probe:
+    return: int
+    run:
+        Named\get()
+        return: Casted\take()

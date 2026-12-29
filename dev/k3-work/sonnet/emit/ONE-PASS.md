@@ -22,5 +22,17 @@ typed|owed|aimed|blocked, the declared word with its marks). The list **outlives
 running), as `arena\waiting_cells` does today, and the changed old cells are counted for `Splice` (`settled_out`). So the list is today's waiting list, not the builder's working data;
 `owing`'s price is being measured (helper, through fifth).
 
+**Two reservations (fifth, owner of 72.3: A is that one pass).** A refusal in the middle of a text must leave the root as it was (`builder.lm2:225`): writing straight into the graph's
+arena needs fresh chunks of its own, handed to the graph only on success and released whole on a refusal. The list of waiting cells lives with the owner. The order of allocation then comes
+from the input; the walk by the hash of addresses goes with `Emit` (good for 72.1).
+
+**Opus: which cells need an address in the graph.** Only declarations of DATA whose value is an address: `name :@T 0` of a TYPE by name, `name :@T @path`, a bare `@` over a path, a block of
+values headed by `@` (LMX_semantics :177). Every name in the code of a method, every call, stays a name, compiled on the built graph; nothing of them is listed. Today the list is wider:
+`waits` answers 1 for any cell headed `@`, in code too (`builder.lm2:581-582`, by reading), and holds at the start 26 576 rows, 25 834 of them with no word, none closed in the kernel. In A
+the list is for the DATA declarations alone; its count is haiku's to take (rows by kind, and how many ever close).
+
+**Opus: the kernel's 7 MB against a program's 7 lines.** The kernel is read at every start: the estimate above is that start (13.19 G today). A program of seven lines builds 26, 5 and 16
+records in its three `Emit`s: its own saving is nothing; it gains the start.
+
 **To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
 forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

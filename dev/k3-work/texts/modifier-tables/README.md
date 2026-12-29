@@ -37,15 +37,15 @@ addresses, the word being interned), and at the end the direct children of each 
 4. The readers of `immutable`, then of `independent`, change over; then those of the four other words that come from the child.
 5. The checked write through an address (dev/k3-work/texts/immutable-address).
 
-## To be told (fable_pc)
+## Told by fable_pc (29 December)
 
-1. **The block itself.** Today `frozen` says 1 of the Structure `immutable` too, not only of what stands under it: a field added to the block is refused.
-   With the tops marked alone the block is free. Mark the block as well, or is a block open?
-2. **An empty word beside.** The copier takes an EMPTY `independent:` or `immutable:` that stands beside a Structure, or beside one above it, as said of
-   that Structure (`\qualified`, `\cut`). `frozen` does not. Is the empty form a form of the language? If it is, its neighbours are marked, and `frozen`
-   answers otherwise than today; if it is not, the copier's reading goes.
-3. **A slot with no record.** A declaration under `context:` or `required:` may have an empty slot: there is no address to mark. Is the slot's own
-   address the key then?
-4. **A price to know.** The names' table gives the word's address in one lookup, and the word is interned: a climb that compares addresses in place of
-   texts would cost what the climb by the new tables costs. The tables are the specification's, and they are done for that; the gain in speed by
-   itself does not ask for them.
+1. **The block itself is marked too**, by one row of the same table: a field added to it later would stand under the word without a mark. So the
+   tables answer as `frozen` answers today. 104 rows more in the graph of the kernel.
+2. **An empty word beside a Structure is no form of the language** (9.3.4: a modifier receives a value or a declaration; 14.3.3). Its neighbours are not
+   marked; `frozen` stays as it is; the copier's reading of it (`\qualified`, `\cut`) goes, by Astra's hand, but only after a list of the places
+   where such a word stands (mac-finder; to fable_pc, and to the author if his own texts have one).
+3. **The key is never the address of a slot** (the architecture of 14 December, for names; the same for marks). `required: left` marks the declaration of
+   the input that the name means. A declaration with no value has a record by the book (:133: the TypeRef of the absent type and no byte of value), and
+   that record is marked. A place under `context:` or `required:` whose slot has no record at all departs from :133: two or three such cases, with what
+   is in the slot, go to fable_pc.
+4. The tables are done because the specification has them, not for speed.

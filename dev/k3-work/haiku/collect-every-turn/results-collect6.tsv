@@ -1,0 +1,33 @@
+tool	road	what	turns	peak_KiB	elapsed	exit	program
+232	compiled: entry BookDriver\start	control without merge and without letters (turns only)	10000	3316	0:11.83	0	collect_c_control_10000_run
+232	compiled: entry BookDriver\start	control without merge and without letters (turns only)	1000	3428	0:01.13	0	collect_c_control_1000_run
+232	compiled: entry BookDriver\start	control without merge and without letters (turns only)	100	3428	0:00.11	0	collect_c_control_100_run
+232	compiled: entry BookDriver\start	control without merge and without letters (turns only)	20000	3428	0:24.37	0	collect_c_control_20000_run
+232	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	10000	4068	0:20.61	0	collect_c_merge_10000_run
+232	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	1000	4084	0:01.71	0	collect_c_merge_1000_run
+232	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	100	4068	0:00.18	0	collect_c_merge_100_run
+232	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	20000	4068	0:36.84	0	collect_c_merge_20000_run
+232	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	10000	183824	1:16.25	0	collect_i_control_10000_letter
+232	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	1000	117072	0:05.40	0	collect_i_control_1000_letter
+232	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	100	116804	0:04.48	0	collect_i_control_100_letter
+232	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	20000	294516	5:27.96	0	collect_i_control_20000_letter
+232	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	10000	182968	1:30.22	0	collect_i_merge_10000_letter
+232	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	1000	116892	0:06.32	0	collect_i_merge_1000_letter
+232	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	100	116892	0:04.70	0	collect_i_merge_100_letter
+232	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	20000	293376	6:22.43	0	collect_i_merge_20000_letter
+233K	compiled: entry BookDriver\start	control without merge and without letters (turns only)	10000	4128	0:11.67	0	collect_c_control_10000_run
+233K	compiled: entry BookDriver\start	control without merge and without letters (turns only)	1000	4120	0:01.27	0	collect_c_control_1000_run
+233K	compiled: entry BookDriver\start	control without merge and without letters (turns only)	100	4148	0:00.15	0	collect_c_control_100_run
+233K	compiled: entry BookDriver\start	control without merge and without letters (turns only)	20000	4248	0:22.51	0	collect_c_control_20000_run
+233K	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	10000	4268	0:24.08	0	collect_c_merge_10000_run
+233K	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	1000	4248	0:02.54	0	collect_c_merge_1000_run
+233K	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	100	4120	0:00.20	0	collect_c_merge_100_run
+233K	compiled: entry BookDriver\start	merge(@S ()) into a local each turn, nothing assigned to the graph	20000	4248	0:57.67	0	collect_c_merge_20000_run
+233K	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	10000	155452	1:42.18	0	collect_i_control_10000_letter
+233K	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	1000	101240	0:11.25	0	collect_i_control_1000_letter
+233K	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	100	101468	0:07.95	0	collect_i_control_100_letter
+233K	interpreted: one letter per turn	control without merge (empty Probe letter, interpreted)	20000	267324	5:48.94	0	collect_i_control_20000_letter
+233K	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	10000	155136	2:15.53	0	collect_i_merge_10000_letter
+233K	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	1000	101272	0:10.97	0	collect_i_merge_1000_letter
+233K	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	100	101200	0:11.15	0	collect_i_merge_100_letter
+233K	interpreted: one letter per turn	merge(@S ()) into a local each turn, nothing assigned to the graph	20000	266856	8:04.34	0	collect_i_merge_20000_letter

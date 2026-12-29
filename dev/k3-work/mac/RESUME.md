@@ -1,6 +1,17 @@
 # mac: resume here
 
-## STATE, 29 December, night (read this first)
+## STATE, 29 December, later (read this first)
+
+- **COPY FAILED found**: an arena claims the address one past a chunk (`owns_value` asks the word before) and the one where a chunk
+  begins (`owns_address`); a foreign block there refuses a copy without a word. Mend `copy-fail/apply.py` over 232 (16 spare bytes on
+  each side inside the system's 64 KiB); probe and row: mac-haiku `copy-fail/` (exit 5/6 before, 0 after). opus takes it into 232.
+- 232 on the Mac (c2409cf9d + base232/232.patch): generations equal, C c8c261007f9e04c9; with the mend 01ffbff120bbdf0b. The
+  platform's groups with the mend: 539 of 542; the 3 fx_library_* rows are refused without the mend too (coder's fx to come).
+- Next: words for the copier's silent returns (list mac-finder/GRAPH-TRANSFER-SILENT.md; edits mac-haiku); plan item 58 profile
+  (instruction counts, not seconds; places to mac-finder); the whole table over the final 232 tree.
+- Builds: `build/mac/t232o`, `t232g`; exports of the trees in `<scratchpad>/t232`, `t232g` (with links to the main checkout).
+
+## STATE, 29 December, night
 
 - 231 is out (c2409cf9d). Every base of a 232 part is main (BASE = c2409cf9d or newer).
 - The whole table of 231 on macOS is done: **3466 of 3466 PASS**, C 4428bd932a7302d9. own_judge: compact 2170, whole 889, own not

@@ -1,0 +1,26 @@
+# copy_probe.lm2 (mac-haiku, 29 December 2026, for mac's COPY FAILED on macOS, written for the 231 names): the whole start, the copy of the program's graph by GraphTransfer into a fresh arena, then COPY FAILED or COPY OK. The counts and the lists of texts of copy_measure.lm2 are left out; the method made by sys.translate is never run, and it keeps the start whole. Exit 5: the copy was refused.
+include: "<stdio.h>"
+CopyMeasure:
+    import: @layout
+    room :size_t 1U
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || arena\program_graph = 0
+            return: 2
+        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh = 0
+            return: 4
+        copy :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
+        if: copy = 0
+            c.printf("COPY FAILED\n")
+            c.fflush(c.stdout)
+            return: 5
+        c.printf("COPY OK\n")
+        c.fflush(c.stdout)
+        return: 0
+    whole:
+        made :@KernelLmx sys.translate(@CopyMeasure)
+        if: made = 0
+            return: 7
+        return: 0

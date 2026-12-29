@@ -8,4 +8,4 @@ writes it, not a copier in the assignment: «Нечего чинить кост�
 (its header was copied too, and with it the parent of the source).
 `copier/`: the mend this folder held for an hour, a copier in the assignment: not to be laid; its four rows are judges for plan 65.
 
-State: being proven with instance-own.
+State (29 December, 04:10, macOS: the four parts together (merge-carry, instance-own, structure-assign, merge-used, over base232 232bac907): three generations equal, C abd91835a43b882f, 48, pointers clean). The words stand on both roads.

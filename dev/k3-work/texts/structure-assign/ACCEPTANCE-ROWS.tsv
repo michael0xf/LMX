@@ -2,4 +2,4 @@ assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs
 assign_array_words	../programs/assign_array_words.lm2	Probe\run	abort	own: the same of a Model with an Array field
 swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
 swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
-assign_method_between	../programs/assign_method_between.lm2	Probe\run	141	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over
+assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)

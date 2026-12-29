@@ -15,4 +15,5 @@ A variable `m :Model` is no form of the language: the refusal of the kernel is t
 The assignment of the fields of a Structure of a nested Structure stops by words: ../structure-assign.
 A method is called through an instance by no written path yet (`xs[1]\bump\run()`: both roads refuse); the rows take the instance by `lmx` and a cast.
 
-State: being proven.
+State (29 December, 04:10, macOS: the four parts together (merge-carry, instance-own, structure-assign, merge-used, over base232 232bac907): three generations equal, C abd91835a43b882f, 48, pointers clean). The interpreter gives every row; the translator does not take a nested step behind `@xs[i]` yet (instance_deep, instance_grown, instance_listed_bare, instance_inner_pointer: refused by
+words; the mend of coder is awaited). Astra's nested_array: 5 6 5.

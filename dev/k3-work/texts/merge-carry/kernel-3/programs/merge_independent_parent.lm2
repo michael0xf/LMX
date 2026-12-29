@@ -1,4 +1,4 @@
-# the root of a copy of a Model written under `independent` has no parent, another qualifier between them or not; one written without it has (LMX_semantics 9.3.3; the case of Astra)
+# the root of a copy of a Model written under `independent` has no parent, another qualifier between them or not (LMX_semantics 9.3.3; the case of Astra); nor has a copy of a plain Model whose code uses nothing above it
 Owner:
     import: @layout
     independent:

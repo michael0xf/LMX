@@ -1,3 +1,3 @@
 merge_used_parent	../programs/merge_used_parent.lm2	Owner\run	174	own: a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)
 merge_used_bytes	../programs/merge_used_bytes.lm2	Owner\run	75	own: a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names
-merge_used_reference	../programs/merge_used_reference.lm2	Probe\run	94	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it
+merge_used_reference	../programs/merge_used_reference.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it; the interpreter gives 94

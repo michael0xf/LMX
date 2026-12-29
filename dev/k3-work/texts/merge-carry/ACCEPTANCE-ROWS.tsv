@@ -4,4 +4,4 @@ merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two meth
 merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41
 merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	refused:15 a method behind a pointer that uses a place above the Structure the pointer holds	own: an outer Array that a method of the copy writes; the interpreter gives 92
 merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy
-merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	157	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra)
+merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	177	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra); nor has one whose code uses nothing above it (merge-used)

@@ -32,5 +32,4 @@ Read and run on the tree of 232, 29 December; what I only read is said so.
    snapshot. A question of the bytes of a TYPE before the question whether it is a Structure: bytes of a Structure are those of its header, never 0.
 10. **Judges**: merge_* (kept branches: merge_held_*, merge_retain_*, merge_copy_independent), the rows here and in ../instance-own, lmx-dev/review/astra/29-Dec-2026, the rows of Threads and letters.
 
-State (29 December, macOS): C acdd0fcb288ba768 was three equal generations, green on both roads but for merge_outer_levels and merge_outer_array, right on the interpreter (41, 92) and refused by words by the
-translator, as before this part. `rootless` came after it: being proven.
+State (29 December, 04:10, macOS: the four parts together (merge-carry, instance-own, structure-assign, merge-used, over base232 232bac907): three generations equal, C abd91835a43b882f, 48, pointers clean). Green on both roads; merge_outer_levels and merge_outer_array are right on the interpreter (41, 92) and refused by words by the translator, as before. Astra's independent_merge: 0.

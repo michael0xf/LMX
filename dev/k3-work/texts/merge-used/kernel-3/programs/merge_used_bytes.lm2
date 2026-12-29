@@ -1,0 +1,27 @@
+# a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names
+Owner:
+    import: @layout
+    Data:
+        n :int 7
+        m :int 5
+    usage:
+        arena :@KernelArena
+        return: size_t
+        bytes:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        before :size_t usage\bytes(arena)
+        a :@Data (merge(@Data, ()))
+        after :size_t usage\bytes(arena)
+        if: after - before > 512U
+            return: 1
+        return: a\n * 10 + a\m
+end: Owner

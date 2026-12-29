@@ -13,5 +13,17 @@ Time 3 to 5 %; arena 41 % of the growth of the kernel's translation, and nearly 
 the reading back and its settle). Decided: the reading stays and moves into the translator's `work` arena, given back whole (T2). Judges: the program's graph and its table
 of names hold no record of the reading back after a translation; the C is byte-equal; helper's quarantine over `work` given back.
 
+**Two working pieces of the walk** (opus, from mac-finder's list): `arena\spelled_names` (`unit.lm2`, `walk_text.lm2`: the names of the records a selected Structure's unit
+spells, pairs that grow by a new piece) and `arena\aimed_left` (`unit.lm2`: a chain of pieces of two cells). Nothing reads either after the translation: every reader is inside
+`Unit\arena_entries_declarations_methods_errors_to_int\write` (`unit.lm2`, `unit_declarations.lm2`, `walk_text.lm2`), and `walk_text` does nothing while `spelled_names` is 0.
+They go to `work` with the walk's other scratch (the 178 rows of mac-sonnet's table marked "work: a spelling or a record of the walk", not yet anyone's); both fields are zeroed
+when it is given back.
+
+**Group 1 (the reading back in `work`, mac-sonnet's probe over S1 with T1, 232K) is not to be laid.** Generations are equal, the kernel's translation is the same and helper's
+quarantine is clean, yet the same seven-line program translates into another C: 488 native thunks more (6,85 MB against 6,19 MB, none in any build without the move), 323 s
+against 8,8 s, the peak 382 to 419 MB against 120 to 160 MB, `work` 141 MB with 1,6 million owner entries (`judge/release_sizes.py`). Not a walk of chunks: stack samples are all in
+the walk of the translator. With mac-sonnet to find what `NativeThunks` or `L1Unit` sees otherwise in `work`. A judge of the small translation (instructions, peak, the C
+byte for byte) is ordered by opus (helper writes it).
+
 **Later road, not now** (opus, 29 December): the walk builds the graph instead of writing the two texts: saves the 3 to 5 % and the texts themselves. A change of the walk's
 whole output.

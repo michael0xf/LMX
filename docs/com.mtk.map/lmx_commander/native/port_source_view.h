@@ -2,7 +2,7 @@
 #define NC_SOURCE_VIEW_H
 #include <port_table_file.h>
 
-/* The untouched byte offsets also serve the JSON navigator. */
+/* Keep original byte offsets for every navigator, even with mixed line endings. */
 typedef struct {
     int fd, size, used, lines;
     char *path, *data;
@@ -30,7 +30,7 @@ static int nc_sv_utf(const unsigned char *s,int n) {
     int lines=1;
     for(int i=0;i<n;) {
         int a=s[i++];
-        if(a=='\n') lines++;
+        if(a=='\n' || (a=='\r' && (i==n || s[i]!='\n'))) lines++;
         if(!a) return 0;
         if(a<128) continue;
         int more=a<224?1:a<240?2:3;
@@ -54,7 +54,9 @@ static int nc_sv_read(NcSourceView *v) {
     int lines=nc_sv_utf((unsigned char *)v->data,v->size);
     if(!lines || !(v->offset=malloc((lines+1)*sizeof(int)))) return -1;
     v->offset[v->lines++]=0;
-    for(int i=0;i<v->size;i++) if(v->data[i]=='\n') v->offset[v->lines++]=i+1;
+    for(int i=0;i<v->size;i++)
+        if(v->data[i]=='\n' || (v->data[i]=='\r' && v->data[i+1]!='\n'))
+            v->offset[v->lines++]=i+1;
     v->offset[v->lines]=v->size;
     return 1;
 }

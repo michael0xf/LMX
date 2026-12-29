@@ -261,6 +261,18 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "TEXT_STATS"
+                action: "text_stats"
+                caption: "Статистика текста"
+            item:
+                key: "XML_TREE"
+                action: "xml_tree"
+                caption: "Навигатор XML"
+            item:
+                key: "BYTE_DIFF"
+                action: "byte_diff"
+                caption: "Сравнение байтов"
+            item:
                 key: "PHOTO_BATCH"
                 action: "photo_batch"
                 caption: "Пакетная обработка фото"
@@ -384,6 +396,15 @@ document:
             item:
                 key: "PHOTO_BATCH"
                 caption: "Пакетная обработка фото"
+            item:
+                key: "TEXT_STATS"
+                caption: "Статистика текста"
+            item:
+                key: "XML_TREE"
+                caption: "Навигатор XML"
+            item:
+                key: "BYTE_DIFF"
+                caption: "Сравнение байтов"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

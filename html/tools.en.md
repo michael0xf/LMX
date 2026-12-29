@@ -9,6 +9,8 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes)
+
 <a id="applications"></a>
 ## Applications
 
@@ -136,3 +138,32 @@ Mark pictures with **Insert** and choose **Alt+Y → Пакетная обраб
 ### GIF in LMX Paint
 
 In the window edition press **F4** on an image, then **F3** to [work with frames](read.html?doc=paint&lang=en#gif). Reorder frames, adjust timing, draw under the magnifier and play the animation before saving.
+
+## Text and binary files
+
+<a id="text-stats"></a>
+### Text statistics
+
+Select a local UTF-8 file up to 4 MiB and choose **Alt+Y → Статистика текста**. One pane shows the totals and the 32 longest lines. The other shows the source. Use **↑** and **↓** to select a line and **Enter** to focus it in the source.
+
+Press **F2** to see the 32 most frequent words, their first line and their case-sensitive counts. Ties follow the order of first occurrence. A run of letters and digits counts as one word. The file’s character count includes spaces and line endings. Individual line lengths exclude line endings. A final line ending adds no extra empty line.
+
+**←** and **→** scroll the selected source line. **F5** reloads the file. **Esc** returns to the directories.
+
+<a id="xml"></a>
+### XML navigator
+
+Select a file and choose **Alt+Y → Навигатор XML**. One pane shows the element tree and the other shows the source. A leading `@` marks an attribute and `#` marks text. Select the `id` attribute in `<item id="77">` and press **Enter** to jump to the first digit in the source. References such as `&amp;` keep their original spelling.
+
+**Space** or **F2** toggles a branch. **←** folds the branch or moves to its parent. **→** expands the branch or moves to its first child. Press **Enter** in the source pane to return to the tree. **F5** reloads the file.
+
+If parsing fails, Commander shows the reason, the line number and the byte position within that line. The navigator accepts UTF-8 XML up to 4 MiB and 512 levels deep. It rejects documents with a `DOCTYPE` declaration.
+
+<a id="bytes"></a>
+### Byte comparison
+
+Select a file in each directory pane and choose **Alt+Y → Сравнение байтов**. Commander highlights the first difference. Press **F7** for the next difference or **F6** for the previous one. Both panes show bytes at matching offsets. A `--` marks a missing byte past the end of the shorter file.
+
+Move by one byte with **←** and **→** or by one row with **↑** and **↓**. To jump to a zero-based offset, press **F4**, enter a value such as `16` or `0x10` and press **Enter**. **Esc** cancels the prompt or stops a search. **F5** reloads the files.
+
+To inspect one file, leave the cursor in the other pane on a directory. That pane will show the selected byte in decimal, hexadecimal and binary.

@@ -52,6 +52,12 @@ MixaTools:
                 return: 15
             if: MixaData\word\same(op "json_tree")
                 return: 16
+            if: MixaData\word\same(op "text_stats")
+                return: 18
+            if: MixaData\word\same(op "xml_tree")
+                return: 19
+            if: MixaData\word\same(op "byte_diff")
+                return: 20
             if: MixaData\word\same(op "photo_batch")
                 return: 17
             if: MixaData\word\same(op "gps_tracks")

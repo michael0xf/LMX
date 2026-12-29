@@ -1,9 +1,10 @@
 include: "<port_source_view.h>"
 include: "<port_json_tree.h>"
+include: "<port_xml_tree.h>"
 
 # Preorder IDs stay fixed when rows disappear. Offsets refer to the
 # unmodified source bytes, including the quotes of a string value.
-NcJsonNav:
+NcTreeNav:
     State:
         source :@c.NcSourceView 0
         tree :@c.NcJt 0
@@ -16,6 +17,8 @@ NcJsonNav:
         line :int 0
         column :int 0
         phase :int 0
+        xml :int 0
+        reason :@char 0
     ---
     item:
         id :int
@@ -81,6 +84,8 @@ NcJsonNav:
             return: 1
         open:
             session\release()
+            State\xml := NcPair\State\kind = 18
+            State\reason := 0
             State\line := 0
             State\column := 0
             State\visible := 0
@@ -107,7 +112,11 @@ NcJsonNav:
             if: rc < 0
                 return: 1
             bad :int 0
-            t :@c.NcJt c.nc_jt_parse(v\data v\size @bad)
+            t :@c.NcJt 0
+            if: State\xml
+                t := c.nc_xt_parse(v\data v\size @bad @(State\reason))
+            else:
+                t := c.nc_jt_parse(v\data v\size @bad)
             if: t = 0
                 if: bad < 0 || bad > v\size
                     return: 1
@@ -203,19 +212,31 @@ NcJsonNav:
             title :@char "JSON · Дерево"
             if: main = 0
                 title := "JSON · Исходник"
+            if: State\xml
+                title := "XML · Дерево"
+                if: main = 0
+                    title := "XML · Исходник"
             if: NcReadView.panel\begin(p selected title) = 0
                 return: 1
             if: State\phase = -1
                 NcConsole.line\put(p\y + 1 p\x p\w 4 "Нужен доступный файл UTF-8 до 4 МиБ")
                 return: 1
             if: State\phase > 0
-                NcConsole.line\put(p\y + 1 p\x p\w 6 "Чтение JSON")
+                loading :@char "Чтение JSON"
+                if: State\xml
+                    loading := "Чтение XML"
+                NcConsole.line\put(p\y + 1 p\x p\w 6 loading)
                 return: 1
             if: main = 0
                 State\left := NcCells.track\follow(State\line State\left (p\h - 1))
                 return: NcReadView.source\draw(State\source p State\left State\line State\column)
             if: State\phase = -2
-                NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора JSON")
+                if: State\xml
+                    NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора XML")
+                    if: p\h > 3 && State\reason != 0
+                        NcConsole.line\put(p\y + 2 p\x p\w 4 State\reason)
+                else:
+                    NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора JSON")
                 return: 1
             State\top := NcCells.track\follow(State\cursor State\top (p\h - 1))
             i :int State\top
@@ -232,7 +253,12 @@ NcJsonNav:
                         mark := "+"
                 y :int p\y + 1 + i - State\top
                 NcConsole.line\put(y p\x + indent 2 6 mark)
-                NcConsole.line\put(y p\x + indent + 2 p\w - indent - 2 (40 + (i = State\cursor)) c.nc_jt_label(State\tree id))
+                label :@char 0
+                if: State\xml
+                    label := c.nc_xt_label(State\tree id)
+                else:
+                    label := c.nc_jt_label(State\tree id)
+                NcConsole.line\put(y p\x + indent + 2 p\w - indent - 2 (40 + (i = State\cursor)) label)
                 i += 1
             return: 1
     bar:

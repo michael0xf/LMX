@@ -995,6 +995,12 @@ NcWindow:
                 return: 0
             if: c.strcmp(pending "JSON_TREE") = 0
                 return: 0
+            if: c.strcmp(pending "TEXT_STATS") = 0
+                return: 0
+            if: c.strcmp(pending "XML_TREE") = 0
+                return: 0
+            if: c.strcmp(pending "BYTE_DIFF") = 0
+                return: 0
             if: c.strcmp(pending "PHOTO_BATCH") = 0
                 return: 0
             if: c.strcmp(pending "TRACK_GPS") = 0
@@ -2549,7 +2555,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 17
+            if: action >= 9 && action <= 20
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
@@ -4398,7 +4404,11 @@ NcWindow:
                     pause := 0
                 if: NcPair\State\kind = 14 && NcMarkdown.session\busy()
                     pause := 0
-                if: NcPair\State\kind = 15 && NcJsonNav.session\busy()
+                if: NcPair\State\kind = 17 && NcStats.session\busy()
+                    pause := 0
+                if: NcPair\State\kind = 19 && NcBytes.session\busy()
+                    pause := 0
+                if: (NcPair\State\kind = 15 || NcPair\State\kind = 18) && NcTreeNav.session\busy()
                     pause := 0
                 if: NcPair\State\kind = 16 && NcPhotos.session\busy()
                     pause := 2
@@ -4454,7 +4464,11 @@ NcWindow:
                     dirty := 1
                 if: NcPair\State\kind = 14 && NcMarkdown.session\tick()
                     dirty := 1
-                if: NcPair\State\kind = 15 && NcJsonNav.session\tick()
+                if: NcPair\State\kind = 17 && NcStats.session\tick()
+                    dirty := 1
+                if: NcPair\State\kind = 19 && NcBytes.session\tick()
+                    dirty := 1
+                if: (NcPair\State\kind = 15 || NcPair\State\kind = 18) && NcTreeNav.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 16 && NcPhotos.session\tick()
                     dirty := 1

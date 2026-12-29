@@ -24,7 +24,7 @@ NcReadView:
             i :int start
             while: i < v\lines && i - start < p\h - 1
                 skip :int pan
-                if: NcPair\State\kind = 15 && i != cursor
+                if: (NcPair\State\kind = 15 || NcPair\State\kind = 17 || NcPair\State\kind = 18) && i != cursor
                     skip := 0
                 text :@char c.nc_sv_slice(v i skip)
                 y :int p\y + 1 + i - start

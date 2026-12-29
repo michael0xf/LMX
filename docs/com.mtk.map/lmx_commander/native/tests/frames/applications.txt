@@ -22,15 +22,15 @@ Left > Tools > Приложения                                             
  19  Markdown
  20  Навигатор JSON
  21  Пакетная обработка фото
- 22  📱   Устройство
- 23  Пример  [orange]
+ 22  Статистика текста
+ 23  Навигатор XML
+ 24  Сравнение байтов
+ 25  📱   Устройство
+ 26  Пример  [orange]
 
 
 
 
 
-
-
-
- 1 / 23  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 26  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

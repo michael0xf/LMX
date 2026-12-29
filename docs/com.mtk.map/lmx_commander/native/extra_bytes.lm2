@@ -1,0 +1,312 @@
+include: "<port_byte_diff.h>"
+include: "<stdio.h>"
+
+# One cursor follows the same physical offset on both sides, even across
+# unequal file lengths. One input also works as a hexadecimal viewer.
+NcBytes:
+    State:
+        pair :@c.NcBd 0
+        cursor :longlong 0LL
+        top :longlong 0LL
+        scan :longlong 0LL
+        direction :int 0
+        initial :int 0
+        width :int 8
+        indent :int 10
+        input :int 0
+        message :@char ""
+    ---
+    session:
+        return: int
+        release:
+            c.nc_bd_free(State\pair)
+            State\pair := 0
+            State\direction := 0
+            State\input := 0
+            return: 1
+        open:
+            session\release()
+            State\cursor := 0LL
+            State\top := 0LL
+            State\scan := 0LL
+            State\initial := 1
+            State\indent := 10
+            State\message := "Выберите обычный файл"
+            d :@c.NcBd c.nc_bd_new()
+            State\pair := d
+            if: d = 0
+                return: 1
+            path :@char NcReadView.target\file()
+            if: path = 0 || c.nc_bd_add(d path) = 0
+                return: 1
+            State\message := "Для сравнения выберите файл и на соседней панели"
+            q :@NcWindow.Page NcPair.page\other()
+            if: q\mode = 0 && q\focus >= 0 && q\focus < q\count && NcDirectory.info\folder(q\folder q\focus) = 0
+                path := NcDirectory.child\join(q\folder NcDirectory.row\name(q\folder q\focus))
+                if: path = 0 || NcDirectory.check\safe(path) = 0 || c.nc_bd_add(d path) = 0
+                    State\message := "Не удалось прочитать соседний файл"
+                else:
+                    State\direction := 1
+            if: d\length > 4294967295LL
+                State\indent := 18
+            return: 1
+        busy:
+            return: State\direction != 0
+        tick:
+            if: State\direction = 0
+                return: 0
+            d :@c.NcBd State\pair
+            rc :int c.nc_bd_scan(d @(State\scan) State\direction)
+            if: rc = 0
+                return: (State\scan & 8388607LL) = 0LL || (State\scan & 8388607LL) = 8388607LL
+            State\direction := 0
+            if: rc < 0 || c.nc_bd_current(d) = 0
+                d\failed := 1
+                return: 1
+            if: rc = 1
+                State\cursor := State\scan
+                State\message := "Различие"
+            else:
+                State\message := "Других различий в этом направлении нет"
+                if: State\initial
+                    State\message := "Файлы одинаковы"
+            return: 1
+    motion:
+        delta :longlong
+        return: int
+        move:
+            d :@c.NcBd State\pair
+            last :longlong d\length - 1LL
+            State\direction := 0
+            if: last < 0LL
+                return: 1
+            if: delta > last - State\cursor
+                State\cursor := last
+            else:
+                if: delta < 0LL - State\cursor
+                    State\cursor := 0LL
+                else:
+                    State\cursor += delta
+            if: d\count = 2
+                State\message := ""
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            d :@c.NcBd State\pair
+            if: State\input
+                if: k = 27
+                    State\input := 0
+                if: k = 8
+                    State\input := 1
+                    c.nc_bd_input(d 8)
+                if: k = 2000
+                    ch :@char NcConsole.text\key()
+                    State\input := 1
+                    c.nc_bd_input(d ch[0])
+                if: k = 13
+                    position :longlong c.nc_bd_offset(d)
+                    if: position < 0LL
+                        State\input := 2
+                    else:
+                        State\input := 0
+                        return: motion\move(position - State\cursor)
+                return: 1
+            if: k = 27
+                if: State\direction
+                    State\direction := 0
+                    State\message := "Поиск прерван"
+                    return: 1
+                return: NcReadView.exit\close()
+            p :@NcWindow.Page NcPair.page\current()
+            if: k = 1202
+                if: NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                    return: NcPair.event\press(1003 + NcConsole.device\mouseX() * 5 / NcConsole.device\width())
+            if: k = 1005
+                return: session\open()
+            if: d = 0 || d\count = 0 || d\failed || d\length = 0LL
+                return: 1
+            if: k = 1004
+                State\direction := 0
+                State\input := 1
+                c.nc_bd_input(d 0)
+                return: 1
+            if: d\count = 2 && (k = 1006 || k = 1007)
+                State\initial := 0
+                State\direction := 1
+                if: k = 1006
+                    State\direction := -1
+                State\scan := State\cursor + State\direction
+                return: session\tick()
+            width :longlong (cast: (longlong) State\width)
+            if: k = 1105
+                return: motion\move(0LL - State\cursor)
+            if: k = 1106
+                return: motion\move(d\length)
+            if: k = 1107 || k = 1108
+                return: motion\move((cast: (longlong) (2 * (k - 1107) - 1)))
+            if: k = 1101 || k = 1203
+                return: motion\move(0LL - width)
+            if: k = 1102 || k = 1204
+                return: motion\move(width)
+            if: k = 1103 || k = 1104
+                rows :int p\h - 3
+                if: rows < 1
+                    rows := 1
+                if: k = 1103
+                    rows := 0 - rows
+                return: motion\move(width * rows)
+            if: k = 1202
+                row :int NcConsole.device\mouseY() - p\y - 2
+                x :int NcConsole.device\mouseX() - p\x - State\indent
+                if: x >= 0 && row >= 0 && row < p\h - 3
+                    col :int x / 3
+                    if: x >= State\width * 3
+                        col := x - State\width * 3 - 1
+                    advance :longlong width * row + col
+                    if: col >= 0 && col < State\width && advance < d\length - State\top
+                        return: motion\move(State\top + advance - State\cursor)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            side :int 1 - main
+            d :@c.NcBd State\pair
+            if: NcReadView.panel\begin(p selected "Сравнение байтов") = 0
+                return: 1
+            if: d = 0 || d\count = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 State\message)
+                return: 1
+            if: c.nc_bd_current(d) = 0
+                State\direction := 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Файл изменён или недоступен. F5 Обновить")
+                return: 1
+            if: side >= d\count
+                return: surface\details(p selected)
+            label :[1024]char
+            buf :@char @label[0]
+            c.snprintf(buf 1024U "HEX · %s" c.nc_bd_name(d side))
+            NcConsole.line\put(p\y p\x p\w selected buf)
+            pos :longlong State\cursor
+            size :longlong c.nc_bd_size(d side)
+            value :int c.nc_bd_byte(d side pos)
+            if: value < 0
+                c.snprintf(buf 1024U "Смещение %lld · Нет байта · Размер %lld" pos size)
+            else:
+                c.snprintf(buf 1024U "Смещение %lld · 0x%02X · Размер %lld" pos value size)
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            if: p\h < 4
+                return: 1
+            w :int p\w
+            q :@NcWindow.Page NcPair.page\other()
+            if: main = 0
+                q := NcPair.page\main()
+            if: NcWindow\State\full = 0 && q\w > 0 && q\w < w
+                w := q\w
+            stride :int 16
+            while: stride > 1 && stride * 4 + State\indent + 1 > w
+                stride := stride / 2
+            State\width := stride
+            labelWidth :int State\indent
+            if: labelWidth > p\w
+                labelWidth := p\w
+            rows :int p\h - 3
+            State\top := State\top - State\top % stride
+            if: State\top > pos
+                State\top := pos - pos % stride
+            if: pos - State\top >= rows * stride
+                State\top := pos - pos % stride - (rows - 1) * stride
+            row :int 0
+            while: row < rows && row * stride < d\length - State\top
+                start :longlong State\top + row * stride
+                y :int p\y + 2 + row
+                c.snprintf(buf 1024U "%08llX" (cast: (ulonglong) start))
+                NcConsole.line\put(y p\x labelWidth 6 buf)
+                j :int 0
+                while: j < stride && j < d\length - start
+                    at :longlong start + j
+                    v :int c.nc_bd_byte(d side at)
+                    color :int 0
+                    if: d\count = 2 && v != c.nc_bd_byte(d main at)
+                        color := 4
+                    if: at = pos
+                        color := 1
+                    c.snprintf(buf 1024U "%02X" v)
+                    if: v < 0
+                        c.strcpy(buf "--")
+                    x :int p\x + State\indent + 3 * j
+                    if: x + 2 <= p\x + p\w
+                        NcConsole.line\put(y x 2 color buf)
+                    buf[0] := '.'
+                    buf[1] := 0
+                    if: v >= 32 && v <= 126
+                        buf[0] := (cast: (char) v)
+                    if: v < 0
+                        buf[0] := ' '
+                    x := p\x + State\indent + stride * 3 + 1 + j
+                    if: x < p\x + p\w
+                        NcConsole.line\put(y x 1 color buf)
+                    j += 1
+                row += 1
+            status :@char State\message
+            if: State\direction
+                c.snprintf(buf 1024U "Поиск · %lld / %lld" State\scan d\length)
+                status := buf
+            if: d\failed
+                status := "Ошибка чтения. F5 Обновить"
+            NcConsole.line\put(p\y + p\h - 1 p\x p\w 6 status)
+            return: 1
+        details:
+            d :@c.NcBd State\pair
+            v :int c.nc_bd_byte(d 0 State\cursor)
+            NcConsole.line\put(p\y p\x p\w selected "Значение байта")
+            if: v < 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Пустой файл")
+                return: 1
+            digits :[9]char
+            i :int 0
+            while: i < 8
+                digits[i] := (cast: (char) (48 + ((v >> (7 - i)) & 1)))
+                i += 1
+            digits[8] := 0
+            line :[160]char
+            c.snprintf(@line[0] 160U "%d   0x%02X   %s" v v @digits[0])
+            NcConsole.line\put(p\y + 1 p\x p\w 4 @line[0])
+            if: p\h > 3
+                NcConsole.line\put(p\y + 2 p\x p\w 6 State\message)
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            d :@c.NcBd State\pair
+            if: State\input
+                text :[160]char
+                prompt :@char "Смещение (10 или 0x0A)"
+                if: State\input = 2
+                    prompt := "Вне файла. Введите смещение"
+                c.snprintf(@text[0] 160U "%s  %s_" prompt c.nc_bd_input(d -1))
+                NcConsole.line\put(y 0 w 4 @text[0])
+            else:
+                NcConsole.line\put(y 0 w 6 "← → Байт   ↑ ↓ Строка   Tab Панель   Esc Выход")
+            bottom :int NcConsole.device\height() - 1
+            i :int 0
+            while: i < 5
+                label :@char "F3 Размер"
+                if: i = 1
+                    label := "F4 Перейти"
+                if: i = 2
+                    label := "F5 Обновить"
+                if: i = 3
+                    label := "F6 Назад"
+                if: i = 4
+                    label := "F7 Вперёд"
+                NcConsole.line\put(bottom i * w / 5 (i + 1) * w / 5 - i * w / 5 46 label)
+                i += 1
+            NcConsole.cursor\finish(-1 0)
+            return: 1

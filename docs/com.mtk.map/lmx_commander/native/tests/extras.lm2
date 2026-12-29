@@ -92,6 +92,96 @@ ExtraChecks:
             check.line\has(0 "Имя занято")
             check.screen\step("\033" "A.png.lmx-1.jpg")
             return: check.terminal\close()
+        stats:
+            sample :@char "ёж\r\nбыстро бежит ёж\r🌿 ёж\n"
+            if: Panels.folder\prepare("stats") = 0 || Panels.file\put("Left/words.txt" sample) = 0 || Panels.file\put("Right/empty.txt" "") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "words.txt")
+            tools\open(15 "Строк 3 · слов 5 · разных 3")
+            check.line\has(0 "Символов 25 · байтов 45")
+            check.line\has(0 "15 быстро бежит ёж")
+            check.line\has(0 "Исходник · строка 2")
+            check.screen\step("\033OQ" "Частые слова")
+            check.line\has(0 "3 ёж")
+            check.line\has(0 "Исходник · строка 1")
+            check.screen\step("\033[B\r\033OR" "Исходник · строка 2")
+            check.line\lacks(0 "Частые слова")
+            check.screen\step("\033" "Частые слова")
+            check.screen\step("\033[15~" "Длинные строки")
+            check.screen\step("\033" "words.txt")
+            Panels.expect\that(Panels.file\same("Left/words.txt" sample) "Statistics modified its source" "words.txt")
+            check.screen\step("\t\033[B" "empty.txt")
+            tools\open(15 "Пустой файл")
+            check.line\has(0 "Строк 0 · слов 0 · разных 0")
+            check.screen\step("\033" "words.txt")
+            return: check.terminal\close()
+        xml:
+            if: Panels.folder\prepare("xml") = 0
+                return: 1
+            sample :@char "<?xml version=\"1.0\"?>\r\n<прайс>\r\n  <товар id=\"77\" имя='Чай'>15 &amp; 20</товар>\r\n  <акция/>\r\n</прайс>\r\n"
+            if: Panels.file\put("Left/a.xml" sample) = 0 || Panels.file\put("Right/b.xml" "<прайс>\r  <товар>10</цена>\r</прайс>") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "a.xml")
+            tools\open(14 "@имя='Чай'")
+            check.line\has(0 "# 15 &amp; 20")
+            check.screen\step("\033[B" "Строка 3 · байт 3")
+            check.screen\step("\033OQ" "XML · Дерево")
+            check.line\lacks(0 "@имя=")
+            check.screen\step("\033OQ" "@имя='Чай'")
+            check.screen\step("\033[B" "Строка 3 · байт 19")
+            check.screen\step("\r\033OR" "XML · Исходник")
+            check.line\has(0 "77\" имя='Чай'")
+            check.line\lacks(0 "<товар id")
+            check.screen\step("\033" "XML · Дерево")
+            check.screen\step("\033" "b.xml")
+            Panels.expect\that(Panels.file\same("Left/a.xml" sample) "XML changed the source" "a.xml")
+            check.screen\step("\t\033[B" "b.xml")
+            tools\open(14 "Ошибка разбора XML")
+            check.line\has(0 "Имена открывающего и закрывающего тегов не совпадают")
+            check.line\has(0 "Строка 2 · байт 19")
+            check.screen\step("\033" "a.xml")
+            return: check.terminal\close()
+        bytes:
+            if: Panels.folder\prepare("bytes") = 0
+                return: 1
+            if: Panels.file\put("Left/one.bin" "ABCDEF") = 0 || Panels.file\put("Right/two.bin" "AXCDEZ7") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "one.bin")
+            tools\open(13 "Значение байта")
+            check.line\has(0 "65   0x41   01000001")
+            check.screen\step("\033" "one.bin")
+            check.screen\step("\t\033[B\t" "two.bin")
+            tools\open(13 "Смещение 1 · 0x42")
+            check.line\has(0 "Смещение 1 · 0x58")
+            check.screen\step("\033[18~" "Смещение 5 · 0x46")
+            check.screen\step("\033[18~" "Смещение 6 · Нет байта")
+            check.line\has(0 "Смещение 6 · 0x37")
+            check.screen\step("\033[18~" "Других различий в этом направлении нет")
+            check.screen\step("\033[17~" "Смещение 5 · 0x5A")
+            check.screen\step("\033OS7\r" "Вне файла")
+            check.screen\step("\1770x02\r" "Смещение 2 · 0x43")
+            check.screen\step("\033[D" "Смещение 1 · 0x42")
+            check.screen\step("\033[C" "Смещение 2 · 0x43")
+            check.screen\step("\t\033OR" "HEX · two.bin")
+            check.line\lacks(0 "HEX · one.bin")
+            check.screen\step("\033" "HEX · one.bin")
+            check.screen\step("\033" "two.bin")
+            Panels.expect\that(Panels.file\same("Left/one.bin" "ABCDEF") "Byte viewer changed the source" "one.bin")
+            Panels.expect\that(Panels.file\same("Right/two.bin" "AXCDEZ7") "Byte viewer changed its peer" "two.bin")
+            if: Panels.file\put("Right/two.bin" "ABCDEF") = 0
+                return: 1
+            tools\open(13 "Файлы одинаковы")
+            check.screen\step("\033" "two.bin")
+            return: check.terminal\close()
     start:
         return: int
         run:
@@ -102,6 +192,12 @@ ExtraChecks:
             if: cases\json()
                 return: 1
             if: cases\photos()
+                return: 1
+            if: cases\stats()
+                return: 1
+            if: cases\xml()
+                return: 1
+            if: cases\bytes()
                 return: 1
             c.puts("PASS Extra panels PTY")
             return: 0

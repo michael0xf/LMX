@@ -1,0 +1,281 @@
+include: "<port_source_view.h>"
+include: "<port_stats.h>"
+include: "<stdio.h>"
+include: "<wchar.h>"
+
+# The source and both rankings refer to the same read-only snapshot.
+# Count Unicode scalars, not display columns or bytes. Newlines contribute
+# to the file total, never to the length of either adjacent line.
+NcStats:
+    State:
+        source :@c.NcSourceView 0
+        index :@c.NcTsIndex 0
+        phase :int 0
+        bytes :int 0
+        chars :int 0
+        words :int 0
+        start :int -1
+        line :int 0
+        width :int 0
+        mode :int 0
+        cursor :int 0
+        top :int 0
+        row :int 0
+        first :int 0
+        pan :int 0
+    ---
+    rank:
+        at :int
+        return: int
+        select:
+            State\cursor := at
+            State\pan := 0
+            hit :@c.NcTsRow c.nc_ts_row(State\index State\mode at)
+            if: hit != 0
+                v :@c.NcSourceView State\source
+                State\row := hit\line
+                if: State\mode
+                    State\pan := hit\start - v\offset[hit\line]
+            return: 1
+    session:
+        return: int
+        release:
+            c.nc_ts_free(State\index)
+            c.nc_sv_free(State\source)
+            State\index := 0
+            State\source := 0
+            State\phase := 0
+            return: 1
+        open:
+            session\release()
+            State\bytes := 0
+            State\chars := 0
+            State\words := 0
+            State\start := -1
+            State\line := 0
+            State\width := 0
+            State\mode := 0
+            State\cursor := 0
+            State\top := 0
+            State\row := 0
+            State\first := 0
+            State\pan := 0
+            State\phase := -1
+            path :@char NcReadView.target\file()
+            if: path != 0
+                State\source := c.nc_sv_open(path)
+                if: State\source != 0
+                    State\phase := 1
+            return: 1
+        busy:
+            return: State\phase > 0
+        tick:
+            if: State\phase <= 0
+                return: 0
+            v :@c.NcSourceView State\source
+            if: State\phase = 1
+                rc :int c.nc_sv_read(v)
+                if: rc = 0
+                    return: 0
+                State\phase := -2
+                if: rc < 0
+                    return: 1
+                State\phase := -3
+                # A final terminator leaves a sentinel, not an extra line.
+                last :int v\lines - 1
+                if: v\offset[last] = v\size
+                    v\lines := last
+                State\index := c.nc_ts_new(v\size)
+                if: State\index = 0
+                    return: 1
+                State\phase := 2
+            return: session\scan()
+        word:
+            if: State\start >= 0
+                v :@c.NcSourceView State\source
+                if: c.nc_ts_add(State\index v\data State\line State\start (State\bytes - State\start)) = 0
+                    State\phase := -3
+                    return: 0
+                State\words += 1
+                State\start := -1
+            return: 1
+        scan:
+            v :@c.NcSourceView State\source
+            stop :int State\bytes + 65536
+            input :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            while: State\bytes < v\size
+                if: State\bytes >= stop
+                    return: 0
+                n :size_t c.mbrtowc(@letter v\data + State\bytes (cast: (size_t) (v\size - State\bytes)) @input)
+                if: n = 0U || n > 4U
+                    State\phase := -2
+                    return: 1
+                State\chars += 1
+                if: c.nc_ts_letter(letter (State\start >= 0))
+                    if: State\start < 0
+                        State\start := State\bytes
+                else:
+                    if: session\word() = 0
+                        return: 1
+                State\bytes += (cast: (int) n)
+                if: letter = 10 || letter = 13
+                    if: letter = 13 && State\bytes < v\size && v\data[State\bytes] = 10
+                        State\chars += 1
+                        State\bytes += 1
+                    c.nc_ts_line(State\index State\line State\width)
+                    State\line += 1
+                    State\width := 0
+                else:
+                    State\width += 1
+            if: session\word() = 0
+                return: 1
+            if: State\line < v\lines
+                c.nc_ts_line(State\index State\line State\width)
+            c.nc_ts_finish(State\index)
+            State\phase := 0
+            return: rank\select(0)
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            p :@NcWindow.Page NcPair.page\current()
+            main :int p = NcPair.page\main()
+            click :int -1
+            if: k = 1202
+                y :int NcConsole.device\mouseY()
+                if: y = NcConsole.device\height() - 1
+                    code :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
+                    if: code = 3
+                        return: NcPair.event\press(13)
+                    return: NcPair.event\press(1002 + code + (code = 2))
+                click := y - p\y - 1
+            if: State\phase != 0
+                return: 1
+            v :@c.NcSourceView State\source
+            if: k = 1002
+                State\mode := 1 - State\mode
+                State\top := 0
+                return: rank\select(0)
+            if: k = 13
+                if: main
+                    rank\select(State\cursor)
+                return: NcPair.event\press(9)
+            if: main
+                count :int c.nc_ts_size(State\index State\mode)
+                if: count < 1 || p\h <= 4
+                    return: 1
+                pos :int NcCells.motion\row(State\cursor count (p\h - 4) k)
+                if: click >= 3 && click + State\top - 3 < count
+                    pos := click + State\top - 3
+                return: rank\select(pos)
+            if: v\lines < 1
+                return: 1
+            if: k = 1107 || k = 1108
+                off :int v\offset[State\row] + State\pan
+                if: k = 1107 && State\pan > 0
+                    off -= 1
+                    while: off > 0 && (v\data[off] & 192) = 128
+                        off -= 1
+                if: k = 1108 && off + 1 < v\offset[State\row + 1]
+                    next :int off + 1
+                    while: next < v\size && (v\data[next] & 192) = 128
+                        next += 1
+                    if: next < v\offset[State\row + 1] && v\data[next] != 10 && v\data[next] != 13
+                        off := next
+                State\pan := off - v\offset[State\row]
+                return: 1
+            State\row := NcCells.motion\row(State\row v\lines (p\h - 1) k)
+            if: click >= 0 && click + State\first < v\lines
+                State\row := click + State\first
+            State\pan := 0
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            title :@char "Статистика текста"
+            label :[160]char
+            buf :@char @label[0]
+            v :@c.NcSourceView State\source
+            if: main = 0
+                title := "Статистика · Исходник"
+                if: State\phase = 0 && v != 0 && v\lines > 0
+                    c.snprintf(buf 160U "Исходник · строка %d" (State\row + 1))
+                    title := buf
+            if: NcReadView.panel\begin(p selected title) = 0
+                return: 1
+            if: State\phase != 0
+                msg :@char "Чтение и подсчёт"
+                if: State\phase = -1
+                    msg := "Выберите местный файл до 4 МиБ"
+                if: State\phase = -2
+                    msg := "Нужен текст UTF-8 без NUL. Проверьте изменения файла"
+                if: State\phase = -3
+                    msg := "Недостаточно памяти для статистики"
+                NcConsole.line\put(p\y + 1 p\x p\w 4 msg)
+                return: 1
+            if: main = 0
+                State\first := NcCells.track\follow(State\row State\first (p\h - 1))
+                return: NcReadView.source\draw(v p State\first State\row State\pan)
+            t :@c.NcTsIndex State\index
+            c.snprintf(buf 160U "Строк %d · слов %d · разных %d" v\lines State\words t\count)
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            c.snprintf(buf 160U "Символов %d · байтов %d" State\chars v\size)
+            NcConsole.line\put(p\y + 2 p\x p\w 6 buf)
+            if: p\h <= 3
+                return: 1
+            heading :@char "Строка   Длина   Длинные строки"
+            if: State\mode
+                heading := "Строка    Раз    Частые слова"
+            count :int c.nc_ts_size(t State\mode)
+            if: count = 0
+                heading := "Слов нет"
+                if: v\size = 0
+                    heading := "Пустой файл"
+            NcConsole.line\put(p\y + 3 p\x p\w 3 heading)
+            if: p\h <= 4
+                return: 1
+            State\top := NcCells.track\follow(State\cursor State\top (p\h - 4))
+            i :int State\top
+            while: i < count && i - State\top < p\h - 4
+                hit :@c.NcTsRow c.nc_ts_row(t State\mode i)
+                skip :int 0
+                if: State\mode
+                    skip := hit\start - v\offset[hit\line]
+                text :@char c.nc_sv_slice(v hit\line skip)
+                size :int hit\bytes
+                if: State\mode && size < 12284
+                    text[size] := 0
+                c.snprintf(buf 160U "%6d %8d " (hit\line + 1) hit\score)
+                y :int p\y + 4 + i - State\top
+                style :int 40 + (i = State\cursor)
+                if: p\w > 16
+                    NcConsole.line\put(y p\x 16 style buf)
+                    NcConsole.line\put(y p\x + 16 p\w - 16 style text)
+                else:
+                    NcConsole.line\put(y p\x p\w style buf)
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            NcConsole.line\put(y 0 w 6 "Tab Панель   ↑ ↓ Выбрать   ← → Сдвиг исходника   Esc Выход")
+            bottom :int NcConsole.device\height() - 1
+            label :@char "F2 Слова"
+            if: State\mode
+                label := "F2 Строки"
+            NcConsole.line\put(bottom 0 w / 4 46 label)
+            NcConsole.line\put(bottom w / 4 w / 4 46 "F3 Размер")
+            NcConsole.line\put(bottom w / 2 w / 4 46 "F5 Обновить")
+            NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "Enter Перейти")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

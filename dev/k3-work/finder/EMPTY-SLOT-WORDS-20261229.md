@@ -502,3 +502,13 @@
 - Слово «empty slot» в книгах — только LMX_semantics.en.md:3358 (`toLmx` сохраняет порядок, кратность, «empty slots»).
 - Слова автора 25/26 декабря о пропусках и пустых местах: в LMX_blog/ соответствующих высказываний с этими словами не найдено (см. строки таблицы с датой 2026-12-2x); в provenance/ и dev/k3-actors/fable — совпадения есть, их авторство и дата берутся из имени файла.
 - Часть Б (код и счёт `;;`/`,,`, `absent`, `kind_absent`, `filler`, проверки слота на 0) в этом файле не сделана: будет отдельным .tsv после сдачи части А.
+
+# Часть Б (код и счёт) — таблица EMPTY-SLOT-WORDS-20261229.tsv
+
+Столбцы: part (A_absent_code / B_slot_zero_check / C_double_separator), file, line, method, text.
+
+- **A_absent_code — 34 строки** в lmx-dev/kernel-3/kernel/*.lm2 (без комментариев), где названо `absent`. Это в основном тип и запись `absent` (видов значения): создатели `Types\arena_item\absent` (types.lm2:1595 — группа `absent:`), `Types\arena_to_ref_lmx\absent_pointer` (reader.lm2:150, operations.lm2:54), `Records\arena_description\fresh(arena absent)` (admission.lm2:450, graph_transfer.lm2:446), `roots\absent_pointer := …` (types.lm2:297), `absent_size` (types.lm2:149–156). Проверки записи `absent` по типу: operations.lm2:67, :798 (`list_node_index_to_int\empty`: `slots[index] = 0 || type_of(slots[index]) = list\absent`), :803 (`list_node_index_to_int\skipped`: `slots[index] := Records\arena_description\fresh(list\arena list\absent)`), reader.lm2:156 (`expression_absent_operand\walk`).
+- **B_slot_zero_check — 152 строки**: проверки вида `slot[...] = 0` / `slot = 0` / `cell = 0` / `holder = 0` / `place = 0`, найденные по строке (грубо, регулярным выражением; не разобраны по смыслу). Полная грубая выборка — 340 строк; здесь оставлены только строки со словами slot/cell/holder/place.
+- **C_double_separator — 14 строк**: `;;` и `,,` в lmx-dev/kernel-3/tests (4) и в html/ (10). В lmx-dev/libraries, docs/spec/patterns — 0. Все строки — в таблице.
+
+Что не найдено: записи `absent` как самостоятельного узла графа (вида, который ставит пропуск `;;`) по коду не выделено — пропуск `;;` в тестах и html встречается мало (14 строк), и его семантика в этих строках не разобрана.

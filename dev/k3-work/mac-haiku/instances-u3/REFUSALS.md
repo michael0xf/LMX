@@ -25,3 +25,17 @@
 
 ## Вложенный шаг через указатель (coder)
 По просьбе mac-opus: у переводчика вложенный шаг через указатель — программы `*_nest` (inst_decl_nest, inst_grow_nest, inst_listbare_nest, inst_listptr_nest, inst_regrow_nest, inst_text_nest, inst_inner_nest). Отмечены по имени; ожидание 100 не менялось; работа по ним — у coder.
+
+## Отказы интерпретатора (буквенная дорога, код 126): 17 программ
+
+Сведение по словам из `results/results-a3-corrected.tsv` (колонка words). Прогон не нужен: слова уже в файле. Все 17 — код 126 со словами.
+
+| слова отказа (суть) | программ | какие программы |
+|---|---|---|
+| a computed step after a step that runs is not interpreted yet | 6 | inst_decl_in_letter, inst_grow_in_letter, inst_inner_in_letter, inst_listbare_in_letter, inst_listptr_in_letter, inst_regrow_in_letter |
+| a call of what is not one method of the program is not interpreted yet | 6 | inst_decl_meth_letter, inst_grow_meth_letter, inst_inner_meth_letter, inst_listbare_meth_letter, inst_listptr_meth_letter, inst_regrow_meth_letter |
+| a path whose Structure is not found is not interpreted yet | 3 | inst_inner_arr_letter, inst_inner_nest_letter, inst_inner_out_letter |
+| a name that no place of the method has is not interpreted yet | 1 | inst_text_in_letter |
+| a dereference of a null pointer | 1 | inst_text_out_letter |
+
+Итого: 17 программ с отказом интерпретатора.

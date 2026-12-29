@@ -145,9 +145,12 @@ immutable:
                 return: 0
             # what a pointer holds is met: a record, or the Array whose storage holds the place
             pointed:
-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
+                if: value = 0
                     return: 0
+                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
+                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
+                    return: 0
                 if: region != 0 && region\owner != 0
                     return: Emit\emit_value_to_int\met(emit (cast: (@byte) region\owner))
                 return: met()
@@ -212,14 +215,17 @@ immutable:
                 k :int Emit\emit_value_to_int\indexed(emit value)
                 if: k != 0 && emit\made[k - 1] != 0
                     return: (cast: (@byte) emit\made[k - 1])
-                if: k != 0 || Arena\arena_address\held_value(emit\from value) != 0
+                if: k != 0 || Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 0U) != 0
                     Emit\emit_text_to_int\fail(emit "a record that the walk did not reach")
                 return: value
             # what a pointer of the builder's holds, in `to`: a record, or the same place inside the storage of the copy of its Array
             pointed:
-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
+                if: value = 0
                     return: value
+                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
+                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
+                    return: value
                 if: region = 0 || region\owner = 0
                     return: mapped()
                 held :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) region\owner)))
@@ -611,7 +617,7 @@ immutable:
                 while: i < more && emit\failed = 0
                     number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])
                     if: number = 0U
-                        if: brought[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) brought[i])) != 0
+                        if: brought[i] != 0 && Arena\arena_address_count_to_ref_KernelChunk\probe(from (cast: (@byte) brought[i]) 0U) != 0
                             return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
                         cells[old + i] := brought[i]
                     else:
@@ -801,7 +807,7 @@ immutable:
                     while: i < length(held)
                         number := (cast: (size_t) places[i])
                         if: number = 0U
-                            if: cells[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) cells[i])) != 0
+                            if: cells[i] != 0 && Arena\arena_address_count_to_ref_KernelChunk\probe(from (cast: (@byte) cells[i]) 0U) != 0
                                 return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
                             into[i] := cells[i]
                         else:

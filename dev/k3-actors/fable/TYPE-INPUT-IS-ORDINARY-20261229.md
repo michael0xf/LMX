@@ -40,6 +40,36 @@ docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_RE
 5. And then: «Поэтому вернул ты identity(type(x) x) правильно, она законна, а вот найдёт ли группировщик тип для identity
    -- ещё не факт. По контексту не видно же».
 
+8. And: «Там есть ещё лексическое связывание и оно -- тоже контракт. Все случаи в его пользу. Зарегистрированные же
+   операторы ничего этого не знают и живут по своим правилам, поэтому отдельно и регистрируются».
+
+**T9: THE WHOLE PARAGRAPH, final text; it replaces everything T3–T8 left in it (both editions). The row `identity` and the
+paragraph «Only arguments supplied to inputs of type `T`…» stay as they are after T8.**
+
+- «**When does the translator supply the type?** Suppose a method declares an input `T :lmx`. A call can always pass the
+  type itself, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`. Where a call does not pass it,
+  the input is filled implicitly, as any input is everywhere in the language; this is no separate mechanism, and it is
+  done at translation. The user's own contract comes first in every case: an argument the call passes, and a lexical
+  binding as well. Only where neither gives a value does the translator supply the type the grouper has computed; the
+  grouper computes it for an ordinary call as it does for the sides of an operator, and it is a system function, no part
+  of the lexical environment. `depth` is bound lexically in the same way, or written at the call by the modifier `.(d)`
+  ([6.2.4](#operation-depth)). Registered operators know nothing of these bindings and follow their own rules, which is
+  why they are registered separately: in an application of a registered operator form the grouper determines the common
+  type of the supplied sides and passes it first, and the sides follow under the ordinary call rules.»
+- «**Когда тип подставляет транслятор?** Пусть метод объявляет вход `T :lmx`. Вызов всегда может передать тип сам, по
+  позиции или по имени: `identity(type(x) x)`, `identity(T := type(x), x)`. Если вызов его не передал, вход заполняется
+  неявно, как любой вход везде в языке; отдельного механизма здесь нет, и происходит это при трансляции. Во всех случаях
+  первым идёт контракт самого пользователя: аргумент, который передал вызов, и лексическое связывание тоже. Только там,
+  где ни то ни другое не даёт значения, транслятор подставляет тип, вычисленный группировщиком; для обычного вызова
+  группировщик вычисляет его так же, как для сторон оператора, и это системная функция, а не часть лексического
+  окружения. `depth` связывается лексически таким же образом или записывается при вызове модификатором `.(d)`
+  ([6.2.4](#operation-depth)). Зарегистрированные операторы этих связываний не знают и живут по своим правилам, поэтому
+  они и регистрируются отдельно: в применении зарегистрированной формы оператора группировщик определяет общий тип
+  поданных сторон и передаёт его первым, а стороны следуют по обычным правилам вызова.»
+
+6.2.4's «A visible name `depth` alone does not affect traversal» stands in the paragraph of the operators and is said of
+them; it is not touched. My T7 («`depth` comes from the text, from the modifier») was too narrow and is replaced by T9.
+
 7. To my question in its right words (does the grouper compute the common type for the arguments of an ordinary call as
    it does for the sides of an operator): «Там имелось в виду что для обычного вызова тоже, но это может конфликтовать с
    переменной. Разрешите этот конфликт в пользу выбранного юзером контракта, и всё. Ты понял тут?»

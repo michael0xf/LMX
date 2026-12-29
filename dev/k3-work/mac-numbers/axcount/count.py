@@ -84,7 +84,108 @@ added = lines(16,
 text = text.replace(anchor, anchor + added)
 
 # the second count: a walk of the whole graph at the root, once; the names are asked of the walk's own scan of a level
-method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit defines a method of that name (the walk's scan of declarations does not see one)
+method = r"""        # COUNTING ONLY: the Structure that the TYPE of the field `declared`, at cell seen of level, leads to; 0 where none
+        state_type_model_to_ref_lmx:
+            state :@WalkState
+            level :@KernelLmx
+            seen :size_t
+            declared :@KernelLmx
+            return: @KernelLmx
+            modelled:
+                arena :@KernelArena state\arena
+                kept_wanted :@KernelLmx state\wanted
+                kept_found :@KernelLmx state\found
+                state\wanted := declared
+                state\found := 0
+                met :c.NameHit sys.c\zero(c.NameHit)
+                met\level := 2
+                Walk\state_container_limit_into_to_int\scan(state level seen + 1U @met)
+                state\wanted := kept_wanted
+                state\found := kept_found
+                if: met\hits = 0 || met\type = 0
+                    return: (cast: (@KernelLmx) 0)
+                return: Walk\state_model_to_ref_lmx\of_type(state met\type 0)
+        ---
+        # COUNTING ONLY: the TYPE of a declaration names a Structure defined further on (fable_pc, 29 December: under the rule, class A-type); a
+        # circle (the Structure leads back by its own TYPEs) is marked: it is mended by a path `:@\Later`, never by a move
+        state_type_below_to_int:
+            state :@WalkState
+            level :@KernelLmx
+            seen :size_t
+            declared :@KernelLmx
+            model :@KernelLmx
+            depth :size_t
+            return: int
+            noted:
+                arena :@KernelArena state\arena
+                logged :@char c.getenv("LMX_AXES_LOG")
+                if: logged = 0 || declared = 0 || level = 0
+                    return: 0
+                target :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state level seen declared)
+                if: target = 0
+                    return: 0
+                here :@KernelLmx level
+                placed :size_t seen
+                climbed :size_t 0U
+                while: here != 0 && climbed < 64U
+                    if: here = target
+                        return: 0
+                    if: target\parent = here
+                        where_defined :size_t Records\arena_list_child_to_size_t\position(arena here target)
+                        if: where_defined <= placed
+                            return: 0
+                        circle :int Walk\state_type_below_to_int\reaches(state level seen declared target 0U)
+                        sink :@c.FILE c.fopen(logged "a")
+                        if: sink = 0
+                            return: 0
+                        column :@char "A-type"
+                        if: circle != 0
+                            column := "A-type-circle"
+                        c.fprintf(sink "NAMES|%s|" column)
+                        if: here = level
+                            c.fputs("0|" sink)
+                        else:
+                            c.fputs("outer|" sink)
+                        of_level :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
+                        if: of_level != 0
+                            c.fprintf(sink "%.*s" (cast: (int) length(of_level)) (cast: (@char) of_level\storage))
+                        c.fprintf(sink "|%.*s|" (cast: (int) length(declared)) (cast: (@char) declared\storage))
+                        of_target :@KernelLmx Names\arena_address\lookup(arena (cast: (@) target))
+                        if: of_target != 0
+                            c.fprintf(sink "%.*s" (cast: (int) length(of_target)) (cast: (@char) of_target\storage))
+                        c.fprintf(sink "|%s|\n" c.getenv("PWD"))
+                        c.fclose(sink)
+                        return: 0
+                    upper :@KernelLmx here\parent
+                    if: upper != 0
+                        placed := Records\arena_list_child_to_size_t\position(arena upper here)
+                    here := upper
+                    climbed := climbed + 1U
+                return: 0
+            # 1 where model holds a field whose TYPE leads back to level
+            reaches:
+                arena :@KernelArena state\arena
+                if: depth > 6U || model = 0 || Records\value\type_of((cast: (@byte) model)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) model\storage)
+                walked :size_t 0U
+                while: walked < length(model)
+                    member :@KernelLmx 0
+                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + walked @member) = 0
+                        member := 0
+                        if: Printer\arena_place\field(arena cells + walked) = Printer\field\record
+                            member := Names\arena_slot\lookup(arena cells + walked)
+                    if: member != 0
+                        onward :@KernelLmx Walk\state_type_model_to_ref_lmx\modelled(state model walked member)
+                        if: onward != 0 && onward != model
+                            if: onward = level
+                                return: 1
+                            if: Walk\state_type_below_to_int\reaches(state level seen declared onward depth + 1U) != 0
+                                return: 1
+                    walked := walked + 1U
+                return: 0
+        ---
+        # COUNTING ONLY: 1 where a cell of the data before limit defines a method of that name (the walk's scan of declarations does not see one)
         state_method_named_to_int:
             state :@WalkState
             level :@KernelLmx
@@ -123,6 +224,13 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
                 cells :@@ (cast: (@@) level\storage)
                 seen :size_t 0U
                 while: seen < length(level)
+                    field_name :@KernelLmx 0
+                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + seen @field_name) = 0
+                        field_name := 0
+                        if: Printer\arena_place\field(arena cells + seen) = Printer\field\record
+                            field_name := Names\arena_slot\lookup(arena cells + seen)
+                    if: field_name != 0
+                        typed_noted :int Walk\state_type_below_to_int\noted(state level seen field_name)
                     child :@KernelLmx (cast: (@KernelLmx) (cells + seen)@)
                     if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena)
                         held_name :@KernelLmx 0
@@ -288,6 +396,7 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
             named :@KernelLmx
             return: int
             scanned:
+                arena :@KernelArena state\arena
                 cells :@@ (cast: (@@) method\storage)
                 list :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(4096U sizeof(@)))
                 if: list = 0
@@ -295,6 +404,13 @@ method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit de
                 list_count :size_t 0U
                 seen :size_t 0U
                 while: seen < length(method)
+                    field_name :@KernelLmx 0
+                    if: Builder\arena_place_declared_to_ref_lmx\head(arena cells + seen @field_name) = 0
+                        field_name := 0
+                        if: Printer\arena_place\field(arena cells + seen) = Printer\field\record
+                            field_name := Names\arena_slot\lookup(arena cells + seen)
+                    if: field_name != 0
+                        typed_noted :int Walk\state_type_below_to_int\noted(state method seen field_name)
                     noted :int Walk\state_code_names_to_int\used(state method list @list_count seen cells + seen 0 0U)
                     kept :int Walk\state_code_names_to_int\declare(state method list @list_count seen cells + seen 0)
                     seen := seen + 1U

@@ -7,11 +7,10 @@ ROOT=$PWD
 mkdir "$1"
 D=$(cd "$1" && pwd)
 T=$D/tree
-FINAL=$ROOT/build/mac/final5
+FINAL=$ROOT/build/mac/t232n
 mkdir -p "$T" "$D/base/3" "$D/gen/3"
-git archive c2409cf9d lmx-dev/kernel-3 lmx-dev/libraries tools/lmx_dev tests/parser docs/spec/patterns third_party/lmx_c99_compact/vendor/decnumber third_party/lmx_c99_compact/vendor/libbf | tar -x -C "$T"
-(cd "$T" && git init -q . && git -c core.autocrlf=false apply --whitespace=nowarn --exclude='docs/*' "$ROOT/dev/k3-work/opus/base232/232.patch")
-cp dev/k3-work/opus/base232/acceptance_cases-232.tsv "$T/tools/lmx_dev/acceptance_cases.tsv"
+git archive 7a222fa51 lmx-dev/kernel-3 lmx-dev/libraries tools/lmx_dev tests/parser docs/spec/patterns third_party/lmx_c99_compact/vendor/decnumber third_party/lmx_c99_compact/vendor/libbf | tar -x -C "$T"
+(cd "$T" && git init -q . && git -c core.autocrlf=false apply --whitespace=nowarn --exclude='docs/*' "$ROOT/dev/k3-work/opus/base233/233D-over-7a222fa51.patch")
 python3 -B dev/k3-work/mac-numbers/axcount/count.py "$T/lmx-dev/kernel-3/kernel"
 cp -R "$T/lmx-dev/kernel-3" "$D/sources"
 cp "$FINAL/3/lmx" "$FINAL/3/lmx.c" "$FINAL/3/lmx.lmx" "$FINAL/3/lmx.build" "$D/base/3/"

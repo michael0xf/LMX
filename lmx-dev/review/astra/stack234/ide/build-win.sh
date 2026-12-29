@@ -127,7 +127,7 @@ set -eu
 d=$(dirname "$0")
 c=$d/tinycc
 case "${1:-}" in -ar) exec "$c/x86_64-win32-tcc" "$@" ;; esac
-args=()
+args=(-B"$c/win32")
 for arg; do
     case "$arg" in
         */product/lmx.c)
@@ -160,7 +160,7 @@ for arg; do
             args+=(-include "$d/legacy/scalar.h") ;;
     esac
 done
-exec "$c/x86_64-win32-tcc" -B"$c/win32" "${args[@]}" "$@" -I"$LMX_SLJIT" \
+exec "$c/x86_64-win32-tcc" "${args[@]}" "$@" -I"$LMX_SLJIT" \
     -I"$d/legacy" -I"$c/include" -I"$c" -L"$c" -L"$d/legacy"
 EOF
 chmod +x "$out"/{hostcc,pe-cc}
@@ -173,7 +173,7 @@ test -f "$ATOMIC"
 # includes and import libraries carried by a full Commander application.
 c=$out/tinycc
 read -ra flags <<<"$(sed -n 's/^win.switches=//p' "$out/tool/lmx.build" | tr -d '\r')"
-[[ ${#flags[@]} -gt 0 ]]
+[[ -n ${flags[0]:-} ]]
 "$c/x86_64-win32-tcc" -B"$c/win32" "${flags[@]}" \
     -include "$out/legacy/sdk.h" "$out/legacy/extra.def" \
     "$root/lmx-dev/libraries/install/https/win/kernel32.def" \

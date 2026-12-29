@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run from the repository root. The tool must include repeat.patch.
 set -eu
+[ "$#" = 2 ] || { echo "usage: bash $0 TOOL CASE" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 tool=$(realpath "$1")
 work=$(mktemp -d)
@@ -35,10 +36,14 @@ printf '%s.run()\n' "$entry" > "$work/src/program.lm2"
 "$tool" "$work/src/recipe.lm2" "$work/src" "$work/src/program.lm2" "$work/out"
 "${CC:-gcc}" $CFLAGS -O0 -Ithird_party/sljit/sljit_src -o "$work/out/lmx" "$work/out/lmx.c" $LIBS
 cd "$work/out"
-limit=()
-if command -v timeout >/dev/null; then limit=(timeout 20); fi
+# Bash 3.2 with nounset can exit successfully before running a command
+# prefixed by an empty array. Keep the executable explicit on both paths.
 rc=0
-"${limit[@]}" ./lmx > actual 2>&1 || rc=$?
+if command -v timeout >/dev/null; then
+    timeout 20 ./lmx > actual 2>&1 || rc=$?
+else
+    ./lmx > actual 2>&1 || rc=$?
+fi
 cat actual
 test "$rc" = "$expected"
 case "$2" in

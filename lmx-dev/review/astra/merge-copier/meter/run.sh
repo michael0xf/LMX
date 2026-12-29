@@ -36,7 +36,9 @@ if [ "$label" = detail ]; then
     METER_COUNT=1000 ./journal
     return 0
 fi
-for ((pass=1; pass<=${PASSES:-1}; pass++)); do
+passes=${PASSES:-1}
+[[ $passes =~ ^[1-9][0-9]*$ && $passes -gt 0 ]] || { echo "Positive PASSES required" >&2; exit 2; }
+for ((pass=1; pass<=passes; pass++)); do
     for n in 10 750; do
         echo "pass=$pass plain $n"
         METER_GRAPH="$PWD/plain$n.lm2" ./counted

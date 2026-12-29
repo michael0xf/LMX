@@ -47,12 +47,12 @@ suite() {
     fi
     (
         cd "$batch"
-        extra=()
+        compile=(-o lmx lmx.c)
         if [[ $mode = asan ]]; then
-            extra=(-fsanitize=address -fno-omit-frame-pointer -no-pie)
+            compile=(-fsanitize=address -fno-omit-frame-pointer -no-pie "${compile[@]}")
             export ASAN_OPTIONS=detect_leaks=0
         fi
-        gcc $CFLAGS "${extra[@]}" -o lmx lmx.c $LIBS
+        gcc $CFLAGS "${compile[@]}" $LIBS
         for n in "${rows[@]}"; do
             # The RSS threshold in memory_returned does not apply to ASan's quarantine.
             if [[ $mode = asan && $n = 10 ]]; then continue; fi

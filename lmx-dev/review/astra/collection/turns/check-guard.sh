@@ -80,7 +80,7 @@ if [ $# -eq 0 ]; then
     mapfile -t cases < <(awk -F '\t' '
         $1 ~ /interp|^(post_form|root_turns|root_turns_three|yield_each_gc|endturn(_.*)?|collect(_.*)?)$/ { print $1 }
     ' "$table")
-    [ "${#cases[@]}" -gt 0 ] || exit 2
+    [[ -n ${cases[0]:-} ]] || { echo "No matching cases in $table" >&2; exit 2; }
     set -- "${cases[@]}"
 fi
 bash "$temp/acceptance_by_tool_wsl.sh" "$tree" "$tool" "$temp/out" --list --table "$table" --jobs "${JOBS:-3}" "$@"

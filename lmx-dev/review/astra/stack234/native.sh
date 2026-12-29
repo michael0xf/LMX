@@ -12,7 +12,13 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 ulimit -s 65536
 gcc -O2 -fPIC -shared dev/k3-work/helper/guard/guard.c -o "$tmp/guard.so"
-for x in lifetime return endturn native-exit copies; do bash "$mail/check-actor.sh" "$tool" "$x"; done
+for x in lifetime return endturn native-exit copies; do
+    bash "$mail/check-actor.sh" "$tool" "$x" | tee "$tmp/$x.log"
+    grep -Eq "^$x PASS \(exit [0-9]+\)$" "$tmp/$x.log" || {
+        echo "Missing actor verdict for $x" >&2
+        exit 1
+    }
+done
 for x in gate-close handoff stress idle; do bash "$mail/stress.sh" "$tool" "$x"; done
 bash "$mail/timers/check.sh" "$tool"
 LMX_GUARD="$tmp/guard.so" bash "$gc/check-turns.sh" "$tool"

@@ -68,12 +68,18 @@ observe() (
     printf '%s ' "$name"
     paste -sd ' ' counts
 )
+# A failed cut in a process substitution otherwise looks like an empty success.
+cut -f1 cases.list > names
 rc=0
-while read -r x && read -r y; do
+runs=0
+while read -r x; do
+    read -r y || { echo "Unpaired case: $x" >&2; exit 2; }
     observe "$x" > "$x/report" 2>&1 &
     p=$!
     observe "$y" > "$y/report" 2>&1 || rc=1
     wait "$p" || rc=1
     cat "$x/report" "$y/report"
-done < <(cut -f1 cases.list)
+    runs=$((runs + 2))
+done < names
+[[ $runs = 16 ]] || { echo "Expected 16 checks, got $runs" >&2; exit 2; }
 exit "$rc"

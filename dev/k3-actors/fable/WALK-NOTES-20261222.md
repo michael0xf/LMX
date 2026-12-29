@@ -4550,3 +4550,20 @@ parent by the map; no absent records, no cells for unused members. Judge: bytes 
 depend on names the Model does not use (a root of 10 cells or of 750). The tracking: one walk of the Structure's code
 — the «plan» of 233; for 232 at each merge; keeping the used set from the build on is a proposal with bytes, not
 decided.
+
+**Section 114, where a compiled method finds its outer places in a copy (29 Dec ~08:10; Opus's question; D, mine;
+nothing run).** The C of a method is one for the original and all copies and reads an outer place as `up(graph)` then
+`storage[256]`: by the ancestor's position. A copied ancestor that holds the used members only (section 113) has no
+position 256. Opus's two ways: positions kept (a pointer cell without a record for every name, 8 bytes a name — fails
+the judge) or the method reads its outer places from a list of its own that the copy fills; he asked whether that list
+has a home already. **It has:** semantics 13.1 (en :2273) «The whole path `object\field\nested` is one LMX Structure
+headed by `\`. Its `storage` holds the steps in source order. An ordinary step holds a ready pointer… The graph has no
+parallel table of paths or runtime names for native L2»; and the fourth condition of 25 Dec for an address the builder
+computes: «Результат — обычная запись указателя: копировщик, `merge`, перенос между аренами и `sys.toLmx` обращаются с
+ней так же, как с указателем, записанным во время работы». So the compiled method reads the ready pointer of its own
+path record — a load by position inside its own code, kept whole and in one shape by every copy; merge's map turns
+that pointer to the copy's target. No second list, no climb. To check before the code (finder): what the steps of a
+path Structure hold in the kernel today (a ready pointer or name atoms) and every place where walk emits the climb.
+If atoms: the part begins at the builder under the four conditions. **232:** the interim is the ancestor's table kept
+in position with 0 in the cells of unused members and no records (8 bytes a name instead of 24), the debt named; the
+judge «the price does not depend on unused names» goes to 233 with this part. Opus decides by mac-opus's findings.

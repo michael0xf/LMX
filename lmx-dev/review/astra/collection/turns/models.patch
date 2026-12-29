@@ -1,0 +1,28 @@
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -790,14 +790,17 @@
+                     pointers :int 1
+                     if: family = Types\arena_to_ref_lmx\characters(arena)
+                         type :@KernelLmx Records\value\type_of((cast: (@byte) item))
+-                        shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+-                        target :@KernelLmx (cast: (@KernelLmx) (shape\target)@)
+-                        width := Types\item\bytes(target)
+-                        element :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
+-                        pointers := (cast: (int) (element\family = Types\arena_to_ref_lmx\pointer(arena)))
+-                        if: element\family = Types\arena_to_ref_lmx\structure(arena) || element\family = Types\arena_to_ref_lmx\meta(arena) || element\family = Types\arena_to_ref_lmx\characters(arena)
+-                            return: 1
+-                        ---
++                        # An Array owning instances stores their addresses, one per slot.
++                        # No pointer TYPE needs to be allocated during the walk.
++                        if: Arrays\arena_description_to_int\owns(arena type) = 0
++                            shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                            target :@KernelLmx (cast: (@KernelLmx) (shape\target)@)
++                            width := Types\item\bytes(target)
++                            element :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
++                            pointers := (cast: (int) (element\family = Types\arena_to_ref_lmx\pointer(arena)))
++                            if: element\family = Types\arena_to_ref_lmx\structure(arena) || element\family = Types\arena_to_ref_lmx\meta(arena) || element\family = Types\arena_to_ref_lmx\characters(arena)
++                                return: 1
++                            ---
+                     if: width = 0U || length(item) > (cast: (size_t) -1) / width
+                         return: 1
+                     if: item\storage != 0

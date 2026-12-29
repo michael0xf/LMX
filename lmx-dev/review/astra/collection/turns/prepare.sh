@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Recreate the checked 234 overlay and its inputs outside the checkout.
 set -euo pipefail
-if [[ $# != 1 ]]; then echo "Usage: bash $0 NEW_DIRECTORY" >&2; exit 2; fi
+if [[ $# != 1 && ( $# != 2 || $2 != --without-models ) ]]; then
+    echo "Usage: bash $0 NEW_DIRECTORY [--without-models]" >&2
+    exit 2
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
 out=$(realpath -m "$1")
@@ -34,9 +37,14 @@ cmp <(cut -f1,2,4- "$cases") <(cut -f1,2,4- "$out/ports/cases.tsv")
 mkdir -p "$out/before/$k"
 cp -R "$k"/{kernel,recipe.lm2,tool-program.lm2} "$out/before/$k/"
 git apply "$here/turns.patch" "$here/diagnostics.patch"
+tests=(nested scalar pending)
+if [[ ${2:-} != --without-models ]]; then
+    git apply "$here/models.patch"
+    tests+=(models)
+fi
 python3 "$m/check-boundary.py" "$k/kernel"
 sed 's/the arena of a run of the interpreter is not collected under it/an active interpreter keeps its places through a collection/' "$out/ports/cases.tsv" > "$out/cases.tsv"
-for t in nested scalar pending; do
+for t in "${tests[@]}"; do
     cp "$here/$t.lm2" "$k/tests/turn_$t.lm2"
     printf 'interpreter_%s_turn\tturn_%s.lm2\tTest\\run\t0\tInterpreter roots across nested turns (%s)\n' "$t" "$t" "$t" >> "$out/cases.tsv"
 done

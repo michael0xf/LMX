@@ -1,0 +1,72 @@
+include: "<stddef.h>"
+
+# These instances belong to the Array. No separate pointer holds either end.
+Model:
+    left :int 3
+    right :int 5
+Inside:
+    import: @layout
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        if: arena\interpreted != 2
+            return: 11
+        if: Turn\item_now_body_status\finish(thread Clock\ulong\now() 0) != 0
+            return: 12
+        return: 1
+Enter:
+    import: @layout
+    group :@KernelLmx
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: -1
+        return: (cast: (int) value\magnitude)
+Bounce:
+    import: @layout
+    return: int
+    nested:
+        return: Enter\run((cast: (@KernelLmx) @Inside))
+Outside:
+    return: int
+    run:
+        items :[3]Model
+        items[0]\left := 11
+        items[2]\right := 29
+        result :int Bounce\nested()
+        if: result != 1
+            return: result
+        if: items[0]\left != 11 || items[2]\right != 29
+            return: 13
+        items[0]\right := 7
+        items[2]\left := 17
+        result := Bounce\nested()
+        if: result != 1
+            return: result
+        if: items[0]\right != 7 || items[2]\left != 17
+            return: 14
+        return: items[0]\left + items[2]\right
+Test:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        before :size_t arena\collections
+        result :int Enter\run((cast: (@KernelLmx) @Outside))
+        if: result = 12
+            return: 12
+        if: result != 40
+            return: 1
+        if: arena\collections != before + 2U
+            return: 2
+        if: arena\interpreting != 0 || arena\interpreted != 0
+            return: 3
+        return: 0

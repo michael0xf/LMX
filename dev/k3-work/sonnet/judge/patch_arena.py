@@ -153,6 +153,9 @@ static void lm_mark(const void * at, size_t bytes) {
     for (size_t i = from; i < from + bytes && i < c->chunk->capacity; i++) c->map[i] = 1;
 }
 static void lm_mark_record(const KernelLmx * s) { if (!s) return; lm_mark((const char *) s - 8, 32); lm_mark(s->storage, 8 * s->length); }
+typedef struct { uintptr_t start; size_t bytes; void * owner; } lm_owned;
+static int lm_owned_order(const void * x, const void * y) { uintptr_t a = ((const lm_owned *) x)->start, b = ((const lm_owned *) y)->start; return a < b ? -1 : a > b; }
+static int lm_alloc_order(const void * x, const void * y) { uintptr_t a = ((const lm_alloc *) x)->p, b = ((const lm_alloc *) y)->p; return a < b ? -1 : a > b; }
 static void lm_gaps(KernelArena * a, KernelRootFields * r, uintptr_t * queue, size_t n, lm_set * seen, lm_set * typed, KernelLmx * fam_struct, KernelLmx * fam_chars)
 {
     lm_cn = 0;
@@ -207,6 +210,55 @@ static void lm_gaps(KernelArena * a, KernelRootFields * r, uintptr_t * queue, si
         }
     }
     printf("GAPS owner_entries=%zu of_unmarked_owners=%zu their_bytes=%zu\\n", entries, stray_entries, stray_bytes);
+    {
+        lm_owned * held = malloc((entries + 1) * sizeof(lm_owned));
+        size_t count = 0;
+        for (size_t c = 0; c < lm_cn; c++) {
+            KernelChunk * ch = lm_cms[c].chunk;
+            if (!ch->owned) continue;
+            KernelOwned * e = LM_OWNED_END(ch) - ch->owned;
+            for (size_t i = 0; i < ch->owned; i++, e++) held[count++] = (lm_owned) { (uintptr_t) e->start, e->bytes, e->owner };
+        }
+        qsort(held, count, sizeof(lm_owned), lm_owned_order);
+        lm_alloc * byplace = malloc((lm_an + 1) * sizeof(lm_alloc));
+        size_t placed = 0;
+        for (size_t i = 0; i < lm_an; i++) if (lm_allocs[i].arena == a && lm_cm_of(lm_allocs[i].p)) byplace[placed++] = lm_allocs[i];
+        qsort(byplace, placed, sizeof(lm_alloc), lm_alloc_order);
+        size_t followed = 0;
+        for (size_t at = 0; at < n; at++) {
+            uintptr_t v = queue[at]; KernelLmx * ty = ((KernelLmx **) v)[-1]; KernelTypeFields * tf = (KernelTypeFields *) ty->storage;
+            if (tf->family == fam_struct) continue;
+            const char * from = (const char *) v;
+            size_t sz = tf->bytes ? *tf->bytes : 0;
+            if (tf->family == fam_chars) {
+                /* an Array: the words of its own storage, by the size its owner entry says (an Array of pointers holds them) */
+                uintptr_t at_storage = (uintptr_t) ((KernelLmx *) v)->storage;
+                size_t l3 = 0, h3 = count;
+                while (l3 < h3) { size_t mid = (l3 + h3) / 2; if (held[mid].start <= at_storage) l3 = mid + 1; else h3 = mid; }
+                if (!l3 || held[l3 - 1].start != at_storage) continue;
+                from = (const char *) at_storage;
+                sz = held[l3 - 1].bytes;
+            }
+            for (size_t q = 0; q + 8 <= sz; q += 8) {
+                uintptr_t w = *(const uintptr_t *) (from + q);
+                size_t lo = 0, hi = count;
+                while (lo < hi) { size_t mid = (lo + hi) / 2; if (held[mid].start <= w) lo = mid + 1; else hi = mid; }
+                if (!lo || w - held[lo - 1].start >= held[lo - 1].bytes) {
+                    if (!lm_cm_of(w)) continue;
+                    size_t l2 = 0, h2 = placed;
+                    while (l2 < h2) { size_t mid = (l2 + h2) / 2; if (byplace[mid].p <= w) l2 = mid + 1; else h2 = mid; }
+                    if (l2 && w - byplace[l2 - 1].p < byplace[l2 - 1].n) { lm_mark((void *) byplace[l2 - 1].p, byplace[l2 - 1].n); followed++; }
+                    continue;
+                }
+                KernelLmx * owner = (KernelLmx *) held[lo - 1].owner;
+                if (!owner || lm_has(seen, (uintptr_t) owner)) continue;
+                lm_mark_record(owner); lm_mark((char *) owner - 8, 8); lm_mark((void *) held[lo - 1].start, held[lo - 1].bytes); followed++;
+            }
+        }
+        free(held);
+        free(byplace);
+        printf("GAPS followed_pointers=%zu\\n", followed);
+    }
     size_t pad = 0, pads = 0, zero = 0, zeros = 0, unreached = 0, unreacheds = 0, other = 0, others = 0, used = 0, marked = 0, former = 0, formers = 0;
     size_t fam_bytes[4] = { 0 }, fam_count[4] = { 0 };
     for (size_t c = 0; c < lm_cn; c++) {

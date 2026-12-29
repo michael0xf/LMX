@@ -3825,3 +3825,11 @@ typeat_post_var_run	post_var_run.lm2	Probe\run	9	type-at rows
 typeat_post_var_letter	post_var_letter.lm2	BookDriver\start	9	type-at rows
 typeat_post_xs_run	post_xs_run.lm2	Probe\run	5	type-at rows
 typeat_post_xs_letter	post_xs_letter.lm2	BookDriver\start	5	type-at rows
+book_118_letter	book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header. | PASS on 232, 233K, 233G (30 December 2026)
+book_118_run	book_118_run.lm2	Probe\run	130	compiled twin (run form) of book_118_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)
+book_119_letter	book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy. | PASS on 232, 233K, 233G (30 December 2026)
+book_119_run	book_119_run.lm2	Probe\run	135	known red (haiku, 30 December 2026): the compiled road refuses `weight` in Leaf\peek on 232, 233K and 233G (exit 15: a step names no Structure, the path is not written yet); the interpreter reads it (letter row PASS); expectation as the book; to opus and fifth
+book_121_letter	book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change. | PASS on 232, 233K, 233G (30 December 2026)
+book_121_run	book_121_run.lm2	Probe\run	106	known red (haiku, 30 December 2026): the compiled road refuses `weight` in Leaf\peek on 232, 233K and 233G (exit 15: a step names no Structure, the path is not written yet); the interpreter reads it (letter row PASS); expectation as the book; to opus and fifth
+book_126_letter	book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor. | PASS on 232, 233K, 233G (30 December 2026)
+book_126_run	book_126_run.lm2	Probe\run	108	compiled twin (run form) of book_126_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)

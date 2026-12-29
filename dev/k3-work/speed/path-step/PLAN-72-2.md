@@ -17,15 +17,15 @@ Only the climbs that fetch a CALLEE's graph, inside the kernel's own unit: the w
 Judges: generations 2 = 3; the whole table both roads; `up()` falls from 428 to the value climbs; a debug build where both are computed and compared (a mismatch names the site); instructions a call measured.
 Then: value climbs; then formals, one method family at a time; `lm0_graph` and G last.
 
-## The split (fable_pc and opus, 29 December): it replaces the wider first slice above
+## The form that stands (29 December, opus after the author's word through fable_pc)
 
-| place | slice | how |
-| --- | --- | --- |
-| never copied: all under `immutable` (the kernel's modules, immutable code and data); the author, 12 October: «independent: const: immutable: должен лежать в старой арене, всё остальное -- нет» | **72.2** | one table of chunk bases of the process (a global of the C); in a same-process compilation a constant. The whole of the kernel's own C: the 164 climbs for a callee's graph and the reads of immutable outer places |
-| mutable places of a Thread's graph outside the method's own Structure (a module's state at the root) | 72.4, NOT written: leave as they are | bases from the running Thread's graph, holds only if the copy keeps the layout; COUNT them in Mix and Commander |
-| the method's own Structure | stays | the pointer that comes with the call |
+The requirement «a constant only for what is immutable, the base of the own Structure with the call» is WITHDRAWN: it was our limit, not his. What stands is his: «Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой структуры. Всё… все остальное это ваши ограничения»; «компиляция проходит _на построенном графе_»; «компиляция только на endturn». What the frame makes (a merge, an actor, a letter) is a new graph, another structure.
 
-Judges of 72.2: no `up()` in the kernel's C, generations equal, the whole table, loads measured. SLJIT (sonnet, SLJIT-72.md): it takes the graph passing from the translator's text; only the dead branch `called_graph` changes, unless the `takes` bits change.
+So 72.2: every place of the structure the code is built from is its address or base + offset, by ways of the table above; the climbs, `lm0_graph` handed on, the formals with owners' places, the head local and the letter G go.
+Judges are of behaviour: a copy and a made Thread read THEIR OWN data; the whole table answers as before on both roads; no `up()` in the kernel's C; generations equal; loads measured.
+The sections above about the immutable split are history.
+
+**To show by rows, not by argument** (haiku writes them): a merged instance that changes its own field and reads it; a made Thread that writes a module's state and reads it, its maker reading the old one; two instances of one method side by side.
 
 ## Open
 

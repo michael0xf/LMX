@@ -83,12 +83,17 @@ call a native method.
    no `sys.toLmx` followed by `sys.fromLmx`, no second Builder over anything. If the emitter needs an order of
    operations, temporaries or expanded expressions, it gets them from the walk of the method itself — the walk by which
    the translator writes the C — into its own working data, which are data of the compilation and are gone at its end.
-2. **Addresses and offsets.** The compilation runs in the process where the graph lives, so a place that is never
-   copied — everything under `immutable`: the kernel's modules, immutable code and data — is an immediate constant.
-   The base of the method's own Structure comes with the call (one pointer), and its own fields are read by offsets
-   from it: the same code must run on a copy (a `merge`, an instance of an Array, the graph of a made actor) whose
-   layout is the one it was compiled for. A mutable place outside the own Structure is NOT decided (plan 72.4): she
-   lists every kind she meets and reaches it as native methods do today; she does not invent a rule.
+2. **Addresses and offsets — his words, and nothing of ours beside them.**
+   «Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой структуры.
+   Всё… То же самое sljit».
+   «В КАДРЕ МОЖЕТ создаваться только другой граф!!!! И экземпляр бинарника должен вычислять адреса по старым
+   смещениям в точности как в си при экземпляре структуры!!»
+   «компиляция проходит на построенном графе»; «компиляция только на endturn».
+   How code comes out of these is her page. **Void, both written by me that night and both answered by him
+   («ОПЯТЬ?», «Что за ахинея!!!!!!! Куда копируется?»):** «a constant only for what is never copied, the base of the
+   own Structure with the call, or a copy would read foreign data»; and «what a frame makes is a new graph compiled
+   on itself». The words «a copy», «copied to» are ours, not his: a frame creates another graph, and the same binary
+   works on it as C code works on an instance of a structure.
 3. **No names at run time.** The code looks nothing up by a name; a name is in the table address → name for those who
    print.
 4. **When code changes.** Only by an explicit compilation, taking effect at `endturn`. No mark of stale code, no

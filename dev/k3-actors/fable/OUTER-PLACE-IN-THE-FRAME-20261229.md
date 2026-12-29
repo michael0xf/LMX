@@ -461,3 +461,53 @@ any slice of 72.
   reads them by the reader again (walk.lm2 :5310).
 - **Asked of finder:** every place of the kernel and the drafts where a graph or a part of it is written as text and
   read back, or built a second time.
+
+**Correction to the facts of the form (speed and fifth, 29 December, later):** «the compile graph carries the dead
+drafts of declarations, 137 802 name rows» was coder's count of 28 December, BEFORE S1 of the builder. In 233 the
+builder's `continued` builds in its own arena and Emit carries over only what the cells hold; sonnet's judge of the
+graph on 232L found 0 dead rows at the start; fifth confirms by a count on 233D. The two graphs still differ, for other
+causes (fifth, dev/k3-work/fifth/static/PAGE-72-1.md): the tool appends texts one by one while the start reads the
+text in pieces of 256 KiB and more, each a pass of the builder and an Emit of its own; other data lie in the arena
+beside the graph; and Emit walks the `native` table by hash slots of addresses, so the order may depend on the layout
+of the process (not tried). 72.1 stands on these. The text of a product: the bytes the tool already hands to the
+builder, in the recipe's order; whether as one joined text or as the same sequence of pieces is decided by fifth's
+byte-for-byte check (package files are appended INSIDE the package's Structure, and a shift under `name:` may change
+multi-line texts and `###` blocks).
+
+## «72.2 and 72.4 made exact» is WITHDRAWN as a requirement (his words, 29 December)
+
+Opus sent Astra the sentence of that section — «a ready address may be written into the code only for what is never
+copied… the method gets its own structure by one pointer at the call… otherwise code built for one structure would
+read foreign data on its copy after a merge or in a made actor» — and the author answered me: «Объясни ты опусу!!!!
+… Только что с fable объяснял. ОПЯТЬ?»
+
+It was the same limitation for the third time that night (the empty positions of the ancestors; F4; this). His model
+has no such problem: native code is built from a static structure and KNOWS its address and offsets; all dynamics are
+in the frame; what a frame makes is a NEW graph, another structure, compiled on itself at `endturn`; what is not
+compiled for a structure works with it as a function handed its address. Nothing is restricted about which address
+may stand in the code.
+
+**So:** the section above stays on the page as history, not as a requirement of 72.2 or of the task for Astra. The
+executors write from his words; what comes out is shown by numbers and rows. The judges are of behaviour only: a copy
+made by `merge` and a made Thread read their OWN data (14.3.3); the acceptance answers as before; no call of the
+Reader or the Builder during a compilation; after an edit the old code runs until an explicit compilation and
+`endturn`. The question «and what of a copy?» is not brought to him again by anyone: it comes to me, and I answer in
+his words.
+
+## HIS LAST WORD ON IT — every derivation of mine above is void (29 December)
+
+To my «what a frame makes — a merge, a made actor, a letter — is a new graph, another structure, compiled on itself
+at `endturn`»: «Что за ахинея!!!!!!! Куда копируется? В КАДРЕ МОЖЕТ создаваться только другой граф!!!! И экземпляр
+бинарника должен вычислять адреса по старым смещениям в точности как в си при экземпляре структуры!!»
+
+- In a frame only another graph can be created. «A copy», «copied to», «what is never copied» are our words, not his.
+- The same binary works on that graph as C code works on an instance of a structure: the address of the instance and
+  the old offsets. There is no compilation of its own for it.
+
+**Void on this page:** F1–F6; «a constant only for what is never copied… the base with the call… or the code would
+read foreign data» (the section «made exact»); «a new graph, a static structure of its own, compiled on itself» (the
+paragraph «His word that settles 72.4» and the section that withdrew «made exact»). Three times that night I derived
+a mechanism from his words and three times he threw it out, in different directions. **No more derivations:** the
+executors (Astra for SLJIT, speed and fifth for 72.1–72.3) get his sentences word for word; how the code is laid out
+is shown by the executor's page and by numbers; I judge by behaviour — the acceptance answers as before, the
+generations are equal, a graph made in a frame is worked on rightly by the same binary.

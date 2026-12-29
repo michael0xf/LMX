@@ -1,0 +1,6 @@
+shape1_letter	shape1_letter.lm2	-	1	diagnostic (haiku, 30 December): Leaf and Branch at the root; changeParent(@Leaf, @Branch); return: 1 (reads nothing)
+shape1_run	shape1_run.lm2	Probe\run	1	diagnostic (haiku, 30 December): compiled twin of shape1_letter
+shape2_letter	shape2_letter.lm2	-	83	diagnostic (haiku, 30 December): the same, without reading Leaf's count: return Branch's weight
+shape2_run	shape2_run.lm2	Probe\run	83	diagnostic (haiku, 30 December): compiled twin of shape2_letter
+shape3_letter	shape3_letter.lm2	-	1	diagnostic (haiku, 30 December): Leaf and Branch inside a group Holder, not at the root; changeParent of the two inside Holder; return: 1
+shape3_run	shape3_run.lm2	Probe\run	1	diagnostic (haiku, 30 December): compiled twin of shape3_letter

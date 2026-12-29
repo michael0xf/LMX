@@ -1,0 +1,8 @@
+book_118_letter	book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.
+book_118_run	book_118_run.lm2	Probe\run	130	compiled twin (run form) of book_118_letter: the same program without the driver, entry Probe\run; expected as the book
+book_119_letter	book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy.
+book_119_run	book_119_run.lm2	Probe\run	135	compiled twin (run form) of book_119_letter: the same program without the driver, entry Probe\run; expected as the book
+book_121_letter	book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.
+book_121_run	book_121_run.lm2	Probe\run	106	compiled twin (run form) of book_121_letter: the same program without the driver, entry Probe\run; expected as the book
+book_126_letter	book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.
+book_126_run	book_126_run.lm2	Probe\run	108	compiled twin (run form) of book_126_letter: the same program without the driver, entry Probe\run; expected as the book

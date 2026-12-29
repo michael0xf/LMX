@@ -1,0 +1,12 @@
+# shape2 (haiku, 30 December 2026): the same, without reading Leaf's count: return Branch's weight
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+Probe:
+    ---
+    return: int
+    run:
+        sys.changeParent(@Leaf, @Branch)
+        return: Branch\weight
+end: Probe

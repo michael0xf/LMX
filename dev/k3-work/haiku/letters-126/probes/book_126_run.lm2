@@ -1,0 +1,20 @@
+# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
+Other:
+    mark :int 61
+    cells :[3]int
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: Leaf\count
+Probe:
+    ---
+    return: int
+    run:
+        ptr :@Other @Other
+        return: ptr@\mark + Leaf\count
+end: Probe

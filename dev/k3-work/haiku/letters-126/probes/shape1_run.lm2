@@ -1,0 +1,12 @@
+# shape1 (haiku, 30 December 2026): Leaf and Branch at the root; changeParent(@Leaf, @Branch); return: 1 (reads nothing)
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+Probe:
+    ---
+    return: int
+    run:
+        sys.changeParent(@Leaf, @Branch)
+        return: 1
+end: Probe

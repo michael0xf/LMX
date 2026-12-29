@@ -1,0 +1,45 @@
+# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
+Other:
+    mark :int 61
+    cells :[3]int
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: Leaf\count
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @Branch)
+        return: Leaf\count + Branch\weight
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

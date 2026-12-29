@@ -275,6 +275,7 @@ RxMatchedValue:
     result :@Match
     return: @
     matchedValue:
+        throws: copy(@(FxThrows\pattern))
         return: RxSourceSlice\copyValue(result\prepared result\begin result\end)
 
 RxLastCapture:
@@ -282,6 +283,7 @@ RxLastCapture:
     name :[]char
     return: @
     lastCapture:
+        throws: copy(@(FxThrows\predicate))
         latest :@ RxCaptureLatest\find(result\captures name)
         if: latest\present = 0
             return: latest
@@ -293,6 +295,7 @@ RxCaptureValue:
     name :[]char
     return: @
     captureValue:
+        throws: copy(@(FxThrows\pattern))
         latest :@ RxLastCapture\lastCapture(result name)
         if: latest\present = 0
             return: latest

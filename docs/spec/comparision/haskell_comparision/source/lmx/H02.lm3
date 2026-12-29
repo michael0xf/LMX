@@ -10,4 +10,4 @@ SignatureProbe:
     return: int
     run:
         selected :@PairOperation @(Candidate\encode)
-        return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
+        return: selected(2 7) * 100 + Candidate\encode(a := 2, b := 7)

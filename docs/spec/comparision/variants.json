@@ -72,7 +72,7 @@
             "utf8_bytes": 304,
             "sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb"
           },
-          "source_sha256": "5bfd5f78fb4c97a3ce421f32a2cd008572b3d9012ac752cbdbaf0e16d46dc290",
+          "source_sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -88,7 +88,7 @@
             "utf8_bytes": 304,
             "sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb"
           },
-          "source_sha256": "5bfd5f78fb4c97a3ce421f32a2cd008572b3d9012ac752cbdbaf0e16d46dc290",
+          "source_sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -122,13 +122,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        int:\n            first := selected(a := 2, b := 7)\n            second := Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        int:\n            first := selected(2 7)\n            second := Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
           "metrics": {
-            "characters": 239,
-            "characters_with_whitespace": 367,
+            "characters": 232,
+            "characters_with_whitespace": 356,
             "nonblank_lines": 14,
-            "utf8_bytes": 367,
-            "sha256": "d96994e5f8bff0b2835aec86629ecb8d86c5487c816c7865f66c161423279ebd"
+            "utf8_bytes": 356,
+            "sha256": "a08071538ef79843588852229a5a91d40e9c18377cbd454671e856e1ec4c8084"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -143,13 +143,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        return: selected(a := 2, b := 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        return: selected(2 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
           "metrics": {
-            "characters": 209,
-            "characters_with_whitespace": 298,
+            "characters": 202,
+            "characters_with_whitespace": 287,
             "nonblank_lines": 11,
-            "utf8_bytes": 298,
-            "sha256": "77975625003951daff4cd27c22a9d410deb04922b51a1f9f349670450b056459"
+            "utf8_bytes": 287,
+            "sha256": "f95617df7ba68ea39513114559f969a2c40c86514ff17e9b232f98fa0f4956c0"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -164,34 +164,34 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        int:\n            first := selected(a := 2, b := 7)\n            second := Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        int:\n            first := selected(2 7)\n            second := Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H02.lm3",
           "contract_id": "root/H02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 239,
-            "characters_with_whitespace": 367,
+            "characters": 232,
+            "characters_with_whitespace": 356,
             "nonblank_lines": 14,
-            "utf8_bytes": 367,
-            "sha256": "d96994e5f8bff0b2835aec86629ecb8d86c5487c816c7865f66c161423279ebd"
+            "utf8_bytes": 356,
+            "sha256": "a08071538ef79843588852229a5a91d40e9c18377cbd454671e856e1ec4c8084"
           },
-          "source_sha256": "50f12bb6286f01b8340cf4dfd1b14a345be15a1a9eb01e5f210fe2087ec93c3e",
+          "source_sha256": "a08071538ef79843588852229a5a91d40e9c18377cbd454671e856e1ec4c8084",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        return: selected(a := 2, b := 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        return: selected(2 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
           "source_file": "haskell_comparision/source/lmx/H02.lm3",
           "contract_id": "root/H02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 209,
-            "characters_with_whitespace": 298,
+            "characters": 202,
+            "characters_with_whitespace": 287,
             "nonblank_lines": 11,
-            "utf8_bytes": 298,
-            "sha256": "77975625003951daff4cd27c22a9d410deb04922b51a1f9f349670450b056459"
+            "utf8_bytes": 287,
+            "sha256": "f95617df7ba68ea39513114559f969a2c40c86514ff17e9b232f98fa0f4956c0"
           },
-          "source_sha256": "3e8c182b7833552e26e01b894e2e408f5a4744bde3f411c10502d73a1ad8049d",
+          "source_sha256": "f95617df7ba68ea39513114559f969a2c40c86514ff17e9b232f98fa0f4956c0",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -268,7 +268,7 @@
             "characters_with_whitespace": 370,
             "nonblank_lines": 14,
             "utf8_bytes": 370,
-            "sha256": "ce8259c6524ebf043c9a92f01c20131d2e1a6d1bddebd562ee25d3df5c91820e"
+            "sha256": "335edc71418511d78dcb6a072ef53df98eac8a2572935c9123bbe47ec835145a"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -310,7 +310,7 @@
             "utf8_bytes": 739,
             "sha256": "c032f1e884985a56a8073b9a3b8ddfb04b5c30639f4c5c5f330a2f20dcca652e"
           },
-          "source_sha256": "90395e1f1772f03d0a911f24539b525b82ebf7bf214ea66b0884aa13611d866b",
+          "source_sha256": "c032f1e884985a56a8073b9a3b8ddfb04b5c30639f4c5c5f330a2f20dcca652e",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -324,9 +324,9 @@
             "characters_with_whitespace": 370,
             "nonblank_lines": 14,
             "utf8_bytes": 370,
-            "sha256": "ce8259c6524ebf043c9a92f01c20131d2e1a6d1bddebd562ee25d3df5c91820e"
+            "sha256": "335edc71418511d78dcb6a072ef53df98eac8a2572935c9123bbe47ec835145a"
           },
-          "source_sha256": "1c468807cf8965e318d252245e51856e7c2fb876b650488e78bf9ec5c71d7952",
+          "source_sha256": "335edc71418511d78dcb6a072ef53df98eac8a2572935c9123bbe47ec835145a",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -427,7 +427,7 @@
             "utf8_bytes": 454,
             "sha256": "f9e618570f50b3588c1949c323a7047345dd77d900aeaae722dae53a23705407"
           },
-          "source_sha256": "c5ac9be9552250383c216115575aa54a3f893bb04747c2fdbf936f3489e1c484",
+          "source_sha256": "f9e618570f50b3588c1949c323a7047345dd77d900aeaae722dae53a23705407",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -443,7 +443,7 @@
             "utf8_bytes": 329,
             "sha256": "3d0e8533a842572dde9af5ea072f0e9e55ce582fc7641c915599140e4f030820"
           },
-          "source_sha256": "7162a5812d3caacde38cd347f01516d227da2fdf2dc762fc19d37f1ef00e1f5b",
+          "source_sha256": "3d0e8533a842572dde9af5ea072f0e9e55ce582fc7641c915599140e4f030820",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -531,7 +531,7 @@
             "utf8_bytes": 470,
             "sha256": "b41d532253ca418bc7f45347d6934676996e033fc03d5099ff4815a948f20f34"
           },
-          "source_sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222",
+          "source_sha256": "b41d532253ca418bc7f45347d6934676996e033fc03d5099ff4815a948f20f34",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -547,7 +547,7 @@
             "utf8_bytes": 417,
             "sha256": "b65cdbafe66993dac03c6979baf88aa488821ecaf7b7894fe84ca3ae0708178b"
           },
-          "source_sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377",
+          "source_sha256": "b65cdbafe66993dac03c6979baf88aa488821ecaf7b7894fe84ca3ae0708178b",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -642,7 +642,7 @@
             "utf8_bytes": 341,
             "sha256": "b637ae4c6faf8dadb3294e52f3601ad69f171446df4abc73662d4afed1596d0f"
           },
-          "source_sha256": "c1b99cbd51de7d86ec6aeded30797c80a98c0040ee230aee78e1007a88f00b4a",
+          "source_sha256": "b637ae4c6faf8dadb3294e52f3601ad69f171446df4abc73662d4afed1596d0f",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -658,7 +658,7 @@
             "utf8_bytes": 241,
             "sha256": "191586e92f6909db62a1847bda15c6395968f7de6a62259ccfb3f171abed23af"
           },
-          "source_sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
+          "source_sha256": "191586e92f6909db62a1847bda15c6395968f7de6a62259ccfb3f171abed23af",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -785,7 +785,7 @@
             "utf8_bytes": 505,
             "sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913"
           },
-          "source_sha256": "34725c6287bf2b8e7660821a93101c1ef0ebce8f86e942aa94c89f71a3651c30",
+          "source_sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -801,7 +801,7 @@
             "utf8_bytes": 505,
             "sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913"
           },
-          "source_sha256": "34725c6287bf2b8e7660821a93101c1ef0ebce8f86e942aa94c89f71a3651c30",
+          "source_sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -893,7 +893,7 @@
             "utf8_bytes": 264,
             "sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2"
           },
-          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
+          "source_sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -909,7 +909,7 @@
             "utf8_bytes": 264,
             "sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2"
           },
-          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
+          "source_sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -998,7 +998,7 @@
             "utf8_bytes": 538,
             "sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241"
           },
-          "source_sha256": "90eb4f78adab1e9a24560702b8277cb4ba65989e8a8f1133e74bdbc12ca7160e",
+          "source_sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1014,7 +1014,7 @@
             "utf8_bytes": 538,
             "sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241"
           },
-          "source_sha256": "90eb4f78adab1e9a24560702b8277cb4ba65989e8a8f1133e74bdbc12ca7160e",
+          "source_sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1114,7 +1114,7 @@
             "utf8_bytes": 260,
             "sha256": "78edbc8dca53db12514df249475dc1ad88e301a1cc9b57a552748be68d7614d9"
           },
-          "source_sha256": "b60f0e917e4d0938dea94ec91259e90ccfb594f48e375bb31ef2d82d6d3c1a35",
+          "source_sha256": "78edbc8dca53db12514df249475dc1ad88e301a1cc9b57a552748be68d7614d9",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1130,7 +1130,7 @@
             "utf8_bytes": 259,
             "sha256": "d2364487f88ddca70277f6d84ab039d16b387101175d048adea9bb8d10b6e636"
           },
-          "source_sha256": "5470ad1024fc9b1015668e6bff56b6b0e551cce0a85960353af7996806280564",
+          "source_sha256": "d2364487f88ddca70277f6d84ab039d16b387101175d048adea9bb8d10b6e636",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1222,7 +1222,7 @@
             "utf8_bytes": 189,
             "sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62"
           },
-          "source_sha256": "6e464c5ba4bc0c125fb23698c15b027632ced8d840918aa0990b2b9dae025b0d",
+          "source_sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1238,7 +1238,7 @@
             "utf8_bytes": 189,
             "sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62"
           },
-          "source_sha256": "6e464c5ba4bc0c125fb23698c15b027632ced8d840918aa0990b2b9dae025b0d",
+          "source_sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1269,13 +1269,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: @Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "metrics": {
-            "characters": 236,
-            "characters_with_whitespace": 392,
+            "characters": 237,
+            "characters_with_whitespace": 393,
             "nonblank_lines": 17,
-            "utf8_bytes": 392,
-            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+            "utf8_bytes": 393,
+            "sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -1293,13 +1293,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: @Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "metrics": {
-            "characters": 236,
-            "characters_with_whitespace": 392,
+            "characters": 237,
+            "characters_with_whitespace": 393,
             "nonblank_lines": 17,
-            "utf8_bytes": 392,
-            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+            "utf8_bytes": 393,
+            "sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -1317,34 +1317,34 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: @Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 236,
-            "characters_with_whitespace": 392,
+            "characters": 237,
+            "characters_with_whitespace": 393,
             "nonblank_lines": 17,
-            "utf8_bytes": 392,
-            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+            "utf8_bytes": 393,
+            "sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb"
           },
-          "source_sha256": "be194d0836aaf159ea9494ca28b0bd761298ba12a78565da72e7bb8d77f4944d",
+          "source_sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: @Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 236,
-            "characters_with_whitespace": 392,
+            "characters": 237,
+            "characters_with_whitespace": 393,
             "nonblank_lines": 17,
-            "utf8_bytes": 392,
-            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+            "utf8_bytes": 393,
+            "sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb"
           },
-          "source_sha256": "be194d0836aaf159ea9494ca28b0bd761298ba12a78565da72e7bb8d77f4944d",
+          "source_sha256": "6e4938bf20dcab452e0dd069d53e3f28ccc0cdcf894e4c23dd374605d0d17ccb",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1440,7 +1440,7 @@
             "utf8_bytes": 604,
             "sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704"
           },
-          "source_sha256": "34291c65b17378dfe4a7dc50ac30088780e6a35fc6e564c90aef1c8bab41adc7",
+          "source_sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1456,7 +1456,7 @@
             "utf8_bytes": 604,
             "sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704"
           },
-          "source_sha256": "34291c65b17378dfe4a7dc50ac30088780e6a35fc6e564c90aef1c8bab41adc7",
+          "source_sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1542,7 +1542,7 @@
             "utf8_bytes": 269,
             "sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626"
           },
-          "source_sha256": "eab7fa510f598fb2802e531d34492245436aec0ea3f69f9190958a62f26c2bd9",
+          "source_sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1558,7 +1558,7 @@
             "utf8_bytes": 269,
             "sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626"
           },
-          "source_sha256": "eab7fa510f598fb2802e531d34492245436aec0ea3f69f9190958a62f26c2bd9",
+          "source_sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1648,7 +1648,7 @@
             "utf8_bytes": 222,
             "sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f"
           },
-          "source_sha256": "5a8d1f00689ba723d85c25263d56bb39bbe6ff90131482dc8b10448fb9dd52e1",
+          "source_sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1664,7 +1664,7 @@
             "utf8_bytes": 222,
             "sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f"
           },
-          "source_sha256": "5a8d1f00689ba723d85c25263d56bb39bbe6ff90131482dc8b10448fb9dd52e1",
+          "source_sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1756,7 +1756,7 @@
             "utf8_bytes": 285,
             "sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8"
           },
-          "source_sha256": "8d7c6d9b542efa1543823dc8460bcefe81d35098060621fa6e1d68e4844672e5",
+          "source_sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1772,7 +1772,7 @@
             "utf8_bytes": 285,
             "sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8"
           },
-          "source_sha256": "8d7c6d9b542efa1543823dc8460bcefe81d35098060621fa6e1d68e4844672e5",
+          "source_sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1892,7 +1892,7 @@
             "utf8_bytes": 276,
             "sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651"
           },
-          "source_sha256": "b1c824f16bac54874d68077bd22183b336d71f9eb98c2af9ca076c13035c9415",
+          "source_sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -1908,7 +1908,7 @@
             "utf8_bytes": 276,
             "sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651"
           },
-          "source_sha256": "b1c824f16bac54874d68077bd22183b336d71f9eb98c2af9ca076c13035c9415",
+          "source_sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1996,7 +1996,7 @@
             "utf8_bytes": 201,
             "sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59"
           },
-          "source_sha256": "790e25942105f79a68066c6e58b2158fe07c49749eabb72ea041dc7c88cfa375",
+          "source_sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2012,7 +2012,7 @@
             "utf8_bytes": 201,
             "sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59"
           },
-          "source_sha256": "790e25942105f79a68066c6e58b2158fe07c49749eabb72ea041dc7c88cfa375",
+          "source_sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2198,7 +2198,7 @@
             "utf8_bytes": 527,
             "sha256": "2cd3a816a3a492b68c84c5c61221ed3177b87d62899b95af473d5bf4dbc10a38"
           },
-          "source_sha256": "d717db7c7d79c43c9f39017fa7783fcdef979f8c9e31131f3008468898644b4a",
+          "source_sha256": "2cd3a816a3a492b68c84c5c61221ed3177b87d62899b95af473d5bf4dbc10a38",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": false
         },
@@ -2214,7 +2214,7 @@
             "utf8_bytes": 210,
             "sha256": "7d3acb2031e48358c60567af99d4fd0505d6dde779a2e868ce5a91f7c45c8c6d"
           },
-          "source_sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
+          "source_sha256": "7d3acb2031e48358c60567af99d4fd0505d6dde779a2e868ce5a91f7c45c8c6d",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2323,7 +2323,7 @@
             "utf8_bytes": 493,
             "sha256": "b911b26dd8fcf7e94acfbc3db62730dcc73c34cfec77314db1a752f428206301"
           },
-          "source_sha256": "7f7fe33ce570ccbf6e6c2b091b05081269c7881ac290fcefa8261fc4ff208494",
+          "source_sha256": "b911b26dd8fcf7e94acfbc3db62730dcc73c34cfec77314db1a752f428206301",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2339,7 +2339,7 @@
             "utf8_bytes": 461,
             "sha256": "5f72979004de8bc28eed7089b244f5db9fdf27e597abe93732370d26f510ace0"
           },
-          "source_sha256": "fbd48a64dbd04e63f508a6363b2c92f7cfd92485aea828050d10a6c6393bdc4d",
+          "source_sha256": "5f72979004de8bc28eed7089b244f5db9fdf27e597abe93732370d26f510ace0",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2431,7 +2431,7 @@
             "utf8_bytes": 284,
             "sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6"
           },
-          "source_sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+          "source_sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2447,7 +2447,7 @@
             "utf8_bytes": 284,
             "sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6"
           },
-          "source_sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+          "source_sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2589,7 +2589,7 @@
             "utf8_bytes": 943,
             "sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3"
           },
-          "source_sha256": "d1062dbde17bef3ee4f138321becd7563fde3ddfe5fd91f5112b3d6684c23dd9",
+          "source_sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2605,7 +2605,7 @@
             "utf8_bytes": 943,
             "sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3"
           },
-          "source_sha256": "d1062dbde17bef3ee4f138321becd7563fde3ddfe5fd91f5112b3d6684c23dd9",
+          "source_sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2703,7 +2703,7 @@
             "utf8_bytes": 146,
             "sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa"
           },
-          "source_sha256": "d5530e2f38b7108e9cf03408c78812418a19394ca5101ced989a3e4c721d1f30",
+          "source_sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2719,7 +2719,7 @@
             "utf8_bytes": 146,
             "sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa"
           },
-          "source_sha256": "d5530e2f38b7108e9cf03408c78812418a19394ca5101ced989a3e4c721d1f30",
+          "source_sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2809,7 +2809,7 @@
             "utf8_bytes": 75,
             "sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767"
           },
-          "source_sha256": "e574e459007a310cf09813d3293318566ae773fbb464f947cb7a16fcbb2cc152",
+          "source_sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
@@ -2825,7 +2825,7 @@
             "utf8_bytes": 75,
             "sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767"
           },
-          "source_sha256": "e574e459007a310cf09813d3293318566ae773fbb464f947cb7a16fcbb2cc152",
+          "source_sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

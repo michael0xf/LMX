@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 26824,
-        "nonwhitespace": 17357,
-        "nonblank_lines": 786
+        "characters": 26952,
+        "nonwhitespace": 17455,
+        "nonblank_lines": 789
       },
       "Perl": {
         "characters": 13257,
@@ -36,14 +36,14 @@
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 47562,
-    "nonwhitespace": 31193,
-    "nonblank_lines": 1560
+    "characters": 47570,
+    "nonwhitespace": 31191,
+    "nonblank_lines": 1563
   },
   "unique_lmx_implementation": {
-    "characters": 74393,
-    "nonwhitespace": 48550,
-    "nonblank_lines": 2346
+    "characters": 74529,
+    "nonwhitespace": 48646,
+    "nonblank_lines": 2352
   },
   "rows": [
     {
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 12064,
-      "nonwhitespace": 8328,
-      "nonblank_lines": 360
+      "characters": 12192,
+      "nonwhitespace": 8426,
+      "nonblank_lines": 363
     },
     {
       "scope": "implementation",
@@ -782,7 +782,7 @@
       "characters_with_whitespace": 353,
       "nonblank_lines": 12,
       "utf8_bytes": 353,
-      "sha256": "1d9d10a5a7ed02a8305c6262b0b64b44b979d9f0f72883b52ece9871f945ca18"
+      "sha256": "78265f5feea4b95382ca4422ccade20dd4a680641a76b5d27578968599a45c6f"
     },
     {
       "id": "P05",
@@ -1238,7 +1238,7 @@
       "characters_with_whitespace": 636,
       "nonblank_lines": 16,
       "utf8_bytes": 636,
-      "sha256": "fc3c874d94e3af461d72f083456ddcf67864cae8d472377bb09a1344fddaec61"
+      "sha256": "0a70eb4306ac18857b369d00fe8d3c2b21b8c4b4d9d8bc932409c4453b375292"
     },
     {
       "id": "P17",
@@ -1276,7 +1276,7 @@
       "characters_with_whitespace": 489,
       "nonblank_lines": 15,
       "utf8_bytes": 489,
-      "sha256": "07704130ca751043b48fec609d8c144a5a06ce7ea40cb4863bc06c70bb8b6411"
+      "sha256": "a15ec7ac2923c683752514c5ab091316eb90f726a7da879cfdc9dca925791392"
     },
     {
       "id": "P18",

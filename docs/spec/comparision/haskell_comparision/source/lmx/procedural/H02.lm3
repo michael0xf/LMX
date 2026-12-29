@@ -11,6 +11,6 @@ SignatureProbe:
     run:
         selected :@PairOperation @(Candidate\encode)
         int:
-            first := selected(a := 2, b := 7)
+            first := selected(2 7)
             second := Candidate\encode(a := 2, b := 7)
         return: first * 100 + second

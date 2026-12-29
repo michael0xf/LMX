@@ -12,7 +12,7 @@ client,P04,Все промежуточные остатки счёта,LMX пр�
 client,P04,Все промежуточные остатки счёта,LMX функциональный,functional,135,182,7,182,50cfb482478d49dd2ff206230adc99b0b90b1514de41ab6e63ce81f06beb9d13
 client,P04,Все промежуточные остатки счёта,Perl,foreign,129,162,7,162,2af3849473f09cff04a040820679d4aadd938c505e18190d2f3a5443c7ae5d57
 client,P05,Короткое замыкание any и all,LMX процедурный,procedural,192,444,20,444,362d1b20d58947daac2df4bec05817ea266c708f5cf383b7bb0419bb3f09517f
-client,P05,Короткое замыкание any и all,LMX функциональный,functional,265,353,12,353,1d9d10a5a7ed02a8305c6262b0b64b44b979d9f0f72883b52ece9871f945ca18
+client,P05,Короткое замыкание any и all,LMX функциональный,functional,265,353,12,353,78265f5feea4b95382ca4422ccade20dd4a680641a76b5d27578968599a45c6f
 client,P05,Короткое замыкание any и all,Perl,foreign,123,166,7,166,39c2262bca44f59c226c9c533ee48416fc57cb915e41b07d56e58c4f29c0e48f
 client,P06,Перестановка экспортируемых полей вместе с метками,LMX процедурный,procedural,529,719,21,719,fe94294bbcf0b936632dc2537ac1c5880ae512b7406a77514eab9b8603c9b815
 client,P06,Перестановка экспортируемых полей вместе с метками,LMX функциональный,functional,132,180,7,180,c46e8c36f162dc2a23e9d896de2b1cefea9bc1e9d3aaecac5e308e43a84687f1
@@ -48,10 +48,10 @@ client,P16,Именованные группы с явным отсутстви�
 client,P16,Именованные группы с явным отсутствием,LMX функциональный,functional,476,612,12,612,20d0d6ea67abeb2bdda5b43a75416fe2a2acfe191246b3285f8b7e04ed9092d4
 client,P16,Именованные группы с явным отсутствием,Perl,foreign,144,180,7,180,508635f6b4d535adba757a1fc541c00d40d5a9900d2bda8fd8876a2725a1aca0
 client,P17,Слова журнала с порогом длины,LMX процедурный,procedural,588,1049,33,1049,866192865e7967bc15de5575ca0046efd9a26b0980973097bd5be3ebdaa8b1a5
-client,P17,Слова журнала с порогом длины,LMX функциональный,functional,500,636,16,636,fc3c874d94e3af461d72f083456ddcf67864cae8d472377bb09a1344fddaec61
+client,P17,Слова журнала с порогом длины,LMX функциональный,functional,500,636,16,636,0a70eb4306ac18857b369d00fe8d3c2b21b8c4b4d9d8bc932409c4453b375292
 client,P17,Слова журнала с порогом длины,Perl,foreign,182,232,8,232,1a007c7d7ec39a7df94e1e1ffc684cbc5e4285a2ffdfb45a4549db062b14404f
 client,P18,Буквальная замена с отчётом о числе изменений,LMX процедурный,procedural,484,974,31,974,2ceacea8c991f4f9204c9d79b68218b1c6ca8429052fcb475924b5d08d727ec5
-client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,370,489,15,489,07704130ca751043b48fec609d8c144a5a06ce7ea40cb4863bc06c70bb8b6411
+client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,370,489,15,489,a15ec7ac2923c683752514c5ab091316eb90f726a7da879cfdc9dca925791392
 client,P18,Буквальная замена с отчётом о числе изменений,Perl,foreign,155,200,8,200,ad89d24ba5895f739592a365e39a771240ba1de54a25b2e7e9a4d7db04dfacaa
 client,P19,Вычисляемая замена с сохранением ширины,LMX процедурный,procedural,388,747,30,747,379545b4577c74d0a5a56530ed57e01fbd396ed91541d235c276eefd91e7c842
 client,P19,Вычисляемая замена с сохранением ширины,LMX функциональный,functional,322,409,12,409,07f3809f3a8ad3ccb6907a08f6db0197a66ebc9f947e38f2b88d06ece2f7cbf8
@@ -83,5 +83,5 @@ implementation,PI05,Композиция записей и копировани�
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
 implementation,PI06,Полный синхронный bracket,LMX,shared,401,575,16,575,9e4f0c5d70c903d33151c563d85bfd87cbeb78dbec0895fb5c2bf2ff4d82496d
 implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
-implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8328,12064,360,12064,ee43ddd6181475215f3cf915a8905d7a56bd6b0bdd03144a8eac81a05d9709bd
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8426,12192,363,12192,306062f656c49472c33a926cff8210bb1ac99a02dd7dbde263e737492adc25f6
 implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

@@ -22,12 +22,12 @@ SignatureProbe:
     run:
         selected :@PairOperation @(Candidate\encode)
         int:
-            first := selected(a := 2, b := 7)
+            first := selected(2 7)
             second := Candidate\encode(a := 2, b := 7)
         return: first * 100 + second
 ```
 
-[Полный исходник](source/lmx/procedural/H02.lm3). 239 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H02.lm3). 232 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -44,10 +44,10 @@ SignatureProbe:
     return: int
     run:
         selected :@PairOperation @(Candidate\encode)
-        return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
+        return: selected(2 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 
-[Полный исходник](source/lmx/H02.lm3). 209 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/H02.lm3). 202 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -93,6 +93,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 239 | 14 |
-| LMX — функциональный | 209 | 11 |
+| LMX — процедурный | 232 | 14 |
+| LMX — функциональный | 202 | 11 |
 | Haskell | 332 | 10 |

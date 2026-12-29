@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8328 | 12064 | 360 |
+| LMX | 8426 | 12192 | 363 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -297,6 +297,7 @@ RxMatchedValue:
     result :@Match
     return: @
     matchedValue:
+        throws: copy(@(FxThrows\pattern))
         return: RxSourceSlice\copyValue(result\prepared result\begin result\end)
 
 RxLastCapture:
@@ -304,6 +305,7 @@ RxLastCapture:
     name :[]char
     return: @
     lastCapture:
+        throws: copy(@(FxThrows\predicate))
         latest :@ RxCaptureLatest\find(result\captures name)
         if: latest\present = 0
             return: latest
@@ -315,6 +317,7 @@ RxCaptureValue:
     name :[]char
     return: @
     captureValue:
+        throws: copy(@(FxThrows\pattern))
         latest :@ RxLastCapture\lastCapture(result name)
         if: latest\present = 0
             return: latest

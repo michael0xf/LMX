@@ -298,9 +298,37 @@ ExtraChecks:
             check.screen\step("\033[15~" "Пустой архив")
             check.screen\step("\033" "check.zip")
             return: check.terminal\close()
+        histogram:
+            if: Panels.folder\prepare("histogram") = 0
+                return: 1
+            if: Panels.file\put("Left/a.bin" "AABA") = 0 || Panels.file\put("Right/b.bin" "ABBA") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(156 36)
+            check.screen\step("\033[B\t\033[B\t" "a.bin")
+            tools\open(19 "Разных 2")
+            check.screen\step("\033OS" "Только встреченные")
+            check.line\has(0 "41  3  75.00%")
+            check.line\has(0 "41  2  50.00%")
+            check.screen\step("\033[18~" "Байт 42")
+            check.screen\step("\033[18~" "Других различий")
+            check.screen\step("\033[17~" "Байт 41")
+            check.screen\step("\025\033OR" "Гистограмма · a.bin")
+            check.line\lacks(0 "Гистограмма · b.bin")
+            check.screen\step("\t" "Гистограмма · b.bin")
+            if: Panels.file\put("Right/b.bin" "") = 0
+                return: 1
+            check.screen\step("" "Файл изменён")
+            check.screen\step("\033[15~" "Разных 0")
+            check.screen\step("\033[F" "Байт FF")
+            check.line\has(0 "FF  0  0.00%")
+            check.screen\step("\033" "a.bin")
+            Panels.expect\that(Panels.file\same("Left/a.bin" "AABA") "Histogram changed input" "a.bin")
+            return: check.terminal\close()
     start:
         return: int
         run:
+            if: cases\histogram()
+                return: 1
             if: cases\zipCheck()
                 return: 1
             if: cases\journal()

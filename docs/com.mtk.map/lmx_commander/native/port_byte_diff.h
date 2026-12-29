@@ -69,6 +69,14 @@ static int nc_bd_load(NcBd *d,NcBdFile *f,long long at) {
     }
     return 1;
 }
+/* Borrow the unread suffix of the cache until the next load on this side. */
+static unsigned char *nc_bd_block(NcBd *d,int side,long long at,int *count) {
+    NcBdFile *f=&d->side[side];
+    if (!nc_bd_load(d,f,at)) return NULL;
+    int offset=(int)(at-f->first);
+    *count=f->used-offset;
+    return f->bytes+offset;
+}
 static int nc_bd_byte(NcBd *d,int side,long long at) {
     NcBdFile *f=&d->side[side];
     return nc_bd_load(d,f,at)?(int)f->bytes[at-f->first]:-1;

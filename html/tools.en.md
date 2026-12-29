@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram)
 
 <a id="applications"></a>
 ## Applications
@@ -196,3 +196,12 @@ Select an archive and choose **Alt+Y → Проверка ZIP**. Commander reads
 **F7** finds the next problem and **F6** the previous one. **Esc** stops reading and keeps the results on screen. **F5** restarts verification. Replacing the archive invalidates the old results.
 
 The checker supports stored and DEFLATE entries. It processes up to 256 MiB of uncompressed data per file and 1 GiB in total. The archive may contain up to 10,000 entries. The central directory is limited to 32 MiB of memory. Each name may use up to 1,024 bytes, with a combined limit of 1 MiB including null terminators.
+
+<a id="histogram"></a>
+### Byte histogram
+
+Select a file and choose **Alt+Y → Гистограмма байтов**. Each row shows a hexadecimal byte value, its count and its percentage of the file. Bar lengths are relative to the most frequent byte in that pane.
+
+Select a file in each pane to compare counts. **F4** hides values absent from both files. Press **F4** again to see all 256 rows. **F7** and **F6** move to the next and previous difference in counts. Files with matching counts may have bytes in a different order. Use [byte comparison](#bytes) to check the order.
+
+**Esc** stops counting. **F5** reloads the files.

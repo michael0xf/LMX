@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "HISTOGRAM"
+                action: "histogram"
+                caption: "Гистограмма байтов"
+            item:
                 key: "ZIP_CHECK"
                 action: "zip_check"
                 caption: "Проверка ZIP"
@@ -426,6 +430,9 @@ document:
             item:
                 key: "ZIP_CHECK"
                 caption: "Проверка ZIP"
+            item:
+                key: "HISTOGRAM"
+                caption: "Гистограмма байтов"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

@@ -1,0 +1,265 @@
+include: "<port_byte_diff.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+NcHistogram:
+    State:
+        pair :@c.NcBd 0
+        bins :@longlong 0
+        rows :@byte 0
+        count :int 0
+        cursor :int 0
+        top :int 0
+        filter :int 0
+        active :int 0
+        side :int 0
+        offset :longlong 0LL
+        peerError :int 0
+        error :@char 0
+        note :@char ""
+    ---
+    list:
+        return: int
+        rebuild:
+            keep :int 0
+            if: State\count
+                keep := State\rows[State\cursor]
+            State\cursor := 0
+            State\count := 0
+            State\top := 0
+            i :int 0
+            while: i < 256
+                if: State\filter = 0 || State\bins[i] || State\bins[256 + i]
+                    if: i <= keep
+                        State\cursor := State\count
+                    State\rows[State\count] := (cast: (byte) i)
+                    State\count += 1
+                i += 1
+            return: 1
+    session:
+        return: int
+        release:
+            c.nc_bd_free(State\pair)
+            c.free(State\bins)
+            c.free(State\rows)
+            State\pair := 0
+            State\bins := 0
+            State\rows := 0
+            State\count := 0
+            State\active := 0
+            State\error := 0
+            State\note := ""
+            return: 1
+        open:
+            session\release()
+            State\filter := 0
+            State\side := 0
+            State\offset := 0LL
+            State\peerError := 0
+            path :@char NcReadView.target\file()
+            d :@c.NcBd c.nc_bd_new()
+            State\pair := d
+            if: path = 0 || c.nc_bd_add(d path) = 0
+                State\error := "Выберите доступный локальный файл"
+                return: 1
+            q :@NcWindow.Page NcPair.page\other()
+            if: q\mode = 0 && q\focus >= 0 && q\focus < q\count && NcDirectory.info\folder(q\folder q\focus) = 0
+                path := NcDirectory.child\join(q\folder NcDirectory.row\name(q\folder q\focus))
+                if: path = 0 || NcDirectory.check\safe(path) = 0 || c.nc_bd_add(d path) = 0
+                    State\peerError := 1
+            State\bins := (cast: (@longlong) c.calloc(512U sizeof(longlong)))
+            State\rows := (cast: (@byte) c.malloc(256U))
+            if: State\bins = 0 || State\rows = 0
+                session\release()
+                State\error := "Недостаточно памяти"
+                return: 1
+            State\active := 1
+            return: 1
+        busy:
+            return: State\active
+        changed:
+            session\release()
+            State\error := "Файл изменён или недоступен. F5 Обновить"
+            return: 1
+        tick:
+            d :@c.NcBd State\pair
+            if: State\error != 0 || d = 0
+                return: 0
+            if: NcPair.session\pollDue() && c.nc_bd_current(d) = 0
+                return: session\changed()
+            if: State\active = 0
+                return: 0
+            size :longlong c.nc_bd_size(d State\side)
+            if: State\offset < size
+                n :int 0
+                data :@byte c.nc_bd_block(d State\side State\offset @n)
+                if: data = 0
+                    return: session\changed()
+                bins :@longlong State\bins + State\side * 256
+                i :int 0
+                while: i < n
+                    bins[data[i]] += 1LL
+                    i += 1
+                State\offset += n
+                if: State\offset < size
+                    return: (State\offset & 4194303LL) = 0LL
+            State\offset := 0LL
+            State\side += 1
+            if: State\side < d\count
+                return: 1
+            if: c.nc_bd_current(d) = 0
+                return: session\changed()
+            State\active := 0
+            return: list\rebuild()
+    key:
+        k :int
+        return: int
+        press:
+            State\note := ""
+            if: k = 27
+                if: State\active
+                    session\release()
+                    State\error := "Подсчёт прерван. F5 Повторить"
+                    return: 1
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            p :@NcWindow.Page NcPair.page\current()
+            if: k = 1202 && NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                return: NcPair.event\press(1003 + NcConsole.device\mouseX() * 5 / NcConsole.device\width())
+            if: State\active || State\error != 0
+                return: 1
+            if: k = 1004
+                State\filter := 1 - State\filter
+                return: list\rebuild()
+            d :@c.NcBd State\pair
+            if: k = 1006 || k = 1007
+                if: d\count < 2
+                    State\note := "Выберите второй файл в соседней панели"
+                    return: 1
+                step :int 2 * (k - 1006) - 1
+                i :int State\cursor + step
+                while: i >= 0 && i < State\count
+                    b :int State\rows[i]
+                    if: State\bins[b] != State\bins[256 + b]
+                        State\cursor := i
+                        return: 1
+                    i += step
+                State\note := "Других различий в этом направлении нет"
+                return: 1
+            if: k = 1202
+                row :int NcConsole.device\mouseY() - p\y - 2
+                if: row >= 0 && State\top + row < State\count && (p = NcPair.page\main() || d\count = 2)
+                    State\cursor := State\top + row
+                return: 1
+            if: State\count
+                State\cursor := NcCells.motion\row(State\cursor State\count (p\h - 2) k)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            if: NcReadView.panel\begin(p selected "Гистограмма байтов") = 0
+                return: 1
+            d :@c.NcBd State\pair
+            if: State\error != 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 State\error)
+                return: 1
+            side :int p != NcPair.page\main()
+            if: side >= d\count
+                hint :@char "Для сравнения выберите второй файл"
+                if: State\peerError
+                    hint := "Соседний файл недоступен"
+                NcConsole.line\put(p\y + 1 p\x p\w 6 hint)
+                return: 1
+            label :[1200]char
+            buf :@char @label[0]
+            c.snprintf(buf 1200U "Гистограмма · %s" c.nc_bd_name(d side))
+            NcConsole.line\put(p\y p\x p\w selected buf)
+            total :longlong c.nc_bd_size(d side)
+            if: State\active
+                done :longlong 0LL
+                if: State\side = side
+                    done := State\offset
+                if: State\side > side
+                    done := total
+                c.snprintf(buf 1200U "Подсчёт · %lld / %lld" done total)
+                NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+                return: 1
+            bins :@longlong State\bins + side * 256
+            peak :longlong 0LL
+            distinct :int 0
+            i :int 0
+            while: i < 256
+                if: bins[i] > peak
+                    peak := bins[i]
+                if: bins[i]
+                    distinct += 1
+                i += 1
+            c.snprintf(buf 1200U "Байтов %lld · Разных %d" total distinct)
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            State\top := NcCells.track\follow(State\cursor State\top (p\h - 2))
+            i := State\top
+            while: i < State\count && i - State\top < p\h - 2
+                b :int State\rows[i]
+                hits :longlong bins[b]
+                share :double 0.0
+                if: total
+                    share := 100.0 * (cast: (double) hits) / (cast: (double) total)
+                n :int c.snprintf(buf 1200U "%02X  %lld  %.2f%%" b hits share)
+                width :int p\w - 32
+                if: width > 64
+                    width := 64
+                if: hits && width > 0
+                    bars :int (cast: (int) ((cast: (double) hits) * width / (cast: (double) peak)))
+                    if: bars < 1
+                        bars := 1
+                    while: n < 32
+                        buf[n] := ' '
+                        n += 1
+                    c.memset(buf + n 35 (cast: (size_t) bars))
+                    buf[n + bars] := 0
+                style :int 0
+                if: d\count = 2 && State\bins[b] != State\bins[256 + b]
+                    style := 4
+                if: i = State\cursor
+                    style := 1
+                NcConsole.line\put(p\y + 2 + i - State\top p\x p\w style buf)
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            line :[160]char
+            text :@char "Esc Выход"
+            if: State\active
+                text := "Esc Прервать подсчёт"
+            if: State\count
+                mode :@char "Все значения"
+                if: State\filter
+                    mode := "Только встреченные"
+                c.snprintf(@line[0] 160U "Байт %02X · %s · ↑ ↓ Выбор   Tab Панель" (cast: (int) State\rows[State\cursor]) mode)
+                text := @line[0]
+            if: State\filter && State\count = 0 && State\error = 0
+                text := "Нет встреченных байтов. F4 Все значения"
+            if: State\note[0]
+                text := State\note
+            NcConsole.line\put(y 0 w 6 text)
+            i :int 0
+            while: i < 5
+                caption :@char "F3 Размер"
+                if: i = 1
+                    caption := "F4 Фильтр"
+                if: i = 2
+                    caption := "F5 Обновить"
+                if: i = 3
+                    caption := "F6 Назад"
+                if: i = 4
+                    caption := "F7 Вперёд"
+                NcConsole.line\put(NcConsole.device\height() - 1 i * w / 5 ((i + 1) * w / 5 - i * w / 5) 46 caption)
+                i += 1
+            NcConsole.cursor\finish(-1 0)
+            return: 1

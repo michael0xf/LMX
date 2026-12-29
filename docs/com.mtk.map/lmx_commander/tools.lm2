@@ -52,6 +52,8 @@ MixaTools:
                 return: 15
             if: MixaData\word\same(op "json_tree")
                 return: 16
+            if: MixaData\word\same(op "histogram")
+                return: 24
             if: MixaData\word\same(op "zip_check")
                 return: 23
             if: MixaData\word\same(op "json_lines")

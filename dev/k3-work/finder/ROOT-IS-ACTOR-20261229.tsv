@@ -1,0 +1,10 @@
+file	line	sentence_verbatim	what_it_says_about_R0	status
+html/LMX_semantics.en.md	3641	A launched text is not an actor. It is a Message to the interpreter, which runs the text once, from its beginning, as CODE.	R0 (the launched text) is not an actor	book says: not an actor
+html/LMX_semantics.en.md	3643	The supervising stub starts the actor that runs the text, as it would start any other actor, and sends it the first Message.	the stub starts an actor that runs the text (R0 is run by an actor)	book says: an actor runs the text
+html/LMX_semantics.en.md	3651	Each L3 Thread is independent in lexical context and memory.	no statement that R0 is a Thread here (general rule for Threads)	—
+html/LMX_semantics_guide.en.md	1694	A launched program is not an actor: its text is a Message to the interpreter, which runs it once from the beginning. The root of the text, denoted R0, is a procedure without DATA or user arguments.	R0 is a procedure, not an actor	book says: a procedure
+html/LMX_semantics.ru.md	3642	Запущенный текст — не актор.	same as English 3641	book says: not an actor
+html/LMX_semantics_guide.ru.md	1694	Запущенная программа — не актор	same as English guide 1694	book says: not an actor
+work_plan.md	1812	R0 — корень L3 Thread под заглушкой-родителем, без DATA; один Thread и одно Message	plan (not the book): R0 is the root of an L3 Thread under a parent stub	CONFLICT with the book (book: not an actor; the stub starts an actor that runs the text)
+html/operators, reading (excluded)	—	not read in this search by request	—	—
+docs/short, textbook, AGENTS.md, AGENT_RULES.md	—	no sentence found in grep for R0 together with actor or Thread in these files	—	none found

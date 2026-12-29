@@ -1,0 +1,24 @@
+# План 70: места ядра, где имена сигнатуры (labels, label_group, name := value) сопоставляются с аргументами вызова через указатель или через письмо/вызов по записи. Дерево: /private/tmp/claude-501/s/090774407979/scratchpad/p70b/lmx-dev/kernel-3/kernel, только чтение. Колонка «отказ плана 70»: есть — отказ `a call through a pointer gives its arguments by position` стоит до сопоставления; НЕТ — не найден.
+место	вызов	что сопоставляется	что делает	отказ плана 70
+interpreter.lm2:1319–1341	state_actuals_to_int (определение)	—	сам отказ плана 70: «a call through a pointer gives its arguments by position…» при `name := value`	есть (определение)
+interpreter.lm2:1343–1380	state_callee_actuals_labels_to_int (определение)	labels = метки сигнатуры (параметр labels; внутри — state_group_label_to_size_t\inputs)	сопоставляет имена входов сигнатуры с аргументами; отказа плана 70 здесь нет — он стоит у вызывающих	зависит от вызывающего
+interpreter.lm2:1711	state_holder_last_to_int: H\code() с указателем в записи	labels сигнатуры held_target	вызов через указатель в записи: имена сопоставляются, перед этим позиционной проверки нет	НЕТ
+interpreter.lm2:1717	state_holder_last_to_int: прямой вызов по имени	labels сигнатуры callee	прямой вызов, не указатель; имена сопоставляются	не относится (не указатель)
+interpreter.lm2:4552	state_slot_to_int_call: dispatch(@methods "code" @args)	labels сигнатуры method (через handed)	вызов через указатель `methods`; позиционной проверки и отказа на `:=` перед handed нет	НЕТ
+interpreter.lm2:4621	state_slot_to_int_call: call(args) по aimed	labels сигнатуры method	вызов метода через aimed; если aimed держит указатель — вызов через указатель без отказа (проверить, держит ли aimed указатель)	НЕТ (если aimed — указатель)
+interpreter.lm2:6940	state_slot_to_int: numbered_call, вхождение (i)name	labels сигнатуры numbered_method	прямой вызов по номеру вхождения; не через указатель	не относится
+interpreter.lm2:7615–7618	state_slot_to_int: поле-указатель f :@S, signature	field_labels = метки подписи (field_signature) или declared\parent	позиционная проверка (by_position0) стоит перед labels	есть
+interpreter.lm2:7671–7686	state_slot_to_int: written_target / supplied_target	labels (handed, 0)	by_position1, by_position2 стоят перед handed	есть
+interpreter.lm2:7727–7730	state_slot_to_int: bare_target	labels (handed, 0)	by_position3 перед handed	есть
+interpreter.lm2:7755–7758	state_slot_to_int: callee с bare_declared\parent	labels = parent объявления	by_position4 перед handed	есть
+interpreter.lm2:7767–7770	state_slot_to_int: valued_target	labels (handed, 0)	by_position5 перед handed	есть
+interpreter.lm2:7775–7786	state_slot_to_int: by_position_signed, its_method labels	labels сигнатуры (handed its_method)	by_position_signed перед handed; NativeRows\state_group_address_holder_to_int далее — позиционно	есть
+interpreter.lm2:7830	state_slot_to_int: callee actuals labels	labels	конец функции; путь к отказу 7775 — проверить, один ли он	частично (проверить путь)
+interpreter_post.lm2:389–411	state_actuals_to_int_control (sys.interpreter)	имена входов sys.interpreter	ввод по имени для системного приёмника; не вызов через указатель; свой текст отказа	не относится
+interpreter_post.lm2:456–486 + exchange.lm2:449–458	письмо post `ask`: name := value → Exchange\ask_name\label	имена входов получателя (label)	имена сопоставляются получателем; отказа плана 70 в письмах не найдено (отказ только для формы пары)	НЕТ (письма)
+exchange.lm2:1055 → calls.lm2:348–412	вызов по записи: arena_group_actuals_places_words_to_int	имена групп (names[] из DATA)	имя аргумента → вход той же группы (calls.lm2:406–410); отказа плана 70 в calls.lm2 нет	НЕТ (вызов по записи; указатель — не проверил)
+walk.lm2:33166–33196	translator: through и field_cell — отказ	label_group = shape_owner (подпись)	отказ стоит на `:=` при through или field_cell (33186–33196)	есть (для пары 2 элемента с атомом)
+walk.lm2:33223	translator: labelled(state named_at label_group)	label_group (подпись)	имя из подписи сопоставляется аргументу; для through пары уже отказаны выше	частично (остаются пары, которые отказ не ловит)
+walk.lm2:33258–33267	translator: through != 0 && label_group != group	signature_list / given_at из label	размещение аргумента по метке подписи для вызова через переменную подписи	частично (после отказа 33196)
+walk.lm2:36945–36990	translator: call_text, values[target], named_actual	names[] входов	отказ 36960 для именованных пар; далее позиционно; 36983 — «an input left out of a call through a pointer to a signature»	есть
+native_rows.lm2:843–850	state_group_address_holder_to_int (вызов адреса вне программы)	—	комментарий: аргументы позиционные; отказа на `:=` в этой функции не найдено	позиционно (без имён)

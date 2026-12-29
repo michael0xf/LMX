@@ -16,3 +16,6 @@ operation. Not measured. Want of memory, at the early reading of a block too, re
 a constant is named by its field, not by digits, so its value is read from the record. A floating constant named alone is copied into a place of its own TYPE; into another it
 stands as the number written with a fraction, and the conversion table refuses it as `a :int 2.5`. Results: `RESULTS.txt`.
 
+
+A rare case (mac-opus, 29 December): a `double` constant into a `float` place goes through its 17 digits, and at an exact midpoint of two floats may round otherwise than a direct
+cast would. Not checked.

@@ -57,7 +57,7 @@ refused text is in its table. The donor reads with the owner's names behind it; 
 chunks, no record copied** (opus). Names and unchanged values the owner already has are taken at the owner from the first (step 4), so nothing is joined at the handing over.
 **Bases** (for speed): each joined donor brings a chunk of its own, standing before the owner's (`ownership.lm2:55`). Donors joined: at the kernel's start none; at a program's start
 one (the program's text, `stub.lm2:352`); the tool, reading a program, one for each text it appends (`tool.lm2:578`, `:863`, `:1459`, `:1467`: the head and each needed module);
-a `sys.fromLmx` call one. A small text must not leave a nearly empty chunk at the owner: the donor's first chunk is sized by the text's length. **One line today** (233, helper, three runs alike):
+a `sys.fromLmx` call one. A small text must not leave a nearly empty chunk at the owner: the donor's first chunk is sized by the text's length. **One line today** (233, helper, three runs alike; on a `gcc -O0` build, being measured again on TinyCC):
 `x :int 1` appended at the tool's start takes 6 084 bytes of the owner's arena, of them 6 072 the root's list made anew with 759 cells (`Emit\appended` allocates `old + more`
 cells; by reading) and about 12 the record of the line. With the donor the record lies in the donor's chunk, whose unused room is the waste (not measured: no donor yet); the root's
 list is remade either way, unless the root's list gets room to grow (not part of R).

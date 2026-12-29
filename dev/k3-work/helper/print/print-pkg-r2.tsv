@@ -1,0 +1,2 @@
+# print-pkg-r2.tsv (helper, 29 December 2026; mac-sonnet's form, after the root and bare-name tries): the call from a method of the program's own group by the full name of the package's group. The note begins packages: helperprint; so the preparation attaches the package. Expected: exit 42; no bytes (the .out beside the program is empty).
+pr_pkg_path_run	../programs/pr_pkg_path_run.lm2	Probe\run	42	packages: helperprint; method run: return HelperPrint\print(42) of the imported package (fx's form)

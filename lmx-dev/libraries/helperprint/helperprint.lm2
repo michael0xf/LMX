@@ -1,7 +1,11 @@
-# helperprint (helper, 29 December 2026; opus's experiment: a method of a package of its own, beside fx). The group HelperPrint has the method print: it returns
-# its argument and prints nothing (the library print is not written here). A program reaches it by import: helperprint.* (the table's note names the package).
-HelperPrint:
-    x :int
-    return: int
+# helperprint (helper, 29 December 2026; opus's experiment, in the two-level form of fx's library as mac-sonnet gave it): the body group HelperPrintBody holds the
+# method print (its input x, its return, and its method of, which returns x; it prints nothing). The face HelperPrint holds the address of that method, so a
+# call HelperPrint\print(...) takes its inputs and its return from the body. A program reaches it by import: helperprint.* (the table's note names the package).
+HelperPrintBody:
     print:
-        return: x
+        x :int
+        return: int
+        of:
+            return: x
+HelperPrint:
+    print :@ @(HelperPrintBody\print\of)

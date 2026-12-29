@@ -321,7 +321,13 @@ packages_apply "$folder/second/sources.packages" "$folder/second/product/lmx.c" 
         else result "FAIL exit $ran, expected 0, known $expected"; fi ;;
     # abort: the native ends by abort, which a shell of Linux reports as 128 + SIGABRT
     abort) if [ "$ran" = 134 ]; then result "PASS"; else result "FAIL exit $ran, expected an abort"; fi ;;
-    *) if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi ;;
+    *) if [ "$ran" = "$expected" ]; then
+           # OUTPUT (opus, 29 December): a case with <name>.out beside its program must print exactly those bytes; without the file it is judged as before
+           outfile="$SOURCES/tests/$(dirname "$file")/$name.out"
+           if [ -f "$outfile" ] && ! cmp -s "$outfile" "$folder/run.out"; then
+               result "FAIL OUTPUT expected $(od -An -c "$outfile" | tr -s ' \n' ' ' | cut -c1-160) got $(od -An -c "$folder/run.out" 2> /dev/null | tr -s ' \n' ' ' | cut -c1-160)"
+           else result "PASS"; fi
+       else result "FAIL exit $ran, expected $expected"; fi ;;
 esac
 SH
 chmod +x "$OUT/one.sh"

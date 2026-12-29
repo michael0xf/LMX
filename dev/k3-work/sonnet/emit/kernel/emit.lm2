@@ -419,7 +419,7 @@ immutable:
                 at :size_t 0U
                 while: at < emit\map\met_count && emit\failed = 0
                     name :@KernelLmx (cast: (@KernelLmx) emit\names[at])
-                    if: name != 0 && name != (cast: (@KernelLmx) emit\map\met[at]) && Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\name(from)
+                    if: name != 0 && Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\name(from) && (name != (cast: (@KernelLmx) emit\map\met[at]) || Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\characters(from))
                         named += 1U
                     at += 1U
                 if: emit\failed = 0 && named != 0U
@@ -618,9 +618,9 @@ immutable:
                 type :@KernelLmx Records\value\type_of(value)
                 if: type = Types\arena_to_ref_lmx\meta(from)
                     return: 0
-                if: name != 0 && name != (cast: (@KernelLmx) value)
+                if: name != 0 && (name != (cast: (@KernelLmx) value) || type != Types\arena_to_ref_lmx\characters(from))
                     carried :@KernelLmx 0
-                    if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(from)
+                    if: name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(from)
                         k :int AddressTable\table_address\find(emit\spellings (cast: (@) name))
                         if: k < 0
                             return: Emit\emit_text_to_int\fail(emit "a spelling that the walk did not take")

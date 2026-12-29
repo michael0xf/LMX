@@ -31,4 +31,6 @@ Today every cell of a `\` is a step. With the owner cell and the places record, 
 
 ## Numbers (before any code)
 
-To come: from finder (`PATH-COUNT-232.md`): `\` paths, static steps, prefix-0 paths, and the alternative «once a method». If the per-occurrence form adds more than 2-3 % of the graph, both numbers go to fable_pc and with them to the author.
+From finder (`PATH-COUNT-232.md`, 19d133154): 70 437 paths (30 558 of one step, 39 596 of two, 283 of three), 42 887 distinct (method, path) pairs. Computed steps the scan cannot see (1 085 lines with `[index]`, 9 with `\(…)`); prefix 0 and imports not counted.
+Bytes added (32 B a path of 1-2 steps, 40 of three): **per occurrence 2.26 MB**, **once a method about 1.37 MB**. Of the kernel's live graph: 3.3 % of 69 MB (names in the table, fillers gone), 6 % of a clean 37 MB: above fable_pc's 2-3 %.
+

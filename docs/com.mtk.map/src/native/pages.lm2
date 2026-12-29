@@ -17,7 +17,7 @@ MapTypes:
         leaf :@Page 0
         slot :int 0
     Bounds:
-        head :@Anchor 0
+        head :@\Anchor 0
         tail :@Anchor 0
     Anchor:
         document :@Doc 0

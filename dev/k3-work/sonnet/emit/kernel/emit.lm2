@@ -509,6 +509,8 @@ immutable:
                         if: (fields\family = Types\arena_to_ref_lmx\structure(from) || fields\family = Types\arena_to_ref_lmx\characters(from)) && Names\arena_address\lookup(from (cast: (@) brought[i])) != (cast: (@KernelLmx) brought[i])
                             sys.changeParent((cast: (@KernelLmx) child) target)
                     i += 1U
+                if: emit\failed != 0
+                    return: 1
                 target\storage := (cast: (@byte) cells)
                 target\length := old + more
                 return: 0

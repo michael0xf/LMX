@@ -61,3 +61,11 @@ Nobody reads the sets yet. To be done after it builds: three generations, the ju
 
 The empty word beside a Structure (mac-finder): two programs of the acceptance and no text of the books: `merge_retain_beside` and `merge_held_twice`
 (`independent:`, under it an empty `immutable:` with `Branch:` beside it).
+
+## The readers of `independent` (29 December; the list is mac-haiku's, READERS-independent.tsv, 19 places without the copier)
+
+They stay as they are. All but two climb the ancestors and ask whether the level they stand at IS the block `independent:`; they stop there and have read the child
+below it already. The table marks the child as well as the block, so `holds(level)` would stop one level too early, before the child's own fields are read. The place is the
+same as with `const`, `case`, `context`, `required`: the reader stands at the block already, and asks one name, the same price as one question of the table.
+`walk.lm2:23989` asks the parent of the container; the container may be the block itself, which is marked too, so it stays as well. `modifiers.lm2:112` compares a word.
+The set of `independent` is for whoever asks of a child: the copier (its question «both `independent` and `immutable`», ASTRA.md).

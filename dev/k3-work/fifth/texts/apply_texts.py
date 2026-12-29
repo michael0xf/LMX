@@ -248,13 +248,4 @@ pieces += """                    while: taken < split && taken < least
 """
 mend("stub.lm2", [("""                    kernel :@KernelLmx L1Graph\\arena_bytes_count_refusal\\read(arena text split @refusal)
 """, pieces)])
-# a text appended: the arena's own table holds every word its graph uses, as the Reader leaves it, so that a donor arena joined later does not put its own copy of a
-# word before the one that stands in a table behind (post_named). In sonnet's emit.lm2; goes there when sonnet takes it
-mend("emit.lm2", [("""                        if: emit\\texts[k] = 0 || AddressTable\\table_address\\put(emit\\spellings (cast: (@) name)) != 0
-                            return: Emit\\emit_text_to_int\\fail(emit "a spelling that is not interned")
-""", """                        if: emit\\texts[k] = 0 || AddressTable\\table_address\\put(emit\\spellings (cast: (@) name)) != 0
-                            return: Emit\\emit_text_to_int\\fail(emit "a spelling that is not interned")
-                        if: emit\\behind != 0 && Names\\arena_spelled_to_int\\noted(emit\\to (cast: (@KernelLmx) emit\\texts[k])) != 0
-                            return: Emit\\emit_text_to_int\\fail(emit "a spelling that is not noted")
-""")])
 print("applied: every text is built apart, one at a time" + (" (trial switches LMX_DIRECT, LMX_WHOLE)" if trial else ""))

@@ -1,0 +1,15 @@
+# Astra's programs of 29 December 2026 as acceptance rows (haiku, 29 December 2026, the request of opus for 232). The file of each row is the copy in tests/ with Astra's text kept (copied from main, checked byte for byte); the entry is the one her check.sh calls; the expected exit is 0, as her check.sh requires.
+# Not a row: merge-copier/tests/check.lm2 (paths). It takes its twenty programs from the environment of tests/all.sh (the MERGE_<name> variables), and a row cannot give an environment; left out on purpose.
+# instance_storage and name-threshold are red on the tool of tastra (opus's word): their mends lie in the next tree; the rows stay as they are.
+case	test file	entry	expected exit	note
+astra_independent_merge	astra_independent_merge.lm2	IndependentProbe\run	0	Astra's independent_merge (her check.sh, models)
+astra_nested_array	astra_nested_array.lm2	NestedProbe\run	0	Astra's nested_array (her check.sh, models)
+astra_subscriber	astra_subscriber.lm2	ReceiverProbe\run	0	Astra's subscriber (her check.sh, models)
+astra_mail_alias	astra_mail_alias.lm2	Letter\turn	0	Astra's mail_alias (her check.sh, mail)
+astra_mail_kept	astra_mail_kept.lm2	Letter\turn	0	Astra's mail_kept (her check.sh, mail)
+astra_batch	astra_batch.lm2	Combined\run	0	Astra's merge-copier batch (check.sh batch)
+astra_compiled	astra_compiled.lm2	Compiled\run	0	Astra's merge-copier compiled (check.sh compiled)
+astra_cycle	astra_cycle.lm2	Letter\turn	0	Astra's merge-copier letters/cycle (check.sh cycle)
+astra_owner	astra_owner.lm2	Letter\turn	0	Astra's merge-copier letters/owner (check.sh owner)
+astra_instance_storage	astra_instance_storage.lm2	Probe\run	0	Astra's merge-copier cost/instance_storage (check.sh storage; red on tastra, the mend is in the next tree)
+astra_name_threshold	astra_name_threshold.lm2	NameThreshold\run	0	Astra's merge-copier cost/name-threshold (check.sh threshold; red on tastra, the mend is in the next tree)

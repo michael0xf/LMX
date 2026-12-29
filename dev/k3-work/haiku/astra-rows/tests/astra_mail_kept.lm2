@@ -1,0 +1,60 @@
+include: "<stdio.h>"
+Parcel:
+    detail:
+        n :int 17
+        xs :[3]int [21 46 73]
+    ptr :@int 0
+Taker:
+    saved :@int 0
+    keep:
+        p :lmx
+        it:
+            pointer :@int p\ptr
+            Taker\saved := pointer
+            p\detail\xs[1] := 53
+    check:
+        return: int
+        it:
+            pointer :@int Taker\saved
+            if: pointer = 0
+                return: 12
+            pointer@ := pointer@ + 19
+            return: pointer@
+Seen:
+    got :int 0
+    take:
+        value :int
+        accept:
+            Seen\got := value
+Letter:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        Letter\turns += 1
+        if: Letter\turns > 400
+            return: 9
+        if: Letter\turns = 1
+            worker :@KernelLmx sys.thread(@Taker)
+            Parcel\ptr := @(Parcel\detail\xs[1])
+            post:
+                ask:
+                    worker\keep\it(@Parcel)
+            post:
+                ask:
+                    worker\check\it()
+                answer:
+                    Seen\take\accept
+            Parcel\detail\n := 39
+            Parcel\detail\xs[1] := 84
+        if: Seen\got = 0
+            sys.endturn()
+        c.printf("receiver %d sender %d\n" Seen\got Parcel\detail\n)
+        if: Seen\got != 72
+            return: 2
+        if: Parcel\detail\n != 39
+            return: 3
+        if: Parcel\detail\xs[1] != 84
+            return: 4
+        return: 0
+end: Letter

@@ -1,0 +1,57 @@
+include: "<stdio.h>"
+
+# Follow the same two-instance Array across four real merges of its owner.
+# Check the size of the registered backing, not allocator padding or arena use.
+Probe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        xs :[2]Model
+        outer :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: outer = 0
+            return: 10
+        ((cast: (@@) outer\storage))[0] := (cast: (@) @xs)
+        prior :@int 0
+        failed :int 0
+        i :size_t 0U
+        while: i < 5U
+            array :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) outer\storage))[0])
+            if: array = 0 || length(array) != 2U || array\storage = 0
+                return: 11
+            owned :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(arena (cast: (@byte) array\storage))
+            if: owned = 0 || owned\owner != array
+                return: 12
+            if: owned\bytes != length(array) * sizeof(@)
+                failed += 1
+            items :@@ (cast: (@@) array\storage)
+            first :@KernelLmx (cast: (@KernelLmx) items[0])
+            second :@KernelLmx (cast: (@KernelLmx) items[1])
+            if: first = 0 || second = 0 || length(first) != 1U || length(second) != 1U
+                return: 13
+            f :@int (cast: (@int) ((cast: (@@) first\storage))[0])
+            g :@int (cast: (@int) ((cast: (@@) second\storage))[0])
+            if: f = 0 || g = 0
+                return: 14
+            expected :int 7 + (cast: (int) i)
+            if: f = g || f@ != expected || g@ != 7
+                failed += 1
+            f@ += 1
+            if: f@ != expected + 1 || g@ != 7 || Model\n != 7
+                failed += 1
+            if: prior != 0 && (prior = f || prior@ != expected)
+                failed += 1
+            c.printf("pass %zu length %zu backing %zu fields %d %d\n" i length(array) owned\bytes f@ g@)
+            prior := f
+            i += 1U
+            if: i < 5U
+                outer := Arrays\merged_source_to_ref_lmx\made(outer)
+                if: outer = 0
+                    return: 15
+                ---
+        c.printf("discrepancies %d\n" failed)
+        return: failed

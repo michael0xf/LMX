@@ -1,0 +1,60 @@
+include: "<stdio.h>"
+Parcel:
+    detail:
+        n :int 17
+        xs :[3]int [19 23 29]
+        other :@int 0
+    ptr :@int 0
+Taker:
+    pair:
+        piece :lmx
+        whole :lmx
+        return: int
+        it:
+            piece\n := 31
+            partial :int whole\detail\n
+            held :@int whole\ptr
+            held@ := 47
+            other :@int piece\other
+            via :int other@
+            return: partial * 100 + via
+Seen:
+    got :int 0
+    take:
+        value :int
+        accept:
+            Seen\got := value
+Letter:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        Letter\turns += 1
+        if: Letter\turns > 400
+            return: 9
+        if: Letter\turns = 1
+            Parcel\ptr := @(Parcel\detail\xs[1])
+            Parcel\detail\other := @(Parcel\detail\xs[1])
+            local :int Taker\pair\it(@(Parcel\detail) @Parcel)
+            c.printf("local %d\n" local)
+            if: local != 3147 || Parcel\detail\n != 31 || Parcel\detail\xs[1] != 47
+                return: 1
+            Parcel\detail\n := 17
+            Parcel\detail\xs[1] := 23
+            worker :@KernelLmx sys.thread(@Taker)
+            post:
+                ask:
+                    worker\pair\it(@(Parcel\detail) @Parcel)
+                answer:
+                    Seen\take\accept
+            Parcel\detail\n := 61
+            Parcel\detail\xs[1] := 73
+        if: Seen\got = 0
+            sys.endturn()
+        c.printf("receiver %d sender %d %d\n" Seen\got Parcel\detail\n Parcel\detail\xs[1])
+        if: Seen\got != 3147
+            return: 2
+        if: Parcel\detail\n != 61 || Parcel\detail\xs[1] != 73 || Parcel\ptr != @(Parcel\detail\xs[1])
+            return: 3
+        return: 0
+end: Letter

@@ -1,0 +1,72 @@
+include: "<stdio.h>"
+
+Left:
+    detail:
+        n :int 11
+    peer :@ 0
+Right:
+    detail:
+        n :int 23
+    peer :@ 0
+Taker:
+    pair:
+        p :lmx
+        q :lmx
+        return: int
+        it:
+            leftPeer :lmx p\peer
+            rightPeer :lmx q\peer
+            oldP :int p\detail\n
+            oldQ :int q\detail\n
+            if: oldP != 11 || oldQ != 23
+                return: 101
+            rightPeer\detail\n := 31
+            leftPeer\detail\n := 47
+            a :int p\detail\n
+            b :int q\detail\n
+            same :int 0
+            if: leftPeer = q && rightPeer = p
+                same := 1
+            return: same * 10000 + a * 100 + b
+Seen:
+    got :int 0
+    take:
+        value :int
+        accept:
+            Seen\got := value
+Letter:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        Letter\turns += 1
+        if: Letter\turns > 400
+            return: 9
+        if: Letter\turns = 1
+            Left\peer := @Right
+            Right\peer := @Left
+            local :int Taker\pair\it(@Left @Right)
+            c.printf("local %d\n" local)
+            if: local != 13147 || Left\detail\n != 31 || Right\detail\n != 47
+                return: 1
+            Left\detail\n := 11
+            Right\detail\n := 23
+            worker :@KernelLmx sys.thread(@Taker)
+            post:
+                ask:
+                    worker\pair\it(@Left @Right)
+                answer:
+                    Seen\take\accept
+            Left\detail\n := 61
+            Right\detail\n := 73
+        if: Seen\got = 0
+            sys.endturn()
+        c.printf("receiver %d sender %d %d\n" Seen\got Left\detail\n Right\detail\n)
+        if: Left\detail\n != 61 || Right\detail\n != 73
+            return: 3
+        if: Left\peer != @Right || Right\peer != @Left
+            return: 4
+        if: Seen\got != 13147
+            return: 2
+        return: 0
+end: Letter

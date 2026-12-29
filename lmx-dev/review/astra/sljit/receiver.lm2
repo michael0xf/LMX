@@ -1,0 +1,99 @@
+# 72.5. One synchronous receiver for a method already resolved by Walk.
+# Only the current decision is borrowed. Its fields, kinds and arguments expire
+# on return. There is no replay. The caller owns slot numbers and open edges.
+# Slots 0..arity-1 hold the arguments in order. Frame numbers are not graph offsets.
+Delivery:
+    kind:
+        nothing :int 0
+        i32 :int 1
+        u32 :int 2
+        word :int 3
+        address :int 4
+        i64 :int 5
+        u64 :int 6
+        i8 :int 7
+        u8 :int 8
+        i16 :int 9
+        u16 :int 10
+        f32 :int 11
+        f64 :int 12
+        signed_word :int 13
+    operation:
+        plus :int 1
+        minus :int 2
+        times :int 3
+        equal :int 4
+        less :int 5
+        bits_and :int 6
+        bits_or :int 7
+        bits_xor :int 8
+        shift_left :int 9
+        shift_right :int 10
+        unequal :int 11
+    action:
+        # begin uses result kind, arity, kinds, takes, slots and method.
+        begin :int 1
+        # literal sets dst from bits, or from target for a fixed address.
+        literal :int 2
+        # place sets dst to pointer x plus the byte offset supplied now.
+        place :int 3
+        # indexed sets dst to pointer x plus index y times stride bytes.
+        indexed :int 4
+        # member sets dst to &cells[j] or &cells[map[j]] for non-null map.
+        # x is cells, y is map, offset is j in cells. No saved layout.
+        member :int 5
+        # read sets dst from *x. write sets *x from y. kind gives the width.
+        read :int 6
+        write :int 7
+        # compute sets dst from x op y. Comparisons produce i32.
+        compute :int 8
+        # A forward exit returns an opaque edge. Bind it once at its target.
+        # branch skips on zero x. fail takes the failure edge on nonzero x,
+        # before any write of the result. The caller emits the handler.
+        branch :int 9
+        skip :int 10
+        fail :int 11
+        bind :int 12
+        # mark returns a loop head in edge, again takes a backward edge to it.
+        mark :int 13
+        again :int 14
+        # call uses the resolved method, entry, ABI, kinds and actual slots
+        # in evaluation order. For target = 0 use the entry saved in slot x.
+        call :int 15
+        # give returns x or nothing. finish gives a candidate, never publishes.
+        give :int 16
+        finish :int 17
+        cancel :int 18
+        # convert changes x of source_kind to kind in dst.
+        convert :int 19
+    # Use the fields named by the current action only. method denotes the original
+    # method in the graph. kinds and arguments point at arity entries, in order.
+    # The caller passes the resolved native takes flags and explicit ABI arguments.
+    # Neither an implicit base nor a pointer to a private offsets table is added.
+    Decision:
+        dst :int 0, x :int 0, y :int 0
+        kind :int 0, source_kind :int 0, op :int 0
+        offset :size_t 0, stride :size_t 0, bits :ulonglong 0
+        method :@ 0, target :@ 0
+        arity :int 0, kinds :@int 0, arguments :@int 0
+        takes :int 0, slots :int 0
+        edge :@ 0, candidate :@ 0, reason :@char 0
+    Signature:
+        context :@
+        action :int
+        now :@Decision
+        return: int
+    Accept :: @Signature
+    Port:
+        context :@ 0
+        accept :@ 0
+    # 0 accepted, 15 unsupported form with reason, 16 resource failure.
+    # On the first refusal stop, cancel and retain the previous executable.
+    send:
+        port :@Port
+        action :int
+        now :@Decision
+        return: int
+        to:
+            accept :@Accept (cast: (@Accept) port\accept)
+            return: accept(port\context action now)

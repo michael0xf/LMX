@@ -3063,7 +3063,7 @@ A plain letter or template may be a minimal, nonexecuting `LmxMsg`. Receiving it
 
 To follow a letter, distinguish [message creation](operators/message.en.md#base-message-operations), delivery and the recipient’s turn. In the [multiple-recipient example](LMX_semantics_guide.en.md#post-transport) one computation supplies several deliveries. A network hop adds another question: [how are the values represented as bytes](reading/binary-messages.en.md#reading-example-binary-messages-values)?
 
-A child actor inherits its parent's conversion table. Other data and references—parent state, bootstrap settings, method Arrays, eternal branches and service references—are supplied explicitly when creating `lmx_message` or `lmx_thread`. An ordinary L3 Thread can use the same facilities as R0 when given the necessary values. Sending a Message to an unrelated actor does not change the recipient's conversion table.
+A child actor inherits its parent's conversion table. Other data and references—parent state, bootstrap settings, method Arrays, eternal branches and service references—are supplied explicitly when creating `lmx_message` or `lmx_thread`. An ordinary L3 Thread can use the same facilities as the actor that runs a launched text when given the necessary values. Sending a Message to an unrelated actor does not change the recipient's conversion table.
 
 The template itself—the Structure an actor is created from—need not be passed piece by piece. It is copied together with everything its code uses: the actor receives its own copies of the Structures that this code names, as they are written in the graph at the moment of creation. The copy follows the [rules of merge](#merge-graph-copy); branches that those rules keep shared are not duplicated ([15.8.1](#message-construction)).
 
@@ -3080,7 +3080,7 @@ A turn runs on one OS thread; it may move to another thread between turns. An L3
 
 Native or interpreted execution is selected for each Thread at `endturn`, not for each call. In a native Thread compiled methods call one another directly. In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists. Native code never enters the interpreter. Interpreted L2 receives the same checks as L3. The call runs once in the mode of its Thread; there is no other path to retry.
 
-Application data, management, scheduling and service state are changed sequentially by their owner, on its **execution lane**. External senders use admitted mail and control operations; they do not write the owner's application memory or add themselves to its ready list. A protocol for an individual control cell permits only the actions it defines, not arbitrary access to foreign memory.
+Application data, management, scheduling and service state are changed sequentially by their owner, on its **execution lane**. External senders use admitted mail and control operations; they do not write the owner's application memory or add themselves to its ready list. A protocol for an individual control cell permits only the actions it defines, not arbitrary access to foreign memory. This is how the kernel and the libraries are written. The language neither tracks nor forbids a write into the memory of another Thread: a program that does it synchronizes it itself.
 
 #### 15.5.2. The supervision tree
 
@@ -3088,7 +3088,7 @@ A parent manages its immediate children, listed in the reference Array `Thread.c
 
 There is no global language scheduler, shared mutable Message registry, or global management lock. A router is another Message with its own state. The actor that runs a launched text participates through the same Thread mechanism and has no extra built-in powers or special child Array.
 
-R0’s supervising parent represents the upper element of the WorldWideMix hierarchy. This is a supervision relationship, separate from the method’s lexical link. The top object of the supervision tree has no supervising parent and gains no extra functions from that position. An external host watchdog enforces the overall subtree-close deadline and can terminate the OS process if the ordinary cascade cannot reach a safe boundary.
+The supervising parent of the actor that runs a launched text represents the upper element of the WorldWideMix hierarchy. This is a supervision relationship, separate from the method’s lexical link. The top object of the supervision tree has no supervising parent and gains no extra functions from that position. An external host watchdog enforces the overall subtree-close deadline and can terminate the OS process if the ordinary cascade cannot reach a safe boundary.
 
 The initial graph belongs to the root Message. Initial settings and launch-service data can reside in the existing parent stub. When it has data to deliver, it sends an ordinary Message; it does not create root DATA or supply user actuals to R0 entry. Application designers may group document roles, cursors, pages, and notifications into Messages at a suitable scale.
 
@@ -3124,7 +3124,7 @@ Foreign resources retain separate ownership, transfer, retain, and release contr
 
 An **eternal branch** is a sealed branch qualified by both `independent` and `immutable`. Its root has `parent = 0`; its contents and protected bindings are immutable. Its owner retains every created occurrence until the entire owning arena is destroyed, even after ordinary references disappear. It may be declared inside an ordinary body. `const` is optional, and either qualifier alone is insufficient.
 
-The lifetime is determined by the explicit owner. An initial module owned by R0 can therefore have process-long storage; the qualification does not select a global owner. Membership in the branch's physical type is represented by its ordinary TypeRef, and the sealed records remain in the owner's ordinary arena.
+The lifetime is determined by the explicit owner. An initial module owned by the actor that runs the launched text can therefore have process-long storage; the qualification does not select a global owner. Membership in the branch's physical type is represented by its ordinary TypeRef, and the sealed records remain in the owner's ordinary arena.
 
 #### 15.7.1. Supplying shared references
 
@@ -3136,7 +3136,7 @@ Reusable native method implementations can likewise be held in an explicitly sup
 
 Thus two constructed objects may share the same eternal E address while owning different mutable x fields. Ending either borrower does not release E while its owner retains it. Equal independently constructed branches are not automatically interned, and a physical address is not a wire identity across processes.
 
-A later loaded module owns its own sealed ranges. Merge retains a qualifying branch's original reference and leaves ownership with that module; it does not move the branch to R0. Module unloading needs a separately specified lifetime contract.
+A later loaded module owns its own sealed ranges. Merge retains a qualifying branch's original reference and leaves ownership with that module; it does not move the branch to the actor that runs the launched text. Module unloading needs a separately specified lifetime contract.
 
 #### 15.7.2. Moving supervision safely
 
@@ -3177,7 +3177,7 @@ For an executing Message, only user code sets `success`. The system neither sets
 
 An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.
 
-A child polls its parent and begins orderly closure after sustained lack of response. Forced closure from above provides an emergency path. The time after which silence counts as absence is finite for every Thread, R0 included. Each actor sets its own timeout, which defaults to one second; an actor whose operation may take longer sets a longer one. Between a parent and a child the longer of the two timeouts applies in both directions. Each actor sets its idle sleep period, which defaults to 200 ms. An incoming letter or a stop request interrupts sleep. Each parent services only the physical addressees in its own `Thread.children`; each child repeats that cascade for its descendants.
+A child polls its parent and begins orderly closure after sustained lack of response. Forced closure from above provides an emergency path. The time after which silence counts as absence is finite for every Thread, the one that runs a launched text included. Each actor sets its own timeout, which defaults to one second; an actor whose operation may take longer sets a longer one. Between a parent and a child the longer of the two timeouts applies in both directions. Each actor sets its idle sleep period, which defaults to 200 ms. An incoming letter or a stop request interrupts sleep. Each parent services only the physical addressees in its own `Thread.children`; each child repeats that cascade for its descendants.
 
 <a id="thread-poll-native"></a>
 The same liveness mechanism applies to native execution and eventually removes a stuck or nonworking Thread and arena. This is lifecycle management, not a check on every native L2 operation. It does not repair memory, restore a graph, or make native undefined behavior a catchable `throw`. The supervision parent remains distinct from a structural parent that may be zero.
@@ -3637,7 +3637,7 @@ A launched text is not an actor. It is a Message to the interpreter, which runs 
 The root still has CODE locals, normal declarations, calls, control bodies and failure handling. Its lack of DATA removes only the DATA input-preparation pass. The supervising stub starts the actor that runs the text, as it would start any other actor, and sends it the first Message. That Message carries the parameters of the launch as an LMX graph: the words of the command line form one LMX document, and the parser reads it at once. The program takes the parameters as fields of the received graph. This does not create launch arguments for R0. The root result and exit rules follow below.
 
 <a id="null-parent"></a>
-A parent equal to 0 is an ordinary Structure state. It occurs at every Thread's R0, at an independent constructed root and at any other Structure without a parent. The Structure still has its own fields, internal tree and CODE namespace. Null parent is permitted and is not checked as an error on entry. Reading that value differs from traversing through it.
+A parent equal to 0 is an ordinary Structure state. It occurs at the root of every Thread's graph, at an independent constructed root and at any other Structure without a parent. The Structure still has its own fields, internal tree and CODE namespace. Null parent is permitted and is not checked as an error on entry. Reading that value differs from traversing through it.
 
 In interpreted execution and checked L3, an impossible access through null throws through the ordinary mechanism. Native L2 follows its C machine contract, which does not provide an automatic language-level throw for that access. Handler lookup and failure propagation use existing links. A program may clear parent even inside catch, so whether a handler can be reached depends on the actual context at the moment of throw.
 

@@ -33,6 +33,7 @@ JOB_MIB, RESERVE_MIB, SHORT_MINUTES, PAUSE = 220, 512, 5, 2.0
 DISK_MIB = 3072
 BUILD_LIMIT_MIB = int(os.environ.get("LMX_WINDOW_BUILD_LIMIT_MIB") or 3072)
 SIZE_TTL = 600
+REPORT_TTL = 3600
 REPO = Path(os.environ.get("LMX_WINDOW_REPO") or Path(__file__).resolve().parents[4])
 SESSIONS = Path("/private/tmp/claude-501/s")
 LMX_TEMP = Path("/private/tmp")
@@ -142,23 +143,34 @@ def disk_kib(path):
     return int(words[0]) if words else 0
 
 
-def cached(key, measure, now=None, anew=False):
-    """A figure measured at most every SIZE_TTL seconds, or at once where anew is true. The figures are kept in the desk's place, in a file replaced whole."""
-    now = time.time() if now is None else now
+def sizes_held():
     try:
-        held = json.loads((PLACE / "sizes.json").read_text(encoding="utf-8"))
+        return json.loads((PLACE / "sizes.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        held = {}
-    entry = held.get(key)
-    if entry and not anew and now - entry["at"] < SIZE_TTL:
+        return {}
+
+
+def cached(key, measure, now=None, anew=False, ttl=SIZE_TTL):
+    """A figure measured at most every ttl seconds, or at once where anew is true. The figures are kept in the desk's place, in a file replaced whole.
+    An old figure is dated anew BEFORE it is measured, so that the others who ask meanwhile get the old one and do not measure beside this one."""
+    now = time.time() if now is None else now
+    entry = sizes_held().get(key)
+    if entry and not anew and now - entry["at"] < ttl:
         return entry["value"]
+    if entry and not anew:
+        keep_size(key, now, entry["value"])
     value = measure()
+    keep_size(key, now, value)
+    return value
+
+
+def keep_size(key, now, value):
+    held = sizes_held()
     held[key] = {"at": now, "value": value}
     PLACE.mkdir(parents=True, exist_ok=True)
     temp = PLACE / f"sizes.{os.getpid()}.tmp"
     temp.write_text(json.dumps(held, ensure_ascii=False), encoding="utf-8")
     os.replace(temp, PLACE / "sizes.json")
-    return value
 
 
 def measure_builds():
@@ -231,9 +243,9 @@ def drop_all(texts, agent):
 
 def sizes_report():
     """What `list` shows beside the jobs: the build folder of each agent, and the temporary folders over 1 GiB."""
-    for name, kib in cached("build", measure_builds).items():
+    for name, kib in cached("build", measure_builds, ttl=REPORT_TTL).items():
         print(f"  build/{name}: {kib / 1024:.0f} MiB")
-    for name, kib in cached("temp", measure_temps).items():
+    for name, kib in cached("temp", measure_temps, ttl=REPORT_TTL).items():
         print(f"  temporary {name}: {kib / 1024:.0f} MiB")
 
 
@@ -318,6 +330,7 @@ def show(_args):
     for _, r in found:
         since = time.time() - r.get("started", r["asked"])
         print(f"  {r['state']} {since / 60:.0f} min of about {r['minutes']}: {r['name']} (jobs {r['jobs']}, {r['mib']} MiB)")
+    sys.stdout.flush()
     sizes_report()
 
 

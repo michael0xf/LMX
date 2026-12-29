@@ -306,7 +306,8 @@ ed('interpreter.lm2',[('''            # merge of several sources: each computed 
                         came :int Interpreter\\state_type_slot_to_int_placed\\computed(state type (cast: (@@) holder\\storage) + 2U)
                         if: came != Interpreter\\flows\\next
                             return: came
-                        record :@byte (cast: (@byte) Records\\arena_description\\fresh(arena type))
+                        zero :ldouble 0
+                        record :@byte (cast: (@byte) Records\\arena_description_source\\write(arena type (cast: (@byte) @zero)))
                         if: record = 0
                             return: Interpreter\\flows\\memory
                         put :int Interpreter\\state_record_value_to_int\\stored(state record state\\answer)

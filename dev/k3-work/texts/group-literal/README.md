@@ -13,13 +13,15 @@ Rule (fable_pc, 29 December 2026, from the author's words of 24 and 25 December,
 
 ## The form of the code
 
-- `merge`, every field a record of the graph (a constant): the source is the address of the written Structure (Walk `state_owner_text_to_int\graph_node`, as for a pointer input); merge copies deep, so the
-  result shares nothing with the text.
-- `copy`, or a field whose cell is a declaration (its value is computed): a fresh Structure by the written one, as an instance of a Model is made (arrays.lm2 `instance_owner_to_ref_lmx\bare` and
-  `arena_instance_to_int\named`), a declaration's cell becoming a fresh record of its TYPE; then each computed value is stored into its record, in the order written, once.
-- The TYPE of the result: as today, that of the first source that supplies something; for `merge((x :int 1), @S)` that is the written group, so the place is `:@` or `:lmx`.
-- The interpreter does the same by the same methods of `Arrays`.
-- Not here: a group handed to a pointer input (the rule's point 4).
+`python3 apply.py KERNEL`, over 231 (c2409cf9d) + import-inside + copy-empty.
+- `Printer\arena_place\written_group`: the one question of both roads: a group in brackets of records, literals, declarations and such groups; one field alone is a group where it is named.
+- `Arrays\group_source_to_ref_lmx\fresh`: the Structure of this run by the written one, no parent (a parent would make merge copy the whole method), a record of its own for each field;
+  `Arrays\group_at_cell_to_int\placed`: the record of a computed field under the name of its declaration.
+- The translator writes it in lines before the statement, as an Array literal with computed elements: each value once, in the order written. The interpreter: `state_slot_to_int\source_value`.
+- Refused with words by the translator: a group where C decides whether it is computed (`a && …`, a branch of `choose`): take it into a place first; a computed field whose TYPE is no system TYPE or a
+  pointer to one; a computed field of a group inside a written group.
+- The TYPE of a merge whose first source is a written group is `lmx`.
+- Not here: a group handed to a pointer input (the rule's point 4); a bare name in a group without a field name, `copy((a b))`.
 
 The count for point 4 (mac-finder, ed3dad70c, dev/k3-work/mac-finder/GROUP-TO-POINTER-INPUT.tsv): 270 groups written as an actual, 111 of them at an input that is or may be a pointer; by the text alone 15 are
 decided (2 constant and only read; 13 with a computed field, the receiver not decided), 96 are not, and no receiver that writes or keeps was found for certain. To be counted by the translator
@@ -27,4 +29,7 @@ itself, which knows the TYPE of the input and the kind of the group (walk.lm2, `
 
 Judge: two runs in a loop give two addresses and two records; `sys.toLmx` of the method prints the text as it was after the run; a computed field in two Threads does not interfere; the 53 places
 green on both roads. The sentence for the book is written by fable_pc when the part is green.
-State: the rule and three programs; no code yet.
+State (29 December, 01:40, macOS): three generations equal, C c87ecc8347e53450, 48, pointers clean. Own rows 5 of 5, with their twins in the interpreter; 43 of mac-haiku's 46 (dev/k3-work/mac-haiku/
+group-literal), 19 of 19 of import-inside and copy-empty. The three red ones are no fault of this part: literal_threads_two and its letter count 5000 turns as time (without a written group, and in 231, the
+same: about 145 answers of 400 by then), group_two_threads asks the same rightly; literal_merge_char_letter calls c.strlen of a path, which the interpreter refuses without a group too, group_text_field asks
+the text. Neighbours: being asked.

@@ -1,0 +1,5 @@
+merge_literal	../programs/merge_literal.lm2	Probe\run	185	own: a model and a written group of named fields; two merges are two Structures
+merge_literal_computed	../programs/merge_literal_computed.lm2	Probe\run	79	own: a field of the written group is computed when the merge is
+copy_literal	../programs/copy_literal.lm2	Probe\run	175	own: a Structure with a record of its own at each run
+group_two_threads	../programs/group_two_threads.lm2	Probe\turn	40	own: two Threads compute a field of a written group at once
+group_text_field	../programs/group_text_field.lm2	Probe\run	127	own: a text and a computed fraction in a written group

@@ -11,6 +11,16 @@ Rule (fable_pc, 29 December 2026, from the author's words of 24 and 25 December,
 4. A written group handed to a pointer input gives the address of the graph's record today (walk.lm2, «a written group for a pointer input is data»): a saving that is lawful only where no difference
    can be seen (every field constant, the receiver neither writes through the pointer nor keeps it). Not changed in 232; the count of the places where it can be seen is asked of mac-finder.
 
+## The form of the code
+
+- `merge`, every field a record of the graph (a constant): the source is the address of the written Structure (Walk `state_owner_text_to_int\graph_node`, as for a pointer input); merge copies deep, so the
+  result shares nothing with the text.
+- `copy`, or a field whose cell is a declaration (its value is computed): a fresh Structure by the written one, as an instance of a Model is made (arrays.lm2 `instance_owner_to_ref_lmx\bare` and
+  `arena_instance_to_int\named`), a declaration's cell becoming a fresh record of its TYPE; then each computed value is stored into its record, in the order written, once.
+- The TYPE of the result: as today, that of the first source that supplies something; for `merge((x :int 1), @S)` that is the written group, so the place is `:@` or `:lmx`.
+- The interpreter does the same by the same methods of `Arrays`.
+- Not here: a group handed to a pointer input (the rule's point 4).
+
 Judge: two runs in a loop give two addresses and two records; `sys.toLmx` of the method prints the text as it was after the run; a computed field in two Threads does not interfere; the 53 places
 green on both roads. The sentence for the book is written by fable_pc when the part is green.
 State: the rule and three programs; no code yet.

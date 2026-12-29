@@ -61,3 +61,13 @@ Judges: generations equal; the table as before on both roads; a graph made in a 
 **fifth's answers (by reading 233D, not tried):** (1) a file-scope pointer in L2 exists only PER THREAD: `immutable:` → `tls:` → `name :@ 0`, then `sys.c\tls:` (as lmx_stack_low, kernel/thread_tls.lm2; read and written as `c.name`, platform.lm2 :457); a plain file variable has no form found. Per thread is natural if each actor has its own graph. (2) Not one chunk today (Emit allocates record by record, emit.lm2 :607, :662), but possible: Emit into a FRESH arena with chunk_size ≥ the whole graph (upper bound = the builder arena's used), then the first chunk holds all; later appends go to new chunks. An actor's copy is then memcpy + pointer fix, offsets the same (72.4).
 
 **helper's judge (72.1, run-233g):** each record's line holds the chunk ordinal in the arena chain (from 1) and the offset; the two runs are byte-equal, 2000 of 2000, so ORDINALS match too. The graph takes **164 chunks** (ordinals 8–367) of a chain of 368: the base table by ordinal is 368 entries, or about 164 for graph chunks only; one chunk (fifth's fresh arena) would make it one base.
+
+## fable_pc's YES (29 December) and its conditions
+
+One chunk, one base; `base[k]` only as the fallback. Start over 233M when Opus opens the window.
+1. ONE hand for the graph's arena, stated as «the graph's arena is one chunk» (whoever writes the records; fifth, sonnet and speed agree how the size is known before the first record; Opus names the hand). speed only consumes the base.
+2. Memory: at rest not above 233's 48 MB, the peak not above today's; report bytes of the chunk and bytes used; the unused tail is returned or not committed.
+3. What is written into the graph AFTER start (later texts, growing tables) goes to other chunks: finder lists and counts those places; no silent second way.
+4. Before spreading: measure the instructions of ONE read by the base (taken once a method, a file variable, or coming with the call) against today's climb; `Thread\ref_lmx\current()`+arena costs about 60 instructions (mac-opus) and loses.
+5. An actor copy by memcpy + pointer fix is judged by behaviour and numbers only.
+Judges: generations 2 = 3; helper's two-run judge with ONE chunk (2000/2000 offsets at compile and start); the table both roads; a debug build computing old and new pointer and naming a mismatch.

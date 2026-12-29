@@ -2334,7 +2334,7 @@ Two `field :int` records, two bodies with the same name and two identical litera
 
 If DATA declares `x :int 3` and a reached CODE line declares `x :int touch()`, the latter establishes a second frame place rather than writing the first. `(0)x` and `(1)x` select the places; bare `x` is ambiguous. Different physical parents alone do not establish whether places belong to different lexical levels. Type does not resolve the ambiguity: in the author’s example, after `i :float`, CODE `i :int 5` correctly establishes a second place; `(0)i` selects float, `(1)i` selects int, `b := (1)i` writes 5, and `b := i` is ambiguous. The expected TYPE of `b` and the TYPE of the RHS do not select an occurrence. Likewise, a shared TYPE in `return: int` or `return: T` does not select a same-named declaration; an index is needed when a path selects a particular occurrence, such as `struct\(i)int\var`.
 
-An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. Sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future declaration is not hoisted into an earlier use.
+An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. In CODE sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future CODE local is not hoisted into an earlier use.
 
 The rule concerns distinct source declarations. A loop, repeated execution of the same form and another call of the method do not create a second source declaration.
 

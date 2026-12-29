@@ -782,7 +782,7 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 
 Same-named declarations at one level are allowed and remain distinct declarations; a second one does not become an assignment. If the considered set contains more than one declaration with that name, an explicit `(i)` is required to select it in a path, Frame, call or named actual. A bare name is ambiguous, including on the right-hand side of an assignment. In DATA, `a :int 1` and `a :int 2` are two declarations; `(1)a := 9` writes the selected place. [Formal and named-actual examples](#selection-examples) show positional and named supply without type-based selection.
 
-An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. Sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future declaration is not hoisted into an earlier use.
+An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. In CODE sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future CODE local is not hoisted into an earlier use.
 
 Executing one source declaration again in a loop, executing a retained declaration form again, or invoking the same method again does not create a new source declaration. Initializer timing follows its ordinary contract. Separate calls get their own places.
 

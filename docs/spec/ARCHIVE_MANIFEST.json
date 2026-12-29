@@ -98,8 +98,8 @@
     },
     {
       "path": "EXPRESSION_GROUPING.md",
-      "bytes": 24821,
-      "sha256": "3b70f56fbb9c7e2dc2e5e033882aed11fb3112408d8fdf26ffc2b46d98e71d27"
+      "bytes": 24792,
+      "sha256": "09386ef81b9a1144eca24e34feda0383dff6cf841845cf28c87b6447de7e7208"
     },
     {
       "path": "FABLE_CLARIFICATIONS.md",
@@ -178,23 +178,23 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 559103,
-      "sha256": "7bc86fa32e3947a17e1d4d0282bcb9aa6510571c05d63edac8fd52d4a07aee03"
+      "bytes": 559110,
+      "sha256": "28c91ed577f12fd7e3a59c846bb079a094c2a3ed5f65fd48bda8118a86304222"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 938396,
-      "sha256": "66e4ec4882f99cf4dbdbb0be1d4df1df2dcd1669c30500b19c6fbb8aa20241e9"
+      "bytes": 938404,
+      "sha256": "c44081a6d5af446b734db12b537f68e1404228e1507444e96297231720431243"
     },
     {
       "path": "LMX_semantics_guide.en.md",
-      "bytes": 108237,
-      "sha256": "b5142e8d481cb989d366c6cce53e14102ac7b2006e171faf6053258c58e39979"
+      "bytes": 108244,
+      "sha256": "5049447f8be46da39ddade3c68c84351c840349189e63f60da2085acb0c5f829"
     },
     {
       "path": "LMX_semantics_guide.ru.md",
-      "bytes": 181905,
-      "sha256": "4f9fb2d7e026d7164ea325370d664afa2e8ca7daa80a2027bc81395e26321110"
+      "bytes": 181913,
+      "sha256": "26b198409b710da4f2e4ba40df308435c72180ad216538ad29e03c0228b9c46c"
     },
     {
       "path": "MONADIC_OPERATIONS.md",
@@ -4678,13 +4678,13 @@
     },
     {
       "path": "kernel-implementation.en.md",
-      "bytes": 145342,
-      "sha256": "781ad44c046cc73ddf92d97cb5691c4489754610aef66d58d495e00086ae54a6"
+      "bytes": 145396,
+      "sha256": "d3d96c9006df0e8c9f1c98692af2f6cc381a3479717f9c90e5b77d7a9ad668c9"
     },
     {
       "path": "kernel-implementation.ru.md",
-      "bytes": 243899,
-      "sha256": "7ad56e141bcca0a15cd1367861f2d11586f56e79b72c42bf217189f8c59de500"
+      "bytes": 243985,
+      "sha256": "b5fab4d75b9f6c8ddaa12ca31412d6125d6127606d19a481a0f5cea258a88439"
     },
     {
       "path": "patterns/01_iterator_comparison.en.md",

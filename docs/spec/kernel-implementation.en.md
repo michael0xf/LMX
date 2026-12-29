@@ -781,9 +781,9 @@ Active outer lexical DATA owners are retained at arbitrary depth and across desc
 ### Call-local declarations and passed forms
 
 Each independent call has its own namespace. At method entry the runtime only binds the arguments and starts CODE.
-The walker resolves bare names in order in both DATA and CODE, including the names of Structures and callables.
+In the graph a bare name is seen in every direction, including the names of Structures and callables; in CODE the walker resolves the names of locals in order.
 Direct paths from already available Structures can link to later fields and form cycles during clean-graph construction.
-A variable, including a reference to a callable, is visible from its declaration.
+A local variable, including a reference to a callable, is visible from its declaration.
 Until an inner declaration is reached, ordinary outer lookup applies.
 A variable declaration in a genuinely nested scope creates its own place and
 shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a

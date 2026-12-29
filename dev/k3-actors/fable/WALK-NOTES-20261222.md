@@ -4268,3 +4268,21 @@ the patterns and the books' examples. Zero in the author's texts → the refusal
 interpreter's copy of `p := @a` is removed. Any place in his libraries, patterns or books → to me with the lines; then
 it is a question for him with a minimal example, not a refusal. (5) No conversion «pointer to an Array → Array» is
 named anywhere as a route of the actor's table; if one is ever registered, it is that table's matter, not the kernel's.
+
+**Section 103, continued: the rule is general (29 Dec ~02:20; asked by Opus for mac-numbers; D, mine; nothing run).**
+mac-numbers found that the pointer is copied silently today at every place that takes an Array, and that the way out,
+`u@` of a whole Array, is not written in the translator («A suffix operator … applied to a whole Array is not written
+yet»). The ruling of section 103 is ONE rule for every place that consumes an Array VALUE: `:=`, a declaration with an
+initial value, an input by value, `return:` of an Array result, a member of a group or literal typed as an Array.
+Sentences: inputs have their own, semantics en :2038 «Pointer levels are not removed merely to fit an argument type»
+and :1602; `return:` has none of its own, :1352 «follows the type-checking rules»; :191 names assignment, initializer
+and supplied argument together; section 9 is one relation for every consumer, primitives by the actor's conversion
+table, and no route «pointer to an Array → Array» is named. **The boundary:** a STEP applied to the pointer is not a
+consumption and stays lawful as the book writes it — an index `u[0]`, a slice read `u[0:2]` (a new Array), a path
+`m\y`; operations that take the Array by pointer by their own signature (`length`, `sys.resize`, `sys.storage`) are
+untouched. So `p := u[0:2]` is right, `p[0:2] := u` is refused; `f(u)` is refused at an Array input only; `return: u`
+only where the result is declared an Array. **Order (Opus's, agreed), all 233:** `u@` of a whole Array on both roads
+first, with rows for each kind of place and the fixed-length check of 12.1.3; the translator's count by kind of place,
+the author's texts apart (mac-finder bb8187061: 0 strict forms; `f(u)` and `return: u` being counted); then the
+refusal in one part or, if his texts have any, the lines to me first. Owed by me after it: one row for the table of
+11.3 and one sentence beside :2038 naming `u@`.

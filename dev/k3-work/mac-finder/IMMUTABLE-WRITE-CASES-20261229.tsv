@@ -1,0 +1,28 @@
+# base232 acceptance_cases-232.tsv: строки про immutable (запись, чтение, строение). road: буква — entry «-» (поле 3); иначе — entry-функция (переводчик/интерпретатор по тесту). Отказ — refused:N.
+line	name	program	road	expected	note
+154	immutable_read	immutable_read.lm2	переводчик/интерпретатор (entry)	0	a place under immutable
+411	immutable_frame_copy	immutable_frame_copy.lm2	переводчик/интерпретатор (entry)	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
+494	kw_dot	../programs/kw_dot.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
+495	kw_dot_compound	../programs/kw_dot_compound.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
+496	kw_bare	../programs/kw_bare.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it	a place of the kernel under `immutable` is written by the backslash path: the rule refuses
+497	kw_bare_compound	../programs/kw_bare_compound.lm2	переводчик/интерпретатор (entry)	refused:11 the place is immutable: nothing writes it	a compound write of a place of the kernel under `immutable`: the rule refuses
+1206	field_signed_fixed	field_signed_fixed.lm2	переводчик/интерпретатор (entry)	99	a field of a method in an immutable owner: read, handed on, called, and equal to the address of the method
+2910	store_name_immutable	../programs/store_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	a field under `immutable`: words, nothing is written
+2973	group_by_name_immutable	../programs/group_by_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	the group stands under `immutable`
+2987	compound_name_immutable	../programs/compound_name_immutable.lm2	переводчик/интерпретатор (entry)	abort	a field under immutable: words
+3050	step_under_immutable	../programs/step_under_immutable.lm2	переводчик/интерпретатор (entry)	refused:11 a step of a path takes a physical field	the same under `immutable`
+3051	step_under_immutable_letter	../programs/step_under_immutable_letter.lm2	буква	126	the same under `immutable` (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+3059	merge_held_link	../programs/merge_held_link.lm2	переводчик/интерпретатор (entry)	1	a branch under `independent: immutable:` stays: the copy refers to the original
+3062	merge_held_one_only	../programs/merge_held_one_only.lm2	переводчик/интерпретатор (entry)	10	what is `immutable` alone is copied
+3065	merge_held_mutable	../programs/merge_held_mutable.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+3066	merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+3067	merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	переводчик/интерпретатор (entry)	2	it refers to another immutable Structure: kept
+3183	immutable_build_plain	../programs/immutable_build_plain.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+3184	immutable_build_path	../programs/immutable_build_path.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+3185	immutable_build_nested	../programs/immutable_build_nested.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+3186	immutable_build_one_line	../programs/immutable_build_one_line.lm2	переводчик/интерпретатор (entry)	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line
+3187	immutable_build_inside	../programs/immutable_build_inside.lm2	переводчик/интерпретатор (entry)	3	a reference into the branch
+3188	immutable_build_method	../programs/immutable_build_method.lm2	переводчик/интерпретатор (entry)	9	the address of a method, called through the field
+3189	immutable_build_const	../programs/immutable_build_const.lm2	переводчик/интерпретатор (entry)	5	`const:` is not named by the rule
+3190	immutable_interp	immutable_interp.lm2	переводчик/интерпретатор (entry)	0	the same rule asked of the interpreter: four texts refused by its words, five accepted
+3668	instance_kept_branch	../programs/instance_kept_branch.lm2	переводчик/интерпретатор (entry)	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)

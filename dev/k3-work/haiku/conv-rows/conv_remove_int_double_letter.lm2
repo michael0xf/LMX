@@ -25,7 +25,7 @@ Probe:
     ---
     return: int
     run:
-        worker :@Thread sys.thread(@Actor)
+        worker :@KernelLmx sys.thread(@Actor)
         post:
             ask:
                 worker\drop()

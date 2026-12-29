@@ -16,3 +16,5 @@ cell meaning (coder, 29 Dec, his answer to these notes): 0 in the first cell of 
   - probe1_field_path: 'A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet.' (exit 15): kernel debt, TYPE by a path in a field;
   - probe3_local_path: 'A statement that is a bare word is not written yet. x' (exit 15): a fault of this probe's text (the statement `if: x\n = 3`), not of the path; to be rewritten.
 - letter road: exit 126 (no answer) for all nine: the twin of a refusal answers nothing (opus's convention); the expected letter values stay as the design values until the run road translates.
+
+# coder (30 December): the thread rows take `worker :@KernelLmx sys.thread(@Actor)` as the kernel's tests do (conv_child_at_creation, conv_later_change, conv_remove_int_double). retarget and replace_row letters expect 60 and stay at 60: the 70 they give comes from the kernel not calling the receiver of the row yet, a kernel debt; to be written in words in the note.

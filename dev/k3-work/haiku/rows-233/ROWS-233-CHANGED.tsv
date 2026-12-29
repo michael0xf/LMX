@@ -1,0 +1,89 @@
+source	line	name	program	why	dup
+mac-haiku	8	array_literal_call_and	array_literal_call_and.lm2	expected refused:15 an Array actual tha != refused:15	
+mac-haiku	9	array_literal_call_loop	array_literal_call_loop.lm2	expected refused:15 an Array actual tha != refused:15	
+mac-haiku	35	group_return_not_written	group_return_not_written.lm2	expected refused:15 a call that can fai != 15	
+mac-haiku	42	nil_not_written	nil_not_written.lm2	expected 0 != 15	
+mac-haiku	71	bare_deref_result	../programs/bare_deref_result.lm2	expected 3 != 126	
+mac-haiku	407	deferred_read	deferred_read.lm2	expected 2 != refused:15 The parent of what ; name appears more than once in candidates	DUP
+mac-haiku	408	deferred_read_once	deferred_read_once.lm2	expected 1 != refused:15 The parent of what ; name appears more than once in candidates	DUP
+mac-haiku	428	deferred_other_name	deferred_other_name.lm2	expected refused:11 The call of read ha != refused:11; name appears more than once in candidates	DUP
+mac-haiku	441	label_line	label_line.lm2	expected 4 != refused:15; name appears more than once in candidates	DUP
+mac-haiku	443	merge_retain_beside	../programs/merge_retain_beside.lm2	expected 1 != abort	
+mac-haiku	444	merge_retain_nested	../programs/merge_retain_nested.lm2	expected 1 != abort	
+mac-haiku	445	merge_retain_one_source	../programs/merge_retain_one_source.lm2	expected 1 != abort	
+mac-haiku	459	nil_explicit	nil_explicit.lm2	expected refused:15 A name that is not  != refused:15 a form is not writt	
+mac-haiku	477	repeated_owner_bare	repeated_owner_bare.lm2	expected refused:11 the name is declare != refused:11 the name is declare	
+mac-haiku	486	copy_computed	../programs/copy_computed.lm2	entry Probe\run != COPY_COMPUTED\run	
+mac-haiku	487	copy_conditional	../programs/copy_conditional.lm2	entry Probe\run != COPY_CONDITIONAL\run	
+mac-haiku	488	copy_conditional_other	../programs/copy_conditional_other.lm2	entry Probe\run != COPY_CONDITIONAL_OTHER\run	
+mac-haiku	489	copy_empty	../programs/copy_empty.lm2	entry Probe\run != COPY_EMPTY\run	
+mac-haiku	490	copy_mid	../programs/copy_mid.lm2	entry Probe\run != COPY_MID\run	
+mac-haiku	491	copy_negative	../programs/copy_negative.lm2	entry Probe\run != COPY_NEGATIVE\run	
+mac-haiku	492	copy_outside	../programs/copy_outside.lm2	entry Probe\run != COPY_OUTSIDE\run; expected 2 != abort	
+mac-haiku	493	copy_own	../programs/copy_own.lm2	entry Probe\run != COPY_OWN\run	
+mac-haiku	494	copy_reverse	../programs/copy_reverse.lm2	entry Probe\run != COPY_REVERSE\run	
+mac-haiku	495	copy_step	../programs/copy_step.lm2	entry Probe\run != COPY_STEP\run	
+mac-haiku	496	copy_zero_step	../programs/copy_zero_step.lm2	entry Probe\run != COPY_ZERO_STEP\run	
+mac-haiku	498	slice_row	../programs/slice_row.lm2	entry Probe\run != SLICE_ROW\run; expected 0 != refused:11 the conversion tabl; program text differs from base file; name appears more than once in candidates	DUP
+mac-haiku	499	slice_declared	../programs/slice_declared.lm2	expected 8 != refused:15 with this number of; name appears more than once in candidates	DUP
+mac-haiku	500	slice_row	../programs/slice_row.lm2	entry Probe\run != SLICE_ROW\run; expected 0 != refused:11 the conversion tabl; program text differs from base file; name appears more than once in candidates	DUP
+mac-haiku	505	group_value	../programs/group_value.lm2	expected 32 != refused:15 An operator applied; name appears more than once in candidates	DUP
+mac-haiku	517	broadcast_times	../programs/broadcast_times.lm2	expected 32 != refused:15 an Array declared f	
+mac-haiku	518	broadcast_matrix	../programs/broadcast_matrix.lm2	expected refused:11 the depth leaves sc != refused:15 an Array declared f	
+mac-haiku	519	scalar_broadcast	../programs/scalar_broadcast.lm2	expected 6 != refused:15 A field named as an	
+mac-haiku	520	list_extra	../programs/list_extra.lm2	expected 1 != refused:15 A statement that is	
+mac-haiku	524	refused_no_common_type	refused_no_common_type.lm2	expected refused:11 there is no common  != refused:11	
+mac-haiku	529	decimal_sum	decimal_sum.lm2	expected refused:11 the library of this != refused:15; name appears more than once in candidates	DUP
+mac-haiku	540	bigint_into_int	bigint_into_int.lm2	expected refused:11 the conversion tabl != refused:11	
+mac-haiku	541	bigint_into_pointer	bigint_into_pointer.lm2	expected refused:11 the conversion tabl != refused:15	
+mac-haiku	546	real_no_package	real_places.lm2	expected refused:11 the library of this != refused:11 the library of this; name appears more than once in candidates	DUP
+mac-haiku	550	pointer_path_other_refused	pointer_path_other_refused.lm2	expected refused:15 a pointer place tak != refused:15 a form is not writt	
+mac-haiku	717	import_at_below	import_at_below.lm2	expected refused:15 the source of this  != refused:15 A call of a method 	
+mac-haiku	718	import_at_beside	import_at_beside.lm2	expected refused:15 the source of this  != refused:15 A call of a method 	
+mac-haiku	870	written_fraction_declared	written_fraction_declared.lm2	expected refused:11 the conversion tabl != refused:9 1.5 has a fraction; name appears more than once in candidates	DUP
+mac-haiku	871	written_no_number	written_no_number.lm2	expected refused:11 a written number is != refused:9 08 is no number; name appears more than once in candidates	DUP
+mac-haiku	896	package_file_bare	package_file_bare.lm2	expected refused:15 A name that is not  != refused:15 a form is not writt; name appears more than once in candidates	DUP
+mac-haiku	899	package_file_bare	package_file_bare.lm2	expected refused:15 A name that is not  != refused:15 a form is not writt; name appears more than once in candidates	DUP
+mac-haiku	945	slice_list_store_letter	slice_list_store_letter.lm2	expected 7 != 126; name appears more than once in candidates	DUP
+mac-haiku	946	slice_list_fill_letter	slice_list_fill_letter.lm2	expected 9 != 126; name appears more than once in candidates	DUP
+mac-haiku	964	slice_store_operation	slice_store_operation.lm2	expected 11 != refused:15 An operator applied; name appears more than once in candidates	DUP
+mac-haiku	974	big_numeral_without_place	../programs/big_numeral_without_place.lm2	expected refused:11 the library of this != refused:11 a whole number past	
+coder	2	array_other_type	array_other_type.lm2	program text differs from base file	
+coder	17	array_list_self	array_list_self.lm2	expected 31 != 0; program text differs from base file	
+coder	20	nested_count	nested_count.lm2	expected refused:11 the two Structures  != refused:11	
+coder	23	root_write	root_write.lm2	program text differs from base file	
+coder	25	book_e105	book_e105.lm2	program text differs from base file	
+coder	26	root_once	root_once.lm2	program text differs from base file	
+coder	27	root_slot	root_slot.lm2	program text differs from base file	
+coder	32	root_int_write	root_int_write.lm2	program text differs from base file	
+coder	34	root_call_write	root_call_write.lm2	expected refused:15 the field is a decl != refused:15; program text differs from base file	
+coder	35	book_e085	book_e085.lm2	program text differs from base file	
+coder	36	book_e087	book_e087.lm2	program text differs from base file	
+coder	42	root_until_none	root_until_none.lm2	expected refused:11 until closes no blo != refused:11	
+coder	43	root_until_call	root_until_call.lm2	expected refused:11 until closes no blo != refused:11	
+coder	46	root_block_length	root_block_length.lm2	expected refused:15 a block of a TYPE a != refused:15	
+coder	50	root_place_local	root_place_local.lm2	expected refused:11 a Structure declare != refused:11	
+coder	51	root_place_formal	root_place_formal.lm2	expected refused:11 a Structure declare != refused:11; program text differs from base file	
+coder	55	root_unresolved_dot	root_unresolved_dot.lm2	expected refused:11 the name is not dec != refused:11	
+coder	56	root_unresolved_dot_known	root_unresolved_dot_known.lm2	expected 0 != refused:11; program text differs from base file	
+coder	57	root_e099	root_e099.lm2	expected refused:15 throws expression ( != refused:15; program text differs from base file	
+coder	60	root_group_count	root_group_count.lm2	expected refused:11 the two sides of a  != refused:11; program text differs from base file	
+coder	61	root_group_twice	root_group_twice.lm2	expected 0 != refused:15; program text differs from base file	
+coder	62	root_group_next	root_group_next.lm2	expected 0 != refused:15; program text differs from base file	
+coder	63	root_book_p_e099	root_book_p_e099.lm2	program text differs from base file	
+coder	64	include_file	include_file.lm2	expected refused:9 tool: an include nam != refused:15; name appears more than once in candidates	DUP
+coder	70	refused_return_type	../programs/refused_return_type.lm2	expected refused:11 a return of a TYPE  != refused:11; program text differs from base file	
+coder	71	to_lmx_nested_refused	to_lmx_nested_refused.lm2	program text differs from base file	
+coder	115	admit_array_model_bare	admit_array_model_bare.lm2	expected refused:11 an Array is no addr != refused:11 the conversion tabl	
+texts	2	interpreter_decimal	../programs/interpreter_decimal.lm2	program text differs from base file; name appears more than once in candidates	DUP
+texts	3	interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	program text differs from base file; name appears more than once in candidates	DUP
+texts	9	interpreter_bare	interpreter_bare.lm2	program text differs from base file	
+texts	10	interpreter_sizes	interpreter_sizes.lm2	program text differs from base file	
+texts	11	interpreter_reach	interpreter_reach.lm2	program text differs from base file	
+texts	17	interpreter_kept	interpreter_kept.lm2	program text differs from base file	
+texts	22	interpreter_alias	interpreter_alias.lm2	program text differs from base file	
+texts	25	interpreter_turns_hold	interpreter_turns_hold.lm2	program text differs from base file	
+texts	26	interpreter_number	interpreter_number.lm2	program text differs from base file	
+texts	29	interpreter_forms	interpreter_forms.lm2	program text differs from base file; name appears more than once in candidates	DUP
+texts	32	refused_path_address_record	refused_path_address_record.lm2	expected refused:15 A path that starts  != refused:15 a form is not writt	
+texts	33	refused_path_address_structure	refused_path_address_structure.lm2	expected refused:15 A path that starts  != refused:15 a form is not writt	

@@ -54,7 +54,7 @@ Probe:
         sys.conversions[r][0] := int
         sys.conversions[r][1] := double
         sys.conversions[r][2] := @Old\run
-        worker :@Thread sys.thread(@Actor)
+        worker :@KernelLmx sys.thread(@Actor)
         post:
             ask:
                 worker\change()

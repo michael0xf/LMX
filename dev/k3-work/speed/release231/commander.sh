@@ -1,5 +1,5 @@
 # translate the LMX Commander by one tool. commander.sh TOOLFOLDER OUT [SOURCEROOT]
-#   TOOLFOLDER holds lmx.c, lmx.build and (if the tool has one) lmx.lmx: /home/mtk/k3-tool (230) or /tmp/k3-coder-fast-tg5/generations/tool-gcc (231)
+#   TOOLFOLDER holds lmx.c, lmx.build and (if the tool has one) lmx.lmx: /home/mtk/k3-tool-230 (230) or /tmp/k3-coder-fast-tg5/generations/tool-gcc (231)
 #   SOURCEROOT: a checkout with docs/com.mtk.map (default: HEAD of the repository, archived). The C lies in OUT/out, the words in OUT/out/run.out
 R=/mnt/c/Nyasha_Planet/LMX; G=${1:?tool folder}; W=${2:?out folder}; S=$3; ulimit -s 524288; rm -rf "${W:?}"; mkdir -p $W/tool $W/stand $W/src $W/out $W/c
 if [ -z "$S" ]; then (cd $R && git -c safe.directory='*' archive HEAD docs) | tar -x -C $W/src; S=$W/src; fi

@@ -115,11 +115,16 @@ static int nc_test_editor(void) {
 #include "sdl_vim.h"
 #include "sdl_machine.h"
 #include "sdl_paint.h"
+#include "sdl_gif.h"
 #include "sdl_math.h"
 static void nc_test_drive(void) {
     static int step,turns;
     if (getenv("LMX_SDL_MACHINE")) {
         if (!SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) nc_test_machine();
+        return;
+    }
+    if (getenv("LMX_SDL_GIF")) {
+        if (!SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) nc_test_gif();
         return;
     }
     if (++turns>500) nc_test_assert(0,"event loop did not make progress");

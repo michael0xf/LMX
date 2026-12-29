@@ -252,6 +252,15 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "PAINT"
+                caption: "LMX Paint"
+            item:
+                key: "SSH"
+                caption: "SSH — Подключения"
+            item:
+                key: "MATH"
+                caption: "LMX Math"
+            item:
                 key: "PHOTO_BATCH"
                 action: "photo_batch"
                 caption: "Пакетная обработка фото"

@@ -544,6 +544,7 @@ static void nc_repaint(void) {
 #endif
 int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (nc_collect_picture(0)) return 1201;
+    if (nc_paint_tick(&wait)) return 1205;
     int next=nc_next_text(out);
     if (next) return next;
     SDL_Event e;

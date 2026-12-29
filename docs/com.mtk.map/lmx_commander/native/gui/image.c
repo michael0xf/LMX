@@ -368,3 +368,6 @@ void nc_image_free(unsigned int *pixels) {
 }
 
 #include "../pdf/port_pdf_codec.h"
+#ifndef NC_IMAGE_TERMINAL
+#include "image_gif.h"
+#endif

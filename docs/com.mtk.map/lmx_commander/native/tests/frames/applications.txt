@@ -18,8 +18,12 @@ Left > Tools > Приложения                                             
  15  GPS-треки
  16  Базы данных
  17  Чат
- 18  📱   Устройство
- 19  Пример  [orange]
+ 18  Дубликаты
+ 19  Markdown
+ 20  Навигатор JSON
+ 21  Пакетная обработка фото
+ 22  📱   Устройство
+ 23  Пример  [orange]
 
 
 
@@ -28,9 +32,5 @@ Left > Tools > Приложения                                             
 
 
 
-
-
-
-
- 1 / 19  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 23  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

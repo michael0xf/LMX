@@ -10,6 +10,7 @@ AppsCheck:
         save :int
         run:
             check.screen\step("\033y" "Калькулятор")
+            check.line\has(0 "SSH — Подключения")
             check.screen\step("\r" "Пример  [orange]")
             if: save
                 PseudoTerminal.picture\save("applications.txt")

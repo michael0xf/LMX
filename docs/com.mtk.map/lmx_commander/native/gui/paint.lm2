@@ -2,6 +2,7 @@
 # The SDL port owns straight RGBA pixels. Paths and publication stay here.
 NcPaint:
     State:
+        frames :int 0
         direct :int 0
         blank :@ 0
         saved :int 0
@@ -41,6 +42,7 @@ NcPaint:
             if: c.nm_viewing()
                 NcWindow\State\note := "Откройте локальную копию"
                 return: 1
+            State\frames := 0
             State\direct := direct
             State\saved := 0
             State\dialog := 0
@@ -71,6 +73,9 @@ NcPaint:
                 State\notice := "Укажите имя без пути. Tab — выбрать формат"
                 return: 1
             bytes :int c.nc_paint_encode(line)
+            if: bytes = -2
+                State\notice := "Для нескольких кадров выберите .gif"
+                return: 1
             if: bytes = -1
                 State\notice := "Для ICO нужен холст до 256 × 256. Уменьшите изображение по F5"
                 return: 1
@@ -144,8 +149,12 @@ NcPaint:
                 c.strcpy(line c.nc_paint_info(2))
             if: mode = 3
                 c.strcpy(line c.nc_paint_info(3))
+            if: mode = 6
+                c.strcpy(line c.nc_paint_info(4))
             if: mode = 4
                 c.strcpy(line "drawing.png")
+                if: c.nc_paint_frames() > 1 || State\frames
+                    c.strcpy(line "drawing.gif")
                 if: State\blank = 0
                     p :@CmdFiles.Path CmdText\files\home()
                     c.nc_paint_name(line p\source)
@@ -166,6 +175,10 @@ NcPaint:
                     values[count] := c.atoi(s)
                     count += 1
                     s += n
+            if: State\dialog = 6
+                if: count != 1
+                    return: 0
+                return: c.nc_paint_delay(values[0])
             if: State\dialog = 3
                 if: count != 4 || values[0] > 255 || values[1] > 255 || values[2] > 255 || values[3] > 255
                     return: 0
@@ -198,6 +211,8 @@ NcPaint:
                     State\dialog := 0
                 else:
                     State\notice := "Проверьте значения и размер изображения"
+                    if: State\dialog = 6
+                        State\notice := "Задержка от 0 до 65535 сотых секунды"
                 return: 1
             if: State\dialog <= 2
                 if: k = 9 && State\dialog = 1
@@ -234,6 +249,34 @@ NcPaint:
                 if: c.strlen(line) + c.strlen(text) < 256U
                     c.strcat(line text)
             return: 1
+    animation:
+        k :int
+        return: int
+        press:
+            if: k = 2000
+                text :@char NcConsole\text\key()
+                if: text[0] = 32
+                    k := 32
+            if: k = 32
+                if: c.nc_paint_frames() = 1
+                    State\notice := "Добавьте второй кадр клавишей Insert"
+                else:
+                    c.nc_paint_play(-1)
+                return: 1
+            c.nc_paint_play(0)
+            if: k = 1004
+                return: prompt\open(6)
+            if: k = 1109 && c.nc_paint_duplicate() = 0
+                State\notice := "Не удалось добавить кадр · до 512 кадров и 128 МиБ"
+            if: k = 1110 && c.nc_paint_remove() = 0
+                State\notice := "Последний кадр оставить"
+            if: k = 1101 || k = 1102 || k = 1107 || k = 1108
+                move :int (k = 1101 || k = 1102)
+                step :int 1
+                if: k = 1101 || k = 1107
+                    step := -1
+                c.nc_paint_seek((c.nc_paint_frame() + step) move)
+            return: 1
     key:
         k :int
         return: int
@@ -248,13 +291,28 @@ NcPaint:
             if: State\dialog
                 return: input\press(k)
             if: k = 27
+                c.nc_paint_play(0)
+                if: State\frames
+                    c.nc_paint_strip(0)
+                    State\frames := 0
+                    return: 1
                 if: c.nc_paint_dirty()
                     return: prompt\open(5)
                 return: editor\close()
             if: c.nc_paint_ready() = 0
                 return: 1
+            if: k = 1003
+                State\frames := 1 - State\frames
+                c.nc_paint_strip(State\frames)
+                return: 1
             if: k = 1002
+                c.nc_paint_play(0)
                 return: prompt\open(4)
+            if: State\frames
+                return: animation\press(k)
+            if: (k = 1005 || k = 1006) && c.nc_paint_frames() > 1
+                State\notice := "У всех кадров GIF один размер холста"
+                return: 1
             if: k >= 1005 && k <= 1007
                 return: prompt\open(k - 1004)
             if: k = 1107
@@ -296,7 +354,21 @@ NcPaint:
         y :int
         return: int
         buttons:
-            key :int button\show(x y 0 1 1005 " F5 Изображение ")
+            key :int 0
+            if: State\frames
+                key := button\show(x y 0 1 1003 " F3 Рисовать ")
+                key += button\show(x y 14 1 1002 " F2 Файл ")
+                key += button\show(x y 24 1 1004 " F4 Задержка ")
+                key += button\show(x y 38 1 32 " Пробел Пуск/пауза ")
+                key += button\show(x y 58 1 27 " Esc ")
+                key += button\show(x y 0 2 1107 " ← Назад ")
+                key += button\show(x y 10 2 1108 " → Вперёд ")
+                key += button\show(x y 21 2 1101 " ↑ Раньше ")
+                key += button\show(x y 32 2 1102 " ↓ Позже ")
+                key += button\show(x y 42 2 1109 " Ins Копия ")
+                key += button\show(x y 54 2 1110 " Del Удалить ")
+                return: key
+            key := button\show(x y 0 1 1005 " F5 Изображение ")
             key += button\show(x y 17 1 1006 " F6 Холст ")
             key += button\show(x y 28 1 1007 " F7 RGBA ")
             key += button\show(x y 38 1 1002 " F2 Файл ")
@@ -306,6 +378,7 @@ NcPaint:
             key += button\show(x y 16 2 1009 " F9 Поставить цвет ")
             key += button\show(x y 36 2 1103 " PgUp + ")
             key += button\show(x y 45 2 1104 " PgDn - ")
+            key += button\show(x y 54 2 1003 " F3 GIF ")
             return: key
     screen:
         w :int
@@ -325,6 +398,8 @@ NcPaint:
             toolbar\buttons(-1 -1)
             NcConsole\line\put(h - 2 0 w 6 c.nc_paint_info(1))
             hint :@char "ЛКМ — рисовать   ПКМ — взять цвет   Средняя — сдвиг   Колесо — лупа"
+            if: State\frames
+                hint := "← → Выбор кадра   ↑ ↓ Переставить   F3 Рисовать   Пробел Пуск/пауза"
             if: State\dialog = 0
                 c.nc_picture_rect(0 3 w (h - 5))
             else:
@@ -334,6 +409,8 @@ NcPaint:
                     NcConsole\line\put(4 0 w 5 "Сбросить изменения?")
                 else:
                     title :@char "Цвет   R G B A   от 0 до 255"
+                    if: State\dialog = 6
+                        title := "Задержка кадра · сотые секунды (10 = 100 мс)"
                     if: State\dialog = 4
                         title := "Копия в том же каталоге   Tab или ← → — сменить формат"
                         NcConsole\line\put(5 0 w 4 "PNG  JPG  WebP  GIF  BMP  TIFF  PDF  SVG  ICO")
@@ -374,7 +451,7 @@ NcPaint:
             if: State\notice != 0
                 hint := State\notice
             NcConsole\line\put(h - 1 0 w 4 hint)
-            if: State\dialog > 0 && State\dialog < 5
+            if: State\dialog > 0 && State\dialog != 5
                 NcConsole\cursor\finish(4 NcConsole\measure\length(State\line))
             else:
                 NcConsole\cursor\finish(-1 0)

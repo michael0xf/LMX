@@ -42,6 +42,16 @@ NC_IMAGE_API int nc_image_encode(const char *suffix, const unsigned *pixels,
                                   int width, int height, unsigned char **out);
 NC_IMAGE_API void nc_image_release(unsigned char *out);
 NC_IMAGE_API void nc_image_free(unsigned int *pixels);
+#ifndef NC_IMAGE_TERMINAL
+/* Paint animations. Delays are centiseconds (0..65535), pixels straight
+   0xAARRGGBB. Read returns a frame count. Free each frame, the pointer
+   array and delays with free(). Write borrows them and returns a byte
+   count. Release the encoded GIF with nc_image_release. Zero on error. */
+NC_IMAGE_API int nc_gif_read(const unsigned char *data, int bytes, int *w, int *h,
+                            unsigned ***frames, int **delays);
+NC_IMAGE_API int nc_gif_write(unsigned **frames, const int *delays, int count,
+                             int w, int h, unsigned char **out);
+#endif
 #ifdef __cplusplus
 }
 #endif

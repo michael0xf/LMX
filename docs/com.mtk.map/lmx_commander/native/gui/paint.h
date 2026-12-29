@@ -20,7 +20,12 @@ static struct {
     unsigned ink;
     unsigned char *encoded;
     char info[256];
+    int strip,playing,index,count,capacity,animated;
+    Uint64 deadline;
+    struct NcPaintCell *cells;
 } brush;
+
+#include "paint_frames.h"
 
 int nc_paint_active(void) { return brush.active; }
 int nc_paint_dirty(void) { return brush.image.dirty; }
@@ -30,7 +35,7 @@ void nc_paint_dispose(void) {
 }
 void nc_paint_end(void) {
     nc_paint_dispose();
-    free(brush.image.data);
+    nc_strip_free();
     free(brush.undo.data);
     memset(&brush,0,sizeof brush);
 }
@@ -44,6 +49,11 @@ int nc_paint_ready(void) {
     if (brush.image.data) return 1;
     if (!brush.active || !photo.shown.pixels) return 0;
     int w=photo.shown.w,h=photo.shown.h;
+    if (photo.shown.count) {
+        if (!nc_strip_open(&photo.shown)) return 0;
+        nc_paint_center();
+        return 1;
+    }
     size_t size=(size_t)w*h*sizeof(unsigned);
     unsigned *data=malloc(size);
     if (!data) return 0;
@@ -96,7 +106,8 @@ void nc_paint_ink(int r,int g,int b,int a) {
 int nc_paint_undo(void) {
     if (!brush.undo.data) return 0;
     int resize=brush.image.w!=brush.undo.w || brush.image.h!=brush.undo.h;
-    free(brush.image.data);
+    if (!brush.cells || brush.cells[brush.index].owned) free(brush.image.data);
+    if (brush.cells) brush.cells[brush.index].owned=1;
     brush.image=brush.undo;
     brush.undo=(NcBitmap){0};
     brush.stroke=0;
@@ -115,6 +126,7 @@ static int nc_paint_stroke(int x,int y,int first) {
         int i=y*b->w+x;
         if (b->data[i]!=brush.ink) {
             if (!brush.changed) {
+                if (!nc_strip_writable()) { brush.stroke=0; return 0; }
                 size_t size=(size_t)b->w*b->h*sizeof(unsigned);
                 unsigned *copy=realloc(brush.undo.data,size);
                 if (!copy) { brush.stroke=0; return 0; }
@@ -146,7 +158,7 @@ int nc_paint_resize(int w,int h,int image,int keep,int anchor) {
     if (h<1 || h>65535) return 0;
     int sw=image?w:b.w,sh=image?h:b.h;
     int cw=image && keep?b.w:w,ch=image && keep?b.h:h;
-    if (ch>NC_IMAGE_RASTER/(4*cw)) return 0;
+    if (ch>NC_IMAGE_RASTER/(4*cw) || brush.count>1 || !nc_strip_writable()) return 0;
     if (w==b.w && h==b.h) return 1;
     int left=(cw-sw)*(anchor%3)/2,top=(ch-sh)*(anchor/3)/2;
     unsigned *out=calloc((size_t)cw*ch,sizeof(unsigned));
@@ -170,7 +182,8 @@ void nc_paint_name(char *line,const char *source) {
     char *ext=strrchr(line,'.');
     if (ext && ext!=line) *ext=0;
     size_t n=strlen(line);
-    if (photo.shown.pages>1)
+    if (brush.animated) strcpy(line+n,"-paint.gif");
+    else if (photo.shown.pages>1)
         snprintf(line+n,256-n,"-p%d.png",photo.shown.page+1);
     else strcpy(line+n,"-paint.png");
 }
@@ -188,6 +201,8 @@ int nc_paint_encode(const char *line) {
     nc_paint_dispose();
     int i=nc_format(line);
     if (i<0) return 0;
+    if (brush.animated && !strcmp(nc_formats[i],".gif")) return nc_strip_encode();
+    if (brush.count>1) return -2;
     NcBitmap b=brush.image;
     if (!strcmp(nc_formats[i],".ico") && (b.w>256 || b.h>256)) return -1;
     /* A successful save clears dirty even after a change. Only an exact
@@ -211,6 +226,12 @@ char *nc_paint_info(int line) {
     if (line==0)
         snprintf(s,sizeof brush.info,"LMX Paint %s %d × %d    1:1    Лупа ×%d",brush.image.dirty?"*":" ",
             brush.image.w,brush.image.h,brush.zoom);
+    if (line==0 && (brush.animated || brush.strip)) {
+        size_t n=strlen(s);
+        snprintf(s+n,sizeof brush.info-n,"   GIF %d/%d   %d мс%s",brush.index+1,nc_paint_frames(),
+            nc_paint_delay(-1)*10,brush.playing?"   ▶":"");
+    }
+    if (line==4) snprintf(s,sizeof brush.info,"%d",nc_paint_delay(-1));
     if (line==1) {
         unsigned p=nc_paint_pixel();
         snprintf(s,sizeof brush.info,"(%d, %d)   RGBA %u %u %u %u    Кисть %u %u %u %u",
@@ -284,6 +305,7 @@ static int nc_paint_mouse(const SDL_Event *e,int *col,int *row) {
     *col=x/ui.cw; *row=y/ui.ch;
     if (!brush.image.data || !ui.frame || !ui.frame->imageHeight) return 0;
     if (down && e->button.button==SDL_BUTTON_LEFT && *row<ui.frame->imageY) return 1202;
+    if (brush.strip) return 0;
     if (motion && brush.pan) {
         brush.panX+=brush.dragX-x; brush.panY+=brush.dragY-y;
         brush.dragX=x; brush.dragY=y;

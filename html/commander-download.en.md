@@ -58,6 +58,11 @@ Press **Alt+Y** in a directory. Choose a tool directly or open **Приложе�
 | Собрать PDF (Assemble PDF) | Mark PDFs and images. Enter a page order such as `3,1,2`. **F2** saves the document. You can preview images and inspect PDF page properties. |
 | Редактор звука (Audio editor) | Open a WAV or MP3 file. Set boundaries with **F4**, view the spectrum with **F7** and save a WAV file with **F2**. Playback requires the windowed edition. |
 | GPS-треки (GPS tracks) | Open GPX, CSV or TSV. **F6** switches between route, elevation and speed. **F5** transfers points to a new sheet. **F2** exports the track. |
+| Дубликаты (Duplicates) | Mark files on one or both sides. With no marks, Commander scans both directories. Matches are verified byte by byte. |
+| Markdown | Select a file to see the source and formatted text together. **F6** and **F7** move between headings. **F5** reloads the file. |
+| Навигатор JSON (JSON navigator) | Select a node. **F2** folds a branch. **Enter** jumps to its value in the source. |
+| Пакетная обработка фото (Batch photos) | Mark pictures. **F4** sets the size, **F6** cycles formats, **F5** tries a conversion, **F2** creates copies. |
+| GIF in LMX Paint | In the window edition press **F4** on a picture, then **F3**. **Insert** duplicates a frame, **↑ ↓** move it, **F4** sets the delay in hundredths of a second. **Space** plays the animation. |
 
 Paint, Math, the on-screen keyboard and MP3 playback are available in the windowed edition. **LMX IDE** checks syntax and runs drafts. The step debugger is not yet available.
 

@@ -19,7 +19,17 @@ typedef struct {
     unsigned *pixels;
     unsigned char *memory;
     NcImageJpeg original;
+    int count, *delays;
+    unsigned **frames;
 } NcRaster;
+static void nc_drop_gif(NcRaster *r) {
+    for(int i=0;i<r->count;i++) free(r->frames[i]);
+    free(r->frames);
+    free(r->delays);
+    r->frames=NULL;
+    r->delays=NULL;
+    r->count=0;
+}
 static struct {
     SDL_Thread *worker;
     NcRaster running,queued,shown;
@@ -48,6 +58,7 @@ int nc_picture_active(void) { return photo.active; }
 void nc_picture_close(void) {
     if (photo.shown.pixels) nc_image_free(photo.shown.pixels);
     nc_image_release(photo.shown.original.data);
+    nc_drop_gif(&photo.shown);
     free(photo.shown.memory);
     photo.shown=(NcRaster){0};
     if (photo.waiting) {
@@ -77,6 +88,16 @@ static int SDLCALL nc_decode_task(void *ptr) {
     int ok=done==r->bytes ? nc_image_decode_source(input,done,r->page,&pages,
                                                  &r->pixels,&r->w,&r->h,&r->original) : 0;
     if (ok==1 || pages>1) r->pages=pages;
+    if (ok==1 && done>=6 && (!memcmp(input,"GIF87a",6) || !memcmp(input,"GIF89a",6))) {
+        int w=0,h=0;
+        r->count=nc_gif_read(input,done,&w,&h,&r->frames,&r->delays);
+        if(!r->count || w!=r->w || h!=r->h) {
+            nc_drop_gif(r);
+            nc_image_free(r->pixels);
+            r->pixels=NULL;
+            ok=0;
+        }
+    }
     /* Retain only a paged document. A bad page must not prevent going back. */
     if (r->pages>1) r->memory=input;
     else free(input);
@@ -89,6 +110,7 @@ static void nc_begin_task(void) {
     photo.worker=SDL_CreateThread(nc_decode_task,"Commander image",&photo.running);
     if (!photo.worker) {
         if (photo.running.fd>=0) nc_drop_fd(photo.running.fd);
+        nc_drop_gif(&photo.running);
         free(photo.running.memory);
         strcpy(photo.message,"Cannot start decoder");
     }
@@ -102,6 +124,7 @@ static int nc_collect_picture(int quit) {
     if (photo.obsolete) {
         nc_image_free(photo.running.pixels);
         nc_image_release(photo.running.original.data);
+        nc_drop_gif(&photo.running);
         free(photo.running.memory);
     } else {
         photo.shown=photo.running;

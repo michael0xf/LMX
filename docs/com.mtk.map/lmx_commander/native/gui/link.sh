@@ -15,7 +15,7 @@ case $target in
             {
                 echo 'LIBRARY SDL3.dll'
                 echo EXPORTS
-                grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/key_maps.h" "$gui/key_compose.h" "$gui/nav_faces.h" "$gui/key_faces.h" "$gui/picture.h" "$gui/paint.h" "$gui/math_plot.h" "$gui/editor_test.h" "$here/tests"/sdl_*.h |
+                grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/key_maps.h" "$gui/key_compose.h" "$gui/nav_faces.h" "$gui/key_faces.h" "$gui/picture.h" "$gui/paint.h" "$gui/paint_frames.h" "$gui/math_plot.h" "$gui/editor_test.h" "$here/tests"/sdl_*.h |
                     tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | grep -v '^SDL_CreateThread$' | sort -u
                 echo SDL_CreateThreadRuntime
                 echo SDL_IOFromDynamicMem
@@ -24,7 +24,7 @@ case $target in
                 echo SDL_free
             } > "$dir/SDL3.def"
             printf '%s\n' 'LIBRARY ncfont.dll' EXPORTS nc_font_open nc_font_close nc_font_draw > "$dir/ncfont.def"
-            printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source > "$dir/nc_image.def"
+            printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source nc_gif_read nc_gif_write > "$dir/nc_image.def"
             grep -E '^NC_IMAGE_API ' "$here/pdf/port_pdf_api.h" | grep -Eo 'nc_pdf_[a-zA-Z0-9_]+\(' | tr -d '(' >> "$dir/nc_image.def"
             set -- "$@" "$dir/nc_image.def" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui
         fi ;;

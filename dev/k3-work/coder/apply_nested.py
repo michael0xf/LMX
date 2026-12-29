@@ -70,6 +70,11 @@ swap(r'''        ---
                     state\wanted := kept_wanted
                     state\found := kept_found
                     return: named
+                # `@X\…` begins at the address of a place of the graph, not at a place that holds a reference
+                if: Printer\arena_place\field(arena operands) = Printer\field\frame
+                    head :@KernelLmx Names\arena_slot\lookup(arena operands)
+                    if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                        return: 0
                 cell :@WalkType Walk\state_to_ref_type\cell(state)
                 if: cell = 0
                     return: 0

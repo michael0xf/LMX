@@ -1,0 +1,48 @@
+--- tools/lmx_dev/acceptance_by_tool_wsl.sh	2026-12-28 13:26:05.071720800 -0300
++++ dev/k3-work/haiku/starts/acceptance_by_tool_wsl.sh	2026-12-28 22:40:35.606645800 -0300
+@@ -43,8 +43,10 @@
+ # --list (27 December, speed; fable_pc, TOOL-START-COST-20261227.md, B1): every row is prepared, then ONE start of the tool translates them all by its list road
+ # (tool.lm2 list_road: it reads its graph once and forks a child a case, --jobs places at once, 9 at most), then each product is compiled and run as before
+ LISTROAD=0
++# --starts FILE (opus, 28 December 2026): the starts of this run against FILE, the starts of the last release (tools/lmx_dev/acceptance_starts.tsv)
++STARTS=""
+ if [ "$#" -lt 3 ]; then
+-    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--list] [--table FILE] [<case> …]" >&2
++    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--list] [--table FILE] [--starts FILE] [<case> …]" >&2
+     exit 2
+ fi
+ shift 3
+@@ -54,6 +56,7 @@
+         --table) TABLE="$2"; shift 2 ;;
+         --env-launch) ENVLAUNCH=1; shift ;;
+         --list) LISTROAD=1; shift ;;
++        --starts) STARTS="$2"; shift 2 ;;
+         *) CASES="$CASES $1"; shift ;;
+     esac
+ done
+@@ -461,6 +464,25 @@
+     if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then prod_whole=$((prod_whole + 1)); else prod_compact=$((prod_compact + 1)); fi
+ done
+ echo "=== products of the table: $prod_whole start whole, $prod_compact start compact ($((prod_whole + prod_compact)) products)"
++# the start of every row, whole or compact, by the rule of the count above (opus, 28 December 2026): OUT/starts.tsv (row, whole|compact).
++# With --starts FILE, the rows that turned against that file (the last release's, beside the table) are told in one line each way.
++: > "$OUT/starts.tsv"
++for prod_c in "$OUT"/*/product/lmx.c; do
++    [ -f "$prod_c" ] || continue
++    row_of_product=$(basename "$(dirname "$(dirname "$prod_c")")")
++    if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then row_start=whole; else row_start=compact; fi
++    printf '%s\t%s\n' "$row_of_product" "$row_start" >> "$OUT/starts.tsv"
++done
++echo "=== starts of the rows: $(awk -F'\t' '$2 == "whole" { n++ } END { print n + 0 }' "$OUT/starts.tsv") whole, $(awk -F'\t' '$2 == "compact" { n++ } END { print n + 0 }' "$OUT/starts.tsv") compact (OUT/starts.tsv)"
++if [ -n "$STARTS" ]; then
++    if [ -f "$STARTS" ]; then
++        turned_up=$(awk -F'\t' 'FNR == NR { if ($0 !~ /^#/) release[$1] = $2; next } ($1 in release) && release[$1] == "compact" && $2 == "whole" { printf "%s ", $1 }' "$STARTS" "$OUT/starts.tsv")
++        turned_down=$(awk -F'\t' 'FNR == NR { if ($0 !~ /^#/) release[$1] = $2; next } ($1 in release) && release[$1] == "whole" && $2 == "compact" { printf "%s ", $1 }' "$STARTS" "$OUT/starts.tsv")
++        echo "=== starts against $STARTS: turned compact to whole: $(printf '%s' "$turned_up" | wc -w) rows [$turned_up]; turned whole to compact: $(printf '%s' "$turned_down" | wc -w) rows [$turned_down]"
++    else
++        echo "=== starts: no file $STARTS to compare with"
++    fi
++fi
+ # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
+ numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
+ echo "refusals told by the number alone: $numonly"

@@ -39,3 +39,9 @@ array_depth_assign_from_result	../programs/array_depth_assign_from_result.lm2	Pr
 array_depth_assign_from_result_letter	../programs/array_depth_assign_from_result_letter.lm2	-	98	a pointer a method answers (the interpreter, by a letter)
 array_depth_assign_address	../programs/array_depth_assign_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	an address into an int Array
 array_depth_assign_address_letter	../programs/array_depth_assign_address_letter.lm2	-	126	an address into an int Array (the interpreter, by a letter)
+array_depth_assign_group_address	../programs/array_depth_assign_group_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`(p y) := (@x 1)`: an address into the elements by a group is refused by words
+array_depth_assign_group_address_letter	../programs/array_depth_assign_group_address_letter.lm2	-	126	`(p y) := (@x 1)`: an address into the elements by a group is refused by words (the interpreter, by a letter)
+array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Probe\run	78	`(p y) := (7 1)`: one value of a group fills the elements, 78
+array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)

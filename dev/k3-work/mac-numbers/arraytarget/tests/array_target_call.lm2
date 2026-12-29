@@ -1,0 +1,14 @@
+# arraytarget, translator road of `f(u@)` with the input :[3]int: the call gets its own input place (book 11.3, ru 2001), a copy; the callee reads 1 and 2; expected 12
+Take:
+    v :[3]int
+    return: int
+    of:
+        return: v[0] * 10 + v[1]
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        return: Take\of(u@)
+end: Probe

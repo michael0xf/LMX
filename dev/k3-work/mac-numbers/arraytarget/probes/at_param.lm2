@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+Take:
+    v :[3]int
+    return: int
+    of:
+        return: v[0] * 10 + v[1]
+
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        return: Take\of(u@)
+
+Probe\run()

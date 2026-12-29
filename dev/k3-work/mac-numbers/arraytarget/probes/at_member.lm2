@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Box:
+    items :[]int [4 5 6]
+
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        Box\items := u@
+        a[0] := 9
+        return: Box\items[0] * 10 + Box\items[1]
+
+Probe\run()

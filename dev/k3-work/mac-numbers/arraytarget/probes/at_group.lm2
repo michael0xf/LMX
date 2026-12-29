@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        p :[3]int
+        q :[3]int
+        (p q) := (u@ u@)
+        a[0] := 9
+        return: p[0] * 10 + q[1]
+
+Probe\run()

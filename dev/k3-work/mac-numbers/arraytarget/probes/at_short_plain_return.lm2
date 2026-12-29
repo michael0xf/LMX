@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+Give:
+    n :int
+    return: [3]int
+    of:
+        out :[n]int [1 2]
+        return: out
+
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        p :[]int Give\of(2)
+        return: (cast: (int) p\length)
+
+Probe\run()

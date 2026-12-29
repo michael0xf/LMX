@@ -1,0 +1,15 @@
+# array_axes_pointer_result_ok: the method MakeP\make returns @[3][2]int and its body returns @b of the same shape; the receiver p :@[3][2]int; 61
+include: "<stddef.h>"
+MakeP:
+    n :int
+    return: @[3][2]int
+    make:
+        b :[3][2]int [1 2 3 4 5 6]
+        return: @b
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        p :@[3][2]int MakeP\make(1)
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

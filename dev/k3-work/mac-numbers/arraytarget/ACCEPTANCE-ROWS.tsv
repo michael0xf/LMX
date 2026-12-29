@@ -1,0 +1,36 @@
+array_target_assign	array_target_assign.lm2	Probe\run	12	book 11.3 example
+array_target_assign_letter	array_target_assign_letter.lm2	-	12	the same program by the letter road
+array_target_assign_interp	array_target_assign_interp.lm2	ArrayTargetInterp\run	0	the same text through the gives wrapper
+array_target_decl	array_target_decl.lm2	Probe\run	12	q :[3]int u@ fills the place of q with a copy
+array_target_decl_letter	array_target_decl_letter.lm2	-	12	the same by the letter road
+array_target_decl_interp	array_target_decl_interp.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+array_target_call	array_target_call.lm2	Probe\run	12	the call gets its own input place
+array_target_call_letter	array_target_call_letter.lm2	-	12	the same by the letter road
+array_target_call_interp	array_target_call_interp.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+array_target_return	array_target_return.lm2	Probe\run	12	return of u@ is a copy
+array_target_return_letter	array_target_return_letter.lm2	-	12	the same by the letter road
+array_target_return_interp	array_target_return_interp.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+array_target_slice	array_target_slice.lm2	Probe\run	12	p[0:3] := u@ copies into a View Array
+array_target_slice_letter	array_target_slice_letter.lm2	-	12	the same by the letter road
+array_target_slice_interp	array_target_slice_interp.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+array_target_group	array_target_group.lm2	Probe\run	12	(p q) :=
+array_target_group_letter	array_target_group_letter.lm2	-	12	the same by the letter road
+array_target_group_interp	array_target_group_interp.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+array_target_assign_short	array_target_assign_short.lm2	Probe\run	abort	[2]int source into a [3]int place: a fixed length takes only the same length
+array_target_assign_short_letter	array_target_assign_short_letter.lm2	-	134	the same by the letter road: the interpreter implicit failure
+array_target_assign_short_interp	array_target_assign_short_interp.lm2	ArrayTargetInterp\run	0	gives with placeholder words ?: the helper prints the real refusal words
+array_target_decl_short	array_target_decl_short.lm2	Probe\run	abort	initialization has the extent requirements of assignment
+array_target_decl_short_letter	array_target_decl_short_letter.lm2	-	134	the same by the letter road
+array_target_decl_short_interp	array_target_decl_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+array_target_call_short	array_target_call_short.lm2	Probe\run	abort	the length is compared once when an Array is passed
+array_target_call_short_letter	array_target_call_short_letter.lm2	-	134	the same by the letter road
+array_target_call_short_interp	array_target_call_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+array_target_return_short	array_target_return_short.lm2	Probe\run	abort	return u@ of a [2]int into a [3]int result: the satisfies type mismatch is the implicit interpreter failure
+array_target_return_short_letter	array_target_return_short_letter.lm2	-	134	the same by the letter road
+array_target_return_short_interp	array_target_return_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+array_target_slice_short	array_target_slice_short.lm2	Probe\run	abort	slice of 3 from a [2]int: fixed-length View
+array_target_slice_short_letter	array_target_slice_short_letter.lm2	-	134	the same by the letter road
+array_target_slice_short_interp	array_target_slice_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+array_target_group_short	array_target_group_short.lm2	Probe\run	abort	both places [3]int, both sources [2]int
+array_target_group_short_letter	array_target_group_short_letter.lm2	-	134	the same by the letter road
+array_target_group_short_interp	array_target_group_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?

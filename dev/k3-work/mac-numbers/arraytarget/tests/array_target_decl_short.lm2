@@ -1,0 +1,10 @@
+# arraytarget, translator road, twin on length of `q :[3]int u@`: u points to the [2]int c; initialization has the same extent requirements as assignment (book 12.1.3, ru 2136); expected abort
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        q :[3]int u@
+        return: q[0]
+end: Probe

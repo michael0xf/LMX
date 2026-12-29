@@ -1,0 +1,14 @@
+# arraytarget, translator road, twin on length of `f(u@)` with the input :[3]int: u points to the [2]int c; the length is compared once when an Array is passed (book 9.1.4, ru 1532) and the input is a fixed-length place (ru 2001); expected abort
+Take:
+    v :[3]int
+    return: int
+    of:
+        return: v[0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        return: Take\of(u@)
+end: Probe

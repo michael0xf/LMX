@@ -1,0 +1,17 @@
+# arraytarget, translator road of `return: u@` into a [3]int result: the returned Array is a copy (book 12.1, ru 2146: returning a reference does not hide the copy); the caller's p keeps 1 and 2 after a[0] := 9; expected 12
+Give:
+    u :@[]int
+    return: [3]int
+    of:
+        return: u@
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        p :[3]int
+        p := Give\of(u)
+        a[0] := 9
+        return: p[0] * 10 + p[1]
+end: Probe

@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+Give:
+    v :@[]int
+    return: [3]int
+    of:
+        return: v@
+
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        p :[]int Give\of(u)
+        return: p[0]
+
+Probe\run()

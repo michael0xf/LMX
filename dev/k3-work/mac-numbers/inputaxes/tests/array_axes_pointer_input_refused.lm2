@@ -1,0 +1,14 @@
+# array_axes_pointer_input_refused: the pointer parameter v :@[3][2]int is given @a, a [2][3]int Array; refused by the translator (refused:15)
+include: "<stddef.h>"
+TakeP:
+    v :@[3][2]int
+    return: int
+    take:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2][3]int [11 12 13 14 15 16]
+        return: TakeP\take(@a)
+end: Probe

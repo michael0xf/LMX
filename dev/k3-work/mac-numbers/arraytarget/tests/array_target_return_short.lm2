@@ -1,0 +1,16 @@
+# arraytarget, translator road, twin on length of `return: u@` into a [3]int result: u points to the [2]int c; a type mismatch found by satisfies is the implicit interpreter failure (book 10.3, ru 1856); the book names no return rule by name; expected abort
+Give:
+    u :@[]int
+    return: [3]int
+    of:
+        return: u@
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        p :[3]int
+        p := Give\of(u)
+        return: p[0]
+end: Probe

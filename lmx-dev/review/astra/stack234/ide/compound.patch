@@ -1,0 +1,383 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
+@@ -1009,7 +1009,131 @@
+                 type :@KernelLmx leaf()
+                 if: type = 0
+                     return: 0
+-                return: Types\arena_type_to_ref_lmx\system_name(state\arena type)
++                if: Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) != 0
++                    return: Names\arena_bytes_count\intern(state\arena "structure" 9U)
++                return: InterpreterDebug\state_type_place\label(state type 0)
++        ---
++        # Character pointers are readable only at byte zero of an Array of char
++        # known to the arena. Never print an address or scan to an unknown NUL.
++        state_type_place:
++            state :@InterpreterState
++            type :@KernelLmx
++            place :@byte
++            return: @KernelLmx
++            label:
++                if: type = 0
++                    return: 0
++                if: Types\item_to_ref_lmx\numeric(type) != 0
++                    return: Types\arena_type_to_ref_lmx\system_name(state\arena type)
++                if: type = Types\arena_item\pointer(state\arena Types\arena_to_ref_lmx\character(state\arena))
++                    return: Names\arena_bytes_count\intern(state\arena "text" 4U)
++                return: 0
++            characters:
++                if: place = 0 || type != Types\arena_item\pointer(state\arena Types\arena_to_ref_lmx\character(state\arena))
++                    return: 0
++                address :@byte (cast: (@byte) ((cast: (@@) place))@)
++                string :@KernelLmx Printer\arena_type_address\string(state\arena type address)
++                if: string = 0 || length(string) > 4032U || Interpreter\state_key_bytes_to_int\holds_zero(state string) != 0
++                    return: 0
++                return: string
++        ---
++        # A text in a request is an Array of char, never an address. Keep its
++        # actual byte length, and give the new text storage of its own, so the
++        # outgoing message cannot become an alias of the stopped program.
++        state_input_to_ref_lmx:
++            state :@InterpreterState
++            cell :@@
++            return: @KernelLmx
++            text:
++                arena :@KernelArena state\arena
++                if: cell = 0 || cell@ = 0 || Arena\arena_address\held_record(arena (cast: (@byte) cell@)) = 0
++                    return: 0
++                type :@KernelLmx Records\value\type_of((cast: (@byte) cell@))
++                if: Interpreter\state_type_to_ref_lmx\element(state type) != Types\arena_to_ref_lmx\character(arena)
++                    return: 0
++                value :@KernelLmx (cast: (@KernelLmx) cell@)
++                if: length(value) > 4032U || Interpreter\state_key_bytes_to_int\holds_zero(state value) != 0
++                    return: 0
++                return: value
++        ---
++        # One more decimal component selects an actual named data record of
++        # the instance. An omitted field does not renumber its neighbours.
++        state_instance_field:
++            state :@InterpreterState
++            instance :@KernelLmx
++            index :size_t
++            return: @byte
++            record:
++                if: instance = 0 || index >= length(instance) || instance\storage = 0
++                    return: 0
++                cell :@@ (cast: (@@) instance\storage) + index
++                arena :@KernelArena state\arena
++                if: cell@ = 0 || Arena\arena_address\held_record(arena (cast: (@byte) cell@)) = 0 || Printer\arena_place\field(arena cell) != Printer\field\record
++                    return: 0
++                name :@KernelLmx Names\arena_address\lookup(arena cell@)
++                if: name = 0 || length(name) = 0U || length(name) > 1024U
++                    return: 0
++                bytes :@char (cast: (@char) name\storage)
++                if: Scan\character\is_word_start_byte(bytes[0]) = 0
++                    return: 0
++                at :size_t 1U
++                while: at < length(name)
++                    if: Text\value\is_word_byte(bytes[at]) = 0
++                        return: 0
++                    at := at + 1U
++                place :@byte (cast: (@byte) cell@)
++                type :@KernelLmx Records\value\type_of(place)
++                if: InterpreterDebug\state_type_place\label(state type place) = 0
++                    return: 0
++                if: Types\item_to_ref_lmx\numeric(type) = 0 && InterpreterDebug\state_type_place\characters(state type place) = 0
++                    return: 0
++                return: place
++        ---
++        state_instance_record:
++            state :@InterpreterState
++            @KernelLmx: array instance
++            index :size_t
++            place :@byte
++            return: int
++            fixed:
++                arena :@KernelArena state\arena
++                # Check the declaration too: a freshly copied field has its
++                # own address and a const mark can belong to the model.
++                model :@KernelLmx Interpreter\state_type_to_ref_lmx\instanced(state Records\value\type_of((cast: (@byte) array)))
++                if: model = 0 || index >= length(model) || model\storage = 0
++                    return: 1
++                original :@ (cast: (@@) model\storage)[index]
++                if: original = 0 || Names\arena_address\lookup(arena original) != Names\arena_address\lookup(arena place)
++                    return: 1
++                if: ModifierMarks\arena_word_address_to_int\holds(arena ModifierMarks\words\constant original) != 0 || ModifierMarks\arena_address_to_int\guarded(arena (cast: (@byte) original)) != 0
++                    return: 1
++                return: (cast: (int) (ModifierMarks\arena_word_address_to_int\holds(arena ModifierMarks\words\constant place) != 0 || ModifierMarks\arena_word_node_to_int\under(arena ModifierMarks\words\immutable_word instance) != 0 || ModifierMarks\arena_address_to_int\guarded(arena place) != 0))
++        ---
++        state_instance_index_text:
++            state :@InterpreterState
++            @KernelLmx: array instance
++            index :size_t
++            text :@LowerText
++            return: int
++            describe:
++                arena :@KernelArena state\arena
++                place :@byte InterpreterDebug\state_instance_field\record(state instance index)
++                if: place = 0
++                    return: LowerOut\text_word_to_int\add(text " absent")
++                type :@KernelLmx Records\value\type_of(place)
++                label :@KernelLmx InterpreterDebug\state_type_place\label(state type place)
++                value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena place Printer\part\value 0U)
++                if: label = 0 || value = 0 || length(value) = 0U
++                    return: LowerOut\text_word_to_int\add(text " absent")
++                LowerOut\text_word_to_int\add(text " field ")
++                LowerOut\text_name_to_int\add(text Names\arena_address\lookup(arena (cast: (@) place)))
++                LowerOut\text_word_to_int\add(text " ")
++                LowerOut\text_name_to_int\add(text label)
++                if: InterpreterDebug\state_instance_record\fixed(state array instance index place) != 0
++                    LowerOut\text_word_to_int\add(text " 0 ")
++                else:
++                    LowerOut\text_word_to_int\add(text " 1 ")
++                return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) value\storage) length(value))
+         ---
+         state_frame_record_to_int:
+             state :@InterpreterState
+@@ -1056,6 +1180,13 @@
+             array :@KernelLmx
+             offset :size_t
+             return: @KernelLmx
++            instance:
++                if: offset >= length(array) || array\storage = 0 || Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) = 0
++                    return: 0
++                child :@byte (cast: (@byte) ((cast: (@@) array\storage))[offset])
++                if: child = 0 || Arena\arena_address\held_record(state\arena child) = 0 || Records\value\type_of(child) != Types\arena_to_ref_lmx\structure(state\arena)
++                    return: 0
++                return: (cast: (@KernelLmx) child)
+             # One []@[]T row, possibly shorter than its neighbour or absent.
+             row:
+                 if: offset >= length(array) || array\storage = 0
+@@ -1072,7 +1203,7 @@
+             state :@InterpreterState
+             array :@KernelLmx
+             path :@KernelLmx
+-            @size_t: axis offset
++            @size_t: axis offset member
+             return: @KernelLmx
+             # A prefix ends just before the next axis. A complete path leaves axis
+             # at the rank of the final Array. Check every extent before flattening.
+@@ -1083,6 +1214,7 @@
+                 size_t: at := 0U, rank := 0U, extent := 0U, maximum := (cast: (size_t) -1)
+                 axis@ := 0U
+                 offset@ := 0U
++                member@ := maximum
+                 while: at < length(path)
+                     if: digits[at] < '0' || digits[at] > '9'
+                         return: 0
+@@ -1097,6 +1229,11 @@
+                         if: digits[at] != ',' || at + 1U = length(path)
+                             return: 0
+                         at := at + 1U
++                    if: axis@ != 0U && axis@ = rank
++                        if: at != length(path) || index = maximum || Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) = 0
++                            return: 0
++                        member@ := index
++                        return: array
+                     if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis@ @rank @extent) != 0 || index >= extent
+                         return: 0
+                     if: offset@ > (maximum - index) / extent
+@@ -1138,7 +1275,7 @@
+                     LowerOut\text_name_to_int\add(text label)
+                 LowerOut\text_word_to_int\add(text " axes")
+                 known :int InterpreterDebug\array_axis_text_to_int\axes(array 0U text)
+-                if: known != 0 || kind = 0 || Types\item_to_ref_lmx\numeric(kind) = 0 || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
++                if: known != 0 || kind = 0 || label = 0 || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
+                     LowerOut\text_word_to_int\add(text " read 0 write 0\n")
+                     return: 0
+                 if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0 || ModifierMarks\arena_address_to_int\guarded(state\arena (cast: (@byte) array\storage)) != 0 || length(array) = 0U
+@@ -1155,8 +1292,12 @@
+             page:
+                 arena :@KernelArena state\arena
+                 size_t: rank := 0U, extent := 0U
++                instance :@KernelLmx 0
+                 if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis @rank @extent) != 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "elements needs a prefix ending before an axis")
++                    instance := InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array offset)
++                    if: instance = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "elements needs a prefix ending before an axis or a Structure")
++                    extent := length(instance)
+                 start :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "start")
+                 count :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "count")
+                 if: start > extent || count = 0U || count = (cast: (size_t) -1)
+@@ -1195,28 +1336,42 @@
+                     before :size_t rows\used
+                     LowerOut\text_word_to_int\add(rows "    element: ")
+                     LowerOut\text_number_to_int\write(rows index)
+-                    if: axis + 1U < rank
+-                        LowerOut\text_word_to_int\add(rows " axes")
+-                        InterpreterDebug\array_axis_text_to_int\axes(array axis + 1U rows)
++                    if: instance != 0
++                        InterpreterDebug\state_instance_index_text\describe(state array instance index rows)
+                     else:
+-                        if: offset > ((cast: (size_t) -1) - index) / extent
+-                            break
+-                        cell :size_t offset * extent + index
+-                        if: cell >= length(array) || array\storage = 0
+-                            break
+-                        if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
+-                            child :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\row(state array cell)
+-                            if: child = 0
+-                                LowerOut\text_word_to_int\add(rows " absent")
+-                            else:
+-                                LowerOut\text_word_to_int\add(rows " axes")
+-                                InterpreterDebug\array_axis_text_to_int\axes(child 0U rows)
++                        if: axis + 1U < rank
++                            LowerOut\text_word_to_int\add(rows " axes")
++                            InterpreterDebug\array_axis_text_to_int\axes(array axis + 1U rows)
+                         else:
+-                            value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element cell)
+-                            if: value = 0 || length(value) = 0U
++                            if: offset > ((cast: (size_t) -1) - index) / extent
++                                break
++                            cell :size_t offset * extent + index
++                            if: cell >= length(array) || array\storage = 0
+                                 break
+-                            LowerOut\text_word_to_int\add(rows " value ")
+-                            LowerOut\text_bytes_count_to_int\add(rows (cast: (@char) value\storage) length(value))
++                            if: Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) array))) != 0
++                                model :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array cell)
++                                if: model = 0
++                                    LowerOut\text_word_to_int\add(rows " absent")
++                                else:
++                                    LowerOut\text_word_to_int\add(rows " axes ")
++                                    LowerOut\text_number_to_int\write(rows length(model))
++                            else:
++                                if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
++                                    child :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\row(state array cell)
++                                    if: child = 0
++                                        LowerOut\text_word_to_int\add(rows " absent")
++                                    else:
++                                        LowerOut\text_word_to_int\add(rows " axes")
++                                        InterpreterDebug\array_axis_text_to_int\axes(child 0U rows)
++                                else:
++                                    if: Types\item_to_ref_lmx\numeric(kind) = 0 && InterpreterDebug\state_type_place\characters(state kind (cast: (@byte) array\storage) + cell * sizeof(@)) = 0
++                                        LowerOut\text_word_to_int\add(rows " absent")
++                                    else:
++                                        value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element cell)
++                                        if: value = 0 || length(value) = 0U
++                                            break
++                                        LowerOut\text_word_to_int\add(rows " value ")
++                                        LowerOut\text_bytes_count_to_int\add(rows (cast: (@char) value\storage) length(value))
+                     LowerOut\text_word_to_int\add(rows "\n")
+                     if: rows\used + text\used > 4032U
+                         rows\used := before
+@@ -1267,32 +1422,55 @@
+                 path :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\quoted(arena letter "path")
+                 if: root = 0 || path = 0 || length(path) > 1024U
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an Array and a path of indices are required")
+-                size_t: axis := 0U, offset := 0U
+-                array :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state root path @axis @offset)
++                size_t: axis := 0U, offset := 0U, member := 0U
++                array :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state root path @axis @offset @member)
+                 if: array = 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an index is outside the Array or a row is absent")
+                 leaf :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\leaf(state array)
+-                if: leaf = 0 || Types\item_to_ref_lmx\numeric(leaf) = 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "only numeric Array elements are accessible")
++                if: leaf = 0 || InterpreterDebug\state_array_to_ref_lmx\label(state array) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the Array has no readable element TYPE")
+                 if: writing = 0
++                    if: member != (cast: (size_t) -1)
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a field has no further axis")
+                     return: InterpreterDebug\state_letter_array_path_to_ref_lmx\page(state letter array path axis offset)
+                 shape :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state Records\value\type_of((cast: (@byte) array)))
+                 if: shape = 0 || axis != length(shape) || axis = 0U || offset >= length(array)
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs one index per axis")
+                 if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a const place is not written")
+-                target :@byte (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf)
+-                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                if: kind = 0 || kind != leaf
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the path ends before an element")
++                base :@byte (cast: (@byte) array\storage) + offset * Types\item\bytes(kind)
++                target :@byte base
++                instance :@KernelLmx 0
++                if: Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) array))) != 0
++                    instance := InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array offset)
++                    target := InterpreterDebug\state_instance_field\record(state instance member)
++                    if: target = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs a readable field of the Structure")
++                    if: InterpreterDebug\state_instance_record\fixed(state array instance member target) != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the field is const or immutable")
++                    leaf := Records\value\type_of(target)
++                is_text :int (cast: (int) (Types\item_to_ref_lmx\numeric(leaf) = 0))
++                if: is_text != 0 && InterpreterDebug\state_type_place\characters(state leaf target) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the element is not a text of this arena")
++                if: ModifierMarks\arena_address_to_int\guarded(arena base) != 0 || ModifierMarks\arena_address_to_int\guarded(arena target) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+                 seen_cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "seen")
+                 seen :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "seen")
+                 if: seen_cell = 0 || seen = 0 || seen_cell@ = 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs the typed value last seen")
+-                former :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                former :@KernelLmx 0
++                if: instance = 0
++                    former := Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                else:
++                    former := Printer\arena_record_part_to_ref_lmx\text(arena target Printer\part\value 0U)
+                 if: former = 0 || length(former) != length(seen) || Memory\left_right_count\compare(former\storage seen\storage length(seen)) != 0
+                     return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena former)
+-                seen_type :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) seen_cell@))
+-                if: seen_type != leaf
++                if: is_text != 0 && InterpreterDebug\state_input_to_ref_lmx\text(state seen_cell) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "seen needs a text")
++                if: is_text = 0 && Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) seen_cell@)) != leaf
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "seen has another TYPE than the element")
+                 supplied :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "value")
+                 given :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "value")
+@@ -1302,24 +1480,46 @@
+                 temp :@byte Records\arena_description_source\write(arena leaf 0)
+                 if: temp = 0
+                     return: 0
+-                words :@char InterpreterDebug\state_type_record_to_ref_char\put(state leaf temp supplied)
+-                if: words != 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
++                if: is_text != 0
++                    input :@KernelLmx InterpreterDebug\state_input_to_ref_lmx\text(state supplied)
++                    if: input = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a text without embedded zero bytes is required")
++                    owned :@KernelLmx Admission\arena_element_count\terminated(arena Types\arena_to_ref_lmx\character(arena) length(input))
++                    if: owned = 0
++                        return: 0
++                    if: length(input) != 0U
++                        Memory\destination_source_count\copy(owned\storage input\storage length(input))
++                    ((cast: (@@) temp))@ := owned\storage
++                else:
++                    words :@char InterpreterDebug\state_type_record_to_ref_char\put(state leaf temp supplied)
++                    if: words != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
+                 # Check the selected element again after conversion, before the only store.
+-                size_t: again_axis := 0U, again_offset := 0U
++                size_t: again_axis := 0U, again_offset := 0U, again_member := 0U
+                 if: stand != (fields\stands)@ || slot >= frame\used || (cast: (@@) frame\places\storage)[slot] != (cast: (@) record)
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place has changed")
+-                again :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state InterpreterDebug\state_record_to_ref_lmx\array(state record) path @again_axis @again_offset)
+-                if: again != array || again_axis != axis || again_offset != offset || InterpreterDebug\state_array_to_ref_lmx\kind(state again) != leaf || (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf) != target
++                again :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state InterpreterDebug\state_record_to_ref_lmx\array(state record) path @again_axis @again_offset @again_member)
++                if: again != array || again_axis != axis || again_offset != offset || again_member != member || InterpreterDebug\state_array_to_ref_lmx\kind(state again) != kind || (cast: (@byte) array\storage) + offset * Types\item\bytes(kind) != base
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the element has changed")
+-                current :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                if: instance != 0
++                    if: InterpreterDebug\state_array_offset_to_ref_lmx\instance(state again offset) != instance || InterpreterDebug\state_instance_field\record(state instance member) != target || Records\value\type_of(target) != leaf || InterpreterDebug\state_instance_record\fixed(state array instance member target) != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the field has changed")
++                if: is_text != 0 && InterpreterDebug\state_type_place\characters(state leaf target) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the text has changed")
++                current :@KernelLmx 0
++                if: instance = 0
++                    current := Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                else:
++                    current := Printer\arena_record_part_to_ref_lmx\text(arena target Printer\part\value 0U)
+                 if: current = 0 || length(current) != length(seen) || Memory\left_right_count\compare(current\storage seen\storage length(seen)) != 0
+                     return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena current)
+-                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                if: ModifierMarks\arena_address_to_int\guarded(arena base) != 0 || ModifierMarks\arena_address_to_int\guarded(arena target) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+                 now :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena temp Printer\part\value 0U)
+                 if: now = 0
+                     return: 0
++                if: length(former) + length(now) > 4032U
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the edit does not fit one response")
+                 text :@LowerText LowerOut\to_ref_text\new()
+                 if: text = 0
+                     return: 0

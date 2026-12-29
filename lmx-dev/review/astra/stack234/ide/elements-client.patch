@@ -1,0 +1,555 @@
+--- a/docs/com.mtk.map/lmx_commander/native/README.md
++++ b/docs/com.mtk.map/lmx_commander/native/README.md
+@@ -170,6 +170,8 @@
+ - **Ctrl+B** ставит или снимает точку на текущей строке редактора, **Ctrl+K** снимает все точки. До отладки они принадлежат вкладке. На паузе эти клавиши работают и в запущенном снимке по **Ctrl+R**. Если редактор уже изменён, его отметки относятся к следующему запуску. Вкладка и снимок вмещают до 96 отметок каждый. Строка комментария или пустая строка без исполнимой позиции получает пометку об этом в отладчике.
+ - **U** продолжает до точки или завершения программы. **P** запрашивает ручную паузу и во время такого ожидания. При наличии отметок **C** тоже ждёт ближайшую остановку. Каждый проход цикла снова проверяет те же точки.
+ - Выберите массив стрелками и нажмите **Enter**. Ещё одно нажатие на строке открывает следующую ось. Индексы начинаются с нуля. **PgUp** и **PgDn** переключают страницы по 32 элемента, **Backspace** поднимает на уровень выше. **O** возвращает обновлённый список вызовов. У числового элемента действуют те же клавиши изменения, что у обычного числа.
++- Для элемента-структуры **Enter** открывает список полей. Выберите поле по имени. Для числового поля действуют клавиши изменения числа. Если поле помечено как доступное только для чтения, редактор не откроется.
++- В массиве строк или на строковом поле **Enter** начинает замену текста. Вводите текст без внешних кавычек. Кавычки, фигурные скобки и обратная косая черта внутри текста передаются буквально. **Backspace** сразу после открытия очищает строку, в процессе ввода стирает один символ UTF-8. **Enter** сохраняет замену, **Esc** отменяет ввод. После записи **Ctrl+Z** возвращает прежнее значение, пока оно доступно на этой странице и исполнитель подтверждает, что запись остаётся последней. Файлы исходного текста при этом не меняются.
+ - В остановленном вызове выберите число стрелками. **Enter** открывает ввод, **I** задаёт шаг, **+**, **−** и колёсико над числом меняют его на этот шаг. **Ctrl+Z** отменяет последнюю запись в этой точке остановки, если значение сохранилось. Для текущей команды **Ctrl+R** открывает исходную строку в запущенном снимке по диапазону байтов, который вернул исполнитель.
+
+ Внутренний вызов `--run -N` читает из канала ровно N байтов исходного текста до конца ввода. При обрыве канала или лишних байтах программа не запускается. Для обычного запуска из командной строки используйте имя файла.
+--- a/docs/com.mtk.map/lmx_commander/native/port_ide_view.h
++++ b/docs/com.mtk.map/lmx_commander/native/port_ide_view.h
+@@ -14,6 +14,8 @@
+ typedef struct {
+     unsigned long long call;
+     char *name, *type, *raw, *step;
++    /* A field keeps its ordinal as name for the request path. */
++    char *field;
+     /* A call header has no type. A place with no value has an empty raw. */
+     int editable, array, slot, readable, writable;
+ } NcViewRow;
+@@ -36,7 +38,7 @@
+     NcViewPage asked;
+     int selected, editing, replace, keep_note;
+     int pending, undo, undoing; /* one-based row references; zero is absent */
+-    char input[128], proposed[128], former[128], written[128];
++    char input[4096], proposed[128], former[4096], written[4096];
+     char title[384], note[768], line[1024], request[16384];
+ } nc_view;
+
+@@ -72,6 +74,34 @@
+ static NcViewRow *nc_view_row(int i) {
+     return i >= 0 && i < nc_view_count() ? &nc_view.report.rows[i] : NULL;
+ }
++static const char *nc_view_label(const NcViewRow *r) {
++    return r->field ? r->field : r->name;
++}
++static int nc_view_text(const NcViewRow *r) {
++    return r->type && !strcmp(r->type,"text");
++}
++/* Encode the contents of a quoted LMX string. Opening braces cannot
++   introduce a Mix mark here. No partial input is sent. */
++static int nc_view_encode(char *out, size_t size, const char *s) {
++    size_t n=0;
++    for (; *s; ++s) {
++        unsigned c=(unsigned char)*s;
++        if (c<32 || c==127 || c=='{') {
++            if (n+4>=size) return 0;
++            snprintf(out+n,5,"\\%03o",c);
++            n+=4;
++        } else {
++            if (c=='"' || c=='\\') {
++                if (n+2>=size) return 0;
++                out[n++]='\\';
++            }
++            if (n+1>=size) return 0;
++            out[n++]=*s;
++        }
++    }
++    out[n]=0;
++    return 1;
++}
+ static char *nc_view_line(int i) {
+     NcViewRow *r = nc_view_row(i);
+     if (!r) return "";
+@@ -82,7 +112,7 @@
+         snprintf(nc_view.line,sizeof(nc_view.line),"#%llu  %s  [%s]",
+                  r->call,*r->name ? r->name : "R0",r->raw);
+     } else {
+-        snprintf(nc_view.line,sizeof(nc_view.line),"  %s :%s  %s%s",r->name,r->type,
++        snprintf(nc_view.line,sizeof(nc_view.line),"  %s :%s  %s%s",nc_view_label(r),r->type,
+                  *r->raw ? r->raw : "(no value)",*r->raw && !r->editable ? "  (read only)" : "");
+     }
+     return nc_view.line;
+@@ -113,22 +143,38 @@
+ }
+ static int nc_view_hit(int i, int x) {
+     NcViewRow *r = nc_view_row(i);
+-    if (!r || !r->editable || x < 0) return 0;
++    if (!r || !r->editable || nc_view_text(r) || x < 0) return 0;
+     /* "  name :type  value". Types and numeric spellings, including
+        the Writer's quoted char escapes, are ASCII. */
+-    size_t prefix = 6 + strlen(r->name) + strlen(r->type);
++    size_t prefix = 6 + strlen(nc_view_label(r)) + strlen(r->type);
+     if (prefix >= sizeof(nc_view.line)-1) return 0;
+-    int at = x - (6 + nc_view_cells(r->name) + (int)strlen(r->type));
++    int at = x - (6 + nc_view_cells(nc_view_label(r)) + (int)strlen(r->type));
+     return at >= 0 && (size_t)at < strlen(r->raw) &&
+            prefix + (size_t)at < sizeof(nc_view.line)-1;
+ }
+ static char *nc_view_note(void) {
+     NcViewRow *r = nc_view_row(nc_view.selected);
++    if (nc_view.editing && r && nc_view_text(r)) {
++        char text[512];
++        const char *tail=nc_view.input;
++        size_t size=strlen(tail);
++        if (size>80) {
++            tail+=size-80;
++            while (((unsigned char)*tail&192)==128) ++tail;
++        }
++        nc_view_encode(text,sizeof(text),tail);
++        snprintf(nc_view.note,sizeof(nc_view.note),"Text: %s%s%s%s   Enter OK   Esc Cancel",
++                 nc_view.replace ? "[" : "",tail==nc_view.input ? "" : "...",
++                 text,nc_view.replace ? "]" : "_");
++        return nc_view.note;
++    }
+     if (nc_view.editing && r) {
+-        snprintf(nc_view.note,sizeof(nc_view.note),"%s: %s%s%s   Enter OK   Esc Cancel",
++        snprintf(nc_view.note,sizeof(nc_view.note),"%s: %s%.127s%s   Enter OK   Esc Cancel",
+                  nc_view.editing == 1 ? "Value" : "Step",nc_view.replace ? "[" : "",
+                  nc_view.input,nc_view.replace ? "]" : "_");
+     }
++    if (!*nc_view.note && r && r->editable && nc_view_text(r))
++        return "Enter Text   ^Z Undo   PgUp/PgDn   Backspace Up";
+     if (!*nc_view.note && nc_view_paged())
+         return r && r->editable ? "Enter Value   +/- Wheel   PgUp/PgDn   Backspace Up" :
+                r && r->array ? "Enter Open   PgUp/PgDn   Backspace Up" : "Read only   PgUp/PgDn   Backspace Up";
+@@ -184,6 +230,21 @@
+     *to = 0;
+     return 1;
+ }
++/* Unquote exactly once after decoding the NcApi envelope. Keep the
++   original spelling in the row so control bytes stay printable. */
++static int nc_view_value(const NcViewRow *r, const char *raw, char *out) {
++    if (!nc_view_text(r)) {
++        nc_num_show(r->type,raw,out,128);
++        return !!*out;
++    }
++    if (!raw || strlen(raw)>4*4095+2) return 0;
++    char *copy=malloc(strlen(raw)+1);
++    if (!copy) return 0;
++    int ok=nc_view_unquote(strcpy(copy,raw)) && strlen(copy)<sizeof(nc_view.input);
++    if (ok) strcpy(out,copy);
++    free(copy);
++    return ok;
++}
+ static char *nc_view_field(char **cursor, const char *field) {
+     char *s = *cursor;
+     size_t len = strlen(field);
+@@ -208,7 +269,7 @@
+         if (quote) {
+             if (*s == '\\' && s[1]) ++s;
+             else if (*s == quote) quote = 0;
+-        } else if (*s == '"' || *s == '\'') quote = *s;
++        } else if (*s == '"' || *s == '\'' || *s == '`') quote = *s;
+         else if (!depth && *s == separator) break;
+         else if (*s == '(' || *s == '[') ++depth;
+         else if (*s == ')' || *s == ']') {
+@@ -336,6 +397,7 @@
+     for (i=0; i<r->count; ++i) {
+         NcViewRow *row = &r->rows[i];
+         if (row->call == old->call && !strcmp(row->name,old->name) &&
++            !strcmp(nc_view_label(row),nc_view_label(old)) &&
+             (!row->type ? !old->type : old->type && !strcmp(row->type,old->type))) return i;
+     }
+     return -1;
+@@ -349,10 +411,10 @@
+         found = nc_view_find(fresh,nc_view_row(nc_view.undo-1));
+         nc_view.undo = found+1;
+         if (found >= 0) {
+-            char seen[128];
++            char seen[sizeof(nc_view.written)];
+             NcViewRow *row = &fresh->rows[found];
+-            nc_num_show(row->type,row->raw,seen,sizeof(seen));
+-            if (strcmp(seen,nc_view.written)) nc_view.undo = 0;
++            if (!row->editable || !nc_view_value(row,row->raw,seen) || strcmp(seen,nc_view.written))
++                nc_view.undo = 0;
+         }
+     }
+     for (i=0; i<nc_view_count(); ++i) {
+@@ -369,7 +431,9 @@
+     if (!selected || !selected->type || chosen < 0 ||
+         (fresh->count && nc_view.report.count && fresh->rows[0].call != nc_view.report.rows[0].call)) {
+         chosen = 0;
+-        for (i=1; i<fresh->count && fresh->rows[i].type; ++i)
++        /* A page starts at element zero. Only a call report starts
++           with a header at row zero. */
++        for (i=fresh->page.call ? 0 : 1; i<fresh->count && fresh->rows[i].type; ++i)
+             if (fresh->rows[i].editable || fresh->rows[i].readable) { chosen=i; break; }
+     }
+     nc_view_free(&nc_view.report);
+@@ -387,20 +451,29 @@
+ }
+ static int nc_view_ack(unsigned long long stand, char *former, char *value) {
+     NcViewRow *row = nc_view_row(nc_view.pending-1);
+-    if (!row || !row->editable || !value || stand != nc_view.report.stand)
++    if (!row || !row->editable || !former || !value || stand != nc_view.report.stand)
+         return nc_view_error("Unexpected debugger write reply");
+-    nc_num_show(row->type,former,nc_view.former,sizeof(nc_view.former));
+-    nc_num_show(row->type,value,nc_view.written,sizeof(nc_view.written));
+-    if (!*nc_view.former || !*nc_view.written)
++    nc_view.undo=0;
++    if (!nc_view_value(row,former,nc_view.former) || !nc_view_value(row,value,nc_view.written))
+         return nc_view_error("Unexpected debugger value");
+-    snprintf(nc_view.note,sizeof(nc_view.note),"%s: %s -> %s -> %s",
+-             row->name,nc_view.former,nc_view.proposed,nc_view.written);
++    if (nc_view_text(row))
++        snprintf(nc_view.note,sizeof(nc_view.note),"%s: %s -> %s",nc_view_label(row),former,value);
++    else
++        snprintf(nc_view.note,sizeof(nc_view.note),"%s: %.127s -> %s -> %.127s",
++                 nc_view_label(row),nc_view.former,nc_view.proposed,nc_view.written);
+     nc_view.undo = nc_view.undoing ? 0 : nc_view.pending;
+     nc_view.keep_note = 1;
+     nc_view.pending = nc_view.undoing = 0;
+     return 3;
+ }
+
++static char *nc_view_part(char **rest) {
++    char *part=*rest, *end=nc_view_until(part,',');
++    if (!end || !*end) return NULL;
++    *end=0;
++    *rest=end+1;
++    return nc_view_type(nc_view_trim(part));
++}
+ /* Each page is an observation of one activation and one array slot.
+    Keep its full prefix even if it is empty. Only expose values belonging
+    to this request, with contiguous indices and a checked next cursor. */
+@@ -450,10 +523,19 @@
+         } else if (!strcmp(kind,"absent")) {
+             row->type=type;
+             row->writable=0;
+-        } else if (!strcmp(kind,"value")) {
+-            NcEditNumber n;
++        } else if (!strcmp(kind,"value") || !strcmp(kind,"field")) {
+             row->type=type;
+-            row->editable=page->writable && nc_num_parse(type,row->raw,&n);
++            if (!strcmp(kind,"field")) {
++                row->field=nc_view_part(&raw);
++                row->type=nc_view_part(&raw);
++                char *write=nc_view_part(&raw);
++                if (!row->field || !*row->field || !row->type || !*row->type ||
++                    !write || (strcmp(write,"0") && strcmp(write,"1"))) return 0;
++                row->writable=page->writable && *write=='1';
++                row->raw=nc_view_trim(raw);
++            }
++            char seen[sizeof(nc_view.input)];
++            row->editable=row->writable && nc_view_value(row,row->raw,seen);
+         } else return 0;
+         p+=strspn(p," \t\r\n,");
+     }
+@@ -585,6 +667,27 @@
+     NcViewRow *r = nc_view_row(index);
+     NcEditNumber n;
+     char plain[128];
++    if (r && r->editable && nc_view_text(r) && nc_view_paged()) {
++        NcViewPage page=nc_view.report.page;
++        char before[sizeof(nc_view.request)], after[sizeof(nc_view.request)];
++        if (!nc_view_descend(&page,r->name) ||
++            !nc_view_encode(before,sizeof(before),seen) || !nc_view_encode(after,sizeof(after),value)) {
++            nc_view_error("Cannot encode text element");
++            return NULL;
++        }
++        int size=snprintf(nc_view.request,sizeof(nc_view.request),
++            "message:\n    op: \"debug\"\n    action: \"writeElement\"\n    stand: %llu\n"
++            "    call: %llu\n    slot: %d\n    path: \"%s\"\n    type: \"text\"\n"
++            "    seen: \"%s\"\n    value: \"%s\"\n\n",
++            nc_view_stand(),r->call,r->slot,page.path,before,after);
++        if (size<0 || (size_t)size>=sizeof(nc_view.request)) {
++            nc_view_error("Text exceeds debugger message size");
++            return NULL;
++        }
++        nc_view.pending=index+1;
++        nc_view.undoing=undo;
++        return nc_view.request;
++    }
+     if (!r || !r->editable || !nc_num_parse(NULL,value,&n)) {
+         nc_view_error("Enter a number");
+         return NULL;
+@@ -649,8 +752,41 @@
+         return nc_view_route(page,0);
+     }
+     if (!r || !r->editable) return NULL;
+-    char seen[128], next[128];
+-    nc_num_show(r->type,r->raw,seen,sizeof(seen));
++    char seen[sizeof(nc_view.input)], next[128];
++    if (!nc_view_value(r,r->raw,seen)) return NULL;
++    if (nc_view_text(r)) {
++        if (!nc_view.editing) {
++            if (k==13) {
++                nc_view.editing=nc_view.replace=1;
++                strcpy(nc_view.input,seen);
++            }
++            return NULL;
++        }
++        size_t len=strlen(nc_view.input);
++        if (k==13) {
++            nc_view.editing=0;
++            return nc_view_write(nc_view.selected,seen,nc_view.input,0);
++        }
++        if (k==8) {
++            if (nc_view.replace) len=0;
++            if (len) {
++                --len;
++                while (len && ((unsigned char)nc_view.input[len]&192)==128) --len;
++            }
++            nc_view.input[len]=0;
++            nc_view.replace=0;
++        } else if (text && *text && (k==2000 || (k>=32 && k<127))) {
++            size_t bytes=strlen(text);
++            if (nc_view.replace) len=0;
++            if (bytes>=sizeof(nc_view.input)-len) {
++                nc_view_error("Text exceeds 4095 bytes");
++                return NULL;
++            }
++            memcpy(nc_view.input+len,text,bytes+1);
++            nc_view.replace=0;
++        }
++        return NULL;
++    }
+     if (nc_view.editing) {
+         size_t len = strlen(nc_view.input);
+         if (k == 13) {
+@@ -671,7 +807,7 @@
+         } else if (k > 0 && k < 128 && strchr("0123456789+-,.eE",k)) {
+             if (nc_view.replace) len=0;
+             nc_view.replace = 0;
+-            if (len+1 < sizeof(nc_view.input)) {
++            if (len+1 < sizeof(nc_view.proposed)) {
+                 nc_view.input[len]=(char)k;
+                 nc_view.input[len+1]=0;
+             }
+--- a/docs/com.mtk.map/lmx_commander/native/script.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/script.lm2
+@@ -300,11 +300,19 @@
+                     return: -1
+             seen :c.NcEditNumber sys.c\zero(c.NcEditNumber)
+             value :c.NcEditNumber sys.c\zero(c.NcEditNumber)
++            # A string may be empty. Preserve its actual bytes and pass both
++            # copies through the same typed Exchange as scalar edits.
++            before :@char 0
++            after :@char 0
++            strings :int 0
+             if: page = 0
+                 kind :@char NcApi\scalar\text(msg "type")
+-                before :@char NcApi\scalar\text(msg "seen")
+-                after :@char NcApi\scalar\text(msg "value")
+-                if: kind = 0 || before = 0 || after = 0 || c.nc_num_parse(kind before @seen) = 0 || c.nc_num_parse(0 after @value) = 0
++                before := AgentTools.field\text(msg "seen")
++                after := AgentTools.field\text(msg "value")
++                if: kind = 0 || before = 0 || after = 0 || c.strlen(before) > 4095U || c.strlen(after) > 4095U
++                    return: -1
++                strings := array && c.strcmp(kind "text") = 0
++                if: strings = 0 && (c.nc_num_parse(kind before @seen) = 0 || c.nc_num_parse(0 after @value) = 0)
+                     return: -1
+             q :@ExchangeAsk letter\begin(action stand (cast: (size_t) (7 + array)))
+             Exchange\ask_type_place\given(q "int" @frame)
+@@ -323,9 +331,15 @@
+                 Exchange\ask_type_place\given(q "int" @count)
+                 Exchange\ask_label\named(q "count")
+             else:
+-                Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@seen)) c.nc_num_data(@seen))
++                if: strings
++                    Exchange\ask_text_count\given(q before c.strlen(before))
++                else:
++                    Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@seen)) c.nc_num_data(@seen))
+                 Exchange\ask_label\named(q "seen")
+-                Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@value)) c.nc_num_data(@value))
++                if: strings
++                    Exchange\ask_text_count\given(q after c.strlen(after))
++                else:
++                    Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@value)) c.nc_num_data(@value))
+                 Exchange\ask_label\named(q "value")
+             return: sender\postit(q)
+         dispatch:
+--- a/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c
++++ b/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c
+@@ -147,6 +147,73 @@
+                        "length: 0\nnext: 0\nelements: ()")==1);
+     assert(!nc_view_count() && strstr(nc_view_key(8,NULL),"observe"));
+     nc_view_reset();
+-    puts("PASS IDE view, calls, exact value, step, wheel, refusal, undo and stale value");
++    /* The additional field index travels as a numeric path component.
++       The displayed label never selects a field on the owner's behalf. */
++#define MIXED "outcome: standing\nstand: 9\ncalls: call(number(1), method(M), at(2), places(" \
++              "xs :[2]Model, array: slot 0 name xs type structure axes 2 read 1 write 1," \
++              "labels :[]@char, array: slot 1 name labels type text axes 2 read 1 write 1))"
++    assert(accept_text(MIXED)==1);
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"slot: 0"));
++    assert(accept_text("outcome: standing\nstand: 9\ncall: 1\nslot: 0\npath: \"\"\ntype: structure\n"
++                       "length: 2\nnext: 2\nelements: element(0, axes, 3) element(1, axes, 3)")==1);
++    nc_view_select(1);
++    assert(strstr(nc_view_key(13,NULL),"path: \"1\""));
++#define FIELDS(n,msg) "outcome: standing\nstand: 9\ncall: 1\nslot: 0\npath: \"1\"\ntype: structure\n" \
++                      "length: 3\nnext: 3\nelements: element(0, field, n, `int`, 1, " n ") " \
++                      "element(1, field, `msg`, text, 1, " msg ") element(2, field, m, `int`, 0, 4)"
++#define INITIAL "\"Ж, )\\\"x\\\"\\n\""
++    assert(accept_text(FIELDS("7",INITIAL))==1 && nc_view_selected()==0);
++    assert(strstr(nc_view_line(0),"n :int  7") && strstr(nc_view_line(1),"msg :text  " INITIAL));
++    assert(strstr(nc_view_line(2),"read only"));
++    nc_view_select(2);
++    assert(!nc_view_key(13,NULL) && !nc_view_editing());
++    nc_view_select(0);
++    req=nc_view_key('+',NULL);
++    assert(req && strstr(req,"path: \"1,0\"") && strstr(req,"value: \"8\""));
++    assert(accept_text("outcome: standing\nstand: 9\nformer: 7\nvalue: 8")==3);
++    assert(nc_view_refresh() && accept_text(FIELDS("8",INITIAL))==1);
++    nc_view_select(1);
++    assert(!nc_view_key(1203,NULL) && !nc_view_key('I',NULL) && !nc_view_editing());
++    nc_view_key(13,NULL);
++    assert(nc_view_editing() && strstr(nc_view_note(),"Ж, )"));
++    nc_view_key(2000,"友");
++    nc_view_key(2000,"é");
++    nc_view_key(8,NULL);
++    assert(!strcmp(nc_view.input,"友"));
++    type_text("{\"}\\");
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"type: \"text\"") && strstr(req,"path: \"1,1\""));
++    assert(strstr(req,"seen: \"Ж, )\\\"x\\\"\\012\"") && strstr(req,"value: \"友\\173\\\"}\\\\\""));
++#define NEW_TEXT "\"友\\173\\\"}\\\\\""
++    assert(accept_text("outcome: standing\nstand: 9\nformer: " INITIAL "\nvalue: " NEW_TEXT)==3);
++    assert(nc_view_refresh() && accept_text(FIELDS("8",NEW_TEXT))==1);
++    req=nc_view_key(26,NULL);
++    assert(req && strstr(req,"path: \"1,1\"") && strstr(req,"value: \"Ж, )\\\"x\\\"\\012\""));
++    assert(accept_text("outcome: standing\nstand: 9\nformer: " NEW_TEXT "\nvalue: " INITIAL)==3);
++    assert(nc_view_refresh() && accept_text(FIELDS("8",INITIAL))==1);
++    assert(nc_view_selected()==1 && !nc_view_key(26,NULL));
++    assert(accept_text(MIXED)==1);
++    nc_view_select(2);
++    assert(strstr(nc_view_key(13,NULL),"slot: 1"));
++#define STRINGS(s) "outcome: standing\nstand: 9\ncall: 1\nslot: 1\npath: \"\"\ntype: text\n" \
++                   "length: 2\nnext: 2\nelements: element(0, value, " s ") element(1, absent)"
++    assert(accept_text(STRINGS("\"\""))==1 && nc_view_selected()==0);
++    assert(!nc_view_key(13,NULL) && nc_view_editing());
++    type_text("p+s");
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"path: \"0\"") && strstr(req,"seen: \"\"") && strstr(req,"value: \"p+s\""));
++    assert(accept_text("outcome: standing\nstand: 9\nformer: \"\"\nvalue: \"p+s\"")==3);
++    assert(nc_view_refresh() && accept_text(STRINGS("\"p+s\""))==1);
++    nc_view_key(13,NULL);
++    nc_view_key(8,NULL);
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"value: \"\""));
++    assert(accept_text("outcome: refused\ndiagnostic: \"changed\"\nvalue: \"P\"")==-1);
++    assert(!nc_view_key(26,NULL));
++    assert(nc_view_refresh() && accept_text(STRINGS("\"a\\000b\""))==1);
++    assert(!nc_view_key(13,NULL) && !nc_view_editing());
++    nc_view_reset();
++    puts("PASS IDE view, calls, exact value, step, wheel, refusal, undo, stale value, text and structure fields");
+     return 0;
+ }
+--- a/docs/com.mtk.map/lmx_commander/native/tests/ide-breaks.sh
++++ b/docs/com.mtk.map/lmx_commander/native/tests/ide-breaks.sh
+@@ -106,3 +106,81 @@
+ pid=
+ [ "$rc" = 8 ] && [ "$(cat out)" = 8 ] && [ ! -s err ] || fail "expected exit 8, got $rc"
+ echo 'PASS IDE plain debug startup, next, continue and exit 8'
++
++# With an actual EDIT in every category, the result must use the bytes
++# of the two new strings and the changed field of only the second model.
++cat >snapshot <<'LMX'
++Worker:
++    Model:
++        n :int 7
++        msg :@char "Old"
++        m :int 4
++        const: m
++    return: int
++    calc:
++        labels :[]@char ["Red" "blue" "" 0]
++        xs :[2]Model
++LMX
++first=$(wc -c <snapshot)
++cat >>snapshot <<'LMX'
++        return: xs[0]\n + xs[1]\n + (cast: (int) c.strlen(labels[1])) + (cast: (int) c.strlen(xs[1]\msg))
++LMX
++last=$(wc -c <snapshot)
++cat >>snapshot <<'LMX'
++return: Worker\calc()
++LMX
++printf '\0005 %s %s' "$first" "$last" >>snapshot
++count=$(wc -c <snapshot)
++timeout 120 "$app" --run "-m$count:p$id" <snapshot >out 2>err &
++pid=$!
++while [ ! -p api/reply ]; do kill -0 "$pid" 2>/dev/null || fail "no channel"; sleep .05; done
++request current
++has 'run: 5'
++request untilBreak
++has 'stand: 2'
++has 'reason: breakpoint'
++call=$(sed -n 's/.*calls: call(number(\([0-9][0-9]*\)),.*/\1/p' response)
++[ -n "$call" ] || fail "missing activation"
++page() { request elements 'stand: 2' "call: $call" "slot: $1" "path: \"$2\"" 'start: 0' 'count: 32'; }
++edit() { request writeElement 'stand: 2' "call: $call" "slot: $1" "path: \"$2\"" "type: \"$3\"" "seen: \"$4\"" "value: \"$5\""; }
++page 0 ''
++has 'element(1, value, \"blue\")'
++edit 0 1 text blue 'Ж!'
++# The C locale emits the same UTF-8 bytes as three-digit octal escapes.
++label='Ж!'
++if grep -Fq '\320\226!' response; then label='\320\226!'; fi
++has 'value: \"'"$label"'\"'
++edit 0 1 text blue stale
++has 'outcome: refused'
++edit 0 2 text '' 'a\173b}c\"d\\e'
++has 'outcome: standing'
++edit 0 2 text 'a\173b}c\"d\\e' ''
++has 'value: \"\"'
++page 0 ''
++has 'element(0, value, \"Red\") element(1, value, \"'"$label"'\") element(2, value, \"\")'
++page 1 ''
++has 'element(1, axes,'
++page 1 1
++has 'element(0, field, n, `int`, 1, 7)'
++has 'element(1, field, msg, text, 1, \"Old\")'
++edit 1 1,0 int 7 42
++has 'value: 42'
++edit 1 1,1 text Old ok
++has 'value: \"ok\"'
++edit 1 1,2 int 4 9
++has 'outcome: refused'
++page 1 1
++has 'element(0, field, n, `int`, 1, 42)'
++has 'element(1, field, msg, text, 1, \"ok\")'
++has 'element(2, field, m, `int`, 0, 4)'
++page 1 0
++has 'element(0, field, n, `int`, 1, 7)'
++has 'element(1, field, msg, text, 1, \"Old\")'
++request untilBreak
++has 'outcome: finished'
++has 'value: 54'
++rc=0
++wait "$pid" || rc=$?
++pid=
++[ "$rc" = 54 ] && [ "$(cat out)" = 54 ] && [ ! -s err ] || fail "expected exit 54, got $rc"
++echo 'PASS IDE empty and UTF-8 strings, structure fields, immutable neighbours and exit 54'
+--- a/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2
+@@ -185,4 +185,26 @@
+             Panels.expect\that(Panels.file\same("Left/zzz.lmx" matrix) "An array write changed the file" name)
+             check.screen\step("\033OS\033" "DISCARD CHANGES")
+             check.screen\step("y" "zzz.lmx")
++            # Numeric and string fields use the same page and pause. The
++            # new result reads both strings in the running program.
++            mixed :@char "Worker:\n    Model:\n        n :int 7\n        msg :@char \"Old\"\n        m :int 4\n        const: m\n    return: int\n    calc:\n        labels :[]@char [\"Red\" \"blue\" \"\" 0]\n        xs :[2]Model\n        return: xs[0]\\n + xs[1]\\n + (cast: (int) c.strlen(labels[1])) + (cast: (int) c.strlen(xs[1]\\msg))\nreturn: Worker\\calc()\n"
++            if: Panels.file\put("Left/zzz.lmx" mixed) = 0
++                return: 1
++            check.screen\step("\033[F\033y\033[F\033[A\033[A\033[A\r" "labels :[]@char")
++            check.screen\step("\033[B\033[B\033[B\033[B\033[B\033[B\033[B\033[B\033[B\033[B\002" "[Breakpoint]")
++            PseudoTerminal.timed\wait("\004\033[20~" "Paused #1" 1 60000U)
++            check.screen\step("u" "Paused #2")
++            check.screen\step("\r" "slot 0 []")
++            check.line\has(0 "1 :text  \"blue\"")
++            check.screen\step("\033[B\rЖ!\r" "1 :text  \"Ж!\"")
++            check.screen\step("\032" "1 :text  \"blue\"")
++            check.screen\step("\rЖ!\r" "1 :text  \"Ж!\"")
++            check.screen\step("o" "Paused #2")
++            check.screen\step("\033[B\r" "slot 1 []")
++            check.screen\step("\033[B\r" "slot 1 [1]")
++            check.screen\step("\r42\r" "n :int  42")
++            check.screen\step("\033[B\rok\r" "msg :text  \"ok\"")
++            check.line\has(0 "m :int  4  (read only)")
++            PseudoTerminal.timed\wait("u" "[exit 54]" 1 60000U)
++            Panels.expect\that(Panels.file\same("Left/zzz.lmx" mixed) "A field write changed the file" name)
+             return: check.terminal\close()

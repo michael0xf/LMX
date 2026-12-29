@@ -1,0 +1,17 @@
+--- a/third_party/lmx_c99_compact/vendor/sqlite3/lmx_sqlite3.c
++++ b/third_party/lmx_c99_compact/vendor/sqlite3/lmx_sqlite3.c
+@@ -30,3 +30,14 @@
+ #define SQLITE_MEMORY_BARRIER lmx_barrier()
+ #endif
+ #include "sqlite3.c"
++#if defined(_WIN32) && defined(__TINYC__)
++/* Keep the SQLite lock substitutions local. The mailbox below the include
++   passes the real SRWLOCK to SleepConditionVariableSRW. */
++#undef SRWLOCK
++#undef InitializeSRWLock
++#undef AcquireSRWLockExclusive
++#undef TryAcquireSRWLockExclusive
++#undef ReleaseSRWLockExclusive
++#undef GetFileSizeEx
++#undef GetTickCount64
++#endif

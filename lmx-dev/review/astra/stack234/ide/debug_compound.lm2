@@ -1,0 +1,148 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stddef.h>"
+Active:
+    Model:
+        n :int 7
+        msg :@char "Old"
+        m :int 4
+        const: m
+    return: int
+    run:
+        labels :[]@char ["Red" "blue" "" 0]
+        xs :[2]Model
+        const: locked :[1]@char ["kept"]
+        const: kept :[1]Model
+        alias :@char labels[1]
+        if: Inspect\run() != 0
+            return: 18
+        if: xs[0]\m != 4 || xs[1]\m != 4 || Model\n != 7
+            return: 13
+        if: alias[0] != 'b'
+            return: 14
+        return: xs[0]\n + xs[1]\n
+Inspect:
+    import: @layout
+    return: int
+    run:
+        item :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+        state :@InterpreterState arena\interpreting
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+        if: state = 0 || fields = 0 || fields\stands = 0
+            return: 1
+        (fields\stands)@ := 1U
+        shown :@KernelLmx InterpreterDebug\state_to_ref_lmx\observed(state)
+        if: shown = 0
+            return: 3
+        text :@KernelLmx sys.toLmx(shown)
+        c.printf("report: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"Red\") element(1, value, \"blue\") element(2, value, \"\") element(3, absent)") != 0
+            return: 4
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, axes, 4) element(1, axes, 4)") != 0
+            return: 5
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 0\ncount: 5\n" 0 "element(0, field, n, `int`, 1, 7)") != 0
+            return: 6
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 1\ncount: 1\n" 0 "element(1, field, msg, text, 1, \"Old\")") != 0
+            return: 7
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 2\ncount: 5\n" 0 "element(2, field, m, `int`, 0, 4) element(3, absent)") != 0
+            return: 8
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"blue\"\nvalue: \"abc\"\n" 1 "value: \"abc\"") != 0
+            return: 9
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 7\nvalue: 42\n" 1 "value: 42") != 0
+            return: 10
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"Old\"\nvalue: \"new\"\n" 1 "value: \"new\"") != 0
+            return: 11
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"blue\"\nvalue: \"x\"\n" 1 "holds another value") != 0
+            return: 12
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 7\nvalue: 75\n" 1 "holds another value") != 0
+            return: 13
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"Old\"\nvalue: \"wrong\"\n" 1 "holds another value") != 0
+            return: 14
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,2\"\nseen: 4\nvalue: 27\n" 1 "const") != 0
+            return: 15
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42\nvalue: \"x\"\n" 1 "refused") != 0
+            return: 16
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42U\nvalue: 12\n" 1 "refused") != 0
+            return: 17
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"new\"\nvalue: \"B\\000C\"\n" 1 "refused") != 0
+            return: 18
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"abc\"\nvalue: 0\n" 1 "refused") != 0
+            return: 19
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"2\"\nseen: \"\"\nvalue: \"строка\"\n" 1 "value: \"строка\"") != 0
+            return: 20
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"0\"\nseen: \"Red\"\nvalue: \"\"\n" 1 "value: \"\"") != 0
+            return: 21
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"3\"\nseen: 0\nvalue: \"bad\"\n" 1 "refused") != 0
+            return: 22
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
+            return: 23
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,3\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
+            return: 24
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,4\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
+            return: 25
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0,0\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
+            return: 26
+        if: Check\run("stand: 2\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42\nvalue: 11\n" 1 "another stand") != 0
+            return: 27
+        if: Check\run("stand: 1\ncall: 1\nslot: 2\npath: \"0\"\nseen: \"kept\"\nvalue: \"bad\"\n" 1 "const") != 0
+            return: 28
+        if: Check\run("stand: 1\ncall: 1\nslot: 3\npath: \"0,0\"\nseen: 7\nvalue: 11\n" 1 "const") != 0
+            return: 29
+        # The values must outlive every message and the collection of
+        # temporaries. One existing pointer still holds the former string.
+        if: Turn\item_now_body_status\finish(item Clock\ulong\now() 0) != 0
+            return: 40
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"\") element(1, value, \"abc\") element(2, value, \"строка\") element(3, absent)") != 0
+            return: 30
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 0\ncount: 5\n" 0 "element(0, field, n, `int`, 1, 42) element(1, field, msg, text, 1, \"new\")") != 0
+            return: 31
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"0\"\nstart: 0\ncount: 5\n" 0 "element(1, field, msg, text, 1, \"Old\")") != 0
+            return: 32
+        if: Check\run("stand: 1\ncall: 1\nslot: 2\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"kept\")") != 0
+            return: 33
+        held :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) state\frame\caller\places\storage))[1])
+        if: ModifierMarks\address_to_ref\given(held\storage) = 0
+            return: 41
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"0,0\"\nseen: 7\nvalue: 44\n" 1 "immutable") != 0
+            return: 34
+        return: 0
+Check:
+    import: @layout
+    msg :@char
+    editing :int
+    expected :@char
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        letter :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena msg)
+        response :@KernelLmx InterpreterDebug\state_letter_array_to_ref_lmx\elements(arena\interpreting letter editing)
+        if: response = 0
+            return: 1
+        text :@KernelLmx sys.toLmx(response)
+        c.printf("answer: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        buf :[8192]char
+        if: length(text) >= 8192U
+            return: 2
+        Memory\destination_source_count\copy(@buf[0] text\storage length(text))
+        buf[length(text)] := 0
+        return: (cast: (int) (c.strstr(@buf[0] expected) = 0))
+Test:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: Inspect\run()
+        group :@KernelLmx (cast: (@KernelLmx) @Active)
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: 18
+        if: value\magnitude != 49ULL
+            return: 19
+        return: 0

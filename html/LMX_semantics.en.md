@@ -2133,7 +2133,7 @@ The same omitted-element form supports axis requirements: `[](3)` requires three
 
 Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local description. An Array instance is constructed when its place is filled under the ordinary rules. When copying a flat typed representation into this byte storage, its byte size and its source element count are different quantities.
 
-For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The same requirements on extents apply as in initialization, and required RHS values are saved before the first store. If the destination has no fixed length, its length becomes the length of the source.
+For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The same requirements on extents apply as in initialization, and required RHS values are saved before the first store. Two written extents of one axis must be equal: `[1][3][2]int` does not take a `[3][2]int`, although both hold six elements. An open axis of the source is checked at execution, an open axis of the destination takes any length. If the destination has no fixed length, its length becomes the length of the source.
 
 `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are separate declarations.
 

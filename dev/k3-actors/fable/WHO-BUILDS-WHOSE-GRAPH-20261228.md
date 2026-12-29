@@ -273,3 +273,36 @@ made anyway. The places that ENUMERATE the root's cells are judged one by one by
 whole level in the chain's order). Work: fifth the pair, five climbs as the pattern, the enumerating places; finder
 the list of climbs; haiku or helper the rest. Judges: T1's, foreign parents 0 after a translation, the whole table,
 byte-equal C of program rows.
+
+**T1, the class of «the child is mine if child\parent = node» (fifth, 29 Dec ~11:30; D, mine; nothing run).** With
+nobody's parent changed, 63 of 116 programs that reach the kernel refused («имя не объявлено: Thread.ref_lmx»):
+`Builder\arena_package_to_ref_lmx\reached` climbed from a kernel module while parent != top, and a kernel cell in the
+program's root has the tool's root as parent. He mends it by top_level; but about forty checks of that kind stand in
+walk, builder, unit, interpreter, writer, graph_transfer, stub, literal, operations. He asked for a third method,
+«the parent of a cell as this program sees it». **Refused:** a kernel cell in the program's root IS a reference — the
+program does not own the kernel's Structures — and `child\parent = node` is the kernel's one way to tell containment
+from a reference; a helper that hid it would make every owner's question (writer, copier, printer) say the program
+owns the kernel: the old fault back. **The form:** the forty ask two questions. Q1, the LEVEL (top level as the unit
+sees it; where a climb ends; is the name declared here): his existing pair; these change. Q2, OWNERSHIP (walk in as
+mine, write out, copy, collect): stays, «a reference» is right; a place that then fails says what it really needs. A
+climb FROM a kernel cell is the pair's first method. Work: finder lists every comparison of a parent with a node and
+what each branch does; fifth marks Q1/Q2; haiku or helper convert Q1; the rest to me. Judges added to T1's: the 116
+pass; no copy of a kernel Structure in the program's arena after a translation and a run; the written own-start
+product holds none it did not hold; `sys.toLmx` of the program's root byte-equal with the base. Note: the program's
+root keeps the kernel's 760 reference cells in position only because compiled code reads kernel places by position;
+speed's half (the ready pointer of a written path) lets the shadow hold what the program uses.
+
+**T1, fifth's verdict page and the three places he left to me (29 Dec ~13:30; D, mine; nothing run).**
+dev/k3-work/fifth/t1/VERDICT-ROOTS.md: finder's lists (ROOT-CLIMBS-232.tsv 279 lines, ROOT-CELLS-232.tsv 99,
+PARENT-NODE-232F.tsv); 12 climbs turned; the 99 enumerations of the root's cells unchanged (the program's root holds
+the kernel's cells first, at the same indices, their parent the tool's root); Q1 turned at 5 places (helper), Q1 by
+meaning without change at about a dozen, Q2 kept at about twenty. **His three «neither plainly» — all Q1:**
+(1) walk `declared_below`, `declared_else`, `owned`: what the unit can see, asked to choose the words of a refusal;
+at the top step they go into every cell of the level, the kernel's by reference included. (2) walk
+`name_to_int\reads`, `given` and `reaches`: «is the called method a member of the level whose places I hand it»; a
+kernel method in the root reads the root's kernel places, which the program's root holds at the same indices.
+(3) walk `passed` and `spot`: `passed` as (2); `spot` decides whether the unit records the code of a method it met —
+the product needs the code of the kernel methods the program uses; recording C reads the kernel's graph and takes no
+record. Q2 is about owning the RECORD (walking in as mine to write the graph, to copy, to collect). **The test that
+decides:** T1 changes where the program's graph lies, not what the translator gives — the C of every program row
+byte-equal with the base and every refusal by the same words; with the three ownership judges.

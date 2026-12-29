@@ -188,3 +188,37 @@ The rule is in our contract, docs/spec/ARRAY_STORAGE.en.md #array-lengths and #a
 it agrees with this page. The book has the author's approved edits («Внести правки», ad68d49fc): the lines cited
 above moved: :1436 is :1435 now, :1979 is :1981, :2346 is :2348-2352; «compiled L2 does not check» and «matching
 shapes» are gone from it. Owed in the contract: one sentence on elements of another TYPE (step 5).
+
+## WITHDRAWN THE SAME DAY BY THE AUTHOR — step 3 above stands as it was written on 23 December. (My «correction» of 29 December: groupings compared by the sizes of their blocks)
+
+**The author, 29 December 2026 (to Opus, word for word):** «это правильно, по одному совпадению числа элементов нельзя судить о размерности. Если заявленные типы точно не совпадают, то как можно принять? Принимаются только случаи, когда статично заданному присваивается совпавшее динамически заданное, ну и наоборот, разумеется, уже всегда принимается». So `[1][3][2]` from `[3][2]` is REFUSED, rightly, as the kernel does; the written shapes must coincide; only a dynamically given shape that matches is taken into a statically given one, and the other way always. The flat six into `[2][3]` stays as he said on 23 December. His line «Почему было не написать xs :[1][3][2]int a ???» was no demand that it be taken from any `a` of six — Opus and I read it so. Everything below this heading down to the paragraph «Withdrawn the same day» is void; only that last paragraph (about `[a]`) stands.
+
+**The fault in my step 3 (found through the author's own writing, run by Opus on 231 and 232).**
+`xs :[1][3][2]int a` is taken from `a :[6]int` and REFUSED from `a :[3][2]int` («takes exactly the count of its
+extents»). Step 3 aligned the levels from the outside: 1 against 3, both written, differ. But the general sentence of
+this page — «the source's own grouping does not contradict the receiver's written extents» — is not broken: `[3][2]`
+says «groups of two», `[1][3][2]` says «groups of two, all in one». The author, 23 December: «если есть однозначное
+соответствие то надо принимать»; and on 29 December he wrote that very line himself: «Почему было не написать
+xs :[1][3][2]int a ???». So the step, not the sentence, was wrong.
+
+**The step in its general form (Opus's proposal, taken; D, mine).** The elements lie in the order of memory. A
+grouping is the set of the sizes of its blocks counted from the inside: for `[3][2]` the sizes are {2, 6}; for
+`[1][3][2]` {2, 6, 6}; for `[2][3]` {3, 6}; a flat `[6]` has {6} alone. **Two groupings do not contradict when for
+every block size a of the source and every block size b of the receiver one divides the other.** An extent that is
+not known adds no size. The count (step 2) stays as it is.
+
+**It keeps every answer he gave on 23 December:** `[2][3]` from a flat six — {6} with {3, 6}: taken; from five or
+seven: the count; `[3][2]` from `[2][3]` — 3 and 2, neither divides the other: refused («явно указаны другие
+размеры»); `[][3]` from `[2][3]`: taken by the TYPES; `[2][3]` from `[][3]`: asked when the program runs. **And his
+line of today:** `[1][3][2]` from `[3][2]`: taken. A receiver that is flat takes any; a flat source fills any.
+**What the same rule gives for cases he has not named:** `[2][3][2]` from `[6][2]` ({2, 12} with {2, 6, 12}): taken
+— the pairs agree and the source says nothing against threes of pairs, exactly as a flat six says nothing against
+`[2][3]`; `[2][6]` from `[4][3]` ({3, 12} with {6, 12}): taken; `[3][4]` from `[2][3][2]` ({2, 6, 12} with {4, 12}):
+refused, 6 against 4. Told to the author as the consequence of the general form, the first of these named, for him
+to turn if a written 6 against a written 2×3 is «other sizes» to him.
+
+**Withdrawn the same day, by the author:** my ruling that an Array named inside a typed list (`xs :[1][3][2]int [a]`)
+is taken as one row. His words: «Таблица умножения не может сообщать все случаи умножения… за счёт чего элемент из
+одного массива "а" станет заявленным типом? Если a — структура lmx, то группировщик и вычислитель выражений что-то
+вернут и станет понятно. Почему было не написать xs :[1][3][2]int a ???» So `[a]` has no shape of its own and stays
+refused, with words that name the writing `xs :[1][3][2]int a`.

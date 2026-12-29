@@ -4602,3 +4602,159 @@ not) and `moveField` (stale until explicit compilation). Written by speed with s
 общая карта охватывает все источники и поля: одна исходная цель получает одну копию»; ru :105 «Ссылка сохраняет
 идентичность своей цели»; :3151 «Единая карта сохраняет совместное использование и циклы». exchange.lm2 :418 and :436
 copying each actual by a map of its own is the fault; laid with her copier, not in 232.
+
+**Section 117, an unsuitable Structure at a reference, and speed's page on the step of a written path (29 Dec ~10:00;
+D where marked; nothing run by me).**
+**(1) `p :@Model @Bad` (examples through Opus; Model: n, Bad: m).** Not open: STRUCTURE-AND-MODEL-20261225.md, «one
+fact a place, two rules», from 9.1.2, 9.2.1, 9.1.4. The declaration is admitted (a local at its own declaration is
+bound to its candidate, the page's tier 2; the book's T01); `p\n` is refused at that access by the field's name at
+translation (the name must be a field of the Model and of the candidate; the index is the candidate's); `p := @Bad`
+into a bound local and `[2]@Model [@Model @Bad]` are «not written yet» by words until the general step; a value
+arriving at run is `test`'s matter. The compiled read «at the same position» is the fault of the same family as
+`p :@Model @Other`. 233: a count of who takes an incompatible Structure today, then slice 1a of that page.
+**(2) speed's page, dev/k3-work/speed/path-step/README.md.** Today the steps of `\` are name atoms; the translator
+finds each among the owner's cells and writes positions into C. His proposal: the `\` Structure holds the owner of
+the first step, a ready pointer a step, and one packed record of TYPE `path places` (an index a static step with two
+bits `independent`/`immutable`); its length is the static prefix. **Judged:** the content is what a reader needs; the
+packed record is within 13.1 («no parallel table» forbids a table BESIDE the paths; this is a cell of the path's own
+Structure). Three changes: the steps keep positions 0..s−1 (13.1: «holds the steps in source order») — the first owner
+goes AFTER them as an ordinary pointer cell, the packed record last; indices are 32 bits with the two bits, bound
+stated (`Out\k`: 32 bytes a path); which reader uses what — compiled code reads the LAST step's ready pointer (two
+loads, one C for all copies), the owner and the indices serve the copier and the interpreter. Numbers before code:
+count of `\` Structures, static steps, paths of prefix 0 and why, bytes added in total and as a share of the graph;
+and the alternative «once a Structure» measured the same way — not chosen (13.1 and «the graph lies as written» speak
+for the path as its own home), but above two or three per cent of the graph both numbers come to me and go to the
+author. Open: a path whose first name is not static makes the place of the search used whole for merge — to be
+counted.
+
+**Section 118, Astra's merge copier accepted for 232 (Opus's report, 29 Dec ~10:45; nothing run by me).** Three
+generations equal on Linux and macOS; Linux 626 of 631, none of the five reds hers; mac-opus read the code whole, his
+nine points and the last suspicion closed (a branch under `immutable:` that refers to what is not immutable is refused
+at translation by both roads, code 11; what is left is a shortage of memory: `sys.resize` warns by words, a
+declaration gives an empty Array — a wish to her, not a hold); one map a letter (3131 in a child Thread); a flat
+instance 80 bytes; two mends of hers beside it (the storage of a copied Array of instances grew threefold at each
+merge; a repeated name doubled the table). The debt named in 232's text: a compiled method that names something
+outside still keeps the positions of its ancestors, until speed's half (the step of a written path). Not reported to
+me: the instructions of an instance by her copier (her aim was 4 700).
+
+**Section 119, the tenth for diagnostics is a double limit (29 Dec ~11:10; the author to Opus, word for word):**
+«Диагностика не должна занимать более 10% производительности l2 native»; and to the reading «all together»: «нет! Это
+не только вместе, но и отдельная усреднённая операция. Так как "вместе" вы можете потерять. К примеру, проверка
+индекса массива "вместе" может раствориться, но это не 10% явно». His earlier words (23 and 25 Dec) were per check
+against its typical operation; today's adds the ceiling on the whole and forbids hiding a check in the total. The
+measure (plan 68): operation by operation first, then native L2 with all checks against the same C without them on
+speed's table. A check dearer than a tenth of its operation comes to me: cheaper, once before the loop, or out.
+Occasion: Astra found LMX_POISON_FREED asking the environment twice at each making of an Array; it leaves the kernel
+for helper's instrumented build.
+
+**Section 120, Astra's mail page judged; the sign of life in a long turn (29 Dec ~12:10; D where marked; nothing run
+by me).** Her page: lmx-dev/review/astra/mail/PLAN.md (76ba8e7a1). The author to her, 29 Dec, by her record: «Тогда
+делай деф сон 0.2 секунд, а деф таймаут 1 секунда. Чтобы мгновенно видеть сломанные акторы» (replaces his 100 ms of
+28 Dec; DECISIONS #short-sleep-after-endturn and #child-closes-when-the-parent-is-silent).
+**Judged right in its frame:** one lock and one condition a mailbox; the bell as a mark under the lock (no lost
+wake-up); deadlines by the clock and absolute; the handler and the user's condition outside the lock; two boxes in the
+order of addresses; entry with registration and closing that waits for all. She may begin with the L2 tools. **To be
+stated before the mail:** (1) what runs under the lock, as a list with a bound — queue work and fixed checks only; no
+user code (`satisfies` with `test`, conversions), no allocation, no copy of the letter; (2) the order of registration
+(count first, then the closed mark; the closer sets the mark, then waits for zero); (3) two rows missing in «what must
+wake»; (4) the price: bytes a mailbox on each system, instructions of an uncontended send and receive, the one-word
+form (futex, WaitOnAddress, `__ulock`) weighed against mutex and condition; (5) the fence checked by a row.
+**The consequence Opus asked (D, mine; told to the author):** with a silence limit of 1 s, an ordinary turn longer
+than a second (the kernel translating itself, a child's first turn) would close SOUND actors, because today the child
+stamps `alive` and the parent resets the marks only at the border of a turn. Ruled from the author's scheme of 15
+September («в каждой буквально точке (цикл, вход, выход) проверяется running… зависание никогда не будет дольше чем
+таймаут»): the child's sign of life and the parent's service of its children's marks are given at the look at
+`running` too; the look is paid already; the addition is time-gated (the clock not at every look, the marks only
+after a share of the limit), within the tenth per operation and together. A foreign C call has no look: such an actor
+sets its own longer limit («срок задаёт сам ребёнок»). Her warning about −1 → 1 000 is the same case at the start.
+
+**Section 120, turned by the author (29 Dec ~12:30; to Opus, word for word):** «Там все выставляется. Актор должен
+знать свои таймауты, иначе это кривой актор. Не знать допускается только если меньше секунды операция». My ruling
+«the sign of life at the look at `running`» is WITHDRAWN: an actor that works longer than a second sets its own
+limits; the look gives no sign of life. The other four points to Astra stand. Left to her page (asked by Opus): which
+setting governs which of the two times (how long the actor itself may be silent; how long it waits for its parent);
+how the limit is set before the first turn when the start itself is long; which actors of the kernel work longer than
+a second and where they set theirs. Opus corrected TO-ASTRA-2, DECISIONS and plan 60.
+
+**Section 121, parent and child watch each other by the LONGER of their two limits (29 Dec ~13:00; the author, my
+chat, word for word):** to «по чьему сроку ребёнок решает, что родитель пропал, по своему или по тому, который
+родитель объявил о себе» — «по тому, который дольше, ежу понятно. И родитель и ребёнок, обоюдно». The occasion
+(Opus): in Astra's page one limit of the child served both directions, so a parent working three seconds with its own
+limit set lost every child that kept the default second. I had laid out (A) the creator gives the child a limit at
+the making and (B) each side watches the other by the other's own limit, and recommended (B). **His rule is neither:**
+every actor declares its own limit; between a parent and a child ONE time serves both ways — the larger of the two.
+Nobody passes anything at the making; each side reads the other's limit where it reads the mark; at a handing over
+the time is recomputed; the stub with the root the same. Sent to Opus for Astra's page, DECISIONS and plan 60.
+
+**Section 122, the price of the resolved step of a written path (speed with finder, 19d133154; 29 Dec ~14:00;
+nothing run by me).** 70 437 paths in the kernel's graph, 42 887 distinct (method, path). The form of an occurrence
+(first owner, packed indices: 32 bytes a path) adds 2.26 MB; kept once a method, about 1.37 MB. That is 3.3 % of the
+live graph of 69 MB (6 % of a clean 37 MB one): above the two or three per cent I set, so it goes to the author with
+both numbers. Not counted yet: the static prefix a path, the computed steps (1 085 lines with an index), the paths
+whose first name is not static (imports) — asked of speed, since each such path makes the place of the search used
+whole for merge. His estimate of instructions, NOT measured: compiled code a few loads an outer access against
+today's climb and two indexed loads; at the build one resolver pass over the paths, of the order of 10–100 M once.
+**My stand, told to the author as what I take unless he objects (D):** the form of an occurrence — 13.1 puts the
+ready pointer into the path's own steps and says the graph has no table of paths beside them; the difference is
+0.9 MB. What it buys: merge's price no longer grows with the width of the ancestors (his word: only the used part),
+the compiled method reads its outer place by two loads with one C for all copies, and T1's shadow of 760 reference
+cells a program can shrink to what the program uses. No code until his word.
+
+**Section 123, Astra's mail is written; three places judged (29 Dec ~14:40; lmx-dev/review/astra/mail, ad7cbad55;
+D where marked; nothing run by me).** (1) The settings `sys.actor\limit` and `sys.actor\period`, milliseconds, own
+values, a store by the path; initial 1 000 and 200; 0, negative and a fraction refused. The form stands (the names
+still mine, not confirmed by the author). Correction: a plain `5000` must do — a literal written into a place of a
+known TYPE takes that TYPE (semantics en :215, :1547); only `5000U` accepted is the kernel's debt. (2) Shortening a
+limit: the owner restarts the running intervals of the affected pairs, then publishes; a pair whose other side has
+the longer limit keeps its count; no mark is invented; neighbours are woken. Right by «по тому, который дольше».
+(3) The built-in parsing and translation declare a flat 300 000 ms: NOT what he meant («Чтобы мгновенно видеть
+сломанные акторы»; «Актор должен знать свои таймауты, иначе это кривой актор»). The limit is computed from the bytes
+of the text by a stated factor, never below the default, restored after; and a long job ends its turns (his
+«правильно» of 26 Dec to that summary, LOCAL-ARRAY-STORAGE-20261226.md): a border of a turn between texts bounds the
+silence by one text. In 232 the flat number may stay only as a named debt with a plan line. To be said in the
+contract: a hung foreign call is seen after the limit, but its executor is not ended and its arena not returned until
+the call comes back («closed» is not «freed»).
+
+**Section 124, `copy` and a pointer field: the shared pointer record (29 Dec ~15:10; found by mac, run by Opus on 231
+and 232; D, mine; nothing run by me).** `Shared: value 7`, `Other: value 9`, `Pair: left :@Shared @Shared, right …`;
+`c :@ (copy(@Pair))`; `c\left := @Other`; `Pair\left\value * 10 + c\left\value` gives 99 on both kernels; mac expected
+79. **Ruled: 99 is the book's answer, the kernel is right.** 13.7: the name `ptr` of `ptr :@Struct @Struct` belongs
+to the address of the pointer variable's VALUE — a pointer field is a record of its own. 14.3.1: «Copy переносит
+адрес, хранящийся в каждом слоте источника… новая копия целевой записи значения не создаётся… Копирование ссылки не
+создаёт отдельной привязки имени к принимающему слоту. Замена этого слота влияет только на него; допущенное изменение
+общей цели видно через каждую ссылку на неё». 11.3: an assignment to a pointer changes the pointer; the physical
+replacement by index is another operation. So `c\left := @Other` changes the shared pointer record; to turn the copy
+alone, its slot is replaced or `merge` is taken. One clarifying sentence for 14.3.1 in both editions sent to Opus (it
+changes no rule; told to the author). For mac's table of the book's rules: expected 99.
+Also: compiled `m[2][0]` of a `[2][3]int` reads beyond the Array — lawful (native L2 adds no bounds check; the
+author's own example of a check that is plainly above a tenth).
+
+**Section 125, a child is handed over to another parent only between its turns (Astra, b3b9d36eb,
+lmx-dev/review/astra/mail/handoff; 29 Dec ~16:00; D where marked; I read 15.9 and Opus's account, not the patch).**
+Found by her, in today's kernel too: at a handing over while the child runs on its own executor all 20 000 of 20 000
+registrations of the executor were lost and the child read the old parent or for a moment none. Her way: the next
+turn of every executor of the branch is reserved through the mail before the graph is checked; inside a turn, in a
+borrowed turn or at the end the answer is `deferred` and the driver repeats at the next turn; where the place of the
+result stands in the old parent's arena the handing over is refused before the owner changes.
+**Judged right.** 15.9: «Его арена, ящик и ход сохраняются; меняются надзор и размещение планирования» — what
+changes are cells the child's executor reads while it runs; one arena has one thread and only the mail synchronises,
+so the change is served at the border of the child's turn. (1) `deferred` with a repeat is lawful but bounded: no new
+«border owed» (a long job ends its turns; the look at `running` gives nothing, by the author's word of today); the
+driver repeats until the pair's time has passed (the larger of the two limits) and then refuses by words — the bound
+every wait has (DECISIONS). To be stated in her page. (2) The refusal where the result's place is in the old arena is
+lawful and better than moving: 15.9 gives the result no new receiver; the words name the way out (take the result or
+end the wait first). (3) One int more a mailbox: accepted, bytes to be stated. For 232's release text: the fault
+(a child handed over during its own turn loses its executor's registrations) is in 231 and 232 and is silent.
+
+**Section 126, an Array by name as a row of a typed list: `xs :[1][3][2]int [a]` (mac-numbers's page,
+dev/k3-work/mac-numbers/list-element/PAGE.md; 29 Dec ~16:40; after 233; D, mine; nothing run).** Both roads refuse it
+today («its written extents and the source's differ»). His three ways: A refused with exacter words; Б taken as one
+row, elements copied; В only the untyped list of references. **Ruled Б as a consequence:** a bare name of an Array is
+its value, not its address (DECISIONS #array-address-is-written, the author, 25 Dec); a place of an Array TYPE takes
+an Array value by copying its elements with the shape checked (12.1.3; ARRAY_STORAGE 2.2); a row of a typed rectangle
+is such a place (ARRAY_EXPRESSIONS :83 «constructs one flat backing», ARRAY_STORAGE :750 «the grouping of a typed
+Array is its axes»). :83's «`[arr2]` holds one whole reference» is said of the UNTYPED list and stays. **Boundary:**
+one item fills exactly one position of the first axis and must be admitted to the remaining axes' TYPE by the rule of
+assignment; where the remaining TYPE is the element itself (`xs :[2]int [a]`) it is refused with «write
+`xs :[2]int a`»; a pointer item is refused (section 103); mixed rows are ordinary. Book: one sentence at :83 and its
+twin when the part is green. Told to the author as a consequence.

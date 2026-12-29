@@ -242,3 +242,33 @@ is now an explicit refusal.
 builder's may hide there) and the time explained; a judge «after the builder's arena leaves no pointer of the owner's
 graph leads into freed memory»; plan lines, not S1: the form of the ownership records, and the waiting list kept for
 appends of which none ever settled one (25 653 waiting).
+
+**S1, the unanalysed remainder named byte by byte (sonnet, 29 Dec ~10:30; start, 232s; the graph's arena 40.7 MB):**
+unmarked 511 KB = alignment of records 408 KB (121 151 gaps under 8 B), old cells of the root after appends 50 KB,
+zero reserve of tables 26 KB, 60 unreachable records 9 KB (48 Structures, 11 strings, 1 value), unidentified 17 KB in
+17 chunks; the ownership records (690 KB) lie apart at the ends of chunks. **The base jw232 by the same count: 7.26 MB
+of unreachable records (165 820) and 1.46 MB unidentified.** The S1 builder allocates nothing in the graph's arena;
+the Emit (copies of what is reached only) and fifth's `owing` do. **Judged:** accepted; the 60 records and the 17 KB
+are still to be traced to their makers — the invariant is judged, not the megabytes; each becomes 0 or a named
+exception. For the release text: 0 dead rows after every Emit; N unreachable records, each named, against 165 820.
+
+**S1 closed by records (sonnet, 29 Dec ~17:00; fifth's tree over 232F, the start; nothing run by me).** All 77 pieces
+named. Of the 60 «unreachable records»: 11 strings of the Emit are reachable through pointer values (his walker did
+not follow pointers); 46 the arena's TYPE registry; 1 the canonical start; 1 the Thread's graph representation; 1
+Structure of 420 B — the root of the first reading whose cells the stub moves into its own root (left by the stub,
+the base the same). Of the 17 «unidentified»: 12 service tables of the arena, 1 the Thread's representation, 4 old
+bytes of chunks given back earlier, no records. **Records left after the builder: 0** (the base: 165 820). The phrase
+for the release text is allowed with those numbers beside «0 dead rows of the name table after every Emit». Not S1:
+the stub's left root (a plan line with T1); the judge's walker must follow pointer values. Still owed: the start's
+time, 3.71 s against 2.73 s.
+
+**S1, the start's time explained and accepted; S1 closed on my side (sonnet, 29 Dec ~17:30; callgrind, s232x over
+232D against t232E without S1; nothing run by me).** Instructions at the start 13.15 G against 11.20 G: +1.95 G,
++17 % (it was +3.0 G, +27 %). The reader the same (7.26 / 7.19 G). The builder in its own arena 2.64 against 2.97
+(0.33 cheaper). Added: the Emit 2.46 G (every record is written twice — into the builder's arena and into the
+graph's), the name table growing by doublings 0.23 G (Astra's reserve-once removes it), `owing` 0.20 G (was 0.65 a
+piece; fifth made it once). Saved: NativeRows 0.98 → 0.44 G (a cell's name was looked for up to five times; a mend
+for the base too). Seconds on the loaded machine are noise; judged by instructions. **Judged:** accepted for this
+version with the number in the release text. S1 is closed by all three conditions: rows (0 dead after every Emit),
+records (0 left; the base 165 820), the price named. A plan line, not work now: the Emit writing a record once (no
+full first copy in the builder's arena). The big part of the start is the reader, 7.2 G of 13 (speed).

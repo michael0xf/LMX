@@ -24,24 +24,37 @@ assert not (kernel / "emit.lm2").exists(), "emit.lm2 is there already"
 shutil.copyfile(here / "kernel/emit.lm2", kernel / "emit.lm2")
 
 mend(kernel / "layout.lm2", [("""        KernelArena:
-""", """        # the working data of one Emit (kernel/emit.lm2): the records met, in their order, the record made for each, the spellings with their string and the one free atom of
-        # each, and the Structures open in the walk
+""", """        # the working data of one Emit (kernel/emit.lm2): the records met in their order, and beside each the record made for it, its name, its TYPE and where the numbers
+        # of its children begin; the table of the numbers by address; the numbers of the children; the spellings; the Structures open in the walk
         KernelEmit:
             from :@KernelArena, to :@KernelArena
-            map :@AddressTableFields
+            met :@@
             made :@@
             names :@@
-            table :@KernelLmx
-            made_room :size_t
+            types :@@
+            base :@size_t
+            word :@size_t
+            low :uintptr_t, high :uintptr_t
+            count :size_t, made_room :size_t
+            slots :@size_t
+            slots_room :size_t
+            kids :@size_t
+            kids_count :size_t, kids_room :size_t
             spellings :@AddressTableFields
             texts :@@, atoms :@@
             spellings_room :size_t
             open :@@
             next :@size_t
+            opened_base :@size_t
             open_count :size_t, open_room :size_t
-            failed :int
+            current :size_t
+            t_structure :@KernelLmx, t_name :@KernelLmx, t_characters :@KernelLmx
+            t_meta :@KernelLmx, t_pointer :@KernelLmx, t_atom :@KernelLmx
+            last_parent :@KernelLmx, last_made :@KernelLmx
+            table :@KernelLmx
             behind :@KernelLmx
             first :size_t
+            failed :int
         KernelArena:
 """)])
 

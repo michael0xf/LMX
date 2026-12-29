@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+# patch_arena.py lmx.c: after the Builder's pass over the program's cells (from != 0) say, of the owner's arena: the bytes its chunks hold,
+# the records reached from the program's root by part, the dense tables of names with their strings (the chain of tables followed), and the
+# rows of the table of names whose record is reached or is not (by kind). The graph2x form of the tables
+import re
+import sys
+
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+last = [m.end() for m in re.finditer(r"(?m)^typedef struct (\w+) \1;$", text)][-1]
+text = text[:last] + ("\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\nstatic void lm_report(KernelArena * a, KernelLmx * root);\nstatic void lm_rel(KernelArena * b);\nstatic void lm_who(uintptr_t key);\nstatic void * lm_value_of(void * made);\n"
+                      "static int lm_root_from(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out);\n") + text[last:]
+m = re.search(r"(?m)^static int (l_Emit_emit_to_int_released_[0-9a-f]{16})\(KernelEmit \* emit\)\n\{\n", text)
+if m:
+    field = "emit->map ? emit->map->met_count : 0" if "emit->map" in text else "emit->count"
+    text = text[:m.end()] + "    fprintf(stderr, \"EMIT made=%zu spellings=%zu\\n\", " + field + ", emit->spellings ? emit->spellings->met_count : 0);\n" + text[m.end():]
+tracer = """
+typedef struct { uintptr_t key; void * from[6]; } lm_put_note;
+static lm_put_note * lm_notes;
+#define LM_NOTES (1u << 22)
+static void lm_note_put(void * key)
+{
+    if (!getenv("LM_WHO")) return;
+    if (!lm_notes) lm_notes = calloc(LM_NOTES, sizeof(lm_put_note));
+    size_t at = ((((uintptr_t) key) >> 3) * 2654435761u) & (LM_NOTES - 1);
+    while (lm_notes[at].key && lm_notes[at].key != (uintptr_t) key) at = (at + 1) & (LM_NOTES - 1);
+    lm_notes[at].key = (uintptr_t) key;
+    void ** frame = (void **) __builtin_frame_address(0);
+    for (int i = 0; i < 6; i++) { lm_notes[at].from[i] = 0; if (frame) { lm_notes[at].from[i] = frame[1]; frame = (void **) frame[0]; } }
+}
+static void lm_who(uintptr_t key)
+{
+    if (!lm_notes) return;
+    size_t at = (((key) >> 3) * 2654435761u) & (LM_NOTES - 1);
+    while (lm_notes[at].key && lm_notes[at].key != key) at = (at + 1) & (LM_NOTES - 1);
+    if (!lm_notes[at].key) { printf("WHO unknown\\n"); return; }
+    printf("WHO %p %p %p %p %p %p\\n", lm_notes[at].from[0], lm_notes[at].from[1], lm_notes[at].from[2], lm_notes[at].from[3], lm_notes[at].from[4], lm_notes[at].from[5]);
+}
+"""
+put = re.search(r"(?m)^static int (l_RowTable_arena_table_width_key_word_to_i_[0-9a-f]{16})\(KernelArena \* arena, KernelLmx \* table, size_t width, void \* (\w+), void \* \w+\)\n\{\n", text)
+if put:
+    text = text[:put.start()] + tracer + text[put.start():put.end()] + "    lm_note_put(%s);\n" % put.group(2) + text[put.end():]
+    print("puts traced")
+meet = """
+typedef struct { void * key; void * holder; void * from; void * made; } lm_meet_note;
+static lm_meet_note * lm_meets;
+typedef struct { void * made; void * value; } lm_made_note;
+static lm_made_note * lm_mades;
+static lm_meet_note * lm_meet_of(void * value)
+{
+    if (!lm_meets) lm_meets = calloc(LM_NOTES, sizeof(lm_meet_note));
+    size_t at = ((((uintptr_t) value) >> 3) * 2654435761u) & (LM_NOTES - 1);
+    while (lm_meets[at].key && lm_meets[at].key != value) at = (at + 1) & (LM_NOTES - 1);
+    return &lm_meets[at];
+}
+static void lm_note_meet(KernelEmit * emit, void * value)
+{
+    if (!getenv("LM_WHO") || !value) return;
+    if (emit->count == 0 && lm_meets) memset(lm_meets, 0, (size_t) LM_NOTES * sizeof(lm_meet_note));
+    lm_meet_note * n = lm_meet_of(value);
+    if (n->key) return;
+    n->key = value;
+    n->holder = emit->open_count ? (void *) emit->open[emit->open_count - 1] : (emit->current < emit->count ? (void *) emit->met[emit->current] : 0);
+    void ** frame = (void **) __builtin_frame_address(0);
+    frame = (void **) frame[0];
+    n->from = frame ? frame[1] : 0;
+}
+static void * lm_value_of(void * made)
+{
+    if (!lm_mades) lm_mades = calloc(LM_NOTES, sizeof(lm_made_note));
+    size_t at = ((((uintptr_t) made) >> 3) * 2654435761u) & (LM_NOTES - 1);
+    while (lm_mades[at].made && lm_mades[at].made != made) at = (at + 1) & (LM_NOTES - 1);
+    return lm_mades[at].made ? lm_mades[at].value : 0;
+}
+static void lm_note_made(void * value, void * made)
+{
+    if (!getenv("LM_WHO") || !made) return;
+    lm_meet_note * n = lm_meet_of(value);
+    n->key = value;
+    n->made = made;
+    lm_value_of(made);
+    size_t at = ((((uintptr_t) made) >> 3) * 2654435761u) & (LM_NOTES - 1);
+    while (lm_mades[at].made && lm_mades[at].made != made) at = (at + 1) & (LM_NOTES - 1);
+    lm_mades[at].made = made;
+    lm_mades[at].value = value;
+}
+"""
+met = re.search(r"(?m)^static int (l_Emit_emit_value_to_int_met_[0-9a-f]{16})\(KernelEmit \* (\w+), [^,()]+? (\w+)\)\n\{\n", text)
+filled = re.search(r"(?m)^static int (l_Emit_emit_value_made_to_int_filled_[0-9a-f]{16})\(KernelEmit \* (\w+), [^,()]+? (\w+), [^,()]+? (\w+)\)\n\{\n", text)
+if put and met and filled:
+    text = text[:filled.end()] + "    lm_note_made(%s, %s);\n" % (filled.group(3), filled.group(4)) + text[filled.end():]
+    met = re.search(r"(?m)^static int (l_Emit_emit_value_to_int_met_[0-9a-f]{16})\(KernelEmit \* (\w+), [^,()]+? (\w+)\)\n\{\n", text)
+    text = text[:met.end()] + "    lm_note_meet(%s, %s);\n" % (met.group(2), met.group(3)) + text[met.end():]
+    first = min(met.start(), re.search(r"(?m)^static int l_Emit_emit_value_made_to_int_filled_[0-9a-f]{16}\(KernelEmit \* \w+, [^)]*\)\n\{\n", text).start())
+    text = text[:first] + meet.replace("LM_NOTES", "(1u << 22)") + text[first:]
+    print("meets traced")
+released = len(re.findall(r"\bl_Arena_arena_release_[0-9a-f]{16}\(builder\)", text))
+text = re.sub(r"\b(l_Arena_arena_release_[0-9a-f]{16})\(builder\)", r"(lm_rel(builder), \1(builder))", text)
+# where the builder reads a text in a shadow (fifth), the owner's arena is met by `owing` alone
+owing = re.search(r"(?m)^static int (l_Builder_arena_root_from_owing_[0-9a-f]{16})\(KernelArena \* arena, KernelLmx \* root, size_t from, size_t \* settled_out\)\n\{", text)
+d = owing or re.search(r"(?m)^static int (l_Builder_arena_root_from_graph_[0-9a-f]{16})\(KernelArena \* arena, KernelLmx \* root, size_t from, size_t \* settled_out\)\n\{", text)
+name = d.group(1)
+text = text[:d.start()] + "static int lm_root_from(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out)\n{" + text[d.end():]
+wrapper = r'''
+#include <string.h>
+typedef struct { uintptr_t * k; size_t cap, n; } lm_set;
+static int lm_add(lm_set * m, uintptr_t key) {
+    if (2 * (m->n + 1) > m->cap) {
+        lm_set w = { 0, m->cap ? 2 * m->cap : 1024, 0 };
+        w.k = calloc(w.cap, sizeof(uintptr_t));
+        for (size_t i = 0; i < m->cap; i++) if (m->k[i]) lm_add(&w, m->k[i]);
+        free(m->k); *m = w;
+    }
+    size_t at = (size_t) ((key >> 3) * 2654435761u) & (m->cap - 1);
+    while (m->k[at] && m->k[at] != key) at = (at + 1) & (m->cap - 1);
+    if (m->k[at]) return 0;
+    m->k[at] = key; m->n++; return 1;
+}
+static int lm_has(lm_set * m, uintptr_t key) {
+    if (!m->cap) return 0;
+    size_t at = (size_t) ((key >> 3) * 2654435761u) & (m->cap - 1);
+    while (m->k[at] && m->k[at] != key) at = (at + 1) & (m->cap - 1);
+    return m->k[at] != 0;
+}
+static size_t lm_released_count, lm_released_bytes;
+static void lm_rel(KernelArena * b) {
+    lm_released_count++;
+    for (KernelChunk * c = b->first; c; c = c->next) lm_released_bytes += c->used + 24 * c->owned;
+    for (KernelChunk * c = b->eternal_first; c; c = c->next) lm_released_bytes += c->used + 24 * c->owned;
+}
+static void lm_memory(void) {
+    FILE * f = fopen("/proc/self/status", "r"); char line[256];
+    if (!f) return;
+    while (fgets(line, sizeof line, f)) if (!strncmp(line, "VmRSS:", 6) || !strncmp(line, "VmHWM:", 6)) printf("MEMORY %s", line);
+    fclose(f);
+}
+static KernelLmx * lm_next_table(KernelLmx * table) { return table->length > 2 ? (KernelLmx *) ((void **) table->storage)[2] : 0; }
+static void lm_say(KernelRootFields * r, KernelLmx * fam_chars, uintptr_t k, int depth) {
+    for (KernelLmx * table = r->names ? (KernelLmx *) *r->names : 0; table; table = lm_next_table(table)) {
+        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+        for (size_t i = 0; i + 1 < held->length; i += 2) {
+            if (((uintptr_t *) held->storage)[i] != k) continue;
+            KernelLmx * nm = (KernelLmx *) ((void **) held->storage)[i + 1];
+            if (((KernelTypeFields *) ((KernelLmx **) nm)[-1]->storage)->family == fam_chars) printf(" %.*s", (int) nm->length, (char *) nm->storage);
+            else if (depth < 2) { printf(" ("); for (size_t j = 0; j < nm->length && j < 6; j++) lm_say(r, fam_chars, ((uintptr_t *) nm->storage)[j], depth + 1); printf(" )"); }
+            return;
+        }
+    }
+    printf(" -");
+}
+static void lm_report(KernelArena * a, KernelLmx * root) {
+    lm_memory();
+    KernelRootFields * r = (KernelRootFields *) a->root->storage;
+    KernelLmx * t_struct = ((KernelLmx **) root)[-1], * t_chars = r->characters;
+    KernelLmx * fam_struct = ((KernelTypeFields *) t_struct->storage)->family, * fam_chars = ((KernelTypeFields *) t_chars->storage)->family;
+    size_t used = 0, owned = 0, chunks = 0;
+    for (KernelChunk * c = a->first; c; c = c->next) { used += c->used; owned += c->owned; chunks++; }
+    for (KernelChunk * c = a->eternal_first; c; c = c->next) { used += c->used; owned += c->owned; chunks++; }
+    lm_set seen = { 0 };
+    size_t cap = 4096, n = 0;
+    uintptr_t * queue = malloc(cap * sizeof(uintptr_t));
+    size_t structures = 0, slots = 0, atoms = 0, strings = 0, values = 0;
+    queue[n++] = (uintptr_t) root; lm_add(&seen, (uintptr_t) root);
+    /* the descriptors of the native rows stand beside the graph and are held by the arena */
+    for (KernelLmx * table = r->native ? (KernelLmx *) *r->native : 0; table; table = table->length > 2 ? (KernelLmx *) ((void **) table->storage)[2] : 0) {
+        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+        for (size_t i = 0; i + 1 < held->length; i += 2) {
+            uintptr_t c = ((uintptr_t *) held->storage)[i + 1];
+            if (!((uintptr_t *) held->storage)[i] || !c || !lm_add(&seen, c)) continue;
+            if (n == cap) { cap *= 2; queue = realloc(queue, cap * sizeof(uintptr_t)); }
+            queue[n++] = c;
+        }
+    }
+    for (size_t at = 0; at < n; at++) {
+        uintptr_t v = queue[at];
+        KernelLmx * t = ((KernelLmx **) v)[-1];
+        KernelTypeFields * tf = (KernelTypeFields *) t->storage;
+        if (tf->family == fam_struct && tf->bytes && *tf->bytes) {
+            KernelLmx * s = (KernelLmx *) v;
+            structures++; slots += s->length; values += 24 + 8 * s->length;
+            for (size_t i = 0; i < s->length; i++) {
+                uintptr_t c = ((uintptr_t *) s->storage)[i];
+                if (!c || !lm_add(&seen, c)) continue;
+                if (n == cap) { cap *= 2; queue = realloc(queue, cap * sizeof(uintptr_t)); }
+                queue[n++] = c;
+            }
+        } else if (tf->family == fam_chars) {
+            KernelLmx * s = (KernelLmx *) v;
+            strings++; values += 24 + ((s->length + 7) & ~(size_t) 7);
+        } else {
+            size_t b = tf->bytes ? *tf->bytes : 0;
+            if (!b) atoms++;
+            values += (b + 7) & ~(size_t) 7;
+        }
+    }
+    size_t rows_bytes = 0, rows = 0, live = 0, dead[4] = { 0 }, dead_named = 0;
+    static KernelLmx * dead_names[4000], * dead_types[4000];
+    for (KernelLmx * table = r->names ? (KernelLmx *) *r->names : 0; table; table = lm_next_table(table)) {
+        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+        rows_bytes += 8 * held->length;
+        printf("TABLE names capacity=%zu count=%zu\n", held->length / 2, *(size_t *) ((void **) table->storage)[1]);
+        for (size_t i = 0; i + 1 < held->length; i += 2) {
+            uintptr_t k = ((uintptr_t *) held->storage)[i];
+            if (!k) continue;
+            rows++;
+            if (lm_has(&seen, k)) { live++; continue; }
+            KernelLmx * t = ((KernelLmx **) k)[-1];
+            KernelTypeFields * tf = (KernelTypeFields *) t->storage;
+            dead[tf->family == fam_struct && tf->bytes && *tf->bytes ? 0 : tf->family == fam_chars ? 1 : (tf->bytes && *tf->bytes) ? 2 : 3]++;
+            static int shown;
+            if (tf->family == fam_struct && tf->bytes && *tf->bytes && shown++ < 3) {
+                KernelLmx * s = (KernelLmx *) k, * nm = (KernelLmx *) ((void **) held->storage)[i + 1];
+                printf("DEADSTRUCT length=%zu parent_in_graph=%d name:", s->length, s->parent ? lm_has(&seen, (uintptr_t) s->parent) : -1); lm_say(r, fam_chars, k, 0);
+                printf(" | cells:"); for (size_t j = 0; j < s->length; j++) lm_say(r, fam_chars, ((uintptr_t *) s->storage)[j], 0);
+                printf(" | parent:"); if (s->parent) lm_say(r, fam_chars, (uintptr_t) s->parent, 0);
+                printf("\n"); (void) nm;
+                { size_t w = 0, am = 0, aa = 0, nk = 0, ty = 0, nameof = 0;
+                  for (void ** node = (void **) a->waiting_cells; node; node = (void **) node[1]) if ((uintptr_t) node[0] == k) w++;
+                  for (void ** node = (void **) a->aimed_methods; node; node = (void **) node[1]) if ((uintptr_t) node[0] == k) am++;
+                  for (void ** node = (void **) a->aimed_addresses; node; node = (void **) node[1]) if ((uintptr_t) node[0] == k) aa++;
+                  for (KernelLmx * nt = r->native ? (KernelLmx *) *r->native : 0; nt; nt = lm_next_table(nt)) {
+                      KernelLmx * h = (KernelLmx *) ((void **) nt->storage)[0];
+                      for (size_t z = 0; z < h->length; z += 2) if (((uintptr_t *) h->storage)[z] == k) nk++;
+                  }
+                  for (size_t q = 0; q < n; q++) { KernelLmx * ct = ((KernelLmx **) queue[q])[-1]; KernelTypeFields * cf = (KernelTypeFields *) ct->storage;
+                      KernelLmx * d = ct == r->meta ? (KernelLmx *) queue[q] : ct;
+                      for (int level = 0; level < 4 && d; level++) {
+                          KernelTypeFields * df = (KernelTypeFields *) d->storage;
+                          if (!df->target || !*df->target) break;
+                          if ((uintptr_t) *df->target == k) { ty++; break; }
+                          d = ((KernelLmx **) *df->target)[-1] == r->meta ? (KernelLmx *) *df->target : 0;
+                      } }
+                  for (KernelLmx * table = r->names ? (KernelLmx *) *r->names : 0; table; table = lm_next_table(table)) {
+                      KernelLmx * h = (KernelLmx *) ((void **) table->storage)[0];
+                      for (size_t z = 0; z + 1 < h->length; z += 2) if (((uintptr_t *) h->storage)[z + 1] == k && ((uintptr_t *) h->storage)[z]) nameof++;
+                  }
+                  { size_t pv = 0, ap = 0, fam_p = (size_t) ((KernelTypeFields *) r->pointer->storage)->family;
+                    for (size_t q = 0; q < n; q++) { KernelLmx * ct = ((KernelLmx **) queue[q])[-1]; KernelTypeFields * cf = (KernelTypeFields *) ct->storage;
+                        if ((size_t) cf->family == fam_p && *(uintptr_t *) queue[q] == k) pv++;
+                        if (cf->family == fam_chars) { KernelLmx * arr = (KernelLmx *) queue[q]; if ((uintptr_t) arr->parent == k) ap++; } }
+                    printf("DEAD_PTR pointer_values=%zu array_parents=%zu\n", pv, ap); }
+                  printf("DEAD_USED waiting=%zu aimed_methods=%zu aimed_addresses=%zu native_key=%zu type_target=%zu name_of=%zu\n", w, am, aa, nk, ty, nameof); }
+                for (size_t q = 0; q < n; q++) {
+                    KernelLmx * ct = ((KernelLmx **) queue[q])[-1]; KernelTypeFields * cf = (KernelTypeFields *) ct->storage;
+                    if (cf->family == fam_struct && cf->bytes && *cf->bytes && ((KernelLmx *) queue[q])->parent == s) {
+                        KernelLmx * c = (KernelLmx *) queue[q];
+                        printf("CHILD_OF_DEAD length=%zu name:", c->length); lm_say(r, fam_chars, queue[q], 0);
+                        printf(" | held_by:");
+                        for (size_t h = 0; h < n; h++) {
+                            KernelLmx * ht = ((KernelLmx **) queue[h])[-1]; KernelTypeFields * hf = (KernelTypeFields *) ht->storage;
+                            if (!(hf->family == fam_struct && hf->bytes && *hf->bytes)) continue;
+                            KernelLmx * hs = (KernelLmx *) queue[h];
+                            for (size_t j = 0; j < hs->length; j++) if (((uintptr_t *) hs->storage)[j] == queue[q]) { lm_say(r, fam_chars, queue[h], 0); printf(" at %zu of %zu", j, hs->length); }
+                        }
+                        printf("\n");
+                    }
+                }
+            }
+            if (getenv("LM_WHO") && lm_meets) {
+                lm_who(k);
+                void * v = lm_value_of((void *) k);
+                for (int d = 0; d < 7 && v; d++) {
+                    lm_meet_note * met_note = lm_meet_of(v);
+                    KernelLmx * m = (KernelLmx *) met_note->made;
+                    printf("CHAIN %p d=%d by=%p reach=%d name:", (void *) k, d, met_note->from, m ? lm_has(&seen, (uintptr_t) m) : -1);
+                    if (m) lm_say(r, fam_chars, (uintptr_t) m, 0);
+                    printf("\n");
+                    v = met_note->holder;
+                }
+            }
+            if (dead_named < 4000 && ((KernelLmx **) held->storage)[i + 1]) { dead_names[dead_named] = ((KernelLmx **) held->storage)[i + 1]; dead_types[dead_named] = t; dead_named++; }
+        }
+    }
+    size_t spelled = 0, spelled_bytes = 0;
+    for (KernelLmx * table = r->spellings_index ? (KernelLmx *) *r->spellings_index : 0; table; table = lm_next_table(table)) {
+        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+        rows_bytes += 8 * held->length;
+        for (size_t i = 0; i < held->length; i++) {
+            KernelLmx * s = ((KernelLmx **) held->storage)[i];
+            if (s) { spelled++; spelled_bytes += 8 + 24 + ((s->length + 7) & ~(size_t) 7); }
+        }
+    }
+    size_t reach = 8 * n + values;
+    lm_set typed = { 0 };
+    size_t types = 0, type_bytes = 0;
+    for (size_t at = 0; at < n; at++) {
+        KernelLmx * t = ((KernelLmx **) queue[at])[-1];
+        if (!lm_add(&typed, (uintptr_t) t) || lm_has(&seen, (uintptr_t) t)) continue;
+        KernelTypeFields * tf = (KernelTypeFields *) t->storage;
+        types++; type_bytes += 8 + 24 + 8 * t->length;
+        KernelLmx * axes = tf->axes ? (KernelLmx *) *tf->axes : 0;
+        if (axes && !lm_has(&seen, (uintptr_t) axes) && lm_add(&typed, (uintptr_t) axes)) type_bytes += 8 + 24 + 8 * axes->length;
+    }
+    size_t waiting = 0, aimed = 0;
+    for (void ** node = (void **) a->waiting_cells; node; node = (void **) node[1]) waiting++;
+    for (void ** node = (void **) a->aimed_methods; node; node = (void **) node[1]) aimed++;
+    for (void ** node = (void **) a->aimed_addresses; node; node = (void **) node[1]) aimed++;
+    size_t literals = 0, stray = 0, stray_unreached = 0, printf_last = 0;
+    for (size_t at = 0; at < n; at++) {
+        KernelLmx * ht = ((KernelLmx **) queue[at])[-1]; KernelTypeFields * hf = (KernelTypeFields *) ht->storage;
+        if (!(hf->family == fam_struct && hf->bytes && *hf->bytes)) continue;
+        KernelLmx * hs = (KernelLmx *) queue[at];
+        for (size_t j = 0; j < hs->length; j++) {
+            KernelLmx * c = ((KernelLmx **) hs->storage)[j];
+            if (!c || ((KernelLmx **) c)[-1] != t_chars) continue;
+            literals++;
+            if (c->parent != hs) { stray++; if (c->parent && !lm_has(&seen, (uintptr_t) c->parent)) { stray_unreached++;
+                    static int shown; if (shown++ < 3) {
+                        int inside = 0; uintptr_t pp = (uintptr_t) c->parent;
+                        for (KernelChunk * ch = a->first; ch; ch = ch->next) if (pp >= (uintptr_t) ch->bytes && pp < (uintptr_t) ch->bytes + ch->capacity) inside = 1;
+                        for (KernelChunk * ch = a->eternal_first; ch; ch = ch->next) if (pp >= (uintptr_t) ch->bytes && pp < (uintptr_t) ch->bytes + ch->capacity) inside = 2;
+                        KernelLmx * pt = inside ? ((KernelLmx **) c->parent)[-1] : 0;
+                        printf("STRAY parent=%p holder=%p parent_in_arena=%d ptype_family_struct=%d plen=%zu plen_holder=%zu text=%.24s\n", (void *) c->parent, (void *) hs, inside,
+                               pt ? ((KernelTypeFields *) pt->storage)->family == fam_struct : -1, inside ? c->parent->length : 0, hs->length, (char *) c->storage);
+                    } } }
+        }
+    }
+    printf("LITERALS in_cells=%zu parent_elsewhere=%zu of_them_unreached=%zu at_arena_root=%zu\n", literals, stray, stray_unreached, printf_last);
+    size_t side[3] = { 0 }; void ** held_tables[3] = { r->native, r->reserves, r->type_index };
+    for (int w = 0; w < 2; w++) if (held_tables[w] && *held_tables[w]) {
+        KernelLmx * table = (KernelLmx *) *held_tables[w]; KernelLmx * rr = (KernelLmx *) ((void **) table->storage)[0];
+        side[w] = 8 * rr->length + 24 + 8 + 24 + 8 * table->length + 16;
+    }
+    { size_t sp = 0, spu = 0;
+      for (size_t at = 0; at < n; at++) { KernelLmx * ht = ((KernelLmx **) queue[at])[-1]; KernelTypeFields * hf = (KernelTypeFields *) ht->storage;
+          if (!(hf->family == fam_struct && hf->bytes && *hf->bytes)) continue;
+          KernelLmx * hs = (KernelLmx *) queue[at];
+          for (size_t j = 0; j < hs->length; j++) { KernelLmx * c = ((KernelLmx **) hs->storage)[j]; if (!c) continue;
+              KernelTypeFields * cf = (KernelTypeFields *) ((KernelLmx **) c)[-1]->storage;
+              if (!(cf->family == fam_struct && cf->bytes && *cf->bytes)) continue;
+              if (c->parent != hs) { sp++; if (c->parent && !lm_has(&seen, (uintptr_t) c->parent)) spu++; } } }
+      printf("STRUCTURES parent_elsewhere=%zu of_them_unreached=%zu walked=%zu\n", sp, spu, n); }
+    printf("OTHER native_table=%zu reserves_table=%zu root_record=%zu\n", side[0], side[1], 32 + 8 * a->root->length);
+
+    printf("BESIDE types=%zu type_bytes=%zu waiting=%zu waiting_bytes=%zu aimed=%zu owner_entry_bytes=%zu\n", types, type_bytes, waiting, 32 * waiting, aimed, 24 * owned);
+    printf("OWNER chunks=%zu used=%zu owner_entries=%zu made_bytes=%zu\n", chunks, used, owned, used + owned * 24);
+    printf("REACH records=%zu typeref=%zu structures=%zu slots=%zu atoms=%zu strings=%zu values_and_headers=%zu bytes=%zu\n", n, 8 * n, structures, slots, atoms, strings, values, reach);
+    printf("NAMES rows=%zu reached=%zu dead=%zu (structure=%zu string=%zu value=%zu atom=%zu)\n", rows, live, rows - live, dead[0], dead[1], dead[2], dead[3]);
+    printf("TABLES rows_bytes=%zu spellings=%zu spellings_bytes=%zu\n", rows_bytes, spelled, spelled_bytes);
+    for (int round = 0; round < 8; round++) {
+        size_t best = 0, best_at = 0;
+        for (size_t i = 0; i < dead_named; i++) {
+            if (!dead_names[i]) continue;
+            size_t c = 0;
+            for (size_t j = i; j < dead_named; j++) if (dead_names[j] == dead_names[i] && dead_types[j] == dead_types[i]) c++;
+            if (c > best) { best = c; best_at = i; }
+        }
+        if (!best) break;
+        KernelLmx * s = dead_names[best_at], * ty = dead_types[best_at];
+        KernelTypeFields * tf = (KernelTypeFields *) ty->storage;
+        const char * kind = tf->family == ((KernelTypeFields *) r->size->storage)->family ? "size" : tf->family == ((KernelTypeFields *) r->integer->storage)->family ? "int"
+            : tf->family == ((KernelTypeFields *) r->pointer->storage)->family ? "pointer" : "other";
+        printf("DEADNAME %zu %.40s (%s, %zu bytes)\n", best, (char *) s->storage, kind, tf->bytes ? *tf->bytes : 0);
+        for (size_t j = best_at; j < dead_named; j++) if (dead_names[j] == s && dead_types[j] == ty) dead_names[j] = 0;
+    }
+    printf("BUILDER released=%zu held_bytes=%zu\n", lm_released_count, lm_released_bytes);
+    printf("REST made - reached - tables - spellings = %lld\n", (long long) (used + owned * 24) - (long long) (reach + rows_bytes + spelled_bytes));
+    fflush(stdout);
+}
+'''
+wrapper += ("\nstatic int %s(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out)\n{\n    int lm_r = lm_root_from(arena, root, from, settled_out);\n"
+            "    if (from != 0U%s) { KernelLmx * top = root; while (top->parent) top = top->parent; fprintf(stderr, \"APPEND from=%%zu length=%%zu nested=%%d\\n\", from, root->length, top != root); lm_report(arena, top); }\n    return lm_r;\n}\n") % (name, " && arena->shadow == 0" if owing else "")
+open(path, "w", encoding="utf-8").write(text + wrapper)
+print("patched", name, "release calls", released)

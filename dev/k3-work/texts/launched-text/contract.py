@@ -117,6 +117,8 @@ ed(S+'LMX_grammar.ru.md',[('содержит указательные шаги �
 ed(S+'README.md',[('Structure headed by `\\` with ready pointers and computed pointer steps.', 'Structure headed by `\\` that holds the steps: written names and computed ones.')])
 ed(S+'EXPRESSION_ALGORITHM.md',[('Её слоты хранят указательные шаги. Если слот', 'Её слоты хранят шаги; обычный шаг — написанное имя. Если слот')])
 ed(S+'EXPRESSION_GROUPING.md',[('Путь хранится одной структурой `\\` с указательными шагами.', 'Путь хранится одной структурой `\\` с шагами в исходном порядке; обычный шаг — написанное имя.')])
+# a replaced slot and an assignment by a path after merge are two things (rows s96 and s91 of mac-haiku; the sentence of fable_pc, 29 December)
+ed('provenance/semantics-book.md',[('replacing a field in the grouping container changes only that selected cell.', 'replacing a cell of the grouping container changes only that cell. An assignment by a path, such as `m\\link := @Other`, replaces no slot: it changes the copied record, and a method of the copy sees the new value.'), ('ксического владельца; замена поля в контейнере группировки меняет только выбранную ячейку.', 'ксического владельца; замена поля в контейнере группировки меняет только выбранную ячейку. Присваивание по пути, например `m\\link := @Other`, слота не заменяет: оно меняет скопированную запись, и метод копии видит новое значение.')])
 # two records of past days keep their words and get a note
 N='uperseded on 2026-12-29: a launched text is a Message, no actor ([DECISIONS](../DECISIONS.md#a-launched-text-is-a-message))'
 a='- Всегда запускается корень как обычный L3 Thread'; ed(S+'FABLE_CLARIFICATIONS.md',[(a,'- The next item is s'+N+'.\n'+a)])

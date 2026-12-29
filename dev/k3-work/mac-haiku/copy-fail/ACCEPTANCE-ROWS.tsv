@@ -1,0 +1,2 @@
+# name	file	entry	expected	note
+copy_foreign_block_beside_chunk	adjacent.lm2	Adjacent\run	0	start: full; a foreign mapping beside a chunk of the arena (ending where the chunk bytes end, or starting where they start) must not make the copy of the program graph refuse; a refused copy is exit 5 (END) or 6 (START); an address not found is not a refusal; the found addresses are printed (mac-haiku's adjacent.lm2 for mac-opus)

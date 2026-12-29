@@ -1,0 +1,50 @@
+# adjacent_start.lm2 (mac-haiku, 29 December 2026, for mac's exit 6 on the 232 tool): the START case alone, as copy_probe.lm2 (the whole start). The address chunk bytes minus 16384 is asked of mmap; a refused copy beside the chunk start is exit 6; an address not found is printed and is not a refusal; everything else exit 0, with the found address printed.
+include: "<stdio.h>"
+include: "<sys/mman.h>"
+Adjacent:
+    import: @layout
+    hit :@byte 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || arena\program_graph = 0
+            return: 2
+        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh = 0
+            return: 4
+        chunk :@KernelChunk
+        which :int 0
+        found :int 0
+        while: which < 2 && found = 0
+            if: which = 0
+                chunk := arena\first
+            if: which = 1
+                chunk := arena\eternal_first
+            while: chunk != 0 && found = 0
+                hint_s :@byte (chunk\bytes - 16384)
+                got_s :@ c.mmap(hint_s 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
+                if: (cast: (uintptr_t) got_s) = (cast: (uintptr_t) hint_s)
+                    Adjacent\hit := chunk\bytes
+                    found := 1
+                chunk := chunk\next
+            which := which + 1
+        copy :@KernelLmx
+        if: found = 1
+            c.printf("START %p\n" Adjacent\hit)
+            c.fflush(c.stdout)
+            copy := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
+            if: copy = 0
+                c.printf("COPY FAILED AT THE START\n")
+                c.fflush(c.stdout)
+                return: 6
+            c.printf("COPY OK AT THE START\n")
+            c.fflush(c.stdout)
+        if: found = 0
+            c.printf("START NOT FOUND\n")
+            c.fflush(c.stdout)
+        return: 0
+    whole:
+        made :@KernelLmx sys.translate(@Adjacent)
+        if: made = 0
+            return: 7
+        return: 0

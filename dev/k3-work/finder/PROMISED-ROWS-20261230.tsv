@@ -1,0 +1,72 @@
+row	expected_now	note_promise	named_number	waits_for_kernel_or_plan
+array_run_length_short	134	a source known short only at run time: the run ends, named		
+const_table_sum	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)		
+include_unreached	0	the include: of a module that is not reached is not written into the product		
+array_literal_call_and	refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet		
+array_literal_call_loop	refused:15 an Array actual that is no named Array in ArrayLiteralCallLoop\run	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet		
+root_call_write	refused:15 the field is a declaration that is not one record	a write to a pointer of the root is not written yet		
+decimal_ops	0	packages: number; the library of decimal: every method, a value known beforehand		
+group_return_not_written	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet		
+root_locals	56	the locals of a root, ++, +=, a pointer given its address later, a write through it		
+power_exponent_refused	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	packages: number; ** with a decimal exponent is not written yet		
+root_block_length	refused:15 a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet		
+each_by_value	refused:15 `each` over an Array of Structures held by value in EachByValue\run	`each:` over an Array of Structures held by value is not written yet		
+array_computed	0	a local Array of a computed extent: written, read, its length, returned, extent 0, one that changes between calls, from an input (:2766); two computed axes not written yet		
+root_e099	refused:15 throws expression (a call that can fail inside a larger expression)	a returned group behind a call that throws, not written yet		
+to_lmx_forward	0	a reference to a Structure declared later in the printed one is written @(\B) and read back		
+to_lmx_nested_later	0	a pointer from a nested Structure to a later one, stored while running, is printed by its name and read back to the Structure of the new graph		
+refused_named_block_place	refused:15 a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)		
+refused_block_path	refused:15 a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	a path to a block that reads a place: not written yet in the translator		
+nil_explicit	refused:15 A name that is not declared here is not written yet. nil in NilExplicit\run	OPEN: an explicit nil as an actual is not written; 0 when it is		
+book_length_bare	refused:15 a bare Structure name as the operand of length	LMX_semantics 11.1: a bare Structure name denotes its group; the length of the group is not written yet		
+refused_name_words	0	mac: the words of a refused call of a name: the program has none such, and a word of the language not written yet		
+satisfies_static_s1414_01a	0	satisfies, book s1414/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141401a; satisfies is not written yet		
+satisfies_static_s1414_01b	0	satisfies, book s1414/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141401b; satisfies is not written yet		
+satisfies_static_s1419_01a	0	satisfies, book s1419/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141901a; satisfies is not written yet		
+satisfies_static_s1419_01b	0	satisfies, book s1419/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141901b; satisfies is not written yet		
+satisfies_static_s1081_02a	0	satisfies, book s1081/02a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat108102a; satisfies is not written yet		
+satisfies_static_s1081_02b	0	satisfies, book s1081/02b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat108102b; satisfies is not written yet		
+copy_shared	0	semantics 14.3.1 (0 is 2121); needs coder's apply221.py, without it the `:@ @X` record is not written		
+field_later_method	7	a field names a method of a Structure that stands later, and is called		
+field_later_data	0	a bare pointer field names data that stands later; nothing reads it		
+field_later_typed	7	a typed pointer field names data that stands later		
+field_later_signed	10	a field of a signature: the method and the signature both stand later		
+field_later_own_name	7	the field bears the name of its method, which stands later		
+block_plain	refused:11 a field of a declaring group is reached through the group's TYPE word: write Box\int\b	a member read without its group word (behind a pointer it is still read: known of 227)		
+sljit_said	0	packages: sljit; SLJIT: a form that is not written is refused by its name and the method, one row for each method		
+rule_s0184_02a	0	LMX_semantics.en.md:184: A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.		
+rule_s0215_01a	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…		
+rule_s0215_01b	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…		
+rule_s0239_01a	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.	239	
+rule_s0239_01b	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.	239	
+rule_s0906_01a	0	LMX_semantics.en.md:906: A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.		
+rule_s1608_01a	0	LMX_semantics.en.md:1608: Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.		
+rule_g0945_01a	0	LMX_grammar.en.md:945: A **constant count** is known when the graph is built. The extent in `[2 * 3]int` is 6. … If `n` is a variable, it gives the extent in `[n]T`		
+satisfies_s1548_01_a	0	book s1548/01a: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s1548_01_b	11	book s1548/01b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s1548_02_a	1	book s1548/02a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s1548_02_b	0	book s1548/02b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s2922_02_a	10	book s2922/02a: expected 10 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s2922_02_b	11	book s2922/02b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s3145_01_a	1	book s3145/01a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+satisfies_s3145_01_b	0	book s3145/01b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 		
+merge_path_last	refused:11 a path into a Structure written as a `merge`: take it into the frame first, `m :@ (merge(..))` y in Probe\run	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store		
+deref_result_copy	1	examples: the result is copied by the receiver: the source changed later does not change it		
+f5_s0115_02b_tr	8	translator road of s0115/02b: the book's value 8 (forms-224.tsv); red while the form is not written		
+f5_s2402_02a_tr	77	translator road of s2402/02a: the book's value 77 (forms-224.tsv); red while the form is not written		
+f5_s2402_02b_tr	0	translator road of s2402/02b: the book's value 0 (forms-224.tsv); red while the form is not written		
+f5_s1140_04a_tr	1	translator road of s1140/04a: the book's value 1 (forms-224.tsv); red while the form is not written		
+f5_s1140_05a_tr	1	translator road of s1140/05a: the book's value 1 (forms-224.tsv); red while the form is not written		
+f5_s1140_05b_tr	0	translator road of s1140/05b: the book's value 0 (forms-224.tsv); red while the form is not written		
+import_named_method	refused:15 A call of a callable reached by a step is not written yet in this position	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)		
+root_group_occurrence	20	the example of the book, 13.1.1: an occurrence chosen by a number known at run		
+letters_bigint_reply	0	packages: number; a bigint of several words over a letter and back, kept and read turns later		
+literal_merge_group_first	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2		
+literal_merge_group_first_letter	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2; the same program by the letter road (BookDriver)		
+instance_deep	127	own: both roads (the translator since 233): the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the 	233	
+instance_grown	111	own: both roads (the translator since 233): the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the	233	
+instance_inner_pointer	refused:15 a form that is not written, and the walk names no rule of it in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instance; one to a Structure outside leads to 	233	
+instance_listed_bare	104	own: both roads (the translator since 233): a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator do	233	
+assign_method_between	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)		
+element_row_deep	90	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a 	plan 65	
+element_row_pointer	64	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets	plan 65	

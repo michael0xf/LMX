@@ -2567,7 +2567,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 27
+            if: action >= 9 && action <= 28
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)

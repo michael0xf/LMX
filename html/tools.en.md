@@ -230,3 +230,10 @@ Select a file up to 8 MiB and choose **Alt+Y → Base64**. The panels show the s
 Select a JSON file and choose **Alt+Y → Форматирование JSON**. The first panel keeps the source text and the second shows a two-space indented result. Press **F4** for compact output and **F5** to reload the file.
 
 **F2** saves a copy in the other panel’s directory with the `.pretty.json` or `.compact.json` suffix. Number lexemes and strings are preserved, the source is never changed, and an existing name is not replaced. Invalid JSON and files larger than 8 MiB are rejected.
+
+<a id="line-endings"></a>
+### Line endings
+
+Select a text file and choose **Alt+Y → Переносы строк**. Commander recognizes mixed line endings and shows a copy in the selected format. **F4** cycles through LF, CRLF and CR; **F5** reloads the source.
+
+**F2** saves a copy in the other panel’s directory with the `.lf.txt`, `.crlf.txt` or `.cr.txt` suffix. All other bytes are preserved, the source is never changed, and an existing name is not replaced. The file-size limit is 8 MiB.

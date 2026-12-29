@@ -269,6 +269,10 @@ document:
                 action: "json_format"
                 caption: "Форматирование JSON"
             item:
+                key: "LINE_ENDINGS"
+                action: "line_endings"
+                caption: "Переносы строк"
+            item:
                 key: "IMAGE_STATS"
                 action: "image_stats"
                 caption: "Сведения об изображении"

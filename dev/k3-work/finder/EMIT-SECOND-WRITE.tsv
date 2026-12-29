@@ -1,0 +1,25 @@
+lmx_c_name	inclusive_instructions_on_call_edges	calls	emit_lm2_line_guess	guess_note
+from_to_root_behind_to_ref_lmx_made	2,352,850,454	14	33	guessed from the last word of the C name; not verified
+emit_to_int_contained	705,092,566	826306	383	guessed from the last word of the C name; not verified
+emit_value_to_int_met	701,757,658	1226810	98	guessed from the last word of the C name; not verified
+emit_to_int_created	649,835,891	15	492	guessed from the last word of the C name; not verified
+emit_value_to_ref_byte_record	613,479,177	826277	236	guessed from the last word of the C name; not verified
+emit_to_int_filled	449,999,747	15	539	guessed from the last word of the C name; not verified
+emit_value_made_to_int_filled	414,469,508	826277	539	guessed from the last word of the C name; not verified
+emit_to_int_referred	274,886,194	15	158	guessed from the last word of the C name; not verified
+emit_value_to_int_referred	195,897,088	826291	158	guessed from the last word of the C name; not verified
+emit_to_int_spelled	187,543,905	15	242	guessed from the last word of the C name; not verified
+emit_to_int_reserved	134,845,671	15	525	guessed from the last word of the C name; not verified
+from_to_root_to_ref_lmx_graph	108,516,546	1	19	guessed from the last word of the C name; not verified
+emit_to_int_widened	94,044,661	58	335	guessed from the last word of the C name; not verified
+emit_to_int_rehashed	68,754,276	71	314	guessed from the last word of the C name; not verified
+emit_to_int_typed	56,690,821	15	507	guessed from the last word of the C name; not verified
+emit_value_to_int_opened	55,928,837	400715	129	guessed from the last word of the C name; not verified
+emit_value_to_ref_byte_mapped	37,697,670	360791	212	guessed from the last word of the C name; not verified
+emit_to_int_carried	11,500,614	15	549	guessed from the last word of the C name; not verified
+emit_to_int_listed	7,620,722	15	404	guessed from the last word of the C name; not verified
+arena_to_ref_KernelArena_waiting	530,812	26449	429	guessed from the last word of the C name; not verified
+emit_value_to_int_pointed	271,393	475	147	guessed from the last word of the C name; not verified
+emit_value_to_ref_byte_pointed	157,171	475	147	guessed from the last word of the C name; not verified
+emit_to_int_appended	88,282	14	598	guessed from the last word of the C name; not verified
+emit_to_int_released	42,896	15	708	guessed from the last word of the C name; not verified

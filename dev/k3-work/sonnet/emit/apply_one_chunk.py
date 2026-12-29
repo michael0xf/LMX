@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # apply_one_chunk.py TREE (over refs/opus/233M): the kernel's graph at the start stands in ONE chunk of the sealed chain (GRAPH-ONE-CHUNK.md, the first part: no
-# builder change). Before the pieces of the kernel are read, one chunk of an upper bound of the graph is linked at the end of the running chain and takes all that
-# fits it, large objects too; after them its unused tail goes back to the system, the entries of owned storage moved down. Too small a bound only means more chunks.
+# builder change). Before the pieces of the kernel are read, one chunk of an upper bound of the graph is linked at the end of the running chain and takes every
+# record of the arena's own size; after them its unused tail goes back to the system, the entries of owned storage moved down. Too small a bound only means more
+# chunks. An object larger than a chunk of the arena (the storage of a grown table) keeps a chunk of its own, as before: inside the reserve the former storage of
+# a table could not go back when the table grows (+16 MiB at rest, measured).
 import pathlib
 import sys
 
@@ -67,24 +69,6 @@ change("arena.lm2", [
                 return: 0
         ---
         arena_count_alignment_owner_behind:
-""",
-        1,
-    ),
-    (
-        """                tail :@KernelChunk arena\\last
-                if: arena\\run != 0
-                    tail := arena\\eternal_last
-                if: tail != 0 && large = 0 && tail\\own = 0
-""",
-        """                tail :@KernelChunk arena\\last
-                if: arena\\run != 0
-                    tail := arena\\eternal_last
-                # a chunk reserved larger than the arena's own size takes what fits it
-                if: large != 0 && tail != 0 && tail\\own = 0 && tail\\capacity > arena\\chunk_size
-                    fitted :@byte Arena\\arena_count_alignment_owner_behind\\chunk\\take(tail)
-                    if: fitted != 0
-                        return: fitted
-                if: tail != 0 && large = 0 && tail\\own = 0
 """,
         1,
     ),

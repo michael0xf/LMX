@@ -13,5 +13,5 @@ for arg in "$@"; do
   valgrind --tool=callgrind --callgrind-out-file=cg.out ./lmx > /dev/null 2> vg.err; echo "== $L: start instructions $(awk '/^totals:/ {print $2}' cg.out)"
   echo "== $L: at the entry of Tool arena_launch: $(timeout 600 gdb -q -batch -ex 'rbreak ^l_Tool_arena_launch_run_' -ex run -ex 'python import gdb; print("".join(l for l in open("/proc/%d/status" % gdb.selected_inferior().pid) if l.startswith("VmRSS") or l.startswith("VmHWM")))' ./lmx 2>/dev/null | grep -a '^Vm' | tr '\n' ' ')"
   echo "== $L: dead records and bytes"; bash "$S/judge.sh" "$P" "$TREE" "rest-$L" 2>&1 | grep -a "translation\|^NAMES\|^LITERALS\|^STRUCTURES\|^REST"
-  grep -a "^OWNER\|^MEMORY\|^REACH" "/tmp/k3-judge-rest-$L.txt" | tail -6
+  grep -a "^OWNER" "/tmp/k3-judge-rest-$L.txt" | tail -3; grep -a "^MEMORY" "/tmp/k3-judge-rest-$L.txt" | tail -2
 done

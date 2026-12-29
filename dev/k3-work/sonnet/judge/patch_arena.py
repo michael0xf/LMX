@@ -586,6 +586,16 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
     printf("BESIDE types=%zu type_bytes=%zu waiting=%zu waiting_bytes=%zu aimed=%zu owner_entry_bytes=%zu\n", types, type_bytes, waiting, 32 * waiting, aimed, 24 * owned);
     printf("OWNER chunks=%zu used=%zu owner_entries=%zu made_bytes=%zu\n", chunks, used, owned, used + owned * 24);
     printf("OWNER sealed chunks=%zu used=%zu room=%zu\n", sealed_chunks, sealed_used, sealed_room);
+    /* what of the graph does not lie in an open chunk of the sealed chain: a reached record, or the cells of a Structure, in a chunk of its own */
+    { size_t own_n = 0, own_used = 0, rec = 0, cells = 0, cell_bytes = 0;
+      for (KernelChunk * c = a->eternal_first; c; c = c->next) if (c->own) { own_n++; own_used += c->used; }
+      for (size_t q = 0; q < n; q++) {
+          lm_cm * m = lm_cm_of(queue[q]); if (!m) continue;
+          if (m->chunk->own && m->chunk->sealed) rec++;
+          KernelLmx * s = (KernelLmx *) queue[q];
+          if (((KernelLmx **) s)[-1] == t_struct && s->storage) { lm_cm * in = lm_cm_of((uintptr_t) s->storage); if (in && in->chunk->own && in->chunk->sealed) { cells++; cell_bytes += 8 * s->length; } }
+      }
+      printf("OWNER sealed own chunks=%zu used=%zu reached_records_in_them=%zu structures_cells_in_them=%zu bytes=%zu\n", own_n, own_used, rec, cells, cell_bytes); }
     printf("REACH records=%zu typeref=%zu structures=%zu slots=%zu atoms=%zu strings=%zu values_and_headers=%zu bytes=%zu\n", n, 8 * n, structures, slots, atoms, strings, values, reach);
     printf("NAMES rows=%zu reached=%zu dead=%zu (structure=%zu string=%zu value=%zu atom=%zu)\n", rows, live, rows - live, dead[0], dead[1], dead[2], dead[3]);
     printf("TABLES rows_bytes=%zu spellings=%zu spellings_bytes=%zu\n", rows_bytes, spelled, spelled_bytes);

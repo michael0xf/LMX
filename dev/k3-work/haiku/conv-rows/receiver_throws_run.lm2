@@ -1,0 +1,29 @@
+# receiver_throws, run road (haiku, 30 December 2026; judge of the receiver, plan 74, coder's point 1): the receiver declares throws: Refuse and throws its own name
+# when the int seven is converted to double. The run road translates Probe before the row exists, so the built-in conversion stands and nothing is thrown:
+# handled stays 0, which is the expected value on this road. The letter twin receiver_throws_letter.lm2 expects 1 (the receiver throws, the caller catches it).
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        throws: Refuse
+        throw: Refuse()
+Probe:
+    ---
+    return: int
+    run:
+        handled :int 0
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        seven :int 7
+        ---
+            catch:
+                Refuse:
+                    handled := 1
+            ---
+            v :double seven
+        return: handled

@@ -1,25 +1,31 @@
-# receiver_refused, letter road (haiku, 30 December 2026; judge of the receiver, plan 74): the same program as receiver_refused_run.lm2, asked as a letter by BookDriver;
-# the twin of a refusal answers nothing and keeps 126
-Bad:
+# receiver_throws, letter road (haiku, 30 December 2026; judge of the receiver, plan 74, coder's point 1): the same program as receiver_throws_run.lm2, asked as a
+# letter by BookDriver. The letter road converts in the interpreter, so the receiver is called: it throws Refuse, the caller catches it, handled is 1 (expected 1).
+Old:
     x :int
     ---
     return: double
     run:
-        if: x = 1
-            return: 3.0
+        throws: Refuse
+        throw: Refuse()
 Probe:
     ---
     return: int
     run:
+        handled :int 0
         n :size_t length(sys.conversions)
         sys.resize(sys.conversions, n + 3U)
         r :size_t n / 3U
         sys.conversions[r][0] := int
         sys.conversions[r][1] := double
-        sys.conversions[r][2] := @Bad\run
+        sys.conversions[r][2] := @Old\run
         seven :int 7
-        v :double seven
-        return: 0
+        ---
+            catch:
+                Refuse:
+                    handled := 1
+            ---
+            v :double seven
+        return: handled
 
 BookDriver:
     turns :int 0

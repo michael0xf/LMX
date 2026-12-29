@@ -1,0 +1,38 @@
+# receiver_translate, run road (haiku, 30 December 2026; judge of the receiver, plan 74, coder's point 3): a row whose third cell names a method is added, and then a text
+# whose conversion goes through that receiver is translated by sys.translate. The translator refuses it in words: «the receiver of the conversion table is not
+# written in compiled code yet». Expected 1: the first diagnostic of the answer has these words (the form of call_translate.lm2).
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        source :@char "Text:\n    return: int\n    run:\n        n :int 7\n        v :double n\n        return: 0\n"
+        words :@char "the receiver of the conversion table is not written in compiled code yet"
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 0
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 0
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) = 0U
+            return: 0
+        errors :@@ (cast: (@@) answer\errors\storage)
+        first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+        count :size_t Memory\text\measure(words)
+        if: first\rule = 0 || length(first\rule) < count
+            return: 0
+        return: (cast: (int) (Memory\left_right_count\compare(first\rule\storage words count) = 0))

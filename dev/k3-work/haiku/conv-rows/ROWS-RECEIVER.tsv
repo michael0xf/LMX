@@ -1,4 +1,5 @@
-receiver_refused_run	receiver_refused_run.lm2	Probe\run	refused:11 the receiver of the conversion table's row gives no value	judge, run road: the receiver gives no value and refuses by its name; the code 11 is to be checked on the run
-receiver_refused_letter	receiver_refused_letter.lm2	BookDriver\start	126	judge, letter road: the twin of the refusal keeps 126
 receiver_removed_run	receiver_removed_run.lm2	Probe\run	0	judge, run road: third cell 0 again, the built-in conversion, no wrong place
 receiver_removed_letter	receiver_removed_letter.lm2	BookDriver\start	0	judge, letter road: third cell 0 again, the built-in conversion, no wrong place
+receiver_throws_run	receiver_throws_run.lm2	Probe\run	0	judge, run road (coder's point 1): the compiled Probe keeps the built-in conversion, handled stays 0
+receiver_throws_letter	receiver_throws_letter.lm2	BookDriver\start	1	judge, letter road (coder's point 1): the receiver throws Refuse by its name, the caller catches it, handled is 1
+receiver_translate_run	receiver_translate_run.lm2	Probe\run	1	judge, run road (coder's point 3): sys.translate refuses a text whose conversion goes through the receiver, in words

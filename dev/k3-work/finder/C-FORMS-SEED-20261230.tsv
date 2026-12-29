@@ -1,39 +1,40 @@
-form	count_in_seed	first_line	method_of_first_example	example_text	receiver_construction
-if (1) { (block)	25706	14588	l_Stub_open_run_416cd88a8bd9ce3e	if (1) {	none (block: statements)
-sizeof	1169	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	none (constant; literal not stated)
+form	count_in_seed_code_only	first_line	method	example_text	receiver_construction
+if (1) { block	25706	14588	l_Stub_open_run_416cd88a8bd9ce3e	if (1) {	none (block: statements)
+sizeof	1116	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	none (constant)
 declaration without value	644	316		size_t length;	none
 compound literal	151	20644	l_Platform_bell_waiter_wait_b835ee733a5c788f	struct timespec span = (struct timespec){0};	none
-return;	125	41571	l_Document_document_code_line_column_messa_ab35c26d53123115	return;	none (finish of the action)
-array declaration	30	11498		"static const lm_native_row lm_native_rows[3561] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, ""Stub\\open\\run"", 0, 0}, {l_Records_owner_index_to"	none (Array place: index)
-case	22	18278	l_Tool_list_report_run_393e8e26c10f0b2d	"if (((((((l_LowerOut_text_word_to_int_add_e8703680d23238af(out, ""case "") != 0) || (l_LowerOut_text_word_to_int_add_e8703680d23238af(out, nam"	none
-goto	4	151603	l_Walk_state_number_indent_text_to_int_fin_fbb207c1c0a41f2d	"if (((state->fin_release) != 0) && ((((l_Walk_bytes_count_text_to_int_finally_beg_e6c9a0f995a1ba9f(line, size, ""return"") != 0) || (l_Walk_by"	none
+return;	124	41571	l_Document_document_code_line_column_messa_ab35c26d53123115	return;	none (finish of the action)
+array declaration	30	11498		"static const lm_native_row lm_native_rows[3561] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, """", 0, 0}, {l_Records_owner_index_to_ref_read_be5a8"	none (Array place: index)
 do { } while	0	0			none
 switch	0	0			none
+case	0	0			none
+goto	0	0			none
 label:	0	0			none
-if (...)	48463	14587	l_Stub_open_run_416cd88a8bd9ce3e	if (l_Platform_env_fill_fill_2b85a4f5eded8fe8() != 0) {	condition
-call by name	36544	284		typedef int (*Calls_Body)(KernelArena * arena, KernelLmx * lexical, int * result);	call
-->	25805	14653	l_Stub_begin_run_8716f1c28a88d095	(canonical->platforms) = (arena->platforms);	member / place via pointer
-return value;	17526	11522	l_LmNative_thunk_s0_22d2194c0918310c	return 0;	give
+if (...)	48462	14587	l_Stub_open_run_416cd88a8bd9ce3e	if (l_Platform_env_fill_fill_2b85a4f5eded8fe8() != 0) {	condition
+call by name	36445	284		typedef int (*Calls_Body)(KernelArena * arena, KernelLmx * lexical, int * result);	call
+->	25786	14653	l_Stub_begin_run_8716f1c28a88d095	(canonical->platforms) = (arena->platforms);	member / place via pointer
+return value;	17499	11522	l_LmNative_thunk_s0_22d2194c0918310c	return 0;	give
 declaration with initial value	8662	11519	l_LmNative_thunk_s0_22d2194c0918310c	lm_shape_0 lm_call = ((lm_shape_0)entry);	local (initializer)
-cast	8434	3582		typedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];	convert
-string literal	6568	11498		"static const lm_native_row lm_native_rows[3561] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, ""Stub\\open\\run"", 0, 0}, {l_Records_owner_index_to"	literal (strings: not stated)
-&&	6375	14880	l_Stub_again_turn_3db5b4534c465524	if ((arena != 0) && ((arena->door) != 0)) {	operation both
-||	4718	14687	l_Stub_begin_run_8716f1c28a88d095	if ((((thread == 0) || (record == 0)) || (arguments == 0)) || (environment == 0)) {	operation either
-while (...)	2984	14704	l_Stub_begin_run_8716f1c28a88d095	while (index < (argc - doored)) {	loop
+cast	8429	3582		typedef char lm_check_time_t_sign[((time_t)-1 < (time_t)0) ? 1 : -1];	convert
+"string literal (stripped to """")"	6562	11498		"static const lm_native_row lm_native_rows[3561] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, """", 0, 0}, {l_Records_owner_index_to_ref_read_be5a8"	literal (strings: not stated)
+&&	6364	14880	l_Stub_again_turn_3db5b4534c465524	if ((arena != 0) && ((arena->door) != 0)) {	operation both
+||	4700	14687	l_Stub_begin_run_8716f1c28a88d095	if ((((thread == 0) || (record == 0)) || (arguments == 0)) || (environment == 0)) {	operation either
+while (...)	2983	14704	l_Stub_begin_run_8716f1c28a88d095	while (index < (argc - doored)) {	loop
 &x	1558	14961	l_Stub_program_to_ref_lmx_read_c80b69577baa6959	char * text = l_Platform_path_out_count_read_92e7fe8393386a8a(name, &count);	address_of
-else	1123	14859	l_Stub_again_turn_3db5b4534c465524	} else {	condition (then/else)
-unary minus	535	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	operation negate
-continue;	518	17433	l_Tool_list_road_run_4c3089592b43b17d	continue;	next_turn_of_loop
-call through pointer	398	284		typedef int (*Calls_Body)(KernelArena * arena, KernelLmx * lexical, int * result);	call (indirect: saved callee first)
-break;	234	18840	l_Tool_arena_root_library_to_int_laid_8f7b80eecd547cd1	break;	exit_loop
-op=	234	14722	l_Stub_begin_run_8716f1c28a88d095	index += 1;	store with compute
-. member	168	14679	l_Stub_begin_run_8716f1c28a88d095	"doored = ((((int)(l_Memory_left_right_count_compare_6288258f34136051(word, ""door.answered()"", 15U) == 0))));"	member / place by value
-++ / --	54	37612	l_Builder_arena_level_to_int_acts_5ee16a77402c0a21	"if ((verb != 0) && ((l_Walk_lmx_text_to_int_among_d0b770bb02bd2549(verb, "":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --"") != 0) || (l_CDoor_a"	compute (+1) and store
-?: conditional	28	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	condition (value form)
-!	25	18964	l_Tool_arena_root_library_to_int_laid_8f7b80eecd547cd1	if ((((colon < sizes[k]) && (body[colon] == ':')) && (mods < mod_room)) && (!(((word_size == 5U) && (l_Memory_left_right_count_compare_62882	operation logical_not
-setjmp	7	16926	l_Thread_item_entry_landed_fdeb0a781f3454cd	if (setjmp((((void *)&point))) == 0) {	protect (not stated)
+else	1066	14859	l_Stub_again_turn_3db5b4534c465524	} else {	condition (then/else)
+unary minus	532	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	operation negate
+continue;	516	17433	l_Tool_list_road_run_4c3089592b43b17d	continue;	next_turn_of_loop
+call through pointer	398	284		typedef int (*Calls_Body)(KernelArena * arena, KernelLmx * lexical, int * result);	call (indirect)
+break;	232	18840	l_Tool_arena_root_library_to_int_laid_8f7b80eecd547cd1	break;	exit_loop
+op=	197	14722	l_Stub_begin_run_8716f1c28a88d095	index += 1;	store with compute
+!	17	18964	l_Tool_arena_root_library_to_int_laid_8f7b80eecd547cd1	if ((((colon < sizes[k]) && (body[colon] == '')) && (mods < mod_room)) && (!(((word_size == 5U) && (l_Memory_left_right_count_compare_628825	operation logical_not
+?: conditional	5	3580		typedef char lm_check_time_t_size[(sizeof(time_t) == sizeof(long long)) ? 1 : -1];	condition (value form)
 structure declaration	4	20644	l_Platform_bell_waiter_wait_b835ee733a5c788f	struct timespec span = (struct timespec){0};	local (aggregate kind 14)
-~	4	97827	l_Operations_arena_name_kind_use_left_righ_55a16139c758c2ba	"(answer->rule) = ""the operand of ~ has an integer TYPE (C99 6.5.3.3)"";"	operation complement
+setjmp	4	16926	l_Thread_item_entry_landed_fdeb0a781f3454cd	if (setjmp((((void *)&point))) == 0) {	protect (not stated)
+~	3	182614	l_Static_arena_code_operand_result_to_int__4df1dd43c2cb91fd	joined = (~(pattern));	operation complement
 longjmp	2	16609	l_Thread_turn_to_int_end_8483e37f72a738fb	longjmp(point[0], 1);	raise / escape / leave (not stated)
 for (...)	0	0			loop
-assignment inside expression	0	0			store nested in an expression (none stated)
+++ / --	0	0			compute (+1) and store
+. member	0	0			member / place by value
+assignment inside expression	0	0			store nested in expression (none stated)
+structure returned by value	0	0			give (aggregate; not stated)

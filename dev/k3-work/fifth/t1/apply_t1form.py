@@ -118,7 +118,52 @@ text = one(text, """                    top :@KernelLmx state\\method
 """, """                    top :@KernelLmx Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena state\\method)
                     if: pass = 1
 """, "looked_for")
+# THE REMAINING PLACES (judged by meaning from finder's ROOT-CLIMBS, VERDICT-ROOTS.md): a climb whose top is compared with a root, or whose top's cells are scanned
+text = one(text, """                while: top\\parent != 0 && top\\parent != root
+                    top := top\\parent
+""", """                while: top\\parent != 0 && top\\parent != root && Walk\\arena_cell_to_int\\top_level(state\\arena top) = 0
+                    top := top\\parent
+""", "kernel_to_int holds")
+text = one(text, "(owner != state\\group && owner\\parent = 0 && (owner != state\\code_root ||", "(Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena owner) != state\\group && owner\\parent = 0 && (Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena owner) != state\\code_root ||", "met spot")
+text = one(text, """                while: root\\parent != 0
+                    root := root\\parent
+                items :@@ (cast: (@@) root\\storage)
+                at :size_t state\\kept_items
+""", """                root := Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena root)
+                items :@@ (cast: (@@) root\\storage)
+                at :size_t state\\kept_items
+""", "referred read")
+text = one(text, """                root :@KernelLmx state\\method
+                while: root\\parent != 0
+                    root := root\\parent
+                cells :@@ (cast: (@@) root\\storage)
+                at :size_t state\\arena\\system_end
+""", """                root :@KernelLmx Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena state\\method)
+                cells :@@ (cast: (@@) root\\storage)
+                at :size_t state\\arena\\system_end
+""", "root places opened")
+text = one(text, """                root :@KernelLmx state\\method
+                while: root\\parent != 0
+                    root := root\\parent
+                room :size_t 64U
+""", """                root :@KernelLmx Walk\\arena_cell_to_ref_lmx\\unit_root(state\\arena state\\method)
+                room :size_t 64U
+""", "supplied above")
 store("walk.lm2", text, nl)
+
+mend("unit.lm2", [("""                while: root != 0 && root\\parent != 0
+                    root := root\\parent
+                # the text of the kernel is left out""", """                root := Walk\\arena_cell_to_ref_lmx\\unit_root(arena root)
+                # the text of the kernel is left out""")])
+mend("builder.lm2", [("""                while: top\\parent != 0 && top\\parent != root
+                    top := top\\parent
+                k :size_t 0U
+                while: k < arena\\system_end && k < length(root)
+""", """                while: top\\parent != 0 && top\\parent != root && Walk\\arena_cell_to_int\\top_level(arena top) = 0
+                    top := top\\parent
+                k :size_t 0U
+                while: k < arena\\system_end && k < length(root)
+""")])
 
 # the tool: the program in its own arena
 text, nl = load("tool.lm2")
@@ -245,4 +290,4 @@ if trial:
         arena_root_count_to_ref_KernelArena:
 """, "judge method")
 store("tool.lm2", text, nl)
-print("applied T1 form: behind_root, the pair, five climbs, the program's arena" + (" (trial switch LMX_NOAPART)" if trial else ""))
+print("applied T1 form: behind_root, the pair, twelve climbs, the program's arena" + (" (trial switch LMX_NOAPART)" if trial else ""))

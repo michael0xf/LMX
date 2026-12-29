@@ -1,0 +1,23 @@
+form	draft_where	kernel_232l_where	math_user	note
+ВЕРХ для математики: ни одна из форм ниже не используется в docs/core_catalog и lmx-dev/libraries (счёт FxRegisterOperator|asOperand|explicitArity|sys.operators = 7, все в C-комментариях math/db/document bindings, не в LMX-коде).	—	—	нет	строка-сводка
+запись регистрации: operation :@ и template :lmx	OPERATOR_REGISTRATION_MIGRATION.md:7; src/operator_registration.lmx:23-24	частично: sys.operators — Array lmx-ссылок, сделан пустым при первом упоминании: sys.lm2:245-262 (operator_table), interpreter.lm2:445-451	нет	поля operation/template в ядре не найдены по имени
+шаблон prefix (left 0, right 1)	OPERATOR_REGISTRATION_MIGRATION.md:11; src/operator_registration.lmx:5-6	не найдено (FxOperatorTemplates в 232l нет)	нет	
+шаблон suffix (left 1, right 0)	OPERATOR_REGISTRATION_MIGRATION.md:12; src/operator_registration.lmx:8-9	не найдено	нет	
+шаблон binary (left 1, right 1)	OPERATOR_REGISTRATION_MIGRATION.md:13; src/operator_registration.lmx:11-12	не найдено	нет	
+register(operation template): проверка сторон, создание записи	src/operator_registration.lmx:25-39 (required; register:)	не найдено (FxRegisterOperator — 0 в ядре)	нет	
+порядок: таблица заполняется до трансляции выражений (слова автора 17 декабря)	OPERATOR_REGISTRATION_MIGRATION.md:17	частично: ленивое создание при первом упоминании sys.operators (sys.lm2:245-262; interpreter.lm2:445-447) — не «до трансляции», а при первом обращении	нет	в книге и черновике: до трансляции; в ядре: при первом именовании
+автоматический тип и явный depth — не стороны операции	OPERATOR_REGISTRATION_MIGRATION.md:19; src/operator_registration.lmx:20-21	не найдено (в ядре нет отдельного разбора сторон операции)	нет	
+asOperand(operation template) (вместо operatorPriority и sys.fromLmx)	OPERATOR_REGISTRATION_MIGRATION.md:23, 55-56	не найдено (asOperand — 0 в ядре)	нет	
+адаптер: унарная, 1 вход — передать одно значение	OPERATOR_REGISTRATION_MIGRATION.md:27	не найдено	нет	
+адаптер: унарная, >1 входа — принять явную группу, передать её члены	OPERATOR_REGISTRATION_MIGRATION.md:28	не найдено	нет	
+адаптер: унарная, 0 входов — явная пустая группа, проверить пустоту	OPERATOR_REGISTRATION_MIGRATION.md:29	не найдено	нет	
+адаптер: двусторонняя, 2 входа — левое и правое	OPERATOR_REGISTRATION_MIGRATION.md:30	не найдено	нет	
+адаптер: двусторонняя, >2 входов — левое и члены одной правой группы	OPERATOR_REGISTRATION_MIGRATION.md:31	не найдено	нет	
+двусторонняя с арностью <2 → FxArity	OPERATOR_REGISTRATION_MIGRATION.md:33	не найдено (FxArity — 0 в 232l kernel)	нет	
+создаваемая DATA без фиктивного T :lmx; стороны типа @	OPERATOR_REGISTRATION_MIGRATION.md:35, 59	не найдено	нет	
+скаляр explicitArity в результате FxKernel\signature; роли обычного вызова	OPERATOR_REGISTRATION_MIGRATION.md:41-43	не найдено (explicitArity — 0)	нет	
+inputTypes, declarations, frameSlot сохраняют физический порядок	OPERATOR_REGISTRATION_MIGRATION.md:43	не найдено как правило; kernel не имеет explicitArity	нет	
+адаптер сохраняет отдельную работу: переупаковка, выбор профиля обхода массивов по depth	OPERATOR_REGISTRATION_MIGRATION.md:37	не найдено	нет	
+публикация: build_operation_catalog.py, public_operands.lmx, PublishedFamilies, готовая вызываемая реализация	OPERATOR_REGISTRATION_MIGRATION.md:47-49; src/public_registrations.lmx:6-18 (register: список публикаций)	не найдено в ядре (это генераторы каталога, не ядро)	нет	
+генераторы публикуют тот же договор, не восстанавливают старый маркер	OPERATOR_REGISTRATION_MIGRATION.md:61	не найдено	нет	
+поле в sys.operators «алгоритм обхода»/шаг по имени sys.operators в программе	—	walk.lm2:12105 (запись вызова sys.operator_table в программе)	нет	ядро: программа называет sys.operators без вызова (sys.lm2:247-248 «A program names it with no call»)

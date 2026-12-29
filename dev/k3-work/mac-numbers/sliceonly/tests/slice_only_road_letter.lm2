@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# slice_only, the interpreter's road (mac-numbers's request, written by mac-haiku, not run): the same checks as slice_only.lm2;
+# BookDriver posts Probe\run and writes its answer, 77 when every check passes
+Body:
+    return: int
+    overlap:
+        throws: copy(@`+`\throws)
+        q :[]int [1 5 3 4]
+        q[1:3] := q[0:2] + 1
+        return: q[0] * 1000 + q[1] * 100 + q[2] * 10 + q[3]
+    product:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2 3 4]
+        b :[]int [5 6 7 8]
+        c :[4]int [0 0 0 0]
+        c[0:2] := (a[0:2] * b[2:4])
+        return: c[0] * 100 + c[1]
+    scaled:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2 3 4]
+        c :[4]int [0 0 0 0]
+        c[1:3] := a[0:2] * 10
+        return: c[1] * 100 + c[2]
+    difference:
+        throws: copy(@`-`\throws)
+        a :[]int [1 2 3 4]
+        c :[4]int [0 0 0 0]
+        c[0:2] := (a[2:4] - a[0:2])
+        return: c[0] * 10 + c[1]
+
+Probe:
+    return: int
+    run:
+        if: Body\overlap() != 1264
+            return: 1
+        if: Body\product() != 716
+            return: 2
+        if: Body\scaled() != 1020
+            return: 3
+        if: Body\difference() != 22
+            return: 4
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

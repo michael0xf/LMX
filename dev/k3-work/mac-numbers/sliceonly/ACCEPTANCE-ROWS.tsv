@@ -1,0 +1,4 @@
+slice_only	slice_only.lm2	Probe\run	0	a slice-only operation stored into a slice: an overlap, two slices as sources, a product and a difference
+slice_only_road_letter	slice_only_road_letter.lm2	-	77	the same by the interpreter
+slice_only_short	slice_only_short.lm2	Probe\run	abort	a slice of three written from a product of two slices of two: the failure as the program runs
+slice_only_counts	slice_only_counts.lm2	Probe\run	abort	a slice of two written from a product of a slice of two and a slice of three: the failure as the program runs

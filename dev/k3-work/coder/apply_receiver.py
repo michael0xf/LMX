@@ -42,10 +42,15 @@ swap(r'''            none:
                     state\top := from
                     return: Interpreter\flows\memory
                 present[0] := 1
+                # a receiver that reaches its end leaves the result as it was: cleared, so what stands there after is its own
+                state\result\state := Static\states\none
                 flow :int Interpreter\state_group_method_from_count_to_int\entered(state receiver\parent receiver from 1U present)
                 Memory\address\free(present)
                 state\top := from
                 if: flow = Interpreter\flows\returned
+                    # a receiver that left by a bare `return:` answers no value: the place would take what was never computed
+                    if: state\result\state != Static\states\known
+                        return: Interpreter\state_rule_to_int\refuse(state "the receiver of the conversion table's row gives no value")
                     Memory\destination_source_count\copy(value state\result sizeof(StaticValue))
                     value\type := type
                     return: Interpreter\flows\next
@@ -112,11 +117,8 @@ Old:
         return: 3.0
 Later:
     ---
-    return: int
-    run:
-        n :int 7
-        v :double n
-        return: 0
+    n :int 7
+    v :double n
 ConversionReceiver:
     import: @layout
     text_expected:
@@ -148,6 +150,17 @@ ConversionReceiver:
             return: right
     return: int
     run:
+        # the control: before the row the same text is translated with no diagnostic
+        first :@KernelLmx sys.translate(@Later)
+        if: first = 0
+            return: 101
+        clean :@SysTranslateFields (cast: (@SysTranslateFields) first\storage)
+        if: length(clean\errors) != 0U
+            one :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) clean\errors\storage))[0])
+            said :@SysDiagnosticFields (cast: (@SysDiagnosticFields) one\storage)
+            if: said\rule != 0
+                c.printf("control: %.*s\n" (cast: (int) length(said\rule)) (cast: (@char) said\rule\storage))
+            return: 102
         n :size_t length(sys.conversions)
         sys.resize(sys.conversions, n + 3U)
         r :size_t n / 3U
@@ -253,7 +266,7 @@ swap(r'''            opening:
                     if: read = 0 && given\type != 0 && ConversionTable\arena_from_to_to_ref\receiver(actor given\type into) != 0
                         state\wanted := place_name
                         Walk\state_rule_to_int\refuse(state "the receiver of the conversion table is not written in compiled code yet")
-                        return: 0
+                        return: -1
                 if: Walk\state_into_value_text_to_int\c_taken(state into value text place_name place_number) != 0
                     return: -1
 ''')

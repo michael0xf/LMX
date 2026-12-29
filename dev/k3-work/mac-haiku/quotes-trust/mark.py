@@ -2,16 +2,15 @@
 # mark.py (mac-haiku, 30 December 2026, for mac-sonnet): the trust of every quotation of quotes.tsv.
 # Output quotes-trust.tsv next to this file: the six columns of quotes.tsv and trust, one of
 #   «его слова (журнал)» | «его слова, записаны агентом из чата» | «фраза книги» | «не проверено»
-# Rules, in this order for each row:
-#  journal rows (file without «/»):
-#    a quote line («>» in the journal): 1) a book phrase → «фраза книги»; 2) the author named in before or in the record's header
-#       and its first lines (Автор…, Источник: …автора, Слова автора, сообщения/ответ/текст/список автора) → «его слова (журнал)»;
-#       3) otherwise «не проверено» (attributed to an agent, a question, or no attribution).
-#    other journal rows: an explicit author date or «автор … дословно» on the line → «его слова (журнал)»; else book phrase or «не проверено».
-#  ```text blocks of build/texts/journal/*.md, added as rows, where the 600 characters before the block name an author → «его слова (журнал)».
-#  DECISIONS and other files: 1) a book phrase → «фраза книги»; 2) the quotation in «…», and an explicit author line with a date
-#    («автор, 29 декабря:», «word for word», «**Слова автора…**») in its paragraph or in before → «его слова, записаны агентом из чата»;
-#    3) otherwise «не проверено». A paraphrase without quotes is not «его слова».
+# Order for each row:
+#  journal quote lines («>» in build/texts/journal): the line is found by the quotation's text when the stated line does not hold it;
+#    1) a book phrase → «фраза книги»; 2) the author named in before or in the record's header and first lines → «его слова (журнал)»;
+#    3) otherwise «не проверено».
+#  other journal rows: an explicit author date on the line → «его слова (журнал)»; else a book phrase or «не проверено».
+#  ```text blocks of the journal, added as rows where the 600 characters before name an author → «его слова (журнал)».
+#  DECISIONS and pages: 1) a book phrase → «фраза книги»; 2) the block of DECISIONS that starts with «**Слова автора» → «его слова, записаны агентом из чата»;
+#    or an attribution word (автор, Автор, Слова автора, The author, His words, word for word) and a date (число и месяц, или ISO)
+#    in the before column (240 characters) or in the heading of the section → «его слова, записаны агентом из чата»; 3) otherwise «не проверено».
 import pathlib, re, collections
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -28,8 +27,9 @@ BOOKT = '«фраза книги»'
 OPEN = '«не проверено»'
 
 ATTRIBUTION = re.compile(r'(?i)\bавтор(а|у|ом)?\b|\bauthor\b|Источник:[^\n]{0,80}автора')
-DATED_MARK = re.compile(r'(?i)(автор[а-яё]*,?\s*\d{1,2}\s+[а-яё]+|автор[а-яё]*,\s*\d{4}-\d{2}-\d{2}|word for word|\*\*Слова автора)')
 JOURNAL_MARK = re.compile(r'(?i)(автор[а-яё]*,?\s*\d{1,2}\s+[^\W\d_]+|автор[а-яё]*,\s*\d{4}-\d{2}-\d{2}|\b(автор|author)\b.*\b(дословно|verbatim)\b)')
+ATTR_WORD = re.compile(r'(?i)(\bавтор|\bthe author\b|\bhis words\b|word for word|слова автора)')
+DATE_WORD = re.compile(r'(?i)(\d{1,2}\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)|\d{4}-\d{2}-\d{2}|(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2})')
 BLOCK_NAMES = re.compile(r'(?i)\b(автор|author|реплик|уточнени|дословно)')
 
 def norm(s):
@@ -61,18 +61,45 @@ def decisions_blocks():
         else:
             body.append(ln)
     blocks.append((head, body))
-    return [(h, ' '.join(b), norm(' '.join([h] + b))) for h, b in blocks]
+    return [(h, norm(' '.join([h] + b))) for h, b in blocks]
 
 DEC_BLOCKS = decisions_blocks()
 
 def containing_block(quotation):
     q = norm_quote(quotation)
-    pieces = [norm_quote(x) for x in re.findall(r'«([^»]+)»', quotation)]
-    pieces = [x for x in pieces if len(x) >= 20]
-    for head, raw, text in DEC_BLOCKS:
+    pieces = [x for x in (norm_quote(p) for p in re.findall(r'«([^»]+)»', quotation)) if len(x) >= 20]
+    for head, text in DEC_BLOCKS:
         if (len(q) >= 20 and q in text) or any(x in text for x in pieces):
-            return head, text
+            return head
     return None
+
+FILE_LINES = {}
+def file_lines(path):
+    if path not in FILE_LINES:
+        try:
+            FILE_LINES[path] = (ROOT / path).read_text(encoding='utf-8', errors='replace').split('\n')
+        except OSError:
+            FILE_LINES[path] = []
+    return FILE_LINES[path]
+
+def section_header(path, quotation, stated_line):
+    # the heading above the line that holds the quotation (found by its text; the stated line when the text is not found)
+    lines = file_lines(path)
+    key = norm_quote(quotation)[:40]
+    idx = None
+    if key:
+        for i, ln in enumerate(lines):
+            if key in norm(ln):
+                idx = i
+                break
+    if idx is None and 1 <= stated_line <= len(lines):
+        idx = stated_line - 1
+    if idx is None:
+        return ''
+    s = idx
+    while s > 0 and not lines[s].startswith('#'):
+        s -= 1
+    return lines[s] if lines[s].startswith('#') else ''
 
 JOURNAL_LINES = {}
 def journal_lines(name):
@@ -84,6 +111,16 @@ def is_quote_line(name, lineno):
     lines = journal_lines(name)
     return 1 <= lineno <= len(lines) and lines[lineno - 1].lstrip().startswith('>')
 
+def find_quote_line(name, quotation):
+    # the first line starting with «>» whose text holds the start of the quotation; None if not found
+    key = norm_quote(quotation)[:40]
+    if len(key) < 10:
+        return None
+    for i, ln in enumerate(journal_lines(name)):
+        if ln.lstrip().startswith('>') and key in norm(ln):
+            return i + 1
+    return None
+
 def record_text(name, lineno):
     lines = journal_lines(name)
     s = lineno - 1
@@ -91,39 +128,51 @@ def record_text(name, lineno):
         s -= 1
     return ' '.join(lines[s:s + 4])
 
+CORRECTED = []
+
 def classify_journal(r):
-    name, lineno, quote = r[1], int(r[2]), r[5]
+    name, quote, before = r[1], r[5], r[4]
+    lineno = int(r[2]) if r[2].isdigit() else 0
+    lines = journal_lines(name)
+    near = any(norm_quote(quote)[:40] in norm(x) for x in lines[max(0, lineno - 3):lineno + 2]) if lineno else False
+    if not (is_quote_line(name, lineno) and near):
+        found = find_quote_line(name, quote)
+        if found is not None:
+            CORRECTED.append(f'{name}:{r[2]} -> {found}')
+            lineno = found
     if is_quote_line(name, lineno):
         if in_book(quote):
             return BOOKT
-        if ATTRIBUTION.search(r[4] + ' ' + record_text(name, lineno)):
+        if ATTRIBUTION.search(before + ' ' + record_text(name, lineno)):
             return JOUR
         return OPEN
-    if JOURNAL_MARK.search(r[4] + ' ' + quote):
+    if JOURNAL_MARK.search(before + ' ' + quote):
         return JOUR
     return BOOKT if in_book(quote) else OPEN
 
-def classify_other(r, decisions):
-    quote = r[5]
+def classify_page(r, decisions):
+    quote, before = r[5], r[4]
     if in_book(quote):
         return BOOKT
-    if '«' not in quote:
-        return OPEN
-    if decisions:
-        blk = containing_block(quote)
-        if blk and (blk[0].startswith('**Слова автора') or DATED_MARK.search(blk[0] + ' ' + blk[1])):
+    if '«' in quote or quote:
+        if decisions:
+            head = containing_block(quote)
+            if head is not None and head.startswith('**Слова автора'):
+                return AGENT
+            header = head or ''
+        else:
+            header = section_header(r[1], quote, int(r[2]) if r[2].isdigit() else 0)
+        text = before + ' ' + header
+        if ATTR_WORD.search(text) and DATE_WORD.search(text):
             return AGENT
-        return OPEN
-    if DATED_MARK.search(r[4] + ' ' + quote):
-        return AGENT
     return OPEN
 
 def classify_row(r):
     if '/' not in r[1]:
-        return 'journal>' if is_quote_line(r[1], int(r[2])) else 'journal', classify_journal(r)
+        return ('journal>' if is_quote_line(r[1], int(r[2]) if r[2].isdigit() else 0) else 'journal'), classify_journal(r)
     if r[1].endswith('DECISIONS.md'):
-        return 'DECISIONS', classify_other(r, True)
-    return 'other', classify_other(r, False)
+        return 'DECISIONS', classify_page(r, True)
+    return 'other', classify_page(r, False)
 
 # 1. the existing table
 header, rows = None, []
@@ -188,7 +237,10 @@ with OUT.open('w', encoding='utf-8', newline='') as fh:
         fh.write('\t'.join(clean(x) for x in r) + '\n')
 
 print(f'rows read: {len(rows)}; written: {len(out)} -> {OUT.relative_to(ROOT)}')
-print(f'```text blocks found: {total}; added: {added}; already in the table: {duplicate}; skipped (no author named before them): {skipped}')
+print(f'```text blocks found: {total}; added: {added}; already there: {duplicate}; skipped: {skipped}')
+print(f'quote-line rows whose line was found by the quotation text: {len(CORRECTED)}')
+for c in CORRECTED[:13]:
+    print('  ' + c)
 print('by trust:')
 for t in (JOUR, AGENT, BOOKT, OPEN):
     print(f'  {t}: {by_trust[t]}')

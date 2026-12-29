@@ -102,7 +102,7 @@ lay_in("interpreter.lm2", [
                     object := Interpreter\\state_slot_to_ref_byte\\pointed(state slot)
                 # `S\\field@` of a field that points to an Array
                 arena :@KernelArena state\\arena
-                if: object = 0 && Printer\\arena_place\\field(arena slot) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena slot) "\\") != 0
+                if: object = 0 && Printer\\arena_place\\field(arena slot) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena slot) "\\\\") != 0
                     whole :@KernelLmx (cast: (@KernelLmx) slot@)
                     if: length(whole) >= 2U
                         last :@@ (cast: (@@) whole\\storage) + (length(whole) - 1U)

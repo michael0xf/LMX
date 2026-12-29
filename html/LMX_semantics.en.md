@@ -2599,6 +2599,9 @@ Existing destination fields are never an implicit source or model. Two separate 
 
 The receiving operation incorporates the supplied fields into its sequence or namespace. As an Expression, the result follows the [common grouping rule](#expression-structural-grouping); as DATA, it follows the data contract. The source graph is preserved. Pass a complete result as `@Combined`. A group of pointers can also be one argument if the operation accepts such a group. A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, take it into the frame: `m :@ (merge(@Original @Replacement))`, then `m\y`.
 
+<a id="written-group-per-execution"></a>
+A group written in code as an expression makes a Structure of the frame after the written text when the code runs; the text in the graph does not change. This is how a source of `copy` and `merge` is written: `copy((value :int 0))`, `merge(@Leaf, (value :int 2))`. Unless published explicitly, what is made goes with the frame.
+
 <a id="merge-graph-copy"></a>
 #### 14.3.3. Deep copying with one map
 

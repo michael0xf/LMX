@@ -201,27 +201,13 @@ apart = """            apart:
                     at := at + 1U
                 builder\\shadow := shadow
                 builder\\shadow_of := root
+                # sonnet's entry for a text appended: the shadow's cells from `old` on are made in `arena` and go behind those of `root` in a storage made once
                 made :@KernelLmx 0
                 if: Builder\\arena_root_from\\graph(builder shadow old settled_out) = 0
-                    made := Emit\\from_to_root_to_ref_lmx\\graph(builder arena shadow)
+                    made := Emit\\from_to_root_behind_to_ref_lmx\\made(builder arena shadow root old)
                 Arena\\arena\\release(builder)
                 if: made = 0
                     return: 1
-                joined :@@ (cast: (@@) Arena\\arena_count_alignment\\allocate(arena whole * sizeof(@) sys.alignof(@)))
-                if: joined = 0
-                    return: 1
-                if: old != 0U
-                    Memory\\destination_source_count\\copy(joined root\\storage old * sizeof(@))
-                Memory\\destination_source_count\\copy(joined + old (cast: (@@) made\\storage) + old (whole - old) * sizeof(@))
-                root\\storage := (cast: (@byte) joined)
-                root\\length := whole
-                at := old
-                while: at < whole
-                    kind :@KernelLmx Records\\value\\type_of((cast: (@byte) joined[at]))
-                    shape :@KernelTypeFields (cast: (@KernelTypeFields) kind\\storage)
-                    if: shape\\family = Types\\arena_to_ref_lmx\\structure(arena) || shape\\family = Types\\arena_to_ref_lmx\\characters(arena)
-                        sys.changeParent((cast: (@KernelLmx) joined[at]) root)
-                    at := at + 1U
                 # the owner's cells that waited for a name that this text brings
                 settled :size_t 0U
                 if: Builder\\arena_root_from\\owing(arena root old @settled) != 0

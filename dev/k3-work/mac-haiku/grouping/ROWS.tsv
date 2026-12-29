@@ -1,0 +1,45 @@
+# name	file	entry	expected	note
+decl_takes	programs/decl_takes.lm2	Probe\run	61	declaration: the same form: xs is a copy, a changes and xs does not; takes
+decl_takes_letter	programs/decl_takes_letter.lm2	-	61	declaration: the same form: xs is a copy, a changes and xs does not; the letter road; takes
+decl_flat_takes	programs/decl_flat_takes.lm2	Probe\run	61	declaration: a flat [6]int still takes into [3][2]; takes
+decl_flat_takes_letter	programs/decl_flat_takes_letter.lm2	-	61	declaration: a flat [6]int still takes into [3][2]; the letter road; takes
+decl_open_takes	programs/decl_open_takes.lm2	Probe\run	61	declaration: an open first axis; its extent is asked when the program runs (3 from a); takes
+decl_open_takes_letter	programs/decl_open_takes_letter.lm2	-	61	declaration: an open first axis; its extent is asked when the program runs (3 from a); the letter road; takes
+asg_takes	programs/asg_takes.lm2	Probe\run	61	assignment: the same form; takes
+asg_takes_letter	programs/asg_takes_letter.lm2	-	61	assignment: the same form; the letter road; takes
+in_takes	programs/in_takes.lm2	Probe\run	61	input: the same form, by the call; takes
+in_takes_letter	programs/in_takes_letter.lm2	-	61	input: the same form, by the call; the letter road; takes
+res_takes	programs/res_takes.lm2	Probe\run	61	result: the same form, returned; takes
+res_takes_letter	programs/res_takes_letter.lm2	-	61	result: the same form, returned; the letter road; takes
+ptr_takes	programs/ptr_takes.lm2	Probe\run	61	pointer to an Array: the same form: the pointer is copied by u@; takes
+ptr_takes_letter	programs/ptr_takes_letter.lm2	-	61	pointer to an Array: the same form: the pointer is copied by u@; the letter road; takes
+list_takes	programs/list_takes.lm2	Probe\run	61	written list: six written values fill [3][2]; takes
+list_takes_letter	programs/list_takes_letter.lm2	-	61	written list: six written values fill [3][2]; the letter road; takes
+decl_form_refused	programs/decl_form_refused.lm2	Probe\run	refused:11	declaration: the same count, another form: [1][3][2] from [3][2]; words: ? (both forms, or the counts)
+decl_form_refused_letter	programs/decl_form_refused_letter.lm2	-	126	declaration: the same count, another form: [1][3][2] from [3][2]; the letter road; words: ?
+decl_form12_refused	programs/decl_form12_refused.lm2	Probe\run	refused:11	declaration: the same count (12), another form: [3][4] from [2][3][2]; words: ? (both forms, or the counts)
+decl_form12_refused_letter	programs/decl_form12_refused_letter.lm2	-	126	declaration: the same count (12), another form: [3][4] from [2][3][2]; the letter road; words: ?
+decl_six_refused	programs/decl_six_refused.lm2	Probe\run	refused:11	declaration: the same count (12): [2][3][2] from [6][2]; words: ? (both forms, or the counts)
+decl_six_refused_letter	programs/decl_six_refused_letter.lm2	-	126	declaration: the same count (12): [2][3][2] from [6][2]; the letter road; words: ?
+decl_six_back_refused	programs/decl_six_back_refused.lm2	Probe\run	refused:11	declaration: the same count (12): [6][2] from [2][3][2]; words: ? (both forms, or the counts)
+decl_six_back_refused_letter	programs/decl_six_back_refused_letter.lm2	-	126	declaration: the same count (12): [6][2] from [2][3][2]; the letter road; words: ?
+decl_26_refused	programs/decl_26_refused.lm2	Probe\run	refused:11	declaration: the same count (12): [2][6] from [4][3]; words: ? (both forms, or the counts)
+decl_26_refused_letter	programs/decl_26_refused_letter.lm2	-	126	declaration: the same count (12): [2][6] from [4][3]; the letter road; words: ?
+decl_32_refused	programs/decl_32_refused.lm2	Probe\run	refused:11	declaration: the same count (6): [3][2] from [2][3]; words: ? (both forms, or the counts)
+decl_32_refused_letter	programs/decl_32_refused_letter.lm2	-	126	declaration: the same count (6): [3][2] from [2][3]; the letter road; words: ?
+decl_count_refused	programs/decl_count_refused.lm2	Probe\run	refused:11	declaration: another count (6 and 4): the numbers of the count are the words; words: ? (both forms, or the counts)
+decl_count_refused_letter	programs/decl_count_refused_letter.lm2	-	126	declaration: another count (6 and 4): the numbers of the count are the words; the letter road; words: ?
+decl_open_refused	programs/decl_open_refused.lm2	Probe\run	refused:11	declaration: an open axis with a known second extent that differs: [][4] from [3][2]; words: ? (both forms, or the counts)
+decl_open_refused_letter	programs/decl_open_refused_letter.lm2	-	126	declaration: an open axis with a known second extent that differs: [][4] from [3][2]; the letter road; words: ?
+asg_form_refused	programs/asg_form_refused.lm2	Probe\run	refused:11	assignment: the same count (12), another form: [3][4] := [2][3][2]; words: ? (both forms, or the counts)
+asg_form_refused_letter	programs/asg_form_refused_letter.lm2	-	126	assignment: the same count (12), another form: [3][4] := [2][3][2]; the letter road; words: ?
+in_form_refused	programs/in_form_refused.lm2	Probe\run	refused:11	input: the same count (12), another form, by the call: [3][4] takes [2][3][2]; words: ? (both forms, or the counts)
+in_form_refused_letter	programs/in_form_refused_letter.lm2	-	126	input: the same count (12), another form, by the call: [3][4] takes [2][3][2]; the letter road; words: ?
+res_form_refused	programs/res_form_refused.lm2	Probe\run	refused:11	result: the same count (12), another form, returned: [3][4] from [2][3][2]; words: ? (both forms, or the counts)
+res_form_refused_letter	programs/res_form_refused_letter.lm2	-	126	result: the same count (12), another form, returned: [3][4] from [2][3][2]; the letter road; words: ?
+ptr_form_refused	programs/ptr_form_refused.lm2	Probe\run	refused:11	pointer to an Array: the same count (12): [3][4] through u@ of [2][3][2]; words: ? (both forms, or the counts)
+ptr_form_refused_letter	programs/ptr_form_refused_letter.lm2	-	126	pointer to an Array: the same count (12): [3][4] through u@ of [2][3][2]; the letter road; words: ?
+open_form_refused	programs/open_form_refused.lm2	Probe\run	refused:11	declaration: an open first axis, the known axes differ: [][4] from [3][2]; words: ? (both forms, or the counts)
+open_form_refused_letter	programs/open_form_refused_letter.lm2	-	126	declaration: an open first axis, the known axes differ: [][4] from [3][2]; the letter road; words: ?
+list_count_refused	programs/list_count_refused.lm2	Probe\run	refused:11	written list: three rows into [2][3]: the count, not the form; words: ? (both forms, or the counts)
+list_count_refused_letter	programs/list_count_refused_letter.lm2	-	126	written list: three rows into [2][3]: the count, not the form; the letter road; words: ?

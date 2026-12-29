@@ -1,0 +1,51 @@
+# The tables of the modifiers in the kernel: how they are kept (mac-opus, 29 December 2026; for 233)
+
+The form is fable_pc's: `dev/k3-actors/fable/MODIFIER-TABLES-20261229.md`. The count is beside this page (COUNT.md). Read on the tree of 232K with
+assign-array-field and execution-roots (`build/texts/mc/f34`). Nothing is written in the kernel yet.
+
+## The draft
+
+`modifiers.lm2` has the set of addresses already: `head_address\contains`, `arena_head_address\add` and `\remove`, over the common module RowTable
+(width 1). It was drafted on 14 December. Only one test calls it (`repair_graph`); no graph has such a table, and the root of an arena has no field for one.
+It is the set to connect; no new module is needed.
+
+## What asks today
+
+- `arena_node_to_int\frozen` climbs by `parent` and compares the TEXT of every name with «immutable». It is asked at six places: the
+  interpreter's three writes, `Names` (the write through an address), the copier (`\sound`), the translator (`state_immutable_to_int`).
+- `independent` is asked by the search of a name upward (builder, walk, interpreter: about fifteen places, one lookup of the word at each level) and by
+  the copier (`\qualified`, `\cut`).
+- `const`, `case`, `context`, `required` are asked by the word of the block itself, while its cells are read: such a reader stands at the block already
+  and needs no table. Only a reader that comes from the child needs one. mac-finder's list (MODIFIER-READERS-20261229.tsv) is to be divided so.
+
+## Who lays content under a word
+
+1. the reader and the builder: a text (`Builder\arena_root_from\graph`, and `\continued` for a text added to a root that stands);
+2. `GraphPut`: a graph made ready at the start and `sys.fromLmx` of one;
+3. the copier: `merge`, a made Thread, a letter, `sys.translate` (Astra's file: the call is mine to describe and Astra's to write);
+4. what changes a finished graph: `sys.append`, `sys.resize`, `sys.changeParent`, an assignment that puts another record in the slot.
+
+The builder replaces cells while it works (a literal takes the record of its value), so a mark set when a cell is laid may stand for a dead address.
+The marks are therefore set at the END of the construction, over the blocks met: a block is noted when its name is given (one comparison of two
+addresses, the word being interned), and at the end the direct children of each noted block are marked.
+
+## Order of the work
+
+1. The fields in the root, the marks of 1 and 2, the sweep by the collection, the checkpoint, the sealed tables of the kernel. Nobody reads the tables.
+2. The judge (mac-haiku): for every address of a graph, the table's answer and the climb's; differences by word and by line.
+3. The marks of 3 (Astra) and of 4; the judge over a merge, a made Thread and a letter, on both roads.
+4. The readers of `immutable`, then of `independent`, change over; then those of the four other words that come from the child.
+5. The checked write through an address (dev/k3-work/texts/immutable-address).
+
+## To be told (fable_pc)
+
+1. **The block itself.** Today `frozen` says 1 of the Structure `immutable` too, not only of what stands under it: a field added to the block is refused.
+   With the tops marked alone the block is free. Mark the block as well, or is a block open?
+2. **An empty word beside.** The copier takes an EMPTY `independent:` or `immutable:` that stands beside a Structure, or beside one above it, as said of
+   that Structure (`\qualified`, `\cut`). `frozen` does not. Is the empty form a form of the language? If it is, its neighbours are marked, and `frozen`
+   answers otherwise than today; if it is not, the copier's reading goes.
+3. **A slot with no record.** A declaration under `context:` or `required:` may have an empty slot: there is no address to mark. Is the slot's own
+   address the key then?
+4. **A price to know.** The names' table gives the word's address in one lookup, and the word is interned: a climb that compares addresses in place of
+   texts would cost what the climb by the new tables costs. The tables are the specification's, and they are done for that; the gain in speed by
+   itself does not ask for them.

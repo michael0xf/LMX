@@ -23,9 +23,26 @@ def one(text, old, new, where):
     return text.replace(old, new)
 
 
-METHOD = """        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way for the start of a product and for the tool that translates it (work_plan.md, item 72.1). The run
+METHOD = """        # WHERE A PIECE OF THE KERNEL'S TEXT ENDS: before the item of the root that begins with `immutable:`, the heads-th after start. The same place in the sources
+        # and in the printed text of one graph, whatever their lines and lengths, since it is a module's head
+        text_count_start_heads_to_size_t:
+            text :@char
+            size_t: count start heads
+            return: size_t
+            piece:
+                at :size_t start
+                met :size_t 0U
+                while: at < count
+                    at := Splice\\text_count_start_to_size_t_item\\item(text count at)
+                    if: at < count && count - at >= 10U && Memory\\left_right_count\\compare(text + at "immutable:" 10U) = 0
+                        met := met + 1U
+                        if: met >= heads
+                            return: at
+                return: count
+        ---
+        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way for the start of a product and for the tool that translates it (work_plan.md, item 72.1). The run
         # is open. The chain is reserved first, so that the graph lies in one chunk; the kernel's tables of names are made inside the run; the text is loaded in
-        # pieces of 32 root items; the cells that wait are settled once; the root is made again in the mutable chain. bound: the native rows of the running
+        # pieces that end before a module's head, three modules each; the cells that wait are settled once; the root is made again in the mutable chain. bound: the native rows of the running
         # program are written into the records (the start alone). 0 where the reader refuses (refusal) or memory is short
         arena_text_split_bound_refusal_to_ref_lmx:
             arena :@KernelArena
@@ -49,10 +66,8 @@ METHOD = """        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way fo
                 (roots\\names)@ := 0
                 (roots\\spellings_index)@ := 0
                 Names\\arena_donor_to_int\\joined(arena older_names older_strings)
-                size_t: taken := 0U, piece := 0U, least := 32U, items := 0U
-                while: taken < split && items < least
-                    taken := Splice\\text_count_start_to_size_t_item\\item((cast: (@char) text) split taken)
-                    items := items + 1U
+                size_t: taken := 0U, piece := 0U
+                taken := Splice\\text_count_start_heads_to_size_t\\piece((cast: (@char) text) split 0U 3U)
                 loaded :@KernelLmx L1Graph\\arena_bytes_count_refusal\\read(arena text taken refusal)
                 first_cells :size_t 0U
                 if: loaded != 0
@@ -60,11 +75,7 @@ METHOD = """        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way fo
                 if: loaded != 0 && taken < split
                     arena\\owing_held := 1
                 while: loaded != 0 && taken < split
-                    piece := taken
-                    items := 0U
-                    while: piece < split && items < least
-                        piece := Splice\\text_count_start_to_size_t_item\\item((cast: (@char) text) split piece)
-                        items := items + 1U
+                    piece := Splice\\text_count_start_heads_to_size_t\\piece((cast: (@char) text) split taken 3U)
                     more_settled :size_t 0U
                     if: Builder\\arena_root_bytes_count_refusal\\continued(arena loaded text + taken piece - taken refusal @more_settled) != 0
                         loaded := 0

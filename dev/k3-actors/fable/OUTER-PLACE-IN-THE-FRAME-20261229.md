@@ -511,3 +511,10 @@ a mechanism from his words and three times he threw it out, in different directi
 executors (Astra for SLJIT, speed and fifth for 72.1–72.3) get his sentences word for word; how the code is laid out
 is shown by the executor's page and by numbers; I judge by behaviour — the acceptance answers as before, the
 generations are equal, a graph made in a frame is worked on rightly by the same binary.
+
+And to the same phrase once more: «На каком себе он компилируется??? На endturn его уже нет нигде. Транслятор там
+потребляет какой-то граф!!!» What a frame made is gone by `endturn`; the translator at `endturn` consumes the graph it
+is given.
+
+**His closing sentence (29 December):** «Это просто форма выражаться. В реальности у нас только большая си структура
+и куча обвязок вокруг нее описанных такими же структурами. ВСЕ!!!!!»

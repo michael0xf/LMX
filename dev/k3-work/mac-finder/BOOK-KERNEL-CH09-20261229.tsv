@@ -1,0 +1,10 @@
+# Ядро на main (lmx-dev/kernel-3/kernel) по разделам главы 9, для суда mac-sonnet. Только чтение, ничего не прогонял. «да» — есть место в ядре или строка приёмки в base232 на тот же механизм; «нет» не ставлю, если не прослежен путь от программы; «не найдено» — по словам раздела нет; «не проверено» — не разбирал.
+тема	исполняет_ли_ядро	файл:строка	где
+9.1 что проверяет satisfies (требования)	да	lmx-dev/kernel-3/kernel/walk.lm2:466, 540–542 (state_holder_to_int_satisfies); приёмка satisfies_static_* в tests/acceptance: 232 base 1153–1155	main; приёмка — base232
+9.1.3 кеш результата satisfies	не найдено	по «кеш/cache» рядом с satisfies в kernel/walk нет; строки приёмки на кеш не нашёл	—
+9.1.5 аналитическая проверка test	частично	lmx-dev/kernel-3/kernel/walk.lm2:594, 2524 (test: формы в Consumer; хранение); исполнение test по пути не проверено	main
+9.2 применение проверок	да (по приёмке)	строки приёмки base232 с satisfies/permit (154 строки про satisfies, const, immutable, independent); kernel: walk.lm2:540–542	main + base232
+9.3.1 const	да (L1 и записи)	lmx-dev/kernel-3/kernel/l1_unit.lm2:172; l1_state.lm2:90; modifiers.lm2:102 (count=5, «const»)	main
+9.3.2 immutable	да	lmx-dev/kernel-3/kernel/modifiers.lm2:5, 87, 110 (immutable-таблица)	main
+9.3.3 independent	да	lmx-dev/kernel-3/kernel/interpreter.lm2:466, 492 (cut_name = independent)	main
+9.3.4 сочетание модификаторов	не проверено	по сочетанию const+immutable / independent+immutable в kernel не разбирал; есть в eternal-ветви (15.7) — см. другую главу	—

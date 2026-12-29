@@ -1,3 +1,5 @@
+import: fx.*
+
 # Shared finite throws lists; ordinary copy streams preserve their names.
 # Conservative declarations are retained, not inferred or minimized.
 

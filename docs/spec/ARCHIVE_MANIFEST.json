@@ -9233,8 +9233,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/failures.lmx",
-      "bytes": 3085,
-      "sha256": "d72418dac5c8ec5d6bfd30713ce538323d0c0b6e1e9d5bd75bc5db7aed5baee3"
+      "bytes": 3099,
+      "sha256": "0e87bbc4d88691f55977822f437580462c352d4b36b359aebab813e468722f5f"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/fill.lmx",

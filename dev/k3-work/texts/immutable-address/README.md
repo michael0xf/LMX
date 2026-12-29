@@ -11,3 +11,18 @@ The check asks the table of immutable places and finds the owner of an address i
 A first mend of mine refused the address in the interpreter as the translator does (c1e40250e). It was against the book, was never built, and is taken out.
 
 im_read 75; im_write, im_write_element: refused by words. Nothing is written yet.
+
+## The price of one question (29 December, macOS arm64, -O1, kernel 232K with assign-array-field; measure/measure_lookup.lm2, a million rounds, the loop taken off)
+
+| The question | Instructions |
+| --- | --- |
+| an address asked of a table of 1000 rows, found | 28 |
+| the same, not found | 30 |
+| the Array that owns an address inside its storage, 2000 Arrays in the arena | 155 |
+| that, and the climb of four levels to a marked top, a level one question of the table | 301 |
+| the climb of today: four levels, the word above the node looked up and compared | 856 |
+
+The times in nanoseconds were noise and are not given. No interpreted write was measured as a whole, so no share of it is said here.
+
+Places that take an address inside an immutable value (mac-finder, dev/k3-work/mac-finder/IMMUTABLE-ADDRESSES-20261229.tsv): in the acceptance 26 of a Structure, none of a primitive or of an element (the two it lists were
+my own probes), 10 unclear; in translated code none is possible, the translator refuses them since 22 December.

@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+# what one question about the target of a checked write costs: mode 0 the loop alone; 1 the address asked of a table of 1000 rows (a hit); 2 the same, a miss; 3 the owner of an address inside an Array, of
+# 2000 Arrays; 4 that and the climb to a marked top four levels above, each level one question of the table; 5 the climb of today, four levels, by the word above the node
+MeasureLookup:
+    import: @layout
+    return: int
+    run:
+        mode :int 0
+        rounds :size_t 0U
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        table :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 1U 1000U)
+        ints :@KernelLmx Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\integer(arena) (cast: (@KernelLmx) ((cast: (@KernelTypeFields) Types\arena_to_ref_lmx\pointer_array(arena)\storage)\axes)@))
+        tops :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        level :@KernelLmx tops
+        i :size_t 0U
+        while: i < 3U
+            level := Graph\arena_parent_count\create(arena level 1U)
+            i += 1U
+        held :@@ (cast: (@@) Memory\count_size\allocate(2000U sizeof(@)))
+        if: table = 0 || ints = 0 || level = 0 || held = 0
+            return: 1
+        i := 0U
+        while: i < 2000U
+            one :@KernelLmx Arrays\arena_description_parent_count_source\create(arena ints level 100U 0)
+            if: one = 0
+                return: 2
+            held[i] := (cast: (@) one)
+            if: i < 999U && RowTable\arena_table_width_key_word_to_int\put(arena table 1U held[i] 0) != 0
+                return: 3
+            i += 1U
+        if: RowTable\arena_table_width_key_word_to_int\put(arena table 1U (cast: (@) tops) 0) != 0
+            return: 3
+        seen :size_t 0U
+        at :size_t 0U
+        while: at < rounds
+            array :@KernelLmx (cast: (@KernelLmx) held[(at * 7919U) % 2000U])
+            if: mode = 1 && RowTable\table_width_key_to_ref_ref\find(table 1U held[(at * 7919U) % 999U]) != 0
+                seen += 1U
+            if: mode = 2 && RowTable\table_width_key_to_ref_ref\find(table 1U held[1000U + (at * 7919U) % 999U]) = 0
+                seen += 1U
+            if: mode = 3 || mode = 4
+                owned :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(arena, (cast: (@byte) array\storage) + 40U)
+                if: owned != 0
+                    seen += 1U
+                    if: mode = 4
+                        above :@KernelLmx (cast: (@KernelLmx) owned\owner)
+                        above := above\parent
+                        while: above != 0 && RowTable\table_width_key_to_ref_ref\find(table 1U (cast: (@) above)) = 0
+                            above := above\parent
+                        if: above != tops
+                            return: 4
+            if: mode = 5 && Modifiers\arena_node_to_int\frozen(arena level) = 0
+                seen += 1U
+            at += 1U
+        if: mode != 0 && seen != rounds
+            return: 5
+        return: 0

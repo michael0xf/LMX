@@ -1,0 +1,375 @@
+field	kind_of_use	method_path	line	text	lifetime_guess
+from	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	37	emit\from := from	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_int\met	102	if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_int\met	123	emit\names[k] := (cast: (@) Names\arena_address\lookup(emit\from (cast: (@) value)))	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_int\pointed	152	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_int\pointed	153	if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_int\referred	163	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_ref_byte\mapped	219	if: k != 0 || Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 0U) != 0	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_ref_byte\pointed	227	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_ref_byte\pointed	228	if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0	whole walk (source arena)
+from	read	immutable\Emit\emit_value_to_ref_byte\record	241	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_type_to_ref_lmx\localize	289	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\sized	317	most :size_t emit\from\allocated	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\listed	437	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\referred	468	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\carried	582	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\marked	616	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\appended	631	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\aimed	668	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_to_int\waited	685	from :@KernelArena emit\from	whole walk (source arena)
+from	read	immutable\Emit\emit_value_made_to_int\filled	773	from :@KernelArena emit\from	whole walk (source arena)
+to	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	38	emit\to := to	whole walk (destination arena)
+to	read	immutable\Emit\emit_value_to_ref_byte\record	242	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_type_to_ref_lmx\localize	305	made :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(emit\to own\family (own\bytes)@ (own\alignment)@ ta	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\spelled	515	emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\spelled	519	if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\reserved	567	emit\table := Names\arena_name_table\made(emit\to named)	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\reserved	568	if: emit\table = 0 || Names\arena_names_reserve\address_table(emit\to RowTable\table_to_size_t\counted(emit\table) + named) != 0	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\carried	583	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\marked	617	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\appended	632	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\aimed	669	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_to_int\waited	686	to :@KernelArena emit\to	whole walk (destination arena)
+to	read	immutable\Emit\emit_value_made_to_int\filled	774	to :@KernelArena emit\to	whole walk (destination arena)
+met	read	immutable\Emit\from_to_root_behind_to_ref_lmx\made	51	Emit\emit_value_to_int\met(emit (cast: (@byte) root))	whole walk (list of met records)
+met	write	immutable\Emit\emit_value_to_int\indexed	91	if: emit\met[k] = (cast: (@) value)	whole walk (list of met records)
+met	write	immutable\Emit\emit_value_to_int\met	111	if: emit\met[k] = (cast: (@) value)	whole walk (list of met records)
+met	write	immutable\Emit\emit_value_to_int\met	122	emit\met[k] := (cast: (@) value)	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_to_int\pointed	156	return: Emit\emit_value_to_int\met(emit (cast: (@byte) region\owner))	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_to_int\referred	160	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_to_int\referred	173	Emit\emit_value_to_int\met(emit (cast: (@byte) target))	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_to_int\referred	190	Emit\emit_value_to_int\met(emit (cast: (@byte) parent(held)))	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_to_ref_byte\record	238	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	whole walk (list of met records)
+met	write	immutable\Emit\emit_to_int\sized	336	emit\met := met	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\rehashed	357	at := (((cast: (size_t) (cast: (uintptr_t) emit\met[i])) >> 3U) * 2654435761U) & mask	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\widened	377	Memory\destination_source_count\copy(met emit\met emit\count * sizeof(@))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\widened	382	Memory\address\free(emit\met)	whole walk (list of met records)
+met	write	immutable\Emit\emit_to_int\widened	388	emit\met := met	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\contained	432	number := Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\listed	446	Emit\emit_value_to_int\met(emit (cast: (@byte) pair[0]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\listed	448	Emit\emit_value_to_int\met(emit (cast: (@byte) pair[1]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\listed	458	Emit\emit_value_to_int\met(emit (cast: (@byte) aimed[2U * aimed_count]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\listed	463	Emit\emit_value_to_int\met(emit (cast: (@byte) waiting[0]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\referred	473	value := (cast: (@byte) emit\met[at])	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\referred	477	Emit\emit_value_to_int\met(emit (cast: (@byte) name))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\created	532	made := Emit\emit_value_to_ref_byte\record(emit (cast: (@byte) emit\met[at]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\created	533	if: made = 0 && (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@) != emit\t_meta	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\typed	545	type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\typed	547	emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) emit\met[at])))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\reserved	562	type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\reserved	563	if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\filled	577	Emit\emit_value_made_to_int\filled(emit (cast: (@byte) emit\met[at]) (cast: (@byte) emit\made[at]))	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\appended	633	piece :@KernelLmx (cast: (@KernelLmx) emit\met[0])	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\appended\else	658	family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@)\storage)\family	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\released	717	Memory\address\free(emit\met)	whole walk (list of met records)
+met	read	immutable\Emit\emit_to_int\released	730	Memory\address\free(emit\spellings\met)	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_made_to_int\filled	770	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	whole walk (list of met records)
+met	read	immutable\Emit\emit_value_made_to_int\filled\else	824	if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]	whole walk (list of met records)
+made	read	immutable\Emit\from_to_root_to_ref_lmx\graph	20	return: Emit\from_to_root_behind_to_ref_lmx\made(from to root 0 0U)	whole walk (record made for each met)
+made	read	immutable\Emit\emit_value_to_ref_byte\mapped	217	if: k != 0 && emit\made[k - 1] != 0	whole walk (record made for each met)
+made	read	immutable\Emit\emit_value_to_ref_byte\mapped	218	return: (cast: (@byte) emit\made[k - 1])	whole walk (record made for each met)
+made	write	immutable\Emit\emit_to_int\sized	337	emit\made := made	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\widened	378	Memory\destination_source_count\copy(made emit\made emit\count * sizeof(@))	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\widened	383	Memory\address\free(emit\made)	whole walk (record made for each met)
+made	write	immutable\Emit\emit_to_int\widened	389	emit\made := made	whole walk (record made for each met)
+made	write	immutable\Emit\emit_to_int\created	528	emit\made[0] := (cast: (@) emit\behind)	whole walk (record made for each met)
+made	write	immutable\Emit\emit_to_int\created	535	emit\made[at] := (cast: (@) made)	whole walk (record made for each met)
+made	write	immutable\Emit\emit_to_int\typed	547	emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) emit\met[at])))	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\typed\else	552	ref :@@ (cast: (@@) ((cast: (@byte) emit\made[at]) - sizeof(@)))	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\reserved	567	emit\table := Names\arena_name_table\made(emit\to named)	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\filled	577	Emit\emit_value_made_to_int\filled(emit (cast: (@byte) emit\met[at]) (cast: (@byte) emit\made[at]))	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\appended\else	656	cells[old + i] := emit\made[number - 1U]	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\appended\else	657	child := (cast: (@KernelLmx) emit\made[number - 1U])	whole walk (record made for each met)
+made	read	immutable\Emit\emit_to_int\released	718	Memory\address\free(emit\made)	whole walk (record made for each met)
+made	read	immutable\Emit\emit_value_made_to_int\filled\else	822	into[i] := emit\made[number - 1U]	whole walk (record made for each met)
+made	read	immutable\Emit\emit_value_made_to_int\filled\else	825	child := (cast: (@KernelLmx) emit\made[number - 1U])	whole walk (record made for each met)
+names	write	immutable\Emit\emit_value_to_int\met	123	emit\names[k] := (cast: (@) Names\arena_address\lookup(emit\from (cast: (@) value)))	whole walk
+names	write	immutable\Emit\emit_value_to_int\referred	184	if: type = emit\t_characters && emit\names[emit\current] = (cast: (@) value)	whole walk
+names	read	immutable\Emit\emit_value_to_ref_byte\record	243	spelled :@KernelLmx (cast: (@KernelLmx) emit\names[emit\current])	whole walk
+names	write	immutable\Emit\emit_to_int\sized	338	emit\names := names	whole walk
+names	read	immutable\Emit\emit_to_int\widened	379	Memory\destination_source_count\copy(names emit\names emit\count * sizeof(@))	whole walk
+names	read	immutable\Emit\emit_to_int\widened	384	Memory\address\free(emit\names)	whole walk
+names	write	immutable\Emit\emit_to_int\widened	390	emit\names := names	whole walk
+names	read	immutable\Emit\emit_to_int\referred	474	name := (cast: (@KernelLmx) emit\names[at])	whole walk
+names	read	immutable\Emit\emit_to_int\spelled	491	name := (cast: (@KernelLmx) emit\names[at])	whole walk
+names	read	immutable\Emit\emit_to_int\reserved	563	if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)	whole walk
+names	read	immutable\Emit\emit_to_int\reserved	563	if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)	whole walk
+names	read	immutable\Emit\emit_to_int\appended\else	659	if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]	whole walk
+names	read	immutable\Emit\emit_to_int\released	719	Memory\address\free(emit\names)	whole walk
+names	read	immutable\Emit\emit_value_made_to_int\filled	775	name :@KernelLmx (cast: (@KernelLmx) emit\names[emit\current])	whole walk
+names	read	immutable\Emit\emit_value_made_to_int\filled\else	824	if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]	whole walk
+base	write	immutable\Emit\emit_value_to_int\opened	137	emit\base[k] := (cast: (uint) emit\kids_count)	whole walk
+base	read	immutable\Emit\emit_value_to_int\opened	144	emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])	whole walk
+base	write	immutable\Emit\emit_to_int\sized	339	emit\base := base	whole walk
+base	read	immutable\Emit\emit_to_int\widened	380	Memory\destination_source_count\copy(base emit\base emit\count * sizeof(uint))	whole walk
+base	read	immutable\Emit\emit_to_int\widened	385	Memory\address\free(emit\base)	whole walk
+base	write	immutable\Emit\emit_to_int\widened	391	emit\base := base	whole walk
+base	read	immutable\Emit\emit_to_int\appended	650	number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])	whole walk
+base	read	immutable\Emit\emit_to_int\released	720	Memory\address\free(emit\base)	whole walk
+base	read	immutable\Emit\emit_value_made_to_int\filled	812	places :@uint emit\kids + emit\base[emit\current]	whole walk
+word	read	immutable\Emit\emit_value_to_ref_byte\record	248	w :size_t (cast: (size_t) emit\word[emit\current])	whole walk (words)
+word	read	immutable\Emit\emit_value_to_ref_byte\record	263	if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U	whole walk (words)
+word	read	immutable\Emit\emit_value_to_ref_byte\record	264	return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	whole walk (words)
+word	write	immutable\Emit\emit_to_int\sized	340	emit\word := word	whole walk (words)
+word	read	immutable\Emit\emit_to_int\widened	381	Memory\destination_source_count\copy(word emit\word emit\count * sizeof(uint))	whole walk (words)
+word	read	immutable\Emit\emit_to_int\widened	386	Memory\address\free(emit\word)	whole walk (words)
+word	write	immutable\Emit\emit_to_int\widened	387	emit\word := word	whole walk (words)
+word	write	immutable\Emit\emit_to_int\spelled	492	emit\word[at] := 0U	whole walk (words)
+word	write	immutable\Emit\emit_to_int\spelled	497	emit\word[at] := (cast: (uint) found) + 1U	whole walk (words)
+word	write	immutable\Emit\emit_to_int\spelled	500	emit\word[at] := (cast: (uint) k) + 1U	whole walk (words)
+word	read	immutable\Emit\emit_to_int\released	721	Memory\address\free(emit\word)	whole walk (words)
+word	read	immutable\Emit\emit_value_made_to_int\filled	778	if: name != (cast: (@KernelLmx) value) && emit\word[emit\current] != 0U	whole walk (words)
+word	read	immutable\Emit\emit_value_made_to_int\filled	779	carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	whole walk (words)
+count	read	immutable\Emit\emit_value_to_int\met	104	if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0	whole walk (counts)
+count	read	immutable\Emit\emit_value_to_int\met	114	k := emit\count	whole walk (counts)
+count	write	immutable\Emit\emit_value_to_int\met	124	emit\count := k + 1U	whole walk (counts)
+count	read	immutable\Emit\emit_value_to_int\opened	131	k :size_t emit\count - 1U	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\rehashed	356	while: i < emit\count	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	376	if: emit\count != 0U	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	377	Memory\destination_source_count\copy(met emit\met emit\count * sizeof(@))	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	378	Memory\destination_source_count\copy(made emit\made emit\count * sizeof(@))	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	379	Memory\destination_source_count\copy(names emit\names emit\count * sizeof(@))	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	380	Memory\destination_source_count\copy(base emit\base emit\count * sizeof(uint))	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\widened	381	Memory\destination_source_count\copy(word emit\word emit\count * sizeof(uint))	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\referred	472	while: at < emit\count && emit\failed = 0	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\spelled	490	while: at < emit\count && emit\failed = 0	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\created	527	if: emit\behind != 0 && emit\count != 0U	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\created	530	while: at < emit\count && emit\failed = 0	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\typed	544	while: at < emit\count && emit\failed = 0	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\reserved	561	while: at < emit\count && emit\failed = 0	whole walk (counts)
+count	read	immutable\Emit\emit_to_int\filled	575	while: at < emit\count && emit\failed = 0	whole walk (counts)
+made_room	read	immutable\Emit\emit_value_to_int\met	115	if: k = emit\made_room && Emit\emit_to_int\widened(emit) != 0	whole walk (capacity)
+made_room	write	immutable\Emit\emit_to_int\sized	341	emit\made_room := most	whole walk (capacity)
+made_room	read	immutable\Emit\emit_to_int\widened	368	wider :size_t 2U * emit\made_room + 4096U	whole walk (capacity)
+made_room	write	immutable\Emit\emit_to_int\widened	392	emit\made_room := wider	whole walk (capacity)
+slots	read	immutable\Emit\emit_value_to_int\indexed	89	while: emit\slots[at] != 0U	whole walk (table)
+slots	read	immutable\Emit\emit_value_to_int\indexed	90	k :size_t (cast: (size_t) emit\slots[at]) - 1U	whole walk (table)
+slots	read	immutable\Emit\emit_value_to_int\met	109	while: emit\slots[at] != 0U	whole walk (table)
+slots	read	immutable\Emit\emit_value_to_int\met	110	k := (cast: (size_t) emit\slots[at]) - 1U	whole walk (table)
+slots	write	immutable\Emit\emit_value_to_int\met	121	emit\slots[at] := (cast: (uint) k) + 1U	whole walk (table)
+slots	write	immutable\Emit\emit_to_int\sized	342	emit\slots := slots	whole walk (table)
+slots	read	immutable\Emit\emit_to_int\rehashed	362	Memory\address\free(emit\slots)	whole walk (table)
+slots	write	immutable\Emit\emit_to_int\rehashed	363	emit\slots := made	whole walk (table)
+slots	read	immutable\Emit\emit_to_int\released	722	Memory\address\free(emit\slots)	whole walk (table)
+slots_room	write	immutable\Emit\emit_value_to_int\indexed	85	if: value = 0 || emit\slots_room = 0U	whole walk
+slots_room	read	immutable\Emit\emit_value_to_int\indexed	87	mask :size_t emit\slots_room - 1U	whole walk
+slots_room	read	immutable\Emit\emit_value_to_int\met	104	if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0	whole walk
+slots_room	read	immutable\Emit\emit_value_to_int\met	106	mask :size_t emit\slots_room - 1U	whole walk
+slots_room	write	immutable\Emit\emit_to_int\sized	343	emit\slots_room := room	whole walk
+slots_room	read	immutable\Emit\emit_to_int\rehashed	348	if: emit\slots_room != 0U	whole walk
+slots_room	read	immutable\Emit\emit_to_int\rehashed	349	room := 2U * emit\slots_room	whole walk
+slots_room	write	immutable\Emit\emit_to_int\rehashed	364	emit\slots_room := room	whole walk
+kids	write	immutable\Emit\emit_to_int\contained	433	emit\kids[place] := (cast: (uint) number)	whole walk (children numbers)
+kids	read	immutable\Emit\emit_to_int\appended	650	number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])	whole walk (children numbers)
+kids	read	immutable\Emit\emit_to_int\released	723	Memory\address\free(emit\kids)	whole walk (children numbers)
+kids	read	immutable\Emit\emit_more_to_int\lengthened	747	Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(uint))	whole walk (children numbers)
+kids	read	immutable\Emit\emit_more_to_int\lengthened	748	Memory\address\free(emit\kids)	whole walk (children numbers)
+kids	write	immutable\Emit\emit_more_to_int\lengthened	749	emit\kids := kids	whole walk (children numbers)
+kids	read	immutable\Emit\emit_value_made_to_int\filled	812	places :@uint emit\kids + emit\base[emit\current]	whole walk (children numbers)
+kids_count	read	immutable\Emit\emit_value_to_int\opened	135	if: emit\kids_count + length(old) > emit\kids_room && Emit\emit_more_to_int\lengthened(emit length(old)) != 0	whole walk
+kids_count	read	immutable\Emit\emit_value_to_int\opened	137	emit\base[k] := (cast: (uint) emit\kids_count)	whole walk
+kids_count	write	immutable\Emit\emit_value_to_int\opened	138	emit\kids_count := emit\kids_count + length(old)	whole walk
+kids_count	read	immutable\Emit\emit_value_to_int\opened	138	emit\kids_count := emit\kids_count + length(old)	whole walk
+kids_count	read	immutable\Emit\emit_more_to_int\lengthened	746	if: emit\kids_count != 0U	whole walk
+kids_count	read	immutable\Emit\emit_more_to_int\lengthened	747	Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(uint))	whole walk
+kids_room	read	immutable\Emit\emit_value_to_int\opened	135	if: emit\kids_count + length(old) > emit\kids_room && Emit\emit_more_to_int\lengthened(emit length(old)) != 0	whole walk
+kids_room	read	immutable\Emit\emit_more_to_int\lengthened	742	wider :size_t 2U * emit\kids_room + more + 8192U	whole walk
+kids_room	write	immutable\Emit\emit_more_to_int\lengthened	750	emit\kids_room := wider	whole walk
+spellings	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	47	emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	whole walk (spellings table)
+spellings	read	immutable\Emit\from_to_root_behind_to_ref_lmx\made	49	if: emit\spellings != 0	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\spelled	495	found := AddressTable\table_address\find(emit\spellings (cast: (@) name))	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\spelled	499	k := emit\spellings\met_count	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\spelled	516	if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\reserved	558	named :size_t emit\spellings\met_count	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\released	729	if: emit\spellings != 0	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\released	730	Memory\address\free(emit\spellings\met)	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\released	731	Memory\address\free(emit\spellings\table)	whole walk (spellings table)
+spellings	read	immutable\Emit\emit_to_int\released	732	Memory\address\free(emit\spellings)	whole walk (spellings table)
+spellings_room	read	immutable\Emit\emit_to_int\spelled	501	if: k = emit\spellings_room	whole walk
+spellings_room	read	immutable\Emit\emit_to_int\spelled	502	wider :size_t 2U * emit\spellings_room + 1024U	whole walk
+spellings_room	write	immutable\Emit\emit_to_int\spelled	514	emit\spellings_room := wider	whole walk
+texts	read	immutable\Emit\emit_value_to_ref_byte\record	264	return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	whole walk
+texts	read	immutable\Emit\emit_to_int\spelled	508	Memory\destination_source_count\copy(texts emit\texts k * sizeof(@))	whole walk
+texts	read	immutable\Emit\emit_to_int\spelled	510	Memory\address\free(emit\texts)	whole walk
+texts	write	immutable\Emit\emit_to_int\spelled	512	emit\texts := texts	whole walk
+texts	write	immutable\Emit\emit_to_int\spelled	515	emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))	whole walk
+texts	write	immutable\Emit\emit_to_int\spelled	516	if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0	whole walk
+texts	read	immutable\Emit\emit_to_int\spelled	519	if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0	whole walk
+texts	read	immutable\Emit\emit_to_int\released	724	Memory\address\free(emit\texts)	whole walk
+texts	read	immutable\Emit\emit_value_made_to_int\filled	779	carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	whole walk
+atoms	write	immutable\Emit\emit_value_to_ref_byte\record	251	if: emit\atoms[w - 1U] = 0	whole walk
+atoms	write	immutable\Emit\emit_value_to_ref_byte\record	252	emit\atoms[w - 1U] := (cast: (@) Records\arena_description\fresh(to emit\t_atom))	whole walk
+atoms	read	immutable\Emit\emit_value_to_ref_byte\record	253	return: (cast: (@byte) emit\atoms[w - 1U])	whole walk
+atoms	read	immutable\Emit\emit_to_int\spelled	509	Memory\destination_source_count\copy(atoms emit\atoms k * sizeof(@))	whole walk
+atoms	read	immutable\Emit\emit_to_int\spelled	511	Memory\address\free(emit\atoms)	whole walk
+atoms	write	immutable\Emit\emit_to_int\spelled	513	emit\atoms := atoms	whole walk
+atoms	read	immutable\Emit\emit_to_int\released	725	Memory\address\free(emit\atoms)	whole walk
+open	write	immutable\Emit\emit_value_to_int\opened	139	emit\open[emit\open_count] := (cast: (@) value)	whole walk (Structures open in the walk)
+open	read	immutable\Emit\emit_to_int\deepened	403	Memory\destination_source_count\copy(opened emit\open emit\open_count * sizeof(@))	whole walk (Structures open in the walk)
+open	read	immutable\Emit\emit_to_int\deepened	406	Memory\address\free(emit\open)	whole walk (Structures open in the walk)
+open	write	immutable\Emit\emit_to_int\deepened	409	emit\open := opened	whole walk (Structures open in the walk)
+open	read	immutable\Emit\emit_to_int\contained	424	old := (cast: (@KernelLmx) emit\open[top])	whole walk (Structures open in the walk)
+open	read	immutable\Emit\emit_to_int\released	726	Memory\address\free(emit\open)	whole walk (Structures open in the walk)
+open	read	immutable\Emit\arena_to_ref_KernelArena\waiting	760	arena\waiting_arena := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)	whole walk (Structures open in the walk)
+open_count	write	immutable\Emit\emit_value_to_int\opened	133	if: emit\open_count = emit\open_room && Emit\emit_to_int\deepened(emit) != 0	whole walk
+open_count	read	immutable\Emit\emit_value_to_int\opened	139	emit\open[emit\open_count] := (cast: (@) value)	whole walk
+open_count	read	immutable\Emit\emit_value_to_int\opened	140	emit\next[emit\open_count] := 0U	whole walk
+open_count	read	immutable\Emit\emit_value_to_int\opened	143	emit\next[emit\open_count] := emit\first	whole walk
+open_count	read	immutable\Emit\emit_value_to_int\opened	144	emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])	whole walk
+open_count	write	immutable\Emit\emit_value_to_int\opened	145	emit\open_count := emit\open_count + 1U	whole walk
+open_count	read	immutable\Emit\emit_value_to_int\opened	145	emit\open_count := emit\open_count + 1U	whole walk
+open_count	read	immutable\Emit\emit_to_int\deepened	402	if: emit\open_count != 0U	whole walk
+open_count	read	immutable\Emit\emit_to_int\deepened	403	Memory\destination_source_count\copy(opened emit\open emit\open_count * sizeof(@))	whole walk
+open_count	read	immutable\Emit\emit_to_int\deepened	404	Memory\destination_source_count\copy(nexts emit\next emit\open_count * sizeof(size_t))	whole walk
+open_count	read	immutable\Emit\emit_to_int\deepened	405	Memory\destination_source_count\copy(bases emit\opened_base emit\open_count * sizeof(size_t))	whole walk
+open_count	read	immutable\Emit\emit_to_int\contained	422	while: emit\open_count != 0U && emit\failed = 0	whole walk
+open_count	read	immutable\Emit\emit_to_int\contained	423	top := emit\open_count - 1U	whole walk
+open_count	write	immutable\Emit\emit_to_int\contained	427	emit\open_count := top	whole walk
+open_room	read	immutable\Emit\emit_value_to_int\opened	133	if: emit\open_count = emit\open_room && Emit\emit_to_int\deepened(emit) != 0	whole walk
+open_room	read	immutable\Emit\emit_to_int\deepened	396	more :size_t 2U * emit\open_room + 64U	whole walk
+open_room	write	immutable\Emit\emit_to_int\deepened	412	emit\open_room := more	whole walk
+opened_base	write	immutable\Emit\emit_value_to_int\opened	144	emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])	whole walk
+opened_base	read	immutable\Emit\emit_to_int\deepened	405	Memory\destination_source_count\copy(bases emit\opened_base emit\open_count * sizeof(size_t))	whole walk
+opened_base	read	immutable\Emit\emit_to_int\deepened	408	Memory\address\free(emit\opened_base)	whole walk
+opened_base	write	immutable\Emit\emit_to_int\deepened	411	emit\opened_base := bases	whole walk
+opened_base	read	immutable\Emit\emit_to_int\contained	430	place := emit\opened_base[top] + i	whole walk
+opened_base	read	immutable\Emit\emit_to_int\released	728	Memory\address\free(emit\opened_base)	whole walk
+next	write	immutable\Emit\emit_value_to_int\opened	140	emit\next[emit\open_count] := 0U	per step of the walk
+next	write	immutable\Emit\emit_value_to_int\opened	143	emit\next[emit\open_count] := emit\first	per step of the walk
+next	read	immutable\Emit\emit_to_int\deepened	404	Memory\destination_source_count\copy(nexts emit\next emit\open_count * sizeof(size_t))	per step of the walk
+next	read	immutable\Emit\emit_to_int\deepened	407	Memory\address\free(emit\next)	per step of the walk
+next	write	immutable\Emit\emit_to_int\deepened	410	emit\next := nexts	per step of the walk
+next	read	immutable\Emit\emit_to_int\contained	425	i := emit\next[top]	per step of the walk
+next	write	immutable\Emit\emit_to_int\contained	429	emit\next[top] := i + 1U	per step of the walk
+next	read	immutable\Emit\emit_to_int\released	727	Memory\address\free(emit\next)	per step of the walk
+current	read	immutable\Emit\emit_value_to_int\referred	160	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	per step of the walk
+current	read	immutable\Emit\emit_value_to_int\referred	184	if: type = emit\t_characters && emit\names[emit\current] = (cast: (@) value)	per step of the walk
+current	read	immutable\Emit\emit_value_to_ref_byte\record	238	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	per step of the walk
+current	read	immutable\Emit\emit_value_to_ref_byte\record	243	spelled :@KernelLmx (cast: (@KernelLmx) emit\names[emit\current])	per step of the walk
+current	read	immutable\Emit\emit_value_to_ref_byte\record	248	w :size_t (cast: (size_t) emit\word[emit\current])	per step of the walk
+current	read	immutable\Emit\emit_value_to_ref_byte\record	263	if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U	per step of the walk
+current	read	immutable\Emit\emit_value_to_ref_byte\record	264	return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	per step of the walk
+current	write	immutable\Emit\emit_to_int\referred	479	emit\current := at	per step of the walk
+current	write	immutable\Emit\emit_to_int\created	531	emit\current := at	per step of the walk
+current	write	immutable\Emit\emit_to_int\filled	576	emit\current := at	per step of the walk
+current	read	immutable\Emit\emit_value_made_to_int\filled	770	type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)	per step of the walk
+current	read	immutable\Emit\emit_value_made_to_int\filled	775	name :@KernelLmx (cast: (@KernelLmx) emit\names[emit\current])	per step of the walk
+current	read	immutable\Emit\emit_value_made_to_int\filled	778	if: name != (cast: (@KernelLmx) value) && emit\word[emit\current] != 0U	per step of the walk
+current	read	immutable\Emit\emit_value_made_to_int\filled	779	carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])	per step of the walk
+current	read	immutable\Emit\emit_value_made_to_int\filled	812	places :@uint emit\kids + emit\base[emit\current]	per step of the walk
+t_structure	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	41	emit\t_structure := Types\arena_to_ref_lmx\structure(from)	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_int\met	126	if: fields\family = emit\t_structure && Types\item\bytes(type) != 0U	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_int\referred	166	if: type = emit\t_structure || type = emit\t_name || type = emit\t_characters	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_int\referred	171	if: target != 0 && own\family = emit\t_structure	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_int\referred	182	if: fields\family != emit\t_structure && fields\family != emit\t_characters	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_int\referred\else	204	if: element_fields\family = emit\t_structure || element_fields\family = emit\t_characters || element_fields\family = emit\t_meta	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_ref_byte\record	255	if: fields\family = emit\t_structure	per record / per step
+t_structure	read	immutable\Emit\emit_value_to_ref_byte\record	257	if: type = emit\t_structure	per record / per step
+t_structure	read	immutable\Emit\emit_type_to_ref_lmx\localize	299	if: own\family = emit\t_structure	per record / per step
+t_structure	read	immutable\Emit\emit_to_int\typed\else	549	if: type != emit\t_structure && type != emit\t_name && type != emit\t_characters	per record / per step
+t_structure	read	immutable\Emit\emit_to_int\appended\else	659	if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]	per record / per step
+t_structure	read	immutable\Emit\emit_value_made_to_int\filled	793	if: fields\family != emit\t_structure && fields\family != emit\t_characters	per record / per step
+t_structure	read	immutable\Emit\emit_value_made_to_int\filled	811	if: fields\family = emit\t_structure	per record / per step
+t_name	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	42	emit\t_name := Types\arena_to_ref_lmx\name(from)	per record / per step
+t_name	read	immutable\Emit\emit_value_to_int\referred	166	if: type = emit\t_structure || type = emit\t_name || type = emit\t_characters	per record / per step
+t_name	read	immutable\Emit\emit_value_to_ref_byte\record	246	if: type != emit\t_name	per record / per step
+t_name	read	immutable\Emit\emit_to_int\typed\else	549	if: type != emit\t_structure && type != emit\t_name && type != emit\t_characters	per record / per step
+t_name	read	immutable\Emit\emit_to_int\reserved	563	if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)	per record / per step
+t_characters	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	43	emit\t_characters := Types\arena_to_ref_lmx\characters(from)	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred	166	if: type = emit\t_structure || type = emit\t_name || type = emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred	182	if: fields\family != emit\t_structure && fields\family != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred	184	if: type = emit\t_characters && emit\names[emit\current] = (cast: (@) value)	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred	189	if: type != emit\t_characters && parent(held) != 0 && parent(held) != from\root	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred	191	if: fields\family != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_int\referred\else	204	if: element_fields\family = emit\t_structure || element_fields\family = emit\t_characters || element_fields\family = emit\t_meta	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_ref_byte\record	260	if: fields\family != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_to_ref_byte\record	263	if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\referred	476	if: name != 0 && name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\spelled	494	if: name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\spelled	498	if: found < 0 && name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\typed\else	549	if: type != emit\t_structure && type != emit\t_name && type != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\reserved	563	if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)	per record / per step
+t_characters	read	immutable\Emit\emit_to_int\appended\else	659	if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]	per record / per step
+t_characters	read	immutable\Emit\emit_value_made_to_int\filled	776	if: name != 0 && (name != (cast: (@KernelLmx) value) || type != emit\t_characters)	per record / per step
+t_characters	read	immutable\Emit\emit_value_made_to_int\filled	793	if: fields\family != emit\t_structure && fields\family != emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_made_to_int\filled	795	if: name = (cast: (@KernelLmx) value) && type = emit\t_characters	per record / per step
+t_characters	read	immutable\Emit\emit_value_made_to_int\filled	800	if: type != emit\t_characters && parent(held) != 0	per record / per step
+t_characters	read	immutable\Emit\emit_value_made_to_int\filled\else	824	if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]	per record / per step
+t_meta	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	44	emit\t_meta := Types\arena_to_ref_lmx\meta(from)	per record / per step
+t_meta	read	immutable\Emit\emit_value_to_int\referred	161	if: type = emit\t_meta	per record / per step
+t_meta	read	immutable\Emit\emit_value_to_int\referred\else	204	if: element_fields\family = emit\t_structure || element_fields\family = emit\t_characters || element_fields\family = emit\t_meta	per record / per step
+t_meta	read	immutable\Emit\emit_value_to_ref_byte\record	239	if: type = emit\t_meta	per record / per step
+t_meta	read	immutable\Emit\emit_to_int\created	533	if: made = 0 && (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@) != emit\t_meta	per record / per step
+t_meta	read	immutable\Emit\emit_to_int\typed	546	if: type = emit\t_meta	per record / per step
+t_meta	read	immutable\Emit\emit_value_made_to_int\filled	771	if: type = emit\t_meta	per record / per step
+t_pointer	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	45	emit\t_pointer := Types\arena_to_ref_lmx\pointer(from)	per record / per step
+t_pointer	read	immutable\Emit\emit_value_to_int\referred	179	if: fields\family = emit\t_pointer	per record / per step
+t_pointer	read	immutable\Emit\emit_value_to_int\referred	197	if: element_fields\family = emit\t_pointer	per record / per step
+t_pointer	read	immutable\Emit\emit_value_made_to_int\filled	788	if: fields\family = emit\t_pointer	per record / per step
+t_pointer	read	immutable\Emit\emit_value_made_to_int\filled	833	if: element_fields\family = emit\t_pointer	per record / per step
+t_atom	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	46	emit\t_atom := Types\arena_to_ref_lmx\name(to)	per record / per step
+t_atom	read	immutable\Emit\emit_value_to_ref_byte\record	250	return: Records\arena_description\fresh(to emit\t_atom)	per record / per step
+t_atom	read	immutable\Emit\emit_value_to_ref_byte\record	252	emit\atoms[w - 1U] := (cast: (@) Records\arena_description\fresh(to emit\t_atom))	per record / per step
+last_parent	read	immutable\Emit\emit_value_made_to_int\filled\else	804	if: parent(held) != emit\last_parent	per record
+last_parent	write	immutable\Emit\emit_value_made_to_int\filled\else	805	emit\last_parent := parent(held)	per record
+last_made	write	immutable\Emit\emit_value_made_to_int\filled\else	806	emit\last_made := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) parent(held))))	per record
+last_made	read	immutable\Emit\emit_value_made_to_int\filled\else	807	copy\parent := emit\last_made	per record
+table	write	immutable\Emit\emit_to_int\reserved	567	emit\table := Names\arena_name_table\made(emit\to named)	whole walk
+table	write	immutable\Emit\emit_to_int\reserved	568	if: emit\table = 0 || Names\arena_names_reserve\address_table(emit\to RowTable\table_to_size_t\counted(emit\table) + named) != 0	whole walk
+table	read	immutable\Emit\emit_to_int\reserved	568	if: emit\table = 0 || Names\arena_names_reserve\address_table(emit\to RowTable\table_to_size_t\counted(emit\table) + named) != 0	whole walk
+table	read	immutable\Emit\emit_to_int\released	731	Memory\address\free(emit\spellings\table)	whole walk
+table	read	immutable\Emit\emit_value_made_to_int\filled	782	if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0	whole walk
+behind	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	39	emit\behind := behind	per record / per step
+behind	read	immutable\Emit\from_to_root_behind_to_ref_lmx\made	63	if: emit\failed = 0 && emit\behind != 0	per record / per step
+behind	read	immutable\Emit\emit_value_to_int\met	102	if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0	per record / per step
+behind	read	immutable\Emit\emit_value_to_int\opened	142	if: emit\behind != 0 && k = 0U	per record / per step
+behind	read	immutable\Emit\emit_to_int\spelled	519	if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0	per record / per step
+behind	read	immutable\Emit\emit_to_int\created	527	if: emit\behind != 0 && emit\count != 0U	per record / per step
+behind	read	immutable\Emit\emit_to_int\created	528	emit\made[0] := (cast: (@) emit\behind)	per record / per step
+behind	read	immutable\Emit\emit_to_int\typed	542	if: emit\behind != 0	per record / per step
+behind	read	immutable\Emit\emit_to_int\filled	573	if: emit\behind != 0	per record / per step
+behind	read	immutable\Emit\emit_to_int\appended	634	target :@KernelLmx emit\behind	per record / per step
+first	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	40	emit\first := first	per record / per call
+first	read	immutable\Emit\emit_value_to_int\opened	143	emit\next[emit\open_count] := emit\first	per record / per call
+first	read	immutable\Emit\emit_to_int\appended	635	size_t: old := length(target), first := emit\first	per record / per call
+failed	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	60	if: emit\failed = 0 && Emit\emit_to_int\carried(emit) != 0	per call (error flag)
+failed	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	63	if: emit\failed = 0 && emit\behind != 0	per call (error flag)
+failed	write	immutable\Emit\from_to_root_behind_to_ref_lmx\made	65	if: emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_text_to_int\fail	76	emit\failed := 1	per call (error flag)
+failed	read	immutable\Emit\emit_value_to_int\met	100	if: value = 0 || emit\failed != 0	per call (error flag)
+failed	write	immutable\Emit\emit_value_to_int\referred	200	while: i < length(held) && emit\failed = 0	per call (error flag)
+failed	read	immutable\Emit\emit_value_to_ref_byte\pointed	233	if: emit\failed != 0	per call (error flag)
+failed	read	immutable\Emit\emit_type_to_ref_lmx\localize	287	if: type = 0 || emit\failed != 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\contained	422	while: emit\open_count != 0U && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\listed	443	while: place < places && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\listed	456	while: aimed_count != 0U && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\listed	462	while: waiting != 0 && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\referred	472	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\spelled	490	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\created	530	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\typed	544	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\reserved	561	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\reserved	566	if: emit\failed = 0 && named != 0U	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\filled	575	while: at < emit\count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\appended	649	while: i < more && emit\failed = 0	per call (error flag)
+failed	read	immutable\Emit\emit_to_int\appended	662	if: emit\failed != 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\aimed	675	while: i < count && emit\failed = 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\aimed	678	if: emit\failed = 0 && Builder\arena_address_record_int_to_int\noted(to (cast: (@) key) kind) != 0	per call (error flag)
+failed	write	immutable\Emit\emit_to_int\waited	712	if: first != 0 && emit\failed = 0	per call (error flag)
+phase_order	call	from_to_root_behind_to_ref_lmx\made (emit.lm2 :33)				
+phase_order	50	from_to_root_behind_to_ref_lmx\made	emit_to_int\sized(emit)			
+phase_order	51	from_to_root_behind_to_ref_lmx\made	emit_value_to_int\met(emit root)			
+phase_order	52	from_to_root_behind_to_ref_lmx\made	emit_to_int\contained(emit)			
+phase_order	53	from_to_root_behind_to_ref_lmx\made	emit_to_int\listed(emit)			
+phase_order	54	from_to_root_behind_to_ref_lmx\made	emit_to_int\referred(emit)			
+phase_order	55	from_to_root_behind_to_ref_lmx\made	emit_to_int\spelled(emit)			
+phase_order	56	from_to_root_behind_to_ref_lmx\made	emit_to_int\created(emit)			
+phase_order	57	from_to_root_behind_to_ref_lmx\made	emit_to_int\typed(emit)			
+phase_order	58	from_to_root_behind_to_ref_lmx\made	emit_to_int\reserved(emit)			
+phase_order	59	from_to_root_behind_to_ref_lmx\made	emit_to_int\filled(emit)			
+phase_order	60	from_to_root_behind_to_ref_lmx\made	if failed = 0 && emit_to_int\carried(emit) (fail on refusal, line 61)			
+phase_order	64	from_to_root_behind_to_ref_lmx\made	emit_to_int\appended(emit) (inside the if above)			
+phase_order	66	from_to_root_behind_to_ref_lmx\made	made := emit_value_to_ref_byte\mapped(emit root)			
+phase_order	67	from_to_root_behind_to_ref_lmx\made	emit_to_int\released(emit)			
+phase_order	68	from_to_root_behind_to_ref_lmx\made	return: made			

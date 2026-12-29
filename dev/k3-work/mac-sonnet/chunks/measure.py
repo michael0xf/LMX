@@ -1,6 +1,6 @@
 # measure.py OUT: the judges of the chunk share, before (the joined base of 232) and after (with chunks/apply.py over it). macOS: /usr/bin/time -l for the peak
 # resident size and the time. TREE_BEFORE, TREE_AFTER: the two trees; TOOL_BEFORE, TOOL_AFTER: the first tools of the two (the translation of the kernel by itself);
-# the programs of judges/ and many_letters are translated by the released tool over each tree, so the kernel in the product is that tree's
+# TOOL_BEFORE and TOOL_AFTER are to be of the same generation. The programs of judges/ and many_letters are translated by the released tool over each tree, so the kernel in the product is that tree's
 import os, re, shlex, shutil, subprocess as sp, sys, time
 OUT = sys.argv[1]
 R = os.getcwd()
@@ -14,6 +14,13 @@ PROGRAMS = (('burst', R + '/dev/k3-work/mac-sonnet/chunks/judges/burst.lm2', 'Bu
 flags, libs = sp.check_output(['sh', '-ec', '. tools/lmx_dev/target_row.sh; lmx_target "$1" ""; printf "%s\\n%s\\n" "$CFLAGS" "$LIBS"', 'sh', TOOL + '.build'], cwd=R, text=True).splitlines()
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT)
+# the preparation of a case asks a program built once: built here by the released tool, as the rows' runner does
+env = dict(os.environ, LMX_PREPARE_CACHE=OUT + '/prepare-cache')
+made = sp.run(['sh', 'tools/lmx_dev/prepare_program.sh', TOOL], cwd=R, env=env, capture_output=True, text=True, timeout=900)
+if made.returncode:
+    sys.exit('no preparation program: ' + made.stderr[-400:])
+os.environ['LMX_PREPARE'] = made.stdout.strip().splitlines()[-1]
+os.environ['LMX_LIBRARIES'] = R + '/third_party/lmx_c99_compact/vendor'
 
 
 def timed(args, cwd, **env):

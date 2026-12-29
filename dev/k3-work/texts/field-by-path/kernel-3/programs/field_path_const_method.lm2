@@ -1,0 +1,14 @@
+# a DATA value that names a constant: the method
+Probe:
+    return: int
+    const:
+        B :int 5
+    Inner:
+        a :int B
+        return: int
+        get:
+            return: a
+    ---
+    run:
+        return: Probe\Inner\get()
+end: Probe

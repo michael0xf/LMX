@@ -1,0 +1,21 @@
+# a path to `a :int f()` does not call f: the counter stays 0, a method calls it
+Count:
+    n :int 0
+F:
+    return: int
+    f:
+        Count\n := Count\n + 1
+        return: 5
+Inner:
+    a :int F\f()
+    return: int
+    get:
+        return: a
+Probe:
+    return: int
+    run:
+        written :@ @(Inner\a)
+        before :int Count\n
+        got :int Inner\get()
+        return: before * 100 + Count\n * 10 + got
+end: Probe

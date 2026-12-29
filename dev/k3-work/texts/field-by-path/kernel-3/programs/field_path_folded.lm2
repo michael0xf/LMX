@@ -1,0 +1,9 @@
+# an expression of numbers is ready in the graph
+Probe:
+    return: int
+    Inner:
+        a :int (2 + 3)
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

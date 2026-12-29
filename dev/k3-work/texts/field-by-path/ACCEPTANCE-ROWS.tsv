@@ -1,0 +1,17 @@
+field_path_variable_method	../programs/field_path_variable_method.lm2	Probe\run	5	a DATA value that names a variable is computed when the method is entered (LMX_semantics, an explicit path)
+field_path_variable_method_letter	../programs/field_path_variable_method_letter.lm2	-	5	a DATA value that names a variable is computed when the method is entered (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_variable	../programs/field_path_variable.lm2	Probe\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)	a path reads the record of a computed declaration and computes nothing: where a number is due it is refused by words (LMX_semantics, an explicit path)
+field_path_variable_letter	../programs/field_path_variable_letter.lm2	-	126	a path reads the record of a computed declaration and computes nothing: where a number is due it is refused by words (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_sum	../programs/field_path_sum.lm2	Probe\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)	the same, an expression of variables (LMX_semantics, an explicit path)
+field_path_sum_letter	../programs/field_path_sum_letter.lm2	-	126	the same, an expression of variables (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_const_method	../programs/field_path_const_method.lm2	Probe\run	5	a DATA value that names a constant: the method (LMX_semantics, an explicit path)
+field_path_const_method_letter	../programs/field_path_const_method_letter.lm2	-	5	a DATA value that names a constant: the method (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_const	../programs/field_path_const.lm2	Probe\run	5	a DATA value that names a constant is ready in the graph (2.6, known to the builder): the path gives it (LMX_semantics, an explicit path)
+field_path_const_letter	../programs/field_path_const_letter.lm2	-	5	a DATA value that names a constant is ready in the graph (2.6, known to the builder): the path gives it (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_const_below	../programs/field_path_const_below.lm2	Probe\run	5	the same, the constant below (LMX_semantics, an explicit path)
+field_path_const_below_letter	../programs/field_path_const_below_letter.lm2	-	5	the same, the constant below (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_const_sum	../programs/field_path_const_sum.lm2	Probe\run	5	the same, an expression of a constant (LMX_semantics, an explicit path)
+field_path_const_sum_letter	../programs/field_path_const_sum_letter.lm2	-	5	the same, an expression of a constant (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_folded	../programs/field_path_folded.lm2	Probe\run	5	an expression of numbers is ready in the graph (LMX_semantics, an explicit path)
+field_path_folded_letter	../programs/field_path_folded_letter.lm2	-	5	an expression of numbers is ready in the graph (LMX_semantics, an explicit path); the interpreter, by a letter
+field_path_uncalled	../programs/field_path_uncalled.lm2	Probe\run	15	a path to `a :int f()` does not call f: the counter stays 0, a method calls it (LMX_semantics, an explicit path)

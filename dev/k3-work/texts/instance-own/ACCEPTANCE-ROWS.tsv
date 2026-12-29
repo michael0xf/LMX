@@ -6,3 +6,4 @@ instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: a b
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
 instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
 instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)

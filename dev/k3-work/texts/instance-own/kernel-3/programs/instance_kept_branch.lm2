@@ -1,0 +1,17 @@
+# a branch under both `independent` and `immutable` stays the original in every instance (LMX_semantics 14.3.3, the one sharing the book allows): the same address in both and in the Model
+independent:
+    immutable:
+        Table:
+            k :int 5
+Model:
+    n :int 7
+    table :@Table @Table
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\n := 9
+        return: (cast: (int) (a\table = b\table)) * 100 + (cast: (int) (a\table = Model\table)) * 50 + a\table\k + b\n
+end: Probe

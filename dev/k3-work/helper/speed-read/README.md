@@ -1,7 +1,7 @@
 # speed-read (helper, 29 December 2026; speed's READ-COST request): the cost of one outer data read, drafts only
 
-Status: DRAFTS. climb.lm2 and formal.lm2 are not translated yet; their call forms (Root\Mid\Leaf\walk() and Root\run()) and the nested groups are unconfirmed.
-Nothing is measured here: the measurement waits for the table of 232 (opus: "table ended") and for the room to be quiet.
+Status: CANCELLED (speed, 29 December: fable_pc, "the author turned the page"). climb.lm2 and formal.lm2 stay as text only: never translated, never measured.
+The call forms (Root\Mid\Leaf\walk() and Root\run()) and the nested groups were unconfirmed; nothing here is to be run.
 
 What is measured (speed): instructions a turn by callgrind (or perf) under TinyCC and under gcc -O2 (the release compiler, to be named), for
 (1) climb.lm2: the loop reads the root place grid through two steps up and two index reads on every read;

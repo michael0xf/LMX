@@ -2,7 +2,8 @@
 # of a tool without components is built in an arena of its own, with the tool's tables behind its own; its root has parent 0 and its first cells are the tool's kernel
 # cells, whose parent stays the tool's root (nobody's parent changes). The arena keeps that root behind (behind_root), and one method answers "the root of this cell as
 # this unit sees it": a climb that ends at the root behind answers the unit's root. A second one answers "is this cell of the top level". The root cells of the unit's
-# root are the whole level (the kernel's, then the program's), so an enumeration of them needs no chain. Five climbs are turned as the pattern.
+# root are the whole level (the kernel's, then the program's), so an enumeration of them needs no chain. Twelve climbs are turned (VERDICT-ROOTS.md). The arena behind
+# another is opened by Message\arena_to_ref_KernelArena\behind (T2's working arena takes it too).
 import io, os, sys
 
 tree = sys.argv[1]
@@ -165,6 +166,44 @@ mend("builder.lm2", [("""                while: top\\parent != 0 && top\\parent 
                 while: k < arena\\system_end && k < length(root)
 """)])
 
+# an arena behind another (the program's behind the tool's; T2's working arena behind the program's)
+mend("message.lm2", [("""        arena_item_view:
+""", """        # An arena behind `arena`: the same limits, doors and written TYPEs; its names and spellings stand in front of `arena`'s, its natives and reserved sizes are
+        # chained behind; what it makes is its own and goes with it. The root level behind is `arena`'s, unless the caller sets its own (kernel/walk.lm2)
+        arena_to_ref_KernelArena:
+            arena :@KernelArena
+            return: @KernelArena
+            behind:
+                made :@KernelArena Message\\canonical_chunk_size\\open(Types\\arena_to_ref_KernelArena\\canonical(arena) arena\\chunk_size)
+                if: made = 0
+                    return: 0
+                made\\system_end := arena\\system_end
+                made\\kernel_end := arena\\kernel_end
+                made\\natives_sealed := arena\\natives_sealed
+                made\\door := arena\\door
+                made\\platforms := arena\\platforms
+                made\\import_met := arena\\import_met
+                made\\behind_root := arena\\behind_root
+                made\\program_graph := arena\\program_graph
+                owner :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
+                own :@KernelRootFields (cast: (@KernelRootFields) made\\root\\storage)
+                own\\decimal_written := owner\\decimal_written
+                own\\real_written := owner\\real_written
+                own\\bigint_written := owner\\bigint_written
+                if: Names\\arena_next_to_int\\fronted(made (cast: (@KernelLmx) (owner\\names)@) (cast: (@KernelLmx) (owner\\spellings_index)@)) != 0
+                    Arena\\arena\\release(made)
+                    return: 0
+                older_native :@KernelLmx (cast: (@KernelLmx) (owner\\native)@)
+                if: older_native != 0
+                    (own\\native)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(made Types\\arena_to_ref_lmx\\pointer_array(made) made\\root older_native 2U 64U))
+                older_reserves :@KernelLmx (cast: (@KernelLmx) (owner\\reserves)@)
+                if: older_reserves != 0
+                    (own\\reserves)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(made Types\\arena_to_ref_lmx\\pointer_array(made) made\\root older_reserves 2U 16U))
+                return: made
+        ---
+        arena_item_view:
+""")])
+
 # the tool: the program in its own arena
 text, nl = load("tool.lm2")
 text = one(text, """                    if: items = 0U || items > length(onto)
@@ -206,32 +245,12 @@ text = one(text, """        arena_components_folder_path_whole_index_root:
             root :@KernelLmx
             count :size_t
             return: @KernelArena
-            # the program's arena: the tool's tables behind its own, the tool's kernel cells first in its root, the tool's root behind it; nothing of the tool's changes
+            # the program's arena: an arena behind the tool's (Message), the tool's kernel cells first in its root, the tool's root behind it; nothing of the tool's changes
             apart:
-                program :@KernelArena Message\\canonical_chunk_size\\open(Types\\arena_to_ref_KernelArena\\canonical(arena) arena\\chunk_size)
+                program :@KernelArena Message\\arena_to_ref_KernelArena\\behind(arena)
                 if: program = 0
                     return: 0
-                program\\system_end := arena\\system_end
-                program\\kernel_end := arena\\kernel_end
-                program\\natives_sealed := arena\\natives_sealed
-                program\\door := arena\\door
-                program\\platforms := arena\\platforms
-                program\\import_met := arena\\import_met
                 program\\behind_root := root
-                owner :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
-                own :@KernelRootFields (cast: (@KernelRootFields) program\\root\\storage)
-                own\\decimal_written := owner\\decimal_written
-                own\\real_written := owner\\real_written
-                own\\bigint_written := owner\\bigint_written
-                if: Names\\arena_next_to_int\\fronted(program (cast: (@KernelLmx) (owner\\names)@) (cast: (@KernelLmx) (owner\\spellings_index)@)) != 0
-                    Arena\\arena\\release(program)
-                    return: 0
-                older_native :@KernelLmx (cast: (@KernelLmx) (owner\\native)@)
-                if: older_native != 0
-                    (own\\native)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(program Types\\arena_to_ref_lmx\\pointer_array(program) program\\root older_native 2U 64U))
-                older_reserves :@KernelLmx (cast: (@KernelLmx) (owner\\reserves)@)
-                if: older_reserves != 0
-                    (own\\reserves)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(program Types\\arena_to_ref_lmx\\pointer_array(program) program\\root older_reserves 2U 16U))
                 top :@KernelLmx Graph\\arena_parent_count\\create(program 0 count)
                 if: top = 0
                     Arena\\arena\\release(program)

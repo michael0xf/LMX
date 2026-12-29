@@ -1,6 +1,6 @@
 """`sys.operators`, the running actor's Array of registered operators (plan 48 (a); opus: held by the arena, one per actor, as the
 conversion table; LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md). A value of TYPE `[]lmx`, so `length`, `sys.resize` and
-`[at] :=` go by the common road. Over 231.
+`[at] :=` go by the common road. Over 231 with the dense tables (apply_typetables.py): the conversions have one cell.
 Usage: python3 -I apply_operatorstore.py TREE
 """
 import pathlib
@@ -30,11 +30,11 @@ edit('layout.lm2', [
 
 edit('types.lm2', [
     # the canonical context
-    ('''                    roots\\conversion_head := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))
-                    if: roots\\conversion_head = 0
+    ('''                    roots\\conversions := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                    if: roots\\conversions = 0
                         return: 0
-''', '''                    roots\\conversion_head := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))
-                    if: roots\\conversion_head = 0
+''', '''                    roots\\conversions := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                    if: roots\\conversions = 0
                         return: 0
                     roots\\operators := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\\operators = 0

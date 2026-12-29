@@ -126,7 +126,11 @@ t = cut(t, "        arena_type_index_older:\n", "        arena_type_index_check:
                     return: table
                 if: Types\arena_to_ref_lmx\pointer_array(arena) = 0
                     return: 0
-                table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 1U 64U)
+                # an actor's arena starts small, as it pays for one description what it makes, and the canonical arena at once with room for the start's and more
+                room :size_t 8U
+                if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
+                    room := 64U
+                table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 1U room)
                 (roots\type_rows)@ := table
                 return: table
         ---
@@ -284,11 +288,18 @@ o = swap(o, r'''                # `apply` writes the source before the splice: t
 ''', r'''                # what `apply` writes into is made now, so that it allocates nothing: a table of the scratch for the rows that stay, and room for them in the destination's table
                 total :size_t RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@))
                 into_roots :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
-                into_table :@KernelLmx Types\arena_type_table\made(destination into_roots)
                 plan\rows := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(scratch Types\arena_to_ref_lmx\pointer_array(destination) scratch\root 0 1U total)
-                if: into_table = 0 || plan\rows = 0 || RowTable\arena_table_width_extra_to_int\reserve(destination into_table 1U total) != 0
+                if: plan\rows = 0
                     Arena\arena\release(scratch)
                     return: status\invalid
+                # the destination pays only for the rows that stay: where every row has its equal there, it gets no table and no room
+                staying :size_t total - plan\pairs
+                if: staying != 0U
+                    into_table :@KernelLmx Types\arena_type_table\made(destination into_roots)
+                    if: into_table = 0 || RowTable\arena_table_width_extra_to_int\reserve(destination into_table 1U staying) != 0
+                        Arena\arena\release(scratch)
+                        return: status\invalid
+                    ---
                 # `apply` writes the source before the splice: the splice cannot refuse after the preflight (its one fallible step, the release of the source's activation context, was asked there)
 ''', where="ownership reserve")
 o = cut(o, "                total :size_t 0U\n                row :@KernelLmx (cast: (@KernelLmx) (roots\\type_rows)@)\n",
@@ -553,6 +564,17 @@ y = swap(y, r'''            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows
 ''', r'''            return: RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@))
 ''', where="arenas test")
 test_write("types_arenas.lm2", y)
+
+# a tree whose size test takes a row record that is gone takes the link record, which stays
+z = test_read("interpreter_sizes.lm2")
+if "KernelIndexedAssociationFields" in z:
+    test_write("interpreter_sizes.lm2", z.replace("KernelIndexedAssociationFields", "KernelLinkFields"))
+
+# the refused-allocations check caps the room it gives at 2048 bytes, a figure of the old records: the first description an arena of an actor makes now lays a table
+# (about 192 bytes more than a row), so the cap is doubled; every refusal is still met and told
+w = test_read("ownership.lm2")
+w = swap(w, "                while: room <= 2048U\n", "                while: room <= 4096U\n", where="ownership room cap")
+test_write("ownership.lm2", w)
 
 # the layout test is made again from the layout (its generator); run after every change of layout.lm2
 tree = os.path.abspath(os.path.join(kernel, "..", "..", ".."))

@@ -17,6 +17,7 @@ if "sealed_slots" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "layout.lm2").r
 steps.append(("sonnet/apply_native_rows.py", tree))
 if "--t1" in sys.argv:
     steps.append(("fifth/t1/apply_t1form.py", tree))
+    steps.append(("helper/t1-climbs/apply_q1.py", tree))
 for script, argument in steps:
     done = subprocess.run([sys.executable, "-I", str(work / script), str(argument)])
     if done.returncode != 0:

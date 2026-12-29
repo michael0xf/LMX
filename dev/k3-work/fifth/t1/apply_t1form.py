@@ -296,6 +296,8 @@ if trial:
     text = one(text, """                # the program's arena goes with its graph
 """, """                if: judged_arena != 0
                     Tool\\arena_root_word_to_int\\judged(judged_arena judged_root "after")
+                if: program_arena != 0
+                    Tool\\arena_root_word_to_int\\judged(program_arena (cast: (@KernelLmx) program_arena\\program_graph) "program")
                 # the program's arena goes with its graph
 """, "judge after")
     text = one(text, """                program_arena :@KernelArena 0

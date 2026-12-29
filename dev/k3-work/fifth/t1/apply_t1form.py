@@ -166,6 +166,14 @@ mend("builder.lm2", [("""                while: top\\parent != 0 && top\\parent 
                 while: k < arena\\system_end && k < length(root)
 """)])
 
+# a module of the kernel reached by name from the program: the climb to its root-level Structure stops at the top level (a kernel cell's parent is the tool's root,
+# never the program's: without this `Thread` was not found, and 63 letter and interpreted programs of 116 were refused)
+mend("builder.lm2", [("""                    while: outer\\parent != 0 && outer\\parent != top
+                        outer := outer\\parent
+""", """                    while: outer\\parent != 0 && outer\\parent != top && Walk\\arena_cell_to_int\\top_level(arena outer) = 0
+                        outer := outer\\parent
+""")])
+
 # an arena behind another (the program's behind the tool's; T2's working arena behind the program's)
 mend("message.lm2", [("""        arena_item_view:
 """, """        # An arena behind `arena`: the same limits, doors and written TYPEs; its names and spellings stand in front of `arena`'s, its natives and reserved sizes are

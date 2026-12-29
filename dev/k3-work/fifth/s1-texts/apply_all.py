@@ -1,5 +1,6 @@
-# apply_all.py TREE [--no-chunks]: the tree of the builder's version, right after 232 (opus, 29 December): sonnet's S1 (the builder's arena and the Emit), fifth's reading of
-# one text at a time and T1 (a program's graph in an arena of its own); mac-sonnet's chunks where the base has them not. TREE holds lmx-dev/kernel-3 and tools of the base; each script belongs to the one named and only they
+# apply_all.py TREE [--no-chunks] [--t1]: the tree of the builder's version, right after 232 (opus, 29 December): sonnet's S1 (the builder's arena and the Emit), fifth's
+# reading of one text at a time, sonnet's one look of a cell's name at the bind of the native rows; T1 (a program's graph in an arena of its own) only with --t1 while
+# the kernel cells seen from a program's root are not all answered for (29 December); mac-sonnet's chunks where the base has them not. TREE holds lmx-dev/kernel-3 and tools of the base; each script belongs to the one named and only they
 # change it
 import pathlib, subprocess, sys
 
@@ -13,7 +14,9 @@ if "--no-chunks" not in sys.argv and not given:
 # the arena of a base that caches the table behind its own (apply_cache.py laid): that cache reads a growing table's old Array
 if "sealed_slots" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "layout.lm2").read_text(encoding="utf-8"):
     steps.append(("fifth/name-table/apply_cachefix.py", tree / "lmx-dev" / "kernel-3" / "kernel"))
-steps.append(("fifth/t1/apply_t1form.py", tree))
+steps.append(("sonnet/apply_native_rows.py", tree))
+if "--t1" in sys.argv:
+    steps.append(("fifth/t1/apply_t1form.py", tree))
 for script, argument in steps:
     done = subprocess.run([sys.executable, "-I", str(work / script), str(argument)])
     if done.returncode != 0:

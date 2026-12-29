@@ -1,0 +1,102 @@
+file	line	method_path	creation_call	target_name	length_known	may_be_replaced	note
+reader.lm2	59	immutable\Reader\arena_source_count_list\read	Arena\arena_count_alignment\allocate	stripped	no	no	
+reader.lm2	93	immutable\Reader\arena_source_count_list\read	Graph\arena_parent_count\create	state	yes (literal)	no	
+reader.lm2	204	immutable\Reader\state_code_at_message\refuse	Arena\arena_count_alignment\allocate	kept	no	no	
+reader.lm2	399	immutable\Reader\state_to_int_users\gathered	Names\arena_bytes_count\intern	path	no	no	
+reader.lm2	403	immutable\Reader\state_to_int_users\gathered	Arena\arena_count_alignment\allocate	state	no	no	
+reader.lm2	487	immutable\Reader\state_method_to_ref_lmx\path	Arena\arena_count_alignment\allocate	spelled	no	no	
+reader.lm2	500	immutable\Reader\state_method_to_ref_lmx\path	Names\arena_bytes_count\intern	return	no	no	
+reader.lm2	520	immutable\Reader\state_at_stop_to_int_user\operator	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	570	immutable\Reader\state_list_index_to_int\reopen	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	599	immutable\Reader\state_list_index_to_int\called	Graph\arena_parent_count\create	head	yes (literal)	no	
+reader.lm2	642	immutable\Reader\state_list_event_to_int\note	Arena\arena_count_alignment\allocate	grown	no	no	
+reader.lm2	747	immutable\Reader\state_at_closer_to_ref_char\block_value	Arena\arena_count_alignment\allocate	value	no	no	
+reader.lm2	882	immutable\Reader\state_square_to_int\close	Names\arena_bytes_count\intern	assign	no	no	
+reader.lm2	884	immutable\Reader\state_square_to_int\close	Graph\arena_parent_count\create	taken	yes (expression)	no	
+reader.lm2	933	immutable\Reader\state_list_part_to_int\part	Names\arena_bytes_count\intern	hash	no	no	
+reader.lm2	934	immutable\Reader\state_list_part_to_int\part	Arena\arena_count_alignment\allocate	flags	no	no	
+reader.lm2	935	immutable\Reader\state_list_part_to_int\part	\allocate	out	no	no	
+reader.lm2	997	immutable\Reader\state_list_part_to_int\part	Graph\arena_parent_count\create	block	yes (literal)	no	
+reader.lm2	1123	immutable\Reader\state_list_to_ref_lmx\made	Graph\arena_parent_count\create	made	yes (expression)	no	
+reader.lm2	1156	immutable\Reader\state_kind_head_level_to_ref_list\start	Arena\arena_count_alignment\allocate	made	no	no	
+reader.lm2	1175	immutable\Reader\state_kind_head_level_to_ref_list\start	Names\arena_bytes_count\intern	if	no	no	
+reader.lm2	1243	immutable\Reader\state_list_text_count_to_int\comment	Names\arena_bytes_count\intern	mark	no	no	
+reader.lm2	1302	immutable\Reader\state_end_to_int\blank	Names\arena_bytes_count\intern	hash	no	no	
+reader.lm2	1595	immutable\Reader\state_level_indent_to_int\settle	Arena\arena_count_alignment\allocate	grown	no	no	
+reader.lm2	2003	immutable\Reader\state_at_stop_to_int\square_head	Names\arena_bytes_count\intern	frame	no	no	
+reader.lm2	2047	immutable\Reader\state_at_stop_to_int\another_value	Names\arena_bytes_count\intern	key	no	no	
+reader.lm2	2082	immutable\Reader\state_at_stop_to_int\argued	Arena\arena_count_alignment\allocate	spelled	no	no	
+reader.lm2	2088	immutable\Reader\state_at_stop_to_int\argued	Names\arena_bytes_count\intern	key	no	no	
+reader.lm2	2257	immutable\Reader\state_at_stop_to_int\disabled	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	2296	immutable\Reader\state_at_stop_to_int\open	Names\arena_bytes_count\intern	head	no	yes	reassigned at line 2299
+reader.lm2	2299	immutable\Reader\state_at_stop_to_int\open	Names\arena_bytes_count\intern	head	no	yes	reassigned at line 2304
+reader.lm2	2304	immutable\Reader\state_at_stop_to_int\open	Names\arena_bytes_count\intern	head	no	yes	reassigned at line 2333
+reader.lm2	2318	immutable\Reader\state_at_stop_to_int\open	\allocate	spelled	no	no	
+reader.lm2	2327	immutable\Reader\state_at_stop_to_int\open	Names\arena_bytes_count\intern	key	no	no	
+reader.lm2	2366	immutable\Reader\state_at_stop_to_int\open	Arena\arena_count_alignment\allocate	own	no	no	
+reader.lm2	2506	immutable\Reader\state_at_stop_to_int\semicolon	Names\arena_bytes_count\intern	hash	no	no	
+reader.lm2	2551	immutable\Reader\state_at_stop_to_int\sign	Names\arena_bytes_count\intern	signed	no	no	
+reader.lm2	2592	immutable\Reader\state_at_stop_to_int\sign\else	Names\arena_bytes_count\intern	glued	no	no	
+reader.lm2	2626	immutable\Reader\state_at_stop_to_int\sign\else	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	2670	immutable\Reader\state_at_stop_to_int\computed	Graph\arena_parent_count\create	parts	yes (literal)	no	
+reader.lm2	2787	immutable\Reader\state_at_stop_to_int\declaration	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	2808	immutable\Reader\state_at_stop_to_int\address	Names\arena_bytes_count\intern	marks	no	no	
+reader.lm2	2848	immutable\Reader\state_at_stop_to_int\continued	Arena\arena_count_alignment\allocate	whole	no	no	
+reader.lm2	2890	immutable\Reader\state_at_stop_to_int\continued	Names\arena_bytes_count\intern	went	no	no	
+reader.lm2	2943	immutable\Reader\state_at_stop_to_int\over_lines	Names\arena_bytes_count\intern	went	no	no	
+reader.lm2	2987	immutable\Reader\state_at_stop_to_int\quoted	Names\arena_bytes_count\intern	went	no	no	
+reader.lm2	3023	immutable\Reader\state_at_stop_to_int\quoted	Names\arena_bytes_count\intern	went	no	no	
+reader.lm2	3146	immutable\Reader\state_at_stop_to_int\piece	Names\arena_bytes_count\intern	went	no	no	
+reader.lm2	3176	immutable\Reader\state_at_to_int\continuing	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	3228	immutable\Reader\state_ops_at_to_int\asked	Arena\arena_count_alignment\allocate	grown	no	no	
+reader.lm2	3273	immutable\Reader\state_sign_words_to_ref_char\unknown	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	3277	immutable\Reader\state_sign_words_to_ref_char\unknown	Arena\arena_count_alignment\allocate	words	no	no	
+reader.lm2	3376	immutable\Reader\state_at_stop_past_spelled_to_int\operand	Arena\arena_count_alignment\allocate	named	no	no	
+reader.lm2	3381	immutable\Reader\state_at_stop_past_spelled_to_int\operand	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	3427	immutable\Reader\state_quoted_value_to_int\triple	Arena\arena_count_alignment\allocate	value	no	no	
+reader.lm2	3468	immutable\Reader\state_value_size_mask_to_int\written	Arena\arena_count_alignment\allocate	buffer	no	no	
+reader.lm2	3782	immutable\Reader\state_at_past_to_ref_byte\value	Names\arena_bytes_count\intern	word	no	no	
+reader.lm2	3787	immutable\Reader\state_at_past_to_ref_byte\value	Names\arena_bytes_count\intern	numeric	no	no	
+reader.lm2	3808	immutable\Reader\state_at_past_to_ref_byte\atom	Names\arena_bytes_count\intern	spelling	no	no	
+reader.lm2	3841	immutable\Reader\state_at_past_colon_to_ref_lmx\parts	Graph\arena_parent_count\create	head	yes (expression)	no	
+reader.lm2	3842	immutable\Reader\state_at_past_colon_to_ref_lmx\parts	Names\arena_bytes_count\intern	square_name	no	no	
+reader.lm2	3940	immutable\Reader\state_at_past_to_ref_lmx\square	Arena\arena_count_alignment\allocate	bracket	no	no	
+reader.lm2	3966	immutable\Reader\state_at_past_to_ref_lmx\square	Graph\arena_parent_count\create	made	yes (expression)	no	
+reader.lm2	4018	immutable\Reader\state_at_past_to_ref_lmx\group	Arena\arena_count_alignment\allocate	body	no	no	
+reader.lm2	4090	immutable\Reader\state_at_open_closed_to_int\attach	Arena\arena_count_alignment\allocate	spelled	no	no	
+reader.lm2	4103	immutable\Reader\state_at_open_closed_to_int\attach	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	4157	immutable\Reader\state_at_stop_past_to_int\joined	Arena\arena_count_alignment\allocate	buffer	no	no	
+reader.lm2	4217	immutable\Reader\state_at_stop_past_to_int\joined	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	4245	immutable\Reader\state_at_past_to_int\marks	Arena\arena_count_alignment\allocate	value	no	no	
+reader.lm2	4252	immutable\Reader\state_at_past_to_int\marks	Arena\arena_count_alignment\allocate	bad_mask	no	no	
+reader.lm2	4295	immutable\Reader\state_at_past_to_int\dereferenced	Names\arena_bytes_count\intern	head	no	yes	reassigned at line 4297
+reader.lm2	4297	immutable\Reader\state_at_past_to_int\dereferenced	Graph\arena_parent_count\create	head	yes (literal)	no	
+reader.lm2	4318	immutable\Reader\state_at_past_to_int\suffixes	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	4335	immutable\Reader\state_at_past_to_int\prefixes	Names\arena_bytes_count\intern	name	no	no	
+reader.lm2	4389	immutable\Reader\state_at_past_to_int\counted_call	Graph\arena_parent_count\create	step	yes (literal)	no	
+reader.lm2	4390	immutable\Reader\state_at_past_to_int\counted_call	Names\arena_bytes_count\intern	head	no	yes	reassigned at line 4416
+reader.lm2	4411	immutable\Reader\state_at_past_to_int\counted_call	Arena\arena_count_alignment\allocate	spelled	no	no	
+reader.lm2	4416	immutable\Reader\state_at_past_to_int\counted_call	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	4452	immutable\Reader\state_at_past_to_int\bracketed	Names\arena_bytes_count\intern	head	no	no	
+reader.lm2	4455	immutable\Reader\state_at_past_to_int\bracketed\else	Arena\arena_count_alignment\allocate	spelled	no	no	
+reader.lm2	4460	immutable\Reader\state_at_past_to_int\bracketed\else	Names\arena_bytes_count\intern	head	no	no	
+operations.lm2	48	immutable\Operations\arena_signs_count_to_ref_list\open	\allocate	list	no	no	
+operations.lm2	56	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	57	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	58	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	59	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	60	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	61	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	62	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	63	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	64	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	65	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	66	immutable\Operations\arena_signs_count_to_ref_list\open	Names\arena_bytes_count\intern	list	no	no	
+operations.lm2	73	immutable\Operations\arena_signs_count_to_ref_list\open	Arena\arena_count_alignment\allocate	own	no	no	
+operations.lm2	107	immutable\Operations\list_to_ref_list\fresh	\allocate	list	no	no	
+operations.lm2	147	immutable\Operations\arena_to_ref_sign\table	\allocate	copy	no	no	
+operations.lm2	167	immutable\Operations\arena_to_ref_sign\table	\allocate	signs	no	no	
+operations.lm2	195	immutable\Operations\arena_sign_rows_to_int\kept	Types\arena_element_axes\intern	numbers	no	no	
+operations.lm2	601	immutable\Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows	Names\arena_bytes_count\intern	name	no	no	
+operations.lm2	652	immutable\Operations\list_to_int\room	\allocate	grown	no	no	
+operations.lm2	1089	immutable\Operations\list_name_count_to_ref_lmx\make	Graph\arena_parent_count\create	made	yes (expression)	no	

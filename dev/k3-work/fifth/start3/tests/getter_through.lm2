@@ -9,5 +9,5 @@ GetterThrough:
             return: Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
     return: int
     run:
-        return: (cast: (int) (helper\mine() = 0))
+        return: (cast: (int) (GetterThrough\helper\mine() = 0))
 end: GetterThrough

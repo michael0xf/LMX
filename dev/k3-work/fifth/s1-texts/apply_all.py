@@ -10,6 +10,9 @@ steps = [("sonnet/emit/apply_s1.py", tree), ("fifth/texts/apply_texts.py", tree)
 given = "chunk_bytes_capacity" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "arena.lm2").read_text(encoding="utf-8")
 if "--no-chunks" not in sys.argv and not given:
     steps.append(("mac-sonnet/chunks/apply.py", tree / "lmx-dev" / "kernel-3" / "kernel"))
+# the arena of a base that caches the table behind its own (apply_cache.py laid): that cache reads a growing table's old Array
+if "sealed_slots" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "layout.lm2").read_text(encoding="utf-8"):
+    steps.append(("fifth/name-table/apply_cachefix.py", tree / "lmx-dev" / "kernel-3" / "kernel"))
 for script, argument in steps:
     done = subprocess.run([sys.executable, "-I", str(work / script), str(argument)])
     if done.returncode != 0:

@@ -62,3 +62,19 @@
 - Читатели ячеек-шагов (Printer, Walk, Interpreter, translator, SLJIT, copier): не сделаны.
 - Указатели `:@` как остановка: не различимы текстом (см. оговорку 2); нужен разбор типов.
 - Статический префикс по каждому пути: только число в колонке «шагов до остановки» в tsv, не свод.
+
+## 4. Не объявленные в файле первые имена: деление (по запросу speed)
+
+Оговорка: класс (a) — имя совпало с заголовком Structure где-либо в том же дереве (kernel-3/kernel; lmx-dev/libraries; docs/com.mtk.map), не проверено, что это именно тот же сборочный набор. Класс (b) — остальное, в файле есть import: или include:; имя не проверено по членам импортированного модуля. Класс (c) — ни то ни другое (найдено во время прогона или неизвестно).
+
+| дерево | (a) корневая Structure дерева | (b) import/include в файле | (c) не найдено | всего |
+|---|---|---|---|---|
+| kernel (join232) | 23 833 | 231 | 0 | 24 064 |
+| lmx-dev/libraries | 252 | 473 | 0 | 725 |
+| docs/com.mtk.map (Commander) | 6 700 | 339 | 3 | 7 042 |
+
+Десять файлов с наибольшим (b):
+
+- kernel: static.lm2 108; ownership.lm2 44; interpreter_numbers.lm2 24; platform.lm2 12; collection.lm2 7; checkpoint.lm2 5; fold.lm2 4; l1_headers.lm2 4; l1_emit_fn.lm2 3; tool.lm2 3.
+- libraries: mcp/agent/external.lm2 44; mcp/agent/jobs.lm2 40; catalogue/catalogue.lm2 37; mcp/agent/generator/publish.lm2 35; mcp/agent/statements.lm2 35; door/json/values.lm2 29; service/generator/model.lm2 28; math/math.lm2 27; mcp/agent/generator/branches.lm2 25; mcp/agent/generator/failures.lm2 25.
+- Commander: src/native/snapshot.lm2 30; validation/native/text_pages.lm2 24; p0/native/text.lm2 19; lmx_commander/native/script.lm2 18; lmx_commander/syntax.lm2 18; validation/native/marked_text.lm2 18; p0/native/text_owner.lm2 12; validation/temporary/engine.lm2 12; lmx_commander/examples/catalogue/publish.lm2 11; validation/native/check.lm2 11.

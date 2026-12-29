@@ -13,10 +13,11 @@ MapSizeSum:
         return: left + right
 
 MapVectorCreate:
-    return: @[]@
+    return: @
     create:
         throws: copy(@MapThrows)
-        return: (copy(()))
+        rows :[]@ []
+        return: @rows
 
 MapVectorSize:
     vector :@[]@
@@ -114,18 +115,18 @@ MapVectorRange:
     vector :@[]@
     begin :int
     end :int
-    return: @[]@
+    return: @
     range:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > length(vector)
             throw: MapFailure("vector range")
-        out :@[]@ (copy(()))
-        sys.resize(out, end - begin)
+        rows :[]@ []
+        sys.resize(@rows, end - begin)
         i :int begin
         while: i < end
-            out[i - begin] := vector[i]
+            rows[i - begin] := vector[i]
             i += 1
-        return: out
+        return: @rows
 
 MapVectorCopy:
     vector :@[]@

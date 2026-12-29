@@ -39,7 +39,7 @@ NcAgent:
             # Keep one arena record per slot. Releasing a request frees both
             # byte buffers without allocating another LMX record per word.
             if: current = 0
-                current := (cast: (@Turn) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Turn)))
+                current := (merge(@Turn ()))
                 if: current = 0
                     return: 0
                 if: id = 0

@@ -6,7 +6,7 @@ MixRows:
         source :@KernelLmx
         return: @
         make:
-            return: Arrays.duplicate_fields_to_ref_lmx\made(source)
+            return: Arrays.merged_source_to_ref_lmx\made(source)
     new:
         return: @
         create:

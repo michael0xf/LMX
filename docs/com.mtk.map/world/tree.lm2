@@ -25,13 +25,11 @@ MixWorld:
         sentinel :@ 0
         documents :@ 0
     ---
-    # A native L2 Structure lives in the owner's arena. Copy the records and
-    # names of the template. Only the decimal digit strings need c.free.
+    # Nodes live in the owner's arena. Only the decimal digit strings need c.free.
     entry:
         return: @Node
         empty:
-            model :@KernelLmx (cast: (@KernelLmx) @Node)
-            return: (cast: (@Node) Arrays\duplicate_fields_to_ref_lmx\made(model))
+            return: (merge(@Node ()))
     # Detach and discard a whole branch including all its siblings. Iterative
     # postorder works at arbitrary depths. Never follow a document/alias.
     forest:

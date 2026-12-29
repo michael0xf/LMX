@@ -902,7 +902,8 @@ MapBytesHtmlFind:
         MapVector\push(names, MapBytes\fromText("lt"))
         MapVector\push(names, MapBytes\fromText("gt"))
         MapVector\push(names, MapBytes\fromText("quot"))
-        replacements :@[]@int (copy(()))
+        codes :[]@int []
+        replacements :@[]@int @codes
         MapVector\push(replacements, MapIntegerRecord\make(32))
         MapVector\push(replacements, MapIntegerRecord\make(38))
         MapVector\push(replacements, MapIntegerRecord\make(60))

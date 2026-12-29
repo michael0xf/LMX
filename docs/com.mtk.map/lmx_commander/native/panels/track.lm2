@@ -24,7 +24,7 @@ NcTrack:
     summaries:
         return: @Summary
         make:
-            s :@Summary (cast: (@Summary) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Summary)))
+            s :@Summary (merge(@Summary ()))
             return: s
     scalar:
         d :@Book

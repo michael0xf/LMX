@@ -76,7 +76,7 @@ NcWindow:
     scratchPage:
         return: @
         make:
-            return: Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page))
+            return: (merge(@Page ()))
     Conversation:
         older :@ 0
         number :int 0
@@ -554,7 +554,7 @@ NcWindow:
                 return: (cast: (@Page) State\left)
             return: (cast: (@Page) State\right)
         create:
-            p :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page)))
+            p :@Page (merge(@Page ()))
             p\chatId := index
             ok :int directory\change(p NcDirectory\side\initial(index))
             if: ok = 0
@@ -2700,7 +2700,7 @@ NcWindow:
             if: key != 0 && (p\mode = 1 || p\mode = 3 || p\mode = 6)
                 return: 0
             if: Names\list = 0
-                Names\list := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page))
+                Names\list := (merge(@Page ()))
                 if: Names\list = 0
                     return: 0
             Names\files := (key = 0)
@@ -2846,7 +2846,7 @@ NcWindow:
             draft :@char (cast: (@char) c.calloc(4096U 1U))
             if: draft = 0
                 return: 0
-            dialog :@Conversation (cast: (@Conversation) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Conversation)))
+            dialog :@Conversation (merge(@Conversation ()))
             if: dialog = 0
                 c.free(draft)
                 return: 0
@@ -4584,7 +4584,7 @@ NcWindow:
             if: State\top = 0 || State\bottom = 0 || State\menus = 0 || root = 0
                 return: 2
             State\title := literal\read(State\layoutDoc "title")
-            State\overlay := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page))
+            State\overlay := (merge(@Page ()))
             State\left := side\create(0)
             State\right := side\create(1)
             if: State\left = 0 || State\right = 0

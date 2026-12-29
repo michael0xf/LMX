@@ -47,8 +47,7 @@ MixRoster:
                     return: 0
                 if: parent\mask = mask
                     return: 0
-            model :@KernelLmx (cast: (@KernelLmx) @Ticket)
-            ticket :@Ticket (cast: (@Ticket) Arrays.duplicate_fields_to_ref_lmx\made(model))
+            ticket :@Ticket (merge(@Ticket ()))
             if: ticket = 0
                 return: 0
             ticket\slot := chain\count

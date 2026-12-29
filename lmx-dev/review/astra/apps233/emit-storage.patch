@@ -1,0 +1,30 @@
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -145,9 +145,12 @@
+                 return: 0
+             # what a pointer holds is met: a record, or the Array whose storage holds the place
+             pointed:
+-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                if: value = 0
+                     return: 0
++                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
+                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
+                 if: region != 0 && region\owner != 0
+                     return: Emit\emit_value_to_int\met(emit (cast: (@byte) region\owner))
+                 return: met()
+@@ -217,9 +220,12 @@
+                 return: value
+             # what a pointer of the builder's holds, in `to`: a record, or the same place inside the storage of the copy of its Array
+             pointed:
+-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                if: value = 0
+                     return: value
++                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
+                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: value
+                 if: region = 0 || region\owner = 0
+                     return: mapped()
+                 held :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) region\owner)))

@@ -279,6 +279,10 @@ async def exercise(call, directory, app):
     await invoke(case.path, args, "int", case.changed)
     for value, total in ((3, 3), (4, 7)):
         await step("post", {"name": "apply", "value": value}, {"type": "int", "result": total})
+        if app == "calculator" and value == 3:
+            # Leave the listener idle past the default silence limit. The second post must
+            # reach the same child, with its counter intact, on both transports.
+            await asyncio.sleep(1.6)
     await current(case.changed, case.replacement)
 
     for text in ("return: c.abs(-2)", "return: sys.fromLmx(0)", "return: 1 +"):

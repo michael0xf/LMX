@@ -65,7 +65,7 @@ MixCursor:
             while: h != 0 && h\peer != 0
                 h := h\older
             if: h = 0
-                h := (cast: (@Handle) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(store.MixData\Handle))))
+                h := (merge(@Handle ()))
                 if: h = 0
                     return: 0
                 h\older := state\handles

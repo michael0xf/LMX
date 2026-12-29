@@ -78,7 +78,7 @@ NcDirectory:
                 Pool\released := d\next
                 d\next := 0
                 return: d
-            return: (cast: (@Folder) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Folder)))
+            return: (merge(@Folder ()))
     path:
         path :@char
         return: @

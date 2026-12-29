@@ -8,42 +8,43 @@ include: "<port_archive.h>"
 loader:
     import: @layout
     import: @crypto.sodium
-    Row:
-        name :@char 0
-        version :@char 0
-        kind :@char 0
-        platform :@char 0
-        needs :@char 0
-        bytes :size_t 0
-        path :@char 0
-        primary :@char 0
-        mirror :@char 0
-        hash :@char 0
-        license :@char 0
-        kernel :int 0
-        archive :@char 0
-        binary :@char 0
-    Index:
-        raw :@char 0
-        source :@char 0
-        text :@char 0
-        cursor :@char 0
-        cached :int 0
-        serial :int 0
-        date :@char 0
-        rows :@@ 0
-        count :int 0
-    Request:
-        root :@char 0
-        temp :@char 0
-        cache :@char 0
-        folder :@char 0
-        online :int 0
-        yes :int 0
-        command :@char 0
-        name :@char 0
-        version :@char 0
-        dest :@char 0
+    independent:
+        Row:
+            name :@char 0
+            version :@char 0
+            kind :@char 0
+            platform :@char 0
+            needs :@char 0
+            bytes :size_t 0
+            path :@char 0
+            primary :@char 0
+            mirror :@char 0
+            hash :@char 0
+            license :@char 0
+            kernel :int 0
+            archive :@char 0
+            binary :@char 0
+        Index:
+            raw :@char 0
+            source :@char 0
+            text :@char 0
+            cursor :@char 0
+            cached :int 0
+            serial :int 0
+            date :@char 0
+            rows :@@ 0
+            count :int 0
+        Request:
+            root :@char 0
+            temp :@char 0
+            cache :@char 0
+            folder :@char 0
+            online :int 0
+            yes :int 0
+            command :@char 0
+            name :@char 0
+            version :@char 0
+            dest :@char 0
     ---
     word:
         s :@char
@@ -165,7 +166,7 @@ loader:
                 return: 0
             head :@char book\cursor
             while: head[0] != 0
-                r :@Row (cast: (@Row) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Row)))
+                r :@Row (merge(@Row ()))
                 if: book\count >= 1024 || r = 0 || row\read(book r) = 0
                     c.fprintf(c.stderr "Invalid record %d in the module list.\n" (book\count + 1))
                     return: 0
@@ -193,7 +194,7 @@ loader:
             if: raw = 0
                 c.fprintf(c.stderr "%s: module list unavailable.\n" source)
                 return: 0
-            trial :@Index (cast: (@Index) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Index)))
+            trial :@Index (merge(@Index ()))
             if: trial = 0
                 c.free(raw)
                 return: 0
@@ -740,7 +741,7 @@ loader:
             else:
                 if: (c.strcmp(cmd "add") != 0 && c.strcmp(cmd "remove") != 0) || word\valid(moduleName) = 0 || word\valid(revision) = 0
                     return: 2
-            req :@Request (cast: (@Request) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Request)))
+            req :@Request (merge(@Request ()))
             if: req = 0
                 return: 2
             req\command := cmd
@@ -769,7 +770,7 @@ loader:
                 result :int c.li_run(path (n - 5U) (words + 5))
                 c.free(path)
                 return: result
-            req :@Request (cast: (@Request) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Request)))
+            req :@Request (merge(@Request ()))
             if: req = 0 || options\parse(req words n) = 0
                 usage\show()
                 return: 2

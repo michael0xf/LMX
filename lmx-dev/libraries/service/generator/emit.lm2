@@ -6,7 +6,7 @@ include: "<string.h>"
 # decimal constants can enter the generated source. No user text is a format.
 ServiceWriter:
     import: @layout
-    import: service.*
+    import: @service
     model:
         spec :@ServiceModel
         declarations:
@@ -328,7 +328,7 @@ ServiceWriter:
 
 ServiceMain:
     import: @layout
-    import: service.*
+    import: @service
     main:
         return: int
         run:

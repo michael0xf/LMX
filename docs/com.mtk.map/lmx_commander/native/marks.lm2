@@ -46,7 +46,7 @@ CmdMarks:
             b :@Book panel\get(side)
             if: b != 0 || side < 0 || side > 3
                 return: b
-            b := (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            b := (merge(@Book ()))
             if: side = 0
                 State\left := b
             if: side = 1

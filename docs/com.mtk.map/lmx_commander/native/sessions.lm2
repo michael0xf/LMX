@@ -314,7 +314,7 @@ NcSessions:
                 NcSessions\Book\list := table
             record :@Job NcSessions\slots\at(pos)
             if: record = 0
-                record := (cast: (@Job) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Job)))
+                record := (merge(@Job ()))
                 table[pos] := record
             return: record
     # Bounded transcript. Copy and strip terminal controls before they

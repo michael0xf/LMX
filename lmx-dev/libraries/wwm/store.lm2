@@ -61,7 +61,7 @@ MixStore:
                 state\spare := item\free
                 item\free := 0
                 return: item
-            item := (cast: (@Value) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixData\Value))))
+            item := (merge(@Value ()))
             if: item != 0
                 item\older := state\all
                 state\all := item

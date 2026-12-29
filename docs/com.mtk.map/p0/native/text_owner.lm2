@@ -173,7 +173,7 @@ MixTextOwner:
                 end :size_t size
                 if: i + 1 < n
                     end := starts[i + 1] - 1U
-                page :@Block (cast: (@Block) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixTextPage\Block))))
+                page :@Block (merge(@Block ()))
                 if: page = 0 || MixTextPage\edit\replace(page 0U bytes + begin end - begin) = 0
                     break
                 page\isolated := n > 1

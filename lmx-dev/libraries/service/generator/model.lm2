@@ -6,11 +6,12 @@ include: "<lmx_sqlite3.c>"
 # reader. The generator inspects its result without invoking application code.
 service:
     import: @layout
-    ServiceField:
-        name :@char 0
-        code :int 0
-        min :int 0
-        max :int 0
+    independent:
+        ServiceField:
+            name :@char 0
+            code :int 0
+            min :int 0
+            max :int 0
     ServiceModel:
         name :@char 0
         profile :@char 0
@@ -345,7 +346,7 @@ service:
                         c.fprintf(c.stderr "service: duplicate field %s\n" name)
                         return: 1
                     j += 1
-                f :@ServiceField (cast: (@ServiceField) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @ServiceField)))
+                f :@ServiceField (merge(@ServiceField ()))
                 if: f = 0
                     return: service.error\report("cannot allocate field")
                 rows[i] := f

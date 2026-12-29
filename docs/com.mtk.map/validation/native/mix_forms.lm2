@@ -312,6 +312,17 @@ MixDirectCases:
         cells :[]@ [a @MapAbsent b @MapAbsent]
         vector :@[]@ @cells
         missing :@ MapNil
+        fresh :@ MapVectorCreate\create()
+        other :@ MapVectorCreate\create()
+        sys.resize(fresh 1U)
+        if: MapVectorSize\size(other) != 0 || MapVectorSize\size(fresh) != 1
+            return: 122
+        piece :@ MapVectorRange\range(vector 0 2)
+        if: MapVectorSize\size(piece) != 2 || MapVectorGet\get(piece 0) != a || MapVectorGet\get(piece 1) != missing
+            return: 123
+        sys.resize(piece 0U)
+        if: length(vector) != 4U
+            return: 124
         if: MapVectorOffset\offset() != 0
             return: 112
         negative :int -1

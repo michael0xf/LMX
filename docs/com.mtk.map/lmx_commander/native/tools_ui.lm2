@@ -510,7 +510,7 @@ CommanderTools:
                 return: 0
             shelf :@Shelf (cast: (@Shelf) CommanderTools\Pool\free)
             if: shelf = 0
-                shelf := (cast: (@Shelf) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Shelf)))
+                shelf := (merge(@Shelf ()))
             else:
                 CommanderTools\Pool\free := shelf\idle
             if: shelf = 0

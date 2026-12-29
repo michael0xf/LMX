@@ -6,6 +6,53 @@ include: "<stdio.h>"
 # A request inside its first turn must be deferred, even though that turn also waits for a letter.
 HandoffCheck:
     import: @layout
+    status:
+        done :int 0
+        retry :int 1
+        expired :int 2
+        pending :int 3
+        refused :int 4
+    outcome:
+        value :int
+        return: @char
+        words:
+            if: value = status\expired
+                return: "The child did not reach a turn boundary within the time allowed for this pair."
+            if: value = status\pending
+                return: "The previous parent is waiting for the result. Collect the result or stop waiting before transferring the child."
+            return: "The child could not be transferred."
+    ---
+    # One attempt per driver step. The driver keeps started and span from the FIRST attempt in the old pair.
+    # The orphan's lifetime starts on successful adoption and is separate from the time to complete a transfer.
+    request:
+        @KernelLmx: child proposed ledger
+        ulong: lifetime started span now
+        return: int
+        step:
+            if: Clock\stamp_now\read(started now) >= span
+                return: status\expired
+            answer :int 0
+            if: ledger = 0
+                answer := Thread\child_parent\move(child proposed)
+                if: answer = Thread\status\deferred
+                    return: status\retry
+                if: answer != Thread\status\ok && answer != Thread\status\owner_refused
+                    return: status\refused
+                ---
+            else:
+                answer := Orphan\ledger_child_now_limit\adopt(ledger child now lifetime)
+                if: answer = Orphan\status\deferred
+                    return: status\retry
+                if: answer != Orphan\status\ok && answer != Orphan\status\owner_refused
+                    return: status\refused
+                ---
+            if: answer = 0
+                return: status\done
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+            if: fields != 0 && (fields\result)@ != 0
+                return: status\pending
+            return: status\refused
+    ---
     lexical:
         lexical :@KernelLmx
         return: int
@@ -55,11 +102,87 @@ HandoffCheck:
                 return: 1
             return: Ownership\arena\release(home)
     ---
+    # One real reservation with a live result in the old arena. No manually installed result or registration.
+    pending_result:
+        common :@KernelArena
+        return: int
+        check:
+            previous :@KernelLmx common_limit\create(common 1000U)
+            next :@KernelLmx common_limit\create(common 60000U)
+            if: previous = 0 || next = 0
+                return: 40
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(previous)
+            other :@KernelArena Thread\item_to_ref_KernelArena\arena(next)
+            local :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(previous)
+            ledger :@KernelLmx Orphan\arena_owner\create(other next)
+            place :@@ RuntimeRecords\arena_value_to_ref_ref\make(home 0)
+            token :@KernelLmx ExecutionRoots\arena_value\retain(home, (cast: (@byte) place))
+            if: local = 0 || ledger = 0 || place = 0 || token = 0 || Thread\item_to_int\enter(previous) != 0
+                return: 41
+            child :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(previous home local place graph 0 5000U)
+            if: child = 0 || Thread\item_to_int\leave(previous) != 0 || Turn\item_now_body_status\finish(previous Clock\ulong\now() 0) != 0
+                return: 42
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(child))
+            original :@KernelLmx Thread\item_to_ref_lmx\service(previous)
+            target :@KernelLmx Thread\item_to_ref_lmx\service(next)
+            row :@KernelLmx Service\service_address_to_ref_lmx\row(original child)
+            box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+            first :ulong Schedule\slot_to_ulong\started(slot)
+            if: place@ != child || (fields\result)@ != place || row = 0 || box = 0
+                return: 43
+            # The child's five seconds win. A matching retry at 4999 ms cannot buy a fresh interval.
+            started :ulong Clock\ulong\now()
+            span :ulong Schedule\slot_to_ulong\silence(slot)
+            if: span != 5000U || Thread\item_to_int\enter(child) != 0
+                return: 44
+            if: request\step(child next 0 0U started span started) != status\retry || request\step(child next 0 0U started span started + 4999U) != status\retry
+                return: 45
+            if: Thread\item_to_int\leave(child) != 0
+                return: 46
+            # Even a free lane cannot authorize a late request.
+            if: request\step(child next 0 0U started span started + 5000U) != status\expired
+                return: 47
+            i :int 0
+            while: i < 2
+                adoption :@KernelLmx 0
+                if: i = 1
+                    adoption := ledger
+                stamp :ulong Clock\ulong\now()
+                response :int request\step(child next adoption 90000U stamp span stamp)
+                if: response != status\pending || Memory\left_right\compare(outcome\words(response) "The previous parent is waiting for the result. Collect the result or stop waiting before transferring the child.") != 0
+                    return: 48
+                if: Thread\item_to_ref_lmx\parent(child) != previous || Thread\item_to_size_t\count(previous) != 1U || Thread\item_index\at(previous 0U) != child || Thread\item_to_size_t\count(next) != 0U
+                    return: 49
+                if: Thread\item_to_ref_lmx\service(previous) != original || Thread\item_to_ref_lmx\service(next) != target || Service\service_address_to_ref_lmx\row(original child) != row || Service\service_target\state(original child) != Service\member\stepped
+                    return: 50
+                if: Service\service_to_size_t\count(original) != 1U || Service\service_to_size_t\count(target) != 0U || Orphan\ledger_to_size_t\count(ledger) != 0U
+                    return: 51
+                if: place@ != child || (fields\result)@ != place || (fields\mail)@ != box || (fields\orphaned)@ != 0 || Schedule\slot_to_ulong\started(slot) != first || Thread\item_to_int\running(child) = 0
+                    return: 52
+                i += 1
+            Platform\text\line(outcome\words(status\pending))
+            # The original parent can still receive its result and settle the same child normally.
+            if: Thread\item_to_int\enter(child) != 0
+                return: 53
+            Memory\flag_value\store(fields\success 1)
+            if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child Clock\ulong\now() 0) != 0 || Thread\item_to_int\relinquish(child) != 0
+                return: 54
+            if: Settle\item_arena_now\children(previous home Clock\ulong\now()) != 0 || place@ != 0 || ExecutionRoots\arena_token\release(home token) != 0
+                return: 55
+            if: item\release(previous) != 0 || item\release(next) != 0
+                return: 56
+            return: 0
+    ---
     return: int
     run:
         sys.actor\limit := 120000U
         root :@KernelLmx Thread\ref_lmx\current()
         common :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(root))
+        pending :int pending_result\check(common)
+        if: pending != 0
+            return: pending
         current :@KernelLmx common_limit\create(common 30000U)
         child :@KernelLmx common_limit\create(common 1000U)
         if: current = 0 || child = 0
@@ -79,11 +202,22 @@ HandoffCheck:
                 Platform\code\exit(4)
             Platform\ms\milliseconds(1U)
         busy :@KernelLmx common_limit\create(common 60000U)
-        if: busy = 0 || Thread\child_parent\move(child busy) != Thread\status\deferred
+        if: busy = 0
             Platform\code\exit(5)
         rejected :@KernelLmx Orphan\arena_owner\create(Thread\item_to_ref_KernelArena\arena(busy) busy)
-        if: rejected = 0 || Orphan\ledger_child_now_limit\adopt(rejected child start 60000U) != Orphan\status\deferred
+        stamp :ulong Clock\ulong\now()
+        initial :ulong Schedule\slot_to_ulong\silence(slot)
+        # The former parent's 30 s win. Neither the proposed parent's 60 s nor the orphan's 90 s apply.
+        if: rejected = 0 || initial != 30000U || request\step(child busy rejected 90000U stamp initial stamp) != status\retry
             Platform\code\exit(20)
+        if: request\step(child busy rejected 90000U stamp initial stamp + 29999U) != status\retry
+            Platform\code\exit(26)
+        refusal :int request\step(child busy rejected 90000U stamp initial stamp + 30000U)
+        if: refusal != status\expired || Memory\left_right\compare(outcome\words(refusal) "The child did not reach a turn boundary within the time allowed for this pair.") != 0
+            Platform\code\exit(27)
+        Platform\text\line(outcome\words(refusal))
+        if: Orphan\ledger_to_size_t\count(rejected) != 0U || Thread\item_to_int\running(child) = 0 || Service\service_target\state(Thread\item_to_ref_lmx\service(current) child) != Service\member\lane
+            Platform\code\exit(28)
         if: Thread\item_to_ref_lmx\parent(child) != current || Thread\item_index\at(current 0U) != child || item\release(busy) != 0
             Platform\code\exit(21)
         first :@KernelArena Message\canonical_chunk_size\open(common 8192U)
@@ -103,28 +237,20 @@ HandoffCheck:
                 Platform\code\exit(6)
             if: (cast: (uintptr_t) next) = last
                 reused += 1
-            before :ulong Clock\ulong\now()
             ledger :@KernelLmx 0
             if: i + 1 = rounds
                 ledger := Orphan\arena_owner\create(Thread\item_to_ref_KernelArena\arena(next) next)
                 if: ledger = 0
                     Platform\code\exit(7)
                 ---
+            before :ulong Clock\ulong\now()
+            allowed :ulong Schedule\slot_to_ulong\silence(slot)
             while: 1
-                outcome :int 0
-                if: ledger != 0
-                    outcome := Orphan\ledger_child_now_limit\adopt(ledger child Clock\ulong\now() 60000U)
-                    if: outcome != 0 && outcome != Orphan\status\deferred
-                        Platform\code\exit(8)
-                    ---
-                else:
-                    outcome := Thread\child_parent\move(child next)
-                    if: outcome != 0 && outcome != Thread\status\deferred
-                        Platform\code\exit(23)
-                    ---
-                if: outcome = 0
+                response :int request\step(child next ledger 60000U before allowed Clock\ulong\now())
+                if: response = status\done
                     break
-                if: Clock\stamp_now\read(before Clock\ulong\now()) > 3000U
+                if: response != status\retry
+                    Platform\text\line(outcome\words(response))
                     Platform\code\exit(24)
                 if: Thread\item_to_ref_lmx\parent(child) != current || Thread\item_to_size_t\count(next) != 0U
                     Platform\code\exit(25)

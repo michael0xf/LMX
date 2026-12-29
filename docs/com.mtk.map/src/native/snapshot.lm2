@@ -26,7 +26,8 @@ MapWire:
                 result := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) owner n)
                 result\length := n
             else:
-                result := Arrays.duplicate_fields_owner_to_ref_lmx\made(source owner)
+                result := Arrays.merged_source_to_ref_lmx\made(source)
+                result\parent := owner
             slots :@@ (cast: (@@) source\storage)
             into :@@ (cast: (@@) result\storage)
             i :size_t 0U
@@ -91,7 +92,7 @@ MapWire:
             throws: copy(@MapThrows)
             if: Records\value\type_of((cast: (@byte) source)) != Types\arena_to_ref_lmx\structure(arena) || length(source) != length(model)
                 throw: MapFailure((cast: (@char) "snapshot row shape"))
-            row :@KernelLmx Arrays.duplicate_fields_to_ref_lmx\made(model)
+            row :@KernelLmx Arrays.merged_source_to_ref_lmx\made(model)
             from :@@ (cast: (@@) source\storage)
             into :@@ (cast: (@@) row\storage)
             i :size_t 0U

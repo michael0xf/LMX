@@ -82,7 +82,7 @@ MapPages:
         pages:
             pool :@Pool @(MapTypes\Pool)
             while: pool\available < required
-                page :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Page))))
+                page :@Page (merge(@Page ()))
                 if: page = 0
                     return: 0
                 page\older := pool\pages
@@ -100,7 +100,7 @@ MapPages:
             pool :@Pool @(MapTypes\Pool)
             if: pool\count >= 1024 || MapPages\reserve\pages(1) = 0
                 return: 0
-            doc :@Doc (cast: (@Doc) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Doc))))
+            doc :@Doc (merge(@Doc ()))
             if: doc = 0
                 return: 0
             pool\count += 1
@@ -134,7 +134,7 @@ MapPages:
             pool :@Pool @(MapTypes\Pool)
             cursor :@Anchor pool\retired
             if: cursor = 0
-                cursor := (cast: (@Anchor) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Anchor))))
+                cursor := (merge(@Anchor ()))
                 if: cursor = 0
                     return: 0
             else:

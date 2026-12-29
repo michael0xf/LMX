@@ -3,6 +3,11 @@ include: "<time.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
+MixBodyCell:
+    subtree:
+        stamp :int 42
+        note :[]char "текст"
+
 # Live edits are ordinary MapOwnerApply calls. The external history oracle
 # is deliberately not reachable by a scan, cut or export.
 MixFull:
@@ -151,6 +156,8 @@ MixFull:
                 if: i % 3 = 1
                     cells[i] := b
                 i += 1
+            # Raw DATA may contain both another Structure and a string.
+            cells[3] := (cast: (@) @MixBodyCell)
             request :@Edit @(MapTypes\Edit)
             request\items := @cells[0]
             request\values := request
@@ -227,12 +234,19 @@ MixFull:
             i :int 0
             while: i < size
                 cell :@KernelLmx MapPages.location\get(doc i)
-                if: (i + offset) % 3 = 1
-                    if: length(cell) != 1U || c.memcmp(cell\storage "z" 1U) != 0
-                        throw: MapFailure((cast: (@char) "body at z"))
+                if: i + offset = 3
+                    arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                    expected :@KernelLmx sys.toLmx(arena @MixBodyCell)
+                    actual :@KernelLmx sys.toLmx(arena cell)
+                    if: actual = 0 || expected = 0 || length(actual) != length(expected) || c.memcmp(actual\storage expected\storage length(actual)) != 0
+                        throw: MapFailure((cast: (@char) "nested body"))
                 else:
-                    if: length(cell) != 2U || c.memcmp(cell\storage "я" 2U) != 0
-                        throw: MapFailure((cast: (@char) "body at я"))
+                    if: (i + offset) % 3 = 1
+                        if: length(cell) != 1U || c.memcmp(cell\storage "z" 1U) != 0
+                            throw: MapFailure((cast: (@char) "body at z"))
+                    else:
+                        if: length(cell) != 2U || c.memcmp(cell\storage "я" 2U) != 0
+                            throw: MapFailure((cast: (@char) "body at я"))
                 i += 1
             points :int 0
             paired :int 0

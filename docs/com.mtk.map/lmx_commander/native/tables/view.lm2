@@ -33,7 +33,7 @@ NcGrid:
     views:
         return: @View
         make:
-            v :@View (cast: (@View) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View)))
+            v :@View (merge(@View ()))
             return: v
     view:
         v :@View

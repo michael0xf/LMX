@@ -52,7 +52,7 @@ NcEmbed:
             line :@char NcWindow\literal\read(term "line")
             if: c.strlen(line) > 4094U
                 return: 0
-            v :@Local (cast: (@Local) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Local)))
+            v :@Local (merge(@Local ()))
             if: v = 0
                 return: 0
             v\line := (cast: (@char) c.calloc(4096U 1U))

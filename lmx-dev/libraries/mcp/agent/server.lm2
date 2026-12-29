@@ -137,6 +137,10 @@ AgentServer:
                     return: -status
             alive :int http.loop\poll()
             AgentKeys.rights := 0
+            # The listener runs its own event loop. A peer may finish many turns between two HTTP requests.
+            # Acknowledge its marks on each poll, including the polls with no new connection.
+            if: Thread\item_now\poll_children(Thread\ref_lmx\current() Clock\ulong\now()) != 0
+                return: -7
             if: AgentProfile.background\tick() != 0
                 return: -7
             return: alive

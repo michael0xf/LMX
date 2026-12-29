@@ -178,7 +178,7 @@ NcTable:
     storage:
         return: @File
         make:
-            f :@File (cast: (@File) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @File)))
+            f :@File (merge(@File ()))
             if: f != 0
                 f\book := books\make()
             return: f
@@ -286,7 +286,7 @@ NcTable:
                 return: 0
             s :@Panel (cast: (@Panel) p\tableCache)
             if: s = 0
-                s := (cast: (@Panel) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Panel)))
+                s := (merge(@Panel ()))
                 p\tableCache := s
             if: s = 0
                 return: 0

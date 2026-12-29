@@ -1,0 +1,257 @@
+diff --git a/lmx-dev/kernel-3/tests/sljit_emit.lm2 b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+--- a/lmx-dev/kernel-3/tests/sljit_emit.lm2
++++ b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+@@ -3313,34 +3313,6 @@
+                 i := i + 1U
+             return: 1
+     ---
+-    # A frame may have a nonzero descriptor size. Copy its owned
+-    # records recursively before considering the byte size of a leaf.
+-    duplicate:
+-        source :@KernelLmx
+-        owner :@KernelLmx
+-        return: @KernelLmx
+-        owned:
+-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-            structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+-            made :@KernelLmx Records\arena_description_parent_count\create(arena structure owner length(source))
+-            if: made = 0
+-                return: 0
+-            made\length := length(source)
+-            cells :@@ (cast: (@@) source\storage)
+-            into :@@ (cast: (@@) made\storage)
+-            i :size_t 0U
+-            while: i < length(source)
+-                child :@byte (cast: (@byte) cells[i])
+-                kind :@KernelLmx Records\value\type_of(child)
+-                if: kind = structure
+-                    into[i] := SljitValues\duplicate\owned((cast: (@KernelLmx) child) made)
+-                else:
+-                    into[i] := Records\arena_description_source\write(arena kind child)
+-                if: into[i] = 0 || Names\arena_slot_record\bind(arena @into[i] Names\arena_slot\lookup(arena @cells[i])) != 0
+-                    return: 0
+-                i := i + 1U
+-            return: made
+-    ---
+     copy:
+         source :@KernelLmx
+         formal :@KernelLmx
+@@ -3351,7 +3323,12 @@
+             model :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+             if: SljitValues\shape\matches(source model 0 @status[3]) = 0
+                 return: 0
+-            return: SljitValues\duplicate\owned(source source)
++            # A structure value is an instance made by the kernel's merge copier.
++            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++            instance :@ 0
++            if: GraphTransfer\instances\make(arena source @instance 1U 0) != 0
++                return: 0
++            return: (cast: (@KernelLmx) instance)
+     ---
+     # DATA may declare an anonymous result through an ordered block of
+     # fields. Absent values in the declaration contribute their TYPE only.
+@@ -3645,11 +3622,13 @@
+             return: formal
+     ---
+     # Compare the ordered axis requirements as well as the flat count.
+-    # A flat source can fill a shaped value. A pointer keeps the actual TYPE.
++    # Only a flat pointer can view another rank. An assignment snapshot keeps the source shape
++    # until the actual destination is known, including assignments through a flat pointer.
+     shape:
+         arena :@KernelArena
+         description :@KernelLmx
+         actual :@KernelLmx
++        view :int
+         return: int
+         takes:
+             stored :@KernelLmx Records\value\type_of((cast: (@byte) actual))
+@@ -3660,8 +3639,10 @@
+             src :@KernelTypeFields (cast: (@KernelTypeFields) stored\storage)
+             axes :@KernelLmx (cast: (@KernelLmx) (dest\axes)@)
+             received :@KernelLmx (cast: (@KernelLmx) (src\axes)@)
+-            if: length(axes) = 1U || length(received) = 1U
+-                return: 1
++            if: view != 0 && length(axes) = 1U
++                outer :@byte (cast: (@byte) Records\owner_index_to_ref\read(axes 0U))
++                if: Records\value\type_of(outer) = Types\arena_to_ref_lmx\absent_size(arena)
++                    return: 1
+             if: length(axes) != length(received)
+                 return: 0
+             axis :size_t 0U
+@@ -3728,7 +3709,7 @@
+                 if: shape = 0 || length(shape) = 0U || (length(actual) != 0U && actual\storage = 0)
+                     return: 0
+                 count := length(actual)
+-                if: SljitArrays\shape\takes(arena array actual) = 0
++                if: SljitArrays\shape\takes(arena array actual (formal != array || mode = 2)) = 0
+                     return: 0
+                 if: mode = 2
+                     # Assignment through @[] must still compare the original
+@@ -3761,28 +3742,27 @@
+                 at :size_t 0U
+                 while: at < count
+                     instance :@KernelLmx (cast: (@KernelLmx) slots[at])
+-                    if: instance = 0 || instance\parent != actual || SljitValues\shape\matches(instance model 0 @status[3]) = 0
++                    # Membership is the array slot. An independent instance has no lexical parent.
++                    if: model = 0 || instance = 0 || instance = model || Arena\arena_address\owns_value(arena (cast: (@byte) instance)) = 0 || SljitValues\shape\matches(instance model 0 @status[3]) = 0
+                         return: 0
+                     at := at + 1U
+                 if: formal != array
+                     return: actual
+-            # Duplicate full nested fields. A flat copy of the backing store
+-            # would leave aliases of the original instances.
+-            made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(model 0U axes count)
+-            if: made = 0
+-                return: 0
++            # Validate the budget before creating any instance. The common array constructor handles
++            # independent models, nested data and lexical chains exactly as in the ordinary program.
++            i :size_t 0U
++            if: mode = 1
++                while: i < count
++                    if: SljitValues\shape\matches(model model 0 @status[3]) = 0
++                        return: 0
++                    i := i + 1U
++            made :@KernelLmx Arrays\structure_instances_axes_count_to_ref_lmx\array(model axes count)
++            if: made = 0 || mode = 1
++                return: made
++            sources :@@ (cast: (@@) actual\storage)
+             dest :@@ (cast: (@@) made\storage)
+-            i :size_t 0U
+             while: i < count
+-                source :@KernelLmx model
+-                if: mode != 1
+-                    sources :@@ (cast: (@@) actual\storage)
+-                    source := (cast: (@KernelLmx) sources[i])
+-                if: mode = 1 && SljitValues\shape\matches(source model 0 @status[3]) = 0
+-                    return: 0
+-                dest[i] := SljitValues\duplicate\owned(source made)
+-                if: dest[i] = 0
+-                    return: 0
++                SljitArrays\assignment\fields((cast: (@KernelLmx) sources[i]) (cast: (@KernelLmx) dest[i]))
+                 i := i + 1U
+             return: made
+     ---
+@@ -3937,7 +3917,10 @@
+                 return: (cast: (@byte) array\storage) + index * width
+             elements :@@ (cast: (@@) array\storage)
+             instance :@KernelLmx (cast: (@KernelLmx) elements[index])
+-            if: instance = 0 || instance\parent != array
++            model :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) item\storage)\target)@)
++            if: model = 0 || instance = 0 || instance = model || Arena\arena_address\owns_value(arena (cast: (@byte) instance)) = 0
++                return: 0
++            if: Records\value\type_of((cast: (@byte) instance)) != Types\arena_to_ref_lmx\structure(arena) || length(instance) != length(model)
+                 return: 0
+             return: instance
+     ---
+@@ -4108,7 +4091,7 @@
+             item :@KernelLmx SljitArrays\stored\element(arena stored)
+             if: item = 0 || item != SljitArrays\stored\element(arena Records\value\type_of((cast: (@byte) source)))
+                 return: 0
+-            if: SljitArrays\shape\takes(arena stored source) = 0
++            if: SljitArrays\shape\takes(arena stored source 0) = 0
+                 return: 0
+             if: length(source) != previous
+                 if: Arrays\arena_item_count\resize(arena dest length(source)) != 0
+@@ -4122,11 +4105,8 @@
+             i :size_t 0U
+             while: i < length(source)
+                 current :@KernelLmx (cast: (@KernelLmx) before[i])
+-                if: i < previous
+-                    SljitArrays\assignment\fields(current (cast: (@KernelLmx) after[i]))
+-                else:
+-                    current\parent := dest
+-                    after[i] := current
++                # Resize already made new elements with merge. Preserve those instances and their parents.
++                SljitArrays\assignment\fields(current (cast: (@KernelLmx) after[i]))
+                 i := i + 1U
+             return: dest
+ end: SljitArrays
+diff --git a/docs/runtime_server/sljit/ARRAYS.md b/docs/runtime_server/sljit/ARRAYS.md
+--- a/docs/runtime_server/sljit/ARRAYS.md
++++ b/docs/runtime_server/sljit/ARRAYS.md
+@@ -35,7 +35,7 @@
+ | `a :[3]Point` внутри метода | Создаются три экземпляра со значениями из шаблона. |
+ | `b :[]Point a` и `p :@[]Point @a` | Локальная копия и локальная ссылка соответственно. |
+
+-Фактический массив представляет собой `@KernelLmx` из арены текущего Thread. В его хранилище ядро размещает адреса отдельных экземпляров. TYPE хранилища содержит элемент `@Point`. Каждый экземпляр принадлежит своему массиву. Подготовленный вызывающий передаёт адрес переменной с дескриптором. Пример для единственного аргумента `p :@[]Point` и массива длиной 3 использует два описания осей.
++Фактический массив представляет собой `@KernelLmx` из арены текущего Thread. В его хранилище ядро размещает адреса отдельных экземпляров. TYPE хранилища описывает элемент `Point`. Ядро создаёт экземпляры через `merge` и при создании массива, и при его расширении. У экземпляров `independent` поле `parent` равно нулю. Место в массиве определяется позицией элемента в хранилище. Подготовленный вызывающий передаёт адрес переменной с дескриптором. Пример для единственного аргумента `p :@[]Point` и массива длиной 3 использует два описания осей.
+
+ ```lm2
+ fixed :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+@@ -54,7 +54,7 @@
+ places[0] := (cast: (@) @actual)
+ ```
+
+-Владелец передаёт действительные адреса своей арены. Перед исполнением `SljitArrays\bind\ready` проверяет форму, длину, тип хранилища, принадлежность элементов и поля каждого экземпляра. По значению копируются вложенные структуры и записи, включая содержащиеся в них значения указателей. При вызове из другого метода снимок делается при вычислении соответствующего аргумента. В тесте первый аргумент получает копию массива с числом 1. Следующий аргумент меняет исходное число на 9. Вызываемый метод возвращает 109, а вызывающий прибавляет 9 и получает 118.
++Владелец передаёт действительные адреса своей арены. Перед исполнением `SljitArrays\bind\ready` проверяет форму, длину, тип хранилища, принадлежность экземпляров текущей арене и поля каждого экземпляра. Подстановка самого шаблона вместо экземпляра прерывает вызов со статусом −10 до исполнения метода. По значению копируются вложенные структуры и записи, включая содержащиеся в них значения указателей. При вызове из другого метода снимок делается при вычислении соответствующего аргумента. В тесте первый аргумент получает копию массива с числом 1. Следующий аргумент меняет исходное число на 9. Вызываемый метод возвращает 109, а вызывающий прибавляет 9 и получает 118.
+
+ Общий бюджет на проверку и копирование равен 65 536 ячейкам на всю цепочку вызовов. Для каждого массива учитываются дескриптор, места элементов и проверяемые поля с вложенными структурами. Для пустого массива с частично заданной формой учитывается также резерв ядра под полный ряд элементов. Копии живут в арене Thread.
+
+@@ -131,7 +131,7 @@
+         return: Read\run(@b) * 10 + a[3]\x
+ ```
+
+-Если исходное `x` равно 1, то `Main` возвращает 311. `Copy` меняет свою копию и возвращает матрицу с полем 31. `Read` использует реальные оси `b` через плоский указатель. В исходном массиве осталось 1. Сохранение осей влияет и на запись через указатель. Если `p :@[]Point @a` указывает на матрицу 2 × 3, то попытка `p := other` для матрицы 3 × 2 даст −10 до записи, хотя длины совпадают. Источник из шести элементов с одной осью может заполнить матрицу 2 × 3.
++Если исходное `x` равно 1, то `Main` возвращает 311. `Copy` меняет свою копию и возвращает матрицу с полем 31. `Read` использует реальные оси `b` через плоский указатель. В исходном массиве осталось 1. Сохранение осей влияет и на запись через указатель. Если `p :@[]Point @a` указывает на матрицу 2 × 3, то попытка `p := other` для матрицы 3 × 2 даст −10 до записи, хотя длины совпадают. При инициализации и присваивании массивов число осей должно совпадать. Плоский массив `[6]Point` и матрица `[2][3]Point` несовместимы в обоих направлениях.
+
+ ## Проверки и ограничения
+
+diff --git a/docs/runtime_server/sljit/check/returns.lm2 b/docs/runtime_server/sljit/check/returns.lm2
+--- a/docs/runtime_server/sljit/check/returns.lm2
++++ b/docs/runtime_server/sljit/check/returns.lm2
+@@ -98,7 +98,7 @@
+             cells :@@ (cast: (@@) returned\storage)
+             second :@KernelLmx (cast: (@KernelLmx) cells[1])
+             other := ReturnCheck\field\y(second)
+-            if: second = 0 || second\parent != returned || other = 0 || other@ != 13 || original@ != 9
++            if: second = 0 || second\parent != 0 || second = model || other = 0 || other@ != 13 || original@ != 9
+                 return: 10
+             # Change a returned array through one of its nested fields.
+             # The next call and the source template are independent.
+diff --git a/docs/runtime_server/sljit/check/arrays.lm2 b/docs/runtime_server/sljit/check/arrays.lm2
+--- a/docs/runtime_server/sljit/check/arrays.lm2
++++ b/docs/runtime_server/sljit/check/arrays.lm2
+@@ -127,6 +127,13 @@
+                 return: 10
+             actual := saved
+             first :@ row[0]
++            # The lexical parent of an independent Point is empty. A slot still needs
++            # its own instance, never the model itself, even when their layouts agree.
++            if: first = 0 || (cast: (@KernelLmx) first)\parent != 0 || first = row[1]
++                return: 11
++            row[0] := (cast: (@) model)
++            if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != (0 - 10) || out != 100 || member@ != 11
++                return: 11
+             row[0] := 0
+             if: RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != (0 - 10) || out != 100 || member@ != 11
+                 return: 11
+diff --git a/docs/runtime_server/sljit/check/multidim.lm2 b/docs/runtime_server/sljit/check/multidim.lm2
+--- a/docs/runtime_server/sljit/check/multidim.lm2
++++ b/docs/runtime_server/sljit/check/multidim.lm2
+@@ -125,10 +125,10 @@
+             if: MultiArrayCheck\task\test(owner source 0 1 294) = 0
+                 return: 10
+             # Infer either missing axis. Two missing sizes retain flat access.
+-            source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[6]Point\n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 + d[3]\\x\n"
++            source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 + d[3]\\x\n"
+             if: MultiArrayCheck\task\test(owner source 0 1 877) = 0
+                 return: 11
+-            source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[6]Point\n        d :[][]Point a\n        return: d[1][0]\\x\n"
++            source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        d :[][]Point a\n        return: d[1][0]\\x\n"
+             if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                 return: 12
+             source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[0][3]Point\n        return: a[0][0]\\x\n"
+@@ -137,6 +137,13 @@
+             source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[2][2][2]Point\n        return: a[0][1]\\x\n"
+             if: MultiArrayCheck\task\test(owner source 0 15 777) = 0
+                 return: 14
++            # Equal lengths do not supply missing axes, in either direction.
++            source := "Main:\n    return: int\n    run:\n        a :[6]int\n        b :[2][3]int a\n        return: b[0]\n"
++            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
++                return: 18
++            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        b :[6]int\n        b := a\n        return: b[0]\n"
++            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
++                return: 19
+             # A flat pointer cannot hide a transpose during assignment.
+             source := "independent:\n    Point:\n        x :int 1\nimport: @independent\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"
+             if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0

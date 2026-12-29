@@ -44,9 +44,9 @@ NcAudioPlot:
         return: int
         open:
             if: NcAudioPlot\State\one = 0
-                NcAudioPlot\State\one := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+                NcAudioPlot\State\one := (merge(@View ()))
             if: NcAudioPlot\State\two = 0
-                NcAudioPlot\State\two := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+                NcAudioPlot\State\two := (merge(@View ()))
             NcAudioPlot\State\block := (cast: (@float) c.calloc(8192U sizeof(float)))
             NcAudioPlot\State\samples := (cast: (@double) c.calloc(8192U sizeof(double)))
             NcAudioPlot\State\db := (cast: (@double) c.calloc(2049U sizeof(double)))

@@ -177,8 +177,7 @@ MixDirectory:
                     return: 0
                 if: outgoing = 0 && MixDirectory\access\peer(s key) != 0
                     return: 0
-                model :@KernelLmx (cast: (@KernelLmx) @Link)
-                item :@Link (cast: (@Link) Arrays.duplicate_fields_to_ref_lmx\made(model))
+                item :@Link (merge(@Link ()))
                 if: item = 0
                     return: 0
                 item\name := p

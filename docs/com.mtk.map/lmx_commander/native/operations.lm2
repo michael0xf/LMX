@@ -77,7 +77,7 @@ CmdFiles:
         make:
             p :@Path (cast: (@Path) Pool\frames)
             if: p = 0
-                p := (cast: (@Path) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Path)))
+                p := (merge(@Path ()))
                 if: p = 0
                     return: 0
             else:
@@ -98,7 +98,7 @@ CmdFiles:
         make:
             f :@Stream (cast: (@Stream) Pool\streams)
             if: f = 0
-                f := (cast: (@Stream) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Stream)))
+                f := (merge(@Stream ()))
                 if: f = 0
                     return: 0
             else:

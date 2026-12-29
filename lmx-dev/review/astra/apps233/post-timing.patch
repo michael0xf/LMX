@@ -1,0 +1,62 @@
+--- a/lmx-dev/kernel-3/tests/post_timeout.lm2
++++ b/lmx-dev/kernel-3/tests/post_timeout.lm2
+@@ -3,14 +3,12 @@
+ # the expiry, with that state, and is closed then
+ TimeWorker:
+     slow:
+-        steps :int
++        ms :int
+         x :int
+         return: int
+         sleep:
+-            # long enough to outlast 30 ms on any machine, for the interpreter steps it
+-            i :int 0
+-            while: i < steps
+-                i := i + 1
++            # Wait by the clock. A fixed count of interpreter steps can outlast the pair under load.
++            Platform\ms\milliseconds((cast: (uint) ms))
+             return: x
+     broken:
+         x :int
+@@ -64,6 +62,8 @@
+             return: 9
+         if: PostTimeout\turns = 1
+             limit :int 15
++            # Keep the timed method in the native rows available to a made Thread.
++            TimeWorker\slow\sleep(0, 0)
+             first :@KernelLmx sys.thread(@TimeWorker)
+             second :@KernelLmx sys.thread(@TimeWorker)
+             third :@KernelLmx sys.thread(@TimeWorker)
+@@ -81,7 +81,7 @@
+             # none by the threshold, computed here; then the late reply
+             post:
+                 ask:
+-                    second\slow\sleep(40000, 7)
++                    second\slow\sleep(90, 7)
+                 answer:
+                     TimeSeen\slow\accept
+                 timeout:
+@@ -89,7 +89,7 @@
+                         time :int limit * 2
+                 unanswered:
+                     asked :@
+-                    steps :int
++                    ms :int
+                     x :int
+                     time :int
+                     TimeSeen\over\told(x, time)
+--- a/lmx-dev/kernel-3/tests/post_interpreted.lm2
++++ b/lmx-dev/kernel-3/tests/post_interpreted.lm2
+@@ -87,10 +87,8 @@
+         x :int
+         return: int
+         given:
+-            # long enough to outlast 20 ms on any machine, for the interpreter steps it
+-            i :int 0
+-            while: i < 40000
+-                i := i + 1
++            # Outlast the 20 ms of the post by the clock, even when interpreter speeds differ.
++            Platform\ms\milliseconds(60U)
+             return: x
+ AskedSeen:
+     total :int 0

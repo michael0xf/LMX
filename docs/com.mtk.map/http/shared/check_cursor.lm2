@@ -7,6 +7,9 @@ MapProbe:
         d :@Doc MapPages.book\create()
         if: d = 0 || MapPages.prepare\cursor(d) = 0
             return: 1
+        other :@Doc MapPages.book\create()
+        if: other = 0 || MapPages.prepare\cursor(other) = 0
+            return: 10
         left :@Anchor MapCursorCreate\create(d 0 0)
         if: MapPages.prepare\cursor(d) = 0
             return: 2
@@ -20,6 +23,17 @@ MapProbe:
                 return: 7
             extra[n] := (cast: (@) MapCursorCreate\create(d 0 (n % 2)))
             n += 1
+        # Each page owns its anchor vector. Neither a sibling nor the
+        # template can inherit resizing or writes from another instance.
+        first :@Page d\first
+        second :@Page other\first
+        model :@Page @(MapTypes\Page)
+        if: length(first\anchors) != 256U || length(second\anchors) != 0U || length(model\anchors) != 0U
+            return: 11
+        single :@Anchor MapCursorCreate\create(other 0 1)
+        if: length(first\anchors) != 256U || length(second\anchors) != 1U || length(model\anchors) != 0U
+            return: 12
+        MapCursorRelease\release(single)
         request :@Edit @(MapTypes\Edit)
         request\values := request
         cells :[96]@

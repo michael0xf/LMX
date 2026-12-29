@@ -26,8 +26,7 @@ MixReceipts:
         open:
             if: s\ledger != 0
                 return: 0
-            model :@KernelLmx (cast: (@KernelLmx) @Ledger)
-            state :@Ledger (cast: (@Ledger) Arrays.duplicate_fields_to_ref_lmx\made(model))
+            state :@Ledger (merge(@Ledger ()))
             if: state = 0
                 return: 0
             state\capacity := 4096

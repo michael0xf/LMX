@@ -18,7 +18,7 @@ NcQrLink:
     ranges:
         return: @Range
         make:
-            r :@Range (cast: (@Range) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Range)))
+            r :@Range (merge(@Range ()))
             return: r
     control:
         r :@Range

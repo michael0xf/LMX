@@ -1,0 +1,26 @@
+Out:
+    first :int 37
+    k :int 11
+    last :int 59
+    add:
+        p :int
+        return: int
+        unused:
+            Out\last += p
+            return: Out\last
+        run:
+            Out\k += 17
+            return: Out\k
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            return: Out\add\run(17)
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        Out\k := 41
+        m\n := m\bump\run()
+        return: m

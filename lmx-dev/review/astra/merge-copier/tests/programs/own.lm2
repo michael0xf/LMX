@@ -1,0 +1,15 @@
+Unused:
+    n :int 37
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            n += 6
+            return: n
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        m\n := m\bump\run()
+        return: m

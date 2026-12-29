@@ -1,0 +1,30 @@
+include: "<stdio.h>"
+Out:
+    first :int 37
+    j :int 23
+    discarded :int 55
+    k :int 11
+    last :int 59
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 2
+            return: Out\k
+Compiled:
+    import: @layout
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        Out\k := 41
+        root :@KernelLmx (cast: (@KernelLmx) m)
+        above :@KernelLmx parent(root)
+        if: above = 0
+            return: 4
+        c.printf("owner size %zu\n", length(above))
+        m\n := m\bump\run()
+        c.printf("copy %d source %d\n", m\n, Out\k)
+        if: m\n != 13 || Out\k != 41
+            return: 3
+        return: 0

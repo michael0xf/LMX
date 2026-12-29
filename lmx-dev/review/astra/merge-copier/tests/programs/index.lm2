@@ -1,0 +1,20 @@
+Out:
+    first :int 37
+    j :int 23
+    discarded :int 55
+    k :int 11
+    last :int 59
+Model:
+    n :int 7
+    measure:
+        return: int
+        run:
+            slot :@int (cast: (@int) Out[3])
+            return: slot@
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        Out\k := 41
+        m\n := m\measure\run()
+        return: m

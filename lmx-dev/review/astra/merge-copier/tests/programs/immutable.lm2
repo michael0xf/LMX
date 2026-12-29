@@ -1,0 +1,16 @@
+independent:
+    immutable:
+        Table:
+            k :int 29
+Model:
+    n :int 7
+    table :@Table @Table
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        sibling :@Model (merge(@Model, ()))
+        m\n := 53
+        if: m\table != sibling\table || m\table != Model\table || sibling\n != 7
+            m\n := 67
+        return: m

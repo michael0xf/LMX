@@ -1,0 +1,20 @@
+Out:
+    first :int 37
+    Near:
+        spare :int 47
+        k :int 11
+    last :int 59
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\Near\k += 2
+            return: Out\Near\k
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        Out\Near\k := 41
+        m\n := m\bump\run()
+        return: m

@@ -1,0 +1,245 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# The last method of each program returns the copy. Inspect its actual slots
+# here rather than inferring the copied graph from the method's answer.
+CheckMerge:
+    import: @layout
+    field:
+        node :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        get:
+            if: node = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :size_t 0U
+            cells :@@ (cast: (@@) node\storage)
+            while: at < length(node)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at += 1U
+            return: 0
+    slot:
+        node :@KernelLmx
+        pos :size_t
+        return: @KernelLmx
+        at:
+            if: node = 0 || pos >= length(node)
+                return: 0
+            return: (cast: (@KernelLmx) ((cast: (@@) node\storage))[pos])
+    number:
+        node :@KernelLmx
+        word :@char
+        return: int
+        get:
+            address :@int (cast: (@int) field\get(node word))
+            if: address = 0
+                return: -1
+            return: address@
+    link:
+        node :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        get:
+            address :@@KernelLmx (cast: (@@KernelLmx) field\get(node word))
+            if: address = 0
+                return: 0
+            return: address[0]
+    full:
+        out :@KernelLmx
+        return: int
+        matches:
+            if: length(out) != 5U || number\get(out "first") != 37 || number\get(out "j") != 23 || number\get(out "discarded") != 55 || number\get(out "last") != 59
+                return: 0
+            if: slot\at(out 0U) != field\get(out "first") || slot\at(out 1U) != field\get(out "j") || slot\at(out 2U) != field\get(out "discarded")
+                return: 0
+            return: (cast: (int) (slot\at(out 3U) = field\get(out "k") && slot\at(out 4U) = field\get(out "last")))
+    ---
+    check:
+        kind :int
+        original :@KernelLmx
+        made :@KernelLmx
+        return: int
+        result:
+            above :@KernelLmx parent(made)
+            model :@KernelLmx field\get(original "Model")
+            own :int number\get(made "n")
+            c.printf("n=%d " own)
+            if: kind = 9
+                model := field\get(field\get(original "independent") "Model")
+                if: above != 0
+                    return: 90
+            if: kind = 14
+                model := field\get(field\get(original "Holder") "Model")
+            if: kind = 17
+                box :@KernelLmx field\get(original "Box")
+                if: above = 0 || above = box || length(above) != 3U || own != 303 || field\get(above "Model") != made
+                    return: 170
+                if: number\get(above "x") != 43 || number\get(above "y") != 47 || number\get(field\get(box "Model") "n") != 7
+                    return: 171
+                return: 0
+            if: model = 0 || made = model || number\get(model "n") != 7
+                return: 20
+            if: kind = 13
+                if: above != 0 || own != 13
+                    return: 130
+                return: 0
+            if: kind = 14
+                if: above = 0 || own != 3113 || number\get(above "near") != 31 || number\get(field\get(original "Holder") "near") != 43
+                    return: 140
+                if: length(above) != 2U || slot\at(above 0U) != field\get(above "near") || slot\at(above 1U) != made || field\get(above "Model") != made
+                    return: 141
+                top :@KernelLmx parent(above)
+                outer :@KernelLmx field\get(top "Out")
+                if: top = 0 || top = original || outer = 0 || parent(outer) != top || field\get(top "Holder") != above
+                    return: 142
+                if: length(top) != 2U || slot\at(top 0U) != outer || slot\at(top 1U) != above
+                    return: 143
+                if: length(outer) != 1U || number\get(outer "k") != 13 || number\get(field\get(original "Out") "k") != 41
+                    return: 144
+                return: 0
+            if: kind = 9 || kind = 10 || kind = 11
+                if: own != 53
+                    return: 21
+            if: kind = 9
+                return: 0
+            if: kind = 10
+                table :@KernelLmx field\get(field\get(field\get(original "independent") "immutable") "Table")
+                if: table = 0 || link\get(model "table") != table || link\get(made "table") != table
+                    return: 100
+                return: 0
+            if: kind = 11
+                a :@KernelLmx link\get(made "link")
+                b :@KernelLmx link\get(a "next")
+                if: a = 0 || b = 0 || a = b || a = field\get(original "A") || b = field\get(original "B")
+                    return: 110
+                if: link\get(made "other") != b || link\get(b "prev") != a || number\get(a "x") != 61 || number\get(b "y") != 67
+                    return: 111
+                return: 0
+            out :@KernelLmx field\get(above "Out")
+            source :@KernelLmx field\get(original "Out")
+            if: above = 0 || above = original || out = 0 || out = source || parent(out) != above
+                return: 22
+            c.printf("root=%zu Out=%zu " length(above) length(out))
+            if: kind = 8
+                if: length(out) != 1U || field\get(out "Near") = 0
+                    return: 80
+                if: parent(field\get(out "Near")) != out
+                    return: 81
+                source := field\get(source "Near")
+                out := field\get(out "Near")
+            k :int number\get(out "k")
+            j :int number\get(out "j")
+            c.printf("k=%d j=%d " k j)
+            if: number\get(source "k") != 41 || field\get(out "k") = field\get(source "k")
+                return: 23
+            if: kind = 15 || kind = 16
+                # Resolve the copied callable through its own DATA. In formal,
+                # the unused sibling is between return and run in the source.
+                add :@KernelLmx field\get(out "add")
+                if: add = 0 || add = field\get(source "add") || parent(add) != out
+                    return: 150
+                c.printf("add=%zu " length(add))
+                if: length(out) != 2U || slot\at(out 0U) != field\get(out "k") || slot\at(out 1U) != add
+                    return: 151
+                if: kind = 15 && (k != 13 || own != 13)
+                    return: 152
+                if: kind = 16 && (k != 28 || own != 28 || number\get(source "last") != 59)
+                    return: 153
+                offset :size_t 0U
+                if: kind = 16
+                    offset := 1U
+                    if: field\get(add "p") = 0 || field\get(add "unused") != 0 || slot\at(add 0U) != field\get(add "p")
+                        return: 154
+                signature :@KernelLmx field\get(add "return")
+                called :@KernelLmx field\get(add "run")
+                if: length(add) != offset + 2U || signature = 0 || called = 0 || parent(called) != add
+                    return: 155
+                if: slot\at(add offset) != signature || slot\at(add offset + 1U) != called
+                    return: 156
+            if: kind = 1 || kind = 2 || kind = 8
+                if: k != 13 || own != 13 || length(out) != 1U
+                    return: 24
+            if: kind = 3
+                if: number\get(source "j") != 43 || k != 13 || j != 31 || own != 1331
+                    return: 30
+                if: length(out) != 2U || slot\at(out 0U) != field\get(out "j") || slot\at(out 1U) != field\get(out "k")
+                    return: 31
+            if: (kind >= 4 && kind <= 7) || kind = 12
+                if: full\matches(out) = 0
+                    return: 40
+                if: kind = 4 && (own != 5 || k != 11)
+                    return: 41
+                if: (kind = 5 || kind = 6) && (own != 11 || k != 11)
+                    return: 42
+                if: (kind = 7 || kind = 12) && (own != 13 || k != 13)
+                    return: 43
+            if: length(above) != 2U || slot\at(above 0U) != field\get(above "Out") || slot\at(above 1U) != made || field\get(above "Model") != made
+                return: 25
+            return: 0
+    trial:
+        label :@char
+        kind :int
+        return: int
+        run:
+            text :@char c.getenv(label)
+            if: text = 0
+                return: 10
+            c.printf("%s " label)
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 11
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 12
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            (fields\graph)@ := (cast: (@) graph)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            (fields\graph)@ := (cast: (@) root)
+            made :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude))
+            success :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && made != 0))
+            Memory\address\free(value)
+            if: success = 0
+                if: rule != 0
+                    Platform\text\line(rule)
+                return: 13
+            return: check\result(kind graph made)
+        status:
+            code :int trial\run(label kind)
+            c.printf("code=%d\n" code)
+            return: (cast: (int) (code != 0))
+    ---
+    return: int
+    run:
+        failures :int 0
+        failures += trial\status("MERGE_one" 1)
+        failures += trial\status("MERGE_share" 2)
+        failures += trial\status("MERGE_two" 3)
+        failures += trial\status("MERGE_length" 4)
+        failures += trial\status("MERGE_index" 5)
+        failures += trial\status("MERGE_dynamic" 6)
+        failures += trial\status("MERGE_address" 7)
+        failures += trial\status("MERGE_chain" 8)
+        failures += trial\status("MERGE_independent" 9)
+        failures += trial\status("MERGE_immutable" 10)
+        failures += trial\status("MERGE_cycle" 11)
+        failures += trial\status("MERGE_promote" 12)
+        failures += trial\status("MERGE_own" 13)
+        failures += trial\status("MERGE_lexical" 14)
+        failures += trial\status("MERGE_transit" 15)
+        failures += trial\status("MERGE_formal" 16)
+        failures += trial\status("MERGE_unread" 16)
+        failures += trial\status("MERGE_direct" 17)
+        failures += trial\status("MERGE_parent" 17)
+        failures += trial\status("MERGE_argument" 17)
+        return: failures

@@ -1,0 +1,11 @@
+independent:
+    Spare:
+        x :int 47
+    Model:
+        n :int 7
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        m\n := 53
+        return: m

@@ -1,0 +1,23 @@
+Out:
+    first :int 37
+    k :int 11
+    last :int 59
+Holder:
+    spare :int 47
+    near :int 23
+    Model:
+        n :int 7
+        bump:
+            return: int
+            run:
+                Holder\near += 8
+                Out\k += 2
+                return: Holder\near * 100 + Out\k
+Probe:
+    return: lmx
+    run:
+        m :@Holder\Model (merge(@Holder\Model, ()))
+        Holder\near := 43
+        Out\k := 41
+        m\n := m\bump\run()
+        return: m

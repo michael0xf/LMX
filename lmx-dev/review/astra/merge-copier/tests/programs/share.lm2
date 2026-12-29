@@ -1,0 +1,28 @@
+Out:
+    first :int 37
+    j :int 23
+    discarded :int 55
+    k :int 11
+    last :int 59
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 2
+            return: Out\k
+    peek:
+        return: int
+        run:
+            return: Out\k
+Probe:
+    return: @Model
+    run:
+        m :@Model (merge(@Model, ()))
+        b :@Model (merge(@Model, ()))
+        Out\k := 41
+        m\bump\run()
+        m\n := m\peek\run()
+        if: b\peek\run() != 11
+            m\n := 67
+        return: m

@@ -1,0 +1,20 @@
+A:
+    x :int 61
+    next :@ 0
+B:
+    y :int 67
+    prev :@ 0
+Model:
+    n :int 7
+    link :@ 0
+    other :@ 0
+Probe:
+    return: @Model
+    run:
+        A\next := @B
+        B\prev := @A
+        Model\link := @A
+        Model\other := @B
+        m :@Model (merge(@Model, ()))
+        m\n := 53
+        return: m

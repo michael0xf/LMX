@@ -1,0 +1,155 @@
+include: "<stdio.h>"
+BatchProbe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+            m :int 11
+    ---
+    usage:
+        arena :@KernelArena
+        return: size_t
+        bytes:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        before :size_t usage\bytes(arena)
+        xs :[1000]Model
+        after :size_t usage\bytes(arena)
+        c.printf("flat 1000 bytes %zu\n", after - before)
+        if: length(xs) != 1000
+            return: 1
+        if: xs[946]\n != 7 || xs[999]\m != 11
+            return: 2
+        xs[5]\m := 19
+        if: xs[5]\m != 19 || xs[0]\m != 11 || xs[4]\m != 11 || xs[6]\m != 11 || Model\m != 11
+            return: 3
+        ys :[]Model
+        sys.resize(ys 3)
+        ys[1]\n := 29
+        Model\n := 37
+        sys.resize(ys 7)
+        if: ys[1]\n != 29 || ys[2]\n != 7 || ys[6]\n != 37 || xs[78]\n != 7
+            return: 4
+        ys[4]\n := 43
+        if: ys[4]\n != 43 || ys[3]\n != 37 || ys[5]\n != 37 || Model\n != 37
+            return: 5
+        return: 0
+NestedBatch:
+    import: @layout
+    independent:
+        Nested:
+            detail:
+                child:
+                    z :int 13
+    ---
+    inspect:
+        value :@Nested
+        return: @int
+        field:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            root :@KernelLmx (cast: (@KernelLmx) value)
+            detail :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) root\storage))[0])
+            child :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) detail\storage))[0])
+            if: parent(detail) != root || parent(child) != detail
+                return: 0
+            cell :@int (cast: (@int) ((cast: (@@) child\storage))[0])
+            name :@KernelLmx Names\arena_address\lookup(arena cell)
+            if: name = 0 || Printer\arena_name_word\equals(arena name "z") = 0
+                return: 0
+            return: cell
+    ---
+    return: int
+    run:
+        a :[4]Nested
+        one :@int inspect\field(@a[0])
+        two :@int inspect\field(@a[1])
+        three :@int inspect\field(@a[2])
+        four :@int inspect\field(@a[3])
+        model :@int inspect\field(@Nested)
+        if: one = 0 || two = 0 || three = 0 || four = 0 || model = 0
+            return: 1
+        two@ := 17
+        three@ := 23
+        if: one@ != 13 || two@ != 17 || three@ != 23 || four@ != 13 || model@ != 13
+            return: 2
+        model@ := 31
+        grow :[]Nested
+        sys.resize(grow 5)
+        fifth :@int inspect\field(@grow[4])
+        if: fifth = 0 || fifth@ != 31
+            return: 3
+        sys.resize(grow 2)
+        model@ := 41
+        sys.resize(grow 5)
+        again :@int inspect\field(@grow[4])
+        kept :@int inspect\field(@grow[1])
+        if: again = 0 || kept = 0 || again@ != 41 || kept@ != 31 || fifth@ != 31
+            return: 4
+        c.printf("nested %d %d %d %d model %d, resize %d %d\n" one@ two@ three@ four@ model@ kept@ again@)
+        return: 0
+# The copied root, an Array of pointers, two pointers to the same int,
+# a cycle, and a pointer to the second storage slot (not the int itself).
+BatchAliases:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        model :@KernelLmx Graph\arena_parent_count\create(arena 0 3U)
+        cells :@@ (cast: (@@) model\storage)
+        original :int 31
+        cells[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @original)
+        array :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\pointer_array(arena) model 3U 0)
+        if: array = 0
+            return: 1
+        cells[1] := array
+        storage :@@ (cast: (@@) array\storage)
+        storage[0] := model
+        storage[1] := cells[0]
+        storage[2] := cells[0]
+        interior :@@ (storage + 1U)
+        cells[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @interior)
+        axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+        dims :@@ (cast: (@@) axes\storage)
+        dims[0] := Arrays\extent_to_ref_byte\known(4U)
+        batch :@KernelLmx Arrays\structure_instances_axes_count_to_ref_lmx\array(model axes 4U)
+        if: batch = 0
+            return: 2
+        slots :@@ (cast: (@@) batch\storage)
+        i :size_t 0U
+        while: i < 4U
+            copy :@KernelLmx (cast: (@KernelLmx) slots[i])
+            fields :@@ (cast: (@@) copy\storage)
+            data :@KernelLmx (cast: (@KernelLmx) fields[1])
+            targets :@@ (cast: (@@) data\storage)
+            if: copy = model || data = array || targets = storage || parent(data) != copy
+                return: 3
+            if: targets[0] != copy || targets[1] != fields[0] || targets[2] != fields[0] || targets[1] = cells[0]
+                return: 4
+            ref :@@ (cast: (@@) fields[2])
+            if: ref@ != (cast: (@) (targets + 1U))
+                return: 5
+            value :@int (cast: (@int) targets[2])
+            if: value@ != 31
+                return: 6
+            value@ := 43
+            i += 1U
+        if: (cast: (@int) cells[0])@ != 31
+            return: 7
+        c.printf("four disjoint arrays, each cycle and both aliases preserved\n")
+        return: 0
+Combined:
+    return: int
+    run:
+        flat :int BatchProbe\run()
+        deep :int NestedBatch\run()
+        links :int BatchAliases\run()
+        c.printf("flat %d nested %d aliases %d\n" flat deep links)
+        return: flat + deep + links

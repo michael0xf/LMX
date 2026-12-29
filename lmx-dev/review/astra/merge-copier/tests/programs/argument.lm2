@@ -1,0 +1,18 @@
+Box:
+    x :int 43
+    y :int 47
+    Model:
+        n :int 7
+        read:
+            value :lmx
+            return: int
+            run:
+                p :lmx parent(value)
+                return: (cast: (int) length(p))
+Probe:
+    return: lmx
+    run:
+        before :int Box\Model\read\run(@Box\Model)
+        m :@Box\Model (merge(@Box\Model, ()))
+        m\n := before * 100 + m\read\run(m)
+        return: m

@@ -1,0 +1,80 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+independent:
+    Model:
+        n :int 7
+        m :int 13
+MeterProbe:
+    import: @layout
+    measure:
+        arena :@KernelArena
+        return: size_t
+        bytes:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        file :@char c.getenv("METER_GRAPH")
+        if: file != 0
+            size :size_t 0U
+            text :@char Platform\path_out_count\read(file @size)
+            if: text = 0
+                return: 20
+            refused :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text size @refused)
+            if: root = 0 || length(root) < 2U
+                return: 21
+            outer :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) root\storage))[0])
+            model :@KernelLmx outer
+            if: c.getenv("METER_INDEPENDENT") != 0
+                model := (cast: (@KernelLmx) ((cast: (@@) outer\storage))[0])
+            if: model = 0 || length(model) != 2U || length(root) < 2U
+                return: 22
+            before :size_t measure\bytes(arena)
+            c.printf("METER_START\n")
+            item :@KernelLmx Arrays\merged_source_to_ref_lmx\made(model)
+            c.printf("METER_STOP\n")
+            after :size_t measure\bytes(arena)
+            if: item = 0 || item = model || length(item) != 2U
+                return: 23
+            fields :@@ (cast: (@@) item\storage)
+            if: c.getenv("METER_NAMED") != 0
+                owner :@KernelLmx parent(item)
+                if: owner = 0 || length(owner) != 2U
+                    return: 25
+                out :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) owner\storage))[1])
+                if: out = 0 || length(out) != 1U || ((cast: (@int) ((cast: (@@) out\storage))[0]))@ != 11
+                    return: 26
+                c.printf("named unused=%zu bytes=%zu\n" (length(root) - 2U) (after - before))
+                return: 0
+            a :@int (cast: (@int) fields[0])
+            b :@int (cast: (@int) fields[1])
+            if: a@ != 7 || b@ != 13
+                return: 24
+            c.printf("merge unused=%zu bytes=%zu\n" (length(root) - 1U) (after - before))
+            return: 0
+        if: c.getenv("METER_COUNT") = 0
+            return: 30
+        count :int c.atoi(c.getenv("METER_COUNT"))
+        xs :[]Model
+        start :size_t measure\bytes(arena)
+        c.printf("METER_START\n")
+        sys.resize(xs count)
+        c.printf("METER_STOP\n")
+        stop :size_t measure\bytes(arena)
+        if: length(xs) != (cast: (size_t) count)
+            return: 31
+        if: count > 1
+            if: xs[0]\n != 7 || xs[count - 1]\m != 13
+                return: 32
+            xs[count - 1]\n := 19
+            if: xs[0]\n != 7 || Model\n != 7 || xs[count - 1]\n != 19
+                return: 33
+        c.printf("resize count=%d bytes=%zu\n" count (stop - start))
+        return: 0

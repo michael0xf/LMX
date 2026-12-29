@@ -9,3 +9,5 @@ ptr_row_bare_translator	programs/ptr_row_bare.lm2	Probe\run	refused:11	the row w
 ptr_row_bare_letter	programs/ptr_row_bare_letter.lm2	-	refused:11	the row written with one index, t[1] := [@A @B @C]: the words must name t[1][:]; the exact words are read from the run; the letter road
 int_row_bare_translator	programs/int_row_bare.lm2	Probe\run	refused:11	the number row written with one index, m[1] := [7 8 9]: the words must name m[1][:]; the exact words are read from the run
 int_row_bare_letter	programs/int_row_bare_letter.lm2	-	refused:11	the number row written with one index, m[1] := [7 8 9]: the words must name m[1][:]; the exact words are read from the run; the letter road
+row_sum_f8_translator	programs/row_sum_f8.lm2	Probe\run	38	helper f8 (opus's word, mac-numbers): a two-dimensional row written with names, v[1][:] := [a b c] with a b c = 1 2 3; the sum of v[i][j]*(i*3+j+1) plus length(v) = 6 gives 38; not run
+row_sum_f8_letter	programs/row_sum_f8_letter.lm2	-	38	helper f8 (opus's word, mac-numbers): the same row on the letter road; expected 38; not run

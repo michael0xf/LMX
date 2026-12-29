@@ -6,6 +6,6 @@ pp_long_path_letter	programs/long_path_run_letter.lm2	-	12	the same long path on
 pp_long_path_root	programs/long_path_root.lm2	-	12	root twin: BrPick\of(v[0][1]\inner\n) = 12
 pp_write_read_translator	programs/write_read_run.lm2	BrProbe\run	9	write v[1][2]\n := 9, read the same Structure by its name BrF\n = 9
 pp_write_read_letter	programs/write_read_run_letter.lm2	-	9	the same write and read on the letter road
-pp_refusal_translator	programs/refusal_run.lm2	BrProbe\run	refused:15	open [][]@BrModel and the path v[0][1]\n: refusal; the words are read from the run; the translator refusal code is 15 (not 11)
-pp_refusal_letter	programs/refusal_run_letter.lm2	-	0	the same refusal on the letter road: it happens at run time, exit 0 with «a Thread stops» (the run convention, not the book)
-pp_refusal_root	programs/refusal_root.lm2	-	refused:15	root twin of the refusal; the translator refusal code is 15 (not 11)
+pp_refusal_translator	programs/refusal_run.lm2	BrProbe\run	refused:15	open [][]@BrModel and the path v[0][1]\n: refusal; the words are read from the run; the translator refusal code is 15 (not 11) ; LMX_semantics :2189 «An index of this Array needs an extent that its TYPE does not write» (the refusal of an open axis)
+pp_refusal_letter	programs/refusal_run_letter.lm2	-	0	the same refusal on the letter road: it happens at run time, exit 0 with «a Thread stops» (the run convention, not the book) ; LMX_semantics :2189 «An index of this Array needs an extent that its TYPE does not write» (the refusal of an open axis)
+pp_refusal_root	programs/refusal_root.lm2	-	refused:15	root twin of the refusal; the translator refusal code is 15 (not 11) ; LMX_semantics :2189 «An index of this Array needs an extent that its TYPE does not write» (the refusal of an open axis)

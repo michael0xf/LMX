@@ -1,0 +1,165 @@
+# A small C receiver for the forms used in control_finish. Only this module
+# knows C punctuation. It cannot consult the graph, a method or its source.
+Printed:
+    import: @Delivery @layout
+    name:
+        text :@LowerText
+        d :@Decision
+        return: int
+        declaration:
+            if: d\kind = Delivery\kind\i32
+                LowerOut\text_word_to_int\add(text "int")
+            else:
+                if: d\kind = Delivery\kind\word
+                    LowerOut\text_word_to_int\add(text "size_t")
+                else:
+                    if: d\kind = Delivery\kind\i8
+                        LowerOut\text_word_to_int\add(text "char")
+                    else:
+                        if: d\kind = Delivery\kind\u8
+                            LowerOut\text_word_to_int\add(text "unsigned char")
+                        else:
+                            if: d\kind != Delivery\kind\aggregate || d\type_name = 0
+                                return: 15
+                            LowerOut\text_word_to_int\add(text d\type_name)
+            if: d\depth > 0
+                LowerOut\text_char_to_int\put(text ' ')
+                left :int d\depth
+                while: left > 0
+                    LowerOut\text_char_to_int\put(text '*')
+                    left -= 1
+            LowerOut\text_char_to_int\put(text ' ')
+            LowerOut\text_word_to_int\add(text d\symbol)
+            return: 0
+    ---
+    receive:
+        context :@
+        action :int
+        d :@Decision
+        return: int
+        take:
+            text :@LowerText (cast: (@LowerText) context)
+            if: action = Delivery\action\cancel
+                d\candidate := 0
+                return: 0
+            if: text = 0 || text\failed != 0
+                d\reason := "no output buffer"
+                return: 16
+            if: write_one() != 0
+                d\reason := "this form is outside the C proof"
+                return: 15
+            if: text\failed != 0
+                d\reason := "cannot extend the C buffer"
+                return: 16
+            if: action = Delivery\action\finish
+                d\candidate := text
+            return: 0
+        write_one:
+            text :@LowerText (cast: (@LowerText) context)
+            opening :int (cast: (int) (d\phase = Delivery\phase\enter))
+            middle :int (cast: (int) (d\phase = Delivery\phase\between))
+            closing :int (cast: (int) (d\phase = Delivery\phase\close))
+            if: action = Delivery\action\begin
+                LowerOut\text_word_to_int\add(text "static ")
+                if: Printed\name\declaration(text d) != 0
+                    return: 15
+                LowerOut\text_char_to_int\put(text '(')
+                return: 0
+            if: action = Delivery\action\parameter
+                if: d\position != 0
+                    LowerOut\text_word_to_int\add(text ", ")
+                return: Printed\name\declaration(text d)
+            if: action = Delivery\action\body
+                LowerOut\text_word_to_int\add(text ")\n{\n")
+                return: 0
+            if: action = Delivery\action\finish
+                LowerOut\text_word_to_int\add(text "}\n")
+                return: 0
+            if: action = Delivery\action\local || action = Delivery\action\give || action = Delivery\action\store
+                if: opening != 0
+                    LowerOut\text_count_to_int\spaces(text 4U)
+                    if: action = Delivery\action\local
+                        if: Printed\name\declaration(text d) != 0
+                            return: 15
+                        LowerOut\text_word_to_int\add(text " = ")
+                    if: action = Delivery\action\give
+                        LowerOut\text_word_to_int\add(text "return ")
+                    return: 0
+                if: middle != 0 && action = Delivery\action\store
+                    LowerOut\text_word_to_int\add(text " = ")
+                    return: 0
+                if: closing != 0
+                    LowerOut\text_word_to_int\add(text ";\n")
+                    return: 0
+                return: 15
+            if: action = Delivery\action\exit_loop
+                LowerOut\text_word_to_int\add(text "    break;\n")
+                return: 0
+            if: action = Delivery\action\loop || action = Delivery\action\condition || action = Delivery\action\check
+                if: opening != 0
+                    if: action = Delivery\action\loop
+                        LowerOut\text_word_to_int\add(text "    while (")
+                    else:
+                        LowerOut\text_word_to_int\add(text "    if (")
+                    return: 0
+                if: middle != 0
+                    if: d\position != 1
+                        return: 15
+                    LowerOut\text_word_to_int\add(text ") {\n")
+                    if: d\scope != 0
+                        LowerOut\text_word_to_int\add(text "    if (1) {\n")
+                    return: 0
+                if: closing != 0
+                    if: d\scope != 0
+                        LowerOut\text_word_to_int\add(text "    }\n")
+                    LowerOut\text_word_to_int\add(text "    }\n")
+                    return: 0
+                return: 15
+            if: action = Delivery\action\place
+                LowerOut\text_word_to_int\add(text d\symbol)
+                return: 0
+            if: action = Delivery\action\literal
+                LowerOut\text_decimal_to_int\write(text d\bits)
+                if: d\kind = Delivery\kind\word
+                    LowerOut\text_char_to_int\put(text 'U')
+                return: 0
+            if: action = Delivery\action\call || action = Delivery\action\index || action = Delivery\action\compute
+                if: opening != 0
+                    if: d\form = Delivery\form\inline_value
+                        LowerOut\text_char_to_int\put(text '(')
+                    if: action = Delivery\action\call
+                        LowerOut\text_word_to_int\add(text d\symbol)
+                        LowerOut\text_char_to_int\put(text '(')
+                    return: 0
+                if: closing != 0
+                    if: action = Delivery\action\call
+                        LowerOut\text_char_to_int\put(text ')')
+                    if: action = Delivery\action\index
+                        LowerOut\text_char_to_int\put(text ']')
+                    if: d\form = Delivery\form\inline_value
+                        LowerOut\text_char_to_int\put(text ')')
+                    return: 0
+                if: middle = 0
+                    return: 15
+                if: action = Delivery\action\index
+                    LowerOut\text_char_to_int\put(text '[')
+                    return: 0
+                if: action = Delivery\action\call
+                    LowerOut\text_word_to_int\add(text ", ")
+                    return: 0
+                if: d\op = Delivery\operation\plus
+                    LowerOut\text_word_to_int\add(text " + ")
+                    return: 0
+                if: d\op = Delivery\operation\less
+                    LowerOut\text_word_to_int\add(text " < ")
+                    return: 0
+                if: d\op = Delivery\operation\equal
+                    LowerOut\text_word_to_int\add(text " == ")
+                    return: 0
+                if: d\op = Delivery\operation\unequal
+                    LowerOut\text_word_to_int\add(text " != ")
+                    return: 0
+                if: d\op = Delivery\operation\both
+                    LowerOut\text_word_to_int\add(text " && ")
+                    return: 0
+            return: 15

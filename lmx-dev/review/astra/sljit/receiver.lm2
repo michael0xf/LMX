@@ -1,15 +1,25 @@
-# 72.5. One synchronous receiver for a method already resolved by Walk.
-# Only the current decision is borrowed. Its fields, kinds and arguments expire
-# on return. There is no replay. The caller owns slot numbers and open edges.
-# Slots 0..arity-1 hold the arguments in order. Frame numbers are not graph offsets.
-# Execution follows the decisions in order. A receiver never reorders them.
-# A form bracket carries the spelling boundary from the original walk. It
-# does not replay the child decisions or grant C permission to reorder effects.
+# 72.5. The walk gives a nested expression or statement as it visits it.
+# It decides meaning, evaluation order, conversions and effects before emission.
+# One synchronous call borrows one Decision. No replay and no second traversal.
+# A receiver never reorders decisions. Operands are nested in evaluation order.
+# The receiver owns its temporary slots, operand stack and unresolved jumps.
 Delivery:
+    phase:
+        leaf :int 0
+        enter :int 1
+        between :int 2
+        close :int 3
     form:
         native :int 0
         inline_value :int 1
         materialize :int 2
+    base:
+        local :int 1
+        argument :int 2
+        instance :int 3
+        graph :int 4
+        match :int 5
+        indirect :int 6
     kind:
         nothing :int 0
         i32 :int 1
@@ -45,84 +55,89 @@ Delivery:
         less_equal :int 16
         greater :int 17
         greater_equal :int 18
-        # Address comparisons use kind.address (unsigned). Floating ordered
-        # relations are distinct. For NaN only unequal is true, never >=.
-        # Integer operations keep the low bits, including MIN / -1. Walk
-        # sends the zero predicate and fail at division BEFORE compute, at
-        # the original node. The same decision guards the remainder.
+        logical_not :int 19
+        both :int 20
+        either :int 21
+        # both/either begin the conditional operand at between, not at close.
+        # Ordered floating comparisons are independent. For NaN only unequal
+        # is true. Signedness comes from operand_kind, including for addresses.
+        # Keep low bits on integer overflow and MIN / -1. Before integer
+        # division or remainder the walk stabilizes the divisor and emits a
+        # check at this node. Its failure arm runs before the operation/store.
     action:
-        # begin uses result kind, arity, kinds, takes, slots and method.
+        # begin (resolved method), parameter* in ABI order, body, statements,
+        # finish. A receiver declines unsupported shapes before publication.
         begin :int 1
-        # literal sets dst from bits, or from target for a fixed address.
-        literal :int 2
-        # place sets dst to pointer x plus the byte offset supplied now.
-        place :int 3
-        # indexed sets dst to pointer x plus index y times stride bytes.
-        indexed :int 4
-        # member sets dst to &cells[j] or &cells[map[j]] for non-null map.
-        # x is cells, y is map, offset is j in cells. No saved layout.
-        member :int 5
-        # read sets dst from *x. write sets *x from y. kind gives the width.
-        read :int 6
-        write :int 7
-        # compute sets dst from x op y. Comparisons produce i32.
-        compute :int 8
-        # A forward exit returns an opaque edge. Bind it once at its target.
-        # branch skips on zero x. fail takes the failure edge on nonzero x,
-        # before any write of the result. The caller emits the handler.
-        branch :int 9
-        skip :int 10
-        fail :int 11
-        bind :int 12
-        # mark returns a loop head in edge, again takes a backward edge to it.
-        mark :int 13
-        again :int 14
-        # call uses the resolved method, entry, ABI, kinds and actual slots
-        # in evaluation order. For target = 0 use the entry saved in slot x.
+        parameter :int 2
+        body :int 3
+        finish :int 4
+        cancel :int 5
+        # Each composite has enter, its ordered children separated by between,
+        # and close. A phase repeats its own action and typed description.
+        # local(initializer), store(place, value), give(value), effect(call).
+        local :int 6
+        store :int 7
+        give :int 8
+        effect :int 9
+        # condition(test, then [, else]), loop(test, body), check(test,
+        # failure body), exit_loop and next_turn_of_loop target a lexical scope.
+        condition :int 10
+        loop :int 11
+        exit_loop :int 12
+        next_turn_of_loop :int 13
+        check :int 14
+        # call takes the resolved callee. For an indirect call the saved
+        # callee is the first child. Other children are the actual arguments.
+        # Checked immutable writes and conversion receivers are ordinary
+        # calls. A store follows successful checks, never precedes them.
         call :int 15
-        # give returns x or nothing. finish gives a candidate, never publishes.
-        give :int 16
-        finish :int 17
-        cancel :int 18
-        # convert changes x of source_kind to kind in dst.
-        convert :int 19
-        # address_of takes the address of span bytes starting at slot x in
-        # the current frame. Walk reserves ceil(span/8) adjacent slots for
-        # each local or array, including its alignment, before begin.
-        address_of :int 20
-        # Copy exactly span bytes from *x to *y, allowing overlap. For a
-        # by-value argument/result, aggregate and its original method carry
-        # the ABI shape. Without that ABI refuse 15 before generating a call.
-        copy :int 21
-        # open_form / close_form surround one expression in the source.
-        # node identifies its spelling, group its lifetime and position the
-        # operand. inline_value permits emission directly at the consumer
-        # only when the original C sequence points preserve observable order
-        # or the operands are independent. materialize ends at a temporary.
-        open_form :int 22
-        close_form :int 23
-        # throw uses a fail/skip to the nearest cleanup emitted by Walk.
-        # catch binds it, finally runs on each applicable exit before the
-        # next skip/give. leave is a resolved nonreturning call (endturn)
-        # AFTER cleanup. Never convert it to a normal give. Refuse until the
-        # entry unwinds guards/owners through the kernel's landing protocol.
-        leave :int 24
-    # Use the fields named by the current action only. method denotes the original
-    # method in the graph. kinds and arguments point at arity entries, in order.
-    # The caller passes the resolved native takes flags and explicit ABI arguments.
-    # Neither an implicit base nor a pointer to a private offsets table is added.
-    # node is the original graph address for names, IDE positions and errors.
+        compute :int 16
+        convert :int 17
+        literal :int 18
+        # place gives the base, a binding or source symbol and byte offset.
+        # Only a receiver may fold a known base into an absolute address.
+        # index(base, subscript) uses stride. member(cells, match) uses the
+        # shared map[j] or j when absent. j is an ordinal, not a byte count.
+        place :int 19
+        index :int 20
+        member :int 21
+        address_of :int 22
+        read :int 23
+        # By-value aggregate and array places have span and alignment. A
+        # copy(destination, source) is overlap safe. No hidden ABI substitution.
+        copy :int 24
+        # protect(body, handler, cleanup) names the enclosing activation.
+        # raise(value), escape(value) target the given handler or lexical
+        # home of a passed body. leave(call) ends the turn without returning.
+        # Crossed cleanups run inside out exactly once, including root/guard
+        # restoration. Use the kernel landing protocol, never a local return.
+        protect :int 25
+        raise :int 26
+        escape :int 27
+        leave :int 28
+        # The walk brackets the liveness of a reference crossing a collecting
+        # call with hold and drop. binding identifies its stable frame place.
+        # The receiver exposes that place through the normal activation roots.
+        # A root stays visible through cleanup until its last use.
+        hold :int 29
+        drop :int 30
+    # node is opaque provenance for diagnostic and IDE uses only. A source
+    # byte interval is [first, past). Printing never reads graph nodes.
+    # symbol is one already chosen external or local identifier, not C text.
+    # kind/depth describe a base scalar or aggregate and pointer indirection.
+    # original_type, method and home identify existing declarations. The walk
+    # gives the symbolic binding for C and the resolved entry for native calls.
     Decision:
-        node :@ 0
-        group :int 0, position :int 0, form :int 0
-        span :size_t 0
-        dst :int 0, x :int 0, y :int 0
-        kind :int 0, source_kind :int 0, op :int 0
-        offset :size_t 0, stride :size_t 0, bits :ulonglong 0
-        method :@ 0, target :@ 0
-        arity :int 0, kinds :@int 0, arguments :@int 0
-        takes :int 0, slots :int 0
-        edge :@ 0, candidate :@ 0, reason :@char 0
+        node :@ 0, first :size_t 0, past :size_t 0
+        phase :int 0, position :int 0, form :int 0
+        kind :int 0, depth :int 0, operand_kind :int 0
+        original_type :@ 0, type_name :@char 0, symbol :@char 0
+        op :int 0, bits :ulonglong 0
+        base :int 0, binding :size_t 0, offset :size_t 0, ordinal :size_t 0
+        stride :size_t 0, span :size_t 0, alignment :size_t 0
+        method :@ 0, target :@ 0, home :@ 0
+        arity :int 0, takes :int 0, scope :int 0
+        candidate :@ 0, reason :@char 0
     Signature:
         context :@
         action :int

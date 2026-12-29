@@ -1,0 +1,261 @@
+include: "<stdio.h>"
+
+# Manual decisions for L1EmitStmt.control_finish.check. These are calls,
+# not records to be played back. The routine knows neither C punctuation
+# nor the implementation of its receiver. One borrowed Decision is reused.
+Hand:
+    import: @Delivery @layout
+    state:
+        status :int 0
+        count :int 0
+    signal:
+        int: action phase kind depth op form position
+        symbol :@char
+        send:
+            if: Hand\state\status = 0
+                d :@Decision (cast: (@Decision) @(Delivery\Decision))
+                port :@Port (cast: (@Port) @(Delivery\Port))
+                d\phase := phase
+                d\kind := kind
+                d\depth := depth
+                d\op := op
+                d\form := form
+                d\position := position
+                d\symbol := symbol
+                d\scope := (cast: (int) (action = Delivery\action\loop || action = Delivery\action\condition || action = Delivery\action\check))
+                Hand\state\count += 1
+                Hand\state\status := Delivery\send\to(port action d)
+    ---
+    simple:
+        action :int
+        leaf:
+            Hand\signal\send(action 0 0 0 0 0 0 0)
+        open:
+            Hand\signal\send(action Delivery\phase\enter 0 0 0 0 0 0)
+        more:
+            Hand\signal\send(action Delivery\phase\between 0 0 0 0 1 0)
+        done:
+            Hand\signal\send(action Delivery\phase\close 0 0 0 0 0 0)
+    ---
+    atom:
+        int: value kind
+        number:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\bits := (cast: (ulonglong) value)
+            Hand\signal\send(Delivery\action\literal 0 kind 0 0 0 0 0)
+    ---
+    place:
+        symbol :@char
+        int: kind depth binding
+        get:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\base := Delivery\base\argument
+            if: binding >= 6
+                d\base := Delivery\base\local
+            d\binding := (cast: (size_t) binding)
+            Hand\signal\send(Delivery\action\place 0 kind depth 0 0 0 symbol)
+    ---
+    index:
+        int: phase kind depth form
+        of:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\stride := sizeof(@)
+            if: depth = 0
+                d\stride := sizeof(size_t)
+                if: kind = Delivery\kind\u8
+                    d\stride := 1U
+            Hand\signal\send(Delivery\action\index phase kind depth 0 form 1 0)
+    ---
+    expression:
+        int: phase op kind form
+        compute:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\operand_kind := kind
+            result :int Delivery\kind\i32
+            if: op = Delivery\operation\plus
+                result := kind
+            Hand\signal\send(Delivery\action\compute phase result 0 op form 1 0)
+    ---
+    invoke:
+        symbol :@char
+        int: phase pos arity kind depth
+        call:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\arity := arity
+            Hand\signal\send(Delivery\action\call phase kind depth 0 0 pos symbol)
+    ---
+    # The two loops use local bindings 6 and 7. A hidden input is the
+    # address of the caller's place, so its first index is always zero.
+    iterator:
+        name :@char
+        slot :int
+        declare:
+            Hand\signal\send(Delivery\action\local Delivery\phase\enter Delivery\kind\word 0 0 0 0 name)
+            Hand\atom\number(0 Delivery\kind\word)
+            Hand\simple\done(Delivery\action\local)
+        start_loop:
+            Hand\simple\open(Delivery\action\loop)
+            Hand\expression\compute(1 Delivery\operation\less Delivery\kind\word 0)
+            Hand\place\get(name Delivery\kind\word 0 slot)
+            Hand\expression\compute(2 Delivery\operation\less Delivery\kind\word 0)
+            Hand\index\of(1 Delivery\kind\word 0 0)
+            Hand\place\get("lm_control_count" Delivery\kind\word 1 5)
+            Hand\index\of(2 Delivery\kind\word 0 0)
+            Hand\atom\number(0 Delivery\kind\i32)
+            Hand\index\of(3 Delivery\kind\word 0 0)
+            Hand\expression\compute(3 Delivery\operation\less Delivery\kind\word 0)
+            Hand\simple\more(Delivery\action\loop)
+        advance:
+            Hand\simple\open(Delivery\action\store)
+            Hand\place\get(name Delivery\kind\word 0 slot)
+            Hand\simple\more(Delivery\action\store)
+            Hand\expression\compute(1 Delivery\operation\plus Delivery\kind\word 1)
+            Hand\place\get(name Delivery\kind\word 0 slot)
+            Hand\expression\compute(2 Delivery\operation\plus Delivery\kind\word 1)
+            Hand\atom\number(1 Delivery\kind\word)
+            Hand\expression\compute(3 Delivery\operation\plus Delivery\kind\word 1)
+            Hand\simple\done(Delivery\action\store)
+            Hand\simple\done(Delivery\action\loop)
+        # Read through the argument, then select the indexed element.
+        control_name:
+            Hand\index\of(1 Delivery\kind\aggregate 1 0)
+            Hand\index\of(1 Delivery\kind\aggregate 2 0)
+            Hand\place\get("lm_control_names" Delivery\kind\aggregate 3 3)
+            Hand\index\of(2 Delivery\kind\aggregate 2 0)
+            Hand\atom\number(0 Delivery\kind\i32)
+            Hand\index\of(3 Delivery\kind\aggregate 2 0)
+            Hand\index\of(2 Delivery\kind\aggregate 1 0)
+            Hand\place\get(name Delivery\kind\word 0 slot)
+            Hand\index\of(3 Delivery\kind\aggregate 1 0)
+        control_kind:
+            Hand\index\of(1 Delivery\kind\u8 0 1)
+            Hand\index\of(1 Delivery\kind\u8 1 0)
+            Hand\place\get("lm_control_kinds" Delivery\kind\u8 2 4)
+            Hand\index\of(2 Delivery\kind\u8 1 0)
+            Hand\atom\number(0 Delivery\kind\i32)
+            Hand\index\of(3 Delivery\kind\u8 1 0)
+            Hand\index\of(2 Delivery\kind\u8 0 1)
+            Hand\place\get(name Delivery\kind\word 0 slot)
+            Hand\index\of(3 Delivery\kind\u8 0 1)
+    ---
+    proof:
+        search:
+            eq :@char "l_L1EmitStmt_control_equal_test_315efe98b4ec754f"
+            k :int Delivery\kind\i32
+            ne :int Delivery\operation\unequal
+            both :int Delivery\operation\both
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 both k 0)
+            Hand\expression\compute(1 ne k 1)
+            Hand\iterator\control_kind("i" 7)
+            Hand\expression\compute(2 ne k 1)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne k 1)
+            Hand\expression\compute(2 both k 0)
+            Hand\expression\compute(1 ne k 1)
+            Hand\invoke\call(eq 1 0 2 k 0)
+            Hand\iterator\control_name("at" 6)
+            Hand\invoke\call(eq 2 1 2 k 0)
+            Hand\iterator\control_name("i" 7)
+            Hand\invoke\call(eq 3 0 2 k 0)
+            Hand\expression\compute(2 ne k 1)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne k 1)
+            Hand\expression\compute(3 both k 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\store)
+            Hand\place\get("found" k 0 8)
+            Hand\simple\more(Delivery\action\store)
+            Hand\atom\number(1 k)
+            Hand\simple\done(Delivery\action\store)
+            Hand\simple\leaf(Delivery\action\exit_loop)
+            Hand\simple\done(Delivery\action\condition)
+        failure:
+            k :int Delivery\kind\i32
+            eq :int Delivery\operation\equal
+            refuse :@char "l_L1EmitStmt_refusal_refuse_993c9c7e378e590d"
+            missing :@char "l_L1EmitStmt_rule_control_missing_669ff1b90823529d"
+            Hand\simple\open(Delivery\action\check)
+            Hand\expression\compute(1 eq k 0)
+            Hand\place\get("found" k 0 8)
+            Hand\expression\compute(2 eq k 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 eq k 0)
+            Hand\simple\more(Delivery\action\check)
+            Hand\simple\open(Delivery\action\give)
+            Hand\invoke\call(refuse 1 0 5 k 0)
+            Hand\invoke\call(missing 1 0 0 Delivery\kind\i8 1)
+            Hand\invoke\call(missing 3 0 0 Delivery\kind\i8 1)
+            Hand\invoke\call(refuse 2 1 5 k 0)
+            Hand\iterator\control_name("at" 6)
+            Hand\invoke\call(refuse 2 2 5 k 0)
+            Hand\place\get("lm_refused_rule" Delivery\kind\i8 3 0)
+            Hand\invoke\call(refuse 2 3 5 k 0)
+            Hand\place\get("lm_refused_node" Delivery\kind\aggregate 3 1)
+            Hand\invoke\call(refuse 2 4 5 k 0)
+            Hand\place\get("lm_failed" k 1 2)
+            Hand\invoke\call(refuse 3 0 5 k 0)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\done(Delivery\action\check)
+        method:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            k :int Delivery\kind\i32
+            eq :int Delivery\operation\equal
+            param :int Delivery\action\parameter
+            d\arity := 6
+            d\type_name := "KernelLmx"
+            Hand\signal\send(Delivery\action\begin 0 k 0 0 0 0 "l_L1EmitStmt_control_finish_check_23c33b2e90b42be4")
+            Hand\signal\send(param 0 Delivery\kind\i8 3 0 0 0 "lm_refused_rule")
+            Hand\signal\send(param 0 Delivery\kind\aggregate 3 0 0 1 "lm_refused_node")
+            Hand\signal\send(param 0 k 1 0 0 2 "lm_failed")
+            Hand\signal\send(param 0 Delivery\kind\aggregate 3 0 0 3 "lm_control_names")
+            Hand\signal\send(param 0 Delivery\kind\u8 2 0 0 4 "lm_control_kinds")
+            Hand\signal\send(param 0 Delivery\kind\word 1 0 0 5 "lm_control_count")
+            Hand\simple\leaf(Delivery\action\body)
+            Hand\iterator\declare("at" 6)
+            Hand\iterator\start_loop("at" 6)
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 eq k 0)
+            Hand\iterator\control_kind("at" 6)
+            Hand\expression\compute(2 eq k 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 eq k 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\iterator\declare("i" 7)
+            Hand\signal\send(Delivery\action\local Delivery\phase\enter k 0 0 0 0 "found")
+            Hand\atom\number(0 k)
+            Hand\simple\done(Delivery\action\local)
+            Hand\iterator\start_loop("i" 7)
+            search()
+            Hand\iterator\advance("i" 7)
+            failure()
+            Hand\simple\done(Delivery\action\condition)
+            Hand\iterator\advance("at" 6)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(0 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)
+    ---
+    return: int
+    run:
+        port :@Port (cast: (@Port) @(Delivery\Port))
+        d :@Decision (cast: (@Decision) @(Delivery\Decision))
+        port\accept := (cast: (@) @(Printed\receive\take))
+        text :@LowerText LowerOut\to_ref_text\new()
+        if: text = 0
+            return: 16
+        port\context := text
+        Hand\proof\method()
+        result :int Hand\state\status
+        if: result = 0
+            if: d\candidate != text
+                result := 17
+            else:
+                if: c.printf("%s", text\bytes) != text\used
+                    result := 18
+        else:
+            Delivery\send\to(port Delivery\action\cancel d)
+        LowerOut\text_to_int\release(text)
+        port\context := 0
+        d\candidate := 0
+        return: result

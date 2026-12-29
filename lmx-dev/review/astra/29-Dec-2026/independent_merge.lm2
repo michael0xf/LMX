@@ -1,0 +1,42 @@
+# Measure the mutable arena on either side of one explicit merge.
+# The source and the copy must not acquire an outer lexical scope.
+include: "<stdio.h>"
+
+IndependentProbe:
+    import: @layout
+    independent:
+        Model:
+            n :int 7
+    ---
+    usage:
+        arena :@KernelArena
+        return: size_t
+        bytes:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@KernelLmx (cast: (@KernelLmx) @Model)
+        before :size_t usage\bytes(arena)
+        item :@Model (merge(@Model ()))
+        after :size_t usage\bytes(arena)
+        root :@KernelLmx (cast: (@KernelLmx) item)
+        c.printf("merge bytes %zu\n", after - before)
+        at :@KernelLmx root
+        while: at != 0
+            c.printf("length %zu\n" length(at))
+            at := parent(at)
+        if: item\n != 7
+            return: 1
+        item\n := 9
+        if: item\n != 9 || Model\n != 7
+            return: 2
+        if: parent(source) != 0 || parent(root) != 0
+            return: 3
+        return: 0

@@ -906,10 +906,10 @@ Distinct same-name declarations retain separate places in DATA and CODE. A frame
 
 With DATA `int: a b`, CODE `fresh :int 5` introduces a separate local fresh. With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous. `return: int` describes the result type. Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.
 
-A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
+A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. It does not make a future CODE local available before its declaration is reached.
 
 <a id="reference-atoms"></a>
-A direct reference atom resolves backward, and through the level above in any direction: on its own level only to what is written above it, through the level above to what is written above and below. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available. An unresolved word does not retroactively become a reference because a matching declaration later appears.
+In the graph a name is seen in all directions: a direct reference atom may name a declaration written above it or below it. The compilation of calls works by its own rules, convenient for C: a local is visible from its declaration on, and an operator may give visibility in its own way, as `catch` does. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available.
 
 <a id="method-parts"></a>
 ### 7.2. One executable Structure and its DATA

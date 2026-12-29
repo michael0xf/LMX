@@ -909,7 +909,7 @@ With DATA `int: a b`, CODE `fresh :int 5` introduces a separate local fresh. Wit
 A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
 
 <a id="reference-atoms"></a>
-A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available. An unresolved word does not retroactively become a reference because a matching declaration later appears.
+A direct reference atom resolves backward, and through the level above in any direction: on its own level only to what is written above it, through the level above to what is written above and below. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available. An unresolved word does not retroactively become a reference because a matching declaration later appears.
 
 <a id="method-parts"></a>
 ### 7.2. One executable Structure and its DATA

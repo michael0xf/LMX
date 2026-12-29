@@ -4,6 +4,3 @@ instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an 
 instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	112	own: a pointer into the Model leads into the instance, a pointer outside stays
 instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: a bare name of a Structure in the list asks a new instance too, by the same maker
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
-instance_assign	../programs/instance_assign.lm2	Probe\run	108	own: `xs[0] := Model` writes the fields, those of a nested Structure and of an Array too, into the instance that stands there; nothing is shared after it
-instance_swap	../programs/instance_swap.lm2	Probe\run	86	own: two instances changed by one group assignment: the nested fields change places too
-instance_arrays_swap	../programs/instance_arrays_swap.lm2	Probe\run	82	own: two Arrays of Structures changed by one group assignment: the fields of the instances change places

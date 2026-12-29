@@ -30,6 +30,7 @@ mend(kernel / "layout.lm2", [("""        KernelArena:
             from :@KernelArena, to :@KernelArena
             map :@AddressTableFields
             made :@@
+            names :@@
             made_room :size_t
             spellings :@AddressTableFields
             texts :@@, atoms :@@
@@ -58,6 +59,10 @@ mend(kernel / "l1_graph.lm2", [("""                document :@P0Document Reader\
                     return: 0
                 builder\\system_end := arena\\system_end
                 builder\\kernel_end := arena\\kernel_end
+                # the builder's table of names is made once, by the length of the text: a growth would leave every former Array behind in its arena
+                if: Names\\arena_names_reserve\\address_table(builder count / 8U) != 0
+                    Arena\\arena\\release(builder)
+                    return: 0
                 document :@P0Document Reader\\arena_source_count\\read(builder bytes count)
                 if: document = 0
                     Arena\\arena\\release(builder)
@@ -77,6 +82,16 @@ mend(kernel / "l1_graph.lm2", [("""                document :@P0Document Reader\
                 Arena\\arena\\release(builder)
                 return: made
 """)])
+
+# the owner's table is asked for by the Emit, by the number of the names: the reserves by the length of the text go
+mend(kernel / "stub.lm2", [("""                    # the address table made at once at the size the whole text asks for (helper's kernel/names.lm2 arena_names_reserve): else it is widened again and again, and
+                    # each widening puts every row again
+                    Names\\arena_names_reserve\\address_table(arena count / 8U)
+""", "")])
+mend(kernel / "tool.lm2", [("""                    # the text of the sources is known before it is read: the table of names is asked for room by it (a name for every six bytes and some air),
+                    # and grows as before if that is short
+                    Names\\arena_names_reserve\\address_table(arena (whole\\used - started) / 6U)
+""", "")])
 
 layout = tree / "tools/layout_src.sh"
 if layout.exists() and b"graph builder emit fold" not in layout.read_bytes():

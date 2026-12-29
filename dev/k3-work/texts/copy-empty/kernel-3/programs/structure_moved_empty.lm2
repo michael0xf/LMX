@@ -1,0 +1,16 @@
+# a field moved to another parent leaves an empty cell: a path by a name still walks the Structure it left
+Old:
+    a :int 4
+    Inner:
+        x :int 7
+    b :int 5
+New:
+    c :int 1
+Probe:
+    return: int
+    run:
+        held :lmx @Old
+        sys.resize(@New, 3)
+        held[1] := 0
+        return: Old\a * 10 + Old\b + New\c * 100 + (cast: (int) length(@Old))
+end: Probe

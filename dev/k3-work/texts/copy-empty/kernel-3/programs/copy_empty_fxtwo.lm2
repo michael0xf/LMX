@@ -18,5 +18,5 @@ Probe:
         back :@int (cast: (@int) made[0])
         after :@int (cast: (@int) made[1])
         again :lmx FxTwo\make(@(Pair\y), @(Pair\x))
-        return: (cast: (int) length(made)) * 50 + back@ * 10 + after@ + (cast: (int) (again = made)) * 100
+        return: (cast: (int) length(made)) * 40 + back@ * 10 + after@ + (cast: (int) (again = made)) * 100
 end: Probe

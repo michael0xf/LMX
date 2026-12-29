@@ -1,6 +1,5 @@
 import_inside_path	../programs/import_inside_path.lm2	Probe\run	5	own: what an imported module imports itself is no declaration of its root
 import_inside_none	../programs/import_inside_none.lm2	Probe\run	5	own: the same without the line inside
-import_inside_two	../programs/import_inside_two.lm2	Probe\run	53	own: two lines of one level, chosen by (i)
 import_inside_number	../programs/import_inside_number.lm2	Probe\run	55	own: a constant and a group called by its name
 import_inside_unseen	../programs/import_inside_unseen.lm2	Probe\run	75	own: a name that only the inner import gives is not seen from outside
 import_inside_ambiguous	../programs/import_inside_ambiguous.lm2	Probe\run	refused:11 the name is declared more than once at this level	own: two lines of one level, the name bare

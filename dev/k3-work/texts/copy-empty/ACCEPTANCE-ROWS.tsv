@@ -3,8 +3,9 @@ copy_empty_handed	../programs/copy_empty_handed.lm2	Probe\run	77	own: the same a
 copy_of_call	../programs/copy_of_call.lm2	Probe\run	122	own: a call without inputs is no empty group: what it gives is copied
 merge_with_empty	../programs/merge_with_empty.lm2	Probe\run	220	own: an empty group supplies nothing to a merge; of empty groups alone the merge is empty
 copy_empty_grown	../programs/copy_empty_grown.lm2	Probe\run	30	own: a sequence that begins empty and grows
-copy_empty_fxtwo	../programs/copy_empty_fxtwo.lm2	Probe\run	134	own: the library's FxTwo word for word
+copy_empty_fxtwo	../programs/copy_empty_fxtwo.lm2	Probe\run	114	own: the library's FxTwo word for word
 copy_empty_places	../programs/copy_empty_places.lm2	Probe\run	43	own: in brackets as an input, in a declaring block, in an assignment, as a result
 structure_resized	../programs/structure_resized.lm2	Probe\run	150	own: sys.resize of a Structure keeps its descriptor and its fields; an added field is empty
 structure_written_resized	../programs/structure_written_resized.lm2	Probe\run	155	own: sys.resize of a Structure written in the text, longer and shorter
 structure_fixed_refused	../programs/structure_fixed_refused.lm2	Probe\run	abort	own: sys.resize where the TYPE writes every extent stops by words
+structure_moved_empty	../programs/structure_moved_empty.lm2	Probe\run	148	own: a path by a name walks past an empty cell

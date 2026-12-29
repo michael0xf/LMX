@@ -135,4 +135,20 @@ ed('arrays.lm2',[('''            resize:
                 if: Records\\value\\type_of((cast: (@byte) item)) = Types\\arena_to_ref_lmx\\structure(arena)
                     return: structure()
 ''',1)])
+# an empty cell is an omitted field: what sys.resize adds, and what a field moved to another parent leaves
+ed('graph.lm2',[('''                value :@byte (cast: (@byte) place@)
+                @KernelLmx: name := Names\\arena_slot\\lookup(arena place), type := Records\\value\\type_of(value)
+''','''                value :@byte (cast: (@byte) place@)
+                # an empty cell, which sys.resize adds and a field moved to another parent leaves, is an omitted field
+                if: value = 0
+                    asked\\place := place
+                    asked\\value := 0
+                    asked\\name := 0
+                    asked\\type := 0
+                    asked\\family := 0
+                    asked\\head := 0
+                    asked\\kind := Printer\\field\\skip
+                    return: 0
+                @KernelLmx: name := Names\\arena_slot\\lookup(arena place), type := Records\\value\\type_of(value)
+''',1)])
 print('copy-empty lies')

@@ -1,6 +1,6 @@
 # a constant and a method called by its bare group, through a module that imports one of the same name
 GridA:
-    immutable:
+    const:
         width :int 3
     size:
         return: int
@@ -8,7 +8,7 @@ GridA:
             return: 30
 PlanB:
     import: @GridA
-    immutable:
+    const:
         width :int 5
     size:
         return: int
@@ -18,5 +18,5 @@ Probe:
     import: @PlanB
     return: int
     run:
-        return: size() + width
+        return: size\size() + width
 end: Probe

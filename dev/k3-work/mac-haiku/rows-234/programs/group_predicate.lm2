@@ -1,14 +1,14 @@
 include: "<stddef.h>"
 
 # group_predicate.lm2 (rows-234, mac-haiku). Row note: dense group gate Builder arena_slot_to_int dense_group: four checks (no names, both element names,
-# the record as a whole, a second dense Array with no names); needs the examples uncommitted dense_group.
+# (the gate Builder arena_slot_to_int dense_group is on HEAD, builder.lm2:2936-2945)
 # Book sentences followed: the elements of a dense group are named at their own element addresses in the common address -> name table, and a name at
 # the record's own address names the whole Structure, not an element (docs/spec/LMX_semantics.en.md:389; html/LMX_semantics.en.md:426).
 # The record is built as group_members.lm2 builds it. The gate answers 1 where the slot holds a dense group, and 0 where it does not.
 # run returns 0, or the number of the first wrong check, in the row's order: 1 no names bound on the record, the gate answers 0; 2 both element names
 # bound at the element addresses, the gate answers 1; 3 one name on the record as a whole and none on its elements, the gate answers 0; 4 a second
 # dense Array made by the same create and filled, with no names, the gate answers 0. 5 and 6 are set-up failures (no arena or types: 5; no int,
-# shape, record or names: 6). The gate Builder arena_slot_to_int dense_group is the method the row note calls the examples' uncommitted dense_group;
+# (the gate Builder arena_slot_to_int dense_group is on HEAD, builder.lm2:2936-2945)
 # a copy is committed at HEAD in lmx-dev/kernel-3/kernel/builder.lm2 (its dense_group method, line 2936).
 GroupPredicate:
     import: @layout

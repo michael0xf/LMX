@@ -118,6 +118,8 @@ ed('arrays.lm2',[('''            resize:
                         return: 1
                     if: length(item) != 0U
                         Memory\\destination_source_count\\copy(moved, item\\storage, length(item) * sizeof(@))
+                    # the whole room beyond the length is empty: a path by a number past the length reads no stray bytes
+                    Memory\\destination_value_count\\fill(moved + length(item) * sizeof(@), 0, (wide - length(item)) * sizeof(@))
                     item\\storage := moved
                     room := wide
                 if: Arrays\\arena_item_capacity_count\\put(arena item room count) != 0

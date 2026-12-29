@@ -11,4 +11,8 @@ length/storage while preserving its descriptor» (edit-api-placement). Draft: de
 
 State: points 1 and 2 answered by one generation on both roads (43, 77, 43); points 3 and 4 NOT BUILT yet. Three generations and neighbours: not yet.
 Owed: `copy((4 5 6))`, a group with values written in code (refused by both roads); `sys.reserve` and `sys.capacity` of a Structure.
-Open (asked of fable_pc): which Structures are fixed for `sys.resize`; today every one of the Thread's own arena may be resized.
+Decided by fable_pc (28 December): storage is fixed only where the TYPE writes every extent (`[2]int`); every other Structure may be resized, one written in the program's text and an instance of a
+Model too, longer and shorter; no new stop. Rows: structure_written_resized, structure_fixed_refused.
+The sentence, laid in one commit with kernel 232 (html by opus, docs/spec by mac-opus):
+- RU: «`sys.resize` может менять длину и хранилище Структуры с динамическим хранилищем, сохраняя дескриптор; фиксировано хранилище только там, где в TYPE записаны все размеры. Присваивание элемента не добавляет поле.»
+- EN: “`sys.resize` can change the length and storage of a Structure whose storage is dynamic, preserving its descriptor; storage is fixed only where the TYPE writes every extent. An element assignment does not append.”

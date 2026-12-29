@@ -6,3 +6,5 @@ copy_empty_grown	../programs/copy_empty_grown.lm2	Probe\run	30	own: a sequence t
 copy_empty_fxtwo	../programs/copy_empty_fxtwo.lm2	Probe\run	134	own: the library's FxTwo word for word
 copy_empty_places	../programs/copy_empty_places.lm2	Probe\run	43	own: in brackets as an input, in a declaring block, in an assignment, as a result
 structure_resized	../programs/structure_resized.lm2	Probe\run	150	own: sys.resize of a Structure keeps its descriptor and its fields; an added field is empty
+structure_written_resized	../programs/structure_written_resized.lm2	Probe\run	155	own: sys.resize of a Structure written in the text, longer and shorter
+structure_fixed_refused	../programs/structure_fixed_refused.lm2	Probe\run	abort	own: sys.resize where the TYPE writes every extent stops by words

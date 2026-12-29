@@ -1,0 +1,16 @@
+# a Structure written in the program's text is resized as any other (fable_pc, 28 December): longer, then shorter; its descriptor and what stands within its length stay
+Box:
+    a :int 4
+    b :int 5
+Probe:
+    return: int
+    run:
+        before :@ @Box
+        sys.resize(@Box, 4)
+        long :int (cast: (int) length(@Box))
+        held :lmx @Box
+        fresh :int (cast: (int) (held[3] = 0))
+        sum :int Box\a * 10 + Box\b
+        sys.resize(@Box, 1)
+        return: (cast: (int) (before = @Box)) * 100 + sum + long + fresh + (cast: (int) length(@Box)) + Box\a
+end: Probe

@@ -1,0 +1,8 @@
+# storage is fixed where the TYPE writes every extent: sys.resize stops the program by words
+Probe:
+    return: int
+    run:
+        u :[2]int [1 2]
+        sys.resize(@u, 3)
+        return: 7
+end: Probe

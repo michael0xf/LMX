@@ -75,226 +75,226 @@ DUP	post_index	haiku-type;haiku-type	dev\k3-work\haiku\type-at-rows\post_index_r
 DUP	post_var	haiku-type;haiku-type	dev\k3-work\haiku\type-at-rows\post_var_run.lm2 | dev\k3-work\haiku\type-at-rows\post_var_letter.lm2	no	no	expected values: 9
 DUP	post_xs	haiku-type;haiku-type	dev\k3-work\haiku\type-at-rows\post_xs_run.lm2 | dev\k3-work\haiku\type-at-rows\post_xs_letter.lm2	no	no	expected values: 5
 DUP	prefix_plus	haiku-type;haiku-type	dev\k3-work\haiku\type-at-rows\prefix_plus_run.lm2 | dev\k3-work\haiku\type-at-rows\prefix_plus_letter.lm2	no	no	expected values: 15
-MISSING	writer_view_graph_text	mac-haiku	dev\k3-work\programs\writer_view_graph_text.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_input_written	mac-haiku	dev\k3-work\programs\type_input_written.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_array_result	mac-haiku	dev\k3-work\programs\bare_array_result.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_array_declared	mac-haiku	dev\k3-work\programs\bare_array_declared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_array_argument	mac-haiku	dev\k3-work\programs\bare_array_argument.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_array_other_element	mac-haiku	dev\k3-work\programs\bare_array_other_element.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_array_extent	mac-haiku	dev\k3-work\programs\bare_array_extent.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_deref_result	mac-haiku	dev\k3-work\programs\bare_deref_result.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_int	mac-haiku	dev\k3-work\programs\field_no_value_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_int_letter	mac-haiku	dev\k3-work\programs\field_no_value_int_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_array	mac-haiku	dev\k3-work\programs\field_no_value_array.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_array_letter	mac-haiku	dev\k3-work\programs\field_no_value_array_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_after	mac-haiku	dev\k3-work\programs\field_no_value_after.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_after_letter	mac-haiku	dev\k3-work\programs\field_no_value_after_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_absent	mac-haiku	dev\k3-work\programs\field_no_value_absent.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_no_value_absent_letter	mac-haiku	dev\k3-work\programs\field_no_value_absent_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	package_alias_root	mac-haiku	dev\k3-work\programs\package_alias_root.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	package_alias_root_letter	mac-haiku	dev\k3-work\programs\package_alias_root_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_book_step	mac-haiku	dev\k3-work\programs\lmx_book_step.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_book_step_letter	mac-haiku	dev\k3-work\programs\lmx_book_step_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_step_after_store	mac-haiku	dev\k3-work\programs\lmx_step_after_store.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_step_after_store_letter	mac-haiku	dev\k3-work\programs\lmx_step_after_store_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_step_sum	mac-haiku	dev\k3-work\programs\lmx_step_sum.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_step_sum_letter	mac-haiku	dev\k3-work\programs\lmx_step_sum_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_mul	mac-haiku	dev\k3-work\programs\lmx_operand_mul.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_mul_letter	mac-haiku	dev\k3-work\programs\lmx_operand_mul_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_eq	mac-haiku	dev\k3-work\programs\lmx_operand_eq.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_eq_letter	mac-haiku	dev\k3-work\programs\lmx_operand_eq_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_neg	mac-haiku	dev\k3-work\programs\lmx_operand_neg.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_neg_letter	mac-haiku	dev\k3-work\programs\lmx_operand_neg_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_declarations	mac-haiku	dev\k3-work\programs\lmx_operand_declarations.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_unproven	mac-haiku	dev\k3-work\programs\lmx_operand_unproven.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_operand_unproven_letter	mac-haiku	dev\k3-work\programs\lmx_operand_unproven_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_operand	mac-haiku	dev\k3-work\programs\depth_operand.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_operand_letter	mac-haiku	dev\k3-work\programs\depth_operand_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_statement	mac-haiku	dev\k3-work\programs\depth_statement.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_statement_letter	mac-haiku	dev\k3-work\programs\depth_statement_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_once	mac-haiku	dev\k3-work\programs\depth_once.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_once_letter	mac-haiku	dev\k3-work\programs\depth_once_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_own_name	mac-haiku	dev\k3-work\programs\depth_own_name.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_own_name_letter	mac-haiku	dev\k3-work\programs\depth_own_name_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_unused	mac-haiku	dev\k3-work\programs\depth_unused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_unused_letter	mac-haiku	dev\k3-work\programs\depth_unused_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_no_input	mac-haiku	dev\k3-work\programs\depth_no_input.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	depth_no_input_letter	mac-haiku	dev\k3-work\programs\depth_no_input_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_increment	mac-haiku	dev\k3-work\programs\canonical_increment.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_increment_letter	mac-haiku	dev\k3-work\programs\canonical_increment_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_exact_name	mac-haiku	dev\k3-work\programs\canonical_exact_name.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_exact_name_letter	mac-haiku	dev\k3-work\programs\canonical_exact_name_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_lazy_branch	mac-haiku	dev\k3-work\programs\canonical_lazy_branch.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_lazy_branch_letter	mac-haiku	dev\k3-work\programs\canonical_lazy_branch_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_plus	mac-haiku	dev\k3-work\programs\canonical_plus.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_plus_letter	mac-haiku	dev\k3-work\programs\canonical_plus_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_conditional	mac-haiku	dev\k3-work\programs\canonical_conditional.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_conditional_letter	mac-haiku	dev\k3-work\programs\canonical_conditional_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_own	mac-haiku	dev\k3-work\programs\canonical_own.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_own_letter	mac-haiku	dev\k3-work\programs\canonical_own_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_assign_inside	mac-haiku	dev\k3-work\programs\canonical_assign_inside.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_assign_inside_letter	mac-haiku	dev\k3-work\programs\canonical_assign_inside_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_plain	mac-haiku	dev\k3-work\programs\canonical_update_plain.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_plain_letter	mac-haiku	dev\k3-work\programs\canonical_update_plain_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_lazy_undeclared	mac-haiku	dev\k3-work\programs\canonical_lazy_undeclared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_no_such_sign	mac-haiku	dev\k3-work\programs\canonical_no_such_sign.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_element	mac-haiku	dev\k3-work\programs\canonical_update_element.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_element_letter	mac-haiku	dev\k3-work\programs\canonical_update_element_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_index_once	mac-haiku	dev\k3-work\programs\canonical_update_index_once.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_index_once_letter	mac-haiku	dev\k3-work\programs\canonical_update_index_once_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_field	mac-haiku	dev\k3-work\programs\canonical_update_field.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_update_field_letter	mac-haiku	dev\k3-work\programs\canonical_update_field_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_assign_element	mac-haiku	dev\k3-work\programs\canonical_assign_element.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_assign	mac-haiku	dev\k3-work\programs\canonical_statement_assign.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_assign_letter	mac-haiku	dev\k3-work\programs\canonical_statement_assign_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_add	mac-haiku	dev\k3-work\programs\canonical_statement_add.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_add_letter	mac-haiku	dev\k3-work\programs\canonical_statement_add_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_inc	mac-haiku	dev\k3-work\programs\canonical_statement_inc.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_inc_letter	mac-haiku	dev\k3-work\programs\canonical_statement_inc_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_post	mac-haiku	dev\k3-work\programs\canonical_statement_post.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_post_letter	mac-haiku	dev\k3-work\programs\canonical_statement_post_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_twice	mac-haiku	dev\k3-work\programs\canonical_statement_twice.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_twice_letter	mac-haiku	dev\k3-work\programs\canonical_statement_twice_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_element	mac-haiku	dev\k3-work\programs\canonical_statement_element.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_element_letter	mac-haiku	dev\k3-work\programs\canonical_statement_element_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_field	mac-haiku	dev\k3-work\programs\canonical_statement_field.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	canonical_statement_field_letter	mac-haiku	dev\k3-work\programs\canonical_statement_field_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	library_path_own	mac-haiku	dev\k3-work\programs\library_path_own.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	library_path_own_letter	mac-haiku	dev\k3-work\programs\library_path_own_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	library_path_nobody	mac-haiku	dev\k3-work\programs\library_path_nobody.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	library_path_slice	mac-haiku	dev\k3-work\programs\library_path_slice.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	library_path_split	mac-haiku	dev\k3-work\programs\library_path_split.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_write	mac-haiku	dev\k3-work\programs\group_index_write.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_write_letter	mac-haiku	dev\k3-work\programs\group_index_write_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_other	mac-haiku	dev\k3-work\programs\group_index_other.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_other_letter	mac-haiku	dev\k3-work\programs\group_index_other_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_read_write	mac-haiku	dev\k3-work\programs\group_index_read_write.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_read_write_letter	mac-haiku	dev\k3-work\programs\group_index_read_write_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_one_line	mac-haiku	dev\k3-work\programs\group_index_one_line.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_one_line_letter	mac-haiku	dev\k3-work\programs\group_index_one_line_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_field_without_word	mac-haiku	dev\k3-work\programs\group_field_without_word.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_index_past_end	mac-haiku	dev\k3-work\programs\group_index_past_end.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_modified_named	mac-haiku	dev\k3-work\programs\step_modified_named.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_modified_named_letter	mac-haiku	dev\k3-work\programs\step_modified_named_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_under_modifier	mac-haiku	dev\k3-work\programs\step_under_modifier.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_under_modifier_letter	mac-haiku	dev\k3-work\programs\step_under_modifier_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_under_immutable	mac-haiku	dev\k3-work\programs\step_under_immutable.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_under_immutable_letter	mac-haiku	dev\k3-work\programs\step_under_immutable_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_call_under_modifier	mac-haiku	dev\k3-work\programs\step_call_under_modifier.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_call_under_modifier_letter	mac-haiku	dev\k3-work\programs\step_call_under_modifier_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_write_under_modifier	mac-haiku	dev\k3-work\programs\step_write_under_modifier.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	step_write_under_modifier_letter	mac-haiku	dev\k3-work\programs\step_write_under_modifier_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_s0599_01a	mac-haiku	dev\k3-work\programs\inner_declaration_s0599_01a.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_s0599_01a_letter	mac-haiku	dev\k3-work\programs\inner_declaration_s0599_01a_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_s0599_01b	mac-haiku	dev\k3-work\programs\inner_declaration_s0599_01b.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_s0599_01b_letter	mac-haiku	dev\k3-work\programs\inner_declaration_s0599_01b_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_read_after	mac-haiku	dev\k3-work\programs\inner_declaration_read_after.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_read_after_letter	mac-haiku	dev\k3-work\programs\inner_declaration_read_after_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_while	mac-haiku	dev\k3-work\programs\inner_declaration_while.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_while_letter	mac-haiku	dev\k3-work\programs\inner_declaration_while_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_double	mac-haiku	dev\k3-work\programs\inner_declaration_double.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_double_letter	mac-haiku	dev\k3-work\programs\inner_declaration_double_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_two	mac-haiku	dev\k3-work\programs\inner_declaration_two.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_two_letter	mac-haiku	dev\k3-work\programs\inner_declaration_two_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_if	mac-haiku	dev\k3-work\programs\inner_declaration_if.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_declaration_if_letter	mac-haiku	dev\k3-work\programs\inner_declaration_if_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_taken	mac-haiku	dev\k3-work\programs\type_path_taken.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_taken_letter	mac-haiku	dev\k3-work\programs\type_path_taken_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_bare	mac-haiku	dev\k3-work\programs\type_path_bare.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_bare_letter	mac-haiku	dev\k3-work\programs\type_path_bare_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_through	mac-haiku	dev\k3-work\programs\type_path_through.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_through_letter	mac-haiku	dev\k3-work\programs\type_path_through_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_bare_through	mac-haiku	dev\k3-work\programs\type_path_bare_through.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_path_bare_through_letter	mac-haiku	dev\k3-work\programs\type_path_bare_through_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_assign	mac-haiku	dev\k3-work\programs\inner_every_assign.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_assign_letter	mac-haiku	dev\k3-work\programs\inner_every_assign_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_bool	mac-haiku	dev\k3-work\programs\inner_every_bool.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_bool_letter	mac-haiku	dev\k3-work\programs\inner_every_bool_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_call_declaration	mac-haiku	dev\k3-work\programs\inner_every_call_declaration.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_call_declaration_letter	mac-haiku	dev\k3-work\programs\inner_every_call_declaration_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_call_named	mac-haiku	dev\k3-work\programs\inner_every_call_named.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_call_named_letter	mac-haiku	dev\k3-work\programs\inner_every_call_named_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_cast	mac-haiku	dev\k3-work\programs\inner_every_cast.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_cast_letter	mac-haiku	dev\k3-work\programs\inner_every_cast_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_char	mac-haiku	dev\k3-work\programs\inner_every_char.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_char_letter	mac-haiku	dev\k3-work\programs\inner_every_char_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_condition	mac-haiku	dev\k3-work\programs\inner_every_condition.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_condition_letter	mac-haiku	dev\k3-work\programs\inner_every_condition_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_float	mac-haiku	dev\k3-work\programs\inner_every_float.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_float_letter	mac-haiku	dev\k3-work\programs\inner_every_float_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_nested	mac-haiku	dev\k3-work\programs\inner_every_nested.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_nested_letter	mac-haiku	dev\k3-work\programs\inner_every_nested_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_pointer	mac-haiku	dev\k3-work\programs\inner_every_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_pointer_letter	mac-haiku	dev\k3-work\programs\inner_every_pointer_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_return	mac-haiku	dev\k3-work\programs\inner_every_return.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_return_letter	mac-haiku	dev\k3-work\programs\inner_every_return_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_struct_pointer	mac-haiku	dev\k3-work\programs\inner_every_struct_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_struct_pointer_letter	mac-haiku	dev\k3-work\programs\inner_every_struct_pointer_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_while_literal	mac-haiku	dev\k3-work\programs\inner_every_while_literal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_while_literal_letter	mac-haiku	dev\k3-work\programs\inner_every_while_literal_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_widths	mac-haiku	dev\k3-work\programs\inner_every_widths.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_widths_letter	mac-haiku	dev\k3-work\programs\inner_every_widths_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_bigint	mac-haiku	dev\k3-work\programs\inner_every_bigint.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	inner_every_decimal	mac-haiku	dev\k3-work\programs\inner_every_decimal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_pair_assign	mac-haiku	dev\k3-work\programs\actual_assign_pair_assign.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_pair_assign_letter	mac-haiku	dev\k3-work\programs\actual_assign_pair_assign_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_pair_declare	mac-haiku	dev\k3-work\programs\actual_assign_pair_declare.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_pair_declare_letter	mac-haiku	dev\k3-work\programs\actual_assign_pair_declare_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_assign_alone	mac-haiku	dev\k3-work\programs\actual_assign_assign_alone.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_assign_alone_letter	mac-haiku	dev\k3-work\programs\actual_assign_assign_alone_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_nested	mac-haiku	dev\k3-work\programs\actual_assign_nested.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_nested_letter	mac-haiku	dev\k3-work\programs\actual_assign_nested_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_given_twice	mac-haiku	dev\k3-work\programs\actual_assign_given_twice.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_given_twice_letter	mac-haiku	dev\k3-work\programs\actual_assign_given_twice_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_guarded	mac-haiku	dev\k3-work\programs\actual_assign_guarded.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	actual_assign_guarded_letter	mac-haiku	dev\k3-work\programs\actual_assign_guarded_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_assign_square	mac-haiku	dev\k3-work\programs\array_op_own_assign_square.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_assign_square_letter	mac-haiku	dev\k3-work\programs\array_op_own_assign_square_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_compare_int_refused	mac-haiku	dev\k3-work\programs\array_op_own_compare_int_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_compare_int_refused_letter	mac-haiku	dev\k3-work\programs\array_op_own_compare_int_refused_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_vector_matrix	mac-haiku	dev\k3-work\programs\array_op_own_vector_matrix.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_own_vector_matrix_letter	mac-haiku	dev\k3-work\programs\array_op_own_vector_matrix_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s0710_01a	mac-haiku	dev\k3-work\programs\array_op_s0710_01a.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s0710_01a_letter	mac-haiku	dev\k3-work\programs\array_op_s0710_01a_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s0710_02a	mac-haiku	dev\k3-work\programs\array_op_s0710_02a.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s0710_02a_letter	mac-haiku	dev\k3-work\programs\array_op_s0710_02a_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_add	mac-haiku	dev\k3-work\programs\array_op_s1_add.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_add_letter	mac-haiku	dev\k3-work\programs\array_op_s1_add_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_assign_back	mac-haiku	dev\k3-work\programs\array_op_s1_assign_back.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_assign_back_letter	mac-haiku	dev\k3-work\programs\array_op_s1_assign_back_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_compare	mac-haiku	dev\k3-work\programs\array_op_s1_compare.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_compare_letter	mac-haiku	dev\k3-work\programs\array_op_s1_compare_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_declared_place	mac-haiku	dev\k3-work\programs\array_op_s1_declared_place.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_declared_place_letter	mac-haiku	dev\k3-work\programs\array_op_s1_declared_place_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_depth0	mac-haiku	dev\k3-work\programs\array_op_s1_depth0.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_depth0_letter	mac-haiku	dev\k3-work\programs\array_op_s1_depth0_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_depth2	mac-haiku	dev\k3-work\programs\array_op_s1_depth2.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_depth2_letter	mac-haiku	dev\k3-work\programs\array_op_s1_depth2_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_mul	mac-haiku	dev\k3-work\programs\array_op_s1_mul.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_mul_letter	mac-haiku	dev\k3-work\programs\array_op_s1_mul_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_scalar	mac-haiku	dev\k3-work\programs\array_op_s1_scalar.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_scalar_letter	mac-haiku	dev\k3-work\programs\array_op_s1_scalar_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_refuse_shape_depth	mac-haiku	dev\k3-work\programs\array_op_s1_refuse_shape_depth.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_refuse_shape_depth_letter	mac-haiku	dev\k3-work\programs\array_op_s1_refuse_shape_depth_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_refuse_shape_mul	mac-haiku	dev\k3-work\programs\array_op_s1_refuse_shape_mul.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s1_refuse_shape_mul_letter	mac-haiku	dev\k3-work\programs\array_op_s1_refuse_shape_mul_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_assign_matrix	mac-haiku	dev\k3-work\programs\array_op_s3_assign_matrix.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_assign_matrix_letter	mac-haiku	dev\k3-work\programs\array_op_s3_assign_matrix_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_matrix_matrix	mac-haiku	dev\k3-work\programs\array_op_s3_matrix_matrix.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_matrix_matrix_letter	mac-haiku	dev\k3-work\programs\array_op_s3_matrix_matrix_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_matrix_vector	mac-haiku	dev\k3-work\programs\array_op_s3_matrix_vector.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_op_s3_matrix_vector_letter	mac-haiku	dev\k3-work\programs\array_op_s3_matrix_vector_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	dot_package	mac-haiku	dev\k3-work\examples\programs\dot_package.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	refused_dot_package_value	mac-haiku	dev\k3-work\examples\programs\refused_dot_package_value.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	refused_dot_package_method	mac-haiku	dev\k3-work\examples\programs\refused_dot_package_method.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	common_table	mac-haiku	dev\k3-work\mac-numbers\common_table.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_word_names	mac-haiku	dev\k3-work\mac-numbers\type_word_names.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	writer_view_graph_text	mac-haiku	lmx-dev/kernel-3/programs/writer_view_graph_text.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_input_written	mac-haiku	lmx-dev/kernel-3/programs/type_input_written.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_array_result	mac-haiku	lmx-dev/kernel-3/programs/bare_array_result.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_array_declared	mac-haiku	lmx-dev/kernel-3/programs/bare_array_declared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_array_argument	mac-haiku	lmx-dev/kernel-3/programs/bare_array_argument.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_array_other_element	mac-haiku	lmx-dev/kernel-3/programs/bare_array_other_element.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_array_extent	mac-haiku	lmx-dev/kernel-3/programs/bare_array_extent.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_deref_result	mac-haiku	lmx-dev/kernel-3/programs/bare_deref_result.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_int	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_int_letter	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_int_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_array	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_array.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_array_letter	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_array_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_after	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_after.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_after_letter	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_after_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_absent	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_absent.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_no_value_absent_letter	mac-haiku	lmx-dev/kernel-3/programs/field_no_value_absent_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	package_alias_root	mac-haiku	lmx-dev/kernel-3/programs/package_alias_root.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	package_alias_root_letter	mac-haiku	lmx-dev/kernel-3/programs/package_alias_root_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_book_step	mac-haiku	lmx-dev/kernel-3/programs/lmx_book_step.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_book_step_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_book_step_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_step_after_store	mac-haiku	lmx-dev/kernel-3/programs/lmx_step_after_store.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_step_after_store_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_step_after_store_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_step_sum	mac-haiku	lmx-dev/kernel-3/programs/lmx_step_sum.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_step_sum_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_step_sum_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_mul	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_mul.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_mul_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_mul_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_eq	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_eq.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_eq_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_eq_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_neg	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_neg.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_neg_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_neg_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_declarations	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_declarations.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_unproven	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_unproven.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_operand_unproven_letter	mac-haiku	lmx-dev/kernel-3/programs/lmx_operand_unproven_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_operand	mac-haiku	lmx-dev/kernel-3/programs/depth_operand.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_operand_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_operand_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_statement	mac-haiku	lmx-dev/kernel-3/programs/depth_statement.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_statement_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_statement_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_once	mac-haiku	lmx-dev/kernel-3/programs/depth_once.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_once_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_once_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_own_name	mac-haiku	lmx-dev/kernel-3/programs/depth_own_name.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_own_name_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_own_name_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_unused	mac-haiku	lmx-dev/kernel-3/programs/depth_unused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_unused_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_unused_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_no_input	mac-haiku	lmx-dev/kernel-3/programs/depth_no_input.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	depth_no_input_letter	mac-haiku	lmx-dev/kernel-3/programs/depth_no_input_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_increment	mac-haiku	lmx-dev/kernel-3/programs/canonical_increment.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_increment_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_increment_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_exact_name	mac-haiku	lmx-dev/kernel-3/programs/canonical_exact_name.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_exact_name_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_exact_name_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_lazy_branch	mac-haiku	lmx-dev/kernel-3/programs/canonical_lazy_branch.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_lazy_branch_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_lazy_branch_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_plus	mac-haiku	lmx-dev/kernel-3/programs/canonical_plus.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_plus_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_plus_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_conditional	mac-haiku	lmx-dev/kernel-3/programs/canonical_conditional.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_conditional_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_conditional_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_own	mac-haiku	lmx-dev/kernel-3/programs/canonical_own.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_own_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_own_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_assign_inside	mac-haiku	lmx-dev/kernel-3/programs/canonical_assign_inside.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_assign_inside_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_assign_inside_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_plain	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_plain.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_plain_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_plain_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_lazy_undeclared	mac-haiku	lmx-dev/kernel-3/programs/canonical_lazy_undeclared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_no_such_sign	mac-haiku	lmx-dev/kernel-3/programs/canonical_no_such_sign.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_element	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_element.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_element_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_element_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_index_once	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_index_once.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_index_once_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_index_once_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_field	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_field.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_update_field_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_update_field_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_assign_element	mac-haiku	lmx-dev/kernel-3/programs/canonical_assign_element.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_assign	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_assign.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_assign_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_assign_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_add	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_add.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_add_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_add_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_inc	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_inc.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_inc_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_inc_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_post	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_post.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_post_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_post_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_twice	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_twice.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_twice_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_twice_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_element	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_element.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_element_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_element_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_field	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_field.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	canonical_statement_field_letter	mac-haiku	lmx-dev/kernel-3/programs/canonical_statement_field_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	library_path_own	mac-haiku	lmx-dev/kernel-3/programs/library_path_own.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	library_path_own_letter	mac-haiku	lmx-dev/kernel-3/programs/library_path_own_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	library_path_nobody	mac-haiku	lmx-dev/kernel-3/programs/library_path_nobody.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	library_path_slice	mac-haiku	lmx-dev/kernel-3/programs/library_path_slice.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	library_path_split	mac-haiku	lmx-dev/kernel-3/programs/library_path_split.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_write	mac-haiku	lmx-dev/kernel-3/programs/group_index_write.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_write_letter	mac-haiku	lmx-dev/kernel-3/programs/group_index_write_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_other	mac-haiku	lmx-dev/kernel-3/programs/group_index_other.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_other_letter	mac-haiku	lmx-dev/kernel-3/programs/group_index_other_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_read_write	mac-haiku	lmx-dev/kernel-3/programs/group_index_read_write.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_read_write_letter	mac-haiku	lmx-dev/kernel-3/programs/group_index_read_write_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_one_line	mac-haiku	lmx-dev/kernel-3/programs/group_index_one_line.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_one_line_letter	mac-haiku	lmx-dev/kernel-3/programs/group_index_one_line_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_field_without_word	mac-haiku	lmx-dev/kernel-3/programs/group_field_without_word.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_index_past_end	mac-haiku	lmx-dev/kernel-3/programs/group_index_past_end.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_modified_named	mac-haiku	lmx-dev/kernel-3/programs/step_modified_named.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_modified_named_letter	mac-haiku	lmx-dev/kernel-3/programs/step_modified_named_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_under_modifier	mac-haiku	lmx-dev/kernel-3/programs/step_under_modifier.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_under_modifier_letter	mac-haiku	lmx-dev/kernel-3/programs/step_under_modifier_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_under_immutable	mac-haiku	lmx-dev/kernel-3/programs/step_under_immutable.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_under_immutable_letter	mac-haiku	lmx-dev/kernel-3/programs/step_under_immutable_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_call_under_modifier	mac-haiku	lmx-dev/kernel-3/programs/step_call_under_modifier.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_call_under_modifier_letter	mac-haiku	lmx-dev/kernel-3/programs/step_call_under_modifier_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_write_under_modifier	mac-haiku	lmx-dev/kernel-3/programs/step_write_under_modifier.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	step_write_under_modifier_letter	mac-haiku	lmx-dev/kernel-3/programs/step_write_under_modifier_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_s0599_01a	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_s0599_01a.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_s0599_01a_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_s0599_01a_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_s0599_01b	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_s0599_01b.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_s0599_01b_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_s0599_01b_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_read_after	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_read_after.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_read_after_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_read_after_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_while	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_while.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_while_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_while_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_double	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_double.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_double_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_double_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_two	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_two.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_two_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_two_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_if	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_if.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_declaration_if_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_declaration_if_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_taken	mac-haiku	lmx-dev/kernel-3/programs/type_path_taken.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_taken_letter	mac-haiku	lmx-dev/kernel-3/programs/type_path_taken_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_bare	mac-haiku	lmx-dev/kernel-3/programs/type_path_bare.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_bare_letter	mac-haiku	lmx-dev/kernel-3/programs/type_path_bare_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_through	mac-haiku	lmx-dev/kernel-3/programs/type_path_through.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_through_letter	mac-haiku	lmx-dev/kernel-3/programs/type_path_through_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_bare_through	mac-haiku	lmx-dev/kernel-3/programs/type_path_bare_through.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_path_bare_through_letter	mac-haiku	lmx-dev/kernel-3/programs/type_path_bare_through_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_assign	mac-haiku	lmx-dev/kernel-3/programs/inner_every_assign.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_assign_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_assign_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_bool	mac-haiku	lmx-dev/kernel-3/programs/inner_every_bool.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_bool_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_bool_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_call_declaration	mac-haiku	lmx-dev/kernel-3/programs/inner_every_call_declaration.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_call_declaration_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_call_declaration_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_call_named	mac-haiku	lmx-dev/kernel-3/programs/inner_every_call_named.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_call_named_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_call_named_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_cast	mac-haiku	lmx-dev/kernel-3/programs/inner_every_cast.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_cast_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_cast_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_char	mac-haiku	lmx-dev/kernel-3/programs/inner_every_char.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_char_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_char_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_condition	mac-haiku	lmx-dev/kernel-3/programs/inner_every_condition.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_condition_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_condition_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_float	mac-haiku	lmx-dev/kernel-3/programs/inner_every_float.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_float_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_float_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_nested	mac-haiku	lmx-dev/kernel-3/programs/inner_every_nested.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_nested_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_nested_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_pointer	mac-haiku	lmx-dev/kernel-3/programs/inner_every_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_pointer_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_pointer_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_return	mac-haiku	lmx-dev/kernel-3/programs/inner_every_return.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_return_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_return_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_struct_pointer	mac-haiku	lmx-dev/kernel-3/programs/inner_every_struct_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_struct_pointer_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_struct_pointer_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_while_literal	mac-haiku	lmx-dev/kernel-3/programs/inner_every_while_literal.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_while_literal_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_while_literal_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_widths	mac-haiku	lmx-dev/kernel-3/programs/inner_every_widths.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_widths_letter	mac-haiku	lmx-dev/kernel-3/programs/inner_every_widths_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_bigint	mac-haiku	lmx-dev/kernel-3/programs/inner_every_bigint.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	inner_every_decimal	mac-haiku	lmx-dev/kernel-3/programs/inner_every_decimal.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_pair_assign	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_pair_assign.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_pair_assign_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_pair_assign_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_pair_declare	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_pair_declare.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_pair_declare_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_pair_declare_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_assign_alone	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_assign_alone.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_assign_alone_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_assign_alone_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_nested	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_nested.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_nested_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_nested_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_given_twice	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_given_twice.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_given_twice_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_given_twice_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_guarded	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_guarded.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	actual_assign_guarded_letter	mac-haiku	lmx-dev/kernel-3/programs/actual_assign_guarded_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_assign_square	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_assign_square.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_assign_square_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_assign_square_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_compare_int_refused	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_compare_int_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_compare_int_refused_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_compare_int_refused_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_vector_matrix	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_vector_matrix.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_own_vector_matrix_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_own_vector_matrix_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s0710_01a	mac-haiku	lmx-dev/kernel-3/programs/array_op_s0710_01a.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s0710_01a_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s0710_01a_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s0710_02a	mac-haiku	lmx-dev/kernel-3/programs/array_op_s0710_02a.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s0710_02a_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s0710_02a_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_add	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_add.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_add_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_add_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_assign_back	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_assign_back.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_assign_back_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_assign_back_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_compare	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_compare.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_compare_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_compare_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_declared_place	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_declared_place.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_declared_place_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_declared_place_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_depth0	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_depth0.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_depth0_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_depth0_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_depth2	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_depth2.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_depth2_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_depth2_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_mul	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_mul.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_mul_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_mul_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_scalar	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_scalar.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_scalar_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_scalar_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_refuse_shape_depth	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_depth.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_refuse_shape_depth_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_depth_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_refuse_shape_mul	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_mul.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s1_refuse_shape_mul_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_mul_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_assign_matrix	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_assign_matrix.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_assign_matrix_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_assign_matrix_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_matrix_matrix	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_matrix_matrix.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_matrix_matrix_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_matrix_matrix_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_matrix_vector	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_matrix_vector.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_op_s3_matrix_vector_letter	mac-haiku	lmx-dev/kernel-3/programs/array_op_s3_matrix_vector_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	dot_package	mac-haiku	lmx-dev/kernel-3/programs/dot_package.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	refused_dot_package_value	mac-haiku	lmx-dev/kernel-3/programs/refused_dot_package_value.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	refused_dot_package_method	mac-haiku	lmx-dev/kernel-3/programs/refused_dot_package_method.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	common_table	mac-haiku	lmx-dev/kernel-3/tests/common_table.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_word_names	mac-haiku	lmx-dev/kernel-3/tests/type_word_names.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	refused_local_decimal	mac-haiku	dev\k3-work\mac-numbers\refused_local_decimal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_print	mac-haiku	dev\k3-work\mac-numbers\decimal_print.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_print	mac-haiku	dev\k3-work\mac-numbers\bigint_print.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_into_int	mac-haiku	dev\k3-work\mac-numbers\bigint_into_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_into_pointer	mac-haiku	dev\k3-work\mac-numbers\bigint_into_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	interpreter_bigint	mac-haiku	dev\k3-work\programs\interpreter_bigint.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	decimal_print	mac-haiku	lmx-dev/kernel-3/tests/decimal_print.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_print	mac-haiku	lmx-dev/kernel-3/tests/bigint_print.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_into_int	mac-haiku	lmx-dev/kernel-3/tests/bigint_into_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_into_pointer	mac-haiku	lmx-dev/kernel-3/tests/bigint_into_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	interpreter_bigint	mac-haiku	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	numbers_power	mac-haiku	dev\libraries\numbers\tests\power_check.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	numbers_decimal_values	mac-haiku	dev\libraries\numbers\tests\decimal_values.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	numbers_decimal_compare	mac-haiku	dev\libraries\numbers\tests\decimal_compare.lm2	none		searched by file name under dev/k3-work/**; not found
@@ -303,16 +303,16 @@ MISSING	decimal_values	mac-haiku	dev\libraries\numbers\tests\decimal_values.lm2	
 MISSING	decimal_compare	mac-haiku	dev\libraries\numbers\tests\decimal_compare.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	power_check	mac-haiku	dev\libraries\numbers\tests\power_check.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	operator_branches	mac-haiku	dev\libraries\numbers\tests\operator_branches.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	alias_path_root	mac-haiku	dev\k3-work\mac-numbers\aliaspath\alias_path_root.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_group_inputs	mac-haiku	dev\k3-work\mac-numbers\arraygroup\array_group_inputs.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_group_inputs_interpreted	mac-haiku	dev\k3-work\mac-numbers\arraygroup\array_group_inputs_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_queries	mac-haiku	dev\k3-work\mac-numbers\arrayq\array_queries.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_queries_compact	mac-haiku	dev\k3-work\mac-numbers\arrayq\array_queries.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_queries_letter	mac-haiku	dev\k3-work\mac-numbers\arrayq\array_queries_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_queries_letter_axis	mac-haiku	dev\k3-work\mac-numbers\arrayq\array_queries_letter_axis.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_queries_letter_null	mac-haiku	dev\k3-work\mac-numbers\arrayq\array_queries_letter_null.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_target_return_plain_short	mac-haiku	dev\k3-work\mac-numbers\arrayreturn\array_target_return_plain_short.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_target_return_plain_short_interp	mac-haiku	dev\k3-work\mac-numbers\arrayreturn\array_target_return_plain_short_interp.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	alias_path_root	mac-haiku	lmx-dev/kernel-3/tests/alias_path_root.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_group_inputs	mac-haiku	lmx-dev/kernel-3/tests/array_group_inputs.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_group_inputs_interpreted	mac-haiku	lmx-dev/kernel-3/tests/array_group_inputs_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_queries	mac-haiku	lmx-dev/kernel-3/tests/array_queries.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_queries_compact	mac-haiku	lmx-dev/kernel-3/tests/array_queries.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_queries_letter	mac-haiku	lmx-dev/kernel-3/tests/array_queries_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_queries_letter_axis	mac-haiku	lmx-dev/kernel-3/tests/array_queries_letter_axis.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_queries_letter_null	mac-haiku	lmx-dev/kernel-3/tests/array_queries_letter_null.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_target_return_plain_short	mac-haiku	lmx-dev/kernel-3/tests/array_target_return_plain_short.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_target_return_plain_short_interp	mac-haiku	lmx-dev/kernel-3/tests/array_target_return_plain_short_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	array_target_assign	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_assign.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	array_target_assign_letter	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_assign_letter.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	array_target_assign_interp	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_assign_interp.lm2	none		searched by file name under dev/k3-work/**; not found
@@ -349,264 +349,264 @@ MISSING	array_target_slice_short_interp	mac-haiku	dev\k3-work\mac-numbers\arrayt
 MISSING	array_target_group_short	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_group_short.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	array_target_group_short_letter	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_group_short_letter.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	array_target_group_short_interp	mac-haiku	dev\k3-work\mac-numbers\arraytarget\array_target_group_short_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	arrow_values	mac-haiku	dev\k3-work\mac-numbers\arrow\arrow_values.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	arrow_values_interpreted	mac-haiku	dev\k3-work\mac-numbers\arrow\arrow_values_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	required_named	mac-haiku	dev\k3-work\mac-numbers\arrow\required_named.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	required_before	mac-haiku	dev\k3-work\mac-numbers\arrow\required_before.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	required_strange	mac-haiku	dev\k3-work\mac-numbers\arrow\required_strange.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_from_value	mac-haiku	dev\k3-work\mac-numbers\arrvalue\array_from_value.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_from_value_letter	mac-haiku	dev\k3-work\mac-numbers\arrvalue\array_from_value_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	at_actual_undeclared	mac-haiku	dev\k3-work\mac-numbers\atname\at_actual_undeclared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	at_declare_undeclared	mac-haiku	dev\k3-work\mac-numbers\atname\at_declare_undeclared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	at_store_undeclared	mac-haiku	dev\k3-work\mac-numbers\atname\at_store_undeclared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	at_declared_names	mac-haiku	dev\k3-work\mac-numbers\atname\at_declared_names.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_automatic	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_automatic.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_automatic_letter	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_automatic_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_formal_taken	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_formal_taken.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_formal_swapped	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_formal_swapped.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_formal_seven	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_formal_seven.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_formal_open_index	mac-haiku	dev\k3-work\mac-numbers\autoarray\array_formal_open_index.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_automatic	mac-haiku	dev\k3-work\mac-numbers\autofield\field_automatic.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_automatic_letter	mac-haiku	dev\k3-work\mac-numbers\autofield\field_automatic_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	field_automatic_store	mac-haiku	dev\k3-work\mac-numbers\autofield\field_automatic_store.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	arrow_values	mac-haiku	lmx-dev/kernel-3/tests/arrow_values.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	arrow_values_interpreted	mac-haiku	lmx-dev/kernel-3/tests/arrow_values_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	required_named	mac-haiku	lmx-dev/kernel-3/tests/required_named.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	required_before	mac-haiku	lmx-dev/kernel-3/tests/required_before.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	required_strange	mac-haiku	lmx-dev/kernel-3/tests/required_strange.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_from_value	mac-haiku	lmx-dev/kernel-3/tests/array_from_value.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_from_value_letter	mac-haiku	lmx-dev/kernel-3/tests/array_from_value_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	at_actual_undeclared	mac-haiku	lmx-dev/kernel-3/tests/at_actual_undeclared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	at_declare_undeclared	mac-haiku	lmx-dev/kernel-3/tests/at_declare_undeclared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	at_store_undeclared	mac-haiku	lmx-dev/kernel-3/tests/at_store_undeclared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	at_declared_names	mac-haiku	lmx-dev/kernel-3/tests/at_declared_names.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_automatic	mac-haiku	lmx-dev/kernel-3/tests/array_automatic.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_automatic_letter	mac-haiku	lmx-dev/kernel-3/tests/array_automatic_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_formal_taken	mac-haiku	lmx-dev/kernel-3/tests/array_formal_taken.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_formal_swapped	mac-haiku	lmx-dev/kernel-3/tests/array_formal_swapped.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_formal_seven	mac-haiku	lmx-dev/kernel-3/tests/array_formal_seven.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_formal_open_index	mac-haiku	lmx-dev/kernel-3/tests/array_formal_open_index.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_automatic	mac-haiku	lmx-dev/kernel-3/tests/field_automatic.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_automatic_letter	mac-haiku	lmx-dev/kernel-3/tests/field_automatic_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	field_automatic_store	mac-haiku	lmx-dev/kernel-3/tests/field_automatic_store.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	axes_interpreted	mac-haiku	dev\k3-work\mac-numbers\axes\axes_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	axes_wrap_interpreted	mac-haiku	dev\k3-work\mac-numbers\axes\axes_wrap_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_index	mac-haiku	dev\k3-work\mac-numbers\bareindex\bare_index.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bare_index_letter	mac-haiku	dev\k3-work\mac-numbers\bareindex\bare_index_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	big_literal	mac-haiku	dev\k3-work\mac-numbers\bigliteral\big_literal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	big_literal_interpreted	mac-haiku	dev\k3-work\mac-numbers\bigliteral\big_literal_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	block_step	mac-haiku	dev\k3-work\mac-numbers\blockstep\block_step.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	block_step_letter	mac-haiku	dev\k3-work\mac-numbers\blockstep\block_step_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bool_result_interpreted	mac-haiku	dev\k3-work\mac-numbers\bools\bool_result_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bool_from_unranked	mac-haiku	dev\k3-work\mac-numbers\bools\bool_from_unranked.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	minus_of_minus_interpreted	mac-haiku	dev\k3-work\mac-numbers\bools\minus_of_minus_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_int	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_double	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_double.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_pointer	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_decimal_int	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_decimal_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_decimal_double	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_decimal_double.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_decimal_pointer	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_decimal_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_real_int	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_real_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_real_double	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_real_double.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_real_pointer	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_real_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_field	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_field.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_copy	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_copy.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_bigint_address	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_bigint_address.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	cast_interpreted	mac-haiku	dev\k3-work\mac-numbers\castbig\cast_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	bare_index	mac-haiku	lmx-dev/kernel-3/tests/bare_index.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bare_index_letter	mac-haiku	lmx-dev/kernel-3/tests/bare_index_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	big_literal	mac-haiku	lmx-dev/kernel-3/tests/big_literal.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	big_literal_interpreted	mac-haiku	lmx-dev/kernel-3/tests/big_literal_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	block_step	mac-haiku	lmx-dev/kernel-3/tests/block_step.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	block_step_letter	mac-haiku	lmx-dev/kernel-3/tests/block_step_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bool_result_interpreted	mac-haiku	lmx-dev/kernel-3/tests/bool_result_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bool_from_unranked	mac-haiku	lmx-dev/kernel-3/tests/bool_from_unranked.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	minus_of_minus_interpreted	mac-haiku	lmx-dev/kernel-3/tests/minus_of_minus_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_int	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_double	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_double.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_pointer	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_decimal_int	mac-haiku	lmx-dev/kernel-3/tests/cast_decimal_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_decimal_double	mac-haiku	lmx-dev/kernel-3/tests/cast_decimal_double.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_decimal_pointer	mac-haiku	lmx-dev/kernel-3/tests/cast_decimal_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_real_int	mac-haiku	lmx-dev/kernel-3/tests/cast_real_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_real_double	mac-haiku	lmx-dev/kernel-3/tests/cast_real_double.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_real_pointer	mac-haiku	lmx-dev/kernel-3/tests/cast_real_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_field	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_field.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_copy	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_copy.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_bigint_address	mac-haiku	lmx-dev/kernel-3/tests/cast_bigint_address.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	cast_interpreted	mac-haiku	lmx-dev/kernel-3/tests/cast_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	code_required_unreached	mac-haiku	dev\k3-work\mac-numbers\coderequired\code_required_unreached.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	code_required_given	mac-haiku	dev\k3-work\mac-numbers\coderequired\code_required_given.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	code_required_missing	mac-haiku	dev\k3-work\mac-numbers\coderequired\code_required_missing.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	code_required_interpreted	mac-haiku	dev\k3-work\mac-numbers\coderequired\code_required_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	computed_index	mac-haiku	dev\k3-work\mac-numbers\compindex\computed_index.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	computed_index_letter	mac-haiku	dev\k3-work\mac-numbers\compindex\computed_index_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	computed_list	mac-haiku	dev\k3-work\mac-numbers\complist\computed_list.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	computed_list_letter	mac-haiku	dev\k3-work\mac-numbers\complist\computed_list_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	computed_list_count	mac-haiku	dev\k3-work\mac-numbers\complist\computed_list_count.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_interpreted	mac-haiku	dev\k3-work\mac-numbers\condinterp\condp_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_dec_1	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_dec_1.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_dec_0	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_dec_0.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_dec_lit	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_dec_lit.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_dec_n	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_dec_n.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_big_1	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_big_1.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_big_0	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_big_0.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_big_lit	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_big_lit.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_big_n	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_big_n.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_assign	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_assign.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_sum_place	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_sum_place.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_sum_lit	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_sum_lit.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_int	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_double	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_double.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_double0	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_double0.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_double_branch	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_double_branch.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_real_int	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_real_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_arg	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_arg.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	condp_ret	mac-haiku	dev\k3-work\mac-numbers\condplace\condp_ret.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_round	mac-haiku	dev\k3-work\mac-numbers\context\decimal_round.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_round_interpreted	mac-haiku	dev\k3-work\mac-numbers\context\decimal_round_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_fraction_power	mac-haiku	dev\k3-work\mac-numbers\decpow\decimal_fraction_power.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_fraction_power_interpreted	mac-haiku	dev\k3-work\mac-numbers\decpow\decimal_fraction_power_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	decimal_double_power	mac-haiku	dev\k3-work\mac-numbers\decpow\decimal_double_power.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_parent	mac-haiku	dev\k3-work\mac-numbers\descfix\sys_descriptor_parent.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_parent_letter	mac-haiku	dev\k3-work\mac-numbers\descfix\sys_descriptor_parent_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_array	mac-haiku	dev\k3-work\mac-numbers\descriptor\sys_descriptor_array.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_array_letter	mac-haiku	dev\k3-work\mac-numbers\descriptor\sys_descriptor_array_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_structure	mac-haiku	dev\k3-work\mac-numbers\descstruct\sys_descriptor_structure.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sys_descriptor_structure_letter	mac-haiku	dev\k3-work\mac-numbers\descstruct\sys_descriptor_structure_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_flat_alias	mac-haiku	dev\k3-work\mac-numbers\flatalias\array_flat_alias.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_flat_alias_letter	mac-haiku	dev\k3-work\mac-numbers\flatalias\array_flat_alias_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	fx_array	mac-haiku	dev\k3-work\mac-numbers\fxarray\fx_array.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	fx_array_letter	mac-haiku	dev\k3-work\mac-numbers\fxarray\fx_array_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_values	mac-haiku	dev\k3-work\mac-numbers\groupval\group_values.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_values_interpreted	mac-haiku	dev\k3-work\mac-numbers\groupval\group_values_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	group_numeric_refused	mac-haiku	dev\k3-work\mac-numbers\groupval\group_numeric_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_assign_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_assign_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_decl_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_decl_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_result_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_result_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_list_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_list_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_list_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_list_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_input_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_input_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_decl_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_decl_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_dyn_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_dyn_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_assign_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_assign_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_result_ok	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_result_ok.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_result_ok_letter	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_result_ok_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_result_dyn	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_result_dyn.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_result_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_result_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_pointer_result_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_pointer_result_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_open_refused	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_open_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_axes_input_open_refused_interp	mac-haiku	dev\k3-work\mac-numbers\inputaxes\array_axes_input_open_refused_interp.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_input_type	mac-haiku	dev\k3-work\mac-numbers\inputtype\array_input_type.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_input_resize	mac-haiku	dev\k3-work\mac-numbers\inputtype\array_input_resize.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_input_count_unfit	mac-haiku	dev\k3-work\mac-numbers\inputtype\array_input_count_unfit.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_input_interpreted	mac-haiku	dev\k3-work\mac-numbers\inputtype\array_input_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	model_path_local	mac-haiku	dev\k3-work\mac-numbers\k222\model_path_local.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	include_alias	mac-haiku	dev\k3-work\mac-numbers\k222\include_alias.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	include_package_system	mac-haiku	dev\k3-work\mac-numbers\k222\include_package_system.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	package_deep_row	mac-haiku	dev\k3-work\mac-numbers\k222\package_deep_row.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	length_cell	mac-haiku	dev\k3-work\mac-numbers\lengthcell\length_cell.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	length_row	mac-haiku	dev\k3-work\mac-numbers\lengthcell\length_row.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_number_declared	mac-haiku	dev\k3-work\mac-numbers\lmxnum\lmx_number_declared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_number_stored	mac-haiku	dev\k3-work\mac-numbers\lmxnum\lmx_number_stored.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	lmx_structure_taken	mac-haiku	dev\k3-work\mac-numbers\lmxnum\lmx_structure_taken.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	long_numeral_decimal	mac-haiku	dev\k3-work\mac-numbers\longnum\long_numeral_decimal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	long_numeral_decimal_interpreted	mac-haiku	dev\k3-work\mac-numbers\longnum\long_numeral_decimal_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	document_long_suffix	mac-haiku	dev\k3-work\mac-numbers\longspell\document_long_suffix.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	document_long_suffix_interpreted	mac-haiku	dev\k3-work\mac-numbers\longspell\document_long_suffix_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	math_linear	mac-haiku	dev\k3-work\mac-numbers\mathlinear\math_linear.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	math_linear_letter	mac-haiku	dev\k3-work\mac-numbers\mathlinear\math_linear_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	math_linear_vector	mac-haiku	dev\k3-work\mac-numbers\mathlinear\math_linear_vector.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	math_linear_empty_cond	mac-haiku	dev\k3-work\mac-numbers\mathlinear\math_linear_empty_cond.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	math_linear_oblong	mac-haiku	dev\k3-work\mac-numbers\mathlinear\math_linear_oblong.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	method_ref_bare	mac-haiku	dev\k3-work\mac-numbers\methodref\method_ref_bare.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	method_ref_book	mac-haiku	dev\k3-work\mac-numbers\methodref\method_ref_book.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	method_ref_const	mac-haiku	dev\k3-work\mac-numbers\methodref\method_ref_const.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	method_ref_other	mac-haiku	dev\k3-work\mac-numbers\methodref\method_ref_other.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	computed_index	mac-haiku	lmx-dev/kernel-3/tests/computed_index.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	computed_index_letter	mac-haiku	lmx-dev/kernel-3/tests/computed_index_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	computed_list	mac-haiku	lmx-dev/kernel-3/tests/computed_list.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	computed_list_letter	mac-haiku	lmx-dev/kernel-3/tests/computed_list_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	computed_list_count	mac-haiku	lmx-dev/kernel-3/tests/computed_list_count.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_interpreted	mac-haiku	lmx-dev/kernel-3/tests/condp_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_dec_1	mac-haiku	lmx-dev/kernel-3/tests/condp_dec_1.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_dec_0	mac-haiku	lmx-dev/kernel-3/tests/condp_dec_0.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_dec_lit	mac-haiku	lmx-dev/kernel-3/tests/condp_dec_lit.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_dec_n	mac-haiku	lmx-dev/kernel-3/tests/condp_dec_n.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_big_1	mac-haiku	lmx-dev/kernel-3/tests/condp_big_1.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_big_0	mac-haiku	lmx-dev/kernel-3/tests/condp_big_0.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_big_lit	mac-haiku	lmx-dev/kernel-3/tests/condp_big_lit.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_big_n	mac-haiku	lmx-dev/kernel-3/tests/condp_big_n.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_assign	mac-haiku	lmx-dev/kernel-3/tests/condp_assign.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_sum_place	mac-haiku	lmx-dev/kernel-3/tests/condp_sum_place.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_sum_lit	mac-haiku	lmx-dev/kernel-3/tests/condp_sum_lit.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_int	mac-haiku	lmx-dev/kernel-3/tests/condp_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_double	mac-haiku	lmx-dev/kernel-3/tests/condp_double.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_double0	mac-haiku	lmx-dev/kernel-3/tests/condp_double0.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_double_branch	mac-haiku	lmx-dev/kernel-3/tests/condp_double_branch.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_real_int	mac-haiku	lmx-dev/kernel-3/tests/condp_real_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_arg	mac-haiku	lmx-dev/kernel-3/tests/condp_arg.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	condp_ret	mac-haiku	lmx-dev/kernel-3/tests/condp_ret.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	decimal_round	mac-haiku	lmx-dev/kernel-3/tests/decimal_round.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	decimal_round_interpreted	mac-haiku	lmx-dev/kernel-3/tests/decimal_round_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	decimal_fraction_power	mac-haiku	lmx-dev/kernel-3/tests/decimal_fraction_power.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	decimal_fraction_power_interpreted	mac-haiku	lmx-dev/kernel-3/tests/decimal_fraction_power_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	decimal_double_power	mac-haiku	lmx-dev/kernel-3/tests/decimal_double_power.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_parent	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_parent.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_parent_letter	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_parent_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_array	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_array.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_array_letter	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_array_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_structure	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_structure.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sys_descriptor_structure_letter	mac-haiku	lmx-dev/kernel-3/tests/sys_descriptor_structure_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_flat_alias	mac-haiku	lmx-dev/kernel-3/tests/array_flat_alias.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_flat_alias_letter	mac-haiku	lmx-dev/kernel-3/tests/array_flat_alias_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	fx_array	mac-haiku	lmx-dev/kernel-3/tests/fx_array.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	fx_array_letter	mac-haiku	lmx-dev/kernel-3/tests/fx_array_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_values	mac-haiku	lmx-dev/kernel-3/tests/group_values.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_values_interpreted	mac-haiku	lmx-dev/kernel-3/tests/group_values_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	group_numeric_refused	mac-haiku	lmx-dev/kernel-3/tests/group_numeric_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_assign_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_assign_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_decl_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_decl_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_result_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_result_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_list_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_list_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_list_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_list_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_input_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_input_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_decl_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_decl_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_dyn_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_dyn_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_assign_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_assign_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_result_ok	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_result_ok.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_result_ok_letter	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_result_ok_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_result_dyn	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_result_dyn.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_result_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_result_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_pointer_result_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_pointer_result_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_open_refused	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_open_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_axes_input_open_refused_interp	mac-haiku	lmx-dev/kernel-3/tests/array_axes_input_open_refused_interp.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_input_type	mac-haiku	lmx-dev/kernel-3/tests/array_input_type.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_input_resize	mac-haiku	lmx-dev/kernel-3/tests/array_input_resize.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_input_count_unfit	mac-haiku	lmx-dev/kernel-3/tests/array_input_count_unfit.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_input_interpreted	mac-haiku	lmx-dev/kernel-3/tests/array_input_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	model_path_local	mac-haiku	lmx-dev/kernel-3/tests/model_path_local.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	include_alias	mac-haiku	lmx-dev/kernel-3/tests/include_alias.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	include_package_system	mac-haiku	lmx-dev/kernel-3/tests/include_package_system.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	package_deep_row	mac-haiku	lmx-dev/kernel-3/tests/package_deep_row.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	length_cell	mac-haiku	lmx-dev/kernel-3/tests/length_cell.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	length_row	mac-haiku	lmx-dev/kernel-3/tests/length_row.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_number_declared	mac-haiku	lmx-dev/kernel-3/tests/lmx_number_declared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_number_stored	mac-haiku	lmx-dev/kernel-3/tests/lmx_number_stored.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	lmx_structure_taken	mac-haiku	lmx-dev/kernel-3/tests/lmx_structure_taken.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	long_numeral_decimal	mac-haiku	lmx-dev/kernel-3/tests/long_numeral_decimal.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	long_numeral_decimal_interpreted	mac-haiku	lmx-dev/kernel-3/tests/long_numeral_decimal_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	document_long_suffix	mac-haiku	lmx-dev/kernel-3/tests/document_long_suffix.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	document_long_suffix_interpreted	mac-haiku	lmx-dev/kernel-3/tests/document_long_suffix_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	math_linear	mac-haiku	lmx-dev/kernel-3/tests/math_linear.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	math_linear_letter	mac-haiku	lmx-dev/kernel-3/tests/math_linear_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	math_linear_vector	mac-haiku	lmx-dev/kernel-3/tests/math_linear_vector.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	math_linear_empty_cond	mac-haiku	lmx-dev/kernel-3/tests/math_linear_empty_cond.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	math_linear_oblong	mac-haiku	lmx-dev/kernel-3/tests/math_linear_oblong.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	method_ref_bare	mac-haiku	lmx-dev/kernel-3/tests/method_ref_bare.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	method_ref_book	mac-haiku	lmx-dev/kernel-3/tests/method_ref_book.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	method_ref_const	mac-haiku	lmx-dev/kernel-3/tests/method_ref_const.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	method_ref_other	mac-haiku	lmx-dev/kernel-3/tests/method_ref_other.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	decimal_ops	mac-haiku	dev\k3-work\libraries\number\tests\decimal_ops.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	decimal_values	mac-haiku	dev\k3-work\libraries\number\tests\decimal_values.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	decimal_compare	mac-haiku	dev\k3-work\libraries\number\tests\decimal_compare.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	power_check	mac-haiku	dev\k3-work\libraries\number\tests\power_check.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	operator_branches	mac-haiku	dev\k3-work\libraries\number\tests\operator_branches.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	power_exponent_refused	mac-haiku	dev\k3-work\mac-numbers\number\power_exponent_refused.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_add_sub	mac-haiku	dev\k3-work\mac-numbers\number\bigint_add_sub.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_mul	mac-haiku	dev\k3-work\mac-numbers\number\bigint_mul.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_divide	mac-haiku	dev\k3-work\mac-numbers\number\bigint_divide.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_compare	mac-haiku	dev\k3-work\mac-numbers\number\bigint_compare.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_unary_place	mac-haiku	dev\k3-work\mac-numbers\number\bigint_unary_place.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_int_beside	mac-haiku	dev\k3-work\mac-numbers\number\bigint_int_beside.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_methods	mac-haiku	dev\k3-work\mac-numbers\number\bigint_methods.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	bigint_power	mac-haiku	dev\k3-work\mac-numbers\number\bigint_power.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	interpreter_bigint	mac-haiku	dev\k3-work\mac-numbers\programs\interpreter_bigint.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	float_into_int	mac-haiku	dev\k3-work\mac-numbers\numbers2\float_into_int.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	float_into_int_interpreted	mac-haiku	dev\k3-work\mac-numbers\numbers2\float_into_int_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_fraction	mac-haiku	dev\k3-work\mac-numbers\numbers2\written_fraction.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_fraction_declared	mac-haiku	dev\k3-work\mac-numbers\numbers2\written_fraction_declared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_no_number	mac-haiku	dev\k3-work\mac-numbers\numbers2\written_no_number.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_no_number_operand	mac-haiku	dev\k3-work\mac-numbers\numbers2\written_no_number_operand.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_whole_numbers	mac-haiku	dev\k3-work\mac-numbers\numbers2\written_whole_numbers.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_fraction_declared	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_fraction_declared.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_no_number	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_no_number.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_default_read	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_default_read.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_default_fraction	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_default_fraction.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_default_unread	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_default_unread.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	written_no_number_interpreted	mac-haiku	dev\k3-work\mac-numbers\numbers3\written_no_number_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	power_exponent_refused	mac-haiku	lmx-dev/kernel-3/tests/power_exponent_refused.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_add_sub	mac-haiku	lmx-dev/kernel-3/tests/bigint_add_sub.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_mul	mac-haiku	lmx-dev/kernel-3/tests/bigint_mul.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_divide	mac-haiku	lmx-dev/kernel-3/tests/bigint_divide.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_compare	mac-haiku	lmx-dev/kernel-3/tests/bigint_compare.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_unary_place	mac-haiku	lmx-dev/kernel-3/tests/bigint_unary_place.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_int_beside	mac-haiku	lmx-dev/kernel-3/tests/bigint_int_beside.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_methods	mac-haiku	lmx-dev/kernel-3/tests/bigint_methods.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	bigint_power	mac-haiku	lmx-dev/kernel-3/tests/bigint_power.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	interpreter_bigint	mac-haiku	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	float_into_int	mac-haiku	lmx-dev/kernel-3/tests/float_into_int.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	float_into_int_interpreted	mac-haiku	lmx-dev/kernel-3/tests/float_into_int_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_fraction	mac-haiku	lmx-dev/kernel-3/tests/written_fraction.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_fraction_declared	mac-haiku	lmx-dev/kernel-3/tests/written_fraction_declared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_no_number	mac-haiku	lmx-dev/kernel-3/tests/written_no_number.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_no_number_operand	mac-haiku	lmx-dev/kernel-3/tests/written_no_number_operand.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_whole_numbers	mac-haiku	lmx-dev/kernel-3/tests/written_whole_numbers.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_fraction_declared	mac-haiku	lmx-dev/kernel-3/tests/written_fraction_declared.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_no_number	mac-haiku	lmx-dev/kernel-3/tests/written_no_number.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_default_read	mac-haiku	lmx-dev/kernel-3/tests/written_default_read.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_default_fraction	mac-haiku	lmx-dev/kernel-3/tests/written_default_fraction.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_default_unread	mac-haiku	lmx-dev/kernel-3/tests/written_default_unread.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	written_no_number_interpreted	mac-haiku	lmx-dev/kernel-3/tests/written_no_number_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	numeral_octal	mac-haiku	dev\k3-work\mac-numbers\o05fix\numeral_octal.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	numeral_good	mac-haiku	dev\k3-work\mac-numbers\o05fix\numeral_good.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	open_operand	mac-haiku	dev\k3-work\mac-numbers\openoperand\open_operand.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	open_operand_road_letter	mac-haiku	dev\k3-work\mac-numbers\openoperand\open_operand_road_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	open_operand_short_traversed	mac-haiku	dev\k3-work\mac-numbers\openoperand\open_operand_short_traversed.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	open_operand_short_shape	mac-haiku	dev\k3-work\mac-numbers\openoperand\open_operand_short_shape.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	pkg_running_endless	mac-haiku	dev\k3-work\mac-numbers\pkgloops\pkg_running_endless.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	pkg_running_retry	mac-haiku	dev\k3-work\mac-numbers\pkgloops\pkg_running_retry.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	open_operand	mac-haiku	lmx-dev/kernel-3/tests/open_operand.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	open_operand_road_letter	mac-haiku	lmx-dev/kernel-3/tests/open_operand_road_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	open_operand_short_traversed	mac-haiku	lmx-dev/kernel-3/tests/open_operand_short_traversed.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	open_operand_short_shape	mac-haiku	lmx-dev/kernel-3/tests/open_operand_short_shape.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	pkg_running_endless	mac-haiku	lmx-dev/kernel-3/tests/pkg_running_endless.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	pkg_running_retry	mac-haiku	lmx-dev/kernel-3/tests/pkg_running_retry.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	real_power	mac-haiku	dev\k3-work\mac-numbers\realpow\real_power.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	real_power_interpreted	mac-haiku	dev\k3-work\mac-numbers\realpow\real_power_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	book_two_powers	mac-haiku	dev\k3-work\mac-numbers\realpow\book_two_powers.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	book_power_chain	mac-haiku	dev\k3-work\mac-numbers\realpow\book_power_chain.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	book_power_assign	mac-haiku	dev\k3-work\mac-numbers\realpow\book_power_assign.lm2	none		searched by file name under dev/k3-work/**; not found
 MISSING	book_bigint_compound	mac-haiku	dev\k3-work\mac-numbers\realpow\book_bigint_compound.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	real_decimal_signs	mac-haiku	dev\k3-work\mac-numbers\realsigns\real_decimal_signs.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	real_decimal_signs_interpreted	mac-haiku	dev\k3-work\mac-numbers\realsigns\real_decimal_signs_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_default_signature	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_default_signature.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_default_method	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_default_method.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_default_const	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_default_const.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_default_store	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_default_store.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_return_pointer	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_return_pointer.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_in_group	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_in_group.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_in_group_wrong	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_in_group_wrong.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_in_group_modified	mac-haiku	dev\k3-work\mac-numbers\sigfix\sig_in_group_modified.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	signature_values	mac-haiku	dev\k3-work\mac-numbers\signature\signature_values.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	signature_values_interpreted	mac-haiku	dev\k3-work\mac-numbers\signature\signature_values_interpreted.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	satisfies_signature_no_method	mac-haiku	dev\k3-work\mac-numbers\signature\satisfies_signature_no_method.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_one_of_two	mac-haiku	dev\k3-work\mac-numbers\sigorder\sig_one_of_two.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sig_pointer_copy	mac-haiku	dev\k3-work\mac-numbers\sigorder\sig_pointer_copy.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sizes_vector	mac-haiku	dev\k3-work\mac-numbers\sizes\sizes_vector.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	sizes_vector_letter	mac-haiku	dev\k3-work\mac-numbers\sizes\sizes_vector_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store	mac-haiku	dev\k3-work\mac-numbers\slicec\slice_store.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_letter	mac-haiku	dev\k3-work\mac-numbers\slicec\slice_store_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_count	mac-haiku	dev\k3-work\mac-numbers\slicec\slice_store_count.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_fixed	mac-haiku	dev\k3-work\mac-numbers\slicefixed\slice_fixed.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_fixed_letter	mac-haiku	dev\k3-work\mac-numbers\slicefixed\slice_fixed_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_fixed_short	mac-haiku	dev\k3-work\mac-numbers\slicefixed\slice_fixed_short.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_flat	mac-haiku	dev\k3-work\mac-numbers\sliceflat\slice_flat.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_flat_letter	mac-haiku	dev\k3-work\mac-numbers\sliceflat\slice_flat_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_list_store_letter	mac-haiku	dev\k3-work\mac-numbers\slicelist\slice_list_store_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_list_fill_letter	mac-haiku	dev\k3-work\mac-numbers\slicelist\slice_list_fill_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_only	mac-haiku	dev\k3-work\mac-numbers\sliceonly\slice_only.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_only_road_letter	mac-haiku	dev\k3-work\mac-numbers\sliceonly\slice_only_road_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_only_short	mac-haiku	dev\k3-work\mac-numbers\sliceonly\slice_only_short.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_only_counts	mac-haiku	dev\k3-work\mac-numbers\sliceonly\slice_only_counts.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_operation	mac-haiku	dev\k3-work\mac-numbers\sliceoperand\slice_store_operation.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_operand	mac-haiku	dev\k3-work\mac-numbers\sliceoperand\slice_operand.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_operand_road_letter	mac-haiku	dev\k3-work\mac-numbers\sliceoperand\slice_operand_road_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_operand_short	mac-haiku	dev\k3-work\mac-numbers\sliceoperand\slice_operand_short.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_operand_letter	mac-haiku	dev\k3-work\mac-numbers\sliceops\slice_operand_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_row_letter	mac-haiku	dev\k3-work\mac-numbers\slicerow\slice_row_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_row_outside	mac-haiku	dev\k3-work\mac-numbers\slicerow\slice_row_outside.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_list_store_letter	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_list_store_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_list_fill_letter	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_list_fill_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_list	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_store_list.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_list_letter	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_store_list_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_short	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_store_short.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	slice_store_operation	mac-haiku	dev\k3-work\mac-numbers\slicestore\slice_store_operation.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_strides	mac-haiku	dev\k3-work\mac-numbers\strides\array_strides.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_strides_letter	mac-haiku	dev\k3-work\mac-numbers\strides\array_strides_letter.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_strides_formal	mac-haiku	dev\k3-work\mac-numbers\strides\array_strides_formal.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	array_strides_unknown	mac-haiku	dev\k3-work\mac-numbers\strides\array_strides_unknown.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	type_search_bigint	mac-haiku	dev\k3-work\mac-numbers\typerow\type_search_bigint.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	writer_heads	mac-haiku	dev\k3-work\mac-numbers\writer\writer_heads.lm2	none		searched by file name under dev/k3-work/**; not found
-MISSING	mf01_moveField_compiled	haiku-book	dev\k3-work\haiku\book-rows\round2\mf01.lm2	none		searched by file name under dev/k3-work/**; not found
+MISSING_RESOLVED	real_decimal_signs	mac-haiku	lmx-dev/kernel-3/tests/real_decimal_signs.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	real_decimal_signs_interpreted	mac-haiku	lmx-dev/kernel-3/tests/real_decimal_signs_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_default_signature	mac-haiku	lmx-dev/kernel-3/tests/sig_default_signature.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_default_method	mac-haiku	lmx-dev/kernel-3/tests/sig_default_method.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_default_const	mac-haiku	lmx-dev/kernel-3/tests/sig_default_const.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_default_store	mac-haiku	lmx-dev/kernel-3/tests/sig_default_store.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_return_pointer	mac-haiku	lmx-dev/kernel-3/tests/sig_return_pointer.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_in_group	mac-haiku	lmx-dev/kernel-3/tests/sig_in_group.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_in_group_wrong	mac-haiku	lmx-dev/kernel-3/tests/sig_in_group_wrong.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_in_group_modified	mac-haiku	lmx-dev/kernel-3/tests/sig_in_group_modified.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	signature_values	mac-haiku	lmx-dev/kernel-3/tests/signature_values.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	signature_values_interpreted	mac-haiku	lmx-dev/kernel-3/tests/signature_values_interpreted.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	satisfies_signature_no_method	mac-haiku	lmx-dev/kernel-3/tests/satisfies_signature_no_method.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_one_of_two	mac-haiku	lmx-dev/kernel-3/tests/sig_one_of_two.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sig_pointer_copy	mac-haiku	lmx-dev/kernel-3/tests/sig_pointer_copy.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sizes_vector	mac-haiku	lmx-dev/kernel-3/tests/sizes_vector.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	sizes_vector_letter	mac-haiku	lmx-dev/kernel-3/tests/sizes_vector_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store	mac-haiku	lmx-dev/kernel-3/tests/slice_store.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_store_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_count	mac-haiku	lmx-dev/kernel-3/tests/slice_store_count.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_fixed	mac-haiku	lmx-dev/kernel-3/tests/slice_fixed.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_fixed_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_fixed_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_fixed_short	mac-haiku	lmx-dev/kernel-3/tests/slice_fixed_short.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_flat	mac-haiku	lmx-dev/kernel-3/tests/slice_flat.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_flat_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_flat_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_list_store_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_list_store_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_list_fill_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_list_fill_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_only	mac-haiku	lmx-dev/kernel-3/tests/slice_only.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_only_road_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_only_road_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_only_short	mac-haiku	lmx-dev/kernel-3/tests/slice_only_short.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_only_counts	mac-haiku	lmx-dev/kernel-3/tests/slice_only_counts.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_operation	mac-haiku	lmx-dev/kernel-3/tests/slice_store_operation.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_operand	mac-haiku	lmx-dev/kernel-3/tests/slice_operand.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_operand_road_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_operand_road_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_operand_short	mac-haiku	lmx-dev/kernel-3/tests/slice_operand_short.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_operand_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_operand_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_row_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_row_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_row_outside	mac-haiku	lmx-dev/kernel-3/tests/slice_row_outside.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_list_store_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_list_store_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_list_fill_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_list_fill_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_list	mac-haiku	lmx-dev/kernel-3/tests/slice_store_list.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_list_letter	mac-haiku	lmx-dev/kernel-3/tests/slice_store_list_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_short	mac-haiku	lmx-dev/kernel-3/tests/slice_store_short.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	slice_store_operation	mac-haiku	lmx-dev/kernel-3/tests/slice_store_operation.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_strides	mac-haiku	lmx-dev/kernel-3/tests/array_strides.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_strides_letter	mac-haiku	lmx-dev/kernel-3/tests/array_strides_letter.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_strides_formal	mac-haiku	lmx-dev/kernel-3/tests/array_strides_formal.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	array_strides_unknown	mac-haiku	lmx-dev/kernel-3/tests/array_strides_unknown.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	type_search_bigint	mac-haiku	lmx-dev/kernel-3/tests/type_search_bigint.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	writer_heads	mac-haiku	lmx-dev/kernel-3/tests/writer_heads.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
+MISSING_RESOLVED	mf01_moveField_compiled	haiku-book	lmx-dev/kernel-3/tests/mf01.lm2	found by basename in kernel-3 tests/programs		searched by file name under dev/k3-work/**; not found (earlier MISSING was a path error)
 MISSING	mf01_moveField_letter	haiku-book	dev\k3-work\haiku\book-rows\programs\mf01_letter.lm2	none		searched by file name under dev/k3-work/**; not found

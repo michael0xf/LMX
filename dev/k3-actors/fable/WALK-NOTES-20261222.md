@@ -4462,3 +4462,19 @@ the Array's declaration («the one that makes the instances»). His answer: «К
 chain, so only the Model's own parent = 0 stops the climb. My reading by ru :260 («создаваемого значения») was wrong
 and should not have been asked: the mechanism answers it. For the price measure: `Model:` plain against
 `independent: Model: …`, the Array the same in both.
+
+**Section 109, merge ignores `independent`; the kernel follows the book; an audit by the book's sentences (29 Dec
+~06:30; the author, my chat, word for word):** «Astra выяснила, что у вас ещё и merge игнорирует independent. То есть
+фактически в ядре что ни возьмись — ничего не работает». It is mac-opus's reading seen from her side (section 108:
+within a Thread the kernel's merge never climbs), and it answers the choice I had put to him: the kernel is wrong.
+**The rule is the book:** 14.3.3 with 9.3.3 — merge copies the used graph with the lexical chains up to a zero
+parent, required ancestors included, by one map; a Model declared `independent` has parent 0, nothing above it is
+copied, its methods see no outer names. One copier for merge, for the making of a Thread and for the instances.
+**Size:** every merge of the patterns and libraries; a trial over the whole table and the fx library before it is
+laid; the version by that trial (Opus). Astra's own text of this finding: not seen by me, asked of Opus.
+**Four silent faults of one night in one area** — the half-copied instance, the step through a reference taken from
+the Model of the TYPE, the group assignment copying headers, merge without the climb — all passed a table of flat
+programs. **Asked of Opus as a part beside the mends:** the book's rules of this area, one row per sentence, written
+from the book and not from the kernel (semantics 9.3, 11.3 and #group-assign, 12.1, 13.6, 14.3, the guide's examples):
+nesting two levels deep, an Array field, a reference inside and outside, a method, both roads, the expected value
+derived blind. The table of reds is what tells the author what works.

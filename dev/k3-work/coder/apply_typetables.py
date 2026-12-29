@@ -573,11 +573,22 @@ if "KernelIndexedAssociationFields" in z:
 # the refused-allocations check caps the room it gives at 2048 bytes, a figure of the old records: the first description an arena of an actor makes now lays a table
 # (about 192 bytes more than a row), so the cap is doubled; every refusal is still met and told
 w = test_read("ownership.lm2")
-w = swap(w, "                while: room <= 2048U\n", "                while: room <= 4096U\n", where="ownership room cap")
+w = swap(w, "                while: room <= 2048U\n", "                # 4096: the first TYPE an actor's arena makes lays a table of about 216 bytes where a row of 24 stood\n                while: room <= 4096U\n", where="ownership room cap")
 test_write("ownership.lm2", w)
 
 # the layout test is made again from the layout (its generator); run after every change of layout.lm2
 tree = os.path.abspath(os.path.join(kernel, "..", "..", ".."))
+# why the cap of the refused-allocations check is what it is, in the note of the row
+rows_file = os.path.join(tree, "tools", "lmx_dev", "acceptance_cases.tsv")
+table = io.open(rows_file, "r", encoding="utf-8", newline="").read()
+why = "the cap of its refused-allocations check is 4096 bytes: the first TYPE an actor's arena makes lays a table of about 216 bytes where a row of 24 stood"
+lines = table.split("\n")
+own = [n for n, line in enumerate(lines) if line.startswith("ownership\townership.lm2\t")]
+assert len(own) == 1, own
+fields = lines[own[0]].split("\t")
+fields = fields[:4] + [(fields[4] + "; " if len(fields) > 4 and fields[4] else "") + why]
+lines[own[0]] = "\t".join(fields)
+io.open(rows_file, "w", encoding="utf-8", newline="").write("\n".join(lines))
 layout = os.path.join(tree, "tools", "layout_src.sh")
 script = io.open(layout, "r", encoding="utf-8", newline="").read()
 script = swap(script, "types common_table conversion_index conversion_table", "types common_table conversion_table", where="layout_src")

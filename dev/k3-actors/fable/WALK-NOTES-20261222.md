@@ -4350,3 +4350,33 @@ instances. **Point 3 of this section is sharpened (D, told to him, to be correct
 `[]Model` and `[]@Model` have one meaning; `type` answers the TYPE as written (12.1.6); storage, steps and `:=` are the
 same; one is admitted where the other is required. The kernel's two descriptions and its refusal of one for the other
 leave in 233 with the instances. Sent to Opus; the list of the thirty branches is the first step of that part.
+
+**Section 106, THE AUTHOR'S ORDER REPLACES SECTION 105: a declaration with a Structure TYPE makes new instances, and
+only merge makes an instance (29 Dec ~04:30; his words in my chat, word for word; my reading told back to him).**
+After he read Astra's report and Opus's answer: «В документации новый экземпляр создаёт только merge. Меняйте
+семантику на создание новых экземпляров, только делайте это без таких жестоких багов!!!!! Скажи всем это и правьте».
+Then: «Правьте все баги. И сообщи также про баг массива указателей. (Я не понимаю как можно было в массиве указателей
+сделать баг)». Before it, on my re-search: «Они уже нашли десять раз, не делай работу заново».
+**The rule (D where it goes beyond his words):** (1) a place declared with a Structure TYPE and no source — an element
+of `xs :[2]Model`, an element added by `sys.resize`, `m :Model` — holds a NEW INSTANCE of Model; Astra's «must be»
+column is the semantics. (2) An instance is what merge makes and nothing else: the deep copy with one map (14.3.3);
+the place is filled as if the program had written `merge(@Model, ())`; a method of the instance writes the instance's
+own data (the guide's Factory example). (3) ONE maker in the kernel, merge's copier; the byte-copying makers
+(arrays.lm2 `instance_owner_to_ref_lmx\bare`, the interpreter's second maker) leave; nobody writes a second deep
+copier. (4) `@X` written is a reference; `[]@Model` holds pointers and makes nothing; so `[]Model` and `[]@Model` are
+two things again. (5) A bare `Model` in the list stays what the kernel has, a new instance, by the same maker.
+**Falls:** section 105 whole (references only; «the two writings mean the same»), the DECISIONS entry of 8d0b539fd
+(Opus replaced it: #structure-type-makes-new-instances), the plan's item 64 in its first form, my contract paragraph
+«references» sent to mac-opus. **Stands again in substance:** section 60 points 2 and 3, with the maker changed.
+**The second fault, the Array of pointers (Opus's measure, 231 and the tree of 232, compiled, silent):**
+`p :@Model @Other`, `p\detail\n` reads and writes Model; `xs :[2]@Model [@Model @Other]`, `xs[1]\detail\n := 5` changes
+Model. A flat field is right. A step to a nested Structure through a reference is taken from the Model named in the
+TYPE. Rule, not in question: a step through a reference goes through what the reference holds. A must for 232
+(coder: the step; examples: the interpreter's admission at `p := @Other` and `[2]@Model [@Model @Other]`).
+**Told to everybody** (his order): Opus and mac-opus in full; one letter each to sonnet, fifth, coder, speed, haiku,
+helper, finder, mac, mac-sonnet, mac-numbers, mac-haiku, examples, mac-finder; both Astras by Opus.
+**The judge of independence from now on:** two levels of nesting, an Array field, a reference inside and outside, a
+method, both roads, Model and a LATER Array unchanged. **Cost:** an instance is a copy of Model's whole graph, methods
+included; sharing of immutable code is a later measure (speed; mac-opus brings today's cost and merge's).
+**My lesson of the night:** I turned a ruling round twice in three hours on one sentence each time. When he asks
+«какой тут баг», the answer is the bug and the choice of semantics is his; I say what each choice costs and wait.

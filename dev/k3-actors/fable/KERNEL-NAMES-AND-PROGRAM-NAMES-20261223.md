@@ -1,6 +1,6 @@
 # The kernel's names and a program's names (fable_pc, 23 December 2026; for Opus, then coder)
 
-> **29 December 2026: the parts of this page about an instance of a Model made by the kernel fall.** The author: «Это пример не двух Model, а массива указателей на совместимые с Model структуры.» `xs :[n]Model` holds references; the kernel's hidden instances are a fault and leave in 233 (WALK-NOTES section 105). What the page says of frames, copies and of where a record's bytes come from stands.
+> **29 December 2026, two words of the author in one night; the LATER one stands.** First: «Это пример не двух Model, а массива указателей на совместимые с Model структуры.» Then, his order: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров, только делайте это без таких жестоких багов!» So a place declared with a Structure TYPE and no source DOES hold a new instance, and an instance is made only as merge makes it (the deep copy with one map, 14.3.3) by ONE maker, merge's copier. What this page says of instances stands in substance; the byte-copying maker it describes leaves (WALK-NOTES sections 105 and 106).
 
 Sources: finder, `dev/k3-work/finder/KERNEL-NAMES-AND-PROGRAM-NAMES.md` (d6456c5f9), read by me; the book's
 grammar :1085-1093 and semantics 15.3.2, 17.1, 17.4, read by me; `tool.lm2:430-440, 659-660`,

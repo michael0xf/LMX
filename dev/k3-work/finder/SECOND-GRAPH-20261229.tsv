@@ -1,0 +1,17 @@
+file	line	what_is_built_or_read	why_it_is_done	what_is_taken_from_the_second_graph	second_graph_kind
+tool.lm2	2046	the program's text beside the C: live graph saved by toLmx, restored by fromLmx	the text of the program is kept for the restore	the restored graph (not the live one)	text round trip (save and restore)
+stub.lm2	258	the graph that was translated is read as sys.fromLmx reads it: the Reader, then the Builder	the translated graph must be read the same way it was written	the re-read graph	text round trip of the translated graph
+translator.lm2	9, 154, 362	the two L1 texts are read back by L1Graph in this Thread; the graph made in the arena	the L1 text of the unit is read to check it	the graph made from the L1 text	L1 text read back (second graph of the unit)
+l1_graph.lm2	125	THE READING OF AN L1 TEXT: the clean graph sys.fromLmx builds, as the Builder made it	reading the L1 text for the translator	the clean graph of the text	L1 text read back
+builder.lm2	3	the pass of sys.fromLmx over the graph the parser read: context spellings, typed records of literals	the builder settles the parser's graph	the typed records	the parser graph re-passed by the builder
+interpreter.lm2	12211	sys.fromLmx laid into the tree: called after it	the tree is laid after the text is read	the tree	text read into the interpreter's tree
+executor.lm2	131	R0 starts its parser, a child on its own lane, which sys.fromLmx asks	the parser runs as a service	the parsed graph	parser service
+layout.lm2	85	the Thread of the context's parser service, which sys.fromLmx asks	set before its lane starts	-	parser service
+parser_service.lm2	3, 40	the service of LMX text: reading and writing it in a Thread of its own	text reading and writing are a service	the default parser's graph	parser service
+writer.lm2	4	sys.toLmx: the text of a graph in the base grammar, which sys.fromLmx reads into the same graph	the text must read back into the same graph	the same graph (round trip check)	text written then read
+sys.lm2	174, 181	fromLmx: a source text, a char array; the text of a Structure reads back into an equal one	the language's own round trip	an equal Structure	text round trip (sys)
+walk.lm2	23470	label sys.fromLmx(text): an ordinary LMX value of no Model that a name tells	the walker takes the text's value as a value of any requirement	the value	text read at run (not a second build of the program)
+exchange.lm2	1023, 1040	a result read back by its TYPE; a library's number read back by coder's read came wrong from a made Thread	number result re-read by its TYPE	the number	reading by TYPE (not a second graph)
+printer.lm2	405, 435, 554	a number written as the numeral that reads back as the value	the printed form must read back to the same value	the value	text round trip of numbers
+numbers.lm2	1014, 1289	the family changes on the read back; the fewest digits that read back as the value	the digit form read back gives the value	the value	text round trip of numbers
+interpreter_debug.lm2	7	the observation is one LMX text read back into a Structure	observation via text	the Structure	text read back for observation

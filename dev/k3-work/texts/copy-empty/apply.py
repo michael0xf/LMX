@@ -66,4 +66,71 @@ ed('interpreter.lm2',[('if: Records\\value\\type_of((cast: (@byte) cells[over]))
                     return: Interpreter\\flows\\next
                 came :int Interpreter\\state_slot_to_int\\computed(state cells)
 ''',1)])
+# the TYPE: of the first source that supplies something; of empty groups alone an lmx
+ed('walk.lm2',[('''                    # `copy(@S)` and `merge(@M ())` in code give a Structure shaped as their source (semantics 14.3): typed as it is
+                    return: Walk\\state_slot_out_to_int\\type(state (cast: (@@) (cast: (@KernelLmx) slot@)\\storage) out)
+''','''                    # `copy(@S)` and `merge(@M ())` in code give a Structure shaped as their source (semantics 14.3): typed as it is. An empty group supplies nothing: the TYPE is
+                    # that of the first source that does, and of empty groups alone an lmx
+                    shaping :@@ (cast: (@@) (cast: (@KernelLmx) slot@)\\storage)
+                    shaping_at :size_t 0U
+                    while: shaping_at < length((cast: (@KernelLmx) slot@)) && Printer\\arena_place\\empty_group(arena shaping + shaping_at) != 0
+                        shaping_at := shaping_at + 1U
+                    if: shaping_at < length((cast: (@KernelLmx) slot@))
+                        return: Walk\\state_slot_out_to_int\\type(state shaping + shaping_at out)
+                    out\\type := Types\\arena_to_ref_lmx\\lmx_pointer(arena)
+                    out\\sort := Operations\\sorts\\value
+                    state\\rule := "the copy of an empty group is an empty Structure (LMX_semantics 14.3)"
+                    return: 0
+''',1),
+('''                if: Walk\\lmx_text_to_int\\among(word "copy merge") != 0
+                    return: Walk\\state_written_value_to_ref_lmx\\of(state holder cells depth + 1U)
+''','''                if: Walk\\lmx_text_to_int\\among(word "copy merge") != 0
+                    shaped :size_t 0U
+                    while: shaped < length(node) && Printer\\arena_place\\empty_group(arena cells + shaped) != 0
+                        shaped := shaped + 1U
+                    if: shaped = length(node)
+                        return: 0
+                    return: Walk\\state_written_value_to_ref_lmx\\of(state holder cells + shaped depth + 1U)
+''',1)])
+# sys.resize of a Structure: «`sys.resize` can change a variable Structure's length/storage while preserving its descriptor» (LMX_semantics, edit-api-placement); the table of the fields moves
+# whole, the header and the values stay (dev/k3-actors/fable/INSTANCE-IN-ONE-PIECE-20261226.md, point 2); a name belongs to the value, so none is bound anew
+ed('arrays.lm2',[('''            resize:
+                if: arena = 0 || item = 0 || Arena\\arena_address\\held_record(arena, (cast: (@byte) item)) = 0
+                    return: 1
+''','''            # a Structure: its table of fields moves whole where it must, the header and the values stay; an added field is empty until it is written. A name belongs to the
+            # value, so none is bound anew. The room beyond the length is kept in the table of reserves, as an Array's is
+            structure:
+                room :size_t length(item)
+                noted :@size_t 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
+                if: (roots\\reserves)@ != 0
+                    noted := Arrays\\arena_item\\find(arena item)
+                if: noted != 0 && noted@ > room
+                    room := noted@
+                if: count > room
+                    wide :size_t count
+                    if: room <= (cast: (size_t) -1) / 2U && wide < room * 2U
+                        wide := room * 2U
+                    if: wide > (cast: (size_t) -1) / sizeof(@)
+                        return: 1
+                    moved :@byte Arena\\arena_count_alignment_owner_behind\\allocate(arena, wide * sizeof(@), sizeof(@), item 0U)
+                    if: moved = 0
+                        return: 1
+                    if: length(item) != 0U
+                        Memory\\destination_source_count\\copy(moved, item\\storage, length(item) * sizeof(@))
+                    item\\storage := moved
+                    room := wide
+                if: Arrays\\arena_item_capacity_count\\put(arena item room count) != 0
+                    return: 1
+                held :size_t length(item)
+                item\\length := count
+                if: count > held
+                    Memory\\destination_value_count\\fill((cast: (@byte) item\\storage) + held * sizeof(@), 0, (count - held) * sizeof(@))
+                return: 0
+            resize:
+                if: arena = 0 || item = 0 || Arena\\arena_address\\held_record(arena, (cast: (@byte) item)) = 0
+                    return: 1
+                if: Records\\value\\type_of((cast: (@byte) item)) = Types\\arena_to_ref_lmx\\structure(arena)
+                    return: structure()
+''',1)])
 print('copy-empty lies')

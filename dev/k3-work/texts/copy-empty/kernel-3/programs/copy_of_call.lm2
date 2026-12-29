@@ -6,14 +6,10 @@ Give:
     return: @
     box:
         return: @Box
-go:
-    return: @
-    whole:
-        return: @Box
 Probe:
     return: int
     run:
         one :lmx copy(Give\box())
-        two :lmx copy(go())
-        return: (cast: (int) length(one)) * 10 + (cast: (int) length(two)) + (cast: (int) (one != @Box)) * 100
+        two :lmx (copy(Give\box()))
+        return: (cast: (int) length(one)) * 10 + (cast: (int) length(two)) + (cast: (int) (one != two)) * 100
 end: Probe

@@ -14,9 +14,10 @@ R=${1:-/tmp/k3-coder-helper-bracket-r1/results.tsv}
       n = $1; split(n, a, "_"); e = want[n]; o = $2; m = "no"
       if (o == "PASS" && e ~ /^[0-9]+$/) m = "yes"
       if (o ~ /^REFUSED/ && e == "refused") m = "yes"
+      if (o ~ /^REFUSED/ && e ~ /^refused:/) { w = substr(e, 9); m = (index(o, w) > 0) ? "yes" : "words" }
       print n, a[2], a[3], a[4], e, substr(o, 1, 230), m
     }' "$B/bracket-rule.tsv" "$R"
 } > "$B/results-table.tsv"
 echo "rows: $(($(wc -l < "$B/results-table.tsv") - 1))"
-echo "match yes: $(awk -F '\t' '$7 == "yes"' "$B/results-table.tsv" | wc -l)  no: $(awk -F '\t' '$7 == "no"' "$B/results-table.tsv" | wc -l)"
+echo "match yes: $(awk -F '\t' '$7 == "yes"' "$B/results-table.tsv" | wc -l)  words (refused, words differ: to read): $(awk -F '\t' '$7 == "words"' "$B/results-table.tsv" | wc -l)  no: $(awk -F '\t' '$7 == "no"' "$B/results-table.tsv" | wc -l)"
 echo "TCC product errors: $(grep -c 'TCC' "$B/results-table.tsv")"

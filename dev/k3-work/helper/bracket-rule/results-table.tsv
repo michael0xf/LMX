@@ -5,16 +5,16 @@ br_f1_int_root	f1	int	root	97	PASS	yes
 br_f1_int_run	f1	int	run	97	PASS	yes
 br_f2_at_root	f2	at	root	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
 br_f2_at_run	f2	at	run	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
-br_f2_int_root	f2	int	root	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
-br_f2_int_run	f2	int	run	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
+br_f2_int_root	f2	int	root	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
+br_f2_int_run	f2	int	run	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
 br_f3_at_root	f3	at	root	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
 br_f3_at_run	f3	at	run	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
-br_f3_int_root	f3	int	root	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
-br_f3_int_run	f3	int	run	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
+br_f3_int_root	f3	int	root	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
+br_f3_int_run	f3	int	run	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
 br_f4_at_root	f4	at	root	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
 br_f4_at_run	f4	at	run	97	REFUSED the tool's exit 15: an element of an Array takes a target of its Model's own layout: this one is not told to be one v	no
-br_f4_int_root	f4	int	root	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
-br_f4_int_run	f4	int	run	97	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	no
+br_f4_int_root	f4	int	root	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
+br_f4_int_run	f4	int	run	refused:diagnoses missing shape	REFUSED the tool's exit 15: An index of this Array needs an extent that its TYPE does not write, and its length cannot tell it: write the extent, or take the Array by a pointer (@[][]T), whose strides are the target's (LMX_seman	words
 br_f5_at_root	f5	at	root	97	TCC /tmp/k3-coder-helper-bracket-r1/br_f5_at_root/product/lmx.c:149333: error: field not found: n	no
 br_f5_at_run	f5	at	run	97	TCC /tmp/k3-coder-helper-bracket-r1/br_f5_at_run/product/lmx.c:149291: error: field not found: n	no
 br_f5_int_root	f5	int	root	97	PASS	yes
@@ -31,7 +31,7 @@ br_f8_at_root	f8	at	root	38	REFUSED the tool's exit 15: A name that is not decla
 br_f8_at_run	f8	at	run	38	REFUSED the tool's exit 15: A name that is not declared here is not written yet. :	no
 br_f8_int_root	f8	int	root	38	REFUSED the tool's exit 15: A name that is not declared here is not written yet. :	no
 br_f8_int_run	f8	int	run	38	REFUSED the tool's exit 15: A name that is not declared here is not written yet. :	no
-br_f9_at_root	f9	at	root	refused	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	yes
-br_f9_at_run	f9	at	run	refused	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	yes
-br_f9_int_root	f9	int	root	refused	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	yes
-br_f9_int_run	f9	int	run	refused	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	yes
+br_f9_at_root	f9	at	root	refused:words about one element	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	words
+br_f9_at_run	f9	at	run	refused:words about one element	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	words
+br_f9_int_root	f9	int	root	refused:words about one element	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	words
+br_f9_int_run	f9	int	run	refused:words about one element	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [	words

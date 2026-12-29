@@ -28,6 +28,16 @@ NOTE = {
 }
 
 
+def expect_for(form, typ):
+    # the expectation of a row (29 December, opus, from the table of 232): an int F2, F3 or F4 is refused with the words "diagnoses missing shape"
+    # (both extents open: an index has no shape to go by); an F9 is refused with the words about one element (a flat element). Other rows keep EXPECT.
+    if typ == "int" and form in ("F2", "F3", "F4"):
+        return "refused:diagnoses missing shape"
+    if form == "F9":
+        return "refused:words about one element"
+    return EXPECT[form]
+
+
 def items(typ):
     if typ == "int":
         return [str(i + 1) for i in range(6)]
@@ -100,7 +110,7 @@ for form in FORMS:
                 f.write(program(form, typ, road))
             entry = "BrProbe\\run" if road == "run" else "-"
             note = "%s, %s, %s: %s" % (form, "int" if typ == "int" else "@BrModel", "compiled" if road == "run" else "root twin", NOTE[form])
-            rows.append([name, "../programs/%s.lm2" % name, entry, EXPECT[form], note])
+            rows.append([name, "../programs/%s.lm2" % name, entry, expect_for(form, typ), note])
 
 with open(os.path.join(HERE, "bracket-rule.tsv"), "w", encoding="utf-8", newline="\n") as f:
     f.write("# bracket-rule probe (helper, 29 December 2026; coder's request through fable_pc): case, test file (../programs/ beside tests/), entry, expected exit (refused where a refusal is expected), note\n")

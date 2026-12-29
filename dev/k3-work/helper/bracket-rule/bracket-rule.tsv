@@ -3,16 +3,16 @@ br_f1_int_run	../programs/br_f1_int_run.lm2	BrProbe\run	97	F1, int, compiled: []
 br_f1_int_root	../programs/br_f1_int_root.lm2	-	97	F1, int, root twin: [][3]T with six elements
 br_f1_at_run	../programs/br_f1_at_run.lm2	BrProbe\run	97	F1, @BrModel, compiled: [][3]T with six elements
 br_f1_at_root	../programs/br_f1_at_root.lm2	-	97	F1, @BrModel, root twin: [][3]T with six elements
-br_f2_int_run	../programs/br_f2_int_run.lm2	BrProbe\run	97	F2, int, compiled: [][]T, rows split by ;
-br_f2_int_root	../programs/br_f2_int_root.lm2	-	97	F2, int, root twin: [][]T, rows split by ;
+br_f2_int_run	../programs/br_f2_int_run.lm2	BrProbe\run	refused:diagnoses missing shape	F2, int, compiled: [][]T, rows split by ;
+br_f2_int_root	../programs/br_f2_int_root.lm2	-	refused:diagnoses missing shape	F2, int, root twin: [][]T, rows split by ;
 br_f2_at_run	../programs/br_f2_at_run.lm2	BrProbe\run	97	F2, @BrModel, compiled: [][]T, rows split by ;
 br_f2_at_root	../programs/br_f2_at_root.lm2	-	97	F2, @BrModel, root twin: [][]T, rows split by ;
-br_f3_int_run	../programs/br_f3_int_run.lm2	BrProbe\run	97	F3, int, compiled: [][]T with nested brackets
-br_f3_int_root	../programs/br_f3_int_root.lm2	-	97	F3, int, root twin: [][]T with nested brackets
+br_f3_int_run	../programs/br_f3_int_run.lm2	BrProbe\run	refused:diagnoses missing shape	F3, int, compiled: [][]T with nested brackets
+br_f3_int_root	../programs/br_f3_int_root.lm2	-	refused:diagnoses missing shape	F3, int, root twin: [][]T with nested brackets
 br_f3_at_run	../programs/br_f3_at_run.lm2	BrProbe\run	97	F3, @BrModel, compiled: [][]T with nested brackets
 br_f3_at_root	../programs/br_f3_at_root.lm2	-	97	F3, @BrModel, root twin: [][]T with nested brackets
-br_f4_int_run	../programs/br_f4_int_run.lm2	BrProbe\run	97	F4, int, compiled: as F2 with a line break inside the list
-br_f4_int_root	../programs/br_f4_int_root.lm2	-	97	F4, int, root twin: as F2 with a line break inside the list
+br_f4_int_run	../programs/br_f4_int_run.lm2	BrProbe\run	refused:diagnoses missing shape	F4, int, compiled: as F2 with a line break inside the list
+br_f4_int_root	../programs/br_f4_int_root.lm2	-	refused:diagnoses missing shape	F4, int, root twin: as F2 with a line break inside the list
 br_f4_at_run	../programs/br_f4_at_run.lm2	BrProbe\run	97	F4, @BrModel, compiled: as F2 with a line break inside the list
 br_f4_at_root	../programs/br_f4_at_root.lm2	-	97	F4, @BrModel, root twin: as F2 with a line break inside the list
 br_f5_int_run	../programs/br_f5_int_run.lm2	BrProbe\run	97	F5, int, compiled: [2][3]T with six elements
@@ -31,7 +31,7 @@ br_f8_int_run	../programs/br_f8_int_run.lm2	BrProbe\run	38	F8, int, compiled: ro
 br_f8_int_root	../programs/br_f8_int_root.lm2	-	38	F8, int, root twin: row assignment v[1][:] := [a b c]
 br_f8_at_run	../programs/br_f8_at_run.lm2	BrProbe\run	38	F8, @BrModel, compiled: row assignment v[1][:] := [a b c]
 br_f8_at_root	../programs/br_f8_at_root.lm2	-	38	F8, @BrModel, root twin: row assignment v[1][:] := [a b c]
-br_f9_int_run	../programs/br_f9_int_run.lm2	BrProbe\run	refused	F9, int, compiled: flat element v[1] := [a b c] (refusal expected by the book)
-br_f9_int_root	../programs/br_f9_int_root.lm2	-	refused	F9, int, root twin: flat element v[1] := [a b c] (refusal expected by the book)
-br_f9_at_run	../programs/br_f9_at_run.lm2	BrProbe\run	refused	F9, @BrModel, compiled: flat element v[1] := [a b c] (refusal expected by the book)
-br_f9_at_root	../programs/br_f9_at_root.lm2	-	refused	F9, @BrModel, root twin: flat element v[1] := [a b c] (refusal expected by the book)
+br_f9_int_run	../programs/br_f9_int_run.lm2	BrProbe\run	refused:words about one element	F9, int, compiled: flat element v[1] := [a b c] (refusal expected by the book)
+br_f9_int_root	../programs/br_f9_int_root.lm2	-	refused:words about one element	F9, int, root twin: flat element v[1] := [a b c] (refusal expected by the book)
+br_f9_at_run	../programs/br_f9_at_run.lm2	BrProbe\run	refused:words about one element	F9, @BrModel, compiled: flat element v[1] := [a b c] (refusal expected by the book)
+br_f9_at_root	../programs/br_f9_at_root.lm2	-	refused:words about one element	F9, @BrModel, root twin: flat element v[1] := [a b c] (refusal expected by the book)

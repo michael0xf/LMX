@@ -236,7 +236,7 @@ immutable:
 '''.replace('\\\\marks_behind;','\\marks_behind;'))
 ed('kernel/layout.lm2',[
  ('            reserves :@@\n            execution_roots :@@\n','            reserves :@@\n            execution_roots :@@\n            # the sets of the addresses that the modifiers mark, one for each word (kernel/modifier_marks.lm2), 0 until the first mark\n            marked :@@\n'),
- ('            natives_sealed :@\n','            natives_sealed :@\n            # the sets of the modifiers asked after the arena's own (kernel/modifier_marks.lm2): the kernel's sealed ones, or those of the arena behind; 0 for none\n            marks_behind :@\n'),
+ ('            natives_sealed :@\n','            natives_sealed :@\n            # the sets of the modifiers asked after those of the arena itself (kernel/modifier_marks.lm2): the sealed ones of the kernel, or those of the arena behind; 0 for none\n            marks_behind :@\n'),
  ('            running_rows :@@, running_noted :@@\n','            running_rows :@@, running_noted :@@\n            # the sets of the modifiers, and of each its table, Array and count\n            marked :@@, marked_noted :@@\n')])
 ed('kernel/arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\marks_behind := 0\n')])
 ed('kernel/types.lm2',[
@@ -263,7 +263,7 @@ s=s.replace(a,'''                # the strings are placed by their text, every o
                 if: (cast: (@) table) != (roots\\spellings_index)@
                     return: RowTable\\arena_table_width_to_int\\settle(arena table width)
                 return: Names\\arena_table_to_int\\settled_spellings(arena table)
-            # the sets of the modifiers: table is the Structure that holds them, one for each word or 0; its last cell, the sets asked next, is not the collector's
+            # the sets of the modifiers: table is the Structure that holds them, one for each word or 0; its last cell, the sets asked next, is no concern of the collector
             sets_marked:
                 if: table = 0
                     return: 0

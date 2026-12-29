@@ -1,0 +1,16 @@
+# an empty `immutable:` beside the branch says nothing of it (9.3.4): the branch is under `independent` alone and is copied, once for both references
+independent:
+    immutable:
+    Branch:
+        x :int 8
+Holder:
+    a :@ @Branch
+    b :@ @Branch
+Extra:
+    z :int 1
+Mh6b:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\a = m\b)) * 10 + (cast: (int) (m\a = @Branch))
+end: Mh6b

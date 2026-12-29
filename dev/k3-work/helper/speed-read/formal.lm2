@@ -1,0 +1,20 @@
+# DRAFT (helper, 29 December 2026; speed's READ-COST request, not translated yet): the same loop of 200 and the same two reads, but the value comes through
+# a formal of Leaf: the owner (Root's run) passes grid as the actual, so no step up is made inside the loop. Expected exit 216 (3800 mod 256), as climb.lm2.
+Root:
+    grid :[4][4]int [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+    Leaf:
+        return: int
+        walk:
+            g :[4][4]int
+            t :int 0
+            k :int 0
+            while: k < 200
+                t += g[1][2] + g[2][3]
+                k += 1
+            return: t
+    run:
+        return: Leaf\walk(grid)
+Probe:
+    return: int
+    run:
+        return: Root\run()

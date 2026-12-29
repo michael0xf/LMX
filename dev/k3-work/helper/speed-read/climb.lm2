@@ -1,0 +1,19 @@
+# DRAFT (helper, 29 December 2026; speed's READ-COST request, not translated yet): the climb. Leaf reads the ROOT place grid in a loop of 200:
+# two index reads (grid[1][2], grid[2][3]) and two steps up (Leaf -> Mid -> Root) on every read. grid is 4 by 4 with the values 1..16 row by row:
+# grid[1][2] = 7, grid[2][3] = 12, so the sum is 200 * 19 = 3800; the exit is 3800 mod 256 = 216. The call form Root\Mid\Leaf\walk() is not yet confirmed.
+Root:
+    grid :[4][4]int [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+    Mid:
+        Leaf:
+            return: int
+            walk:
+                t :int 0
+                k :int 0
+                while: k < 200
+                    t += grid[1][2] + grid[2][3]
+                    k += 1
+                return: t
+Probe:
+    return: int
+    run:
+        return: Root\Mid\Leaf\walk()

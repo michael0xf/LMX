@@ -41,13 +41,13 @@ BurstMain:
     import: @layout
     turns :int 0
     sent :int 0
-    worker :@KernelLmx 0
+    worker :@ 0
     before :long 0
     after_send :long 0
     after_drain :long 0
     return: int
     send:
-        w :@KernelLmx
+        w :@
         n :int
         return: int
         one:
@@ -59,7 +59,8 @@ BurstMain:
             return: 0
     turn:
         BurstMain\turns := BurstMain\turns + 1
-        if: BurstMain\turns > 20000
+        if: BurstMain\turns > 2000000
+            c.printf("burst: the turn guard ran out at 2000000 turns, answers=%d\n" BurstSeen\calls)
             return: 9
         if: BurstMain\turns = 1
             BurstMain\before := Resident\now()

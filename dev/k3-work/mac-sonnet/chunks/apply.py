@@ -7,7 +7,7 @@
 #  3. The page index keys 64 KiB, not 4 KiB, and the readers that walked the chains ask it for the current Thread's own arena.
 #  4. A collection gives its scratch arena back where it grew past one small chunk.
 #  5. The copier asks its own arena, then the canonical one, then the ancestors, the owner's address first.
-import pathlib, sys
+import pathlib, re, sys
 
 K = pathlib.Path(sys.argv[1])
 
@@ -117,16 +117,24 @@ swap('arena.lm2', '''                    Memory\\address\\free(bytes)
                     return: 0
 ''')
 swap('arena.lm2', '                arena\\grown := 0U\n', '')
-# one pair: every place that gives a chunk's bytes back, whoever wrote it (the release of a large storage too), gives them by their size
+# one pair: every place that gives a chunk's bytes back gives them by their size. A holder is found by its TYPE, not by its name: `chunk`, `early`, whatever a
+# later change calls it
 given = 0
 for p in sorted(K.glob('*.lm2')):
     text = p.read_bytes().decode('utf-8')
-    n = text.count('Memory\\address\\free(chunk\\bytes)')
-    if n:
-        p.write_bytes(text.replace('Memory\\address\\free(chunk\\bytes)', 'Arena\\chunk_bytes_capacity\\give(chunk\\bytes chunk\\capacity)').encode('utf-8'))
-        given += n
-if given < 4:
-    sys.exit('the bytes of a chunk are freed in %d places, 4 or more expected' % given)
+    names = set(re.findall(r'\b([A-Za-z_]\w*) :@KernelChunk\b', text))
+    for line in re.findall(r'@KernelChunk:([^\n]*)', text):
+        names.update(re.findall(r'\b([A-Za-z_]\w*) :=', line))
+    found = 0
+    for n in sorted(names):
+        old = 'Memory\\address\\free(%s\\bytes)' % n
+        found += text.count(old)
+        text = text.replace(old, 'Arena\\chunk_bytes_capacity\\give(%s\\bytes %s\\capacity)' % (n, n))
+    if found:
+        p.write_bytes(text.encode('utf-8'))
+        given += found
+if given < 5:
+    sys.exit('the bytes of a chunk are freed in %d places, 5 or more expected' % given)
 print('chunk bytes given back by their size at %d places' % given)
 
 # the page index keys 64 KiB

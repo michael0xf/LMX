@@ -6,14 +6,14 @@
 
 **Proposal (after fable_pc's three changes).** The `\` Structure stays the one home of the path (13.1: a cell of the path's own Structure is no parallel table). Its cells, in order: the steps, positions 0..s−1, each the ready pointer, in source order (13.1); then the owner of the first step, an ordinary pointer cell (the collector and merge's map treat it as any stored pointer); last, one packed record (TYPE `path places`): per static step a 32-bit word, the index with two bits `independent`, `immutable` inside it (bound 2^30 members, beyond it a refusal by words). A step that needs a run-time value stays as written and has no index.
 **Bytes a path.** `Out\k`: 8 (first owner cell) + 8 (the record's cell) + 8 (its TYPE) + 8 (two indices) = 32 B beside the steps.
-**Which reader uses what.** Compiled code reads the LAST step's ready pointer from its own path record (two loads; one C for the original and every copy; merge's map has turned it): it does not walk owner → `storage[index]` at run; a slot replaced in an owner at run is seen after an explicit compilation, as the book says of every executable edit. The first owner and the indices are for the copier (a partly used owner, places in source order) and for the interpreter.
+**Which reader uses what.** Compiled code reaches its own path record from the method graph handed in, by positions INSIDE the method body (merge carries them; so those positions stay in C, and only those: a few loads), then reads the LAST step's ready pointer there (one C for the original and every copy; merge's map has turned it): it does not walk owner → `storage[index]` at run; a slot replaced in an owner at run is seen after an explicit compilation, as the book says of every executable edit. The first owner and the indices are for the copier (a partly used owner, places in source order) and for the interpreter.
 **Who makes the resolved form.** The builder under the four conditions of 25 December, with the one resolver it shares with the translator; a target later in the text is completed at the end of the build or refused by words; a step that needs a run-time value stays as written.
 **Prefix 0.** A path whose first name is not static (found through `import` or `include`): merge takes the place of the search used whole, which can be a whole root: counted below (finder), a question of its own if many.
 The modifier bits are a copy of what the graph says above the target; they are stale after a graph edit exactly as the step is.
 
 **When the owner changes.** `sys.resize` moves the table of cells whole: the index survives, the cell's address does not (compiled code holds the target pointer, not a cell address). `sys.moveField` empties the former slot: the step is stale exactly as native code is, until an explicit compilation; the resolver is the same one (the builder and the translator share it, 25 December). merge turns the step's pointers (owner, target) by its map; the index of a partial owner is rewritten by the same map of places (Astra's «поправки ссылок с внутренними смещениями»).
 
-**The cost in compiled code.** An outer place: two loads from the method's own path record (the last step's pointer), no climb of the parents, no positions of ancestors in C.
+**The cost in compiled code.** An outer place: the positions inside the body to the path record, then the last step's pointer: a few loads; no climb of the parents, no positions of ancestors in C.
 
 ## Astra's five conditions (her reading as the consumer, 29 December; TO-OPUS b77fef93d)
 
@@ -23,7 +23,11 @@ The modifier bits are a copy of what the graph says above the target; they are s
 4. **A resolved path against the written record or plain data; the owner reference against handing out an address.** The packed record has a TYPE of its own (`path places`); its presence as the last cell of a `\` Structure means resolved. Then cell 0 and the step pointers are the path's own references, not addresses handed out: the common walk follows them by the places recorded and does not take the owner whole.
 5. **The modifiers in force.** Beside each index, in the same word: two bits, `independent` and `immutable` (index in the upper bits), so no further bytes; her walk over the width for the empty neighbours goes.
 
-Judged by fable_pc: within 13.1.
+Judged by fable_pc: within 13.1. For Emit nothing changes (sonnet): references are carried as ordinary, the record of 32-bit words as bytes.
+
+## Readers of `\` to change (a list before code: finder)
+
+Today every cell of a `\` is a step. With the owner cell and the places record, each reader must tell them from steps: Printer, Walk, Interpreter, the translator, SLJIT, the copier. The list is taken whole, not found one by one (sonnet).
 
 ## Numbers (before any code)
 

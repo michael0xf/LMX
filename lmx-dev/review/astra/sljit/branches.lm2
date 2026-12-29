@@ -1,0 +1,278 @@
+# One generated body is called repeatedly. The two signed ranges cover
+# zero trips, a break on the first, middle and last trips, and no break.
+BranchTest:
+    import: @Delivery @NativeABI
+    expected:
+        int: a b
+        return: int
+        reference:
+            i :int 0
+            while: i < a
+                if: i = b
+                    break
+                i += 1
+            return: i
+    ---
+    body:
+        start:
+            NativeTest\state\status := 0
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            k :int Delivery\kind\i32
+            d\candidate := 0
+            d\reason := 0
+            d\target := 0
+            d\binding := 0U
+            d\offset := 0U
+            d\base := 0
+            d\scope := 0
+            d\depth := 0
+            d\takes := 0
+            d\arity := 2
+            NativeTest\signal\send(Delivery\action\begin 0 k 0)
+            NativeTest\param\add(0 k)
+            NativeTest\param\add(1 k)
+            NativeTest\signal\send(Delivery\action\body 0 0 0)
+        counter:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\base := Delivery\base\local
+            d\binding := 2U
+            d\offset := 0U
+            NativeTest\signal\send(Delivery\action\place 0 Delivery\kind\i32 0)
+    ---
+    predicate:
+        int: op arg
+        compare:
+            k :int Delivery\kind\i32
+            NativeTest\expr\binary(1 op k)
+            BranchTest\body\counter()
+            NativeTest\expr\binary(2 op k)
+            NativeTest\arg\value(arg k)
+            NativeTest\expr\binary(3 op k)
+    ---
+    step:
+        int: action phase pos
+        emit:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            if: action = Delivery\action\loop || action = Delivery\action\exit_loop
+                d\scope := 7
+            NativeTest\signal\send(action phase 0 pos)
+            d\scope := 0
+    ---
+    return: int
+    run:
+        port :@Port (cast: (@Port) @(Delivery\Port))
+        port\context := (cast: (@Machine\Session) @(Machine\Session))
+        port\accept := (cast: (@) @(Machine\receive\take))
+        BranchTest\body\start()
+        d :@Decision (cast: (@Decision) @(Delivery\Decision))
+        k :int Delivery\kind\i32
+        plus :int Delivery\operation\plus
+        d\binding := 2U
+        d\base := Delivery\base\local
+        NativeTest\signal\send(Delivery\action\local 1 k 0)
+        d\bits := 0
+        NativeTest\signal\send(Delivery\action\literal 0 k 0)
+        NativeTest\signal\send(Delivery\action\local 3 k 0)
+        BranchTest\step\emit(Delivery\action\loop 1 0)
+        BranchTest\predicate\compare(Delivery\operation\less 0)
+        BranchTest\step\emit(Delivery\action\loop 2 1)
+        BranchTest\step\emit(Delivery\action\condition 1 0)
+        BranchTest\predicate\compare(Delivery\operation\equal 1)
+        BranchTest\step\emit(Delivery\action\condition 2 1)
+        BranchTest\step\emit(Delivery\action\exit_loop 0 0)
+        BranchTest\step\emit(Delivery\action\condition 3 0)
+        BranchTest\step\emit(Delivery\action\store 1 0)
+        BranchTest\body\counter()
+        BranchTest\step\emit(Delivery\action\store 2 1)
+        NativeTest\expr\binary(1 plus k)
+        BranchTest\body\counter()
+        NativeTest\expr\binary(2 plus k)
+        d\bits := 1
+        NativeTest\signal\send(Delivery\action\literal 0 k 0)
+        NativeTest\expr\binary(3 plus k)
+        BranchTest\step\emit(Delivery\action\store 3 0)
+        BranchTest\step\emit(Delivery\action\loop 3 0)
+        BranchTest\step\emit(Delivery\action\give 1 0)
+        BranchTest\body\counter()
+        code :@ NativeTest\end\entry()
+        if: code = 0
+            return: 61
+        fn :@Pair code
+        a :int -2
+        while: a <= 9
+            b :int -2
+            while: b <= 11
+                actual :int fn(a, b)
+                if: actual != BranchTest\expected\reference(a b)
+                    c.sljit_free_code(code, 0)
+                    return: 62
+                b += 1
+            a += 1
+        c.sljit_free_code(code, 0)
+        return: 0
+    # Separate probe for select_value. Both arms return a signed argument.
+    choice:
+        k :int Delivery\kind\i32
+        pick :int Delivery\action\select_value
+        NativeTest\method\start(k 2 k k 0)
+        NativeTest\signal\send(pick 1 k 0)
+        NativeTest\part\integers(Delivery\operation\less)
+        NativeTest\signal\send(pick 2 k 1)
+        NativeTest\arg\value(0 k)
+        NativeTest\signal\send(pick 2 k 2)
+        NativeTest\arg\value(1 k)
+        NativeTest\signal\send(pick 3 k 0)
+        code :@ NativeTest\end\entry()
+        if: code = 0
+            return: 63
+        fn :@Pair code
+        first :int fn(-5, 2)
+        second :int fn(9, -7)
+        same :int fn(6, 6)
+        c.sljit_free_code(code, 0)
+        if: first != -5 || second != -7 || same != 6
+            return: 64
+        return: 0
+    ---
+    division:
+        int: op
+        return: int
+        run:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            k :int Delivery\kind\i32
+            guard :int Delivery\action\check
+            give :int Delivery\action\give
+            eq :int Delivery\operation\equal
+            BranchTest\body\start()
+            # The divisor is already a stable parameter. The failure path
+            # returns a separate value before the hardware division.
+            BranchTest\step\emit(guard 1 0)
+            NativeTest\expr\binary(1 eq k)
+            NativeTest\arg\value(1 k)
+            NativeTest\expr\binary(2 eq k)
+            d\bits := 0U
+            NativeTest\signal\send(Delivery\action\literal 0 k 0)
+            NativeTest\expr\binary(3 eq k)
+            BranchTest\step\emit(guard 2 1)
+            BranchTest\step\emit(give 1 0)
+            d\bits := 971U
+            NativeTest\signal\send(Delivery\action\literal 0 k 0)
+            BranchTest\step\emit(give 3 0)
+            BranchTest\step\emit(guard 3 0)
+            BranchTest\step\emit(give 1 0)
+            NativeTest\part\integers(op)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 65
+            fn :@Pair code
+            small :int fn(-23, 5)
+            zero :int fn(7, 0)
+            minimum :int (cast: (int) 2147483648U)
+            edge :int fn(minimum, -1)
+            c.sljit_free_code(code, 0)
+            if: zero != 971
+                return: 66
+            if: op = Delivery\operation\divide
+                if: small != -4 || edge != minimum
+                    return: 67
+            else:
+                if: small != -3 || edge != 0
+                    return: 68
+            return: 0
+        guarded_right:
+            k :int Delivery\kind\i32
+            NativeTest\method\start(k 2 k k 0)
+            NativeTest\expr\binary(1 op k)
+            NativeTest\arg\value(1 k)
+            NativeTest\expr\binary(2 op k)
+            NativeTest\part\integers(Delivery\operation\divide)
+            NativeTest\expr\binary(3 op k)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 69
+            fn :@Pair code
+            # For either, use only the true left arm, for both use both arms.
+            a :int fn(-13, 3)
+            b :int fn(1, 3)
+            other :int 0
+            if: op = Delivery\operation\both
+                other := fn(9, 0)
+            c.sljit_free_code(code, 0)
+            if: a != 1 || other != 0 || b != (cast: (int) (op = Delivery\operation\either))
+                return: 70
+            return: 0
+    ---
+    pair_of_addresses:
+        @int: left right
+        return: int
+    Copier :: @pair_of_addresses
+    overlap:
+        d :@Decision (cast: (@Decision) @(Delivery\Decision))
+        k :int Delivery\kind\address
+        op :int Delivery\action\copy
+        NativeTest\state\status := 0
+        d\arity := 2
+        d\depth := 0
+        d\target := 0
+        d\candidate := 0
+        NativeTest\signal\send(Delivery\action\begin 0 Delivery\kind\i32 0)
+        NativeTest\param\add(0 k)
+        NativeTest\param\add(1 k)
+        NativeTest\signal\send(Delivery\action\body 0 0 0)
+        d\span := 3U * sizeof(int)
+        d\alignment := sizeof(int)
+        BranchTest\step\emit(op 1 0)
+        NativeTest\arg\value(0 k)
+        BranchTest\step\emit(op 2 1)
+        NativeTest\arg\value(1 k)
+        BranchTest\step\emit(op 3 0)
+        BranchTest\step\emit(Delivery\action\give 1 0)
+        d\bits := 0U
+        NativeTest\signal\send(Delivery\action\literal 0 Delivery\kind\i32 0)
+        code :@ NativeTest\end\entry()
+        if: code = 0
+            return: 71
+        fn :@Copier code
+        data :[5]int [4 6 8 10 12]
+        result :int fn(@(data[1]), @(data[0]))
+        c.sljit_free_code(code, 0)
+        if: result != 0 || data[0] != 4 || data[1] != 4 || data[2] != 6 || data[3] != 8 || data[4] != 12
+            return: 72
+        return: 0
+    post_test:
+        BranchTest\body\start()
+        d :@Decision (cast: (@Decision) @(Delivery\Decision))
+        k :int Delivery\kind\i32
+        plus :int Delivery\operation\plus
+        d\binding := 2U
+        d\base := Delivery\base\local
+        NativeTest\signal\send(Delivery\action\local 1 k 0)
+        d\bits := 0
+        NativeTest\signal\send(Delivery\action\literal 0 k 0)
+        NativeTest\signal\send(Delivery\action\local 3 k 0)
+        BranchTest\step\emit(Delivery\action\after 1 0)
+        BranchTest\step\emit(Delivery\action\store 1 0)
+        BranchTest\body\counter()
+        BranchTest\step\emit(Delivery\action\store 2 1)
+        NativeTest\expr\binary(1 plus k)
+        BranchTest\body\counter()
+        NativeTest\expr\binary(2 plus k)
+        d\bits := 1
+        NativeTest\signal\send(Delivery\action\literal 0 k 0)
+        NativeTest\expr\binary(3 plus k)
+        BranchTest\step\emit(Delivery\action\store 3 0)
+        BranchTest\step\emit(Delivery\action\after 2 1)
+        BranchTest\predicate\compare(Delivery\operation\less 0)
+        BranchTest\step\emit(Delivery\action\after 3 0)
+        BranchTest\step\emit(Delivery\action\give 1 0)
+        BranchTest\body\counter()
+        code :@ NativeTest\end\entry()
+        if: code = 0
+            return: 91
+        fn :@Pair code
+        once :int fn(-3, 0)
+        many :int fn(13, 0)
+        c.sljit_free_code(code, 0)
+        if: once != 1 || many != 13
+            return: 92
+        return: 0

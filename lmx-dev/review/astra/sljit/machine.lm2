@@ -1,0 +1,783 @@
+include: "<sljitLir.c>"
+
+# State belongs to one sender. Slots 0..31 are frame bindings. The rest
+# hold just the live expression stack, reused when an operand is consumed.
+# No input decision or pointer into one is retained between deliveries.
+Machine:
+    import: @Delivery
+    Session:
+        compiler :@ 0
+        kinds :@int 0
+        frames :@int 0
+        bases :@int 0
+        scopes :@int 0
+        bindings :@int 0
+        heads :@@ 0
+        skipped :@@ 0
+        exits :@@ 0
+        targets :@int 0
+        used :int 0
+        result :int 0
+        parameters :int 0
+        arity :int 0
+        top :int 0
+        nesting :int 0
+        returned :int 0
+    class_of:
+        k :int
+        return: int
+        fractional:
+            return: (cast: (int) (k = Delivery\kind\f32 || k = Delivery\kind\f64))
+        narrow:
+            if: k = Delivery\kind\f32
+                return: c.SLJIT_32
+            return: 0
+        small:
+            return: (cast: (int) (k = Delivery\kind\i32 || k = Delivery\kind\u32 || (k >= Delivery\kind\i8 && k <= Delivery\kind\u16)))
+        is_signed:
+            return: (cast: (int) (k = Delivery\kind\i32 || k = Delivery\kind\i64 || k = Delivery\kind\signed_word || k = Delivery\kind\i8 || k = Delivery\kind\i16))
+        abi:
+            if: k = Delivery\kind\f64
+                return: c.SLJIT_ARG_TYPE_F64
+            if: k = Delivery\kind\f32
+                return: c.SLJIT_ARG_TYPE_F32
+            if: k = Delivery\kind\address
+                return: c.SLJIT_ARG_TYPE_P
+            if: small() != 0
+                return: c.SLJIT_ARG_TYPE_32
+            if: k = Delivery\kind\word || k = Delivery\kind\signed_word
+                return: c.SLJIT_ARG_TYPE_W
+            if: (k = Delivery\kind\i64 || k = Delivery\kind\u64) && sizeof(size_t) = 8U
+                return: c.SLJIT_ARG_TYPE_W
+            return: 0
+        move:
+            if: k = Delivery\kind\f64
+                return: c.SLJIT_MOV_F64
+            if: k = Delivery\kind\f32
+                return: c.SLJIT_MOV_F32
+            if: k = Delivery\kind\address
+                return: c.SLJIT_MOV_P
+            if: small() != 0
+                return: c.SLJIT_MOV32
+            return: c.SLJIT_MOV
+        # A slot of a narrow scalar holds its extension to int, not a
+        # pointer to a byte of that int. The field itself has its real width.
+        field:
+            if: k = Delivery\kind\i8
+                return: c.SLJIT_MOV32_S8
+            if: k = Delivery\kind\u8
+                return: c.SLJIT_MOV32_U8
+            if: k = Delivery\kind\i16
+                return: c.SLJIT_MOV32_S16
+            if: k = Delivery\kind\u16
+                return: c.SLJIT_MOV32_U16
+            return: move()
+    ---
+    transfer:
+        compiler :@
+        k :int
+        index :int
+        reg :int
+        load:
+            if: Machine\class_of\fractional(k) != 0
+                c.sljit_emit_fop1(compiler, Machine\class_of\move(k), reg, 0, c.SLJIT_MEM1(c.SLJIT_SP), 8 * index)
+            else:
+                c.sljit_emit_op1(compiler, Machine\class_of\move(k), reg, 0, c.SLJIT_MEM1(c.SLJIT_SP), 8 * index)
+        save:
+            if: Machine\class_of\fractional(k) != 0
+                c.sljit_emit_fop1(compiler, Machine\class_of\move(k), c.SLJIT_MEM1(c.SLJIT_SP), 8 * index, reg, 0)
+            else:
+                if: Machine\class_of\field(k) != Machine\class_of\move(k)
+                    c.sljit_emit_op1(compiler, Machine\class_of\field(k), reg, 0, reg, 0)
+                c.sljit_emit_op1(compiler, Machine\class_of\move(k), c.SLJIT_MEM1(c.SLJIT_SP), 8 * index, reg, 0)
+    ---
+    refuse:
+        d :@Decision
+        why :@char
+        return: int
+        form:
+            d\reason := why
+            return: 15
+        resources:
+            d\reason := why
+            return: 16
+    ---
+    operands:
+        cptr :@
+        d :@Decision
+        int: left right dest
+        return: int
+        # The stride of an Array of addresses is sizeof(@), even when local
+        # values use eight-byte slots. The shared match supplies cell ordinals.
+        locate:
+            Machine\transfer\load(cptr Delivery\kind\address left c.SLJIT_R0)
+            c.sljit_emit_op2(cptr, c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, d\offset)
+            Machine\transfer\save(cptr Delivery\kind\address dest c.SLJIT_R0)
+            return: 0
+        element:
+            if: d\stride = 0U
+                return: Machine\refuse\form(d "an element needs a nonzero byte stride")
+            Machine\transfer\load(cptr Delivery\kind\address left c.SLJIT_R0)
+            Machine\transfer\load(cptr Delivery\kind\word right c.SLJIT_R1)
+            c.sljit_emit_op2(cptr, c.SLJIT_MUL, c.SLJIT_R1, 0, c.SLJIT_R1, 0, c.SLJIT_IMM, d\stride)
+            c.sljit_emit_op2(cptr, c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+            Machine\transfer\save(cptr Delivery\kind\address dest c.SLJIT_R0)
+            return: 0
+        matched:
+            if: d\ordinal > (cast: (size_t) -1) / sizeof(size_t)
+                return: Machine\refuse\form(d "the ordinal is outside the address table")
+            Machine\transfer\load(cptr Delivery\kind\address left c.SLJIT_R0)
+            Machine\transfer\load(cptr Delivery\kind\address right c.SLJIT_R2)
+            c.sljit_emit_op1(cptr, c.SLJIT_MOV, c.SLJIT_R1, 0, c.SLJIT_IMM, d\ordinal)
+            same :@ c.sljit_emit_cmp(cptr, c.SLJIT_EQUAL, c.SLJIT_R2, 0, c.SLJIT_IMM, 0)
+            c.sljit_emit_op1(cptr, c.SLJIT_MOV, c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_R2), d\ordinal * sizeof(size_t))
+            point :@ c.sljit_emit_label(cptr)
+            if: same = 0 || point = 0
+                return: Machine\refuse\resources(d "cannot emit the correspondence branch")
+            c.sljit_set_label(same, point)
+            c.sljit_emit_op2(cptr, c.SLJIT_MUL, c.SLJIT_R1, 0, c.SLJIT_R1, 0, c.SLJIT_IMM, sizeof(@))
+            c.sljit_emit_op2(cptr, c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+            Machine\transfer\save(cptr Delivery\kind\address dest c.SLJIT_R0)
+            return: 0
+        read_at:
+            Machine\transfer\load(cptr Delivery\kind\address left c.SLJIT_R0)
+            if: Machine\class_of\fractional(d\kind) != 0
+                c.sljit_emit_fop1(cptr, Machine\class_of\move(d\kind), c.SLJIT_FR0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
+                Machine\transfer\save(cptr d\kind dest c.SLJIT_FR0)
+            else:
+                c.sljit_emit_op1(cptr, Machine\class_of\field(d\kind), c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
+                Machine\transfer\save(cptr d\kind dest c.SLJIT_R1)
+            return: 0
+        write_at:
+            Machine\transfer\load(cptr Delivery\kind\address left c.SLJIT_R0)
+            if: Machine\class_of\fractional(d\kind) != 0
+                Machine\transfer\load(cptr d\kind right c.SLJIT_FR0)
+                c.sljit_emit_fop1(cptr, Machine\class_of\move(d\kind), c.SLJIT_MEM1(c.SLJIT_R0), 0, c.SLJIT_FR0, 0)
+            else:
+                Machine\transfer\load(cptr d\kind right c.SLJIT_R1)
+                c.sljit_emit_op1(cptr, Machine\class_of\field(d\kind), c.SLJIT_MEM1(c.SLJIT_R0), 0, c.SLJIT_R1, 0)
+            return: 0
+        constant:
+            if: d\kind = Delivery\kind\address
+                c.sljit_emit_op1(cptr, c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) d\target))
+            else:
+                if: d\kind = Delivery\kind\f64
+                    bits :ulonglong d\bits
+                    value :double 0.0
+                    Memory\destination_source_count\copy(@value @bits 8U)
+                    c.sljit_emit_fset64(cptr, c.SLJIT_FR0, value)
+                    Machine\transfer\save(cptr d\kind dest c.SLJIT_FR0)
+                    return: 0
+                if: d\kind = Delivery\kind\f32
+                    bits :uint (cast: (uint) d\bits)
+                    value :float 0.0f
+                    Memory\destination_source_count\copy(@value @bits 4U)
+                    c.sljit_emit_fset32(cptr, c.SLJIT_FR0, value)
+                    Machine\transfer\save(cptr d\kind dest c.SLJIT_FR0)
+                    return: 0
+                c.sljit_emit_op1(cptr, Machine\class_of\move(d\kind), c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) d\bits))
+            Machine\transfer\save(cptr d\kind dest c.SLJIT_R0)
+            return: 0
+        changed:
+            src :int d\operand_kind
+            dst :int d\kind
+            if: Machine\class_of\abi(src) = 0
+                return: Machine\refuse\form(d "unsupported conversion source")
+            if: Machine\class_of\fractional(src) != 0
+                Machine\transfer\load(cptr src left c.SLJIT_FR0)
+                if: Machine\class_of\fractional(dst) != 0
+                    if: src != dst
+                        c.sljit_emit_fop1(cptr, c.SLJIT_CONV_F64_FROM_F32 | Machine\class_of\narrow(dst), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0)
+                    Machine\transfer\save(cptr dst dest c.SLJIT_FR0)
+                    return: 0
+                if: Machine\class_of\is_signed(dst) = 0
+                    return: Machine\refuse\form(d "a floating conversion to unsigned needs a range decision")
+                op :int c.SLJIT_CONV_SW_FROM_F64
+                if: Machine\class_of\small(dst) != 0
+                    op := c.SLJIT_CONV_S32_FROM_F64
+                c.sljit_emit_fop1(cptr, op | Machine\class_of\narrow(src), c.SLJIT_R0, 0, c.SLJIT_FR0, 0)
+            else:
+                Machine\transfer\load(cptr src left c.SLJIT_R0)
+                if: Machine\class_of\fractional(dst) != 0
+                    op :int c.SLJIT_CONV_F64_FROM_SW
+                    if: Machine\class_of\is_signed(src) = 0
+                        op := c.SLJIT_CONV_F64_FROM_UW
+                    if: Machine\class_of\small(src) != 0
+                        op := c.SLJIT_CONV_F64_FROM_S32
+                        if: Machine\class_of\is_signed(src) = 0
+                            op := c.SLJIT_CONV_F64_FROM_U32
+                    c.sljit_emit_fop1(cptr, op | Machine\class_of\narrow(dst), c.SLJIT_FR0, 0, c.SLJIT_R0, 0)
+                    Machine\transfer\save(cptr dst dest c.SLJIT_FR0)
+                    return: 0
+                if: Machine\class_of\small(src) != 0 && Machine\class_of\small(dst) = 0
+                    ext :int c.SLJIT_MOV_U32
+                    if: Machine\class_of\is_signed(src) != 0
+                        ext := c.SLJIT_MOV_S32
+                    c.sljit_emit_op1(cptr, ext, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                if: Machine\class_of\small(src) = 0 && Machine\class_of\small(dst) != 0
+                    c.sljit_emit_op1(cptr, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+            Machine\transfer\save(cptr dst dest c.SLJIT_R0)
+            return: 0
+    ---
+    comparison:
+        op :int
+        signed_input :int
+        fractional :int
+        return: int
+        predicate:
+            if: op = Delivery\operation\equal
+                if: fractional != 0
+                    return: c.SLJIT_ORDERED_EQUAL
+                return: c.SLJIT_EQUAL
+            if: op = Delivery\operation\unequal
+                if: fractional != 0
+                    return: c.SLJIT_UNORDERED_OR_NOT_EQUAL
+                return: c.SLJIT_NOT_EQUAL
+            if: op = Delivery\operation\less
+                if: fractional != 0
+                    return: c.SLJIT_ORDERED_LESS
+                if: signed_input != 0
+                    return: c.SLJIT_SIG_LESS
+                return: c.SLJIT_LESS
+            if: op = Delivery\operation\less_equal
+                if: fractional != 0
+                    return: c.SLJIT_ORDERED_LESS_EQUAL
+                if: signed_input != 0
+                    return: c.SLJIT_SIG_LESS_EQUAL
+                return: c.SLJIT_LESS_EQUAL
+            if: op = Delivery\operation\greater
+                if: fractional != 0
+                    return: c.SLJIT_ORDERED_GREATER
+                if: signed_input != 0
+                    return: c.SLJIT_SIG_GREATER
+                return: c.SLJIT_GREATER
+            if: op = Delivery\operation\greater_equal
+                if: fractional != 0
+                    return: c.SLJIT_ORDERED_GREATER_EQUAL
+                if: signed_input != 0
+                    return: c.SLJIT_SIG_GREATER_EQUAL
+                return: c.SLJIT_GREATER_EQUAL
+            return: -1
+    ---
+    calculate:
+        cptr :@
+        d :@Decision
+        int: kind left right dest
+        return: int
+        truth:
+            condition :int Machine\comparison\predicate(d\op, Machine\class_of\is_signed(kind), Machine\class_of\fractional(kind))
+            if: condition < 0
+                return: 0
+            yes :@ 0
+            if: Machine\class_of\fractional(kind) != 0
+                yes := c.sljit_emit_fcmp(cptr, condition | Machine\class_of\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            else:
+                if: Machine\class_of\small(kind) != 0
+                    condition := condition | c.SLJIT_32
+                yes := c.sljit_emit_cmp(cptr, condition, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+            c.sljit_emit_op1(cptr, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+            done :@ c.sljit_emit_jump(cptr, c.SLJIT_JUMP)
+            label_yes :@ c.sljit_emit_label(cptr)
+            if: yes = 0 || label_yes = 0
+                return: 1
+            c.sljit_set_label(yes, label_yes)
+            c.sljit_emit_op1(cptr, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 1)
+            label_done :@ c.sljit_emit_label(cptr)
+            if: done = 0 || label_done = 0
+                return: 1
+            c.sljit_set_label(done, label_done)
+            Machine\transfer\save(cptr Delivery\kind\i32 dest c.SLJIT_R0)
+            return: 1
+        decimal_op:
+            Machine\transfer\load(cptr kind left c.SLJIT_FR0)
+            narrow :int Machine\class_of\narrow(kind)
+            if: d\op = Delivery\operation\negate
+                c.sljit_emit_fop1(cptr, c.SLJIT_NEG_F64 | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR0, 0)
+            else:
+                Machine\transfer\load(cptr kind right c.SLJIT_FR1)
+                if: truth() != 0
+                    return: 0
+                op :int -1
+                if: d\op = Delivery\operation\plus
+                    op := c.SLJIT_ADD_F64
+                if: d\op = Delivery\operation\minus
+                    op := c.SLJIT_SUB_F64
+                if: d\op = Delivery\operation\times
+                    op := c.SLJIT_MUL_F64
+                if: d\op = Delivery\operation\divide
+                    op := c.SLJIT_DIV_F64
+                if: op < 0
+                    return: Machine\refuse\form(d "unsupported floating operation")
+                c.sljit_emit_fop2(cptr, op | narrow, c.SLJIT_FR0, 0, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            Machine\transfer\save(cptr kind dest c.SLJIT_FR0)
+            return: 0
+        # The zero test has already branched to the handler. Do not let the
+        # platform trap on signed MIN / -1. Negation keeps the required low bits.
+        quotient:
+            mode :int 0
+            if: Machine\class_of\small(kind) != 0
+                mode := c.SLJIT_32
+            if: Machine\class_of\is_signed(kind) != 0
+                plain :@ c.sljit_emit_cmp(cptr, c.SLJIT_NOT_EQUAL | mode, c.SLJIT_R1, 0, c.SLJIT_IMM, -1)
+                c.sljit_emit_op2(cptr, c.SLJIT_SUB | mode, c.SLJIT_R0, 0, c.SLJIT_IMM, 0, c.SLJIT_R0, 0)
+                c.sljit_emit_op1(cptr, Machine\class_of\move(kind), c.SLJIT_R1, 0, c.SLJIT_IMM, 0)
+                end_div :@ c.sljit_emit_jump(cptr, c.SLJIT_JUMP)
+                label_plain :@ c.sljit_emit_label(cptr)
+                if: plain = 0 || label_plain = 0
+                    return: Machine\refuse\resources(d "cannot complete division")
+                c.sljit_set_label(plain, label_plain)
+                c.sljit_emit_op0(cptr, c.SLJIT_DIVMOD_SW | mode)
+                label_end_div :@ c.sljit_emit_label(cptr)
+                if: end_div = 0 || label_end_div = 0
+                    return: Machine\refuse\resources(d "cannot complete division")
+                c.sljit_set_label(end_div, label_end_div)
+            else:
+                c.sljit_emit_op0(cptr, c.SLJIT_DIVMOD_UW | mode)
+            if: d\op = Delivery\operation\remainder
+                Machine\transfer\save(cptr kind dest c.SLJIT_R1)
+            else:
+                Machine\transfer\save(cptr kind dest c.SLJIT_R0)
+            return: 0
+        integer_op:
+            mode :int 0
+            if: Machine\class_of\small(kind) != 0
+                mode := c.SLJIT_32
+            Machine\transfer\load(cptr kind left c.SLJIT_R0)
+            if: d\op = Delivery\operation\negate
+                c.sljit_emit_op2(cptr, c.SLJIT_SUB | mode, c.SLJIT_R0, 0, c.SLJIT_IMM, 0, c.SLJIT_R0, 0)
+            else:
+                if: d\op = Delivery\operation\complement
+                    c.sljit_emit_op2(cptr, c.SLJIT_XOR | mode, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, -1)
+                else:
+                    Machine\transfer\load(cptr kind right c.SLJIT_R1)
+                    if: truth() != 0
+                        return: 0
+                    if: d\op = Delivery\operation\divide || d\op = Delivery\operation\remainder
+                        return: quotient()
+                    op :int -1
+                    if: d\op = Delivery\operation\plus
+                        op := c.SLJIT_ADD
+                    if: d\op = Delivery\operation\minus
+                        op := c.SLJIT_SUB
+                    if: d\op = Delivery\operation\times
+                        op := c.SLJIT_MUL
+                    if: d\op = Delivery\operation\bits_and
+                        op := c.SLJIT_AND
+                    if: d\op = Delivery\operation\bits_or
+                        op := c.SLJIT_OR
+                    if: d\op = Delivery\operation\bits_xor
+                        op := c.SLJIT_XOR
+                    if: d\op = Delivery\operation\shift_left
+                        op := c.SLJIT_SHL
+                    if: d\op = Delivery\operation\shift_right
+                        op := c.SLJIT_LSHR
+                        if: Machine\class_of\is_signed(kind) != 0
+                            op := c.SLJIT_ASHR
+                    if: op < 0
+                        return: Machine\refuse\form(d "unsupported integer operation")
+                    c.sljit_emit_op2(cptr, op | mode, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+            Machine\transfer\save(cptr kind dest c.SLJIT_R0)
+            return: 0
+    ---
+    session:
+        s :@Session
+        clear:
+            if: s\compiler != 0
+                c.sljit_free_compiler(s\compiler)
+            Memory\address\free(s\kinds)
+            Memory\address\free(s\heads)
+            s\heads := 0
+            s\compiler := 0
+            s\kinds := 0
+    ---
+    signature:
+        s :@Session
+        d :@Decision
+        int: first count result opening
+        return: int
+        apply:
+            if: count < 0 || count > 4 || (d\takes & 6) != 0
+                return: Machine\refuse\form(d "a wrapper is required for this ABI")
+            cls :int Machine\class_of\abi(result)
+            if: result != 0 && cls = 0
+                return: Machine\refuse\form(d "unsupported native result")
+            shape :int c.SLJIT_ARG_RETURN(cls)
+            i :int 0
+            while: i < count
+                k :int (s\kinds)[first + i]
+                cls :int Machine\class_of\abi(k)
+                if: cls = 0
+                    return: Machine\refuse\form(d "unsupported argument class or integer wider than a word")
+                if: opening != 0 && Machine\class_of\fractional(k) = 0
+                    cls := cls | c.SLJIT_ARG_TYPE_SCRATCH_REG
+                shape := shape | c.SLJIT_ARG_VALUE(cls, i + 1)
+                i += 1
+            if: opening != 0
+                if: c.sljit_emit_enter(s\compiler, 0, shape, 4 | c.SLJIT_ENTER_FLOAT(4), 0, 8 * 96) != 0
+                    return: Machine\refuse\resources(d "cannot enter the native frame")
+            i := 0
+            integer :int 0
+            floating :int 0
+            while: i < count
+                k :int (s\kinds)[first + i]
+                reg :int 0
+                if: Machine\class_of\fractional(k) != 0
+                    reg := c.SLJIT_FR(floating)
+                    floating += 1
+                else:
+                    reg := c.SLJIT_R(integer)
+                    integer += 1
+                if: opening != 0
+                    Machine\transfer\save(s\compiler k i reg)
+                else:
+                    Machine\transfer\load(s\compiler k (first + i) reg)
+                i += 1
+            if: opening = 0
+                if: d\target != 0
+                    c.sljit_emit_icall(s\compiler, c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) d\target))
+                else:
+                    c.sljit_emit_icall(s\compiler, c.SLJIT_CALL, shape, c.SLJIT_MEM1(c.SLJIT_SP), 8 * (first - 1))
+                s\top := first - (cast: (int) (d\target = 0))
+                if: result != 0
+                    if: Machine\class_of\fractional(result) != 0
+                        Machine\transfer\save(s\compiler result s\top c.SLJIT_FR0)
+                    else:
+                        Machine\transfer\save(s\compiler result s\top c.SLJIT_R0)
+                    (s\kinds)[s\top] := result
+                    s\top += 1
+            return: 0
+    ---
+    pending:
+        s :@Session
+        index :int
+        label :@
+        bind:
+            i :int 0
+            while: i < s\used
+                if: (s\targets)[i] = index
+                    c.sljit_set_label((s\exits)[i], label)
+                    s\used -= 1
+                    (s\exits)[i] := (s\exits)[s\used]
+                    (s\targets)[i] := (s\targets)[s\used]
+                else:
+                    i += 1
+    ---
+    event:
+        s :@Session
+        action :int
+        d :@Decision
+        return: int
+        begin:
+            if: s\compiler != 0
+                return: Machine\refuse\form(d "a method is already open")
+            d\candidate := 0
+            d\reason := 0
+            if: d\arity < 0 || d\arity > 4 || (d\takes & 6) != 0
+                return: Machine\refuse\form(d "unsupported method ABI")
+            s\result := d\kind
+            if: d\depth != 0
+                s\result := Delivery\kind\address
+            s\arity := d\arity
+            s\top := 32
+            s\parameters := 0
+            s\nesting := 0
+            s\returned := 0
+            s\kinds := (cast: (@int) Memory\count_size\allocate(416U sizeof(int)))
+            s\heads := (cast: (@@) Memory\count_size\allocate(192U sizeof(@)))
+            s\compiler := c.sljit_create_compiler(0)
+            if: s\compiler = 0 || s\kinds = 0 || s\heads = 0
+                Machine\session\clear(s)
+                return: Machine\refuse\resources(d "cannot create a native session")
+            s\frames := s\kinds + 96U
+            s\bases := s\frames + 64U
+            s\scopes := s\bases + 64U
+            s\bindings := s\scopes + 64U
+            s\targets := s\bindings + 64U
+            s\skipped := s\heads + 64U
+            s\exits := s\skipped + 64U
+            s\used := 0
+            return: 0
+        deliver:
+            if: action = Delivery\action\cancel
+                Machine\session\clear(s)
+                d\candidate := 0
+                return: 0
+            if: action = Delivery\action\begin
+                return: begin()
+            cptr :@ s\compiler
+            if: cptr = 0
+                return: Machine\refuse\form(d "no open method")
+            k :int d\kind
+            if: d\depth != 0
+                k := Delivery\kind\address
+            if: action = Delivery\action\parameter
+                if: d\position != s\parameters || s\parameters >= s\arity || d\binding != (cast: (size_t) s\parameters)
+                    return: Machine\refuse\form(d "parameters are in ABI order")
+                (s\kinds)[s\parameters] := k
+                s\parameters += 1
+                return: 0
+            if: action = Delivery\action\body
+                if: s\parameters != s\arity
+                    return: Machine\refuse\form(d "missing parameters")
+                s\parameters := -1
+                return: Machine\signature\apply(s d 0 s\arity s\result 1)
+            if: s\parameters != -1
+                return: Machine\refuse\form(d "incomplete header")
+            if: action = Delivery\action\finish
+                if: s\nesting != 0 || s\top != 32 || s\returned = 0 || s\used != 0
+                    return: Machine\refuse\form(d "incomplete body")
+                d\candidate := c.sljit_generate_code(cptr, 0, 0)
+                Machine\session\clear(s)
+                if: d\candidate = 0
+                    return: Machine\refuse\resources(d "SLJIT did not produce an entry")
+                return: 0
+            if: s\returned != 0
+                return: Machine\refuse\form(d "unexpected operation after return")
+            if: s\top >= 96 && (d\phase = Delivery\phase\leaf || d\phase = Delivery\phase\enter)
+                return: Machine\refuse\form(d "native expression stack full")
+            slot :int s\top
+            if: action = Delivery\action\place
+                if: d\binding >= 32U || (d\base != Delivery\base\argument && d\base != Delivery\base\instance && d\base != Delivery\base\local)
+                    return: Machine\refuse\form(d "unknown frame binding")
+                pos :int (cast: (int) d\binding)
+                if: d\base = Delivery\base\local && s\nesting > 0
+                    parent :int s\nesting - 1
+                    if: (s\frames)[parent] = Delivery\action\store && (s\bindings)[parent] = -1 && (s\bases)[parent] = slot
+                        (s\bindings)[parent] := pos
+                        return: 0
+                if: d\base = Delivery\base\instance
+                    if: (s\kinds)[pos] != Delivery\kind\address
+                        return: Machine\refuse\form(d "instance needs an address")
+                    Machine\operands\locate(cptr d pos 0 slot)
+                    k := Delivery\kind\address
+                else:
+                    if: (s\kinds)[pos] != k
+                        return: Machine\refuse\form(d "place has a different type")
+                    if: Machine\class_of\fractional(k) != 0
+                        Machine\transfer\load(cptr k pos c.SLJIT_FR0)
+                        Machine\transfer\save(cptr k slot c.SLJIT_FR0)
+                    else:
+                        Machine\transfer\load(cptr k pos c.SLJIT_R0)
+                        Machine\transfer\save(cptr k slot c.SLJIT_R0)
+                (s\kinds)[slot] := k
+                s\top += 1
+                return: 0
+            if: action = Delivery\action\literal
+                if: Machine\class_of\abi(k) = 0
+                    return: Machine\refuse\form(d "unrepresentable literal")
+                (s\kinds)[slot] := k
+                s\top += 1
+                return: Machine\operands\constant(cptr d 0 0 slot)
+            if: action = Delivery\action\exit_loop || action = Delivery\action\next_turn_of_loop
+                index :int s\nesting
+                while: index > 0
+                    index -= 1
+                    if: ((s\frames)[index] = Delivery\action\loop || (s\frames)[index] = Delivery\action\after) && (s\scopes)[index] = d\scope
+                        if: s\used >= 64
+                            return: Machine\refuse\form(d "too many pending loop exits")
+                        jump :@ c.sljit_emit_jump(cptr, c.SLJIT_JUMP)
+                        if: jump = 0
+                            return: Machine\refuse\resources(d "cannot jump from loop")
+                        if: action = Delivery\action\next_turn_of_loop && (s\frames)[index] = Delivery\action\loop
+                            c.sljit_set_label(jump, (s\heads)[index])
+                        else:
+                            (s\exits)[s\used] := jump
+                            (s\targets)[s\used] := index
+                            if: action = Delivery\action\next_turn_of_loop
+                                (s\targets)[s\used] := -1 - index
+                            s\used += 1
+                        return: 0
+                return: Machine\refuse\form(d "loop exit without target")
+            if: d\phase = Delivery\phase\enter
+                if: s\nesting >= 64
+                    return: Machine\refuse\form(d "native control stack full")
+                (s\frames)[s\nesting] := action
+                (s\bases)[s\nesting] := slot
+                level :int s\nesting
+                (s\bindings)[level] := -1
+                (s\scopes)[level] := d\scope
+                (s\skipped)[level] := 0
+                if: action = Delivery\action\local
+                    if: d\binding >= 32U || d\binding < (cast: (size_t) s\arity)
+                        return: Machine\refuse\form(d "invalid local")
+                    (s\bindings)[level] := (cast: (int) d\binding)
+                if: action = Delivery\action\loop || action = Delivery\action\after
+                    (s\heads)[level] := c.sljit_emit_label(cptr)
+                    if: (s\heads)[level] = 0
+                        return: Machine\refuse\resources(d "cannot enter loop")
+                s\nesting += 1
+                return: 0
+            if: s\nesting = 0 || (s\frames)[s\nesting - 1] != action
+                return: Machine\refuse\form(d "unbalanced native form")
+            level :int s\nesting - 1
+            split :int (cast: (int) (action = Delivery\action\condition || action = Delivery\action\check || action = Delivery\action\loop || action = Delivery\action\select_value))
+            logic :int (cast: (int) (action = Delivery\action\compute && (d\op = Delivery\operation\both || d\op = Delivery\operation\either)))
+            if: d\phase = Delivery\phase\between
+                if: action = Delivery\action\after
+                    if: slot != (s\bases)[level] || (s\skipped)[level] != 0
+                        return: Machine\refuse\form(d "invalid post-test loop body")
+                    test :@ c.sljit_emit_label(cptr)
+                    if: test = 0
+                        return: Machine\refuse\resources(d "cannot start loop test")
+                    (s\skipped)[level] := test
+                    Machine\pending\bind(s (-1 - level) test)
+                    return: 0
+                if: logic != 0
+                    at :int (s\bases)[level]
+                    if: slot != at + 1 || (s\kinds)[at] != Delivery\kind\i32
+                        return: Machine\refuse\form(d "expected a logical operand")
+                    cmp :int c.SLJIT_EQUAL
+                    if: d\op = Delivery\operation\either
+                        cmp := c.SLJIT_NOT_EQUAL
+                    (s\skipped)[level] := c.sljit_emit_cmp(cptr, cmp | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_SP), at * 8, c.SLJIT_IMM, 0)
+                    if: (s\skipped)[level] = 0
+                        return: Machine\refuse\resources(d "cannot skip the right operand")
+                    s\top := at
+                    return: 0
+                if: split = 0
+                    return: 0
+                base :int (s\bases)[level]
+                skip :@ (s\skipped)[level]
+                if: skip = 0
+                    if: slot != base + 1 || (s\kinds)[base] != Delivery\kind\i32
+                        return: Machine\refuse\form(d "expected a boolean test")
+                    (s\skipped)[level] := c.sljit_emit_cmp(cptr, c.SLJIT_EQUAL | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_SP), base * 8, c.SLJIT_IMM, 0)
+                else:
+                    if: action = Delivery\action\loop || slot != base + (cast: (int) (action = Delivery\action\select_value))
+                        return: Machine\refuse\form(d "unexpected branch")
+                    (s\skipped)[level] := c.sljit_emit_jump(cptr, c.SLJIT_JUMP)
+                    other :@ c.sljit_emit_label(cptr)
+                    if: other = 0
+                        return: Machine\refuse\resources(d "cannot enter alternate branch")
+                    c.sljit_set_label(skip, other)
+                if: (s\skipped)[level] = 0
+                    return: Machine\refuse\resources(d "cannot open branch")
+                s\top := base
+                return: 0
+            if: d\phase != Delivery\phase\close
+                return: Machine\refuse\form(d "unsupported phase")
+            s\nesting -= 1
+            first :int (s\bases)[s\nesting]
+            n :int slot - first
+            if: action = Delivery\action\after
+                if: n != 1 || (s\kinds)[first] != Delivery\kind\i32 || (s\skipped)[level] = 0
+                    return: Machine\refuse\form(d "missing loop test")
+                repeat :@ c.sljit_emit_cmp(cptr, c.SLJIT_NOT_EQUAL | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_SP), first * 8, c.SLJIT_IMM, 0)
+                done :@ c.sljit_emit_label(cptr)
+                if: repeat = 0 || done = 0
+                    return: Machine\refuse\resources(d "cannot close loop test")
+                c.sljit_set_label(repeat, (s\heads)[level])
+                Machine\pending\bind(s level done)
+                s\top := first
+                return: 0
+            if: logic != 0
+                if: n != 1 || (s\kinds)[first] != Delivery\kind\i32 || (s\skipped)[level] = 0
+                    return: Machine\refuse\form(d "missing logical operand")
+                mark :@ c.sljit_emit_label(cptr)
+                if: mark = 0
+                    return: Machine\refuse\resources(d "cannot finish logical operation")
+                c.sljit_set_label((s\skipped)[level], mark)
+                # Normalize the selected operand to 0 or 1, also on a skipped RHS.
+                c.sljit_emit_op2u(cptr, c.SLJIT_SUB32 | c.SLJIT_SET_Z, c.SLJIT_MEM1(c.SLJIT_SP), first * 8, c.SLJIT_IMM, 0)
+                c.sljit_emit_op_flags(cptr, c.SLJIT_MOV32, c.SLJIT_MEM1(c.SLJIT_SP), first * 8, c.SLJIT_NOT_ZERO)
+                return: 0
+            if: split != 0
+                if: (s\skipped)[level] = 0 || n != (cast: (int) (action = Delivery\action\select_value))
+                    return: Machine\refuse\form(d "unbalanced branch")
+                if: action = Delivery\action\loop
+                    back :@ c.sljit_emit_jump(cptr, c.SLJIT_JUMP)
+                    if: back = 0
+                        return: Machine\refuse\resources(d "cannot repeat loop")
+                    c.sljit_set_label(back, (s\heads)[level])
+                end_label :@ c.sljit_emit_label(cptr)
+                if: end_label = 0
+                    return: Machine\refuse\resources(d "cannot close branch")
+                c.sljit_set_label((s\skipped)[level], end_label)
+                if: action = Delivery\action\loop
+                    Machine\pending\bind(s level end_label)
+                return: 0
+            if: action = Delivery\action\copy
+                if: n != 2 || (s\kinds)[first] != Delivery\kind\address || (s\kinds)[first + 1] != Delivery\kind\address
+                    return: Machine\refuse\form(d "copy needs two addresses")
+                Machine\transfer\load(cptr Delivery\kind\address first c.SLJIT_R0)
+                Machine\transfer\load(cptr Delivery\kind\address (first + 1) c.SLJIT_R1)
+                c.sljit_emit_op1(cptr, c.SLJIT_MOV, c.SLJIT_R2, 0, c.SLJIT_IMM, d\span)
+                signature :int c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P, 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P, 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_W, 3)
+                target :@ (cast: (@) @(Memory\destination_source_count\move))
+                c.sljit_emit_icall(cptr, c.SLJIT_CALL, signature, c.SLJIT_IMM, (cast: (size_t) target))
+                s\top := first
+                return: 0
+            if: action = Delivery\action\store && n = 2 && (s\kinds)[first] = Delivery\kind\address
+                if: k = 0 || k != (s\kinds)[first + 1]
+                    return: Machine\refuse\form(d "field width mismatch")
+                s\top := first
+                return: Machine\operands\write_at(cptr d first (first + 1) 0)
+            if: action = Delivery\action\local || action = Delivery\action\store
+                target :int (s\bindings)[level]
+                if: n != 1 || target < 0
+                    return: Machine\refuse\form(d "expected one local value")
+                kind :int (s\kinds)[first]
+                if: action = Delivery\action\store && (s\kinds)[target] != kind
+                    return: Machine\refuse\form(d "local assignment type mismatch")
+                (s\kinds)[target] := kind
+                reg :int c.SLJIT_R0
+                if: Machine\class_of\fractional(kind) != 0
+                    reg := c.SLJIT_FR0
+                Machine\transfer\load(cptr kind first reg)
+                Machine\transfer\save(cptr kind target reg)
+                s\top := first
+                return: 0
+            if: action = Delivery\action\call
+                indirect :int (cast: (int) (d\target = 0))
+                if: n != d\arity + indirect || (indirect != 0 && (s\kinds)[first] != Delivery\kind\address)
+                    return: Machine\refuse\form(d "invalid callee or actuals")
+                return: Machine\signature\apply(s d (first + indirect) d\arity k 0)
+            if: action = Delivery\action\give
+                if: n != 1 || (s\kinds)[first] != s\result
+                    return: Machine\refuse\form(d "wrong return shape")
+                c.sljit_emit_return(cptr, Machine\class_of\move(s\result), c.SLJIT_MEM1(c.SLJIT_SP), first * 8)
+                if: s\nesting = 0
+                    s\returned := 1
+                s\top := first
+                return: 0
+            if: action = Delivery\action\effect
+                s\top := first
+                return: 0
+            if: n < 1 || n > 2 || Machine\class_of\abi(k) = 0
+                return: Machine\refuse\form(d "operand count or type")
+            src :int (s\kinds)[first]
+            s\top := first + 1
+            (s\kinds)[first] := k
+            if: action = Delivery\action\convert && n = 1 && src = d\operand_kind
+                return: Machine\operands\changed(cptr d first 0 first)
+            if: action = Delivery\action\read && n = 1 && src = Delivery\kind\address
+                return: Machine\operands\read_at(cptr d first 0 first)
+            if: action = Delivery\action\compute
+                unary :int (cast: (int) (d\op = Delivery\operation\negate || d\op = Delivery\operation\complement))
+                if: n + unary != 2 || (n = 2 && (s\kinds)[first + 1] != src)
+                    return: Machine\refuse\form(d "incompatible operands")
+                if: Machine\class_of\fractional(src) != 0
+                    return: Machine\calculate\decimal_op(cptr d src first (first + 1) first)
+                return: Machine\calculate\integer_op(cptr d src first (first + 1) first)
+            if: action = Delivery\action\member && n = 2 && src = Delivery\kind\address && (s\kinds)[first + 1] = src && k = src
+                rc :int Machine\operands\matched(cptr d first (first + 1) first)
+                if: rc != 0
+                    return: rc
+                return: Machine\operands\read_at(cptr d first 0 first)
+            if: action = Delivery\action\index && n = 2 && src = Delivery\kind\address && (s\kinds)[first + 1] = Delivery\kind\word && k = src
+                return: Machine\operands\element(cptr d first (first + 1) first)
+            return: Machine\refuse\form(d "unsupported native construct")
+    ---
+    receive:
+        context :@
+        action :int
+        d :@Decision
+        return: int
+        take:
+            s :@Session (cast: (@Session) context)
+            if: s = 0
+                return: Machine\refuse\form(d "missing session")
+            rc :int Machine\event\deliver(s action d)
+            if: rc = 0 && s\compiler != 0 && c.sljit_get_compiler_error(s\compiler) != 0
+                return: Machine\refuse\resources(d "SLJIT refused an instruction")
+            return: rc

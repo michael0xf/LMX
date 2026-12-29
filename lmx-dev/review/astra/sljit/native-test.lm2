@@ -1,0 +1,361 @@
+include: "<stdlib.h>"
+
+# Hand the receiver one nested decision at a time. The expected values come
+# from ordinary L2 methods compiled with this driver. No input graph is needed.
+NativeABI:
+    pair:
+        int: a b
+        return: int
+        arithmetic:
+            return: (a - b) * (a + b)
+        first:
+            return: 7 * a - 3 * b
+        second:
+            return: b - 2 * a
+    ---
+    Pair :: @pair
+    wide:
+        longlong: a b
+        return: longlong
+        sum:
+            return: a + b
+    ---
+    Wide :: @wide
+    ---
+    mixed:
+        a :int
+        b :double
+        return: double
+        product:
+            return: (cast: (double) a) * b
+    ---
+    Mixed :: @mixed
+    ---
+    indirect:
+        fn :@Pair
+        int: a b
+        return: int
+    Indirect :: @indirect
+    ---
+    instance:
+        base :@int
+        return: int
+    Instance :: @instance
+    ---
+    cell:
+        slots :@@
+        map :@size_t
+        return: @
+    Cell :: @cell
+    ---
+
+NativeTest:
+    import: @Delivery @NativeABI
+    state:
+        status :int 0
+    # Keep failure local to one emission. A refused method is cancelled
+    # without ever replacing or freeing a previously accepted entry point.
+    signal:
+        int: action phase kind position
+        send:
+            if: NativeTest\state\status = 0
+                d :@Decision (cast: (@Decision) @(Delivery\Decision))
+                port :@Port (cast: (@Port) @(Delivery\Port))
+                d\node := (cast: (@) @(NativeTest\state\status))
+                d\phase := phase
+                d\kind := kind
+                d\position := position
+                NativeTest\state\status := Delivery\send\to(port action d)
+    ---
+    param:
+        int: pos kind
+        add:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\binding := (cast: (size_t) pos)
+            NativeTest\signal\send(Delivery\action\parameter 0 kind pos)
+    ---
+    method:
+        int: result n a b c
+        start:
+            NativeTest\state\status := 0
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\candidate := 0
+            d\reason := 0
+            d\target := 0
+            d\op := 0
+            d\operand_kind := 0
+            d\binding := 0U
+            d\base := 0
+            d\offset := 0U
+            d\ordinal := 0U
+            d\arity := n
+            NativeTest\signal\send(Delivery\action\begin 0 result 0)
+            if: n > 0
+                NativeTest\param\add(0 a)
+            if: n > 1
+                NativeTest\param\add(1 b)
+            if: n > 2
+                NativeTest\param\add(2 c)
+            NativeTest\signal\send(Delivery\action\body 0 0 0)
+            NativeTest\signal\send(Delivery\action\give Delivery\phase\enter 0 0)
+    ---
+    end:
+        return: @
+        entry:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            NativeTest\signal\send(Delivery\action\give Delivery\phase\close 0 0)
+            NativeTest\signal\send(Delivery\action\finish 0 0 0)
+            if: NativeTest\state\status != 0
+                port :@Port (cast: (@Port) @(Delivery\Port))
+                Delivery\send\to(port Delivery\action\cancel d)
+                return: 0
+            return: d\candidate
+    ---
+    arg:
+        int: pos kind
+        value:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\base := Delivery\base\argument
+            d\binding := (cast: (size_t) pos)
+            d\offset := 0U
+            NativeTest\signal\send(Delivery\action\place 0 kind 0)
+    ---
+    expr:
+        int: phase op kind
+        binary:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\op := op
+            d\operand_kind := kind
+            NativeTest\signal\send(Delivery\action\compute phase kind 1)
+    ---
+    part:
+        op :int
+        integers:
+            k :int Delivery\kind\i32
+            NativeTest\expr\binary(Delivery\phase\enter op k)
+            NativeTest\arg\value(0 k)
+            NativeTest\expr\binary(Delivery\phase\between op k)
+            NativeTest\arg\value(1 k)
+            NativeTest\expr\binary(Delivery\phase\close op k)
+    ---
+    tests:
+        return: int
+        high:
+            k :int Delivery\kind\i64
+            NativeTest\method\start(k 2 k k 0)
+            NativeTest\expr\binary(1 Delivery\operation\plus k)
+            NativeTest\arg\value(0 k)
+            NativeTest\expr\binary(2 Delivery\operation\plus k)
+            NativeTest\arg\value(1 k)
+            NativeTest\expr\binary(3 Delivery\operation\plus k)
+            code :@ NativeTest\end\entry()
+            if: sizeof(@) = 4U
+                if: code != 0 || NativeTest\state\status != 15
+                    return: 81
+                return: 0
+            if: code = 0
+                return: 82
+            fn :@Wide code
+            answer :longlong fn(8589934591LL 4294967298LL)
+            c.sljit_free_code(code, 0)
+            if: answer != NativeABI\wide\sum(8589934591LL 4294967298LL)
+                return: 83
+            return: 0
+        arithmetic:
+            k :int Delivery\kind\i32
+            NativeTest\method\start(k 2 k k 0)
+            NativeTest\expr\binary(Delivery\phase\enter Delivery\operation\times k)
+            NativeTest\part\integers(Delivery\operation\minus)
+            NativeTest\expr\binary(Delivery\phase\between Delivery\operation\times k)
+            NativeTest\part\integers(Delivery\operation\plus)
+            NativeTest\expr\binary(Delivery\phase\close Delivery\operation\times k)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 11
+            fn :@Pair code
+            first :int fn(-33, 4)
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            port :@Port (cast: (@Port) @(Delivery\Port))
+            d\candidate := 0
+            d\reason := 0
+            d\arity := 5
+            NativeTest\signal\send(Delivery\action\begin 0 k 0)
+            refused :int (cast: (int) (NativeTest\state\status = 15 && d\reason != 0 && d\candidate = 0))
+            Delivery\send\to(port Delivery\action\cancel d)
+            again :int fn(7, -11)
+            c.sljit_free_code(code, 0)
+            if: first != NativeABI\pair\arithmetic(-33, 4)
+                return: 12
+            if: refused = 0
+                return: 13
+            if: again != NativeABI\pair\arithmetic(7, -11)
+                return: 14
+            return: 0
+        convert:
+            k :int Delivery\kind\f64
+            NativeTest\method\start(k 2 Delivery\kind\i32 k 0)
+            NativeTest\expr\binary(Delivery\phase\enter Delivery\operation\times k)
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\operand_kind := Delivery\kind\i32
+            NativeTest\signal\send(Delivery\action\convert Delivery\phase\enter k 0)
+            NativeTest\arg\value(0 Delivery\kind\i32)
+            d\operand_kind := Delivery\kind\i32
+            NativeTest\signal\send(Delivery\action\convert Delivery\phase\close k 0)
+            NativeTest\expr\binary(Delivery\phase\between Delivery\operation\times k)
+            NativeTest\arg\value(1 k)
+            NativeTest\expr\binary(Delivery\phase\close Delivery\operation\times k)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 21
+            fn :@Mixed code
+            negative :double fn(-33, 1.5)
+            exact :double fn(16777217, -0.5)
+            c.sljit_free_code(code, 0)
+            if: negative != NativeABI\mixed\product(-33, 1.5) || exact != NativeABI\mixed\product(16777217, -0.5)
+                return: 22
+            return: 0
+        calls:
+            target :@ (cast: (@) @(NativeABI\pair\first))
+            code :@ NativeTest\invoke\make(target 0)
+            if: code = 0
+                return: 31
+            direct :@Pair code
+            answer :int direct(13, -7)
+            c.sljit_free_code(code, 0)
+            if: answer != NativeABI\pair\first(13, -7)
+                return: 32
+            code := NativeTest\invoke\make(0 1)
+            if: code = 0
+                return: 33
+            dynamic :@Indirect code
+            a :int dynamic(@(NativeABI\pair\first), 19, -5)
+            b :int dynamic(@(NativeABI\pair\second), 19, -5)
+            c.sljit_free_code(code, 0)
+            if: a != NativeABI\pair\first(19, -5) || b != NativeABI\pair\second(19, -5)
+                return: 34
+            return: 0
+        bases:
+            k :int Delivery\kind\i32
+            NativeTest\method\start(k 1 Delivery\kind\address 0 0)
+            NativeTest\signal\send(Delivery\action\read Delivery\phase\enter k 0)
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\base := Delivery\base\instance
+            d\binding := 0U
+            d\offset := 2U * sizeof(int)
+            NativeTest\signal\send(Delivery\action\place 0 Delivery\kind\address 0)
+            NativeTest\signal\send(Delivery\action\read Delivery\phase\close k 0)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 41
+            read :@Instance code
+            values :@int (cast: (@int) c.calloc(6U, sizeof(int)))
+            ok :int 0
+            if: values != 0
+                values[2] := -17
+                values[5] := 922
+                ok := (cast: (int) (read(values) = values[2] && read(values + 3U) = values[5]))
+                values[2] := 51
+                if: read(values) != values[2]
+                    ok := 0
+                c.free(values)
+            c.sljit_free_code(code, 0)
+            if: ok = 0
+                return: 42
+            return: 0
+        members:
+            k :int Delivery\kind\address
+            NativeTest\method\start(k 2 k k 0)
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\ordinal := 1U
+            NativeTest\signal\send(Delivery\action\member Delivery\phase\enter k 0)
+            NativeTest\arg\value(0 k)
+            NativeTest\signal\send(Delivery\action\member Delivery\phase\between k 1)
+            NativeTest\arg\value(1 k)
+            NativeTest\signal\send(Delivery\action\member Delivery\phase\close k 0)
+            code :@ NativeTest\end\entry()
+            if: code = 0
+                return: 51
+            select :@Cell code
+            cells :@@ (cast: (@@) c.calloc(3U, sizeof(@)))
+            map :@size_t (cast: (@size_t) c.calloc(3U, sizeof(size_t)))
+            ok :int 0
+            if: cells != 0 && map != 0
+                cells[0] := (cast: (@) map)
+                cells[1] := (cast: (@) (map + 1U))
+                cells[2] := (cast: (@) (map + 2U))
+                map[0] := 1U
+                map[1] := 2U
+                ok := (cast: (int) (select(cells 0) = cells[1] && select(cells map) = cells[map[1]]))
+                map[1] := 0U
+                if: select(cells map) != cells[map[1]]
+                    ok := 0
+                ---
+            c.free(cells)
+            c.free(map)
+            c.sljit_free_code(code, 0)
+            if: ok = 0
+                return: 52
+            return: 0
+    ---
+    call:
+        target :@
+        int: phase pos
+        part:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\target := target
+            d\arity := 2
+            NativeTest\signal\send(Delivery\action\call phase Delivery\kind\i32 pos)
+    ---
+    invoke:
+        target :@
+        skip :int
+        return: @
+        make:
+            k :int Delivery\kind\i32
+            if: skip = 0
+                NativeTest\method\start(k 2 k k 0)
+            else:
+                NativeTest\method\start(k 3 Delivery\kind\address k k)
+            NativeTest\call\part(target Delivery\phase\enter 0)
+            if: skip != 0
+                NativeTest\arg\value(0 Delivery\kind\address)
+                NativeTest\call\part(target Delivery\phase\between 1)
+            NativeTest\arg\value(skip k)
+            NativeTest\call\part(target Delivery\phase\between skip + 1)
+            NativeTest\arg\value(skip + 1 k)
+            NativeTest\call\part(target Delivery\phase\close 0)
+            return: NativeTest\end\entry()
+    ---
+    return: int
+    run:
+        port :@Port (cast: (@Port) @(Delivery\Port))
+        port\context := (cast: (@Machine\Session) @(Machine\Session))
+        port\accept := (cast: (@) @(Machine\receive\take))
+        status :int NativeTest\tests\arithmetic()
+        if: status = 0
+            status := NativeTest\tests\convert()
+        if: status = 0
+            status := NativeTest\tests\calls()
+        if: status = 0
+            status := NativeTest\tests\bases()
+        if: status = 0
+            status := NativeTest\tests\members()
+        if: status = 0
+            status := BranchTest\run()
+        if: status = 0
+            status := BranchTest\choice()
+        if: status = 0
+            status := BranchTest\post_test()
+        if: status = 0
+            status := BranchTest\division\run(Delivery\operation\divide)
+        if: status = 0
+            status := BranchTest\division\run(Delivery\operation\remainder)
+        if: status = 0
+            status := BranchTest\division\guarded_right(Delivery\operation\both)
+        if: status = 0
+            status := BranchTest\division\guarded_right(Delivery\operation\either)
+        if: status = 0
+            status := BranchTest\overlap()
+        if: status = 0
+            status := NativeTest\tests\high()
+        return: status

@@ -25,11 +25,6 @@ body = one(body, head, head + '            # the arena of this translation alone
 body = one(body, 'Translator\\arena_bytes_count_name_out_out_to_int\\read(arena ', 'Translator\\arena_bytes_count_name_out_out_to_int\\read(work ', 4)
 body = one(body, 'NativeThunks\\write(arena := arena,', 'NativeThunks\\write(arena := work,')
 body = one(body, 'L1Unit\\write(arena := arena,', 'L1Unit\\write(arena := work,')
-# the walk notes the free names in the graph's arena, and the print asks them of its own: without this no definition is marked free and the whole kernel is
-# translated anew (sonnet, 29 December, by the two C texts)
-at = body.rfind('\n', 0, body.index('L1Unit\\write(arena := work,')) + 1
-indent = body[at:len(body) - len(body[at:].lstrip(' '))]
-body = body[:at] + indent + 'work\\free_names := arena\\free_names\n' + body[at:]
 # the node a refusal names is carried into the answer
 named = body.count('refused(arena made detail culprit)')
 if named == 0:
@@ -57,8 +52,19 @@ s = one(s, '''                    return: Translator\\arena_made_declarations_me
 ''')
 
 # fifth's method of T1 is called where it stands in the tree; without T1 the same is done here (the fields, the two tables behind, natives and reserves chained)
-shared = 'behind:' in (folder / 'message.lm2').read_text(encoding='utf-8')
+m = folder / 'message.lm2'
+message = m.read_bytes().decode('utf-8')
+shared = 'behind:' in message
 if shared:
+    # the two facts go into the method itself (opus, 29 December)
+    mark = 'own\\bigint_written := owner\\bigint_written\n'
+    at = message.index(mark, message.index('behind:')) + len(mark)
+    facts = '''                # what the walk noted as free names, and the operators the actor registered: a text read in the second arena takes them, a print from it too
+                made\\free_names := arena\\free_names
+                if: owner\\operators != 0 && own\\operators != 0
+                    (own\\operators)@ := (owner\\operators)@
+'''
+    m.write_bytes((message[:at] + facts + message[at:]).encode('utf-8'))
     opened = '''                made :@KernelArena Message\\arena_to_ref_KernelArena\\behind(arena)
                 return: made
 '''
@@ -80,6 +86,10 @@ else:
                 own\\decimal_written := owner\\decimal_written
                 own\\real_written := owner\\real_written
                 own\\bigint_written := owner\\bigint_written
+                # what the walk noted as free names, and the operators the actor registered: a text read in the second arena takes them, a print from it too
+                made\\free_names := arena\\free_names
+                if: owner\\operators != 0 && own\\operators != 0
+                    (own\\operators)@ := (owner\\operators)@
                 if: Names\\arena_next_to_int\\fronted(made (cast: (@KernelLmx) (owner\\names)@) (cast: (@KernelLmx) (owner\\spellings_index)@)) != 0
                     Arena\\arena\\release(made)
                     return: 0

@@ -42,5 +42,8 @@ graph (0.66 stays), names are still looked up and bound, and forward references 
 Cheaper wins the same profile shows, independent of A: `met` asks the page index «is this the builder's» for every record of an appended text (`held_value`, 0.19 G; a range check with
 the builder's arena in one chunk); making a Structure (0.45 G in `Graph\arena_parent_count\create`, which the Reader and the Builder pay too).
 
+Other large self costs of the same profile, not yet looked at (of the whole start, Reader and Builder included, so places to look, not savings): `Names\arena_slot_lookup` 0.80 G;
+`Records\value\type_of` 0.49; the arena's two allocation forms 0.74; the hash of a spelling 0.37; `Types\arena_to_ref_lmx\structure` and `\characters` 0.53; `memset` 0.25.
+
 **To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
 forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

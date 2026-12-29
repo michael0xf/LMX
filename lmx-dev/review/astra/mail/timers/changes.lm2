@@ -1,0 +1,77 @@
+# Exercise both sides of a shortened interval, a change of parent, and the stub above R0.
+TimerChanges:
+    import: @layout
+    return: int
+    run:
+        root :@KernelLmx Thread\ref_lmx\current()
+        house :@KernelArena Thread\item_to_ref_KernelArena\arena(root)
+        common :@KernelArena Types\arena_to_ref_KernelArena\canonical(house)
+        home :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+        next_home :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+        local :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+        if: home = 0 || next_home = 0 || local = 0
+            return: 1
+        parent :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), 5000U)
+        other :@KernelLmx Thread\arena_graph_limit\create(next_home, Graph\arena_parent_count\create(next_home 0 0U), 1200U)
+        child :@KernelLmx Thread\arena_graph_limit\create(local, Graph\arena_parent_count\create(local 0 0U), 1000U)
+        if: parent = 0 || child = 0 || other = 0 || Thread\arena_parent_child\add(home parent child) != 0
+            return: 2
+        Thread\item\make_current(parent)
+        live :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+        schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+        slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+        old :ulong (Clock\ulong\now() - 2500U)
+        if: Schedule\item_now\wait(schedule old) != 0 || Turn\item_now_body_status\finish(child old 0) != 0
+            return: 3
+        sys.actor\limit := 1000U
+        stamp :ulong Schedule\slot_to_ulong\started(slot)
+        if: stamp = old || Memory\counter\load(live\alive) != stamp || Schedule\slot_to_ulong\silence(slot) != 1000U
+            return: 4
+        if: Turn\item_now_body_status\finish(child, stamp + 999U, 0) != 0 || Thread\item_now\poll_children(parent, stamp + 999U) != 0 || Thread\item_to_int\running(child) = 0
+            return: 5
+        sys.actor\limit := 5000U
+        if: Schedule\item_now\wait(schedule old) != 0 || Turn\item_now_body_status\finish(child old 0) != 0
+            return: 6
+        if: Thread\child_parent\move(child other) != 0
+            return: 7
+        stamp := Schedule\slot_to_ulong\started(slot)
+        if: stamp = old || Memory\counter\load(live\alive) != stamp || Schedule\slot_to_ulong\silence(slot) != 1200U
+            return: 8
+        if: Thread\item_now\poll_children(other, stamp + 1199U) != 0 || Thread\item_to_int\running(child) = 0
+            return: 9
+        if: Schedule\item_now\tick(schedule, stamp + 1199U) != Schedule\state\waiting || Schedule\item_now\tick(schedule, stamp + 1200U) != Schedule\state\overdue
+            return: 10
+        Thread\item\make_current(root)
+        if: Thread\parent_child\remove(other child) != 0 || ThreadMail\arena_item\close(local child) != 0 || Ownership\arena\release(local) != 0
+            return: 11
+        if: ThreadMail\arena_item\close(home parent) != 0 || Ownership\arena\release(home) != 0 || ThreadMail\arena_item\close(next_home other) != 0 || Ownership\arena\release(next_home) != 0
+            return: 12
+        launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(house 8192U 1000U 10000U)
+        if: launch = 0
+            return: 13
+        fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
+        actor :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+        stub :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
+        if: Thread\item_to_ref_lmx\parent(actor) != stub
+            return: 14
+        Thread\item\make_current(actor)
+        sys.actor\limit := 5000U
+        Thread\item\make_current(stub)
+        if: sys.actor\limit != 1000U
+            return: 15
+        Thread\item\make_current(root)
+        schedule := Thread\item_to_ref_lmx\schedule(actor)
+        slot := Schedule\item_to_ref_ScheduleFields\fields(schedule)
+        stamp := Schedule\slot_to_ulong\started(slot)
+        if: Schedule\item_now\tick(schedule, stamp + 4999U) != Schedule\state\waiting || Schedule\item_now\tick(schedule, stamp + 5000U) != Schedule\state\overdue
+            return: 16
+        result :int Executor\item_to_int\close(launch)
+        tries :int 0
+        while: result = 1 && tries < 5000
+            Platform\ms\milliseconds(1U)
+            result := Executor\item_to_int\close(launch)
+            tries += 1
+        if: result != 0
+            return: 17
+        Platform\text\line("actor deadlines: reduction, reparent, R0 under stub PASS")
+        return: 0

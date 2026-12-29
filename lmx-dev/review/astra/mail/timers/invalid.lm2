@@ -1,0 +1,5 @@
+InvalidSetting:
+    return: int
+    run:
+        sys.actor\limit := 0U
+        return: 1

@@ -1,0 +1,115 @@
+include: "<stdio.h>"
+
+# Count real turns on RunningLane. Only the test's observer reads the counter.
+IdleActors:
+    import: @layout
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        serve:
+            me :@KernelLmx Thread\ref_lmx\current()
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+            count :@int (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+            value :int Memory\flag\acquire(count)
+            if: value = 0 && sys.actor\period != 200U
+                return: 1
+            if: value < 0
+                sys.actor\period := 5000U
+                value := 0
+            if: ThreadMail\item_queue_to_ref_lmx\take(me Post\lane\inbox) != 0
+                value := 1000
+            Memory\flag_value\release(count value + 1)
+            return: 0
+    ---
+    batch:
+        n :int
+        return: int
+        test:
+            parent :@KernelLmx Thread\ref_lmx\current()
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(home)
+            counts :[100]@int
+            made :[100]@KernelLmx
+            size :int n
+            if: size = 0
+                size := 1
+            i :int 0
+            while: i < size
+                arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+                if: arena = 0
+                    return: 2
+                graph :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                count :@int RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+                if: count = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) count)) != 0
+                    return: 3
+                if: n = 0
+                    Memory\flag_value\release(count -1)
+                child :@KernelLmx Thread\arena_graph_limit\create(arena graph Schedule\defaults\silence)
+                if: child = 0 || Thread\arena_parent_child\add(home parent child) != 0 || Thread\item_entry\bind(child lexical\serve) != 0
+                    return: 4
+                slot :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+                counts[i] := count
+                made[i] := child
+                if: Schedule\item_now\wait(slot Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena slot) != 0
+                    return: 5
+                i += 1
+            ---
+            started :ulong Clock\ulong\now()
+            i := 0
+            while: i < size
+                while: Memory\flag\acquire(counts[i]) < 1
+                    if: Clock\ulong\now() - started > 3000U
+                        return: 6
+                    Platform\ms\milliseconds(1U)
+                i += 1
+            ---
+            if: n = 0
+                Platform\ms\milliseconds(50U)
+                donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+                if: donor = 0
+                    return: 7
+                target :@KernelLmx Message\arena_graph\plain(donor Graph\arena_parent_count\create(donor 0 0U))
+                if: target = 0 || Memory\flag\acquire(counts[0]) != 1
+                    return: 8
+                started := Clock\ulong\now()
+                if: ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(made[0]) made[0] target donor Post\lane\inbox) != 0
+                    return: 9
+                while: Memory\flag\acquire(counts[0]) < 1001
+                    if: Clock\ulong\now() - started > 500U
+                        return: 10
+                    Platform\ms\milliseconds(1U)
+                c.printf("actor: letter to a 5000 ms sleeper observed after %lu ms\n" (Clock\ulong\now() - started))
+            else:
+                initial :[100]int
+                i := 0
+                while: i < size
+                    initial[i] := Memory\flag\acquire(counts[i])
+                    i += 1
+                started := Clock\ulong\now()
+                Platform\ms\milliseconds(1050U)
+                elapsed :ulong Clock\ulong\now() - started
+                i := 0
+                total :int 0
+                while: i < size
+                    steps :int Memory\flag\acquire(counts[i]) - initial[i]
+                    if: steps < 4 || steps > 6 || Thread\item_to_int\running(made[i]) = 0
+                        return: 11
+                    total += steps
+                    i += 1
+                c.printf("actor: %d idle, %d turns in %lu ms\n" size total elapsed)
+            if: Settle\item_arena_deadline\one_level(parent home 0U) != 0 || Thread\item_to_size_t\count(parent) != 0U
+                return: 12
+            return: 0
+    ---
+    return: int
+    run:
+        sys.actor\limit := 15000U
+        c.printf("native pair: %lu bytes, link: %lu bytes\n" (cast: (ulong) Platform\mail_bytes\read()) (cast: (ulong) sizeof(PostInboxSlotFields)))
+        rc :int batch\test(0)
+        if: rc = 0
+            rc := batch\test(1)
+        if: rc = 0
+            rc := batch\test(10)
+        if: rc = 0
+            rc := batch\test(100)
+        return: rc

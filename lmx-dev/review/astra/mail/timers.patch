@@ -1,0 +1,972 @@
+diff --git a/lmx-dev/kernel-3/kernel/callback.lm2 b/lmx-dev/kernel-3/kernel/callback.lm2
+index e92c978..de3646e 100644
+--- a/lmx-dev/kernel-3/kernel/callback.lm2
++++ b/lmx-dev/kernel-3/kernel/callback.lm2
+@@ -126,7 +126,20 @@ immutable:
+                 answer :int callee((fields\argument)@)
+                 Memory\flag_value\store(fields\status answer)
+                 if: Memory\flag\load(fields\threaded) != 0
++                    # A lane sets the packet owner to the supervising Thread. The final publication makes the packet
++                    # releasable. Hold the supervisor's box across publication and ring, and never read the packet again.
++                    box :@KernelLmx 0
++                    parent :@ThreadFields Thread\item_to_ref_ThreadFields\fields((cast: (@KernelLmx) (fields\owner)@))
++                    if: parent != 0
++                        box := (cast: (@KernelLmx) (parent\mail)@)
++                        if: box != 0 && Post\box_to_int\enter(box) != Post\status\ok
++                            box := 0
++                        ---
+                     Memory\flag_value\release(fields\thread_done 1)
++                    if: box != 0
++                        Post\box_to_int\ring(box)
++                        Post\box_to_int\leave(box)
++                    ---
+                 return: answer
+             ---
+             # an OS thread is about to hold the packet: not done until it has run it
+diff --git a/lmx-dev/kernel-3/kernel/executor.lm2 b/lmx-dev/kernel-3/kernel/executor.lm2
+index 82ddbe7..f86cef0 100644
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -225,8 +225,9 @@ immutable:
+                 Thread\item\make_current(thread)
+                 while: Executor\root_end\running(thread) != 0 && Executor\root_end\success(thread) = 0
+                     own :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+-                    if: own != 0
+-                        own\turn_ended := 0
++                    schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
++                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
++                    lent :int (cast: (int) (Memory\cell\acquire(slot\runner) != 0))
+                     mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                     box :@KernelLmx 0
+                     if: mine != 0
+@@ -240,15 +241,23 @@ immutable:
+                     if: outcome != status\ok
+                         Thread\item\make_current(previous)
+                         return: status\invalid
++                    # The inline driver's wait is renewed only after an actual turn. A lent step is no evidence of life.
++                    boundary :ulong Clock\ulong\now()
++                    if: Schedule\item_now\tick(schedule boundary) = Schedule\state\overdue
++                        break
++                    if: lent = 0
++                        Schedule\item_now\wait(schedule boundary)
++                    if: (slot\letter)@ != 0
++                        continue
+                     # R0 waits as a Thread on its own lane does: until the bell of its box or the end of its period; a turn that took a letter while more wait sleeps not
+                     if: box != 0 && Post\box_to_size_t\head(box) != before && Post\box_to_size_t\inbox(box) != 0U
+                         continue
+                     if: Executor\root_end\running(thread) = 0
+                         continue
+-                    if: own != 0 && own\turn_ended != 0
++                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0 && (own\turn_ended != 0 || own\main_due != 0)
+                         Post\box_milliseconds_to_int\await(box 1U)
+                         continue
+-                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) Thread\item_to_ref_KernelArena\arena(thread) Clock\ulong\now()))
++                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 Thread\item\make_current(previous)
+                 # a refused turn of R0 refuses the run
+                 if: Executor\root_end\body(thread) != 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index 6e74e4e..46a975c 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -7359,6 +7359,18 @@ immutable:
+                     ---
+                 if: Printer\arena_name_word\equals(arena word "\\") != 0
+                     steps :@@ (cast: (@@) holder\storage)
++                    setting_key :int Walk\arena_path_to_int_setting\key(arena holder)
++                    if: setting_key != 0
++                        millis :ulong Schedule\current_setting\read(setting_key)
++                        if: millis = 0U
++                            return: Interpreter\state_rule_to_int\refuse(state "sys.actor requires a running actor")
++                        state\answer\state := Static\states\known
++                        state\answer\negative := 0
++                        state\answer\floating := 0
++                        state\answer\exponent := 0
++                        state\answer\type := Literal\arena_spelled\system(arena "ulong")
++                        state\answer\magnitude := (cast: (ulonglong) millis)
++                        return: Interpreter\flows\next
+                     # `\x`, a path of one step, reads the source graph slot itself, the root of the graph this activation runs over
+                     if: length(holder) = 1U
+                         deeper :@@ steps
+@@ -8757,6 +8769,19 @@ immutable:
+                     return: Interpreter\state_target_value_broadcast_to_int_slice\stored(state cells cells + 1U 0)
+                 if: Printer\arena_place\field(arena cells) = Printer\field\group && Printer\arena_name_word\equals(arena word ":=") != 0
+                     return: grouped()
++                setting_key :int Walk\arena_slot_to_int_setting\key(arena cells)
++                if: setting_key != 0
++                    if: Printer\arena_name_word\equals(arena word ":=") = 0
++                        return: Interpreter\state_rule_to_int\refuse(state "write a setting of sys.actor with :=")
++                    supplied :int Interpreter\state_slot_to_int\computed(state cells + 1U)
++                    if: supplied != Interpreter\flows\next
++                        return: supplied
++                    if: state\answer\floating != 0 || state\answer\negative != 0 || (state\answer\type != 0 && Walk\arena_type_to_int\integral(arena state\answer\type) = 0) || Schedule\current_setting_value\put(setting_key state\answer\magnitude) = 0U
++                        return: Interpreter\state_failure_to_int\raised(state "sys.actor: expected a positive finite number of milliseconds in the range of the clock")
++                    state\answer\type := Literal\arena_spelled\system(arena "ulong")
++                    if: want = 1
++                        state\wanted := 2
++                    return: Interpreter\flows\next
+                 # `A := B` of two declared Structures: the fields of B into A by position, A's identity kept (LMX_semantics «A declared Structure name on either side»)
+                 if: Printer\arena_name_word\equals(arena word ":=") != 0
+                     into :@KernelLmx Interpreter\state_slot_to_ref_lmx\structured(state cells)
+@@ -13346,7 +13371,7 @@ immutable:
+         # THE CHECKS OF A BUILD, in a Thread of their own (the author, 18 December: «интерпретатор это сам отдельный L3 Thread»; LMX_semantics :1443, :1466): arena holds the
+         # program's graph, root its root, and becomes the Thread's; the list is sent to it and one reply awaited, the first check that did not return 1. The Thread a program
+         # is started on is bare (kernel/stub.lm2: a launch cell, no mail, no children), so the asking is done by a Thread of the caller's own arena, current for the
+-        # exchange. The wait and the interpreter's turn have no limit of their own: the build's is the outer one. 0 all passed, 16 one returned 0, 17 one could not be run
++        # exchange. The interpreter and its asker budget a full build. 0 all passed, 16 one returned 0, 17 one could not be run
+         # (its rule told), 3 no memory or no reply
+         arena_root_tests_to_int:
+             arena :@KernelArena
+@@ -13362,7 +13387,7 @@ immutable:
+                 if: home = 0
+                     Platform\text\line("tool: the checks of the build were not run: no memory for the arena of the asking Thread")
+                     return: 3
+-                asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))
++                asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), Schedule\defaults\build)
+                 if: asker = 0
+                     Platform\text\line("tool: the checks of the build were not run: no memory for the asking Thread")
+                     return: 3
+@@ -13390,7 +13415,7 @@ immutable:
+                 if: graph = 0
+                     Platform\text\line("tool: the checks of the build were not run: no memory for the interpreter's Thread")
+                     return: 0
+-                service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast: (ulong) -1))
++                service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, Schedule\defaults\build)
+                 if: service = 0
+                     Platform\text\line("tool: the checks of the build were not run: the program's arena takes no Thread of its own")
+                     return: 0
+@@ -13421,9 +13446,16 @@ immutable:
+                 if: Thread\item_now_deadline\request(service now (cast: (size_t) now)) != Thread\status\ok
+                     Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be asked to end")
+                     return: 3
+-                while: RunningLane\schedule\ended(schedule) = 0
+-                    Platform\ms\milliseconds(1U)
+-                if: RunningLane\schedule\reap(schedule) != Manager\status\ok
++                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
++                parent :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\item_to_ref_lmx\parent(service))
++                joined :int RunningLane\schedule\join(schedule)
++                while: joined = Manager\status\deferred && slot != 0 && parent != 0
++                    left :ulong Schedule\span_start_limit_now\sooner((cast: (ulong) (cast: (uint) -2)) now Schedule\fields_to_ulong\limit(slot) Clock\ulong\now())
++                    if: left = 0U
++                        break
++                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (parent\mail)@) (cast: (uint) left))
++                    joined := RunningLane\schedule\join(schedule)
++                if: joined != Manager\status\ok
+                     Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread ended badly")
+                     return: 3
+                 return: 0
+diff --git a/lmx-dev/kernel-3/kernel/orphan.lm2 b/lmx-dev/kernel-3/kernel/orphan.lm2
+index 50c5949..d275068 100644
+--- a/lmx-dev/kernel-3/kernel/orphan.lm2
++++ b/lmx-dev/kernel-3/kernel/orphan.lm2
+@@ -89,11 +89,16 @@ immutable:
+                 if: row = 0 || Thread\parent_child\keep(previous child) != Thread\status\ok
+                     return: status\invalid
+                 # the changes have no checks and no rollback
++                Schedule\child_now\rebase(child now)
+                 Thread\parent_child\remove(previous child)
+                 Thread\arena_parent_child_row\append(arena owner child row)
+                 Service\service_target_value_to_int\set_state(Thread\item_to_ref_lmx\service(owner) child carried)
+                 schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+-                Schedule\item_now\wait(schedule now)
++                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
++                if: (slot\lane)@ = 0
++                    Schedule\item_now\wait(schedule now)
++                Schedule\neighbour\wake(child)
++                Schedule\neighbour\wake(owner)
+                 Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule),
+                 (thread\orphaned)@ := 1,
+                 (thread\orphan_started)@ := now,
+diff --git a/lmx-dev/kernel-3/kernel/parser_service.lm2 b/lmx-dev/kernel-3/kernel/parser_service.lm2
+index 3d4608c..56f202c 100644
+--- a/lmx-dev/kernel-3/kernel/parser_service.lm2
++++ b/lmx-dev/kernel-3/kernel/parser_service.lm2
+@@ -43,8 +43,8 @@ immutable:
+                 if: own = 0
+                     return: 0
+                 graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+-                # a service has no time of its own to run out: its asker bounds the wait, the close of R0 the tree
+-                service :@KernelLmx Thread\arena_graph_limit\create(own, graph, (cast: (ulong) -1))
++                # Reading the kernel may take a whole build. The asker's reply deadline is independent.
++                service :@KernelLmx Thread\arena_graph_limit\create(own, graph, Schedule\defaults\build)
+                 if: service = 0
+                     Ownership\arena\release(own)
+                     return: 0
+@@ -287,7 +287,7 @@ immutable:
+             @KernelLmx: asker service
+             number :size_t
+             return: @KernelLmx
+-            # waits for the reply numbered number in the mailbox of asker, a millisecond at a time, for the asker's turn
++            # waits for the reply numbered number in the mailbox of asker, until a bell or the asker's turn
+             # limit at most; a late reply to an earlier request is taken and dropped
+             awaited:
+                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+@@ -296,12 +296,31 @@ immutable:
+                 if: cursor = 0 || slot = 0
+                     return: 0
+                 started :ulong Clock\ulong\now()
++                limit :ulong Schedule\fields_to_ulong\limit(slot)
+                 reply :@KernelLmx 0
++                # Once the deadline is observed, finish only the unexamined prefix of the inbox at that instant.
++                box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
++                scanned :size_t 0U
++                remaining :size_t 0U
++                expired :int 0
+                 while: reply = 0
++                    if: Thread\item_to_int\running(asker) = 0
++                        break
++                    if: expired = 0 && Clock\stamp_now\read(started Clock\ulong\now()) >= limit
++                        expired := 1
++                        queued :size_t Post\box_to_size_t\inbox(box)
++                        if: queued > scanned
++                            remaining := queued - scanned
++                    if: expired != 0
++                        if: remaining = 0U
++                            break
++                        remaining := remaining - 1U
+                     letter :@KernelLmx Post\cursor_to_ref_lmx\next(cursor)
+                     if: letter != 0
++                        scanned += 1U
+                         payload :@KernelLmx ParserService\letter_asker_service\payload(letter asker service)
+                         if: payload != 0 && Post\arena_cursor\take(arena cursor) != 0
++                            scanned := scanned - 1U
+                             slots :@@ (cast: (@@) payload\storage)
+                             if: ((cast: (@size_t) slots[ParserService\reply_fields\number]))@ = number
+                                 reply := payload
+@@ -309,18 +328,12 @@ immutable:
+                         if: payload = 0 && ParserService\arena_letter_asker_number\foreign(arena letter asker number) != 0
+                             Platform\text\line("an answer with the awaited number came from a Thread that was not asked, and is refused")
+                         continue
+-                    if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= (slot\limit)@
++                    if: expired != 0
+                         break
+-                    # the reply is a letter into the asker's box: it wakes this wait
+-                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+-                    span :ulong (cast: (ulong) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(asker) 0 Clock\ulong\now()))
+-                    gone :ulong Clock\stamp_now\read(started, Clock\ulong\now())
+-                    if: gone < (slot\limit)@ && (slot\limit)@ - gone < span
+-                        span := (slot\limit)@ - gone
+-                    if: mine != 0
+-                        Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) (cast: (uint) span))
+-                    else:
+-                        Platform\ms\milliseconds((cast: (uint) span))
++                    # No period tick inside a call. A reply and a stop both ring the asker's mailbox.
++                    span :ulong Schedule\span_start_limit_now\sooner((cast: (ulong) (cast: (uint) -2)) started limit Clock\ulong\now())
++                    if: span != 0U
++                        Post\box_milliseconds_to_int\await(box (cast: (uint) span))
+                 Post\cursor_to_int\close(cursor)
+                 return: reply
+             ---
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index 0a523cf..cc027d2 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -68,10 +68,16 @@ immutable:
+                     box :@KernelLmx 0
+                     if: fields != 0
+                         box := (cast: (@KernelLmx) (fields\mail)@)
++                    children :size_t 0U
++                    if: Memory\cell\acquire(slot\runner) = 0
++                        children := Thread\item_to_size_t\count(owner)
+                     before :size_t 0U
+                     if: box != 0
+                         before := Post\box_to_size_t\head(box)
+                     Thread\item_ticks_now\step(owner 1U Clock\ulong\now())
++                    # An inline child that ended during the step has no lane to ring the box. Let the owner observe its departure.
++                    if: children != 0U && Memory\cell\acquire(slot\runner) = 0 && Thread\item_to_size_t\count(owner) < children
++                        continue
+                     # the turn took a letter and more are waiting: the next turn has work, and no sleep stands before it. A turn that took none sleeps as before (a
+                     # Thread that leaves its letters lying does not spin)
+                     if: box != 0 && Thread\item_to_int\running(owner) != 0 && Post\box_to_size_t\head(box) != before && Post\box_to_size_t\inbox(box) != 0U
+@@ -86,7 +92,7 @@ immutable:
+                     # THE PERIOD IS FOR A THREAD WITH NOTHING TO DO (fable_pc, 28 December). A turn ended by sys.endturn(), or a letter's turn before the main algorithm,
+                     # leaves the main algorithm due: the next step follows at once - unless the Thread awaits an answer or a document, or its turn is lent
+                     own :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+-                    if: own != 0 && own\main_due != 0 && Memory\cell\acquire(slot\runner) = 0
++                    if: own != 0 && Memory\cell\acquire(slot\runner) = 0 && (own\main_due != 0 || own\turn_ended != 0)
+                         # a short sleep as in 230, ended by the bell: «на endturn он засыпает но не на долго» (the author, 17 December)
+                         Post\box_milliseconds_to_int\await(box 1U)
+                         continue
+@@ -94,6 +100,12 @@ immutable:
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                 # still running is left to the parent, which steps or settles it
+                 if: Thread\item_to_int\running(owner) = 0
++                    # The packet's final release, later than handoff_ready and finished, wakes this supervisor. The packet
++                    # belongs to the child and is joined by its parent, so that parent still stands at the release.
++                    work :@KernelLmx (cast: (@KernelLmx) (slot\lane)@)
++                    lane :@RunningWorkFields (cast: (@RunningWorkFields) work\storage)
++                    packet :@CallbackFields Callback\packet_to_ref_CallbackFields\fields((cast: (@KernelLmx) (lane\callback)@))
++                    (packet\owner)@ := Thread\item_to_ref_lmx\parent(owner)
+                     if: Thread\item_to_int\relinquish(owner) != Thread\status\ok
+                         return: Manager\status\invalid
+                 return: Manager\status\ok
+diff --git a/lmx-dev/kernel-3/kernel/schedule.lm2 b/lmx-dev/kernel-3/kernel/schedule.lm2
+index 6a3b446..e8c88e4 100644
+--- a/lmx-dev/kernel-3/kernel/schedule.lm2
++++ b/lmx-dev/kernel-3/kernel/schedule.lm2
+@@ -1,6 +1,11 @@
+ immutable:
+     Schedule:
+         import: @layout
++        defaults:
++            silence :ulong 1000U
++            period :ulong 200U
++            # Building or interpreting the whole kernel on an unoptimised tool takes more than a minute.
++            build :ulong 300000U
+         state:
+             idle :int 0
+             waiting :int 1
+@@ -23,8 +28,7 @@ immutable:
+                 fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+                 fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+                 fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
+-                # the default period (the author, 28 December): more often than that is suspicious
+-                fields\period := RuntimeRecords\arena_value_to_ref_ulong\make(arena 100U)
++                fields\period := RuntimeRecords\arena_value_to_ref_ulong\make(arena defaults\period)
+                 fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
+                 fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                 fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+@@ -93,41 +97,192 @@ immutable:
+                 fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                 if: fields = 0
+                     return: 1
+-                (fields\started)@ := now,
++                slot_now\activity(fields now)
+                 (fields\state)@ := state\waiting
+                 return: 0
+             tick:
+                 fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+-                if: fields = 0 || (fields\limit)@ = 0U
++                if: fields = 0
+                     return: 1
+-                if: (fields\state)@ = state\waiting
+-                    if: Clock\stamp_now\read((fields\started)@ now) >= (fields\limit)@
++                if: (fields\state)@ = state\waiting && (fields\lane)@ = 0
++                    allowed :ulong slot_to_ulong\silence(fields)
++                    if: Clock\stamp_now\read(slot_to_ulong\started(fields) now) >= allowed
+                         (fields\state)@ := state\overdue
+                     ---
+                 return: (fields\state)@
+             ---
++        # A lane publishes the time of its last actual boundary. It can be observed from the parent even before the first turn
++        # or after the parent has cleared alive. The time of an inline wait is set by wait/renew.
++        slot_to_ulong:
++            slot :@ScheduleFields
++            return: ulong
++            started:
++                return: (cast: (ulong) Memory\size_place_order\load(sizeof(ulong) slot\started Memory\orders\acquire))
++            # The same finite interval in both directions. A longer neighbour does not change either actor's setting.
++            silence:
++                own :ulong fields_to_ulong\limit(slot)
++                child :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
++                parent :@KernelLmx Thread\item_to_ref_lmx\parent(child)
++                if: parent != 0
++                    other :@ScheduleFields item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(parent))
++                    if: other != 0
++                        declared :ulong fields_to_ulong\limit(other)
++                        if: declared > own
++                            return: declared
++                        ---
++                    ---
++                return: own
++        slot_now:
++            slot :@ScheduleFields
++            now :ulong
++            activity:
++                Memory\size_place_value_order\store(sizeof(ulong) slot\started (cast: (uint64_t) now) Memory\orders\release)
++        child_now:
++            child :@KernelLmx
++            now :ulong
++            return: int
++            # Rebase an existing interval. No mark is invented for a child that has never returned.
++            rebase:
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
++                if: fields = 0
++                    return: 1
++                slot :@ScheduleFields item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                if: slot = 0
++                    return: 1
++                if: (slot\lane)@ != 0 || slot_to_ulong\started(slot) != 0U
++                    slot_now\activity(slot now)
++                if: Memory\counter\load(fields\alive) != 0U
++                    stamp :size_t (cast: (size_t) now)
++                    if: stamp = 0U
++                        stamp := 1U
++                    Memory\counter_value\store(fields\alive stamp)
++                return: 0
++        slot_prior:
++            slot :@ScheduleFields
++            prior :ulong
++            return: int
++            # Rebase the affected pairs before publishing a reduction. The reader acquires the limit before the stamp.
++            prepare:
++                now :ulong Clock\ulong\now()
++                owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
++                parent :@KernelLmx Thread\item_to_ref_lmx\parent(owner)
++                above :@ScheduleFields item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(parent))
++                if: above = 0 || fields_to_ulong\limit(above) <= prior
++                    child_now\rebase(owner now)
++                count :size_t Thread\item_to_size_t\count(owner)
++                index :size_t 0U
++                while: index < count
++                    child :@KernelLmx Thread\item_index\at(owner index)
++                    other :@ScheduleFields item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(child))
++                    if: other != 0 && fields_to_ulong\limit(other) <= prior
++                        child_now\rebase(child now)
++                    index += 1U
++                return: 0
++        changed_limit:
++            slot :@ScheduleFields
++            return: int
++            # Every adjacent pair may now have an earlier deadline. Ordinary alive marks never ring.
++            shorter:
++                owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
++                Schedule\neighbour\wake(Thread\item_to_ref_lmx\parent(owner))
++                count :size_t Thread\item_to_size_t\count(owner)
++                index :size_t 0U
++                while: index < count
++                    Schedule\neighbour\wake(Thread\item_index\at(owner index))
++                    index += 1U
++                return: 0
++        neighbour:
++            actor :@KernelLmx
++            return: int
++            wake:
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(actor)
++                if: fields = 0
++                    return: 0
++                box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
++                if: box = 0 || Post\box_to_int\enter(box) != Post\status\ok
++                    return: 1
++                Post\box_to_int\ring(box)
++                return: Post\box_to_int\leave(box)
++        span_start_limit_now:
++            ulong: span start limit now
++            return: ulong
++            sooner:
++                gone :ulong Clock\stamp_now\read(start now)
++                if: gone >= limit
++                    return: 0U
++                if: limit - gone < span
++                    return: limit - gone
++                return: span
++        span_limit:
++            ulong: span limit
++            return: ulong
++            # When a silence limit is short compared with an idle period each side must get a turn before that limit.
++            exchange:
++                if: limit > 1U && limit / 2U < span
++                    return: limit / 2U
++                if: limit = 1U && span > 1U
++                    return: 1U
++                return: span
++        owner_now_span:
++            owner :@KernelLmx
++            ulong: now span
++            return: ulong
++            # Only on the way to a period sleep. Neither an endturn nor the preparation of a letter scans the children here.
++            children:
++                left :ulong span
++                count :size_t Thread\item_to_size_t\count(owner)
++                index :size_t 0U
++                while: index < count
++                    child :@KernelLmx Thread\item_index\at(owner index)
++                    fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
++                    if: fields != 0
++                        if: (fields\orphaned)@ != 0 && (fields\orphan_limit)@ != 0U
++                            if: Clock\stamp_now\read((fields\orphan_started)@ now) < (fields\orphan_limit)@
++                                left := span_start_limit_now\sooner(left (fields\orphan_started)@ (fields\orphan_limit)@ now)
++                            ---
++                        if: Memory\flag\load(fields\running) != 0
++                            child_slot :@ScheduleFields item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                            if: child_slot != 0 && (child_slot\lane)@ != 0
++                                limit :ulong slot_to_ulong\silence(child_slot)
++                                left := span_limit\exchange(left limit)
++                                left := span_start_limit_now\sooner(left slot_to_ulong\started(child_slot) limit now)
++                            ---
++                        ---
++                    index += 1U
++                return: left
+         item_arena_now_to_uint:
+             item :@KernelLmx
+             arena :@KernelArena
+             now :ulong
+             return: uint
+-            # how long a waiting actor sleeps now: its period, shortened by a limit of its turn or by the time of an answer that its arena awaits (arena 0 where
+-            # no answer is to be judged now). What else it waits for rings the bell of its box
+             pause:
+                 fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                 if: fields = 0
+                     return: 1U
+                 span :ulong (fields\period)@
+-                if: (fields\limit)@ != 0U && (fields\state)@ = state\waiting
+-                    gone :ulong Clock\stamp_now\read((fields\started)@ now)
+-                    if: gone >= (fields\limit)@
+-                        return: 1U
+-                    if: (fields\limit)@ - gone < span
+-                        span := (fields\limit)@ - gone
+-                if: arena != 0
++                limit :ulong slot_to_ulong\silence(fields)
++                owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
++                if: (fields\state)@ = state\waiting
++                    if: (fields\lane)@ = 0
++                        span := span_limit\exchange(span limit)
++                        span := span_start_limit_now\sooner(span slot_to_ulong\started(fields) limit now)
++                    else:
++                        live :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)
++                        if: live != 0 && Memory\cell\acquire(live\parent) != 0
++                            mark :size_t Memory\counter\load(live\alive)
++                            span := span_limit\exchange(span limit)
++                            if: mark != 0U
++                                span := span_start_limit_now\sooner(span (cast: (ulong) mark) limit now)
++                            ---
++                        ---
++                if: arena != 0 && Memory\cell\acquire(fields\runner) = 0
++                    span := owner_now_span\children(owner now span)
+                     due :ulong Exchange\arena_now_to_ulong\left(arena now)
+                     if: due < span
+                         span := due
++                # The OS waits a finite uint of milliseconds, even for a very large period.
++                if: span >= (cast: (uint) -1)
++                    return: (cast: (uint) -2)
+                 if: span = 0U
+                     return: 1U
+                 return: (cast: (uint) span)
+@@ -140,3 +295,53 @@ immutable:
+                 if: fields = 0
+                     return: 1
+                 return: (fields\state)@
++        ---
++        # The limit is read by a parent on another lane. The period belongs to the sleeper alone.
++        fields_to_ulong:
++            slot :@ScheduleFields
++            return: ulong
++            limit:
++                return: (cast: (ulong) Memory\size_place_order\load(sizeof(ulong) slot\limit Memory\orders\acquire))
++        ---
++        setting:
++            limit :int 1, period :int 2
++        current_setting:
++            key :int
++            return: ulong
++            read:
++                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(Thread\ref_lmx\current()))
++                if: fields = 0
++                    return: 0U
++                if: key = setting\limit
++                    return: Schedule\fields_to_ulong\limit(fields)
++                return: (fields\period)@
++        ---
++        current_setting_value:
++            key :int
++            value :ulonglong
++            return: ulong
++            write:
++                accepted :ulong put()
++                if: accepted = 0U
++                    Thread\raise_to_int\failed("sys.actor: expected a positive finite number of milliseconds in the range of the clock\n" 0)
++                return: accepted
++            # A failed write leaves the old setting intact. Test before narrowing to the platform's width.
++            put:
++                fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(Thread\ref_lmx\current()))
++                if: fields = 0 || value = 0ULL || value > (cast: (ulonglong) ((cast: (ulong) -1) / 2U))
++                    return: 0U
++                if: key = setting\limit
++                    if: value >= (cast: (ulonglong) Clock\size_t\half())
++                        return: 0U
++                    prior :ulong Schedule\fields_to_ulong\limit(fields)
++                    if: value < prior
++                        Schedule\slot_prior\prepare(fields prior)
++                    Memory\size_place_value_order\store(sizeof(ulong) fields\limit (cast: (uint64_t) value) Memory\orders\release)
++                    if: value < prior
++                        Schedule\changed_limit\shorter(fields)
++                else:
++                    # The longest uint wait on Windows has the special meaning INFINITE.
++                    if: key != setting\period || value >= (cast: (ulonglong) (cast: (uint) -1))
++                        return: 0U
++                    (fields\period)@ := (cast: (ulong) value)
++                return: (cast: (ulong) value)
+diff --git a/lmx-dev/kernel-3/kernel/settle.lm2 b/lmx-dev/kernel-3/kernel/settle.lm2
+index 230247f..d836141 100644
+--- a/lmx-dev/kernel-3/kernel/settle.lm2
++++ b/lmx-dev/kernel-3/kernel/settle.lm2
+@@ -41,6 +41,8 @@ immutable:
+                 live :int 1
+                 while: live != 0
+                     live := 0
++                    start :ulong Clock\ulong\now()
++                    span :ulong (cast: (ulong) (cast: (uint) -2))
+                     index :size_t 0U
+                     while: index < Thread\item_to_size_t\count(subject)
+                         child :@KernelLmx Thread\item_index\at(subject index)
+@@ -58,7 +60,10 @@ immutable:
+                             # passed since its stop refuses the level stage with overdue; the close's absolute deadline is not part of this test
+                             child_schedule :@KernelLmx (cast: (@KernelLmx) (child_fields\slot)@)
+                             child_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(child_schedule)
+-                            if: child_slot != 0 && (child_fields\stopped)@ != 0U && (child_slot\limit)@ != 0U && Clock\stamp_now\read((child_fields\stopped)@ Clock\ulong\now()) >= (child_slot\limit)@
++                            if: child_slot = 0
++                                return: status\invalid
++                            span := Schedule\span_start_limit_now\sooner(span (child_fields\stopped)@ Schedule\fields_to_ulong\limit(child_slot) start)
++                            if: span = 0U
+                                 return: status\overdue
+                             live := 1
+                         if: Thread\item_to_int\give_back(child) != Thread\status\ok
+@@ -72,11 +77,16 @@ immutable:
+                     children_outcome :int item_arena_now\children(subject owner_arena Clock\ulong\now())
+                     if: children_outcome != 0
+                         return: children_outcome
+-                    if: Thread\item_to_size_t\count(subject) != 0U
+-                        live := 1
++                    if: Thread\item_to_size_t\count(subject) = 0U
++                        return: status\ok
+                     if: live != 0
+-                        Platform\ms\milliseconds(1U)
+-                    ---
++                        # An ending child rings the box after its packet is done. Re-read the absolute time on every wake.
++                        parent :@ThreadFields Thread\item_to_ref_ThreadFields\fields(subject)
++                        left :ulong Schedule\span_start_limit_now\sooner(span start span Clock\ulong\now())
++                        if: left != 0U && parent != 0
++                            Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (parent\mail)@) (cast: (uint) left))
++                        ---
++                    live := 1
+                 return: status\ok
+             ---
+         parent_parent_arena_child_now:
+@@ -104,7 +114,7 @@ immutable:
+                 schedule :@KernelLmx (cast: (@KernelLmx) (fields\slot)@)
+                 lane_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                 if: lane_slot != 0 && (lane_slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (lane_slot\lane)@)) = 0
+-                    if: (fields\stopped)@ != 0U && (lane_slot\limit)@ != 0U && Clock\stamp_now\read((fields\stopped)@ reading) >= (lane_slot\limit)@
++                    if: (fields\stopped)@ != 0U && Clock\stamp_now\read((fields\stopped)@ reading) >= Schedule\fields_to_ulong\limit(lane_slot)
+                         return: status\overdue
+                     return: status\deferred
+                 lane_join :int RunningLane\schedule\join(schedule)
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 32d5bfe..e980969 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -404,7 +404,7 @@ immutable:
+                     return: 0
+                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
+                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
+-                thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
++                thread :@KernelLmx Thread\arena_graph_limit\create(arena root Schedule\defaults\silence)
+                 # THE ARGUMENTS IN UTF-8: on Windows the command line is read here as UTF-16 and split by the rules of the MS C runtime; the other
+                 # systems give argv back as it is. A failure ends the start, as the other failures of this place do
+                 argv := Platform\arguments\vector(argc argv)
+diff --git a/lmx-dev/kernel-3/kernel/thread.lm2 b/lmx-dev/kernel-3/kernel/thread.lm2
+index daae599..078f20d 100644
+--- a/lmx-dev/kernel-3/kernel/thread.lm2
++++ b/lmx-dev/kernel-3/kernel/thread.lm2
+@@ -43,7 +43,7 @@ immutable:
+                 if: graph = 0
+                     Ownership\arena\release(own)
+                     return: 0
+-                made :@KernelLmx Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
++                made :@KernelLmx Thread\arena_graph_limit\create(own graph Schedule\defaults\silence)
+                 if: made = 0
+                     Ownership\arena\release(own)
+                     return: 0
+@@ -104,7 +104,7 @@ immutable:
+                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                 if: fields = 0
+                     return: 0
+-                return: (cast: (@KernelLmx) (fields\parent)@)
++                return: (cast: (@KernelLmx) Memory\cell\acquire(fields\parent))
+             # the graph of the program: the root that Message\arena_graph\thread(arena root) put in the field graph of the Thread, the Structure that the explicit paths of the program start from
+             graph:
+                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+@@ -251,7 +251,7 @@ immutable:
+                     return: status\invalid
+                 if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
+                     return: status\invalid
+-                if: (slot\owner)@ != item || (slot\arena)@ != arena || (slot\started)@ != 0U || (slot\limit)@ = 0U || (slot\state)@ != Schedule\state\idle || (slot\lane)@ != 0
++                if: (slot\owner)@ != item || (slot\arena)@ != arena || (slot\started)@ != 0U || Schedule\fields_to_ulong\limit(slot) = 0U || (slot\state)@ != Schedule\state\idle || (slot\lane)@ != 0
+                     return: status\invalid
+                 if: (fields\mail)@ != 0 || (fields\slot)@ != 0 || (fields\graph)@ != graph
+                     return: status\invalid
+@@ -349,8 +349,8 @@ immutable:
+                         if: following < length(children)
+                             Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
+                         children\length := length(children) - 1U
+-                        values[length(children)] := 0,
+-                        (fields\parent)@ := 0
++                        values[length(children)] := 0
++                        Memory\cell_value\release(fields\parent 0)
+                         return: status\ok
+                     index += 1U
+                 return: status\invalid
+@@ -437,8 +437,8 @@ immutable:
+                 previous :size_t length(children)
+                 Arrays\arena_item_count\resize(arena, children, previous + 1U)
+                 values :@@ (cast: (@@) children\storage)
+-                values[previous] := child,
+-                (fields\parent)@ := parent
++                values[previous] := child
++                Memory\cell_value\release(fields\parent parent)
+                 Service\service_row\attach(item_to_ref_lmx\service(parent) row)
+                 return: status\ok
+             ---
+@@ -465,8 +465,12 @@ immutable:
+                     return: status\invalid
+                 # the child is a member of previous (checked above) and everything is made: the changes below have nothing to refuse
+                 if: previous != 0
++                    Schedule\child_now\rebase(child Clock\ulong\now())
+                     parent_child\remove(previous child)
+-                return: arena_parent_child_row\append(arena parent child row)
++                outcome :int arena_parent_child_row\append(arena parent child row)
++                Schedule\neighbour\wake(child)
++                Schedule\neighbour\wake(parent)
++                return: outcome
+             ---
+         # the numbers of the check of `running` in a loop of the program (kernel/walk.lm2): how much work a method does between two reads of the flag, and what a loop inside a loop weighs
+         # beside its own operations. An operation weighs 1. To be measured
+@@ -867,19 +871,24 @@ immutable:
+                     fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+                     if: fields = 0
+                         return: status\invalid
++                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                    if: slot = 0
++                        return: status\invalid
++                    allowed :ulong Schedule\slot_to_ulong\silence(slot)
+                     mark :size_t Memory\counter\load(fields\alive)
+-                    if: mark != 0U
+-                        slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
+-                        overdue :int 0
+-                        if: slot != 0 && (slot\limit)@ != 0U
+-                            if: Clock\stamp_now\read((cast: (ulong) mark) now) >= (slot\limit)@
+-                                overdue := 1
+-                            ---
+-                        if: overdue = 0
+-                            Memory\counter_value\store(fields\alive 0U)
+-                        else:
++                    if: mark != 0U || (slot\lane)@ != 0
++                        # A zero mark can also mean no turn has ended since the last acknowledgement, or since launch.
++                        stamp :ulong (cast: (ulong) mark)
++                        if: (slot\lane)@ != 0
++                            # An unacknowledged mark may be older than the child's latest completed turn.
++                            stamp := Schedule\slot_to_ulong\started(slot)
++                        if: Clock\stamp_now\read(stamp now) >= allowed
+                             item_now_deadline\request(child now 0U)
+                             item_now\close(child now)
++                        else:
++                            if: mark != 0U
++                                Memory\counter_value\store(fields\alive 0U)
++                            ---
+                         ---
+                     index += 1U
+                 return: status\ok
+@@ -1123,9 +1132,11 @@ immutable:
+                             return: status\lent
+                         ---
+                     ---
++                arena :@KernelArena item_to_ref_KernelArena\arena(item)
++                if: arena != 0
++                    arena\turn_ended := 0
+                 if: entry != 0
+                     return: Calls\entry_lexical\invoke(entry parent(graph))
+-                arena :@KernelArena item_to_ref_KernelArena\arena(item)
+                 if: arena = 0
+                     return: status\invalid
+                 int:
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 5f08099..b43d5e5 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -84,6 +84,9 @@ immutable:
+             return: int
+             # the launch values as C texts, then the work; the texts are given back whatever the work answers
+             run:
++                # The builder knows its own turn, including a complete kernel translation.
++                if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\defaults\build) = 0U
++                    return: 3
+                 # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
+                 if: ToolBuild\build\stage = 1
+                     # THE VERDICT IS A LETTER the checks' Thread put into the box before it gave the turn back
+@@ -2096,9 +2099,9 @@ immutable:
+                             c.printf("tool: no memory for the Thread that runs the checks of the build\n")
+                         result := 3
+                         if: above != 0 && side != 0 && donor != 0
+-                            parent_thread :@KernelLmx Thread\arena_graph_limit\create(above, Graph\arena_parent_count\create(above 0 0U), (cast: (ulong) -1))
++                            parent_thread :@KernelLmx Thread\arena_graph_limit\create(above, Graph\arena_parent_count\create(above 0 0U), Schedule\defaults\build)
+                             served :@KernelLmx Graph\arena_parent_count\create(side 0 0U)
+-                            service :@KernelLmx Thread\arena_graph_limit\create(side, served, (cast: (ulong) -1))
++                            service :@KernelLmx Thread\arena_graph_limit\create(side, served, Schedule\defaults\build)
+                             request :@KernelLmx Graph\arena_parent_count\create(donor 0 3U)
+                             # the number of the request, which the verdict's letter says back
+                             asked_number :size_t 1U
+diff --git a/lmx-dev/kernel-3/kernel/turn.lm2 b/lmx-dev/kernel-3/kernel/turn.lm2
+index c6f3b26..30d24b2 100644
+--- a/lmx-dev/kernel-3/kernel/turn.lm2
++++ b/lmx-dev/kernel-3/kernel/turn.lm2
+@@ -171,19 +171,25 @@ immutable:
+                     if: arena != 0
+                         Exchange\arena_item_success\boundary(arena item 1)
+                     ---
+-                if: (fields\parent)@ != 0
++                if: Memory\cell\acquire(fields\parent) != 0
++                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                    # The caller's stamp was read before the body started. The lane answers at the real boundary.
++                    reading :ulong now
++                    if: slot != 0 && (slot\lane)@ != 0
++                        reading := Clock\ulong\now()
++                        Schedule\slot_now\activity(slot reading)
++                    allowed :ulong 0U
++                    if: slot != 0
++                        allowed := Schedule\slot_to_ulong\silence(slot)
+                     mark :size_t Memory\counter\load(fields\alive)
+                     if: mark = 0U
+-                        stamp :size_t (cast: (size_t) now)
++                        stamp :size_t (cast: (size_t) reading)
+                         if: stamp = 0U
+                             stamp := 1U
+                         Memory\counter_value\store(fields\alive stamp)
+                     else:
+-                        slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
+-                        if: slot != 0 && (slot\limit)@ != 0U
+-                            if: Clock\stamp_now\read((cast: (ulong) mark) now) >= (slot\limit)@
+-                                Memory\flag_value\store(fields\running 0)
+-                            ---
++                        if: slot != 0 && Clock\stamp_now\read((cast: (ulong) mark) reading) >= allowed
++                            Memory\flag_value\store(fields\running 0)
+                         ---
+                     ---
+                 if: Thread\item_now\poll_children(item now) != 0
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 8b557a4..0e0530b 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -14626,6 +14626,15 @@ immutable:
+                 if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                     if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state inner text) != 0
+                         return: 1
++                    setting_key :int Walk\arena_slot_to_int_setting\key(arena inner)
++                    if: setting_key != 0
++                        LowerOut\text_count_to_int\spaces(text indent)
++                        result :int Walk\state_setting_value_text_to_int\write(state setting_key inner + 1U text)
++                        if: result != 0
++                            return: result
++                        if: LowerOut\text_word_to_int\add(text ",\n") != 0
++                            return: 2
++                        return: 0
+                     stored_from :size_t text\used
+                     LowerOut\text_count_to_int\spaces(text indent)
+                     kept_left :@@ state\left_slot
+@@ -22753,6 +22762,73 @@ immutable:
+                 state\wanted := kept_wanted
+                 return: (cast: (int) (placed = 0))
+         ---
++        # A setting names a value of this actor. There is no separate copy in the program.
++        arena_path_to_int_setting:
++            arena :@KernelArena
++            path :@KernelLmx
++            return: int
++            key:
++                if: length(path) != 2U
++                    return: 0
++                cells :@@ (cast: (@@) path\storage)
++                first :@KernelLmx Names\arena_slot\lookup(arena cells)
++                if: first = 0 || length(first) != 9U || Printer\arena_name_word\equals(arena first "sys.actor") = 0 || Printer\arena_place\field(arena cells) != Printer\field\atom || Printer\arena_place\field(arena cells + 1U) != Printer\field\atom
++                    return: 0
++                field :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
++                if: Printer\arena_name_word\equals(arena field "limit") != 0
++                    return: Schedule\setting\limit
++                if: Printer\arena_name_word\equals(arena field "period") != 0
++                    return: Schedule\setting\period
++                return: 0
++        ---
++        arena_slot_to_int_setting:
++            arena :@KernelArena
++            place :@@
++            return: int
++            key:
++                if: Printer\arena_place\field(arena place) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena place) "\\") = 0
++                    return: 0
++                return: Walk\arena_path_to_int_setting\key(arena (cast: (@KernelLmx) place@))
++        ---
++        state_setting_value_text_to_int:
++            state :@WalkState
++            key :int
++            value :@@
++            text :@LowerText
++            return: int
++            write:
++                kept_callee :@KernelLmx state\callee
++                if: value != 0
++                    shown :@WalkType Walk\state_to_ref_type\cell(state)
++                    if: shown = 0
++                        return: 2
++                    saved_wanted :@KernelLmx state\wanted
++                    checked :int Walk\state_slot_out_to_int\type(state value shown)
++                    state\top := state\top - 1U
++                    state\callee := kept_callee
++                    state\wanted := saved_wanted
++                    if: checked != 0 || (shown\type != 0 && Walk\arena_type_to_int\integral(state\arena shown\type) = 0)
++                        return: Walk\state_rule_to_int\refuse(state "sys.actor requires a whole number of milliseconds")
++                if: value = 0
++                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Schedule" "current_setting" "read")
++                else:
++                    state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Schedule" "current_setting_value" "write")
++                if: state\callee = 0
++                    return: Walk\state_rule_to_int\refuse(state "sys.actor requires a running actor")
++                path_written :int Walk\state_slot_text_to_int\named_path(state 0 text)
++                state\callee := kept_callee
++                if: path_written != 0 || LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) key)) != 0
++                    return: 2
++                if: value != 0
++                    if: LowerOut\text_word_to_int\add(text ", ") != 0
++                        return: 2
++                    told :int Walk\state_slot_text_to_int\node(state value text)
++                    if: told != 0
++                        return: told
++                if: LowerOut\text_char_to_int\put(text ')') != 0
++                    return: 2
++                return: 0
++        ---
+         state_slot_out_to_int:
+             state :@WalkState
+             slot :@@
+@@ -23826,6 +23902,11 @@ immutable:
+                 arena :@KernelArena state\arena
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 operands :@@ (cast: (@@) holder\storage)
++                if: Walk\arena_path_to_int_setting\key(arena holder) != 0
++                    out\type := Literal\arena_spelled\system(arena "ulong")
++                    out\sort := Operations\sorts\value
++                    state\rule := "sys.actor stores the milliseconds of the running actor"
++                    return: 0
+                 # a computed step: the path is the one that goes on from it
+                 computed_at :size_t Operations\list_slot_to_size_t\computed_step(state\ops slot)
+                 if: computed_at != 0U
+@@ -29428,6 +29509,10 @@ immutable:
+                     return: "Names\\entry_index_bytes_count_spelled_value_to_int"
+                 if: at = 45U
+                     return: "Names\\entry_index_bytes_count_zero_to_int"
++                if: at = 46U
++                    return: "Schedule\\current_setting"
++                if: at = 47U
++                    return: "Schedule\\current_setting_value"
+                 return: 0
+         ---
+         # 1 where the module at the path word, or its group, is listed
+@@ -37804,6 +37889,9 @@ immutable:
+                 arena :@KernelArena state\arena
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 operands :@@ (cast: (@@) holder\storage)
++                setting_key :int Walk\arena_path_to_int_setting\key(arena holder)
++                if: setting_key != 0
++                    return: Walk\state_setting_value_text_to_int\write(state setting_key 0 text)
+                 # a computed step: the path is the one that goes on from it
+                 computed_at :size_t Operations\list_slot_to_size_t\computed_step(state\ops slot)
+                 if: computed_at != 0U
+@@ -38157,6 +38245,10 @@ immutable:
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                 operands :@@ (cast: (@@) holder\storage)
++                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
++                    setting_key :int Walk\arena_slot_to_int_setting\key(arena operands)
++                    if: setting_key != 0
++                        return: Walk\state_setting_value_text_to_int\write(state setting_key operands + 1U text)
+                 # `+ - * /` of two decimals is the call of the library's method, by its path in the tree (the kernel brings the row, the library the method: `packages: number`)
+                 signs_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                 # `**` is the call of the library's branch of the TYPE of the expression (the kernel brings the row, the library the method: `packages: number`)

@@ -1,0 +1,14 @@
+SelfSettings:
+    return: int
+    run:
+        prior :ulong sys.actor\limit
+        if: prior != 1000U || sys.actor\period != 200U
+            return: 1
+        sys.actor\limit := 11003U
+        sys.actor\period := 507
+        if: sys.actor\limit != 11003U || sys.actor\period != 507U
+            return: 2
+        sys.actor\limit := sys.actor\limit + 1U
+        if: sys.actor\limit != 11004U
+            return: 3
+        return: 0

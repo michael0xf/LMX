@@ -1,0 +1,394 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+immutable:
+    Stress:
+        import: @layout
+        # The transport of a work is an opaque pointer. Keep its argument array alive through join.
+        slots:
+            canonical :int 0
+            arena :int 1
+            box :int 2
+            other :int 3
+            lane :int 4
+            values :int 5
+            width :int 6
+        numbers:
+            id :int 0
+            count :int 1
+            ready :int 2
+            elapsed :int 3
+        ---
+        # Every value is the only field of a new Message in its own donor arena.
+        letter:
+            canonical :@KernelArena
+            arena :@KernelArena
+            box :@KernelLmx
+            serial :int
+            return: int
+            send:
+                donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+                if: donor = 0
+                    return: 10
+                graph :@KernelLmx Graph\arena_parent_count\create(donor 0 1U)
+                value :@byte Records\arena_description_source\write(donor Types\arena_to_ref_lmx\integer(donor) @serial)
+                if: graph = 0 || value = 0 || Graph\arena_owner_index_value\put(donor graph 0U value) != 0
+                    return: 11
+                item :@KernelLmx Message\arena_graph\plain(donor graph)
+                if: item = 0 || Post\arena_box_target_donor\accept(arena box item donor) != Post\status\ok
+                    return: 12
+                return: 0
+        ---
+        read:
+            arena :@KernelArena
+            box :@KernelLmx
+            return: int
+            serial:
+                item :@KernelLmx Post\arena_box_to_ref_lmx\take_receive(arena box)
+                if: item = 0
+                    return: -1
+                fields :@MessageFields Message\item_to_ref_MessageFields\fields(item)
+                if: fields = 0 || Memory\flag\load(fields\success) != 1
+                    return: -2
+                graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)
+                if: graph = 0 || length(graph) != 1U
+                    return: -3
+                serial :@int (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+                if: serial = 0
+                    return: -4
+                return: serial@
+        ---
+        worker:
+            argument :@
+            return: int
+            produce:
+                job :@@ (cast: (@@) argument)
+                values :@int (cast: (@int) job[slots\values])
+                i :int 0
+                while: i < values[numbers\count]
+                    # Keep the stress bounded in memory even if this producer outruns the reader.
+                    if: i % 32 = 0
+                        while: Post\box_to_size_t\inbox(job[slots\box]) >= 512U
+                            Platform\ms\milliseconds(1U)
+                        ---
+                    code :int Stress\letter\send(job[slots\canonical] job[slots\arena] job[slots\box] (4 * i + values[numbers\id]))
+                    if: code != 0
+                        return: code
+                    i += 1
+                return: 0
+            nap:
+                job :@@ (cast: (@@) argument)
+                values :@int (cast: (@int) job[slots\values])
+                started :ulong Clock\ulong\now()
+                Memory\flag_value\release(@values[numbers\ready] 1)
+                i :int 0
+                while: i < values[numbers\count]
+                    before :ulong Clock\ulong\now()
+                    Post\box_milliseconds_to_int\await(job[slots\box] 200U)
+                    if: Clock\ulong\now() - before < 199U
+                        return: 40
+                    i += 1
+                ---
+                values[numbers\elapsed] := (cast: (int) (Clock\ulong\now() - started))
+                return: 0
+            await:
+                job :@@ (cast: (@@) argument)
+                values :@int (cast: (@int) job[slots\values])
+                started :ulong Clock\ulong\now()
+                Memory\flag_value\release(@values[numbers\ready] 1)
+                Post\box_milliseconds_to_int\await(job[slots\box] 5000U)
+                values[numbers\elapsed] := (cast: (int) (Clock\ulong\now() - started))
+                if: values[numbers\elapsed] >= 2000
+                    return: 41
+                return: 0
+            cross:
+                job :@@ (cast: (@@) argument)
+                values :@int (cast: (@int) job[slots\values])
+                @KernelLmx: box := (cast: (@KernelLmx) job[slots\box]), other := (cast: (@KernelLmx) job[slots\other])
+                arena :@KernelArena (cast: (@KernelArena) job[slots\arena])
+                i :int 0
+                while: i < values[numbers\count]
+                    if: Post\box_to_size_t\inbox(box) = 0U
+                        Post\box_milliseconds_to_int\await(box 5000U)
+                    else:
+                        if: Post\source_arena_cursor_destination_arena_destination\source_arena_source_destination_arena_destination_index\send(arena box arena other 0U) != 0
+                            return: 42
+                        i += 1
+                    ---
+                return: 0
+        ---
+        task:
+            job :@@
+            return: int
+            start:
+                if: job[slots\lane] = 0 || RunningWork\item\launch(job[slots\lane]) != 0
+                    return: 20
+                return: 0
+            finish:
+                started :ulong Clock\ulong\now()
+                while: RunningWork\item\thread_done(job[slots\lane]) = 0
+                    if: Clock\ulong\now() - started > 10000U
+                        return: 21
+                    Platform\ms\milliseconds(1U)
+                ---
+                if: RunningWork\item\join(job[slots\lane]) != 0
+                    return: 22
+                return: RunningWork\item\result(job[slots\lane])
+        ---
+        rounds:
+            canonical :@KernelArena
+            arena :@KernelArena
+            jobs :@@
+            count :int
+            return: int
+            # One real donor and one empty, box. The counters in the generated assembly
+            # bracket accept and take_receive individually, leaving message construction outside.
+            measure:
+                box :@KernelLmx Post\arena\create(arena)
+                if: box = 0
+                    return: 90
+                i :int 0
+                while: i < count
+                    dest :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+                    if: dest = 0 || letter\send(canonical arena box i) != 0
+                        return: 91
+                    if: Stress\read\serial(dest box) != i || Ownership\arena\release(dest) != 0
+                        return: 92
+                    i += 1
+                ---
+                c.printf("post meter: accept=%llu take=%llu sent=%llu taken=%llu\n" 0ULL 0ULL 0ULL 0ULL)
+                return: Post\arena_box_to_int\close(arena box)
+            many:
+                box :@KernelLmx Post\arena\create(arena)
+                if: box = 0
+                    return: 30
+                i :int 0
+                while: i < 4
+                    job :@@ jobs + i * slots\width
+                    values :@int (cast: (@int) job[slots\values])
+                    values[numbers\id] := i
+                    values[numbers\count] := count
+                    job[slots\box] := box
+                    job[slots\lane] := RunningWork\arena_entry_argument\prepare(arena @(worker\produce) job)
+                    i += 1
+                ---
+                started :ulong Clock\ulong\now()
+                i := 0
+                while: i < 4
+                    if: task\start(jobs + i * slots\width) != 0
+                        return: 31
+                    i += 1
+                ---
+                received :[4]int [0 0 0 0]
+                i := 0
+                dest :@KernelArena 0
+                while: i < count * 4
+                    if: dest = 0
+                        dest := Message\canonical_chunk_size\open(canonical 8192U)
+                        if: dest = 0
+                            return: 32
+                        ---
+                    serial :int Stress\read\serial(dest box)
+                    if: serial = -1
+                        before :ulong Clock\ulong\now()
+                        Post\box_milliseconds_to_int\await(box 5000U)
+                        if: Clock\ulong\now() - before >= 4999U
+                            c.printf("no progress after %d letters\n" i)
+                            return: 33
+                        ---
+                    else:
+                        if: serial < 0
+                            return: 34
+                        id :int serial % 4
+                        if: serial / 4 != received[id]
+                            c.printf("expected %d at %d, received %d\n" received[id] id serial)
+                            return: 35
+                        received[id] := received[id] + 1
+                        i += 1
+                        # Retire the batch, not the inbox. Old letters never accumulate at the reader.
+                        if: i % 32 = 0 || i = count * 4
+                            if: Ownership\arena\release(dest) != 0
+                                return: 36
+                            dest := 0
+                        ---
+                    ---
+                i := 0
+                while: i < 4
+                    if: task\finish(jobs + i * slots\width) != 0 || received[i] != count
+                        return: 37
+                    i += 1
+                ---
+                if: Post\box_to_size_t\inbox(box) != 0U || Post\arena_box_to_int\close(arena box) != 0
+                    return: 38
+                c.printf("post: four senders, %d letters, FIFO per sender, no losses or duplicates, %lu ms\n" (count * 4) (Clock\ulong\now() - started))
+                return: 0
+            idle:
+                i :int 0
+                while: i < count
+                    job :@@ jobs + i * slots\width
+                    values :@int (cast: (@int) job[slots\values])
+                    values[numbers\count] := 5
+                    job[slots\box] := Post\arena\create(arena)
+                    job[slots\lane] := RunningWork\arena_entry_argument\prepare(arena @(worker\nap) job)
+                    if: job[slots\box] = 0 || task\start(job) != 0
+                        return: 50
+                    i += 1
+                ---
+                i := 0
+                low :int 1000000
+                high :int 0
+                while: i < count
+                    job :@@ jobs + i * slots\width
+                    values :@int (cast: (@int) job[slots\values])
+                    if: task\finish(job) != 0 || Post\arena_box_to_int\close(arena job[slots\box]) != 0
+                        return: 51
+                    elapsed :int values[numbers\elapsed]
+                    if: elapsed < low
+                        low := elapsed
+                    if: elapsed > high
+                        high := elapsed
+                    i += 1
+                ---
+                c.printf("post: %d idle mailboxes, five 200 ms periods each, %d to %d ms\n" count low high)
+                return: 0
+            wake:
+                box :@KernelLmx Post\arena\create(arena)
+                if: box = 0
+                    return: 60
+                # 0: both letters arrive before the wait. 1: send to a sleeping owner. 2: close while waiting.
+                if: count = 0
+                    if: letter\send(canonical arena box 11) != 0 || letter\send(canonical arena box 12) != 0
+                        return: 61
+                job :@@ jobs
+                values :@int (cast: (@int) job[slots\values])
+                values[numbers\ready] := 0
+                job[slots\box] := box
+                job[slots\lane] := RunningWork\arena_entry_argument\prepare(arena @(worker\await) job)
+                if: task\start(job) != 0
+                    return: 62
+                started :ulong Clock\ulong\now()
+                while: Memory\flag\acquire(@values[numbers\ready]) = 0
+                    if: Clock\ulong\now() - started > 5000U
+                        return: 63
+                    Platform\ms\milliseconds(1U)
+                ---
+                if: count != 0
+                    Platform\ms\milliseconds(25U)
+                if: count = 1
+                    if: letter\send(canonical arena box 11) != 0
+                        return: 64
+                if: count = 2
+                    if: Post\arena_box_to_int\close(arena box) != 0
+                        return: 65
+                if: task\finish(job) != 0
+                    return: 66
+                if: count != 2
+                    if: Stress\read\serial(arena box) != 11
+                        return: 67
+                    if: count = 0 && Stress\read\serial(arena box) != 12
+                        return: 68
+                    before :ulong Clock\ulong\now()
+                    Post\box_milliseconds_to_int\await(box 50U)
+                    if: Clock\ulong\now() - before < 49U
+                        return: 69
+                    if: Post\arena_box_to_int\close(arena box) != 0
+                        return: 70
+                c.printf("post: wake case %d after %d ms, deadline 5000 ms\n" count values[numbers\elapsed])
+                return: 0
+            exchange:
+                a :@KernelLmx Post\arena\create(arena)
+                b :@KernelLmx Post\arena\create(arena)
+                if: a = 0 || b = 0 || letter\send(canonical arena a 17) != 0 || letter\send(canonical arena b 19) != 0
+                    return: 80
+                i :int 0
+                while: i < 2
+                    job :@@ jobs + i * slots\width
+                    values :@int (cast: (@int) job[slots\values])
+                    values[numbers\count] := count
+                    if: i = 0
+                        job[slots\box] := a
+                        job[slots\other] := b
+                    else:
+                        job[slots\box] := b
+                        job[slots\other] := a
+                    job[slots\lane] := RunningWork\arena_entry_argument\prepare(arena @(worker\cross) job)
+                    if: task\start(job) != 0
+                        return: 81
+                    i += 1
+                ---
+                if: task\finish(jobs) != 0 || task\finish(jobs + slots\width) != 0
+                    return: 82
+                if: Post\box_to_size_t\inbox(a) != 1U || Post\box_to_size_t\inbox(b) != 1U
+                    return: 83
+                first :int Stress\read\serial(arena a)
+                second :int Stress\read\serial(arena b)
+                if: (first != 17 || second != 19) && (first != 19 || second != 17)
+                    return: 84
+                if: Post\arena_box_to_int\close(arena a) != 0 || Post\arena_box_to_int\close(arena b) != 0
+                    return: 85
+                c.printf("post: %d simultaneous transfers each way, both letters intact\n" count)
+                return: 0
+        ---
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(8192U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: c.getenv("STRESS_COUNT") != 0
+                verdict :int rounds\measure(canonical arena 0 1000)
+                if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+                    return: 93
+                return: verdict
+            jobs :@@ (cast: (@@) Memory\count_size\allocate(100U * slots\width sizeof(@)))
+            if: arena = 0 || jobs = 0
+                return: 2
+            i :int 0
+            while: i < 100
+                job :@@ jobs + i * slots\width
+                job[slots\canonical] := canonical
+                job[slots\arena] := arena
+                job[slots\values] := Memory\count_size\allocate(4U sizeof(int))
+                if: job[slots\values] = 0
+                    return: 3
+                i += 1
+            ---
+            count :int 250000
+            if: c.getenv("STRESS_SHORT") != 0
+                count := 1000
+            result :int rounds\many(canonical arena jobs count)
+            if: result != 0
+                return: result
+            result := rounds\exchange(canonical arena jobs 10000)
+            if: result != 0
+                return: result
+            result := rounds\wake(canonical arena jobs 0)
+            if: result != 0
+                return: result
+            result := rounds\wake(canonical arena jobs 1)
+            if: result != 0
+                return: result
+            result := rounds\idle(canonical arena jobs 1)
+            if: result != 0
+                return: result
+            result := rounds\idle(canonical arena jobs 10)
+            if: result != 0
+                return: result
+            result := rounds\idle(canonical arena jobs 100)
+            if: result != 0
+                return: result
+            if: c.getenv("STRESS_PRE_CLOSE") = 0
+                result := rounds\wake(canonical arena jobs 2)
+                if: result != 0
+                    return: result
+            i := 0
+            while: i < 100
+                job :@@ jobs + i * slots\width
+                Memory\address\free(job[slots\values])
+                i += 1
+            ---
+            Memory\address\free(jobs)
+            if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+                return: 4
+            Platform\text\line("post stress: PASS")
+            return: 0

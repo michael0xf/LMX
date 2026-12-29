@@ -1,0 +1,94 @@
+# A drain must wake all sleepers, reject callers already queued for the lock,
+# and let the last registered user go *before* the OS objects are destroyed.
+immutable:
+    GateClose:
+        import: @layout
+        worker:
+            argument :@
+            return: int
+            sleep:
+                pair :@@ (cast: (@@) argument)
+                if: MailGate\timed\wait(pair[0] pair[1] 10000U) != -1
+                    return: 1
+                return: 0
+            enter:
+                pair :@@ (cast: (@@) argument)
+                if: MailGate\gate\enter(pair[0] pair[1]) = 0
+                    MailGate\gate\leave(pair[0] pair[1])
+                    return: 2
+                return: 0
+        ---
+        count:
+            users :@int
+            expected :int
+            return: int
+            ready:
+                started :ulong Clock\ulong\now()
+                while: Memory\flag\acquire(users) != expected
+                    if: Clock\ulong\now() - started > 2000U
+                        return: 0
+                    Platform\ms\milliseconds(1U)
+                return: 1
+        ---
+        return: int
+        run:
+            arena :@KernelArena Message\chunk_size\open(8192U)
+            pair :@@ (cast: (@@) Memory\count_size\allocate(2U sizeof(@)))
+            users :@int (cast: (@int) Memory\count_size\allocate(1U sizeof(int)))
+            handle :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+            if: arena = 0 || pair = 0 || users = 0 || handle = 0
+                return: 1
+            pair[0] := users
+            pair[1] := handle
+            if: MailGate\gate\open(users handle) != 0
+                return: 2
+            lanes :[16]@KernelLmx
+            i :int 0
+            while: i < 16
+                if: i < 8
+                    lanes[i] := RunningWork\arena_entry_argument\prepare(arena @(worker\sleep) pair)
+                else:
+                    lanes[i] := RunningWork\arena_entry_argument\prepare(arena @(worker\enter) pair)
+                if: lanes[i] = 0
+                    return: 3
+                i += 1
+            ---
+            # Each sleeper registers once. The second group can only register
+            # once the owner has the lock, and cannot acquire it before drain.
+            i := 0
+            while: i < 16
+                if: i = 8
+                    if: count\ready(users 8) = 0 || MailGate\gate\enter(users handle) != 0
+                        return: 4
+                if: RunningWork\item\launch(lanes[i]) != 0
+                    return: 5
+                i += 1
+            ---
+            if: count\ready(users 17) = 0
+                return: 6
+            started :ulong Clock\ulong\now()
+            if: MailGate\gate\drain(users handle) != 0 || MailGate\gate\destroy(users handle) != 0
+                return: 7
+            if: Clock\ulong\now() - started > 2000U || handle@ != 0 || Memory\flag\acquire(users) != 0 - MailGate\flag\closed
+                return: 8
+            # Late callers see a closed gate, never the released handle.
+            if: MailGate\gate\enter(users handle) = 0 || MailGate\timed\wait(users handle 100U) != -1
+                return: 9
+            i := 0
+            while: i < 16
+                while: RunningWork\item\thread_done(lanes[i]) = 0
+                    if: Clock\ulong\now() - started > 3000U
+                        return: 10
+                    Platform\ms\milliseconds(1U)
+                ---
+                if: RunningWork\item\join(lanes[i]) != 0 || RunningWork\item\result(lanes[i]) != 0
+                    return: 11
+                i += 1
+            ---
+            if: Memory\flag\acquire(users) != 0 - MailGate\flag\closed || Ownership\arena\release(arena) != 0
+                return: 12
+            Memory\address\free(pair)
+            Memory\address\free(users)
+            Memory\address\free(handle)
+            Platform\text\line("gate close: 8 waiters, 8 blocked entrants, late callers refused PASS")
+            return: 0

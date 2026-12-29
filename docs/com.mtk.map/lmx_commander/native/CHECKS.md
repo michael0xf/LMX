@@ -1,11 +1,20 @@
 # Проверка LMX Commander на Linux
 
-Соберите [Tool из seed](README.md) и оставьте рядом его файлы `lmx.lmx` и `lmx.build`. Запускайте из корня той же выгрузки LMX. Нужны TinyCC или GCC (`CC=gcc`), POSIX PTY, обычные утилиты Linux, `less` и Python 3 с включёнными проверками `assert`. При выборочной выгрузке включите [html/reader.js](../../../../html/reader.js), [html/viewer.css](../../../../html/viewer.css) и [miniz_export.h](../../../../third_party/lmx_c99_compact/vendor/miniz/miniz_export.h). Драйвер работает вне процесса Commander.
+Соберите [Tool из seed](README.md). Возьмите `2/lmx` и оставьте рядом с ним файлы `lmx.c`, `lmx.lmx` и `lmx.build` из того же каталога. Запускайте из корня той же выгрузки LMX. Нужны TinyCC или GCC (`CC=gcc`), POSIX PTY, обычные утилиты Linux, `less` и Python 3 с включёнными проверками `assert`. При выборочной выгрузке включите [html/reader.js](../../../../html/reader.js), [html/viewer.css](../../../../html/viewer.css) и [miniz_export.h](../../../../third_party/lmx_c99_compact/vendor/miniz/miniz_export.h). Драйвер работает вне процесса Commander.
 
 ```sh
 N=docs/com.mtk.map/lmx_commander/native
 sh "$N/check.sh" "$TOOL"
 ```
+
+Для быстрой проверки запуска скриптов в полной сборке выполните команду из пустого временного каталога. Задайте в `COMMANDER` абсолютный путь к программе.
+
+```sh
+printf '%s\n' 'c.puts("ready")' > hello.lmx
+"$COMMANDER" --run hello.lmx
+```
+
+Ожидаются строка `ready` и код выхода 0. При отказе `c.puts: void @` проверьте комплект Tool и журнал сборки. Сообщение `the C beside the program was written by another kernel` означает, что метка ядра в `lmx.c` не совпала. Соберите Commander заново с согласованным комплектом.
 
 [Проверку экрана](tests/pty.sh) можно запустить отдельно. Она читает экран
 через [пакет check](../../../../lmx-dev/libraries/check/README.md) с libvterm.

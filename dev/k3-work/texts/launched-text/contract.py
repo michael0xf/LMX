@@ -19,9 +19,9 @@ ed('provenance/semantics-book.md',[
  ("Заглушка запускает корень как любого другого актора и посылает ему первый Message с параметрами запуска в виде графа LMX. Корень не объявляет",
   "Заглушка запускает актор, который исполняет текст, как любой другой актор, и посылает ему первый Message с параметрами запуска в виде графа LMX. Корень не объявляет"),
  ("**One root startup, one execution mechanism (author clarification, 2026-11-23).** A program always starts by bringing up its root as an ordinary L3 Thread under the existing parent stub. That root executes from its beginning as CODE, without DATA and without user actuals.",
-  "**One root startup, one execution mechanism (author clarification, 2026-11-23; that a launched text is no actor, the author, 2026-12-29).** The existing parent stub starts one actor, and that actor runs the launched text: a Message to the interpreter, executed once from its beginning as CODE, without DATA and without user actuals."),
+  "**One root startup, one execution mechanism.** A launched text is not an actor but a Message to the interpreter (the author, 2026-12-29). The existing parent stub starts an actor, and that actor runs the text once from its beginning as CODE, without DATA and without user actuals."),
  ("**Один запуск корня, один механизм исполнения (уточнение автора, 2026-11-23).** Программа всегда начинается с запуска её корня как обычного L3 Thread под существующим родителем-заглушкой. Этот корень исполняется с начала как CODE, без DATA и без пользовательских фактических аргументов.",
-  "**Один запуск корня, один механизм исполнения (уточнение автора, 2026-11-23; о том, что запущенный текст не актор, — автор, 2026-12-29).** Существующий родитель-заглушка запускает один актор, и этот актор исполняет запущенный текст: Message интерпретатору, который исполняется один раз, с начала, как CODE, без DATA и без пользовательских фактических аргументов."),
+  "**Один запуск корня, один механизм исполнения.** Запущенный текст — не актор, а Message интерпретатору (автор, 2026-12-29). Существующий родитель-заглушка запускает актор, и тот исполняет текст один раз, с начала, как CODE, без DATA и без пользовательских фактических аргументов."),
  ("The stub sends the root the first Message with the parameters of the launch as an LMX graph: the words","The stub sends that actor the first Message with the parameters of the launch as an LMX graph: the words"),
  ("Заглушка посылает корню первый Message с параметрами запуска в виде графа LMX: слова","Заглушка посылает этому актору первый Message с параметрами запуска в виде графа LMX: слова"),
  ("R0 is an ordinary L3 Thread in this tree and has no functions unavailable to another L3 Thread by default.","The actor that runs a launched text is an ordinary L3 Thread in this tree and has no functions unavailable to another L3 Thread by default."),
@@ -51,6 +51,7 @@ ed(S+'CORE.md',[(EN,NEW),
 ed(S+'L1_spec_en.md',[(EN,NEW)])
 ed(S+'L2_L3_CODING_INSTRUCTION.md',[("Startup always starts R0 as an ordinary L3 Thread beneath the stub parent and\nexecutes its CODE from the beginning.",NEW)])
 ed(S+'implementation-notes.en.md',[("Startup always starts R0 as an ordinary L3 Thread beneath the stub parent and\nexecutes its CODE from the beginning.",NEW)])
+ed(S+'implementation-notes.en.md',[("startup always executes R0 as an ordinary L3\nThread without DATA or user actuals.","a launched text is a Message\nto the interpreter and no actor, and its root, R0, executes once from the beginning,\nwithout DATA or user actuals.")])
 ed(S+'LMX_semantics_guide.en.md',[("Startup always executes the root as an ordinary L3 Thread, without DATA or user actuals.","A launched program is not an actor: its text is a Message to the interpreter, which runs it once from the beginning, without DATA or user actuals."),
  ("A parent stub with values to deliver may send the root an ordinary Message.","A parent stub with values to deliver may send an ordinary Message to the actor that runs it.")])
 ed(S+'L2_spec_en.md',[("user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system sets it for a Thread that ends because its main algorithm came to its end without a failure, and never resets it to zero.",
@@ -78,4 +79,22 @@ ed(S+'kernel-implementation.ru.md',[(RU,RNEW),
  ("Система ещё не ставит `success`, когда основной алгоритм дошёл до конца. Код выхода сегодня — выходное значение корня.","Код выхода сегодня — выходное значение корня. Основной алгоритм актора, который программа создала через `sys.thread`, после возврата заново не запускается: по норме он запускается на каждом ходу, пока его собственный код не поставит `success := 1` ([норма](../../html/LMX_semantics.ru.md#lifecycle)).")])
 ed(S+'L2_spec_en.md',[("Program startup always starts R0 as an ordinary child L3 Thread of the top stub\nparent and executes its CODE from the beginning.","The top stub parent starts an actor that runs the launched text. The text is no actor: it is a\nMessage to the interpreter, and its root, R0, executes once as CODE from the beginning; the same\nholds when the text is translated.")])
 ed('provenance/semantics-book.md',[("in the Root Thread's (`R0`) arena through","in the arena of the actor that runs the launched text through"),("в арене Root Thread (`R0`) тем же способом","в арене актора, который исполняет запущенный текст, тем же способом")])
+# R0 is our word, and the contract gave it two meanings: the root of a text and «the first actor» (the author to fable_pc, 29 December). It stays the name of the root alone; where an actor was meant, an actor is said
+ed('provenance/semantics-book.md',[
+ ("For the initial lexically known module, R0's ownership of that arena gives process-long storage.","For the initial lexically known module, the ownership of that arena by the actor that runs the launched text gives process-long storage."),
+ ("Для начального лексически известного модуля владение ареной R0 даёт срок хранения до завершения процесса.","Для начального лексически известного модуля владение этой ареной актором, который исполняет запущенный текст, даёт срок хранения до завершения процесса."),
+ ("follows from explicit ownership and retention by R0, not from","follows from explicit ownership and retention by that actor, not from"),
+ ("получается из явного владения и удержания R0, а не из","получается из явного владения и удержания этим актором, а не из"),
+ ("R0 retains immutable independent branches of the initial module only because it owns","The actor that runs the launched text retains immutable independent branches of the initial module only because it owns"),
+ ("R0 удерживает неизменяемые независимые ветви начального модуля только потому, что владеет","Актор, который исполняет запущенный текст, удерживает неизменяемые независимые ветви начального модуля только потому, что владеет"),
+ ("This does not make R0 global storage.","This does not make that actor global storage."),
+ ("Это не превращает R0 в глобальное хранилище.","Это не превращает этот актор в глобальное хранилище."),
+ ("An ordinary L3 Thread can retain and use everything available to R0 when those values are supplied explicitly.","An actor can retain and use everything available to another actor when those values are supplied explicitly."),
+ ("Обычный L3 Thread может хранить и использовать всё доступное R0, если эти значения переданы ему явно.","Актор может хранить и использовать всё, что доступно другому актору, если эти значения переданы ему явно.")])
+ed(S+'LMX_semantics_guide.en.md',[("R0 is one particular Thread, not the only persistent","the actor that runs a launched text is one particular Thread, not the only persistent")])
+ed(S+'LMX_semantics_guide.ru.md',[("R0 — один конкретный Thread, а не единственный","актор, который исполняет запущенный текст, — один конкретный Thread, а не единственный")])
+# two records of past days keep their words and get a note
+N='uperseded on 2026-12-29: a launched text is a Message, no actor ([DECISIONS](../DECISIONS.md#a-launched-text-is-a-message))'
+a='- Всегда запускается корень как обычный L3 Thread'; ed(S+'FABLE_CLARIFICATIONS.md',[(a,'- The next item is s'+N+'.\n'+a)])
+a='**Ответы Fable сохранены в полном комплекте'; ed(S+'INTEGRATION_REPORT.md',[(a,'> What this page says of the launch is s'+N+'.\n\n'+a)])
 print('a launched text is a Message, no actor')

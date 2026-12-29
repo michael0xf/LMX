@@ -7,7 +7,7 @@
 #  3. The page index keys 64 KiB, not 4 KiB, and the readers that walked the chains ask it for the current Thread's own arena.
 #  4. A collection gives its scratch arena back where it grew past one small chunk.
 #  5. The copier asks its own arena, then the canonical one, then the ancestors, the owner's address first.
-import pathlib, re, sys
+import pathlib, re, subprocess, sys
 
 K = pathlib.Path(sys.argv[1])
 
@@ -248,4 +248,8 @@ if test.exists():
     text = text.replace(said, "            # the first measure is taken after the tenth turn: by then an arena's first chunk of 64 KiB has been filled and given back, and no turn adds to what is held\n")
     test.write_bytes(text.replace(old_measure, '            if: n = 10\n                after_three := ').encode('utf-8'))
     print('tests/interpreter_turns_hold: the first measure at turn 10')
+# tests/running asked a collected child's scratch to stay grown: the rule is written by its meaning in a script beside this one (it also goes alone over a tree
+# where the chunks are laid already)
+if (K.parent / 'tests' / 'running.lm2').exists():
+    subprocess.run([sys.executable, '-I', str(pathlib.Path(__file__).with_name('apply_running.py')), str(K)], check=True)
 print('chunks: equal, from the system at 64 KiB, the index by granule, lookups by it, the scratch given back, the copier looks canonical before the ancestors')

@@ -1,0 +1,3 @@
+program 692b849b017eccb6d7313f8ff5a8e6bb3c691fbce894f66103af9d26a725982a
+tool 970748d1e32acdaa6041e70c3d6c96257718e50b41356a31b1c1bef4044b2664 /tmp/k3-coder-fast-ji232/generations/tool-gcc/lmx
+tree A: a copy of /tmp/k3-tree-opus-ji232 (lmx-dev, tools, third_party); tree B: A with Astra's root-exit.patch (ec28a7929)

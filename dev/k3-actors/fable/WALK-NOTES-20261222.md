@@ -4500,3 +4500,15 @@ method naming an outer name is refused by words; an `independent` Model passes) 
 green over the table — Opus's choice by the trial; the contract names what 232 really does. The contract paragraph
 gets: «The instance keeps the parent that merge gives it; the Array holds it by its address and does not become its
 parent.»
+
+**Section 111, Astra's own report of 29 Dec (lmx-dev/review/astra/29-Dec-2026/README.md, 4b85b5719; repeated by Opus
+on 231 and 232s; read by me, nothing run).** (1) independent_merge: the copy of an `independent` Model has a parent
+chain of 1, 1, 5, 753; by 9.3.3 and 13.6 it is 0 — a fault, item 66. (2) subscriber: two copies with a `State` of
+their own read 0 0 instead of 41 42 and the write lands in the model — the step through a reference, coder's must.
+(3) nested_array, second half: `a :[2]Nested`, `b :[]Nested a`, a write to b[1]: she expects 5 6 8 5, the kernel gives
+8 8 8 8. **Not ruled — asked of the author with her program:** his words of 19 Dec («массивы присваиваются
+копированием storage») give shared instances; his order of today with :3723 («копирует элементы в уже существующее
+хранилище») and his word on the grouper give b instances of its own with a's values. My derivation is the second; it
+is his choice. Until he answers: nothing built or refused; 232's release text names it. The same answer decides the
+formal `f(xs :[2]Model)`. Her note: seven declarations of Arrays of instances remain in Mix, Commander and the library
+checks, all with flat Models declared `independent`.

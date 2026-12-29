@@ -1,0 +1,11 @@
+# nr_pointer_local.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: a pointer place takes the address of element 0; p\n reads the Box it points to
+Box:
+    n :int 5
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        p :@Box
+        p := @Xs\row[0]
+        return: p\n

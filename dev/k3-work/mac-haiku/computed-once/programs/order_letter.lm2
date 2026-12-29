@@ -1,0 +1,47 @@
+# order.lm2 (mac-haiku, computed-once for examples). Expected 19. Book: html/LMX_semantics.en.md, 14.2 (group-assign): "The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store." and "each destination occurrence is resolved once". Derivation: the left place a[Next\run()] is resolved first (Counter becomes 1), so the right value Counter\calls is 1, not 0; a[0] = 1, b = 9; 1*10 + 9 = 19.
+Model:
+    n :int 7
+    k :int 3
+A:
+    n :int 0
+    k :int 0
+Counter:
+    calls :int 0
+Next:
+    return: size_t
+    run:
+        Counter\calls += 1
+        return: (cast: (size_t) (Counter\calls - 1))
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\n := 1
+        xs[1]\n := 2
+        a :[2]int [0 0]
+        b :int 0
+        (a[Next\run()] b) := (Counter\calls 9)
+        return: a[0] * 10 + b
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

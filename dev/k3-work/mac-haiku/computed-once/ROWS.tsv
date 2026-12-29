@@ -1,0 +1,13 @@
+# case	test file	entry	expected exit	note
+store	store.lm2	Probe\run	27	both roads; book derivation in the header
+store_letter	store_letter.lm2	-	27	letter road, same program with the BookDriver tail
+value	value.lm2	Probe\run	21	both roads; book derivation in the header
+value_letter	value_letter.lm2	-	21	letter road, same program with the BookDriver tail
+scalar	scalar.lm2	Probe\run	35	both roads; book derivation in the header
+scalar_letter	scalar_letter.lm2	-	35	letter road, same program with the BookDriver tail
+swap	swap.lm2	Probe\run	61	both roads; book derivation in the header
+swap_letter	swap_letter.lm2	-	61	letter road, same program with the BookDriver tail
+order	order.lm2	Probe\run	19	both roads; book derivation in the header
+order_letter	order_letter.lm2	-	19	letter road, same program with the BookDriver tail
+ptrs	ptrs.lm2	Probe\run	27	both roads; book derivation in the header
+ptrs_letter	ptrs_letter.lm2	-	27	letter road, same program with the BookDriver tail

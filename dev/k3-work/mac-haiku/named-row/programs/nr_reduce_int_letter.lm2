@@ -1,0 +1,30 @@
+# nr_reduce_int.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 4. Note: an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])
+Xs:
+    row :[]int [4 6]
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

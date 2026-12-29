@@ -1,0 +1,10 @@
+# nr_read_index_var.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); the index is a variable
+Box:
+    n :int 5
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        i :int 1
+        return: Xs\row[i]\n

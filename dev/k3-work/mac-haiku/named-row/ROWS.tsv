@@ -1,0 +1,27 @@
+# case	test file	entry	expected exit	note
+nr_read	nr_read.lm2	Probe\run	5	docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes)
+nr_read_letter	nr_read_letter.lm2	-	5	letter road, same program with the BookDriver tail: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes)
+nr_read_index_var	nr_read_index_var.lm2	Probe\run	5	docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); the index is a variable
+nr_read_index_var_letter	nr_read_index_var_letter.lm2	-	5	letter road, same program with the BookDriver tail: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); the index is a variable
+nr_read_second	nr_read_second.lm2	Probe\run	5	docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); element 1
+nr_read_second_letter	nr_read_second_letter.lm2	-	5	letter road, same program with the BookDriver tail: docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes); element 1
+nr_write	nr_write.lm2	Probe\run	7	the store to element 0 changes that element alone (docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes))
+nr_write_letter	nr_write_letter.lm2	-	7	letter road, same program with the BookDriver tail: the store to element 0 changes that element alone (docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes))
+nr_pointer_local	nr_pointer_local.lm2	Probe\run	5	a pointer place takes the address of element 0; p\n reads the Box it points to
+nr_pointer_local_letter	nr_pointer_local_letter.lm2	-	5	letter road, same program with the BookDriver tail: a pointer place takes the address of element 0; p\n reads the Box it points to
+nr_ptr_array	nr_ptr_array.lm2	Probe\run	5	an Array of pointers: its elements are the pointed Boxes, nothing is made (docs/spec/LMX_semantics.en.md:3022)
+nr_ptr_array_letter	nr_ptr_array_letter.lm2	-	5	letter road, same program with the BookDriver tail: an Array of pointers: its elements are the pointed Boxes, nothing is made (docs/spec/LMX_semantics.en.md:3022)
+nr_open_init	nr_open_init.lm2	Probe\run	5	an open Array with an initializer gives two new instances (docs/spec/LMX_semantics.en.md:3020)
+nr_open_init_letter	nr_open_init_letter.lm2	-	5	letter road, same program with the BookDriver tail: an open Array with an initializer gives two new instances (docs/spec/LMX_semantics.en.md:3020)
+nr_open_empty	nr_open_empty.lm2	Probe\run	-	an open Array with no initializer: the book has no row for it; the answer is recorded
+nr_open_empty_letter	nr_open_empty_letter.lm2	-	-	letter road, same program with the BookDriver tail: an open Array with no initializer: the book has no row for it; the answer is recorded
+nr_second_level	nr_second_level.lm2	Probe\run	5	a Structure inside a Structure, read by Xs in row 0, field n
+nr_second_level_letter	nr_second_level_letter.lm2	-	5	letter road, same program with the BookDriver tail: a Structure inside a Structure, read by Xs in row 0, field n
+nr_method_input	nr_method_input.lm2	Probe\run	5	the input arg :Xs is passed by position; its element 0 is 5
+nr_method_input_letter	nr_method_input_letter.lm2	-	5	letter road, same program with the BookDriver tail: the input arg :Xs is passed by position; its element 0 is 5
+nr_reduce_field	nr_reduce_field.lm2	Probe\run	5	the shortest form: one field of the top Structure, no Array
+nr_reduce_field_letter	nr_reduce_field_letter.lm2	-	5	letter road, same program with the BookDriver tail: the shortest form: one field of the top Structure, no Array
+nr_reduce_struct	nr_reduce_struct.lm2	Probe\run	5	a Structure element without an index
+nr_reduce_struct_letter	nr_reduce_struct_letter.lm2	-	5	letter road, same program with the BookDriver tail: a Structure element without an index
+nr_reduce_int	nr_reduce_int.lm2	Probe\run	4	an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])
+nr_reduce_int_letter	nr_reduce_int_letter.lm2	-	4	letter road, same program with the BookDriver tail: an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])

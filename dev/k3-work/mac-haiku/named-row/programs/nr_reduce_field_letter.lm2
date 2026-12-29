@@ -1,0 +1,30 @@
+# nr_reduce_field.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: the shortest form: one field of the top Structure, no Array
+Xs:
+    n :int 5
+Probe:
+    return: int
+    run:
+        return: Xs\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

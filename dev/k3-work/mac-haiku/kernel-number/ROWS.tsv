@@ -1,0 +1,3 @@
+# case	test file	entry	expected exit	note
+bind_below	bind_below.lm2	Probe\run	5	DECISIONS.md:713: a :int b with b below is 5
+bind_below_letter	bind_below_letter.lm2	-	5	letter road, same program with the BookDriver tail

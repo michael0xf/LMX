@@ -1,0 +1,9 @@
+# nr_open_init.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: an open Array with an initializer gives two new instances (docs/spec/LMX_semantics.en.md:3020)
+Box:
+    n :int 5
+Xs:
+    row :[]Box [Box Box]
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]\n

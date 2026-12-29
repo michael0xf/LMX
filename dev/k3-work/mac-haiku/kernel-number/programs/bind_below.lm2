@@ -1,0 +1,8 @@
+# bind_below.lm2 (mac-haiku, the check of docs/DECISIONS.md:713 on kernel 233): a field a :int b with b declared below is 5. Expected 5.
+Holder:
+    a :int b
+    b :int 5
+Probe:
+    return: int
+    run:
+        return: Holder\a

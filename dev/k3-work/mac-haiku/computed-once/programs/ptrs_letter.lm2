@@ -1,0 +1,41 @@
+# ptrs.lm2 (mac-haiku, computed-once for examples). Expected 27. Book: html/LMX_semantics.en.md, 14.2 (group-assign): "The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store." and "each destination occurrence is resolved once". Derivation: the place xs[Next\run()] is resolved first (Counter is 1); the pointer @B is stored into element 0; xs[0]\n reads B.n = 7 through the pointer; 1*20 + 7 = 27 (PREDICTED, not run; the path through a pointer element is the dependency).
+Model:
+    n :int 7
+Counter:
+    calls :int 0
+Next:
+    return: size_t
+    run:
+        Counter\calls += 1
+        return: (cast: (size_t) (Counter\calls - 1))
+Probe:
+    return: int
+    run:
+        A :Model
+        B :Model
+        xs :[]@Model [@A @B]
+        xs[Next\run()] := @B
+        return: Counter\calls * 20 + xs[0]\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

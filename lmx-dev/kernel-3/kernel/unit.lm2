@@ -2661,7 +2661,7 @@ immutable:
                 state\aimed_failed[number] := 1
                 return: 0
         ---
-        # the methods written in the fields of the program (arena aimed_methods, made by the Builder)
+        # the methods written in the fields of the program (the rows of kind 2 of roots\aimed, made by the Builder)
         state_to_int_fields:
             state :@WalkState
             return: int
@@ -2670,14 +2670,18 @@ immutable:
                 arena :@KernelArena state\arena
                 if: state\protos != 0 || arena\aimed_none != 0
                     return: 0
-                link :@@ (cast: (@@) arena\aimed_methods)
+                count :size_t 0U
+                pairs :@@ Builder\arena_int_count_to_ref_ref\ordered(arena 2 @count)
+                if: count = (cast: (size_t) -1)
+                    return: 1
                 program_top :@KernelLmx state\code_root
                 while: program_top != 0 && program_top\parent != 0
                     program_top := program_top\parent
                 first :size_t state\reach_count + 1U
                 kept :@KernelLmx state\callee
-                while: link != 0
-                    record :@@ (cast: (@@) link[0])
+                while: count != 0U
+                    count := count - 1U
+                    record :@@ (cast: (@@) pairs[2U * count])
                     one :@KernelLmx (cast: (@KernelLmx) record[0])
                     top :@KernelLmx one
                     while: top != 0 && top\parent != 0
@@ -2694,8 +2698,9 @@ immutable:
                     if: top != 0 && top = program_top && out = 0
                         state\callee := one
                         if: Walk\state_to_int\reached(state) != 0 || Walk\state_entry_to_int\address(state one) != 0
+                            Memory\address\free(pairs)
                             return: 1
-                    link := (cast: (@@) link[1])
+                Memory\address\free(pairs)
                 state\callee := kept
                 if: state\reach_count >= first
                     state\aimed_from := first
@@ -2730,10 +2735,14 @@ immutable:
                         if: Unit\state_number_to_int_field\refused(state from) != 0
                             return: 1
                         changed := 1
-                link :@@ (cast: (@@) arena\aimed_methods)
+                count :size_t 0U
+                pairs :@@ Builder\arena_int_count_to_ref_ref\ordered(arena 2 @count)
+                if: count = (cast: (size_t) -1)
+                    return: 1
                 more :int 0
-                while: link != 0
-                    record :@@ (cast: (@@) link[0])
+                while: count != 0U
+                    count := count - 1U
+                    record :@@ (cast: (@@) pairs[2U * count])
                     number :size_t state\aimed_from
                     found :size_t 0U
                     while: number <= state\reach_count && number < state\aimed_failed_room && found = 0U
@@ -2753,6 +2762,7 @@ immutable:
                     if: found != 0U
                         kept :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
                         if: kept = 0
+                            Memory\address\free(pairs)
                             return: 1
                         kept[0] := record[0]
                         kept[1] := arena\aimed_left
@@ -2760,7 +2770,7 @@ immutable:
                         # two fields may name one method: it is noted once
                         state\aimed_failed[found] := 0
                         more := 1
-                    link := (cast: (@@) link[1])
+                Memory\address\free(pairs)
                 if: more = 0
                     arena\aimed_none := 1
                 arena\aimed_again := 1

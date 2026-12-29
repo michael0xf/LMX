@@ -106,17 +106,34 @@ immutable:
                 refusal@ := 0
                 if: Names\arena\own_spellings(arena) != 0
                     return: 0
-                document :@P0Document Reader\arena_source_count\read(arena bytes count)
+                # THE BUILDER'S OWN ARENA: the Reader and the Builder work there, and the graph they leave is made once in `arena` by the Emit (BUILDER-AS-ACTOR, S1)
+                builder :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+                if: builder = 0
+                    return: 0
+                builder\system_end := arena\system_end
+                builder\kernel_end := arena\kernel_end
+                # the builder's table of names is made once, by the length of the text: a growth would leave every former Array behind in its arena
+                if: Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                    Arena\arena\release(builder)
+                    return: 0
+                document :@P0Document Reader\arena_source_count\read(builder bytes count)
                 if: document = 0
+                    Arena\arena\release(builder)
                     return: 0
                 if: document\code != 0
+                    # the words of a refusal lie in the document's own memory, and nobody reads a tree of a refused text: the builder's arena goes at once
+                    document\arena := arena
+                    document\root := 0
                     refusal@ := document
+                    Arena\arena\release(builder)
                     return: 0
                 graph :@KernelLmx document\root
                 Document\document\close(document)
-                if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
-                    return: 0
-                return: graph
+                made :@KernelLmx 0
+                if: graph != 0 && Builder\arena_root\graph(builder graph) = 0
+                    made := Emit\from_to_root_to_ref_lmx\graph(builder arena graph)
+                Arena\arena\release(builder)
+                return: made
         ---
         read:
             arena :@KernelArena

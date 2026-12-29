@@ -23,7 +23,7 @@ files_of() {
         records) echo "records runtime_records arrays row_table" ;;
         names) echo "names" ;;
         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table emit" ;;
         expression) echo "operations operand static" ;;
         binding) echo "modifiers" ;;
         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;

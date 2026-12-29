@@ -399,17 +399,10 @@ immutable:
             rooted:
                 if: arena = 0 || arena\root = 0
                     return: 0
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
                 own :@KernelLmx 0
                 if: arena\context != 0 && arena\context\packet != 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) arena\context\packet)) != 0
                     own := Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) arena\context\packet))
-                while: row != 0
-                    if: row != own
-                        return: 1
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    row := (cast: (@KernelLmx) (link\next)@)
-                return: 0
+                return: ExecutionRoots\arena_token_token_to_int\others(arena own 0)
             releasable:
                 if: arena = 0
                     return: status\ok

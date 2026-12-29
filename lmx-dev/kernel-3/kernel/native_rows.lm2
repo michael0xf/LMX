@@ -32,7 +32,8 @@ immutable:
                 cells :@@ (cast: (@@) base\storage)
                 each :size_t from
                 while: each < to && each < length(base)
-                    if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                    said :@KernelLmx Names\arena_slot\lookup(arena cells + each)
+                    if: said = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
                         under :@KernelLmx (cast: (@KernelLmx) cells[each])
                         if: cut = count
                             found@ := under
@@ -43,12 +44,12 @@ immutable:
                             if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
                                 return: 1
                     # a block of a modifier stands between a structure and the modules under it
-                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                    if: cells[each] != 0 && said != 0 && Printer\arena_name_word\equals(arena said "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
                         inside :@KernelLmx (cast: (@KernelLmx) cells[each])
                         if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
                             return: 1
                     # the methods of an `os:` stand in its branches: the one of the platform this program is built for, or default's, by the name of this step
-                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                    if: cells[each] != 0 && said != 0 && Printer\arena_name_word\equals(arena said "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
                         platform :@char Target\target\name()
                         standing :@KernelLmx Modifiers\arena_os_target_name_to_ref_lmx\branch(arena (cast: (@KernelLmx) cells[each]) Names\arena_bytes_count\intern(arena platform Memory\text\measure(platform)) word)
                         if: standing != 0
@@ -278,13 +279,10 @@ immutable:
                 if: address = 0
                     Platform\text\abort("a call through a field that holds no method")
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-                hidden_link :@@ 0
-                if: arena != 0
-                    hidden_link := (cast: (@@) arena\code_hidden)
-                while: hidden_link != 0
-                    if: hidden_link[0] = address
+                if: arena != 0 && arena\root != 0
+                    seen_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    if: seen_roots\code_hidden != 0 && (seen_roots\code_hidden)@ != 0 && RowTable\table_width_key_to_ref_ref\find((cast: (@KernelLmx) (seen_roots\code_hidden)@) 1U address) != 0
                         Platform\text\abort("a call through a place that holds a method which takes places of the levels around it, where the call does not know them, is not written yet for compiled code")
-                    hidden_link := (cast: (@@) hidden_link[1])
                 # inside the functions of the program: code, by two comparisons; anything else is asked of the arena
                 if: arena != 0 && arena\code_from != 0U && (cast: (size_t) (cast: (uintptr_t) address)) >= arena\code_from && (cast: (size_t) (cast: (uintptr_t) address)) <= arena\code_to
                     return: 0
@@ -298,9 +296,12 @@ immutable:
             # THE FIELDS THAT HOLD THE ADDRESS OF A METHOD: each record that the Builder listed takes the method's machine address where the program has its machine code, so that
             # `@(Other\go)` is one value wherever it is written; a method without machine code keeps its node, which only the interpreter calls. Asked once, after the rows are bound
             completed:
-                link :@@ (cast: (@@) arena\aimed_methods)
+                count :size_t 0U
+                pairs :@@ Builder\arena_int_count_to_ref_ref\ordered(arena 2 @count)
+                if: count = (cast: (size_t) -1)
+                    Platform\no_local_memory\end()
                 # where the functions of the program lie, for the test of an address (address_to_int standing)
-                if: link != 0
+                if: count != 0U
                     kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
                     kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
                     program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
@@ -316,20 +317,25 @@ immutable:
                         if: entry > arena\code_to
                             arena\code_to := entry
                         at := at + 1U
-                while: link != 0
-                    place :@@ (cast: (@@) link[0])
+                while: count != 0U
+                    count := count - 1U
+                    place :@@ (cast: (@@) pairs[2U * count])
                     code :@ Interpreter\arena_method_to_ref\fielded(arena (cast: (@KernelLmx) place[0]))
                     if: code != 0
                         if: Interpreter\arena_method_to_ref\hidden(arena (cast: (@KernelLmx) place[0])) = code
-                            known :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
-                            if: known = 0
+                            hidden_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                            if: (hidden_roots\code_hidden)@ = 0
+                                (hidden_roots\code_hidden)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 1U 8U))
+                            if: (hidden_roots\code_hidden)@ = 0 || RowTable\arena_table_width_key_word_to_int\put(arena (cast: (@KernelLmx) (hidden_roots\code_hidden)@) 1U code 0) != 0
                                 Platform\no_local_memory\end()
-                            known[0] := code
-                            known[1] := arena\code_hidden
-                            arena\code_hidden := (cast: (@) known)
                         place[0] := code
-                    link := (cast: (@@) link[1])
-                arena\aimed_methods := 0
+                        # bound: the row stays, a fact of the graph, and the translator no longer takes it
+                        bound_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                        bound_table :@KernelLmx (cast: (@KernelLmx) (bound_roots\aimed)@)
+                        bound_word :@@ RowTable\table_width_key_to_ref_ref\find(bound_table 2U (cast: (@) place))
+                        if: bound_word != 0 && RowTable\arena_table_cell_word_to_int\written(arena bound_table bound_word (cast: (@) ((cast: (uintptr_t) bound_word@) + 1U))) != 0
+                            Platform\no_local_memory\end()
+                Memory\address\free(pairs)
                 return: 0
         ---
         source_destination_from_to_to_int:

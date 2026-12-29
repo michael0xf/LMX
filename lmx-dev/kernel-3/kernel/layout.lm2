@@ -82,11 +82,13 @@ immutable:
             opened :@int
             # the cell of the dense table of conversions (kernel/conversion_table.lm2), 0 while there is none
             conversions :@@
+            # the table as the start built it: an actor whose `conversions` still names it has the standard one, the rule of the kinds answers for it, and its first naming copies
+            conversions_built :@@
             # the Thread of the context's parser service, which sys\fromLmx asks: set before its lane starts
             parser :@@
             # the table of the strings of the arena, one for each spelling, placed by its text; 0 until the first name that is a string is bound
             spellings_index :@@
-            # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
+            # the derived index of the TYPE rows of a root by their target: the cell of a table {target, row}, 0 until Types makes it; a walk of the list from the newest answers the same
             type_index :@@
             # the derived table of the signs, the cell of its rows (the count before them), 0 until Operations arena_to_ref_sign makes it from the language's rows and
             # this arena's spellings; it never answers what making it anew would not; made again after a revert, a collection or a join dropped it (Names forget)
@@ -108,14 +110,17 @@ immutable:
             real_written :@KernelLmx
             # the cell of the dense table of common TYPEs, 0 while there is none
             common_rows :@@
+            common_built :@@
+            # the records of the graph that were made for an address: key the record, value serial * 4 + kind: 1 an address the Builder computed, 2 a method named as
+            # a value and not yet bound to its code, 3 bound (kernel/builder.lm2 noted and ordered; unit.lm2 takes kind 2; native_rows.lm2 binds)
+            aimed :@@
+            # the addresses of the code of methods that take places of the levels around them, key the address (kernel/native_rows.lm2; coder's step puts it here)
+            code_hidden :@@
             # the spellings of the names of the system TYPEs, one for each cell of types in its order (Types arena open): a TYPE is found by the address of
             # its word's spelling, not by the letters of each name
             type_words :@KernelLmx
             # the cell of this actor's Array of registered operators, `sys.operators` (a dynamic Array of references), empty until it is first named
             operators :@@
-        KernelLinkFields:
-            value :@KernelLmx
-            next :@@
         # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
         # when the source is read
         P0Document:
@@ -270,6 +275,35 @@ immutable:
             start :@byte
             bytes :size_t
             owner :@KernelLmx
+        # the working data of one Emit (kernel/emit.lm2): the records met in their order, and beside each the record made for it, its name, its TYPE and where the numbers
+        # of its children begin; the table of the numbers by address; the numbers of the children; the spellings; the Structures open in the walk
+        KernelEmit:
+            from :@KernelArena, to :@KernelArena
+            met :@@
+            made :@@
+            names :@@
+            base :@uint
+            word :@uint
+            count :size_t, made_room :size_t
+            slots :@uint
+            slots_room :size_t
+            kids :@uint
+            kids_count :size_t, kids_room :size_t
+            spellings :@AddressTableFields
+            texts :@@, atoms :@@
+            spellings_room :size_t
+            open :@@
+            next :@size_t
+            opened_base :@size_t
+            open_count :size_t, open_room :size_t
+            current :size_t
+            t_structure :@KernelLmx, t_name :@KernelLmx, t_characters :@KernelLmx
+            t_meta :@KernelLmx, t_pointer :@KernelLmx, t_atom :@KernelLmx
+            last_parent :@KernelLmx, last_made :@KernelLmx
+            table :@KernelLmx
+            behind :@KernelLmx
+            first :size_t
+            failed :int
         KernelArena:
             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
             run :int
@@ -296,17 +330,22 @@ immutable:
             lent :@KernelLmx
             # the kernel's table of `native`, made in the sealed run: 0 where the kernel was not read (kernel/stub.lm2 program_to_ref_lmx read)
             natives_sealed :@
-            # the records that the Builder made for the address of a method (`f :@ @(Other\go)`), a chain of two words {record, next}: the start puts the machine address
-            # into each of them after it has bound the rows (kernel/native_rows.lm2 completed); 0 where the graph has none
-            aimed_methods :@
-            # the records that the Builder made for an address it computed (`A :@ @X`): a chain of two words {record, next}, apart from a written number
-            aimed_addresses :@
+            # the serial of the last row of roots\aimed: the order the rows were made in
+            aimed_serial :size_t
             # the last answers of the root's search by a package's name (kernel/builder.lm2 reached): 16 entries of (root, name, length and collections, slot)
             packages_found :@@
             # the cells that still wait for a name (kernel/builder.lm2 arena_root_from): `structure, next, index, word`: word the one name an `owed` cell waits for, 0 where it is asked at every continuation
             waiting_cells :@
             # the journal of the open checkpoint (KernelTableJournal, kernel/row_table.lm2): what stood in a row of a table before the trial wrote it; 0 when no point is open
             journal :@
+            # a builder that appends a text: the Structure of its own that shadows the owner's one (the pointers of its cells, then the new cells), and that owner's
+            # Structure (kernel/builder.lm2 continued); 0 elsewhere
+            shadow :@KernelLmx
+            shadow_of :@KernelLmx
+            # a text read in pieces: 1 while the cells that wait are not looked at after each piece; and the root's length after the first piece, from which the
+            # one look after the last piece takes the names that were brought (kernel/stub.lm2)
+            owing_held :int
+            owing_from :size_t
             # the storage and the mask of the table of names (the root's `names`) and of the sealed one behind it, so that a look goes to the entries at once (kernel/names.lm2
             # arena_names_to_int cached); 0 where there is none
             names_slots :@@
@@ -315,6 +354,8 @@ immutable:
             names_behind :@KernelLmx
             # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
             waiting_lost :int
+            # the arena that holds the nodes of `waiting_cells` (kernel/emit.lm2); 0 where no cell has waited
+            waiting_arena :@KernelArena
             # the collections of this arena so far: a memo keyed by addresses of its nodes is good only while this stands
             collections :size_t
             # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
@@ -325,7 +366,6 @@ immutable:
             code_from :size_t, code_to :size_t
             # the functions, among those that a field was completed with, that take places of the levels around them: a chain of two words {function, next}. Only a call that hands those places may jump
             # there (kernel/native_rows.lm2 standing)
-            code_hidden :@
             # the allocations the arena has served, a join that brought chunks among them; and, after a walk of the collector that ended well, that number and one:
             # while the two agree, nothing stands in the arena that the walk has not judged, and `collect` walks nothing (0: never walked)
             allocated :size_t
@@ -433,11 +473,6 @@ immutable:
             # with null cell: a run of newly occupied address/name positions.
             entries :@@
             count :size_t, room :size_t, depth :size_t
-        KernelTypeIndex:
-            heads :@size_t
-            links :@size_t
-            rows :@@
-            count :size_t, room :size_t, mask :size_t
         # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
         # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
         # when there was no row)
@@ -595,6 +630,8 @@ immutable:
             # the same of the tables `native` and `reserves`
             native_rows :@@, reserves_rows :@@
             native_count :@size_t, reserves_count :@size_t
+            # the Array of the table of execution roots, and its rows as they stood (their count is asked with them)
+            running_rows :@@, running_noted :@@
         CollectionFields:
             arena :@@, scratch :@@, queue :@@, visited :@@, chunks :@@
             cursor :@size_t, budget :@size_t

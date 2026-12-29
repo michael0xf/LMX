@@ -24,28 +24,24 @@ ConversionCheck:
         # the arithmetic pairs have no row of the table: the rule answers them (haiku, 23 December 2026). What leaves int is
         # the row that forbids it to void, and nothing else: the newest row of int leads to void
         roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        # `[][3]@`: three cells a row, the newest last; the standard rows stand after the arithmetic pairs
         rows :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
-        at :size_t RowTable\table_to_size_t\counted(rows)
+        slots :@@ (cast: (@@) rows\storage)
+        at :size_t length(rows) / 3U
         newest :long -1L
         while: at > 0U && newest < 0L
             at := at - 1U
-            left :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U at 0U)
-            if: left@ = (cast: (@) int_type)
+            if: slots[at * 3U] = (cast: (@) int_type)
                 newest := (cast: (long) at)
         if: newest < 0L
             return: 20
-        right :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U (cast: (size_t) newest) 1U)
-        if: right@ != (cast: (@) void_type)
+        if: slots[(cast: (size_t) newest) * 3U + 1U] != (cast: (@) void_type)
             return: 21
         if: ConversionTable\row\find(arena int_type int_type) >= 0L
             return: 22
-        at := RowTable\table_to_size_t\counted(rows)
-        while: at > 0U
-            at := at - 1U
-            from_cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 3U at 0U)
-            if: from_cell@ = (cast: (@) long_type)
-                return: 23
-        if: ConversionTable\row\find(arena int_type long_type) >= 0L
+        if: ConversionTable\row\find(arena long_type int_type) < 0L
+            return: 23
+        if: ConversionTable\row\find(arena int_type long_type) < 0L
             return: 6
         if: ConversionTable\admits\allowed(arena int_type long_type) != 1
             return: 7
@@ -81,7 +77,7 @@ ConversionCheck:
             return: 18
         if: ConversionTable\admits\allowed(arena int_type uchar_type) != 1 || ConversionTable\admits\allowed(arena uchar_type int_type) != 1
             return: 19
-        if: ConversionTable\row\find(arena int_type uchar_type) >= 0L
+        if: ConversionTable\row\find(arena int_type uchar_type) < 0L
             return: 24
         # the rows of an address, written with the bare pointer of the closed set: an address into a size_t, a size_t into an address, and no other (neither an int into an address nor an address into an int has a row, an
         # address into a uchar or a long has none)
@@ -126,7 +122,7 @@ ConversionCheck:
         (long_fields\bytes)@ := int_width + int_width
         if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 0
             return: 28
-        if: ConversionTable\row\find(arena int_type long_type) >= 0L || ConversionTable\row\find(arena long_type int_type) >= 0L
+        if: ConversionTable\row\find(arena int_type long_type) < 0L || ConversionTable\row\find(arena long_type int_type) < 0L
             return: 29
         if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
             return: 30

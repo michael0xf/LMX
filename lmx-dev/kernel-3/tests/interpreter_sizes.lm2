@@ -45,7 +45,7 @@ InterpreterSizes:
             return: 3
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelRootFields)\n" (cast: (ulonglong) sizeof(KernelRootFields))) = 0
             return: 4
-        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelLinkFields)\n" (cast: (ulonglong) sizeof(KernelLinkFields))) = 0
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(ServiceFields)\n" (cast: (ulonglong) sizeof(ServiceFields))) = 0
             return: 5
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(RunningWorkFields)\n" (cast: (ulonglong) sizeof(RunningWorkFields))) = 0
             return: 6
@@ -61,7 +61,7 @@ InterpreterSizes:
             return: 11
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelOwned)\n" (cast: (ulonglong) sizeof(KernelOwned))) = 0
             return: 12
-        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelLinkFields)\n" (cast: (ulonglong) sizeof(KernelLinkFields))) = 0
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(ServiceFields)\n" (cast: (ulonglong) sizeof(ServiceFields))) = 0
             return: 13
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelChunk)\n" (cast: (ulonglong) sizeof(KernelChunk))) = 0
             return: 14

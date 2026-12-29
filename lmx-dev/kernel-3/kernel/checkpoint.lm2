@@ -29,6 +29,15 @@ immutable:
                 saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\owner)@)
                 saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\thread)@)
                 saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\execution_roots)@)
+                running :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+                running_rows :@ 0
+                if: running != 0
+                    running_rows := ((cast: (@@) running\storage))[0]
+                saved\running_rows := RuntimeRecords\arena_value_to_ref_ref\make(scratch running_rows)
+                noted :@KernelLmx ExecutionRoots\scratch_arena_to_ref_lmx\noted(scratch arena)
+                if: noted = 0
+                    return: 0
+                saved\running_noted := RuntimeRecords\arena_value_to_ref_ref\make(scratch noted)
                 saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch, (roots\opened)@)
                 table :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
                 spelt :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
@@ -103,8 +112,12 @@ immutable:
                 if: scan = 0 || (saved\used)@ > last\used || (saved\used)@ > last\capacity
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: (roots\execution_roots)@ != (saved\execution_roots)@
+                # a value retained after the point is held by code that still runs: the point is not returned to
+                if: ExecutionRoots\arena_lmx_to_int\differs(arena (cast: (@KernelLmx) (saved\running_noted)@)) != 0
                     return: 1
+                running :@KernelLmx (cast: (@KernelLmx) (saved\execution_roots)@)
+                if: running != 0
+                    ((cast: (@@) running\storage))[0] := (saved\running_rows)@
                 # the headers of the tables of names first, then what was written into their rows after the point, and only then the chunks of the trial leave
                 back :@KernelLmx (cast: (@KernelLmx) (saved\names)@)
                 if: back != 0
@@ -157,6 +170,7 @@ immutable:
                 (roots\spellings_index)@ := (saved\spellings)@,
                 (roots\native)@ := (saved\native)@,
                 (roots\reserves)@ := (saved\reserves)@,
+                (roots\execution_roots)@ := (saved\execution_roots)@,
                 (roots\owner)@ := (saved\owner)@,
                 (roots\thread)@ := (saved\thread)@,
                 (roots\opened)@ := (saved\opened)@

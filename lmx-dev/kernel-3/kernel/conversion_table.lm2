@@ -37,6 +37,116 @@ immutable:
                     return: 1
                 return: ConversionTable\arena_source_target_forbidden_to_int\stored(arena source target forbidden)
         ---
+        # THE TABLES AS DATA OF THE PROGRAM: `[][3]@`, three cells a row, a free row has 0 in its first cell. The TYPE of the table
+        arena_to_ref_lmx:
+            arena :@KernelArena
+            return: @KernelLmx
+            threes:
+                axes :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+                if: axes = 0
+                    return: 0
+                extent :size_t 3U
+                cells :@@ (cast: (@@) axes\storage)
+                cells[0] := (cast: (@) Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena)))
+                cells[1] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent))
+                if: cells[0] = 0 || cells[1] = 0
+                    return: 0
+                pointers :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\pointer_array(arena)\storage)
+                return: Types\arena_element_axes\intern(arena (cast: (@KernelLmx) (pointers\target)@) axes)
+        ---
+        arena_count_to_ref_lmx:
+            arena :@KernelArena
+            rows :size_t
+            return: @KernelLmx
+            made:
+                shape :@KernelLmx ConversionTable\arena_to_ref_lmx\threes(arena)
+                if: shape = 0
+                    return: 0
+                table :@KernelLmx Arrays\arena_description_parent_count_source\create(arena shape arena\root rows * 3U 0)
+                if: table = 0
+                    return: 0
+                Memory\destination_value_count\fill(table\storage 0 rows * 3U * sizeof(@))
+                return: table
+        ---
+        arena_table_to_ref_lmx:
+            arena :@KernelArena
+            table :@KernelLmx
+            return: @KernelLmx
+            copied:
+                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) table)) arena\root length(table) 0)
+                if: made = 0
+                    return: 0
+                Memory\destination_source_count\copy(made\storage table\storage length(table) * sizeof(@))
+                return: made
+        ---
+        # the number of a free row, the table grown by one where there is none; -1 where memory is short
+        arena_table_to_long:
+            arena :@KernelArena
+            table :@KernelLmx
+            return: long
+            free:
+                slots :@@ (cast: (@@) table\storage)
+                rows :size_t length(table) / 3U
+                at :size_t 0U
+                while: at < rows
+                    if: slots[at * 3U] = 0
+                        return: (cast: (long) at)
+                    at := at + 1U
+                if: Arrays\arena_item_count\resize(arena table (rows + 1U) * 3U) != 0
+                    return: -1L
+                slots := (cast: (@@) table\storage)
+                slots[rows * 3U] := 0
+                slots[rows * 3U + 1U] := 0
+                slots[rows * 3U + 2U] := 0
+                return: (cast: (long) rows)
+        ---
+        # the arena's table made its own before it is written or given to a program: nothing to do where the root names its own already, or while the start builds it.
+        # 0, or 1 where memory is short or a point of return is open (a table made inside a trial would leave the root naming freed memory)
+        arena_to_int:
+            arena :@KernelArena
+            return: int
+            owned:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: roots\conversions_built = 0 || (roots\conversions)@ != (roots\conversions_built)@
+                    return: 0
+                if: arena\journal != 0
+                    return: 1
+                table :@KernelLmx ConversionTable\arena_table_to_ref_lmx\copied(arena (cast: (@KernelLmx) (roots\conversions)@))
+                if: table = 0
+                    return: 1
+                word :@ (cast: (@) table)
+                cell :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) @word))
+                if: cell = 0
+                    return: 1
+                roots\conversions := cell
+                return: 0
+        ---
+        # a new actor inherits its maker's tables as they stand at the making (semantics 24): the standard ones are shared (0 bytes), a table of the maker's own is copied
+        arena_child_to_int:
+            arena :@KernelArena
+            child :@KernelArena
+            return: int
+            inherited:
+                from :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                into :@KernelRootFields (cast: (@KernelRootFields) child\root\storage)
+                if: (from\conversions)@ != (into\conversions)@
+                    mine :@ (from\conversions)@
+                    if: mine != (from\conversions_built)@
+                        mine := (cast: (@) ConversionTable\arena_table_to_ref_lmx\copied(child (cast: (@KernelLmx) mine)))
+                    cell :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(child Types\arena_to_ref_lmx\pointer(child) sizeof(@) sys.alignof(@) @mine))
+                    if: mine = 0 || cell = 0
+                        return: 1
+                    into\conversions := cell
+                if: (from\common_rows)@ != (into\common_rows)@
+                    paired :@ (from\common_rows)@
+                    if: paired != (from\common_built)@
+                        paired := (cast: (@) ConversionTable\arena_table_to_ref_lmx\copied(child (cast: (@KernelLmx) paired)))
+                    other :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(child Types\arena_to_ref_lmx\pointer(child) sizeof(@) sys.alignof(@) @paired))
+                    if: paired = 0 || other = 0
+                        return: 1
+                    into\common_rows := other
+                return: 0
+        ---
         arena_source_target_forbidden_to_int:
             arena :@KernelArena
             @KernelLmx: source target
@@ -44,22 +154,22 @@ immutable:
             return: int
             # the row of a pair of descriptors: 0, or 1 where memory is short
             stored:
+                if: ConversionTable\arena_to_int\owned(arena) != 0
+                    return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 table :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
                 if: table = 0
-                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 3U 16U)
-                    if: table = 0
-                        return: 1
-                    (roots\conversions)@ := table
-                number :long RowTable\arena_table_width_to_long\opened(arena table 3U)
+                    return: 1
+                number :long ConversionTable\arena_table_to_long\free(arena table)
                 if: number < 0L
                     return: 1
-                at :size_t (cast: (size_t) number)
-                failed :int RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U) (cast: (@) source))
-                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U) (cast: (@) target))
+                slots :@@ (cast: (@@) table\storage) + (cast: (size_t) number) * 3U
+                slots[1] := (cast: (@) target)
+                slots[2] := 0
                 if: forbidden != 0
-                    failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U) (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena)))
-                return: failed
+                    slots[2] := (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena))
+                slots[0] := (cast: (@) source)
+                return: 0
         ---
         # THE PRIMITIVE CONVERSIONS, one place that everybody asks, the interpreter and compiled code at run time. What a conversion gives is C's; whether it may be made is the actor's table
         value_to_int:
@@ -244,18 +354,19 @@ immutable:
             arena :@KernelArena
             @KernelLmx: from to
             return: long
-            # the number of the newest row of the pair, -1 where the table has none
+            # the number of the newest row of the pair, -1 where the table has none: the Array walked from its end
             find:
                 if: arena = 0 || from = 0 || to = 0
                     return: -1L
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 table :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
-                at :size_t RowTable\table_to_size_t\counted(table)
+                if: table = 0
+                    return: -1L
+                slots :@@ (cast: (@@) table\storage)
+                at :size_t length(table) / 3U
                 while: at > 0U
                     at := at - 1U
-                    first :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U)
-                    second :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U)
-                    if: first@ = (cast: (@) from) && second@ = (cast: (@) to)
+                    if: slots[at * 3U] = (cast: (@) from) && slots[at * 3U + 1U] = (cast: (@) to)
                         return: (cast: (long) at)
                 return: -1L
         ---
@@ -268,15 +379,17 @@ immutable:
                     return: 0
                 if: from = to
                     return: 1
-                # a row the table holds wins: what is written is the author's word; where the table has no row, the rule answers
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                # the standard table holds every pair the rule admits (a loss is written by a row or `cast:`, LMX_semantics 2.6): the rule answers for it without a walk
+                if: roots\conversions_built != 0 && (roots\conversions)@ = (roots\conversions_built)@
+                    kind :int ConversionTable\arithmetic_kind\of(arena from to)
+                    if: kind >= 0 && kind != 5
+                        return: 1
                 candidate :long ConversionTable\row\find(arena from to)
                 if: candidate >= 0L
-                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                    held :@@ RowTable\table_width_row_column_to_ref_ref\cell((cast: (@KernelLmx) (roots\conversions)@) 3U (cast: (size_t) candidate) 2U)
-                    return: (cast: (int) (held@ != (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena))))
-                # no route of the initial table takes a floating value into an integer place: a loss is written, by a row of the program's own or `cast:` (LMX_semantics 2.6)
-                kind :int ConversionTable\arithmetic_kind\of(arena from to)
-                return: (cast: (int) (kind >= 0 && kind != 5))
+                    slots :@@ (cast: (@@) ((cast: (@KernelLmx) (roots\conversions)@))\storage)
+                    return: (cast: (int) (slots[(cast: (size_t) candidate) * 3U + 2U] != (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena))))
+                return: 0
         ---
         # THE RULE of the arithmetic TYPEs, read from the records the Types module writes for each spelling. The class: 0 bool,
         # 1 integer, 2 floating, -1 where the TYPE is no arithmetic TYPE. The sign: 0 none, 1 signed, 2 unsigned. The rank: the width
@@ -378,6 +491,44 @@ immutable:
             arena :@KernelArena
             return: int
             authored:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                types :size_t RowTable\table_to_size_t\counted(rows)
+                # the arithmetic pairs the rule admits, counted and then written, the standard rows after them (a lookup walks from the end and meets these first)
+                pairs :size_t 0U
+                pass :int 0
+                table :@KernelLmx 0
+                slots :@@ 0
+                while: pass < 2
+                    pairs := 0U
+                    i :size_t 0U
+                    while: i < types
+                        held :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 1U i 0U)
+                        source :@KernelLmx (cast: (@KernelLmx) held@)
+                        i := i + 1U
+                        if: ConversionTable\arithmetic_class\of(arena source) < 0
+                            continue
+                        j :size_t 0U
+                        while: j < types
+                            other :@@ RowTable\table_width_row_column_to_ref_ref\cell(rows 1U j 0U)
+                            target :@KernelLmx (cast: (@KernelLmx) other@)
+                            j := j + 1U
+                            if: target = source
+                                continue
+                            kind :int ConversionTable\arithmetic_kind\of(arena source target)
+                            if: kind < 0 || kind = 5
+                                continue
+                            if: pass = 1
+                                slots[pairs * 3U] := (cast: (@) source)
+                                slots[pairs * 3U + 1U] := (cast: (@) target)
+                            pairs := pairs + 1U
+                    if: pass = 0
+                        table := ConversionTable\arena_count_to_ref_lmx\made(arena pairs + 7U)
+                        if: table = 0
+                            return: 1
+                        (roots\conversions)@ := table
+                        slots := (cast: (@@) table\storage)
+                    pass := pass + 1
                 refused :int 0
                 refused := refused + ConversionTable\arena_number_to_int\from(arena "size_t")  # addr, lm_stg_convert_address_size_t
                 refused := refused + ConversionTable\arena_number_to_int\into(arena "size_t")  # addr, lm_stg_convert_size_t_address
@@ -386,4 +537,8 @@ immutable:
                 refused := refused + ConversionTable\add\forbidden(arena "void" "uint32_t")  # none, forbidden
                 refused := refused + ConversionTable\add\forbidden(arena "void" "bool")  # none, forbidden
                 refused := refused + ConversionTable\add\forbidden(arena "int" "void")  # none, forbidden
+                word :@ (roots\conversions)@
+                roots\conversions_built := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) @word))
+                if: roots\conversions_built = 0
+                    return: 1
                 return: refused

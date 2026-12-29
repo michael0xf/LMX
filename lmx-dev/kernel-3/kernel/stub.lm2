@@ -293,11 +293,34 @@ immutable:
                     # the kernel's tables of names are made inside the run, so that they lie in the sealed chunks; what was named before goes into them
                     (roots\names)@ := 0
                     (roots\spellings_index)@ := 0
-                    # the address table made at once at the size the whole text asks for (helper's kernel/names.lm2 arena_names_reserve): else it is widened again and again, and
-                    # each widening puts every row again
-                    Names\arena_names_reserve\address_table(arena count / 8U)
                     Names\arena_donor_to_int\joined(arena older_names older_strings)
-                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+                    size_t: taken := 0U, piece := 0U, least := 262144U
+                    while: taken < split && taken < least
+                        taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
+                    first_cells :size_t 0U
+                    if: kernel != 0
+                        first_cells := length(kernel)
+                    if: kernel != 0 && taken < split
+                        arena\owing_held := 1
+                    while: kernel != 0 && taken < split
+                        piece := taken
+                        while: piece < split && piece - taken < least
+                            piece := Splice\text_count_start_to_size_t_item\item(text split piece)
+                        more_settled :size_t 0U
+                        if: Builder\arena_root_bytes_count_refusal\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
+                            kernel := 0
+                        taken := piece
+                    # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
+                    if: arena\owing_held != 0
+                        arena\owing_held := 0
+                        if: kernel != 0 && arena\waiting_lost = 0
+                            late :size_t 0U
+                            arena\owing_from := first_cells
+                            if: Builder\arena_root_from\owing(arena kernel length(kernel) @late) != 0
+                                kernel := 0
+                            arena\owing_from := 0U
                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
                     if: kernel != 0
                         NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
@@ -319,7 +342,8 @@ immutable:
                         cells :@@ (cast: (@@) root\storage)
                         at :size_t 0U
                         while: at < length(root)
-                            if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            held :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
+                            if: held = Types\arena_to_ref_lmx\structure(arena) || held = Types\arena_to_ref_lmx\characters(arena)
                                 child :@KernelLmx (cast: (@KernelLmx) cells[at])
                                 if: child\parent = kernel
                                     child\parent := root

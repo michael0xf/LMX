@@ -1,0 +1,240 @@
+include: "<port_checksums.h>"
+
+NcChecksums:
+    State:
+        primary :@c.NcSum 0
+        peer :@c.NcSum 0
+        paired :int 0
+        algorithm :int 0
+        input :int 0
+        note :@char ""
+    ---
+    file:
+        p :@NcWindow.Page
+        return: @c.NcSum
+        get:
+            if: p = NcPair.page\main()
+                return: State\primary
+            return: State\peer
+    digest:
+        i :int
+        return: @char
+        name:
+            if: i = 0
+                return: "SHA-256"
+            if: i = 1
+                return: "XXH64"
+            return: "CRC32"
+    stream:
+        s :@c.NcSum
+        return: int
+        busy:
+            return: s != 0 && s\state = 0
+        cancel:
+            if: stream\busy(s)
+                c.nc_sum_stop(s -2)
+            return: 1
+    session:
+        return: int
+        release:
+            c.nc_sum_free(State\primary)
+            c.nc_sum_free(State\peer)
+            State\primary := 0
+            State\peer := 0
+            State\paired := 0
+            State\input := 0
+            State\note := ""
+            return: 1
+        open:
+            session\release()
+            State\algorithm := 0
+            path :@char NcReadView.target\file()
+            if: path = 0
+                return: 1
+            State\primary := c.nc_sum_open(path)
+            q :@NcWindow.Page NcPair.page\other()
+            if: q\mode = 0 && q\focus >= 0 && q\focus < q\count && NcDirectory.info\folder(q\folder q\focus) = 0
+                State\paired := 1
+                path := NcDirectory.child\join(q\folder NcDirectory.row\name(q\folder q\focus))
+                if: path != 0 && NcDirectory.check\safe(path)
+                    State\peer := c.nc_sum_open(path)
+            return: 1
+        busy:
+            return: stream\busy(State\primary) || stream\busy(State\peer)
+        tick:
+            if: session\busy() = 0
+                return: 0
+            changed :int c.nc_sum_step(State\primary)
+            return: c.nc_sum_step(State\peer) || changed
+    layout:
+        w :int
+        i :int
+        return: int
+        rows:
+            n :int 64
+            if: i = 1
+                n := 16
+            if: i = 2
+                n := 8
+            if: w >= n + 9
+                return: 1
+            return: 1 + (n + w - 1) / w
+    key:
+        k :int
+        return: int
+        press:
+            p :@NcWindow.Page NcPair.page\current()
+            s :@c.NcSum file\get(p)
+            i :int State\algorithm
+            State\note := ""
+            if: State\input
+                if: k = 27 || c.nc_sum_valid(s) = 0
+                    State\input := 0
+                    return: 1
+                if: k = 13
+                    State\input := 0
+                    if: c.nc_sum_check(s i) = 0
+                        State\input := 2
+                    return: 1
+                State\input := 1
+                if: k = 8
+                    c.nc_sum_edit(s 8 "")
+                if: k = 2000
+                    c.nc_sum_edit(s k NcConsole.text\key())
+                if: k = 1815 || k = 22
+                    source :@char NcTable\Desk\copied
+                    if: k = 1815
+                        source := c.nc_table_paste
+                    c.nc_sum_edit(s k source)
+                return: 1
+            if: k = 27
+                if: session\busy()
+                    stream\cancel(State\primary)
+                    return: stream\cancel(State\peer)
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            if: k = 1202
+                if: NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                    return: NcPair.event\press(1002 + NcConsole.device\mouseX() * 4 / NcConsole.device\width())
+                row :int NcConsole.device\mouseY() - p\y - 2
+                if: p\w > 0 && row >= 0 && c.nc_sum_valid(s)
+                    item :int 0
+                    while: item < 3
+                        row -= layout\rows(p\w item)
+                        if: row < 0
+                            State\algorithm := item
+                            return: 1
+                        item += 1
+            if: k = 1101 || k = 1203 || k = 1105
+                State\algorithm := NcCells.motion\row(i 3 3 k)
+            if: k = 1102 || k = 1204 || k = 1106
+                State\algorithm := NcCells.motion\row(i 3 3 k)
+            if: k = 1004 || k = 13 || k = 1002 || k = 3
+                if: c.nc_sum_valid(s) = 0
+                    State\note := "Выберите панель с готовой суммой"
+                    return: 1
+                if: k = 1002 || k = 3
+                    NcTable.copy\publish(c.nc_sum_value(s i))
+                    State\note := "Сумма скопирована"
+                else:
+                    c.nc_sum_edit(s 0 "")
+                    State\input := 1
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            if: NcReadView.panel\begin(p selected "Контрольные суммы") = 0
+                return: 1
+            s :@c.NcSum file\get(p)
+            if: s = 0
+                if: p != NcPair.page\main() && State\paired = 0
+                    NcConsole.line\put(p\y + 1 p\x p\w 6 "Для сравнения выберите второй файл")
+                    if: p\h >= 4
+                        NcConsole.line\put(p\y + 2 p\x p\w 6 "F4 сверяет сумму с образцом")
+                else:
+                    NcConsole.line\put(p\y + 1 p\x p\w 4 "Выберите доступный обычный файл")
+                return: 1
+            label :[1280]char
+            buf :@char @label[0]
+            c.snprintf(buf 1280U "Контрольные суммы · %s" c.nc_sum_name(s))
+            NcConsole.line\put(p\y p\x p\w selected buf)
+            if: c.nc_sum_valid(s) = 0
+                c.snprintf(buf 1280U "Чтение · %lld / %lld" s\done s\size)
+                if: s\state = -1
+                    c.strcpy(buf "Файл изменён или недоступен. F5 Обновить")
+                if: s\state = -2
+                    c.strcpy(buf "Расчёт прерван. F5 Повторить")
+                NcConsole.line\put(p\y + 1 p\x p\w 4 buf)
+                return: 1
+            c.snprintf(buf 1280U "Байтов %lld" s\size)
+            NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
+            y :int p\y + 2
+            endY :int p\y + p\h
+            i :int 0
+            while: i < 3 && y < endY
+                color :int 0
+                if: i = State\algorithm
+                    color := 1
+                value :@char c.nc_sum_value(s i)
+                if: layout\rows(p\w i) = 1
+                    c.snprintf(buf 1280U "%-8s %s" digest\name(i) value)
+                    NcConsole.line\put(y p\x p\w color buf)
+                    y += 1
+                else:
+                    NcConsole.line\put(y p\x p\w color digest\name(i))
+                    y += 1
+                    length :int (cast: (int) c.strlen(value))
+                    j :int 0
+                    while: j < length && y < endY
+                        NcConsole.line\put(y p\x p\w color value + j)
+                        j += p\w
+                        y += 1
+                i += 1
+            if: y < endY && c.nc_sum_valid(State\primary) && c.nc_sum_valid(State\peer)
+                summary :@char "Суммы различаются"
+                if: c.nc_sum_equal(State\primary State\peer)
+                    summary := "Суммы совпадают"
+                NcConsole.line\put(y p\x p\w 6 summary)
+                y += 1
+            verdict :int c.nc_sum_result(s State\algorithm)
+            if: verdict && y < endY
+                result :@char "Образец не совпадает"
+                if: verdict > 0
+                    result := "Образец совпадает"
+                c.snprintf(buf 1280U "%s · %s" result digest\name(State\algorithm))
+                NcConsole.line\put(y p\x p\w 4 buf)
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            line :[256]char
+            buf :@char @line[0]
+            text :@char "↑ ↓ Алгоритм   Tab Панель   Esc Выход"
+            if: session\busy()
+                text := "Esc Прервать расчёт"
+            if: State\note[0] != 0
+                text := State\note
+            if: State\input
+                s :@c.NcSum file\get(NcPair.page\current())
+                i :int State\algorithm
+                if: c.nc_sum_valid(s)
+                    sample :@char c.nc_sum_edit(s -1 "")
+                    c.snprintf(buf 256U "%s · Образец  %s_" digest\name(i) sample)
+                    if: State\input = 2
+                        c.snprintf(buf 256U "Нужно %d шестнадцатеричных цифр · %s_" (cast: (int) c.strlen(c.nc_sum_value(s i))) sample)
+                    text := buf
+                else:
+                    State\input := 0
+            NcConsole.line\put(y 0 w 6 text)
+            bottom :int NcConsole.device\height() - 1
+            NcConsole.line\put(bottom 0 w / 4 46 "F2 Копировать")
+            NcConsole.line\put(bottom w / 4 w / 2 - w / 4 46 "F3 Размер")
+            NcConsole.line\put(bottom w / 2 w * 3 / 4 - w / 2 46 "F4 Сверить")
+            NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "F5 Обновить")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

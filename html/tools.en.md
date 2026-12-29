@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums)
 
 <a id="applications"></a>
 ## Applications
@@ -167,3 +167,12 @@ Select a file in each directory pane and choose **Alt+Y → Сравнение �
 Move by one byte with **←** and **→** or by one row with **↑** and **↓**. To jump to a zero-based offset, press **F4**, enter a value such as `16` or `0x10` and press **Enter**. **Esc** cancels the prompt or stops a search. **F5** reloads the files.
 
 To inspect one file, leave the cursor in the other pane on a directory. That pane will show the selected byte in decimal, hexadecimal and binary.
+
+<a id="checksums"></a>
+### Checksums
+
+Select a file and choose **Alt+Y → Контрольные суммы**. Commander displays the file size in bytes and its SHA-256, XXH64 and CRC32 values. If the other pane also has a file under the cursor, it shows that file’s checksums and the comparison result. Use [byte comparison](#bytes) to locate differences.
+
+To verify a published value, select the algorithm with **↑** or **↓**. Press **F4**, type or paste the value without the filename and press **Enter**. Use 64 hexadecimal digits for SHA-256, 16 for XXH64 or 8 for CRC32. Letters can be uppercase or lowercase.
+
+**F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, press **F5** to reload the files.

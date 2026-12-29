@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "CHECKSUMS"
+                action: "checksums"
+                caption: "Контрольные суммы"
+            item:
                 key: "TEXT_STATS"
                 action: "text_stats"
                 caption: "Статистика текста"
@@ -405,6 +409,9 @@ document:
             item:
                 key: "BYTE_DIFF"
                 caption: "Сравнение байтов"
+            item:
+                key: "CHECKSUMS"
+                caption: "Контрольные суммы"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

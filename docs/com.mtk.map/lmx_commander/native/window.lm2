@@ -995,6 +995,8 @@ NcWindow:
                 return: 0
             if: c.strcmp(pending "JSON_TREE") = 0
                 return: 0
+            if: c.strcmp(pending "CHECKSUMS") = 0
+                return: 0
             if: c.strcmp(pending "TEXT_STATS") = 0
                 return: 0
             if: c.strcmp(pending "XML_TREE") = 0
@@ -2555,7 +2557,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 20
+            if: action >= 9 && action <= 21
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
@@ -4406,6 +4408,8 @@ NcWindow:
                     pause := 0
                 if: NcPair\State\kind = 17 && NcStats.session\busy()
                     pause := 0
+                if: NcPair\State\kind = 20 && NcChecksums.session\busy()
+                    pause := 0
                 if: NcPair\State\kind = 19 && NcBytes.session\busy()
                     pause := 0
                 if: (NcPair\State\kind = 15 || NcPair\State\kind = 18) && NcTreeNav.session\busy()
@@ -4465,6 +4469,8 @@ NcWindow:
                 if: NcPair\State\kind = 14 && NcMarkdown.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 17 && NcStats.session\tick()
+                    dirty := 1
+                if: NcPair\State\kind = 20 && NcChecksums.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 19 && NcBytes.session\tick()
                     dirty := 1

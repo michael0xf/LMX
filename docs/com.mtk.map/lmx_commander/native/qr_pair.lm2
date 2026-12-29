@@ -49,6 +49,8 @@ NcPair:
                 NcMarkdown.session\release()
             if: State\kind = 17
                 NcStats.session\release()
+            if: State\kind = 20
+                NcChecksums.session\release()
             if: State\kind = 19
                 NcBytes.session\release()
             if: State\kind = 15 || State\kind = 18
@@ -95,6 +97,8 @@ NcPair:
                 return: 1
             if: kind = 17 && NcStats.session\open()
                 return: 1
+            if: kind = 20 && NcChecksums.session\open()
+                return: 1
             if: kind = 19 && NcBytes.session\open()
                 return: 1
             if: (kind = 15 || kind = 18) && NcTreeNav.session\open()
@@ -127,6 +131,8 @@ NcPair:
                 return: NcMarkdown.surface\paint(p selected)
             if: State\kind = 17
                 return: NcStats.surface\paint(p selected)
+            if: State\kind = 20
+                return: NcChecksums.surface\paint(p selected)
             if: State\kind = 19
                 return: NcBytes.surface\paint(p selected)
             if: State\kind = 15 || State\kind = 18
@@ -155,6 +161,8 @@ NcPair:
                 return: NcMarkdown.bar\paint(w y)
             if: State\kind = 17
                 return: NcStats.bar\paint(w y)
+            if: State\kind = 20
+                return: NcChecksums.bar\paint(w y)
             if: State\kind = 19
                 return: NcBytes.bar\paint(w y)
             if: State\kind = 15 || State\kind = 18
@@ -182,6 +190,8 @@ NcPair:
                     NcWindow.chat\close(other)
                     State\chat := 0
                     return: 1
+            if: State\kind = 20 && NcChecksums\State\input && State\chat = 0
+                return: NcChecksums.key\press(k)
             if: State\kind = 19 && NcBytes\State\input && State\chat = 0
                 return: NcBytes.key\press(k)
             if: State\kind = 16 && NcPhotos\State\mode != 0 && State\chat = 0
@@ -229,6 +239,8 @@ NcPair:
                 return: NcMarkdown.key\press(k)
             if: State\kind = 17
                 return: NcStats.key\press(k)
+            if: State\kind = 20
+                return: NcChecksums.key\press(k)
             if: State\kind = 19
                 return: NcBytes.key\press(k)
             if: State\kind = 15 || State\kind = 18

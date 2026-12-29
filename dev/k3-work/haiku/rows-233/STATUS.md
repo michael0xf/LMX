@@ -12,8 +12,8 @@
 | texts/ACCEPTANCE-ROWS.tsv (мак-опус) | 32 строки, все 32 имени уже в base232 | то же: замены |
 | fifth, emit-storage | apply_emit_storage.py пишет в таблицу сам | строки ляжут дважды, если взять их в манифест; решает фифт |
 | fifth, steady-chunk | apply_steady.py, таблицу не пишет | строк нет |
-| examples, group-expand | 17 программ в programs/ | строк нет; apply.py и apply_cells.py таблицу не пишут |
-| mac-numbers, rowstore | apply.py пишет в таблицу, если рядом есть ACCEPTANCE-ROWS.tsv | файла нет, строк нет |
+| examples (вся папка, исправлено 29 декабря) | 100 файлов ACCEPTANCE*.tsv, 523 строки данных: ACCEPTANCE-ROW-*.tsv и ACCEPTANCE-ROWS-227…232*.tsv в корне examples/, плюс подпапки (book-rows, deferred/form3, repeated, slices, throws, merge, label и др.) | в черновик не взяты; дубли с base232 и отсутствующие программы проверяет finder (поручено); group-expand: 17 программ, таблицы там нет, apply.py и apply_cells.py таблицу не пишут |
+| mac-numbers (вся папка, исправлено 29 декабря) | 90 файлов ACCEPTANCE*.tsv, 455 строк: корень (ACCEPTANCE-ROWS-common/decimal/next/numbers/signs.tsv) и подпапки (aliaspath, arraygroup, arrayq, …, flatalias) | в черновик не взяты; дубли и программы — finder; rowstore/apply.py пишет в таблицу сам, если рядом есть ACCEPTANCE-ROWS.tsv — проверить, что строки не лягут дважды |
 | mac-opus, execution-roots | texts/execution-roots есть | строк не найдено |
 
 Проверка дублей с base232 по именам: ноль у моих четырёх частей и у mac-haiku; у коудера и мак-опуса имена есть в базе (замены).

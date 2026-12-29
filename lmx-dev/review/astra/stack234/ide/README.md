@@ -17,7 +17,7 @@ bash "$s/build.sh" "$out/work" "$out/build"
 TOOL=$out/build/g2/lmx
 mapfile -t debug < <(grep '^debug_' "$out/work/selection")
 JOBS=2 bash "$s/check.sh" "$out/work" "$TOOL" "$out/check" "${debug[@]}" \
-    record_turn record_turn_letter interpreter_models_turn
+    record_turn record_turn_letter interpreter_models_turn door_turns door_road
 ~~~
 
 [apply.sh](apply.sh) кладёт [compound.patch](compound.patch) поверх уже подготовленного отладчика и добавляет отдельную проверку debug_compound в копию таблицы. Она сверяет 31 ответ, проводит сборку на границе хода, проверяет повторное чтение и прежнюю ссылку на строку. Таблица из репозитория остаётся прежней.

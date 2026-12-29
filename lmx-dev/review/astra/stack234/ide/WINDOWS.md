@@ -26,17 +26,17 @@ bash "$WIN/build-win.sh" "$TINYCC_GIT" "$TOOL" "$winout"
 
 ## Результат
 
-29 декабря 2026 года. Исходники Commander из [a9a3a673c](https://github.com/michael0xf/LMX/commit/a9a3a673cc89a7c7b8d2d344b0086bf0d4c38843) с обоими патчами клиента и форматированием JSON. Сборка прошла со вторым поколением Tool на выпущенном ядре 233 (d17032612) с пятью частями построителя, включая apply_emit_mine.py, и частями 234 до расширения отладчика включительно. В сборку вошло исправление [tool-checks.patch](../tool-checks.patch) для возврата кода отказа при неудачной проверке `test:` из командной строки. Проверены заголовки PE x64 у Tool, Commander и программ test_files, test_sessions, test_console. В импорте Commander найдены InitializeSRWLock, AcquireSRWLockExclusive, ReleaseSRWLockExclusive, SleepConditionVariableSRW, WakeAllConditionVariable и InterlockedExchangeAdd. Резерв стека составляет 8 МиБ.
+29 декабря 2026 года. Исходники Commander из [a9a3a673c](https://github.com/michael0xf/LMX/commit/a9a3a673cc89a7c7b8d2d344b0086bf0d4c38843) с обоими патчами клиента и форматированием JSON. Сборка прошла со вторым поколением Tool на выпущенном ядре 233 (d17032612) с пятью частями построителя, включая apply_emit_mine.py, и частями 234 до расширения отладчика включительно. В сборку вошло исправление [tool-checks.patch](../tool-checks.patch) для возврата кода отказа при неудачной проверке `test:` из командной строки. Также включена [проверка двери](../door-road.patch) в компактной программе. Проверены заголовки PE x64 у Tool, Commander и программ test_files, test_sessions, test_console. В импорте Commander найдены InitializeSRWLock, AcquireSRWLockExclusive, ReleaseSRWLockExclusive, SleepConditionVariableSRW, WakeAllConditionVariable и InterlockedExchangeAdd. Резерв стека составляет 8 МиБ.
 
-Короткий путь использовал 7 331 608 сохранённых байт и добавил 1 372 136. Размер lm_program_c_rows в сборке для Windows равен 960, включая завершающую запись. Из них 34 позиции относятся к `nc_dbg_*` и `nc_view_*`. В каталоге SQLite значатся 100 файлов, 1763 метода и 7165 вызовов. PRAGMA quick_check вернула ok.
+Короткий путь использовал 7 331 973 сохранённых байт и добавил 1 372 136. Размер lm_program_c_rows в сборке для Windows равен 960, включая завершающую запись. Из них 34 позиции относятся к `nc_dbg_*` и `nc_view_*`. В каталоге SQLite значатся 100 файлов, 1763 метода и 7165 вызовов. PRAGMA quick_check вернула ok.
 
 | Файл | SHA-256 проверенной сборки |
 | --- | --- |
-| C исходного Tool | 61ab963a5b9a13e21140b45b86ea639e88d159cb89d9c7b2c67ad1d658d75281 |
-| lmx.exe | ad5f46cb86df558d1ae272cf5745147cebcbb4f6c1c523fb8b445499f22cce83 |
-| C приложения | 05872ede2246cc0f130a95d8a80e1de8f699ee6bc8726d3ad9b80c4c7e1bf87e |
-| lmx_commander.exe | d95947ba5d53df6a9d58568d0e9a7347e3a17ee8ce78bb40bf7383951c15632f |
-| lmx_commander.lmx | 4d9d5a4bfdd4a31c1b336edf0afb037b7323d4ec11b2cc87d9cc5aceb617595a |
+| C исходного Tool | 757e1335b4be630d39de60167e1d40b8f21c2e76cb921fc7f421c76d470f2995 |
+| lmx.exe | 55f1c3f7bd23d6af88488a0c26a43ac1e552a89c2458b040d76a00297b2fc248 |
+| C приложения | e8b46d3ef15e9e27cbd713d0e552dc0a01f3aee6588ce31a731cbe0d196c0bc4 |
+| lmx_commander.exe | 3154be9c033a51eab9d391851f3e4a824e9ddedf4e83576f54bdbdff2615f386 |
+| lmx_commander.lmx | b23746865973c2aeb6a5a5c6c06744f678d3b7117b0fee1e3df8ff3f02febd06 |
 
 У сторонних библиотек остались предупреждения TinyCC о повторных определениях F_OK, W_OK и R_OK в TTF и возможном выходе без возврата значения в md4c и llhttp. Для продукта сохранены строгие ключи строки win из lmx.build.
 

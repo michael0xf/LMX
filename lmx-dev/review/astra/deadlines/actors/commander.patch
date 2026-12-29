@@ -1,0 +1,131 @@
+--- a/docs/com.mtk.map/lmx_commander/native/script.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/script.lm2
+@@ -84,7 +84,13 @@
+             root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+             first :size_t length(root)
+             settled :size_t 0U
++            prior :ulong sys.actor\limit
++            reading :ulong Schedule\bytes_to_ulong\reading(count)
++            if: reading > prior
++                sys.actor\limit := reading
+             failed :int Builder\arena_root_bytes_count_refusal\continued(arena root bytes count @refusal @settled)
++            if: reading > prior
++                sys.actor\limit := prior
+             Memory\address\free(bytes)
+             if: failed != 0
+                 if: refusal != 0
+@@ -135,7 +141,13 @@
+             text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes count))
+             if: text = 0
+                 return: 0
++            prior :ulong sys.actor\limit
++            reading :ulong Schedule\bytes_to_ulong\reading(count)
++            if: reading > prior
++                sys.actor\limit := reading
+             graph :@KernelLmx sys.fromLmx(arena text)
++            if: reading > prior
++                sys.actor\limit := prior
+             if: graph = 0 || NcApi\tick\open() != 1
+                 return: 0
+             child :@ sys.thread(graph)
+@@ -231,6 +243,7 @@
+         last :@char 0
+         done :int 0
+         status :int 0
++        sent :ulong 0U
+     ---
+     reply:
+         got :@KernelLmx
+@@ -260,8 +273,9 @@
+     result:
+         number :int
+         take:
+-            State\status := number
+-            State\done := 1
++            if: State\done = 0
++                State\status := number
++                State\done := 1
+     # These are Exchange's ordinary post builders. The type of each actual
+     # comes from the value supplied for this particular command.
+     request:
+@@ -426,6 +440,7 @@
+                 if: State\standing = 0 || command\stopped(action msg) != 0
+                     return: -1
+             State\waiting := 1
++            State\sent := Clock\ulong\now()
+             # At launch publish the initial pause and execute together.
+             if: msg != 0
+                 Exchange\item_end\turned(Thread\ref_lmx\current() 1)
+@@ -485,9 +500,19 @@
+             if: text = 0 || points = 0 || NcApi\tick\open() != 1
+                 c.fputs("IDE: cannot load source or open debug channel\n" c.stderr)
+                 return: 2
++            # Use the private channel's 10 s reply budget or the source reading time,
++            # whichever is longer. A stand without a pending command is user time.
++            prior :ulong sys.actor\limit
++            budget :ulong Schedule\bytes_to_ulong\reading(count)
++            if: budget < 10000U
++                budget := 10000U
++            if: budget > prior
++                sys.actor\limit := budget
+             other :@ sys.thread(@NcDebugTarget)
+             if: other = 0
+                 NcApi\tick\close()
++                if: budget > prior
++                    sys.actor\limit := prior
+                 c.fputs("IDE: cannot start the debugger\n" c.stderr)
+                 return: 2
+             NcApi\Wire\worker := other
+@@ -501,12 +526,23 @@
+                 answer:
+                     NcDebug\result\take
+             Exchange\item_end\turned(me 1)
+-            # A stop inside execute is still part of one turn. During this
+-            # wait service only the two mailboxes. The normal turn boundary
+-            # owns child polling, including its check for a silent child.
++            # execute can be at a stand for many commands inside one turn.
++            # Time a pending command or a running program from its last command.
++            target :@KernelLmx (cast: (@KernelLmx) other)
++            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(target))
+             while: State\done = 0
+                 Exchange\item_end\turned(me 0)
+                 NcScript\control\pump()
++                if: State\done = 0 && (State\waiting || State\standing = 0) && slot != 0
++                    now :ulong Clock\ulong\now()
++                    if: Clock\stamp_now\read(State\sent now) >= Schedule\slot_to_ulong\silence(slot)
++                        Thread\item_now_deadline\request(target now 0U)
++                        c.fputs("IDE: debug target exceeded its reply deadline\n" c.stderr)
++                        State\status := 2
++                        State\done := 1
++                        State\deliver := 0
++                        break
++                    ---
+                 Platform\ms\milliseconds(4U)
+             # Give the already posted movement result to current, including
+             # partial socket writes. Do not strand a detached process.
+@@ -519,6 +555,8 @@
+             NcScript\control\close()
+             c.free(State\last)
+             State\last := 0
++            if: budget > prior
++                sys.actor\limit := prior
+             return: State\status
+
+ # A posted call supplies an explicit completion reply for the whole file.
+@@ -530,6 +568,16 @@
+         points :lmx
+         return: int
+         execute:
++            prior :ulong sys.actor\limit
++            budget :ulong Schedule\bytes_to_ulong\reading(length((cast: (@KernelLmx) text)))
++            if: budget < 10000U
++                budget := 10000U
++            if: budget > prior
++                sys.actor\limit := budget
++            code :int program\run(text stamp points)
++            sys.actor\limit := prior
++            return: code
++        run:
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+             if: result = 0

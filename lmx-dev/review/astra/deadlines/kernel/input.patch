@@ -1,0 +1,601 @@
+--- a/lmx-dev/kernel-3/kernel/schedule.lm2
++++ b/lmx-dev/kernel-3/kernel/schedule.lm2
+@@ -4,8 +4,6 @@
+         defaults:
+             silence :ulong 1000U
+             period :ulong 200U
+-            # Building or interpreting the whole kernel on an unoptimised tool takes more than a minute.
+-            build :ulong 300000U
+         state:
+             idle :int 0
+             waiting :int 1
+@@ -345,3 +343,29 @@
+                         return: 0U
+                     (fields\period)@ := (cast: (ulong) value)
+                 return: (cast: (ulong) value)
++        ---
++        bytes_rate_base:
++            size_t: bytes rate
++            base :ulong
++            return: ulong
++            # Milliseconds per 1000 bytes, rounded up. Test both clock widths before the multiply.
++            limit:
++                top :ulong (cast: (ulong) -1) / 2U
++                if: Clock\size_t\half() - 1U < top
++                    top := (cast: (ulong) (Clock\size_t\half() - 1U))
++                tail :size_t ((bytes % 1000U) * rate + 999U) / 1000U
++                if: bytes / 1000U > (top - base - tail) / rate
++                    return: top
++                span :ulong base + (cast: (ulong) ((bytes / 1000U) * rate + tail))
++                if: span < Schedule\defaults\silence
++                    return: Schedule\defaults\silence
++                return: span
++        bytes_to_ulong:
++            bytes :size_t
++            return: ulong
++            # Observed 1.75 us/byte for a large input, 12.1 for a complete build.
++            # Allow 5 and 30 respectively. Include extra time for the short build (1.95 s).
++            reading:
++                return: Schedule\bytes_rate_base\limit(bytes 5U 0U)
++            building:
++                return: Schedule\bytes_rate_base\limit(bytes 30U 5000U)
+--- a/lmx-dev/kernel-3/kernel/parser_service.lm2
++++ b/lmx-dev/kernel-3/kernel/parser_service.lm2
+@@ -43,8 +43,7 @@
+                 if: own = 0
+                     return: 0
+                 graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+-                # Reading the kernel may take a whole build. The asker's reply deadline is independent.
+-                service :@KernelLmx Thread\arena_graph_limit\create(own, graph, Schedule\defaults\build)
++                service :@KernelLmx Thread\arena_graph_limit\create(own, graph, Schedule\defaults\silence)
+                 if: service = 0
+                     Ownership\arena\release(own)
+                     return: 0
+@@ -67,20 +66,25 @@
+             lexical :@KernelLmx
+             result :@int
+             return: int
+-            # a turn of the parser: every request in its mailbox gets its reply
++            # One request per turn. RunningLane immediately takes another turn if more letters wait.
+             serve:
+                 service :@KernelLmx Thread\ref_lmx\current()
+-                while: 1
+-                    letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+-                    if: letter = 0
+-                        break
+-                    ParserService\arena_service_letter\answer(arena service letter)
++                prior :ulong Schedule\current_setting\read(Schedule\setting\limit)
++                # Ownership.attach puts this letter's chunks before the former first.
++                before :@KernelChunk arena\first
++                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
++                if: letter != 0
++                    ParserService\arena_service_letter\answer(arena service letter before)
++                    if: Schedule\current_setting_value\put(Schedule\setting\limit prior) = 0U
++                        return: 1
++                    ---
+                 result@ := 0
+                 return: 0
+             ---
+         arena_service_letter:
+             arena :@KernelArena
+             @KernelLmx: service letter
++            before :@KernelChunk
+             return: int
+             # the source of a request read in an arena of its own, which the reply takes to the asker; without memory for
+             # it the asker gets none and its wait ends
+@@ -95,7 +99,7 @@
+                 donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                 if: donor = 0
+                     return: 1
+-                @KernelLmx: reply := ParserService\arena_service_request_home\reply(donor service request arena), answered := 0
++                @KernelLmx: reply := ParserService\arena_service_request_home\reply(donor service request arena before), answered := 0
+                 if: reply != 0
+                     answered := Deliver\arena_destination_payload\create(donor asker reply)
+                 if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+@@ -107,6 +111,7 @@
+             arena :@KernelArena
+             @KernelLmx: service request
+             home :@KernelArena
++            before :@KernelChunk
+             return: @KernelLmx
+             # the payload of the reply, in arena: the graph read from the text of the request or its refusal, or the text of the graph of the request, which stands
+             # in the service's own arena (home) with its names, the letter's arena having joined it
+@@ -115,7 +120,21 @@
+                 operand :@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\operand])
+                 number :@ asked[ParserService\request_fields\number]
+                 if: ((cast: (@int) asked[ParserService\request_fields\kind]))@ = ParserService\kinds\writing
++                    # No source text for a graph. Count only this letter's occupied bytes.
++                    bytes :size_t 0U
++                    chunk :@KernelChunk home\first
++                    while: chunk != 0 && chunk != before
++                        bytes := bytes + chunk\used
++                        chunk := chunk\next
++                    # 2.34 s for 58,307,215 bytes of graph on x86-64. Allow 1 us per machine word.
++                    words :size_t bytes / sizeof(@)
++                    if: bytes % sizeof(@) != 0U
++                        words := words + 1U
++                    if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\bytes_rate_base\limit(words 1U 0U)) = 0U
++                        return: 0
+                     return: ParserService\arena_service_graph_number_home\written(arena service operand number home)
++                if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\bytes_to_ulong\reading(length(operand))) = 0U
++                    return: 0
+                 refusal :@P0Document 0
+                 graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) operand\storage) length(operand) @refusal)
+                 count :size_t ParserService\reply_fields\read_count
+--- a/lmx-dev/kernel-3/kernel/splice.lm2
++++ b/lmx-dev/kernel-3/kernel/splice.lm2
+@@ -200,6 +200,16 @@
+             # THE ITEMS OF THE RUNNING PROGRAM'S ROOT THAT ARE NOT ITS PROGRAM FILE'S, as the first line of its C says them (headline); the C stands beside
+             # the binary under its name with the ending .c. 0 where it is not there or does not say
+             own_items:
++                return: Splice\arena_stored_stale\items_of(arena 0 0)
++        ---
++        arena_stored_stale:
++            arena :@KernelArena
++            stored_size :@size_t
++            stale :@int
++            return: size_t
++            # A Tool can have been made by an earlier kernel. In that case even a tiny program
++            # costs a full walk. Only the Tool asks for the length and the check of the writer.
++            items_of:
+                 path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                 if: path = 0
+                     return: 0U
+@@ -210,6 +220,13 @@
+                 Memory\address\free(path)
+                 if: named = 0
+                     return: 0U
++                stored :@char 0
++                if: stored_size != 0
++                    stored := Platform\path_out_count\read(named stored_size)
++                    if: stored = 0
++                        Memory\address\free(named)
++                        return: 0U
++                    ---
+                 size :size_t Memory\text\measure(named)
+                 # `<name>.lmx` gives `<name>.c`
+                 named[size - 3U] := 'c'
+@@ -218,6 +235,7 @@
+                 text :@char Platform\path_out_count\read(named @count)
+                 Memory\address\free(named)
+                 if: text = 0
++                    Memory\address\free(stored)
+                     return: 0U
+                 items :size_t 0U
+                 begun :size_t Memory\text\measure(Splice\kind_to_ref_char\textual())
+@@ -229,6 +247,12 @@
+                     while: at + 1U < count && text[at + 1U] >= '0' && text[at + 1U] <= '9'
+                         items := items * 10U + (cast: (size_t) (text[at + 1U] - '0'))
+                         at := at + 1U
++                if: stored != 0
++                    head :@char Splice\text_count_items_to_ref_char\headline(stored stored_size@ items Splice\text_count_items_to_uint64_t\kernel(stored stored_size@ items))
++                    if: head = 0 || Splice\text_count_start_word_to_int\begins(text count 0U head) = 0
++                        stale@ := 1
++                    Memory\address\free(head)
++                    Memory\address\free(stored)
+                 Memory\address\free(text)
+                 return: items
+         ---
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -98,15 +98,42 @@
+                 Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
+                 return: 3
+         ---
++        input:
++            limit :ulong
++            return: int
++            # R0 runs once. End the previous text through the same boundary as the supervisor.
++            # The Tool owns its source arena. A short build extends the graph retained by R0.
++            next:
++                thread :@KernelLmx Thread\ref_lmx\current()
++                if: Turn\item_now_body_status\finish(thread Clock\ulong\now() 0) != 0 || Thread\item_to_int\running(thread) = 0
++                    return: 1
++                if: Schedule\current_setting_value\put(Schedule\setting\limit limit) = 0U
++                    return: 1
++                return: 0
++        count_text:
++            arena :@KernelArena
++            total :@size_t
++            count :size_t
++            return: int
++            # A null counter is a library caller reading a graph without running the Tool.
++            begin:
++                if: total = 0 || count = 0U
++                    return: 0
++                if: count > (cast: (size_t) -1) - total@
++                    return: 1
++                total@ := total@ + count
++                # A boundary clears waiting_cells. A continuation in the running graph checks
++                # its old declarations again (513 ms for a 64 byte program).
++                if: arena = Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                    return: Tool\input\next(Schedule\bytes_rate_base\limit(count 5U 1500U))
++                return: Tool\input\next(Schedule\bytes_to_ulong\reading(count))
++        ---
+         arena_launch:
+             arena :@KernelArena
+             launch :@KernelLmx
+             return: int
+             # the launch values as C texts, then the work; the texts are given back whatever the work answers
+             run:
+-                # The builder knows its own turn, including a complete kernel translation.
+-                if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\defaults\build) = 0U
+-                    return: 3
+                 if: arena = 0 || launch = 0
+                     c.printf("tool: the start has no arena or no launch values from its caller\n")
+                     return: 2
+@@ -541,6 +568,7 @@
+             @char: sources_folder
+             name :@KernelLmx
+             settled_out :@size_t
++            total :@size_t
+             return: int
+             # where the folder name holds one source, its own name: an empty Structure of that name is added to root (the document `name:`) and the file, read as the document it is, continues it.
+             # So the file's lines, blank ones and the texts that hold them among them, are the file's own. 0 also where the folder is no such package; 3 memory, 8 not read, 9 refused and told
+@@ -555,9 +583,14 @@
+                     return: 3
+                 named :size_t 0U
+                 Catalogue\path_out_to_int\packaged(path\bytes @named)
+-                if: named = 0U && Tool\path_to_int_leads\leads((cast: (@char) path\bytes)) = 0
+-                    LowerOut\text_to_int\release(path)
+-                    return: 0
++                if: named = 0U
++                    leads :int Tool\path_total\preview((cast: (@char) path\bytes) total)
++                    if: leads <= 0
++                        LowerOut\text_to_int\release(path)
++                        if: leads < 0
++                            return: 3
++                        return: 0
++                    ---
+                 size :size_t 0U
+                 bytes :@char Platform\path_out_count\read(path\bytes @size)
+                 if: bytes = 0
+@@ -574,6 +607,8 @@
+                 cells :@@ (cast: (@@) root\storage)
+                 frame :@KernelLmx (cast: (@KernelLmx) cells[old])
+                 part :size_t 0U
++                if: Tool\count_text\begin(arena total size) != 0
++                    return: 3
+                 code :int Builder\arena_root_bytes_count_refusal\continued(arena frame bytes size @refusal @part)
+                 Memory\address\free(bytes)
+                 if: code = 2
+@@ -598,6 +633,7 @@
+             # the files laid already, one a line, across the passes
+             seen :@LowerText
+             settled_out :@size_t
++            total :@size_t
+             return: int
+             # THE INCLUDED SOURCES (the author, 25 December: an included file is a Structure named by the file, reached from the frame): every `include: "x.lm2"` of the cells of root from
+             # first, and of the files laid for them, is followed; each file is laid once, as its own document, into `lmx_file_x` at the end of the root, so a ring ends.
+@@ -623,11 +659,11 @@
+                     if: label != 0 && Tool\arena_package_name_to_int\main(arena listed packages label sources_folder own) != 0
+                         base := (cast: (@char) own\bytes)
+                         base_count := Tool\path_count_to_size_t\folder((cast: (@char) own\bytes) own\used)
+-                    code := Tool\arena_structure_include_to_int\followed(arena root root k (k + 1U) base base_count sources_folder program_path listed packages folders seen settled_out)
++                    code := Tool\arena_structure_include_to_int\followed(arena root root k (k + 1U) base base_count sources_folder program_path listed packages folders seen settled_out total)
+                     LowerOut\text_to_int\release(own)
+                     k := k + 1U
+                 if: code = 0
+-                    code := Tool\arena_structure_include_to_int\followed(arena root root joined end program_path Tool\path_to_size_t\folder(program_path) sources_folder program_path listed packages folders seen settled_out)
++                    code := Tool\arena_structure_include_to_int\followed(arena root root joined end program_path Tool\path_to_size_t\folder(program_path) sources_folder program_path listed packages folders seen settled_out total)
+                 return: code
+         ---
+         path_count_to_size_t:
+@@ -678,6 +714,13 @@
+             # 1 where the file at path is a package file that takes the other files of its folder by `include:`: it declares no root Structure of its own name (the form before the
+             # author's rule: such a package is joined as it was). The file is read into the Thread's arena and left there
+             leads:
++                return: Tool\path_total\preview(path 0)
++        ---
++        path_total:
++            path :@char
++            total :@size_t
++            return: int
++            preview:
+                 last :size_t Memory\text\measure(path)
+                 start :size_t last
+                 while: start > 0U && path[start - 1U] != '/' && path[start - 1U] != '\\'
+@@ -690,6 +733,9 @@
+                     return: 0
+                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                 refusal :@P0Document 0
++                if: total != 0 && Tool\input\next(Schedule\bytes_to_ulong\reading(size)) != 0
++                    Memory\address\free(bytes)
++                    return: -1
+                 graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes size @refusal)
+                 Memory\address\free(bytes)
+                 if: graph = 0
+@@ -708,12 +754,13 @@
+         ---
+         path_file_to_int_leads:
+             @char: folder file
++            total :@size_t
+             return: int
+             leads_in:
+                 built :@LowerText LowerOut\to_ref_text\new()
+                 if: built = 0 || LowerOut\text_word_to_int\add(built folder) != 0 || LowerOut\text_char_to_int\put(built '/') != 0 || LowerOut\text_word_to_int\add(built file) != 0 || LowerOut\text_char_to_int\put(built '\0') != 0
+                     return: 0
+-                answer :int Tool\path_to_int_leads\leads((cast: (@char) built\bytes))
++                answer :int Tool\path_total\preview((cast: (@char) built\bytes) total)
+                 LowerOut\text_to_int\release(built)
+                 return: answer
+         ---
+@@ -741,6 +788,7 @@
+             folders :@KernelLmx
+             seen :@LowerText
+             settled_out :@size_t
++            total :@size_t
+             return: int
+             # the include lines among the cells of body from from to until, and in every Structure of them, each followed
+             followed:
+@@ -758,10 +806,10 @@
+                         written_count :size_t 0U
+                         stem :@KernelLmx Builder\arena_include_to_ref_lmx\file(arena inner @written @written_count)
+                         if: stem != 0
+-                            code := Tool\arena_include_path_to_int\lay(arena root written written_count stem base base_count sources_folder program_path listed packages folders seen settled_out)
++                            code := Tool\arena_include_path_to_int\lay(arena root written written_count stem base base_count sources_folder program_path listed packages folders seen settled_out total)
+                     else:
+                         if: inner != body && inner\parent = body
+-                            code := Tool\arena_structure_include_to_int\followed(arena root inner 0U length(inner) base base_count sources_folder program_path listed packages folders seen settled_out)
++                            code := Tool\arena_structure_include_to_int\followed(arena root inner 0U length(inner) base base_count sources_folder program_path listed packages folders seen settled_out total)
+                     at := at + 1U
+                 return: code
+         ---
+@@ -779,6 +827,7 @@
+             folders :@KernelLmx
+             seen :@LowerText
+             settled_out :@size_t
++            total :@size_t
+             return: int
+             # one included file: found, then laid unless it is laid already; two files of one name are refused
+             lay:
+@@ -859,6 +908,8 @@
+                 cells :@@ (cast: (@@) root\storage)
+                 frame :@KernelLmx (cast: (@KernelLmx) cells[old])
+                 part :size_t 0U
++                if: Tool\count_text\begin(arena total size) != 0
++                    return: 3
+                 code :int Builder\arena_root_bytes_count_refusal\continued(arena frame bytes size @refusal @part)
+                 Memory\address\free(bytes)
+                 if: code = 2
+@@ -870,7 +921,7 @@
+                 settled_out@ := settled_out@ + settled + part
+                 # the file's own includes are relative to its own folder
+                 own_count :size_t Tool\path_to_size_t\folder((cast: (@char) path\bytes))
+-                code := Tool\arena_structure_include_to_int\followed(arena root frame 0U length(frame) (cast: (@char) path\bytes) own_count sources_folder program_path listed packages folders seen settled_out)
++                code := Tool\arena_structure_include_to_int\followed(arena root frame 0U length(frame) (cast: (@char) path\bytes) own_count sources_folder program_path listed packages folders seen settled_out total)
+                 LowerOut\text_to_int\release(path)
+                 return: code
+         ---
+@@ -913,6 +964,7 @@
+             layout :@LowerText
+             wraps :@LowerText
+             package :int
++            total :@size_t
+             return: int
+             # A PACKAGE OF ONE FILE, its name the folder's (`db/db.lm2`): THE FILE IS THE STRUCTURE of that name (the author, 25 December): it is not joined; it is read as the document it is, into
+             # that Structure (framed below). wraps has one byte a line of index, '1' for such a file, which no line of the one text is of. A folder of several files and a folder of the program
+@@ -979,9 +1031,16 @@
+                 main :size_t count
+                 k :size_t 0U
+                 while: package != 0 && k < count && outcome = 0
+-                    if: Catalogue\file_name_to_int\package_file(names[k] name) != 0 && (count = 1U || Tool\path_file_to_int_leads\leads_in(path names[k]) != 0)
+-                        main := k
+-                        wrapped := 1
++                    if: Catalogue\file_name_to_int\package_file(names[k] name) != 0
++                        leads :int 1
++                        if: count != 1U
++                            leads := Tool\path_file_to_int_leads\leads_in(path names[k] total)
++                        if: leads < 0
++                            outcome := 3
++                        if: leads > 0
++                            main := k
++                            wrapped := 1
++                        ---
+                     k := k + 1U
+                 psize :size_t Memory\text\measure(path)
+                 at :size_t 0U
+@@ -1152,6 +1211,7 @@
+             @char: sources_folder
+             name :@KernelLmx
+             settled_out :@size_t
++            total :@size_t
+             return: int
+             # 0 done, also where the program names nothing of the library: nothing is added then; else the tool's exit
+             laid:
+@@ -1165,7 +1225,7 @@
+                 face :@char Platform\path_out_count\read(face_path\bytes @face_size)
+                 # a package of one file, named as its folder, has no face file: it is read as it was
+                 if: face = 0
+-                    return: Tool\arena_root_folder_name_to_int\framed(arena root sources_folder name settled_out)
++                    return: Tool\arena_root_folder_name_to_int\framed(arena root sources_folder name settled_out total)
+                 lines :@LowerText LowerOut\to_ref_text\new()
+                 wanted :@LowerText LowerOut\to_ref_text\new()
+                 taken :@char (cast: (@char) Memory\count_size\allocate(face_size + 1U, 1U))
+@@ -1457,6 +1517,8 @@
+                 while: k < count
+                     if: needed[k] != 0
+                         part :size_t 0U
++                        if: Tool\count_text\begin(arena total sizes[k]) != 0
++                            return: 3
+                         code :int Builder\arena_root_bytes_count_refusal\continued(arena frame texts[k] sizes[k] @refusal @part)
+                         if: code = 2
+                             Platform\path_line_text_detail\report(paths[k] refusal\line refusal\message "")
+@@ -1470,6 +1532,8 @@
+                 if: face_text = 0 || LowerOut\text_word_to_int\add(face_text "fun:\n    const:\n") != 0 || LowerOut\text_bytes_count_to_int\add(face_text (cast: (@char) lines\bytes) lines\used) != 0
+                     return: 3
+                 face_part :size_t 0U
++                if: Tool\count_text\begin(arena total face_text\used) != 0
++                    return: 3
+                 if: Builder\arena_root_bytes_count_refusal\continued(arena frame face_text\bytes face_text\used @refusal @face_part) != 0
+                     return: 3
+                 settled_out@ := settled_out@ + settled + face_part
+@@ -1570,6 +1634,23 @@
+             before_out :@size_t
+             root_out :@@
+             return: int
++            read:
++                return: Tool\timed_sources\read(arena listed components packages folders sources_folder program_path whole index layout onto settled_out before_out root_out 0)
++        ---
++        timed_sources:
++            arena :@KernelArena
++            listed :@KernelArena
++            components :@KernelLmx
++            packages :@KernelLmx
++            folders :@KernelLmx
++            @char: sources_folder program_path
++            @LowerText: whole index layout
++            onto :@KernelLmx
++            settled_out :@size_t
++            before_out :@size_t
++            root_out :@@
++            total :@size_t
++            return: int
+             # THE SOURCES: every file of every component in the order of the recipe, joined into one text and read into the arena, so that
+             # the Structures of every file are the fields of one root (one graph); then the program's own file, read ONCE, continues that root
+             # (Builder\arena_root_bytes_count_refusal\continued: cell for cell as one text). The number of the root's cells between the two is
+@@ -1616,11 +1697,13 @@
+                         if: folder_name = 0
+                             Platform\text\line("tool: the recipe: a folder of `components`, `packages` or `program` is named by a word or by a text in quotes")
+                             return: 6
+-                        gathered :int Tool\folder_name_text_index\sources(sources_folder, folder_name, whole, index, layout, wraps, (cast: (int) (part = 2)))
++                        gathered :int Tool\folder_name_text_index\sources(sources_folder, folder_name, whole, index, layout, wraps, (cast: (int) (part = 2)), total)
+                         if: gathered = 8
+                             Platform\text\line("tool: a folder that the recipe names, or a file in it, is not read:")
+                             Platform\text_count\line((cast: (@char) folder_name\storage) length(folder_name))
+                         if: gathered != 0
+                             return: gathered
+                         at := at + 1U
++                    if: Tool\count_text\begin(arena total whole\used - started) != 0
++                        return: 3
+                     if: root = 0
+@@ -1638,13 +1721,13 @@
+                             k :size_t 0U
+                             while: named != 0 && k < length(named)
+                                 framed_name :@KernelLmx Tool\arena_slot_to_ref_lmx\folder(listed (cast: (@@) named\storage) + k)
+-                                gone :int Tool\arena_root_folder_name_to_int\framed(arena root sources_folder framed_name settled_out)
++                                gone :int Tool\arena_root_folder_name_to_int\framed(arena root sources_folder framed_name settled_out total)
+                                 if: gone != 0
+                                     return: gone
+                                 k := k + 1U
+                             # what the packages include is of the system's side, as they are: laid before the boundary
+                             if: root != 0
+-                                package_code :int Tool\arena_root_include_to_int\laid(arena root include_from (length(root)) sources_folder program_path listed packages folders seen_includes settled_out)
++                                package_code :int Tool\arena_root_include_to_int\laid(arena root include_from (length(root)) sources_folder program_path listed packages folders seen_includes settled_out total)
+                                 if: package_code != 0
+                                     return: package_code
+                         continue
+@@ -1684,6 +1767,8 @@
+                     return: 3
+                 Memory\address\free(program_text)
+                 settled :size_t 0U
++                if: Tool\count_text\begin(arena total own\used) != 0
++                    return: 3
+                 answered :int Builder\arena_root_bytes_count_refusal\continued(arena root own\bytes own\used @refusal @settled)
+                 LowerOut\text_to_int\release(own)
+                 if: answered = 1
+@@ -1694,7 +1779,7 @@
+                     Document\document\close(program_refused)
+                     return: 9
+                 settled_out@ := settled_out@ + settled
+-                laid_code :int Tool\arena_root_include_to_int\laid(arena root (before_out@) (before_out@) sources_folder program_path listed packages folders seen_includes settled_out)
++                laid_code :int Tool\arena_root_include_to_int\laid(arena root (before_out@) (before_out@) sources_folder program_path listed packages folders seen_includes settled_out total)
+                 if: laid_code != 0
+                     return: laid_code
+                 root_out@ := root
+@@ -1813,6 +1898,10 @@
+             return: int
+             # one result and one way out: every step runs only while the result is 0, and what was taken is given back at the end
+             translate:
++                prior :ulong Schedule\current_setting\read(Schedule\setting\limit)
++                source_bytes :size_t 0U
++                stored_size :size_t 0U
++                stale :int 0
+                 result :int 0
+                 count :size_t 0U
+                 # the one text of the sources, and the index of their paths (one by line, in the order of the text)
+@@ -1833,6 +1922,9 @@
+                     if: recipe_text = 0
+                         c.printf("tool: the recipe cannot be read: %s\n", recipe_path)
+                         result := 4
++                if: result = 0
++                    if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\bytes_to_ulong\reading(count)) = 0U
++                        result := 3
+                 if: result = 0
+                     recipe := L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @recipe_refusal)
+                     if: recipe = 0 && recipe_refusal = 0
+@@ -1866,7 +1958,7 @@
+                     home := Thread\item_to_ref_KernelArena\arena(thread)
+                     onto := Thread\item_to_ref_lmx\graph(thread)
+                     if: home != 0 && onto != 0
+-                        items := Splice\arena_to_size_t\own_items(home)
++                        items := Splice\arena_stored_stale\items_of(home @stored_size @stale)
+                     if: items = 0U || items > length(onto)
+                         Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                         result := 10
+@@ -1881,9 +1973,9 @@
+                 if: result = 0
+                     home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
+                 if: result = 0 && components != 0
+-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components packages folders sources_folder program_path whole index laid 0 @settled @before @root_read)
++                    result := Tool\timed_sources\read(home arena components packages folders sources_folder program_path whole index laid 0 @settled @before @root_read @source_bytes)
+                 if: result = 0 && components = 0
+-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 packages folders sources_folder program_path whole index laid onto @settled @before @root_read)
++                    result := Tool\timed_sources\read(home arena 0 packages folders sources_folder program_path whole index laid onto @settled @before @root_read @source_bytes)
+                     # the tool's own cells keep their stored text where the new text changed none of them
+                     if: result = 0 && settled = 0U
+                         unchanged := items
+@@ -1930,6 +2022,17 @@
+                             Platform\text\line("tool: the recipe: `start` holds `full` or `compact`")
+                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
+                 made_read :@ 0
++                # No components, but no stored methods either. Count the kernel just once,
++                # also when a library is loaded and compilation is tried again.
++                if: result = 0 && stored_size != 0U && (stale != 0 || unchanged = 0U || (home\catalogue != 0 && home\catalogue_whole != 0))
++                    if: stored_size > (cast: (size_t) -1) - source_bytes
++                        result := 3
++                    else:
++                        source_bytes := source_bytes + stored_size
++                    ---
++                if: result = 0
++                    if: Tool\input\next(Schedule\bytes_to_ulong\building(source_bytes)) != 0
++                        result := 3
+                 if: result = 0
+                     result := Tool\arena_root_made\compile(home root unchanged @made_read 1)
+                 # THE LIBRARY BY NAME: a call found no method, and the sources hold the library (`lmx_library`, a package of the preparation): it is read
+@@ -1939,7 +2042,14 @@
+                     library_name :@KernelLmx Names\arena_bytes_count\intern(home "lmx_library" 11U)
+                     library_at :size_t length(root)
+                     asked :@SysCompileFields (cast: (@SysCompileFields) ((cast: (@KernelLmx) made_read))\storage)
+-                    result := Tool\arena_root_library_to_int\laid(home root sources_folder library_name @library_settled)
++                    # A library read may cross a boundary. Hold the earlier diagnostics for the refusal path.
++                    pinned :@KernelLmx ExecutionRoots\arena_value\retain(home (cast: (@byte) made_read))
++                    result := 3
++                    if: pinned != 0
++                        result := Tool\arena_root_library_to_int\laid(home root sources_folder library_name @library_settled @source_bytes)
++                        if: ExecutionRoots\arena_token\release(home pinned) != 0
++                            result := 3
++                        ---
+                     # a package of the recipe lies on the system's side of the root, before the program's cells: there and counted as theirs it is found,
+                     # and the C is the same as with the row written by hand
+                     if: result = 0 && length(root) = library_at + 1U && home\system_end != 0U && home\system_end < library_at
+@@ -1953,7 +2063,9 @@
+                         home\system_end := home\system_end + 1U
+                         before := before + 1U
+                     if: result = 0 && length(root) != library_at
+-                        result := Tool\arena_root_made\compile(home root unchanged @made_read 0)
++                        result := 3
++                        if: Tool\input\next(Schedule\bytes_to_ulong\building(source_bytes)) = 0
++                            result := Tool\arena_root_made\compile(home root unchanged @made_read 0)
+                     else: if: result = 0
+                         # nothing of the library is named: what the walk found is told, as without it
+                         Tool\arena_errors\report(home asked\errors)
+@@ -2120,6 +2232,8 @@
+                     LowerOut\text_to_int\release(index)
+                 if: layout != 0
+                     LowerOut\text_to_int\release(layout)
++                if: Schedule\current_setting_value\put(Schedule\setting\limit prior) = 0U
++                    return: 3
+                 return: result
+         ---
+ ---

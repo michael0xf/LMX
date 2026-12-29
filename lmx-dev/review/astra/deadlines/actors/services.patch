@@ -1,0 +1,93 @@
+--- a/lmx-dev/libraries/mcp/actions/actions.lm2
++++ b/lmx-dev/libraries/mcp/actions/actions.lm2
+@@ -212,11 +212,19 @@
+                     me\McpDelivery\turn\run(ticket)
+                 answer:
+                     McpTurn\receive\take(ticket)
++            previousLimit :ulong sys.actor\limit
++            waitMs :ulong 5000U
++            # Reserve one ordinary turn for sending and for the reply handler.
++            silence :ulong waitMs + Schedule\defaults\silence
++            if: previousLimit < silence
++                sys.actor\limit := silence
+             Exchange\item_end\turned(me 1)
+-            until :uint64_t sys.platform\uint64_t\read() + 5000U
++            until :uint64_t sys.platform\uint64_t\read() + waitMs
+             while: McpTurn\ready != ticket && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                 if: Exchange\item_end\turned(me 0) = 0
+                     Platform\ms\milliseconds(1U)
++            if: previousLimit < silence
++                sys.actor\limit := previousLimit
+             McpTurn\active := 0
+             McpTurn\name := 0
+             McpTurn\input := 0
+--- a/lmx-dev/libraries/mcp/agent/owner.lm2
++++ b/lmx-dev/libraries/mcp/agent/owner.lm2
+@@ -212,12 +212,20 @@
+                         me\AgentDispatch\turn\run(ticket)
+                     answer:
+                         AgentOwner\receive\take(ticket)
++            previousLimit :ulong sys.actor\limit
++            waitMs :ulong 5000U
++            # Reserve one ordinary turn for sending and for the reply handler.
++            silence :ulong waitMs + Schedule\defaults\silence
++            if: previousLimit < silence
++                sys.actor\limit := silence
+             Exchange\item_end\turned(me 1)
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+-            until :uint64_t sys.platform\uint64_t\read() + 5000U
++            until :uint64_t sys.platform\uint64_t\read() + waitMs
+             while: AgentOwner\ready = 0 && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                 if: Exchange\item_end\turned(me 0) = 0
+                     Platform\ms\milliseconds(1U)
++            if: previousLimit < silence
++                sys.actor\limit := previousLimit
+             # Amortize collection over a burst. The listener also collects after
+             # the last lane is drained. Each request still takes its own turn.
+             if: (AgentJobs.count = 0 || ticket % 32 = 0) && Collection\arena_thread\collect(arena me) != 0
+--- a/lmx-dev/libraries/api/actions.lm2
++++ b/lmx-dev/libraries/api/actions.lm2
+@@ -75,12 +75,20 @@
+                     child\action\apply(x)
+                 answer:
+                     AppActions\receive\take(expected)
++            previousLimit :ulong sys.actor\limit
++            waitMs :ulong 5000U
++            # Reserve one ordinary turn for sending and for the reply handler.
++            silence :ulong waitMs + Schedule\defaults\silence
++            if: previousLimit < silence
++                sys.actor\limit := silence
+             Exchange\item_end\turned(me 1)
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+-            until :uint64_t sys.platform\uint64_t\read() + 5000U
++            until :uint64_t sys.platform\uint64_t\read() + waitMs
+             while: AppActions\done != expected && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                 if: Exchange\item_end\turned(me 0) = 0
+                     Platform\ms\milliseconds(1U)
++            if: previousLimit < silence
++                sys.actor\limit := previousLimit
+             if: AppActions\done != expected
+                 return: AgentTools.issue\refuse("Child did not answer")
+             if: AppActions\value < 0
+--- a/lmx-dev/libraries/mcp/agent/jobs.lm2
++++ b/lmx-dev/libraries/mcp/agent/jobs.lm2
+@@ -148,7 +148,9 @@
+                 Ownership\arena\release(arena)
+                 return: AgentExternal.issue\error("Cannot allocate job")
+             job[1] := arena
+-            child :@KernelLmx Thread\arena_graph_limit\create(arena packet 100000U)
++            # The listener already cancels a guest after this same interval.
++            guestMs :ulong 250U
++            child :@KernelLmx Thread\arena_graph_limit\create(arena packet guestMs)
+             job[2] := child
+             if: target != 0
+                 job[7] := c.strdup(target)
+@@ -156,7 +158,7 @@
+                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+                 job[3] := schedule
+                 times :@size_t (cast: (@size_t) (job + 8U))
+-                times[0] := Clock\size_t\now() + 250U
++                times[0] := Clock\size_t\now() + (cast: (size_t) guestMs)
+                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(arena schedule) = 0
+                     AgentJobs\pending := job
+                     job[0] := AgentJobs\head

@@ -1,0 +1,67 @@
+include: "<cJSON.h>"
+
+# The fixture sends three valid JSON-RPC replies. Keep the two services'
+# send, read, poll, id and state transitions intact. There is no policy file.
+mcp_owner:
+    OwnerState:
+        unused :int 0
+    ---
+    result:
+        owner :@OwnerState
+        before :int
+        after :int
+        return: int
+        settle:
+            if: sys.actor\limit != 6000U
+                return: 3
+            return: after
+
+MessageValues:
+    raw:
+        line :@char
+        return: @c.cJSON
+        object:
+            return: c.cJSON_Parse(line)
+
+RpcTiming:
+    import: @layout
+    import: @mcp_dispatch
+    import: @mcp_stdio
+    import: @mcp_wire
+    return: int
+    run:
+        session :@Session @(mcp_wire.Session)
+        process :@Process @(mcp_stdio.Process)
+        argv :[]@char ["python3" "provider.py" 0]
+        if: mcp_stdio.start\open(process @argv[0]) = 0
+            return: 6
+        session\process := process
+        session\online := 1
+        session\ledger := c.cJSON_CreateArray()
+        params :@c.cJSON c.cJSON_CreateObject()
+        started :ulong Clock\ulong\now()
+        reply :@c.cJSON mcp_wire.sync\ask(session "initialize" params)
+        if: reply = 0 || sys.actor\limit != 1100U
+            return: 7
+        c.printf("initialize %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        c.cJSON_Delete(reply)
+        started := Clock\ulong\now()
+        reply := mcp_wire.sync\ask(session "tools/list" params)
+        if: reply = 0 || sys.actor\limit != 1100U
+            return: 8
+        c.printf("tools/list %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        c.cJSON_Delete(reply)
+        job :@Call @(mcp_dispatch.Call)
+        job\method := "tools/call"
+        job\params := params
+        job\ticket := c.cJSON_CreateObject()
+        c.cJSON_AddNumberToObject(job\ticket "state" 4)
+        c.cJSON_AddItemToArray(session\ledger job\ticket)
+        started := Clock\ulong\now()
+        state :int mcp_dispatch.rpc\call(session job)
+        c.printf("tools/call %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        c.cJSON_Delete(params)
+        mcp_wire.io\close(session)
+        if: state != 1 || sys.actor\limit != 1100U
+            return: 9
+        return: 0

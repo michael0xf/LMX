@@ -1,0 +1,95 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+immutable:
+    InputCheck:
+        import: @layout
+        return: int
+        run:
+            if: Schedule\bytes_to_ulong\reading(0U) != 1000U || Schedule\bytes_to_ulong\reading(200000U) != 1000U || Schedule\bytes_to_ulong\reading(200001U) != 1001U
+                return: 1
+            if: Schedule\bytes_to_ulong\building(64U) != 5002U || Schedule\bytes_to_ulong\building(8000000U) != 245000U
+                return: 2
+            prior :ulong Schedule\current_setting\read(Schedule\setting\limit)
+            high :ulong Schedule\bytes_to_ulong\building((cast: (size_t) -1))
+            if: high < 245000U || high >= Clock\size_t\half() || Schedule\current_setting_value\put(Schedule\setting\limit high) != high
+                return: 3
+            # Leave a real parser without a lane until two requests have timed out.
+            asker :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(asker)
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: own = 0
+                return: 4
+            graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+            service :@KernelLmx Thread\arena_graph_limit\create(own graph 1750U)
+            if: service = 0 || Calls\arena_graph_body\put(own graph @(ParserService\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(arena asker service) != Thread\status\ok
+                return: 5
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(service))
+            if: Schedule\current_setting_value\put(Schedule\setting\limit 20U) != 20U
+                return: 6
+            count :size_t 0U
+            source :@char Platform\path_out_count\read(Platform\name\environment("LMX_DEADLINE_DOCUMENT") @count)
+            if: source = 0
+                return: 7
+            started :ulong Clock\ulong\now()
+            if: ParserService\arena_service_text_graph_count_kind\asked_of(arena service source 0 count ParserService\kinds\reading) != 0
+                return: 7
+            Memory\address\free(source)
+            if: Clock\stamp_now\read(started Clock\ulong\now()) < 20U
+                return: 8
+            if: ParserService\arena_service_text_graph_count_kind\asked_of(arena service "r: (flag ? values[2:6]" 0 22U ParserService\kinds\reading) != 0
+                return: 9
+            if: Schedule\current_setting_value\put(Schedule\setting\limit prior) != prior || ThreadMail\item_queue_to_size_t\count(service Post\lane\inbox) != 2U
+                return: 10
+            # Each return publishes one reply and restores the parser's original limit.
+            delivered :size_t 0U
+            while: delivered < 2U
+                started := Clock\ulong\now()
+                if: Thread\item_entry_now\turn(service 0 Clock\ulong\now()) != Thread\status\ok
+                    return: 11
+                if: delivered = 0U
+                    c.printf("ParserService  %lu bytes  %lu ms  limit %lu ms\n", (cast: (ulong) count), Clock\stamp_now\read(started Clock\ulong\now()), Schedule\bytes_to_ulong\reading(count))
+                delivered := delivered + 1U
+                if: ThreadMail\item_queue_to_size_t\count(service Post\lane\inbox) != 2U - delivered || ThreadMail\item_queue_to_size_t\count(asker Post\lane\inbox) != delivered
+                    return: 12
+                if: Schedule\fields_to_ulong\limit(slot) != 1750U
+                    return: 13
+                ---
+            incoming :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(asker Post\lane\inbox)
+            reply :@KernelLmx ParserService\letter_asker_service\payload(incoming asker service)
+            if: reply = 0 || length(reply) != ParserService\reply_fields\read_count
+                return: 15
+            body :@KernelLmx (cast: (@KernelLmx) Records\owner_index_to_ref\read(reply ParserService\reply_fields\graph))
+            incoming := ThreadMail\item_queue_to_ref_lmx\take(asker Post\lane\inbox)
+            reply := ParserService\letter_asker_service\payload(incoming asker service)
+            if: reply = 0 || length(reply) != ParserService\reply_fields\refused_count
+                return: 16
+            # Write the received graph and then a small one in the same service arena.
+            passes :int 0
+            while: passes < 2
+                if: passes = 1
+                    refusal :@P0Document 0
+                    body := L1Graph\arena_bytes_count_refusal\read(arena "x: 1\n" 5U @refusal)
+                    if: body = 0
+                        return: 17
+                    ---
+                if: Schedule\current_setting_value\put(Schedule\setting\limit 20U) != 20U
+                    return: 18
+                if: ParserService\arena_service_text_graph_count_kind\asked_of(arena service 0 body 0U ParserService\kinds\writing) != 0
+                    return: 19
+                if: Schedule\current_setting_value\put(Schedule\setting\limit prior) != prior || ThreadMail\item_queue_to_size_t\count(service Post\lane\inbox) != 1U
+                    return: 20
+                started := Clock\ulong\now()
+                if: Thread\item_entry_now\turn(service 0 Clock\ulong\now()) != Thread\status\ok
+                    return: 21
+                c.printf("Write %d  %lu ms\n", passes + 1, Clock\stamp_now\read(started Clock\ulong\now()))
+                incoming := ThreadMail\item_queue_to_ref_lmx\take(asker Post\lane\inbox)
+                reply := ParserService\letter_asker_service\payload(incoming asker service)
+                if: reply = 0 || length(reply) != ParserService\reply_fields\written_count || Schedule\fields_to_ulong\limit(slot) != 1750U
+                    return: 22
+                passes += 1
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(service)
+            Memory\flag_value\store(fields\running 0)
+            if: Thread\item_entry_now\turn(service 0 Clock\ulong\now()) != Thread\status\stopped || Thread\item_to_int\give_back(service) != Thread\status\ok
+                return: 14
+            return: 0

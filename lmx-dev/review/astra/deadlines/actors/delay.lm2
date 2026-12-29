@@ -1,0 +1,73 @@
+include: "<cJSON.h>"
+
+# Test actions have the same signatures as the two local receivers.
+AgentDispatch:
+    import: @layout
+    turn:
+        ticket :int
+        return: int
+        run:
+            Platform\ms\milliseconds(1200U)
+            return: (cast: (int) sys.actor\limit)
+
+McpDelivery:
+    import: @layout
+    turn:
+        ticket :int
+        return: int
+        run:
+            Platform\ms\milliseconds(1200U)
+            McpTurn\output := c.cJSON_CreateNumber(sys.actor\limit)
+            return: ticket
+
+AgentTools:
+    issue:
+        reason :@char
+        return: @c.cJSON
+        refuse:
+            return: 0
+
+ServiceTiming:
+    import: @layout
+    return: int
+    run:
+        code :int ServiceTiming\check()
+        success := 1
+        return: code
+    check:
+        sys.actor\limit := 1100U
+        started :ulong Clock\ulong\now()
+        received :@c.cJSON AppActions.mail\send(4 0)
+        if: received = 0 || AppActions.value != 4 || sys.actor\limit != 1100U
+            return: 5
+        c.printf("EmbeddedCounter %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        c.cJSON_Delete(received)
+        started := Clock\ulong\now()
+        if: AgentOwner.mail\send(0 0) = 0 || AgentOwner.result != 6000 || sys.actor\limit != 1100U
+            return: 1
+        c.printf("AgentOwner %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        started := Clock\ulong\now()
+        if: AgentOwner.mail\send(1 9) = 0 || AgentOwner.result != 9 || sys.actor\limit != 1100U
+            return: 2
+        c.printf("AgentPeer %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        args :@c.cJSON c.cJSON_CreateObject()
+        started := Clock\ulong\now()
+        received := McpTurn.call\send("test" args)
+        if: received = 0 || received\valueint != 6000 || sys.actor\limit != 1100U
+            return: 3
+        c.printf("McpTurn %lu ms\n" Clock\stamp_now\read(started Clock\ulong\now()))
+        c.cJSON_Delete(received)
+        sys.actor\limit := 9000U
+        received := McpTurn.call\send("test" args)
+        if: received = 0 || received\valueint != 9000 || sys.actor\limit != 9000U
+            return: 4
+        c.cJSON_Delete(received)
+        c.cJSON_Delete(args)
+        sys.actor\limit := 1100U
+        code :int GuestTiming.run()
+        if: code != 0
+            return: code
+        if: RpcTiming.run() != 0
+            return: 10
+        c.printf("PASS service turns\n")
+        return: 0

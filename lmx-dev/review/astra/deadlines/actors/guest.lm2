@@ -1,0 +1,57 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+AgentExternal:
+    issue:
+        description :@char
+        return: @c.cJSON
+        error:
+            c.fprintf(c.stderr "%s\n" description)
+            return: 0
+
+# Same six records as AgentExternal.prepare. No network, arguments or tail call.
+GuestTiming:
+    import: @layout
+    return: int
+    run:
+        owner :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        arena :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(owner) 4096U)
+        text :@char "Busy:\n    return: int\n    run:\n        x :int 0\n        while: 1\n            x := 1\n        return: x\n"
+        body :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text c.strlen(text)))
+        graph :@KernelLmx sys.fromLmx(arena body)
+        packet :@KernelLmx Graph\arena_parent_count\create(arena 0 6U)
+        if: graph = 0 || packet = 0
+            return: 11
+        slots :@@ (cast: (@@) packet\storage)
+        slots[0] := graph
+        slots[1] := Graph\arena_parent_count\create(arena 0 0U)
+        slots[2] := Literal\arena_bytes_count\text(arena "int" 4U)
+        slots[5] := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+        started :ulong Clock\ulong\now()
+        state :@c.cJSON AgentJobs.launch\start(arena packet 0)
+        if: state = 0
+            return: 12
+        c.cJSON_Delete(state)
+        job :@@ (cast: (@@) AgentJobs.pending)
+        # A non-zero stream slot keeps the connection alive until the timer fires.
+        job[4] := job
+        fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) job[3]))
+        limit :ulong Schedule\fields_to_ulong\limit(fields)
+        outcome :int 0
+        while: outcome = 0
+            Platform\ms\milliseconds(1U)
+            outcome := AgentJobs.item\ready(job)
+        elapsed :ulong Clock\stamp_now\read(started Clock\ulong\now())
+        times :@size_t (cast: (@size_t) (job + 8U))
+        cancelled :size_t times[1]
+        if: outcome != 1 || AgentJobs.item\release(job) != 0
+            return: 13
+        AgentJobs.pending := 0
+        AgentJobs.head := 0
+        AgentJobs.count := 0
+        c.free(job)
+        c.printf("AgentGuest %lu ms, limit %lu ms, cancelled %zu\n" elapsed limit cancelled)
+        if: limit != 250U || elapsed < limit || cancelled = 0U
+            return: 14
+        return: 0

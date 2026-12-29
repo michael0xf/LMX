@@ -1,0 +1,44 @@
+--- a/docs/runtime_server/native/dispatch.lm2
++++ b/docs/runtime_server/native/dispatch.lm2
+@@ -159,10 +159,18 @@
+                 return: mcp_wire.status\set(session job\ticket 3)
+             if: job\background
+                 return: 4
+-            until :uint64_t sys.platform\uint64_t\read() + 5000U
++            previousLimit :ulong sys.actor\limit
++            waitMs :ulong 5000U
++            # Reserve one ordinary turn for sending and for the reply handler.
++            silence :ulong waitMs + Schedule\defaults\silence
++            if: previousLimit < silence
++                sys.actor\limit := silence
++            until :uint64_t sys.platform\uint64_t\read() + waitMs
+             while: mcp_wire.number\get(job\ticket "state") = 4 && sys.platform\uint64_t\read() < until
+                 if: mcp_wire.io\poll(session) <= 0
+                     c.usleep(1000U)
++            if: previousLimit < silence
++                sys.actor\limit := previousLimit
+             return: mcp_wire.number\get(job\ticket "state")
+     # Reached only from the interpreter via the consumed L3 permit.
+     effect:
+--- a/docs/runtime_server/native/wire.lm2
++++ b/docs/runtime_server/native/wire.lm2
+@@ -232,6 +232,10 @@
+             limit :uint64_t 10000U
+             if: c.strcmp(method "initialize") = 0
+                 limit := 60000U
++            previousLimit :ulong sys.actor\limit
++            silence :ulong (cast: (ulong) limit) + Schedule\defaults\silence
++            if: previousLimit < silence
++                sys.actor\limit := silence
+             until :uint64_t sys.platform\uint64_t\read() + limit
+             reply :@ 0
+             while: sys.platform\uint64_t\read() < until && session\online != 0
+@@ -244,6 +248,8 @@
+                         mcp_wire.io\lost(session)
+                         break
+                     c.usleep(1000U)
++            if: previousLimit < silence
++                sys.actor\limit := previousLimit
+             if: session\online
+                 process\awaiting := 0
+                 if: reply = 0

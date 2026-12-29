@@ -20,7 +20,7 @@ words for every chapter, `dev/k3-work/mac-finder/AUTHOR-WORDS-INDEX.tsv`: date, 
 against it by SUBJECT: the author did not speak in the words of the book, so a search by the words of the sentence finds nothing and proves nothing (the
 first table of chapter 6 said «none» 89 times of 90 for that reason).
 
-**The table** (`CH06.tsv`, …): the sentence (ru) · its line in ru and en · the commit that brought it · the text it replaced, if there was one · the author's own
-words, verbatim, with date and file, or «none» · the verdict: «his words», «follows from his words», «none», «against his words».
-mac-finder fills all but the last; I judge; «none» and «against» go to fable_pc, one by one where they matter. No sentence of the book is changed without the
-author's word.
+**quotes.tsv** beside this page: the 882 quotations of the journal with their dates and what stood before each (quotes.py). Every check of a sentence begins there.
+
+**The work on a chapter:** mac-finder writes out the sentences with a mechanism, a ban or an exception; I choose those that matter and give words to search
+by; mac-finder writes out what he finds, verbatim; I judge; fable_pc has the last word. The result: CH06.md and so on.

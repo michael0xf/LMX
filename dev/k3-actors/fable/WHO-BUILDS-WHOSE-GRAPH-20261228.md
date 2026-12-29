@@ -256,3 +256,20 @@ Thread and its letters are NOT designed here — the mail's tools come first, by
 **Not decided here:** whether reading the unit back is needed at all (it is the translator's check of its own text;
 its cost is to be measured before anyone removes it); the translator as a Thread of its own with the graph handed by a
 letter.
+
+**T1, the question of the root (fifth through Opus, 29 Dec ~04:00; D, mine; nothing run).** The kernel's root cells
+(about 760) have `parent` = the tool's root, and the walk climbs by `parent` to the root at about a hundred places;
+with the program in an arena of its own there are two roots. fifth's (a): set those cells' parent to the program's
+root for the time of the translation and put it back. **Refused as the form:** it writes into a graph the translation
+only reads; it makes a foreign parent (kernel's arena → program's arena; S1's judge shows 0); it needs an undo on
+every failure path; a translation in a running program (sys.translate, sys.fromLmx, registration) cannot do it while
+another Thread walks those cells. It may finish as a trial that measures T1's judges and cost, «trial, not laid».
+**The form (Opus's (c), taken):** the program's root has parent 0 (semantics, #null-parent); the kernel's cells keep
+their parent; the two roots are one level by the chain of contexts the arena already carries (fifth's «behind», the
+chain `find` walks, the order of the Emit's append). A pair of methods answers it in one place: «the root of this
+cell as this unit sees it» (a top that is the unit's root or a root behind it in the chain answers the unit's root)
+and «is this cell of the top level»; the climbs call them. Cost: one or two address comparisons at the end of a climb
+made anyway. The places that ENUMERATE the root's cells are judged one by one by fifth (the unit's own cells, or the
+whole level in the chain's order). Work: fifth the pair, five climbs as the pattern, the enumerating places; finder
+the list of climbs; haiku or helper the rest. Judges: T1's, foreign parents 0 after a translation, the whole table,
+byte-equal C of program rows.

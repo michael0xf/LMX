@@ -1,0 +1,13 @@
+file	line	sentence	kernel_named	class
+docs/DECISIONS.md	540	**С какого дня.** 28 декабря 2026 года; читатель ядра — с 231.	231	history (stays)
+docs/DECISIONS.md	547	**С какого дня.** 28 декабря 2026 года; ядро проверяет с 231.	231	history (stays)
+docs/DECISIONS.md	679	**В книге.** [Семантика](../html/LMX_semantics.ru.md#written-group-per-execution). **В ядре.** С 232.	232	statement of today (to renew)
+docs/DECISIONS.md	698	Явную форму по позиции ядро 232 не принимает ни на одной дороге, по имени не принимает переводчик: долг, исправляется после 233.	232,233	statement of today (to renew)
+docs/DECISIONS.md	713	**В ядре.** 231–233 так и работают: при `a :int b` и `b :int 5` ниже `a` равно 5.	231,233	statement of today (to renew)
+docs/DECISIONS.md	1215	**Правило.** Новый Thread получает глубокую копию структуры в своей арене, как у `merge`: саму структуру, цели её ссылок и то, что называет её код у своих владельцев, какими они были при создании. Кад	231	history (stays)
+docs/spec/kernel-implementation.en.md	1020	**What the kernel does not do yet.** Kernels 232 and 233 still accept the signature's names in a call through a signature ([the names of a signature are ignored](LMX_semantics.en.md#fn-public-labels))	232,233	statement of today (to renew)
+docs/spec/kernel-implementation.en.md	1041	What the kernels 232 and 233 do otherwise, the debts of the kernel:	232,233	statement of today (to renew)
+docs/spec/kernel-implementation.ru.md	939	**Чего ядро пока не делает.** Ядра 232 и 233 ещё принимают имена сигнатуры в вызове через сигнатуру ([имена сигнатуры игнорируются](LMX_semantics.ru.md#fn-public-labels)); это уходит после 233. При за	232,233	history (stays)
+docs/spec/kernel-implementation.ru.md	942	Что ядра 232 и 233 делают иначе, долги ядра:	232,233	statement of today (to renew)
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	1	# Библиотека операций на ядре 230	230	statement of today (to renew)
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	3	Сгенерировано `tools/kernel_status.py` 2026-12-28. Ядро 230. Tool: be5e0b91d sha256 94cad3737360. LM3 runner: no COMMIT beside it sha256 a7bedad2eb31.	230	statement of today (to renew)

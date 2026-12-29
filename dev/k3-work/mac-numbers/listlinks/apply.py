@@ -112,7 +112,8 @@ chain = lines(16, 'if: Walk\\lmx_text_to_int\\among(word ":=") != 0 && length(bo
 assert text.count(chain) == 1, text.count(chain)
 text = text.replace(chain, chain.split("\n")[0] + "\n" + lines(20,
     "one_word :@KernelLmx Names\\arena_slot\\lookup(arena inner)",
-    "if: Printer\\arena_place\\field(arena inner + 1U) = Printer\\field\\square && (Printer\\arena_place\\field(arena inner) = Printer\\field\\frame || Printer\\arena_place\\field(arena inner) = Printer\\field\\square) && one_word != 0 && Printer\\arena_name\\composite(arena one_word) = 0 && length(one_word) > 1U && ((cast: (@char) one_word\\storage))[length(one_word) - 1U] = '[' && length((cast: (@KernelLmx) inner@)) = 1U",
+    "value_head :@KernelLmx Names\\arena_slot\\lookup(arena inner + 1U)",
+    "if: Printer\\arena_place\\field(arena inner + 1U) = Printer\\field\\square && (value_head = 0 || length(value_head) < 2U) && (Printer\\arena_place\\field(arena inner) = Printer\\field\\frame || Printer\\arena_place\\field(arena inner) = Printer\\field\\square) && one_word != 0 && Printer\\arena_name\\composite(arena one_word) = 0 && length(one_word) > 1U && ((cast: (@char) one_word\\storage))[length(one_word) - 1U] = '[' && length((cast: (@KernelLmx) inner@)) = 1U",
     "    one_base :@KernelLmx Names\\arena_bytes_count\\intern(arena (cast: (@char) one_word\\storage) length(one_word) - 1U)",
     "    kept_name :@KernelLmx state\\wanted",
     "    kept_type :@KernelLmx state\\found",
@@ -135,7 +136,8 @@ before = lines(16, "copied_over :int 0",
                "pointee_of :@KernelLmx Interpreter\\state_type_to_ref_lmx\\behind(state of_record)")
 assert text.count(before) == 1, text.count(before)
 text = text.replace(before, lines(16,
-    'if: Printer\\arena_name_word\\equals(arena word ":=") != 0 && Printer\\arena_place\\field(arena cells + 1U) = Printer\\field\\square && Interpreter\\state_slot_to_int\\subscript(state cells) != 0 && Interpreter\\state_type_to_ref_lmx\\element(state of_record) = 0 && Interpreter\\state_type_to_int\\pointered(state of_record) = 0',
+    'given_head :@KernelLmx Names\\arena_slot\\lookup(arena cells + 1U)',
+    'if: Printer\\arena_name_word\\equals(arena word ":=") != 0 && Printer\\arena_place\\field(arena cells + 1U) = Printer\\field\\square && (given_head = 0 || length(given_head) < 2U) && Interpreter\\state_slot_to_int\\subscript(state cells) != 0 && Interpreter\\state_type_to_ref_lmx\\element(state of_record) = 0 && Interpreter\\state_type_to_int\\pointered(state of_record) = 0',
     '    return: Interpreter\\state_rule_to_int\\refuse(state "one index of an Array is one element, and a written list is not one element: a row of a matrix is written `x[i][:] := [...]`")') + before)
 interp.write_text(text)
 print("a written list is assigned to a whole Array of links")

@@ -240,9 +240,9 @@ immutable:
 '''.replace('\\\\marks_behind;','\\marks_behind;'))
 ed('kernel/layout.lm2',[
  ('            reserves :@@\n            execution_roots :@@\n','            reserves :@@\n            execution_roots :@@\n            # the sets of the addresses that the modifiers mark, one for each word (kernel/modifier_marks.lm2), 0 until the first mark\n            marked :@@\n'),
- ('            natives_sealed :@\n','            natives_sealed :@\n            # the sets of the modifiers asked after those of the arena itself (kernel/modifier_marks.lm2): the sealed ones of the kernel, or those of the arena behind; 0 for none\n            marks_behind :@\n'),
+ ('            natives_sealed :@\n','            natives_sealed :@\n            # the sets of the modifiers asked after those of the arena itself (kernel/modifier_marks.lm2): the sealed ones of the kernel, or those of the arena behind; 0 for none\n            marks_behind :@\n            # 1 in the arena of the builder: the graph in it is made again by the Emit, which marks it (kernel/emit.lm2)\n            emits :int\n'),
  ('            running_rows :@@, running_noted :@@\n','            running_rows :@@, running_noted :@@\n            # the sets of the modifiers, and of each its table, Array and count\n            marked :@@, marked_noted :@@\n')])
-ed('kernel/arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\marks_behind := 0\n')])
+ed('kernel/arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\marks_behind := 0\n                arena\\emits := 0\n')])
 ed('kernel/types.lm2',[
  ('                    if: roots\\execution_roots = 0\n                        return: 0\n','                    if: roots\\execution_roots = 0\n                        return: 0\n                    roots\\marked := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))\n                    if: roots\\marked = 0\n                        return: 0\n'),
  ('                if: into\\execution_roots = 0\n                    return: 1\n','                if: into\\execution_roots = 0\n                    return: 1\n                into\\marked := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena from\\pointer sizeof(@) sys.alignof(@) @empty))\n                if: into\\marked = 0\n                    return: 1\n')])
@@ -312,7 +312,7 @@ a='''                            if: ((cast: (@@) holder\\storage) + index)@ != 
 '''
 if s.count(a)!=1: sys.exit('builder.lm2: a waiting cell')
 s=s.replace(a,a+'''                                # the cell has another record now: where it stands in the block of a modifier, that record is marked
-                                if: failed = 0
+                                if: failed = 0 && arena\\emits = 0
                                     failed := ModifierMarks\\arena_block_to_int\\laid(arena holder)
 ''')
 a='''                        declared_at := declared_at + 1U
@@ -320,10 +320,33 @@ a='''                        declared_at := declared_at + 1U
 '''
 if s.count(a)!=1: sys.exit('builder.lm2: the end of a Structure')
 s=s.replace(a,'''                        declared_at := declared_at + 1U
-                    # its cells are laid: what stands under the word of a modifier is marked
-                    if: failed = 0
+                    # its cells are laid: what stands under the word of a modifier is marked. A graph that the Emit makes again in the owner's arena is marked there
+                    if: failed = 0 && arena\\emits = 0
                         failed := ModifierMarks\\arena_block_to_int\\laid(arena at)
                 Memory\\address\\free(steps)
 ''')
 wr('kernel/builder.lm2',s)
+# the builder works in an arena of its own (base233), and the Emit makes the graph again in the owner's: the marks are set there, by the written form of what was made
+O='builder :@KernelArena Message\\canonical_chunk_size\\open(Types\\arena_to_ref_KernelArena\\canonical(arena) arena\\chunk_size)\n                if: builder = 0\n                    return: %s\n'
+ed('kernel/l1_graph.lm2',[(O%'0',O%'0'+'                builder\\emits := 1\n')])
+ed('kernel/builder.lm2',[(O%'1',O%'1'+'                builder\\emits := 1\n')])
+ed('kernel/emit.lm2',[('''                        Emit\\emit_to_int\\appended(emit)
+''','''                        Emit\\emit_to_int\\appended(emit)
+                    # after the cells of `behind`: a bare name in a block of the text means the declaration that stands beside it there
+                    if: emit\\failed = 0
+                        Emit\\emit_to_int\\modified(emit)
+'''),('''                    owner\\bigint_written := owner\\bigint_class
+                return: 0
+''','''                    owner\\bigint_written := owner\\bigint_class
+                return: 0
+            # what stands in the block of a modifier is marked in the owner's arena (kernel/modifier_marks.lm2): the name of a block was taken when it was met, so only the blocks are asked further
+            modified:
+                i :size_t 0U
+                while: i < emit\\count
+                    if: emit\\names[i] != 0 && emit\\made[i] != 0 && Records\\value\\type_of((cast: (@byte) emit\\met[i])) = emit\\t_structure
+                        if: ModifierMarks\\arena_name_to_int\\word(emit\\from (cast: (@KernelLmx) emit\\names[i])) >= 0 && ModifierMarks\\arena_block_to_int\\laid(emit\\to (cast: (@KernelLmx) emit\\made[i])) != 0
+                            return: Emit\\emit_text_to_int\\fail(emit "no memory for the marks of the modifiers")
+                    i += 1U
+                return: 0
+''')])
 print('the tables of the modifiers, step 1')

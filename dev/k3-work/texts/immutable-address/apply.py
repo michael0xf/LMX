@@ -46,7 +46,7 @@ ed('kernel/modifier_marks.lm2',[('''        arena_block_name_to_ref_ref:
 ''',1)])
 S='state\\stored_into != 0 && Modifiers\\arena_node_to_int\\frozen(state\\arena state\\stored_into) != 0'
 ed('kernel/interpreter.lm2',[
- (S,'Interpreter\\state_to_int_target\\immutable(state) != 0',3),
+ (S,'Interpreter\\state_to_int_target\\protected(state) != 0',3),
  ('''                state\\target := 0
                 state\\aimed_type := 0
                 state\\stored_into := 0
@@ -76,7 +76,7 @@ ed('kernel/interpreter.lm2',[
             state :@InterpreterState
             return: int
             # 1 where the target of the store changes an immutable value (LMX_semantics 9.3.2): by a path the Structure that holds it is asked, a place of an activation is none, and through a pointer the address
-            immutable:
+            protected:
                 if: state\\stored_into != 0
                     return: Modifiers\\arena_node_to_int\\frozen(state\\arena state\\stored_into)
                 if: state\\aimed_at != 0 || state\\target = 0

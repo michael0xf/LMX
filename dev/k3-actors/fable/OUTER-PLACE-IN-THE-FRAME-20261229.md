@@ -518,3 +518,18 @@ is given.
 
 **His closing sentence (29 December):** «Это просто форма выражаться. В реальности у нас только большая си структура
 и куча обвязок вокруг нее описанных такими же структурами. ВСЕ!!!!!»
+
+## 72.4 HAS ITS RULE, in his words (to Opus, 29 December)
+
+«С каких пор код собранный для одной структуры не будет работать на другой такой же при известных ему смещениях????»
+«Смещения даёт таблица соответствия после satisfies !!! Всё!!!»
+
+Code built for one structure works on another such one by the offsets known to it; the offsets are given by the table
+of correspondence after `satisfies`. With his words of 12 October («мы делали таблицы соответствия адресов для каждого
+такого implements=true») and the contract (L2_spec 14: an established correspondence maps required model fields to the
+candidate's actual physical fields, including differing field order; the `satisfies` result is cached).
+
+**What the page of 72.4 will hold, and nothing else:** these sentences; what kernel-3 has of the table today (finder's
+CORRESPONDENCE-TABLE-20261229.tsv and mac-finder's IMPLEMENTS-TABLE-20261229.md: the old code
+`lmx_implements_exec_register` / `lmx_implements_exec_slot`; in kernel-3 not found yet; the cache of `satisfies` not
+found by reading either — a row is ordered); and the tasks that follow from what is missing. No mechanism of mine.

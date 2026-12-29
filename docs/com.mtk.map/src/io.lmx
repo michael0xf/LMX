@@ -323,7 +323,8 @@ MapSnapshotImport:
             row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\kind = 1
                 tag :@ MapTag\create(document, MapKeys\intern(document, row\name), position + row\begin, position + row\end, beginBias := row\beginBias, endBias := row\endBias)
-                tag\scope := MapTable\getInt(mapping, row\scopeId)
+                tagScope :@MapSpanModel MapTable\getInt(mapping, row\scopeId)
+                tag\scope := tagScope
                 MapTable\putInt(mapping, row\id, tag)
             i += 1
         i := 0

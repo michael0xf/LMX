@@ -189,8 +189,10 @@ MapRestoreAnchors:
         while: i < MapVector\size(snapshot\anchors)
             row :@MapSavedAnchor MapVector\get(snapshot\anchors, i)
             mark :@ MapTable\getInt(mapping, row\id)
-            mark\partner := MapTable\getInt(mapping, row\partnerId)
-            mark\span := MapTable\getInt(mapping, row\spanId)
+            partner :@MapItemModel MapTable\getInt(mapping, row\partnerId)
+            mark\partner := partner
+            span :@MapItemModel MapTable\getInt(mapping, row\spanId)
+            mark\span := span
             if: mark\span != MapNil
                 mark\pairId := mark\span\id
                 if: mark\role = 1
@@ -203,5 +205,6 @@ MapRestoreAnchors:
         while: i < MapVector\size(snapshot\scopes)
             row :@MapSavedScope MapVector\get(snapshot\scopes, i)
             scope :@MapSpanModel MapTable\getInt(mapping, row\id)
-            scope\anchor := MapTable\getInt(mapping, row\anchorId)
+            anchor :@MapItemModel MapTable\getInt(mapping, row\anchorId)
+            scope\anchor := anchor
             i += 1

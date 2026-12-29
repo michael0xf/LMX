@@ -1,0 +1,10 @@
+# Ядро на main (lmx-dev/kernel-3/kernel) по разделам главы 14, для суда mac-sonnet. Только чтение, ничего не прогонял. Столбец ведётся по разделу, не по каждой из 356 фраз (поштучная проверка не сделана). «да» — есть механизм в самом прямом месте; «частично» — не по всем путям; «не найдено» — по словам раздела нет.
+тема	исполняет_ли_ядро	файл:строка	где
+B: импорт, Thread, письма (запись в граф)	да	lmx-dev/kernel-3/kernel/executor_mail.lm2:112–118 (letter arena create, post); graph_transfer.lm2:1–22 (copy между аренами, родитель Thread); import: tables.lm2, address_table.lm2, ownership.lm2	main
+14.1 куда идёт запись (присваивание)	частично	lmx-dev/kernel-3/kernel/walk.lm2:3815–3823 (assigned: «a Structure assigned whole by a path» — refuse)	main
+14.2 изменения и групповое присваивание	да	lmx-dev/kernel-3/kernel/walk.lm2:4779–4792 (state_group_assign_text_to_int, refuse on mismatched sides), 4866	main
+14.3.1 поверхностное копирование (copy)	да	lmx-dev/kernel-3/kernel/graph_transfer.lm2:333, 379, 1272 (copy:), 1300 (copy_free)	main
+14.3.2 модель merge и порядок результата	да (частично проверено)	lmx-dev/kernel-3/kernel/graph_transfer.lm2:720–786 (context_merge: model из первого источника, поименная замена)	main
+14.3.3 глубокое копирование с единой картой	да	lmx-dev/kernel-3/kernel/graph_transfer.lm2:142 (context_map), 726, 1264 (close); шапка 1–4 — одна карта на все источники	main
+14.3.4 родители, методы, возвращаемые ссылки	частично	lmx-dev/kernel-3/kernel/graph_transfer.lm2:20–22 (родитель через Thread при копировании между аренами); остальное не прослежено	main
+14.3.5 выбор операции	не найдено	по словам раздела в ядре отдельного выбора не нашёл	—

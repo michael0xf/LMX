@@ -388,7 +388,7 @@ const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const ta
 refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	13 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	6 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	14 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
-refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	9 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	8 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
@@ -3652,11 +3652,11 @@ merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two meth
 merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41
 merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	refused:15 a method behind a pointer that uses a place above the Structure the pointer holds	own: an outer Array that a method of the copy writes; the interpreter gives 92
 merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy
-instance_deep	../programs/instance_deep.lm2	Probe\run	127	own: the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra); the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
-instance_grown	../programs/instance_grown.lm2	Probe\run	111	own: the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+instance_deep	../programs/instance_deep.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 127, the answer of the row in 233. the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra); the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+instance_grown	../programs/instance_grown.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 111, the answer of the row in 233. the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
 instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an Array of the Model with a written value: each instance has its own, filled
-instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	108	own: a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
-instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	refused:15 a form that is not written, and the walk names no rule of it in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
+instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 104, the answer of the row in 233. a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
 instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
 instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
@@ -3668,11 +3668,11 @@ assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a
 instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
 admit_c1_flat	../programs/admit_c1_flat.lm2	Probe\run	1	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
 admit_c1_flat_letter	../programs/admit_c1_flat_letter.lm2	-	1	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
-admit_c1_bad_flat	../programs/admit_c1_bad_flat.lm2	Probe\run	refused:11	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
+admit_c1_bad_flat	../programs/admit_c1_bad_flat.lm2	Probe\run	refused:15	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
 admit_c1_bad_flat_letter	../programs/admit_c1_bad_flat_letter.lm2	-	126	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
 admit_c2_flat	../programs/admit_c2_flat.lm2	Probe\run	1	admit: array of pointers from a list with @Other (flat)
 admit_c2_flat_letter	../programs/admit_c2_flat_letter.lm2	-	1	admit, the letter road: array of pointers from a list with @Other (flat)
-admit_c2_bad_flat	../programs/admit_c2_bad_flat.lm2	Probe\run	refused:11	admit: array of pointers from a list with @Other (flat)
+admit_c2_bad_flat	../programs/admit_c2_bad_flat.lm2	Probe\run	refused:15	admit: array of pointers from a list with @Other (flat)
 admit_c2_bad_flat_letter	../programs/admit_c2_bad_flat_letter.lm2	-	126	admit, the letter road: array of pointers from a list with @Other (flat)
 admit_c3_flat	../programs/admit_c3_flat.lm2	Probe\run	1	admit: pointer declared with the initial value @Other (flat)
 admit_c3_flat_letter	../programs/admit_c3_flat_letter.lm2	-	1	admit, the letter road: pointer declared with the initial value @Other (flat)
@@ -3680,19 +3680,19 @@ admit_c3_bad_flat	../programs/admit_c3_bad_flat.lm2	Probe\run	refused:11	admit: 
 admit_c3_bad_flat_letter	../programs/admit_c3_bad_flat_letter.lm2	-	126	admit, the letter road: pointer declared with the initial value @Other (flat)
 admit_c4_flat	../programs/admit_c4_flat.lm2	Probe\run	1	admit: element of an array of pointers assigned @Other (flat)
 admit_c4_flat_letter	../programs/admit_c4_flat_letter.lm2	-	1	admit, the letter road: element of an array of pointers assigned @Other (flat)
-admit_c4_bad_flat	../programs/admit_c4_bad_flat.lm2	Probe\run	refused:11	admit: element of an array of pointers assigned @Other (flat)
+admit_c4_bad_flat	../programs/admit_c4_bad_flat.lm2	Probe\run	refused:15	admit: element of an array of pointers assigned @Other (flat)
 admit_c4_bad_flat_letter	../programs/admit_c4_bad_flat_letter.lm2	-	126	admit, the letter road: element of an array of pointers assigned @Other (flat)
-admit_c5_flat	../programs/admit_c5_flat.lm2	Probe\run	1	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
-admit_c5_flat_letter	../programs/admit_c5_flat_letter.lm2	-	1	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
-admit_c5_bad_flat	../programs/admit_c5_bad_flat.lm2	Probe\run	refused:11	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+admit_c5_flat	../programs/admit_c5_flat.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+admit_c5_flat_letter	../programs/admit_c5_flat_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+admit_c5_bad_flat	../programs/admit_c5_bad_flat.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
 admit_c5_bad_flat_letter	../programs/admit_c5_bad_flat_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
 admit_c1_nested	../programs/admit_c1_nested.lm2	Probe\run	1	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)
 admit_c1_nested_letter	../programs/admit_c1_nested_letter.lm2	-	1	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (nested)
-admit_c1_bad_nested	../programs/admit_c1_bad_nested.lm2	Probe\run	refused:11	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)
+admit_c1_bad_nested	../programs/admit_c1_bad_nested.lm2	Probe\run	refused:15	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)
 admit_c1_bad_nested_letter	../programs/admit_c1_bad_nested_letter.lm2	-	126	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (nested)
 admit_c2_nested	../programs/admit_c2_nested.lm2	Probe\run	1	admit: array of pointers from a list with @Other (nested)
 admit_c2_nested_letter	../programs/admit_c2_nested_letter.lm2	-	1	admit, the letter road: array of pointers from a list with @Other (nested)
-admit_c2_bad_nested	../programs/admit_c2_bad_nested.lm2	Probe\run	refused:11	admit: array of pointers from a list with @Other (nested)
+admit_c2_bad_nested	../programs/admit_c2_bad_nested.lm2	Probe\run	refused:15	admit: array of pointers from a list with @Other (nested)
 admit_c2_bad_nested_letter	../programs/admit_c2_bad_nested_letter.lm2	-	126	admit, the letter road: array of pointers from a list with @Other (nested)
 admit_c3_nested	../programs/admit_c3_nested.lm2	Probe\run	1	admit: pointer declared with the initial value @Other (nested)
 admit_c3_nested_letter	../programs/admit_c3_nested_letter.lm2	-	1	admit, the letter road: pointer declared with the initial value @Other (nested)
@@ -3700,14 +3700,79 @@ admit_c3_bad_nested	../programs/admit_c3_bad_nested.lm2	Probe\run	refused:11	adm
 admit_c3_bad_nested_letter	../programs/admit_c3_bad_nested_letter.lm2	-	126	admit, the letter road: pointer declared with the initial value @Other (nested)
 admit_c4_nested	../programs/admit_c4_nested.lm2	Probe\run	1	admit: element of an array of pointers assigned @Other (nested)
 admit_c4_nested_letter	../programs/admit_c4_nested_letter.lm2	-	1	admit, the letter road: element of an array of pointers assigned @Other (nested)
-admit_c4_bad_nested	../programs/admit_c4_bad_nested.lm2	Probe\run	refused:11	admit: element of an array of pointers assigned @Other (nested)
+admit_c4_bad_nested	../programs/admit_c4_bad_nested.lm2	Probe\run	refused:15	admit: element of an array of pointers assigned @Other (nested)
 admit_c4_bad_nested_letter	../programs/admit_c4_bad_nested_letter.lm2	-	126	admit, the letter road: element of an array of pointers assigned @Other (nested)
-admit_c5_nested	../programs/admit_c5_nested.lm2	Probe\run	1	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
-admit_c5_nested_letter	../programs/admit_c5_nested_letter.lm2	-	1	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
-admit_c5_bad_nested	../programs/admit_c5_bad_nested.lm2	Probe\run	refused:11	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+admit_c5_nested	../programs/admit_c5_nested.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+admit_c5_nested_letter	../programs/admit_c5_nested_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+admit_c5_bad_nested	../programs/admit_c5_bad_nested.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
 admit_c5_bad_nested_letter	../programs/admit_c5_bad_nested_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
 names_join_behind	names_join_behind.lm2	NamesJoinBehind\run	0	a donor joined into an arena whose word stands in a table behind keeps the arena's own string
 merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	177	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra); nor has one whose code uses nothing above it (merge-used)
 merge_used_parent	../programs/merge_used_parent.lm2	Owner\run	174	own: a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)
 merge_used_bytes	../programs/merge_used_bytes.lm2	Owner\run	75	own: a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names
 merge_used_reference	../programs/merge_used_reference.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it; the interpreter gives 94
+astra_independent_merge	astra_independent_merge.lm2	IndependentProbe\run	0	Astra's independent_merge (her check.sh, models)
+astra_nested_array	astra_nested_array.lm2	NestedProbe\run	0	Astra's nested_array (her check.sh, models)
+astra_subscriber	astra_subscriber.lm2	ReceiverProbe\run	0	Astra's subscriber (her check.sh, models)
+astra_mail_alias	astra_mail_alias.lm2	Letter\turn	0	Astra's mail_alias (her check.sh, mail)
+astra_mail_kept	astra_mail_kept.lm2	Letter\turn	0	Astra's mail_kept (her check.sh, mail)
+astra_batch	astra_batch.lm2	Combined\run	0	Astra's merge-copier batch (check.sh batch)
+astra_compiled	astra_compiled.lm2	Compiled\run	0	Astra's merge-copier compiled (check.sh compiled)
+astra_cycle	astra_cycle.lm2	Letter\turn	0	Astra's merge-copier letters/cycle (check.sh cycle)
+astra_owner	astra_owner.lm2	Letter\turn	0	Astra's merge-copier letters/owner (check.sh owner)
+astra_instance_storage	astra_instance_storage.lm2	Probe\run	0	Astra's merge-copier cost/instance_storage (check.sh storage; red on tastra, the mend is in the next tree)
+astra_name_threshold	astra_name_threshold.lm2	NameThreshold\run	0	Astra's merge-copier cost/name-threshold (check.sh threshold; red on tastra, the mend is in the next tree)
+instance_text_field	../programs/instance_text_field.lm2	Probe\run	127	own: an instance of a Model with a written text has its own, filled
+array_target_return_plain_short	array_target_return_plain_short.lm2	Probe\run	refused:11 the Array does not take that shape	ordinary [2]int returned into [3]int
+array_target_return_plain_short_interp	array_target_return_plain_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+array_axes_input_ok	array_axes_input_ok.lm2	Probe\run	61	input, ok: parameter [3][2]int takes b of the same shape (translator road)
+array_axes_input_ok_letter	array_axes_input_ok_letter.lm2	-	61	input, ok: the same code by a letter (BookDriver)
+array_axes_input_dyn	array_axes_input_dyn.lm2	Probe\run	61	input, dyn: parameter [][2]int takes b of [3][2]int (translator road)
+array_axes_input_dyn_letter	array_axes_input_dyn_letter.lm2	-	61	input, dyn: the same code by a letter (BookDriver)
+array_axes_input_refused	array_axes_input_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input, refused: a [2][3]int Array a is given to a [3][2]int parameter (translator road)
+array_axes_input_refused_interp	array_axes_input_refused_interp.lm2	ArrayAxesInterp\run	0	input, refused: the same text on the interpreter road; the words come from the run
+array_axes_assign_ok	array_axes_assign_ok.lm2	Probe\run	61	assign, ok: p :[3][2]int takes b by p := b (translator road)
+array_axes_assign_ok_letter	array_axes_assign_ok_letter.lm2	-	61	assign, ok: the same code by a letter (BookDriver)
+array_axes_assign_dyn	array_axes_assign_dyn.lm2	Probe\run	61	assign, dyn: p :[][2]int takes b by p := b (translator road)
+array_axes_assign_dyn_letter	array_axes_assign_dyn_letter.lm2	-	61	assign, dyn: the same code by a letter (BookDriver)
+array_axes_assign_refused	array_axes_assign_refused.lm2	Probe\run	refused:11 the Array does not take that shape	assign, refused: p := a with a [2][3]int Array (translator road)
+array_axes_assign_refused_interp	array_axes_assign_refused_interp.lm2	ArrayAxesInterp\run	0	assign, refused: the same text on the interpreter road; the words come from the run
+array_axes_decl_ok	array_axes_decl_ok.lm2	Probe\run	61	decl, ok: p :[3][2]int b (translator road)
+array_axes_decl_ok_letter	array_axes_decl_ok_letter.lm2	-	61	decl, ok: the same code by a letter (BookDriver)
+array_axes_decl_dyn	array_axes_decl_dyn.lm2	Probe\run	61	decl, dyn: p :[][2]int b (translator road)
+array_axes_decl_dyn_letter	array_axes_decl_dyn_letter.lm2	-	61	decl, dyn: the same code by a letter (BookDriver)
+array_axes_decl_refused	array_axes_decl_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	decl, refused: p :[3][2]int a with a [2][3]int Array (translator road)
+array_axes_decl_refused_interp	array_axes_decl_refused_interp.lm2	ArrayAxesInterp\run	0	decl, refused: the same text on the interpreter road; the words come from the run
+array_axes_result_ok	array_axes_result_ok.lm2	Probe\run	61	result, ok: Make\make returns [3][2]int, body returns b; receiver [][]int as in probe t_result (translator road)
+array_axes_result_ok_letter	array_axes_result_ok_letter.lm2	-	61	result, ok: the same code by a letter (BookDriver)
+array_axes_result_dyn	array_axes_result_dyn.lm2	Probe\run	61	result, dyn: Make\make returns [][2]int, body returns b; receiver [][]int (translator road)
+array_axes_result_dyn_letter	array_axes_result_dyn_letter.lm2	-	61	result, dyn: the same code by a letter (BookDriver)
+array_axes_result_refused	array_axes_result_refused.lm2	Probe\run	refused:11 the Array does not take that shape	result, refused: Make\make returns [3][2]int, body returns a [2][3]int Array (translator road)
+array_axes_result_refused_interp	array_axes_result_refused_interp.lm2	ArrayAxesInterp\run	0	result, refused: the same text on the interpreter road; the words come from the run
+array_axes_list_refused	array_axes_list_refused.lm2	Probe\run	refused:11 the Array does not take that shape	list, refused: xs :[1][3][2]int [a] with a [2][3]int Array (translator road)
+array_axes_list_refused_interp	array_axes_list_refused_interp.lm2	ArrayAxesInterp\run	0	list, refused: the same text on the interpreter road; the words come from the run
+array_axes_pointer_input_ok	array_axes_pointer_input_ok.lm2	Probe\run	61	pointer_input, ok: parameter v :@[3][2]int takes @b (translator road)
+array_axes_pointer_input_ok_letter	array_axes_pointer_input_ok_letter.lm2	-	61	pointer_input, ok: the same code by a letter (BookDriver)
+array_axes_pointer_input_dyn	array_axes_pointer_input_dyn.lm2	Probe\run	61	pointer_input, dyn: parameter v :@[][2]int takes @b (translator road)
+array_axes_pointer_input_dyn_letter	array_axes_pointer_input_dyn_letter.lm2	-	61	pointer_input, dyn: the same code by a letter (BookDriver)
+array_axes_pointer_input_refused	array_axes_pointer_input_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_input, refused: @a of a [2][3]int Array (translator road)
+array_axes_pointer_input_refused_interp	array_axes_pointer_input_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_input, refused: the same text on the interpreter road; the words come from the run
+array_axes_pointer_decl_ok	array_axes_pointer_decl_ok.lm2	Probe\run	61	pointer_decl, ok: p :@[3][2]int @b (translator road)
+array_axes_pointer_decl_ok_letter	array_axes_pointer_decl_ok_letter.lm2	-	61	pointer_decl, ok: the same code by a letter (BookDriver)
+array_axes_pointer_decl_dyn	array_axes_pointer_decl_dyn.lm2	Probe\run	61	pointer_decl, dyn: p :@[][2]int @b (translator road)
+array_axes_pointer_decl_dyn_letter	array_axes_pointer_decl_dyn_letter.lm2	-	61	pointer_decl, dyn: the same code by a letter (BookDriver)
+array_axes_pointer_decl_refused	array_axes_pointer_decl_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_decl, refused: p :@[3][2]int @a with a [2][3]int Array (translator road)
+array_axes_pointer_decl_refused_interp	array_axes_pointer_decl_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_decl, refused: the same text on the interpreter road; the words come from the run
+array_axes_pointer_assign_ok	array_axes_pointer_assign_ok.lm2	Probe\run	61	pointer_assign, ok: p :@[3][2]int @b, then p := @b (translator road)
+array_axes_pointer_assign_ok_letter	array_axes_pointer_assign_ok_letter.lm2	-	61	pointer_assign, ok: the same code by a letter (BookDriver)
+array_axes_pointer_assign_dyn	array_axes_pointer_assign_dyn.lm2	Probe\run	61	pointer_assign, dyn: p :@[][2]int @b, then p := @b (translator road)
+array_axes_pointer_assign_dyn_letter	array_axes_pointer_assign_dyn_letter.lm2	-	61	pointer_assign, dyn: the same code by a letter (BookDriver)
+array_axes_pointer_assign_refused	array_axes_pointer_assign_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_assign, refused: p := @a with a [2][3]int Array (translator road)
+array_axes_pointer_assign_refused_interp	array_axes_pointer_assign_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_assign, refused: the same text on the interpreter road; the words come from the run
+array_axes_pointer_result_ok	array_axes_pointer_result_ok.lm2	Probe\run	61	pointer_result, ok: MakeP\make returns @[3][2]int, body returns @b, a body-local (probe t_pointer_return form; check the lifetime) (translator road)
+array_axes_pointer_result_ok_letter	array_axes_pointer_result_ok_letter.lm2	-	61	pointer_result, ok: the same code by a letter (BookDriver)
+array_axes_pointer_result_dyn	array_axes_pointer_result_dyn.lm2	Probe\run	61	pointer_result, dyn: MakeP\make returns @[][2]int, body returns @b, a body-local as in ok (translator road)
+array_axes_pointer_result_refused	array_axes_pointer_result_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_result, refused: MakeP\make returns @[3][2]int, body returns @a of a [2][3]int Array (translator road)
+array_axes_pointer_result_refused_interp	array_axes_pointer_result_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_result, refused: the same text on the interpreter road; the words come from the run
+array_axes_input_open_refused	array_axes_input_open_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input [][2]int given [2][3]int: the written inner extent contradicts
+array_axes_input_open_refused_interp	array_axes_input_open_refused_interp.lm2	ArrayAxesInterp\run	0	the same text by the interpreter

@@ -1,0 +1,33 @@
+# a conversion that the written number refuses: B :double 2.5 under const, read by a :int B; the refusal is the number's own (CONST-FORM.md, What is made, item 4)
+Probe:
+    return: int
+    const:
+        B :double 2.5
+    Inner:
+        a :int B
+    ---
+    run:
+        return: Probe\Inner\a
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

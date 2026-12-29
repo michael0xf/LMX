@@ -1,0 +1,11 @@
+# a conversion that the written number refuses: B :double 2.5 under const, read by a :int B; the refusal is the number's own (CONST-FORM.md, What is made, item 4)
+Probe:
+    return: int
+    const:
+        B :double 2.5
+    Inner:
+        a :int B
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

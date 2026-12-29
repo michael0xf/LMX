@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	check

@@ -1,0 +1,12 @@
+# a circle of constants: B names C and C names B, so neither is folded and the path to a is refused as a computed declaration (CONST-FORM.md, What is made, item 5)
+Probe:
+    return: int
+    const:
+        B :int C
+        C :int B
+    Inner:
+        a :int B
+    ---
+    run:
+        return: Probe\Inner\a
+end: Probe

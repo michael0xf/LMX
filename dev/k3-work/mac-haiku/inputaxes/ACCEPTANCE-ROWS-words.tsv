@@ -21,13 +21,13 @@ array_axes_result_ok	array_axes_result_ok.lm2	Probe\run	61	result, ok: Make\make
 array_axes_result_ok_letter	array_axes_result_ok_letter.lm2	-	61	result, ok: the same code by a letter (BookDriver)
 array_axes_result_dyn	array_axes_result_dyn.lm2	Probe\run	61	result, dyn: Make\make returns [][2]int, body returns b; receiver [][]int (translator road)
 array_axes_result_dyn_letter	array_axes_result_dyn_letter.lm2	-	61	result, dyn: the same code by a letter (BookDriver)
-array_axes_result_refused	array_axes_result_refused.lm2	Probe\run	refused:15	result, refused: Make\make returns [3][2]int, body returns a [2][3]int Array (translator road)
+array_axes_result_refused	array_axes_result_refused.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ	result, refused: Make\make returns [3][2]int, body returns a [2][3]int Array (translator road) ; the tool refuses with 11 (not 15): the words are its first line; LMX_semantics 12.1.2/12.1.3 (the written axes are equal); its second line cites LMX_semantics :2189 (an open axis)
 array_axes_result_refused_interp	array_axes_result_refused_interp.lm2	ArrayAxesInterp\run	refused	result, refused: the same text on the interpreter road; the words come from the run
 array_axes_list_ok	array_axes_list_ok.lm2	Probe\run	61	list, ok: xs :[1][3][2]int [b]; result reads xs[0] as b (translator road)
 array_axes_list_ok_letter	array_axes_list_ok_letter.lm2	-	61	list, ok: the same code by a letter (BookDriver)
 array_axes_list_dyn	array_axes_list_dyn.lm2	Probe\run	61	list, dyn: xs :[1][][2]int [b] (translator road)
 array_axes_list_dyn_letter	array_axes_list_dyn_letter.lm2	-	61	list, dyn: the same code by a letter (BookDriver)
-array_axes_list_refused	array_axes_list_refused.lm2	Probe\run	refused:15	list, refused: xs :[1][3][2]int [a] with a [2][3]int Array (translator road)
+array_axes_list_refused	array_axes_list_refused.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ	list, refused: xs :[1][3][2]int [a] with a [2][3]int Array (translator road) ; the tool refuses with 11 (not 15): the words are its first line; LMX_semantics 12.1.2/12.1.3 (the written axes are equal)
 array_axes_list_refused_interp	array_axes_list_refused_interp.lm2	ArrayAxesInterp\run	refused	list, refused: the same text on the interpreter road; the words come from the run
 array_axes_pointer_input_ok	array_axes_pointer_input_ok.lm2	Probe\run	61	pointer_input, ok: parameter v :@[3][2]int takes @b (translator road)
 array_axes_pointer_input_ok_letter	array_axes_pointer_input_ok_letter.lm2	-	61	pointer_input, ok: the same code by a letter (BookDriver)

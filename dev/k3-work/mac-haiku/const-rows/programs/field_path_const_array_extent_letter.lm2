@@ -1,0 +1,36 @@
+# [B]int with B a constant: the extent is not folded (CONST-FORM.md, What is NOT made); the row records what the tool does today
+Probe:
+    return: int
+    const:
+        B :int 3
+    Inner:
+        a :[B]int [1 2 3]
+        return: int
+        get:
+            return: a[2]
+    ---
+    run:
+        return: Probe\Inner\get()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

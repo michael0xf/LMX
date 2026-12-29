@@ -1,0 +1,37 @@
+# a VARIABLE B of the nearer level shadows the constant B above it: a stays an expression, and the method computes it from the variable (CONST-FORM.md, What is made, item 2)
+Probe:
+    return: int
+    const:
+        B :int 5
+    Inner:
+        B :int 7
+        a :int B
+        return: int
+        get:
+            return: a
+    ---
+    run:
+        return: Probe\Inner\get()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,24 @@
+# Astra's eleven rows on the tool of tastra (haiku, 29 December 2026). The tool: /tmp/k3-coder-fast-tastra/generations/tool-gcc/lmx. The tree: a copy of
+# /tmp/k3-tree-opus-tastra (the tree the tool came from; read only), with the eleven tests and their rows added. LMX_KEEP=1, LMX_CASE_WAY=short, --jobs 2.
+# The lines below are the output of the acceptance, verbatim:
+astra status 1
+astra_batch                | PASS
+astra_compiled             | PASS
+astra_cycle                | PASS
+astra_independent_merge    | PASS
+astra_instance_storage     | FAIL exit 5, expected 0
+astra_mail_alias           | PASS
+astra_mail_kept            | PASS
+astra_name_threshold       | FAIL exit 5, expected 0
+astra_nested_array         | PASS
+astra_owner                | PASS
+astra_subscriber           | FAIL exit 3, expected 0
+astra run end
+
+# Reading of the two kinds of red:
+# - astra_instance_storage and astra_name_threshold: expected red on tastra (opus: their mends lie in the next tree).
+# - astra_subscriber: NOT expected. Exit 3 is the third check of ReceiverProbe\run (line 42 of the program; the checks return 1, 2, 3, 4 in turn and 0 when all pass).
+#   The run prints `named reads 0 0` (receiver\State\subscriberId and sibling\State\subscriberId must read 41 and 42) and `cells after write 41 42 115`:
+#   after `receiver\State\subscriberId := 115` the cell of the TYPE (model@) reads 115 and first@ stays 41. So a step through the pointer receiver, declared as
+#   @P0MixNoticeReceiver and holding a merged instance, went into the structure of the TYPE and not into the target: the known defect of the nested pointer step
+#   (the same kind as my rows order_b_run, which read the TYPE's field: FAIL exit 4, expected 9). The program is Astra's, unchanged.

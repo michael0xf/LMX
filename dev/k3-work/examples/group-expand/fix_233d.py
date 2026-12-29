@@ -32,7 +32,39 @@ new = r'''                if: label = 0
         state_structure_member_to_ref_lmx:'''
 assert t.count(old) == 1, t.count(old)
 t = t.replace(old, new)
+# AN ARRAY FIELD HELD BY VALUE IS ITS OWN NODE (rows assign_fixed, assign_swap_field): a member of an element's Model was written as `*(T**) storage[k]`, the
+# form of a value in a cell; for an Array held by value the node itself stands at storage[k], so nothing is read through it
+start = t.index("        state_slot_owner_text_to_int:\n")
+stop = t.index("\n        ---\n", start)
+part = t[start:stop]
+
+
+def inside(old, new):
+    global part
+    assert part.count(old) == 1, (old[:100], part.count(old))
+    part = part.replace(old, new)
+
+
+inside(r"""                if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                    return: 2
+                typed_text :int Walk\state_model_text_to_int\spelled(state field_type text)
+""", r"""                if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                    return: 2
+                held_array :int (cast: (int) (Walk\arena_type_to_int\array(arena field_type) != 0 && Walk\arena_type_to_int\pointer(arena field_type) = 0))
+                typed_text :int 0
+                if: held_array != 0
+                    typed_text := LowerOut\text_word_to_int\add(text "KernelLmx")
+                else:
+                    typed_text := Walk\state_model_text_to_int\spelled(state field_type text)
+""")
+inside(r"""                if: LowerOut\text_word_to_int\add(text "))@") != 0
+""", r"""                closing :@char "))@"
+                if: held_array != 0
+                    closing := "))"
+                if: LowerOut\text_word_to_int\add(text closing) != 0
+""")
+t = t[:start] + part + t[stop:]
 if crlf:
     t = t.replace("\n", "\r\n")
 open(p, "w", newline="").write(t)
-print("laid: a method between the fields is passed over")
+print("laid: a method between the fields is passed over; an Array held by value in an element is its own node")

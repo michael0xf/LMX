@@ -22,20 +22,17 @@ arena; what remains is what is open and waiting. A number needs the finder's lis
 at a time that the builder never changes, `Emit` keeping what already stands in the owner (as it does for `behind`), measured after each; `Emit` goes when nothing is left for it.
 Which class first is decided by the count of which records the builder replaces (not measured).
 
-**Decided: R** (fable_pc, 29 December), with the author's form for what is temporary. **What is temporary today and how it goes** (read in 233M's sources, which 234 is built on):
-the Reader's `ReadState\scratch` is `document\scratch`, a plain arena of its own (`source_document.lm2:14`), freed whole by `Document\document\close` (`:38-40`); the builder's arena
-(S1) is `Message\canonical_chunk_size\open`, a plain arena with no Thread, freed whole after `Emit` (`builder.lm2`, `Arena\arena\release(builder)`; `l1_graph.lm2` the same);
-`Emit`'s tables and the steps are C heap, freed by hand. **All three are the rejected mechanism, and 233 has it.** The builder cannot lean on the ordinary collector today because
-it has no Thread: «the graph of a program is built before any Thread» (`builder.lm2:8-10`).
-
-**How it goes in R.** The builder works on a Thread of its own, made before the first text is read; its temporaries are ordinary records of that arena; a text is a turn, and the
-ordinary collection at the turn's end frees them (they are reached by nothing by then, so it returns chunks; its price is near that of the release, not measured). The estimate of
-about −2 G stands; the unknown is making that Thread at the start before the kernel's graph exists (it needs the common TYPEs and native code only; to be checked).
+**Decided: R** (fable_pc, 29 December). **The builder's life** (BUILDER-AS-ACTOR-20261228.md, decision D, chosen): the call that reads makes the builder an arena with its own root for
+one job; the open levels, the names that wait and the pieces not yet decided are records of that arena held from its root, «нормальные данные Lmx с ссылками», and the arena goes
+with the builder at the job's end, as a finished actor's does. Chosen over a builder with turns of its own because it is S1's form of today, needs no Thread before the first graph and
+no collection; a cheaper second life has not been shown. **What does not meet the author's requirement today** (slice S4, plan point 78, not a debt of 233's S1): the document's
+`scratch` arena holding raw C records (`source_document.lm2:14`, freed by `document\close`), `Emit`'s tables in C heap, plain memory under «THE LIMIT» (`builder.lm2:8-10`). R adds no new
+temporary of that kind.
 
 **Steps, each green and measured** (generations equal; the graph printed as `lmx.lmx` byte for byte as 233's; the whole table both roads; start, peak, rest):
 0. The judge: a count of records in the graph's arena that nothing reaches from its root, in a debug build, on the kernel and every program of the table (fable_pc).
 1. The list of every maker of a record in the Reader and the operators, by kind: stays / will be replaced / temporary (finder, haiku counts, fifth reads).
-2. The builder on its own Thread, temporaries collected at the turn's end; no arena freed by a rule of its own. No change of what is built.
+2. The temporaries R touches become records from the builder's root (S4's part, decision D). No change of what is built.
 3. A refusal leaves the root and the graph's arena byte for byte (fifth's neighbour arena).
 4. The Reader writes the spellings into the owner; then the records the builder never changes; `Emit` keeps what already stands there.
 5. The `:` Frames and literals: temporaries of the builder, the final record written at settle; `Emit` goes when nothing is left for it.
@@ -46,12 +43,12 @@ tool and the start).
 told by reading one method; haiku counts, on the released 233, for every making method, the records made and those `Emit` takes into the graph (the rest are temporary or replaced).
 Step 0 is helper's (the count of records of the graph's arena that nothing reaches, tried also on a graph spoiled on purpose).
 
-**A refusal (fable_pc's question; to agree with fifth).** No arena of a new kind: a text's graph is built as a letter's is, in a private donor («A letter has a private donor. If
-preparation fails its owner will discard that donor», `graph_transfer.lm2:1676`). Success is the ordinary join of the donor into the owner (`ownership.lm2`: the donor's names bound
-into the owner's table, its chunks linked, no record copied). A refusal discards the donor, the way of a letter that never leaves: the owner's arena is byte for byte as before and no
-spelling of the refused text is in its table. **fifth agrees, with two checks:** the donor reads with the owner's names behind it (as the builder's arena does today), or the join leaves
-two spellings of one name while names are compared by address; and for 72.1 the records of the graph lie in chunks of their own, the spellings and the growing tables in ordinary ones
-(what the owner reuses depends on the owner, so offsets would move).
+**A refusal** (fable_pc accepts; fifth agrees). A text appended is built in a private donor, as a letter's graph is («A letter has a private donor. If preparation fails its owner will
+discard that donor», `graph_transfer.lm2:1676`); this stands instead of the checkpoint in the owner's arena that decision D named. Success is the ordinary join of the donor into the
+owner (`ownership.lm2`: names bound into the owner's table, chunks linked, no record copied); a refusal discards it: the owner's arena is byte for byte as before and no spelling of the
+refused text is in its table. The donor reads with the owner's names behind it; the records of the graph lie in chunks of their own, spellings and growing tables in ordinary ones.
+**With one chunk** (speed, 72.2): the kernel at the start writes straight into its reserved chunk (a refusal there ends the start, nothing to keep); an appended text's donor has its
+own graph chunk and its own base, and a joined chunk stands before the owner's (`ownership.lm2:55`), so the owner's chunks keep their places.
 
 **Queue (opus).** Steps 0 and 1 now. `builder.lm2` is fifth's until the places of compilation and start coincide (72.1), then mine to the end of R; step 3 is fifth's, over my tree; 72.3
 does not begin while R runs. Steps 2 to 5 on the released 234. After each step, against one base: generations equal, the graph printed byte for byte as the step before, start, peak,

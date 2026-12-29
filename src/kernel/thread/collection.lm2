@@ -136,15 +136,12 @@ immutable:
                     if: state_arena\waiting(state arena) != 0
                         return: 1
                     roots :@KernelRootFields (cast: (@KernelRootFields) root\storage)
-                    # the rows of the descriptions that this arena made itself: a row keeps its description, which `find` and `intern` answer
-                    # every row of the chain, not its head alone: a join appends the donor's rows at the TAIL, behind the sealed segment of the kernel's rows, which a
-                    # mark does not pass through
-                    row_of_type :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
-                    while: row_of_type != 0
-                        if: state_value_ref_to_int\push(state (cast: (@) row_of_type)) != 0
-                            return: 1
-                        row_link :@KernelLinkFields (cast: (@KernelLinkFields) row_of_type\storage)
-                        row_of_type := (cast: (@KernelLmx) (row_link\next)@)
+                    # the dense tables of the roots: the descriptions this arena made (`find` and `intern` answer them), the conversions and the common TYPEs. A table
+                    # of the kernel's rows may stand in a sealed chunk that a mark does not pass through, so its Array, its count and every value are named
+                    if: state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\type_rows)@) 1U) != 0 || state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\conversions)@) 3U) != 0 || state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\common_rows)@) 3U) != 0
+                        return: 1
+                    if: (roots\operators)@ != 0 && state_value_ref_to_int\push(state, (roots\operators)@) != 0
+                        return: 1
                     if: state_value_ref_to_int\push(state, (roots\owner)@) != 0 || state_value_ref_to_int\push(state, (roots\thread)@) != 0 || state_value_ref_to_int\push(state, (roots\execution_roots)@) != 0 || state_value_ref_to_int\push(state thread) != 0
                         return: 1
                     # the current Thread is a root as well: a Thread of this arena that is current keeps its record while the collection runs
@@ -265,7 +262,7 @@ immutable:
                                 Memory\cell_value\release(@(previous\next) chunk)
                             previous := chunk
                         else:
-                            Memory\address\free(chunk\bytes)
+                            Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
                             Memory\address\free(chunk)
                             swept := 1
                         chunk := next
@@ -307,6 +304,13 @@ immutable:
                     result := Collection\arena_thread\state\finish(state)
                 if: result = 0
                     arena\collected := arena\allocated + 1U
+                # what a collection took for itself beyond one small chunk goes back with it: beyond its live data an arena keeps no room
+                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system - 2U * Arena\chunks\spare)
+                    Arena\pages\release(arena\scratch\pages)
+                    Arena\chunk\release(arena\scratch\first)
+                    Arena\chunk\release(arena\scratch\eternal_first)
+                    Memory\address\free(arena\scratch)
+                    arena\scratch := 0
                 return: result
             ---
         arena_handed_count_scratch:
@@ -517,6 +521,28 @@ immutable:
                 chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) (held\arena)@), (cast: (@byte) address), 1U)
                 return: (cast: (int) (chunk != 0 && chunk\sealed != 0))
             ---
+        state_table_width_to_int:
+            state :@KernelLmx
+            table :@KernelLmx
+            width :size_t
+            return: int
+            kept:
+                if: table = 0
+                    return: 0
+                parts :@@ (cast: (@@) table\storage)
+                if: state_value_ref_to_int\push(state (cast: (@) table)) != 0 || state_value_ref_to_int\push(state parts[0]) != 0 || state_value_ref_to_int\push(state parts[1]) != 0
+                    return: 1
+                at :size_t 0U
+                while: at < RowTable\table_to_size_t\counted(table)
+                    column :size_t 0U
+                    while: column < width
+                        held :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at column)
+                        if: state_value_ref_to_int\push(state held@) != 0
+                            return: 1
+                        column := column + 1U
+                    at := at + 1U
+                return: 0
+        ---
         state_value_ref_to_int:
             state :@KernelLmx
             value :@

@@ -11,6 +11,7 @@ os:
         include: "<string.h>"
     mac:
         include: "<dirent.h>"
+        include: "<sys/mman.h>"
         include: "<pthread.h>"
         include: "<sched.h>"
         include: "<time.h>"
@@ -20,6 +21,7 @@ os:
         include: "<sys/stat.h>"
     default:
         include: "<dirent.h>"
+        include: "<sys/mman.h>"
         include: "<pthread.h>"
         include: "<sched.h>"
         include: "<time.h>"
@@ -34,6 +36,37 @@ immutable:
         # system would give by itself (8 MiB on Linux, 512 KiB on macOS, the executable's own on Windows). 8 MiB is what
         # the main thread of a program has on Linux and macOS, so a Thread goes as deep as the main one; it is a
         # reservation of addresses and not of memory
+        # pages taken from the system and given back to it: the bytes of a chunk of an arena of 64 KiB or more (kernel/arena.lm2). 0 where the system has none
+        os:
+            win:
+                pages_bytes:
+                    bytes :size_t
+                    return: @
+                    take:
+                        return: c.VirtualAlloc(0 bytes c.MEM_RESERVE | c.MEM_COMMIT c.PAGE_READWRITE)
+                pages_address_bytes:
+                    address :@
+                    bytes :size_t
+                    return: int
+                    give:
+                        if: c.VirtualFree(address 0U c.MEM_RELEASE) = 0
+                            return: 1
+                        return: 0
+            default:
+                pages_bytes:
+                    bytes :size_t
+                    return: @
+                    take:
+                        made :@ c.mmap(0 bytes c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
+                        if: made = c.MAP_FAILED
+                            return: 0
+                        return: made
+                pages_address_bytes:
+                    address :@
+                    bytes :size_t
+                    return: int
+                    give:
+                        return: c.munmap(address bytes)
         thread_stack:
             bytes :size_t 8388608U
         text:

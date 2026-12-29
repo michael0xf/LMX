@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# slice_only_short (mac-numbers's request, written by mac-haiku, not run): a slice of three written from a product of two slices of two:
+# the failure as the program runs
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2 3 4]
+        c :[4]int [0 0 0 0]
+        c[0:3] := (a[0:2] * a[0:2])
+        return: c[0]

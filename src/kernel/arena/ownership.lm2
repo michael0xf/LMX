@@ -132,7 +132,7 @@ immutable:
                 # and writing it allocates nothing. What comes along besides the records reached from the roots and the handed values: the rows of names, of native and of reserves (their keys
                 # are relocated) and the sealed chunks (the walk enters them); a record that nothing reaches is never compared and keeps what it has, whose description stays in the chunks
                 roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
-                if: (roots\type_rows)@ = 0
+                if: RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@)) = 0U
                     return: Ownership\destination_source_to_int\splice(destination source)
                 scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(destination) 4096U)
                 if: scratch = 0
@@ -153,6 +153,21 @@ immutable:
                     if: plan\kept = 0 || Ownership\destination_source_scratch_plan_to_int\pairs(destination source scratch plan) != 0 || Ownership\destination_source_scratch_plan_handed_count_to_int\words(destination source scratch plan handed count) != 0
                         Arena\arena\release(scratch)
                         return: status\invalid
+                # what `apply` writes into is made now, so that it allocates nothing: a table of the scratch for the rows that stay, and room for them in the destination's table
+                total :size_t RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\type_rows)@))
+                into_roots :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
+                plan\rows := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(scratch Types\arena_to_ref_lmx\pointer_array(destination) scratch\root 0 1U total)
+                if: plan\rows = 0
+                    Arena\arena\release(scratch)
+                    return: status\invalid
+                # the destination pays only for the rows that stay: where every row has its equal there, it gets no table and no room
+                staying :size_t total - plan\pairs
+                if: staying != 0U
+                    into_table :@KernelLmx Types\arena_type_table\made(destination into_roots)
+                    if: into_table = 0 || RowTable\arena_table_width_extra_to_int\reserve(destination into_table 1U staying) != 0
+                        Arena\arena\release(scratch)
+                        return: status\invalid
+                    ---
                 # `apply` writes the source before the splice: the splice cannot refuse after the preflight (its one fallible step, the release of the source's activation context, was asked there)
                 Ownership\destination_source_scratch_plan_to_int\apply(destination source scratch plan)
                 Arena\arena\release(scratch)
@@ -286,27 +301,17 @@ immutable:
                 plan\pairs := 0U
                 plan\words := 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
-                total :size_t 0U
-                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
-                while: row != 0
-                    total := total + 1U
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    row := (cast: (@KernelLmx) (link\next)@)
-                items :@@ (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
+                table :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                total :size_t RowTable\table_to_size_t\counted(table)
                 plan\from := (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
                 plan\into := (cast: (@@) Arena\arena_count_alignment\allocate(scratch total * sizeof(@) sys.alignof(@)))
-                if: items = 0 || plan\from = 0 || plan\into = 0
+                if: plan\from = 0 || plan\into = 0
                     return: 1
                 at :size_t 0U
-                row := (cast: (@KernelLmx) (roots\type_rows)@)
-                while: row != 0
-                    entry :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    items[at] := (cast: (@) entry\value)
+                while: at < total
+                    held :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 1U at 0U)
+                    item :@KernelLmx (cast: (@KernelLmx) held@)
                     at := at + 1U
-                    row := (cast: (@KernelLmx) (entry\next)@)
-                while: at > 0U
-                    at := at - 1U
-                    item :@KernelLmx (cast: (@KernelLmx) items[at])
                     described :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
                     if: (described\template)@ != 0 || (described\requirements)@ != 0 || (described\rank)@ != 0 || Collection\set_value\contains(plan\kept (cast: (@) item)) != 0
                         continue
@@ -320,46 +325,37 @@ immutable:
                         plan\into[plan\pairs] := (cast: (@) equal)
                         plan\pairs := plan\pairs + 1U
                 return: 0
-            # the plan written: the dropped rows leave the source's list, the words are relocated, and the rows that stay join the destination's at the TAIL: `find` and a later attach take
-            # the first row of a key, so the accepted description stands before a kept duplicate of it, and the order is relied on
+            # the plan written: the rows that stay, oldest first, are read into the scratch's table (the words are relocated after), the words are relocated, and
+            # those rows go in front of the destination's: `find` and a later attach take the newest row of a key, so the accepted description stands before a kept
+            # duplicate of it, and the order is relied on
             apply:
                 roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
-                head :@KernelLmx 0
-                last :@KernelLinkFields 0
-                while: row != 0
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    next :@KernelLmx (cast: (@KernelLmx) (link\next)@)
-                    if: Ownership\plan_value_to_ref\stands(plan (cast: (@) link\value)) = 0
-                        if: last = 0
-                            head := row
-                        else:
-                            (last\next)@ := row
-                        last := link
-                    row := next
-                if: last != 0
-                    (last\next)@ := 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+                total :size_t RowTable\table_to_size_t\counted(table)
+                at :size_t 0U
+                while: at < total
+                    held :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 1U at 0U)
+                    if: Ownership\plan_value_to_ref\stands(plan held@) = 0
+                        word :@ held@
+                        if: RowTable\arena_table_width_row_to_long\append(scratch plan\rows 1U @word) < 0L
+                            return: 1
+                        ---
+                    at := at + 1U
                 if: plan\words != 0
-                    at :size_t 0U
-                    while: at < plan\words\count
-                        slot :@@ (cast: (@@) plan\words\items[at])
+                    word_at :size_t 0U
+                    while: word_at < plan\words\count
+                        slot :@@ (cast: (@@) plan\words\items[word_at])
                         slot@ := Ownership\plan_value_to_ref\stands(plan slot@)
-                        at := at + 1U
+                        word_at := word_at + 1U
                 into :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
-                if: head != 0
-                    tail :@KernelLmx (cast: (@KernelLmx) (into\type_rows)@)
-                    if: tail = 0
-                        (into\type_rows)@ := head
-                    else:
-                        end_link :@KernelLinkFields (cast: (@KernelLinkFields) tail\storage)
-                        while: (end_link\next)@ != 0
-                            tail := (cast: (@KernelLmx) (end_link\next)@)
-                            end_link := (cast: (@KernelLinkFields) tail\storage)
-                        (end_link\next)@ := head
+                if: RowTable\table_to_size_t\counted(plan\rows) != 0U
+                    if: RowTable\arena_table_width_donor_to_int\prepend(destination (cast: (@KernelLmx) (into\type_rows)@) 1U plan\rows) != 0
+                        return: 1
+                    ---
                 (roots\type_rows)@ := 0
                 (roots\type_index)@ := 0
-                # the rows that joined at the tail go into the made index as the oldest of their targets
-                Types\arena_type_index_older\joined(into head)
+                # the rows that joined are the oldest of their targets
+                Types\arena_type_index_older\joined(into plan\rows)
                 return: 0
         ---
         arena:

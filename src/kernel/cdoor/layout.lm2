@@ -80,8 +80,8 @@ immutable:
             owner :@@
             thread :@@
             opened :@int
-            # the head and the index of the conversion table's rows, keyed by the descriptor of their from
-            conversion_head :@@, conversion_index :@@
+            # the cell of the dense table of conversions (kernel/conversion_table.lm2), 0 while there is none
+            conversions :@@
             # the Thread of the context's parser service, which sys\fromLmx asks: set before its lane starts
             parser :@@
             # the table of the strings of the arena, one for each spelling, placed by its text; 0 until the first name that is a string is bound
@@ -106,30 +106,16 @@ immutable:
             # the system TYPE `real`: its numeric class, and 0 until the word is met (as decimal_written)
             real_class :@KernelLmx
             real_written :@KernelLmx
-            # the cell of the newest row of the table of common TYPEs, 0 while there is none
+            # the cell of the dense table of common TYPEs, 0 while there is none
             common_rows :@@
             # the spellings of the names of the system TYPEs, one for each cell of types in its order (Types arena open): a TYPE is found by the address of
             # its word's spelling, not by the letters of each name
             type_words :@KernelLmx
+            # the cell of this actor's Array of registered operators, `sys.operators` (a dynamic Array of references), empty until it is first named
+            operators :@@
         KernelLinkFields:
             value :@KernelLmx
             next :@@
-        # An indexed primitive-conversion association; not used for names.
-        KernelIndexedAssociationFields:
-            key :@@
-            value :@
-            next :@@, chain :@@
-        # a row of the conversion table: the descriptors of its from and to, its receiver (0: not authored yet), whether the table forbids
-        # the pair, and the previous row of the same from
-        KernelConversionFields:
-            from :@KernelLmx, to :@KernelLmx
-            receiver :@@
-            forbidden :int
-            next :@@
-        # a row of the table of common TYPEs (kernel/common_table.lm2): the ordered pair, their common TYPE and the older row
-        KernelCommonFields:
-            left :@KernelLmx, right :@KernelLmx, common :@KernelLmx
-            next :@KernelLmx
         # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
         # when the source is read
         P0Document:
@@ -160,6 +146,8 @@ immutable:
             opener :size_t
             # the level of the block text that was the last item, plus one, 0 where the last item was none: the marks of a line that no item follows stay in its block
             block_level :size_t
+            # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
+            users :@@KernelLmx, user_count :size_t
         # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
         # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
         # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
@@ -253,6 +241,8 @@ immutable:
             formed :@, formed_last :@
         ExchangeAsk:
             donor :@KernelArena
+            # Lazily opened for one letter, closed at the last actual.
+            transfer :@KernelLmx
             to :@KernelLmx
             path :@KernelLmx
             inputs :@KernelLmx
@@ -317,6 +307,12 @@ immutable:
             waiting_cells :@
             # the journal of the open checkpoint (KernelTableJournal, kernel/row_table.lm2): what stood in a row of a table before the trial wrote it; 0 when no point is open
             journal :@
+            # the storage and the mask of the table of names (the root's `names`) and of the sealed one behind it, so that a look goes to the entries at once (kernel/names.lm2
+            # arena_names_to_int cached); 0 where there is none
+            names_slots :@@
+            names_mask :size_t
+            # the table behind that one, 0 where there is none: its Array is read at the look, for it may grow
+            names_behind :@KernelLmx
             # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
             waiting_lost :int
             # the collections of this arena so far: a memo keyed by addresses of its nodes is good only while this stands
@@ -373,9 +369,6 @@ immutable:
             catalogue_whole :int
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
             counting :int
-            # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
-            # chunk made for one large object does not count, nor does a joined chunk
-            grown :size_t
             # the steps of the relation of names (kernel/names.lm2 bind, forget, chain_attach): an answer read through a name holds while this number stands
             binds :size_t
             # while L1Unit writes a unit: the names of the functions whose prototypes stand in it (KernelSet of the interned words), noted where each is written
@@ -432,8 +425,12 @@ immutable:
             # the descriptions that keep their rows because a sealed record names them; sealed is 1 while such a record is read, again 1 where one more was kept
             kept :@KernelSet
             sealed :int, again :int
+            # the table of the scratch that takes the descriptions which stay (kernel/ownership.lm2)
+            rows :@KernelLmx
         KernelTableJournal:
             # four words a written cell: the table, the storage of its Array then, the cell, the word that stood
+            # null table: return its old Array on commit. Non-null table
+            # with null cell: a run of newly occupied address/name positions.
             entries :@@
             count :size_t, room :size_t, depth :size_t
         KernelTypeIndex:
@@ -475,6 +472,12 @@ immutable:
             keeps :@int
             # the map by address of one copy (AddressTableFields, kernel/address_table.lm2) and the row of each address met, at its number
             map :@@, places :@@
+            # Ordered source slots needed by partial owners, local to this transfer.
+            selected :@@
+            # Temporary compatibility with C methods using source positions.
+            positional :@int
+            # A scratch plan only when making instances.
+            batch :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
             bytes :@size_t
@@ -722,6 +725,35 @@ immutable:
             met_count :size_t, met_room :size_t
             table :@size_t
             table_room :size_t
+        # A single creation of []Model. Dense, short-lived work tables in scratch,
+        # with no row or plan added to the resulting graph. All offsets are in bytes.
+        InstancePart:
+            value :@byte
+            offset :size_t, bytes :size_t
+            contents :@byte
+            space :size_t, align :size_t, behind :size_t
+            pointers :size_t
+            kind :int
+        InstanceFix:
+            place :size_t, target :size_t
+            from_array :size_t, to_array :size_t
+        InstanceName:
+            first :@byte
+            offset :size_t, local :size_t
+            name :@KernelLmx
+        InstancePlan:
+            index :@AddressTableFields
+            pending :@@
+            used :size_t, capacity :size_t, deferred :size_t
+            retired :@KernelLmx
+            parts :@InstancePart
+            arrays :@@InstancePart
+            methods :@@InstancePart
+            names :@InstanceName
+            fixes :@InstanceFix
+            image :@byte
+            root :size_t, bytes :size_t, alignment :size_t
+            buffers :size_t, calls :size_t, named :size_t, links :size_t, room :size_t
         # the class of the commands (GraphPut, kernel/graph_put.lm2): a record of the name of a class hides its groups from the walk
         GraphPutState:
             arena :@KernelArena
@@ -1091,6 +1123,8 @@ immutable:
             grown :@KernelLmx, grown_room :size_t
             # 1 in the level of `linear(...)`: its operators compare as equals and group left to right (LMX_semantics :646; a nested group is a level of its own)
             linear :int
+            # the row of every head that a registered user operator wrote (a path `P\m`): the highest expression priority, left to right
+            user_row :@ExpressionSign
         # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
         # node is: a value, or a TYPE written as an operand (Expression sorts)
         WalkType:
@@ -1797,6 +1831,14 @@ immutable:
             heads_serial :size_t
             # the number of the local Arrays written so far: the names of their pieces (lm_a1, lm_x1, lm_e1) stand apart in a method
             array_serial :size_t
+            # the operands of an operation over Arrays that select from an Array (a slice, a row): each is first copied into a temporary Array, which the operation
+            # reads by its name; the slot of the operand, the temporary's name and its TYPE, three cells an operand, eight operands at most
+            operand_count :size_t
+            operand_table :@@
+            # 1 while the elements of an operation are written into a plain temporary of C (the source of a store into a slice)
+            operand_raw :int
+            # the temporary that an operation of computed length was written into: the copy of its first slice operand
+            operand_target :@KernelLmx
             # `finally:`: the scopes with an action that are open where the statements are written, innermost last; the block whose statements after `done_after` are written already
             fin_count :size_t
             fin_lists :@@

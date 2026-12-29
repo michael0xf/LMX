@@ -486,11 +486,10 @@ RunningCheck:
         grand_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(grandchild)
         if: parent_value@ != 9 || child_value@ != 9 || (grand_fields\turn)@ != 9U
             return: 59
-        # the child's data outgrows what its scratch held: the collection of the child's scratch takes only the
-        # growth - three rules over all eighty numbers: outside the child's sixteen every number is equal, in the
-        # child's own arena no number is greater, in the child's scratch the capacity of its first chain (the slot
-        # 16 + 8 + 1) is greater - and the next collection step leaves every number as it was. What no test shows
-        # any more: that the collection searches nothing
+        # the child's data outgrows what its scratch holds, and the child is collected once. What no collection may do, over all eighty numbers: move a number
+        # outside the child's sixteen; make a number of the child's own arena greater; leave a chain of its scratch holding more than it held and more than one
+        # small chunk of 64 KiB (a collection gives back what it took: #memory-limits of docs/DECISIONS.md) - and the next collection step leaves every number
+        # as it was. That the collection ran is told by the arena's count of its collections. What no test shows any more: that the collection searches nothing
         crowd :@KernelLmx Graph\arena_parent_count\create(child_arena child_graph 4096U)
         at :size_t 0U
         while: crowd != 0 && at < 4096U
@@ -502,11 +501,13 @@ RunningCheck:
             return: 63
         if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
             return: 64
+        collections_before :size_t child_arena\collections
         if: Thread\item_ticks_now\step(parent 2U 110U) != 0
             return: 64
         if: arena_state\capture(parent_arena state_b) != 0 || arena_state\capture(child_arena state_b + 16U) != 0 || arena_state\capture(bare_arena state_b + 32U) != 0 || arena_state\capture(grand_arena state_b + 48U) != 0 || arena_state\capture(canonical state_b + 64U) != 0
             return: 64
-        grew :int 0
+        if: child_arena\collections = collections_before
+            return: 68
         k :size_t 0U
         while: k < 80U
             if: k < 16U || k >= 32U
@@ -514,10 +515,11 @@ RunningCheck:
                     return: 65
             if: k >= 16U && k < 24U && state_b[k] > state_a[k]
                 return: 65
-            if: k = 25U && state_b[k] > state_a[k]
-                grew := 1
             k := k + 1U
-        if: grew = 0
+        # the scratch, the first chain (slots 24 chunks, 25 capacity) and the eternal one (28, 29)
+        if: state_b[25] > state_a[25] && (state_b[24] > 1U || state_b[25] > 65536U)
+            return: 65
+        if: state_b[29] > state_a[29] && (state_b[28] > 1U || state_b[29] > 65536U)
             return: 65
         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
             return: 66

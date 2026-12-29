@@ -1,0 +1,14 @@
+# array_axes_pointer_input_dyn: the pointer parameter v :@[][2]int, its first size free, takes @b of [3][2]int; v[2][1] * 10 + v[0][0] = 61
+include: "<stddef.h>"
+TakeP:
+    v :@[][2]int
+    return: int
+    take:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        b :[3][2]int [1 2 3 4 5 6]
+        return: TakeP\take(@b)
+end: Probe

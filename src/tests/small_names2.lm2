@@ -1,0 +1,12 @@
+# fx refusal 2, one level (mac-haiku for opus): a call through a local field that holds a method, then a step (the library's graph.names(@Digits)[0] form).
+NameOf:
+    source :@[]int
+    return: @[]int
+    names:
+        return: source
+Probe:
+    return: int
+    run:
+        face :@ @(NameOf\names)
+        arr :[3]int [4 5 6]
+        return: face(@arr)[0]

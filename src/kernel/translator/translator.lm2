@@ -287,15 +287,17 @@ immutable:
                     Document\document\close(document)
                 if: refused = 0
                     refused := Builder\arena_root\graph(arena method_graph)
+                printed_whole :int 0
                 if: refused = 0
                     printed :@char L1Unit\write(arena := arena, declarations := declaration_graph, methods := method_graph, source := "R0", refused_rule := @detail, refused_node := @culprit, every := 1)
-                    if: printed = 0
-                        LowerOut\text_word_to_int\add(rule "the unit as the walk left it is refused by L1Unit: ")
-                    else:
+                    if: printed != 0
                         Memory\address\free(printed)
-                        LowerOut\text_word_to_int\add(rule "L1Unit prints the unit as the walk left it, without the methods the walk refused")
-                if: detail != 0
-                    LowerOut\text_word_to_int\add(rule detail)
+                        printed_whole := 1
+                # what the Reader, the Builder or L1Unit says of a unit the walk left unfinished follows from the walk's own refusals: it is not told
+                if: printed_whole = 0
+                    LowerOut\text_to_int\release(rule)
+                    return: errors
+                LowerOut\text_word_to_int\add(rule "L1Unit prints the unit as the walk left it, without the methods the walk refused")
                 slots[count] := Translator\arena_parent_rule_node\diagnostic(arena made rule\bytes culprit)
                 LowerOut\text_to_int\release(rule)
                 if: slots[count] = 0

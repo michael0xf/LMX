@@ -71,6 +71,16 @@ immutable:
             return: int
             fill:
                 value :@byte (cast: (@byte) place@)
+                # an empty slot, which sys.resize adds and a field moved to another parent leaves
+                if: value = 0
+                    asked\place := place
+                    asked\value := 0
+                    asked\name := 0
+                    asked\type := 0
+                    asked\family := 0
+                    asked\head := 0
+                    asked\kind := Printer\field\empty
+                    return: 0
                 @KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value)
                 # the family is read off the TYPE just asked (Types value_to_ref_lmx family would ask the value's TYPE again)
                 family :@KernelLmx 0

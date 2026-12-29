@@ -1,0 +1,15 @@
+# array_axes_pointer_result_refused: the method MakeP\make returns @[3][2]int, its body returns @a of a [2][3]int Array; refused by the translator (refused:15)
+include: "<stddef.h>"
+MakeP:
+    n :int
+    return: @[3][2]int
+    make:
+        a :[2][3]int [11 12 13 14 15 16]
+        return: @a
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        p :@[3][2]int MakeP\make(1)
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

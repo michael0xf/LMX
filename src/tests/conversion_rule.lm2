@@ -32,7 +32,7 @@ ConversionRuleCheck:
                 admitted := 0
             if: ConversionTable\admits\allowed(arena from_type to_type) != admitted
                 return: 5
-            if: ConversionTable\row\find(arena from_type to_type) != 0
+            if: ConversionTable\row\find(arena from_type to_type) >= 0L
                 return: 6
             pair := pair + 1
         # two spellings of one TYPE need no row: the rule gives identity (int and int32_t), and a long double is narrowed to float

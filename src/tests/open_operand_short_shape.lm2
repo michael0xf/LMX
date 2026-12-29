@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# open_operand_short_shape (mac-numbers's request, written by mac-haiku, not run): an open Array of two times 2 written into an Array of
+# three: the failure as the program runs
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2]
+        p :[3]int (a * 2)
+        return: p[0]

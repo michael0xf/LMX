@@ -70,6 +70,17 @@ immutable:
                 if: list\pre_increment = 0 || list\post_increment = 0 || list\pre_decrement = 0 || list\post_decrement = 0 || list\post_address = 0
                     Memory\address\free(list)
                     return: 0
+                own :@ExpressionSign (cast: (@ExpressionSign) Arena\arena_count_alignment\allocate(arena sizeof(ExpressionSign) sys.alignof(ExpressionSign)))
+                if: own = 0
+                    Memory\address\free(list)
+                    return: 0
+                own\name := 0
+                own\uses := Operand\uses\infix
+                own\priority := 145
+                own\rightward := 0
+                own\threshold := 145
+                own\kind := Operations\kinds\other
+                list\user_row := own
                 return: list
         ---
         list_to_ref_operand:
@@ -561,6 +572,24 @@ immutable:
                 return: 0
         ---
         ---
+        arena_name_to_int_user:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # 1 for the head of a node that a registered user operator wrote, characters with a `\` inside (the step alone is one byte), 0 otherwise
+            written:
+                if: name = 0 || length(name) < 3U
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                bytes :@char (cast: (@char) name\storage)
+                at :size_t 1U
+                while: at + 1U < length(name)
+                    if: bytes[at] = '\\'
+                        return: 1
+                    at += 1U
+                return: 0
+        ---
         list_to_int:
             list :@OperationList
             return: int
@@ -729,6 +758,8 @@ immutable:
                     if: list\signs[at]\name = base
                         return: list\signs + at
                     at += 1U
+                if: Operations\arena_name_to_int_user\written(list\arena base) != 0
+                    return: list\user_row
                 return: 0
         ---
         list_name_to_ref_lmx:

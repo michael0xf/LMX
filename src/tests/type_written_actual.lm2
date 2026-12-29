@@ -1,0 +1,11 @@
+# A written Array TYPE given to an input `t :lmx` is its description (LMX_semantics :128): the same one `type(xs)` gives
+Take:
+    t :lmx
+    return: int
+    one:
+        xs :[]int [1 2]
+        return: t = type(xs)
+Probe:
+    return: int
+    run:
+        return: Take\one([]int) * 10 + Take\one([]@)

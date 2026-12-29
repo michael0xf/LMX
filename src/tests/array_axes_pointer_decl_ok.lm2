@@ -1,0 +1,10 @@
+# array_axes_pointer_decl_ok: the declaration p :@[3][2]int @b points at b of the same shape; p[2][1] * 10 + p[0][0] = 61
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        b :[3][2]int [1 2 3 4 5 6]
+        p :@[3][2]int @b
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

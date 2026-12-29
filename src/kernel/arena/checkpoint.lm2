@@ -143,11 +143,11 @@ immutable:
                 while: arena\first != first
                     early :@KernelChunk arena\first
                     arena\first := early\next
-                    Memory\address\free(early\bytes)
+                    Arena\chunk_bytes_capacity\give(early\bytes early\capacity)
                     Memory\address\free(early)
                 while: chunk != 0
                     next :@KernelChunk chunk\next
-                    Memory\address\free(chunk\bytes)
+                    Arena\chunk_bytes_capacity\give(chunk\bytes chunk\capacity)
                     Memory\address\free(chunk)
                     chunk := next
                 Arena\arena\reindex(arena)
@@ -160,6 +160,7 @@ immutable:
                 (roots\owner)@ := (saved\owner)@,
                 (roots\thread)@ := (saved\thread)@,
                 (roots\opened)@ := (saved\opened)@
+                Names\arena_names_to_int\cached(arena)
                 # the index of `native` and what the interpreter keeps were made from a graph that may have left with the chunks
                 Names\arena_to_int\forget(arena)
                 (roots\type_index)@ := 0
@@ -182,6 +183,9 @@ immutable:
                         if: Arena\arena_storage\released(arena (cast: (@byte) old\storage)) = 0
                             old\storage := 0
                             old\length := 0U
+                    else:
+                        if: entry[2] = 0
+                            Memory\address\free(entry[3])
                     at := at + 1U
                 Memory\address\free(journal\entries)
                 Memory\address\free(journal)

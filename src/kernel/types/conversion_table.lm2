@@ -6,9 +6,9 @@
 # (design/stage-3-translator/P4-EXPRESSIONS.md 7.2); the receiver of a row, the converter that performs the conversion, is not
 # authored yet, since the first build prints a conversion as C and L3 and the interpreter need it (stage 4). The built-in conversion
 # between integer types keeps the low bits of the value and does not fail (LMX_semantics 2.6), so no row is needed for a pair of integers and
-# no converter checks the value; only a converter that the program supplies can check and refuse. A stored row is a
-# record of its from and to descriptors, its receiver, whether the pair is forbidden and the older record of the same from; the
-# general index keeps one row per from, by the address of the from, and that row holds the newest record of the from.
+# no converter checks the value; only a converter that the program supplies can check and refuse. The table is a dense table of
+# the arena (kernel/row_table.lm2) of three words a row {from, to, receiver}, appended only, the newest row of a pair answering; a
+# receiver is 0 where none is authored, and the description of the absence of a pointer where the pair is forbidden.
 immutable:
     ConversionTable:
         import: @layout
@@ -45,30 +45,21 @@ immutable:
             # the row of a pair of descriptors: 0, or 1 where memory is short
             stored:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelConversionFields) / sizeof(@))
-                if: record = 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
+                if: table = 0
+                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 3U 16U)
+                    if: table = 0
+                        return: 1
+                    (roots\conversions)@ := table
+                number :long RowTable\arena_table_width_to_long\opened(arena table 3U)
+                if: number < 0L
                     return: 1
-                fields :@KernelConversionFields (cast: (@KernelConversionFields) record\storage)
-                fields\from := source
-                fields\to := target
-                fields\receiver := 0
-                fields\forbidden := forbidden
-                # the index holds one row per from: its value is the newest record of that from, and the older records of the
-                # from lead back through next; the index does not order the rows of one key, so no other row is kept per from
-                older :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) source))
-                if: older = 0
-                    # the key is a pointer to a cell that holds the address, as the names keep theirs; find compares the address
-                    key_cell :@@ (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @source))
-                    if: key_cell = 0
-                        return: 1
-                    fields\next := 0
-                    if: ConversionIndex\arena_head_index_key_value\add(arena roots\conversion_head roots\conversion_index key_cell (cast: (@) record)) != 0
-                        return: 1
-                    return: 0
-                older_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) older\storage)
-                fields\next := (cast: (@@) older_fields\value)
-                older_fields\value := record
-                return: 0
+                at :size_t (cast: (size_t) number)
+                failed :int RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U) (cast: (@) source))
+                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U) (cast: (@) target))
+                if: forbidden != 0
+                    failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U) (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena)))
+                return: failed
         ---
         # THE PRIMITIVE CONVERSIONS, one place that everybody asks, the interpreter and compiled code at run time. What a conversion gives is C's; whether it may be made is the actor's table
         value_to_int:
@@ -252,23 +243,21 @@ immutable:
         row:
             arena :@KernelArena
             @KernelLmx: from to
-            return: @KernelLmx
+            return: long
+            # the number of the newest row of the pair, -1 where the table has none
             find:
                 if: arena = 0 || from = 0 || to = 0
-                    return: 0
+                    return: -1L
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                index_row :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) from))
-                if: index_row = 0
-                    return: 0
-                index_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) index_row\storage)
-                candidate :@KernelLmx (cast: (@KernelLmx) index_fields\value)
-                while: candidate != 0
-                    record :@KernelConversionFields (cast: (@KernelConversionFields) candidate\storage)
-                    if: record\to = to
-                        return: candidate
-                    candidate := (cast: (@KernelLmx) record\next)
-                ---
-                return: 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\conversions)@)
+                at :size_t RowTable\table_to_size_t\counted(table)
+                while: at > 0U
+                    at := at - 1U
+                    first :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U)
+                    second :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U)
+                    if: first@ = (cast: (@) from) && second@ = (cast: (@) to)
+                        return: (cast: (long) at)
+                return: -1L
         ---
         admits:
             arena :@KernelArena
@@ -280,10 +269,11 @@ immutable:
                 if: from = to
                     return: 1
                 # a row the table holds wins: what is written is the author's word; where the table has no row, the rule answers
-                candidate :@KernelLmx ConversionTable\row\find(arena from to)
-                if: candidate != 0
-                    record :@KernelConversionFields (cast: (@KernelConversionFields) candidate\storage)
-                    return: (cast: (int) (record\forbidden = 0))
+                candidate :long ConversionTable\row\find(arena from to)
+                if: candidate >= 0L
+                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    held :@@ RowTable\table_width_row_column_to_ref_ref\cell((cast: (@KernelLmx) (roots\conversions)@) 3U (cast: (size_t) candidate) 2U)
+                    return: (cast: (int) (held@ != (cast: (@) Types\arena_to_ref_lmx\absent_pointer(arena))))
                 # no route of the initial table takes a floating value into an integer place: a loss is written, by a row of the program's own or `cast:` (LMX_semantics 2.6)
                 kind :int ConversionTable\arithmetic_kind\of(arena from to)
                 return: (cast: (int) (kind >= 0 && kind != 5))

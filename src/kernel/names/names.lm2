@@ -13,13 +13,7 @@ immutable:
             address :@
             return: @KernelLmx
             lookup:
-                if: arena = 0 || arena\root = 0 || address = 0
-                    return: 0
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                found :@@ RowTable\table_width_key_to_ref_ref\find((cast: (@KernelLmx) (roots\names)@) 2U address)
-                if: found != 0
-                    return: (cast: (@KernelLmx) found@)
-                return: Names\arena_address_spelled\itself(arena address)
+                return: Names\arena_slot\lookup(arena @address)
             # the same read for an arena that other arenas read, the canonical one: a look writes nothing and makes no table
             held:
                 return: lookup()
@@ -45,6 +39,11 @@ immutable:
                     return: 1
                 if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U address (cast: (@) record)) != 0
                     return: 1
+                # a new table or a grown one has another Array
+                cells :@@ (cast: (@@) table\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                if: (cast: (@@) rows\storage) != arena\names_slots
+                    Names\arena_names_to_int\cached(arena)
                 return: Names\arena_spelled_to_int\noted(arena record)
         ---
         # A STRING NAMES ITSELF and has no entry: where the table of names has none for address, the table of strings answers. 0 where address is not the arena's string of its text
@@ -63,6 +62,28 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 if: Names\name_table_text\find((cast: (@KernelLmx) (roots\spellings_index)@) (cast: (@char) record\storage) length(record)) = record
                     return: record
+                return: 0
+        ---
+        # the arena's record keeps the storage and the mask of its table of names and of the sealed one behind it: written again from the table that the root has
+        arena_names_to_int:
+            arena :@KernelArena
+            return: int
+            cached:
+                if: arena = 0 || arena\root = 0
+                    return: 0
+                arena\names_slots := 0
+                arena\names_mask := 0U
+                arena\names_behind := 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                if: table = 0
+                    return: 0
+                cells :@@ (cast: (@@) table\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                arena\names_slots := (cast: (@@) rows\storage)
+                arena\names_mask := (length(rows) >> 1U) - 1U
+                if: length(table) > 2U
+                    arena\names_behind := (cast: (@KernelLmx) cells[2])
                 return: 0
         ---
         # the table of the names of an arena, made where there is none, with room for room entries at least
@@ -119,7 +140,7 @@ immutable:
                 while: RowTable\table_width_to_size_t\capacity(table 2U) < 2U * rows
                     if: RowTable\arena_table_width_to_int\grow(arena table 2U) != 0
                         return: 1
-                return: 0
+                return: Names\arena_names_to_int\cached(arena)
         ---
         to_ref_char:
             return: @char
@@ -344,8 +365,10 @@ immutable:
                     while: cell_at < cells_all
                         cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(strings 1U cell_at 0U)
                         cell_at := cell_at + 1U
-                        if: cell@ != 0 && Names\arena_spelled_to_int\noted(arena (cast: (@KernelLmx) cell@)) != 0
-                            return: 1
+                        if: cell@ != 0
+                            said :@KernelLmx (cast: (@KernelLmx) cell@)
+                            if: Names\arena_bytes_count\find(arena (cast: (@char) said\storage) length(said)) = 0 && Names\arena_spelled_to_int\noted(arena said) != 0
+                                return: 1
                 if: donor = 0
                     return: 0
                 size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(donor 2U)
@@ -381,7 +404,7 @@ immutable:
                     if: own_strings = 0
                         return: 1
                     (roots\spellings_index)@ := (cast: (@) own_strings)
-                return: 0
+                return: Names\arena_names_to_int\cached(arena)
         ---
         arena:
             arena :@KernelArena
@@ -401,25 +424,28 @@ immutable:
                 address :@ slot@
                 if: arena = 0 || arena\root = 0 || address = 0
                     return: 0
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                table :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
                 word :size_t ((cast: (size_t) (cast: (uintptr_t) address)) / sizeof(@))
                 mixed :size_t (word * 2654435761U)
                 hashed :size_t (mixed ^ (mixed >> 15U) ^ (mixed >> 31U))
-                while: table != 0
-                    cells :@@ (cast: (@@) table\storage)
-                    rows :@KernelLmx (cast: (@KernelLmx) cells[0])
-                    slots :@@ (cast: (@@) rows\storage)
-                    mask :size_t ((length(rows) >> 1U) - 1U)
+                slots :@@ arena\names_slots
+                mask :size_t arena\names_mask
+                behind :@KernelLmx arena\names_behind
+                while: slots != 0
                     at :size_t (hashed & mask)
                     while: slots[2U * at] != 0
                         if: slots[2U * at] = address
                             return: (cast: (@KernelLmx) slots[2U * at + 1U])
                         at := (at + 1U) & mask
-                    after :@KernelLmx 0
-                    if: length(table) > 2U
-                        after := (cast: (@KernelLmx) cells[2])
-                    table := after
+                    slots := 0
+                    if: behind != 0
+                        cells :@@ (cast: (@@) behind\storage)
+                        rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                        slots := (cast: (@@) rows\storage)
+                        mask := (length(rows) >> 1U) - 1U
+                        if: length(behind) > 2U
+                            behind := (cast: (@KernelLmx) cells[2])
+                        else:
+                            behind := 0
                 return: Names\arena_address_spelled\itself(arena address)
             held:
                 if: slot = 0

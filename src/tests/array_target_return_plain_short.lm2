@@ -1,0 +1,15 @@
+# arraytarget, translator road, twin on length of `return:` of an ordinary [2]int (no u@) into a [3]int result; both lengths are static, so the translator may refuse at compile time (an answer, not a writer error); otherwise the implicit interpreter failure: expected abort (book 10.3, ru 1856)
+Give:
+    v :[2]int
+    return: [3]int
+    of:
+        return: v
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        p :[3]int
+        p := Give\of(c)
+        return: p[0]
+end: Probe

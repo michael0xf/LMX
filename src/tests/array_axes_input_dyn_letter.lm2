@@ -1,0 +1,35 @@
+# array_axes_input_dyn_letter: the letter road of array_axes_input_dyn: the same code without end:, the BookDriver asks Probe\run; 61
+include: "<stddef.h>"
+Take:
+    v :[][2]int
+    return: int
+    take:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        b :[3][2]int [1 2 3 4 5 6]
+        return: Take\take(b)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

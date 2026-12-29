@@ -1,0 +1,12 @@
+NameOf:
+    source :@[]int
+    return: @[]int
+    names:
+        return: source
+Probe:
+    return: int
+    names :@ @(NameOf\names)
+    run:
+        arr :[3]int [4 5 6]
+        label :int names(@arr)[0]
+        return: label

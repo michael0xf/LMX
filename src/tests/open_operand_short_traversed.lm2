@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# open_operand_short_traversed (mac-numbers's request, written by mac-haiku, not run): an open Array of two and an open Array of three
+# as operands of `+`: the failure as the program runs
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[]int [1 2]
+        b :[]int [1 2 3]
+        p :[2]int (a + b)
+        return: p[0]

@@ -1,0 +1,82 @@
+# adjacent.lm2 (mac-haiku, 29 December 2026, for mac's COPY FAILED on the 232 tool), third form for the acceptance row copy_foreign_block_beside_chunk: the whole start as copy_probe.lm2 (GraphTransfer copies the program's graph into a fresh arena), with a pointer field of the group that holds an address mmap returns exactly where it was asked. Case END: the address is the end of a chunk (chunk bytes + capacity); a refused copy there is exit 5. Case START: the address is chunk bytes minus 16384 (the mapping ends where the chunk starts); a refused copy there is exit 6. An address that is not found is not a refusal: it is printed and the program goes on. Everything else: exit 0, with the found addresses printed. Setup failures: exit 2 and 4.
+include: "<stdio.h>"
+include: "<sys/mman.h>"
+Adjacent:
+    import: @layout
+    hit :@byte 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || arena\program_graph = 0
+            return: 2
+        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh = 0
+            return: 4
+        chunk :@KernelChunk
+        which :int 0
+        found :int 0
+        while: which < 2 && found = 0
+            if: which = 0
+                chunk := arena\first
+            if: which = 1
+                chunk := arena\eternal_first
+            while: chunk != 0 && found = 0
+                hint_e :@byte (chunk\bytes + chunk\capacity)
+                got_e :@ c.mmap(hint_e 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
+                if: (cast: (uintptr_t) got_e) = (cast: (uintptr_t) hint_e)
+                    Adjacent\hit := (cast: (@byte) got_e)
+                    found := 1
+                chunk := chunk\next
+            which := which + 1
+        copy :@KernelLmx
+        if: found = 1
+            c.printf("END %p\n" Adjacent\hit)
+            c.fflush(c.stdout)
+            copy := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
+            if: copy = 0
+                c.printf("COPY FAILED AT THE END\n")
+                c.fflush(c.stdout)
+                return: 5
+            c.printf("COPY OK AT THE END\n")
+            c.fflush(c.stdout)
+        if: found = 0
+            c.printf("END NOT FOUND\n")
+            c.fflush(c.stdout)
+        fresh2 :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh2 = 0
+            return: 4
+        which := 0
+        found := 0
+        while: which < 2 && found = 0
+            if: which = 0
+                chunk := arena\first
+            if: which = 1
+                chunk := arena\eternal_first
+            while: chunk != 0 && found = 0
+                hint_s :@byte (chunk\bytes - 16384)
+                got_s :@ c.mmap(hint_s 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
+                if: (cast: (uintptr_t) got_s) = (cast: (uintptr_t) hint_s)
+                    Adjacent\hit := chunk\bytes
+                    found := 1
+                chunk := chunk\next
+            which := which + 1
+        copy2 :@KernelLmx
+        if: found = 1
+            c.printf("START %p\n" Adjacent\hit)
+            c.fflush(c.stdout)
+            copy2 := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh2 arena\program_graph 0)
+            if: copy2 = 0
+                c.printf("COPY FAILED AT THE START\n")
+                c.fflush(c.stdout)
+                return: 6
+            c.printf("COPY OK AT THE START\n")
+            c.fflush(c.stdout)
+        if: found = 0
+            c.printf("START NOT FOUND\n")
+            c.fflush(c.stdout)
+        return: 0
+    whole:
+        made :@KernelLmx sys.translate(@Adjacent)
+        if: made = 0
+            return: 7
+        return: 0

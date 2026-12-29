@@ -1,0 +1,12 @@
+# array_axes_pointer_assign_refused: p :@[3][2]int points at b, then p := @a with a [2][3]int Array; refused by the translator (refused:15)
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2][3]int [11 12 13 14 15 16]
+        b :[3][2]int [1 2 3 4 5 6]
+        p :@[3][2]int @b
+        p := @a
+        return: p[2][1] * 10 + p[0][0]
+end: Probe

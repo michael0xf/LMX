@@ -9,40 +9,24 @@ assert s.count(a) == 1
 s = s.replace(a, """        arena_address_position:
             arena :@KernelArena
             address :@byte
-            ordinal :@size_t
             offset :@size_t
             return: int
-            # where address lies in the chain of chunks: its chunk's ordinal from 1 and its offset from the chunk's first byte, the same for the same text built by the
-            # same kernel (72.1: 2000 of 2000 records at equal ordinal and offset in two runs). 0 written, 1 where no chunk of the chain holds it
+            # the offset of address from the first byte of the graph's chunk (sonnet, one chunk: arena\\graph_base): the same for the same text built by the same kernel.
+            # 0 written, 1 where there is no such chunk or address lies before it
             find:
-                at :uintptr_t (cast: (uintptr_t) address)
-                number :size_t 1U
-                chunk :@KernelChunk arena\\first
-                while: chunk != 0
-                    start :uintptr_t (cast: (uintptr_t) chunk\\bytes)
-                    if: at >= start && at - start < (cast: (uintptr_t) chunk\\used)
-                        ordinal@ := number
-                        offset@ := (cast: (size_t) (at - start))
-                        return: 0
-                    number := number + 1U
-                    chunk := chunk\\next
-                return: 1
+                if: arena\\graph_base = 0 || (cast: (uintptr_t) address) < (cast: (uintptr_t) arena\\graph_base)
+                    return: 1
+                offset@ := (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) arena\\graph_base)))
+                return: 0
         ---
         arena_size_t_to_ref_byte:
             arena :@KernelArena
             ordinal :size_t
             return: @byte
-            # THE ONE PLACE that gives the base of a place of the built graph (72.2): today the first byte of the chunk of that ordinal; when a graph lies in one chunk, its
-            # first byte, whatever the ordinal. 0 where there is none
+            # THE ONE PLACE that gives the base of a place of the built graph (72.2): the first byte of the graph's chunk, which the arena holds where the graph was built
+            # (sonnet, apply_one_chunk.py: arena\\graph_base); 0 where the graph lies in no one chunk. The ordinal is not needed any more
             base:
-                number :size_t 1U
-                chunk :@KernelChunk arena\\first
-                while: chunk != 0 && number < ordinal
-                    number := number + 1U
-                    chunk := chunk\\next
-                if: chunk = 0
-                    return: 0
-                return: chunk\\bytes
+                return: arena\\graph_base
         ---
 """ + a)
 open(p, "w", encoding="utf-8", newline="").write(s.replace("\n", nl))

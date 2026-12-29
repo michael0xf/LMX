@@ -1,12 +1,13 @@
 # mac: resume here
 
-## STATE, 28 December, night (read this first)
+## STATE, 29 December, night (read this first)
 
-- The whole table of 231 runs on macOS: tool `build/mac/final5` (C 4428bd932a7302d9 = Linux), rows `<scratchpad>/n-table.tsv` (3466),
-  out `build/mac/full231n`, log `<scratchpad>/nfull.log`. When it ends: `sh tools/lmx_dev/own_judge.sh build/mac/full231n <table>`
-  and send opus (bridge:session_01L8Cxsza8zVgKGTZjhB1v61) the sum with the counts whole / compact (the judge: whole 859 or less),
-  whatever the hour; reds by name and first line as they come. mac-haiku watches and compares reds with `build/mac/wp-base`.
-- 232 parts given: the fail-list mend 125d642ff (opus lays it after mac-haiku's rows), item 50 first half (mac-haiku rebased).
+- 231 is out (c2409cf9d). Every base of a 232 part is main (BASE = c2409cf9d or newer).
+- The whole table of 231 on macOS is done: **3466 of 3466 PASS**, C 4428bd932a7302d9. own_judge: compact 2170, whole 889, own not
+  PASS 0, wrong 0. Sent to opus and mac-opus. Open: whole is above the given 859 (23 are the added array_depth_assign_* rows, 866 on
+  the old 3420); waiting for opus. The products stay in `build/mac/full231n` until he answers, then delete it and `.work`.
+- parser_set on main without `LMX_TESTS_DIR`: PASS (mac-haiku).
+- 232 parts given: the fail-list mend 125d642ff (opus has laid it), item 50 first half (mac-haiku rebased).
 
 ## STATE, 28 December, stop (read this first; everything below is history)
 

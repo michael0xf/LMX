@@ -31,6 +31,7 @@ AppsCheck:
             check.line\has(0 "Навигатор XML")
             check.line\has(0 "Проверка ZIP")
             check.line\has(0 "Гистограмма байтов")
+            check.line\has(0 "Сведения об изображении")
             check.line\has(0 "JSON Lines")
             check.line\has(0 "Контрольные суммы")
             check.line\has(0 "Сравнение байтов")

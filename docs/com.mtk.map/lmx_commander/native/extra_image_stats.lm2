@@ -1,0 +1,203 @@
+include: "<photo/port_image_stats.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+NcImageStats:
+    State:
+        primary :@c.NcImageSide 0
+        peer :@c.NcImageSide 0
+    ---
+    page:
+        p :@NcWindow.Page
+        return: @c.NcImageSide
+        get:
+            if: p = NcPair.page\main()
+                return: State\primary
+            return: State\peer
+        load:
+            s :@c.NcImageSide (cast: (@c.NcImageSide) c.calloc(1U sizeof(c.NcImageSide)))
+            if: s = 0
+                return: 0
+            s\error := "Выберите локальный файл"
+            if: p\mode != 0 || p\focus < 0 || p\focus >= p\count || NcDirectory.info\folder(p\folder p\focus)
+                return: s
+            path :@char NcDirectory.child\join(p\folder NcDirectory.row\name(p\folder p\focus))
+            s\error := "Файл недоступен"
+            if: path = 0 || NcDirectory.check\safe(path) = 0
+                return: s
+            s\source := c.nc_bd_new()
+            if: c.nc_bd_add(s\source path) = 0
+                c.nc_bd_free(s\source)
+                s\source := 0
+                return: s
+            n :longlong c.nc_bd_size(s\source 0)
+            if: n > c.NC_IMAGE_BYTES
+                s\error := "Лимит 64 МиБ на файл"
+                return: s
+            if: n = 0LL
+                s\error := "Пустой файл"
+                return: s
+            s\input := (cast: (@byte) c.malloc((cast: (size_t) n)))
+            s\error := 0
+            if: s\input = 0
+                s\error := "Недостаточно памяти"
+            return: s
+    stream:
+        s :@c.NcImageSide
+        return: int
+        busy:
+            return: s != 0 && s\error = 0 && s\stats = 0
+        stop:
+            c.free(s\input)
+            c.nc_ph_cancel(s\job)
+            s\job := 0
+            s\stats := 0
+            s\input := 0
+            return: 1
+        release:
+            if: s != 0
+                stream\stop(s)
+                c.nc_bd_free(s\source)
+                c.free(s)
+            return: 1
+        cancel:
+            if: stream\busy(s)
+                stream\stop(s)
+                s\error := "Анализ отменён · F5 Повторить"
+            return: 1
+        changed:
+            stream\stop(s)
+            c.nc_bd_free(s\source)
+            s\source := 0
+            s\error := "Файл изменён или недоступен · F5 Обновить"
+            return: 1
+    step:
+        s :@c.NcImageSide
+        poll :int
+        return: int
+        run:
+            if: s = 0 || s\source = 0
+                return: 0
+            if: poll && c.nc_bd_current(s\source) = 0
+                return: stream\changed(s)
+            if: stream\busy(s) = 0
+                return: 0
+            if: s\job = 0
+                size :int (cast: (int) c.nc_bd_size(s\source 0))
+                blocks :int 0
+                while: s\used < size && blocks < 16
+                    n :int 0
+                    data :@byte c.nc_bd_block(s\source 0 (cast: (longlong) s\used) @n)
+                    if: data = 0
+                        return: stream\changed(s)
+                    c.memcpy(s\input + s\used data (cast: (size_t) n))
+                    s\used += n
+                    blocks += 1
+                if: s\used < size
+                    return: 0
+                s\job := c.nc_ph_inspect(s\input size)
+                s\input := 0
+                if: s\job = 0
+                    s\error := "Не удалось запустить анализ"
+                    return: 1
+            if: c.nc_ph_ready(s\job) = 0
+                return: 0
+            if: c.nc_bd_current(s\source) = 0
+                return: stream\changed(s)
+            s\stats := c.nc_ph_stats(s\job)
+            if: s\stats = 0
+                s\error := "Ошибка декодирования"
+            return: 1
+    session:
+        return: int
+        release:
+            stream\release(State\primary)
+            stream\release(State\peer)
+            State\primary := 0
+            State\peer := 0
+            return: 1
+        open:
+            session\release()
+            State\primary := page\load(NcPair.page\main())
+            State\peer := page\load(NcPair.page\other())
+            return: 1
+        busy:
+            return: stream\busy(State\primary) || stream\busy(State\peer)
+        tick:
+            poll :int NcPair.session\pollDue()
+            changed :int step\run(State\primary poll)
+            return: changed + step\run(State\peer poll)
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                if: session\busy()
+                    stream\cancel(State\primary)
+                    stream\cancel(State\peer)
+                    return: 1
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            if: k = 1202 && NcConsole.device\mouseY() = NcConsole.device\height() - 1
+                if: NcConsole.device\mouseX() < NcConsole.device\width() / 2
+                    return: NcPair.event\press(1003)
+                return: session\open()
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            if: NcReadView.panel\begin(p selected "Сведения об изображении") = 0
+                return: 1
+            s :@c.NcImageSide page\get(p)
+            if: s = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Недостаточно памяти")
+                return: 1
+            line :[1200]char
+            buf :@char @line[0]
+            if: s\source != 0
+                c.snprintf(buf 1200U "Снимок · %s" c.nc_bd_name(s\source 0))
+                NcConsole.line\put(p\y p\x p\w selected buf)
+            if: s\error != 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 s\error)
+                return: 1
+            v :@c.NcPhotoStats s\stats
+            if: v = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Анализ изображения…")
+                return: 1
+            i :int 1
+            while: i < p\h && i <= 6
+                if: i = 1
+                    c.snprintf(buf 1200U "Размер %d × %d" v\w v\h)
+                if: i = 2
+                    c.snprintf(buf 1200U "Пикселей %d" (v\w * v\h))
+                if: i = 3
+                    c.snprintf(buf 1200U "Прозрачных %d" v\clear)
+                if: i = 4
+                    c.snprintf(buf 1200U "Полупрозрачных %d" v\partial)
+                if: i = 5
+                    c.snprintf(buf 1200U "Непрозрачных %d" v\opaque)
+                if: i = 6
+                    if: v\opaque + v\partial
+                        c.snprintf(buf 1200U "Средний RGB %d, %d, %d" v\red v\green v\blue)
+                    else:
+                        c.snprintf(buf 1200U "Средний RGB отсутствует")
+                NcConsole.line\put(p\y + i p\x p\w 6 buf)
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            note :@char "Сведения об изображении · Tab Панель · Esc Назад"
+            if: session\busy()
+                note := "Esc Отменить анализ"
+            NcConsole.line\put(y 0 w 6 note)
+            NcConsole.line\put(NcConsole.device\height() - 1 0 w / 2 46 "F3 Размер")
+            NcConsole.line\put(NcConsole.device\height() - 1 w / 2 (w - w / 2) 46 "F5 Обновить")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

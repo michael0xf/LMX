@@ -58,6 +58,8 @@ NcPair:
                 NcMarkdown.session\release()
             if: State\kind = 17
                 NcStats.session\release()
+            if: State\kind = 24
+                NcImageStats.session\release()
             if: State\kind = 23
                 NcHistogram.session\release()
             if: State\kind = 22
@@ -110,6 +112,8 @@ NcPair:
                 return: 1
             if: kind = 17 && NcStats.session\open()
                 return: 1
+            if: kind = 24 && NcImageStats.session\open()
+                return: 1
             if: kind = 23 && NcHistogram.session\open()
                 return: 1
             if: kind = 22 && NcZipCheck.session\open()
@@ -148,6 +152,8 @@ NcPair:
                 return: NcMarkdown.surface\paint(p selected)
             if: State\kind = 17
                 return: NcStats.surface\paint(p selected)
+            if: State\kind = 24
+                return: NcImageStats.surface\paint(p selected)
             if: State\kind = 23
                 return: NcHistogram.surface\paint(p selected)
             if: State\kind = 22
@@ -182,6 +188,8 @@ NcPair:
                 return: NcMarkdown.bar\paint(w y)
             if: State\kind = 17
                 return: NcStats.bar\paint(w y)
+            if: State\kind = 24
+                return: NcImageStats.bar\paint(w y)
             if: State\kind = 23
                 return: NcHistogram.bar\paint(w y)
             if: State\kind = 22
@@ -264,6 +272,8 @@ NcPair:
                 return: NcMarkdown.key\press(k)
             if: State\kind = 17
                 return: NcStats.key\press(k)
+            if: State\kind = 24
+                return: NcImageStats.key\press(k)
             if: State\kind = 23
                 return: NcHistogram.key\press(k)
             if: State\kind = 22

@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram) · [Image information](#image-stats)
 
 <a id="applications"></a>
 ## Applications
@@ -205,3 +205,12 @@ Select a file and choose **Alt+Y → Гистограмма байтов**. Each
 Select a file in each pane to compare counts. **F4** hides values absent from both files. Press **F4** again to see all 256 rows. **F7** and **F6** move to the next and previous difference in counts. Files with matching counts may have bytes in a different order. Use [byte comparison](#bytes) to check the order.
 
 **Esc** stops counting. **F5** reloads the files.
+
+<a id="image-stats"></a>
+### Image information
+
+Select a picture and choose **Alt+Y → Сведения об изображении**. To compare two pictures, select a file in each panel first. For the first frame, each panel shows the width and height in pixels, the total pixel count and the counts of transparent, partially transparent and opaque pixels.
+
+The mean color is shown as three RGB values, one each for red, green and blue on a scale from 0 to 255. Partially transparent and opaque pixels contribute equally. Each channel is rounded to the nearest integer. Fully transparent pixels are excluded. A fully transparent picture has no mean color.
+
+**Tab** selects a panel, **Ctrl+U** swaps the panels and **F3** toggles the selected panel between full and split view. **Esc** cancels analysis and **F5** reloads the files. Commander leaves the originals unchanged and creates no copies. The limits are 64 MiB per file and 128 MiB per decoded frame.

@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "IMAGE_STATS"
+                action: "image_stats"
+                caption: "Сведения об изображении"
+            item:
                 key: "HISTOGRAM"
                 action: "histogram"
                 caption: "Гистограмма байтов"
@@ -433,6 +437,9 @@ document:
             item:
                 key: "HISTOGRAM"
                 caption: "Гистограмма байтов"
+            item:
+                key: "IMAGE_STATS"
+                caption: "Сведения об изображении"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

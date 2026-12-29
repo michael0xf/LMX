@@ -11,6 +11,15 @@ typedef struct NcPhotoJob NcPhotoJob;
  * a poll can dispatch a deferred conversion when the previous call returns.
  * A non-NULL result belongs to the caller of take. */
 NcPhotoJob *nc_ph_start(unsigned char *input, int bytes, int edge, int format);
+typedef struct {
+    int w, h, clear, partial, opaque;
+    int red, green, blue;
+} NcPhotoStats;
+
+/* A read-only job owns the input just like conversion. After ready, borrow
+ * its statistics until nc_ph_cancel releases the job (including on error). */
+NcPhotoJob *nc_ph_inspect(unsigned char *input, int bytes);
+NcPhotoStats *nc_ph_stats(NcPhotoJob *job);
 int nc_ph_ready(NcPhotoJob *job);
 NcPhoto *nc_ph_take(NcPhotoJob *job);
 void nc_ph_cancel(NcPhotoJob *job);

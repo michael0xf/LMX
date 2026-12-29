@@ -298,6 +298,28 @@ ExtraChecks:
             check.screen\step("\033[15~" "Пустой архив")
             check.screen\step("\033" "check.zip")
             return: check.terminal\close()
+        imageStats:
+            if: Panels.folder\prepare("image_stats") = 0
+                return: 1
+            n :size_t 0U
+            data :@char (cast: (@char) c.tdefl_write_image_to_png_file_in_memory("\377\000\000\377\000\377\000\200\000\000\377\000" 3 1 4 @n))
+            if: data = 0
+                return: 1
+            ok :int check.file\write("Right/mix.png" data n)
+            c.free(data)
+            if: ok = 0 || Panels.file\put("Left/bad.jpg" "broken") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "mix.png")
+            check.screen\step("\033[B\t\033[B\033y\007сведения об изобр\t\r\r" "RGB 128, 128, 0")
+            check.line\has(0 "Полупрозрачных 1")
+            if: check.occurrences\count(0 "Ошибка декодирования") = 0
+                check.screen\step("" "Ошибка декодирования")
+            check.screen\step("\033OR" "Размер 3 × 1")
+            check.line\lacks(0 "Ошибка декодирования")
+            check.screen\step("\033" "Ошибка декодирования")
+            check.screen\step("\033" "mix.png")
+            Panels.expect\that(Panels.file\same("Left/bad.jpg" "broken") "Changed peer" "bad.jpg")
+            return: check.terminal\close()
         histogram:
             if: Panels.folder\prepare("histogram") = 0
                 return: 1
@@ -327,6 +349,8 @@ ExtraChecks:
     start:
         return: int
         run:
+            if: cases\imageStats()
+                return: 1
             if: cases\histogram()
                 return: 1
             if: cases\zipCheck()

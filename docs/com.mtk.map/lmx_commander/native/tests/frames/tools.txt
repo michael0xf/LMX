@@ -8,13 +8,13 @@ Left > Tools                                    /demo/Right
   5  Архивы ZIP
   6  Процессы
   7  SSH — Подключения
-  8  Гистограмма байтов
-  9  Проверка ZIP
- 10  JSON Lines
- 11  Контрольные суммы
- 12  Статистика текста
- 13  Навигатор XML
- 14  Сравнение байтов
- 15  Пакетная обработка фото
- 1 / 27  LMX Commander                           1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
+  8  Сведения об изображении
+  9  Гистограмма байтов
+ 10  Проверка ZIP
+ 11  JSON Lines
+ 12  Контрольные суммы
+ 13  Статистика текста
+ 14  Навигатор XML
+ 15  Сравнение байтов
+ 1 / 28  LMX Commander                           1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

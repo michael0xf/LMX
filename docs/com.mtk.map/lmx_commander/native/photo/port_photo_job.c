@@ -1,5 +1,6 @@
 #include "port_photo_job.h"
 #include <stdlib.h>
+#include "../gui/image.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -29,7 +30,8 @@ struct NcPhotoJob {
     unsigned char *input;
     int bytes, edge, format;
     NcPhoto *result;
-    int deferred;
+    int deferred, inspect;
+    NcPhotoStats stats;
     PhotoFlag state;
 };
 
@@ -50,9 +52,42 @@ static void photo_discard(NcPhotoJob *job) {
     free(job);
 }
 
+static void photo_measure(NcPhotoJob *job) {
+    unsigned *pixels = NULL;
+    int w, h;
+    if (!nc_image_decode(job->input, job->bytes, &pixels, &w, &h)) return;
+    NcPhotoStats *s = &job->stats;
+    unsigned long long r = 0, g = 0, b = 0;
+    /* The raster limit bounds w*h, but each sum can exceed 32 bits. */
+    for (int i = 0; i < w*h; ++i) {
+        if (!(i & 65535) && photo_read(&job->state) == PHOTO_CANCELLED) {
+            nc_image_free(pixels);
+            return;
+        }
+        unsigned p = pixels[i], alpha = p >> 24;
+        if (!alpha) { ++s->clear; continue; }
+        if (alpha == 255) ++s->opaque;
+        else ++s->partial;
+        r += (p >> 16) & 255;
+        g += (p >> 8) & 255;
+        b += p & 255;
+    }
+    nc_image_free(pixels);
+    s->w = w;
+    s->h = h;
+    int n = s->partial + s->opaque;
+    if (n) {
+        s->red = (int)((r + n/2) / n);
+        s->green = (int)((g + n/2) / n);
+        s->blue = (int)((b + n/2) / n);
+    }
+}
+
 static void photo_run(NcPhotoJob *job) {
-    if (photo_read(&job->state) == PHOTO_RUNNING)
-        job->result = nc_photo_convert(job->input, job->bytes, job->edge, job->format);
+    if (photo_read(&job->state) == PHOTO_RUNNING) {
+        if (job->inspect) photo_measure(job);
+        else job->result = nc_photo_convert(job->input, job->bytes, job->edge, job->format);
+    }
     free(job->input);
     photo_post(&photo_pending, 0);
     /* Whichever post happens second owns cleanup. After publishing READY
@@ -100,13 +135,14 @@ static int photo_submit(NcPhotoJob *job) {
     return 0;
 }
 
-NcPhotoJob *nc_ph_start(unsigned char *input, int bytes, int edge, int format) {
+static NcPhotoJob *photo_start(unsigned char *input, int bytes, int edge, int format, int inspect) {
     if (!input || bytes <= 0) {
         free(input);
         return NULL;
     }
     NcPhotoJob *job = (NcPhotoJob *)calloc(1, sizeof *job);
     if (job) {
+        job->inspect = inspect;
         job->input = input;
         job->bytes = bytes;
         job->edge = edge;
@@ -116,6 +152,19 @@ NcPhotoJob *nc_ph_start(unsigned char *input, int bytes, int edge, int format) {
     }
     free(input);
     return NULL;
+}
+
+NcPhotoJob *nc_ph_start(unsigned char *input, int bytes, int edge, int format) {
+    return photo_start(input, bytes, edge, format, 0);
+}
+
+NcPhotoJob *nc_ph_inspect(unsigned char *input, int bytes) {
+    return photo_start(input, bytes, 0, 0, 1);
+}
+
+NcPhotoStats *nc_ph_stats(NcPhotoJob *job) {
+    if (!nc_ph_ready(job) || !job->stats.w) return NULL;
+    return &job->stats;
 }
 
 int nc_ph_ready(NcPhotoJob *job) {

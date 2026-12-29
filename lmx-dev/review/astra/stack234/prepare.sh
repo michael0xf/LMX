@@ -32,7 +32,7 @@ if [[ "$table" != "$base" ]]; then
     cp -Rn "parts/$k/tests/." "tree/$k/tests/"
     cp -Rn "parts/$k/programs/." "tree/$k/programs/"
 fi
-(cd parts && git apply "$here/drivers.patch")
+(cd parts && git apply "$here/drivers.patch" && git apply "$here/start-asking.patch")
 printf '%s\n' "$table" > table.commit
 w="$out/parts/$w"
 m="$out/parts/$m"

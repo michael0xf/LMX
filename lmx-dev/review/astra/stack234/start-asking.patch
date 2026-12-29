@@ -1,0 +1,53 @@
+--- a/lmx-dev/review/astra/mail/base233/prepare.pl
++++ b/lmx-dev/review/astra/mail/base233/prepare.pl
+@@ -37,7 +37,11 @@
+ my %changed;
+ for my $path (sort keys %wanted) {
+     my @keys=keys %{$entries{$path} // {}};
+-    if ($non_run{$path}) {
++    # One text has both executable starts and a refused compact start.
++    # The diagnostic names the original launch method even in the converted driver.
++    my $asking = $path eq 'lmx-dev/kernel-3/programs/start_asking.lm2'
++        && @keys == 1 && $keys[0] eq '-';
++    if ($non_run{$path} && !$asking) {
+         print $log "$path\tunchanged\trefusal or special verdict\n";
+         next;
+     }
+@@ -63,7 +67,7 @@
+         open STDIN,'<',"$tree/$path" or die $!;
+         open STDOUT,'>',$dst or die $!;
+         open STDERR,'>',"$out/reason" or die $!;
+-        exec $^X,"$FindBin::Bin/migrate.pl",($entry eq '-' ? () : ($entry)) or die $!;
++        exec $^X,"$FindBin::Bin/migrate.pl",($asking ? ('--keep-book-start') : $entry eq '-' ? () : ($entry)) or die $!;
+     }
+     waitpid($pid,0);
+     if ($?) {
+--- a/lmx-dev/review/astra/mail/base233/migrate.pl
++++ b/lmx-dev/review/astra/mail/base233/migrate.pl
+@@ -13,6 +13,8 @@
+ $text =~ s/\r\n/\n/g;
+ die "driver name occupied\n" if $text =~ /^Acceptance(?:Launch|Driver|Relay):/m;
+ my $driver = template('driver');
++my $keep = @ARGV && $ARGV[0] eq '--keep-book-start';
++shift if $keep;
+ my $external = shift;
+ my $target = $external;
+ # The two executable roots in the table have no callable entry.
+@@ -45,6 +47,11 @@
+ $pattern =~ s/TARGET/(\\w+\\\\\\w+)/;
+ if ($method eq 'start' && $text =~ s/^$pattern\z//m) {
+     $target = $1;
++    if ($keep) {
++        die "expected BookDriver with its own start\n" unless $module eq 'BookDriver';
++        $driver =~ s/\bAcceptanceLaunch\b/BookDriver/g;
++        $keep = 0;
++    }
+     if ($pin) {
+         $driver =~ s/        child :/        native :int 0\n        if: native != 0\n            return: Probe\\run()\n        child :/;
+     }
+@@ -79,4 +86,5 @@
+ }
+ $driver =~ s/^AcceptanceLaunch\\start\(\)\n\z//m if defined $external;
+ $driver =~ s/TARGET/$target/g;
++die "expected the standard book driver\n" if $keep;
+ print "$text\n$driver";

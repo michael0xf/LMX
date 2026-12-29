@@ -306,6 +306,242 @@ t = swap(t, r'''                            return: Walk\state_structure_whole_t
 a = t.index("        state_structure_whole_to_int:\n")
 b = t.index("\n        ---\n", a)
 t = t[:a] + t[b + len("\n        ---\n"):]
+
+# ---------------------------------------------------------------- the initializer of an Array asks the same expansion (opus, 29 December): an item that stands for a
+# Structure is a row of its members, a written group or [...] is a row; rows are laid in order into one flat list, the rows even and the written extents agreeing
+LISTS = r'''        state_list_slot_to_int:
+            state :@WalkState
+            slot :@@
+            return: int
+            # 1 where a [...] or a group holds, at any depth, a name, a path or an element that stands for a Structure
+            structured:
+                arena :@KernelArena state\arena
+                kind :int Printer\arena_place\field(arena slot)
+                if: kind != Printer\field\group && kind != Printer\field\square
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    inner :int Printer\arena_place\field(arena cells + at)
+                    if: inner = Printer\field\group || (inner = Printer\field\square && Walk\state_list_slot_to_int\row(state cells + at) != 0)
+                        if: Walk\state_list_slot_to_int\structured(state cells + at) != 0
+                            return: 1
+                    else:
+                        if: inner != Printer\field\string_mark && inner != Printer\field\comment && Walk\state_many_to_ref_lmx\denoted(state cells + at) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+            # 1 where the cell is a row written as such: a group, or a [...] of its own (not an element `x[`)
+            row:
+                arena :@KernelArena state\arena
+                kind :int Printer\arena_place\field(arena slot)
+                if: kind = Printer\field\group
+                    return: 1
+                if: kind != Printer\field\square
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                return: (cast: (int) (word = 0 || length(word) = 1U))
+        ---
+        state_list_row_to_int:
+            state :@WalkState
+            slot :@@
+            structure :@KernelLmx
+            prefix :@LowerText
+            depth :size_t
+            widths :@size_t
+            leaf :@size_t
+            text :@LowerText
+            return: int
+            # one row, at depth: the members of structure (written `prefix\label`), or the items of the list at slot; its leaves are added to text, rows of one
+            # depth as long as each other (widths keeps the length + 1), a row holding rows alone or elements alone, every leaf at one depth
+            laid:
+                arena :@KernelArena state\arena
+                if: depth >= 8U
+                    return: Walk\state_form_to_int\note(state "array_element" "An element of an Array written in a list is not written yet in this position.")
+                size_t: count := 0U, rows := 0U
+                if: structure != 0
+                    k :size_t 0U
+                    while: k < length(structure)
+                        held :@ 0
+                        kind :int Walk\state_structure_member_to_int\labelled(state structure k (@held))
+                        k := k + 1U
+                        if: kind = 1
+                            continue
+                        if: kind != 0
+                            return: Walk\state_form_to_int\note(state "group_member" "A member of a group written without a label is not written yet.")
+                        label :@KernelLmx (cast: (@KernelLmx) held)
+                        path :@LowerText LowerOut\to_ref_text\new()
+                        if: path = 0
+                            return: 2
+                        if: LowerOut\text_bytes_count_to_int\add(path prefix\bytes prefix\used) != 0 || LowerOut\text_char_to_int\put(path '\\') != 0 || LowerOut\text_lmx_to_int\add(path label) != 0
+                            LowerOut\text_to_int\release(path)
+                            return: 2
+                        under :@KernelLmx Walk\state_structure_member_to_ref_lmx\nested(state structure label)
+                        outcome :int 0
+                        if: under != 0
+                            outcome := Walk\state_list_row_to_int\laid(state slot under path depth + 1U widths leaf text)
+                            rows := rows + 1U
+                        else:
+                            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_bytes_count_to_int\add(text path\bytes path\used) != 0
+                                outcome := 2
+                        LowerOut\text_to_int\release(path)
+                        if: outcome != 0
+                            return: outcome
+                        count := count + 1U
+                else:
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    cells :@@ (cast: (@@) holder\storage)
+                    minus :int 0
+                    at :size_t 0U
+                    while: at < length(holder)
+                        item :@@ cells + at
+                        at := at + 1U
+                        kind :int Printer\arena_place\field(arena item)
+                        if: kind = Printer\field\string_mark || kind = Printer\field\comment
+                            continue
+                        word :@KernelLmx Names\arena_slot\lookup(arena item)
+                        if: kind = Printer\field\atom && minus = 0 && word != 0 && Printer\arena_name_word\equals(arena word "-") != 0
+                            minus := 1
+                            continue
+                        outcome :int 0
+                        inner :@KernelLmx 0
+                        if: Walk\state_list_slot_to_int\row(state item) != 0
+                            outcome := Walk\state_list_row_to_int\laid(state item 0 prefix depth + 1U widths leaf text)
+                            rows := rows + 1U
+                        else:
+                            inner := Walk\state_many_to_ref_lmx\denoted(state item)
+                            if: inner != 0
+                                owner :@LowerText LowerOut\to_ref_text\new()
+                                if: owner = 0
+                                    return: 2
+                                if: Walk\state_owner_slot_text_to_int\written(state item owner) != 0
+                                    outcome := Walk\state_form_to_int\note(state "a Structure assigned whole by a path" 0)
+                                else:
+                                    outcome := Walk\state_list_row_to_int\laid(state item inner owner depth + 1U widths leaf text)
+                                LowerOut\text_to_int\release(owner)
+                                rows := rows + 1U
+                            else:
+                                if: LowerOut\text_char_to_int\put(text ' ') != 0 || (minus != 0 && LowerOut\text_char_to_int\put(text '-') != 0)
+                                    return: 2
+                                if: Walk\state_owner_slot_text_to_int\simple(state item (cast: (@LowerText) 0)) != 0
+                                    outcome := Walk\state_owner_slot_text_to_int\written(state item text)
+                                else:
+                                    spelled :@KernelLmx word
+                                    if: spelled = 0
+                                        spelled := Names\arena_address\lookup(arena (cast: (@) item@))
+                                    if: spelled = 0
+                                        return: Walk\state_form_to_int\note(state "array_element" "An element of an Array written in a list is not written yet in this position.")
+                                    outcome := LowerOut\text_lmx_to_int\add(text spelled)
+                        if: outcome != 0
+                            return: outcome
+                        minus := 0
+                        count := count + 1U
+                if: rows != 0U && rows != count
+                    return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: a row holds rows alone or elements alone")
+                if: count != 0U && rows = 0U
+                    if: leaf@ = 0U
+                        leaf@ := depth + 1U
+                    if: leaf@ != depth + 1U
+                        return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its rows differ")
+                width :@size_t widths + depth
+                if: width@ = 0U
+                    width@ := count + 1U
+                if: width@ != count + 1U
+                    return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its rows differ")
+                return: 0
+        ---
+        state_list_slot_to_ref_ref:
+            state :@WalkState
+            slot :@@
+            shape :@KernelLmx
+            return: @@
+            # the list of an Array of scalars as one flat list: slot itself where no item stands for a Structure; 0 where refused
+            flat:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\square || Walk\state_list_slot_to_int\row(state slot) = 0 || Walk\state_list_slot_to_int\structured(state slot) = 0
+                    return: slot
+                text :@LowerText LowerOut\to_ref_text\new()
+                widths :@size_t (cast: (@size_t) Memory\count_size\allocate(9U sizeof(size_t)))
+                size_t: leaf := 0U, at := 0U
+                if: text = 0 || widths = 0
+                    return: 0
+                while: at < 9U
+                    one :@size_t widths + at
+                    one@ := 0U
+                    at := at + 1U
+                made :@@ 0
+                if: LowerOut\text_char_to_int\put(text '[') = 0 && Walk\state_list_row_to_int\laid(state slot 0 (cast: (@LowerText) 0) 0U widths (@leaf) text) = 0
+                    fit :int 1
+                    rank :size_t length(shape)
+                    if: leaf > rank
+                        fit := 0
+                    # every axis above the leaves keeps its written extent; the last holds the product of the axes left
+                    at := 0U
+                    while: fit != 0 && leaf > 1U && at < leaf
+                        last :int (cast: (int) (at + 1U = leaf))
+                        size_t: wanted := 1U, axis := at
+                        known :int 1
+                        while: axis < rank && (last != 0 || axis = at)
+                            extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                            if: extent = 0 || Records\value\type_of(extent) != Types\arena_to_ref_lmx\size(arena)
+                                known := 0
+                            else:
+                                wanted := wanted * (cast: (@size_t) extent)@
+                            axis := axis + 1U
+                        got :@size_t widths + at
+                        if: known != 0 && got@ != wanted + 1U
+                            fit := 0
+                        at := at + 1U
+                    if: fit = 0
+                        Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                    else:
+                        graph :@KernelLmx 0
+                        detail :@char 0
+                        if: LowerOut\text_word_to_int\add(text "]\n") = 0
+                            if: Translator\arena_bytes_count_name_out_out_to_int\read(arena text\bytes text\used "group" @graph @detail) != 0
+                                graph := 0
+                            Memory\address\free(detail)
+                        if: graph != 0 && length(graph) != 0U
+                            made := (cast: (@@) graph\storage)
+                LowerOut\text_to_int\release(text)
+                Memory\address\free(widths)
+                return: made
+        ---
+'''
+t = swap(t, r'''        state_array_list_to_int:
+            state :@WalkState
+''', LISTS + r'''        state_array_list_to_int:
+            state :@WalkState
+''')
+# the translator: the declaration of a local Array and the list of an assignment (and of a field)
+t = swap(t, r'''                fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: element = 0 || shape = 0 || length(shape) = 0U
+                    return: Walk\state_form_to_int\note(state "array_form" "This form of Array declaration is not written yet.")
+''', r'''                fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: element = 0 || shape = 0 || length(shape) = 0U
+                    return: Walk\state_form_to_int\note(state "array_form" "This form of Array declaration is not written yet.")
+                if: square != 0 && Walk\arena_type_to_int\structure(arena element) = 0 && Walk\arena_type_to_int\pointer(arena element) = 0
+                    square := Walk\state_list_slot_to_ref_ref\flat(state square shape)
+                    if: square = 0
+                        return: 1
+''')
+t = swap(t, r'''                holder :@KernelLmx (cast: (@KernelLmx) value@)
+                cells :@@ (cast: (@@) holder\storage)
+                size_t: at := 0U, count := 0U
+                base :size_t state\array_serial + 1U
+''', r'''                value := Walk\state_list_slot_to_ref_ref\flat(state value shape)
+                if: value = 0
+                    return: 1
+                holder :@KernelLmx (cast: (@KernelLmx) value@)
+                cells :@@ (cast: (@@) holder\storage)
+                size_t: at := 0U, count := 0U
+                base :size_t state\array_serial + 1U
+''')
 write(p, t, crlf)
 
 # ---------------------------------------------------------------- the interpreter
@@ -554,6 +790,24 @@ t = cut(t, r'''                if: of_record = Types\arena_to_ref_lmx\structure(
 ''', r'''                copied_over :int 0
 ''', r'''                if: of_record = Types\arena_to_ref_lmx\structure(arena) && Interpreter\state_slot_to_int\subscript(state cells) != 0
                     return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
+''')
+t = swap(t, r'''            listed:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                count :size_t length(holder)
+                element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state type)
+''', r'''            listed:
+                arena :@KernelArena state\arena
+                # an item that stands for a Structure is a row of its members: the list laid flat, the same expansion as the group assignment
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: Interpreter\flows\memory
+                laid :@@ Walk\state_list_slot_to_ref_ref\flat(walking slot Interpreter\state_type_to_ref_lmx\shape(state type))
+                if: laid = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                holder :@KernelLmx (cast: (@KernelLmx) laid@)
+                count :size_t length(holder)
+                element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state type)
 ''')
 write(p, t, crlf)
 print("laid: a Structure's name stands for its group on both roads; the whole-Structure branches left")

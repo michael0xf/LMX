@@ -295,9 +295,9 @@ When an operation accepts one name, the entire string value forms one key: for e
 <a id="primitive-declaration-is-the-element"></a>
 ### 3.5. Single records and declaration groups
 
-A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the arena's `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
+A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the common `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
 
-The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
 
 The complete computation in `x :int f()` is retained. Reading its source record through an [explicit path](#path-reads-no-execution) does not itself run `f()`. An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails; a formal record without a default is not a finished value.
 
@@ -905,7 +905,7 @@ Distinct same-name declarations retain separate places in DATA and CODE. A frame
 
 With DATA `int: a b`, CODE `fresh :int 5` introduces a separate local fresh. With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous. `return: int` describes the result type. Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.
 
-A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached. The initial value of a declared place is not such an atom: `a :int b` holds an expression with a variable, which is evaluated when the value is needed, with the DATA of the call complete, so `b` may be declared below.
+A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
 
 <a id="reference-atoms"></a>
 A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available. An unresolved word does not retroactively become a reference because a matching declaration later appears.
@@ -2410,7 +2410,7 @@ Lexical links and field order are stored in the graph itself. Changing `parent` 
 
 ### 13.7. Names, storage slots and moving a field
 
-A system method can obtain a name from a known value address through the value-address-to-name table of the arena that holds the value. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
+A system method can obtain a name from a known value address through the common value-address-to-name table. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
 
 What does `ptr` name in `ptr :@Struct @Struct`? The name `ptr` belongs to the address of the pointer variable’s value. The name `Struct` belongs to the address of the target body. These addresses differ. Two pointers with different names may point to the same target. A named pointer element of a dense array likewise carries its name at the element’s own address.
 
@@ -3176,7 +3176,7 @@ Outgoing letters remain staged during a turn. A successful boundary publishes th
 <a id="lifecycle"></a>
 ### 15.9. Completion and supervision
 
-For an executing Message, user code sets `success`. The system does so in one case: a Thread that ends because its main algorithm came to its end, with no failure, ends with `success = 1`. The root of a program ends so. The system never resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
+For an executing Message, only user code sets `success`. The system neither sets it to 1 nor resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
 
 An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.
 

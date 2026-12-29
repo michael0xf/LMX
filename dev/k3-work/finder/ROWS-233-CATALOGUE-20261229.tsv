@@ -1,0 +1,10 @@
+part	folder_or_file	file_of_rows	rows	columns	duplicates_with_base232_names	program_files_missing	note
+1 fifth emit_storage, steady	dev/k3-work/fifth/	MISSING (folder not in the repository)	0	—	—	—	not found on disk or in git
+2 coder tables_three	dev/k3-work/coder/	dev/k3-work/coder/ACCEPTANCE-ROWS.tsv (exists; tables_three not separated)	not counted	—	not counted	not counted	found only the general coder file and apply_tables_three.py
+3 mac-opus execution-roots	dev/k3-work/mac-opus/	MISSING	0	—	—	—	not found
+4 examples group-expand	dev/k3-work/examples/group-expand/	folder exists: 17 files, no .tsv rows file found	0 tsv rows	—	—	not checked	the 17 files were not read
+5 mac-numbers rowstore	dev/k3-work/mac-numbers/rowstore/	folder exists: 1 file; no .tsv	0 tsv rows	—	—	not checked	—
+6a haiku book-rows round2 ACCEPTANCE-ROWS.tsv	dev/k3-work/haiku/book-rows/round2/ACCEPTANCE-ROWS.tsv	yes	49 (header says 46)	name, road, file, entry, expected (comment header)	0 by name	not checked	—
+6b haiku conv-rows ROWS.tsv	dev/k3-work/haiku/conv-rows/ROWS.tsv	yes	15	name, road, file, entry, expected	0 by name	not checked	—
+6c haiku type-at-rows ROWS.tsv	dev/k3-work/haiku/type-at-rows/ROWS.tsv	yes	17	name, road, file, entry, expected	0 by name	not checked	—
+7 mac-haiku divergences-17 ROWS-233.tsv (a0571e379)	dev/k3-work/mac-haiku/divergences-17/ROWS-233.tsv	yes	7	row_233, id, file, entry, expected, status_in_232, book_phrase, note	0 by name	not checked	—

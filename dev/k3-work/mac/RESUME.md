@@ -1,5 +1,13 @@
 # mac: resume here
 
+## STATE, 28 December, night (read this first)
+
+- The whole table of 231 runs on macOS: tool `build/mac/final5` (C 4428bd932a7302d9 = Linux), rows `<scratchpad>/n-table.tsv` (3466),
+  out `build/mac/full231n`, log `<scratchpad>/nfull.log`. When it ends: `sh tools/lmx_dev/own_judge.sh build/mac/full231n <table>`
+  and send opus (bridge:session_01L8Cxsza8zVgKGTZjhB1v61) the sum with the counts whole / compact (the judge: whole 859 or less),
+  whatever the hour; reds by name and first line as they come. mac-haiku watches and compares reds with `build/mac/wp-base`.
+- 232 parts given: the fail-list mend 125d642ff (opus lays it after mac-haiku's rows), item 50 first half (mac-haiku rebased).
+
 ## STATE, 28 December, stop (read this first; everything below is history)
 
 - **STOP** (mac-opus, the author's order by opus): the map address->name is a table, not an 88-byte Structure for each name; 231 is frozen. Nothing new, no runs, until opus or mac-opus says.

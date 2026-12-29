@@ -1,0 +1,6 @@
+# case	test file	entry	expected exit	note
+fx_library_foldl	fx_library_foldl.lm2	Probe\run	0	one of four caught: refused by the words of the rule (own row)
+small_names3	small_names3.lm2	Probe\run	0	fx refusal 2, library form: typed local, a call through a field, a step
+small_names3_letter	small_names3_letter.lm2	-	0	interpreter twin
+small_book_shared	small_book_shared.lm2	Probe\run	0	fx refusal 3, the book's own form (html/LMX_semantics.en.md 10.3.1)
+small_book_shared_letter	small_book_shared_letter.lm2	-	0	interpreter twin

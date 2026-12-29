@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+small_names2	small_names2.lm2	Probe\run	0	fx refusal 2, one level
+small_names2_letter	small_names2_letter.lm2	-	0	interpreter twin
+small_names2_bound	small_names2_bound.lm2	Probe\run	4	control, result bound first (returns 4)
+small_names2_bound_letter	small_names2_bound_letter.lm2	-	4	interpreter twin of the control
+small_count2	small_count2.lm2	Probe\run	0	fx refusal 3, the Probe catches every name
+small_count2_letter	small_count2_letter.lm2	-	0	interpreter twin

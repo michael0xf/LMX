@@ -1,0 +1,7 @@
+# prepare: program af79e83b0e8d5bea (prepare program af79e83b0e8d5bea kept (key 2bebf696ea357de8, built by the given tool); table 1 s)
+small_count2	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. Bad
+small_count2_letter	FAIL exit 99, expected 0
+small_names2	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the result names
+small_names2_bound	PASS
+small_names2_bound_letter	FAIL exit 126, expected 4
+small_names2_letter	FAIL exit 126, expected 0

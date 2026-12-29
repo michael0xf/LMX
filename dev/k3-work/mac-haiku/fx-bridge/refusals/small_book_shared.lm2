@@ -1,0 +1,24 @@
+# fx verdict for refusal 3, the book's own form (mac-haiku): html/LMX_semantics.en.md 10.3.1 stores a finite list once as a group of bare names
+# (SharedFailures: Missing, Invalid) and a consumer writes `throws: copy(@SharedFailures)`.
+SharedFailures:
+    Missing
+    Invalid
+Fail:
+    return: int
+    run:
+        throws: copy(@SharedFailures)
+        throw: Missing()
+        return: 1
+Probe:
+    return: int
+    run:
+        int: got := 0
+        ---
+            x :int Fail\run()
+            got := x
+            catch:
+                Missing:
+                    got := 99
+                Invalid:
+                    got := 98
+        return: got

@@ -297,6 +297,9 @@ ed('interpreter.lm2',[('''            # merge of several sources: each computed 
                 cells :@@ (cast: (@@) node\\storage)
                 at :size_t 0U
                 while: at < length(node)
+                    # the translator refuses it by the same words: never the cell of the declaration in the place of its value
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\group && Walk\\state_node_to_int_source\\computed(Interpreter\\state_to_ref_WalkState\\asked(state) (cast: (@KernelLmx) cells[at])) != 0
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a computed field of a group inside a written group")
                     if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\declaration
                         holder :@KernelLmx (cast: (@KernelLmx) cells[at])
                         called :@KernelLmx 0

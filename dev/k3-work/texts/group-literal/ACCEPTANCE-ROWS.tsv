@@ -3,3 +3,5 @@ merge_literal_computed	../programs/merge_literal_computed.lm2	Probe\run	79	own: 
 copy_literal	../programs/copy_literal.lm2	Probe\run	175	own: a Structure with a record of its own at each run
 group_two_threads	../programs/group_two_threads.lm2	Probe\turn	40	own: two Threads compute a field of a written group at once
 group_text_field	../programs/group_text_field.lm2	Probe\run	127	own: a text and a computed fraction in a written group
+group_inner_computed	../programs/group_inner_computed.lm2	Probe\run	refused:15 a computed field of a group inside a written group	own: refused by words, on both roads
+group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an inner group is made anew too

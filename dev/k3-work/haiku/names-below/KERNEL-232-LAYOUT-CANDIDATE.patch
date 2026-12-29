@@ -1,0 +1,488 @@
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -118,67 +118,15 @@
+             next :@@
+         # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
+         # when the source is read
+-        P0Document:
+-            arena :@KernelArena, scratch :@KernelArena
+-            source :@char
+-            source_length :size_t
+-            code :int
+-            line :size_t, column :size_t
+-            message :@char
+-            root :@KernelLmx
+         # the one-pass reader (kernel/reader.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, section 10): the whole text and where the pass stands in it, the list on
+         # top of the stack of open lists, the columns that made the levels (a deeper indent makes one level whatever its width; a bracket's levels begin after its own),
+         # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)
+-        ReadState:
+-            text :@char, end :size_t
+-            at :size_t, line :size_t
+-            arena :@KernelArena, scratch :@KernelArena
+-            open :@ReadList
+-            # the rules of the operations: one OperationList that holds the table of the signs, the names and the absent TYPE, copied for each list that opens, and the one empty
+-            # Structure that stands for a list in the list below until the list closes
+-            template :@OperationList
+-            hold :@KernelLmx
+-            columns :@size_t, column_count :size_t, column_room :size_t
+-            # the level of the last item or marker line, and whether one stands (a blank line clears it): a line goes at most one level deeper than that line (LMX P0 item line)
+-            has_last :size_t, last_level :size_t
+-            code :int, fault :size_t, message :@char
+-            # where the opening sign of the bracket that a refusal names stands, plus one (a blank line inside a bracket points at the blank line and names that sign), 0 where none
+-            opener :size_t
+-            # the level of the block text that was the last item, plus one, 0 where the last item was none: the marks of a line that no item follows stay in its block
+-            block_level :size_t
+-            # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
+-            users :@@KernelLmx, user_count :size_t
+         # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
+         # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
+         # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
+         # value that stands for it, the operation that holds that place or none for a root, and the position in it), the line it was opened on (a Frame opened on the line being read is a short form) and
+         # whether the line had fields after its colon (the later lines are then one anonymous Structure); of a bracket, the sign it waits for; and whether something stands
+         # since the last separator (a comma where nothing does keeps a skipped position); and whether the body is the tail of a single declaration (`x :int 5`), which a comma ends
+-        ReadList:
+-            below :@ReadList
+-            kind :int, closer :char
+-            head :@KernelLmx
+-            level :size_t
+-            # of a bracket, where its opening sign stands (the later lines of the bracket stay deeper than the line it opened on, which the sign's place gives back)
+-            opened :size_t
+-            ops :@OperationList
+-            place :@, pholder :@KernelLmx, pindex :size_t
+-            line :size_t
+-            tail :int, mark :int, declared :int, square :int
+-            # 1 for the group of a depth modifier: it is no field of the list below, it waits there for its operation
+-            modifier :int
+-            # of a matrix operation with arguments: 1 while the list after `op:` is read (every sign is a cell), 2 in its settings behind the `;`; where the `)` of
+-            # `[op(args)]` stands, 0 for none; the cells of the arguments once the settings began
+-            args :int, skip :size_t, cells :@KernelLmx
+-            # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
+-            marks :@size_t, mark_count :size_t, mark_room :size_t
+-            # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
+-            outer_columns :@size_t, outer_count :size_t, outer_room :size_t
+-            # the anonymous Structure that a marker (a fence of dashes, a line of level dots) opened: a text after the marker belongs in it (LMX_grammar 1.4.3)
+-            of_marker :int
+-            # the level a marker (a fence of dashes, a line of level dots) compares with: `level`, but a head that stands under a head on the same line counts
+-            # one deeper than that head, while the lines take both at one level (LMX_grammar :310, the innermost open head)
+-            depth :size_t
+         # THE TEXT DOOR (kernel/door.lm2): a document that came whole, on the heap, and the queue of them between the lane that reads the input and the owner; `text` to `held` are the reading lane's alone: the
+         # document that is gathered, and the length of its name (0: its first line begins no block)
+         DoorDocument:
+@@ -231,7 +179,7 @@
+             next :@ExchangeLeaving
+             letter :@KernelLmx
+             to :@KernelLmx
+-            donor :@KernelArena
++            donor :@\KernelArena
+         # an `ask` that is being formed: its letter's arena, the recipient, the names and the actuals laid so far; `failed` once memory was short, and then it is not sent
+         # the parts of a `post:` as they stand in the graph of the program, 0 for one that is not written
+         PostParts:
+@@ -239,22 +187,6 @@
+             losses :@KernelLmx, catches :@KernelLmx, lates :@KernelLmx, limits :@KernelLmx
+             # the asks that the interpreter has formed and not sent yet, in their order (ExchangeAsk)
+             formed :@, formed_last :@
+-        ExchangeAsk:
+-            donor :@KernelArena
+-            # Lazily opened for one letter, closed at the last actual.
+-            transfer :@KernelLmx
+-            to :@KernelLmx
+-            path :@KernelLmx
+-            inputs :@KernelLmx
+-            # a handler of the post itself, in the graph of the program: called in place of a path
+-            handler :@KernelLmx
+-            # the method of an answer of a translated Structure, which stands in no tree of the Thread: by its own address
+-            node :@KernelLmx
+-            named :size_t, given :size_t
+-            failed :int
+-            # 1 for a call of `undelivered:`
+-            lost :int
+-            next :@
+         KernelChunk:
+             next :@KernelChunk
+             capacity :size_t, used :size_t
+@@ -386,6 +318,30 @@
+             memo :@
+             # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
+             listed :@
++        ExchangeAsk:
++            donor :@KernelArena
++            # Lazily opened for one letter, closed at the last actual.
++            transfer :@KernelLmx
++            to :@KernelLmx
++            path :@KernelLmx
++            inputs :@KernelLmx
++            # a handler of the post itself, in the graph of the program: called in place of a path
++            handler :@KernelLmx
++            # the method of an answer of a translated Structure, which stands in no tree of the Thread: by its own address
++            node :@KernelLmx
++            named :size_t, given :size_t
++            failed :int
++            # 1 for a call of `undelivered:`
++            lost :int
++            next :@
++        P0Document:
++            arena :@KernelArena, scratch :@KernelArena
++            source :@char
++            source_length :size_t
++            code :int
++            line :size_t, column :size_t
++            message :@char
++            root :@KernelLmx
+         # the pairs (list, value) of a walk's lists, by address: linear probing in 2 * room words, at least a quarter of the places empty
+         KernelSeen:
+             pairs :@@
+@@ -703,21 +659,6 @@
+             # the group of the depth modifier of this operation or call, or 0
+             depth :@@
+         # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
+-        WriterState:
+-            # not 0 where the Structure written is a view of the root's cells: the root that paths are written from and that the view's children have for parent
+-            of_root :@KernelLmx
+-            # 1 where the text written is that of a saved graph (sys.toLmx): a Structure nested elsewhere is then written as the mention of it
+-            saved :int
+-            # the room of the two chains of a path, made as deep as the deepest asked (writer.lm2 pathed)
+-            chain :@@KernelLmx
+-            chain_room :size_t
+-            page :@PrinterState
+-            forms :@WriterForm
+-            count :size_t, room :size_t
+-            walk :@GraphWalkState
+-            signs :@OperationList
+-            # the depth group of the form that begins now
+-            pending :@@
+         # a table of the addresses a tool met (kernel/graph_tool.lm2): each once, in the order of its first meeting, and the table that finds one
+         # (the number of an address and one; 0 an empty place)
+         AddressTableFields:
+@@ -927,119 +868,6 @@
+         InitialPlace:
+             cell :@@
+             outer :@InitialPlace
+-        InterpreterState:
+-            # 1 where the first method of the run is that of a letter
+-            lettered :int
+-            # the declarations whose first values are being computed, and 1 once two of them need each other
+-            declaring :@InitialPlace
+-            cycled :int
+-            arena :@KernelArena
+-            # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
+-            stepped_to :@KernelLmx
+-            # the name that the statement about to run takes for its region (a loop or a `retryable:` block reads it at its entry and clears it), and the name of a transfer with
+-            # a label on its way out to the region of that name (LMX_semantics #transfer-labels)
+-            region_label :@KernelLmx
+-            flow_label :@KernelLmx
+-            # `yield` (LMX_semantics #suspension): the list that the statement which suspends the running activation stands in and its number there; the list and the number
+-            # that an activation which goes on is led to, 0 once it is reached; and the `yield` that was last asked whether the slice writes it
+-            yield_list :@KernelLmx
+-            yield_at :size_t
+-            seek_list :@KernelLmx
+-            seek_at :size_t
+-            # the block that is run as the rest of a scope after a `finally:`: it does not handle the leaps of a loop itself
+-            tail_list :@KernelLmx
+-            yield_checked :@@
+-            # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
+-            library_rule :@char
+-            # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
+-            age :size_t
+-            # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
+-            own_top :@KernelLmx
+-            # the code handed to inputs: an entry a pair, the cell and the frame it was written in; one for each pair
+-            codes :@@
+-            codes_count :size_t, codes_room :size_t
+-            # a `return` in a piece: the frame of the method it is written in, and the value it leaves with, carried out to that frame
+-            supplied_to :@InterpreterFrame
+-            # while a method runs a held declaration: the frame where it is written, and the frame of the method that runs it, which takes the place it declares
+-            declare_from :@InterpreterFrame
+-            # the frame of the method that runs a piece now: its joined places are seen by the piece
+-            joining :@InterpreterFrame
+-            declare_into :@InterpreterFrame
+-            supplied :@StaticValue
+-            # the cell of the statement of the root's frame that runs now (LMX_semantics 17.1; docs/DECISIONS.md#root-exit-value): the statements loop sets it for every
+-            # statement run in that frame, in whatever block it stands, and the statement form copies a call's or an expression's answer into the result when the cell
+-            # is this one; 0 when no root statement runs; set by the statements loop only
+-            root_statement :@@
+-            # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
+-            skip_to :@InterpreterFrame
+-            # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
+-            system_end :size_t
+-            # that Thread itself: whether it still runs is asked between the statements
+-            began :@KernelLmx
+-            # 1 where this run was begun by machine code that another run called: the caller of its first activation is not known to it
+-            within :int
+-            # 1 where the method entered last is a procedure of the root: the words of a value taken from it say so
+-            root_procedure :int
+-            # how many links the frames of the run hold now
+-            linked :size_t
+-            heads :@InterpreterHead
+-            outers :@InterpreterOuter
+-            head_count :size_t, head_room :size_t
+-            list :@OperationList
+-            frame :@InterpreterFrame
+-            # the assignments inside the actuals of the calls being made that give an input of the callee: the cell, the place of the input's value, its mark
+-            received_cells :@@
+-            received_into :@size_t
+-            received_marks :@@
+-            received_count :size_t
+-            result :@StaticValue
+-            rule :@char
+-            # the value an expression was just computed to, the stack of operand and argument values (its Array, its room and its top), and whether the last `if:` was taken
+-            answer :@StaticValue
+-            values :@StaticValue
+-            room :size_t
+-            top :size_t
+-            taken :int
+-            margin :size_t
+-            # the slot of the place the last target named, 0 where the target was reached through a pointer
+-            aimed_at :@@
+-            # the slot of an entry that an index took last, `p[i]`: an assignment asks whether its place is one
+-            entered_at :@byte
+-            # 1 while the value path of an assignment inside an expression asks for the value it writes; the assignment clears it on entry and sets 2 when it has stored and loaded that value
+-            wanted :int
+-            # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
+-            path_base :@KernelLmx
+-            # the Structure whose field the last target by a path named, 0 for any other target: a store asks whether it is immutable
+-            stored_into :@KernelLmx
+-            # for const: the write cells already asked about, pairs of cell and answer, 1024 of them, found by the cell's address; 0 until the first
+-            bound_cells :@@
+-            # for throws: the method whose statements run, and the calls already asked about, triples of block, callee and answer
+-            running_method :@KernelLmx
+-            # the Structure whose elements the next call takes as its actuals, `args` of `call` and `dispatch`: a record of it, `x :int 3`, is the value of x and no declaration handed over
+-            material :@KernelLmx
+-            asked_calls :@@
+-            # the collections of the arena when the table was last cleared
+-            asked_at :size_t
+-            # the block whose statements run, 0 outside one: a name asked of the walk is looked for from here
+-            running_block :@KernelLmx
+-            # the block (or the method) of which it was last asked whether an `import:` line stands in it or in a level above it, and the answer
+-            import_block :@KernelLmx
+-            import_told :int
+-            # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
+-            names :@WalkState
+-            # the record that a write or a dereference found
+-            target :@byte
+-            # the TYPE of the record at target where the record itself does not say it: an element of an Array stands inside the Array's storage, with no TYPE of its own
+-            # before it. 0 where the record's own TYPE is meant
+-            aimed_type :@KernelLmx
+-            # the name of the failure that is on its way to its handler
+-            thrown :@KernelLmx
+-            # the words of the rule that raised the implicit failure `interpreter`, 0 where none did: a failure that no catch takes ends with them (LMX_semantics :1852)
+-            failure_rule :@char
+-            # more than 0 while the actions after a stop run: the walk does not ask again whether its Thread runs
+-            holding :int
+-            # the values it carries, in their order
+-            payload :@StaticValue, payload_count :size_t
+         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
+         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
+         InterpreterFrame:
+@@ -1059,7 +887,7 @@
+             # the frame that made this activation, 0 for the first one of a run. No ordinary look-up of a name reads it: only `context:` does (LMX_semantics 17.3)
+             caller :@InterpreterFrame
+             # the caller's places that the names of this activation stand for: names declared with `context:` above its group (LMX_semantics 17.3.3)
+-            links :@InterpreterLink
++            links :@\InterpreterLink
+             # how many places of outer levels stand here under a name of their own, for this activation declares the name itself
+             aside :int
+             # the places, by their number, that a held declaration declared in this frame
+@@ -1125,6 +953,65 @@
+             linear :int
+             # the row of every head that a registered user operator wrote (a path `P\m`): the highest expression priority, left to right
+             user_row :@ExpressionSign
++        WriterState:
++            # not 0 where the Structure written is a view of the root's cells: the root that paths are written from and that the view's children have for parent
++            of_root :@KernelLmx
++            # 1 where the text written is that of a saved graph (sys.toLmx): a Structure nested elsewhere is then written as the mention of it
++            saved :int
++            # the room of the two chains of a path, made as deep as the deepest asked (writer.lm2 pathed)
++            chain :@@KernelLmx
++            chain_room :size_t
++            page :@PrinterState
++            forms :@WriterForm
++            count :size_t, room :size_t
++            walk :@GraphWalkState
++            signs :@OperationList
++            # the depth group of the form that begins now
++            pending :@@
++        ReadList:
++            below :@ReadList
++            kind :int, closer :char
++            head :@KernelLmx
++            level :size_t
++            # of a bracket, where its opening sign stands (the later lines of the bracket stay deeper than the line it opened on, which the sign's place gives back)
++            opened :size_t
++            ops :@OperationList
++            place :@, pholder :@KernelLmx, pindex :size_t
++            line :size_t
++            tail :int, mark :int, declared :int, square :int
++            # 1 for the group of a depth modifier: it is no field of the list below, it waits there for its operation
++            modifier :int
++            # of a matrix operation with arguments: 1 while the list after `op:` is read (every sign is a cell), 2 in its settings behind the `;`; where the `)` of
++            # `[op(args)]` stands, 0 for none; the cells of the arguments once the settings began
++            args :int, skip :size_t, cells :@KernelLmx
++            # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
++            marks :@size_t, mark_count :size_t, mark_room :size_t
++            # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
++            outer_columns :@size_t, outer_count :size_t, outer_room :size_t
++            # the anonymous Structure that a marker (a fence of dashes, a line of level dots) opened: a text after the marker belongs in it (LMX_grammar 1.4.3)
++            of_marker :int
++            # the level a marker (a fence of dashes, a line of level dots) compares with: `level`, but a head that stands under a head on the same line counts
++            # one deeper than that head, while the lines take both at one level (LMX_grammar :310, the innermost open head)
++            depth :size_t
++        ReadState:
++            text :@char, end :size_t
++            at :size_t, line :size_t
++            arena :@KernelArena, scratch :@KernelArena
++            open :@ReadList
++            # the rules of the operations: one OperationList that holds the table of the signs, the names and the absent TYPE, copied for each list that opens, and the one empty
++            # Structure that stands for a list in the list below until the list closes
++            template :@OperationList
++            hold :@KernelLmx
++            columns :@size_t, column_count :size_t, column_room :size_t
++            # the level of the last item or marker line, and whether one stands (a blank line clears it): a line goes at most one level deeper than that line (LMX P0 item line)
++            has_last :size_t, last_level :size_t
++            code :int, fault :size_t, message :@char
++            # where the opening sign of the bracket that a refusal names stands, plus one (a blank line inside a bracket points at the blank line and names that sign), 0 where none
++            opener :size_t
++            # the level of the block text that was the last item, plus one, 0 where the last item was none: the marks of a line that no item follows stay in its block
++            block_level :size_t
++            # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
++            users :@@KernelLmx, user_count :size_t
+         # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
+         # node is: a value, or a TYPE written as an operand (Expression sorts)
+         WalkType:
+@@ -1338,6 +1225,12 @@
+             rule :@char
+             # the common TYPE that a row of the table gave; the name of the TYPE that has none beside `decimal`, for the refusal to name both
+             common :@KernelLmx, other :@KernelLmx
++        # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
++        # short once
++        LowerText:
++            bytes :@char
++            used :size_t, room :size_t
++            failed :int
+         WalkState:
+             arena :@KernelArena
+             # the two methods of the kernel's library that a path through the graph calls (walk.lm2 state_text_to_ref_lmx owner_step): the root they were
+@@ -1914,11 +1807,118 @@
+             form_sentence :@char
+             # the rule of Typing that gave the last TYPE, in words (the node that was typed last is the root of the expression, whose rule this is)
+             rule :@char
+-        # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
+-        # short once
+-        LowerText:
+-            bytes :@char
+-            used :size_t, room :size_t
+-            failed :int
++        InterpreterState:
++            # 1 where the first method of the run is that of a letter
++            lettered :int
++            # the declarations whose first values are being computed, and 1 once two of them need each other
++            declaring :@InitialPlace
++            cycled :int
++            arena :@KernelArena
++            # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
++            stepped_to :@KernelLmx
++            # the name that the statement about to run takes for its region (a loop or a `retryable:` block reads it at its entry and clears it), and the name of a transfer with
++            # a label on its way out to the region of that name (LMX_semantics #transfer-labels)
++            region_label :@KernelLmx
++            flow_label :@KernelLmx
++            # `yield` (LMX_semantics #suspension): the list that the statement which suspends the running activation stands in and its number there; the list and the number
++            # that an activation which goes on is led to, 0 once it is reached; and the `yield` that was last asked whether the slice writes it
++            yield_list :@KernelLmx
++            yield_at :size_t
++            seek_list :@KernelLmx
++            seek_at :size_t
++            # the block that is run as the rest of a scope after a `finally:`: it does not handle the leaps of a loop itself
++            tail_list :@KernelLmx
++            yield_checked :@@
++            # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
++            library_rule :@char
++            # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
++            age :size_t
++            # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
++            own_top :@KernelLmx
++            # the code handed to inputs: an entry a pair, the cell and the frame it was written in; one for each pair
++            codes :@@
++            codes_count :size_t, codes_room :size_t
++            # a `return` in a piece: the frame of the method it is written in, and the value it leaves with, carried out to that frame
++            supplied_to :@InterpreterFrame
++            # while a method runs a held declaration: the frame where it is written, and the frame of the method that runs it, which takes the place it declares
++            declare_from :@InterpreterFrame
++            # the frame of the method that runs a piece now: its joined places are seen by the piece
++            joining :@InterpreterFrame
++            declare_into :@InterpreterFrame
++            supplied :@StaticValue
++            # the cell of the statement of the root's frame that runs now (LMX_semantics 17.1; docs/DECISIONS.md#root-exit-value): the statements loop sets it for every
++            # statement run in that frame, in whatever block it stands, and the statement form copies a call's or an expression's answer into the result when the cell
++            # is this one; 0 when no root statement runs; set by the statements loop only
++            root_statement :@@
++            # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
++            skip_to :@InterpreterFrame
++            # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
++            system_end :size_t
++            # that Thread itself: whether it still runs is asked between the statements
++            began :@KernelLmx
++            # 1 where this run was begun by machine code that another run called: the caller of its first activation is not known to it
++            within :int
++            # 1 where the method entered last is a procedure of the root: the words of a value taken from it say so
++            root_procedure :int
++            # how many links the frames of the run hold now
++            linked :size_t
++            heads :@InterpreterHead
++            outers :@InterpreterOuter
++            head_count :size_t, head_room :size_t
++            list :@OperationList
++            frame :@InterpreterFrame
++            # the assignments inside the actuals of the calls being made that give an input of the callee: the cell, the place of the input's value, its mark
++            received_cells :@@
++            received_into :@size_t
++            received_marks :@@
++            received_count :size_t
++            result :@StaticValue
++            rule :@char
++            # the value an expression was just computed to, the stack of operand and argument values (its Array, its room and its top), and whether the last `if:` was taken
++            answer :@StaticValue
++            values :@StaticValue
++            room :size_t
++            top :size_t
++            taken :int
++            margin :size_t
++            # the slot of the place the last target named, 0 where the target was reached through a pointer
++            aimed_at :@@
++            # the slot of an entry that an index took last, `p[i]`: an assignment asks whether its place is one
++            entered_at :@byte
++            # 1 while the value path of an assignment inside an expression asks for the value it writes; the assignment clears it on entry and sets 2 when it has stored and loaded that value
++            wanted :int
++            # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
++            path_base :@KernelLmx
++            # the Structure whose field the last target by a path named, 0 for any other target: a store asks whether it is immutable
++            stored_into :@KernelLmx
++            # for const: the write cells already asked about, pairs of cell and answer, 1024 of them, found by the cell's address; 0 until the first
++            bound_cells :@@
++            # for throws: the method whose statements run, and the calls already asked about, triples of block, callee and answer
++            running_method :@KernelLmx
++            # the Structure whose elements the next call takes as its actuals, `args` of `call` and `dispatch`: a record of it, `x :int 3`, is the value of x and no declaration handed over
++            material :@KernelLmx
++            asked_calls :@@
++            # the collections of the arena when the table was last cleared
++            asked_at :size_t
++            # the block whose statements run, 0 outside one: a name asked of the walk is looked for from here
++            running_block :@KernelLmx
++            # the block (or the method) of which it was last asked whether an `import:` line stands in it or in a level above it, and the answer
++            import_block :@KernelLmx
++            import_told :int
++            # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
++            names :@WalkState
++            # the record that a write or a dereference found
++            target :@byte
++            # the TYPE of the record at target where the record itself does not say it: an element of an Array stands inside the Array's storage, with no TYPE of its own
++            # before it. 0 where the record's own TYPE is meant
++            aimed_type :@KernelLmx
++            # the name of the failure that is on its way to its handler
++            thrown :@KernelLmx
++            # the words of the rule that raised the implicit failure `interpreter`, 0 where none did: a failure that no catch takes ends with them (LMX_semantics :1852)
++            failure_rule :@char
++            # more than 0 while the actions after a stop run: the walk does not ask again whether its Thread runs
++            holding :int
++            # the values it carries, in their order
++            payload :@StaticValue, payload_count :size_t
+     end: layout
+ sys.c\layout:

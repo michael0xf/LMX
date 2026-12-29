@@ -1,0 +1,3 @@
+# name	text	dangerous	action	reason
+slots	Memory\destination_source_count\move(@slots[at + 1U], @slots[at], ((fields\count)@ - at) * sizeof(@))	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
+slots	Memory\destination_source_count\move(@slots[at + 1U], @slots[at], ((fields\count)@ - at) * sizeof(@))	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name

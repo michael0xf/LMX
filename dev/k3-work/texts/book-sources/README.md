@@ -14,6 +14,12 @@ September, is in the clone of GitLab, `/Users/mtk0xf/nyahska_planet/git/gitlab/l
 **Where the author's words are:** docs/DECISIONS.md, provenance/semantics-sources (l1.txt, older.txt), LMX_blog and its history in both clones, the pages of
 fable_pc in dev/k3-actors/fable.
 
+**The journal is the first source.** LMX_blog holds the author's clarifications with his words verbatim; only 79 files are in this tree. All 392 of the
+whole history were gathered into `build/texts/journal` (generated: from the clone of GitLab, the last text of each file). mac-finder makes ONE index of his
+words for every chapter, `dev/k3-work/mac-finder/AUTHOR-WORDS-INDEX.tsv`: date, file, subject, chapter, the quotation whole. A sentence of the book is held
+against it by SUBJECT: the author did not speak in the words of the book, so a search by the words of the sentence finds nothing and proves nothing (the
+first table of chapter 6 said «none» 89 times of 90 for that reason).
+
 **The table** (`CH06.tsv`, …): the sentence (ru) · its line in ru and en · the commit that brought it · the text it replaced, if there was one · the author's own
 words, verbatim, with date and file, or «none» · the verdict: «his words», «follows from his words», «none», «against his words».
 mac-finder fills all but the last; I judge; «none» and «against» go to fable_pc, one by one where they matter. No sentence of the book is changed without the

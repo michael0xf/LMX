@@ -1,17 +1,17 @@
-# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 68: the write of 56 to spare stays, the refused write to held leaves held at 12, and the handler returns 56 + 12.
+# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary throw/catch handles the failure. expected 57: the write weight := 56 made before the failing assignment survives (56), the target keeps its old value 1 (no partial result), and the ordinary catch: interpreter takes the failure. Not checked: a failing immutable construction itself; the tool refuses a write to an immutable place at translation, so no runtime immutable failure is written here (uncertain).
+include: "<stddef.h>"
+
 Probe:
     return: int
-    immutable:
-        held:
-            weight :int 12
-    spare:
-        weight :int 5
     run:
-        spare\weight := 56
-        held\weight := 99
+        weight :int 0
+        target :[2]int [1 2]
+        source :[]int [7 8 9]
+        weight := 56
+        target := source
         catch:
             interpreter:
-                return: spare\weight + held\weight
+                return: weight + target[0]
         return: 0
 end: Probe
 

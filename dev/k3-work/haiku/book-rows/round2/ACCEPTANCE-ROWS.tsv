@@ -47,3 +47,5 @@ book_91_letter	../programs/book_91_letter.lm2	-	187	book 91 (11.3 — html/LMX_s
 mf01_moveField_compiled	mf01.lm2	MF01\run	0	the moveField test (kernel-3 tests, mf01.lm2)
 mf01_moveField_letter	../programs/mf01_letter.lm2	-	0	the moveField test (kernel-3 tests, mf01.lm2)
 book_122_run	../programs/book_122_run.lm2	Probe\run	16	book 122 (13.6 — html/LMX_semantics.en.md:2403): every mode refuses a parent that is Struct itself or one of its descendants; expected 16: run.err says "a change of the parent that would make a Structure its own ancestor" and nothing catches it (opus's rule: the implicit failure exit)
+book_37_run	../programs/book_37_run.lm2	Probe\run	57	book 37 (9.3.2 :1680, rewritten): failure publishes no partial result, earlier writes are not rolled back, the ordinary catch: interpreter takes it; expected 56 + 1 = 57; the immutable construction itself is not written (uncertain)
+book_37_letter	../programs/book_37_letter.lm2	-	57	book 37, letter twin of the rewritten program

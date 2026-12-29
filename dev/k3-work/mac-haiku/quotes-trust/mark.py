@@ -3,14 +3,17 @@
 # Output quotes-trust.tsv next to this file: the six columns of quotes.tsv and trust, one of
 #   «его слова (журнал)» | «его слова, записаны агентом из чата» | «фраза книги» | «не проверено»
 # Order for each row:
-#  journal quote lines («>» in build/texts/journal): the line is found by the quotation's text when the stated line does not hold it;
+#  journal quote lines («>» in build/texts/journal): a line is found by the quotation's text when the stated line does not hold it;
 #    1) a book phrase → «фраза книги»; 2) the author named in before or in the record's header and first lines → «его слова (журнал)»;
 #    3) otherwise «не проверено».
 #  other journal rows: an explicit author date on the line → «его слова (журнал)»; else a book phrase or «не проверено».
 #  ```text blocks of the journal, added as rows where the 600 characters before name an author → «его слова (журнал)».
-#  DECISIONS and pages: 1) a book phrase → «фраза книги»; 2) the block of DECISIONS that starts with «**Слова автора» → «его слова, записаны агентом из чата»;
-#    or an attribution word (автор, Автор, Слова автора, The author, His words, word for word) and a date (число и месяц, или ISO)
-#    in the before column (240 characters) or in the heading of the section → «его слова, записаны агентом из чата»; 3) otherwise «не проверено».
+#  DECISIONS: 1) a book phrase → «фраза книги»; 2) the block that starts with «**Слова автора» → «его слова, записаны агентом из чата»;
+#    or an attribution word and a date in before or in the head of the block → the same value; 3) otherwise «не проверено».
+#  other pages: 1) a book phrase → «фраза книги»; 2) «его слова, записаны агентом из чата» only when, in the before column after its last « | »:
+#    an attribution word (автор, Автор, author, Author, word for word, дословно, his words) is in its last 160 characters,
+#    none of book, книг, Was:, Now:, Было, Стало, html/, docs/, a colon with three digits, d.d's is in its last 80 characters,
+#    the quotation has a space, and a date is anywhere in before; 3) otherwise «не проверено».
 import pathlib, re, collections
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -30,6 +33,8 @@ ATTRIBUTION = re.compile(r'(?i)\bавтор(а|у|ом)?\b|\bauthor\b|Источ
 JOURNAL_MARK = re.compile(r'(?i)(автор[а-яё]*,?\s*\d{1,2}\s+[^\W\d_]+|автор[а-яё]*,\s*\d{4}-\d{2}-\d{2}|\b(автор|author)\b.*\b(дословно|verbatim)\b)')
 ATTR_WORD = re.compile(r'(?i)(\bавтор|\bthe author\b|\bhis words\b|word for word|слова автора)')
 DATE_WORD = re.compile(r'(?i)(\d{1,2}\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)|\d{4}-\d{2}-\d{2}|(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2})')
+PAGE_ATTR = re.compile(r'(?i)(автор|author|word for word|дословно|his words)')
+PAGE_EXCL = re.compile(r"(?i)(book|книг|Was:|Now:|Было|Стало|html/|docs/|:\d{3}|\d+\.\d+['’]s)")
 BLOCK_NAMES = re.compile(r'(?i)\b(автор|author|реплик|уточнени|дословно)')
 
 def norm(s):
@@ -73,34 +78,6 @@ def containing_block(quotation):
             return head
     return None
 
-FILE_LINES = {}
-def file_lines(path):
-    if path not in FILE_LINES:
-        try:
-            FILE_LINES[path] = (ROOT / path).read_text(encoding='utf-8', errors='replace').split('\n')
-        except OSError:
-            FILE_LINES[path] = []
-    return FILE_LINES[path]
-
-def section_header(path, quotation, stated_line):
-    # the heading above the line that holds the quotation (found by its text; the stated line when the text is not found)
-    lines = file_lines(path)
-    key = norm_quote(quotation)[:40]
-    idx = None
-    if key:
-        for i, ln in enumerate(lines):
-            if key in norm(ln):
-                idx = i
-                break
-    if idx is None and 1 <= stated_line <= len(lines):
-        idx = stated_line - 1
-    if idx is None:
-        return ''
-    s = idx
-    while s > 0 and not lines[s].startswith('#'):
-        s -= 1
-    return lines[s] if lines[s].startswith('#') else ''
-
 JOURNAL_LINES = {}
 def journal_lines(name):
     if name not in JOURNAL_LINES:
@@ -112,7 +89,6 @@ def is_quote_line(name, lineno):
     return 1 <= lineno <= len(lines) and lines[lineno - 1].lstrip().startswith('>')
 
 def find_quote_line(name, quotation):
-    # the first line starting with «>» whose text holds the start of the quotation; None if not found
     key = norm_quote(quotation)[:40]
     if len(key) < 10:
         return None
@@ -150,22 +126,27 @@ def classify_journal(r):
         return JOUR
     return BOOKT if in_book(quote) else OPEN
 
+def page_agent(before, quote):
+    if ' ' not in quote:
+        return False
+    seg = before.rsplit(' | ', 1)[-1]
+    if not PAGE_ATTR.search(seg[-160:]):
+        return False
+    if PAGE_EXCL.search(seg[-80:]):
+        return False
+    return bool(DATE_WORD.search(before))
+
 def classify_page(r, decisions):
     quote, before = r[5], r[4]
     if in_book(quote):
         return BOOKT
-    if '«' in quote or quote:
-        if decisions:
-            head = containing_block(quote)
-            if head is not None and head.startswith('**Слова автора'):
-                return AGENT
-            header = head or ''
-        else:
-            header = section_header(r[1], quote, int(r[2]) if r[2].isdigit() else 0)
-        text = before + ' ' + header
-        if ATTR_WORD.search(text) and DATE_WORD.search(text):
+    if decisions:
+        head = containing_block(quote) or ''
+        if head.startswith('**Слова автора'):
             return AGENT
-    return OPEN
+        text = before + ' ' + head
+        return AGENT if (ATTR_WORD.search(text) and DATE_WORD.search(text)) else OPEN
+    return AGENT if page_agent(before, quote) else OPEN
 
 def classify_row(r):
     if '/' not in r[1]:
@@ -238,12 +219,14 @@ with OUT.open('w', encoding='utf-8', newline='') as fh:
 
 print(f'rows read: {len(rows)}; written: {len(out)} -> {OUT.relative_to(ROOT)}')
 print(f'```text blocks found: {total}; added: {added}; already there: {duplicate}; skipped: {skipped}')
-print(f'quote-line rows whose line was found by the quotation text: {len(CORRECTED)}')
-for c in CORRECTED[:13]:
-    print('  ' + c)
+print(f'quote-line rows corrected by the quotation text: {len(CORRECTED)}')
 print('by trust:')
 for t in (JOUR, AGENT, BOOKT, OPEN):
     print(f'  {t}: {by_trust[t]}')
 print('by source and trust:')
 for (src, t), c in sorted(by_source.items()):
     print(f'  {src:14} {t}: {c}')
+pages = [r for r in out if r[-1] == AGENT and '/' in r[1] and not r[1].endswith('DECISIONS.md')]
+print(f'page rows marked agent-recorded: {len(pages)}; first five:')
+for r in pages[:5]:
+    print(f'  {r[1]}:{r[2]} tail={clean(r[4])[-120:]!r}')

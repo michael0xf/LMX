@@ -15,5 +15,12 @@ input costs beside settling in place, not known), the start about 11.2 to 11.5 G
 **C. Give the builder's chunks to the graph without copying.** **Estimate:** −2 G, but the replaced records stay: 232 shows the size, 7.3 MB of unreached records and 141 927 dead name
 rows. It breaks 0 dead rows and the 48 MB at rest; not proposed.
 
+**fifth's reading of 233D** (29 December): only the pair `name :T …` (and `label := name :T …`) changes a length, two input nodes to one cell, both when the TYPE is admitted and when it
+is refused (`builder.lm2:2338-2344`, `:3356-3430`), decided by the input node, so the second count below does not move the estimate. A forward cell is not filled by writing an atom: a
+declaration (a Frame) becomes a record of the found TYPE (`{@T address}`, `{@Model 0}`, the block's values under the TYPE), so a row of the list is (Structure, cell, rule
+typed|owed|aimed|blocked, the declared word with its marks). The list **outlives the builder**: cells wait for names of texts appended later (pieces, include, `continued` while
+running), as `arena\waiting_cells` does today, and the changed old cells are counted for `Splice` (`settled_out`). So the list is today's waiting list, not the builder's working data;
+`owing`'s price is being measured (helper, through fifth).
+
 **To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
 forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

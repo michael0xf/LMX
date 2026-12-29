@@ -1,0 +1,25 @@
+file	line	method	role	code
+builder.lm2	2881	arena_member_to_ref_ref	reads_path	arena_member_to_ref_ref: (block, at, name, held) — читает член группы
+builder.lm2	2936	dense_group	reads_path	dense_group: kind := Records\value\type_of(...) — плотная группа записи
+interpreter.lm2	6295	state_slot_to_int	reads_frame	if: Builder\arena_slot_to_int\dense_group(arena slot) != 0
+interpreter.lm2	7919	state_slot_to_int	reads_frame	valued :@@ Builder\arena_member_to_ref_ref\value(arena holder at @member_name @member_held)
+interpreter.lm2	7964	state_slot_to_int	reads_frame	valued :@@ Builder\arena_member_to_ref_ref\value(arena body at @member_name @member_held)
+interpreter.lm2	473	(группа при загрузке)	reads_frame	grouped :@KernelLmx (cast: (@KernelLmx) cells[at]) ; while: member < length(grouped)
+interpreter.lm2	3324	(группа)	reads_path	grouped :@KernelLmx (cast: (@KernelLmx) slot@) ; if: length(grouped) != 1U
+interpreter.lm2	2201	(квадратная скобка)	reads_path	group_member := Walk\state_square_name_to_ref_lmx\member(...)
+unit.lm2	2899	(перевод блока)	reads_frame	member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena block at @member_name @member_held)
+unit.lm2	1340	(перевод группы)	reads_print	while: member < length(group) && (cast: (@byte) members[member]) != (cast: (@byte) node)
+unit.lm2	1852	(перевод группы)	reads_print	while: member < length(group) && members[member] != (cast: (@) node)
+walk.lm2	5392	(группа)	reads_path	node :@@ Walk\state_grouped_to_ref_ref\left(state value)
+walk.lm2	7760	(группа)	reads_path	word := Walk\state_grouped_to_ref_ref\left(state word)
+walk.lm2	5223	(группа)	words	"A member of a group written without a label is not written yet."
+walk.lm2	13733	state_member_to_ref_lmx	reads_frame	Builder\arena_member_to_ref_ref\value(state\arena block at @name 0)
+walk.lm2	4542	(группа)	reads_path	group_of :@KernelLmx Walk\state_container_name_to_ref_lmx\grouped(state model ...)
+reader.lm2	4168	grouped_head	creates	grouped_head: (разбор головы группы)
+reader.lm2	1969	state_at_past_to_int	creates	return: Reader\state_at_past_to_int\grouped_head(state at chain_end)
+reader.lm2	1998	state_at_past_to_int	creates	return: Reader\state_at_past_to_int\grouped_head(state at shut_at + 1U)
+reader.lm2	3166	state_at_past_to_int	creates	return: Reader\state_at_past_to_int\grouped_head(state at indexed)
+names.lm2	546	grouped	words	grouped: (имена членов группы, Names\arena_structure_name_to_ref_ref\grouped)
+names.lm2	581	(имена)	reads_path	slot := Names\arena_structure_name_to_ref_ref\grouped(arena structure name)
+native_rows.lm2	477	(группа)	reads_path	called :@@ Walk\state_grouped_to_ref_ref\left(walking operands)
+native_thunks.lm2	135	(группа)	reads_path	member :@@ L1Graph\slot_at\address(group member_at)

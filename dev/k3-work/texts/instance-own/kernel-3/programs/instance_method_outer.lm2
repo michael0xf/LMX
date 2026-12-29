@@ -12,10 +12,8 @@ Probe:
     return: int
     run:
         xs :[2]Model
-        l :lmx xs[0]
-        r :lmx xs[1]
-        a :@Model (cast: (@Model) l)
-        b :@Model (cast: (@Model) r)
+        a :@Model @xs[0]
+        b :@Model @xs[1]
         a\bump\run()
         x :int a\bump\run()
         y :int b\bump\run()

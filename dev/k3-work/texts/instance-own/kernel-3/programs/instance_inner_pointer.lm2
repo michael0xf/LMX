@@ -1,4 +1,4 @@
-# a pointer into the Model leads into the instance, a pointer outside stays
+# a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
 Out:
     k :int 2
 Model:
@@ -10,10 +10,9 @@ Probe:
     return: int
     run:
         xs :[2]Model
-        xs[0]\into\n := 9
-        xs[0]\outer\k := 4
-        a :int (cast: (int) xs[0]\detail\n)
-        b :int (cast: (int) xs[1]\detail\n)
-        d :int (cast: (int) xs[1]\outer\k)
-        return: a * 10 + b + d + Model\detail\n + Out\k
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\into\n := 9
+        a\outer\k := 4
+        return: a\detail\n * 10 + b\detail\n + b\outer\k + Model\detail\n + Out\k
 end: Probe

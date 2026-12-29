@@ -1,4 +1,4 @@
-# two Arrays of Structures in one group assignment: the translator stops the program by words, the held copy would hold the same Structures
+# two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
 Model:
     a :int 1
 Probe:

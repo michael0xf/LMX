@@ -6,9 +6,8 @@ Probe:
     return: int
     run:
         xs :[2]Model
-        xs[0]\row[0] := 9
-        a :int (cast: (int) xs[0]\row[0])
-        b :int (cast: (int) xs[1]\row[0])
-        d :int (cast: (int) xs[1]\row[1])
-        return: a * 10 + b + d + Model\row[0]
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\row[0] := 9
+        return: a\row[0] * 10 + b\row[0] + b\row[1] + Model\row[0]
 end: Probe

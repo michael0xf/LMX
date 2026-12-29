@@ -9,4 +9,5 @@ an `independent` block ends there (9.3.3). The copies share one map: two methods
 
 Open: the shell of an ancestor holds a record for every cell, used or not: the price for a program with a large root is being counted.
 
-State: being proven with ../instance-own and ../structure-assign over it.
+State (29 December, 03:40, macOS, with ../instance-own and ../structure-assign over it): three generations equal, C acdd0fcb288ba768, 48, pointers clean; four rows green on both roads; merge_outer_levels and
+merge_outer_array are right on the interpreter (41, 92) and refused by words by the translator, as before this part. The whole table of 232: being asked by mac.

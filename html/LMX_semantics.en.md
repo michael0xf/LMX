@@ -2099,8 +2099,6 @@ A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a rectangle. Flat oper
 
 A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
 
-When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is invalid for `[2][3]int`. The list carries no TYPE of its own, so its elements are parted by the written extents. An Array has a declared TYPE, and its assignment compares the TYPEs (12.1.3).
-
 An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
 
 When the expression contains a variable, a call or a user-defined operator, its value becomes known at runtime. For `[][sizes[axis]]int` the program reads an Array element. For `[][length(row)]int` it calls a method. The builder stores the expressions in the fields of a single Structure. Its [system name](LMX_grammar.en.md#dynamic-type-postfix) shows where the results go in the type.
@@ -2166,7 +2164,7 @@ A computed type retains its source head and the structure of its expressions. `[
 
 **Compatibility.** Equal TypeRefs identify one type; different local-description addresses do not prove incompatibility. `satisfies` checks the complete receiving requirement. An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
 
-Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. A `[6]int` Array has another TYPE than `[2][3]int` and is not assigned to it, although both hold six elements.
+Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. The length of a flat six-element Array alone does not imply the shape `[2][3]`.
 
 **Storage and capacity.** Once the counts are known, the storage policy depends on whether any extent was left unspecified.
 

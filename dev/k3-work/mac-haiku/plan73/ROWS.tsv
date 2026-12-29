@@ -1,0 +1,9 @@
+# case	test file	entry	expected exit	note
+pt_field_path	pt_field_path.lm2	Probe\run	5	plan 73: field with the path TYPE (must equal the bare twin)
+pt_field_bare	pt_field_bare.lm2	Probe\run	5	plan 73: field, the bare-name twin
+pt_local_path	pt_local_path.lm2	Probe\run	5	plan 73: local with the path TYPE (must equal the bare twin)
+pt_local_bare	pt_local_bare.lm2	Probe\run	5	plan 73: local, the bare-name twin
+pt_input_path	pt_input_path.lm2	Probe\run	5	plan 73: input with the path TYPE (must equal the bare twin)
+pt_input_bare	pt_input_bare.lm2	Probe\run	5	plan 73: input, the bare-name twin
+pt_result_path	pt_result_path.lm2	Probe\run	5	plan 73: result with the path TYPE (must equal the bare twin)
+pt_result_bare	pt_result_bare.lm2	Probe\run	5	plan 73: result, the bare-name twin

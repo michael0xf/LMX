@@ -1,0 +1,10 @@
+# field: a TYPE written by a path (head :@\Anchor 0) and the bare name (pt_field_bare) give the same answer, 5 (mac, 234; pages.lm2 stopped on the path form)
+Anchor:
+    n :int 5
+Holder:
+    head :@\Anchor 0
+Probe:
+    return: int
+    run:
+        Holder\head := @Anchor
+        return: Holder\head\n

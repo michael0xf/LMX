@@ -1,0 +1,12 @@
+# group input: the bare-name twin of pt_input_path: the answer must be the same, 5
+Anchor:
+    n :int 5
+Taker:
+    head :@Anchor 0
+    return: int
+    of:
+        return: head\n
+Probe:
+    return: int
+    run:
+        return: Taker\of(@Anchor)

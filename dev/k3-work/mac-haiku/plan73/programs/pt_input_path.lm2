@@ -1,0 +1,12 @@
+# group input: the TYPE of the input of a group method written by a path (head :@\Anchor 0); the bare twin is pt_input_bare; the answer 5
+Anchor:
+    n :int 5
+Taker:
+    head :@\Anchor 0
+    return: int
+    of:
+        return: head\n
+Probe:
+    return: int
+    run:
+        return: Taker\of(@Anchor)

@@ -1,0 +1,9 @@
+# local: a CODE declaration whose TYPE is written by a path (head :@\Anchor 0); the bare twin is pt_local_bare; the answer 5
+Anchor:
+    n :int 5
+Probe:
+    return: int
+    run:
+        head :@\Anchor 0
+        head := @Anchor
+        return: head\n

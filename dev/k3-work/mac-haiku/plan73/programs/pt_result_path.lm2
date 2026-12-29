@@ -1,0 +1,12 @@
+# result: a group method result TYPE written by a path (return: @\Anchor); the bare twin is pt_result_bare; the answer 5
+Anchor:
+    n :int 5
+Pick:
+    return: @\Anchor
+    get:
+        return: @Anchor
+Probe:
+    return: int
+    run:
+        p :@Anchor Pick\get()
+        return: p\n

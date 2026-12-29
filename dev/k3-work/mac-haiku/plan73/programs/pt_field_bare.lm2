@@ -1,0 +1,10 @@
+# field: the bare-name twin of pt_field_path: the answer must be the same, 5
+Anchor:
+    n :int 5
+Holder:
+    head :@Anchor 0
+Probe:
+    return: int
+    run:
+        Holder\head := @Anchor
+        return: Holder\head\n

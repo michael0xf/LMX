@@ -1,0 +1,12 @@
+# result: the bare-name twin of pt_result_path: the answer must be the same, 5
+Anchor:
+    n :int 5
+Pick:
+    return: @Anchor
+    get:
+        return: @Anchor
+Probe:
+    return: int
+    run:
+        p :@Anchor Pick\get()
+        return: p\n

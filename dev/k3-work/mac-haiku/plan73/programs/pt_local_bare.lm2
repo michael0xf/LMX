@@ -1,0 +1,9 @@
+# local: the bare-name twin of pt_local_path: the answer must be the same, 5
+Anchor:
+    n :int 5
+Probe:
+    return: int
+    run:
+        head :@Anchor 0
+        head := @Anchor
+        return: head\n

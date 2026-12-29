@@ -1,0 +1,61 @@
+file	line	code	kind
+lmx-dev/libraries/mcp/agent/jobs.lm2	122	why :@char MessageValues.string\copy((cast: (@KernelLmx) slots[4]))	copy-group-literal
+lmx-dev/libraries/door/json/values.lm2	221	text :@char MessageValues.string\copy((cast: (@KernelLmx) cell\value))	copy-group-literal
+docs/spec/implementation-notes.en.md	937	`a` at 0 and 2). `pack: merge(mytest\args, (a: int: 5)); mytest(pack)`	merge-group-literal
+docs/spec/implementation-notes.en.md	946	written in the call itself -- `mytest(merge(mytest\args, (a: int: 5)))`	merge-group-literal
+docs/spec/implementation-notes.en.md	1446	result has no lexical parent. `mytest(merge(mytest\args, (a: int: 5)))` = 35 in all three modes, the native code runs	merge-group-literal
+docs/spec/implementation-notes.en.md	1456	`pack: merge(mytest\args, (a: int: 5)); mytest(pack)` = 35. The interface descriptor `f2 :: (int: b 7) int` is built	merge-group-literal
+docs/spec/implementation-notes.ru.md	859	`pack: merge(mytest\args, (a: int: 5)); mytest(pack)` равно 35, как и `mytest(a := 5)`; объявленный `Args (c 4, a 6)`	merge-group-literal
+docs/spec/implementation-notes.ru.md	864	та же запись): `merge`, записанный в самом вызове — `mytest(merge(mytest\args, (a: int: 5)))` — переводом выносится в	merge-group-literal
+docs/spec/implementation-notes.ru.md	1335	`mytest(merge(mytest\args, (a: int: 5)))` = 35 во всех трёх режимах, native-код выполняет `merge` во время выполнения.	merge-group-literal
+docs/spec/implementation-notes.ru.md	1344	`pack: merge(mytest\args, (a: int: 5)); mytest(pack)` = 35. Дескриптор интерфейса `f2 :: (int: b 7) int` построен с	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	137	@: fiveContext := (merge(@Addition, (y :int 5))), add5 := @(fiveContext\add)	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	1682	For each row, create a fresh candidate with `@: device := (merge(@Indicator, (int: fault := F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that refer	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2066	a := (merge(@Weight, (value :int 1)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2067	b := (merge(@Weight, (value :int 4)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2068	c := (merge(@Weight, (value :int 6)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2277	return: (merge(@Badge, (value :int 3)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2279	return: (merge(@Border, (value :int 30)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2284	return: (merge(@Badge, (value :int 4)))	merge-group-literal
+docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2286	return: (merge(@Border, (value :int 40)))	merge-group-literal
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	207	instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))	merge-group-literal
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	312	fiveContext := (merge(@Addition, (y :int 5)))	merge-group-literal
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	338	fiveContext := (merge(@Addition, (y :int 5)))	merge-group-literal
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	3031	Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator, (int: fault := F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись по	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.ru.md	180	a := (merge(@Leaf, (value :int 2)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.ru.md	181	b := (merge(@Leaf, (value :int 3)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.ru.md	182	c := (merge(@Leaf, (value :int 5)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.en.md	106	Dark: merge(@Light, (theme :int 2))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.en.md	154	return: (merge(@Button, (value :int 1)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.en.md	156	return: (merge(@Frame, (value :int 10)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.en.md	161	return: (merge(@Button, (value :int 2)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.en.md	163	return: (merge(@Frame, (value :int 20)))	merge-group-literal
+docs/spec/patterns/20_abstract_factory_comparison.md	36	Dark: merge(@Light, (theme :int 2))	merge-group-literal
+docs/spec/patterns/20_abstract_factory_comparison.en.md	36	Dark: merge(@Light, (theme :int 2))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	106	Dark: merge(@Light, (theme :int 2))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	154	return: (merge(@Button, (value :int 1)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	156	return: (merge(@Frame, (value :int 10)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	161	return: (merge(@Button, (value :int 2)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	163	return: (merge(@Frame, (value :int 20)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.en.md	180	a := (merge(@Leaf, (value :int 2)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.en.md	181	b := (merge(@Leaf, (value :int 3)))	merge-group-literal
+docs/spec/patterns/LMX_Design_Patterns10-18.en.md	182	c := (merge(@Leaf, (value :int 5)))	merge-group-literal
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	3152	position :@ (copy((value :int 0)))	copy-group-literal
+docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx	94	position :@ (copy((value :int 0)))	copy-group-literal
+docs/spec/patterns/09_functional_computation/085_currying_comparision.md	37	instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))	merge-group-literal
+docs/spec/patterns/09_functional_computation/085_currying_comparision.en.md	37	instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))	merge-group-literal
+docs/spec/comparision/GUIDE_SUPPLEMENTARY.md	884	Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator, (int: fault := F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись по	merge-group-literal
+docs/spec/comparision/SBCL_comparison/S10_comparision.md	66	owner :@ (merge(@AdderPrototype, (saved :int first)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P22_comparision.md	56	first := (merge(@Counter, (value :int initial)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P22_comparision.md	57	second := (merge(@Counter, (value :int 100)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P22_comparision.md	90	first := (merge(@Counter, (value :int initial)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P22_comparision.md	91	second := (merge(@Counter, (value :int 100)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P23_comparision.md	58	source :@ (merge(@Squares, (limit :int limit)))	merge-group-literal
+docs/spec/comparision/perl_comparison/P23_comparision.md	91	source :@ (merge(@Squares, (limit :int limit)))	merge-group-literal
+docs/spec/comparision/haskell_comparision/H03_comparision.md	27	instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))	merge-group-literal
+docs/spec/comparision/haskell_comparision/H04_comparision.md	23	fiveContext := (merge(@Addition, (y :int 5)))	merge-group-literal
+docs/spec/comparision/haskell_comparision/H04_comparision.md	49	fiveContext := (merge(@Addition, (y :int 5)))	merge-group-literal
+docs/runtime_server/sljit/runtime.lm2	492	Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @small) sizeof(int))	copy-group-literal
+docs/runtime_server/sljit/runtime.lm2	507	Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @address) sizeof(double))	copy-group-literal
+docs/runtime_server/sljit/check/reals.lm2	140	Memory\destination_source_count\copy((cast: (@byte) @quiet) (cast: (@byte) @bits) sizeof(double))	copy-group-literal
+docs/runtime_server/sljit/check/reals.lm2	143	Memory\destination_source_count\copy((cast: (@byte) @minusZero) (cast: (@byte) @bits) sizeof(double))	copy-group-literal

@@ -1,3 +1,5 @@
+> **ВНИМАНИЕ (opus, сверка):** обе колонки ниже сняты с затравки seed/linux/lmx.c (папки m8k и cmdg231 в WSL), а не с C-продуктов. Цифры 48 и 48 — одна и та же затравка, прочитанная дважды. Верные числа у speed: Mix 24 из 92, Commander 1145 из 1268 (C-продукты в out/lmx.c). Таблицу ниже не использовать.
+
 # GRAPH-USE-CLIMBS-PRODUCTS-20261229 (finder, по запросу opus; для fable_pc и speed)
 
 Сценарии: `dev/k3-work/speed/path-step/graphuse.py` и `climbs.py` (speed) запущены без изменений на двух C-продуктах в WSL Ubuntu, только чтение. Выходы — в `/tmp/k3-finder-pc/` (моя папка в WSL).

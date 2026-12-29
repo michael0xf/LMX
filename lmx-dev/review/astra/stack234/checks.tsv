@@ -1,0 +1,33 @@
+case	tool_before	tool_after	table_expectation	result
+debug_slice	-	0	0	PASS
+interpreter_models_turn	-	0	0	PASS
+operator_read_interp	-	0	0	PASS
+post_main	-	0	0	PASS
+record_turn	-	0	40	PASS
+record_turn_letter	-	0	40	PASS
+record_twice	-	0	55	PASS
+refused_test_in_code	0	16	refused:16 the check of the build positive returned 0: the build stops	PASS
+refused_test_no_input	0	17	refused:17 more arguments than the method has inputs	PASS
+refused_test_of_requirement	0	16	refused:16 the check of the build positive returned 0: the build stops	PASS
+refused_test_override	0	16	refused:16 the check of the build positive returned 0: the build stops	PASS
+refused_test_requirement_minus	0	16	refused:16 the check of the build positive returned -1: the build stops	PASS
+refused_test_requirement_two	0	16	refused:16 the check of the build positive returned 2: the build stops	PASS
+refused_test_returns_minus	0	16	refused:16 the check of the build positive returned -1: the build stops	PASS
+refused_test_returns_two	0	16	refused:16 the check of the build positive returned 2: the build stops	PASS
+refused_test_second	0	16	refused:16 the check of the build second returned 2: the build stops	PASS
+refused_test_throws	0	16	refused:16 the check of the build positive threw Halt: the build stops	PASS
+refused_test_two_calls	0	16	refused:16 the check of the build positive returned 0: the build stops	PASS
+refused_test_zero	0	16	refused:16 the check of the build positive returned 0: the build stops	PASS
+satisfies_test_throws	-	0	10	PASS
+satisfies_test_throws_interpreted	-	0	0	PASS
+stored_test_data	-	0	0	PASS
+test_data_group	-	0	0	PASS
+test_expression	-	15	refused:15 test in CheckExpression\run	PASS
+test_in_code	-	0	3	PASS
+test_in_data	-	0	3	PASS
+test_of_requirement	-	0	3	PASS
+test_override_rev	-	0	3	PASS
+test_uncalled	-	0	0	PASS
+test_unknown_candidate	-	0	3	PASS
+test_unreadable	-	15	refused:15 test in CheckUnreadable\run	PASS
+turn_idle_drop	-	0	0	PASS

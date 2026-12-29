@@ -1,0 +1,117 @@
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -41,15 +41,6 @@
+ # source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the translator wrote a
+ # unit that its own reader refuses: a fault of the translator, not a refusal of the program (the acceptance counts it apart). A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
+ # says its exit code once.
+-# What the tool keeps across a turn of its own that it lends (kernel/interpreter.lm2 runs the build's checks in it): a place of the graph, written by path. It stands
+-# outside `immutable:`, for it is written; the graph is the tool's Thread's own
+-ToolBuild:
+-    build:
+-        stage :int 0
+-        # the parent Thread made aside for the checks, and its arena: the addresses, as numbers
+-        holder :size_t 0U
+-        above :size_t 0U
+-
+ immutable:
+     Tool:
+         import: @layout
+@@ -78,6 +69,35 @@
+                 Memory\destination_source_count\copy(made word\storage length(word))
+                 return: made
+         ---
++        # A loan suspends this translation. The launch is a single Message and
++        # will not run again. Wait for the loan here, before the turn boundary.
++        lender_holder_above_number:
++            @KernelLmx: lender holder
++            above :@KernelArena
++            number :size_t
++            return: int
++            verdict:
++                Stub\another\turn(lender)
++                # The service can still be finishing its own turn after returning
++                # the loan. Join it before the tool may release the kernel graph.
++                if: Settle\item_arena_deadline\one_level(holder above Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(above holder) != 0
++                    Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
++                    c.exit(3)
++                Ownership\arena\release(above)
++                told :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(lender Post\lane\inbox)
++                if: told != 0 && Deliver\letter\read(told) = lender
++                    carried :@MessageFields Message\item_to_ref_MessageFields\fields(told)
++                    @KernelLmx:
++                        around := (cast: (@KernelLmx) (carried\graph)@)
++                        said := (cast: (@KernelLmx) Records\owner_index_to_ref\read(around Deliver\envelope_fields\payload))
++                    if: said != 0 && length(said) = 2U
++                        cells :@@ (cast: (@@) said\storage)
++                        own :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
++                        if: cells[0] != 0 && cells[1] != 0 && Records\value\type_of((cast: (@byte) cells[0])) = Types\arena_to_ref_lmx\size(own) && Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\integer(own) && (cast: (@size_t) cells[0])@ = number
++                            return: (cast: (@int) cells[1])@
++                Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
++                return: 3
++        ---
+         arena_launch:
+             arena :@KernelArena
+             launch :@KernelLmx
+@@ -87,36 +107,6 @@
+                 # The builder knows its own turn, including a complete kernel translation.
+                 if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\defaults\build) = 0U
+                     return: 3
+-                # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
+-                if: ToolBuild\build\stage = 1
+-                    # THE VERDICT IS A LETTER the checks' Thread put into the box before it gave the turn back
+-                    own :@KernelLmx Thread\ref_lmx\current()
+-                    told :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(own Post\lane\inbox)
+-                    verdict :int 3
+-                    if: told != 0
+-                        carried :@MessageFields Message\item_to_ref_MessageFields\fields(told)
+-                        @KernelLmx:
+-                            around := (cast: (@KernelLmx) (carried\graph)@)
+-                            said := (cast: (@KernelLmx) Records\owner_index_to_ref\read(around Deliver\envelope_fields\payload))
+-                        if: said != 0 && length(said) = 2U
+-                            cells_said :@@ (cast: (@@) said\storage)
+-                            verdict := (cast: (@int) cells_said[1])@
+-                    else:
+-                        Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
+-                    # THE CHECKS' THREAD IS STOPPED AND SETTLED BEFORE THE VERDICT IS RETURNED: it gives the turn back and then does one turn more, which reads the
+-                    # kernel's graph in the arena that the program's end releases, and no other Thread waits for it
+-                    if: ToolBuild\build\holder != 0U
+-                        holder :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) ToolBuild\build\holder))
+-                        made_in :@KernelArena (cast: (@KernelArena) (cast: (uintptr_t) ToolBuild\build\above))
+-                        ToolBuild\build\holder := 0U
+-                        if: Settle\item_arena_deadline\one_level(holder made_in Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(made_in holder) != 0
+-                            Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
+-                            c.exit(verdict)
+-                        else:
+-                            Ownership\arena\release(made_in)
+-                    if: verdict != 0
+-                        Platform\text_code\line("tool: exit", verdict)
+-                    return: verdict
+                 if: arena = 0 || launch = 0
+                     c.printf("tool: the start has no arena or no launch values from its caller\n")
+                     return: 2
+@@ -2086,7 +2076,7 @@
+                     # in the arena of the tool's own Thread
+                     if: components = 0
+                         # THE SHORT WAY: the program stands in the arena of the tool's own Thread, so the tool lends its turn to the interpreter's Thread, which stands
+-                        # on an arena of its own, under a Thread made for it; the checks and the verdict are that turn, and the tool's next turn reads the verdict
++                        # on an arena of its own, under a Thread made for it; the verdict ends the loan within this launch
+                         lender :@KernelLmx Thread\ref_lmx\current()
+                         lender_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
+                         above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+@@ -2111,13 +2101,10 @@
+                                 letter :@KernelLmx Deliver\arena_destination_payload\create(donor lender request)
+                                 if: letter != 0 && Calls\arena_graph_body\put(side served @(Interpreter\arena_lexical_result\serve)) = 0 && Thread\arena_parent_child\add(above parent_thread service) = Thread\status\ok
+                                     schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+-                                    # the turn is lent: kernel/stub.lm2 goes back to the entry before the end of a turn, so nothing of this arena is collected while the checks stand in it
+                                     if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
+-                                        ToolBuild\build\holder := (cast: (size_t) (cast: (uintptr_t) parent_thread))
+-                                        ToolBuild\build\above := (cast: (size_t) (cast: (uintptr_t) above))
+-                                        ToolBuild\build\stage := 1
+-                                        sys.endturn()
+-                        Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made")
++                                        result := lender_holder_above_number\verdict(lender parent_thread above asked_number)
++                        if: result = 3
++                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
+                     else:
+                         result := Interpreter\arena_root_tests_to_int\checked(home root answer\tests)
+                         if: result = 3

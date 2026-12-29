@@ -1,0 +1,10 @@
+# `u@` on the left of a sign: `u@ - a` of a pointer to an Array of a written length; the order of the operands changes the result. Expected: 43
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[3]int [1 2 3]
+        b :[3]int [30 20 10]
+        u :@[3]int @b
+        s :[3]int (u@ - a)
+        return: s[0] + s[2] * 2

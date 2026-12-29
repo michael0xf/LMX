@@ -1,0 +1,26 @@
+# `a .(d)[*] b` (examples, 28 December 2026, for 232): broadcast_matrix replaces the row of the same name, the others are new
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	examples: `a .(0)[*] b` leaves scalar cells: refused by the rule
+array_product_depth_rows	../programs/array_product_depth_rows.lm2	Probe\run	70	the dot products of the pairs of rows
+array_product_depth_rows_letter	../programs/array_product_depth_rows_letter.lm2	-	70	the dot products of the pairs of rows (the interpreter, by a letter)
+array_product_depth_assign	../programs/array_product_depth_assign.lm2	Probe\run	70	into an Array that is there
+array_product_depth_assign_letter	../programs/array_product_depth_assign_letter.lm2	-	70	into an Array that is there (the interpreter, by a letter)
+array_product_depth_batch_matrix	../programs/array_product_depth_batch_matrix.lm2	Probe\run	20	a matrix product of each pair of matrices
+array_product_depth_batch_matrix_letter	../programs/array_product_depth_batch_matrix_letter.lm2	-	20	a matrix product of each pair of matrices (the interpreter, by a letter)
+array_product_depth_batch_vector	../programs/array_product_depth_batch_vector.lm2	Probe\run	12	each matrix by its vector
+array_product_depth_batch_vector_letter	../programs/array_product_depth_batch_vector_letter.lm2	-	12	each matrix by its vector (the interpreter, by a letter)
+array_product_depth_deep	../programs/array_product_depth_deep.lm2	Probe\run	31	two axes walked
+array_product_depth_deep_letter	../programs/array_product_depth_deep_letter.lm2	-	31	two axes walked (the interpreter, by a letter)
+array_product_depth_scalar_refused	../programs/array_product_depth_scalar_refused.lm2	Probe\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	`.(0)` on matrices
+array_product_depth_scalar_refused_letter	../programs/array_product_depth_scalar_refused_letter.lm2	-	126	`.(0)` on matrices (the interpreter, by a letter)
+array_product_depth_full_refused	../programs/array_product_depth_full_refused.lm2	Probe\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	every axis walked
+array_product_depth_full_refused_letter	../programs/array_product_depth_full_refused_letter.lm2	-	126	every axis walked (the interpreter, by a letter)
+array_product_depth_beyond_refused	../programs/array_product_depth_beyond_refused.lm2	Probe\run	refused:11 a depth greater than the rank of an Array: that many outer axes do not exist	three outer axes of a matrix
+array_product_depth_beyond_refused_letter	../programs/array_product_depth_beyond_refused_letter.lm2	-	126	three outer axes of a matrix (the interpreter, by a letter)
+array_product_depth_walked_refused	../programs/array_product_depth_walked_refused.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	walked axes that differ
+array_product_depth_walked_refused_letter	../programs/array_product_depth_walked_refused_letter.lm2	-	126	walked axes that differ (the interpreter, by a letter)
+array_product_depth_vector_matrix	../programs/array_product_depth_vector_matrix.lm2	Probe\run	53	`a .(1)[*] b` of [2][2] and [2][2][2]: a vector on a matrix in each cell
+array_product_depth_vector_matrix_letter	../programs/array_product_depth_vector_matrix_letter.lm2	-	53	`a .(1)[*] b` of [2][2] and [2][2][2]: a vector on a matrix in each cell (the interpreter, by a letter)
+array_product_depth_dot_cells	../programs/array_product_depth_dot_cells.lm2	Probe\run	56	`a .(2)[*] b` of [2][2][3]: a dot product of the vectors in each cell
+array_product_depth_dot_cells_letter	../programs/array_product_depth_dot_cells_letter.lm2	-	56	`a .(2)[*] b` of [2][2][3]: a dot product of the vectors in each cell (the interpreter, by a letter)
+array_product_depth_matrix_vector_three	../programs/array_product_depth_matrix_vector_three.lm2	Probe\run	55	`a .(1)[*] b` of [3][2][2] and [3][2]: a matrix on a vector in three cells
+array_product_depth_matrix_vector_three_letter	../programs/array_product_depth_matrix_vector_three_letter.lm2	-	55	`a .(1)[*] b` of [3][2][2] and [3][2]: a matrix on a vector in three cells (the interpreter, by a letter)

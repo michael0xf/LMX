@@ -1,0 +1,17 @@
+# `u@` of a pointer to an Array under a sign (examples, 28 December 2026, for 232)
+array_deref_operand_local	../programs/array_deref_operand_local.lm2	Probe\run	62	`u@ + a`, `a * u@` of a pointer to an Array of a written shape
+array_deref_operand_local_letter	../programs/array_deref_operand_local_letter.lm2	-	62	`u@ + a`, `a * u@` of a pointer to an Array of a written shape (the interpreter, by a letter)
+array_deref_operand_product	../programs/array_deref_operand_product.lm2	Probe\run	71	`u@ [*] b` and `u@ = a`
+array_deref_operand_product_letter	../programs/array_deref_operand_product_letter.lm2	-	71	`u@ [*] b` and `u@ = a` (the interpreter, by a letter)
+array_deref_operand_open	../programs/array_deref_operand_open.lm2	Probe\run	refused:15 An operation over an Array of a computed length is not written yet.	a pointer `@[]int` writes no extent: the translator takes written shapes alone
+array_deref_operand_open_letter	../programs/array_deref_operand_open_letter.lm2	-	9	the same by a letter: the interpreter computes it
+array_deref_operand_input	../programs/array_deref_operand_input.lm2	Probe\run	77	`u@ + a` in a method body: the pointer `u :@[3]int` is a method input
+array_deref_operand_input_letter	../programs/array_deref_operand_input_letter.lm2	-	77	`u@ + a` in a method body: the pointer `u :@[3]int` is a method input (the interpreter, by a letter)
+array_deref_operand_field	../programs/array_deref_operand_field.lm2	Probe\run	95	`Box\units@ + b`: the pointer is a field of a Structure
+array_deref_operand_field_letter	../programs/array_deref_operand_field_letter.lm2	-	95	`Box\units@ + b`: the pointer is a field of a Structure (the interpreter, by a letter)
+array_deref_operand_left	../programs/array_deref_operand_left.lm2	Probe\run	43	`u@ - a`: `u@` on the left of a sign; the order of the operands changes the result
+array_deref_operand_left_letter	../programs/array_deref_operand_left_letter.lm2	-	43	`u@ - a`: `u@` on the left of a sign (the interpreter, by a letter)
+array_deref_operand_right	../programs/array_deref_operand_right.lm2	Probe\run	43	`a - u@`: `u@` on the right of a sign; the order of the operands changes the result
+array_deref_operand_right_letter	../programs/array_deref_operand_right_letter.lm2	-	43	`a - u@`: `u@` on the right of a sign (the interpreter, by a letter)
+array_deref_operand_matrix_vector	../programs/array_deref_operand_matrix_vector.lm2	Probe\run	95	`u@ [*] v`: a pointer to a matrix of a written shape, on a vector
+array_deref_operand_matrix_vector_letter	../programs/array_deref_operand_matrix_vector_letter.lm2	-	95	`u@ [*] v`: a pointer to a matrix of a written shape, on a vector (the interpreter, by a letter)

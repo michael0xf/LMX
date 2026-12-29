@@ -1,0 +1,11 @@
+# `u@ [*] b` of a pointer to an Array of a written shape, and a comparison. Expected: 71
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        u :@[2][2]int @a
+        p :[2][2]int (u@ [*] b)
+        f :[2][2]bool (u@ = a)
+        return: p[0][0] + p[1][1] + (cast: (int) f[1][1]) + (cast: (int) f[0][0])

@@ -1,0 +1,9 @@
+# `a .(1)[*] b` of a [3][2][2] and a [3][2]: a matrix of a on the vector of b in each of three cells (matrix on the left, a column). Expected: 55
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[3][2][2]int [1 2 3 4 0 1 1 0 2 0 0 2]
+        b :[3][2]int [1 2 3 4 5 6]
+        p :[3][2]int (a .(1)[*] b)
+        return: p[0][1] + p[1][0] * 2 + p[2][1] * 3

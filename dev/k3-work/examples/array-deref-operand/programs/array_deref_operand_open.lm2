@@ -1,0 +1,9 @@
+# `u@` where the pointer's Array writes no extent: the translator takes written shapes alone, the interpreter computes. Expected: 9
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        s :[3]int (u@ + a)
+        return: s[2] + s[0] + 1

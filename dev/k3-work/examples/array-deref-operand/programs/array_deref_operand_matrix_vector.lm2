@@ -1,0 +1,10 @@
+# `u@ [*] v`: a pointer to a matrix of a written shape, `u :@[2][2]int`, is the matrix of a product with a vector. Expected: 95
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[2][2]int [1 2 3 4]
+        u :@[2][2]int @a
+        v :[2]int [5 6]
+        p :[2]int (u@ [*] v)
+        return: p[0] + p[1] * 2

@@ -1,0 +1,9 @@
+# `a .(2)[*] b` of two matrices walks every axis, scalar cells: refused by the rule
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        p :[2][2]int (a .(2)[*] b)
+        return: p[0][0]

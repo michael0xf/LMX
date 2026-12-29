@@ -1,0 +1,1 @@
+slice_store_operation	slice_store_operation.lm2	Probe\run	11	an operation over Arrays stored into a slice (sliceoperand writes it; the row of slicestore turns)

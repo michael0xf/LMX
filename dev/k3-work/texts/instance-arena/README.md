@@ -4,4 +4,7 @@
 program read into an arena of its own (interpreter_check reads its texts so) has its Model in no arena of the Thread, and merge stopped the program: «lmx: merge: the copy could not be made». Now the declaration
 makes all its instances by one `GraphTransfer\instances\make` in the arena of the graph; a bare name in a list and an element added by an assignment ask the same for one. Found by mac in the whole table.
 
-State: being proven with the acceptance of fast/instances.patch (row interpreter_check).
+`python3 apply_tests.py KERNEL3`: interpreter_check read its programs into an arena that is its own canonical one, whose values merge never copies (they are shared by all Threads); a program of a Thread never stands
+there. The method `program` of the check opens its arena beside the canonical arena of the Thread, as two others of the same file do.
+
+State (29 December, macOS): with the acceptance of fast/instances.patch: three generations equal, C c24a8ebc73d0cdf8; interpreter_check with both parts: failed 0, exit 0.

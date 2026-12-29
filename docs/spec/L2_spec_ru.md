@@ -143,8 +143,9 @@ moveField переносит Structure в элемент Parent[index], меня
 
 Выбранная Structure выполняет CODE, а её фактический родитель выполняет DATA ([§11](#call-receivers)); начальный `\`
 выбирает лексическую область и сохраняет нужный контекст.
-Для dynamic sys.resize(S, n) меняет length и предоставляет storage, а
-sys.reserve(S, n) обеспечивает резерв без изменения length. У fixed длина
+sys.resize(S, n) меняет length у dynamic Array или у Structure и предоставляет storage; добавленное поле
+Structure остаётся пустым слотом, пока его не записали. Для dynamic Array sys.reserve(S, n) обеспечивает
+резерв без изменения length. Хранилище fixed только там, где в TYPE записаны все размеры: такая длина
 неизменна, reserve/capacity к нему не применяются. Все вспомогательные
 операции принадлежат sys и не резервируют глобальных имён членов.
 

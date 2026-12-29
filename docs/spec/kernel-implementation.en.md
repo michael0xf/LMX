@@ -485,9 +485,15 @@ Fixed Arrays have no capacity and this query does not apply to them. These queri
 code and create no auxiliary descriptor. Their zero-argument forms select current DATA by the
 ordinary contract; they do not give R0 artificial DATA.
 
-For dynamic Arrays, `sys.resize(S,n)` changes length and provides storage;
-`sys.reserve(S,n)` ensures reserve only. Fixed Arrays have immutable length and
-no reserve/capacity contract.
+`sys.resize(S,n)` changes the length of a dynamic Array or of a Structure and provides storage. The
+descriptor keeps its address. A Structure's table of fields moves whole where it must; the values stay
+where they are, and so do the names of the fields, which belong to the values. An added field is an
+empty slot until it is written. A field cut by a shorter length leaves the table; a length made longer
+again gives empty slots, never the earlier values. Storage is fixed only where the TYPE writes every extent (`[2]int`):
+such an Array has immutable length and no reserve/capacity contract, and `sys.resize` of it stops the
+program by words. A Structure written in the program's text and an instance of a Model may be resized.
+Whether a resized instance still fits its Model is asked by `test`; the operation does not check it.
+For dynamic Arrays, `sys.reserve(S,n)` ensures reserve only.
 Ordinary source paths `S\parent`, `S\length`, and `S\storage` select written fields;
 there are no pseudo-fields. Renaming a header's size/data to length/storage does not rename every
 unrelated technical structure. Call takes args/code, and `\` retains its lexical context.
@@ -1104,6 +1110,23 @@ value address. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
+<a id="written-group-source"></a>
+A group written in code as a source, `copy((value :int 0))`, `merge(@Leaf, (value :int n + 1))`, is evaluated at each execution: the receiver is given a
+Structure just made after the written text, with a record of its own for each field and no parent. Each computed value is computed once, in the order
+written, and stands in that new record; the text in the graph is not changed. Copy stays shallow and merge deep over this source. The result of a merge
+whose first source is a written group has the TYPE `lmx`.
+
+The rule holds for every group written in code as an expression. Four debts of the kernel remain, none of them a rule of the language:
+
+- a written group whose evaluation a condition or a cycle decides (`a && merge(…)`, a branch of `choose` or of `c ? x : y`, the condition of `while`) is refused by
+  the translator: «a written group as a source where C decides whether it is computed: take it into a place of its own first»; the interpreter computes it,
+  and only when it is reached;
+- a computed field whose TYPE is neither a system TYPE nor a pointer to one is refused by the translator: «a field of a written group whose TYPE is no system
+  TYPE or a pointer to one, or with no one value»; the interpreter computes it;
+- a computed field of a group inside a written group is refused by both the translator and the interpreter: «a computed field of a group inside a written group»;
+- a written group given to a pointer input is not made anew: the input takes the address of the written Structure of the graph. This is lawful only where no
+  difference can be seen: every field is constant, and the receiver neither writes through the pointer nor keeps it. The translator does not check this yet.
+
 Merge performs **deep graph copying**, unlike copy's transfer of stored addresses.
 One merge uses one source-to-clone map across all admitted sources and fields.
 It copies the complete used graph and necessary lexical chains to a zero parent;
@@ -1262,6 +1285,17 @@ Native entries bind only to a matching TypeRef-width/alignment ABI. Old four-byt
 integer-prefix binaries require migration and cannot be relabeled compatible.
 Capacity may restore as length without changing the element and axis requirements. A diagnostic dump that loses null slots or unnamed cycles is not
 accepted as this codec merely because its text is readable.
+A null slot is a position of the Structure that holds no field: the book's empty position, written as the skipped position of the grammar (repeated
+separators, 2.3). The kernel does not write it yet: until it does, `sys.toLmx` of a Structure that holds one answers 0 and gives no text, and the reader still
+makes a record of absence at a skipped position, which the kernel's own question `empty` treats as the same.
+
+An Array of Structures held by value has two debts, neither a rule of the language; both are told by words:
+
+- the translator takes one step from an element, `arr[i]\n`; a longer path (`arr[i]\detail\n`, `arr[i]\row[1]`) and a call of a method by such a path are refused:
+  take the address of the element into a place first, `p :@Model @arr[i]`, and go on from `p` (a field of a block that holds another block is refused
+  there too). The interpreter reads and writes the fields by the longer path;
+- an assignment of one Structure to another, `arr[0] := Other`, stops the program where Model holds a nested Structure:
+  «a nested Structure in an assignment of a Structure is not written yet». An Array field is assigned as any Array is.
 
 <a id="audit"></a>
 ## 9. Legacy representation audit

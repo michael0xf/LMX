@@ -142,9 +142,10 @@ empties the element of the former parent. [Norm](LMX_semantics.en.md#system-chan
 
 The selected Structure performs CODE and its actual parent performs DATA ([§11](#call-receivers));
 a leading `\` selects the lexical scope and retains the context needed for that access.
-For dynamic Arrays, sys.resize(S, n) changes length and provides storage;
-sys.reserve(S, n) ensures reserve without changing length. Fixed length cannot change
-and reserve/capacity do not apply to fixed Arrays. All auxiliary operations belong to sys and reserve no global member names.
+sys.resize(S, n) changes the length of a dynamic Array or of a Structure and provides storage; an added
+field of a Structure is an empty slot until it is written. For dynamic Arrays, sys.reserve(S, n) ensures
+reserve without changing length. Storage is fixed only where the TYPE writes every extent: that length
+cannot change, and reserve/capacity do not apply to it. All auxiliary operations belong to sys and reserve no global member names.
 
 <a id="system-indexof"></a>
 ### 2.4. A field's index

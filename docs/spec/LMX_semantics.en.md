@@ -3007,15 +3007,16 @@ The stored pointer must satisfy the raw Array element type and ordinary access/l
 
 By contrast `S\x := value` writes the declared value place selected by that name and preserves its type. `S\(N)field` selects the Nth named occurrence. Ordinary `[]T` stores T directly; an `[]int` element is not a pointer to `{int value}`. Array pointers support ordinary indexing. An `lmx` value can point to the `[]@` Array itself. Its elements keep their pointer type. [Graph writes](#graph-fragment-assignment) and [direct storage](ARRAY_STORAGE.en.md#direct-storage) keep these operations distinct.
 
-**An Array of Structures.** An element of `[]Model` is a Structure of the TYPE Model, and the written list says which one stands there. This is a reading of fable_pc, 24 December 2026, from the sentence of the book under `arr :[]Model [@Model @Model]`, «References to Model retain the same target» ([the book, guide 6.2](../../html/LMX_semantics_guide.en.md#sized-array-declarations)); it is not the author's wording.
+**An Array of Structures.** A place declared with a Structure TYPE and no source holds a new instance of that Structure. The author, 29 December 2026: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров». An instance is made in one way, merge's: the deep copy with one map ([14.3.3](#merge-graph-copy)); the place is filled as if the program had written `merge(@Model, ())` for it. Nothing of the instance is shared with Model. The instance keeps the parent that merge gives it; the Array holds it by its address and does not become its parent.
 
 | Declaration | The elements | After `arr[0]\n := 5` |
 | --- | --- | --- |
-| `arr :[2]Model` | Two new instances | Only the element 0 is changed |
-| `arr :[]Model [Model Model]` | Two new instances, the fields copied from Model | Only the element 0 is changed |
+| `arr :[2]Model` | Two new instances | Only the element 0 is changed; Model stays |
+| `arr :[]Model [Model Model]` | Two new instances | Only the element 0 is changed; Model stays |
 | `arr :[]Model [@Model @Model]` | Model itself, twice; its parent is not changed | Both elements and `Model\n` are 5 |
+| `arr :[]@Model` | Pointers; nothing is made | — |
 
-`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer.
+The same holds at any depth: after `arr[0]\detail\n := 5` neither `arr[1]\detail\n` nor `Model\detail\n` changes. `sys.resize` adds new instances. `arr[1] := @Other` puts a reference; `arr[0] := Other` writes the fields of Other by position into the Structure that stands there.
 
 Bracket notation and an explicit call through the exact name `` `[]` `` (key `60 5B 5D 60`) share argument preparation and select the same implementation for the contract. `S\(myIndex())field` retains the occurrence expression and the written name. The consumer obtains the owner, evaluates the occurrence number among same-named fields once, and returns the selected place. TYPE, VALUE, slices and matrix operations retain their preparation contracts, roles and argument presence. Source parsing retains expressions without executing them. [Call forms and controls](BRACKET_SUBPARSER.en.md#square-receiver).
 
@@ -3225,6 +3226,9 @@ all aliases to that same target observe it. `moveField` retains its explicit
 move contract. Merge initializes the parent links of its new copies through its
 map without mutating the source parents. Ordinary pointer assignment and copy
 do not perform that construction.
+
+<a id="written-group-per-execution"></a>
+A group written in code as an expression is evaluated at each execution: a new Structure of the frame is made after the written text, with records of its own, and the text in the graph does not change. This is how a source of `copy` and `merge` is written: `position :@ (copy((value :int 0)))`, `m :@ (merge(@Leaf, (value :int 2)))`. A computed field, such as `value :int n + 1`, is computed once at that execution, in the order written, and its value stands in the record of the new Structure. Two executions of `copy((value :int 0))` therefore give two Structures with two distinct records: `copy` stays shallow, but its source has just been made and belongs to nobody else. What is made lives like anything made in the frame: unless published explicitly, it goes with the frame.
 
 <a id="merge-graph-copy"></a>
 ### Deep graph copying belongs to merge

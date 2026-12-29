@@ -44,7 +44,9 @@ told by reading one method; haiku counts, on the released 233, for every making 
 Step 0, the starting point on the released 233 (helper, `/tmp/k3-helper-size/summary.txt`): **at the start 42 records of the graph's arena are reached by nothing** (40 Structures, 2
 values), 0 dead name rows; spoiled on purpose it says 43, so the judge sees a fault. After a program's text 44 (41 Structures, a string of 1 849 bytes, 2 values) and 24 dead name
 rows, the same for a text of 1, 7, 70 and 700 lines. The translator leaves 18 777 dead name rows once a translation: T2's, not counted here. R's judge is 0, so the 42 are to be
-told: a record the walk does not know how to reach, or garbage (helper lists them).
+told: a record the walk does not know how to reach, or garbage (helper lists them). By fable_pc: the 42 and the 44 and 24 after a text are plan point 78's, zero or explained record
+by record; the translator's 18 777 (and 122 to 126 records) are T2's, judged by the same counter (mac-sonnet). The +1 of the spoiled run is the planted record, not a refusal's
+rest: what a refused text leaves on 233 is still to be measured (helper); with the donor it must be nothing.
 
 **A refusal** (fable_pc accepts; fifth agrees). A text appended is built in a private donor, as a letter's graph is («A letter has a private donor. If preparation fails its owner will
 discard that donor», `graph_transfer.lm2:1676`); this stands instead of the checkpoint in the owner's arena that decision D named. Success is the ordinary join of the donor into the

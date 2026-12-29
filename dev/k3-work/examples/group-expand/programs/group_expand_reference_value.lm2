@@ -1,0 +1,13 @@
+# `xs[1] := @Other` where `xs :[2]Model`: a reference is no Structure; refused on both roads (translator 15, the interpreter 126). Before fix_address_value the
+# interpreter copied the cells of Other into the element (1), never its address (5)
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := @Other
+        xs[1]\n := 5
+        return: Other\n

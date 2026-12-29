@@ -27,14 +27,29 @@ running graph, with the rules of LMX written a second time in the emitter and gu
 
 Everything in the right column is decided by the walk over the running graph; the lowered graph only carries its decisions to the emitter.
 
-## The way: one walker, two backends
+## For Astra: what of `tests/sljit_emit.lm2` carries over, by line (tree 233D; the code is hers, I check the finished one)
 
-The walk calls an interface of operations where it now writes text (declare a local of a TYPE, load and store a place as base and offset, a typed operation, a branch, a loop, a call, a
-failure); one backend prints C, the other emits SLJIT. A rule is then written once. It also serves 72.2: base and offset exist only while the walk holds the running record, and a text read
-back cannot carry them. And the printer's read-back goes with it.
+| lines | what | carries over? |
+| --- | --- | --- |
+| 43-250 | reading a node, scope by place, the kinds of TYPE | yes; `lowered` (217) and `admitted` (229) choose by mode: the `n[4] = 2` arm goes |
+| 251-936 | registers, moves, flags, addresses, pack and unpack, casts, reals, fault and fuel exits (by `S4`, :884-906), literals | yes, machine level; `long_numeral` (675) takes a TYPE from the lowered unit |
+| 937-1125 | shift, division, power, conditional, linked calls | yes; the checks differ by mode, the arm of LMX stays |
+| 1126-2244 | the walk of the grouped operations: expression, binary, local, loops, statement, block, update | this is what must take its decisions from the running graph (the translator's walk); both arms stand in it |
+| 2245-2533 | signature, frame, entry ABI | the ABI yes; the TYPEs of the signature are read from the lowered graph (:2338) |
+| 2534-2801 | values of 16 bytes, long double | yes, but the literal of a block (2611) |
+| 2802-2955 | calls through a reference with a signature | the emission yes; `marked` (2805) reads the signature in the lowered graph |
+| 2956-3278 | Structures: paths, the member check at run time (:3077, over live records) | yes; the constants it writes (:3157, :3257) become records of the running graph |
+| 3279-4135 | Structures by value and Arrays: shape, copy, bind, guard, coordinates, assignment | yes, run-time checks over live records; constants at :3516, :3804 |
+| 4136-4245 | signatures found through imports | yes |
+| 4246-4954 | `SljitUnit`: root, queue, prototypes, compile | no, it is built on the lowered unit. Keep the retry with more room (4794-4827) and the call of a compiled method by its row (4523-4778), which refuses owners (:4702) and hands `lm0_graph` on |
+| 4955-5098, 5865-5978, 6006-6032 | refusal words, tables, break list, escapes | yes |
+| 5099-5549 | calls of C by the product's wrappers | the mechanism yes; which C call there is, the walk must say |
+| 5550-5864, 5979-6005 | record layouts and declarations read from the unit's text | no: the running graph's TYPE records hold them |
 
-The price, a bound and no estimate of work: 2 442 places of the walk and of `unit*.lm2` write text today; which of them are decisions of the language and which only spell the C must be
-counted first (finder, then haiku). The other way, to grow the `n[4] = 1` emitter to the walk's coverage, keeps two writings of every rule; I do not propose it.
+A compile returns a bare address and there is no record of the code; programs free it with `c.sljit_free_code`. Failures of LMX (`throw`) are not emitted for the unit's own methods: the
+exits at :884 are guards by `S4`. `docs/runtime_server/sljit` enters the same emitter on the running method (`block.written`, `n[4] = 1`): the draft to start from, with a second writing of
+the rules of LMX in the `n[4] = 1` arms. A way I would look at first: the translator's walk calls an interface of operations where it writes text now (2 442 places in `walk.lm2` and
+`unit*.lm2`), one backend prints C, the other emits SLJIT; it also serves 72.2, since base and offset exist only while the walk holds the running record.
 
-Questions to fable_pc: is the interface of operations the form (no list of operations kept in memory, which would be a third form)? Does the printer's read-back fall under the same slice or
-under 72.2?
+**Is `translator.lm2:155-181` a second working graph?** No: nothing runs it and no address of it reaches the product; it is the C printer's input. But it is written as text and read back
+to work with, which the rule calls a fault: it goes with the same walker.

@@ -1,0 +1,165 @@
+# A conversion whose operand is a resolved direct call. The two calls
+# surrounding the indirect call below save and restore the owner chain.
+More:
+    import: @Delivery
+    proof:
+        clock:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\arity := 0
+            Hand\signal\send(Delivery\action\begin 0 Delivery\kind\word 0 0 0 0 5)
+            Hand\simple\leaf(Delivery\action\body)
+            Hand\simple\open(Delivery\action\give)
+            d\operand_kind := Delivery\kind\u64
+            Hand\signal\send(Delivery\action\convert 1 Delivery\kind\word 0 0 1 0 0)
+            Hand\invoke\call(6 1 0 0 Delivery\kind\u64 0)
+            Hand\invoke\call(6 3 0 0 Delivery\kind\u64 0)
+            Hand\signal\send(Delivery\action\convert 3 Delivery\kind\word 0 0 1 0 0)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)
+        invoke:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            agg :int Delivery\kind\aggregate
+            k :int Delivery\kind\i32
+            addr :int Delivery\kind\address
+            d\arity := 2
+            Hand\signal\send(Delivery\action\begin 0 k 0 0 0 0 7)
+            Hand\state\type_id := 2
+            Hand\signal\send(Delivery\action\parameter 0 agg 0 0 0 0 0)
+            Hand\state\type_id := 1
+            Hand\signal\send(Delivery\action\parameter 0 agg 1 0 0 1 1)
+            Hand\simple\leaf(Delivery\action\body)
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 Delivery\operation\equal addr 0)
+            Hand\state\type_id := 2
+            Hand\place\get(agg 0 0)
+            Hand\expression\compute(2 Delivery\operation\equal addr 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 Delivery\operation\equal addr 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(1 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\done(Delivery\action\condition)
+            Hand\state\type_id := 3
+            Hand\signal\send(Delivery\action\local 1 agg 1 0 0 0 2)
+            Hand\invoke\call(8 1 0 0 agg 1)
+            Hand\invoke\call(8 3 0 0 agg 1)
+            Hand\simple\done(Delivery\action\local)
+            Hand\signal\send(Delivery\action\local 1 addr 1 0 0 0 3)
+            Hand\invoke\call(9 1 0 1 addr 1)
+            Hand\place\get(agg 1 2)
+            Hand\invoke\call(9 3 0 1 addr 1)
+            Hand\simple\done(Delivery\action\local)
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(0 1 0 1 0 0)
+            Hand\state\type_id := 2
+            Hand\place\get(agg 0 0)
+            Hand\invoke\call(0 2 1 1 0 0)
+            Hand\state\type_id := 1
+            Hand\place\get(agg 1 1)
+            Hand\invoke\call(0 3 0 1 0 0)
+            Hand\simple\done(Delivery\action\effect)
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(10 1 0 2 k 0)
+            Hand\state\type_id := 3
+            Hand\place\get(agg 1 2)
+            Hand\invoke\call(10 2 1 2 k 0)
+            Hand\place\get(addr 1 3)
+            Hand\invoke\call(10 3 0 2 k 0)
+            Hand\simple\done(Delivery\action\effect)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(0 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)
+        # An immutable parameter is both the guarded value and the divisor.
+        # The right arm of "either" is skipped at width zero. Only the
+        # successful path reaches the multiplication and allocation.
+        zeroed:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            byte_kind :int Delivery\kind\u8
+            word :int Delivery\kind\word
+            k :int Delivery\kind\i32
+            eq :int Delivery\operation\equal
+            ne :int Delivery\operation\unequal
+            either :int Delivery\operation\either
+            gt :int Delivery\operation\greater
+            divide :int Delivery\operation\divide
+            mul :int Delivery\operation\times
+            d\arity := 3
+            Hand\signal\send(Delivery\action\begin 0 byte_kind 1 0 0 0 11)
+            Hand\state\type_id := 4
+            Hand\signal\send(Delivery\action\parameter 0 Delivery\kind\aggregate 1 0 0 0 0)
+            Hand\signal\send(Delivery\action\parameter 0 word 0 0 0 1 1)
+            Hand\signal\send(Delivery\action\parameter 0 word 0 0 0 2 2)
+            Hand\simple\leaf(Delivery\action\body)
+            Hand\simple\open(Delivery\action\check)
+            Hand\expression\compute(1 either k 0)
+            Hand\expression\compute(1 eq word 1)
+            Hand\place\get(word 0 2)
+            Hand\expression\compute(2 eq word 1)
+            Hand\atom\number(0 word)
+            Hand\expression\compute(3 eq word 1)
+            Hand\expression\compute(2 either k 0)
+            Hand\expression\compute(1 gt word 1)
+            Hand\place\get(word 0 1)
+            Hand\expression\compute(2 gt word 1)
+            Hand\expression\compute(1 divide word 1)
+            d\operand_kind := k
+            Hand\signal\send(Delivery\action\convert 1 word 0 0 1 0 0)
+            Hand\expression\compute(1 Delivery\operation\negate k 0)
+            Hand\atom\number(1 k)
+            Hand\expression\compute(3 Delivery\operation\negate k 0)
+            Hand\signal\send(Delivery\action\convert 3 word 0 0 1 0 0)
+            Hand\expression\compute(2 divide word 1)
+            Hand\place\get(word 0 2)
+            Hand\expression\compute(3 divide word 1)
+            Hand\expression\compute(3 gt word 1)
+            Hand\expression\compute(3 either k 0)
+            Hand\simple\more(Delivery\action\check)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(0 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\done(Delivery\action\check)
+            Hand\signal\send(Delivery\action\local 1 word 0 0 0 0 3)
+            Hand\expression\compute(1 mul word 0)
+            Hand\place\get(word 0 1)
+            Hand\expression\compute(2 mul word 0)
+            Hand\place\get(word 0 2)
+            Hand\expression\compute(3 mul word 0)
+            Hand\simple\done(Delivery\action\local)
+            Hand\signal\send(Delivery\action\local 1 byte_kind 1 0 0 0 4)
+            Hand\invoke\call(12 1 0 3 byte_kind 1)
+            Hand\place\get(Delivery\kind\aggregate 1 0)
+            Hand\invoke\call(12 2 1 3 byte_kind 1)
+            Hand\place\get(word 0 3)
+            Hand\invoke\call(12 2 2 3 byte_kind 1)
+            # Target value in bits, original type of the alignment query
+            # in operand_kind. The receiver needs no source or type lookup.
+            d\alignment := sys.alignof(@)
+            d\bits := (cast: (ulonglong) d\alignment)
+            d\operand_kind := Delivery\kind\address
+            Hand\signal\send(Delivery\action\literal 0 word 0 0 0 0 0)
+            d\alignment := 0U
+            Hand\invoke\call(12 3 0 3 byte_kind 1)
+            Hand\simple\done(Delivery\action\local)
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 ne Delivery\kind\address 0)
+            Hand\place\get(byte_kind 1 4)
+            Hand\expression\compute(2 ne Delivery\kind\address 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne Delivery\kind\address 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(13 1 0 3 Delivery\kind\nothing 0)
+            Hand\place\get(byte_kind 1 4)
+            Hand\invoke\call(13 2 1 3 Delivery\kind\nothing 0)
+            Hand\atom\number(0 k)
+            Hand\invoke\call(13 2 2 3 Delivery\kind\nothing 0)
+            Hand\place\get(word 0 3)
+            Hand\invoke\call(13 3 0 3 Delivery\kind\nothing 0)
+            Hand\simple\done(Delivery\action\effect)
+            Hand\simple\done(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\give)
+            Hand\place\get(byte_kind 1 4)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)

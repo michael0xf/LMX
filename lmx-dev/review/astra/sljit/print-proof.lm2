@@ -6,7 +6,7 @@ Printed:
         text :@LowerText
         d :@Decision
         return: int
-        declaration:
+        type:
             if: d\kind = Delivery\kind\i32
                 LowerOut\text_word_to_int\add(text "int")
             else:
@@ -19,18 +19,29 @@ Printed:
                         if: d\kind = Delivery\kind\u8
                             LowerOut\text_word_to_int\add(text "unsigned char")
                         else:
-                            if: d\kind != Delivery\kind\aggregate || d\type_name = 0
-                                return: 15
-                            LowerOut\text_word_to_int\add(text d\type_name)
+                            if: d\kind = Delivery\kind\nothing || d\kind = Delivery\kind\address
+                                LowerOut\text_word_to_int\add(text "void")
+                            else:
+                                if: d\kind != Delivery\kind\aggregate
+                                    return: 15
+                                word :@char CNames\id\type(Identity\pointer\number(d\original_type))
+                                if: word = 0
+                                    return: 15
+                                LowerOut\text_word_to_int\add(text word)
             if: d\depth > 0
                 LowerOut\text_char_to_int\put(text ' ')
                 left :int d\depth
                 while: left > 0
                     LowerOut\text_char_to_int\put(text '*')
                     left -= 1
-            LowerOut\text_char_to_int\put(text ' ')
-            LowerOut\text_word_to_int\add(text d\symbol)
             return: 0
+        declaration:
+            if: type() != 0
+                return: 15
+            LowerOut\text_char_to_int\put(text ' ')
+            if: d\method != 0
+                return: CNames\text\method(text d)
+            return: CNames\text\binding(text d)
     ---
     receive:
         context :@
@@ -45,9 +56,10 @@ Printed:
             if: text = 0 || text\failed != 0
                 d\reason := "no output buffer"
                 return: 16
-            if: write_one() != 0
+            rc :int write_one()
+            if: rc != 0
                 d\reason := "this form is outside the C proof"
-                return: 15
+                return: rc
             if: text\failed != 0
                 d\reason := "cannot extend the C buffer"
                 return: 16
@@ -59,6 +71,8 @@ Printed:
             opening :int (cast: (int) (d\phase = Delivery\phase\enter))
             middle :int (cast: (int) (d\phase = Delivery\phase\between))
             closing :int (cast: (int) (d\phase = Delivery\phase\close))
+            if: action = Delivery\action\field || action = Delivery\action\address_of || action = Delivery\action\read || action = Delivery\action\protect || action = Delivery\action\raise || (action = Delivery\action\local && d\phase = Delivery\phase\leaf)
+                return: LandingPrint\event\write(text action d)
             if: action = Delivery\action\begin
                 LowerOut\text_word_to_int\add(text "static ")
                 if: Printed\name\declaration(text d) != 0
@@ -70,12 +84,14 @@ Printed:
                     LowerOut\text_word_to_int\add(text ", ")
                 return: Printed\name\declaration(text d)
             if: action = Delivery\action\body
+                if: d\arity = 0
+                    LowerOut\text_word_to_int\add(text "void")
                 LowerOut\text_word_to_int\add(text ")\n{\n")
                 return: 0
             if: action = Delivery\action\finish
                 LowerOut\text_word_to_int\add(text "}\n")
                 return: 0
-            if: action = Delivery\action\local || action = Delivery\action\give || action = Delivery\action\store
+            if: action = Delivery\action\effect || action = Delivery\action\local || action = Delivery\action\give || action = Delivery\action\store
                 if: opening != 0
                     LowerOut\text_count_to_int\spaces(text 4U)
                     if: action = Delivery\action\local
@@ -116,9 +132,29 @@ Printed:
                     return: 0
                 return: 15
             if: action = Delivery\action\place
-                LowerOut\text_word_to_int\add(text d\symbol)
-                return: 0
+                return: CNames\text\binding(text d)
+            if: action = Delivery\action\convert
+                if: opening != 0
+                    if: d\form = Delivery\form\inline_value
+                        LowerOut\text_char_to_int\put(text '(')
+                    LowerOut\text_word_to_int\add(text "(((")
+                    if: Printed\name\type(text d) != 0
+                        return: 15
+                    LowerOut\text_char_to_int\put(text ')')
+                    return: 0
+                if: closing != 0
+                    LowerOut\text_word_to_int\add(text "))")
+                    if: d\form = Delivery\form\inline_value
+                        LowerOut\text_char_to_int\put(text ')')
+                    return: 0
+                return: 15
             if: action = Delivery\action\literal
+                # Keep target alignment as a C constant expression.
+                if: d\alignment != 0U
+                    if: d\kind != Delivery\kind\word || d\operand_kind != Delivery\kind\address
+                        return: 15
+                    LowerOut\text_word_to_int\add(text "offsetof(struct { char c; void * v; }, v)")
+                    return: 0
                 LowerOut\text_decimal_to_int\write(text d\bits)
                 if: d\kind = Delivery\kind\word
                     LowerOut\text_char_to_int\put(text 'U')
@@ -127,9 +163,14 @@ Printed:
                 if: opening != 0
                     if: d\form = Delivery\form\inline_value
                         LowerOut\text_char_to_int\put(text '(')
+                    if: action = Delivery\action\compute && d\op = Delivery\operation\negate
+                        LowerOut\text_char_to_int\put(text '-')
                     if: action = Delivery\action\call
-                        LowerOut\text_word_to_int\add(text d\symbol)
-                        LowerOut\text_char_to_int\put(text '(')
+                        if: d\method != 0
+                            rc :int CNames\text\method(text d)
+                            if: rc != 0
+                                return: rc
+                            LowerOut\text_char_to_int\put(text '(')
                     return: 0
                 if: closing != 0
                     if: action = Delivery\action\call
@@ -145,7 +186,22 @@ Printed:
                     LowerOut\text_char_to_int\put(text '[')
                     return: 0
                 if: action = Delivery\action\call
-                    LowerOut\text_word_to_int\add(text ", ")
+                    if: d\method = 0 && d\position = 1
+                        LowerOut\text_char_to_int\put(text '(')
+                    else:
+                        LowerOut\text_word_to_int\add(text ", ")
+                    return: 0
+                if: d\op = Delivery\operation\either
+                    LowerOut\text_word_to_int\add(text " || ")
+                    return: 0
+                if: d\op = Delivery\operation\greater
+                    LowerOut\text_word_to_int\add(text " > ")
+                    return: 0
+                if: d\op = Delivery\operation\divide
+                    LowerOut\text_word_to_int\add(text " / ")
+                    return: 0
+                if: d\op = Delivery\operation\times
+                    LowerOut\text_word_to_int\add(text " * ")
                     return: 0
                 if: d\op = Delivery\operation\plus
                     LowerOut\text_word_to_int\add(text " + ")

@@ -11,7 +11,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 ulimit -s 65536
 mkdir -p "$work/source/test" "$work/out"
-cp "$here"/{receiver,control,print-proof}.lm2 "$work/source/test/"
+cp "$here"/{receiver,identity,c-names,control,extras,landing,print-proof}.lm2 "$work/source/test/"
 printf 'recipe:\n    packages: test\n    product: "lmx.c"\n    checks:\n' >"$work/source/recipe.lm2"
 printf 'Hand.run()\n' >"$work/source/program.lm2"
 "$tool" "$work/source/recipe.lm2" "$work/source" "$work/source/program.lm2" "$work/out"
@@ -26,16 +26,24 @@ from pathlib import Path
 import re
 import sys
 got = Path(sys.argv[1]).read_bytes()
-method = re.compile(rb'^static int l_L1EmitStmt_control_finish_check_[a-f0-9]+\(.*?\)\n\{\n(?:    .*\n)*\}\n', re.M)
+names = ['L1EmitStmt_control_finish_check', 'Clock_size_t_now', 'Calls_entry_lexical_invoke',
+         'Thread_item_entry_landed', 'Thread_raise_to_int_failed', 'Arrays_instance_space_zeroed']
 for file in sys.argv[2:]:
-    matches = method.findall(Path(file).read_bytes())
-    if len(matches) != 1:
-        sys.exit(f"{file} has {len(matches)} definitions, expected one")
-    expected = matches[0]
+    source = Path(file).read_bytes()
+    parts = []
+    for name in names:
+        method = re.compile(rb'^static [a-z_ *]+ l_' + name.encode() +
+                            rb'_[a-f0-9]+\(.*?\)\n\{\n(?:    .*\n)*\}\n', re.M)
+        matches = method.findall(source)
+        if len(matches) != 1:
+            sys.exit(f"{file} has {len(matches)} definitions of {name}, expected one")
+        parts.append(matches[0])
+    expected = b''.join(parts)
     if got != expected:
         sys.stderr.writelines(difflib.unified_diff(
             expected.decode().splitlines(True), got.decode().splitlines(True),
             file, "receiver"))
-        sys.exit("the bytes of the definition differ")
-    print(f"PASS {len(got)} bytes {hashlib.sha256(got).hexdigest()} {file}")
+        sys.exit("the bytes of the definitions differ")
+    for name, data in zip(names, parts):
+        print(f"PASS {name} {len(data)} bytes {hashlib.sha256(data).hexdigest()} {file}")
 PY

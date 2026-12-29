@@ -1,0 +1,363 @@
+# Identities of the two landing examples. Only C spelling lives here.
+LandingNames:
+    id:
+        id :int
+        return: @char
+        path:
+            if: id = 30
+                return: "Thread\\item_entry\\landed"
+            if: id = 31
+                return: "Thread\\raise_to_int\\failed"
+            if: id = 32
+                return: "Thread\\item_to_ref_ThreadFields\\fields"
+            if: id = 33
+                return: "Thread\\ref_lmx\\current"
+            if: id = 34
+                return: "Thread\\item_entry\\dispatch"
+            if: id = 35
+                return: "Platform\\text\\abort"
+            return: 0
+        external:
+            if: id = 46
+                return: "fputs"
+            if: id = 47
+                return: "exit"
+            return: 0
+        type:
+            if: id = 36
+                return: "KernelLmx"
+            if: id = 37
+                return: "Calls_Host"
+            if: id = 38
+                return: "ThreadFields"
+            if: id = 39
+                return: "jmp_buf"
+            return: 0
+        # ThreadFields declaration order, starting at zero.
+        field:
+            if: id = 8
+                return: "body_status"
+            if: id = 28
+                return: "landing"
+            if: id = 29
+                return: "catching"
+            if: id = 31
+                return: "leap_words"
+            if: id = 32
+                return: "leap_aborts"
+            if: id = 33
+                return: "leap_stop"
+            if: id = 34
+                return: "held_guard"
+            if: id = 35
+                return: "owners"
+            return: 0
+    slot:
+        int: home binding
+        return: @char
+        name:
+            if: home = 30
+                if: binding = 0
+                    return: "item"
+                if: binding = 1
+                    return: "entry"
+            if: home = 31
+                if: binding = 0
+                    return: "words"
+                if: binding = 1
+                    return: "aborts"
+                if: binding = 8
+                    return: "stderr"
+            if: home = 30 || home = 31
+                if: binding = 6
+                    return: "fields"
+                if: binding = 7
+                    return: "point"
+            return: 0
+
+# C forms needed by the thread landing and guard transfer.
+LandingPrint:
+    import: @Delivery @layout
+    event:
+        text :@LowerText
+        action :int
+        d :@Decision
+        return: int
+        write:
+            opening :int (cast: (int) (d\phase = Delivery\phase\enter))
+            closing :int (cast: (int) (d\phase = Delivery\phase\close))
+            if: action = Delivery\action\local && d\phase = Delivery\phase\leaf
+                LowerOut\text_count_to_int\spaces(text 4U)
+                if: Printed\name\declaration(text d) != 0
+                    return: 15
+                LowerOut\text_word_to_int\add(text ";\n")
+                return: 0
+            if: action = Delivery\action\field
+                if: opening != 0
+                    return: 0
+                if: closing != 0
+                    field_name :@char LandingNames\id\field((cast: (int) d\ordinal))
+                    if: field_name = 0
+                        return: 15
+                    LowerOut\text_word_to_int\add(text "->")
+                    LowerOut\text_word_to_int\add(text field_name)
+                    return: 0
+            if: action = Delivery\action\read || action = Delivery\action\address_of
+                if: opening != 0
+                    if: action = Delivery\action\address_of
+                        LowerOut\text_char_to_int\put(text '&')
+                    return: 0
+                if: closing != 0
+                    return: 0
+            if: action = Delivery\action\protect
+                # This turn has an empty handler and unconditional cleanup.
+                if: d\target = 0 || d\takes != 0
+                    return: 15
+                if: opening != 0
+                    LowerOut\text_word_to_int\add(text "    if (setjmp((((void *)&")
+                    if: CNames\text\binding(text d) != 0
+                        return: 15
+                    LowerOut\text_word_to_int\add(text "))) == 0) {\n    if (1) {\n")
+                    return: 0
+                if: d\phase = Delivery\phase\between && d\position = 1
+                    LowerOut\text_word_to_int\add(text "    }\n    }\n")
+                    return: 0
+                if: closing != 0 || (d\phase = Delivery\phase\between && d\position = 2)
+                    return: 0
+            if: action = Delivery\action\raise && d\target != 0
+                if: opening != 0
+                    LowerOut\text_word_to_int\add(text "    longjmp(")
+                    if: CNames\text\binding(text d) != 0
+                        return: 15
+                    LowerOut\text_word_to_int\add(text "[0], ")
+                    return: 0
+                if: closing != 0
+                    LowerOut\text_word_to_int\add(text ");\n")
+                    return: 0
+            return: 15
+
+# Hand decisions. Both methods bind their fields at slot 6 and their
+# landing record (or pointer to the guard record) at slot 7.
+Landing:
+    import: @Delivery
+    fields:
+        fields:
+            Hand\state\type_id := 38
+            Hand\place\get(Delivery\kind\aggregate 1 6)
+        item:
+            Hand\state\type_id := 36
+            Hand\place\get(Delivery\kind\aggregate 1 0)
+        start:
+            Hand\state\type_id := 38
+            Hand\signal\send(Delivery\action\local 1 Delivery\kind\aggregate 1 0 0 0 6)
+            Hand\invoke\call(32 1 0 1 Delivery\kind\aggregate 1)
+        finish:
+            Hand\state\type_id := 38
+            Hand\invoke\call(32 3 0 1 Delivery\kind\aggregate 1)
+            Hand\simple\done(Delivery\action\local)
+    ---
+    cell:
+        int: ordinal grouped
+        # ThreadFields consists of pointer slots. Each selected field here
+        # points to a single stored value, an address or a signed integer.
+        select:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            kind :int Delivery\kind\address
+            depth :int 1
+            width :size_t sizeof(@)
+            if: ordinal = 8 || ordinal = 32 || ordinal = 33
+                kind := Delivery\kind\i32
+                depth := 0
+                width := sizeof(int)
+            d\stride := width
+            Hand\signal\send(Delivery\action\index 1 kind depth 0 grouped 0 0)
+            d\ordinal := (cast: (size_t) ordinal)
+            d\offset := d\ordinal * sizeof(@)
+            Hand\signal\send(Delivery\action\field 1 kind depth + 1 0 0 0 0)
+            Landing\fields\fields()
+            Hand\signal\send(Delivery\action\field 3 kind depth + 1 0 0 0 0)
+            Hand\signal\send(Delivery\action\index 2 kind depth 0 grouped 1 0)
+            Hand\atom\number(0 Delivery\kind\i32)
+            Hand\signal\send(Delivery\action\index 3 kind depth 0 grouped 0 0)
+        read:
+            Hand\simple\open(Delivery\action\read)
+            select()
+            Hand\simple\done(Delivery\action\read)
+        store:
+            Hand\simple\open(Delivery\action\store)
+            select()
+            Hand\simple\more(Delivery\action\store)
+        clear:
+            store()
+            Hand\atom\number(0 Delivery\kind\i32)
+            Hand\simple\done(Delivery\action\store)
+    ---
+    transfer:
+        int: action phase pos
+        send:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            d\binding := 7U
+            d\base := Delivery\base\local
+            d\target := Identity\id\of(40)
+            if: action = Delivery\action\raise
+                d\target := Identity\id\of(41)
+            d\takes := 0
+            Hand\signal\send(action phase Delivery\kind\nothing 0 0 0 pos 0)
+            d\target := 0
+    ---
+    proof:
+        method:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            k :int Delivery\kind\i32
+            eq :int Delivery\operation\equal
+            agg :int Delivery\kind\aggregate
+            addr :int Delivery\kind\address
+            protect :int Delivery\action\protect
+            d\arity := 2
+            Hand\signal\send(Delivery\action\begin 0 k 0 0 0 0 30)
+            Hand\state\type_id := 36
+            Hand\signal\send(Delivery\action\parameter 0 agg 1 0 0 0 0)
+            Hand\state\type_id := 37
+            Hand\signal\send(Delivery\action\parameter 0 agg 0 0 0 1 1)
+            Hand\simple\leaf(Delivery\action\body)
+            Landing\fields\start()
+            Landing\fields\item()
+            Landing\fields\finish()
+            Hand\simple\open(Delivery\action\check)
+            Hand\expression\compute(1 eq addr 0)
+            Landing\fields\fields()
+            Hand\expression\compute(2 eq addr 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 eq addr 0)
+            Hand\simple\more(Delivery\action\check)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(1 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\done(Delivery\action\check)
+            Hand\state\type_id := 39
+            Hand\signal\send(Delivery\action\local 0 agg 0 0 0 0 7)
+            Landing\cell\clear(8 1)
+            Landing\cell\store(28 1)
+            Hand\signal\send(Delivery\action\convert 1 addr 1 0 1 0 0)
+            Hand\state\type_id := 39
+            Hand\signal\send(Delivery\action\address_of 1 agg 1 0 0 0 0)
+            Hand\place\get(agg 0 7)
+            Hand\signal\send(Delivery\action\address_of 3 agg 1 0 0 0 0)
+            Hand\signal\send(Delivery\action\convert 3 addr 1 0 1 0 0)
+            Hand\simple\done(Delivery\action\store)
+            Landing\transfer\send(protect 1 0)
+            Landing\cell\store(8 1)
+            Hand\invoke\call(34 1 0 2 k 0)
+            Landing\fields\item()
+            Hand\invoke\call(34 2 1 2 k 0)
+            Hand\state\type_id := 37
+            Hand\place\get(agg 0 1)
+            Hand\invoke\call(34 3 0 2 k 0)
+            Hand\simple\done(Delivery\action\store)
+            Landing\transfer\send(protect 2 1)
+            Landing\transfer\send(protect 2 2)
+            Landing\cell\clear(28 1)
+            Landing\cell\clear(33 1)
+            Landing\cell\clear(34 1)
+            Landing\cell\clear(29 1)
+            Landing\cell\clear(35 1)
+            Landing\transfer\send(protect 3 0)
+            Hand\simple\open(Delivery\action\give)
+            Landing\cell\read(8 0)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)
+        failed:
+            d :@Decision (cast: (@Decision) @(Delivery\Decision))
+            k :int Delivery\kind\i32
+            ch :int Delivery\kind\i8
+            agg :int Delivery\kind\aggregate
+            addr :int Delivery\kind\address
+            eq :int Delivery\operation\equal
+            ne :int Delivery\operation\unequal
+            both :int Delivery\operation\both
+            d\arity := 2
+            Hand\signal\send(Delivery\action\begin 0 k 0 0 0 0 31)
+            Hand\signal\send(Delivery\action\parameter 0 ch 1 0 0 0 0)
+            Hand\signal\send(Delivery\action\parameter 0 k 0 0 0 1 1)
+            Hand\simple\leaf(Delivery\action\body)
+            Landing\fields\start()
+            Hand\state\type_id := 36
+            Hand\invoke\call(33 1 0 0 agg 1)
+            Hand\invoke\call(33 3 0 0 agg 1)
+            Landing\fields\finish()
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 both k 0)
+            Hand\expression\compute(1 ne addr 1)
+            Landing\fields\fields()
+            Hand\expression\compute(2 ne addr 1)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne addr 1)
+            Hand\expression\compute(2 both k 0)
+            Hand\expression\compute(1 ne addr 1)
+            Landing\cell\read(29 1)
+            Hand\expression\compute(2 ne addr 1)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne addr 1)
+            Hand\expression\compute(3 both k 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\state\type_id := 39
+            Hand\signal\send(Delivery\action\local 1 agg 1 0 0 0 7)
+            Hand\signal\send(Delivery\action\convert 1 agg 1 0 0 0 0)
+            Landing\cell\read(29 1)
+            Hand\state\type_id := 39
+            Hand\signal\send(Delivery\action\convert 3 agg 1 0 0 0 0)
+            Hand\simple\done(Delivery\action\local)
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 eq addr 0)
+            Landing\cell\read(34 1)
+            Hand\expression\compute(2 eq addr 0)
+            Landing\cell\read(29 1)
+            Hand\expression\compute(3 eq addr 0)
+            Hand\simple\more(Delivery\action\condition)
+            Landing\cell\clear(34 1)
+            Hand\simple\done(Delivery\action\condition)
+            Landing\cell\clear(33 1)
+            Landing\cell\store(31 1)
+            Hand\signal\send(Delivery\action\convert 1 addr 1 0 1 0 0)
+            Hand\place\get(ch 1 0)
+            Hand\signal\send(Delivery\action\convert 3 addr 1 0 1 0 0)
+            Hand\simple\done(Delivery\action\store)
+            Landing\cell\store(32 1)
+            Hand\place\get(k 0 1)
+            Hand\simple\done(Delivery\action\store)
+            Landing\transfer\send(Delivery\action\raise 1 0)
+            Hand\atom\number(1 k)
+            Landing\transfer\send(Delivery\action\raise 3 0)
+            Hand\simple\done(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\condition)
+            Hand\expression\compute(1 ne k 0)
+            Hand\place\get(k 0 1)
+            Hand\expression\compute(2 ne k 0)
+            Hand\atom\number(0 k)
+            Hand\expression\compute(3 ne k 0)
+            Hand\simple\more(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(35 1 0 1 Delivery\kind\nothing 0)
+            Hand\place\get(ch 1 0)
+            Hand\invoke\call(35 3 0 1 Delivery\kind\nothing 0)
+            Hand\simple\done(Delivery\action\effect)
+            Hand\simple\done(Delivery\action\condition)
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(46 1 0 2 k 0)
+            Hand\place\get(ch 1 0)
+            Hand\invoke\call(46 2 1 2 k 0)
+            d\binding := 8U
+            d\base := Delivery\base\graph
+            Hand\signal\send(Delivery\action\place 0 addr 1 0 0 0 0)
+            Hand\invoke\call(46 3 0 2 k 0)
+            Hand\simple\done(Delivery\action\effect)
+            # The unhandled failure ends the process, not merely a turn.
+            Hand\simple\open(Delivery\action\effect)
+            Hand\invoke\call(47 1 0 1 Delivery\kind\nothing 0)
+            Hand\atom\number(16 k)
+            Hand\invoke\call(47 3 0 1 Delivery\kind\nothing 0)
+            Hand\simple\done(Delivery\action\effect)
+            Hand\simple\open(Delivery\action\give)
+            Hand\atom\number(0 k)
+            Hand\simple\done(Delivery\action\give)
+            Hand\simple\leaf(Delivery\action\finish)

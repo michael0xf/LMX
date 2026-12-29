@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# From the checked-out project on Linux x86-64. Plain tests and the short guarded audit.
+# Plain tests on every host. Linux adds a short quarantine audit when the guard is available.
 set -euo pipefail
 [[ $# = 1 ]] || { echo "usage: bash $0 TOOL" >&2; exit 2; }
 tool=$(realpath "$1")
@@ -11,7 +11,16 @@ gc="$here/../collection/turns"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 ulimit -s 65536
-gcc -O2 -fPIC -shared dev/k3-work/helper/guard/guard.c -o "$tmp/guard.so"
+guard=
+source_guard=dev/k3-work/helper/guard/guard.c
+if [[ $(uname -s) != Linux ]]; then
+    echo "SKIP quarantine: the guard requires Linux/glibc"
+elif [[ ! -f $source_guard ]]; then
+    echo "SKIP quarantine: $source_guard is unavailable"
+else
+    guard="$tmp/guard.so"
+    gcc -O2 -fPIC -shared "$source_guard" -o "$guard"
+fi
 for x in lifetime return endturn native-exit copies; do
     bash "$mail/check-actor.sh" "$tool" "$x" | tee "$tmp/$x.log"
     grep -Eq "^$x PASS \(exit [0-9]+\)$" "$tmp/$x.log" || {
@@ -21,5 +30,5 @@ for x in lifetime return endturn native-exit copies; do
 done
 for x in gate-close handoff stress idle; do bash "$mail/stress.sh" "$tool" "$x"; done
 bash "$mail/timers/check.sh" "$tool"
-LMX_GUARD="$tmp/guard.so" bash "$gc/check-turns.sh" "$tool"
+LMX_GUARD="$guard" bash "$gc/check-turns.sh" "$tool"
 bash "$gc/check-release.sh" "$tool"

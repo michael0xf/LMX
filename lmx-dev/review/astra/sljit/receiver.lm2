@@ -1,7 +1,8 @@
 # 72.5. The walk gives a nested expression or statement as it visits it.
-# It decides meaning, evaluation order, conversions and effects before emission.
+# It decides meaning, conversions and the sequencing required by the language.
 # One synchronous call borrows one Decision. No replay and no second traversal.
-# A receiver never reorders decisions. Operands are nested in evaluation order.
+# Argument position is ABI position. As in C, actuals and assignment sides
+# have no prescribed evaluation order. Preserve conditional evaluation.
 # The receiver owns its temporary slots, operand stack and unresolved jumps.
 Delivery:
     phase:
@@ -9,6 +10,8 @@ Delivery:
         enter :int 1
         between :int 2
         close :int 3
+    # native/inline_value affect C punctuation only. materialize is for a value
+    # used twice, e.g. the same divisor in the check and the division.
     form:
         native :int 0
         inline_value :int 1
@@ -72,7 +75,7 @@ Delivery:
         body :int 3
         finish :int 4
         cancel :int 5
-        # Each composite has enter, its ordered children separated by between,
+        # Each composite has enter, its children separated by between,
         # and close. A phase repeats its own action and typed description.
         # local(initializer), store(place, value), give(value), effect(call).
         local :int 6
@@ -121,17 +124,22 @@ Delivery:
         # A root stays visible through cleanup until its last use.
         hold :int 29
         drop :int 30
+        field :int 31
+        # after(body, test), select_value(test, yes, no). Only one arm runs.
+        after :int 32
+        select_value :int 33
+        # loop and after identify their scope. exit_loop and next_turn_of_loop
+        # name their destination scope, including exits through inner loops.
     # node is opaque provenance for diagnostic and IDE uses only. A source
     # byte interval is [first, past). Printing never reads graph nodes.
-    # symbol is one already chosen external or local identifier, not C text.
     # kind/depth describe a base scalar or aggregate and pointer indirection.
     # original_type, method and home identify existing declarations. The walk
-    # gives the symbolic binding for C and the resolved entry for native calls.
+    # gives identities, never text. The C sink asks its naming module for spelling.
     Decision:
         node :@ 0, first :size_t 0, past :size_t 0
         phase :int 0, position :int 0, form :int 0
         kind :int 0, depth :int 0, operand_kind :int 0
-        original_type :@ 0, type_name :@char 0, symbol :@char 0
+        original_type :@ 0
         op :int 0, bits :ulonglong 0
         base :int 0, binding :size_t 0, offset :size_t 0, ordinal :size_t 0
         stride :size_t 0, span :size_t 0, alignment :size_t 0

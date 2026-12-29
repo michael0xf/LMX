@@ -1,0 +1,21 @@
+# The hand driver supplies addresses of distinct test declarations in place
+# of a live method graph. The only consumer of the reverse mapping is C.
+Identity:
+    base:
+        return: @char
+        start:
+            return: "................................................................"
+    id:
+        id :int
+        return: @
+        of:
+            if: id = 0
+                return: 0
+            return: (cast: (@) (Identity\base\start() + id))
+    pointer:
+        p :@
+        return: int
+        number:
+            if: p = 0
+                return: 0
+            return: (cast: (int) ((cast: (@char) p) - Identity\base\start()))

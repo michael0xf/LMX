@@ -1,0 +1,124 @@
+# Name service for the declarations bound by the hand driver. Only the C
+# sink sees names. Use the kernel's own module to spell each method path.
+CNames:
+    import: @Delivery @layout
+    stats:
+        lookups :int 0
+    id:
+        id :int
+        return: @char
+        path:
+            if: id >= 30 && id < 50
+                return: LandingNames\id\path(id)
+            if: id = 1
+                return: "L1EmitStmt\\control_finish\\check"
+            if: id = 2
+                return: "L1EmitStmt\\control_equal\\test"
+            if: id = 3
+                return: "L1EmitStmt\\refusal\\refuse"
+            if: id = 4
+                return: "L1EmitStmt\\rule\\control_missing"
+            if: id = 5
+                return: "Clock\\size_t\\now"
+            if: id = 6
+                return: "Platform\\uint64_t\\read"
+            if: id = 7
+                return: "Calls\\entry_lexical\\invoke"
+            if: id = 8
+                return: "Thread\\current_to_ref_ThreadFields\\found"
+            if: id = 9
+                return: "Thread\\owners_to_ref\\begun"
+            if: id = 10
+                return: "Thread\\owners_to_int\\back"
+            if: id = 11
+                return: "Arrays\\instance_space\\zeroed"
+            if: id = 12
+                return: "Arena\\arena_count_alignment\\allocate"
+            if: id = 13
+                return: "Memory\\destination_value_count\\fill"
+            return: 0
+        type:
+            if: id >= 30 && id < 50
+                return: LandingNames\id\type(id)
+            if: id = 1
+                return: "KernelLmx"
+            if: id = 2
+                return: "Calls_Host"
+            if: id = 3
+                return: "ThreadFields"
+            if: id = 4
+                return: "KernelArena"
+            return: 0
+    slot:
+        int: home binding
+        return: @char
+        name:
+            if: home >= 30 && home < 50
+                return: LandingNames\slot\name(home binding)
+            if: home = 1
+                if: binding = 0
+                    return: "lm_refused_rule"
+                if: binding = 1
+                    return: "lm_refused_node"
+                if: binding = 2
+                    return: "lm_failed"
+                if: binding = 3
+                    return: "lm_control_names"
+                if: binding = 4
+                    return: "lm_control_kinds"
+                if: binding = 5
+                    return: "lm_control_count"
+                if: binding = 6
+                    return: "at"
+                if: binding = 7
+                    return: "i"
+                if: binding = 8
+                    return: "found"
+            if: home = 11
+                if: binding = 0
+                    return: "scratch"
+                if: binding = 1
+                    return: "count"
+                if: binding = 2
+                    return: "width"
+                if: binding = 3
+                    return: "bytes"
+                if: binding = 4
+                    return: "block"
+            if: home = 7
+                if: binding = 0
+                    return: "entry"
+                if: binding = 1
+                    return: "lexical"
+                if: binding = 2
+                    return: "held"
+                if: binding = 3
+                    return: "owners"
+            return: 0
+    text:
+        text :@LowerText
+        d :@Decision
+        return: int
+        method:
+            CNames\stats\lookups += 1
+            other :@char LandingNames\id\external(Identity\pointer\number(d\method))
+            if: other != 0
+                LowerOut\text_word_to_int\add(text other)
+                return: 0
+            path :@char CNames\id\path(Identity\pointer\number(d\method))
+            if: path = 0
+                return: 15
+            word :@char L1CName\name(0, 0U, 0U, path, Memory\text\measure(path))
+            if: word = 0
+                text\failed := 1
+                return: 16
+            LowerOut\text_word_to_int\add(text word)
+            Memory\address\free(word)
+            return: 0
+        binding:
+            CNames\stats\lookups += 1
+            word :@char CNames\slot\name(Identity\pointer\number(d\home) (cast: (int) d\binding))
+            if: word = 0
+                return: 15
+            LowerOut\text_word_to_int\add(text word)
+            return: 0

@@ -1,0 +1,20 @@
+# fx_library_foldl_four (mac-haiku, for opus): the caller catches all four names of foldl's throws
+# (docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx:100 `throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex`),
+# so the row asks foldl itself. The one-of-four program stays as its own row (dev/k3-work/mac-sonnet/fxkernel/programs/fx_library_foldl.lm2).
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            r :@ foldl(0 0 0)
+            got := 1
+            catch:
+                FxCallFailure:
+                    got := 97
+                FxKernelFailure:
+                    got := 99
+                FxTypeToken:
+                    got := 98
+                ReceiverIndex:
+                    got := 96
+        return: got

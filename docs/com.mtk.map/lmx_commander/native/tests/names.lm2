@@ -57,7 +57,7 @@ NamesCheck:
             check.screen\step("\033[F\r\033y" "Калькулятор")
             # Check the selection independently of the number of installed tools.
             check.screen\step("\007кальк\t\r" " 2 / ")
-            check.line\has(19 " 2 / ")
+            check.line\has((PseudoTerminal\Device\rows - 1) " 2 / ")
             check.line\lacks(0 "Enter Calculate")
             check.line\has(3 "Right > Tools")
             check.line\has(5 " 2  Калькулятор")

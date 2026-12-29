@@ -67,9 +67,9 @@ AppsCheck:
             check.screen\step(" " "= 2.mp3")
             if: save
                 PseudoTerminal.picture\save("player.txt")
-            i :int 1
-            while: i <= 20 && check.occurrences\count(i "= 2.mp3") = 0
-                i += 1
+            # The player status is just above the function keys on either side.
+            i :int (PseudoTerminal\Device\rows - 1)
+            check.line\has(i "= 2.mp3")
             ScreenRows.content\both(i "[" "*")
             check.line\has(i "/0:06")
             check.screen\step("\033[C" "0:01/0:06")

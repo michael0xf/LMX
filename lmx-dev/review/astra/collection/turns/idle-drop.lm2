@@ -1,0 +1,110 @@
+include: "<stdio.h>"
+include: "<stddef.h>"
+
+# One 4 MiB Array in a dedicated system block. The payload has no back reference.
+Keep:
+    only :@ 0
+Payload:
+    import: @layout
+    return: @
+    make:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        array :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\characters(arena) 0 4194304U 0)
+        if: array != 0
+            Memory\destination_value_count\fill(array\storage 37 4194304U)
+        return: (cast: (@) array)
+Read:
+    import: @layout
+    value :@
+    return: int
+    good:
+        array :@KernelLmx (cast: (@KernelLmx) value)
+        if: array = 0 || length(array) != 4194304U
+            return: 0
+        bytes :@byte (cast: (@byte) array\storage)
+        return: (cast: (int) (bytes[0] = 37 && bytes[4194303] = 37))
+# yield retains the local in the suspended frame. Resuming empties that slot.
+Local:
+    return: int
+    next:
+        local :@ Payload\make()
+        if: local = 0
+            return: 2
+        yield: 1
+        if: Read\good(local) = 0
+            return: 3
+        local := 0
+        return: 0
+Large:
+    import: @layout
+    arena :@KernelArena
+    return: size_t
+    bytes:
+        held :size_t 0U
+        chunk :@KernelChunk arena\first
+        while: chunk != 0
+            if: chunk\own != 0 && chunk\capacity >= 4194304U
+                held += chunk\capacity
+            chunk := chunk\next
+        return: held
+Once:
+    import: @layout
+    frame :int
+    return: int
+    run:
+        item :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+        box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+        if: box = 0 || Post\box_to_size_t\inbox(box) != 0U
+            return: 10
+        base :size_t Large\bytes(arena)
+        before :size_t arena\collections
+        if: frame = 0
+            Keep\only := Payload\make()
+            if: Keep\only = 0
+                return: 11
+        else:
+            if: Local\next() != 1
+                return: 12
+        if: Turn\item_now_body_status\finish(item Clock\ulong\now() 0) != 0
+            return: 13
+        live :size_t Large\bytes(arena)
+        if: live < base + 4194304U || arena\collections != before + 1U
+            return: 14
+        # The last reference goes during a turn that allocates nothing.
+        mark :size_t arena\allocated
+        if: frame = 0
+            if: Read\good(Keep\only) = 0
+                return: 15
+            Keep\only := 0
+        else:
+            if: Local\next() != 0
+                return: 16
+        if: Turn\item_now_body_status\finish(item Clock\ulong\now() 0) != 0
+            return: 17
+        after :size_t Large\bytes(arena)
+        if: arena\allocated != mark
+            return: 18
+        # One indefinite wait, then one requested pause longer than the deadline.
+        # A one-millisecond wait on the empty mailbox suffices after the decision.
+        if: frame = 0
+            if: Collection\arena_thread\waiting(arena item) != 0
+                return: 19
+        else:
+            if: Collection\arena_thread_span\pause(arena item (cast: (uint) -2)) != 0
+                return: 19
+        idle :size_t Large\bytes(arena)
+        if: Post\box_milliseconds_to_int\await(box 1U) != Post\status\ok
+            return: 20
+        c.printf("frame %d allocations %zu live %zu after_drop %zu at_wait %zu collections %zu later_turns 0\n" frame (arena\allocated - mark) live after idle (arena\collections - before))
+        if: idle != base || arena\allocated != mark || arena\collections != before + 2U
+            return: 21
+        return: 0
+Test:
+    return: int
+    run:
+        code :int Once\run(0)
+        if: code != 0
+            return: code
+        return: Once\run(1)

@@ -1,0 +1,161 @@
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -36,6 +36,8 @@
+                 arena\listed := 0
+                 arena\allocated := 0U
+                 arena\collected := 0U
++                arena\collect_after := 0U
++                arena\collect_pending := 0
+                 arena\suspended := 0
+                 arena\producers := 0
+                 arena\kernel_end := 0U
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -375,6 +375,10 @@
+             # Allocation count and its value plus one at the last successful collection (0 before the first).
+             allocated :size_t
+             collected :size_t
++            # Monotonic milliseconds. A boundary with no allocation defers at most
++            # until this time. A sleep spanning that time settles the walk first.
++            collect_after :uint64_t
++            collect_pending :int
+             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
+             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
+             platforms :int
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -5,6 +5,21 @@
+ immutable:
+     Collection:
+         import: @layout
++        arena_thread_span:
++            arena :@KernelArena
++            thread :@KernelLmx
++            span :uint
++            return: int
++            # A short rest need not force a scan. A long one must not put a deferred
++            # collection beyond its deadline. Do not change the actor's period.
++            pause:
++                if: arena = 0 || arena\collect_pending = 0
++                    return: 0
++                now :uint64_t Platform\uint64_t\read()
++                if: now != 0U && now < arena\collect_after && (cast: (uint64_t) span) < arena\collect_after - now
++                    return: 0
++                return: Collection\arena_thread\waiting(arena thread)
++        ---
+         arena_thread:
+             arena :@KernelArena
+             thread :@KernelLmx
+@@ -283,7 +298,19 @@
+                         Arena\arena\reindex(arena)
+                     return: 0
+                 ---
++            # No more turns are promised before the next letter.
++            waiting:
++                if: arena = 0 || arena\collect_pending = 0
++                    return: 0
++                return: sweep()
+             collect:
++                if: arena != 0 && arena\collected != 0U && arena\collected = arena\allocated + 1U
++                    now :uint64_t Platform\uint64_t\read()
++                    if: now != 0U && now < arena\collect_after
++                        arena\collect_pending := 1
++                        return: 0
++                return: sweep()
++            sweep:
+                 if: arena = 0 || arena\root = 0 || arena\ready = 0 || Ownership\arena\valid_chain(arena) = 0
+                     return: 1
+                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+@@ -293,6 +320,7 @@
+                     return: 0
+                 if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) thread)) = 0)
+                     return: 1
++                began :uint64_t Platform\uint64_t\read()
+                 scratch :@KernelArena Collection\arena_canonical\scratch(arena canonical)
+                 if: scratch = 0
+                     return: 1
+@@ -312,6 +340,13 @@
+                     Arena\chunk\release(arena\scratch\eternal_first)
+                     Memory\address\free(arena\scratch)
+                     arena\scratch := 0
++                if: result = 0
++                    ended :uint64_t Platform\uint64_t\read()
++                    # Round the measured duration up by one clock tick. Short, busy
++                    # turns without allocations pay for one pass in twenty intervals.
++                    elapsed :uint64_t Clock\start_now\between(began ended)
++                    arena\collect_after := ended + (elapsed + 1U) * 20U
++                    arena\collect_pending := 0
+                 return: result
+             ---
+         arena_handed_count_scratch:
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -106,7 +106,10 @@
+                         ---
+                     if: waiting = 0
+                         return: 0
+-                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule arena Clock\ulong\now()))
++                    span :uint Schedule\item_arena_now_to_uint\pause(schedule arena Clock\ulong\now())
++                    if: Collection\arena_thread_span\pause(arena thread span) != 0
++                        return: 1
++                    Post\box_milliseconds_to_int\await(box span)
+                 return: 0
+         ---
+         arena_record_to_int:
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -257,11 +257,15 @@
+                     if: own != 0 && Memory\cell\acquire(slot\runner) = 0
+                         if: own\main_due = 1 || (own\main_due = 2 && box != 0 && Post\box_to_size_t\inbox(box) != 0U)
+                             continue
+-                        if: own\main_due = 0 && own\turn_ended != 0
+-                            Post\box_milliseconds_to_int\await(box 1U)
+-                            continue
+                         ---
+-                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
++                    span :uint 1U
++                    if: own = 0 || Memory\cell\acquire(slot\runner) != 0 || own\main_due != 0 || own\turn_ended = 0
++                        span := Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now())
++                    # An arena lent to a runner can only be walked by that runner.
++                    if: Memory\cell\acquire(slot\runner) = 0 && Collection\arena_thread_span\pause(own thread span) != 0
++                        Thread\item\make_current(previous)
++                        return: status\invalid
++                    Post\box_milliseconds_to_int\await(box span)
+                 Thread\item\make_current(previous)
+                 # a refused turn of R0 refuses the run
+                 if: Executor\root_end\body(thread) != 0
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -94,11 +94,15 @@
+                         # After a letter the main turn is due. After a main turn an already queued letter need not ring twice.
+                         if: own\main_due = 1 || (own\main_due = 2 && box != 0 && Post\box_to_size_t\inbox(box) != 0U)
+                             continue
+-                        if: own\main_due = 0 && own\turn_ended != 0
+-                            Post\box_milliseconds_to_int\rest(box 1U)
+-                            continue
+                         ---
+-                    Post\box_milliseconds_to_int\rest(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
++                    span :uint 1U
++                    if: own = 0 || Memory\cell\acquire(slot\runner) != 0 || own\main_due != 0 || own\turn_ended = 0
++                        span := Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now())
++                    # An arena lent to a runner can only be walked by that runner.
++                    if: Memory\cell\acquire(slot\runner) = 0 && Collection\arena_thread_span\pause(own owner span) != 0
++                        Memory\flag_value\store(fields\running 0)
++                        break
++                    Post\box_milliseconds_to_int\rest(box span)
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                 # still running is left to the parent, which steps or settles it
+                 if: Thread\item_to_int\running(owner) = 0
+--- a/lmx-dev/kernel-3/tests/interpreter_standing.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_standing.lm2
+@@ -12,8 +12,8 @@
+             return: 1
+         if: arena\interpreted != 0 || arena\interpreting != 0 || arena\collections != baseline + 1U
+             return: 2
+-        # nobody stands in it now: the walk is made, and the arena says so
+-        if: Collection\arena_thread\collect(arena item) != 0 || arena\collected != arena\allocated + 1U || arena\collections != baseline + 2U
++        # Nobody stands in it now. The following wait settles any deferred walk.
++        if: Collection\arena_thread\collect(arena item) != 0 || Collection\arena_thread\waiting(arena item) != 0 || arena\collected != arena\allocated + 1U || arena\collections != baseline + 2U
+             return: 3
+         return: 0
+     ---

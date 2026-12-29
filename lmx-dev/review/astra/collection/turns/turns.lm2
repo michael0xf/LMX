@@ -46,9 +46,13 @@ Audit:
             count :size_t arena\allocated
             if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
                 return: 23
-            c.printf("idle allocations %zu collections %zu\n" (arena\allocated - count) (arena\collections - mark))
-            if: arena\allocated != count || arena\collections != mark + 1U
+            c.printf("idle allocations %zu collections %zu pending %d\n" (arena\allocated - count) (arena\collections - mark) arena\collect_pending)
+            # Either the deadline passed already, or the long wait must settle the walk.
+            if: Collection\arena_thread_span\pause(arena me (cast: (uint) -2)) != 0
                 return: 24
+            if: arena\allocated != count || arena\collections != mark + 1U || arena\collect_pending != 0
+                return: 24
+            c.printf("at wait collections %zu\n" (arena\collections - mark))
             return: 0
         active :@char Platform\name\environment("LMX_COLLECTION_ACTIVE")
         i :int 0

@@ -191,3 +191,24 @@ paragraph with 57ee70ed4b (14 December); 14.3.3 «Merge copies the complete used
 and lexical chains to a zero parent» with 1103026c43 (3 December), unchanged since. His words by topic:
 dev/k3-work/mac-finder/BOOK-WORDS-CH13-14-20261229.tsv; the sentences of the two chapters:
 BOOK-SOURCES-CH13-14-20261229.tsv. Judged with chapters 13 and 14 of plan item 69.
+
+## JUDGE 1 CAME: the mark is no base fix (speed, 29 December; ACCESS-WAYS.md «Judge 1»)
+
+Methods that still need their graph by the closure: the kernel 3 of 48; Mix 24 of 92 (its own methods 21 of 44);
+**Commander 1 145 of 1 268** — its methods read the state of their modules at the root, and its 5 475 climbs are data
+reads. The mark frees the kernel and most of Mix and little of a program that keeps its state at the root.
+
+**Ruled (D, mine):**
+- F1–F3 and F5 are no longer ordered as a change of the base. They are a candidate of speed's circle, ranked by
+  measured time like any other place, taken after 233 if they reach the top, with the judges of this page.
+- **The page has NO form for the base question.** It is now stated rightly: a program reads an outer DATA place by a
+  climb with cell numbers; the machine code is one for all copies; so a copy keeps the positions of the ancestors it
+  reads. And the names of the kernel are found by the cells of the root (F6). Neither is solved here.
+- Asked of speed before any design: the distinct outer data places read by a climb in Commander and in Mix (a unit, a
+  method); which of their Structures are copied at run time and have a method that climbs, with the cells copied and
+  the cells used; one outer read by a climb against one through a hidden formal, measured.
+
+**What is certain and stays:** nothing is written into the clean graph for the sake of a copy; `merge`, the making of
+an actor and a letter are of the frame; the kernel was read and writes nothing into the creator's graph. What is open
+is only what a copy must carry so that the one machine code reads its outer data — and it may turn out that the used
+positions are the right price for a program that keeps its state above.

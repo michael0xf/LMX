@@ -454,3 +454,10 @@ The tables: dev/k3-work/texts/book-sources/CH06.md, CH07.md and on.
   written in the graph» (:3069). No sentence of the book makes merge or the making of an actor change the source's
   clean graph: only our forms did. `copied\left := …`, `(d\length)@ := n` and `sys.changeParent(@Struct, @Parent)`
   are explicit; nothing changed.
+- **Chapter 13, 13.1 «An ordinary step holds a ready pointer» — OUT, replaced by the fact.** A paragraph of the
+  redaction (57ee70ed4b, 14 December); no word of his; and not how the kernel is made: the steps of a written path in
+  the clean graph are the written names (interpreter.lm2 :902, a step is reached «by its name»; l1_emit_expr.lm2
+  :1096; my own count of 70 437 paths with no resolved step). His words: «Путь не должен никуда уходить. Путь остаётся
+  как есть» (24 December). The sentence now: «An ordinary step is the written name: translation binds it to its
+  place, and in interpretation the execution does.» The contract's grammar (en :1114) and README: mac-opus. This was
+  the sentence my withdrawn form of the resolved step had leaned on.

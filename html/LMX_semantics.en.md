@@ -2073,6 +2073,9 @@ An Array receives its own descriptor in `value` when its place is filled. A supp
 
 Constructing the descriptor does not guarantee zero-filled storage. A supplied initializer is consumed by the initial construction contract. A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field. Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.
 
+<a id="structure-instance"></a>
+An element whose type is a user Structure becomes a new instance of that Structure when nothing is given to it. The instance is made as `merge` makes one: a deep copy with [one map](#merge-graph-copy). It shares no record with the model at any depth: a write to `xs[0]\detail\n` changes neither `Model\detail\n` nor the other elements. The same holds for the elements that `sys.resize` adds. A written `@Model` makes no instance: it is a reference to Model itself.
+
 When a call requires the type of an Array or the target type of a pointer to an Array, it uses the [type descriptor](#get-type-descriptor): shared for a constant type or local for a computed type. Each instance has its own descriptor. The current length and storage reserve thus belong to the Array itself.
 
 <a id="sized-array-requirements"></a>

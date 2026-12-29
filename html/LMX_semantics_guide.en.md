@@ -1140,7 +1140,7 @@ values :[]int [1 2 3]
 []int: [1 2 3]
 ```
 
-An anonymous form creates an Array value; a named form also gives it a variable name. References to Model retain the same target. `[]@int` means an array of pointers to int, `@[]int` a pointer to an int array, `[][]int` an array with two axes, and `@@int` two pointer levels. In the following table, T denotes an element or target type, and N a number:
+An anonymous form creates an Array value; a named form also gives it a variable name. References to Model retain the same target. An element of a Structure type that is given nothing, as in `arr :[2]Model`, is a [new instance](LMX_semantics.en.md#structure-instance) of Model: a deep copy such as `merge` makes; a write into it changes neither Model nor the other elements. `[]@int` means an array of pointers to int, `@[]int` a pointer to an int array, `[][]int` an array with two axes, and `@@int` two pointer levels. In the following table, T denotes an element or target type, and N a number:
 
 | Form | Requirement |
 | --- | --- |

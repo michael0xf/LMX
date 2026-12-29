@@ -1,0 +1,17 @@
+# the same where no sys.resize stands: a slot of a written Structure is emptied by its place
+Record:
+    a :int 4
+    b :int 5
+    d :int 6
+Probe:
+    import: @layout
+    return: int
+    run:
+        held :lmx @Record
+        held[1] := 0
+        text :@KernelLmx sys.toLmx(@Record)
+        if: text = 0
+            return: 77
+        again :lmx sys.fromLmx(text)
+        return: (cast: (int) length(again)) * 10 + (cast: (int) (again[1] = 0))
+end: Probe

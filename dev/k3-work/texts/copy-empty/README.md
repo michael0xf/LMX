@@ -9,7 +9,9 @@ length/storage while preserving its descriptor» (edit-api-placement). Draft: de
 3. The TYPE of `merge((), @S)` is that of the first source that supplies something; of empty groups alone, `lmx`.
 4. `sys.resize(S, n)` of a Structure: an added field is empty; the room beyond the length is kept in the table of reserves.
 
-5. An empty cell is an omitted field (`Graph\cell_asked\fill` gives `skip`): what `sys.resize` adds and what a field moved to another parent leaves; a path by a name fell on it in the interpreter.
+5. An empty slot is a kind of cell of its own, `Printer\field\empty`, and no omission: LMX_semantics :3358 («preserving order, multiplicity, empty slots»), kernel-implementation 8 («null slots … A
+   diagnostic dump that loses null slots … is not accepted as this codec»). It is what `sys.resize` adds and what a field moved to another parent leaves; a path by a name fell on it in the interpreter.
+   `sys.toLmx` of a Structure with an empty slot gives 0, in 231 too (rows null_slot_moved, null_slot_saved): the contract asks that it be saved, and no written form is decided yet (asked of fable_pc).
 
 State (29 December, macOS, over 231, c2409cf9d, together with import-inside, which is laid first): three generations equal, C 5661e364bed2fe19, 48, pointers clean; own rows 17 of 17 of both parts.
 Neighbours are being asked by mac-haiku.

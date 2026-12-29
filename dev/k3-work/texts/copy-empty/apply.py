@@ -135,11 +135,19 @@ ed('arrays.lm2',[('''            resize:
                 if: Records\\value\\type_of((cast: (@byte) item)) = Types\\arena_to_ref_lmx\\structure(arena)
                     return: structure()
 ''',1)])
-# an empty cell is an omitted field: what sys.resize adds, and what a field moved to another parent leaves
+# an EMPTY SLOT is a state of the Structure of its own (LMX_semantics :3358 «empty slots»; kernel-implementation 8 «null slots»), no omission: what sys.resize adds, and what a field moved to
+# another parent leaves
+ed('printer.lm2',[('''            composite :int 15
+        ---
+''','''            composite :int 15
+            # a slot that holds no value: a state of the Structure itself, and no omission, which is a record (LMX_semantics :3358, «empty slots»)
+            empty :int 16
+        ---
+''',1)])
 ed('graph.lm2',[('''                value :@byte (cast: (@byte) place@)
                 @KernelLmx: name := Names\\arena_slot\\lookup(arena place), type := Records\\value\\type_of(value)
 ''','''                value :@byte (cast: (@byte) place@)
-                # an empty cell, which sys.resize adds and a field moved to another parent leaves, is an omitted field
+                # an empty slot, which sys.resize adds and a field moved to another parent leaves
                 if: value = 0
                     asked\\place := place
                     asked\\value := 0
@@ -147,7 +155,7 @@ ed('graph.lm2',[('''                value :@byte (cast: (@byte) place@)
                     asked\\type := 0
                     asked\\family := 0
                     asked\\head := 0
-                    asked\\kind := Printer\\field\\skip
+                    asked\\kind := Printer\\field\\empty
                     return: 0
                 @KernelLmx: name := Names\\arena_slot\\lookup(arena place), type := Records\\value\\type_of(value)
 ''',1)])

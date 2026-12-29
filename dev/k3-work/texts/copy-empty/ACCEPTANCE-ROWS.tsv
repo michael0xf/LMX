@@ -9,3 +9,5 @@ structure_resized	../programs/structure_resized.lm2	Probe\run	150	own: sys.resiz
 structure_written_resized	../programs/structure_written_resized.lm2	Probe\run	155	own: sys.resize of a Structure written in the text, longer and shorter
 structure_fixed_refused	../programs/structure_fixed_refused.lm2	Probe\run	abort	own: sys.resize where the TYPE writes every extent stops by words
 structure_moved_empty	../programs/structure_moved_empty.lm2	Probe\run	148	own: a path by a name walks past an empty cell
+null_slot_moved	../programs/null_slot_moved.lm2	Probe\run	77	own: sys.toLmx of a Structure with an empty slot answers 0 until its written form is decided
+null_slot_saved	../programs/null_slot_saved.lm2	Probe\run	77	own: the same after sys.resize

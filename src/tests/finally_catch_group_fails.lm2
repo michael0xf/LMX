@@ -1,0 +1,17 @@
+# a root with a `finally:` whose last statement, a call that fails, and its `catch:` stand in a group after `---`: the handler's value is the root's. 6
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    fail:
+        throws: Missed
+        throw: Missed()
+---
+finally:
+    Probe\seen := 100
+---
+    Probe\fail()
+    catch:
+        Missed:
+            Probe\six()

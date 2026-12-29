@@ -106,7 +106,7 @@ immutable:
                 if: type = 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                if: fields\family != Types\arena_to_ref_lmx\pointer(arena) || Types\arena_type_to_int\bigint_cell(arena type) != 0
+                if: fields\family != Types\arena_to_ref_lmx\pointer(arena) || Types\arena_type_to_int\held_array(arena type) != 0
                     return: 0
                 over :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
                 if: over = 0 || over = Types\arena_to_ref_lmx\structure(arena)
@@ -177,7 +177,7 @@ immutable:
                         empty :@char ""
                         value\magnitude := (cast: (ulonglong) (cast: (uintptr_t) empty))
                     return: 0
-                if: holding\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena type) = 0
+                if: holding\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\held_array(arena type) = 0
                     value\state := Static\states\known
                     value\negative := 0
                     value\type := type
@@ -316,7 +316,7 @@ immutable:
                 Memory\address\free(failed)
                 return: 0
             refused:
-                c.fprintf(c.stderr "%s\n" code)
+                c.fprintf(c.stderr "%s\n" (cast: (@char) code))
                 c.exit(11)
                 return: 1
         ---
@@ -474,21 +474,21 @@ immutable:
                     return: 1
                 return: Tables\arena_key_value\native(arena graph entry)
             ---
-        arena_graph_row_result:
+        arena_graph_descriptor_result:
             arena :@KernelArena
-            @KernelLmx: graph row
+            @KernelLmx: graph descriptor
             result :@int
             return: int
             call:
                 if: arena = 0 || graph = 0 || result = 0
                     return: 1
-                if: row = 0
+                if: descriptor = 0
                     if: length(graph) = 0U
                         result@ := 0
                         return: 0
                     return: 2
                 body_value :@ 0
-                if: Tables\row_body\read(row @body_value) != 0
+                if: Tables\descriptor_body\read(descriptor @body_value) != 0
                     return: 1
                 body :@Body (cast: (@Body) body_value)
                 if: body = 0
@@ -507,7 +507,7 @@ immutable:
             invoke:
                 if: arena = 0 || arena\root = 0 || graph = 0 || result = 0
                     return: 1
-                return: arena_graph_row_result\call(arena graph Tables\arena_key\native_row(arena graph) result)
+                return: arena_graph_descriptor_result\call(arena graph Tables\arena_key\native(arena graph) result)
             ---
         entry_lexical:
             entry :@Host

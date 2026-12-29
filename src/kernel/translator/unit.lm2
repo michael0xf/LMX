@@ -84,6 +84,16 @@ immutable:
                             outcome := 1
                         if: outcome = 0 && length(state\unwritten) != before_imports
                             outcome := 1
+                        # and what stands under its `immutable:`; the kernel's own cells were asked when the kernel was built
+                        own_from :size_t 0U
+                        if: arena\kernel_end != 0U && top\parent = 0 && arena\kernel_end <= length(top)
+                            own_from := arena\kernel_end
+                        broken_branch :@KernelLmx 0
+                        if: outcome = 0
+                            broken_branch := GraphTransfer\arena_node_from_to_ref_lmx_immutable\broken(arena top own_from)
+                        if: broken_branch != 0
+                            outcome := 1
+                            Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)" broken_branch)
                     if: outcome = 0
                         root := top
                         if: top = entry
@@ -1201,6 +1211,8 @@ immutable:
                             entry_method := (cast: (@KernelLmx) state\directs[direct_at])
                             state\direct_making := (cast: (int) (cast: (uintptr_t) state\directs[direct_at + 1U]))
                             direct_at := direct_at + 2U
+                        if: Unit\state_node_to_int\foreign_letter(state entry_method) != 0
+                            return: 1
                         entry_sink :@LowerText LowerOut\to_ref_text\new()
                         if: entry_sink = 0
                             return: 1
@@ -1225,6 +1237,8 @@ immutable:
                     done := done + 1U
                     number_now := done
                     node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])
+                    if: Unit\state_node_to_int\foreign_letter(state node) != 0
+                        return: 1
                     # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
                     # branches are written too: one C text for every platform, one C name of several bodies
                     state\target := 0
@@ -1602,6 +1616,24 @@ immutable:
                     outcome := (cast: (int) (NativeRows\bytes_count_to_int\known(named\bytes named\used) = 0))
                 LowerOut\text_to_int\release(named)
                 return: outcome
+            # 1 where the name of the method node, or of an input of its group, is a bare name with a letter outside grammar 1.2: the refusal is noted (docs/DECISIONS.md#greek-letters-in-code-names)
+            foreign_letter:
+                arena :@KernelArena state\arena
+                own :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+                wrong :int (cast: (int) (own != 0 && Printer\arena_name\composite(arena own) = 0 && Names\bytes_count_to_int\bare((cast: (@char) own\storage) length(own)) = 0))
+                group :@KernelLmx node\parent
+                at :size_t 0U
+                while: wrong = 0 && group != 0 && at < length(group)
+                    cell :@@ (cast: (@@) group\storage) + at
+                    kind :int Printer\arena_place\field(arena cell)
+                    if: kind = Printer\field\declaration || kind = Printer\field\record
+                        named :@KernelLmx Names\arena_slot\lookup(arena cell)
+                        if: named != 0 && Printer\arena_name\composite(arena named) = 0 && Names\bytes_count_to_int\bare((cast: (@char) named\storage) length(named)) = 0
+                            wrong := 1
+                    at := at + 1U
+                if: wrong != 0
+                    Unit\arena_refused_word_node_to_int\note(arena @(state\refused) Names\to_ref_char\bare_letter() node)
+                return: wrong
         ---
         text_bytes_count_to_int:
             text :@LowerText
@@ -2656,6 +2688,9 @@ immutable:
                         if: (cast: (@byte) left_link[0]) = (cast: (@byte) one)
                             out := 1
                         left_link := (cast: (@@) left_link[1])
+                    # an automatic TYPE gives no one machine entry: the field keeps the node
+                    if: out = 0 && one != 0 && (Walk\state_auto_to_ref_lmx\kept(state one) != 0 || (one\parent != 0 && Walk\state_auto_to_ref_lmx\kept(state one\parent) != 0))
+                        out := 1
                     if: top != 0 && top = program_top && out = 0
                         state\callee := one
                         if: Walk\state_to_int\reached(state) != 0 || Walk\state_entry_to_int\address(state one) != 0

@@ -37,7 +37,7 @@ d600e45a 89dbe455 tests/parser/current/blank_06e_indent_after_blank_three_levels
 582ea25c dbe1b7de tests/parser/current/blank_06f_same_text_at_start_three_levels.lmx
 33026c08 adc4c3ae tests/parser/current/blank_07_comment_line_is_not_blank.lmx
 a1e589fd 9dd8a618 tests/parser/current/blank_08a_blank_inside_block_text.lmx
-86728411 6b7f9503 tests/parser/current/blank_08b_blank_inside_raw_comment.lmx
+eea4ca69 fe63d8ef tests/parser/current/blank_08b_blank_inside_raw_comment.lmx
 b20c4851 640ee48d tests/parser/current/blank_09a_blank_with_open_paren_refused.lmx
 a5b29d92 3df1388d tests/parser/current/blank_09b_blank_with_open_bracket_refused.lmx
 0c59883a 96b4601f tests/parser/current/blank_10_mix_two_blocks.lmx
@@ -625,7 +625,7 @@ bbb67967 920f5279 tests/parser/current/parenthesis_fence_closes_empty_block.lmx
 eb0c5538 50c8b1f7 tests/parser/current/parenthesis_fence_opens_structure.lmx
 f1fa4964 5adf47e8 tests/parser/current/parenthesis_fence_trailing_text_refused.lmx
 c440cb72 b4b66977 tests/parser/current/parenthesis_until_closes_loop.lmx
-08bbe991 2e87411b tests/parser/current/parts_constructs.lmx
+56939e19 6cc48e9f tests/parser/current/parts_constructs.lmx
 77cb3215 ac98a6cc tests/parser/current/parts_disabled_long.lmx
 89694f49 c94d0d4d tests/parser/current/parts_dotted_prefix.lmx
 811c9dc5 811c9dc5 tests/parser/current/parts_empty.lmx
@@ -636,7 +636,7 @@ ad24cfdf a8545da1 tests/parser/current/parts_split_dotted_prefix.lmx
 983a46a2 2a7fd243 tests/parser/current/parts_tokens.lmx
 d89d7b23 42ad0a5d tests/parser/current/parts_unclosed_paren.lmx
 f5535981 6ee5e2d7 tests/parser/current/parts_unterminated_disabled.lmx
-6722f79c 5316ac42 tests/parser/current/parts_unterminated_fence.lmx
+f9fc78b8 fa23ed98 tests/parser/current/parts_unterminated_fence.lmx
 340cdec4 1053f122 tests/parser/current/path_head_bare_return_is_item.lmx
 122cf72c efa8c2c8 tests/parser/current/path_head_value_return_is_item.lmx
 4b4a3670 9a94bcf7 tests/parser/current/prefix_revision_2026-12-01/named_signature_reference.lmx
@@ -687,9 +687,9 @@ a4cc572e 2293b351 tests/parser/current/quotes_n3.lmx
 d01fc422 b23514dd tests/parser/current/quotes_n4.lmx
 291515b2 7cf2addd tests/parser/current/quotes_n80.lmx
 d6b66242 e44c969a tests/parser/current/quotes_nul.lmx
-20cfa970 3583ff77 tests/parser/current/quotes_raw_n3.lmx
-624c9870 7fbf8acb tests/parser/current/quotes_raw_n4.lmx
-55a77370 639b0273 tests/parser/current/quotes_raw_n80.lmx
+3aa663d5 121d0abd tests/parser/current/quotes_raw_n3.lmx
+6fb1cc68 3b534201 tests/parser/current/quotes_raw_n4.lmx
+d0dcaf44 109b5fa9 tests/parser/current/quotes_raw_n80.lmx
 101d2f5e 94ae610a tests/parser/current/quotes_table_examples.lmx
 0002d753 e62eae48 tests/parser/current/quotes_unclosed_double_refused.lmx
 cee98373 7100be84 tests/parser/current/quotes_unclosed_n80_refused.lmx

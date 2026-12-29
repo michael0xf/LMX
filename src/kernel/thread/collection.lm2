@@ -79,7 +79,7 @@ immutable:
                             if: state_ask\handlers(state (cast: (@ExchangeAsk) wait\late)) != 0
                                 return: 1
                             wait := wait\next
-                        if: arena\door != 0
+                        if: arena\door != 0 && arena\kernel_end != 0U
                             input :@DoorInput (cast: (@DoorInput) arena\door)
                             if: state_value_ref_to_int\push(state (cast: (@) input\lane)) != 0
                                 return: 1
@@ -176,107 +176,6 @@ immutable:
             state:
                 state :@KernelLmx
                 return: int
-                state_head_to_int:
-                    state :@KernelLmx
-                    head :@@
-                    return: int
-                    named:
-                        context :@CollectionFields (cast: (@CollectionFields) state\storage)
-                        left :size_t (context\budget)@
-                        item :@KernelLmx (cast: (@KernelLmx) head@)
-                        while: item != 0
-                            # the kernel's rows, sealed as one segment of the chain: jumped
-                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
-                            if: (cast: (@) item) = arena_of\rows_sealed
-                                item := (cast: (@KernelLmx) arena_of\rows_older)
-                                continue
-                            if: (cast: (@) item) = arena_of\natives_sealed
-                                item := (cast: (@KernelLmx) arena_of\natives_older)
-                                continue
-                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
-                            if: state_address\sealed(state (cast: (@) item)) != 0
-                                passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
-                                item := (cast: (@KernelLmx) (passed\next)@)
-                                continue
-                            if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0
-                                return: 1
-                            left -= 1U
-                            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
-                            if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
-                                return: 1
-                            if: state_address\reached(state, (fields\key)@) != 0
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
-                                    return: 1
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0
-                                    return: 1
-                                ---
-                            item := (cast: (@KernelLmx) (fields\next)@)
-                        return: 0
-                    associations:
-                        context :@CollectionFields (cast: (@CollectionFields) state\storage)
-                        left :size_t (context\budget)@
-                        item :@KernelLmx (cast: (@KernelLmx) head@)
-                        while: item != 0
-                            # the kernel's rows, sealed as one segment of the chain: jumped
-                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
-                            if: (cast: (@) item) = arena_of\rows_sealed
-                                item := (cast: (@KernelLmx) arena_of\rows_older)
-                                continue
-                            if: (cast: (@) item) = arena_of\natives_sealed
-                                item := (cast: (@KernelLmx) arena_of\natives_older)
-                                continue
-                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
-                            if: state_address\sealed(state (cast: (@) item)) != 0
-                                passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
-                                item := (cast: (@KernelLmx) (passed\next)@)
-                                continue
-                            if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0
-                                return: 1
-                            left -= 1U
-                            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
-                            if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
-                                return: 1
-                            if: state_address\reached(state, (fields\key)@) != 0
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0
-                                    return: 1
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0
-                                    return: 1
-                                ---
-                            item := (cast: (@KernelLmx) (fields\next)@)
-                        return: 0
-                    reserves:
-                        context :@CollectionFields (cast: (@CollectionFields) state\storage)
-                        left :size_t (context\budget)@
-                        item :@KernelLmx (cast: (@KernelLmx) head@)
-                        while: item != 0
-                            # the kernel's rows, sealed as one segment of the chain: jumped
-                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
-                            if: (cast: (@) item) = arena_of\rows_sealed
-                                item := (cast: (@KernelLmx) arena_of\rows_older)
-                                continue
-                            if: (cast: (@) item) = arena_of\natives_sealed
-                                item := (cast: (@KernelLmx) arena_of\natives_older)
-                                continue
-                            # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
-                            if: state_address\sealed(state (cast: (@) item)) != 0
-                                passed :@KernelReserveFields (cast: (@KernelReserveFields) item\storage)
-                                item := (cast: (@KernelLmx) (passed\next)@)
-                                continue
-                            if: left = 0U || state_item_width\valid(state item sizeof(KernelReserveFields)) = 0
-                                return: 1
-                            left -= 1U
-                            fields :@KernelReserveFields (cast: (@KernelReserveFields) item\storage)
-                            if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0
-                                return: 1
-                            if: state_address\live(state, (fields\key)@) != 0
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelReserveFields)) != 0
-                                    return: 1
-                                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\capacity)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0
-                                    return: 1
-                                ---
-                            item := (cast: (@KernelLmx) (fields\next)@)
-                        return: 0
-                    ---
                 state_head:
                     state :@KernelLmx
                     head :@@
@@ -301,51 +200,6 @@ immutable:
                                 ---
                             chunk := chunk\next
                         ---
-                    associations:
-                        item :@KernelLmx (cast: (@KernelLmx) head@)
-                        tail :@KernelAssociationFields 0
-                        head@ := 0
-                        context :@CollectionFields (cast: (@CollectionFields) state\storage)
-                        arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
-                        while: item != 0
-                            # the kernel's sealed rows: the chain is linked up to them and left as it is from there; what stands behind them was made before the run
-                            # was opened and is kept whole (the marking walk holds it)
-                            if: (cast: (@) item) = arena_of\rows_sealed || (cast: (@) item) = arena_of\natives_sealed
-                                if: tail = 0
-                                    head@ := item
-                                else:
-                                    (tail\next)@ := item
-                                tail := 0
-                                item := 0
-                                continue
-                            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
-                            next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
-                            if: state_address\reached(state, (fields\key)@) != 0
-                                if: tail = 0
-                                    head@ := item
-                                else:
-                                    (tail\next)@ := item
-                                tail := fields
-                            item := next
-                        if: tail != 0
-                            (tail\next)@ := 0
-                        ---
-                    reserves:
-                        item :@KernelLmx (cast: (@KernelLmx) head@)
-                        tail :@KernelReserveFields 0
-                        head@ := 0
-                        while: item != 0
-                            fields :@KernelReserveFields (cast: (@KernelReserveFields) item\storage)
-                            next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
-                            if: state_address\live(state, (fields\key)@) != 0
-                                if: tail = 0
-                                    head@ := item
-                                else:
-                                    (tail\next)@ := item
-                                tail := fields
-                            item := next
-                        if: tail != 0
-                            (tail\next)@ := 0
                     ---
                 drain:
                     context :@CollectionFields (cast: (@CollectionFields) state\storage)
@@ -375,7 +229,7 @@ immutable:
                         if: Collection\arena_thread\state\drain(state) != 0
                             return: 1
                         before :size_t chunks\count
-                        if: state_head_to_int\named(state roots\names) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\reserves(state roots\reserves) != 0
+                        if: state_table_to_int\named(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0 || state_table_to_int\named(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
                             return: 1
                         growing := (cast: (int) (chunks\count != before || (context\cursor)@ < queue\count))
                     return: 0
@@ -395,9 +249,10 @@ immutable:
                     arena\waiting_cells := 0
                     arena\waiting_lost := 1
                     arena\collections := arena\collections + 1U
-                    state_head\associations(state roots\names)
-                    state_head\associations(state roots\native)
-                    state_head\reserves(state roots\reserves)
+                    if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0
+                        return: 1
+                    if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
+                        return: 1
                     state_head\owned(state)
                     @KernelChunk: chunk := arena\first, previous := 0
                     swept :int 0
@@ -520,8 +375,7 @@ immutable:
             return: size_t
             place:
                 # the slot that holds the value, or the empty one it goes to
-                address :uintptr_t (cast: (uintptr_t) value)
-                at :size_t ((cast: (size_t) ((address >> 4U) ^ (address >> 12U))) & set\mask)
+                at :size_t (Names\address_to_size_t\hash(value) & set\mask)
                 while: set\slots[at] != 0 && set\slots[at] != value
                     at := (at + 1U) & set\mask
                 return: at
@@ -804,6 +658,69 @@ immutable:
                 # any other record is a leaf: by its family its bytes hold no reference
                 return: 0
             ---
+        # THE TABLES OF NAMES of an arena (kernel/row_table.lm2) are swept, not walked through: the table, its Array and its count are kept as they are, the names of
+        # reached addresses are reached, and when the walk ends the rows of unreached keys leave. The sealed table behind is not the collector's
+        state_table_to_int:
+            state :@KernelLmx
+            table :@KernelLmx
+            width :size_t
+            return: int
+            marked:
+                if: table = 0
+                    return: 0
+                cells :@@ (cast: (@@) table\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                if: state_item_width\keep(state table length(table) * sizeof(@)) != 0
+                    return: 1
+                if: state_value_ref_byte_to_int\shallow(state (cast: (@byte) rows)) != 0 || state_address_count\keep(state (cast: (@byte) rows\storage) length(rows) * sizeof(@)) != 0
+                    return: 1
+                return: state_value_ref_byte_to_int\shallow(state (cast: (@byte) cells[1]))
+            named:
+                if: table = 0
+                    return: 0
+                if: marked() != 0
+                    return: 1
+                cells :@@ (cast: (@@) table\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                slots :@@ (cast: (@@) rows\storage)
+                size_t: at := 0U, places := length(rows) / width
+                while: at < places
+                    if: slots[at * width] != 0 && state_address\reached(state slots[at * width]) != 0
+                        if: state_value_ref_to_int\push(state slots[at * width + 1U]) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+            # no journal: no checkpoint is open when a collection runs
+            swept:
+                if: table = 0
+                    return: 0
+                cells :@@ (cast: (@@) table\storage)
+                rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                slots :@@ (cast: (@@) rows\storage)
+                counted :@size_t (cast: (@size_t) cells[1])
+                size_t: at := 0U, places := length(rows) / width, left := 0U
+                # rows of numbers are the reserves: an Array is asked whether it lives
+                of :@CollectionFields (cast: (@CollectionFields) state\storage)
+                numbers :int (cast: (int) (Records\value\type_of((cast: (@byte) rows)) != Types\arena_to_ref_lmx\pointer_array((cast: (@KernelArena) (of\arena)@))))
+                while: at < places
+                    stays :int 1
+                    if: slots[at * width] != 0 && numbers = 0
+                        stays := state_address\reached(state slots[at * width])
+                    if: slots[at * width] != 0 && numbers != 0
+                        stays := state_address\live(state slots[at * width])
+                    if: stays = 0
+                        Memory\destination_value_count\fill(slots + at * width 0 width * sizeof(@))
+                        counted@ := counted@ - 1U
+                        left := left + 1U
+                    at := at + 1U
+                if: left = 0U
+                    return: 0
+                context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                arena :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                if: width = 2U
+                    return: RowTable\arena_table_width_to_int\settle(arena table 2U)
+                return: Names\arena_table_to_int\settled_spellings(arena table)
+        ---
         state_item_width:
             @KernelLmx: state item
             width :size_t

@@ -27,6 +27,12 @@ RootRowsInterp2:
             root :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
             if: root = 0
                 return: 0
+            # the two reserved cells of the root stay without a value: each takes its own record
+            reserved :@@ (cast: (@@) root\storage)
+            reserved[0] := (cast: (@) Records\arena_description\fresh(home Types\arena_to_ref_lmx\absent_pointer(home)))
+            reserved[1] := (cast: (@) Records\arena_description\fresh(home Types\arena_to_ref_lmx\absent_pointer(home)))
+            if: reserved[0] = 0 || reserved[1] = 0
+                return: 0
             refusal :@P0Document 0
             settled :size_t 0U
             failed :int Builder\arena_root_bytes_count_refusal\continued(home root prefix Memory\text\measure(prefix) @refusal @settled)
@@ -61,6 +67,12 @@ RootRowsInterp2:
                 return: 0
             root :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
             if: root = 0
+                return: 0
+            # the two reserved cells of the root stay without a value: each takes its own record
+            reserved :@@ (cast: (@@) root\storage)
+            reserved[0] := (cast: (@) Records\arena_description\fresh(home Types\arena_to_ref_lmx\absent_pointer(home)))
+            reserved[1] := (cast: (@) Records\arena_description\fresh(home Types\arena_to_ref_lmx\absent_pointer(home)))
+            if: reserved[0] = 0 || reserved[1] = 0
                 return: 0
             refusal :@P0Document 0
             settled :size_t 0U

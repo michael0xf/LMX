@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# interpreter_label (examples, 25 December 2026): `label := name :TYPE value` is one operand on a line of its own as in brackets; an assignment of a declaration has no meaning yet. The number of the case that failed, 0 where all are right
+# interpreter_label (examples, 25 December 2026): `label := name :TYPE value` is one operand on a line of its own as in brackets; `x := a :int 4` takes the value of that declaration (6.1.3). The number of the case that failed, 0 where all are right
 InterpreterLabel:
     import: @layout
     text_expected:
@@ -40,6 +40,6 @@ InterpreterLabel:
             return: 1
         if: InterpreterLabel\text_expected\gives("Source:\n    hits :int 0\n    return: int\n    next:\n        \\hits += 1\n        return: 7\nStore:\n    @: a b\n    take:\n        a()\n---\nmain:\n    return: int\n    run:\n        Store\\take(a := b :int Source\\next(), b := c :int 0)\n        return: Source\\hits\n" 1 0) = 0
             return: 2
-        if: InterpreterLabel\text_expected\gives("Source:\n    hits :int 0\n    return: int\n    next:\n        \\hits += 1\n        return: 7\nStore:\n    @: a b\n    take:\n        a()\n---\nmain:\n    return: int\n    run:\n        x :int 0\n        x := a :int 4\n        return: x\n" 0 "an expression of this form is not interpreted yet") = 0
+        if: InterpreterLabel\text_expected\gives("Source:\n    hits :int 0\n    return: int\n    next:\n        \\hits += 1\n        return: 7\nStore:\n    @: a b\n    take:\n        a()\n---\nmain:\n    return: int\n    run:\n        x :int 0\n        x := a :int 4\n        return: x\n" 4 0) = 0
             return: 3
         return: 0

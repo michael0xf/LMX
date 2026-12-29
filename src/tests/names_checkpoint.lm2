@@ -1,0 +1,110 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A table of names that GROWS inside an open checkpoint and is returned to (its old storage waits and comes back whole, the names of the trial are gone), and one that grows
+# inside a point that is kept (the old storages go at its end). The arena is a derived one: a canonical arena takes no point and gives no storage back
+NamesCheckpoint:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Arena\chunk_size\create(4096U)
+        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
+            return: 2
+        result :int NamesCheckpoint\arena_to_int\trials(canonical)
+        Arena\arena\release(canonical)
+        if: result = 0
+            Platform\text\line("kernel names_checkpoint: PASS")
+        return: result
+    ---
+    arena_number_to_ref_lmx:
+        arena :@KernelArena
+        number :size_t
+        return: @KernelLmx
+        named:
+            text :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: text = 0
+                return: 0
+            c.snprintf(text 16U "t%06zu" number)
+            found :@KernelLmx Names\arena_bytes_count\intern(arena text Memory\text\measure(text))
+            Memory\address\free(text)
+            return: found
+    ---
+    arena_names_from_to_to_int:
+        arena :@KernelArena
+        addresses :@@
+        spelled :@@
+        from :size_t
+        to :size_t
+        return: int
+        bound:
+            at :size_t from
+            while: at < to
+                made :@KernelLmx NamesCheckpoint\arena_number_to_ref_lmx\named(arena at)
+                if: made = 0
+                    return: 1
+                spelled[at] := (cast: (@) made)
+                addresses[at] := (cast: (@) Arena\arena_count_alignment\allocate(arena 8U 8U))
+                if: addresses[at] = 0 || Names\arena_address_record\bind(arena addresses[at] made) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+        answered:
+            at :size_t from
+            while: at < to
+                if: Names\arena_address\lookup(arena addresses[at]) != (cast: (@KernelLmx) spelled[at])
+                    return: 1
+                at := at + 1U
+            return: 0
+        gone:
+            at :size_t from
+            while: at < to
+                if: Names\arena_address\lookup(arena addresses[at]) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        trials:
+            total :size_t 6000U
+            child :@KernelArena Message\canonical_chunk_size\open(arena 4096U)
+            scratch :@KernelArena Message\canonical_chunk_size\open(arena 4096U)
+            addresses :@@ (cast: (@@) Memory\count_size\allocate(total sizeof(@)))
+            spelled :@@ (cast: (@@) Memory\count_size\allocate(total sizeof(@)))
+            if: child = 0 || scratch = 0 || addresses = 0 || spelled = 0
+                return: 3
+            if: NamesCheckpoint\arena_names_from_to_to_int\bound(child addresses spelled 0U 200U) != 0
+                return: 4
+            before :size_t Names\arena_to_size_t\rows(child)
+            point :@KernelLmx Checkpoint\scratch_arena\mark(scratch child)
+            if: point = 0
+                return: 5
+            if: NamesCheckpoint\arena_names_from_to_to_int\bound(child addresses spelled 200U total) != 0
+                return: 6
+            if: Checkpoint\arena_point\revert(child point) != 0
+                return: 7
+            if: NamesCheckpoint\arena_names_from_to_to_int\answered(child addresses spelled 0U 200U) != 0
+                return: 8
+            if: NamesCheckpoint\arena_names_from_to_to_int\gone(child addresses spelled 200U total) != 0
+                return: 9
+            if: Names\arena_to_size_t\rows(child) != before
+                return: 10
+            if: Names\arena_stride_to_int\verify(child 1U) != 0
+                return: 11
+            second :@KernelLmx Checkpoint\scratch_arena\mark(scratch child)
+            if: second = 0
+                return: 12
+            if: NamesCheckpoint\arena_names_from_to_to_int\bound(child addresses spelled 200U total) != 0
+                return: 13
+            if: Checkpoint\arena_point\keep(child second) != 0
+                return: 14
+            if: NamesCheckpoint\arena_names_from_to_to_int\answered(child addresses spelled 0U total) != 0
+                return: 15
+            if: Names\arena_stride_to_int\verify(child 7U) != 0
+                return: 16
+            Memory\address\free(addresses)
+            Memory\address\free(spelled)
+            Ownership\arena\release(scratch)
+            Ownership\arena\release(child)
+            return: 0

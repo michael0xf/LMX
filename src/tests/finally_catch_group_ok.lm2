@@ -1,0 +1,16 @@
+# the same where the call does not fail: its value is the root's, the handler does not run. 6
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    ok:
+        return: 6
+---
+finally:
+    Probe\seen := 100
+---
+    Probe\ok()
+    catch:
+        Missed:
+            Probe\six()

@@ -1,0 +1,13 @@
+Model:
+    position:
+        x :int
+Item:
+    x :int 9
+    position:
+        x :int 7
+Probe:
+    return: int
+    run:
+        p :@Model @Item
+        p\position\x := 5
+        return: p\position\x + Item\position\x

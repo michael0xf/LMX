@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# label_line: on a line of its own the declaration is one operand; an assignment of a declaration has no meaning yet: refused
+# label_line: on a line of its own `x := a :int 4` takes the value of the declaration that stands in the expression (6.1.3): x is 4, and `a` of 4 stays
 Source:
     hits :int 0
     return: int

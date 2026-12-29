@@ -439,6 +439,8 @@ MemoryCheck:
                 return: 55
             if: arena_to_size_t\fill(arena) != 0U
                 return: 33
+            if: Tables\arena_key_value\native(arena graph graph) != 0 || arena_to_size_t\fill(arena) != 0U
+                return: 34
             dead :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
             if: dead = 0 || Tables\arena_key_value\native(arena dead graph) != 0 || arena_to_size_t\fill(arena) != 0U
                 return: 34
@@ -489,6 +491,8 @@ MemoryCheck:
             if: Names\arena_slot\lookup(arena @graph_slots[1]) != dense_name || Names\arena_structure\find(arena declared) != @graph_slots[4] || Ownership\arena\valid_chain(arena) = 0
                 return: 44
             if: ExecutionRoots\arena_token\release(arena root_token) != 0 || ExecutionRoots\arena_token\release(arena root_token) = 0
+                return: 51
+            if: Graph\arena_parent_count\create(arena 0 0U) = 0
                 return: 51
             if: Collection\arena_thread\collect(arena 0) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) continuation)) != 0
                 return: 52

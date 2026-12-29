@@ -446,14 +446,45 @@ immutable:
             return: @size_t
             find:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
-                while: row != 0
-                    fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
-                    if: (fields\key)@ = item
-                        return: fields\capacity
-                    row := (cast: (@KernelLmx) (fields\next)@)
-                return: 0
+                return: (cast: (@size_t) RowTable\table_width_key_to_ref_ref\find((cast: (@KernelLmx) (roots\reserves)@) 2U (cast: (@) item)))
             ---
+        arena_address_capacity_to_int:
+            arena :@KernelArena
+            address :@
+            capacity :size_t
+            return: int
+            # the row {address of the Array, its capacity} in the table of the root. 0, or 1 where memory is short
+            reserved:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
+                if: table = 0
+                    # both words of a row are numbers: the address of the Array and its capacity; the cells are `size_t`
+                    of_pointers :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\pointer_array(arena)\storage)
+                    numbers :@KernelLmx Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) (cast: (@KernelLmx) (of_pointers\axes)@))
+                    if: numbers = 0
+                        return: 1
+                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena numbers arena\root 0 2U 8U)
+                    if: table = 0
+                        return: 1
+                    (roots\reserves)@ := (cast: (@) table)
+                return: RowTable\arena_table_width_key_word_to_int\put(arena table 2U address (cast: (@) (cast: (uintptr_t) capacity)))
+        ---
+        arena_donor_to_int:
+            arena :@KernelArena
+            donor :@KernelLmx
+            return: int
+            # the reserves of a donor arena, entered in the arena's own table
+            joined:
+                if: donor = 0
+                    return: 0
+                size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(donor 2U)
+                while: at < places
+                    pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(donor 2U at 0U)
+                    if: pair[0] != 0 && Arrays\arena_address_capacity_to_int\reserved(arena pair[0] (cast: (size_t) (cast: (uintptr_t) pair[1]))) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         arena_item_capacity_count:
             arena :@KernelArena
             item :@KernelLmx
@@ -463,32 +494,11 @@ immutable:
                 if: arena = 0 || item = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) item)) = 0
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                previous :@@ roots\reserves
-                row :@KernelLmx (cast: (@KernelLmx) previous@)
-                while: row != 0
-                    fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
-                    if: (fields\key)@ = item
-                        if: capacity <= count
-                            previous@ := (fields\next)@
-                        else:
-                            (fields\capacity)@ := capacity
-                        return: 0
-                    previous := fields\next
-                    row := (cast: (@KernelLmx) previous@)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
+                # no reserve: the pair goes, where there was one
                 if: capacity <= count
-                    return: 0
-                row := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelReserveFields) / sizeof(@))
-                if: row = 0
-                    return: 1
-                fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
-                @: head := (roots\reserves)@, address := item
-                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
-                fields\capacity := (cast: (@size_t) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @capacity))
-                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @head))
-                if: fields\key = 0 || fields\capacity = 0 || fields\next = 0
-                    return: 1
-                (roots\reserves)@ := row
-                return: 0
+                    return: RowTable\arena_table_width_key_to_int\remove(arena table 2U (cast: (@) item))
+                return: Arrays\arena_address_capacity_to_int\reserved(arena (cast: (@) item) capacity)
         ---
         # the pieces that a local Array of the language is made of (the walk writes the calls, one rule for the axes and for the elements, any rank): the record of the
         # axes of a given rank, each extent stored through a pointer in written order, then the Array of its element TYPE (the translator gave its offset among the

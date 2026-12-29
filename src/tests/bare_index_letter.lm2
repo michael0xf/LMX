@@ -1,0 +1,83 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+# the library's arrayRead and arrayWrite: the Array behind a bare `@`, its element TYPE known as the program runs
+Read:
+    source :@
+    int: index
+    return: int
+    at:
+        x :int source[index] + 100
+        y :int 0
+        y := source[index]
+        if: source[index] != y
+            return: -1
+        return: x + source[index] * 2
+
+Write:
+    target :@
+    int: index value
+    return: int
+    at:
+        target[index] := value
+        target[index + 1] := value + 1
+        return: 0
+
+# a written 0 is the number 0 of the element where the pointer holds an Array of numbers
+Zero:
+    target :@
+    int: index
+    return: int
+    at:
+        target[index] := 0
+        return: 0
+
+Body:
+    return: int
+    run:
+        a :[]int [5 6 7]
+        d :[]double [0.5 1.5 2.5]
+        if: Read\at(@a 1) != 118
+            return: 1
+        Write\at(@a 0 40)
+        if: a[0] != 40 || a[1] != 41 || a[2] != 7
+            return: 2
+        # an int goes into a double element by the table
+        Write\at(@d 1 4)
+        if: d[0] != 0.5 || d[1] != 4.0 || d[2] != 5.0
+            return: 3
+        Zero\at(@a 2)
+        if: a[2] != 0 || a[1] != 41
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

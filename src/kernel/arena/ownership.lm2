@@ -8,35 +8,6 @@ immutable:
         destination_source_to_int:
             @KernelArena: destination source
             return: int
-            destination_source:
-                @@: destination source
-                append_chains:
-                    # the donor's rows stand before the receiver's: the walk is the donor's own chain, never the receiver's, so a join costs what is handed over. The rows are
-                    # found by the addresses they name, which are each arena's own; a revert that restores the receiver's first row drops the joined ones
-                    head :@KernelLmx (cast: (@KernelLmx) source@)
-                    if: head != 0
-                        row :@KernelAssociationFields (cast: (@KernelAssociationFields) head\storage)
-                        while: (row\next)@ != 0
-                            head := (cast: (@KernelLmx) (row\next)@)
-                            row := (cast: (@KernelAssociationFields) head\storage)
-                        (row\next)@ := destination@
-                        destination@ := source@
-                        source@ := 0
-                    ---
-                append_reserves:
-                    # the donor's rows stand before the receiver's: the walk is the donor's own chain, never the receiver's, so a join costs what is handed over. The rows are
-                    # found by the addresses they name, which are each arena's own; a revert that restores the receiver's first row drops the joined ones
-                    head :@KernelLmx (cast: (@KernelLmx) source@)
-                    if: head != 0
-                        row :@KernelReserveFields (cast: (@KernelReserveFields) head\storage)
-                        while: (row\next)@ != 0
-                            head := (cast: (@KernelLmx) (row\next)@)
-                            row := (cast: (@KernelReserveFields) head\storage)
-                        (row\next)@ := destination@
-                        destination@ := source@
-                        source@ := 0
-                    ---
-                ---
             preflight:
                 if: destination = 0 || source = 0 || destination = source
                     return: status\invalid
@@ -60,19 +31,16 @@ immutable:
                 @KernelRootFields:
                     into := (cast: (@KernelRootFields) destination\root\storage)
                     from := (cast: (@KernelRootFields) source\root\storage)
-                # before the chains are joined: an incoming spelling the accepting arena already names is replaced by its record, so one
-                # spelling record per text stays and a name compares by address (name_identity: attached fields)
-                Names\chain_attach\rewrite(destination into\names from\names)
-                incoming :@KernelLmx (cast: (@KernelLmx) (from\names)@)
-                destination_source\append_chains(into\names from\names)
-                # the rows that joined go into the tables that are made: a table is not made again for each arena that joins (an arena that takes many letters in one
-                # turn would build it as often, each time in storage that stays until a collection). The marks of the prepared roots are dropped as before
-                Names\arena_row_to_int\joined(destination incoming)
-                # the joined native rows are not in the index: it is made again at the next lookup
-                (into\native_index)@ := 0
-                (into\root_marks)@ := 0
-                destination_source\append_chains(into\native from\native)
-                destination_source\append_reserves(into\reserves from\reserves)
+                # the donor's names are bound in the accepting arena's own table, a string of the donor whose text that arena has already giving way to its own record, so one
+                # record per text stays and a name compares by address (name_identity: attached fields). The donor's tables are left to the collection
+                if: Names\arena_donor_to_int\joined(destination (cast: (@KernelLmx) (from\names)@) (cast: (@KernelLmx) (from\spellings_index)@)) != 0
+                    return: status\invalid
+                (from\names)@ := 0
+                (from\spellings_index)@ := 0
+                if: Tables\arena_donor_to_int\joined(destination (cast: (@KernelLmx) (from\native)@)) != 0 || Arrays\arena_donor_to_int\joined(destination (cast: (@KernelLmx) (from\reserves)@)) != 0
+                    return: status\invalid
+                (from\native)@ := 0
+                (from\reserves)@ := 0
                 # the preflight above checked the sync packet of the source: the packet's done state only rises, so this release does not refuse
                 if: Arena\arena\release_attached(source) != 0
                     return: status\invalid
@@ -231,22 +199,30 @@ immutable:
                         return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
                 plan\sealed := 0
-                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
-                pass :int 0
-                while: pass < 2
-                    while: row != 0
-                        fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                        if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) fields\key)) != 0
+                # a key that names a dropped description is rewritten in the donor's own cell: its place in the table is then wrong, which is no matter, since the join walks the cells
+                # and leaves the table
+                own_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                if: own_names != 0
+                    size_t: place := 0U, places := RowTable\table_width_to_size_t\capacity(own_names 2U)
+                    while: place < places
+                        pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(own_names 2U place 0U)
+                        if: pair[0] != 0 && Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan pair) != 0
                             return: 1
-                        row := (cast: (@KernelLmx) (fields\next)@)
-                    row := (cast: (@KernelLmx) (roots\native)@)
-                    pass := pass + 1
-                row := (cast: (@KernelLmx) (roots\reserves)@)
-                while: row != 0
-                    reserve :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
-                    if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) reserve\key)) != 0
-                        return: 1
-                    row := (cast: (@KernelLmx) (reserve\next)@)
+                        place := place + 1U
+                turn :int 0
+                while: turn < 2
+                    held :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                    if: turn = 1
+                        held := (cast: (@KernelLmx) (roots\reserves)@)
+                    size_t: held_at := 0U, held_all := 0U
+                    if: held != 0
+                        held_all := RowTable\table_width_to_size_t\capacity(held 2U)
+                    while: held_at < held_all
+                        held_pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(held 2U held_at 0U)
+                        if: held_pair[0] != 0 && Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan held_pair) != 0
+                            return: 1
+                        held_at := held_at + 1U
+                    turn := turn + 1
                 return: 0
         ---
         destination_source_scratch_plan_slot_to_int:

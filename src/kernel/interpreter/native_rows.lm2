@@ -240,16 +240,24 @@ immutable:
                 if: found = total || arena = 0 || arena\root = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                bound :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                while: bound != 0
-                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) bound\storage)
-                    held :@KernelLmx (cast: (@KernelLmx) fields\value)
-                    if: held != 0 && length(held) = 1U && held\storage != 0
-                        cells :@@ (cast: (@@) held\storage)
-                        label :@KernelLmx Names\arena_slot\lookup(arena cells)
-                        if: label != 0 && Printer\arena_name_word\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
-                            return: (cast: (@KernelLmx) (fields\key)@)
-                    bound := (cast: (@KernelLmx) (fields\next)@)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                while: table != 0
+                    size_t: place := 0U, places := RowTable\table_width_to_size_t\capacity(table 2U)
+                    while: place < places
+                        pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
+                        held :@KernelLmx 0
+                        if: pair[0] != 0
+                            held := (cast: (@KernelLmx) pair[1])
+                        if: held != 0 && length(held) = 1U && held\storage != 0
+                            cells :@@ (cast: (@@) held\storage)
+                            label :@KernelLmx Names\arena_slot\lookup(arena cells)
+                            if: label != 0 && Printer\arena_name_word\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
+                                return: (cast: (@KernelLmx) pair[0])
+                        place := place + 1U
+                    behind :@KernelLmx 0
+                    if: length(table) > 2U
+                        behind := (cast: (@KernelLmx) ((cast: (@@) table\storage))[2])
+                    table := behind
                 return: 0
         ---
         address_to_ref:

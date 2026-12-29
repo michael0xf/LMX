@@ -79,6 +79,35 @@ immutable:
                     return: Exchange\call\run(letter)
                 return: Exchange\reply\run(letter)
         ---
+        arena_now_to_ulong:
+            arena :@KernelArena
+            now :ulong
+            return: ulong
+            # how long until the nearest awaited answer runs out of time, 0 where one has; the greatest number where none will
+            left:
+                nearest :ulong (cast: (ulong) -1)
+                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: at != 0
+                    if: at\expiry != 0 && at\told = 0 && at\late != 0
+                        if: now >= at\expiry
+                            return: 0U
+                        if: at\expiry - now < nearest
+                            nearest := at\expiry - now
+                    at := at\next
+                return: nearest
+        ---
+        arena_waits_to_int:
+            arena :@KernelArena
+            return: int
+            # 1 where an answer that was asked for has neither come nor run out: its letter rings the bell of the box
+            awaited:
+                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: at != 0
+                    if: at\told = 0
+                        return: 1
+                    at := at\next
+                return: 0
+        ---
         arena_box_to_ref_ExchangeWait:
             arena :@KernelArena
             box :@KernelLmx
@@ -333,7 +362,11 @@ immutable:
                 if: ask = 0 || ask\failed != 0
                     return: 1
                 slots :@@ (cast: (@@) ask\inputs\storage)
-                slots[ask\given] := (cast: (@) Records\arena_description_source\write(ask\donor, Literal\arena_spelled\system(ask\donor type), place))
+                said :@KernelLmx Literal\arena_spelled\system(ask\donor type)
+                made :@byte Records\arena_description_source\write(ask\donor, said, place)
+                if: Exchange\source_destination_record_type_to_int_held\moved(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) ask\donor made said) != 0
+                    made := 0
+                slots[ask\given] := (cast: (@) made)
                 if: slots[ask\given] = 0
                     ask\failed := 1
                 ask\given := ask\given + 1U
@@ -1240,6 +1273,22 @@ immutable:
                 Ownership\arena\release(donor)
                 return: 1
         ---
+        source_destination_record_type_to_int_held:
+            @KernelArena: source destination
+            record :@byte
+            type :@KernelLmx
+            return: int
+            # a value held as a reference to an Array goes with its Array: the cell at `record`, which stands in destination, takes a copy of the Array that
+            # stands in source. 0, or 1 where memory is short
+            moved:
+                if: record = 0 || type = 0 || Types\arena_type_to_int\held_array(destination type) = 0 || (cast: (@@) record)@ = 0
+                    return: 0
+                array :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination (cast: (@KernelLmx) (cast: (@@) record)@) 0)
+                if: array = 0
+                    return: 1
+                (cast: (@@) record)@ := (cast: (@) array)
+                return: 0
+        ---
         arena_state_value_to_ref_byte:
             arena :@KernelArena
             state :@InterpreterState
@@ -1259,7 +1308,10 @@ immutable:
                 if: Walk\arena_type_to_int\array(arena value\type) != 0
                     return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
                 if: Interpreter\state_type_to_int\pointered(state value\type) = 0
-                    return: Interpreter\state_type_value_to_ref_byte\record(state value\type value)
+                    carried_cell :@byte Interpreter\state_type_value_to_ref_byte\record(state value\type value)
+                    if: Exchange\source_destination_record_type_to_int_held\moved(arena state\arena carried_cell value\type) != 0
+                        return: 0
+                    return: carried_cell
                 if: Exchange\arena_type_to_int\travels(arena value\type) != 0
                     return: Exchange\source_destination_value_to_ref_byte\carried(arena state\arena (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
                 return: 0

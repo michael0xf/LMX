@@ -45,7 +45,7 @@ InterpreterSizes:
             return: 3
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelRootFields)\n" (cast: (ulonglong) sizeof(KernelRootFields))) = 0
             return: 4
-        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelAssociationFields)\n" (cast: (ulonglong) sizeof(KernelAssociationFields))) = 0
+        if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(KernelIndexedAssociationFields)\n" (cast: (ulonglong) sizeof(KernelIndexedAssociationFields))) = 0
             return: 5
         if: InterpreterSizes\text_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        return: sizeof(RunningWorkFields)\n" (cast: (ulonglong) sizeof(RunningWorkFields))) = 0
             return: 6

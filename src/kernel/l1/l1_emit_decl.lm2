@@ -45,6 +45,9 @@ immutable:
             reserved:
                 return: "an identifier is a reserved word of C99"
             ---
+            bare_letter:
+                return: Names\to_ref_char\bare_letter()
+            ---
             alias:
                 return: "a type alias has no name, or a part that is no type word"
             ---
@@ -394,6 +397,9 @@ immutable:
                 if: steps > 0U
                     if: text_put\add(" ") != 0 || (fixed != 0 && text_put\add("const ") != 0)
                         return: refusal\refuse(0, owner\of(arena current name))
+                # a bare name of executed code (a local or an input of a method) takes only the letters of grammar 1.2: a letter outside the list is refused by words
+                if: Names\bytes_count_to_int\bare(printed printed_size) = 0
+                    return: refusal\refuse(rule\bare_letter(), owner\of(arena current name))
                 # the name of a function (given as name) is written as it is spelt: an exported method keeps its written name
                 if: name = 0
                     if: ident_put\write(printed printed_size) != 0

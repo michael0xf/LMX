@@ -61,7 +61,7 @@ immutable:
                     mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
                     if: mine = 0
                         return: 0
-                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) 1U)
+                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) 0 Clock\ulong\now()))
                 return: 1
         ---
         # AFTER A TURN THAT `sys.endturn()` ENDED (THREAD-OF-A-PROGRAM, slice 2; fable_pc, 23 December): 1 where the root gets its next turn, at the entry (book
@@ -109,7 +109,8 @@ immutable:
                         Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
                     if: Door\item_to_int\turned(thread) != 0
                         return: 1
-                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
+                # the turn ended by sys.endturn(): the program has its own work and goes on at once. Only one that awaits an answer or a document sleeps (the author, 17
+                # December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md), and the answer's letter wakes it by the bell of the box
                 Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
                 return: 1
         ---
@@ -281,32 +282,34 @@ immutable:
                         sealing := 1
                 if: sealing != 0
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                    older :@ (roots\names)@
-                    older_native :@ (roots\native)@
-                    # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
-                    (roots\names_index)@ := 0
+                    older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                    older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                    older_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                    kernel_rows :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                    (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 2U kernel_rows))
+                    Tables\arena_donor_to_int\joined(arena older_native)
+                    # the kernel's tables of names are made inside the run, so that they lie in the sealed chunks; what was named before goes into them
+                    (roots\names)@ := 0
                     (roots\spellings_index)@ := 0
                     # the address table made at once at the size the whole text asks for (helper's kernel/names.lm2 arena_names_reserve): else it is widened again and again, and
                     # each widening puts every row again
                     Names\arena_names_reserve\address_table(arena count / 8U)
+                    Names\arena_donor_to_int\joined(arena older_names older_strings)
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
                     if: kernel != 0
                         NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
-                    made_names :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
-                    made_spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
+                    sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                    sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                    sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
                     Retention\arena_to_int\close(arena)
-                    if: (roots\names)@ != older
-                        arena\rows_sealed := (roots\names)@
-                        arena\rows_older := older
-                        if: (roots\native)@ != older_native
-                            arena\natives_sealed := (roots\native)@
-                            arena\natives_older := older_native
-                            (roots\native_index)@ := 0
-                        arena\kernel_names := (cast: (@) made_names)
-                        arena\kernel_spellings := (cast: (@) made_spellings)
-                        (roots\names_index)@ := 0
-                        (roots\spellings_index)@ := 0
+                    if: sealed_native != 0
+                        arena\natives_sealed := (cast: (@) sealed_native)
+                        (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root sealed_native 2U 16U))
+                        if: (roots\native)@ = 0
+                            kernel := 0
+                    if: Names\arena_next_to_int\fronted(arena sealed_names sealed_spellings) != 0
+                        kernel := 0
                     if: kernel != 0
                         root := Graph\arena_parent_count\create(arena 0 length(kernel))
                     if: root != 0

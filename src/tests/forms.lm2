@@ -18,7 +18,7 @@ FormsCheck:
         thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
         if: thread = 0
             return: 7
-        if: ParserService\arena_thread\start(arena thread) != 0
+        if: ParserService\arena_thread\start(arena thread) = 0
             return: 8
         Thread\item\make_current(thread)
         result :int FormsCheck\arena_to_int\cases(arena)

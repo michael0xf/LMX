@@ -19,7 +19,7 @@ RecipeCheck:
             Arena\arena\release(arena)
             Ownership\arena\release(canonical)
             return: 7
-        if: ParserService\arena_thread\start(arena thread) != 0
+        if: ParserService\arena_thread\start(arena thread) = 0
             return: 8
         Thread\item\make_current(thread)
         result :int RecipeCheck\arena_to_int\cases(arena)

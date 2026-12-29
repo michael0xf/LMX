@@ -604,6 +604,8 @@ immutable:
                     # an operation that closes with its operand empty is kept with the empty operand (a ruling of fable_pc: semantics 630-637, the graph is valid and its
                     # walk refuses the value where a method needs it); a conditional keeps its refusals above. Its waiting state ends with the expression: the next
                     # expression that follows the comma or the closer does not become its operand
+                    if: Operations\list_node_index_to_int\skipped(list list\waiting list\slot) != 0
+                        return: -1
                     list\waiting := 0
                     list\slot := 0U
                     return: 0
@@ -793,7 +795,15 @@ immutable:
             # whether a position holds no operand: the record that Graph arena_parent_count create gives every slot is of the absent pointer TYPE
             empty:
                 slots :@@ (cast: (@@) node\storage)
-                return: Records\value\type_of((cast: (@byte) slots[index])) = list\absent
+                return: slots[index] = 0 || Records\value\type_of((cast: (@byte) slots[index])) = list\absent
+            # a position that stays empty takes its own record of the absent pointer TYPE: its name, where it gets one, hangs on that address
+            skipped:
+                slots :@@ (cast: (@@) node\storage)
+                if: slots[index] = 0
+                    slots[index] := Records\arena_description\fresh(list\arena list\absent)
+                    if: slots[index] = 0
+                        return: -1
+                return: 0
         ---
         list_node_to_int:
             list :@OperationList
@@ -1101,6 +1111,8 @@ immutable:
                 # a neighbouring sign is no operand: between the two stands the empty position, which is the left operand of this sign, and the climb does the rest
                 if: list\waiting != 0 && Operations\list_node_to_int\usage(list list\waiting) = 1
                     slots :@@ (cast: (@@) list\waiting\storage)
+                    if: Operations\list_node_index_to_int\skipped(list list\waiting list\slot) != 0
+                        return: -1
                     list\holder := list\waiting
                     list\index := list\slot
                     list\last := slots[list\slot]
@@ -1121,6 +1133,8 @@ immutable:
                 list\last := 0
                 list\waiting := made
                 list\slot := 1U
+                if: Operations\list_node_index_to_int\skipped(list made 0U) != 0
+                    return: -1
                 return: Operations\list_node_to_int\modified(list made)
             # a sign between two operands: the last operand is what it reached by the climb, and it waits for the right one. The step of a path goes on the path
             infix:

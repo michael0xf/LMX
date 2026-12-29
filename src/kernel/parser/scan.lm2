@@ -183,13 +183,13 @@ immutable:
                 if: i >= end_index || Text\value\is_word_byte(text[i]) = 0
                     return: 0U
                 return: i
-            # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
+            # past a token a mark passes whole: a ### or === block, a string, a character, an exact name, or a comment up to
             # its line break or the }; start where none begins there
             protected_end:
                 const: source :@char text
                 size_t: end := end_index, first := start
                 here :char source[first]
-                if: (here = '=' || here = '*') && Scan\text_index_to_int\index_is_line_start(source first) != 0
+                if: (here = '=' || (here = '#' && first + 2U < end && source[first + 1U] = '#' && source[first + 2U] = '#')) && Scan\text_index_to_int\index_is_line_start(source first) != 0
                     past :size_t Scan\text_end_index_start_to_size_t\fence_block_end(source end first)
                     if: past > first
                         return: past
@@ -234,7 +234,7 @@ immutable:
                 if: i > end
                     i := end
                 return: i
-            # past a *** or === block whose fence line starts at start, or start where no fence line stands there; end_index
+            # past a ### or === block whose fence line starts at start, or start where no fence line stands there; end_index
             # where it never closes
             fence_block_end:
                 const: source :@char text
@@ -374,7 +374,7 @@ immutable:
                     i := i + 1U
                 return: quote_index + 1U
         ---
-        # The lines of a source (P0-SCOPE step 3): the layout line, the *** and === blocks, the dash fence. A scan whose
+        # The lines of a source (P0-SCOPE step 3): the layout line, the ### and === blocks, the dash fence. A scan whose
         # source still arrives answers more where the next byte is needed and goes on from its record.
         region:
             line :int 0, mark :int 1
@@ -422,7 +422,7 @@ immutable:
             match_block_string_fence_line:
                 return: sign\fence_line('=')
             match_raw_comment_fence_line:
-                return: sign\fence_line('*')
+                return: sign\fence_line('#')
             sign:
                 sign :char
                 return: int

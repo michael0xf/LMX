@@ -46,7 +46,6 @@ os:
 ToolBuild:
     build:
         stage :int 0
-        verdict :int 0
         # the parent Thread made aside for the checks, and its arena: the addresses, as numbers
         holder :size_t 0U
         above :size_t 0U
@@ -87,6 +86,20 @@ immutable:
             run:
                 # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
                 if: ToolBuild\build\stage = 1
+                    # THE VERDICT IS A LETTER the checks' Thread put into the box before it gave the turn back
+                    own :@KernelLmx Thread\ref_lmx\current()
+                    told :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(own Post\lane\inbox)
+                    verdict :int 3
+                    if: told != 0
+                        carried :@MessageFields Message\item_to_ref_MessageFields\fields(told)
+                        @KernelLmx:
+                            around := (cast: (@KernelLmx) (carried\graph)@)
+                            said := (cast: (@KernelLmx) Records\owner_index_to_ref\read(around Deliver\envelope_fields\payload))
+                        if: said != 0 && length(said) = 2U
+                            cells_said :@@ (cast: (@@) said\storage)
+                            verdict := (cast: (@int) cells_said[1])@
+                    else:
+                        Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
                     # THE CHECKS' THREAD IS STOPPED AND SETTLED BEFORE THE VERDICT IS RETURNED: it gives the turn back and then does one turn more, which reads the
                     # kernel's graph in the arena that the program's end releases, and no other Thread waits for it
                     if: ToolBuild\build\holder != 0U
@@ -95,12 +108,12 @@ immutable:
                         ToolBuild\build\holder := 0U
                         if: Settle\item_arena_deadline\one_level(holder made_in Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(made_in holder) != 0
                             Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
-                            c.exit(ToolBuild\build\verdict)
+                            c.exit(verdict)
                         else:
                             Ownership\arena\release(made_in)
-                    if: ToolBuild\build\verdict != 0
-                        Platform\text_code\line("tool: exit", ToolBuild\build\verdict)
-                    return: ToolBuild\build\verdict
+                    if: verdict != 0
+                        Platform\text_code\line("tool: exit", verdict)
+                    return: verdict
                 if: arena = 0 || launch = 0
                     c.printf("tool: the start has no arena or no launch values from its caller\n")
                     return: 2
@@ -2079,16 +2092,17 @@ immutable:
                         above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
                         side :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
                         donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
-                        c.printf("tool: no memory for the Thread that runs the checks of the build\n")
+                        if: above = 0 || side = 0 || donor = 0
+                            c.printf("tool: no memory for the Thread that runs the checks of the build\n")
                         result := 3
                         if: above != 0 && side != 0 && donor != 0
                             parent_thread :@KernelLmx Thread\arena_graph_limit\create(above, Graph\arena_parent_count\create(above 0 0U), (cast: (ulong) -1))
                             served :@KernelLmx Graph\arena_parent_count\create(side 0 0U)
                             service :@KernelLmx Thread\arena_graph_limit\create(side, served, (cast: (ulong) -1))
                             request :@KernelLmx Graph\arena_parent_count\create(donor 0 3U)
-                            verdict_at :@int @(ToolBuild\build\verdict)
-                            verdict_address :size_t (cast: (size_t) (cast: (uintptr_t) verdict_at))
-                            held :@byte Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @verdict_address)
+                            # the number of the request, which the verdict's letter says back
+                            asked_number :size_t 1U
+                            held :@byte Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @asked_number)
                             if: parent_thread != 0 && served != 0 && service != 0 && request != 0 && held != 0
                                 cells :@@ (cast: (@@) request\storage)
                                 cells[0] := lender
@@ -2097,8 +2111,7 @@ immutable:
                                 letter :@KernelLmx Deliver\arena_destination_payload\create(donor lender request)
                                 if: letter != 0 && Calls\arena_graph_body\put(side served @(Interpreter\arena_lexical_result\serve)) = 0 && Thread\arena_parent_child\add(above parent_thread service) = Thread\status\ok
                                     schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
-                                    # the checks stay in the arena of this Thread while their letter waits: that arena is not collected at endturn, for the root of the tool has no post box
-                                    # (kernel/stub.lm2 takes Turn finish, and so the collection, only with one); a box given to it needs them retained (ExecutionRoots arena_value retain)
+                                    # the turn is lent: kernel/stub.lm2 goes back to the entry before the end of a turn, so nothing of this arena is collected while the checks stand in it
                                     if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
                                         ToolBuild\build\holder := (cast: (size_t) (cast: (uintptr_t) parent_thread))
                                         ToolBuild\build\above := (cast: (size_t) (cast: (uintptr_t) above))

@@ -14,16 +14,8 @@ immutable:
                 result :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
                 if: result = 0 || count = 0U
                     return: result
-                absent_type :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
-                if: absent_type = 0
-                    return: 0
-                fields :@@ (cast: (@@) result\storage)
-                index :size_t 0U
-                while: index < count
-                    fields[index] := Records\arena_description\fresh(arena absent_type)
-                    if: fields[index] = 0
-                        return: 0
-                    index += 1U
+                # a field holds nothing until the maker sets it, and no finished graph keeps one so: a place left without a value takes a record of its own there
+                Memory\destination_value_count\fill(result\storage 0 count * sizeof(@))
                 return: result
         ---
         arena_owner_index_value:

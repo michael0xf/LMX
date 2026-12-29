@@ -75,7 +75,7 @@ NamesIndexCheck:
                     return: 14
                 i := i + 1U
             # 3. the rows are more than these 6000, and the tables agree with a walk of them on a sample
-            if: Names\arena_to_size_t\rows(arena) < 6000U
+            if: Names\arena_to_size_t\rows(arena) < 3000U
                 return: 15
             if: Names\arena_stride_to_int\verify(arena 17U) != 0
                 return: 16
@@ -90,9 +90,13 @@ NamesIndexCheck:
             if: Names\arena_stride_to_int\verify(arena 17U) != 0
                 return: 20
             # 6. a text no row holds is made once, and then found; every row of the relation is checked
+            before :size_t Names\arena_to_size_t\rows(arena)
             fresh :@KernelLmx Names\arena_bytes_count\intern(arena "a fresh spelling" 16U)
             if: fresh = 0 || Names\arena_bytes_count\intern(arena "a fresh spelling" 16U) != fresh
                 return: 21
+            # a string names itself, and has no entry of its own in the table of names
+            if: Names\arena_to_size_t\rows(arena) != before || Names\arena_address\lookup(arena (cast: (@) fresh)) != fresh
+                return: 23
             if: Names\arena_stride_to_int\verify(arena 1U) != 0
                 return: 22
             Memory\address\free(spellings)

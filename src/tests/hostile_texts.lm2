@@ -74,11 +74,11 @@ HostileTexts:
             return: 17
         if: HostileTexts\word\answers("===\na" 20) = 0
             return: 18
-        if: HostileTexts\word\answers("***\na" 24) = 0
+        if: HostileTexts\word\answers("###\na" 24) = 0
             return: 19
         if: HostileTexts\word\answers("---- a" 26) = 0
             return: 20
-        if: HostileTexts\word\answers("*** a" 27) = 0
+        if: HostileTexts\word\answers("### a" 6) = 0
             return: 21
         if: HostileTexts\word\answers("=== a" 29) = 0
             return: 22

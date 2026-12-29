@@ -16,11 +16,10 @@ GraphTablesCheck:
         if: data = 0 || length(data) != 4U || parent(data) != 0
             return: 2
         slots :@@ (cast: (@@) data\storage)
-        absent_type :@KernelLmx Types\arena_item\absent(arena Types\arena_to_ref_lmx\pointer(arena))
-        if: Records\value\type_of((cast: (@byte) slots[0])) != absent_type || Types\item\bytes(absent_type) != 0U
+        # a new Structure's field holds nothing until its maker sets it
+        if: slots[0] != 0 || slots[1] != 0 || slots[2] != 0 || slots[3] != 0
             return: 3
-        if: Records\value\type_of((cast: (@byte) slots[1])) != absent_type || Records\value\type_of((cast: (@byte) slots[2])) != absent_type || Records\value\type_of((cast: (@byte) slots[3])) != absent_type
-            return: 22
+        absent_type :@KernelLmx Types\arena_item\absent(arena Types\arena_to_ref_lmx\pointer(arena))
         @KernelLmx:
             first := Graph\arena_parent_count\create(arena data 0U)
             second := Graph\arena_parent_count\create(arena data 0U)

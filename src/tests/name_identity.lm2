@@ -54,6 +54,11 @@ NameIdentityCheck:
                 return: 22
             slots_a :@@ (cast: (@@) data_a\storage)
             slots_b :@@ (cast: (@@) data_b\storage)
+            # a new Structure's field holds nothing until it is set: the names below are bound to records of the test's own
+            slots_a[0] := (cast: (@) Records\arena_description\fresh(child_a Types\arena_to_ref_lmx\absent_pointer(child_a)))
+            slots_b[0] := (cast: (@) Records\arena_description\fresh(child_b Types\arena_to_ref_lmx\absent_pointer(child_b)))
+            if: slots_a[0] = 0 || slots_b[0] = 0
+                return: 22
             if: Names\arena_slot_bytes_count\bind(child_a @slots_a[0] "name" 4U) != 0 || Names\arena_slot_bytes_count\bind(child_b @slots_b[0] "name" 4U) != 0
                 return: 23
             if: Ownership\destination_source_to_int\attach(parent child_a) != 0
@@ -90,6 +95,11 @@ NameIdentityCheck:
                 return: 82
             slots_a :@@ (cast: (@@) data_a\storage)
             slots_b :@@ (cast: (@@) data_b\storage)
+            # a new Structure's field holds nothing until it is set: the names below are bound to records of the test's own
+            slots_a[0] := (cast: (@) Records\arena_description\fresh(child_a Types\arena_to_ref_lmx\absent_pointer(child_a)))
+            slots_b[0] := (cast: (@) Records\arena_description\fresh(child_b Types\arena_to_ref_lmx\absent_pointer(child_b)))
+            if: slots_a[0] = 0 || slots_b[0] = 0
+                return: 22
             if: Names\arena_slot_bytes_count\bind(child_a @slots_a[0] "name" 4U) != 0 || Names\arena_slot_bytes_count\bind(child_b @slots_b[0] "name" 4U) != 0
                 return: 83
             if: Ownership\destination_source_to_int\attach(parent child_a) != 0 || Ownership\destination_source_to_int\attach(parent child_b) != 0
@@ -99,14 +109,15 @@ NameIdentityCheck:
                 return: 85
             roots :@KernelRootFields (cast: (@KernelRootFields) parent\root\storage)
             size_t: selves := 0U
-            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
-            while: row != 0
-                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                value :@KernelLmx (cast: (@KernelLmx) fields\value)
-                if: value != 0 && (fields\key)@ = (cast: (@) value) && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(parent)
-                    if: length(value) = 4U && Memory\left_right_count\compare(value\storage "name" 4U) = 0
+            table :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+            size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(table 1U)
+            while: at < places
+                cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 1U at 0U)
+                value :@KernelLmx (cast: (@KernelLmx) cell@)
+                if: value != 0 && length(value) = 4U
+                    if: Memory\left_right_count\compare(value\storage "name" 4U) = 0
                         selves += 1U
-                row := (cast: (@KernelLmx) (fields\next)@)
+                at := at + 1U
             if: selves != 1U
                 return: 86
             if: Names\arena_slot\lookup(parent @slots_a[0]) != name_p || Names\arena_slot\lookup(parent @slots_b[0]) != name_p
@@ -173,6 +184,9 @@ NameIdentityCheck:
             if: data = 0
                 return: 62
             slots :@@ (cast: (@@) data\storage)
+            slots[0] := (cast: (@) Records\arena_description\fresh(child Types\arena_to_ref_lmx\absent_pointer(child)))
+            if: slots[0] = 0
+                return: 62
             if: Names\arena_slot_bytes_count\bind(child @slots[0] "name" 4U) != 0
                 return: 63
             holder :@KernelLmx Graph\arena_parent_count\create(child 0 1U)

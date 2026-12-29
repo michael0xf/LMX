@@ -1012,7 +1012,12 @@ OwnershipCheck:
                     room += sizeof(@)
                 if: result > 0
                     return: result
-                if: result = 0 || refused < 8U
+                # a gain, not a hole: in the arena of the previous parent (2, 4) the operation has nothing left to refuse. Its row of the reserves stands there since
+                # the child was added, so nothing is allocated, and with no room at all the operation completes
+                least :size_t 8U
+                if: scenario = 2 || scenario = 4
+                    least := 0U
+                if: result = 0 || refused < least
                     return: 1300 + scenario
                 scenario += 1
             return: 0

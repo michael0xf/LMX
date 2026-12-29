@@ -23,6 +23,8 @@ immutable:
                 fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
                 fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
                 fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
+                # the default period (the author, 28 December): more often than that is suspicious
+                fields\period := RuntimeRecords\arena_value_to_ref_ulong\make(arena 100U)
                 fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
                 fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
@@ -103,6 +105,32 @@ immutable:
                         (fields\state)@ := state\overdue
                     ---
                 return: (fields\state)@
+            ---
+        item_arena_now_to_uint:
+            item :@KernelLmx
+            arena :@KernelArena
+            now :ulong
+            return: uint
+            # how long a waiting actor sleeps now: its period, shortened by a limit of its turn or by the time of an answer that its arena awaits (arena 0 where
+            # no answer is to be judged now). What else it waits for rings the bell of its box
+            pause:
+                fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+                if: fields = 0
+                    return: 1U
+                span :ulong (fields\period)@
+                if: (fields\limit)@ != 0U && (fields\state)@ = state\waiting
+                    gone :ulong Clock\stamp_now\read((fields\started)@ now)
+                    if: gone >= (fields\limit)@
+                        return: 1U
+                    if: (fields\limit)@ - gone < span
+                        span := (fields\limit)@ - gone
+                if: arena != 0
+                    due :ulong Exchange\arena_now_to_ulong\left(arena now)
+                    if: due < span
+                        span := due
+                if: span = 0U
+                    return: 1U
+                return: (cast: (uint) span)
             ---
         item_to_int:
             item :@KernelLmx

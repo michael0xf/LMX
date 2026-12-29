@@ -35,28 +35,32 @@ immutable:
         arena_thread:
             arena :@KernelArena
             thread :@KernelLmx
-            return: int
-            # the parser of arena's context, a child of thread on its own lane from now on
+            return: @KernelLmx
+            # a parser of arena's context, a child of thread on its own lane from now on: its address, or 0 where it could not be made. The context's cell names
+            # its DEFAULT parser, the one sys\fromLmx of the context asks: the first one made. A later one is an ordinary actor, asked by who holds its address
             start:
                 own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: own = 0
-                    return: 1
+                    return: 0
                 graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
                 # a service has no time of its own to run out: its asker bounds the wait, the close of R0 the tree
                 service :@KernelLmx Thread\arena_graph_limit\create(own, graph, (cast: (ulong) -1))
                 if: service = 0
                     Ownership\arena\release(own)
-                    return: 1
+                    return: 0
                 if: Calls\arena_graph_body\put(own graph @(ParserService\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(arena thread service) != Thread\status\ok
                     ThreadMail\arena_item\close(own service)
                     Ownership\arena\release(own)
-                    return: 1
+                    return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                (roots\parser)@ := service
+                if: (roots\parser)@ = 0
+                    (roots\parser)@ := service
                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
                 if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
-                    return: 1
-                return: RunningLane\arena_schedule\start(own schedule)
+                    return: 0
+                if: RunningLane\arena_schedule\start(own schedule) != 0
+                    return: 0
+                return: service
             ---
         arena_lexical_result:
             arena :@KernelArena
@@ -232,12 +236,24 @@ immutable:
             count :size_t
             kind :int
             return: @KernelLmx
-            # the reply of the service for one request, attached to arena, or 0: the operand is the text, or the graph, copied into the letter's arena by the one copier
+            # the reply of the context's default parser for one request, attached to arena, or 0
             exchanged:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: ParserService\arena_service_text_graph_count_kind\asked_of(arena (cast: (@KernelLmx) (roots\parser)@) text graph count kind)
+        ---
+        arena_service_text_graph_count_kind:
+            arena :@KernelArena
+            service :@KernelLmx
+            const: text :@char
+            graph :@KernelLmx
+            count :size_t
+            kind :int
+            return: @KernelLmx
+            # the reply of the parser at the address service for one request, attached to arena, or 0: the operand is the text, or the graph, copied into the
+            # letter's arena by the one copier
+            asked_of:
                 asker :@KernelLmx Thread\ref_lmx\current()
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                service :@KernelLmx (cast: (@KernelLmx) (roots\parser)@)
                 if: fields = 0 || service = 0
                     return: 0
                 (fields\requests)@ += 1U
@@ -290,18 +306,46 @@ immutable:
                             if: ((cast: (@size_t) slots[ParserService\reply_fields\number]))@ = number
                                 reply := payload
                             ---
+                        if: payload = 0 && ParserService\arena_letter_asker_number\foreign(arena letter asker number) != 0
+                            Platform\text\line("an answer with the awaited number came from a Thread that was not asked, and is refused")
                         continue
                     if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= (slot\limit)@
                         break
                     # the reply is a letter into the asker's box: it wakes this wait
                     mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+                    span :ulong (cast: (ulong) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(asker) 0 Clock\ulong\now()))
+                    gone :ulong Clock\stamp_now\read(started, Clock\ulong\now())
+                    if: gone < (slot\limit)@ && (slot\limit)@ - gone < span
+                        span := (slot\limit)@ - gone
                     if: mine != 0
-                        Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) 1U)
+                        Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) (cast: (uint) span))
                     else:
-                        Platform\ms\milliseconds(1U)
+                        Platform\ms\milliseconds((cast: (uint) span))
                 Post\cursor_to_int\close(cursor)
                 return: reply
             ---
+        arena_letter_asker_number:
+            arena :@KernelArena
+            @KernelLmx: letter asker
+            number :size_t
+            return: int
+            # 1 where letter is a reply to asker that carries this number, by the form of a service's reply: asked of a letter that is not the awaited one
+            foreign:
+                if: Deliver\letter\read(letter) != asker
+                    return: 0
+                message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+                @KernelLmx:
+                    envelope := (cast: (@KernelLmx) (message\graph)@)
+                    payload := (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+                if: payload = 0 || length(payload) < ParserService\reply_fields\read_count
+                    return: 0
+                if: Deliver\record_to_ref_lmx\thread((cast: (@byte) Records\owner_index_to_ref\read(payload ParserService\reply_fields\parser))) = 0
+                    return: 0
+                counted :@byte (cast: (@byte) Records\owner_index_to_ref\read(payload ParserService\reply_fields\number))
+                if: counted = 0 || Records\value\type_of(counted) != Types\arena_to_ref_lmx\size(arena)
+                    return: 0
+                return: (cast: (int) (((cast: (@size_t) counted))@ = number))
+        ---
         letter_asker_service:
             @KernelLmx: letter asker service
             return: @KernelLmx

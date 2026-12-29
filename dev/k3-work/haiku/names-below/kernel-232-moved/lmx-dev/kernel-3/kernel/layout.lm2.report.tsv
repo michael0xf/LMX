@@ -1,0 +1,35 @@
+# name	text	dangerous	action	reason
+KernelArena	arena :@KernelArena, scratch :@KernelArena	no	moved	group P0Document moved under the last declaration it names (KernelArena, declared under layout)
+KernelArena	arena :@KernelArena, scratch :@KernelArena	no	already-below	every naming line is already below the declarations of the name
+KernelArena	arena :@KernelArena, scratch :@KernelArena	no	already-below	every naming line is already below the declarations of the name
+KernelArena	arena :@KernelArena, scratch :@KernelArena	no	already-below	every naming line is already below the declarations of the name
+ReadList	open :@ReadList	no	already-below	every naming line is already below the declarations of the name
+OperationList	template :@OperationList	no	already-below	every naming line is already below the declarations of the name
+OperationList	ops :@OperationList	no	moved	group ReadList moved under the last declaration it names (OperationList, declared under layout)
+KernelArena	donor :@KernelArena	no	moved	group ExchangeAsk moved under the last declaration it names (KernelArena, declared under layout)
+KernelArena	donor :@KernelArena	no	circle	the group and the declaration name each other: for fable_pc
+KernelContext	context :@KernelContext	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+KernelPages	pages :@KernelPages	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+LowerText	catalogue :@LowerText	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+OperationList	signs :@OperationList	no	moved	group WriterState moved under the last declaration it names (OperationList, declared under layout)
+LowerText	body :@LowerText	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+LowerText	run :@LowerText	no	method	the group holds a METHOD (statements, return:, throws:): only DATA is moved, so not moved
+InterpreterFrame	supplied_to :@InterpreterFrame	no	moved	group InterpreterState moved under the last declaration it names (InterpreterFrame, declared under layout)
+InterpreterFrame	declare_from :@InterpreterFrame	no	already-below	every naming line is already below the declarations of the name
+InterpreterFrame	joining :@InterpreterFrame	no	already-below	every naming line is already below the declarations of the name
+InterpreterFrame	declare_into :@InterpreterFrame	no	already-below	every naming line is already below the declarations of the name
+InterpreterFrame	skip_to :@InterpreterFrame	no	already-below	every naming line is already below the declarations of the name
+OperationList	list :@OperationList	no	already-below	every naming line is already below the declarations of the name
+InterpreterFrame	frame :@InterpreterFrame	no	already-below	every naming line is already below the declarations of the name
+WalkState	names :@WalkState	no	moved	group InterpreterState moved under the last declaration it names (WalkState, declared under layout)
+InterpreterLink	links :@InterpreterLink	no	circle	the group and the declaration name each other: for fable_pc
+LowerText	rows :@LowerText	no	moved	group WalkState moved under the last declaration it names (LowerText, declared under layout)
+LowerText	unit :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	left_out :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	c_keys :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	outside :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	protos :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	field_shapes :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	graph_text :@LowerText	no	already-below	every naming line is already below the declarations of the name
+LowerText	literal_text :@LowerText, literal_indent :size_t	no	already-below	every naming line is already below the declarations of the name
+LowerText	heads :@LowerText	no	already-below	every naming line is already below the declarations of the name

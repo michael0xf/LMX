@@ -22,7 +22,9 @@ compiler=${PLATFORM_CC:-cc}
 case ${IMAGE_TARGET:-$host} in
     Darwin) name=libnc_image.dylib; mode="-dynamiclib -fPIC -fvisibility=hidden -Wl,-install_name,@loader_path/libnc_image.dylib" ;;
     win|MINGW*|MSYS*|CYGWIN*) # The Win64 TinyCC build produced incorrect JPEG pixels.
-        name=nc_image.dll; mode="-m64 -shared -static-libgcc"
+        # MinGW POSIX can pull a separate libwinpthread-1.dll through
+        # libgcc's thread-local storage. Keep compiler support in this DLL.
+        name=nc_image.dll; mode="-m64 -shared -static -static-libgcc"
         case $host in
             MINGW*|MSYS*|CYGWIN*) compiler=${PLATFORM_CC:-gcc} ;;
             *) compiler=${PLATFORM_CC:-x86_64-w64-mingw32-gcc} ;;

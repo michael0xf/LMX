@@ -22,6 +22,7 @@ jobs:
       CC: gcc
       WINDOWS_CC: x86_64-w64-mingw32-gcc-posix
       LMX_DB_CC: x86_64-w64-mingw32-gcc-posix
+      IMAGE_CC: x86_64-w64-mingw32-gcc-win32
       RELEASE_TARGET: win
       LMX_KIT_WINDOW: '1'
       LMX_DB_CLIENTS: '1'
@@ -38,7 +39,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential binutils \
-            gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev \
+            gcc-mingw-w64-x86-64-posix gcc-mingw-w64-x86-64-win32 binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev \
             cmake ninja-build ccache bison flex m4 perl python3 openssl zip unzip
           test "$("$WINDOWS_CC" -dumpmachine)" = x86_64-w64-mingw32
           "$WINDOWS_CC" -v 2>&1 | grep -Fx 'Thread model: posix'
@@ -85,12 +86,18 @@ jobs:
             grep -F "  $zip" SHA256SUMS | sha256sum -c -
             unzip -j "$zip" LMX-Commander/window/SDL3.dll LMX-Commander/window/ncfont.dll -d "$runtime"
           )
-          IMAGE_TARGET=win PLATFORM_CC="$WINDOWS_CC" SOURCE_DATE_EPOCH=946684800 \
+          "$IMAGE_CC" -v 2>&1 | grep -Fx 'Thread model: win32'
+          IMAGE_TARGET=win PLATFORM_CC="$IMAGE_CC" SOURCE_DATE_EPOCH=946684800 \
             sh docs/com.mtk.map/lmx_commander/native/gui/build_image.sh "$runtime"
           for dll in SDL3 ncfont nc_image; do
             x86_64-w64-mingw32-objdump -f "$runtime/$dll.dll" | grep -F 'file format pei-x86-64'
           done
           x86_64-w64-mingw32-objdump -p "$runtime/nc_image.dll" > "$RUNNER_TEMP/image.txt"
+          grep 'DLL Name:' "$RUNNER_TEMP/image.txt"
+          if grep -Ei 'DLL Name: (libwinpthread|libgcc|libstdc)' "$RUNNER_TEMP/image.txt"; then
+            echo 'The image codec depends on a compiler runtime missing from the ZIP.'
+            exit 1
+          fi
           for entry in nc_pdf_preview nc_gif_read nc_gif_write; do
             grep -Fw "$entry" "$RUNNER_TEMP/image.txt"
           done
@@ -176,7 +183,7 @@ jobs:
           $version = & .\mix.exe --version
           if ($LASTEXITCODE -ne 0 -or $version -ne "LMX Commander $env:LMX_VERSION") { throw 'Wrong version' }
           & .\mix.exe check
-          if ($LASTEXITCODE -ne 0) { throw 'mix check failed' }
+          $checkExit = $LASTEXITCODE
           foreach ($mode in 'terminal','window') {
             $output = Join-Path $env:RUNNER_TEMP "$mode-db.txt"
             $app = Resolve-Path ".\$mode\lmx_commander.exe"
@@ -193,3 +200,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Packaged image codecs failed round-trip checks' }
           python -B $checker .\window --open
           if ($LASTEXITCODE -ne 0) { throw 'Opening a desktop SDL window failed' }
+          if ($checkExit -ne 0) { throw "mix check failed with $checkExit" }

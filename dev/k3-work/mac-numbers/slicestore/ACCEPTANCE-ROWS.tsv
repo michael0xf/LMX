@@ -1,3 +1,4 @@
 slice_store_list	slice_store_list.lm2	Probe\run	0	a written list, a slice and a row as the source of a store into a slice
 slice_store_list_letter	slice_store_list_letter.lm2	-	77	the same by a letter
 slice_store_short	slice_store_short.lm2	Probe\run	abort	a list of another count
+slice_store_operation	slice_store_operation.lm2	Probe\run	refused:15 An operator applied to a whole Array is not written yet.	an operation over Arrays stored into a slice: refused by words

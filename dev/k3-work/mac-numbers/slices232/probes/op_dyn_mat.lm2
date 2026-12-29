@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# no slice: an open vector [*] a matrix: 7 + 10
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[]int [1 2]
+        m :[2][2]int [1 2 3 4]
+        p :[2]int (a [*] m)
+        return: p[0] + p[1]

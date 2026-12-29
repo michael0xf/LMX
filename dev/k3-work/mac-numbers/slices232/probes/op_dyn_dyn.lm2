@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# no slice: two open Arrays under `*`: 5 + 12
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2]
+        b :[]int [5 6]
+        p :[2]int (a * b)
+        return: p[0] + p[1]

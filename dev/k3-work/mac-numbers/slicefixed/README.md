@@ -8,4 +8,4 @@ One axis of a system TYPE; a flat written extent of one axis.
 черновик: в книге html/LMX_semantics.ru.md:2522 («Срез и массив с фиксированной длиной сохраняют размер»); в черновиках Астры форма не записана (искал mac-finder: DRAFTS-SLICES.md; SEQUENCES_IMPLEMENTATION.md, sequences_selection.lmx).
 си-библиотека: не нужна (форма языка).
 
-**Состояние (28 декабря, остановка):** над 230 проверено (check232c, 176 из 176, поколения 2=3); над 231 не проверялось.
+**Состояние (28 декабря, дерево 232):** доказано над соединённым деревом, см. `slices232/README.md`.

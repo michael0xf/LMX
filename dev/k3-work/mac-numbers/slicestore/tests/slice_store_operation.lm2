@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# a store of an operation over whole Arrays into a slice is refused by words, never C over their addresses
+Probe:
+    return: int
+    run:
+        a :[2]int [1 2]
+        b :[2]int [3 4]
+        c :[4]int [0 0 0 0]
+        c[0:2] := (a * b)
+        return: c[0] + c[1]

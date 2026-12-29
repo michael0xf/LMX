@@ -77,6 +77,19 @@ edit("walk.lm2", [
                     if: LowerOut\text_name_to_int\add(text temporary) != 0
                         return: 2
                 else:
+                    # the value that fills is a scalar: an operation over whole Arrays is refused by the words of every expression, never written as C over their addresses
+                    if: listed = 0
+                        shown :@WalkType Walk\state_to_ref_type\cell(state)
+                        if: shown = 0
+                            return: 2
+                        kept_callee :@KernelLmx state\callee
+                        kept_wanted :@KernelLmx state\wanted
+                        typed :int Walk\state_slot_out_to_int\type(state value shown)
+                        state\top := state\top - 1U
+                        state\callee := kept_callee
+                        state\wanted := kept_wanted
+                        if: typed != 0
+                            return: typed
                     value_said :int Walk\state_slot_text_to_int\node(state value text)
                     if: value_said != 0
                         return: value_said

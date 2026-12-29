@@ -638,5 +638,29 @@ static void lm_keep(KernelArena * a, KernelLmx * root)
 """
 wrapper += ("\nstatic int %s(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out)\n{\n    int lm_r = lm_root_from(arena, root, from, settled_out);\n"
             "    if (from != 0U%s) { KernelLmx * top = root; while (top->parent) top = top->parent; fprintf(stderr, \"APPEND from=%%zu length=%%zu nested=%%d\\n\", from, root->length, top != root); lm_report(arena, top); lm_keep(arena, top); }\n    return lm_r;\n}\n") % (name, " && arena->shadow == 0" if owing else "")
+if not re.search(r"\bKernelTypeIndex\b", text):
+    # since 233 the index of TYPEs is a table {target, row} of the graph, with no structure of its own: marked as the other tables, its descriptions with their values
+    begin = wrapper.index("    /* the arena's index of TYPEs")
+    closing = wrapper.index("\n    }\n", begin) + len("\n    }\n")
+    wrapper = wrapper[:begin] + """    for (KernelLmx * table = r->type_index ? (KernelLmx *) *r->type_index : 0; table; table = table->length > 2 ? (KernelLmx *) ((void **) table->storage)[2] : 0) {
+        lm_mark_record(table);
+        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+        lm_mark_record(held);
+        if (table->length > 1) { void * counted = ((void **) table->storage)[1]; if (counted) lm_mark((char *) counted - 8, 16); }
+        for (size_t i = 0; i < held->length; i++) {
+            KernelLmx * s = ((KernelLmx **) held->storage)[i];
+            if (!s || !lm_cm_of((uintptr_t) s)) continue;
+            lm_mark_record(s); lm_add(typed, (uintptr_t) s);
+            for (size_t q = 0; q < s->length; q++) { void * f = ((void **) s->storage)[q]; if (f && lm_cm_of((uintptr_t) f)) lm_mark((char *) f - 8, 16); }
+        }
+    }
+""" + wrapper[closing:]
+if not re.search(r"\baimed_methods\b", text):
+    # since 233 the aimed rows are a table of the graph (roots aimed), not chains of the arena: the walker's two chains are empty then, and the table is marked as
+    # the other tables of the root
+    for field in ("aimed_methods", "aimed_addresses"):
+        wrapper = wrapper.replace("(void **) a->%s" % field, "(void **) 0")
+    wrapper = wrapper.replace("void ** tables[4] = { r->names, r->native, r->reserves, r->spellings_index };\n    for (int w = 0; w < 4; w++)",
+                              "void ** tables[5] = { r->names, r->native, r->reserves, r->spellings_index, r->aimed };\n    for (int w = 0; w < 5; w++)")
 open(path, "w", encoding="utf-8").write(text + wrapper + tail)
 print("patched", name, "release calls", released)

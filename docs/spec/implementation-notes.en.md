@@ -1998,8 +1998,8 @@ the parser nor by the builder: in `Struct1: Struct2` one atom stands under `Stru
 `Struct2`, immutable by name; it begins to refer to it at interpretation and translation, a path through it
 continues into its fields, and the `parent` of `Struct2` itself -- its place in the tree -- does not change; the
 slot of the atom is rewritten by index (`Struct1[0] := …`), and a mutable reference is declared by a receiver
-(`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent. All names — variables, const, named Structures and callables — are sought backward, and through
-the level above in any direction (the author, 29 December 2026): on its own level a name does not find what is written below it. A written forward reference
+(`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent. All names — variables, const, named Structures and callables — are visible in the graph in every
+direction (the author, 29 December 2026). A written reference into another Structure
 or cycle is built by direct hops from an accessible base over fields/slots, e.g. `S\(n)x`, and is collected by the
 ordinary clean-graph construction; a cycle of such hops is no error. The data stands before the code in every form: the
 two-argument launch is `call: data code`. A Structure launched over itself -- `call(code)` and the root of

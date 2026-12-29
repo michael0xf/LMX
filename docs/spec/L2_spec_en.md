@@ -616,9 +616,9 @@ place-declaration receiver. Receiving an ordinary reference to a Structure does 
 its fields into the root namespace. Each invocation has its own CODE locals, control state and result.
 Nested calls keep own formals and access outer places by the [ordinary frame rule](LMX_semantics.en.md#retained-data-frame).
 
-A name is sought backward, and through the level above in any direction: on its own level only among what is written above it, through the level above among what is written above and below. This holds for all lexical names, including Structures, callables, variables, and `const`.
+In the graph a name is seen in every direction, above and below the place that names it; the compilation of calls works by its own rules, convenient for C, and a local is visible from its declaration. This holds for all lexical names, including Structures, callables, variables, and `const`.
 
-A method's body is consumed after its owner's DATA has been completed. It may therefore use a sibling declared later in that DATA, including a later subgroup's method. This does not make a later declaration available to an earlier direct DATA reference atom of the same level or expose a future CODE local before its declaration is reached.
+A method's body is consumed after its owner's DATA has been completed. It may therefore use a sibling declared later in that DATA, including a later subgroup's method. This does not expose a future CODE local before its declaration is reached.
 
 Visibility is checked at the reached use, not by executing a method while its DATA declaration is being built. [Full rule](LMX_semantics.en.md#declaration-visibility).
 

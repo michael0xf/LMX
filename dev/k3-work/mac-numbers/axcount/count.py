@@ -258,6 +258,8 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
         state_code_names_to_int:
             state :@WalkState
             method :@KernelLmx
+            names :@@KernelLmx
+            count :@size_t
             top :size_t
             value :@@
             input :int
@@ -266,12 +268,19 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
             return: int
             scanned:
                 cells :@@ (cast: (@@) method\storage)
+                list :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(4096U sizeof(@)))
+                if: list = 0
+                    return: 0
+                list_count :size_t 0U
                 seen :size_t 0U
                 while: seen < length(method)
-                    noted :int Walk\state_code_names_to_int\used(state method seen cells + seen 0 0U)
+                    noted :int Walk\state_code_names_to_int\used(state method list @list_count seen cells + seen 0 0U)
+                    kept :int Walk\state_code_names_to_int\declare(state method list @list_count seen cells + seen 0)
                     seen := seen + 1U
+                Memory\address\free(list)
                 return: 0
-            # one cell of the statement number top. input: 1 an argument of a call (the left of `:=` names an input), 2 a step of a path after its first
+            # one cell of the statement number top. input: 1 an argument of a call (the left of `:=` names an input), 2 a step of a path after its
+            # first; 3 (declare) an `name := value` of `T: a := x, b := y`. What a block declares stands only inside it: the count goes back on leaving
             used:
                 arena :@KernelArena state\arena
                 if: deep > 80U || value = 0
@@ -282,24 +291,31 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                     path :int 0
                     assigns :int 0
                     calling :int 0
+                    typed :int 0
                     if: word != 0 && (Printer\arena_name_word\equals(arena word "catch") != 0 || Printer\arena_name_word\equals(arena word "catch:") != 0)
                         return: 0
                     if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0
                         path := 1
                     if: word != 0 && Printer\arena_name_word\equals(arena word ":=") != 0
                         assigns := 1
+                    # `T: a := x, b := y` declares a and b (the Frame of such a line is named `T(`)
+                    if: word != 0 && length(word) > 1U
+                        stem :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                        if: stem != 0 && (Printer\arena_name_word\equals(arena stem "int") != 0 || Printer\arena_name_word\equals(arena stem "size_t") != 0 || Printer\arena_name_word\equals(arena stem "char") != 0 || Printer\arena_name_word\equals(arena stem "longlong") != 0 || Printer\arena_name_word\equals(arena stem "ulonglong") != 0 || Printer\arena_name_word\equals(arena stem "long") != 0 || Printer\arena_name_word\equals(arena stem "uint") != 0 || Printer\arena_name_word\equals(arena stem "byte") != 0 || Printer\arena_name_word\equals(arena stem "double") != 0)
+                            typed := 3
                     start :size_t 0U
                     local_name :@KernelLmx 0
                     if: Builder\arena_place_declared_to_ref_lmx\head(arena value @local_name) != 0 && local_name != 0
                         start := 2U
                     else:
-                        if: path = 0 && input != 2 && word != 0 && length(word) > 1U
+                        if: path = 0 && word != 0 && length(word) > 1U
                             last :char ((cast: (@char) word\storage))[length(word) - 1U]
-                            if: last = '(' || last = ':'
-                                head_name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                                asked_head :int Walk\state_code_names_to_int\asked(state method top value 0 0U head_name)
                             if: last = '('
                                 calling := 1
+                            if: input != 2 && (last = '(' || last = ':')
+                                head_name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                                asked_head :int Walk\state_code_names_to_int\asked(state method names count top value 0 0U head_name)
+                    entry :size_t count@
                     items :@@ (cast: (@@) below\storage)
                     item :size_t start
                     while: item < length(below)
@@ -314,22 +330,53 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                                 skipped := 1
                             if: item > 0U
                                 handed := 2
-                        if: assigns != 0 && item = 0U && input = 1
+                        # the left of a nested `:=` is mostly the name of an input of the callee; only a statement of the method writes to a place
+                        if: assigns != 0 && item = 0U && deep != 0U && nested = 0
                             skipped := 1
                         if: skipped = 0
-                            noted :int Walk\state_code_names_to_int\used(state method top items + item handed deep + 1U)
+                            noted :int Walk\state_code_names_to_int\used(state method names count top items + item handed deep + 1U)
+                        kept :int Walk\state_code_names_to_int\declare(state method names count top items + item typed)
                         item := item + 1U
+                    # (what a `T: a := x` line declares stands on for the lines below it)
+                    if: typed = 0
+                        count@ := entry
                     return: 0
                 if: input = 2 || word = 0 || Printer\arena_place\field(arena value) != Printer\field\atom
                     return: 0
                 bare :@KernelLmx word
                 if: length(word) > 1U && ((cast: (@char) word\storage))[length(word) - 1U] = '['
                     bare := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                return: Walk\state_code_names_to_int\asked(state method top value 0 0U bare)
+                return: Walk\state_code_names_to_int\asked(state method names count top value 0 0U bare)
+            declare:
+                arena :@KernelArena state\arena
+                if: value = 0
+                    return: 0
+                added :@KernelLmx 0
+                cell_kind :int Printer\arena_place\field(arena value)
+                if: cell_kind = Printer\field\declaration || cell_kind = Printer\field\record
+                    added := Names\arena_slot\lookup(arena value)
+                if: cell_kind = Printer\field\frame || cell_kind = Printer\field\group
+                    local_head :@KernelLmx 0
+                    if: Builder\arena_place_declared_to_ref_lmx\head(arena value @local_head) != 0
+                        added := local_head
+                    if: added = 0 && input = 3
+                        pair :@KernelLmx (cast: (@KernelLmx) value@)
+                        pair_word :@KernelLmx Names\arena_slot\lookup(arena value)
+                        if: pair != 0 && pair_word != 0 && Printer\arena_name_word\equals(arena pair_word ":=") != 0 && length(pair) != 0U
+                            added := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+                if: added != 0 && count@ < 4096U
+                    names[count@] := added
+                    count@ := count@ + 1U
+                return: 0
             asked:
                 arena :@KernelArena state\arena
                 if: named = 0
                     return: 0
+                have :size_t 0U
+                while: have < count@
+                    if: names[have] = named
+                        return: 0
+                    have := have + 1U
                 kept_wanted :@KernelLmx state\wanted
                 kept_found :@KernelLmx state\found
                 state\wanted := named

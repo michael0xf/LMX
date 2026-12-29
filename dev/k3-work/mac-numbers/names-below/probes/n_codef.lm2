@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+A:
+    return: int
+    run:
+        return: later
+later :int 5
+
+return: A\run()

@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+form_A_field_owner	form_A.lm2	Probe\run	0	A: a call through a field of a method that takes its owner's places (fold), standalone mirror
+form_A_letter	form_A_letter.lm2	-	0	interpreter twin of A
+form_B_bare_names	small_count2.lm2	Probe\run	0	B: a nested list of bare names copied into throws (FxThrows\kernel), standalone mirror
+form_B_letter	small_count2_letter.lm2	-	0	interpreter twin of B
+form_C_empty_copy	form_C.lm2	Probe\run	0	C: copy of an empty group in code out (FxTwo\make), standalone mirror
+form_C_letter	form_C_letter.lm2	-	0	interpreter twin of C

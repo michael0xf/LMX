@@ -1,0 +1,48 @@
+# fx refusal 3, small (mac-haiku for opus): a group whose body is a bare list of failure names, copied as throws (failures.lmx: FxThrows\kernel).
+# The Probe catches every name of the list, so only the bare-word statement is left to refuse.
+SmallNames:
+    kernel:
+        Bad
+        Worse
+Fail:
+    return: int
+    run:
+        throws: copy(@(SmallNames\kernel))
+        throw: Bad()
+        return: 1
+Probe:
+    return: int
+    run:
+        int: got := 0
+        ---
+            x :int Fail\run()
+            got := x
+            catch:
+                Bad:
+                    got := 99
+                Worse:
+                    got := 98
+        return: got
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

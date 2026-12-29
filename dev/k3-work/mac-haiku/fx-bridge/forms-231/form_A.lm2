@@ -1,0 +1,16 @@
+# form A (mac-haiku, for mac-opus; opus's list of 231): a call through a field of a method that takes its owner's places (the library's
+# foldl: a field `foldl` holds `@(FxFold\fold)`, and fold reads items, seed and step, the places of its own group). Standalone mirror, no library.
+Fold2:
+    @: items seed step
+    return: @
+    fold:
+        return: items
+Probe:
+    foldl :@ @(Fold2\fold)
+    return: int
+    run:
+        int: got := 0
+        ---
+            r :@ foldl(1 2 3)
+            got := 1
+        return: got

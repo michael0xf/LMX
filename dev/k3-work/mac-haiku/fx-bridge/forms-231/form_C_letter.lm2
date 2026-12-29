@@ -1,0 +1,42 @@
+# form C (mac-haiku, for mac-opus; opus's list of 231): «copy of an empty group in code out» (the library's FxTwo\make, generic_runtime.lmx:28-33:
+# `out :@ (copy(()))`, sys.resize(out 2), out[0] := first, out[1] := second). Standalone mirror, no library.
+Two:
+    @: first second
+    return: @
+    make:
+        out :@ (copy(()))
+        sys.resize(out 2)
+        out[0] := first
+        out[1] := second
+        return: out
+Probe:
+    return: int
+    run:
+        int: got := 0
+        ---
+            r :@ Two\make(1 2)
+            got := 1
+        return: got
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,16 @@
+# a declaration of the level itself beside an import of the same name, written bare: refused, as before (LMX_semantics 5.4.1)
+GridA:
+    filter:
+        return: int
+        set:
+            return: 3
+Probe:
+    import: @GridA
+    filter:
+        return: int
+        set:
+            return: 5
+    return: int
+    run:
+        return: filter\set()
+end: Probe

@@ -1,0 +1,19 @@
+# two lines of the level itself: two names, chosen by (i), in the order written
+GridA:
+    filter:
+        return: int
+        set:
+            return: 3
+PlanB:
+    import: @GridA
+    filter:
+        return: int
+        set:
+            return: 5
+Probe:
+    import: @PlanB
+    import: @GridA
+    return: int
+    run:
+        return: (0)filter\set() * 10 + (1)filter\set()
+end: Probe

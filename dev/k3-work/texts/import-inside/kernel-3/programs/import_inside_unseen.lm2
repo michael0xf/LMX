@@ -1,0 +1,22 @@
+# a name that only the inner import gives is not seen from outside: the outer level finds its own above
+GridA:
+    filter:
+        return: int
+        set:
+            return: 3
+PlanB:
+    import: @GridA
+    other:
+        return: int
+        set:
+            return: 5
+filter:
+    return: int
+    set:
+        return: 7
+Probe:
+    import: @PlanB
+    return: int
+    run:
+        return: filter\set() * 10 + other\set()
+end: Probe

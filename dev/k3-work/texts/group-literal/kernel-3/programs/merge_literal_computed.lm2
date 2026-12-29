@@ -1,0 +1,12 @@
+# the field of the written group is computed when the merge is
+Leaf:
+    value :int 1
+Probe:
+    return: int
+    run:
+        n :int 6
+        a :@Leaf (merge(@Leaf, (value :int n + 1)))
+        n := 8
+        b :@Leaf (merge(@Leaf, (value :int n + 1)))
+        return: a\value * 10 + b\value
+end: Probe

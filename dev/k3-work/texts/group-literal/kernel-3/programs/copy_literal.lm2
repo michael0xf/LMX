@@ -1,0 +1,16 @@
+# the library's `position :@ (copy((value :int 0)))` (docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx :94): a Structure of its own at each run
+Counter:
+    fresh:
+        return: @
+        position :@ (copy((value :int 5)))
+        return: position
+Probe:
+    return: int
+    run:
+        one :lmx Counter\fresh()
+        two :lmx Counter\fresh()
+        cell :@int (cast: (@int) one[0])
+        cell@ := 7
+        other :@int (cast: (@int) two[0])
+        return: cell@ * 10 + other@ + (cast: (int) (one != two)) * 100
+end: Probe

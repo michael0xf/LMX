@@ -1,0 +1,22 @@
+# a constant and a method called by its bare group, through a module that imports one of the same name
+GridA:
+    immutable:
+        width :int 3
+    size:
+        return: int
+        size:
+            return: 30
+PlanB:
+    import: @GridA
+    immutable:
+        width :int 5
+    size:
+        return: int
+        size:
+            return: 50
+Probe:
+    import: @PlanB
+    return: int
+    run:
+        return: size() + width
+end: Probe

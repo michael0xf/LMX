@@ -1,0 +1,18 @@
+# two lines of the level give two Structures of the name, and it is written bare: refused, as before
+GridA:
+    filter:
+        return: int
+        set:
+            return: 3
+PlanB:
+    filter:
+        return: int
+        set:
+            return: 5
+Probe:
+    import: @PlanB
+    import: @GridA
+    return: int
+    run:
+        return: filter\set()
+end: Probe

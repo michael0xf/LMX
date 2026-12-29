@@ -1,0 +1,11 @@
+# the form of the design patterns: a model and a written group of named fields (docs/spec/patterns/LMX_Design_Patterns19-23.en.md); two merges are two Structures
+Leaf:
+    value :int 1
+    rate :int 3
+Probe:
+    return: int
+    run:
+        a :@Leaf (merge(@Leaf, (value :int 2)))
+        b :@Leaf (merge(@Leaf, (value :int 4)))
+        return: a\value * 10 + b\value + a\rate * 20 + (cast: (int) (a != b)) * 100 + Leaf\value
+end: Probe

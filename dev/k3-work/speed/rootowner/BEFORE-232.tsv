@@ -1,0 +1,9 @@
+row	acceptance	exit	wall_s	user_s	peak_KiB	instructions_G	times	load_1m	words
+root_owner_array	PASS	0	74.89	74.10	282356	308.504	под нагрузкой	2.98	tool: text: 0 bytes taken as stored, 7072454 written 
+root_owner_computed	PASS	0	4.47	4.05	278356	20.078	под нагрузкой	2.99	tool: text: 0 bytes taken as stored, 7072369 written 
+root_owner_graph	PASS	0	4.11	3.76	285116	19.988	под нагрузкой	2.77	tool: text: 0 bytes taken as stored, 7072682 written 
+root_owner_nested	PASS	0	68.80	68.09	282820	308.923	под нагрузкой	3.11	tool: text: 0 bytes taken as stored, 7072478 written 
+root_owner_pointer	PASS	0	57.44	56.72	282832	299.312	под нагрузкой	2.81	tool: text: 0 bytes taken as stored, 7072419 written 
+root_owner_read	PASS	0	128.59	126.49	282764	292.978	под нагрузкой	2.88	tool: text: 0 bytes taken as stored, 7072389 written 
+root_owner_shadow	PASS	0	142.58	139.96	282556	301.743	под нагрузкой	12.81	tool: text: 0 bytes taken as stored, 7072404 written 
+root_owner_write	PASS	0	159.51	157.11	282568	308.930	под нагрузкой	15.00	tool: text: 0 bytes taken as stored, 7072387 written 

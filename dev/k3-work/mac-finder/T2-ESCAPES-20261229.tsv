@@ -1,0 +1,16 @@
+# T2 escapes, mac-finder, 29 Dec 2026. Tree: scratch t2 = c2409cf9d src/ (WITHOUT the patches 232.patch, apply_readback, assign-array-field, fifth s1-texts). Searched: parser/reader*, graph/builder*, graph/l1_graph, l1/*, interpreter/native_rows, translator/native_thunks (absent in this tree). Greps: current(), canonical, item_to_ref_KernelArena, roots\, Thread\, c.lm_*, static, cache; field stores with allocate/cast. Found no store into Thread fields, c.* globals or static caches. Not traced: reader.lm2 96/803 (ops/document owners). Verdicts are by reading the code, not by running.
+file	line	method_or_site	stores_into	proof	verdict
+interpreter/native_rows.lm2	272	takes the CURRENT thread arena (not the passed one)	none (read only)	address_to_int standing reads arena\code_hidden, arena\code_from/code_to, Arena\arena_address\held_value; no store	READ ONLY
+interpreter/native_rows.lm2	307	stores into the arena whose completed() gets it	passed arena fields code_from/code_to/code_hidden	stores address of known[] allocated in arena (Arena\arena_count_alignment\allocate(arena,…))	IN ARENA
+interpreter/native_rows.lm2	309	stores into the arena whose completed() gets it	passed arena fields code_from/code_to/code_hidden	stores address of known[] allocated in arena (Arena\arena_count_alignment\allocate(arena,…))	IN ARENA
+interpreter/native_rows.lm2	321	stores into the arena whose completed() gets it	passed arena fields code_from/code_to/code_hidden	stores address of known[] allocated in arena (Arena\arena_count_alignment\allocate(arena,…))	IN ARENA
+interpreter/native_rows.lm2	322	stores machine code address into graph field of a link in aimed_methods	graph field of the passed arena	code is a function address of compiled code (static text, not arena memory); the field lives in the arena	STATIC CODE ADDRESS, not arena object
+interpreter/native_rows.lm2	243	reads roots\native of arena\root	none (read only)	lookup loop reads fields\value, fields\next; no store	READ ONLY
+l1/l1_headers.lm2	278	interns a name in the passed arena (canonical string of the name)	passed arena (names table of arena)	arena parameter, not Thread/c.*/cache	IN ARENA
+graph/builder.lm2	175	stores waiting block into passed arena	passed arena	allocation in arena; field of arena	IN ARENA
+graph/builder.lm2	420	stores allocated link/computed list into passed arena	passed arena	allocate(arena,...) then arena\aimed_*	IN ARENA
+graph/builder.lm2	427	stores allocated link/computed list into passed arena	passed arena	allocate(arena,...) then arena\aimed_*	IN ARENA
+graph/builder.lm2	474	stores allocated link/computed list into passed arena	passed arena	allocate(arena,...) then arena\aimed_*	IN ARENA
+l1/l1_unit.lm2	31	stores new set created in passed arena into arena	passed arena	Collection\arena_set\create(arena)	IN ARENA
+parser/reader.lm2	803	stores output list into ops (reader object)	ops (not verified whether ops is in passed arena)	not traced	NOT VERIFIED
+parser/reader.lm2	96	stores root Structure into document	document (not verified)	not traced	NOT VERIFIED

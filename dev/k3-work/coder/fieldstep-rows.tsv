@@ -1,0 +1,12 @@
+small_names2	small_names2.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+small_names3	small_names3.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+small_names2_bound	small_names2_bound.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+field_call_step	field_call_step.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+field_of_group	field_of_group.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+small_names2_letter	small_names2_letter.lm2	-	4	the interpreted twin of small_names2
+small_names3_letter	small_names3_letter.lm2	-	4	the interpreted twin of small_names3
+small_names2_bound_letter	small_names2_bound_letter.lm2	-	4	the interpreted twin of small_names2_bound
+field_call_short	field_call_short.lm2	Probe\run	4	a method name of one letter
+field_call_step_letter	field_call_step_letter.lm2	-	4	the interpreted twin of field_call_step
+field_of_group_letter	field_of_group_letter.lm2	-	4	the interpreted twin of field_of_group
+field_call_short_letter	field_call_short_letter.lm2	-	4	the interpreted twin of field_call_short

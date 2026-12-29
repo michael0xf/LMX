@@ -217,9 +217,48 @@ ExtraChecks:
             check.screen\step("\033" "two")
             Panels.expect\that(Panels.file\same("Left/one" "abc") "Checksums changed input" "one")
             return: check.terminal\close()
+        journal:
+            sample :@char "{\"имя\":42}\r\n{\"x\":\r\n[9007199254740993]\r\n"
+            if: Panels.folder\prepare("journal") = 0 || Panels.file\put("Left/log.jsonl" sample) = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "log.jsonl")
+            tools\open(17 "Записей 3 · ошибок 1")
+            check.line\has(0 "JSON Lines · Дерево")
+            check.line\has(0 "JSON Lines · Записи")
+            check.screen\step("\t\033[B" "Строка 1 · байт 11")
+            check.screen\step("\r\033OR" "JSON Lines · Исходник")
+            check.line\has(0 "42}")
+            check.line\lacks(0 "{\"имя\"")
+            check.screen\step("\033" "JSON Lines · Записи")
+            check.screen\step("\033" "JSON Lines · Дерево")
+            check.screen\step("\033[18~" "Ошибка JSON")
+            check.line\has(0 "Строка 2 · байт")
+            check.screen\step("\033[B" "Строка 3 · байт 1")
+            check.screen\step("\t\033OR" "9007199254740993")
+            check.screen\step("\033OQ" "JSON Lines · Дерево")
+            check.line\lacks(0 "9007199254740993")
+            check.screen\step(" " "9007199254740993")
+            check.screen\step("\033[17~" "Ошибка JSON")
+            check.screen\step("\033" "JSON Lines · Записи")
+            Panels.expect\that(Panels.file\same("Left/log.jsonl" sample) "Journal modified the source" "log.jsonl")
+            if: Panels.file\put("Left/log.jsonl" "null\n\nfalse\n1 2") = 0
+                return: 1
+            check.screen\step("\033[15~" "Записей 4 · ошибок 2")
+            check.screen\step("\033[18~" "Строка 2 · байт 1")
+            check.screen\step("\033[18~" "Строка 4 · байт")
+            if: Panels.file\put("Left/log.jsonl" "") = 0
+                return: 1
+            check.screen\step("\033[15~" "Пустой журнал")
+            check.screen\step("\033" "log.jsonl")
+            return: check.terminal\close()
     start:
         return: int
         run:
+            if: cases\journal()
+                return: 1
             if: cases\checksums()
                 return: 1
             if: cases\duplicates()

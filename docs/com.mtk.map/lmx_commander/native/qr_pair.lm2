@@ -53,7 +53,7 @@ NcPair:
                 NcChecksums.session\release()
             if: State\kind = 19
                 NcBytes.session\release()
-            if: State\kind = 15 || State\kind = 18
+            if: State\kind = 15 || State\kind = 18 || State\kind = 21
                 NcTreeNav.session\release()
             if: State\kind = 16
                 NcPhotos.session\release()
@@ -101,7 +101,7 @@ NcPair:
                 return: 1
             if: kind = 19 && NcBytes.session\open()
                 return: 1
-            if: (kind = 15 || kind = 18) && NcTreeNav.session\open()
+            if: (kind = 15 || kind = 18 || kind = 21) && NcTreeNav.session\open()
                 return: 1
             if: kind = 16 && NcPhotos.session\open()
                 return: 1
@@ -135,7 +135,7 @@ NcPair:
                 return: NcChecksums.surface\paint(p selected)
             if: State\kind = 19
                 return: NcBytes.surface\paint(p selected)
-            if: State\kind = 15 || State\kind = 18
+            if: State\kind = 15 || State\kind = 18 || State\kind = 21
                 return: NcTreeNav.surface\paint(p selected)
             if: State\kind = 16
                 return: NcPhotos.surface\paint(p selected)
@@ -165,7 +165,7 @@ NcPair:
                 return: NcChecksums.bar\paint(w y)
             if: State\kind = 19
                 return: NcBytes.bar\paint(w y)
-            if: State\kind = 15 || State\kind = 18
+            if: State\kind = 15 || State\kind = 18 || State\kind = 21
                 return: NcTreeNav.bar\paint(w y)
             if: State\kind = 16
                 return: NcPhotos.bar\paint(w y)
@@ -243,7 +243,7 @@ NcPair:
                 return: NcChecksums.key\press(k)
             if: State\kind = 19
                 return: NcBytes.key\press(k)
-            if: State\kind = 15 || State\kind = 18
+            if: State\kind = 15 || State\kind = 18 || State\kind = 21
                 return: NcTreeNav.key\press(k)
             if: State\kind = 16
                 return: NcPhotos.key\press(k)

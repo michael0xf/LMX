@@ -9,7 +9,7 @@ The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/c
 
 [Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines)
 
 <a id="applications"></a>
 ## Applications
@@ -176,3 +176,12 @@ Select a file and choose **Alt+Y → Контрольные суммы**. Comman
 To verify a published value, select the algorithm with **↑** or **↓**. Press **F4**, type or paste the value without the filename and press **Enter**. Use 64 hexadecimal digits for SHA-256, 16 for XXH64 or 8 for CRC32. Letters can be uppercase or lowercase.
 
 **F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, press **F5** to reload the files.
+
+<a id="json-lines"></a>
+### JSON Lines
+
+Select a log and choose **Alt+Y → JSON Lines**. One pane lists the records and the other shows the selected value as a tree. Each line must contain exactly one JSON value. An exclamation mark beside the line number indicates an error. A broken record does not prevent you from reading the next one.
+
+**F7** finds the next error and **F6** the previous one. The status line shows the line number and byte position within the line, both starting at one. **Tab** switches panes. In the tree, **Space** or **F2** toggles a branch. Press **Enter** to see the source line at the selected value or error. Press **Enter** again to return to the list.
+
+**F5** reloads the log. The viewer accepts UTF-8 files up to 4 MiB. A blank line between records is an error. A final line ending adds no extra record. For a single document spanning multiple lines, use the [JSON navigator](#json).

@@ -1,5 +1,6 @@
 include: "<port_source_view.h>"
 include: "<port_json_tree.h>"
+include: "<port_json_lines.h>"
 include: "<port_xml_tree.h>"
 
 # Preorder IDs stay fixed when rows disappear. Offsets refer to the
@@ -18,6 +19,10 @@ NcTreeNav:
         column :int 0
         phase :int 0
         xml :int 0
+        journal :int 0
+        records :@c.NcJl 0
+        show :int 0
+        notice :@char ""
         reason :@char 0
     ---
     item:
@@ -47,6 +52,9 @@ NcTreeNav:
         jump:
             r :@c.NcJtNode item\at(id)
             v :@c.NcSourceView State\source
+            if: State\journal
+                State\column := r\value
+                return: 1
             State\line := c.nc_sv_line(v r\value)
             State\column := r\value - v\offset[State\line]
             return: 1
@@ -69,17 +77,52 @@ NcTreeNav:
                 State\folded[at\parent] := 0
                 at := item\at(at\parent)
             return: view\rebuild(lo)
+    tree:
+        t :@c.NcJt
+        return: int
+        adopt:
+            if: t = 0
+                return: 1
+            State\tree := t
+            State\order := (cast: (@int) c.calloc((cast: (size_t) t\count) sizeof(int)))
+            State\folded := (cast: (@byte) c.calloc((cast: (size_t) t\count) 1U))
+            if: State\order = 0 || State\folded = 0
+                return: 1
+            State\phase := 0
+            view\rebuild(0)
+            return: view\jump(0)
+    record:
+        row :int
+        return: int
+        select:
+            session\clear()
+            State\line := row
+            State\column := c.nc_jl_bad(State\records row)
+            if: State\column >= 0
+                State\phase := -2
+                return: 1
+            State\phase := -4
+            State\column := 0
+            return: tree\adopt(c.nc_jl_tree(State\records row))
     session:
         return: int
-        release:
+        clear:
             c.nc_jt_free(State\tree)
-            c.nc_sv_free(State\source)
             c.free(State\order)
             c.free(State\folded)
             State\tree := 0
-            State\source := 0
             State\order := 0
             State\folded := 0
+            State\visible := 0
+            State\cursor := 0
+            State\top := 0
+            return: 1
+        release:
+            session\clear()
+            c.nc_jl_free(State\records)
+            State\records := 0
+            c.nc_sv_free(State\source)
+            State\source := 0
             State\phase := 0
             return: 1
         open:
@@ -88,10 +131,10 @@ NcTreeNav:
             State\reason := 0
             State\line := 0
             State\column := 0
-            State\visible := 0
-            State\cursor := 0
             State\left := 0
-            State\top := 0
+            State\journal := NcPair\State\kind = 21
+            State\show := 0
+            State\notice := ""
             path :@char NcReadView.target\file()
             if: path != 0
                 State\source := c.nc_sv_open(path)
@@ -104,12 +147,28 @@ NcTreeNav:
         tick:
             if: State\phase <= 0
                 return: 0
+            if: State\phase = 2
+                log :@c.NcJl State\records
+                status :int c.nc_jl_step(log)
+                if: status = 0
+                    return: (log\done & 65535) = 0
+                State\phase := -4
+                if: status < 0
+                    return: 1
+                if: log\count = 0
+                    State\phase := -3
+                    return: 1
+                return: record\select(0)
             v :@c.NcSourceView State\source
             rc :int c.nc_sv_read(v)
             if: rc = 0
                 return: 0
             State\phase := -1
             if: rc < 0
+                return: 1
+            if: State\journal
+                State\records := c.nc_jl_new(v)
+                State\phase := 2
                 return: 1
             bad :int 0
             t :@c.NcJt 0
@@ -124,14 +183,7 @@ NcTreeNav:
                 State\line := c.nc_sv_line(v bad)
                 State\column := bad - v\offset[State\line]
                 return: 1
-            State\tree := t
-            State\order := (cast: (@int) c.calloc((cast: (size_t) t\count) sizeof(int)))
-            State\folded := (cast: (@byte) c.calloc((cast: (size_t) t\count) 1U))
-            if: State\order = 0 || State\folded = 0
-                return: 1
-            State\phase := 0
-            view\rebuild(0)
-            return: view\jump(0)
+            return: tree\adopt(t)
     key:
         k :int
         return: int
@@ -140,7 +192,11 @@ NcTreeNav:
                 input :@char NcConsole.text\key()
                 if: input[0] = 32 || (input[0] >= 48 && input[0] <= 57)
                     k := input[0]
+            State\notice := ""
             if: k = 27
+                if: State\show
+                    State\show := 0
+                    return: 1
                 return: NcReadView.exit\close()
             if: k = 1005
                 return: session\open()
@@ -150,14 +206,43 @@ NcTreeNav:
             if: k = 1202
                 y :int NcConsole.device\mouseY()
                 if: y = NcConsole.device\height() - 1
+                    if: State\journal
+                        button :int NcConsole.device\mouseX() * 6 / NcConsole.device\width()
+                        if: button = 5
+                            return: NcPair.event\press(13)
+                        return: NcPair.event\press(1002 + button + (button >= 2))
                     code :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
                     if: code = 3
                         return: NcPair.event\press(13)
                     return: NcPair.event\press(1002 + code + (code = 2))
                 click := y - p\y - 1
+            h :int p\h - 1
+            if: State\journal
+                if: State\phase != 0 && State\phase != -2
+                    return: 1
+                log :@c.NcJl State\records
+                if: k = 1006 || k = 1007
+                    hit :int c.nc_jl_find(log State\line (2 * (k - 1006) - 1))
+                    if: hit < 0
+                        State\notice := "Других ошибок в этом направлении нет"
+                        return: 1
+                    return: record\select(hit)
+                if: k = 13
+                    State\show := 1 - State\show
+                    if: main = 0
+                        NcPair.focus\set(NcPair.page\main())
+                    return: 1
+                if: main && k != 1002 && k != 32
+                    row :int NcCells.motion\row(State\line log\count h k)
+                    if: click >= 0 && click + State\left < log\count
+                        row := click + State\left
+                    if: row != State\line
+                        return: record\select(row)
+                    if: State\show = 0 || (k != 1107 && k != 1108)
+                        return: 1
+                main := 1 - main
             if: State\phase != 0
                 return: 1
-            h :int p\h - 1
             v :@c.NcSourceView State\source
             id :int State\order[State\cursor]
             r :@c.NcJtNode item\at(id)
@@ -197,6 +282,8 @@ NcTreeNav:
                     while: pos < v\size && (v\data[pos] & 192) = 128
                         pos += 1
                 State\column := pos - v\offset[State\line]
+                if: State\journal
+                    return: view\locate(State\column)
                 return: view\locate(pos)
             State\line := NcCells.motion\row(State\line v\lines h k)
             if: click >= 0 && click + State\left < v\lines
@@ -216,10 +303,23 @@ NcTreeNav:
                 title := "XML · Дерево"
                 if: main = 0
                     title := "XML · Исходник"
+            if: State\journal
+                main := 1 - main
+                title := "JSON Lines · Дерево"
+                if: main = 0
+                    title := "JSON Lines · Записи"
+                    if: State\show
+                        title := "JSON Lines · Исходник"
             if: NcReadView.panel\begin(p selected title) = 0
                 return: 1
             if: State\phase = -1
                 NcConsole.line\put(p\y + 1 p\x p\w 4 "Нужен доступный файл UTF-8 до 4 МиБ")
+                return: 1
+            if: State\phase = -3
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Пустой журнал")
+                return: 1
+            if: State\phase = -4
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Не удалось построить дерево JSON")
                 return: 1
             if: State\phase > 0
                 loading :@char "Чтение JSON"
@@ -227,6 +327,8 @@ NcTreeNav:
                     loading := "Чтение XML"
                 NcConsole.line\put(p\y + 1 p\x p\w 6 loading)
                 return: 1
+            if: State\journal && main = 0
+                return: surface\records(p selected)
             if: main = 0
                 State\left := NcCells.track\follow(State\line State\left (p\h - 1))
                 return: NcReadView.source\draw(State\source p State\left State\line State\column)
@@ -236,7 +338,10 @@ NcTreeNav:
                     if: p\h > 3 && State\reason != 0
                         NcConsole.line\put(p\y + 2 p\x p\w 4 State\reason)
                 else:
-                    NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора JSON")
+                    if: State\journal
+                        NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка JSON")
+                    else:
+                        NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора JSON")
                 return: 1
             State\top := NcCells.track\follow(State\cursor State\top (p\h - 1))
             i :int State\top
@@ -261,11 +366,36 @@ NcTreeNav:
                 NcConsole.line\put(y p\x + indent + 2 p\w - indent - 2 (40 + (i = State\cursor)) label)
                 i += 1
             return: 1
+        records:
+            log :@c.NcJl State\records
+            v :@c.NcSourceView State\source
+            State\left := NcCells.track\follow(State\line State\left (p\h - 1))
+            i :int State\left
+            while: i < log\count && i - State\left < p\h - 1
+                bad :int c.nc_jl_bad(log i)
+                skip :int 0
+                if: State\show && i = State\line
+                    skip := State\column
+                    if: skip >= v\offset[i + 1] - v\offset[i] || v\data[v\offset[i] + skip] = 10 || v\data[v\offset[i] + skip] = 13
+                        skip := 0
+                y :int p\y + 1 + i - State\left
+                label :[32]char
+                c.snprintf(@label[0] 32U "%7d " (i + 1))
+                style :int 6
+                if: bad >= 0
+                    label[7] := '!'
+                    style := 4
+                NcConsole.line\put(y p\x 8 style @label[0])
+                NcConsole.line\put(y p\x + 8 p\w - 8 (40 + (i = State\line)) c.nc_sv_slice(v i skip))
+                i += 1
+            return: 1
     bar:
         w :int
         y :int
         return: int
         paint:
+            if: State\journal
+                return: bar\records(w y)
             buf :[128]char
             c.snprintf(@buf[0] 128U "Строка %d · байт %d   ← → Ветка или позиция    Esc Выход" (State\line + 1) (State\column + 1))
             NcConsole.line\put(y 0 w 6 @buf[0])
@@ -274,5 +404,39 @@ NcTreeNav:
             NcConsole.line\put(bottom w / 4 w / 4 46 "F3 Размер")
             NcConsole.line\put(bottom w / 2 w / 4 46 "F5 Обновить")
             NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "Enter Перейти")
+            NcConsole.cursor\finish(-1 0)
+            return: 1
+        records:
+            log :@c.NcJl State\records
+            text :[192]char
+            buf :@char @text[0]
+            c.strcpy(buf "JSON Lines")
+            if: log != 0
+                c.snprintf(buf 192U "Проверено записей %d / %d" log\done log\count)
+                if: log\done = log\count
+                    c.snprintf(buf 192U "Записей %d · ошибок %d" log\count log\errors)
+                    if: log\count > 0
+                        c.snprintf(buf 192U "Строка %d · байт %d   Записей %d · ошибок %d" (State\line + 1) (State\column + 1) log\count log\errors)
+            if: State\notice[0] != 0
+                buf := State\notice
+            NcConsole.line\put(y 0 w 6 buf)
+            bottom :int NcConsole.device\height() - 1
+            i :int 0
+            while: i < 6
+                keyName :@char "F2 Ветка"
+                if: i = 1
+                    keyName := "F3 Размер"
+                if: i = 2
+                    keyName := "F5 Обновить"
+                if: i = 3
+                    keyName := "F6 Ошибка ↑"
+                if: i = 4
+                    keyName := "F7 Ошибка ↓"
+                if: i = 5
+                    keyName := "Enter Текст"
+                    if: State\show
+                        keyName := "Enter Список"
+                NcConsole.line\put(bottom i * w / 6 (i + 1) * w / 6 - i * w / 6 46 keyName)
+                i += 1
             NcConsole.cursor\finish(-1 0)
             return: 1

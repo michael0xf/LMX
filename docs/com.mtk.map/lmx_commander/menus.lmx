@@ -261,6 +261,10 @@ document:
                 key: "MATH"
                 caption: "LMX Math"
             item:
+                key: "JSON_LINES"
+                action: "json_lines"
+                caption: "JSON Lines"
+            item:
                 key: "CHECKSUMS"
                 action: "checksums"
                 caption: "Контрольные суммы"
@@ -412,6 +416,9 @@ document:
             item:
                 key: "CHECKSUMS"
                 caption: "Контрольные суммы"
+            item:
+                key: "JSON_LINES"
+                caption: "JSON Lines"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

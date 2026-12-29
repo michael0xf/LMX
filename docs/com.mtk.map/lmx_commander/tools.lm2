@@ -52,6 +52,8 @@ MixaTools:
                 return: 15
             if: MixaData\word\same(op "json_tree")
                 return: 16
+            if: MixaData\word\same(op "json_lines")
+                return: 22
             if: MixaData\word\same(op "checksums")
                 return: 21
             if: MixaData\word\same(op "text_stats")

@@ -26,11 +26,11 @@ Left > Tools > Приложения                                             
  23  Навигатор XML
  24  Сравнение байтов
  25  Контрольные суммы
- 26  📱   Устройство
- 27  Пример  [orange]
+ 26  JSON Lines
+ 27  📱   Устройство
+ 28  Пример  [orange]
 
 
 
-
- 1 / 27  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 28  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

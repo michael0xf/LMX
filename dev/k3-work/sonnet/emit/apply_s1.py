@@ -89,6 +89,13 @@ mend(kernel / "stub.lm2", [("""                    # the address table made at o
                     # each widening puts every row again
                     Names\\arena_names_reserve\\address_table(arena count / 8U)
 """, "")])
+# the root that the stub makes of the kernel's cells is their parent, the literals' among them, as `continued` does for the cells it appends
+mend(kernel / "stub.lm2", [("""                            if: Records\\value\\type_of((cast: (@byte) cells[at])) = Types\\arena_to_ref_lmx\\structure(arena)
+                                child :@KernelLmx (cast: (@KernelLmx) cells[at])
+""", """                            held :@KernelLmx Records\\value\\type_of((cast: (@byte) cells[at]))
+                            if: held = Types\\arena_to_ref_lmx\\structure(arena) || held = Types\\arena_to_ref_lmx\\characters(arena)
+                                child :@KernelLmx (cast: (@KernelLmx) cells[at])
+""")])
 mend(kernel / "tool.lm2", [("""                    # the text of the sources is known before it is read: the table of names is asked for room by it (a name for every six bytes and some air),
                     # and grows as before if that is short
                     Names\\arena_names_reserve\\address_table(arena (whole\\used - started) / 6U)

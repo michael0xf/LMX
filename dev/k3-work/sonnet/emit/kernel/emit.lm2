@@ -141,7 +141,8 @@ immutable:
                     return: 0
                 held :@KernelLmx (cast: (@KernelLmx) value)
                 # the root of an arena is the arena's own, never a record of the graph
-                if: parent(held) != 0 && parent(held) != from\root
+                # a literal's header is not followed: the builder moves a literal and leaves the header on what it dropped; its holder gives it its parent
+                if: type != Types\arena_to_ref_lmx\characters(from) && parent(held) != 0 && parent(held) != from\root
                     Emit\emit_value_to_int\met(emit (cast: (@byte) parent(held)))
                 if: fields\family != Types\arena_to_ref_lmx\characters(from)
                     return: 0
@@ -581,7 +582,7 @@ immutable:
                     return: 0
                 held :@KernelLmx (cast: (@KernelLmx) value)
                 copy :@KernelLmx (cast: (@KernelLmx) made)
-                if: parent(held) != 0
+                if: type != Types\arena_to_ref_lmx\characters(from) && parent(held) != 0
                     if: parent(held) = from\root
                         sys.changeParent(copy to\root)
                     else:
@@ -591,7 +592,12 @@ immutable:
                 i :size_t 0U
                 if: fields\family = Types\arena_to_ref_lmx\structure(from)
                     while: i < length(held)
-                        into[i] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) cells[i])))
+                        child :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) cells[i]))
+                        into[i] := (cast: (@) child)
+                        # a literal's parent is its place in the graph (a spelling is one for all and has none)
+                        if: cells[i] != 0 && child != (cast: (@byte) cells[i]) && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\characters(from)
+                            if: Names\arena_address\lookup(from (cast: (@) cells[i])) != (cast: (@KernelLmx) cells[i])
+                                sys.changeParent((cast: (@KernelLmx) child) copy)
                         i += 1U
                     return: 0
                 element :@KernelLmx Arrays\arena_description\stored(from type)

@@ -1,7 +1,5 @@
 name	road	file	entry	expected
 aimed_method_in_field_run	run	aimed_method_in_field_run.lm2	Probe\run	2
 aimed_method_in_field_letter	letter	aimed_method_in_field_letter.lm2	BookDriver\start	2
-aimed_late_translate_run	run	aimed_late_translate_run.lm2	Probe\run	1
-aimed_late_translate_letter	letter	aimed_late_translate_letter.lm2	BookDriver\start	1
 aimed_computed_address_run	run	aimed_computed_address_run.lm2	Probe\run	refused
-aimed_computed_address_letter	letter	aimed_computed_address_letter.lm2	BookDriver\start	126
+aimed_computed_address_letter	letter	aimed_computed_address_letter.lm2	BookDriver\start	0

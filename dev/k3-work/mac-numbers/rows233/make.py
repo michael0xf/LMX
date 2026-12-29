@@ -13,6 +13,25 @@ here = pathlib.Path(__file__).resolve().parent
 haiku = here.parent.parent / "mac-haiku"
 tests = here / "tests"
 tests.mkdir(exist_ok=True)
+
+import re
+basis = {}
+for line in (haiku / "rows-basis/BASIS.tsv").read_text().splitlines():
+    fields = line.split("\t")
+    if len(fields) >= 3 and not line.startswith("#"):
+        basis[fields[0]] = (fields[1], " ".join(fields[2:]))
+
+
+def noted(name):
+    """The basis of a row (mac-haiku, from the program and the book): hand, or run and derived again; «the same derivation» is given in full."""
+    mark, text = basis[name]
+    if text.startswith(("Тот же", "Та же")):
+        road = r"_(letter|translator|root|at_run|at_root|l|t)$"
+        for other, (_, longer) in basis.items():
+            if other != name and re.sub(road, "", other) == re.sub(road, "", name) and not longer.startswith(("Тот же", "Та же")):
+                return mark + ": " + text + " [" + other + ": " + longer + "]"
+    return mark + ": " + text
+
 rows = []
 for part, prefix, note in (("rowstore", "rs_", "a row written by one store (ARRAY_STORAGE :527)"), ("grouping", "gr_", "groups that give an Array (LMX_semantics 12.1)"),
                            ("rowrefs", "rr_", "a row of an Array of pointers"), ("pointerpath", "pp_", "a field behind an element taken by two indexes"),
@@ -29,6 +48,6 @@ for part, prefix, note in (("rowstore", "rs_", "a row written by one store (ARRA
         if expected == "refused":
             expected = "126" if name.endswith("_letter") else "refused:11"
         (tests / (prefix + name + ".lm2")).write_text((haiku / part / file).read_text())
-        rows.append("\t".join([prefix + name, prefix + name + ".lm2", entry, expected, "233: " + note]))
+        rows.append("\t".join([prefix + name, prefix + name + ".lm2", entry, expected, "233, " + note + "; " + noted(prefix + name)]))
 (here / "ACCEPTANCE-ROWS.tsv").write_text("\n".join(rows) + "\n")
 print(len(rows), "rows")

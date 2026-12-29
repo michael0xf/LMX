@@ -15,6 +15,25 @@ haiku = work / "mac-haiku"
 tests = here / "tests"
 tests.mkdir(exist_ok=True)
 
+import re
+basis = {}
+for line in (haiku / "rows-basis/BASIS.tsv").read_text().splitlines():
+    fields = line.split("\t")
+    if len(fields) >= 3 and not line.startswith("#"):
+        basis[fields[0]] = (fields[1], " ".join(fields[2:]))
+
+
+def noted(name):
+    """The basis of a row (mac-haiku, from the program and the book): hand, or run and derived again; «the same derivation» is given in full."""
+    mark, text = basis[name]
+    if text.startswith(("Тот же", "Та же")):
+        road = r"_(letter|translator|root|at_run|at_root|l|t)$"
+        for other, (_, longer) in basis.items():
+            if other != name and re.sub(road, "", other) == re.sub(road, "", name) and not longer.startswith(("Тот же", "Та же")):
+                return mark + ": " + text + " [" + other + ": " + longer + "]"
+    return mark + ": " + text
+
+
 rows = []
 
 
@@ -70,5 +89,6 @@ for parts in cells(haiku / "pathbelow/ROWS.tsv"):
     if name.startswith("c_pointer_"):
         row("os_" + name, haiku / "pathbelow" / file, entry, expected, "234: @(\\name) on the interpreter road")
 
+rows = ["\t".join(r.split("\t")[:4] + ["234, " + noted(r.split("\t")[0])]) for r in rows]
 (here / "ACCEPTANCE-ROWS.tsv").write_text("\n".join(rows) + "\n")
 print(len(rows), "rows,", len(list(tests.glob("*.lm2"))), "programs")

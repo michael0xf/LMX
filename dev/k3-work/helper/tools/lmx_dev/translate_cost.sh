@@ -6,10 +6,11 @@
 # Measured, for each of two cases:
 #   start:     the tool without arguments (its start); the program's exit status 2 is the usage path, not an error here;
 #   translate: the 7-line program of tr.sh (recipe product lmx.c, checks empty) translated by the tool into out/lmx.c.
-# Order (sonnet, 29 December 2026, 09:48, corrected at 10:08): the translation runs natively first (time, peak, C). Its callgrind run follows only when the
-# native peak is not red against BASE and the C is the base's; otherwise the instructions are not measured ("-") and the row says so (SKIP).
+# Order (sonnet, 29 December 2026; corrected at 10:08 and again later the same day): the translation runs natively first (time, peak, C). Its callgrind run
+# follows unless the native peak is red against BASE (more than 10 % above the base's) or the native cpu time is more than 5 times the base's; then the
+# instructions are not measured ("-") and the row is RED with that note. A C other than the base's does not stop the callgrind run: it is marked CDIFF.
 # RED is decided by the instructions and the peak only (sonnet, 10:08: under a load of 19 the cpu time and the wall time of a start with the same
-# instructions turn red by mistake). The cpu and wall times are shown with their ratios and decide nothing.
+# instructions turn red by mistake). The cpu time is shown and, as the one case above, decides a skip; the wall time is shown and decides nothing.
 # Per case: instructions (the total of callgrind, cg.out), cpu seconds (user+system), wall seconds and peak resident set in KiB (/usr/bin/time %M, from a
 # native run, the last line of the time file), and for translate: the size and sha256 of out/lmx.c.
 # Prints TSV. With BASE.tsv (an earlier output of this script): a row is RED when its instructions or its peak is more than 10 % above the base's;
@@ -66,14 +67,14 @@ EOF
 T_CPU=$(awk -v u="${T_U:-0}" -v s="${T_S:-0}" 'BEGIN {printf "%.2f", u + s}')
 C_BYTES=0; C_SHA=none
 if [ -f "$W/out/lmx.c" ]; then C_BYTES=$(wc -c < "$W/out/lmx.c"); C_SHA=$(sha256sum "$W/out/lmx.c" | cut -c1-16); fi
-# against BASE: a red peak, or a C other than the base's, means no callgrind run (instructions "-"; sonnet, 10:08)
-T_PEAK_RED=0; T_CDIFF=0
+# against BASE: a red peak (more than 10 %) or a native cpu time more than 5 times the base's means no callgrind run (instructions "-"); a C other than
+# the base's does not stop it (sonnet, 10:08, corrected later the same day)
+T_PEAK_RED=0; T_CPU_5X=0
 if [ -n "$BASE" ] && [ -f "$BASE" ]; then
   T_PEAK_RED=$(awk -F'\t' -v p="${T_M:-0}" '$1 == "translate" { if ($5 > 0 && p / $5 > 1.10) r = 1 } END { print r + 0 }' "$BASE")
-  BSHA=$(awk -F'\t' '$1 == "translate" { print $7 }' "$BASE")
-  if [ -n "$BSHA" ] && [ "$BSHA" != "$C_SHA" ]; then T_CDIFF=1; fi
+  T_CPU_5X=$(awk -F'\t' -v c="$T_CPU" '$1 == "translate" { if ($3 > 0 && c / $3 > 5) r = 1 } END { print r + 0 }' "$BASE")
 fi
-if [ "$T_PEAK_RED" = 1 ] || [ "$T_CDIFF" = 1 ]; then
+if [ "$T_PEAK_RED" = 1 ] || [ "$T_CPU_5X" = 1 ]; then
   T_INS="-"
 else
   ( cd "$W/out2" && rm -f lmx.c && ulimit -s 524288 && valgrind --tool=callgrind --callgrind-out-file=cg.out "$W/tool/lmx" "$W/src/recipe.lm2" "$W/src" "$W/src/program.lm2" . > vrun.txt 2> vg.err )
@@ -101,8 +102,8 @@ if [ -n "$BASE" ] && [ -f "$BASE" ]; then
       if ((k in bp) && bp[k] > 0) { rp=sprintf("%.3f", $5/bp[k]); if ($5/bp[k] > 1.10) red=1 }
       if (k == "translate") { if ($7 != "none" && bsha[k] != "" && bsha[k] != $7) mark="CDIFF" } else mark="-"
       v=$8
-      if (red) v="RED " v
-      else if (k == "translate" && $2 == "-") v="SKIP (no callgrind: C differs) " v
+      if (k == "translate" && $2 == "-") v="RED (instructions not taken: red peak or cpu over 5x base) " v
+      else if (red) v="RED " v
       print $1, $2, $3, $4, $5, $6, $7, v, ri, rc, rp, mark
     }' "$BASE" "$W/result.tsv"
 else

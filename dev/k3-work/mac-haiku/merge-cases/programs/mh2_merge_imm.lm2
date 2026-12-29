@@ -1,0 +1,11 @@
+# merge of one held branch, the form of mac-opus (m :@ (merge(@Holder))): the copied value keeps its `immutable:` qualifier (9.3.4; 3519),
+# so the write into the copy is refused
+Holder:
+    immutable:
+        n :int 7
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder))
+        m\n := 8
+        return: m\n

@@ -3,3 +3,7 @@ mh_merge_imm_t	../programs/mh_merge_imm.lm2	Probe\run	refused	book 3519: the pro
 mh_merge_imm_l	../programs/mh_merge_imm_letter.lm2	-	refused	book 3519: the protection of an immutable branch follows it through merge
 mh_merge_free_t	../programs/mh_merge_free.lm2	Probe\run	8	control: a free branch takes the write; the merged value shows it
 mh_merge_free_l	../programs/mh_merge_free_letter.lm2	-	8	control: a free branch takes the write; the merged value shows it
+mh2_merge_imm_t	../programs/mh2_merge_imm.lm2	Probe\run	refused	mac-opus form m :@ (merge(@Holder)): the copied immutable value is protected (3519, 9.3.4)
+mh2_merge_imm_l	../programs/mh2_merge_imm_letter.lm2	-	refused	the same, letter road
+mh2_merge_free_t	../programs/mh2_merge_free.lm2	Probe\run	8	control: a free branch takes the write through m
+mh2_merge_free_l	../programs/mh2_merge_free_letter.lm2	-	8	the same, letter road

@@ -1,0 +1,9 @@
+# merge of a free branch, the control (mac-opus's form): nothing protects the copy, the write reaches the merged value: 8
+Holder:
+    n :int 7
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder))
+        m\n := 8
+        return: m\n

@@ -4478,3 +4478,25 @@ programs. **Asked of Opus as a part beside the mends:** the book's rules of this
 from the book and not from the kernel (semantics 9.3, 11.3 and #group-assign, 12.1, 13.6, 14.3, the guide's examples):
 nesting two levels deep, an Array field, a reference inside and outside, a method, both roads, the expected value
 derived blind. The table of reds is what tells the author what works.
+
+**Section 110, the parent of an instance is the one merge gives (29 Dec ~06:50; asked by mac-opus and by Opus within a
+minute; D, mine; nothing run by me).** The run (mac-opus, 232): `Out: k :int 2`; `Model: n :int 7; bump: Out\k += 1;
+return: Out\k`; `m :@Model (merge(@Model, ()))`; `m\bump\run()` — compiled: a crash (139); the interpreter: words. His
+corrected reading: merge does climb the parents but copies of each ancestor only the shell (header and cells, empty
+records); the outer names the code uses are carried only at the making of a Thread (free_carry). Opus let him lay
+free_carry into merge as the mend of a crash by :2606, with a trial over the whole table. Expected 27 (the written
+`Out\k` stays 2; the copy's `bump` writes the copy of Out), not the shared 37: confirmed by me from the program.
+**The question:** the maker sets an instance's parent to its Array (12.1.1), and then a method of the instance cannot
+find an outer name by the chain. **Ruled: the instance keeps the parent the copier gave** (0 for an `independent`
+Model); the Array holds it by the cell alone and is not its parent. Sentences: the guide, Factory example (en
+:1590-1592) «The outer result group only holds references in its own cells. It neither repeats the deep copy nor
+becomes those methods' parent»; semantics 13.6 «Deep merge sets new parent links through its shared map»; the
+author's order (an instance is what merge makes and nothing else). 12.1.1 is said of a Structure WRITTEN in the
+Array's list. A link from the Array to the copied chain, and putting the outer names inside the copy, are no forms.
+**Withdrawn with it:** my «an instance is told from a reference by its parent, its Array» (section 107 and the
+letters): there is no such mark; the thirty branches that lean on it (finder's ELEMENT-INSTANCES-232) are judged
+place by place when it is built. **232:** the reserve (the parent stays the Array; a call through an instance of a
+method naming an outer name is refused by words; an `independent` Model passes) or the form itself if free_carry is
+green over the table — Opus's choice by the trial; the contract names what 232 really does. The contract paragraph
+gets: «The instance keeps the parent that merge gives it; the Array holds it by its address and does not become its
+parent.»

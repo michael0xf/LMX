@@ -34,6 +34,7 @@ HEADER = [
     "# statement and the cell of a list place. The group is CellKinds; the names of its members are the same as before.",
     "immutable:",
     "    CellKinds:",
+    "        import: @layout",
 ]
 
 

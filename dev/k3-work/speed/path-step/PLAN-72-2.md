@@ -17,15 +17,13 @@ Only the climbs that fetch a CALLEE's graph, inside the kernel's own unit: the w
 Judges: generations 2 = 3; the whole table both roads; `up()` falls from 428 to the value climbs; a debug build where both are computed and compared (a mismatch names the site); instructions a call measured.
 Then: value climbs; then formals, one method family at a time; `lm0_graph` and G last.
 
-## The form that stands (29 December, opus after the author's word through fable_pc)
+## The form that stands: the author's words (29 December, through fable_pc and opus)
 
-The requirement «a constant only for what is immutable, the base of the own Structure with the call» is WITHDRAWN: it was our limit, not his. What stands is his: «Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой структуры. Всё… все остальное это ваши ограничения»; «компиляция проходит _на построенном графе_»; «компиляция только на endturn». What the frame makes (a merge, an actor, a letter) is a new graph, another structure.
+«Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой структуры.» «компиляция проходит _на построенном графе_». «В КАДРЕ МОЖЕТ создаваться только другой граф!!!! И экземпляр бинарника должен вычислять адреса по старым смещениям в точности как в си при экземпляре структуры!!»
 
-So 72.2: every place of the structure the code is built from is its address or base + offset, by ways of the table above; the climbs, `lm0_graph` handed on, the formals with owners' places, the head local and the letter G go.
-Judges are of behaviour: a copy and a made Thread read THEIR OWN data; the whole table answers as before on both roads; no `up()` in the kernel's C; generations equal; loads measured.
-The sections above about the immutable split are history.
-
-**To show by rows, not by argument** (haiku writes them): a merged instance that changes its own field and reads it; a made Thread that writes a module's state and reads it, its maker reading the old one; two instances of one method side by side.
+So 72.2 is C's struct: ONE machine code, the offsets of the structure it was built from; an instance (a merge, a made actor, a letter's graph) is reached by ITS address plus the OLD offsets. The address of the instance comes with the call; a place is that address + offset. No climbs, no chain of `lm0_graph` and formals for owners, no second compilation for a new graph.
+Void: «constants only for what is never copied», the immutable split above, another compilation for a new graph (neither was his).
+Judges: a copy and a made Thread read their own data; the table answers as before on both roads; no `up()` in the kernel's C; generations equal; loads of one read measured (rows: haiku).
 
 ## Open
 

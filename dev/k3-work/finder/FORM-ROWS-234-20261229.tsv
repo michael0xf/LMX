@@ -1,0 +1,290 @@
+form_id	book_phrase	acceptance_rows_matching	rows_with_exit_0	example_row	status	shortest_note_from_226
+F017	a call of what is not one method of the program is not interpreted yet	0	0		no_acceptance_row	interpreter=47
+F025	a place of this TYPE is not interpreted yet	0	0		no_acceptance_row	interpreter=24
+F027	a path that names no one value is not interpreted yet	0	0		no_acceptance_row	interpreter=17
+F129	A call of a method reached through a path is not written yet.	3	0	label_fields_refused	row_refused_only	translator=16
+F226	A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet.	0	0		no_acceptance_row	translator=8
+F245	This form of satisfies is not written yet.	8	3	satisfies_s1548_01_a	closed_by_base232_row	translator=8
+F065	this form of satisfies is not interpreted yet	0	0		no_acceptance_row	interpreter=7
+F244	The TYPE of this call's result is not written yet in this position.	0	0		no_acceptance_row	translator=6
+F173	A declaration written as a value in this position is not written yet.	0	0		no_acceptance_row	translator=5
+F059	a value that is no number is not interpreted yet	0	0		no_acceptance_row	interpreter=5
+F064	an operation of this sign is not interpreted yet	0	0		no_acceptance_row	interpreter=5
+F204	This operator sign in an expression is not written yet.	0	0		no_acceptance_row	translator=5
+F060	an expression of this form is not interpreted yet	0	0		no_acceptance_row	interpreter=4
+F053	a name that no place of the method has is not interpreted yet	0	0		no_acceptance_row	interpreter=4
+F187	A name that is not declared here is not written yet.	8	0	nil_explicit	row_refused_only	translator=4
+F009	an index of this form is not interpreted yet	0	0		no_acceptance_row	interpreter=4
+F128	This word of the language is not written yet.	0	0		no_acceptance_row	translator=4
+F154	A statement that is a literal is not written yet.	0	0		no_acceptance_row	translator=4
+F189	A group that holds several values here is not written yet.	0	0		no_acceptance_row	translator=4
+F197	A call whose lexical parent is needed here is not written yet.	0	0		no_acceptance_row	translator=4
+F228	This kind of path step is not written yet.	1	0	group_index_past_end	row_refused_only	translator=4
+F243	A group of several parts used where one operand is expected is not written yet.	1	0	group_numeric_refused	row_refused_only	translator=4
+F240	A form operand is not written yet in this position.	0	0		no_acceptance_row	translator=3
+F056	a statement of this form is not interpreted yet	0	0		no_acceptance_row	interpreter=3
+F107	a named block of several expressions in an operation is not interpreted yet	1	0	refused_named_block_several	row_refused_only	interpreter=3
+F148	A statement that is a bare word is not written yet.	0	0		no_acceptance_row	translator=3
+F022	a path whose Structure is not found is not interpreted yet	0	0		no_acceptance_row	interpreter=2
+F061	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	0	0		no_acceptance_row	interpreter=2
+F068	a length of what is no Array and no pointer to a Structure is not interpreted yet	3	0	array_length_number	row_refused_only	interpreter=2
+F086	the address of what a path does not reach is not interpreted yet	0	0		no_acceptance_row	interpreter=2
+F111	a method whose group describes no integer result is not interpreted yet	0	0		no_acceptance_row	interpreter=2
+F205	An operator applied to a whole Array is not written yet.	2	0	array_group_scalar	row_refused_only	translator=2
+F040	a comparison of unlike pointers is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F019	a path through a call that gives no pointer to a record of C is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F030	a write into a place of this TYPE is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F033	an address of this form is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F054	an index of an Array whose inner extent is open is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F083	a write to what is no place of an activation is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F104	a return: of this form is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F105	a return: with a value where the group describes no result is not interpreted yet	0	0		no_acceptance_row	interpreter=1
+F196	A frame call with this number of arguments is not written yet.	0	0		no_acceptance_row	translator=1
+F202	The end of this path is not written yet.	0	0		no_acceptance_row	translator=1
+F241	An index with an outside value (not a size) is not written yet.	0	0		no_acceptance_row	translator=1
+F001	lmx: merge: a later source that carries code is not written yet\n	0	0		no_acceptance_row	
+F002	lmx: merge: a name that two fields of the model or of one source bear is not written yet\n	0	0		no_acceptance_row	
+F003	lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet\n	0	0		no_acceptance_row	
+F004	the method %s is called by its address in a Thread with a graph of its own: machine code that reads such a graph is not written yet\n	0	0		no_acceptance_row	
+F005	the place of a caller beyond the machine code that began this run is not interpreted yet	0	0		no_acceptance_row	
+F006	an Array filled from the place of the caller is not interpreted yet	0	0		no_acceptance_row	
+F007	an Array of the caller declared without context: is not interpreted yet	0	0		no_acceptance_row	
+F008	a name of a block under context: that no caller has is not interpreted yet	0	0		no_acceptance_row	
+F010	a path through a pointer to no Structure is not interpreted yet	0	0		no_acceptance_row	
+F011	a field of a record whose layout is not known is not interpreted yet	0	0		no_acceptance_row	
+F012	an index of what is no pointer in a path is not interpreted yet	0	0		no_acceptance_row	
+F013	an index that is no integer is not interpreted yet	0	0		no_acceptance_row	
+F014	arithmetic on a pointer is not interpreted yet	0	0		no_acceptance_row	
+F015	a named argument of this form is not interpreted yet	0	0		no_acceptance_row	
+F016	a value of another TYPE than the call states for it is not interpreted yet	0	0		no_acceptance_row	
+F018	a computed step after a step that runs is not interpreted yet	0	0		no_acceptance_row	
+F020	a path from an expression that is no pointer to a record of C is not interpreted yet	0	0		no_acceptance_row	
+F021	a path of one step is not interpreted yet	0	0		no_acceptance_row	
+F023	an index other than 0 of a pointer to a Structure is not interpreted yet	0	0		no_acceptance_row	
+F024	a path through a place that holds no pointer is not interpreted yet	0	0		no_acceptance_row	
+F026	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	0	0		no_acceptance_row	
+F028	an operation of this sign on a floating value is not interpreted yet	0	0		no_acceptance_row	
+F029	a value that is no integer is not interpreted yet	0	0		no_acceptance_row	
+F031	a value of this TYPE into a floating place is not interpreted yet	0	0		no_acceptance_row	
+F032	a floating value into a place of an integer TYPE is not interpreted yet	0	0		no_acceptance_row	
+F034	a value that is no Array where an Array is wanted is not interpreted yet	0	0		no_acceptance_row	
+F035	an Array of other elements is not interpreted yet	0	0		no_acceptance_row	
+F036	an index of what is no Array of a system TYPE or of pointers is not interpreted yet	0	0		no_acceptance_row	
+F037	a list of lists as the value of an Array is not interpreted yet	0	0		no_acceptance_row	
+F038	an item of another TYPE in a list of Structures is not interpreted yet	0	0		no_acceptance_row	
+F039	an assignment between Arrays of different TYPEs is not interpreted yet	0	0		no_acceptance_row	
+F041	a returned group with a value of this TYPE is not interpreted yet	0	0		no_acceptance_row	
+F042	an until: of this form is not interpreted yet	0	0		no_acceptance_row	
+F043	A `yield` of this form is not written yet.	0	0		no_acceptance_row	
+F044	a number of an occurrence that is no natural number is not interpreted yet	0	0		no_acceptance_row	
+F045	an occurrence that the activation does not have is not interpreted yet	0	0		no_acceptance_row	
+F046	a change of the parent of what is no pointer to a Structure is not interpreted yet	0	0		no_acceptance_row	
+F047	a move of a field to a fractional index is not interpreted yet	0	0		no_acceptance_row	
+F048	a parent of what is no pointer to a Structure is not interpreted yet	0	0		no_acceptance_row	
+F049	a merge of a later source that carries code is not interpreted yet	0	0		no_acceptance_row	
+F050	a merge of a name that two fields of the model or of one source bear is not interpreted yet	0	0		no_acceptance_row	
+F051	an alignment of this TYPE is not interpreted yet	0	0		no_acceptance_row	
+F052	an index of an expression that gives no pointer is not interpreted yet	0	0		no_acceptance_row	
+F055	a throw: of this form is not interpreted yet	0	0		no_acceptance_row	
+F057	this signature is not interpreted yet	0	0		no_acceptance_row	
+F058	a name of C that has no row of its value is not interpreted yet	0	0		no_acceptance_row	
+F062	a conditional between these TYPEs is not interpreted yet	0	0		no_acceptance_row	
+F063	an assignment of this kind inside an expression is not interpreted yet	0	0		no_acceptance_row	
+F066	sys.descriptor of a value is not interpreted yet	0	0		no_acceptance_row	
+F067	sys.descriptor of what is no system TYPE is not interpreted yet	0	0		no_acceptance_row	
+F069	a path of one step to what the graph does not declare is not interpreted yet	0	0		no_acceptance_row	
+F070	a call through a field of machine code that is no method of this program is not interpreted yet	0	0		no_acceptance_row	
+F071	A `yield` in a body handed to another method is not written yet.	0	0		no_acceptance_row	
+F072	a sizeof of this form is not interpreted yet	0	0		no_acceptance_row	
+F073	a sizeof of what is no system TYPE and no pointer is not interpreted yet	0	0		no_acceptance_row	
+F074	a sizeof of an assignment or an increment is not interpreted yet	0	0		no_acceptance_row	
+F075	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet	0	0		no_acceptance_row	
+F076	a sizeof of an expression with a call or a path is not interpreted yet	0	0		no_acceptance_row	
+F077	a sizeof of a written number with a fraction is not interpreted yet	0	0		no_acceptance_row	
+F078	a sizeof of a value whose TYPE is not told is not interpreted yet	0	0		no_acceptance_row	
+F079	a cast of this form is not interpreted yet	0	0		no_acceptance_row	
+F080	a cast to this TYPE is not interpreted yet	0	0		no_acceptance_row	
+F081	a declaration of this form is not interpreted yet	0	0		no_acceptance_row	
+F082	a write to an Array of an outer level is not interpreted yet	0	0		no_acceptance_row	
+F084	a target of this form is not interpreted yet	0	0		no_acceptance_row	
+F085	the address of what is no place of an activation is not interpreted yet	0	0		no_acceptance_row	
+F087	an assignment of this form is not interpreted yet	0	0		no_acceptance_row	
+F088	an assignment to a Structure of this form is not interpreted yet	0	0		no_acceptance_row	
+F089	an assignment to an Array of this form is not interpreted yet	0	0		no_acceptance_row	
+F090	an assignment of this sign is not interpreted yet	0	0		no_acceptance_row	
+F091	a step of this form is not interpreted yet	0	0		no_acceptance_row	
+F092	an if: of this form is not interpreted yet	0	0		no_acceptance_row	
+F093	an each: of this form is not interpreted yet	0	0		no_acceptance_row	
+F094	an each: over what is no Array is not interpreted yet	0	0		no_acceptance_row	
+F095	an each: over what is no Array of a system TYPE or of pointers is not interpreted yet	0	0		no_acceptance_row	
+F096	A `yield` in the body of `for:`, `each:` or `until:` is not written yet.	0	0		no_acceptance_row	
+F097	a while: of this form is not interpreted yet	0	0		no_acceptance_row	
+F098	a for: of this form is not interpreted yet	0	0		no_acceptance_row	
+F099	a decimal as a condition of for: is not interpreted yet	0	0		no_acceptance_row	
+F100	a required: of this form in the code is not interpreted yet	0	0		no_acceptance_row	
+F101	a required input past the sixty-fourth is not interpreted yet	0	0		no_acceptance_row	
+F102	A `yield` outside the code of a method is not written yet.	0	0		no_acceptance_row	
+F103	A `yield` of a value that is no scalar of a system TYPE is not written yet.	0	0		no_acceptance_row	
+F106	a floating value returned where an integer is due is not interpreted yet	0	0		no_acceptance_row	
+F108	an else: with no if: before it is not written yet	1	0	l2_block_else_after	row_refused_only	
+F109	an else: with no if: before it is not interpreted yet	0	0		no_acceptance_row	
+F110	a place of a catch with a value of its own is not interpreted yet	0	0		no_acceptance_row	
+F112	an automatic TYPE that no argument of its block brings is not interpreted yet	0	0		no_acceptance_row	
+F113	a name that a copy or merge gives otherwise than as one value is not interpreted yet	0	0		no_acceptance_row	
+F114	an Array that a copy or merge gives is not interpreted yet	0	0		no_acceptance_row	
+F115	a timeout: other than `ms: time` is not interpreted yet	0	0		no_acceptance_row	
+F116	an answer of a post: by a path that does not begin at the root is not interpreted yet	0	0		no_acceptance_row	
+F117	a post: to a method that stands in no group is not interpreted yet	0	0		no_acceptance_row	
+F118	a method of os: whose branches declare different signatures is not written yet	0	0		no_acceptance_row	
+F119	a value read through a step by name is not written yet:	0	0		no_acceptance_row	
+F120	a call through a place that holds a method which takes places of the levels around it, where the call does not know them, is not written yet for compiled code	0	0		no_acceptance_row	
+F121	a call through a field of a method that has no machine code in this program is not written yet for compiled code	0	0		no_acceptance_row	
+F122	a call of C with this many actuals in its actuals is not interpreted yet	0	0		no_acceptance_row	
+F123	an argument of a call of C of this TYPE is not interpreted yet	0	0		no_acceptance_row	
+F124	a value of this TYPE from a call of C is not interpreted yet	0	0		no_acceptance_row	
+F125	sys.descriptor of what is no system TYPE is not written yet\n	0	0		no_acceptance_row	
+F126	an include of a file is not written yet	0	0		no_acceptance_row	
+F127	a method under a named branch of os: that has no method of its path under default: is not written yet	0	0		no_acceptance_row	
+F130	The address of a place of the caller's context is not written yet.	1	0	context_by_address	row_refused_only	
+F131	A reference to a method that is hidden here is not written yet.	0	0		no_acceptance_row	
+F132	The entry of a method named by a path is not written yet.	0	0		no_acceptance_row	
+F133	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.	0	0		no_acceptance_row	
+F134	An element of an Array written in a list is not written yet in this position.	0	0		no_acceptance_row	
+F135	Reading this place of the graph through a path is not written yet.	0	0		no_acceptance_row	
+F136	A depth or index path that names no place of the graph is not written yet.	0	0		no_acceptance_row	
+F137	A group assignment whose place TYPE cannot be read is not written yet.	1	0	swap_arrays_words	row_refused_only	
+F138	A member of a group written without a label is not written yet.	0	0		no_acceptance_row	
+F139	The TYPE of this place of the graph is not written yet.	0	0		no_acceptance_row	
+F140	This form of Array declaration is not written yet.	0	0		no_acceptance_row	
+F141	The TYPE of a context name is not written yet here.	0	0		no_acceptance_row	
+F142	The canonical type of this Array is not written yet.	0	0		no_acceptance_row	
+F143	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.	0	0		no_acceptance_row	
+F144	An index or a slice given as the value of an Array is not written yet.	0	0		no_acceptance_row	
+F145	A slice given to an Array of a written extent is not written yet.	1	1	slice_fixed	closed_by_base232_row	
+F146	An axis whose extent is a computed value is not written yet here.	0	0		no_acceptance_row	
+F147	An Array of pointers to Arrays with written elements is not written yet in this declaration.	0	0		no_acceptance_row	
+F149	a pointer to a Structure that declares a result and holds a method is not written yet	1	0	model_result_null	row_refused_only	
+F150	A record written as text is not written yet.	0	0		no_acceptance_row	
+F151	A statement that is a square region is not written yet.	0	0		no_acceptance_row	
+F152	A statement with a depth is not written yet.	0	0		no_acceptance_row	
+F153	A disabled statement is not written yet.	0	0		no_acceptance_row	
+F155	A statement that is a field is not written yet.	0	0		no_acceptance_row	
+F156	A `required` actual is not written yet in this position.	0	0		no_acceptance_row	
+F157	an L2: block in a registry (layout, tls, prototype) is not written yet	1	0	l2_block_prototype	row_refused_only	
+F158	Returning the address of a local is not written yet.	0	0		no_acceptance_row	
+F159	a field read through a bare pointer, whose Structure is not named at the place, is not written yet	0	0		no_acceptance_row	
+F160	An `if:` with no body is not written yet.	0	0		no_acceptance_row	
+F161	The head of this frame is not written yet.	0	0		no_acceptance_row	
+F162	A block member written without a label is not written yet.	0	0		no_acceptance_row	
+F163	A declaration written with this few parts is not written yet.	0	0		no_acceptance_row	
+F164	A declaration with no name here is not written yet.	0	0		no_acceptance_row	
+F165	The head of this declaration is not written yet.	0	0		no_acceptance_row	
+F166	The TYPE of this method's header or result is not written yet.	0	0		no_acceptance_row	
+F167	A chain of contexts (a name taken from an outer caller through several calls) is not written yet.	0	0		no_acceptance_row	
+F168	The running Thread's own graph is not written yet for a signature that is no general one.	0	0		no_acceptance_row	
+F169	The lexical entry of a block call is not written yet.	0	0		no_acceptance_row	
+F170	A context name written in this form is not written yet.	0	0		no_acceptance_row	
+F171	A member of a context used as a name is not written yet.	0	0		no_acceptance_row	
+F172	This single declaration is not written yet in this position.	0	0		no_acceptance_row	
+F174	A string mark operand is not written yet in this position.	0	0		no_acceptance_row	
+F175	A mark operand (`@` or a similar mark) is not written yet in this position.	0	0		no_acceptance_row	
+F176	A skipped operand is not written yet in this position.	0	0		no_acceptance_row	
+F177	A disabled operand is not written yet in this position.	0	0		no_acceptance_row	
+F178	A field named as an operand is not written yet in this position.	0	0		no_acceptance_row	
+F179	An occurrence `(i)name` of a name that no local declares is not written yet in a method.	0	0		no_acceptance_row	
+F180	An unnamed operand without a TYPE is not written yet.	0	0		no_acceptance_row	
+F181	An unnamed text operand is not written yet.	0	0		no_acceptance_row	
+F182	An unnamed spelled operand is not written yet.	0	0		no_acceptance_row	
+F183	An unnamed record operand is not written yet.	0	0		no_acceptance_row	
+F184	A numbered row of this operand (outside rows 1 to 6) is not written yet.	0	0		no_acceptance_row	
+F185	A floating-point operand is not written yet in this position.	0	0		no_acceptance_row	
+F186	An integer operand that is too large for the number table is not written yet.	0	0		no_acceptance_row	
+F188	A name whose TYPE is not known here is not written yet.	0	0		no_acceptance_row	
+F190	A frame with an unnamed operand is not written yet.	0	0		no_acceptance_row	
+F191	A path used in this way is not written yet.	0	0		no_acceptance_row	
+F192	A square suffix `[..]` on a path step, with this number of steps, is not written yet.	0	0		no_acceptance_row	
+F193	The base of this index base[i] names no place here, so the index is not written yet.	0	0		no_acceptance_row	
+F194	Indexing an Array whose shape (axes) is not known here is not written yet.	0	0		no_acceptance_row	
+F195	An index of what a call gives is not written yet.	1	0	index_of_a_call	row_refused_only	
+F198	The parent of what an input holds is not written yet.	0	0		no_acceptance_row	
+F199	A cast of this form is not written yet.	0	0		no_acceptance_row	
+F200	A path that starts at the address of a pointer is not written yet.	2	0	refused_path_address_record	row_refused_only	
+F201	A path that ends on a head word names no value: the path is not written yet.	0	0		no_acceptance_row	
+F203	A step into a Structure in this position is not written yet.	0	0		no_acceptance_row	
+F206	The TYPE `lmx` (a link) in this operation is not written yet.	1	0	lmx_operand_unproven	row_refused_only	
+F207	This operator sign in a prefix or suffix position is not written yet.	0	0		no_acceptance_row	
+F208	A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.	1	0	array_depth_assign_deref	row_refused_only	
+F209	A `?:` whose two arms have different scalar types is not written yet.	0	0		no_acceptance_row	
+F210	A `yield` in a method that holds a `catch:` is not written yet.	0	0		no_acceptance_row	
+F211	A `yield` in a method that has to do with a `context:` place is not written yet.	0	0		no_acceptance_row	
+F212	A `yield` in a method of so many names is not written yet.	0	0		no_acceptance_row	
+F213	A `yield` in a method that names a place of an owner above its group is not written yet.	0	0		no_acceptance_row	
+F214	A `yield` in a method that takes the address of one of its places is not written yet.	0	0		no_acceptance_row	
+F215	A `yield` where a place that is no scalar of a system TYPE is seen is not written yet.	0	0		no_acceptance_row	
+F216	A `yield` where a local hides a place of the same name is not written yet.	0	0		no_acceptance_row	
+F217	A name after a head word names no place of that head here: the path is not written yet.	0	0		no_acceptance_row	
+F218	A name after a head word names several places of that head here: the path is not written yet.	0	0		no_acceptance_row	
+F219	A name after a head word names a place whose TYPE is not known here: the path is not written yet.	0	0		no_acceptance_row	
+F220	A name met on a path through a record or a declaration names no place of that container here: the path is not written yet.	0	0		no_acceptance_row	
+F221	A name met on a path through a record or a declaration names several places of that container here: the path is not written yet.	0	0		no_acceptance_row	
+F222	A name met on a path through a record or a declaration names a place whose TYPE is not known here: the path is not written yet.	0	0		no_acceptance_row	
+F223	A path steps into a value that is not a Structure here: the path is not written yet.	0	0		no_acceptance_row	
+F224	An unnamed path step is not written yet.	0	0		no_acceptance_row	
+F225	A path into a computed value is not written yet.	0	0		no_acceptance_row	
+F227	A step names one declared place whose TYPE is not known here, and no TYPE word of a declaring block: the path is not written yet.	0	0		no_acceptance_row	
+F229	A call of a callable reached by a step is not written yet in this position.	1	0	import_named_method	row_refused_only	
+F230	An index named by a name in a path is not written yet.	0	0		no_acceptance_row	
+F231	An index of a member of a path is not written yet.	0	0		no_acceptance_row	
+F232	An index of a held value in a path is not written yet.	0	0		no_acceptance_row	
+F233	An index of an element of a path is not written yet.	0	0		no_acceptance_row	
+F234	A name in a one-line (flat) path is not written yet.	0	0		no_acceptance_row	
+F235	The address of a place (`@place`) in this position is not written yet.	0	0		no_acceptance_row	
+F236	A square operand (an index or an Array) is not written yet in this position.	0	0		no_acceptance_row	
+F237	A depth operand in this position is not written yet.	0	0		no_acceptance_row	
+F238	A comment written as an operand is not written yet.	0	0		no_acceptance_row	
+F239	A literal operand is not written yet in this position.	0	0		no_acceptance_row	
+F242	Indexing a whole Array by several axes at once is not written yet.	0	0		no_acceptance_row	
+F246	A call of sys.changeParent is not written yet: the Records library method change_parent is missing.	0	0		no_acceptance_row	
+F247	A call of sys.indexof is not written yet: the Records library method is missing.	0	0		no_acceptance_row	
+F248	A call of sys.descriptor is not written yet: the Records library method is missing.	0	0		no_acceptance_row	
+F249	A call of moveField is not written yet: the Records library method move_field_to_int is missing.	0	0		no_acceptance_row	
+F250	The TYPE named by this cast is not written yet.	0	0		no_acceptance_row	
+F251	A frame call in a one-line path is not written yet.	0	0		no_acceptance_row	
+F252	A frame with an unnamed text operand is not written yet.	0	0		no_acceptance_row	
+F253	A dereference (postfix `@`) of this path is not written yet.	0	0		no_acceptance_row	
+F254	A call whose target is not set here is not written yet.	0	0		no_acceptance_row	
+F255	The source of this input's initial value is not written yet.	0	0		no_acceptance_row	
+F256	A foreign TYPE that is hidden from the program is not written yet.	0	0		no_acceptance_row	
+F257	This path step is not written yet.	0	0		no_acceptance_row	
+F258	A cell of the graph at this place is not written yet.	0	0		no_acceptance_row	
+F259	A place of the graph with no value and no TYPE is not written yet.	0	0		no_acceptance_row	
+F260	The TYPE of a pointer to an Array of this shape, as a value, is not written yet.	0	0		no_acceptance_row	
+F261	The TYPE of a pointer to an Array of a computed extent, as a value, is not written yet.	0	0		no_acceptance_row	
+F262	The TYPE of a pointer to this, as a value, is not written yet.	0	0		no_acceptance_row	
+F017	sys.descriptor	5	2	sys_descriptor_array	closed_by_base232_row	
+F017	type	0	0		no_acceptance_row	
+F017	sys.indexof	0	0		no_acceptance_row	
+F017	copy	0	0		no_acceptance_row	
+F017	length	0	0		no_acceptance_row	
+F017	read	0	0		no_acceptance_row	
+F017	types	0	0		no_acceptance_row	
+F017	sys.resize	0	0		no_acceptance_row	
+F017	call	0	0		no_acceptance_row	
+F017	satisfies	0	0		no_acceptance_row	
+F017	dispatch	0	0		no_acceptance_row	
+F017	i	0	0		no_acceptance_row	
+F017	choose	0	0		no_acceptance_row	
+F025	@Model	0	0		no_acceptance_row	
+F025	[]int	0	0		no_acceptance_row	
+F025	@Contract	0	0		no_acceptance_row	
+F025	@A	0	0		no_acceptance_row	
+F025	Read	0	0		no_acceptance_row	
+F025	[](sizes)int	0	0		no_acceptance_row	
+F025	Example	0	0		no_acceptance_row	
+F025	[]([2	0	0		no_acceptance_row	
+F025	S	0	0		no_acceptance_row	
+F025	[](0)int	0	0		no_acceptance_row	
+F025	[2]int	0	0		no_acceptance_row	
+F025	@SelectSignature	0	0		no_acceptance_row	
+F025	[]char	0	0		no_acceptance_row	
+F025	@int	0	0		no_acceptance_row	

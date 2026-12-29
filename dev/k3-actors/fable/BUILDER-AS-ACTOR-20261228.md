@@ -171,3 +171,40 @@ peak and the slower start that remain are accepted for that version by the autho
 text. The builder's search: its own document lexically, backward and upward; not found — the root names of the graph it
 builds, by a `find` that adds nothing; a name found there is marked as the owner's. Not a new device: a text appended
 later, and `sys.fromLmx` into a graph that exists, name what was emitted before, and that lives only in the owner's graph.
+
+## S1 is half of the fix; the second half and its ruling (28 December, late night)
+
+sonnet (214283dcb, equal generations): at the tool's start with no arguments the invariants hold — name rows 424 141 =
+reachable, 0 dead; the builder's arena leaves whole (it held 68.7 MB); a foreign `parent` at 1 012 literals and top
+comments mended (a fault of 231 too). **But the append, `continued()`, builds directly in the owner's arena** — the road of
+a program over the kernel in the stub and of the sources in the tool. The base of the judge after an append (a program of
+7 lines translated by the tool): 33 dead rows, +11 KB beside. So the judge is counted twice — at the bare start and after
+an append — and no release's text says «the builder no longer writes into the graph it builds» until the append is moved.
+**Ruled (D), for the second half:** the top level of an appended piece IS the owner's target level. Its names are the old
+cells of the target and the new cells of the piece together, judged as one level with today's refusals and words; «upward»
+goes from the target's parent through the owner's graph; the builder reads the old cells by `find` and only the Emit
+writes into the owner's arena (the new cells and the target's new storage of cells, made once at the final count); the
+target is any Structure the caller gives. My earlier «not found in its own text — the root names of the owner's graph»
+was coarser. The old storage of the target's cells left by each append is named in the account as «old storages of grown
+Arrays» — the one named remainder, mended with the same for any growing Array.
+Measured on the three parts together (S1, texts, chunks from the system; fifth), bare start: peak 114.6 MB, 46 MB at rest.
+
+## S2, the dense TYPE group: what the book says and what is still unknown (29 Dec ~02:00; D, mine; nothing run)
+
+Read (finder's TYPE-GROUP-WORDS-20261228, 1c9573dda, and the places themselves): semantics 3.5 «Группа
+`S: int: x := 10, y := 20` сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена
+элементов получаются из той же таблицы»; «У `x :int f()` сохраняется целое вычисление. Чтение исходной записи через
+явный путь само не запускает `f()`»; «Восстановление исходника различает одиночную запись и группу объявлений»; 5.5
+«Пришедшие аргументы подавляют соответствующие умолчания; вычисляемый тип и значения материализуются по общим правилам
+заполнения кадра»; :462 «Конкретный тип и плотное хранение создаются после получения нужных значений в кадре»; :151
+dense elements get no prefixes of their own; 2.2 an uninitialized primitive «holds neither an indeterminate number nor
+space set aside». Every example of a dense group in the book has constant members only.
+Not decided by a sentence: where a member with NO value (`int: a b c := 1`) and a member with a COMPUTED value
+(`second := computeDefault()`) lie. A dense element is only value bytes; «no value» and «a computation» are facts
+beyond a value. In the kernel's own DATA such groups are the majority (351 without a value, 78 computed, 334 ready):
+the inputs of methods are written as groups without values.
+Not ruled yet. Asked of finder (TYPE-GROUP-KINDS-20261229): the make-up of EVERY group (all constant / none / all
+computed / mixed, by folder, DATA and CODE, by head TYPE) and the kernel's places that make and read group members.
+The ruling waits for those counts and for S1 with its second half green. The question I will answer by them: one
+form for every group (dense values plus one fact per member beyond the value, kept once per group) or the dense form
+only where every member is a constant; cost in bytes per member for each, and what the frame's filling reads.

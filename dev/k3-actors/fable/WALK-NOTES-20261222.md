@@ -4166,3 +4166,105 @@ needs; the word `synchronized` is only his example of such a tool, not a form he
 mail's files and nowhere else. To be designed when the graph is done; the atomics that stand outside the mail today
 (Thread states, the publication of an arena's chunks, callback carriers, native threads, deadlines) are then gone through
 one by one.
+
+**Section 101, a group written in code as a source of `copy` / `merge` (29 Dec; asked by mac-opus for 232; D, mine).**
+Cases: `m :@ (merge(@Leaf, (value :int 2)))` (52 places in the patterns), `position :@ (copy((value :int 0)))` (the
+operations library, structures.lmx :94, in a loop that then writes `position\value := i` and keeps `position[0]`). Both
+roads refuse today. Grounds — the author: 24 Dec «Разумеется это только кадр! Граф лежит как написан…»; 25 Dec «если мы
+не опубликуем явно созданную структуру, то она пропадёт вместе с кадром», «это временные явления, которые создаются на
+основе графа только компилятором, или интерпретатором, когда он делает call»; the guide :673 «сам образец меняется только
+явным путём в граф». **Ruled:** (1) a group written in code as an expression is evaluated at EACH execution: a Structure
+of the frame is made after the written text, with records of its own; the text in the graph does not change; a computed
+field is computed at that execution and stands in the new Structure's record; (2) `copy` stays shallow as the book says,
+but its source is that fresh Structure, held by nobody else — two executions give two Structures with two records;
+`merge` copies deeply; (3) what is made lives as anything made in the frame: it goes with the frame unless published;
+(4) today's «a written group for a pointer input gives the address of the graph's own record» (walk.lm2 :38233) is an
+economy inside the same rule, lawful where no difference can be seen (all fields constant, the receiver neither writes
+through the pointer nor keeps it); not remade in 232, a plan line with a count. Not read: walk.lm2 :38233, the library's
+line. Told to the author the same night; a sentence for the book after the part is green.
+
+**Section 101, continued (29 Dec, after mac-opus's 117c5d8e3; D, mine; I ran nothing, I read his README and rows).**
+The part is in the tree for 232 on both roads. The book paragraph is written and sent to mac-opus (contract, one commit
+with kernel 232) and to Opus (html, with the release of 232, because 231 refuses these writings and the example check
+runs the released kernel). Place: semantics 14.3.2, a paragraph of its own after «…затем `m\y`.», anchor
+`written-group-per-execution`. It states point 1 whole (every group written in code as an expression), then copy and
+merge as the writings, the computed field once and in the order written, two executions — two Structures, the life with
+the frame. The kernel's four debts under the rule do NOT go into the book; they go into the contract and the plan for
+233: (1) a group whose computation a condition decides (`a && merge(…)`, a branch of `choose`) — the translator refuses
+with words and asks to take the group into a place first; (2) a computed field whose TYPE is no system TYPE or a pointer
+to one; (3) a computed field of a group inside a written group; (4) a written group handed to a pointer input gives the
+address of the graph's record (mac-finder: 111 of 270 at an input that is or may be a pointer; no receiver that writes
+or keeps found for certain; the translator is to count it). Owed by me: read the published paragraph in place and the
+MCP rule when Opus names the commit; a fenced example from `merge_literal.lm2` after 232, if wanted.
+
+**Contract texts of mac-opus for 232, read 29 Dec ~01:50 (copy-empty/contract.py 7f36fa7a3, group-literal/contract.py
+327a40881; D, mine; I ran nothing).** Accepted with mends sent to him: (1) `sys.resize` paragraph gets «A field cut by a
+shorter length leaves the table; a length made longer again gives empty slots, never the earlier values» (his row
+structure_resized proves it) and «Whether a resized instance still fits its Model is asked by `test`; the operation does
+not check it» (the author, 26 Dec); (2) the null-slot paragraph is split: only the fact is laid («No written form … is
+decided yet; until it is, `sys.toLmx` of a Structure that holds one answers 0 and gives no text»; his «writes nothing in
+its place» read as a silent skip), and «a null slot … is no omission» waits for my ruling after finder's
+EMPTY-SLOT-WORDS part A (finder was idle with four searches owed; woken, this one first); (3) for debts 1 and 2 of the
+written group the contract must say what the interpreter does. The fenced example for the book (two merges with a
+written group, expected 25, bare `:@`) is written, NOT run by me; mac-opus runs it by 232 on both roads and sends it to
+Opus with the result.
+
+**Section 102, the empty slot and the skip are one (29 Dec ~02:15; asked by mac-opus; D, mine; I ran nothing; searches
+by finder: EMPTY-SLOT-WORDS-20261229.md f6fe9e351, .tsv 0542e04c4).**
+Question: `sys.toLmx` must keep empty slots (semantics en :3358, contract en :1247/:1263 «null slots») and no written
+form is named; mac-opus held that the skip `(a;;b)` will not do because the reader makes a record of absence there.
+What the books say (432 rows, none distinguishes the four words): grammar 2.3 (:410) «Repeated separators such as
+`a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form…; a leading separator can skip the
+first. Positions are retained: a later field does not move into the skipped position»; semantics :3033 (toLmx) «The
+text preserves … field order, empty positions»; :3358 «empty slots»; :2874 «Explicit zero, `nil`, a null pointer, an
+empty Structure and an uninitialized value all differ from omission». No sentence says a skip makes a record.
+The kernel (finder's part B): `Operations\list_node_index_to_int\empty` already asks ONE question, «slots[index] = 0 ||
+type_of(slots[index]) = list\absent»; `…\skipped` (operations.lm2 :803) is the one place that makes the record,
+`Records\arena_description\fresh(list\arena list\absent)`, a record of the TYPE «absent pointer» — the very
+«uninitialized value» that :2874 says differs from omission. Written skips: 4 in the parser's tests, the grammar's own
+sentence, none in the libraries and the patterns.
+**Ruled:** (1) skipped position (grammar), empty position (:3033), empty slot (:3358) and the contract's null slot are
+ONE thing: a position of a Structure that holds no field. (2) Its written form exists: the skip of grammar 2.3. No new
+form, no question to the author. (3) In the graph it is a cell that holds 0 and no record: 8 bytes of the cell; a record
+at a skip is a filler (the author, 28 Dec: «весь мусор из памяти убрать»; 231 holds 0 in a field until it is set), and
+it makes an omission look like an uninitialized pointer. The record of a declaration without a value, `x :int` (book
+2.2: TypeRef to the absent `int`, zero value bytes), is another thing and stays. (4) `sys.toLmx` writes an empty cell by
+the skip; the judge is the round trip: `fromLmx(toLmx(S))` has the same length and the same empty cells. (5) Counting
+at the edges, derived from the two sentences of 2.3 as one rule with no special case: every separator closes one
+position; a closed position with nothing written is skipped; the text after the last separator, when empty, is no
+position. So `(a,)` one field, `(a,,)` a field and an empty position, `(,a)` an empty position and a field, `(,)` one
+empty position, `(,,)` two, `()` none. NOT checked against the parser: a probe is asked of mac-opus before this goes
+into the grammar. (6) Version: 233 (232 is closing): `skipped` leaves 0, the printer writes the skip, the kind
+«empty cell» of 232 and the absent record at a skip become one. In 232 the contract says the rule and the debt:
+toLmx answers 0 and gives no text; the reader still makes the record.
+Document clarifications owed (both editions): semantics :3358 «empty slots» → «empty positions» (ru :3359 «пустые
+слоты» → «пустые позиции»); :3033 a link to grammar #separators; grammar 2.3 one sentence that a skipped position
+holds no field and is the same empty position that `sys.resize` adds; the edge sentence after the probe.
+
+**Section 103, a pointer value on the right of an Array place: `p := u`, `p := @a` (29 Dec ~02:45; D, mine; I ran
+nothing; searches by finder: POINTER-READ-WITHOUT-AT-20261228.md 23318b3b8, .tsv fd1bdf1e9 — its counts are rough,
+names gathered by file, not by method).**
+Facts (reported by Opus on 231): with `p :[2]int`, `u :@[]int`, the writing `p := u` copies the target's elements
+silently on both roads (230 too); `p := @a` is refused by the translator («an Array place takes an Array value, not a
+pointer to one») and copied by the interpreter.
+The book, semantics 11.3 (#pointer-assignment), the table «destination and right part»: pointer place + pointer value,
+`@Struct` included → store the address; pointer place + number → check it as an address; pointer to an Array + Array
+value → copy the elements into the target's storage; Array place + Array value → copy the elements. There is NO row
+«Array place + pointer value». The contract, ARRAY_STORAGE.en.md :216-220: «Ordinary pointer assignment uses the RHS
+type and admission: a pointer or admitted numeric address RHS rebinds the pointer; a nonpointer, nonnumeric Array RHS
+selects an operation on its target storage. A variable of type `lmx` is read like any pointer variable: its value is
+the address it holds, and on the right of `:=` it follows the pointer rows.» Semantics :1967 «дополнительный `@` не
+используется для неявной замены смысла значения», :2036 «Переменная-указатель с нужным адресом передаётся своим
+значением», :2038 «Уровни указателя не снимаются только ради подходящего типа аргумента», :1999 «Чтобы записать
+выбранную скалярную цель, используют явное разыменованное место». The author, 25 Dec: «адрес это адрес» (an Array's
+name is not its address; the mirror: an address is not an Array).
+**Ruled:** (1) `u` and `@a` on the right are the same thing, a pointer value: the RHS type selects the rows, and the
+pointer rows need a pointer place. (2) An Array place with a pointer value on the right has no operation in the table:
+it is refused by words on BOTH roads, the translator's words of today, with the way out named: `p := u@`. The level is
+not removed silently. (3) Steps are another matter and stay: `reference[0]`, `m\y` go through a pointer as the book
+writes them. (4) Before the refusal is laid (233): the translator itself counts the places where an Array place takes
+a value whose TYPE is a pointer to an Array — a debug line over the kernel's sources, the whole table, the libraries,
+the patterns and the books' examples. Zero in the author's texts → the refusal goes in with a row on each road and the
+interpreter's copy of `p := @a` is removed. Any place in his libraries, patterns or books → to me with the lines; then
+it is a question for him with a minimal example, not a refusal. (5) No conversion «pointer to an Array → Array» is
+named anywhere as a route of the actor's table; if one is ever registered, it is that table's matter, not the kernel's.

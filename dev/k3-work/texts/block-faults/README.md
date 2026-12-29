@@ -10,6 +10,6 @@ Draft: none for the kernel; the form is the library's own.
 
 **Rows** (ACCEPTANCE-ROWS.tsv): block_fault_second 71, _two 91, _inner 121, _first 121, _late 101.
 
-State (28 December, macOS, over the joined tree of 231 without release, giveback, pair and the mend of Arrays): three generations equal, C b20c8dcfa3469910; own rows 45 of 45 (these five and 40 of mac-haiku's group-failing-calls); neighbours 240 of 243. Red: post_main_fails (the wait period of that tree, green in the final one), parser_set (the samples of 230 under the kernel of 231), kernel_lines (being asked without this part by mac-haiku).
+State (28 December, macOS, over the joined tree of 231 without release, giveback, pair and the mend of Arrays): three generations equal, C b20c8dcfa3469910; own rows 45 of 45 (these five and 40 of mac-haiku's group-failing-calls); neighbours 242 of 243: kernel_lines and parser_set are green when asked with LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES and the samples of 231 (the short way does not set them); post_main_fails is red by the wait period of that tree, which the final 231 has mended.
 The interpreter has no such fault: the five programs asked of it by dev/k3-work/texts/twin give 71, 91, 121, 121, 101. This part changes walk.lm2 alone.
 Not done: the build over the final 231 (C 8c8f74c48348cd47).

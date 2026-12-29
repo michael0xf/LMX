@@ -7,6 +7,28 @@ python3 "$here/meter/count.py" instrument
 gcc -no-pie -o counted counted.s $LIBS
 cp lmx.lmx counted.lmx
 unset METER_GRAPH METER_INDEPENDENT METER_NAMED METER_COUNT
+if [ "$label" = reserve ]; then
+    for n in 1000 0 128 129 300 1000 1000; do
+        METER_COUNT=$n ./counted
+    done
+    return 0
+fi
+if [ "$label" = detail ]; then
+    python3 "$here/cost/trace.py"
+    gcc -no-pie -o trace trace.s "$here/cost/dump.c" $LIBS
+    cp lmx.lmx trace.lmx
+    for n in 0 1 2 100 300 1000; do
+        METER_COUNT="$n" ./trace >"$n.log"
+        mv history.bin "$n.bin"
+        cat "$n.log"
+    done
+    python3 "$here/cost/breakdown.py"
+    python3 "$here/cost/journal.py"
+    gcc $CFLAGS -O0 -o journal journal.c $LIBS
+    cp lmx.lmx journal.lmx
+    METER_COUNT=1000 ./journal
+    return 0
+fi
 for ((pass=1; pass<=${PASSES:-1}; pass++)); do
     for n in 10 750; do
         echo "pass=$pass plain $n"

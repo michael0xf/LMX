@@ -1,0 +1,7 @@
+total=1493614 names=712125 steps=0 modifiers=0 binds=2000 mask=1023:4095 resize count=1000 bytes=137832
+total=2633 names=0 steps=0 modifiers=0 binds=0 mask=1023:1023 resize count=0 bytes=0
+total=321981 names=100501 steps=0 modifiers=0 binds=256 mask=1023:1023 resize count=128 bytes=11916
+total=500722 names=89192 steps=0 modifiers=0 binds=258 mask=1023:2047 resize count=129 bytes=28420
+total=693197 names=212089 steps=0 modifiers=0 binds=600 mask=1023:2047 resize count=300 bytes=43468
+total=1487130 names=704965 steps=0 modifiers=0 binds=2000 mask=1023:4095 resize count=1000 bytes=137832
+total=1488936 names=706865 steps=0 modifiers=0 binds=2000 mask=1023:4095 resize count=1000 bytes=137832

@@ -1,0 +1,94 @@
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2
+@@ -949,6 +949,20 @@
+                     names := Names\arena_name_table\made(arena 512U)
+                     if: names = 0
+                         return: 1
++                    # One reservation for all the fresh addresses in this growth.
++                    used :size_t RowTable\table_to_size_t\counted(names)
++                    limit :size_t (cast: (size_t) -1)
++                    if: count - 1U > (limit - used) / plan\named
++                        return: 1
++                    needed :size_t used + (count - 1U) * plan\named
++                    capacity :size_t RowTable\table_width_to_size_t\capacity(names 2U)
++                    room :size_t capacity
++                    while: needed > (room / 4U) * 3U
++                        if: room = 0U || room > limit / 2U
++                            return: 1
++                        room := room * 2U
++                    if: room != capacity && RowTable\hash_space\rehash(arena names 2U room) != 0
++                        return: 1
+                     ---
+                 at :size_t 1U
+                 while: at < count
+--- a/lmx-dev/kernel-3/kernel/row_table.lm2
++++ b/lmx-dev/kernel-3/kernel/row_table.lm2
+@@ -259,26 +259,10 @@
+             return: int
+             # a hashed table gets an Array twice as long and its rows are put into it; the old Array is garbage of the arena (make the table with room for what is known)
+             grow:
+-                held :@@ (cast: (@@) table\storage)
+-                old :@KernelLmx (cast: (@KernelLmx) held[0])
+-                capacity :size_t length(old) / width
+-                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
+-                if: grown = 0
++                capacity :size_t RowTable\table_width_to_size_t\capacity(table width)
++                if: capacity > (cast: (size_t) -1) / 2U
+                     return: 1
+-                Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
+-                from :@@ (cast: (@@) old\storage)
+-                into :@@ (cast: (@@) grown\storage)
+-                mask :size_t 2U * capacity - 1U
+-                at :size_t 0U
+-                while: at < capacity
+-                    if: from[at * width] != 0
+-                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
+-                        while: into[to * width] != 0
+-                            to := (to + 1U) & mask
+-                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
+-                    at := at + 1U
+-                held[0] := (cast: (@) grown)
+-                return: RowTable\arena_array_to_int\given_back(arena old)
++                return: RowTable\hash_space\rehash(arena table width 2U * capacity)
+             # after an owner set the keys of dead rows to 0 (not journalled: a collection runs at the end of a turn, a trial ends inside it), the others are put again
+             settle:
+                 rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+@@ -300,6 +284,38 @@
+                 Memory\address\free(kept)
+                 return: 0
+         ---
++        hash_space:
++            arena :@KernelArena
++            table :@KernelLmx
++            size_t: width room
++            return: int
++            # Reuse exactly the same rehash for ordinary growth and a known batch.
++            rehash:
++                if: width = 0U || room = 0U || (room & (room - 1U)) != 0U || room > (cast: (size_t) -1) / width
++                    return: 1
++                held :@@ (cast: (@@) table\storage)
++                old :@KernelLmx (cast: (@KernelLmx) held[0])
++                capacity :size_t length(old) / width
++                if: room <= capacity
++                    return: 1
++                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table room * width 0)
++                if: grown = 0
++                    return: 1
++                Memory\destination_value_count\fill(grown\storage 0 room * width * sizeof(@))
++                from :@@ (cast: (@@) old\storage)
++                into :@@ (cast: (@@) grown\storage)
++                mask :size_t room - 1U
++                at :size_t 0U
++                while: at < capacity
++                    if: from[at * width] != 0
++                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
++                        while: into[to * width] != 0
++                            to := (to + 1U) & mask
++                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
++                    at := at + 1U
++                held[0] := (cast: (@) grown)
++                return: RowTable\arena_array_to_int\given_back(arena old)
++        ---
+         # an appended table: the row (width words) behind the last, the Array twice as long where it is full. The number of the row, or -1 where memory is short
+         arena_table_width_row_to_long:
+             arena :@KernelArena

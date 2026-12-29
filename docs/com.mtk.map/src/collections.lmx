@@ -604,39 +604,6 @@ MapVectorCompact:
         sys.resize(vector, write)
         return: write
 
-MapVector:
-    indexBy :@ @(MapVectorIndexBy\indexBy)
-    offset :@ @(MapVectorOffset\offset)
-    addElement :@ @(MapVectorAddElement\addElement)
-    setExtended :@ @(MapVectorSetExtended\setExtended)
-    copyTo :@ @(MapVectorCopyTo\copyTo)
-    compact :@ @(MapVectorCompact\compact)
-    reserve :@ @(MapVectorReserve\reserve)
-    capacity :@ @(MapVectorCapacity\capacity)
-    optional :@ @(MapVectorOptional\optional)
-    ensureSlot :@ @(MapVectorEnsureSlot\ensureSlot)
-    create :@ @(MapVectorCreate\create)
-    size :@ @(MapVectorSize\size)
-    get :@ @(MapVectorGet\get)
-    set :@ @(MapVectorSet\set)
-    insert :@ @(MapVectorInsert\insert)
-    push :@ @(MapVectorPush\push)
-    remove :@ @(MapVectorRemove\remove)
-    indexOf :@ @(MapVectorIndexOf\indexOf)
-    contains :@ @(MapVectorContains\contains)
-    range :@ @(MapVectorRange\range)
-    copy :@ @(MapVectorCopy\copy)
-    clear :@ @(MapVectorClear\clear)
-    erase :@ @(MapVectorErase\erase)
-    copyFrom :@ @(MapVectorCopyFrom\copyFrom)
-    insertArray :@ @(MapVectorInsertArray\insertArray)
-    move :@ @(MapVectorMove\move)
-    swap :@ @(MapVectorSwap\swap)
-    pop :@ @(MapVectorPop\pop)
-    first :@ @(MapVectorFirst\first)
-    last :@ @(MapVectorLast\last)
-    removeValue :@ @(MapVectorRemoveValue\removeValue)
-    unique :@ @(MapVectorUnique\unique)
 
 MapOrdered:
     lowerBound :@ @(MapOrderedLowerBound\lowerBound)
@@ -646,32 +613,7 @@ MapOrdered:
     eraseRange :@ @(MapOrderedEraseRange\eraseRange)
     replace :@ @(MapOrderedReplace\replace)
 
-MapTable:
-    removeAt :@ @(MapTableRemoveAt\removeAt)
-    erase :@ @(MapTableErase\erase)
-    pop :@ @(MapTablePop\pop)
-    truncate :@ @(MapTableTruncate\truncate)
-    create :@ @(MapTableCreate\create)
-    index :@ @(MapTableIndex\index)
-    get :@ @(MapTableGet\get)
-    put :@ @(MapTablePut\put)
-    remove :@ @(MapTableRemove\remove)
-    clear :@ @(MapTableClear\clear)
-    indexInt :@ @(MapTableIndexInt\indexInt)
-    getInt :@ @(MapTableGetInt\getInt)
-    putInt :@ @(MapTablePutInt\putInt)
-    removeInt :@ @(MapTableRemoveInt\removeInt)
 
-MapIterator:
-    snapshot :@ @(MapIteratorSnapshot\snapshot)
-    dispose :@ @(MapIteratorDispose\dispose)
-    toFirst :@ @(MapIteratorToFirst\toFirst)
-    toLast :@ @(MapIteratorToLast\toLast)
-    create :@ @(MapIteratorCreate\create)
-    hasNext :@ @(MapIteratorHasNext\hasNext)
-    next :@ @(MapIteratorNext\next)
-    reset :@ @(MapIteratorReset\reset)
-    previous :@ @(MapIteratorPrevious\previous)
 
 MapVectorReserve:
     vector :@[]@
@@ -892,11 +834,6 @@ MapIndexCheck:
             i += 1
         return: 1
 
-MapNumber:
-    hash :@ @(MapNumberHash\hash)
-    indexOf :@ @(MapNumberIndexOf\indexOf)
-    unique :@ @(MapNumberUnique\unique)
-    remove :@ @(MapNumberRemove\remove)
 
 MapIndex:
     create :@ @(MapIndexCreate\create)
@@ -961,6 +898,11 @@ MapNumberHash:
         if: value >= 2147483648
             value -= 4294967296
         return: value
+MapNumber:
+    hash :@ @(MapNumberHash\hash)
+    indexOf :@ @(MapNumberIndexOf\indexOf)
+    unique :@ @(MapNumberUnique\unique)
+    remove :@ @(MapNumberRemove\remove)
 
 
 # Table row mutations always update every column together on the owner lane.
@@ -1018,6 +960,21 @@ MapTableTruncate:
         if: size < length(table\keys)
             MapTable\erase(table, size, length(table\keys))
         return: length(table\keys)
+MapTable:
+    removeAt :@ @(MapTableRemoveAt\removeAt)
+    erase :@ @(MapTableErase\erase)
+    pop :@ @(MapTablePop\pop)
+    truncate :@ @(MapTableTruncate\truncate)
+    create :@ @(MapTableCreate\create)
+    index :@ @(MapTableIndex\index)
+    get :@ @(MapTableGet\get)
+    put :@ @(MapTablePut\put)
+    remove :@ @(MapTableRemove\remove)
+    clear :@ @(MapTableClear\clear)
+    indexInt :@ @(MapTableIndexInt\indexInt)
+    getInt :@ @(MapTableGetInt\getInt)
+    putInt :@ @(MapTablePutInt\putInt)
+    removeInt :@ @(MapTableRemoveInt\removeInt)
 
 # Snapshot enumeration does not retain a global Java buffer pool. The caller
 # chooses create for a live owner-local vector or snapshot for a stable list.
@@ -1062,6 +1019,16 @@ MapIteratorToLast:
         iterator\direction := -1
         iterator\position := iterator\end
         return: iterator
+MapIterator:
+    snapshot :@ @(MapIteratorSnapshot\snapshot)
+    dispose :@ @(MapIteratorDispose\dispose)
+    toFirst :@ @(MapIteratorToFirst\toFirst)
+    toLast :@ @(MapIteratorToLast\toLast)
+    create :@ @(MapIteratorCreate\create)
+    hasNext :@ @(MapIteratorHasNext\hasNext)
+    next :@ @(MapIteratorNext\next)
+    reset :@ @(MapIteratorReset\reset)
+    previous :@ @(MapIteratorPrevious\previous)
 
 MapLongIndexOf:
     vector :@[]@int64_t
@@ -1308,3 +1275,36 @@ MapVectorIndexBy:
                 return: i
             i += 1
         return: -1
+MapVector:
+    indexBy :@ @(MapVectorIndexBy\indexBy)
+    offset :@ @(MapVectorOffset\offset)
+    addElement :@ @(MapVectorAddElement\addElement)
+    setExtended :@ @(MapVectorSetExtended\setExtended)
+    copyTo :@ @(MapVectorCopyTo\copyTo)
+    compact :@ @(MapVectorCompact\compact)
+    reserve :@ @(MapVectorReserve\reserve)
+    capacity :@ @(MapVectorCapacity\capacity)
+    optional :@ @(MapVectorOptional\optional)
+    ensureSlot :@ @(MapVectorEnsureSlot\ensureSlot)
+    create :@ @(MapVectorCreate\create)
+    size :@ @(MapVectorSize\size)
+    get :@ @(MapVectorGet\get)
+    set :@ @(MapVectorSet\set)
+    insert :@ @(MapVectorInsert\insert)
+    push :@ @(MapVectorPush\push)
+    remove :@ @(MapVectorRemove\remove)
+    indexOf :@ @(MapVectorIndexOf\indexOf)
+    contains :@ @(MapVectorContains\contains)
+    range :@ @(MapVectorRange\range)
+    copy :@ @(MapVectorCopy\copy)
+    clear :@ @(MapVectorClear\clear)
+    erase :@ @(MapVectorErase\erase)
+    copyFrom :@ @(MapVectorCopyFrom\copyFrom)
+    insertArray :@ @(MapVectorInsertArray\insertArray)
+    move :@ @(MapVectorMove\move)
+    swap :@ @(MapVectorSwap\swap)
+    pop :@ @(MapVectorPop\pop)
+    first :@ @(MapVectorFirst\first)
+    last :@ @(MapVectorLast\last)
+    removeValue :@ @(MapVectorRemoveValue\removeValue)
+    unique :@ @(MapVectorUnique\unique)

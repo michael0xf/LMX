@@ -1,5 +1,9 @@
 # 72.2: a place in the C is chunk base + offset (reading for the slices; speed, 29 December; after 72.1 and the release of 233; no code)
 
+## The choice first (opus, 29 December): ONE chunk for the graph, one base
+
+The kernel's graph takes 164 chunks (helper's judge) not by need: 233 has fixed 64 KB chunks, large objects get their own (fifth: arena.lm2 :72, :187; no doubling to 16 MB as 231 had). A graph written once and only read can lie in ONE chunk of its own size: Emit writes it into a fresh arena whose chunk_size is at least the builder arena's used (fifth). Then the base is ONE address, `base[k]` falls away, and a place is «address + offset, as in C»; a made actor's copy is memcpy + pointer fix, offsets the same. Asked of fifth and sonnet (they write the one pass and place the records). Everything below with `base[k]` is the fallback if one chunk cannot be had.
+
 ## What each way of today becomes
 
 | today (ACCESS-WAYS.md; lines: haiku, static-places/PLACES.md) | writer that goes | becomes | still needed until |

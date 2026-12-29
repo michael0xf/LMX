@@ -45,7 +45,7 @@ true' \
 cat > "$WORK/bin/mac_trim" <<'TRIM'
 #!/bin/sh
 f=$1; c=$f/product/lmx.c; kept=
-[ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; sed '2s/ [0-9a-f]* \*\/$/ *\//' "$c" | shasum -a 256 | cut -c1-32 > "$f/c.sha"; }
+[ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; LC_ALL=C grep -a -v '^/\* text ' "$c" | shasum -a 256 | cut -c1-64 > "$f/c.sha"; }
 # LMX_C_REF=<file>: the lines by which this C differs from that one stay in c.own - two tools whose KERNELS differ compare the program's own part by it
 [ ! -f "$c" ] || [ -z "${LMX_C_REF:-}" ] || sh "$(dirname "$0")/mac_c_lines" "$c" | diff "$LMX_C_REF" - | grep '^[<>]' > "$f/c.own"
 find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err ! -name c.sha ! -name c.own -exec rm -rf {} +

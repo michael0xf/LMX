@@ -1,0 +1,19 @@
+row_233D	line_233M	method	kind	verbatim
+251	267	immutable\Builder\arena_root_bytes_count_refusal\direct	replaces the storage or length of a root or row	root\storage := (cast: (@byte) cells)
+252	268	immutable\Builder\arena_root_bytes_count_refusal\direct	replaces the storage or length of a root or row	root\length := made
+258	274	immutable\Builder\arena_root_bytes_count_refusal\direct	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) cells[at]) root)
+262	278	immutable\Builder\arena_root_bytes_count_refusal\direct	replaces the storage or length of a root or row	root\storage := held
+263	279	immutable\Builder\arena_root_bytes_count_refusal\direct	replaces the storage or length of a root or row	root\length := old
+315	331	immutable\Builder\arena_root_bytes_count_refusal\apart	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) cells[at]) shadow)
+356	372	immutable\Builder\arena_structure_slot\literal	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) made) structure)
+2097	2114	immutable\Builder\arena_levels_to_ref_row\get	replaces the storage or length of a root or row	row\storage := (cast: (@) level\storage)
+2098	2115	immutable\Builder\arena_levels_to_ref_row\get	replaces the storage or length of a root or row	row\made_length := length(level)
+2101	2118	immutable\Builder\arena_levels_to_ref_row\get	replaces the storage or length of a root or row	row\made_length := (cast: (size_t) -1)
+2352	2369	immutable\Builder\arena_structure\settle	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) sides[1]) label)
+3402	3419	immutable\Builder\arena_structure_index_status_to_int\settled\else	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) fields[1]) made)
+3407	3424	immutable\Builder\arena_structure_index_status_to_int\settled	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) inner[at]) made)
+3409	3426	immutable\Builder\arena_structure_index_status_to_int\settled	writes a new record into a slot already created	slots[index - 1U] := made
+3413	3430	immutable\Builder\arena_structure_index_status_to_int\settled	shortens a Structure length by one	structure\length := length(structure) - 1U
+3415	3432	immutable\Builder\arena_structure_index_status_to_int\settled	writes a new record into a slot already created	slots[index - 1U] := record
+3422	3439	immutable\Builder\arena_structure_index_status_to_int\settled	changes the parent of a record put into a structure	sys.changeParent((cast: (@KernelLmx) record) structure)
+3426	3443	immutable\Builder\arena_structure_index_status_to_int\settled	shortens a Structure length by one	structure\length := length(structure) - 1U

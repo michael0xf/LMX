@@ -512,34 +512,6 @@ MapCursorReplace:
         ---
         return: MapTree\setAt(cursor\document, MapCursor\position(cursor), value)
 
-MapCursor:
-    prepare :@ @(MapCursorPrepare\prepare)
-    prepareAt :@ @(MapCursorPrepareAt\prepareAt)
-    replace :@ @(MapCursorReplace\replace)
-    rehome :@ @(MapCursorRehome\rehome)
-    cloneAt :@ @(MapCursorCloneAt\cloneAt)
-    samePosition :@ @(MapCursorSamePosition\samePosition)
-    create :@ @(MapCursorCreate\create)
-    check :@ @(MapCursorCheck\check)
-    position :@ @(MapCursorPosition\position)
-    address :@ @(MapCursorAddress\address)
-    path :@ @(MapCursorPath\path)
-    move :@ @(MapCursorMove\move)
-    release :@ @(MapCursorRelease\release)
-    clone :@ @(MapCursorClone\clone)
-    read :@ @(MapCursorRead\read)
-    previousValue :@ @(MapCursorPreviousValue\previousValue)
-    next :@ @(MapCursorNext\next)
-    prev :@ @(MapCursorPrev\prev)
-    compare :@ @(MapCursorCompare\compare)
-    inside :@ @(MapCursorInside\inside)
-    valuesUntil :@ @(MapCursorValuesUntil\valuesUntil)
-    addPrev :@ @(MapCursorAddPrev\addPrev)
-    addNext :@ @(MapCursorAddNext\addNext)
-    removeNext :@ @(MapCursorRemoveNext\removeNext)
-    removePrev :@ @(MapCursorRemovePrev\removePrev)
-    collectAt :@ @(MapCursorCollectAt\collectAt)
-    annotationsAt :@ @(MapCursorAnnotationsAt\annotationsAt)
 
 
 # The caller already proved the pair's order while consuming one source stream.
@@ -558,19 +530,6 @@ MapSpanCreateAt:
         tail :@MapCursorModel MapCursor\prepareAt(tailCursor, 1)
         return: MapSpan\publish(headCursor\document, head, tail)
 
-MapSpan:
-    publish :@ @(MapSpanPublish\publish)
-    createAt :@ @(MapSpanCreateAt\createAt)
-    create :@ @(MapSpanCreate\create)
-    bounds :@ @(MapSpanBounds\bounds)
-    length :@ @(MapSpanLength\length)
-    parentPosition :@ @(MapSpanParentPosition\parentPosition)
-    itemAt :@ @(MapSpanItemAt\itemAt)
-    cursor :@ @(MapSpanCursor\cursor)
-    localPosition :@ @(MapSpanLocalPosition\localPosition)
-    insert :@ @(MapSpanInsert\insert)
-    erase :@ @(MapSpanErase\erase)
-    snapshot :@ @(MapSpanSnapshot\snapshot)
 
 
 # Preparation owns only local, unregistered records. If a later allocation
@@ -609,6 +568,34 @@ MapCursorPrepareAt:
         result\scope := cursor\scope
         result\tag := cursor\tag
         return: result
+MapCursor:
+    prepare :@ @(MapCursorPrepare\prepare)
+    prepareAt :@ @(MapCursorPrepareAt\prepareAt)
+    replace :@ @(MapCursorReplace\replace)
+    rehome :@ @(MapCursorRehome\rehome)
+    cloneAt :@ @(MapCursorCloneAt\cloneAt)
+    samePosition :@ @(MapCursorSamePosition\samePosition)
+    create :@ @(MapCursorCreate\create)
+    check :@ @(MapCursorCheck\check)
+    position :@ @(MapCursorPosition\position)
+    address :@ @(MapCursorAddress\address)
+    path :@ @(MapCursorPath\path)
+    move :@ @(MapCursorMove\move)
+    release :@ @(MapCursorRelease\release)
+    clone :@ @(MapCursorClone\clone)
+    read :@ @(MapCursorRead\read)
+    previousValue :@ @(MapCursorPreviousValue\previousValue)
+    next :@ @(MapCursorNext\next)
+    prev :@ @(MapCursorPrev\prev)
+    compare :@ @(MapCursorCompare\compare)
+    inside :@ @(MapCursorInside\inside)
+    valuesUntil :@ @(MapCursorValuesUntil\valuesUntil)
+    addPrev :@ @(MapCursorAddPrev\addPrev)
+    addNext :@ @(MapCursorAddNext\addNext)
+    removeNext :@ @(MapCursorRemoveNext\removeNext)
+    removePrev :@ @(MapCursorRemovePrev\removePrev)
+    collectAt :@ @(MapCursorCollectAt\collectAt)
+    annotationsAt :@ @(MapCursorAnnotationsAt\annotationsAt)
 
 MapSpanPublish:
     document :@MapDocumentModel
@@ -633,3 +620,16 @@ MapSpanPublish:
         MapStorage\moveAnchor(head, head\leaf, head\slot)
         MapStorage\moveAnchor(tail, tail\leaf, tail\slot)
         return: span
+MapSpan:
+    publish :@ @(MapSpanPublish\publish)
+    createAt :@ @(MapSpanCreateAt\createAt)
+    create :@ @(MapSpanCreate\create)
+    bounds :@ @(MapSpanBounds\bounds)
+    length :@ @(MapSpanLength\length)
+    parentPosition :@ @(MapSpanParentPosition\parentPosition)
+    itemAt :@ @(MapSpanItemAt\itemAt)
+    cursor :@ @(MapSpanCursor\cursor)
+    localPosition :@ @(MapSpanLocalPosition\localPosition)
+    insert :@ @(MapSpanInsert\insert)
+    erase :@ @(MapSpanErase\erase)
+    snapshot :@ @(MapSpanSnapshot\snapshot)

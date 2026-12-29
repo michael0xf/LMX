@@ -289,16 +289,16 @@ NcMath:
         chladni:
             m :double a
             n :double b
-            u :[321]double
-            v :[321]double
+            u :[321][1]double
+            v :[1][321]double
             H :[321][321]double
             i :int 0
             while: i <= 320
                 t :double 3.141592653589793 * i / 320.0
-                u[i] := c.cos(m * t)
-                v[i] := c.cos(n * t)
+                u[i][0] := c.cos(m * t)
+                v[0][i] := c.cos(n * t)
                 i += 1
-            H := u [*: ()] v
+            H := u [*] v
             i := 0
             while: i <= 320
                 j :int 0

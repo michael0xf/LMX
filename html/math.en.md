@@ -54,11 +54,11 @@ Press **Esc**, then **8**. Leave `n = 8` and press **→** twice. The pattern ch
 
 [![Nodal lines for m = 5, 6 and 7 with n fixed at 8](math-chladni.png)](math-chladni.png)
 
-In this model, two waves fit along one edge of a square. The numbers `m` and `n` count their half-waves. Set up two vectors and a matrix for all pairs of points.
+In this model, two waves fit along one edge of a square. The numbers `m` and `n` count their half-waves. Store the first wave in a column `u` and the second in a row `v`.
 
 ```lmx
-u :[321]double
-v :[321]double
+u :[321][1]double
+v :[1][321]double
 H :[321][321]double
 ```
 
@@ -66,15 +66,17 @@ For each index `i` from 0 to 320, calculate two values.
 
 ```lmx
 t :double 3.141592653589793 * i / 320.0
-u[i] := c.cos(m * t)
-v[i] := c.cos(n * t)
+u[i][0] := c.cos(m * t)
+v[0][i] := c.cos(n * t)
 ```
 
-We now need every pair of points. The empty parentheses in `[*: ()]` keep the two axes independent. Multiplying every element of `u` by every element of `v` gives a grid of 103,041 products.
+Multiply the column by the row. Each entry `H[i][j]` holds the product `u[i][0] * v[0][j]`. The full matrix contains 321 × 321 = 103,041 products.
 
 ```lmx
-H := u [*: ()] v
+H := u [*] v
 ```
+
+For one-dimensional vectors `u :[321]double` and `v :[321]double`, the same outer product is written `H := u [*: ()] v`. The empty parentheses keep the axes independent, pairing each element of the first vector with every element of the second.
 
 Reflect the grid across its diagonal and subtract the reflection from the original.
 
@@ -84,7 +86,7 @@ z :double H[i][j] - H[j][i]
 
 When `i = j`, we subtract a number from itself. The difference is always zero along the diagonal. Gold marks the places where the difference is close to zero. What happens to the other colours if you swap `m` and `n`? Use a third number as an intermediate value. The two parameters must stay distinct.
 
-Look for `spiral` and `chladni` in the [LMX Math source](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2). The [Commander build script](../docs/com.mtk.map/lmx_commander/native/gui/math_seed.awk) expands these two matrix expressions into loops for the bootstrap translator.
+Look for `spiral` and `chladni` in the [LMX Math source](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2).
 
 <a id="demos"></a>
 ## Demonstrations

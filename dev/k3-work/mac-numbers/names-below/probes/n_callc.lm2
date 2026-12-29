@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+P:
+    return: int
+    run:
+        return: helper()
+    helper:
+        return: 2
+
+return: P\run()

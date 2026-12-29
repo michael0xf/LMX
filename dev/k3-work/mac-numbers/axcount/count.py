@@ -84,7 +84,24 @@ added = lines(16,
 text = text.replace(anchor, anchor + added)
 
 # the second count: a walk of the whole graph at the root, once; the names are asked of the walk's own scan of a level
-method = r"""        # COUNTING ONLY: an initial value of DATA that names what is declared only below it on the same level (classes A, B, D)
+method = r"""        # COUNTING ONLY: 1 where a cell of the data before limit defines a method of that name (the walk's scan of declarations does not see one)
+        state_method_named_to_int:
+            state :@WalkState
+            level :@KernelLmx
+            named :@KernelLmx
+            limit :size_t
+            return: int
+            found:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) level\storage)
+                seen :size_t 0U
+                while: seen < length(level) && seen < limit
+                    if: Names\arena_slot\lookup(arena cells + seen) = named && UnitDeclarations\arena_slot_to_int\is_method(arena cells + seen) != 0
+                        return: 1
+                    seen := seen + 1U
+                return: 0
+        ---
+        # COUNTING ONLY: an initial value of DATA that names what is declared only below it on the same level (classes A, B, D)
         state_names_below_to_int:
             state :@WalkState
             level :@KernelLmx
@@ -146,9 +163,9 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                         assigns := 1
                     if: word != 0 && (Printer\arena_name_word\equals(arena word "@") != 0 || Printer\arena_name_word\equals(arena word "var@") != 0)
                         addressed := 1
-                    if: kind != 1 && word != 0 && length(word) > 1U && ((cast: (@char) word\storage))[length(word) - 1U] = '('
-                        called :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                        asked_call :int Walk\state_names_below_to_int\asked(state level 0U at declared called statement addressed + Walk\state_names_below_to_int\formed(state level 0U at declared 0 statement kind))
+                    # a Frame is named by its word alone: `helper(2)` is the Frame `helper`; a word that is no declared name is never found
+                    if: kind != 1 && path = 0 && assigns = 0 && word != 0
+                        asked_call :int Walk\state_names_below_to_int\asked(state level 0U at declared word statement addressed + Walk\state_names_below_to_int\formed(state level 0U at declared 0 statement kind))
                     items :@@ (cast: (@@) below\storage)
                     item :size_t 0U
                     while: item < length(below)
@@ -185,8 +202,12 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                 everywhere :c.NameHit sys.c\zero(c.NameHit)
                 everywhere\level := 2
                 state\found := 0
+                if: above\hits = 0 && Walk\state_method_named_to_int\found(state level named at) != 0
+                    above\hits := 1
                 if: above\hits = 0
                     Walk\state_container_limit_into_to_int\scan(state level (cast: (size_t) -1) @everywhere)
+                    if: everywhere\hits = 0 && Walk\state_method_named_to_int\found(state level named (cast: (size_t) -1)) != 0
+                        everywhere\hits := 1
                 if: above\hits != 0 || everywhere\hits = 0
                     state\wanted := kept_wanted
                     state\found := kept_found
@@ -298,23 +319,19 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                         path := 1
                     if: word != 0 && Printer\arena_name_word\equals(arena word ":=") != 0
                         assigns := 1
-                    # `T: a := x, b := y` declares a and b (the Frame of such a line is named `T(`)
+                    # `T: a := x, b := y` declares a and b; the Frame of such a line is named `T`
                     if: word != 0 && length(word) > 1U
-                        stem :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                        if: stem != 0 && (Printer\arena_name_word\equals(arena stem "int") != 0 || Printer\arena_name_word\equals(arena stem "size_t") != 0 || Printer\arena_name_word\equals(arena stem "char") != 0 || Printer\arena_name_word\equals(arena stem "longlong") != 0 || Printer\arena_name_word\equals(arena stem "ulonglong") != 0 || Printer\arena_name_word\equals(arena stem "long") != 0 || Printer\arena_name_word\equals(arena stem "uint") != 0 || Printer\arena_name_word\equals(arena stem "byte") != 0 || Printer\arena_name_word\equals(arena stem "double") != 0)
+                        if: Printer\arena_name\composite(arena word) != 0 || ((cast: (@char) word\storage))[0U] = '@'
                             typed := 3
+                    if: word != 0 && (Printer\arena_name_word\equals(arena word "int") != 0 || Printer\arena_name_word\equals(arena word "size_t") != 0 || Printer\arena_name_word\equals(arena word "char") != 0 || Printer\arena_name_word\equals(arena word "longlong") != 0 || Printer\arena_name_word\equals(arena word "ulonglong") != 0 || Printer\arena_name_word\equals(arena word "long") != 0 || Printer\arena_name_word\equals(arena word "uint") != 0 || Printer\arena_name_word\equals(arena word "byte") != 0 || Printer\arena_name_word\equals(arena word "double") != 0)
+                        typed := 3
                     start :size_t 0U
                     local_name :@KernelLmx 0
                     if: Builder\arena_place_declared_to_ref_lmx\head(arena value @local_name) != 0 && local_name != 0
                         start := 2U
                     else:
-                        if: path = 0 && word != 0 && length(word) > 1U
-                            last :char ((cast: (@char) word\storage))[length(word) - 1U]
-                            if: last = '('
-                                calling := 1
-                            if: input != 2 && (last = '(' || last = ':')
-                                head_name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
-                                asked_head :int Walk\state_code_names_to_int\asked(state method names count top value 0 0U head_name)
+                        if: path = 0 && assigns = 0 && typed = 0 && input != 2 && word != 0
+                            asked_head :int Walk\state_code_names_to_int\asked(state method names count top value 0 0U word)
                     entry :size_t count@
                     items :@@ (cast: (@@) below\storage)
                     item :size_t start
@@ -410,6 +427,8 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                     near\level := 2
                     state\found := 0
                     Walk\state_container_limit_into_to_int\scan(state holder limit_in @near)
+                    if: near\hits = 0 && Walk\state_method_named_to_int\found(state holder named limit_in) != 0
+                        near\hits := 1
                     if: near\hits != 0
                         settled := 1
                     else:
@@ -417,6 +436,8 @@ method = r"""        # COUNTING ONLY: an initial value of DATA that names what i
                         far\level := 2
                         state\found := 0
                         Walk\state_container_limit_into_to_int\scan(state holder (cast: (size_t) -1) @far)
+                        if: far\hits = 0 && Walk\state_method_named_to_int\found(state holder named (cast: (size_t) -1)) != 0
+                            far\hits := 1
                         if: far\hits != 0
                             settled := 1
                             letter := "F"

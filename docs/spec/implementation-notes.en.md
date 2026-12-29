@@ -106,8 +106,8 @@ A receiving declaration-list contract uses the [common immediate-field mechanism
 
 Signature matching and call selection are different operations. A method with types `[int, Array<char>]`
 and different formal names can satisfy that signature requirement; one with reverse types cannot,
-even if a direct named call could supply its parameters in another order. A reference constrained
-by a signature accepts its public actual labels and maps positions to the candidate. Defaults,
+even if a direct named call could supply its parameters in another order. Through a reference constrained
+by a signature the actuals are given by position alone. Defaults,
 requiredness, throws, and hidden binding remain those of the candidate under its real names.
 
 A leading `\` selects lexical scope, which remains distinct from actual `parent(C)`. Neither importing a method nor

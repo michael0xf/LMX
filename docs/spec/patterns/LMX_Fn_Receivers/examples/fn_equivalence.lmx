@@ -24,7 +24,7 @@ FxFnEquivalenceExamples:
         # Именованная сигнатура принимает callable, созданный общим type builder.
         generated :@ FxPartial\partial(@(FxMixedTarget\evaluate), prefix := empty)
         acceptsGenerated :@FxLegacyMixedContract generated
-        sys.assert(acceptsGenerated(amount := 2, factor := 1.5, suffix := "abc") = 6.0)
+        sys.assert(acceptsGenerated(2 1.5 "abc") = 6.0)
         # Оба описания передаются одному общему introspection/construction API.
         @:
             legacyInfo := FxKernel\signature(subject := FxLegacyMixedContract)
@@ -42,7 +42,7 @@ FxFnEquivalenceExamples:
         oldAcceptsNewProcedure :@FxLegacyProcedureContract generatedProcedure
         before :int FxGenericCounter\calls
         newAcceptsOldProcedure(p0 := 2, p1 := "x")
-        oldAcceptsNewProcedure(amount := 3, suffix := "xy")
+        oldAcceptsNewProcedure(3 "xy")
         sys.assert(FxGenericCounter\calls = before + 8)
         # Нулевая арность не подменяется одним фиктивным void-параметром.
         @:

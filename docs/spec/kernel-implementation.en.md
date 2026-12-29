@@ -707,9 +707,9 @@ group. Thus `int -> (int int)` describes two int inputs and an int result.
 `::` retains assignment priority and `->` addition priority. The grouped right
 is one operator argument; neighboring ungrouped types are not extra right inputs.
 
-A signature-constrained callable keeps the established public-label-to-position
-mapping. Names may label explicit actuals, but neither names nor defaults reorder
-or change the signature's type positions. Defaults, requiredness, `context` policy
+A call through a signature is by position: the signature gives the input types in
+order and the result type, its names take no part (as in C), and a named actual there is
+refused. Neither names nor defaults reorder the type positions. Defaults, requiredness, `context` policy
 and body belong to the selected implementation. An ordinary structural model
 matches only used fields, by name. This is one `satisfies` engine, not target
 overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.en.md#fn-signature).
@@ -802,8 +802,8 @@ actual, not its initializer's computed value. Without an outer named assignment 
 at the current positional input under ordinary admission. An outer `formal := declaration`
 selects that formal and supplies the same whole form. The internal declared name is never
 looked up among receiving inputs, even if it matches one, and does not redirect positional
-supply or replace another input's description by name. Only the written outer actual label uses
-the public-name/position map through signature interfaces. Interpreter reception and native lowering
+supply or replace another input's description by name. Through a signature interface there are no names:
+actuals go by position alone. Interpreter reception and native lowering
 have no found-name/absent-name branch for the declaration's internal name.
 Common sequence processing and the parser remain; passing the DATA form executes no initializer.
 
@@ -1017,7 +1017,7 @@ such a path. On a command line it is written in three single quotes, and
 the whole argument in the double quotes of the shell: `tool "'''src/app.lmx'''"`.
 Git Bash, Windows PowerShell 5.1 and cmd all hand this form over unchanged.
 
-**What the kernel does not do yet.** The start puts the words, each as a separate
+**What the kernel does not do yet.** Kernels 232 and 233 still accept the signature's names in a call through a signature ([the names of a signature are ignored](LMX_semantics.en.md#fn-public-labels)); this goes away after 233. The start puts the words, each as a separate
 text, and the environment into the launch record of the Thread, `{mainArgs,
 environment}`, and does not read them as LMX. A program cannot take the first
 Message, because `receive` is not yet written as a form of a program, and it cannot
@@ -1265,8 +1265,8 @@ A known native-to-native call may be emitted directly in C with actual values an
 hidden place/context arguments. It need not package a graph, allocate universal Value wrappers,
 look up call tables, or use a universal trampoline. Dynamic selection uses the existing tables
 and the actual selected contract, including hidden place modes. Direct C variants and bridges
-must retain the common semantics of §6.3. The signature public-label-to-position map can be resolved
-before emission without searching names at every native call or reordering actual effects.
+must retain the common semantics of §6.3. Through a signature the actuals take their positions as written:
+nothing is mapped at the native call and no actual effect is reordered.
 
 Typed result locals already used by `emit_call_result_value` and `emit_dyn_tail_value` remain
 ordinary result places. Reuse that result when taking its address rather than calling again or

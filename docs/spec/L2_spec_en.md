@@ -478,9 +478,9 @@ group. Thus `int -> (int int)` describes two int inputs and an int result.
 `::` retains assignment priority and `->` addition priority. The grouped right
 is one operator argument; neighboring ungrouped types are not extra right inputs.
 
-A signature-constrained callable keeps the established public-label-to-position
-mapping. Names may label explicit actuals, but neither names nor defaults reorder
-or change the signature's type positions. Defaults, requiredness, `context` policy
+A call through a signature is by position: the signature gives the input types in
+order and the result type, its names take no part (as in C), and a named actual there is
+refused. Neither names nor defaults reorder the type positions. Defaults, requiredness, `context` policy
 and body belong to the selected implementation. An ordinary structural model
 matches only used fields, by name. This is one `satisfies` engine, not target
 overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.en.md#fn-signature).
@@ -586,7 +586,7 @@ No receiving input is selected by looking up the declaration's internal name, in
 coincides with an input name. Native lowering and interpreter reception have no found-name/absent-name
 branch for that name. An explicit outer label naming the formal at its current position keeps the
 positional counter active. Naming another position disables it, after which every later actual
-must be named. Only that outer label uses a signature interface's public-name-to-position map;
+must be named. Through a signature interface there are no names, actuals go by position alone;
 the declaration's internal name is neither rewritten nor used as an actual label. The ordinary
 common sequence processing remains; passing this DATA form executes no initializer.
 
@@ -840,8 +840,8 @@ graph under the same contract.
 An ordinary structural model matches used fields at every nesting level explicitly accessed by Consumer. A resolved signature requirement selects the
 separate positional-signature rule inside this same `satisfies`: ordered input count/types and
 result presence/type, with the candidate contract obtained from its actual parent. It does not
-compare parameter names, defaults, or the body tree. The public-name-to-position mapping used by
-calls through a signature-constrained reference is retained without reordering actual effects. This is one admission
+compare parameter names, defaults, or the body tree. A call through
+a signature-constrained reference is by position, without reordering actual effects. This is one admission
 engine with two requirement rules; existing boundaries between interface checks, conversion,
 `test`, and prepared native execution remain ([the named signature](#fn-signature)).
 

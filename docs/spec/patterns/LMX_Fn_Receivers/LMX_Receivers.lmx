@@ -172,6 +172,8 @@ FxKernelArrayWriteAPI :: (target :@; index :int; value :@)
 # Full contracts: ../SEQUENCES_IMPLEMENTATION.md, section 4.
 
 # SOURCE: src/failures.lmx
+import: fx.*
+
 # Shared finite throws lists; ordinary copy streams preserve their names.
 # Conservative declarations are retained, not inferred or minimized.
 
@@ -4819,7 +4821,7 @@ RxOpen:
         if: position < 0 || position > length(source\units)
             throw: PatternPosition()
         # The signature-qualified reference applies its ordinary label map.
-        return: pattern(source := source, position := position, captures := captures)
+        return: pattern(source position captures)
 
 RxSpanMake:
     source :@RxPreparedSource
@@ -10350,7 +10352,7 @@ FxFnReadyCodesExample:
         selected :@made @(FxFnMixedTarget\run)
         sys.assert(selected(p0 := 7, p1 := 1.5, p2 := @FxFnReadySamples) = 7)
         oldStyle :@FxFnExpectedMixed @(FxFnMixedTarget\run)
-        sys.assert(oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples) = 9)
+        sys.assert(oldStyle(9 2.0 @FxFnReadySamples) = 9)
         return: 1
 
 # 2. Обычный explicit named call того же метода.
@@ -10508,7 +10510,7 @@ FxFnEquivalenceExamples:
         # Именованная сигнатура принимает callable, созданный общим type builder.
         generated :@ FxPartial\partial(@(FxMixedTarget\evaluate), prefix := empty)
         acceptsGenerated :@FxLegacyMixedContract generated
-        sys.assert(acceptsGenerated(amount := 2, factor := 1.5, suffix := "abc") = 6.0)
+        sys.assert(acceptsGenerated(2 1.5 "abc") = 6.0)
         # Оба описания передаются одному общему introspection/construction API.
         @:
             legacyInfo := FxKernel\signature(subject := FxLegacyMixedContract)
@@ -10526,7 +10528,7 @@ FxFnEquivalenceExamples:
         oldAcceptsNewProcedure :@FxLegacyProcedureContract generatedProcedure
         before :int FxGenericCounter\calls
         newAcceptsOldProcedure(p0 := 2, p1 := "x")
-        oldAcceptsNewProcedure(amount := 3, suffix := "xy")
+        oldAcceptsNewProcedure(3 "xy")
         sys.assert(FxGenericCounter\calls = before + 8)
         # Нулевая арность не подменяется одним фиктивным void-параметром.
         @:

@@ -53,7 +53,7 @@ FxFnReadyCodesExample:
         selected :@made @(FxFnMixedTarget\run)
         sys.assert(selected(p0 := 7, p1 := 1.5, p2 := @FxFnReadySamples) = 7)
         oldStyle :@FxFnExpectedMixed @(FxFnMixedTarget\run)
-        sys.assert(oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples) = 9)
+        sys.assert(oldStyle(9 2.0 @FxFnReadySamples) = 9)
         return: 1
 
 # 2. Обычный explicit named call того же метода.

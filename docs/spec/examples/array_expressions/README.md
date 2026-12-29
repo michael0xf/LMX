@@ -263,7 +263,7 @@ ReverseMatrixView:
         values :[2][3]double [1 2 3; 4 5 6]
         view :@ (merge(@(BridgeData\Tensor), ()))
         view\array := @values
-        view\access := reverseAxisAccess(array := @values, axis := 1)
+        view\access := reverseAxisAccess(@values 1)
         # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
         # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view

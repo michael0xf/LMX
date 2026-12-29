@@ -610,17 +610,16 @@ and actual candidate. In `p :@ @Model`, `@` declares `p` as a void pointer to th
 The typed head checks the already selected implementation; it does not search for a different target by signature.
 
 The candidate's DATA is still SumContext. Signature matching compares two int input positions and an int result, so lhs/rhs
-may differ from the signature's a/b. A call through the typed reference uses its public labels:
+may differ from the signature's a/b. A call through the typed reference goes by position; the names of the signature take no part in it, and lhs/rhs are not names for calls through sumPtr:
 
 ~~~lmx
-sumPtr(b := 3, a := 2)
+sumPtr(2 3)
 SumContext\sum(rhs := 3, lhs := 2)
 ~~~
 
-Both return 5. The first maps b → position 2 → rhs and a → position 1 → lhs. Each RHS is evaluated once in written
-order, so a call that supplies effectful b before a keeps that effect order. Naming at the current formal position
+Both return 5. `sumPtr(b := 3, a := 2)` is refused: through a signature there is no name to match. In the direct call each RHS
+is evaluated once in written order, so a call that supplies an effectful `rhs` first keeps that effect order. Naming at the current formal position
 keeps the positional counter enabled; naming out of position disables it, after which all actuals must be named.
-The map does not rename the candidate or give its own formal names a second public alias.
 
 For mixed types, order matters:
 
@@ -652,7 +651,7 @@ PriorityProvider:
 priorityCall :@PrioritySignature @(PriorityProvider\lookup)
 ~~~
 
-PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context, `priorityCall(name := "+")` maps name to the candidate's query. Ordinary `satisfies` with PrioritiesTemplate matches used fields by name. If the receiving expression uses `name`, PriorityProvider's `query` does not meet that requirement even though lookup's signature matches. When Consumer explicitly calls lookup, the requirements of that call are checked at every accessed nesting level. The template does not replace the selected method's parent.
+PrioritySignature accepts lookup by its one `Array<char>` input and int result. In executable context, `priorityCall("+")` passes `"+"` to the candidate's query; `priorityCall(name := "+")` is refused. Ordinary `satisfies` with PrioritiesTemplate matches used fields by name. If the receiving expression uses `name`, PriorityProvider's `query` does not meet that requirement even though lookup's signature matches. When Consumer explicitly calls lookup, the requirements of that call are checked at every accessed nesting level. The template does not replace the selected method's parent.
 
 A structural result is described normally inside return, for example:
 
@@ -712,7 +711,7 @@ An anonymous group used as a standalone CODE statement still executes in place u
 5. Apply the [filling rules](#binding-autofill) for omitted inputs. Check admission and `required` in DATA. Explicit zero counts as supplied. Failure does not trigger a different target or argument interpretation.
 6. Execute CODE with its own parameters, locals and result. Nested calls repeat these steps. A free lexical name without an own declaration retains access to the outer owner’s place.
 
-A signature-constrained pointer maps its public labels to the known target positions and checks their ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
+A call through a signature-constrained pointer is by position and checks the ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
 
 <a id="selection-examples"></a>
 #### Required call observations
@@ -950,7 +949,7 @@ cycles\iterate(
 The outer names are `iteration` and `body`; `item` stays inside its declaration. The normal named/positional
 counter is unchanged: naming the current position keeps it active, whereas naming another position requires
 later actuals to be named. A present empty body `()` is one Structure, not a skip. Through a signature-constrained
-reference, an explicit outer public name follows the ordinary public-name → position → candidate-place map;
+reference a named actual is refused: there are positions alone;
 the declaration's internal name does not participate. [Full rule](LMX_semantics.en.md#declaration-arguments).
 
 <a id="binding-executors"></a>
@@ -1357,7 +1356,7 @@ dependencies are reported separately and are not assigned zero cost.
 
 The new name `satisfies` retains admission's previous direction and phases.
 `Name :: DATA` and `->` construct signature descriptions with the same positional compatibility rule: input
-labels may differ, but count, order, complete requirements and the result must
+names may differ, but count, order, complete requirements and the result must
 fit. The existing named-signature relationship with `call` is deliberately unchanged;
 all other uses accept either signature description. See [the equivalence rule](LMX_semantics.en.md#fn-forms-equivalent).
 

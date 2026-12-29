@@ -187,7 +187,7 @@ RxOpen:
         if: position < 0 || position > length(source\units)
             throw: PatternPosition()
         # The signature-qualified reference applies its ordinary label map.
-        return: pattern(source := source, position := position, captures := captures)
+        return: pattern(source position captures)
 
 RxSpanMake:
     source :@RxPreparedSource

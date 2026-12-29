@@ -70,7 +70,7 @@ An explicitly superseded statement is different: apply the accepted replacement 
 
 ### Current decisions the examples intentionally encode
 
-An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Named actuals through that requirement use its public labels and then map by position to the real candidate.
+An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Through that requirement actuals go by position alone; a named actual there is refused.
 
 Only a receiving `context` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires `context` on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type `context` declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible `context` declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. The pattern cases distinguish explicitly passed references, free lexical names and graph state. [The common binding rule](../LMX_semantics.en.md#context-lexical-overlay)
 
@@ -397,7 +397,7 @@ Also compare direct `Original\read()` with the unambiguous explicit dispatcher f
 
 **Basis:** [structural call](../LMX_semantics.en.md#structural-call); [autofill](../LMX_semantics.en.md#binding-autofill); [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature).
 
-### B-10 — Named-signature external labels map by position, even when candidate names are swapped
+### B-10 — Through a signature the actuals go by position, even when candidate names are swapped
 
 ```lmx
 PairSignature :: (int: left right; return: int)
@@ -412,16 +412,16 @@ Checks:
     return: int
     demo:
         chosen :@PairSignature @(Backend\encode)
-        return: chosen(left := 2, right := 7)
+        return: chosen(2 7)
 ```
 
-Expect **27**, not 72. The signature's `left` is external position 1, which maps to candidate `right`; signature `right` maps to candidate `left`. A direct `Backend\encode(left := 2, right := 7)` returns **72** because it uses the candidate's own labels.
+Expect **27**, not 72: position 1 is the candidate's `right`, position 2 its `left`; the signature's names take no part. `chosen(left := 2, right := 7)` is refused. A direct `Backend\encode(left := 2, right := 7)` returns **72** because it uses the candidate's own names.
 
 This is deliberately a noncommutative operation; addition would conceal the incorrect name-based remapping.
 
-**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [public labels](../LMX_semantics.en.md#fn-public-labels); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
+**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [a call through a signature](../LMX_semantics.en.md#fn-public-labels).
 
-### B-11 — A signature supplies type shape and public labels, not its default
+### B-11 — A signature supplies type shape, not names and not its default
 
 ```lmx
 ValueSignature :: (publicValue :int 1; return: int)
@@ -436,15 +436,15 @@ Checks:
     return: int
     demo:
         chosen :@ValueSignature @(Backend\read)
-        int: a := chosen(), b := chosen(publicValue := 0)
+        int: a := chosen(), b := chosen(0)
         return: a * 10 + b
 ```
 
-Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
+Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(publicValue := 0)` and `chosen(actualValue := 3)`: through a signature there are no names; direct `Backend\read(actualValue := 3)` returns 3.
 
-Variant with `required: context: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
+Variant with `required: context: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. `chosen(3)` passes the actual explicitly, by position.
 
-**Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
+**Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [a call through a signature](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection).
 
 ### B-12 — Type order matters; optional positions do not vanish
 
@@ -467,14 +467,14 @@ Reordered:
 ```
 
 - Accept `@SelectionSignature: selected := Compatible\choose`.
-- `selected(text := "abc", count := 6)` returns 6.
+- `selected(6 "abc")` returns 6; `selected(text := "abc", count := 6)` is refused: through a signature there are no names.
 - Reject `@SelectionSignature: selected := Reordered\choose`: the candidate type order is `Array<char>, int`.
 - Direct `Reordered\choose(count := 6, text := "abc")` remains valid and returns 6.
 - Reject candidates with one fewer declared input, including a missing optional input, or a different presence/type of result.
 
 This is a compatibility test, not an assertion that two algorithms with the same signature return the same result.
 
-**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) and [public labels](../LMX_semantics.en.md#fn-public-labels).
+**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) and [a call through a signature](../LMX_semantics.en.md#fn-public-labels).
 
 ### B-13 — A field stream and a whole Structure
 
@@ -765,7 +765,7 @@ depend on an implicit invocation of `test`. A single successful
 test of `Increment` is a statement about the performed check; it is not a proof
 about all possible inputs or a reason to accept the decrementing implementation.
 
-**Basis:** [the named signature](../LMX_semantics.en.md#fn-signature), [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) and [public labels](../LMX_semantics.en.md#fn-public-labels), especially; [S] §7
+**Basis:** [the named signature](../LMX_semantics.en.md#fn-signature), [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) and [a call through a signature](../LMX_semantics.en.md#fn-public-labels), especially; [S] §7
 (ordinary checker candidate, integer verdict). This is the direct analogue of
 distinguishing a type-correct function from a function with the required behavior.
 

@@ -548,7 +548,7 @@ A receiving place checks its supplied value against its declared requirement. Na
 <a id="argument-compatibility-stage"></a>
 Translation checks the signatures, argument assignments and obligations needed for correct generated code, including written throws/catch. It uses the same admission rules as other consumers. A known method name alone does not prove the current type of a mutable binding.
 
-Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and a signature-constrained reference also applies its public-label/position map. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
+Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and through a signature-constrained reference the actuals are given by position alone. The interpreter checks admission through the standard mechanism at a reached operation. For a machine method, translation rejects any established incompatibility.
 
 Conversion is distinct from interface checking. When a numeric value is received, the built-in conversion of `u16(256)` to `u8` keeps the low bits and gives 0, as on the JVM; a converter of the program can refuse the value. An established structural address map neither removes reception of a new actual nor reruns every user test on every write. Ordinary selected callables, converters and tests share execution and failure handling; future bodies are not speculatively run to decide a call.
 
@@ -1796,7 +1796,7 @@ SumContext:
 sumPtr :@SumSignature @(SumContext\sum)
 ```
 
-`sumPtr(a := 2, b := 3)` calls the selected implementation through its positional signature and yields 5. Direct `SumContext\sum(a := 2, b := 3)` uses its own input labels. Formal names may support explicit named-actual mapping, but do not enter type equality or reorder types to make a match. Defaults, requiredness, context input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
+`sumPtr(2 3)` calls the selected implementation through its positional signature and yields 5; `sumPtr(a := 2, b := 3)` is refused: through a signature there are no names. Direct `SumContext\sum(a := 2, b := 3)` uses its own input names. Formal names do not enter type equality or reorder types to make a match. Defaults, requiredness, context input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
 
 An ordinary structural model matches used fields by name. Ignoring names for positional signature identity does not turn every structural model into a positional signature. This declaration does not create overload selection: the target Structure is resolved before its known DATA places are filled.
 
@@ -1832,9 +1832,9 @@ priority_fn :@PrioritySignature @(Priorities\lookup)
 A composition can consume `@PrioritiesTemplate` and an explicitly written method group through merge's ordinary source contract. Merge deeply copies the used graph and remaps required internal references and lexical/DATA links through one common map. Its copied method uses its corresponding actual copied parent; the container collecting the resulting fields does not arbitrarily reparent it or change its lexical `\` context. Supplying a source group does not itself execute lookup or sys.priority. This deep composition contract is distinct from copy, which retains original targets and parents.
 
 <a id="fn-public-labels"></a>
-#### Public labels and the candidate's own contract
+#### The names of a signature are ignored
 
-On a call through a reference constrained by a signature, the signature's formal names are the public labels of explicit actuals. Normal positional/named mapping first identifies a signature position; that position maps to the candidate input at the same index. The candidate's own names are used by direct calls and are not fallback aliases of the public interface. Actual expressions evaluate once. Declaration-form actuals use that same external map without changing the preserved form's internal name ([declaration arguments](#declaration-arguments)).
+From the description given to `::` only the types are taken, in their order, as if it were a list of types. The names written there are ignored entirely, as in C; nested Structures are ignored too. A call through a pointer therefore passes its arguments by position.
 
 ```lmx
 SelectSignature :: (count :int; text :[]char; return: int)
@@ -1856,11 +1856,13 @@ Reordered:
 chosen :@SelectSignature @(First\select)
 ```
 
-In CODE, `chosen(text := "x", count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x", n := 3)` is also valid. Direct `Reordered\select(count := 3, text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
+`chosen(3 "x")` gives `n` the value `3` and `s` the string, and the method returns `3`. The names `count` and `text` tell a reader what the positions mean and take no part in the call: `chosen(text := "x", count := 3)` is refused on both roads, because a call through a pointer has no names to match an argument by. A direct call uses the names of `First`: `First\select(s := "x", n := 3)`.
+
+Swapping the types in `First` would break the match. The signature requires `int` first, then `[]char`. For two inputs of type `int`, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.
 
 In `context: x :T` with a preceding declaration `T :lmx`, the value of `T` specifies the type of `x`. In `context: x :type(sample)` it is the declared type of `sample`. Signature processing, reflection and `partial` retain the requirement and position of `x` in DATA. A pending requirement stays bound to its type expression. Finding a same-named caller value does not replace evaluation of that expression. Context lookup permission is independent of callable type identity.
 
-Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature labels. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
+Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature's names. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
 
 <a id="completion-semantics"></a>
 ### Source levels, return and end
@@ -1894,7 +1896,7 @@ In code `return` is the return method: bare `return` keeps the exit without a va
 <a id="named-actuals"></a>
 ### Named, positional and declaration-form actuals
 
-A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position; direct calls use the candidate's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
+A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference such an actual is refused: actuals there go by position alone ([the names of a signature are ignored](#fn-public-labels)); direct calls use the method's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
 
 The positional counter follows one rule. Naming the formal at the current position still counts as positional and leaves the counter active. Naming a different position disables it; all subsequent actuals must be named. It never restarts. Unknown explicit names, supplying the same selected formal twice and excess actuals are errors. With repeated formal names, an unnumbered named actual is ambiguous; explicit `(i)` selects a formal, and positional actuals can supply both. Positional and named actuals use whitespace or commas. `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. Use commas to make the boundary of a computed actual clear, as in `subtract(right + 1, left)`. The operator `:=` does not open a short form; `;` retains its structural role.
 
@@ -1937,7 +1939,7 @@ After selecting a receiving position, the call attempts the ordinary assignment/
 
 Any applicable ordinary conversion is a conversion of the supplied material under the selected receiving contract, not an implicit execution of that initializer. Excess actuals are an error found during call-shape checking; this includes a declaration actual for a zero-input callable, and the excess declaration's initializer is not executed. There is no special naming syntax for declarations: `name := ...` names the actual regardless of the kind of value on its right.
 
-For a method with reference inputs `a`, then `b`, `g(b :int producer())` supplies the declaration Structure to **`a`**, even though a receiving input named `b` exists. Its internal name is still `b`; `producer()` has not run. A following unnamed argument uses the next position normally. To put that same form into `b`, write `g(b := b :int producer())`. The outer name selects `b`; changing the internal name to `item` changes the retained declaration, not the selected receiving variable. Through a signature-constrained reference, only the ordinary outer actual name uses the public-label-to-position map.
+For a method with reference inputs `a`, then `b`, `g(b :int producer())` supplies the declaration Structure to **`a`**, even though a receiving input named `b` exists. Its internal name is still `b`; `producer()` has not run. A following unnamed argument uses the next position normally. To put that same form into `b`, write `g(b := b :int producer())`. The outer name selects `b`; changing the internal name to `item` changes the retained declaration, not the selected receiving variable. Through a signature-constrained reference no named form is passed: there are positions alone.
 
 Receiving a declaration Structure and executing it are separate actions. The method can retain the reference and explicitly invoke it later. Each reached execution of the same accepted declaration form repeats its initializer and follows its existing place contract. Distinct same-name declarations at that level in CODE remain separate places; when more than one is in the considered set, bare-name access is ambiguous and explicit `(i)` selects one. In the established declaration-and-associated-body contract, that declaration logically supplements the root of the **receiving execution's** CODE namespace. It does not add a field to the source DATA or CODE graph. The retained form and its most recent computed value remain distinct.
 
@@ -2005,7 +2007,7 @@ The selected receiving variable receives the admitted actual in the call namespa
 An omitted formal can obtain the value of a corresponding active lexical place; permitted filling from another caller namespace requires receiving `context`. Only absence of every admitted source leaves `uninit:T`. Input `required` requires an explicit actual of this call before CODE; reached CODE `required` checks the same current-supply fact at its own point. Defaults, retained values, and binding do not substitute for that supply. Local writes change neither future calls' defaults nor source declarations.
 
 <a id="declaration-observations"></a>
-#### Required observations A01–G01: declaration arguments, import and signature labels
+#### Required observations A01–G01: declaration arguments, import and a call through a signature
 
 These are the criteria of agreement of the normative text and of the future checks of the implementation. Adding the table does not mean that the code has already been run.
 
@@ -2045,7 +2047,7 @@ These are the criteria of agreement of the normative text and of the future chec
 | I09 | `import: @Library` from the example of the model, the named signature and the implementation | `PrioritiesTemplate`, `PrioritySignature` and `Priorities` are imported; `selected` and the nested fields are not imported; the parent of `lookup` stays `Priorities` |
 | F01 | A signature requirement and a candidate have the same parameter types in the same order but different names | The signature match is admitted with a compatible result; the body tree is not compared |
 | F02 | The different parameter types of the candidate are permuted although the names coincide with the signature | The signature match is rejected: names do not permute the parameters of the candidate |
-| F03 | Named actuals are passed through a reference with a signature requirement | The names of the signature interface are translated into the positions of the candidate; the former counter acts; computed actuals are executed once |
+| F03 | Named actuals are passed through a reference with a signature requirement | Refused by words on both roads: through a signature there are no names |
 | F04 | An ordinary model explicitly contains `lookup`, the candidate does not | The ordinary structural requirement is not met; the signature comparison rule does not discard the branches of a structural model |
 | G01 | After the substitutions, executions and `import` the source graph is checked without explicit user writes | The declaration and the parent are kept; working values are not written into the source code |
 
@@ -2087,7 +2089,7 @@ An anonymous group used as a standalone CODE statement still executes in place u
 5. Apply normal admission and the selected target's required/default/`context` contracts. Missing actuals retain their ordinary behavior; explicit zero is not omission. An error does not try another target or another interpretation of the same actuals.
 6. Enter CODE with these formals and its own locals.
 
-A signature-constrained pointer maps its public labels to the known target positions and checks their ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
+A call through a signature-constrained pointer is by position and checks the ordered type requirements. Names and defaults do not select a target. Native variants of an already resolved call follow existing execution dispatch; they are not alternative language overloads.
 
 <a id="selection-examples"></a>
 #### Required call observations
@@ -2143,13 +2145,13 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C24 | Consumer calls `lookup`; a candidate without `lookup` is compared with the ordinary template `Priorities` | Refusal of the structural check: the used field `lookup` is missing |
 | C25 | A signature `[int, Array<char>] → int`, a candidate with the same types and other names | The signature match is positive; the names are not keys of the comparison |
 | C26 | The same signature, a candidate `[Array<char>, int] → int`, the names coincide | The signature match is refused; the coinciding names do not rearrange the positions |
-| C27 | `chosen(text := "x", count := 3)` from the section on public labels | The supply through the external labels of the signature; candidate `n = 3`, `s = "x"`; the result 3 |
-| C28 | A named actual uses only the inner name `n`, which is not in the signature interface of `chosen` | Refusal by the unknown external name; the direct call `First\select` with `n` is allowed |
-| C29 | A signature `[int a, int b]`, a candidate `[int b, int a]`; `p(a := 1, b := 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names |
-| C30 | The named actuals are written in the reverse order and have observable effects | The assignment map changes, but the effects happen once |
-| C31 | The signature template `x :int 1`, the candidate `y :int 2`, the other types coincide | The signature match is positive; an admissible `p()` uses the default 2 of the candidate, `p(x := 3)` passes 3 into `y` |
+| C27 | `chosen(text := "x", count := 3)` from the section on a call through a signature | Refused by words on both roads: through a signature there are no names; `chosen(3 "x")` yields 3 |
+| C28 | A named actual with the inner name `n` is passed through `chosen` | Refused: through a signature there are no names; the direct call `First\select` with `n` is allowed |
+| C29 | A signature `[int a, int b]`, a candidate `[int b, int a]`; `p(1 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names; `p(a := 1, b := 2)` is refused |
+| C30 | In a direct call the named actuals are written in the reverse order and have observable effects | The assignment map changes, but the effects happen once |
+| C31 | The signature template `x :int 1`, the candidate `y :int 2`, the other types coincide | The signature match is positive; an admissible `p()` uses the default 2 of the candidate, `p(3)` passes 3 into `y` |
 | C32 | A signature describes int; the selected implementation requires an explicit int actual; it is omitted | Signature types match, but the selected call is rejected by requiredness; no alternative target or hidden value rescues it |
-| C33 | The signature label `x`, the real name of the candidate `y`; the caller has only `x` | The signature label by itself creates no autofill for `y` |
+| C33 | The signature's name `x`, the candidate's real name `y`; the caller has only `x` | The signature's name fills nothing: through a signature the actuals go by position |
 | C34 | The number of input positions or the presence/type of the result differs | The signature match rejects the incompatible type form; an optional input does not disappear from the number of positions |
 | C35 | The bodies of two callables differ with compatible signature types | The signature match does not compare the tree of the bodies and does not declare the behavior equal; the applicable tests stay a separate check |
 | C36 | An implementation is composed through merge in DATA with ordinary sources | The stream is consumed through namespace; one deep-copy map preserves the copied method’s actual parent/DATA and lexical links; the output group does not change the selected method's lexical `\` context |
@@ -2616,7 +2618,7 @@ Declarations and computations follow the current call's order and demand. Explic
 
 A native adapter can receive an own formal’s value and the cell address for a directly bound outer place. It preserves the meaning of `@` and the owner’s view of writes.
 
-Public-label-to-position mapping is resolved while preparing a known call without reordering argument effects. A prepared direct call uses ordinary parameters and required hidden arguments without retraversing the graph or packing every argument into a graph frame. The program's explicit graph accesses continue to work.
+Through a signature the actuals take their positions as written, and this is settled while preparing a known call without reordering argument effects. A prepared direct call uses ordinary parameters and required hidden arguments without retraversing the graph or packing every argument into a graph frame. The program's explicit graph accesses continue to work.
 
 A native local has no mandatory TypeRef prefix before its address. Its logical type, initialization and access mode come from the place and call contract. A service bridge or dispatcher does not replace the program caller with its own locals; the raw C stack is not a name dictionary. Passing a hidden address alone does not justify a `restrict` assumption.
 
@@ -4064,7 +4066,7 @@ compatibility. Defaults and the executable body do not become signature
 identity. A model nested in an input type keeps its own structural requirements;
 ignoring formal parameter labels does not discard the names inside that model.
 
-Written public parameter names retain the current named-actual-to-position map.
+Parameter names written in a signature take no part in a call: through a signature the actuals go by position.
 Synthetic labels such as `p0` are local presentation labels, not extra type
 identity. A named callable with different parameter names still matches by the
 existing positional rule. Neither form becomes executable merely by describing
@@ -4386,7 +4388,7 @@ graph and call, not a new kind of function.
 
 Defaults are not taken from an arbitrary named signature template: a template does
 not replace the rules of the actual candidate. In a call through a named requirement
-the public names of actuals are mapped to positions by the earlier rules, and
+the actuals go by position, and
 permitted autofill uses the candidate's own names and declarations, not the
 arbitrary `pN` of a generator. `Name :: DATA` and `->` remain
 descriptions of one signature kind; no public `fn` returns; the existing
@@ -4601,7 +4603,7 @@ The table shows how adapters behave in common situations. The order of effects, 
 | A10 | An own input obtained by autofill and changed; separately a transparent binding is chosen; separately a forwarding chain | An own input does not change the caller. An actually selected external caller place permits an immediate contextual write only when that source field is `context` and the ordinary lexical write rules admit it; otherwise the write is rejected at the selected place, without a farther-source search, copy-out or an implicit copy. The ordinary fallback does not become an alias. For an empty identical partial the reference is the direct F, for other wrappers their explicitly described binding point |
 | A11 | F(x y), the default of y depends on x; partial accepts x = 5, y is omitted | The default sees the accepted prefix and the correct DATA/lexical context |
 | A12 | A default uses `\`/a nested Structure; several adapters of one F | The original links, the independence of activations and the permitted identity of references are kept |
-| A13 | A call through a named requirement with labels different from F's own names; then a type-based variant | Explicit actuals map by position; implicit filling uses the real candidate; signature match does not carry over the template default |
+| A13 | A call through a named requirement whose names differ from F's own; then a type-based variant | Explicit actuals map by position; implicit filling uses the real candidate; signature match does not carry over the template default |
 | A14 | A permitted declaration actual and an initializer with a counter | The complete Structure, ordinary positional/outer-name mapping and moment of execution are kept; there is no internal-name remapping or early initializer evaluation in the vector capture |
 | A15 | An unknown name, a duplicate, excess actuals, a single Structure, an explicitly named Structure | Resolve one target, preserve Expression and group boundaries and run demanded effects once |
 | A16 | `once`: miss, failure, retry, success, hit; on a hit an explicitly written effectful actual and separately an omitted computed default | Explicit actuals are prepared as usual; the first success is cached; F is not started on a hit; an unrequested default is not forced |

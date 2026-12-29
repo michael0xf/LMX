@@ -616,9 +616,9 @@ SumContext:
 sumPtr :@SumSignature @(SumContext\sum)
 ~~~
 
-A subsequent `sumPtr(first := 2, second := 3)` maps the public signature names
-to positions and then to the candidate's `a` and `b`. Named passing does not
-rename the candidate or change RHS effect order.
+A call through `sumPtr` is by position: `sumPtr(2 3)` passes 2 to `a` and 3 to `b`.
+The names `first` and `second` take no part, and `sumPtr(first := 2, second := 3)`
+is refused.
 
 `satisfies` checks used fields at every nesting level explicitly accessed by Consumer and primitive compatibility under the actor's conversion table. A child actor inherits that table. A specified `test` executes after interface checking and supplies the analytical part of typing. The result is cached, including results established during compilation. Compiled L2 calls `satisfies` afterward only when user code explicitly requests it; the interpreter and native L3 check within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit).
 

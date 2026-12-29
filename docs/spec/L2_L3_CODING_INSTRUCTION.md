@@ -606,10 +606,10 @@ of explicit parameters and the presence/type of result. Parameter names,
 initializer values, and implementation trees are not signature identity keys.
 No separate signature-validator subsystem is introduced.
 
-A call through a signature-constrained reference uses the public signature names to
-select argument positions. Those positions map to the candidate's corresponding
-parameters even if its names differ. The order in which the actuals of one call are
-evaluated is not defined, as in C; matching does not rename the candidate.
+A call through a signature-constrained reference is by position: the signature gives
+the input types in order and the result type, its names take no part, and a named
+actual there is refused. The order in which the actuals of one call are
+evaluated is not defined, as in C.
 
 Defaults, requiredness, throws, and hidden binding use the actual candidate's
 contracts and names. A default in a requirement is not copied into the candidate
@@ -820,7 +820,7 @@ A minimal acceptance set covers:
 | Selection | Explicit target/index, ordered DATA filling, named cursor, no speculative effects |
 | Binding | Own values, transparent cells, fallback copies, receiving `context` opt-in and unmarked lexical controls, lifetimes |
 | Declaration actuals | Retained DATA form without eager execution; positional supply even when the inner name matches an input; explicit outer named supply; ordinary admission; repeated step; body sees the receiving item and live source-context total |
-| Signatures | Positional types, public signature names, candidate names/defaults, Used fields at every nesting level explicitly accessed by Consumer |
+| Signatures | Positional types, a named actual refused, candidate names/defaults, Used fields at every nesting level explicitly accessed by Consumer |
 | Streams | Input count versus output count, grouping, empty output, no destination model |
 | Graph copying | Copied stored addresses, shared targets, names of the value addresses and unchanged parents |
 | Expressions | Three shapes, one right, consumer-directed evaluation, computed lmx continuation, short-circuiting |

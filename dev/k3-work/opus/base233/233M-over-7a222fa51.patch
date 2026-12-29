@@ -93,7 +93,7 @@ index c7707d9f9..65f54da44 100644
          value_header_to_ref_lmx:
              value :@KernelLmx
 diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
-index 204a8656e..e387aedca 100644
+index 204a8656e..b0a04c7ed 100644
 --- a/lmx-dev/kernel-3/kernel/builder.lm2
 +++ b/lmx-dev/kernel-3/kernel/builder.lm2
 @@ -30,47 +30,50 @@ immutable:
@@ -473,7 +473,17 @@ index 204a8656e..e387aedca 100644
          ---
          char_to_int:
              first :char
-@@ -1079,9 +1243,12 @@ immutable:
+@@ -1049,7 +1213,8 @@ immutable:
+                 if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena name) != 0
+                     return: 0
+                 top :@KernelLmx found@
+-                while: top\parent != 0 && top\parent != root
++                # a module of the kernel hangs under the owner's root, which a shadow root stands for while a text is appended
++                while: top\parent != 0 && top\parent != root && (root != arena\shadow || top\parent != arena\shadow_of)
+                     top := top\parent
+                 k :size_t 0U
+                 while: k < arena\system_end && k < length(root)
+@@ -1079,9 +1244,12 @@ immutable:
                      top_of := top_of\parent
                  around :@KernelLmx top_of\parent
                  held :@@ (cast: (@@) around\storage)
@@ -1990,7 +2000,7 @@ index 6a6257065..e953d0b96 100644
                          result := 0
                      ---
 diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
-index fbeb9fa6b..a8daba34f 100644
+index fbeb9fa6b..118a6d5bc 100644
 --- a/lmx-dev/kernel-3/kernel/interpreter.lm2
 +++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
 @@ -443,11 +443,22 @@ immutable:
@@ -2108,7 +2118,7 @@ index fbeb9fa6b..a8daba34f 100644
          state_slot_to_int:
              state :@InterpreterState
              slot :@@
-@@ -8614,62 +8692,61 @@ immutable:
+@@ -8614,62 +8692,70 @@ immutable:
                  arena :@KernelArena state\arena
                  holder :@KernelLmx (cast: (@KernelLmx) slot@)
                  cells :@@ (cast: (@@) holder\storage)
@@ -2156,6 +2166,15 @@ index fbeb9fa6b..a8daba34f 100644
 -                                rights := whole
 -                                given := 1
 -                if: length(lefts) != length(rights)
++                    # a Structure on the left takes a group or a call's answer, never a reference: `@X` written, a pointer held by a name, a path or an element
++                    if: Printer\arena_place\field(arena cells) != Printer\field\group
++                        answering :@@ right
++                        if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) "\\") != 0
++                            steps_of :@KernelLmx (cast: (@KernelLmx) right@)
++                            answering := (cast: (@@) steps_of\storage) + (length(steps_of) - 1U)
++                        called :@KernelLmx Names\arena_slot\lookup(arena answering)
++                        if: Printer\arena_place\field(arena answering) != Printer\field\frame || called = 0 || Printer\arena_name_word\equals(arena called "@") != 0 || Printer\arena_name_word\equals(arena called "var@") != 0 || Interpreter\state_slot_to_int\subscript(state answering) != 0
++                            return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
 +                    flow := Interpreter\state_slot_to_int\computed(state right)
 +                    if: flow != Interpreter\flows\next
 +                        return: flow
@@ -2221,7 +2240,7 @@ index fbeb9fa6b..a8daba34f 100644
                          if: array_of != 0
                              taken :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state Records\value\type_of(array_of) 0 length((cast: (@KernelLmx) array_of)))
                              if: taken = 0
-@@ -8679,57 +8756,83 @@ immutable:
+@@ -8679,57 +8765,83 @@ immutable:
                                  Interpreter\state_value_object_to_int\handed(state held + at taken)
                              ---
                          else:
@@ -2336,7 +2355,7 @@ index fbeb9fa6b..a8daba34f 100644
                  return: flow
              # -1 where the assignment gives no input of a call being made (LMX_semantics :1217)
              received:
-@@ -8767,28 +8870,9 @@ immutable:
+@@ -8767,28 +8879,9 @@ immutable:
                          return: given_to
                  if: Printer\arena_name_word\equals(arena word ":=") != 0 && Interpreter\state_slot_to_int_slice\written(state cells) != 0
                      return: Interpreter\state_target_value_broadcast_to_int_slice\stored(state cells cells + 1U 0)
@@ -2367,7 +2386,7 @@ index fbeb9fa6b..a8daba34f 100644
                  if: Interpreter\state_cell_to_int_const\bound(state cells) != 0
                      return: Interpreter\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
                  state\entered_at := 0
-@@ -8804,14 +8888,7 @@ immutable:
+@@ -8804,14 +8897,7 @@ immutable:
                  if: of_record = 0
                      of_record := Records\value\type_of(record)
                  if: of_record = Types\arena_to_ref_lmx\structure(arena) && Interpreter\state_slot_to_int\subscript(state cells) != 0
@@ -2773,6 +2792,56 @@ index aa67b402e..45cf1ebb3 100644
              releasable:
                  if: arena = 0
                      return: status\ok
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index eb028dc62..9da0c6b8a 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -361,7 +361,15 @@ immutable:
+             gathered:
+                 if: state\arena = 0 || state\arena\root = 0
+                     return: 0
+-                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
++                # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
++                built :@KernelArena state\arena
++                actor :@KernelArena state\arena
++                current :@KernelLmx Thread\ref_lmx\current()
++                if: current != 0
++                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                    if: mine != 0 && mine\root != 0
++                        actor := mine
++                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+                 table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+@@ -374,15 +382,23 @@ immutable:
+                     i += 1U
+                     if: record = 0
+                         continue
++                    # the record and the names of its method are the actor's
++                    state\arena := actor
+                     operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                     template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+-                    if: operation = 0 || template = 0
+-                        continue
+-                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+-                        continue
+-                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
++                    sided :int 0
++                    if: operation != 0 && template != 0 && Reader\state_record_to_int\side(state template "left") = 1 && Reader\state_record_to_int\side(state template "right") = 1
++                        sided := 1
++                    path :@KernelLmx 0
++                    if: sided != 0
++                        path := Reader\state_method_to_ref_lmx\path(state operation)
++                    state\arena := built
+                     if: path = 0
+                         continue
++                    # the word of the path among the words of the text
++                    path := Names\arena_bytes_count\intern(built (cast: (@char) path\storage) length(path))
++                    if: path = 0
++                        return: 1
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                         if: state\users = 0
 diff --git a/lmx-dev/kernel-3/kernel/row_table.lm2 b/lmx-dev/kernel-3/kernel/row_table.lm2
 index 3c09fe28d..73829af57 100644
 --- a/lmx-dev/kernel-3/kernel/row_table.lm2
@@ -4378,265 +4447,6 @@ index 2dd397148..c973eccc3 100644
                      return: 2
                  return: 0
          ---
-diff --git a/lmx-dev/kernel-3/programs/element_call.lm2 b/lmx-dev/kernel-3/programs/element_call.lm2
-new file mode 100644
-index 000000000..ce5bfea7c
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_call.lm2
-@@ -0,0 +1,30 @@
-+# a method of an element is called
-+Out:
-+    k :int 2
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        deep:
-+            z :int 6
-+    bump:
-+        return: int
-+        run:
-+            Out\k += 1
-+            return: Out\k
-+Count:
-+    i :size_t 0U
-+    return: size_t
-+    next:
-+        Count\i += 1U
-+        return: Count\i
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        r :int xs[1]\bump\run()
-+        return: r * 10 + Out\k
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_nest.lm2 b/lmx-dev/kernel-3/programs/element_nest.lm2
-new file mode 100644
-index 000000000..bb178cc96
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_nest.lm2
-@@ -0,0 +1,31 @@
-+# a nested step from an element held by value: read, written, two levels
-+Out:
-+    k :int 2
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        deep:
-+            z :int 6
-+    bump:
-+        return: int
-+        run:
-+            Out\k += 1
-+            return: Out\k
-+Count:
-+    i :size_t 0U
-+    return: size_t
-+    next:
-+        Count\i += 1U
-+        return: Count\i
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        xs[i]\detail\n := 9
-+        xs[i]\detail\deep\z += 2
-+        return: xs[i]\detail\n * 10 + xs[0]\detail\n + xs[i]\detail\deep\z * 100 + Model\detail\deep\z * 1000 - 6780
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_of_pointers.lm2 b/lmx-dev/kernel-3/programs/element_of_pointers.lm2
-new file mode 100644
-index 000000000..7f046d3ba
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_of_pointers.lm2
-@@ -0,0 +1,20 @@
-+# an Array of pointers: the same paths go to what the element points at
-+Out:
-+    k :int 2
-+    cells :[2]int [6 8]
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        cells :[3]int [1 2 3]
-+Probe:
-+    return: int
-+    run:
-+        a :@Model (merge(@Model, ()))
-+        xs :[2]@Model [a @Model]
-+        xs[0]\detail\n := 9
-+        xs[0]\row[1] := 8
-+        return: a\detail\n * 10 + a\row[1] + Model\detail\n + Model\row[1]
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_once.lm2 b/lmx-dev/kernel-3/programs/element_once.lm2
-new file mode 100644
-index 000000000..69062252c
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_once.lm2
-@@ -0,0 +1,30 @@
-+# the index of a path is computed once, in a compound assignment too
-+Out:
-+    k :int 2
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        deep:
-+            z :int 6
-+    bump:
-+        return: int
-+        run:
-+            Out\k += 1
-+            return: Out\k
-+Count:
-+    i :size_t 0U
-+    return: size_t
-+    next:
-+        Count\i += 1U
-+        return: Count\i
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        xs[Count\next()]\detail\n += 2
-+        return: xs[1]\detail\n * 10 + (cast: (int) Count\i)
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_outer.lm2 b/lmx-dev/kernel-3/programs/element_outer.lm2
-new file mode 100644
-index 000000000..0e66e7d07
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_outer.lm2
-@@ -0,0 +1,30 @@
-+# a step through a pointer field of an element
-+Out:
-+    k :int 2
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        deep:
-+            z :int 6
-+    bump:
-+        return: int
-+        run:
-+            Out\k += 1
-+            return: Out\k
-+Count:
-+    i :size_t 0U
-+    return: size_t
-+    next:
-+        Count\i += 1U
-+        return: Count\i
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        xs[i]\outer\k := 9
-+        return: xs[i]\outer\k * 10 + Out\k
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_row.lm2 b/lmx-dev/kernel-3/programs/element_row.lm2
-new file mode 100644
-index 000000000..5365fb04a
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_row.lm2
-@@ -0,0 +1,30 @@
-+# an element of an Array field of an element
-+Out:
-+    k :int 2
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        deep:
-+            z :int 6
-+    bump:
-+        return: int
-+        run:
-+            Out\k += 1
-+            return: Out\k
-+Count:
-+    i :size_t 0U
-+    return: size_t
-+    next:
-+        Count\i += 1U
-+        return: Count\i
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        xs[i]\row[1] := 9
-+        return: xs[i]\row[1] * 10 + xs[0]\row[1] + Model\row[1]
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_row_deep.lm2 b/lmx-dev/kernel-3/programs/element_row_deep.lm2
-new file mode 100644
-index 000000000..b786d0487
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_row_deep.lm2
-@@ -0,0 +1,20 @@
-+# an element of an Array field two steps from an element held by value, stored into and added to
-+Out:
-+    k :int 2
-+    cells :[2]int [6 8]
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        cells :[3]int [1 2 3]
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        i :size_t 1U
-+        xs[i]\detail\cells[2] += 4
-+        xs[i]\outer\cells[1] := 9
-+        return: xs[i]\detail\cells[2] * 10 + xs[0]\detail\cells[2] + xs[i]\outer\cells[1] + Out\cells[1]
-+end: Probe
-diff --git a/lmx-dev/kernel-3/programs/element_row_pointer.lm2 b/lmx-dev/kernel-3/programs/element_row_pointer.lm2
-new file mode 100644
-index 000000000..fa3a92338
---- /dev/null
-+++ b/lmx-dev/kernel-3/programs/element_row_pointer.lm2
-@@ -0,0 +1,20 @@
-+# the same steps from a pointer, and from its address in brackets
-+Out:
-+    k :int 2
-+    cells :[2]int [6 8]
-+Model:
-+    flat :int 3
-+    row :[2]int [4 5]
-+    outer :@Out @Out
-+    detail:
-+        n :int 7
-+        cells :[3]int [1 2 3]
-+Probe:
-+    return: int
-+    run:
-+        xs :[2]Model
-+        p :@Model @xs[1]
-+        p\detail\cells[2] := 5
-+        (@xs[1])\row[0] := 6
-+        return: p\detail\cells[2] * 10 + p\row[0] + Model\row[0] + xs[0]\row[0]
-+end: Probe
 diff --git a/lmx-dev/kernel-3/tests/callback.lm2 b/lmx-dev/kernel-3/tests/callback.lm2
 index 4553a69de..9f8c6091e 100644
 --- a/lmx-dev/kernel-3/tests/callback.lm2

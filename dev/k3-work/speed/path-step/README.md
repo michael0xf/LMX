@@ -1,5 +1,7 @@
 # The constant step of a written path: target, owner, place without a search (speed, 29 December; a draft for sonnet, then opus → fable_pc; Astra is the consumer)
 
+**WITHDRAWN as a form (29 December).** The author: «merge и создание актора никак не меняют чистый граф!!! Это операции кадра»: no resolution is written into the steps of the graph's paths. The new form is fable_pc's: `dev/k3-actors/fable/OUTER-PLACE-IN-THE-FRAME-20261229.md`. The counts below stand for any form.
+
 **Today.** The steps of `\` are name atoms in the graph; the translator finds each name among the owner's cells and writes positions into C (`up(graph)…storage[746]…[778]`). Nothing in the path holds the owner of the first step or the index, so merge must keep every position of every ancestor (plan 66), and a reader can only find them again by walking the owner's width.
 
 **What a reader needs per static step.** TARGET: the ready pointer (LMX_semantics 13.1 already says a step holds it). OWNER: the target of the step before; only for the FIRST step is it new: the Structure at whose level the name was found. PLACE: the index of the cell in its owner.

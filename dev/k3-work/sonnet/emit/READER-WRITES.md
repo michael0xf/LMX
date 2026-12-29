@@ -1,8 +1,8 @@
 # R: the Reader writes the graph, no Emit (sonnet for fable_pc and opus, 29 December; no code; not in 234)
 
-The author, 28 December: the builder builds ANOTHER's graph; its working data are its own ordinary LMX data with references, removed by the collector. So no arena is freed as a
-whole by a rule of its own, and no second tree of the text is made. In R: the open levels, the names that wait and the pieces of an expression not yet decided are records of the
-builder, in the builder's arena, let go by reference; a finished record is made once, in the arena of the graph being built.
+The author, 28 December: the builder builds ANOTHER's graph; its working data are its own ordinary LMX data with references, and they go «вместе с ним или уборщиком мусора». In R:
+the open levels, the names that wait and the pieces of an expression not yet decided are records of the builder, in the builder's own arena, held from its root and let go with it;
+a finished record is made once, in the arena of the graph being built. No second tree of the text is made.
 
 **1. What must be known before a record is written.** Its cells' count and its kind. A list, an Array without extent, a group: the count is known at the close, so the record is made
 then, after its elements (the Reader already keeps a place for an open list, `ReadState\hold`); each element's `parent` is set by one write at that moment. A cell the builder

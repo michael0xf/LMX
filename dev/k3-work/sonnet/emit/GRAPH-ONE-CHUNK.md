@@ -21,7 +21,8 @@ the size. At success the chunk goes to the graph's arena and the new spellings a
 
 **The first part measured** (`apply_one_chunk.py` over 233M, the builder unchanged, 29 December, one run each; helper): generations equal, 5/5 cases, 0 dead rows. Sealed chain 388 chunks → 13: one
 chunk with every record and every Structure's cells, and the same 12 chunks of their own for what is over 64 KiB (17.2 MB, the grown tables' storages; none of it is a record of the graph).
-Start 13 208 → 13 222 M instructions; peak 101 076 → 101 488 KiB; resident at `arena_launch` 47 436 → 47 904 KiB. Not run: the whole table, Windows, macOS.
+Start 13 208 → 13 222 M instructions; peak 101 076 → 101 488 KiB; resident at `arena_launch` 47 436 → 47 904 KiB. The "before" of these three is the tool of 233J with
+`apply_shadow_hide`, not 233M without the change: the differences include 233K to 233M and do not single out the chunk (the count of chunks does). Not run: the whole table, Windows, macOS.
 
 **Where it is found.** `arena\graph_base` holds the bytes of the graph's chunk (0 where the reserve failed or there was none), set once at the start (speed asked for a field). The chunk is
 the sealed chain's last one; `eternal_first` is a large object's chunk, not the graph's.

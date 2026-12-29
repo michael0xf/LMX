@@ -1,5 +1,0 @@
-# name	text	dangerous	action	reason
-slot	entry :@@ slot	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
-state	slot :@@ state\walk\slot	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
-form	slot :@@ form\slot	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name
-state	slot :@@ state\walk\slot	yes	not-same-parent	no ancestor of the naming line stands on the level of a later declaration of the name

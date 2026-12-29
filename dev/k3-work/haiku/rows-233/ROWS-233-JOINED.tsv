@@ -1,0 +1,119 @@
+name	file	entry	expected	note	source	line
+array_to_c	array_to_c.lm2	ArrayToC\run	refused:15	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator	mac-haiku	10
+call_result_by_position	call_result_by_position.lm2	CallResultByPosition\run	refused:11	an extra argument would give T by position: refused into errors	mac-haiku	14
+call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	refused:11	no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors	mac-haiku	16
+group_bare_name	group_bare_name.lm2	GroupTypeBareName\run	refused:11	a bare name of a member of a type group: refused at translation	mac-haiku	20
+group_bool	group_bool.lm2	GroupTypeBool\run	0	dense group of bool: two members read, one written and read back, a second group of bool, length 2	mac-haiku	21
+group_char	group_char.lm2	GroupTypeChar\run	0	dense group of char: two members read, one written and read back, a second group of char, length 2	mac-haiku	22
+group_contiguous	group_contiguous.lm2	GroupTypeContiguous\run	0	dense group of int: the address of a, indexed by 1, is b (8): the members are contiguous	mac-haiku	23
+group_double	group_double.lm2	GroupTypeDouble\run	0	dense group of double: two members read, one written and read back, a second group of double, length 2	mac-haiku	24
+group_float	group_float.lm2	GroupTypeFloat\run	0	dense group of float: two members read, one written and read back, a second group of float, length 2	mac-haiku	25
+group_int	group_int.lm2	GroupTypeInt\run	0	dense group of int: two members read, one written and read back, a second group of int, length 2	mac-haiku	26
+group_int64_t	group_int64_t.lm2	GroupTypeInt64T\run	0	dense group of int64_t: two members read, one written and read back, a second group of int64_t, length 2	mac-haiku	27
+group_local_char_string	group_local_char_string.lm2	GroupLocalCharString\run	0	a local @char string group in a method: its members are read by index	mac-haiku	28
+group_local_int	group_local_int.lm2	GroupLocalInt\run	0	a local dense group of int in a method: two members read, one written and read back	mac-haiku	29
+group_local_size_t_while	group_local_size_t_while.lm2	GroupLocalSizeTWhile\run	0	a size_t group inside while: it starts again on each pass of the loop	mac-haiku	30
+group_local_two_groups	group_local_two_groups.lm2	GroupLocalTwoGroups\run	0	two local groups in one method: an int group and a size_t group	mac-haiku	31
+group_members	group_members.lm2	GroupMembers\run	0	dense group of int, hand-built: Array record of int [2] = 7, 8 from Arrays create; names a and b bound to the element addresses (Names bind and lookup); held 7 and 8, length 2, step sizeof(int); Builder value not called	mac-haiku	32
+group_mixed	group_mixed.lm2	GroupTypeMixed\run	0	dense group of int with one value: a and b have no value and are not read; S\int\c is 1	mac-haiku	33
+group_predicate	group_predicate.lm2	GroupPredicate\run	0	dense group gate Builder arena_slot_to_int dense_group: four checks (no names, both element names, the record as a whole, a second dense Array with no names); needs the examples uncommitted dense_group	mac-haiku	34
+group_size_t	group_size_t.lm2	GroupTypeSizeT\run	0	dense group of size_t: two members read, one written and read back, a second group of size_t, length 2	mac-haiku	36
+group_uint8_t	group_uint8_t.lm2	GroupTypeUint8T\run	0	dense group of uint8_t: two members read, one written and read back, a second group of uint8_t, length 2	mac-haiku	37
+signature_root_call	signature_root_call.lm2	SignatureRootCall\run	refused:15	a call through a variable of the root (e085 as written): not written yet, said by the translator	mac-haiku	49
+book_guide792_sumptr	../programs/book_guide792_sumptr.lm2	BOOK_GUIDE792_SUMPTR\run	55	examples: the block of the book, the answer its text tells	mac-haiku	399
+big_numeral_is_bigint	../programs/big_numeral_is_bigint.lm2	BigNumeral\run	0	packages: number; a whole number past 2^64 with no place is a bigint	mac-haiku	643
+o69a	o69a.lm2	Probe\run	1	book o-types0069/01a	mac-haiku	880
+o69b	o69b.lm2	Probe\run	0	book o-types0069/01b	mac-haiku	881
+s56d	s56d.lm2	Probe\run	99	book s0056/01d	mac-haiku	882
+s56a	s56a.lm2	Probe\run	1	book s0056/03a	mac-haiku	883
+s56b	s56b.lm2	Probe\run	99	book s0056/03b	mac-haiku	884
+s2148	s2148.lm2	Probe\run	99	book s2148/01b	mac-haiku	885
+s3020a	s3020a.lm2	Probe\run	11	book s3020/01a	mac-haiku	886
+s3020b	s3020b.lm2	Probe\run	10	book s3020/01b	mac-haiku	887
+import_sys_star	import_sys_star.lm2	ImportSysStar\run	0	import: sys.platform.* puts the members of sys\platform under their bare names	mac-haiku	965
+ww_type	ww_type.lm2	WwType\run	0	p	mac-haiku	976
+ww_late	ww_late.lm2	WwTypeC\run	0	p	mac-haiku	977
+root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides	coder	48
+root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides	coder	49
+conv_retarget_run	conv_retarget_run.lm2	Probe\run	70	run road	haiku-conv	2
+conv_retarget_letter	conv_retarget_letter.lm2	BookDriver\start	60	letter road	haiku-conv	3
+conv_add_row_run	conv_add_row_run.lm2	Probe\run	1	run road	haiku-conv	4
+conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road	haiku-conv	5
+conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road	haiku-conv	6
+conv_replace_row_letter	conv_replace_row_letter.lm2	BookDriver\start	60	letter road	haiku-conv	7
+conv_remove_int_double_run	conv_remove_int_double_run.lm2	Probe\run	70	run road	haiku-conv	8
+conv_remove_int_double_letter	conv_remove_int_double_letter.lm2	BookDriver\start	70	letter road	haiku-conv	9
+conv_child_at_creation_run	conv_child_at_creation_run.lm2	Probe\run	70	run road	haiku-conv	10
+conv_child_at_creation_letter	conv_child_at_creation_letter.lm2	BookDriver\start	30	letter road	haiku-conv	11
+conv_later_change_run	conv_later_change_run.lm2	Probe\run	70	run road	haiku-conv	12
+conv_later_change_letter	conv_later_change_letter.lm2	BookDriver\start	60	letter road	haiku-conv	13
+common_types_run	common_types_run.lm2	Probe\run	1	run road	haiku-conv	14
+common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road	haiku-conv	15
+probe1_field_path_run	probe1_field_path_run.lm2	Probe\run	1	run road	haiku-conv	16
+probe1_field_path_letter	probe1_field_path_letter.lm2	BookDriver\start	1	letter road	haiku-conv	17
+probe3_local_path_run	probe3_local_path_run.lm2	Probe\run	1	run road	haiku-conv	18
+probe3_local_path_letter	probe3_local_path_letter.lm2	BookDriver\start	1	letter road	haiku-conv	19
+book_118_letter	../programs/book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.	haiku-book	3
+book_118_run	../programs/book_118_run.lm2	Probe\run	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.	haiku-book	4
+book_119_letter	../programs/book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy.	haiku-book	5
+book_120_run	../programs/book_120_run.lm2	Probe\run	76	book 120 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, 0)` removes the parent link.	haiku-book	6
+book_121_letter	../programs/book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.	haiku-book	7
+book_122_letter	../programs/book_122_letter.lm2	-	126	book 122 (13.6 — html/LMX_semantics.en.md:2403): Every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants.	haiku-book	8
+book_123_letter	../programs/book_123_letter.lm2	-	76	book 123 (13.6 — html/LMX_semantics.en.md:2405): The `moveField` method moves an existing Structure to a selected element of the destination parent.	haiku-book	9
+book_124_letter	../programs/book_124_letter.lm2	-	106	book 124 (13.6 — html/LMX_semantics.en.md:2405): It stores the Structure's address in that element, changes its `parent`, and empties its former slot.	haiku-book	10
+book_125_letter	../programs/book_125_letter.lm2	-	137	book 125 (13.6 — html/LMX_semantics.en.md:2405): The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent.	haiku-book	11
+book_126_letter	../programs/book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.	haiku-book	12
+book_126_run	../programs/book_126_run.lm2	Probe\run	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.	haiku-book	13
+book_127_letter	../programs/book_127_letter.lm2	-	142	book 127 (13.6 — html/LMX_semantics.en.md:2407): Deep merge sets new parent links through its shared map.	haiku-book	14
+book_128_letter	../programs/book_128_letter.lm2	-	88	book 128 (13.6 — html/LMX_semantics.en.md:2409): Changing `parent` and moving a field affect different parts of that representation, so a move updates both consistently.	haiku-book	15
+book_20_letter	../programs/book_20_letter.lm2	-	126	book 20 (9.3 — html/LMX_semantics.en.md:1659): For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	haiku-book	16
+book_21_letter	../programs/book_21_letter.lm2	-	126	book 21 (9.3 — html/LMX_semantics.en.md:1659): `const: immutable` combines both protections.	haiku-book	17
+book_22_letter	../programs/book_22_letter.lm2	-	102	book 22 (9.3 — html/LMX_semantics.en.md:1659): The modifier remains in the graph, for example on the path `D\const\Inner`.	haiku-book	18
+book_22_run	../programs/book_22_run.lm2	Probe\run	102	book 22 (9.3 — html/LMX_semantics.en.md:1659): The modifier remains in the graph, for example on the path `D\const\Inner`.	haiku-book	19
+book_23_letter	../programs/book_23_letter.lm2	-	210	book 23 (9.3 — html/LMX_semantics.en.md:1663): `immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.	haiku-book	20
+book_23_run	../programs/book_23_run.lm2	Probe\run	210	book 23 (9.3 — html/LMX_semantics.en.md:1663): `immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.	haiku-book	21
+book_24_letter	../programs/book_24_letter.lm2	-	193	book 24 (9.3 — html/LMX_semantics.en.md:1663): All references preserve its identity; qualification does not create a copy.	haiku-book	22
+book_25_letter	../programs/book_25_letter.lm2	-	219	book 25 (9.3 — html/LMX_semantics.en.md:1663): An immutable external-resource descriptor does not prevent changes to the external resource itself.	haiku-book	23
+book_25_run	../programs/book_25_run.lm2	Probe\run	219	book 25 (9.3 — html/LMX_semantics.en.md:1663): An immutable external-resource descriptor does not prevent changes to the external resource itself.	haiku-book	24
+book_28_letter	../programs/book_28_letter.lm2	-	150	book 28 (9.3 — html/LMX_semantics.en.md:1665): An existing immutable value retains protection; `immutable: Existing` does not make a published mutable Structure immutable merely by changing a mark.	haiku-book	25
+book_28_run	../programs/book_28_run.lm2	Probe\run	150	book 28 (9.3 — html/LMX_semantics.en.md:1665): An existing immutable value retains protection; `immutable: Existing` does not make a published mutable Structure immutable merely by changing a mark.	haiku-book	26
+book_31_letter	../programs/book_31_letter.lm2	-	177	book 31 (9.3 — html/LMX_semantics.en.md:1676): Primitives and methods are leaves of the parent topology.	haiku-book	27
+book_31_run	../programs/book_31_run.lm2	Probe\run	177	book 31 (9.3 — html/LMX_semantics.en.md:1676): Primitives and methods are leaves of the parent topology.	haiku-book	28
+book_32_run	../programs/book_32_run.lm2	Probe\run	47	book 32 (9.3 — html/LMX_semantics.en.md:1676): Data already stored in a method must meet the immutable requirement; inspecting CODE creates no future locals or results.	haiku-book	29
+book_34_run	../programs/book_34_run.lm2	Probe\run	36	book 34 (9.3 — html/LMX_semantics.en.md:1676): An immutable Array follows Array construction rules.	haiku-book	30
+book_35_letter	../programs/book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.	haiku-book	31
+book_36_letter	../programs/book_36_letter.lm2	-	26	book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.	haiku-book	32
+book_36_run	../programs/book_36_run.lm2	Probe\run	26	book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.	haiku-book	33
+book_38_letter	../programs/book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.	haiku-book	34
+book_40_letter	../programs/book_40_letter.lm2	-	68	book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.	haiku-book	35
+book_40_run	../programs/book_40_run.lm2	Probe\run	68	book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.	haiku-book	36
+book_51_letter	../programs/book_51_letter.lm2	-	73	book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.	haiku-book	37
+book_51_run	../programs/book_51_run.lm2	Probe\run	73	book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.	haiku-book	38
+book_53_letter	../programs/book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.	haiku-book	39
+book_85_letter	../programs/book_85_letter.lm2	-	158	book 85 (11.3 — html/LMX_semantics.en.md:2005): An Array instance arises under the common place-filling rules.	haiku-book	40
+book_86_letter	../programs/book_86_letter.lm2	-	154	book 86 (11.3 — html/LMX_semantics.en.md:2005): A supplied actual replaces its own default; an unused default is not evaluated.	haiku-book	41
+book_87_letter	../programs/book_87_letter.lm2	-	181	book 87 (11.3 — html/LMX_semantics.en.md:2005): A computed type first receives a description in the frame’s local type descriptor.	haiku-book	42
+book_88_letter	../programs/book_88_letter.lm2	-	203	book 88 (11.3 — html/LMX_semantics.en.md:2007): Declaring a pointer creates its place and required type descriptions, not a target Array instance.	haiku-book	43
+book_89_letter	../programs/book_89_letter.lm2	-	218	book 89 (11.3 — html/LMX_semantics.en.md:2007): Ready static primitive, pointer and Array descriptions are shared across the process.	haiku-book	44
+book_90_letter	../programs/book_90_letter.lm2	-	221	book 90 (11.3 — html/LMX_semantics.en.md:2009): A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor.	haiku-book	45
+book_91_letter	../programs/book_91_letter.lm2	-	187	book 91 (11.3 — html/LMX_semantics.en.md:2009): It is itself a Structure checked through `satisfies`; equal computed extents do not require equal local-description addresses.	haiku-book	46
+mf01_moveField_compiled	mf01.lm2	MF01\run	0	the moveField test (kernel-3 tests, mf01.lm2)	haiku-book	47
+book_122_run	../programs/book_122_run.lm2	Probe\run	16	book 122 (13.6 — html/LMX_semantics.en.md:2403): every mode refuses a parent that is Struct itself or one of its descendants; expected 16: run.err says "a change of the parent that would make a Structure its own ancestor" and nothing catches it (opus's rule: the implicit failure exit)	haiku-book	49
+book_37_run	../programs/book_37_run.lm2	Probe\run	57	book 37 (9.3.2 :1680, rewritten): failure publishes no partial result, earlier writes are not rolled back, the ordinary catch: interpreter takes it; expected 56 + 1 = 57; the immutable construction itself is not written (uncertain)	haiku-book	50
+book_37_letter	../programs/book_37_letter.lm2	-	57	book 37, letter twin of the rewritten program	haiku-book	51
+ret_arr	ret_arr_run.lm2	Probe\run	7		haiku-type	2
+ret_arr	ret_arr_letter.lm2	BookDriver\start	7		haiku-type	3
+ret_arr3	ret_arr3_run.lm2	Probe\run	7		haiku-type	4
+ret_arr3	ret_arr3_letter.lm2	BookDriver\start	7		haiku-type	5
+decl_arr	decl_arr_run.lm2	Probe\run	0		haiku-type	6
+decl_arr	decl_arr_letter.lm2	BookDriver\start	0		haiku-type	7
+input_arr	input_arr_run.lm2	Probe\run	3		haiku-type	8
+input_arr	input_arr_letter.lm2	BookDriver\start	3		haiku-type	9
+post_index	post_index_run.lm2	Probe\run	7		haiku-type	10
+post_index	post_index_letter.lm2	BookDriver\start	7		haiku-type	11
+post_var	post_var_run.lm2	Probe\run	9		haiku-type	12
+post_var	post_var_letter.lm2	BookDriver\start	9		haiku-type	13
+post_xs	post_xs_run.lm2	Probe\run	5		haiku-type	14
+post_xs	post_xs_letter.lm2	BookDriver\start	5		haiku-type	15
+prefix_plus	prefix_plus_run.lm2	Probe\run	15		haiku-type	16
+prefix_plus	prefix_plus_letter.lm2	BookDriver\start	15		haiku-type	17

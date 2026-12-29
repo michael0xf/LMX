@@ -1,0 +1,22 @@
+# Свёртка имён констант в построителе (`const: B :int 5` и `a :int B` → готовое {int 5} при построении). Черновики и замыслы: dev/k3-actors, dev/k3-work, lmx-dev/redesign, review/astra, old/kernel-2. Ядро — lmx-dev/kernel-3. Вывод: готового замысла свёртки имён в построителе не найдено; в ядре свёртка только чисел (fold.lm2); имена констант ищутся переводчиком (walk.lm2 constant:), приёмка проверяет значения, но не построение {int 5} по имени.
+раздел	файл:строка	что делает	состояние / чьё слово
+а) черновики	dev/k3-actors/haiku/MODULES-20261218.md:46	fold.lm2 — «The fold of the one-pass reader»: свёртка числовых выражений без имён	в ядре (fold.lm2:1–8 — комментарий по CORE 2.1; имена констант не свёртываются)	в ядре
+а) черновики	dev/k3-actors/fable/THE-START-20261224.md:612–625	«Kernel constants read by the server's own text (fifth)»: константа ядра переносится в собственный продукт как часть графа ядра; это не свёртка имён, а перенос значения при трансляции	решение (ruled, D mine); условие «Only a READ of the value»	черновик/решение, в ядре не сделано
+а) черновики	lmx-dev/redesign/sonnet/stage-0/DISPOSITIONS.tsv:59 (G24)	«Свёртка константного выражения счёта и размера при трансляции»	discarded (сняты: M67–M73, раздел types)	снято
+а) черновики	dev/k3-actors/fable/LOCAL-ARRAY-STORAGE-20261226.md:113–114	константа — значение в коде скомпилированного метода; константный индекс сворачивает C-компилятор	описано как факт C, не построитель	черновик-наблюдение
+б) в ядре	lmx-dev/kernel-3/kernel/fold.lm2:1–8	Reader folds known numbers (CORE 2.1): `x :int (2 + 2)` → {int 4}; имена не разрешаются	в ядре, числа только	в ядре (числа)
+б) в ядре	lmx-dev/kernel-3/kernel/walk.lm2:1960–1963 (constant:)	переводчик ищет имя под `const:` в индексе держателя источника (для копирования и связывания), значение не сворачивает	в ядре; не свёртка	в ядре (поиск, не свёртка)
+б) в ядре	lmx-dev/kernel-3/kernel/walk.lm2:1884, 2220–2222	import: открывает корневые константные объявления; «a constant that an import of the group … exposes»	в ядре (открытие имени, не его значение)	в ядре (открытие)
+б) в ядре	lmx-dev/kernel-3/kernel/static.lm2:19	Static: «a value, or a constant expression»; без имён констант	в ядре; что именно свёртывается — не проверено	в ядре (частично)
+б) в ядре	lmx-dev/kernel-3/kernel/interpreter.lm2	имён констант, сворачиваемых при построении, не найдено	—	нет
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:1821 rule_s1653_01b (program lmx-dev/kernel-3/programs/rules/s1653_01b.lm2)	`const: a :int 5` в D; read: `a + 1`; Probe: `D\read() + k - 9`	ожидание 0 (сумма 6+3-9=0); «it can use 5 directly»	строка есть; не проверяет, сворачивается ли `a` в построении
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:1993 rule_g0945_01a (LMX_grammar.en.md:945)	constant count known at build: `[2 * 3]int` extent 6; `[n]T` for variable n	ожидание 0	размер из числовой константы; имя — нет
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:505 sizeof_array	constant extents; open extent by length; written Array TYPE	ожидание 0	размеры, не имена
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:563 power_fold_constants	** of written numbers needs no library	ожидание 0	свёртка чисел
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:1420–1421 const_read_pointer / const_read_member	константный указатель корня читается; поле через константный указатель	ожидание 0	const как значение поля — читается, не сворачивается
+в) приёмка	tools/lmx_dev/acceptance_cases.tsv:3372 L12_const_letters (programs/const_letters.lm2:6)	константное поле π в группе с греческим именем	ожидание 6	const-поле — значение не указано
+в) приёмка	tests/static-reference.txt:5718	`const: K :int 6`; `const: L :int K + 1`; эталонный текст listing: `L<int>`	эталонный текст (не строка приёмки)	`const: L :int K + 1` — имя в значении: в тексте, не в приёмке
+в) приёмка	`const: A :int B + 1` и размер `[N]int` с именованной константой	строки приёмки не найдено	—	нет
+г) слова автора	html/LMX_semantics.ru.md:207 (en 207; spec en 685)	«Числовая константа под const с уже готовой записью тоже известна построителю»	книга (нормативный текст, не слово автора)	описано в книге
+г) слова автора	journal 2026-10-12.md:37 (quotes-trust, author)	«`const` защищает привязку, -- то есть const -- очевидно не обязательное условие»	автор, 12 октября 2026	о смысле const, не о свёртке
+г) слова автора	journal 2026-12-03-grammar-graph-methods.md:35 (quotes-trust)	«const бессмысленно писать объявлению структур которое и так const в кадре…»	автор, 3 декабря 2026	о смысле const у структур

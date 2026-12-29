@@ -1,0 +1,40 @@
+# the same through the address of an element
+Box:
+    n :int 5
+    addition:
+        k :int 4
+        a :int
+        b :int
+        return: int
+        add:
+            return: a * 10 + b
+    ---
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        return: (@(Xs\row[0]))\addition\a
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,76 @@
+# the source of an `each:` closes a turn: a collection stands between the making of the loop's own names and their use (the judge of item 71)
+include: "<stdio.h>"
+Seen:
+    before :int -1
+    after :int -1
+    junk :int -1
+EachOverTurn:
+    import: @layout
+    int_to_int:
+        x :int
+        return: int
+        passes:
+            item :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            # nothing here keeps what it asks for: a local of an interpreted method is a root, and a word written in this text is kept by the text
+            other :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
+            other[0] := 'e'
+            other[1] := 'a'
+            other[2] := 'c'
+            other[3] := 'h'
+            other[4] := ':'
+            other[5] := 'a'
+            other[6] := 't'
+            Seen\before := (cast: (int) (Names\arena_bytes_count\find(arena other 7U) != 0))
+            other[4] := 'q'
+            Seen\junk := (cast: (int) (Names\arena_bytes_count\intern(arena other 7U) != 0)) * 10
+            status :int Collection\arena_thread\collect(arena item)
+            Seen\junk := Seen\junk + (cast: (int) (Names\arena_bytes_count\find(arena other 7U) != 0)) + 100 * status
+            other[4] := ':'
+            Seen\after := (cast: (int) (Names\arena_bytes_count\find(arena other 7U) != 0))
+            Memory\address\free(other)
+            # what was swept is given out again
+            at :int 0
+            word :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
+            while: at < 400
+                word[0] := 'w'
+                word[1] := (cast: (char) (48 + at / 1000))
+                word[2] := (cast: (char) (48 + (at / 100) % 10))
+                word[3] := (cast: (char) (48 + (at / 10) % 10))
+                word[4] := (cast: (char) (48 + at % 10))
+                word[5] := 'w'
+                word[6] := 'w'
+                if: Names\arena_bytes_count\intern(arena word 7U) = 0
+                    return: 9
+                at := at + 1
+            Memory\address\free(word)
+            return: x
+    ---
+    text_to_int:
+        text :@char
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: -1
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: rule != 0
+                Platform\text\line(rule)
+            if: flow != Interpreter\flows\returned
+                return: -1
+            return: (cast: (int) value\magnitude)
+    return: int
+    run:
+        turned :int EachOverTurn\text_to_int\asked("Probe:\n    return: int\n    run:\n        numbers :[]int [3 5 7]\n        total :int 0\n        each: (item :int) numbers[EachOverTurn\\int_to_int\\passes(0):3]\n            total := total + item\n        return: total\n")
+        plain :int EachOverTurn\text_to_int\asked("Probe:\n    return: int\n    run:\n        numbers :[]int [3 5 7]\n        total :int 0\n        each: (item :int) numbers[0:3]\n            total := total + item\n        return: total\n")
+        c.printf("plain %d, with a turn in the source %d (15 and 15 are right)\n" plain turned)
+        c.printf("each:at before %d after %d, a word of nobody made and left %d\n" Seen\before Seen\after Seen\junk)
+        return: (cast: (int) (plain != 15 || turned != 15))

@@ -1,0 +1,8 @@
+group_input_name	../programs/group_input_name.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure	an input of a group behind a pointer is no place to read
+group_input_name_letter	../programs/group_input_name_letter.lm2	-	126	an input of a group behind a pointer is no place to read; the interpreter, by a letter
+group_input_element	../programs/group_input_element.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure	the same through an element of an Array
+group_input_element_letter	../programs/group_input_element_letter.lm2	-	126	the same through an element of an Array; the interpreter, by a letter
+group_input_address	../programs/group_input_address.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure	the same through the address of an element
+group_input_address_letter	../programs/group_input_address_letter.lm2	-	126	the same through the address of an element; the interpreter, by a letter
+group_input_valued	../programs/group_input_valued.lm2	Probe\run	4	a field with a value in the same group is read
+group_input_valued_letter	../programs/group_input_valued_letter.lm2	-	4	a field with a value in the same group is read; the interpreter, by a letter

@@ -1,0 +1,47 @@
+# a failure in compiled code called by the interpreter leaps to a guard of compiled code below the run: how many runs stand in the arena afterwards (0 is right)
+include: "<stdio.h>"
+LeapOverRun:
+    import: @layout
+    Rows:
+        row :[]int [1 2 3]
+    ---
+    int_to_int:
+        i :int
+        return: int
+        fails:
+            return: LeapOverRun\Rows\row[i]
+    ---
+    text_to_int:
+        text :@char
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: -1
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: rule != 0
+                Platform\text\line(rule)
+            return: flow
+    char_to_int:
+        words :@char
+        return: int
+        guarded:
+            catch:
+                interpreter:
+                    return: 100
+            flow :int LeapOverRun\text_to_int\asked(words)
+            return: flow
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        got :int LeapOverRun\char_to_int\guarded("Probe:\n    return: int\n    run:\n        return: LeapOverRun\\int_to_int\\fails(9)\n")
+        c.printf("answer %d (100 is the catch), runs that stand %d\n" got arena\interpreted)
+        return: arena\interpreted

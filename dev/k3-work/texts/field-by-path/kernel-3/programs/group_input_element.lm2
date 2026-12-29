@@ -1,0 +1,18 @@
+# the same through an element of an Array
+Box:
+    n :int 5
+    addition:
+        k :int 4
+        a :int
+        b :int
+        return: int
+        add:
+            return: a * 10 + b
+    ---
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]\addition\a
+end: Probe

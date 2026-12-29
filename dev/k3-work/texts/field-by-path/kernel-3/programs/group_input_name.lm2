@@ -1,0 +1,19 @@
+# an input of a group behind a pointer is no place to read
+Box:
+    n :int 5
+    addition:
+        k :int 4
+        a :int
+        b :int
+        return: int
+        add:
+            return: a * 10 + b
+    ---
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        p :@Box @Box
+        return: p\addition\a
+end: Probe

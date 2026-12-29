@@ -1,0 +1,112 @@
+file	line	call	method_segment	input	input_type	group	kind	code
+lmx-dev/kernel-3/tests/piece_call.lm2	472	PieceCall\pair\three	pair		неясно	(item :int PieceCall\numbers\next())	неясно	PieceCall\pair\three(iteration := (item :int PieceCall\numbers\next()), body := (doubled :int item, doubled *= 2, named_sum += doubled))
+lmx-dev/kernel-3/tests/group_values_interpreted.lm2	26	Receive\count	Receive	items	PTR	(1 2)	а	if: Receive\count((1 2) 4) != 24
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	40	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	43	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	46	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	49	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	52	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	55	InterpreterCalledPointer\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return:
+lmx-dev/kernel-3/tests/interpreter_book.lm2	85	InterpreterBook\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterBook\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lh
+lmx-dev/kernel-3/tests/interpreter_signature_field.lm2	41	InterpreterSignatureField\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        
+lmx-dev/kernel-3/tests/interpreter_signature_field.lm2	45	InterpreterSignatureField\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        
+lmx-dev/kernel-3/tests/interpreter_signature_field.lm2	49	InterpreterSignatureField\text_expected\gives	text_expected	words	PTR	(int: a b; return: int)	б+неясно	if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        
+lmx-dev/kernel-3/tests/group_values.lm2	27	Receive\count	Receive	items	PTR	(1 2)	а	if: Receive\count((1 2) 4) != 24
+lmx-dev/kernel-3/tests/fold_random.lm2	891	kept\check	check		неясно	(3 - 3)	неясно	differs := differs + kept\check(arena, "const: a :int 7\na / (3 - 3)")
+lmx-dev/kernel-3/tests/interpreter_signatures.lm2	69	InterpreterSignatures\text_expected\gives	text_expected	words	PTR	(a :int; b :int; return: int)	б+неясно	if: InterpreterSignatures\text_expected\gives("S :: (a :int; b :int; return: int)\nmain:\n    return: int\n    run:\n        op :@S 0\n        return: op(1, 2)\
+lmx-dev/kernel-3/programs/inner_declaration_read_after.lm2	10	Read\value	value		неясно	(v :int 2)	неясно	return: Read\value(1 + (v :int 2) + 3) + v
+lmx-dev/kernel-3/programs/inner_every_call_named_letter.lm2	10	F\value	value		неясно	(w :int 2)	неясно	r :int F\value(x := 1 + (w :int 2))
+lmx-dev/kernel-3/programs/inner_declaration_s0599_01b.lm2	9	Read\value	value		неясно	(v :int 5)	неясно	return: Read\value(1 + (v :int 5) + 3)
+lmx-dev/kernel-3/programs/inner_declaration_s0599_01a.lm2	9	Read\value	value		неясно	(v :int 2)	неясно	return: Read\value(1 + (v :int 2) + 3)
+lmx-dev/kernel-3/programs/inner_every_call_named.lm2	10	F\value	value		неясно	(w :int 2)	неясно	r :int F\value(x := 1 + (w :int 2))
+lmx-dev/kernel-3/programs/inner_declaration_s0599_01b_letter.lm2	9	Read\value	value		неясно	(v :int 5)	неясно	return: Read\value(1 + (v :int 5) + 3)
+lmx-dev/kernel-3/programs/inner_declaration_s0599_01a_letter.lm2	9	Read\value	value		неясно	(v :int 2)	неясно	return: Read\value(1 + (v :int 2) + 3)
+lmx-dev/kernel-3/programs/inner_declaration_read_after_letter.lm2	10	Read\value	value		неясно	(v :int 2)	неясно	return: Read\value(1 + (v :int 2) + 3) + v
+lmx-dev/kernel-3/kernel/native_thunks.lm2	364	LowerOut\text_word_to_int\add	add		неясно	(actuals :@@; result :@; failure :@; entry :@; graph :@)	неясно	if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@; graph :@) int\nfnptr: lm_native_fn () void
+lmx-dev/kernel-3/kernel/unit.lm2	470	LowerOut\text_word_to_int\add	add		неясно	(context :@; failure :@size_t)	неясно	if: outcome = 0 && declarations != 0 && state\piece_calls != 0 && LowerOut\text_word_to_int\add(declarations "fnptr: lm_piece (context :@; failure :@size_t) int
+docs/runtime_server/sljit/check/dynamic.lm2	168	DynamicCheck\incoming\read	read		неясно	(x :int, return: int)	неясно	root :@KernelLmx DynamicCheck\incoming\read(arena "Op :: (x :int, return: int)\nApply:\n    f :@Op\n    g :@Op\n    n :int\n    return: int\n    run:\n        r
+docs/runtime_server/sljit/check/dynamic.lm2	265	DynamicCheck\incoming\read	read		неясно	(x :int, return: int)	неясно	root :@KernelLmx DynamicCheck\incoming\read(arena "Small :: (x :int, return: int)\nLarge :: (x :long, return: int)\nDouble:\n    x :int\n    return: int\n    ru
+docs/runtime_server/sljit/check/dynamic.lm2	265	DynamicCheck\incoming\read	read		неясно	(x :long, return: int)	неясно	root :@KernelLmx DynamicCheck\incoming\read(arena "Small :: (x :int, return: int)\nLarge :: (x :long, return: int)\nDouble:\n    x :int\n    return: int\n    ru
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	3152	copy	copy		неясно	(value :int 0)	неясно	position :@ (copy((value :int 0)))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10612	RxSelect\select	select		неясно	(2; 0)	неясно	@: mixed := (2; "abc"; 1.5), selected := RxSelect\select(mixed, (2; 0))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10699	FxSeqProbeEqualInts\check	check		неясно	(3; 6; 9)	неясно	FxSeqProbeEqualInts\check(mapped, (3; 6; 9))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10702	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(filtered, (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10707	FxSeqProbeEqualInts\check	check		неясно	(10; 9; 7; 4)	неясно	FxSeqProbeEqualInts\check(states, (10; 9; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10709	FxSeqProbeEqualInts\check	check		неясно	(1; 3; 5)	неясно	FxSeqProbeEqualInts\check(positions, (1; 3; 5))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10710	FxSeqProbeEqualInts\check	check		неясно	(5; 3; 1)	неясно	FxSeqProbeEqualInts\check(FxSeqRange\range(5, 0, -2), (5; 3; 1))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10712	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqSlice\slice(input 1 3), (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10713	FxSeqProbeEqualInts\check	check		неясно	(3; 2; 1)	неясно	FxSeqProbeEqualInts\check(FxSeqReverse\reverse(input), (3; 2; 1))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10714	FxSeqProbeEqualInts\check	check		неясно	(3; 1; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqSelect\select(input, (2; 0; 2)), (3; 1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10714	FxSeqSelect\select	select		неясно	(2; 0; 2)	неясно	FxSeqProbeEqualInts\check(FxSeqSelect\select(input, (2; 0; 2)), (3; 1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10715	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqOmit\omit(input, (1; 1)), (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10716	FxSeqProbeEqualInts\check	check		неясно	(3; 1; 2)	неясно	FxSeqProbeEqualInts\check(FxSeqReorder\reorder(input, (2; 0; 1)), (3; 1; 2))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10717	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqCompress\compress(input, (0; -2; 1)), (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10723	FxSeqProbeEqualInts\check	check		неясно	(1; 2; 3; 4; 5)	неясно	FxSeqProbeEqualInts\check(mixedConcat, (1; 2; 3; 4; 5))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10726	FxSeqProbeEqualInts\check	check		неясно	(1; 2; 3)	неясно	FxSeqProbeEqualInts\check(listed, (1; 2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10728	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 2)	неясно	FxSeqProbeEqualInts\check(flattened, (1; 1; 2; 2))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10735	FxSeqProbeEqualInts\check	check		неясно	(1; 2)	неясно	FxSeqProbeEqualInts\check(traversed\value, (1; 2))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10739	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(firstGroup\items, (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10741	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(columns[0], (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10742	FxSeqProbeEqualInts\check	check		неясно	(2; 4)	неясно	FxSeqProbeEqualInts\check(columns[1], (2; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10793	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10798	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4; 1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4; 1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10799	FxSeqInsert\insert	FxSeqInsert	values	PTR	(10; 20)	б+неясно	FxSeqInsert\insert(values, 0, (10; 20))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10801	FxSeqProbeEqualInts\check	check		неясно	(10; 20)	неясно	FxSeqProbeEqualInts\check(values, (10; 20))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10804	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 3; 4; 4)	неясно	FxSeqProbeEqualInts\check(overlap, (1; 1; 2; 3; 4; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10808	FxSeqSelect\select	select		неясно	(1; 0; 1)	неясно	selected := FxSeqSelect\select(source, (1; 0; 1))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10815	FxSeqProject\project	project		неясно	(0; 1)	неясно	copied :@ FxSeqProject\project(source, (0; 1))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10825	FxSeqSplice\splice	splice		неясно	(9; 8; 7)	неясно	@: alias := values, removed := FxSeqSplice\splice(values, 1, 3, (9; 8; 7))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10830	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(removed, (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10831	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10833	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10835	FxSeqProbeEqualInts\check	check		неясно	(200; 3)	неясно	FxSeqProbeEqualInts\check(removed, (200; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10839	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(oldMiddle, (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10840	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 3; 4; 4)	неясно	FxSeqProbeEqualInts\check(overlap, (1; 1; 2; 3; 4; 4))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10922	FxSeqProbeEqualInts\check	check		неясно	(1; 7; 2)	неясно	FxSeqProbeEqualInts\check(values, (1; 7; 2))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10924	FxSeqProbeEqualInts\check	check		неясно	(1; 7; 2)	неясно	FxSeqProbeEqualInts\check(entire, (1; 7; 2))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10939	FxSeqSplice\splice	splice		неясно	(7; "bad")	неясно	FxSeqSplice\splice(values, 0, 2, (7; "bad"))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11036	FxSeqProbeEqualInts\check	check		неясно	(19; 56)	неясно	FxSeqProbeEqualInts\check(totals, (19; 56))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11041	FxSeqProbeEqualInts\check	check		неясно	(30; 60; 90)	неясно	FxSeqProbeEqualInts\check(scaled, (30; 60; 90))
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11045	FxSeqProbeEqualInts\check	check		неясно	(8; 17)	неясно	FxSeqProbeEqualInts\check(paired, (8; 17))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	83	FxSeqProbeEqualInts\check	check		неясно	(3; 6; 9)	неясно	FxSeqProbeEqualInts\check(mapped, (3; 6; 9))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	86	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(filtered, (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	91	FxSeqProbeEqualInts\check	check		неясно	(10; 9; 7; 4)	неясно	FxSeqProbeEqualInts\check(states, (10; 9; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	93	FxSeqProbeEqualInts\check	check		неясно	(1; 3; 5)	неясно	FxSeqProbeEqualInts\check(positions, (1; 3; 5))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	94	FxSeqProbeEqualInts\check	check		неясно	(5; 3; 1)	неясно	FxSeqProbeEqualInts\check(FxSeqRange\range(5, 0, -2), (5; 3; 1))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	96	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqSlice\slice(input 1 3), (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	97	FxSeqProbeEqualInts\check	check		неясно	(3; 2; 1)	неясно	FxSeqProbeEqualInts\check(FxSeqReverse\reverse(input), (3; 2; 1))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	98	FxSeqProbeEqualInts\check	check		неясно	(3; 1; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqSelect\select(input, (2; 0; 2)), (3; 1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	98	FxSeqSelect\select	select		неясно	(2; 0; 2)	неясно	FxSeqProbeEqualInts\check(FxSeqSelect\select(input, (2; 0; 2)), (3; 1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	99	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqOmit\omit(input, (1; 1)), (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	100	FxSeqProbeEqualInts\check	check		неясно	(3; 1; 2)	неясно	FxSeqProbeEqualInts\check(FxSeqReorder\reorder(input, (2; 0; 1)), (3; 1; 2))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	101	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(FxSeqCompress\compress(input, (0; -2; 1)), (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	107	FxSeqProbeEqualInts\check	check		неясно	(1; 2; 3; 4; 5)	неясно	FxSeqProbeEqualInts\check(mixedConcat, (1; 2; 3; 4; 5))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	110	FxSeqProbeEqualInts\check	check		неясно	(1; 2; 3)	неясно	FxSeqProbeEqualInts\check(listed, (1; 2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	111	FxSeqBind\bind	bind		неясно	(1; 2)	неясно	flattened :@ FxSeqBind\bind((1; 2), @(FxSeqProbeDuplicate\run))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	112	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 2)	неясно	FxSeqProbeEqualInts\check(flattened, (1; 1; 2; 2))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	119	FxSeqProbeEqualInts\check	check		неясно	(1; 2)	неясно	FxSeqProbeEqualInts\check(traversed\value, (1; 2))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	123	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(firstGroup\items, (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	125	FxSeqProbeEqualInts\check	check		неясно	(1; 3)	неясно	FxSeqProbeEqualInts\check(columns[0], (1; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	126	FxSeqProbeEqualInts\check	check		неясно	(2; 4)	неясно	FxSeqProbeEqualInts\check(columns[1], (2; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	177	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	182	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4; 1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4; 1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	183	FxSeqInsert\insert	FxSeqInsert	values	PTR	(10; 20)	б+неясно	FxSeqInsert\insert(values, 0, (10; 20))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	185	FxSeqProbeEqualInts\check	check		неясно	(10; 20)	неясно	FxSeqProbeEqualInts\check(values, (10; 20))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	188	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 3; 4; 4)	неясно	FxSeqProbeEqualInts\check(overlap, (1; 1; 2; 3; 4; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	192	FxSeqSelect\select	select		неясно	(1; 0; 1)	неясно	selected := FxSeqSelect\select(source, (1; 0; 1))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	199	FxSeqProject\project	project		неясно	(0; 1)	неясно	copied :@ FxSeqProject\project(source, (0; 1))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	209	FxSeqSplice\splice	splice		неясно	(9; 8; 7)	неясно	@: alias := values, removed := FxSeqSplice\splice(values, 1, 3, (9; 8; 7))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	214	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(removed, (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	215	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	217	FxSeqProbeEqualInts\check	check		неясно	(1; 9; 8; 7; 4)	неясно	FxSeqProbeEqualInts\check(values, (1; 9; 8; 7; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	219	FxSeqProbeEqualInts\check	check		неясно	(200; 3)	неясно	FxSeqProbeEqualInts\check(removed, (200; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	223	FxSeqProbeEqualInts\check	check		неясно	(2; 3)	неясно	FxSeqProbeEqualInts\check(oldMiddle, (2; 3))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	224	FxSeqProbeEqualInts\check	check		неясно	(1; 1; 2; 3; 4; 4)	неясно	FxSeqProbeEqualInts\check(overlap, (1; 1; 2; 3; 4; 4))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	306	FxSeqProbeEqualInts\check	check		неясно	(1; 7; 2)	неясно	FxSeqProbeEqualInts\check(values, (1; 7; 2))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	308	FxSeqProbeEqualInts\check	check		неясно	(1; 7; 2)	неясно	FxSeqProbeEqualInts\check(entire, (1; 7; 2))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	323	FxSeqSplice\splice	splice		неясно	(7; "bad")	неясно	FxSeqSplice\splice(values, 0, 2, (7; "bad"))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	420	FxSeqProbeEqualInts\check	check		неясно	(19; 56)	неясно	FxSeqProbeEqualInts\check(totals, (19; 56))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	425	FxSeqProbeEqualInts\check	check		неясно	(30; 60; 90)	неясно	FxSeqProbeEqualInts\check(scaled, (30; 60; 90))
+docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	429	FxSeqProbeEqualInts\check	check		неясно	(8; 17)	неясно	FxSeqProbeEqualInts\check(paired, (8; 17))
+docs/spec/patterns/LMX_Fn_Receivers/examples/value_generic_examples.lmx	61	RxSelect\select	select		неясно	(2; 0)	неясно	@: mixed := (2; "abc"; 1.5), selected := RxSelect\select(mixed, (2; 0))
+docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx	94	copy	copy		неясно	(value :int 0)	неясно	position :@ (copy((value :int 0)))

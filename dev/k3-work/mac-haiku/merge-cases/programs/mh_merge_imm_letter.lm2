@@ -1,0 +1,38 @@
+# merge over an immutable branch (mac-haiku, 29 December 2026): the protection follows the branch through merge (book 3519; the form 14.3.2, line 2589)
+Top:
+    immutable:
+        Original:
+            n :int 7
+Replacement:
+    y :int 9
+Combined:
+    merge(@Top\immutable\Original @Replacement)
+Probe:
+    return: int
+    run:
+        Combined\n := 8
+        return: Top\immutable\Original\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()
+

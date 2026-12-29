@@ -1,0 +1,11 @@
+# case	test file	entry	expected exit	note
+ch09_satisfies_cached_t	../programs/ch09_satisfies_cached.lm2	Probe\run	1	ch09 9.1.3 (line 1513): a finished satisfies answer is cached
+ch09_satisfies_cached_l	../programs/ch09_satisfies_cached_letter.lm2	-	1	the same, letter road
+ch09_immutable_array_write_t	../programs/ch09_immutable_array_write.lm2	Probe\run	refused	ch09 9.3.2 (line 1660): immutable covers an Array with its descriptor and elements; the write is refused
+ch09_immutable_array_write_l	../programs/ch09_immutable_array_write_letter.lm2	-	refused	the same, letter road
+ch09_immutable_sys_resize_t	../programs/ch09_immutable_sys_resize.lm2	Probe\run	refused	ch09 9.3.2 (line 1660): sys.resize of a dynamic Array under immutable is refused
+ch09_immutable_sys_resize_l	../programs/ch09_immutable_sys_resize_letter.lm2	-	refused	the same, letter road
+ch09_immutable_existing_t	../programs/ch09_immutable_existing.lm2	Probe\run	5	ch09 9.3.2 (line 1662): immutable: Existing does not make a published mutable Structure immutable
+ch09_immutable_existing_l	../programs/ch09_immutable_existing_letter.lm2	-	5	the same, letter road
+ch09_immutable_identity_t	../programs/ch09_immutable_identity.lm2	Probe\run	0	ch09 9.3.2 (line 1660): every reference keeps the identity of an immutable Structure
+ch09_immutable_identity_l	../programs/ch09_immutable_identity_letter.lm2	-	0	the same, letter road

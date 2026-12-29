@@ -1,0 +1,46 @@
+# case	test file	entry	expected exit	note
+im_read	../programs/im_read.lm2	Probe\run	75	a value inside an immutable one is read through a pointer to it (LMX_semantics 9.3.2)
+im_read_letter	../programs/im_read_letter.lm2	-	75	a value inside an immutable one is read through a pointer to it (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_letter	../programs/im_write_letter.lm2	-	126	a write through a pointer into an immutable value is refused before the value changes (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_element_letter	../programs/im_write_element_letter.lm2	-	126	the same through a pointer to an element of an Array (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_moved_letter	../programs/im_write_moved_letter.lm2	-	126	a pointer to an element moved along its Array (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_compound_letter	../programs/im_write_compound_letter.lm2	-	126	a compound sign through a pointer (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_slice_letter	../programs/im_write_slice_letter.lm2	-	126	a slice of an Array under immutable takes no store (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_inside	../programs/im_write_inside.lm2	Probe\run	refused:11 the place is immutable: nothing writes it	the code of the immutable Structure writes its own field by a path (LMX_semantics 9.3.2)
+im_write_inside_letter	../programs/im_write_inside_letter.lm2	-	126	the code of the immutable Structure writes its own field by a path (LMX_semantics 9.3.2; the interpreter, by a letter)
+im_write_free	../programs/im_write_free.lm2	Probe\run	9	what stands beside the block is written as before (LMX_semantics 9.3.2)
+im_write_free_letter	../programs/im_write_free_letter.lm2	-	9	what stands beside the block is written as before (LMX_semantics 9.3.2; the interpreter, by a letter)
+immutable_address_structure	../programs/immutable_address_structure.lm2	Probe\run	7	the address of the immutable Structure is taken and read (LMX_semantics 9.3.2)
+immutable_address_structure_letter	../programs/immutable_address_structure_letter.lm2	-	7	the address of the immutable Structure is taken and read (LMX_semantics 9.3.2; the interpreter, by a letter)
+ch09_satisfies_cached_t	../programs/ch09_satisfies_cached.lm2	Probe\run	1	ch09 9.1.3 (line 1513): a finished satisfies answer is cached
+ch09_satisfies_cached_l	../programs/ch09_satisfies_cached_letter.lm2	-	1	the same, letter road
+ch09_immutable_array_write_t	../programs/ch09_immutable_array_write.lm2	Probe\run	refused	ch09 9.3.2 (line 1660): immutable covers an Array with its descriptor and elements; the write is refused
+ch09_immutable_array_write_l	../programs/ch09_immutable_array_write_letter.lm2	-	refused	the same, letter road
+ch09_immutable_sys_resize_t	../programs/ch09_immutable_sys_resize.lm2	Probe\run	refused	ch09 9.3.2 (line 1660): sys.resize of a dynamic Array under immutable is refused
+ch09_immutable_sys_resize_l	../programs/ch09_immutable_sys_resize_letter.lm2	-	refused	the same, letter road
+ch09_immutable_existing_t	../programs/ch09_immutable_existing.lm2	Probe\run	5	ch09 9.3.2 (line 1662): immutable: Existing does not make a published mutable Structure immutable
+ch09_immutable_existing_l	../programs/ch09_immutable_existing_letter.lm2	-	5	the same, letter road
+ch09_immutable_identity_t	../programs/ch09_immutable_identity.lm2	Probe\run	0	ch09 9.3.2 (line 1660): every reference keeps the identity of an immutable Structure
+ch09_immutable_identity_l	../programs/ch09_immutable_identity_letter.lm2	-	0	the same, letter road
+im2_pp_inc_imm_t	../programs/im2_pp_inc_imm.lm2	Probe\run	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
+im2_pp_inc_imm_l	../programs/im2_pp_inc_imm_letter.lm2	-	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
+im2_pp_inc_free_t	../programs/im2_pp_inc_free.lm2	Probe\run	4	p@ ++ on a free value writes once, as before (book 2478; im_write_free)
+im2_pp_inc_free_l	../programs/im2_pp_inc_free_letter.lm2	-	4	p@ ++ on a free value writes once, as before (book 2478; im_write_free)
+im2_ptr_inc_self_t	../programs/im2_ptr_inc_self.lm2	Probe\run	-	the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded
+im2_ptr_inc_self_l	../programs/im2_ptr_inc_self_letter.lm2	-	-	the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded
+im2_group_imm_t	../programs/im2_group_imm.lm2	Probe\run	refused	a group assignment through two immutable pointers is refused before the first store (book 2494, 1679)
+im2_group_imm_l	../programs/im2_group_imm_letter.lm2	-	refused	a group assignment through two immutable pointers is refused before the first store (book 2494, 1679)
+im2_group_free_t	../programs/im2_group_free.lm2	Probe\run	12	a group assignment through two free pointers stores 1 and 2 after the check (book 2494): 1 * 10 + 2
+im2_group_free_l	../programs/im2_group_free_letter.lm2	-	12	a group assignment through two free pointers stores 1 and 2 after the check (book 2494): 1 * 10 + 2
+im2_input_imm_t	../programs/im2_input_imm.lm2	Probe\run	refused	a method writes through its pointer input: the immutable target refuses the change (book 1599)
+im2_input_imm_l	../programs/im2_input_imm_letter.lm2	-	refused	a method writes through its pointer input: the immutable target refuses the change (book 1599)
+im2_input_free_t	../programs/im2_input_free.lm2	Probe\run	8	a method writes through its pointer input into a free value: the caller sees it (book 1599, alias): 8
+im2_input_free_l	../programs/im2_input_free_letter.lm2	-	8	a method writes through its pointer input into a free value: the caller sees it (book 1599, alias): 8
+im2_elem_free_t	../programs/im2_elem_free.lm2	Probe\run	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
+im2_elem_free_l	../programs/im2_elem_free_letter.lm2	-	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
+im2_const_read_t	../programs/im2_const_read.lm2	Probe\run	-	book silent: the read of a const number through its address; the answer is recorded
+im2_const_read_l	../programs/im2_const_read_letter.lm2	-	-	the same, letter road
+mh_merge_imm_t	../programs/mh_merge_imm.lm2	Probe\run	refused	book 3519: the protection of an immutable branch follows it through merge
+mh_merge_imm_l	../programs/mh_merge_imm_letter.lm2	-	refused	book 3519: the protection of an immutable branch follows it through merge
+mh_merge_free_t	../programs/mh_merge_free.lm2	Probe\run	8	control: a free branch takes the write; the merged value shows it
+mh_merge_free_l	../programs/mh_merge_free_letter.lm2	-	8	control: a free branch takes the write; the merged value shows it

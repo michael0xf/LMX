@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+mh_merge_imm_t	../programs/mh_merge_imm.lm2	Probe\run	refused	book 3519: the protection of an immutable branch follows it through merge
+mh_merge_imm_l	../programs/mh_merge_imm_letter.lm2	-	refused	book 3519: the protection of an immutable branch follows it through merge
+mh_merge_free_t	../programs/mh_merge_free.lm2	Probe\run	8	control: a free branch takes the write; the merged value shows it
+mh_merge_free_l	../programs/mh_merge_free_letter.lm2	-	8	control: a free branch takes the write; the merged value shows it

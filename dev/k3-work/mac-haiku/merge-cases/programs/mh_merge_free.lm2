@@ -1,0 +1,12 @@
+# merge over a free branch, the control (mac-haiku, 29 December 2026): nothing protects the branch, the write reaches the merged value
+Free:
+    n :int 3
+Replacement:
+    y :int 9
+Combined:
+    merge(@Free @Replacement)
+Probe:
+    return: int
+    run:
+        Combined\n := 8
+        return: Combined\n

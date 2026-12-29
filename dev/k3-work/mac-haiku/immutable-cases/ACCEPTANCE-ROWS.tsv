@@ -1,0 +1,19 @@
+# case	test file	entry	expected exit	note
+im2_pp_inc_imm_t	../programs/im2_pp_inc_imm.lm2	Probe\run	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
+im2_pp_inc_imm_l	../programs/im2_pp_inc_imm_letter.lm2	-	refused	a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)
+im2_pp_inc_free_t	../programs/im2_pp_inc_free.lm2	Probe\run	4	p@ ++ on a free value writes once, as before (book 2478; im_write_free)
+im2_pp_inc_free_l	../programs/im2_pp_inc_free_letter.lm2	-	4	p@ ++ on a free value writes once, as before (book 2478; im_write_free)
+im2_ptr_inc_self_t	../programs/im2_ptr_inc_self.lm2	Probe\run	-	the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded
+im2_ptr_inc_self_l	../programs/im2_ptr_inc_self_letter.lm2	-	-	the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded
+im2_group_imm_t	../programs/im2_group_imm.lm2	Probe\run	refused	a group assignment through two immutable pointers is refused before the first store (book 2494, 1679)
+im2_group_imm_l	../programs/im2_group_imm_letter.lm2	-	refused	a group assignment through two immutable pointers is refused before the first store (book 2494, 1679)
+im2_group_free_t	../programs/im2_group_free.lm2	Probe\run	12	a group assignment through two free pointers stores 1 and 2 after the check (book 2494): 1 * 10 + 2
+im2_group_free_l	../programs/im2_group_free_letter.lm2	-	12	a group assignment through two free pointers stores 1 and 2 after the check (book 2494): 1 * 10 + 2
+im2_input_imm_t	../programs/im2_input_imm.lm2	Probe\run	refused	a method writes through its pointer input: the immutable target refuses the change (book 1599)
+im2_input_imm_l	../programs/im2_input_imm_letter.lm2	-	refused	a method writes through its pointer input: the immutable target refuses the change (book 1599)
+im2_input_free_t	../programs/im2_input_free.lm2	Probe\run	8	a method writes through its pointer input into a free value: the caller sees it (book 1599, alias): 8
+im2_input_free_l	../programs/im2_input_free_letter.lm2	-	8	a method writes through its pointer input into a free value: the caller sees it (book 1599, alias): 8
+im2_elem_free_t	../programs/im2_elem_free.lm2	Probe\run	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
+im2_elem_free_l	../programs/im2_elem_free_letter.lm2	-	9	a write through a pointer to an element of an ordinary Array (book 2186, 1679): 9
+im2_const_read_t	../programs/im2_const_read.lm2	Probe\run	-	book silent: the read of a const number through its address; the answer is recorded
+im2_const_read_l	../programs/im2_const_read_letter.lm2	-	-	the same, letter road

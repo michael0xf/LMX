@@ -1,0 +1,15 @@
+# ptr_inc_self (mac-haiku, 29 December 2026): the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+    free :int 3
+    free2 :int 4
+    freerow :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        p :@int @(Top\free)
+        p ++
+        return: Top\free

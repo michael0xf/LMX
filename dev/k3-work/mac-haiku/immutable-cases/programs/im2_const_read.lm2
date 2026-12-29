@@ -1,0 +1,9 @@
+# const address (book 2461 names D\const\value; the book does not say the read through @(...)): the answer is recorded
+D:
+    const:
+        a :int 5
+Probe:
+    return: int
+    run:
+        p :@int @(D\const\a)
+        return: p@

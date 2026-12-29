@@ -1,0 +1,33 @@
+# const address (book 2461 names D\const\value; the book does not say the read through @(...)): the answer is recorded
+D:
+    const:
+        a :int 5
+Probe:
+    return: int
+    run:
+        p :@int @(D\const\a)
+        return: p@
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()
+

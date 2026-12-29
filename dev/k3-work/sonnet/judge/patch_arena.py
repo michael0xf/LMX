@@ -125,9 +125,23 @@ static void lm_note_alloc(void * arena, void * p, size_t n) {
     for (int i = 0; i < 8; i++) { e->from[i] = 0; if (frame) { e->from[i] = frame[1]; void ** up = (void **) frame[0]; frame = up > frame && (uintptr_t) up - (uintptr_t) frame < (1u << 24) && ((uintptr_t) up & 7) == 0 ? up : 0; } }
 }
 static void lm_from(const void * a, uintptr_t at, size_t len) {
+    printf("GAP_BYTES %zu:", len); for (int q = 0; q < 48; q++) printf(" %02x", ((unsigned char *) at)[q]); printf("\\n");
+    for (size_t i = lm_an; i-- > 0; )
+        if (lm_allocs[i].p <= at && at < lm_allocs[i].p + lm_allocs[i].n) {
+            if (lm_allocs[i].arena != a) {
+                printf("GAP_NEWER %zu %zu %zu", len, lm_allocs[i].n, (size_t) (at - lm_allocs[i].p));
+                for (int k = 0; k < 8 && lm_allocs[i].from[k]; k++) printf(" %p", lm_allocs[i].from[k]);
+                printf("\\n"); }
+            break; }
     for (size_t i = lm_an; i-- > 0; )
         if (lm_allocs[i].arena == a && lm_allocs[i].p <= at && at < lm_allocs[i].p + lm_allocs[i].n) {
             printf("GAP_FROM %zu %zu %zu", len, lm_allocs[i].n, (size_t) (at - lm_allocs[i].p));
+            for (int k = 0; k < 8 && lm_allocs[i].from[k]; k++) printf(" %p", lm_allocs[i].from[k]);
+            printf("\\n"); return; }
+    /* a chunk taken in from another arena: its allocations were noted under that arena */
+    for (size_t i = lm_an; i-- > 0; )
+        if (lm_allocs[i].p <= at && at < lm_allocs[i].p + lm_allocs[i].n) {
+            printf("GAP_FROM %zu %zu %zu other_arena", len, lm_allocs[i].n, (size_t) (at - lm_allocs[i].p));
             for (int k = 0; k < 8 && lm_allocs[i].from[k]; k++) printf(" %p", lm_allocs[i].from[k]);
             printf("\\n"); return; }
     printf("GAP_FROM %zu 0 0 unknown\\n", len);
@@ -227,6 +241,23 @@ static void lm_gaps(KernelArena * a, KernelRootFields * r, uintptr_t * queue, si
                     printf("\\n");
                 }
                 lm_from(a, (uintptr_t) (base + first), len);
+                {
+                    uintptr_t lo = (uintptr_t) (base + first), hi = lo + len; size_t held = 0, pointed = 0;
+                    for (size_t at = 0; at < n; at++) {
+                        uintptr_t v = queue[at]; KernelLmx * ty2 = ((KernelLmx **) v)[-1]; KernelTypeFields * tf2 = (KernelTypeFields *) ty2->storage;
+                        if (tf2->family == fam_struct && tf2->bytes && *tf2->bytes) {
+                            KernelLmx * s = (KernelLmx *) v;
+                            for (size_t q = 0; q < s->length; q++) { uintptr_t w = ((uintptr_t *) s->storage)[q]; if (w >= lo && w < hi) held++; }
+                        } else if (tf2->family != fam_chars) {
+                            size_t sz = tf2->bytes ? *tf2->bytes : 0;
+                            for (size_t q = 0; q + 8 <= sz; q += 8) { uintptr_t w = *(uintptr_t *) (v + q); if (w >= lo && w < hi) pointed++; }
+                        } else {
+                            KernelLmx * s = (KernelLmx *) v;
+                            for (size_t q = 0; q + 8 <= s->length; q += 8) { uintptr_t w = *(uintptr_t *) ((char *) s->storage + q); if (w >= lo && w < hi) pointed++; }
+                        }
+                    }
+                    printf("GAP_REFS len=%zu cells=%zu pointers=%zu\\n", len, held, pointed);
+                }
                 unreached += len; unreacheds++;
                 KernelTypeFields * tf = (KernelTypeFields *) ty->storage;
                 int f = tf->family == fam_struct && tf->bytes && *tf->bytes ? 0 : tf->family == fam_chars ? 1 : tf->bytes && *tf->bytes ? 2 : 3;

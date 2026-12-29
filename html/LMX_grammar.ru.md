@@ -1491,7 +1491,7 @@ EBNF компактно записывает описанные выше фор�
                         ::= ? полная сохранённая голова с записанными
                             префиксами, основой и приклеенными к ней
                             квадратными скобками, как `@`; весь путь — одна
-                            структура упорядоченных указательных шагов ?
+                            структура упорядоченных шагов ?
 
     single_declaration  ::= name horizontal_space+ ":" type_head
                             [ horizontal_space+ expression ]
@@ -1615,7 +1615,7 @@ EBNF компактно записывает описанные выше фор�
                             ? ')' touches the name; the expression is the
                             zero-based same-name occurrence number ?
     // All path components touch. One complete path is one Structure headed
-    // by backslash, whose storage holds pointer steps in source order.
+    // by backslash, whose storage holds the steps in source order.
     // A computation Structure in a slot returns the next pointer.
     // The called operation name resolves in the current frame.
     // Occurrence (exp)name retains its full head and fields exp, name/call.

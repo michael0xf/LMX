@@ -1493,7 +1493,7 @@ The parser retains every group. Removing single-element wrappers during [express
                         ::= ? a complete retained head with its written
                             prefixes, base and the squares glued to
                             it, as `@` is; a complete path forms one
-                            Structure with ordered pointer steps ?
+                            Structure with ordered steps ?
 
     single_declaration  ::= name horizontal_space+ ":" type_head
                             [ horizontal_space+ expression ]
@@ -1620,7 +1620,7 @@ The parser retains every group. Removing single-element wrappers during [express
                             ? ')' touches the name; the expression is the
                             zero-based same-name occurrence number ?
     // All path components touch. One complete path is one Structure headed
-    // by backslash, whose storage holds pointer steps in source order.
+    // by backslash, whose storage holds the steps in source order.
     // A computation Structure in a slot returns the next pointer.
     // The called operation name resolves in the current frame.
     // Occurrence (exp)name retains its full head and fields exp, name/call.

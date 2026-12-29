@@ -95,3 +95,19 @@ and wrote silently.
 For every address the answer of the tables equals the answer of today's climb — in the source graph, in the result of
 a merge, in a made Thread and in a letter, on both roads; the generations equal; the whole table; the memory of the
 start and the instructions of a checked write beside the numbers above.
+
+## Decided after the page was written (29 December; sent to mac-opus as answers, gathered here; D, mine)
+
+- **`immutable`, `independent`: the block of the word itself is marked too**, beside the top of each object under it.
+- **The marks are set at the END of the building**, by whoever lays the content under the word, when the addresses
+  are final.
+- **The key of a row is never the address of the slot**: it is the address of the record (the Structure, or the place
+  taken, as above).
+- **An empty word written beside a Structure is no form.** The two acceptance programs that wrote it are rewritten
+  with the Structure nested under the word; the old writing stays as rows with the answers it gives, 0 and 10
+  (dev/k3-work/texts/modifier-tables/ACCEPTANCE-ROWS-beside.tsv).
+- **14.3.3 read:** a branch with ONE of the two qualifiers is copied; «a failed qualification is refused» speaks of a
+  branch under both words that fails the preflight of immutability.
+- **The work:** dev/k3-work/texts/modifier-tables/ (COUNT.md, README.md, apply.py, kernel/modifier_marks.lm2,
+  ASTRA.md). The first slice is written and not built. Owed to me: the cases where the tables and today's climb
+  answer differently; the counts for a branch with `parent` 0 and for three large programs.

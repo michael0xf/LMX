@@ -1,0 +1,13 @@
+TestTurnCost:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        while: BookDriver\turns < LIMIT
+            if: BookDriver\start() != 0
+                return: 1
+            if: BookDriver\turns < LIMIT
+                if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
+                    return: 2
+        Platform\text_code\line("turns" BookDriver\turns)
+        return: 0

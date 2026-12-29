@@ -1,0 +1,27 @@
+# prepare: program ccc5a30586abc090 (; table 0 s)
+collect_current	PASS
+collect_waits	PASS
+endturn_deep	PASS
+endturn_not_reached	PASS
+endturn_past_catch	PASS
+interpreter_models_turn	PASS
+interpreter_nested_turn	PASS
+interpreter_pending_turn	PASS
+interpreter_scalar_turn	PASS
+interpreter_slice	PASS
+interpreter_standing	PASS
+interpreter_stopped	PASS
+made_reach	PASS
+post_form	PASS
+root_turns	PASS
+root_turns_three	PASS
+sys_thread	PASS
+sys_thread_two	PASS
+thread_bare	PASS
+thread_names	PASS
+turn_idle_drop	PASS
+yield_each_book	PASS
+yield_each_bounded	PASS
+yield_each_gc	PASS
+yield_each_kinds	PASS
+yield_each_nested	PASS

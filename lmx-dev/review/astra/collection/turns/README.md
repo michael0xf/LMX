@@ -1,6 +1,6 @@
 # Сборка мусора на каждом ходу, пункт 71
 
-[Корни](ROOTS.md) · [Изменения ядра и двух проверок](turns.patch) · [Массив экземпляров](models.patch) · [Цена операций](cost/README.md) · [Согласование диагностик](diagnostics.patch) · [Почта 234](../../mail/base233/README.md)
+[Результаты](RESULTS.md) · [Корни](ROOTS.md) · [Изменения ядра и двух проверок](turns.patch) · [Массив экземпляров](models.patch) · [Цена операций](cost/README.md) · [Холостой ход](idle/README.md) · [Замеры haiku](haiku/README.md) · [Согласование диагностик](diagnostics.patch) · [Почта 234](../../mail/base233/README.md)
 
 ## Как наложить
 
@@ -14,7 +14,7 @@
 
 Отдельный diagnostics.patch нужен для исходных тестов 7a222fa51. Он сверяет тексты трёх отказов с версиями группового присваивания и immutable в этой сборке. На более свежем дереве часть формулировок уже изменилась. Ответы и коды возврата таблицы остаются прежними.
 
-[prepare.sh](prepare.sh) извлекает исходники 7a222fa51 и согласованные изменения из 1eeffc1bf, где сохранён патч 233J. Он собирает два дерева вне репозитория, переносит драйверы и добавляет пять строк к копии таблицы и пишет отдельно judge.tsv. Для отдельного прогона turns.patch без models.patch и его строки есть второй аргумент --without-models. Запускать из полной истории git с доступом к этим ревизиям и к 207e64e8b с тремя проверками mac-opus.
+[prepare.sh](prepare.sh) извлекает исходники 7a222fa51 и согласованные изменения из 1eeffc1bf, где сохранён патч 233J. Он собирает два дерева вне репозитория, переносит драйверы и добавляет пять строк к копии таблицы и пишет отдельно judge.tsv. Второй аргумент --without-models убирает только models.patch и его строку. Остальные правки сохраняются. Запускать из полной истории git с доступом к этим ревизиям и к 207e64e8b с тремя проверками mac-opus. Для замеров haiku нужен также d8b0b85ce.
 
 ~~~bash
 set -e
@@ -38,7 +38,7 @@ tool="$out/build/two/lmx"
 - [idle-drop.lm2](idle-drop.lm2) теряет последнюю ссылку на массив размером 4 МиБ через поле графа и через локальную переменную, сохранённую при yield. [check-release.sh](check-release.sh) запускает эту проверку отдельно с регистрацией возврата памяти ОС. Карантин подменяет munmap, поэтому для него предусмотрен другой запуск.
 - [check-guard.sh](check-guard.sh) проверяет работу карантина helper на его контрольной программе. Затем запускает с карантином продукты строк с interp в имени, проверки запуска, post_form, yield_each_gc и collect. Можно перечислить отдельные строки после пути вывода. Инструмент и подготовка работают без карантина.
 
-Продолжение из корня проекта на Linux с glibc. Для сборки продуктов можно передать путь к TinyCC в LMX_CASE_CC. По умолчанию выбран GCC.
+Продолжение из корня проекта на Linux с glibc. Для сборки продуктов можно передать путь к TinyCC в LMX_CASE_CC. По умолчанию выбран GCC. В примере для 16 программ haiku указан TinyCC. Если его нет, укажите CC=gcc.
 
 ~~~bash
 ulimit -s 65536
@@ -46,12 +46,14 @@ gcc -O2 -fPIC -shared dev/k3-work/helper/guard/guard.c -o "$out/guard.so"
 LMX_GUARD="$out/guard.so" bash "$d/check-turns.sh" "$tool"
 bash "$d/check-release.sh" "$tool"
 bash "$d/cost/check-cost.sh" "$before" "$tool"
+IDLE_SWEEPS=10 bash "$d/idle/check-idle.sh" "$tool"
+CC=tcc bash "$d/haiku/run.sh" "$tool" "$out/haiku"
 JOBS=4 bash "$d/check-guard.sh" "$repo" "$out/work/tree" "$tool" "$out/work/cases.tsv" "$out/rows"
 ~~~
 
-В check-guard.sh можно передать любые имена строк после пути для результатов. Например, для проверки двух путей освобождения под карантином укажите turn_idle_drop. Для полного прогона учтите различие между ответами версий 232 и 233. Оно описано в результатах.
+В check-guard.sh можно передать любые имена строк после пути для результатов. Например, для проверки двух путей освобождения под карантином укажите turn_idle_drop. Для полного прогона учтите различие между ответами версий 232 и 233. Оно описано в [результатах](RESULTS.md).
 
-Для повторения выборки с массивами структур, merge и потоками после обеих правок можно отдельно выполнить
+Для повторения выборки с массивами структур, merge и потоками после правок можно отдельно выполнить
 
 ~~~bash
 mapfile -t cases < "$d/model-cases.txt"
@@ -65,4 +67,11 @@ LMX_CASE_WAY=long JOBS=3 bash "$d/check-guard.sh" "$repo" "$out/work/tree" "$too
 grep -F 'each:at before 0 after 0,' "$out/judge/out/each_over_turn/run.out"
 grep -F 'live 100000 ' "$out/judge/out/idle_l11/run.out"
 grep -F 'runs that stand 0' "$out/judge/out/leap_over_run/run.out"
+~~~
+
+Для повторения последних 26 проверок под карантином выполните из того же каталога
+
+~~~bash
+mapfile -t cases < <(cut -f1 "$d/final.tsv" | grep -v '^#')
+JOBS=3 bash "$d/check-guard.sh" "$repo" "$out/work/tree" "$tool" "$out/work/cases.tsv" "$out/final" "${cases[@]}"
 ~~~

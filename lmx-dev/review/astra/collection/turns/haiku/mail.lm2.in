@@ -1,0 +1,36 @@
+BookDriver:
+    turns :int 0
+    replies :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+            BookDriver\replies += 1
+            if: value != 0
+                Platform\text_code\line("error" value)
+                success := 1
+            else:
+                if: BookDriver\turns < LIMIT
+                    NextLetter\send()
+                else:
+                    Platform\text_code\line("requests" BookDriver\turns)
+                    Platform\text_code\line("answers" BookDriver\replies)
+                    success := 1
+    ---
+NextLetter:
+    send:
+        BookDriver\turns += 1
+        me :@ Thread.ref_lmx\current()
+        post:
+            ask:
+                me\Probe\run()
+            answer:
+                BookDriver\receive\put
+    ---
+TestTurnCost:
+    return: int
+    run:
+        NextLetter\send()
+        sys.endturn()
+        return: 1

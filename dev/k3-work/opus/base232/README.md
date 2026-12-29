@@ -5,3 +5,5 @@
 Not a release: the trials run. The parts, in their order: the five slices, block-faults, the dense TYPE tables, a written TYPE as an actual,
 the chunks, the nested list of failures, the quick look of a name, import-inside, copy-empty, the arrays' chain, cachefix, the operators,
 the field step, the package fx, one refusal, the six parts of SLJIT, group-literal.
+State `232s`: with the last group-literal (7f842cff8), the rule of `running` (bd579ccd7) and the guards of the chunks (408f366bd).
+Still to come: the root places (speed), the nested Structure of an instance (mac-opus).

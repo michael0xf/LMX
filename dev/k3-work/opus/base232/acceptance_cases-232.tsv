@@ -2867,8 +2867,8 @@ canonical_statement_field_letter	../programs/canonical_statement_field_letter.lm
 library_path_own	../programs/library_path_own.lm2	Probe\run	5	a program with its own `slice`: its own list is taken
 library_path_own_letter	../programs/library_path_own_letter.lm2	-	5	a program with its own `slice`: its own list is taken (the interpreter, by a letter)
 library_path_nobody	../programs/library_path_nobody.lm2	Probe\run	refused:15 The program has no method of this name. nobody	a first name of a path that nobody has
-library_path_slice	../programs/library_path_slice.lm2	Probe\run	2	library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of the library's `slice` through two copies and a bracket slice, no call of the library
-library_path_split	../programs/library_path_split.lm2	Probe\run	7	library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of `split` on a method that is called
+library_path_slice	../programs/library_path_slice.lm2	Probe\run	2	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of the library's `slice` through two copies and a bracket slice, no call of the library
+library_path_split	../programs/library_path_split.lm2	Probe\run	7	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of `split` on a method that is called
 field_010	field_010.lm2	Probe\run	7	a written octal number is one
 field_0	field_0.lm2	Probe\run	7	the same with 0
 bare_record_result	../programs/bare_record_result.lm2	Probe\run	0	call(code) of a bare pointer, a result and no inputs
@@ -3573,7 +3573,7 @@ fxk_accepts_model	fxk_accepts_model.lm2	Probe\run	10	packages: fx; acceptsRequir
 fx_array	fx_array.lm2	Probe\run	0	packages: fx; the bridge over Arrays (mac-numbers), needs field-owner-faults
 fx_array_letter	fx_array_letter.lm2	-	77	packages: fx; the same by a letter
 fxk_not_imported	../programs/fxk_not_imported.lm2	Probe\run	refused:15 A name that is not declared here is not written yet. FxKernel in Probe\run	packages: fx; a program without the import does not see the bridge (compiled road; the interpreter still does, to be mended)
-fx_library_names	../programs/fx_library_names.lm2	Probe\run	3	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; graph.names through the bridge, needs a call through a face field
+fx_library_names	../programs/fx_library_names.lm2	Probe\run	refused:15 a step after a call through a field that holds a method	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; `graph.names(@Digits)[0]` into a declared []char: the element of a bare `@` has no TYPE: refused by words, the form is owed (233)
 fx_library_foldl	../programs/fx_library_foldl.lm2	Probe\run	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; one of the four failures of foldl is caught: refused
 fx_library_foldl_catch_all	../programs/fx_library_foldl_catch_all.lm2	Probe\run	99	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; foldl through the bridge, all four failures caught
 fx_library_names_count	../programs/fx_library_names_count.lm2	Probe\run	1	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; graph.names through the bridge, the entries counted
@@ -3640,3 +3640,9 @@ literal_order_once	../programs/literal_order_once.lm2	Probe\run	122	a = 1, b = 2
 literal_order_once_letter	../programs/literal_order_once_letter.lm2	-	122	the same program by the letter road (BookDriver)
 literal_text_unchanged	../programs/literal_text_unchanged.lm2	Probe\run	150	the second call leaves the first (7); second 9; Leaf value 1; 140 + 9 + 1
 literal_text_unchanged_letter	../programs/literal_text_unchanged_letter.lm2	-	150	the same program by the letter road (BookDriver)
+group_inner_computed	../programs/group_inner_computed.lm2	Probe\run	refused:15 a computed field of a group inside a written group	own: refused by words, on both roads
+group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an inner group is made anew too
+group_in_branch	../programs/group_in_branch.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: a branch not taken
+group_in_cycle	../programs/group_in_cycle.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: the condition of a cycle
+group_book_example	../programs/group_book_example.lm2	Probe\run	25	own: the example of the book
+copy_foreign_block_beside_chunk	adjacent.lm2	Adjacent\run	0	start: full; a foreign mapping beside a chunk of the arena (ending where the chunk bytes end, or starting where they start) must not make the copy of the program graph refuse; a refused copy is exit 5 (END) or 6 (START); an address not found is not a refusal; the found addresses are printed (mac-haiku's adjacent.lm2 for mac-opus)

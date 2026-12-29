@@ -9,7 +9,7 @@ index 9a669b0ffe0d41dffee73c906c7047d2a1af4dba..ddbb4704541f032f81fb3802b96f0d71
  # Conservative declarations are retained, not inferred or minimized.
  
 diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
-index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730241c938d 100644
+index 5698ebce8b4586747750031095b89287138326f4..f088666f8ca973bbdf6ade712547a5224192daec 100644
 --- a/lmx-dev/kernel-3/kernel/arena.lm2
 +++ b/lmx-dev/kernel-3/kernel/arena.lm2
 @@ -30,7 +30,6 @@ immutable:
@@ -20,7 +20,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                  arena\binds := 0U
                  arena\prototyped := 0
                  arena\memo := 0
-@@ -59,12 +58,35 @@ immutable:
+@@ -59,12 +58,46 @@ immutable:
                  arena\code_hidden := 0
                  arena\lent := 0
                  arena\journal := 0
@@ -37,14 +37,23 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
 +        # beyond its live data a process keeps one chunk an arena, and what is freed does not stay with it)
 +        chunks:
 +            system :size_t 65536U
++            # the room left empty before and after the bytes of a chunk, inside what the system gives: the address one past a chunk, and the one where its bytes
++            # begin, are no other block's (a value is asked by the word before its address, so without it the arena claims the block that lies right after the chunk)
++            spare :size_t 16U
 +        ---
 +        chunk_bytes:
 +            capacity :size_t
 +            return: @byte
 +            take:
-+                if: capacity >= Arena\chunks\system
-+                    return: (cast: (@byte) Platform\pages_bytes\take(capacity))
-+                return: Memory\bytes\allocate(capacity)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                made :@byte 0
++                if: asked >= Arena\chunks\system
++                    made := (cast: (@byte) Platform\pages_bytes\take(asked))
++                else:
++                    made := Memory\bytes\allocate(asked)
++                if: made = 0
++                    return: 0
++                return: made + Arena\chunks\spare
 +        ---
 +        chunk_bytes_capacity:
 +            bytes :@byte
@@ -53,14 +62,16 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
 +            give:
 +                if: bytes = 0
 +                    return: 0
-+                if: capacity >= Arena\chunks\system
-+                    return: Platform\pages_address_bytes\give((cast: (@) bytes) capacity)
-+                Memory\address\free(bytes)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                taken :@byte bytes - Arena\chunks\spare
++                if: asked >= Arena\chunks\system
++                    return: Platform\pages_address_bytes\give((cast: (@) taken) asked)
++                Memory\address\free(taken)
 +                return: 0
          ---
          arena_count_alignment:
              arena :@KernelArena
-@@ -115,28 +137,21 @@ immutable:
+@@ -115,28 +148,22 @@ immutable:
                              return: available
                          ---
                  ---
@@ -81,8 +92,9 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
 -                            capacity := Arena\growth\cap
 -                        ---
 -                    ---
-+                    if: (arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system
-+                        capacity := Arena\chunks\system
++                    # the system is asked for a chunk of exactly its own size: the two spare rooms stand inside it
++                    if: capacity = Arena\chunks\system || ((arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system)
++                        capacity := Arena\chunks\system - 2U * Arena\chunks\spare
                  if: capacity < count + extra
                      capacity := count + extra
                  chunk :@KernelChunk
@@ -94,7 +106,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                  if: bytes = 0
                      Memory\address\free(chunk)
                      return: 0
-@@ -149,11 +164,9 @@ immutable:
+@@ -149,11 +176,9 @@ immutable:
                  chunk\owned := 0U
                  result :@byte Arena\arena_count_alignment_owner_behind\chunk\take(chunk)
                  if: result = 0
@@ -107,7 +119,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                  # THE CHUNK OF A LARGE OBJECT STANDS BEFORE THE OTHERS, as a joined chunk does: the open chunk stays the last one and its room is not left behind.
                  # A rewind and a revert free what came to stand before the chunk that was first at their point
                  if: large != 0 && tail != 0
-@@ -293,7 +306,7 @@ immutable:
+@@ -293,7 +318,7 @@ immutable:
                  while: arena\first != arena\mark_first
                      chunk := arena\first
                      arena\first := chunk\next
@@ -116,7 +128,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                      Memory\address\free(chunk)
                  if: dropped != 0
                      reindex()
-@@ -344,7 +357,7 @@ immutable:
+@@ -344,7 +369,7 @@ immutable:
                      arena\last := previous
                  if: arena\eternal_last = chunk
                      arena\eternal_last := previous
@@ -125,7 +137,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                  Memory\address\free(chunk)
                  Arena\arena\reindex(arena)
                  return: 0
-@@ -362,7 +375,7 @@ immutable:
+@@ -362,7 +387,7 @@ immutable:
                      next_chunk :@KernelChunk chunk\next
                      if: poison != 0
                          c.memset(chunk\bytes 170 chunk\capacity)
@@ -134,7 +146,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                      Memory\address\free(chunk)
                      chunk := next_chunk
          ---
-@@ -427,9 +440,9 @@ immutable:
+@@ -427,9 +452,9 @@ immutable:
              chunk :@KernelChunk
              return: size_t
              pages:
@@ -146,7 +158,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
              ---
          head_to_size_t:
              head :@KernelChunk
-@@ -460,8 +473,8 @@ immutable:
+@@ -460,8 +485,8 @@ immutable:
              pages :@KernelPages
              chunk :@KernelChunk
              enter:
@@ -157,7 +169,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                      slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                      while: pages\keys[slot] != 0U
                          slot := (slot + 1U) & pages\mask
-@@ -570,7 +583,7 @@ immutable:
+@@ -570,7 +595,7 @@ immutable:
                      if: walked = 0
                          walked := Arena\head_address_count_to_ref_KernelChunk\find(arena\eternal_first address count)
                      return: walked
@@ -166,7 +178,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
                  slot :size_t Arena\page_shift_to_size_t\slot(page pages\shift pages\mask)
                  while: pages\keys[slot] != 0U
                      if: pages\keys[slot] = page
-@@ -583,18 +596,30 @@ immutable:
+@@ -583,18 +608,30 @@ immutable:
                      slot := (slot + 1U) & pages\mask
                  return: 0
              ---
@@ -203,7 +215,7 @@ index 5698ebce8b4586747750031095b89287138326f4..d6da3480ce967b6ea4f91a42ad2f0730
              held:
                  return: (cast: (int) (Arena\arena_address_count_to_ref_KernelChunk\probe(arena address count) != 0))
              ---
-@@ -614,9 +639,7 @@ immutable:
+@@ -614,9 +651,7 @@ immutable:
                  if: arena = 0 || address = 0
                      return: 0
                  chunk :@KernelChunk
@@ -510,7 +522,7 @@ index 8f9d592e1564bb8e1e3033a65d8f7b746fe7b008..742598cc22dd991526a66f9a524b2133
                  Names\arena_to_int\forget(arena)
                  (roots\type_index)@ := 0
 diff --git a/lmx-dev/kernel-3/kernel/collection.lm2 b/lmx-dev/kernel-3/kernel/collection.lm2
-index 2aa3ce42eac04ec318f58f2883be4c155c386e46..0fa6e19ef48214002fe22c15c6df2041ea2ca549 100644
+index 2aa3ce42eac04ec318f58f2883be4c155c386e46..feb0487092525e99777602284198a70063dfb446 100644
 --- a/lmx-dev/kernel-3/kernel/collection.lm2
 +++ b/lmx-dev/kernel-3/kernel/collection.lm2
 @@ -136,15 +136,12 @@ immutable:
@@ -549,7 +561,7 @@ index 2aa3ce42eac04ec318f58f2883be4c155c386e46..0fa6e19ef48214002fe22c15c6df2041
                  if: result = 0
                      arena\collected := arena\allocated + 1U
 +                # what a collection took for itself beyond one small chunk goes back with it: beyond its live data an arena keeps no room
-+                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system)
++                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system - 2U * Arena\chunks\spare)
 +                    Arena\pages\release(arena\scratch\pages)
 +                    Arena\chunk\release(arena\scratch\first)
 +                    Arena\chunk\release(arena\scratch\eternal_first)
@@ -991,7 +1003,7 @@ index d26be659256559daf3f379d3562b12122cc74492..6dbdf555e8787f1a583e76ea94a42d70
                          result := 0
                      ---
 diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
-index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039fa3d1af9e 100644
+index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..883539c49971517c898713b775961f5e1843bba9 100644
 --- a/lmx-dev/kernel-3/kernel/interpreter.lm2
 +++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
 @@ -190,6 +190,35 @@ immutable:
@@ -1430,7 +1442,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  if: came != Interpreter\flows\next
                      return: came
                  given :@StaticValue state\answer
-@@ -5851,6 +6114,42 @@ immutable:
+@@ -5851,6 +6114,45 @@ immutable:
                      made := Arrays\copied_source_to_ref_lmx\made(source)
                  given\magnitude := (cast: (ulonglong) (cast: (uintptr_t) made))
                  return: Interpreter\flows\next
@@ -1446,6 +1458,9 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
 +                cells :@@ (cast: (@@) node\storage)
 +                at :size_t 0U
 +                while: at < length(node)
++                    # the translator refuses it by the same words: never the cell of the declaration in the place of its value
++                    if: Printer\arena_place\field(arena cells + at) = Printer\field\group && Walk\state_node_to_int_source\computed(Interpreter\state_to_ref_WalkState\asked(state) (cast: (@KernelLmx) cells[at])) != 0
++                        return: Interpreter\state_rule_to_int\refuse(state "a computed field of a group inside a written group")
 +                    if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration
 +                        holder :@KernelLmx (cast: (@KernelLmx) cells[at])
 +                        called :@KernelLmx 0
@@ -1473,7 +1488,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
              # merge of several sources: each computed once in their order, one result of them all; the answer is of the TYPE of the first
              merged_anew:
                  arena :@KernelArena state\arena
-@@ -5859,7 +6158,7 @@ immutable:
+@@ -5859,7 +6161,7 @@ immutable:
                  supplying :size_t 0U
                  over :size_t 0U
                  while: over < length(holder)
@@ -1482,7 +1497,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                          supplying := supplying + 1U
                      over := over + 1U
                  list :@KernelLmx Arrays\merge_sources_count_to_ref_lmx\open(supplying)
-@@ -5869,8 +6168,8 @@ immutable:
+@@ -5869,8 +6171,8 @@ immutable:
                  numbered :size_t 0U
                  over := 0U
                  while: over < length(holder)
@@ -1493,7 +1508,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                          if: came != Interpreter\flows\next
                              Memory\address\free(first)
                              return: came
-@@ -5939,6 +6238,12 @@ immutable:
+@@ -5939,6 +6241,12 @@ immutable:
                      return: Interpreter\state_rule_to_int\refuse(state "an index that is no integer is not interpreted yet")
                  of_pointer :@KernelTypeFields (cast: (@KernelTypeFields) stands_as\storage)
                  one :@KernelLmx (cast: (@KernelLmx) (of_pointer\target)@)
@@ -1506,7 +1521,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  width :size_t Interpreter\state_type_to_size_t\spanned(state one)
                  if: width = 0U
                      return: Interpreter\state_rule_to_int\refuse(state "arithmetic on a pointer is not interpreted yet")
-@@ -6400,6 +6705,16 @@ immutable:
+@@ -6400,6 +6708,16 @@ immutable:
              # the integer of the expression at slot, in the state's answer
              computed:
                  arena :@KernelArena state\arena
@@ -1523,7 +1538,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  # what the cell at hand is, asked once; asked again only where slot is moved
                  cell_kind :int Printer\arena_place\field(arena slot)
                  if: cell_kind = Printer\field\depth || cell_kind = Printer\field\frame
-@@ -7218,6 +7533,10 @@ immutable:
+@@ -7218,6 +7536,10 @@ immutable:
                      if: word_doubled != Interpreter\flows\next
                          return: word_doubled
                      callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
@@ -1534,7 +1549,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                      if: callee != 0 && callee\parent != 0
                          own_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee))
                          above_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent))
-@@ -7336,6 +7655,15 @@ immutable:
+@@ -7336,6 +7658,15 @@ immutable:
                              if: callee = 0 || callee\parent = 0
                                  return: Interpreter\state_rule_to_int\refuse(state "a call through a field of machine code that is no method of this program is not interpreted yet")
                              return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals bare_declared\parent)
@@ -1550,7 +1565,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                      if: labels != 0
                          standing :int Interpreter\state_from_found_to_int\needed(state state\frame held_at)
                          if: standing != Interpreter\flows\next
-@@ -9224,9 +9552,19 @@ immutable:
+@@ -9224,9 +9555,19 @@ immutable:
              code :int
              return: int
              # an operand of a sign over Arrays: the name of an Array gives the Array itself, not the address a sign over scalars would take; the name of a pointer
@@ -1571,7 +1586,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  if: object != 0
                      Interpreter\state_value_object_to_int\handed(state state\answer object)
                      return: Interpreter\flows\next
-@@ -9260,6 +9598,27 @@ immutable:
+@@ -9260,6 +9601,27 @@ immutable:
                      return: 0U
                  return: (cast: (@size_t) cell)@
          ---
@@ -1599,7 +1614,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
          state_array_element_to_int:
              state :@InterpreterState
              element :@KernelLmx
-@@ -9297,8 +9656,6 @@ immutable:
+@@ -9297,8 +9659,6 @@ immutable:
                  if: Types\arena_type_to_ref_lmx\system_name(arena element) = 0
                      return: Interpreter\state_rule_to_int\refuse(state "an operation over Arrays of this element TYPE is not interpreted yet")
                  if: Printer\arena_name_word\equals(arena name "[*]") != 0
@@ -1608,7 +1623,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                      return: multiplied()
                  if: right = 0 || Operations\list_name_to_ref_sign\row(state\list name) = 0
                      return: Interpreter\state_rule_to_int\refuse(state "an operation of this sign is not interpreted yet")
-@@ -9320,7 +9677,7 @@ immutable:
+@@ -9320,7 +9680,7 @@ immutable:
                          differ := 1
                      axis :size_t 0U
                      while: differ = 0 && axis < rank
@@ -1617,7 +1632,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                              differ := 1
                          axis := axis + 1U
                      if: differ != 0
-@@ -9378,37 +9735,58 @@ immutable:
+@@ -9378,37 +9738,58 @@ immutable:
                      return: Interpreter\state_rule_to_int\refuse(state "`[*]` takes two Arrays")
                  rank_one :size_t Interpreter\state_array_axis_to_size_t\rank(state left\type 0U)
                  rank_two :size_t Interpreter\state_array_axis_to_size_t\rank(state right\type 0U)
@@ -1689,7 +1704,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  if: made = 0
                      return: Interpreter\flows\memory
                  star :@KernelLmx Names\arena_bytes_count\intern(arena "*" 1U)
-@@ -9423,33 +9801,36 @@ immutable:
+@@ -9423,33 +9804,36 @@ immutable:
                  if: kept = 0
                      return: Interpreter\flows\memory
                  flow :int Interpreter\flows\next
@@ -1752,7 +1767,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  Memory\address\free(kept)
                  if: flow != Interpreter\flows\next
                      return: flow
-@@ -12787,6 +13168,8 @@ immutable:
+@@ -12787,6 +13171,8 @@ immutable:
                  state\list := 0
                  if: signs != 0
                      state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
@@ -1762,7 +1777,7 @@ index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..0867efd288bc834cdbf18b3c57ee039f
                  state\values := (cast: (@StaticValue) Memory\count_size\allocate(16U sizeof(StaticValue)))
                  state\room := 16U
 diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
-index a859bfa913a96ae6b66b76c19ec05ea1ec2d31cb..db14f91f5c75387894ba3dc4afee20b4fcd9e229 100644
+index a859bfa913a96ae6b66b76c19ec05ea1ec2d31cb..ac7ba5392be7bf0ecde46e67f360010bc03d7afa 100644
 --- a/lmx-dev/kernel-3/kernel/layout.lm2
 +++ b/lmx-dev/kernel-3/kernel/layout.lm2
 @@ -80,8 +80,8 @@ immutable:
@@ -1860,16 +1875,7 @@ index a859bfa913a96ae6b66b76c19ec05ea1ec2d31cb..db14f91f5c75387894ba3dc4afee20b4
          # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
          # node is: a value, or a TYPE written as an operand (Expression sorts)
          WalkType:
-@@ -1771,6 +1766,8 @@ immutable:
-             branch_into :@KernelLmx
-             # the written literals given to Array inputs in the statement now written: their declarations, which go before it, and its indent plus one (0 outside a statement)
-             literal_text :@LowerText, literal_indent :size_t
-+            # the cell of the statement now written, for the question whether a part of it stands where C decides whether it is computed
-+            statement_slot :@
-             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
-             want_required :int, mod_required :int
-             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
-@@ -1797,6 +1794,14 @@ immutable:
+@@ -1797,6 +1792,14 @@ immutable:
              heads_serial :size_t
              # the number of the local Arrays written so far: the names of their pieces (lm_a1, lm_x1, lm_e1) stand apart in a method
              array_serial :size_t
@@ -2933,7 +2939,7 @@ index b8e707fabe1f880869f24f86d770dfa342343d9e..8ea2484aa49ab8fd4eaff26565fd7a89
              intern:
                  if: arena = 0 || arena\ready = 0
 diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
-index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9ed6f6574 100644
+index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..febe7148d73a3352a91624eff6531ec21acda53e 100644
 --- a/lmx-dev/kernel-3/kernel/walk.lm2
 +++ b/lmx-dev/kernel-3/kernel/walk.lm2
 @@ -62,6 +62,7 @@ immutable:
@@ -4076,18 +4082,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      copying :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Arrays" "slice_destination_source_width_flags_bounds_to_int" "copied")
                      if: copying = 0
                          LowerOut\text_to_int\release(element_text)
-@@ -12949,7 +13608,10 @@ immutable:
-                 held :size_t state\held_count
-                 kept_indent :size_t state\literal_indent
-                 state\literal_indent := indent + 1U
-+                kept_statement :@ state\statement_slot
-+                state\statement_slot := (cast: (@) slot)
-                 outcome :int Walk\state_slot_indent_text_to_int\statement_told(state slot indent text)
-+                state\statement_slot := kept_statement
-                 state\literal_indent := kept_indent
-                 state\held_count := held
-                 if: outcome = 0 && state\literal_text != 0 && state\literal_text\used > mark
-@@ -13106,6 +13768,18 @@ immutable:
+@@ -13106,6 +13765,18 @@ immutable:
                          if: LowerOut\text_char_to_int\put(text '\n') != 0
                              return: 2
                          return: 0
@@ -4106,7 +4101,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      state\wanted := name
                      return: Walk\state_form_to_int\note(state "statement_word" "A statement that is a bare word is not written yet.")
                  if: field = Printer\field\record
-@@ -14087,6 +14761,7 @@ immutable:
+@@ -14087,6 +14758,7 @@ immutable:
                      if: label = 0
                          state\index := state\index - 1U
                          return: Walk\state_form_to_int\note(state "block_member" "A block member written without a label is not written yet.")
@@ -4114,7 +4109,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      LowerOut\text_count_to_int\spaces(text indent)
                      later :size_t Walk\state_name_size_to_size_t\earlier(state label state\index - 1U)
                      before_it :size_t 0U
-@@ -14121,7 +14796,51 @@ immutable:
+@@ -14121,7 +14793,51 @@ immutable:
                          if: closes < 0
                              state\index := state\index - 1U
                              return: 2
@@ -4167,7 +4162,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                          if: valued != 0
                              state\index := state\index - 1U
                              return: valued
-@@ -14131,6 +14850,12 @@ immutable:
+@@ -14131,6 +14847,12 @@ immutable:
                      if: LowerOut\text_char_to_int\put(text '\n') != 0
                          state\index := state\index - 1U
                          return: 2
@@ -4180,7 +4175,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      at := at + 1U
                  state\index := state\index - 1U
                  return: 0
-@@ -16552,6 +17277,46 @@ immutable:
+@@ -16552,6 +17274,46 @@ immutable:
                  state\found := kept_found
                  return: 0
          ---
@@ -4227,7 +4222,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
          state_holder_to_int_entry:
              state :@WalkState
              holder :@KernelLmx
-@@ -22060,6 +22825,13 @@ immutable:
+@@ -22060,6 +22822,13 @@ immutable:
                              out\type := handed_one
                              state\rule := "a statement handed to a call is the piece it calls"
                              return: 0
@@ -4241,7 +4236,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: field = Printer\field\atom
                      return: word()
                  if: field = Printer\field\group
-@@ -22492,8 +23264,18 @@ immutable:
+@@ -22492,8 +23261,18 @@ immutable:
                      if: unfolded_of != 0
                          return: Walk\state_slot_out_to_int\type(state (cast: (@@) unfolded_of\storage) out)
                  if: label != 0 && Walk\lmx_text_to_int\among(label "copy merge") != 0 && Walk\state_name_to_ref_lmx\structure(state label) = 0 && length((cast: (@KernelLmx) slot@)) != 0U
@@ -4262,7 +4257,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
                      return: queried()
                  # a program's own method of the name `type` or `linear` is stronger than the kernel's word: it is called as any method is (the grouping inside `linear(…)` belongs to the notation and stays)
-@@ -22776,6 +23558,12 @@ immutable:
+@@ -22776,6 +23555,12 @@ immutable:
                  if: held = 0 || integral = 0
                      state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)"
                      return: 0
@@ -4275,7 +4270,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: Walk\arena_type_to_int\pointer(arena held) != 0
                      out\type := Walk\arena_type_to_ref_lmx\target(arena held)
                      state\rule := "an element of what a pointer points to is of the TYPE it points to (C99 6.5.2.1)"
-@@ -26443,6 +27231,12 @@ immutable:
+@@ -26443,6 +27228,12 @@ immutable:
                  level :@KernelLmx own\parent
                  while: level != 0 && level\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) level))) != 0
                      level := level\parent
@@ -4288,7 +4283,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: Walk\state_holder_name_own_to_int\doubled(state level name own) != 0
                      return: 1
                  if: state\origin = 0 && state\method != 0 && level = state\group && state\method\parent = level
-@@ -31245,6 +32039,54 @@ immutable:
+@@ -31245,6 +32036,54 @@ immutable:
                  state\found := kept_found
                  return: answer
          ---
@@ -4343,7 +4338,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
          state_step_out_to_int:
              state :@WalkState
              step :@@
-@@ -31459,6 +32301,13 @@ immutable:
+@@ -31459,6 +32298,13 @@ immutable:
                      field := Printer\field\frame
                  if: field = Printer\field\frame && Printer\arena_name\composite(arena name) != 0
                      return: Walk\state_form_to_int\note(state "a counted step that is called" 0)
@@ -4357,7 +4352,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  state\wanted := name
                  head_wanted :@KernelLmx state\headed
                  head_number :int state\headed_number
-@@ -34188,6 +35037,11 @@ immutable:
+@@ -34188,6 +35034,11 @@ immutable:
                  return: node()
              # a node of the expression, written
              node:
@@ -4369,7 +4364,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  dotted :@@ Walk\state_slot_to_ref_ref_depthed\call(state slot)
                  if: dotted != 0
                      slot := dotted
-@@ -34207,6 +35061,9 @@ immutable:
+@@ -34207,6 +35058,9 @@ immutable:
                      taken := taken + 1U
                  arena :@KernelArena state\arena
                  field :int Printer\arena_place\field(arena slot)
@@ -4379,7 +4374,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  array_field :int Walk\state_slot_text_to_int_array\element(state slot text)
                  if: array_field != -1
                      return: array_field
-@@ -34367,6 +35224,10 @@ immutable:
+@@ -34367,6 +35221,10 @@ immutable:
                          return: 2
                      return: 0
                  # a word that no declaration has is the name of a TYPE, of a Structure or of a door, or the word after a step: «it is written as it stands» (the old Lowerer, lower.lm2 operand)
@@ -4390,7 +4385,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: seen = 0 && Printer\arena_name_word\equals(arena state\wanted "success") != 0
                      cell_of :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Turn" "current_to_ref_int")
                      if: cell_of != 0
-@@ -34653,6 +35514,34 @@ immutable:
+@@ -34653,6 +35511,34 @@ immutable:
                      if: LowerOut\text_char_to_int\put(text ']') != 0
                          return: 2
                      return: 0
@@ -4425,7 +4420,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  two :int two_axes()
                  if: two != -1
                      return: two
-@@ -34710,7 +35599,7 @@ immutable:
+@@ -34710,7 +35596,7 @@ immutable:
                      if: merging != 0
                          over :size_t 0U
                          while: over < length(holder)
@@ -4434,7 +4429,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                                  if: supplying = 0U
                                      source_frame := operands + over
                                  supplying := supplying + 1U
-@@ -34738,10 +35627,10 @@ immutable:
+@@ -34738,10 +35624,10 @@ immutable:
                          numbered :size_t 0U
                          from :size_t 0U
                          while: from < length(holder)
@@ -4447,7 +4442,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                                  if: one_of != 0
                                      return: one_of
                                  if: LowerOut\text_char_to_int\put(text ')') != 0
-@@ -34751,8 +35640,18 @@ immutable:
+@@ -34751,8 +35637,18 @@ immutable:
                          if: LowerOut\text_char_to_int\put(text ')') != 0
                              return: 2
                          return: 0
@@ -4468,7 +4463,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      composer :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "copied_source_to_ref_lmx")
                      if: merging != 0
                          composer := Walk\state_text_text_to_ref_lmx\library(state "Arrays" "merged_source_to_ref_lmx")
-@@ -34763,7 +35662,7 @@ immutable:
+@@ -34763,7 +35659,7 @@ immutable:
                      if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                          return: 2
                      state\callee := kept_callee
@@ -4477,7 +4472,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      if: composed_of != 0
                          return: composed_of
                      if: LowerOut\text_char_to_int\put(text ')') != 0
-@@ -39741,7 +40640,12 @@ immutable:
+@@ -39741,7 +40637,12 @@ immutable:
                          return: 0
                      return: Builder\arena_type_count\pointers(arena described 1U 0)
                  if: Walk\lmx_text_to_int\among(word "copy merge") != 0
@@ -4491,7 +4486,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                  if: Walk\lmx_text_to_int\among(word "sys.descriptor") != 0 && length(node) = 1U && (Walk\state_array_of_to_ref_lmx\of(state cells) != 0 || Walk\state_slot_type_to_int_instance\described(state cells 0) != 0)
                      heading :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Arrays" "value_header_to_ref_lmx" "made")
                      if: heading != 0
-@@ -40571,6 +41475,154 @@ immutable:
+@@ -40571,6 +41472,154 @@ immutable:
                      at := at + 1U
                  return: 0
          ---
@@ -4506,7 +4501,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
 +                arena :@KernelArena state\arena
 +                if: Printer\arena_place\written_group(arena slot) = 0
 +                    return: Walk\state_slot_text_to_int\node(state slot text)
-+                if: state\literal_indent = 0U || (state\statement_slot != 0 && Walk\state_slot_guarded_to_int\within(state (cast: (@@) state\statement_slot) slot 0) = 1)
++                if: state\literal_indent = 0U || Walk\state_slot_guarded_to_int\within(state state\statement_cell slot 0) != 0
 +                    return: Walk\state_form_to_int\note(state "a written group as a source where C decides whether it is computed: take it into a place of its own first" 0)
 +                node :@KernelLmx (cast: (@KernelLmx) slot@)
 +                while: length(node) = 1U && Printer\arena_place\field(arena (cast: (@@) node\storage)) = Printer\field\group
@@ -4646,7 +4641,7 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
          state_slot_serial_to_int:
              state :@WalkState
              slot :@@
-@@ -40931,8 +41983,34 @@ immutable:
+@@ -40931,8 +41980,34 @@ immutable:
                      told := Builder\arena_head_status_to_ref_lmx\classify(arena head @reading 0 0 Walk\state_head_to_ref_lmx\base(state head))
                      if: reading != 0 || told = 0
                          told := Walk\state_head_to_ref_lmx\pointed(state head)
@@ -4682,6 +4677,24 @@ index aa69dcaf211285234a2d6f6539b90cd5b2dc6b6d..7e8092f16e565339f8b1c1e1ca3c39b9
                      return: -1
                  roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
                  size_t: pointers := 0U, rank := 0U, first := 0U, second := 0U, levels := 0U, offset := 0U
+@@ -41731,7 +42806,7 @@ immutable:
+             target :@@
+             guarded :int
+             return: int
+-            # whether target, found under root, stands where C decides whether or how often it is computed: the right of `&&` and `||`, a branch of `choose`, the test or the step of a loop;
++            # whether target, found under root, stands where C decides whether or how often it is computed: the right of `&&` and `||`, a branch of `choose` and of `?:`, the test or the step of a loop;
+             # 1 it does, 0 it does not, -1 it is not under root
+             within:
+                 arena :@KernelArena state\arena
+@@ -41749,7 +42824,7 @@ immutable:
+                 while: at < length(holder)
+                     deeper :int guarded
+                     if: field = Printer\field\frame && head != 0
+-                        if: Walk\lmx_text_to_int\among(head "&& || choose") != 0 && at != 0U
++                        if: Walk\lmx_text_to_int\among(head "&& || choose ?:") != 0 && at != 0U
+                             deeper := 1
+                         if: Walk\lmx_text_to_int\among(head "while until") != 0 && at = 0U
+                             deeper := 1
 diff --git a/lmx-dev/kernel-3/programs/array_deref_operand_field.lm2 b/lmx-dev/kernel-3/programs/array_deref_operand_field.lm2
 new file mode 100644
 index 0000000000000000000000000000000000000000..302ae0f97e831013b70a5ba065baf69342c76c28
@@ -6252,11 +6265,11 @@ index 0000000000000000000000000000000000000000..89777fad381e85091cf1a22a45ecb3be
 +        return: got
 diff --git a/lmx-dev/kernel-3/programs/fx_library_foldl_catch_all.lm2 b/lmx-dev/kernel-3/programs/fx_library_foldl_catch_all.lm2
 new file mode 100644
-index 0000000000000000000000000000000000000000..d499074a36062bb0acfc82607c31ce340147da17
+index 0000000000000000000000000000000000000000..3b441d36824e3c124b44c43a4a85bd08c7ae169a
 --- /dev/null
 +++ b/lmx-dev/kernel-3/programs/fx_library_foldl_catch_all.lm2
-@@ -0,0 +1,18 @@
-+# fx_library_foldl, catch all (mac-haiku, for opus, 29 December 2026): foldl declares four failures (docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx:100), so the caller catches each one; the answer for the one raised, FxKernelFailure, stays 99
+@@ -0,0 +1,19 @@
++# fx_library_foldl, catch all (mac-haiku, for opus, 29 December 2026): foldl declares four failures (docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx:100), so the caller catches each one; the answer for the one raised, FxKernelFailure, stays 99; FxCallFailure carries the outcome of the call, so the catch has a place for it, as coreComparisonGroups.lmx:283
 +Probe:
 +    return: int
 +    run:
@@ -6265,6 +6278,7 @@ index 0000000000000000000000000000000000000000..d499074a36062bb0acfc82607c31ce34
 +            r :@ foldl(0 0 0)
 +            got := 1
 +            catch:
++                failure :@
 +                FxCallFailure:
 +                    got := 97
 +                FxKernelFailure:
@@ -6330,6 +6344,110 @@ index 0000000000000000000000000000000000000000..0519666734fbb3a603f5de6f19561479
 +                FxKernelFailure:
 +                    got := 7
 +        return: got
+diff --git a/lmx-dev/kernel-3/programs/group_book_example.lm2 b/lmx-dev/kernel-3/programs/group_book_example.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dce4caa3400be1fc75690cb1dcd645b9abc93ae0
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_book_example.lm2
+@@ -0,0 +1,10 @@
++# the example of the book, word for word (fable_pc, 29 December 2026; LMX_semantics 14.3.2, written-group-per-execution)
++Leaf:
++    value :int 1
++Probe:
++    return: int
++    run:
++        a :@ (merge(@Leaf, (value :int 2)))
++        b :@ (merge(@Leaf, (value :int 4)))
++        return: a\value * 10 + b\value + Leaf\value
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/group_in_branch.lm2 b/lmx-dev/kernel-3/programs/group_in_branch.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2460513f0aaf4ea91e7b9be78125ffeb366b316c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_in_branch.lm2
+@@ -0,0 +1,23 @@
++# a branch that is not taken computes nothing: the interpreter gives 23; the translator, which would compute the group before the statement, refuses by words (a debt of the kernel)
++Leaf:
++    value :int 1
++Log:
++    n :int 0
++Step:
++    return: int
++    next:
++        Log\n := Log\n + 1
++        return: Log\n
++Taken:
++    given :@Leaf
++    return: int
++    of:
++        return: given\value
++Probe:
++    return: int
++    run:
++        n :int 6
++        r :int (n > 7 ? Taken\of(merge(@Leaf, (value :int Step\next()))) : 2)
++        q :int (n > 5 ? 3 : Taken\of(merge(@Leaf, (value :int Step\next()))))
++        return: r * 10 + q + Log\n * 100
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/group_in_cycle.lm2 b/lmx-dev/kernel-3/programs/group_in_cycle.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6c2c5b7c6a220df49f523dceaabb2df145fa1e0
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_in_cycle.lm2
+@@ -0,0 +1,16 @@
++# the condition of a cycle is computed at every turn: the interpreter gives 43; the translator refuses by words (a debt of the kernel)
++Leaf:
++    value :int 1
++Taken:
++    given :@Leaf
++    return: int
++    of:
++        return: given\value
++Probe:
++    return: int
++    run:
++        n :int 0
++        while: Taken\of(merge(@Leaf, (value :int n + 1))) < 4
++            n := n + 1
++        return: n + 40
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/group_inner_computed.lm2 b/lmx-dev/kernel-3/programs/group_inner_computed.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a93fd8e52a03c0f541dc680a6989787f57905ad1
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_inner_computed.lm2
+@@ -0,0 +1,8 @@
++# a computed field of a group inside a written group is refused by words on both roads (a debt of the kernel, not a rule of the language)
++Probe:
++    return: int
++    run:
++        n :int 6
++        one :lmx copy((a :int 1; (b :int n + 1; c :int 2)))
++        return: (cast: (int) length(one)) + 40
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/group_inner_constant.lm2 b/lmx-dev/kernel-3/programs/group_inner_constant.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d484e267c4f109603f2f2cd338eb0a54f9f3155
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_inner_constant.lm2
+@@ -0,0 +1,17 @@
++# the inner group of a written one is made anew too: a store into one does not reach the other
++Make:
++    return: @
++    one:
++        return: copy((a :int 1; (b :int 5; c :int 2)))
++Probe:
++    return: int
++    run:
++        first :lmx Make\one()
++        second :lmx Make\one()
++        inner :lmx first[1]
++        other :lmx second[1]
++        cell :@int (cast: (@int) inner[0])
++        cell@ := 9
++        same :@int (cast: (@int) other[0])
++        return: cell@ * 10 + same@ + (cast: (int) length(inner)) * 20 + (cast: (int) (inner != other)) * 3
++end: Probe
 diff --git a/lmx-dev/kernel-3/programs/group_text_field.lm2 b/lmx-dev/kernel-3/programs/group_text_field.lm2
 new file mode 100644
 index 0000000000000000000000000000000000000000..ad1eca0f1e2a2ac5d301a9e0ef2ddc0e606f9103
@@ -8231,6 +8349,94 @@ index 0000000000000000000000000000000000000000..17a1b2f4e066494fb8830ec2381e9c19
 +        sys.resize(@Box, 1)
 +        return: (cast: (int) (before = @Box)) * 100 + sum + long + fresh + (cast: (int) length(@Box)) + Box\a
 +end: Probe
+diff --git a/lmx-dev/kernel-3/tests/adjacent.lm2 b/lmx-dev/kernel-3/tests/adjacent.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcf5f59d6e3c127341c2adf7b1b0bf8587508631
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/adjacent.lm2
+@@ -0,0 +1,82 @@
++# adjacent.lm2 (mac-haiku, 29 December 2026, for mac's COPY FAILED on the 232 tool), third form for the acceptance row copy_foreign_block_beside_chunk: the whole start as copy_probe.lm2 (GraphTransfer copies the program's graph into a fresh arena), with a pointer field of the group that holds an address mmap returns exactly where it was asked. Case END: the address is the end of a chunk (chunk bytes + capacity); a refused copy there is exit 5. Case START: the address is chunk bytes minus 16384 (the mapping ends where the chunk starts); a refused copy there is exit 6. An address that is not found is not a refusal: it is printed and the program goes on. Everything else: exit 0, with the found addresses printed. Setup failures: exit 2 and 4.
++include: "<stdio.h>"
++include: "<sys/mman.h>"
++Adjacent:
++    import: @layout
++    hit :@byte 0
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        if: arena = 0 || arena\program_graph = 0
++            return: 2
++        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh = 0
++            return: 4
++        chunk :@KernelChunk
++        which :int 0
++        found :int 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_e :@byte (chunk\bytes + chunk\capacity)
++                got_e :@ c.mmap(hint_e 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_e) = (cast: (uintptr_t) hint_e)
++                    Adjacent\hit := (cast: (@byte) got_e)
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy :@KernelLmx
++        if: found = 1
++            c.printf("END %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
++            if: copy = 0
++                c.printf("COPY FAILED AT THE END\n")
++                c.fflush(c.stdout)
++                return: 5
++            c.printf("COPY OK AT THE END\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("END NOT FOUND\n")
++            c.fflush(c.stdout)
++        fresh2 :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh2 = 0
++            return: 4
++        which := 0
++        found := 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_s :@byte (chunk\bytes - 16384)
++                got_s :@ c.mmap(hint_s 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_s) = (cast: (uintptr_t) hint_s)
++                    Adjacent\hit := chunk\bytes
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy2 :@KernelLmx
++        if: found = 1
++            c.printf("START %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy2 := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh2 arena\program_graph 0)
++            if: copy2 = 0
++                c.printf("COPY FAILED AT THE START\n")
++                c.fflush(c.stdout)
++                return: 6
++            c.printf("COPY OK AT THE START\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("START NOT FOUND\n")
++            c.fflush(c.stdout)
++        return: 0
++    whole:
++        made :@KernelLmx sys.translate(@Adjacent)
++        if: made = 0
++            return: 7
++        return: 0
 diff --git a/lmx-dev/kernel-3/tests/conversion_rule.lm2 b/lmx-dev/kernel-3/tests/conversion_rule.lm2
 index e1ce17637a5789cf4e5e9c4a2691cfbaf31b2bcb..ff098b7d1951ede3092daa4867c90cc93e0152ad 100644
 --- a/lmx-dev/kernel-3/tests/conversion_rule.lm2
@@ -9194,6 +9400,56 @@ index 296baef94f0bfa8c8d7699cc10875440173e3949..a8f2b430a395e833bb3a3ce4658599de
                  return: 21
              if: a\storage = b\storage || Arena\arena_address\owns_address(arena, (cast: (@byte) a\storage)) = 0
                  return: 22
+diff --git a/lmx-dev/kernel-3/tests/running.lm2 b/lmx-dev/kernel-3/tests/running.lm2
+index 05faa230b18121def3fef54ba5f4acd9209131fb..58666b530e6908a9ac75380a5769ba8bfff6507c 100644
+--- a/lmx-dev/kernel-3/tests/running.lm2
++++ b/lmx-dev/kernel-3/tests/running.lm2
+@@ -486,11 +486,10 @@ RunningCheck:
+         grand_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(grandchild)
+         if: parent_value@ != 9 || child_value@ != 9 || (grand_fields\turn)@ != 9U
+             return: 59
+-        # the child's data outgrows what its scratch held: the collection of the child's scratch takes only the
+-        # growth - three rules over all eighty numbers: outside the child's sixteen every number is equal, in the
+-        # child's own arena no number is greater, in the child's scratch the capacity of its first chain (the slot
+-        # 16 + 8 + 1) is greater - and the next collection step leaves every number as it was. What no test shows
+-        # any more: that the collection searches nothing
++        # the child's data outgrows what its scratch holds, and the child is collected once. What no collection may do, over all eighty numbers: move a number
++        # outside the child's sixteen; make a number of the child's own arena greater; leave a chain of its scratch holding more than it held and more than one
++        # small chunk of 64 KiB (a collection gives back what it took: #memory-limits of docs/DECISIONS.md) - and the next collection step leaves every number
++        # as it was. That the collection ran is told by the arena's count of its collections. What no test shows any more: that the collection searches nothing
+         crowd :@KernelLmx Graph\arena_parent_count\create(child_arena child_graph 4096U)
+         at :size_t 0U
+         while: crowd != 0 && at < 4096U
+@@ -502,11 +501,13 @@ RunningCheck:
+             return: 63
+         if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
+             return: 64
++        collections_before :size_t child_arena\collections
+         if: Thread\item_ticks_now\step(parent 2U 110U) != 0
+             return: 64
+         if: arena_state\capture(parent_arena state_b) != 0 || arena_state\capture(child_arena state_b + 16U) != 0 || arena_state\capture(bare_arena state_b + 32U) != 0 || arena_state\capture(grand_arena state_b + 48U) != 0 || arena_state\capture(canonical state_b + 64U) != 0
+             return: 64
+-        grew :int 0
++        if: child_arena\collections = collections_before
++            return: 68
+         k :size_t 0U
+         while: k < 80U
+             if: k < 16U || k >= 32U
+@@ -514,10 +515,11 @@ RunningCheck:
+                     return: 65
+             if: k >= 16U && k < 24U && state_b[k] > state_a[k]
+                 return: 65
+-            if: k = 25U && state_b[k] > state_a[k]
+-                grew := 1
+             k := k + 1U
+-        if: grew = 0
++        # the scratch, the first chain (slots 24 chunks, 25 capacity) and the eternal one (28, 29)
++        if: state_b[25] > state_a[25] && (state_b[24] > 1U || state_b[25] > 65536U)
++            return: 65
++        if: state_b[29] > state_a[29] && (state_b[28] > 1U || state_b[29] > 65536U)
+             return: 65
+         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
+             return: 66
 diff --git a/lmx-dev/kernel-3/tests/slice_fixed.lm2 b/lmx-dev/kernel-3/tests/slice_fixed.lm2
 new file mode 100644
 index 0000000000000000000000000000000000000000..004721429deadfeb46a7dff6e3674b65be3e8277
@@ -11004,7 +11260,7 @@ index 82e8bea492d1e20f61df79487d4e5e46059210cf..462e18f0d755ad6618122e842044966b
              arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
              cells :@@ (cast: (@@) node\storage)
 diff --git a/lmx-dev/kernel-3/tests/sljit_places.lm2 b/lmx-dev/kernel-3/tests/sljit_places.lm2
-index 0b716c6f0498a925f00247faa113580e20558106..5ce06f0c7bb00a3ee674d37e48e714c32b6e1615 100644
+index 0b716c6f0498a925f00247faa113580e20558106..19043ae41502fc685236412b9ff5fd7fe8391278 100644
 --- a/lmx-dev/kernel-3/tests/sljit_places.lm2
 +++ b/lmx-dev/kernel-3/tests/sljit_places.lm2
 @@ -129,8 +129,7 @@ SljitPlaces:
@@ -11997,15 +12253,7 @@ index 0b716c6f0498a925f00247faa113580e20558106..5ce06f0c7bb00a3ee674d37e48e714c3
              one :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
              if: one = 0
                  return: 1
-@@ -2366,6 +2335,7 @@ SljitPlaces:
-             wrong += asked\differs(lowered "WalkState" "branch_into" (cast: (size_t) ((cast: (@byte) @(one\branch_into)) - base)))
-             wrong += asked\differs(lowered "WalkState" "literal_text" (cast: (size_t) ((cast: (@byte) @(one\literal_text)) - base)))
-             wrong += asked\differs(lowered "WalkState" "literal_indent" (cast: (size_t) ((cast: (@byte) @(one\literal_indent)) - base)))
-+            wrong += asked\differs(lowered "WalkState" "statement_slot" (cast: (size_t) ((cast: (@byte) @(one\statement_slot)) - base)))
-             wrong += asked\differs(lowered "WalkState" "want_required" (cast: (size_t) ((cast: (@byte) @(one\want_required)) - base)))
-             wrong += asked\differs(lowered "WalkState" "mod_required" (cast: (size_t) ((cast: (@byte) @(one\mod_required)) - base)))
-             wrong += asked\differs(lowered "WalkState" "want_const" (cast: (size_t) ((cast: (@byte) @(one\want_const)) - base)))
-@@ -2386,6 +2356,10 @@ SljitPlaces:
+@@ -2386,6 +2355,10 @@ SljitPlaces:
              wrong += asked\differs(lowered "WalkState" "heads" (cast: (size_t) ((cast: (@byte) @(one\heads)) - base)))
              wrong += asked\differs(lowered "WalkState" "heads_serial" (cast: (size_t) ((cast: (@byte) @(one\heads_serial)) - base)))
              wrong += asked\differs(lowered "WalkState" "array_serial" (cast: (size_t) ((cast: (@byte) @(one\array_serial)) - base)))
@@ -12016,7 +12264,7 @@ index 0b716c6f0498a925f00247faa113580e20558106..5ce06f0c7bb00a3ee674d37e48e714c3
              wrong += asked\differs(lowered "WalkState" "fin_count" (cast: (size_t) ((cast: (@byte) @(one\fin_count)) - base)))
              wrong += asked\differs(lowered "WalkState" "fin_lists" (cast: (size_t) ((cast: (@byte) @(one\fin_lists)) - base)))
              wrong += asked\differs(lowered "WalkState" "fin_actions" (cast: (size_t) ((cast: (@byte) @(one\fin_actions)) - base)))
-@@ -2451,7 +2425,7 @@ SljitPlaces:
+@@ -2451,7 +2424,7 @@ SljitPlaces:
              wrong += asked\differs(lowered "WalkState" "rule" (cast: (size_t) ((cast: (@byte) @(one\rule)) - base)))
              Memory\address\free(one)
              return: wrong
@@ -12025,7 +12273,7 @@ index 0b716c6f0498a925f00247faa113580e20558106..5ce06f0c7bb00a3ee674d37e48e714c3
              one :@LowerText (cast: (@LowerText) Memory\count_size\allocate(1U sizeof(LowerText)))
              if: one = 0
                  return: 1
-@@ -2467,7 +2441,7 @@ SljitPlaces:
+@@ -2467,7 +2440,7 @@ SljitPlaces:
      return: int
      run:
          arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -12034,7 +12282,7 @@ index 0b716c6f0498a925f00247faa113580e20558106..5ce06f0c7bb00a3ee674d37e48e714c3
          text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
          graph :@KernelLmx sys.fromLmx(arena text)
          if: graph = 0
-@@ -2590,9 +2564,6 @@ SljitPlaces:
+@@ -2590,9 +2563,6 @@ SljitPlaces:
          wrong += records\of_105(lowered)
          wrong += records\of_106(lowered)
          wrong += records\of_107(lowered)

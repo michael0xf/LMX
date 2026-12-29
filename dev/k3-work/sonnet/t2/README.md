@@ -21,9 +21,12 @@ when it is given back.
 
 **Group 1 (the reading back in `work`, mac-sonnet's probe over S1 with T1, 232K) is not to be laid.** Generations are equal, the kernel's translation is the same and helper's
 quarantine is clean, yet the same seven-line program translates into another C: 488 native thunks more (6,85 MB against 6,19 MB, none in any build without the move), 323 s
-against 8,8 s, the peak 382 to 419 MB against 120 to 160 MB, `work` 141 MB with 1,6 million owner entries (`judge/release_sizes.py`). Not a walk of chunks: stack samples are all in
-the walk of the translator. With mac-sonnet to find what `NativeThunks` or `L1Unit` sees otherwise in `work`. A judge of the small translation (instructions, peak, the C
-byte for byte) is ordered by opus (helper writes it).
+against 8,8 s, the peak 382 to 419 MB against 120 to 160 MB, `work` 141 MB with 1,6 million owner entries (`judge/release_sizes.py`). Not a walk of chunks.
+**Cause, found the same day:** the walk notes the free definitions in `arena\free_names` of the translation's arena (`unit.lm2`), and `L1Unit` printed from `work`, where the field
+is empty (`l1_emit_fn.lm2`): no definition was marked `free` (0 of 3912 in the tool's own C against 2449), so a program could take no method as stored and the whole kernel was
+translated anew. Mended in mac-sonnet's probe (6932156ac, `work\free_names := arena\free_names`); generations and the judges of it wait for the end of the 232 table. Any field of the
+arena that the walk fills and a later step reads is the same trap when the step moves to `work`. A judge of the small translation (instructions, peak, the C byte for byte) is ordered
+by opus (helper's `tools/lmx_dev/translate_cost.sh` in the helper's folder).
 
 **Later road, not now** (opus, 29 December): the walk builds the graph instead of writing the two texts: saves the 3 to 5 % and the texts themselves. A change of the walk's
 whole output.

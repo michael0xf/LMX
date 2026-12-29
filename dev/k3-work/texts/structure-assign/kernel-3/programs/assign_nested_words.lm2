@@ -1,0 +1,14 @@
+# `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0] := Model
+        return: xs[0]\flat
+end: Probe

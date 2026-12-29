@@ -1,0 +1,16 @@
+# an outer Array that a method of the copy writes
+row :[3]int [1 2 3]
+Model:
+    n :int 7
+    put:
+        return: int
+        run:
+            row[1] := 9
+            return: row[1]
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        r :int m\put\run()
+        return: r * 10 + row[1]
+end: Probe

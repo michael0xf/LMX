@@ -1,4 +1,5 @@
-instance_assign	../programs/instance_assign.lm2	Probe\run	108	own: `xs[0] := Model` writes the fields, those of a nested Structure and of an Array too, into the instance that stands there; nothing is shared after it
-instance_method_between	../programs/instance_method_between.lm2	Probe\run	196	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over
-instance_swap	../programs/instance_swap.lm2	Probe\run	86	own: two instances changed by one group assignment: the nested fields change places too
-instance_arrays_swap	../programs/instance_arrays_swap.lm2	Probe\run	82	own: two Arrays of Structures changed by one group assignment: the fields of the instances change places
+assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+assign_array_words	../programs/assign_array_words.lm2	Probe\run	abort	own: the same of a Model with an Array field
+swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
+swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	abort	own: two Arrays of Structures in one group assignment: the translator stops the program by words, the held copy would hold the same Structures
+assign_method_between	../programs/assign_method_between.lm2	Probe\run	196	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over

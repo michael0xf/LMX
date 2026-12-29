@@ -22,7 +22,7 @@ s=one(f,s,'''                        one :@KernelLmx Arrays\\instance_owner_to_r
                         if: Arrays\\arena_instance_to_int\\named(arena model (cast: (@KernelLmx) slots[at])) != 0
                             return: 1
                         at += 1U
-''','''                        slots[at] := Arrays\\instance_owner_to_ref_lmx\\merged(model item)
+''','''                        slots[at] := (cast: (@) Arrays\\merged_source_to_ref_lmx\\made(model))
                         at += 1U
 ''')
 s=one(f,s,'''                    instance :@KernelLmx Arrays\\instance_owner_to_ref_lmx\\bare(arena structure made)
@@ -35,21 +35,14 @@ s=one(f,s,'''                    instance :@KernelLmx Arrays\\instance_owner_to_
                     if: Arrays\\arena_instance_to_int\\named(arena structure (cast: (@KernelLmx) elements[at])) != 0
                         return: 0
                     at := at + 1U
-''','''                    elements[at] := Arrays\\instance_owner_to_ref_lmx\\merged(structure made)
+''','''                    elements[at] := (cast: (@) Arrays\\merged_source_to_ref_lmx\\made(structure))
                     at := at + 1U
 ''')
-s=span(f,s,'''        # one instance of its own of the Model, its parent owner,''','''        # `xs[k] := m`: the fields of the source''','''        # a new instance of a Structure for a place that is declared with its TYPE and no source: what `merge(@Model, ())` gives and nothing else, the deep copy by one map (14.3.3), its
-        # parent the owner of the place. The declaration of an Array of Structures, its growth and the interpreter make their instances by this one method
-        instance_owner_to_ref_lmx:
-            structure :@KernelLmx
-            owner :@KernelLmx
-            return: @KernelLmx
-            merged:
-                made :@KernelLmx Arrays\\merged_source_to_ref_lmx\\made(structure)
-                sys.changeParent(made owner)
-                return: made
-        ---
+s=span(f,s,'''        # one instance of its own of the Model, its parent owner,''','''        # `xs[k] := m`: the fields of the source''','')
+s=one(f,s,'''        # `[]Model`: every element is an instance of the Array's own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
+''','''        # `[]Model`: every element is a new instance, what `merge(@Model, ())` gives and nothing else (14.3.3), with the parent merge gives it: the Array is not its parent. The storage holds the
 ''')
+s=one(f,s,'''the storage holds the addresses of the Array's OWN instances, whose parent is the Array''','''the storage holds the addresses of its instances''')
 wr(f,s)
 f='interpreter.lm2'; s=rd(f)
 s=span(f,s,'''        # an instance of its own for one slot of an Array: the fields of model,''','''        state_record_to_int:
@@ -60,7 +53,9 @@ s=one(f,s,'''                        copies[at] := Interpreter\\state_model_pare
 ''','''                        copies[at] := Arrays\\duplicate_fields_owner_to_ref_lmx\\made(one one)
 ''')
 if s.count('Interpreter\\state_model_parent_to_ref_lmx\\cloned(state ')!=3: sys.exit('interpreter.lm2: the callers of the maker')
-s=s.replace('Interpreter\\state_model_parent_to_ref_lmx\\cloned(state ','Arrays\\instance_owner_to_ref_lmx\\merged(')
+for a,c in (('cloned(state model made)','made(model)'),('cloned(state item made)','made(item)'),('cloned(state given_one into)','made(given_one)')):
+    s=one(f,s,'Interpreter\\state_model_parent_to_ref_lmx\\'+a,'Arrays\\merged_source_to_ref_lmx\\'+c)
+s=one(f,s,"its cells hold instances of the Array's own, whose parent is the Array; the element","its cells hold instances that merge's copier makes; the element")
 wr(f,s)
 # an Array field with a written value: the copier fills it, so nothing is refused for it
 f='walk.lm2'; s=rd(f)
@@ -68,7 +63,7 @@ s=span(f,s,'''                # the instances copy the Model's records: an Array
                     array_call := Walk\\state_text_text_to_ref_lmx\\library(state "Arrays" "structure_instances''','')
 # a bare name in a written list asks a new instance of what it names, by the one maker: no fields are written over an instance, which would lead its inner pointers back into the source
 i=s.index('        state_elements_text_to_int:\n'); j=s.index('        # `u := b` where the place is an Array',i); part=s[i:j]
-part=one(f,part,'''library(state "Arrays" "structure_fields_destination_source_to_int")''','''library(state "Arrays" "instance_owner_to_ref_lmx")''')
+part=one(f,part,'''library(state "Arrays" "structure_fields_destination_source_to_int")''','''library(state "Arrays" "merged_source_to_ref_lmx")''')
 a='''                    LowerOut\\text_count_to_int\\spaces(text indent)
                     state\\callee := copy_call
 '''
@@ -87,7 +82,7 @@ part=part[:k]+'''                    LowerOut\\text_count_to_int\\spaces(text in
                     state\\callee := 0
 '''+part[m:]
 part=one(f,part,'''                    if: LowerOut\\text_word_to_int\\add(text ")\\n") != 0
-''','''                    if: LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_name_to_int\\add(text name) != 0 || LowerOut\\text_word_to_int\\add(text "))\\n") != 0
+''','''                    if: LowerOut\\text_word_to_int\\add(text "))\\n") != 0
 ''')
 s=s[:i]+part+s[j:]
 wr(f,s)

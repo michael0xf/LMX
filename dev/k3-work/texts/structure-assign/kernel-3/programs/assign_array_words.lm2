@@ -1,0 +1,11 @@
+# the same of a Model with an Array field
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0] := Model
+        return: xs[0]\flat
+end: Probe

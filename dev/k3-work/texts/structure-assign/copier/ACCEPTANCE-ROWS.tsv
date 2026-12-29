@@ -1,0 +1,4 @@
+instance_assign	../programs/instance_assign.lm2	Probe\run	108	own: `xs[0] := Model` writes the fields, those of a nested Structure and of an Array too, into the instance that stands there; nothing is shared after it
+instance_method_between	../programs/instance_method_between.lm2	Probe\run	196	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over
+instance_swap	../programs/instance_swap.lm2	Probe\run	86	own: two instances changed by one group assignment: the nested fields change places too
+instance_arrays_swap	../programs/instance_arrays_swap.lm2	Probe\run	82	own: two Arrays of Structures changed by one group assignment: the fields of the instances change places

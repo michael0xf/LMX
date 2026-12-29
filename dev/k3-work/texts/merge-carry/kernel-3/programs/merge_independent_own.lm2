@@ -1,0 +1,16 @@
+# a Model under `independent`: the method of the copy reads and writes the fields of the copy
+independent:
+    Model:
+        n :int 7
+        up:
+            return: int
+            run:
+                n += 1
+                return: n
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        r :int m\up\run()
+        return: r * 10 + Model\n
+end: Probe

@@ -1,7 +1,11 @@
-# structure-assign: HELD BACK until the author answers
+# structure-assign: what an assignment of a Structure does not write yet, it says (kernel 232)
 
-The author, 29 December 2026: «В семантике нет присваивания структур. Что такое "First := Second"?». fable_pc asks him whether the form stays. If it stays: `python3 apply.py KERNEL` over instance-own, four rows
-(ACCEPTANCE-ROWS.tsv): the assignment of fields by position and the copies held before a group assignment share no storage of a nested Structure or Array (in 230, 231 and 232 they do, silently: the probe of opus,
-`First := Second`, then `First\detail\n := 30` changes Second). If it does not: the kernel refuses the form by words, and this folder is not laid.
+In 230, 231 and the tree of 232 `First := Second`, `xs[0] := Other`, `(xs[0] xs[1]) := …` copied the header of a nested Structure or Array and so shared its storage, silently (the probe of opus: after
+`First := Second`, `First\detail\n := 30` changes Second); `(xs ys) := (ys xs)` of Arrays of Structures held the same Structures, not their values. The author, 29 December 2026: the form stays, and the grouper
+writes it, not a copier in the assignment: «Нечего чинить костылями, надо просто группировщик дописать» (plan 65, examples).
 
-State: lies over instance-own; not proven.
+`python3 apply.py KERNEL` over ../instance-own: until then these stop by words, with the name of the field. A flat Structure is assigned as before. A method standing among the fields is written by no assignment
+(its header was copied too, and with it the parent of the source).
+`copier/`: the mend this folder held for an hour, a copier in the assignment: not to be laid; its four rows are judges for plan 65.
+
+State: being proven with instance-own.

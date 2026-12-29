@@ -2,7 +2,7 @@
 # kernel whose instances merge's copier makes. Then python3 tools/build_semantics.py, python3 tools/docs_spec_manifest.py . fix, and the manifest in the same commit: contracts232.sh does all (texts)
 import sys,os
 R=sys.argv[1]
-EN='''**An Array of Structures.** A place declared with a Structure TYPE and no source holds a new instance of that Structure. The author, 29 December 2026: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров». An instance is made in one way, merge's: the deep copy with one map ([14.3.3](#merge-graph-copy)); the place is filled as if the program had written `merge(@Model, ())` for it. Nothing of the instance is shared with Model.
+EN='''**An Array of Structures.** A place declared with a Structure TYPE and no source holds a new instance of that Structure. The author, 29 December 2026: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров». An instance is made in one way, merge's: the deep copy with one map ([14.3.3](#merge-graph-copy)); the place is filled as if the program had written `merge(@Model, ())` for it. Nothing of the instance is shared with Model. The instance keeps the parent that merge gives it; the Array holds it by its address and does not become its parent.
 
 | Declaration | The elements | After `arr[0]\\n := 5` |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ EN='''**An Array of Structures.** A place declared with a Structure TYPE and no 
 
 The same holds at any depth: after `arr[0]\\detail\\n := 5` neither `arr[1]\\detail\\n` nor `Model\\detail\\n` changes. `sys.resize` adds new instances. `arr[1] := @Other` puts a reference; `arr[0] := Other` writes the fields of Other by position into the Structure that stands there.
 '''
-RU='''**Массив структур.** Место, объявленное с типом-структурой и без источника, держит новый экземпляр этой Structure. Автор, 29 декабря 2026 года: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров». Экземпляр создаётся одним способом, способом merge: глубокой копией с единой картой ([14.3.3](#merge-graph-copy)); место заполняется так, как если бы программа написала для него `merge(@Model, ())`. С Model у экземпляра нет ничего общего.
+RU='''**Массив структур.** Место, объявленное с типом-структурой и без источника, держит новый экземпляр этой Structure. Автор, 29 декабря 2026 года: «В документации новый экземпляр создаёт только merge. Меняйте семантику на создание новых экземпляров». Экземпляр создаётся одним способом, способом merge: глубокой копией с единой картой ([14.3.3](#merge-graph-copy)); место заполняется так, как если бы программа написала для него `merge(@Model, ())`. С Model у экземпляра нет ничего общего. Экземпляр сохраняет parent, который дал ему merge; массив держит его адресом и его родителем не становится.
 
 | Объявление | Элементы | После `arr[0]\\n := 5` |
 | --- | --- | --- |

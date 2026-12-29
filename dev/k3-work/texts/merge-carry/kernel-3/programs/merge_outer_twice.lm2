@@ -1,0 +1,20 @@
+# two merges are two copies of the outer Structure too
+Out:
+    k :int 2
+Model:
+    n :int 7
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Probe:
+    return: int
+    run:
+        a :@Model (merge(@Model, ()))
+        b :@Model (merge(@Model, ()))
+        a\bump\run()
+        x :int a\bump\run()
+        y :int b\bump\run()
+        return: x * 100 + y * 10 + Out\k
+end: Probe

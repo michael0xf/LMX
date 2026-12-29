@@ -111,8 +111,13 @@ def why_not(own, mine, all_tickets):
         return f"the disk has {disk} MiB left and a run needs {DISK_MIB}: clear finished runs of your own"
     running = [r for p, r in all_tickets if r["state"] == "running"]
     # one that asks for more than can ever be free holds nobody up
-    before = [r for p, r in all_tickets if r["state"] == "waiting" and p < own and r["mib"] <= MOST_MIB]
-    if before and mine["minutes"] > SHORT_MINUTES:
+    waiting = [(p, r) for p, r in all_tickets if r["state"] == "waiting" and p != own and r["mib"] <= MOST_MIB]
+    # a run that a release waits for says URGENT in its name: it waits for the urgent ones before it alone, and every other run waits for it
+    urgent = [r for p, r in waiting if "URGENT" in r["name"] and (p < own or "URGENT" not in mine["name"])]
+    if urgent:
+        return "before it waits: " + urgent[0]["name"]
+    before = [r for p, r in waiting if p < own]
+    if before and mine["minutes"] > SHORT_MINUTES and "URGENT" not in mine["name"]:
         return "before it waits: " + before[0]["name"]
     busy = sum(r["jobs"] for r in running)
     if running and busy + mine["jobs"] > CORES:

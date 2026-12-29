@@ -1,0 +1,6 @@
+merge_outer	../programs/merge_outer.lm2	Probe\run	27	own: a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keeps 2
+merge_outer_twice	../programs/merge_outer_twice.lm2	Probe\run	176	own: two merges are two copies of the outer Structure too
+merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two methods that name one outer Structure share its one copy
+merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	41	own: an outer name two levels above the Model, and one beside it
+merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	92	own: an outer Array that a method of the copy writes
+merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy

@@ -1,0 +1,20 @@
+# an outer name two levels above the Model, and one beside it
+Far:
+    k :int 2
+Holder:
+    near :int 4
+    Model:
+        n :int 7
+        sum:
+            return: int
+            run:
+                Far\k += 1
+                near += 1
+                return: Far\k * 10 + near
+Probe:
+    return: int
+    run:
+        m :@Holder\Model (merge(@Holder\Model, ()))
+        r :int m\sum\run()
+        return: r + Far\k + Holder\near
+end: Probe

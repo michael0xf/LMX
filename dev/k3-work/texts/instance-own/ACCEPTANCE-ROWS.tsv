@@ -4,3 +4,5 @@ instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an 
 instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	112	own: a pointer into the Model leads into the instance, a pointer outside stays
 instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: a bare name of a Structure in the list asks a new instance too, by the same maker
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
+instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance

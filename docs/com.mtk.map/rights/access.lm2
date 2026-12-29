@@ -3,17 +3,18 @@
 # Role masks: read 1, write 2, delegate 4. All three must be explicit.
 MixAuthority:
     import: @layout
-    Ticket:
-        slot :int 0
-        ancestor :@ 0
-        issuer :int 0
-        subject :int 0
-        objectId :int 0
-        epoch :int 0
-        ceiling :int 0
-        mask :int 0
-        until :longlong 0
-        revoked :int 0
+    independent:
+        Ticket:
+            slot :int 0
+            ancestor :@ 0
+            issuer :int 0
+            subject :int 0
+            objectId :int 0
+            epoch :int 0
+            ceiling :int 0
+            mask :int 0
+            until :longlong 0
+            revoked :int 0
     Chain:
         count :int 0
         owner :int 0

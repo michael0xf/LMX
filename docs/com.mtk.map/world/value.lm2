@@ -8,22 +8,24 @@ MixWorldData:
     import: @layout
     import: @MixWorld
     import: @MixAuthority
-    Field:
-        doc :@ 0
-        objectId :int 0
-        selected :int 0
-        authority :@ 0
-        grantRoot :@ 0
-        keyGeneration :int 0
-        revision :int 0
-        primary :@ 0
-    Image:
-        originField :@ 0
-        sealed :int 0
-        location :@ 0
-        revision :int 0
-        bytes :@ 0
-        size :size_t 0U
+    independent:
+        Field:
+            doc :@ 0
+            objectId :int 0
+            selected :int 0
+            authority :@ 0
+            grantRoot :@ 0
+            keyGeneration :int 0
+            revision :int 0
+            primary :@ 0
+    independent:
+        Image:
+            originField :@ 0
+            sealed :int 0
+            location :@ 0
+            revision :int 0
+            bytes :@ 0
+            size :size_t 0U
     ---
     # Trusted state only. In mode 2 the one selected object is the whole
     # opaque document. In mode 1 each selected asset has its own ticket.

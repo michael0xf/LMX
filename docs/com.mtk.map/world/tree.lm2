@@ -14,12 +14,13 @@ MixWorld:
         next :@ 0
         binding :@ 0
         replica :int 0
-    Document:
-        issuer :int 0
-        serial :int 0
-        protection :int 0
-        primary :@ 0
-        older :@ 0
+    independent:
+        Document:
+            issuer :int 0
+            serial :int 0
+            protection :int 0
+            primary :@ 0
+            older :@ 0
     Directory:
         sentinel :@ 0
         documents :@ 0

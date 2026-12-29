@@ -154,7 +154,7 @@ WorldCheck:
             asset\keyGeneration := 7
             asset\objectId := doc\serial
             asset\doc := doc
-            tickets :[2]Ticket
+            tickets :[3]Ticket
             root :@Ticket @tickets[0]
             leaf :@Ticket @tickets[1]
             asset\grantRoot := root
@@ -233,8 +233,7 @@ WorldCheck:
             secret\grantRoot := root
             if: MixWorldData\mutation\commit(secret other root 11 0 key source n) != 0
                 return: 60
-            twin :[1]Ticket
-            foreign :@Ticket @twin[0]
+            foreign :@Ticket @tickets[2]
             foreign\issuer := doc\issuer
             foreign\subject := 11
             foreign\objectId := asset\objectId
@@ -261,13 +260,29 @@ WorldCheck:
             return: 0
     start:
         return: int
+        # The owner and its clients only write instances. Inspect the four
+        # templates before drop() resets the images and close() unbinds them.
+        templates:
+            doc :@Document @Document
+            field :@Field @Field
+            image :@Image @Image
+            ticket :@Ticket @Ticket
+            if: doc\issuer != 0 || doc\primary != 0
+                return: 66
+            if: field\objectId != 0 || field\primary != 0
+                return: 67
+            if: image\revision != 0 || image\bytes != 0
+                return: 68
+            if: ticket\issuer != 0 || ticket\mask != 0
+                return: 69
+            return: 0
         run:
             dir :@Directory @Directory
-            asset :@Field @Field
             images :[4]Image
-            children :[2]Document
-            values :[2]Field
-            doc :@Document @Document
+            documents :[3]Document
+            values :[3]Field
+            doc :@Document @documents[0]
+            asset :@Field @values[0]
             doc\issuer := 10
             doc\serial := 55
             doc\protection := 2
@@ -277,7 +292,7 @@ WorldCheck:
             if: result = 0
                 result := WorldCheck\depth\test(dir doc)
             if: result = 0
-                result := WorldCheck\nested\test(dir doc @children[0] @children[1] @values[0] @values[1] @images[2] @images[3])
+                result := WorldCheck\nested\test(dir doc @documents[1] @documents[2] @values[1] @values[2] @images[2] @images[3])
             if: result = 0 && MixSodium\start\ready() = 0
                 result := 3
             if: result = 0
@@ -285,7 +300,9 @@ WorldCheck:
                 if: key = 0
                     return: 4
                 asset\primary := @images[0]
-                result := WorldCheck\packet\test(dir doc asset @images[1] @values[1] @images[3] key)
+                result := WorldCheck\packet\test(dir doc asset @images[1] @values[2] @images[3] key)
+                if: result = 0
+                    result := WorldCheck\start\templates()
                 MixWorldData\memory\drop(@images[0])
                 MixWorldData\memory\drop(@images[1])
                 MixSodium\release\drop(key)

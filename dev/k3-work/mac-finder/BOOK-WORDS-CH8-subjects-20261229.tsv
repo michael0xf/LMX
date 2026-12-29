@@ -1,0 +1,12 @@
+# Слова автора по разделам главы 8. Только who=author (quotes.tsv), маркированные места DECISIONS, LMX_blog. До 5 на тему, дата и файл:строка. Автоматический отбор; пусто — «не найдено».
+тема	дата	файл:строка	источник	слова_автора
+8.1 результат определяется контрактом DATA	2026-12-29	docs/DECISIONS.md:682	quotes.tsv (author)	На каком основании?? Это было только когда b объявлено в data, выше, которое собирается в кадр
+8.1 результат определяется контрактом DATA	2026-12-29	fable/BOOK-EDITS-JUDGED-20261229.md:198	quotes.tsv (author)	A written Structure is an ordinary object… Most often it holds what other languages would keep as static data, and LMX programs do this everywhere.
+8.1 результат определяется контрактом DATA	2026-12-28	fable/ARRAY-OPERATORS-20261228.md:182	quotes.tsv (author)	tensor contract v0.4, 2026-11-27
+8.1 результат определяется контрактом DATA	2026-12-28	fable/BUILDER-AS-ACTOR-20261228.md:7	quotes.tsv (author)	Из результата разбора построитель создаёт **чистый граф**
+8.1 результат определяется контрактом DATA	2026-12-26	fable/LOCAL-ARRAY-STORAGE-20261226.md:138	quotes.tsv (author)	the elements of such Arrays stand twice, in the graph and in the data of the code
+8.2 уровни блоков, return и end	2026-12-29	fable/BOOK-EDITS-JUDGED-20261229.md:218	quotes.tsv (author)	This also holds for the importer's own declaration on the same level: its own `k` beside an imported `k` does not shadow it, and a bare `k` is ambiguous.
+8.2 уровни блоков, return и end	2026-12-26	2026-12-26-label-is-a-head-over-a-loop.md:27	quotes.tsv (author)	Про until мы решали что это как и else тупо отдельный блок, он просто 'цепляет' пред структуру
+8.2 уровни блоков, return и end	2026-12-25	fable/CALL-THROUGH-A-FIELD-20261225.md:147	quotes.tsv (author)	a target later in the text is completed at the end of the build, before any code runs
+8.2 уровни блоков, return и end	2026-12-25	fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md:1393	quotes.tsv (author)	The call `observer\demo()` returns `11`
+8.2 уровни блоков, return и end	2026-12-24	fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md:1198	quotes.tsv (author)	a later target    is completed at the end of the build

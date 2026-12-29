@@ -1,0 +1,4 @@
+# Ядро по разделам главы 8: по приёмке base232 (строки приёмки); по правилу opus — «не спрошено» там, где нет строки приёмки или места от вызова программы. Только чтение.
+тема	исполняет_ли_ядро	файл:строка	где
+8.1 результат определяется контрактом DATA	да (по приёмке)	dev/k3-work/opus/base232/acceptance_cases-232.tsv:72 (refused_return_values, refused:11); :175 (returned_value); :247 (end_without_value)	base232
+8.2 уровни блоков, return и end	да (по приёмке)	base232:142 (routed_places: return, assignment); :247 (end_without_value); :1977 (rule g0565: end: head)	base232

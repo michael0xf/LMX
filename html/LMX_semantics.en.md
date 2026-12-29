@@ -2267,7 +2267,7 @@ An explicit path selects fields or indexed elements in the graph. A bare lexical
 
 ### 13.1. Following a path
 
-The whole path `object\field\nested` is one LMX Structure headed by `\`. Its `storage` holds the steps in source order. An ordinary step is the written name: translation binds it to its place, and in interpretation the execution does. If a slot contains a computation Structure, that Structure executes in the current frame and must return the pointer for the next transition. The graph has no parallel table of paths or runtime names for native L2.
+The whole path `object\field\nested` is one LMX Structure headed by `\`. Its `storage` holds the steps in source order. An ordinary step holds a ready pointer. If a slot contains a computation Structure, that Structure executes in the current frame and must return the pointer for the next transition. The graph has no parallel table of paths or runtime names for native L2.
 
 ```lmx
 light\(choose(type(pixel)))\white()

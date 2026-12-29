@@ -40,6 +40,8 @@ mend(kernel / "layout.lm2", [("""        KernelArena:
             next :@size_t
             open_count :size_t, open_room :size_t
             failed :int
+            behind :@KernelLmx
+            first :size_t
         KernelArena:
 """)])
 

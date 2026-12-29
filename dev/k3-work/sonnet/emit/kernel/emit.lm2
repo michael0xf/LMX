@@ -16,11 +16,27 @@ immutable:
             root :@KernelLmx
             return: @KernelLmx
             graph:
+                return: Emit\from_to_root_behind_to_ref_lmx\made(from to root 0 0U)
+        ---
+        # A TEXT APPENDED (fable_pc, 29 December): `root` is the builder's Structure of the level of `behind`, a Structure of `to`; its cells from `first` on are the
+        # text's (those before may be pointers to the cells of `behind`, which the builder only reads: a shadow). The text's cells go behind those of `behind`, in a
+        # storage made once for the whole count; no Structure is made for `root` itself. `behind` 0: a graph of its own (`first` 0).
+        # The former storage of `behind` stays in `to` (the one remainder of an append: an arena gives no block back)
+        from_to_root_behind_to_ref_lmx:
+            from :@KernelArena
+            to :@KernelArena
+            root :@KernelLmx
+            behind :@KernelLmx
+            first :size_t
+            return: @KernelLmx
+            made:
                 emit :@KernelEmit (cast: (@KernelEmit) Memory\count_size\allocate(1U sizeof(KernelEmit)))
                 if: emit = 0
                     return: 0
                 emit\from := from
                 emit\to := to
+                emit\behind := behind
+                emit\first := first
                 emit\map := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                 emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
                 made :@KernelLmx 0
@@ -36,6 +52,9 @@ immutable:
                     Emit\emit_to_int\filled(emit)
                     if: emit\failed = 0 && Emit\emit_to_int\carried(emit) != 0
                         Emit\emit_text_to_int\fail(emit "no memory for the lists beside the graph")
+                    # last, so that a failure before leaves `behind` as it was
+                    if: emit\failed = 0 && emit\behind != 0
+                        Emit\emit_to_int\appended(emit)
                     if: emit\failed = 0
                         made := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) root)))
                 Emit\emit_to_int\released(emit)
@@ -54,11 +73,14 @@ immutable:
             emit :@KernelEmit
             value :@byte
             return: int
-            # value is met: a record of the builder's arena takes its place in the order, and a Structure is opened for its cells. What a cell, a composite name or
-            # the header of a record of the builder holds is the builder's by construction, so nobody is asked whose it is; the two places where a record of the
-            # canonical arena may stand (a TYPE's target, what a pointer holds) ask before they call
+            # value is met: a record of the builder's arena takes its place in the order, and a Structure is opened for its cells. In a graph of its own what a cell,
+            # a composite name or the header of a record of the builder holds is the builder's by construction, so nobody is asked whose it is (the two places where
+            # a record of the canonical arena may stand, a TYPE's target and what a pointer holds, ask before they call). A text appended may hold what it found in
+            # the owner's graph: there the arena is asked, by its page index
             met:
                 if: value = 0 || emit\failed != 0
+                    return: 0
+                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
                     return: 0
                 if: AddressTable\table_address\find(emit\map (cast: (@) value)) >= 0
                     return: 0
@@ -101,6 +123,9 @@ immutable:
                     emit\open_room := more
                 emit\open[emit\open_count] := (cast: (@) value)
                 emit\next[emit\open_count] := 0U
+                # the root of an appended text: its own cells begin at `first`
+                if: emit\behind != 0 && at = 0U
+                    emit\next[emit\open_count] := emit\first
                 emit\open_count := emit\open_count + 1U
                 return: 0
             # what a pointer holds is met: a record, or the Array whose storage holds the place
@@ -357,6 +382,9 @@ immutable:
             # the records, one after another in the order of the walk
             created:
                 at :size_t 0U
+                if: emit\behind != 0 && emit\map\met_count != 0U
+                    emit\made[0] := (cast: (@) emit\behind)
+                    at := 1U
                 while: at < emit\map\met_count && emit\failed = 0
                     value :@byte (cast: (@byte) emit\map\met[at])
                     made :@byte Emit\emit_value_to_ref_byte\record(emit value)
@@ -369,6 +397,8 @@ immutable:
             typed:
                 from :@KernelArena emit\from
                 at :size_t 0U
+                if: emit\behind != 0
+                    at := 1U
                 while: at < emit\map\met_count && emit\failed = 0
                     value :@byte (cast: (@byte) emit\map\met[at])
                     type :@KernelLmx Records\value\type_of(value)
@@ -399,6 +429,8 @@ immutable:
                 return: 0
             filled:
                 at :size_t 0U
+                if: emit\behind != 0
+                    at := 1U
                 while: at < emit\map\met_count && emit\failed = 0
                     Emit\emit_value_made_to_int\filled(emit (cast: (@byte) emit\map\met[at]) (cast: (@byte) emit\made[at]) (cast: (@KernelLmx) emit\names[at]))
                     at += 1U
@@ -451,6 +483,34 @@ immutable:
                     owner\real_written := owner\real_class
                 if: read\bigint_written != 0
                     owner\bigint_written := owner\bigint_class
+                return: 0
+            # the piece's cells behind those of `behind`; the parent of a Structure or a literal among them is `behind`, as `continued` makes it
+            appended:
+                from :@KernelArena emit\from
+                to :@KernelArena emit\to
+                piece :@KernelLmx (cast: (@KernelLmx) emit\map\met[0])
+                target :@KernelLmx emit\behind
+                size_t: old := length(target), first := emit\first
+                if: length(piece) <= first
+                    return: 0
+                more :size_t length(piece) - first
+                cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(to (old + more) * sizeof(@) sys.alignof(@)))
+                if: cells = 0
+                    return: Emit\emit_text_to_int\fail(emit "no memory for the cells of the appended text")
+                if: old != 0U
+                    Memory\destination_source_count\copy(cells target\storage old * sizeof(@))
+                brought :@@ (cast: (@@) piece\storage) + first
+                i :size_t 0U
+                while: i < more && emit\failed = 0
+                    child :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) brought[i]))
+                    cells[old + i] := (cast: (@) child)
+                    if: brought[i] != 0
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) brought[i]))\storage)
+                        if: (fields\family = Types\arena_to_ref_lmx\structure(from) || fields\family = Types\arena_to_ref_lmx\characters(from)) && Names\arena_address\lookup(from (cast: (@) brought[i])) != (cast: (@KernelLmx) brought[i])
+                            sys.changeParent((cast: (@KernelLmx) child) target)
+                    i += 1U
+                target\storage := (cast: (@byte) cells)
+                target\length := old + more
                 return: 0
             aimed:
                 from :@KernelArena emit\from

@@ -1,0 +1,81 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# THREADS, for the judges of the arena chunks (mac-haiku for mac-sonnet, 28 December 2026).
+# 10000 threads, each made by sys.thread, given one turn and dead after it: each gets one letter, answers it, and ends.
+# 100 threads are made per turn. Prints the resident size in KiB before the first thread and after all are answered.
+# Returns 0 when 10000 answers came.
+Resident:
+    return: long
+    now:
+        command :[64]char
+        line :[64]char
+        c.snprintf(@command[0] 64U "ps -o rss= -p %d" (cast: (int) c.getpid()))
+        pipe :@c.FILE c.popen(@command[0] "r")
+        if: pipe = 0
+            return: -1L
+        got :long -1L
+        if: c.fgets(@line[0] 64 pipe) != 0
+            got := c.atol(@line[0])
+        c.pclose(pipe)
+        return: got
+
+OneTurnWorker:
+    kept :int 0
+    hello:
+        i :int
+        return: int
+        one:
+            OneTurnWorker\kept := OneTurnWorker\kept + 1
+            return: 1
+
+ThreadsSeen:
+    calls :int 0
+    take:
+        value :int
+        accept:
+            ThreadsSeen\calls := ThreadsSeen\calls + value
+
+ThreadsMain:
+    import: @layout
+    turns :int 0
+    spawned :int 0
+    before :long 0
+    after :long 0
+    return: int
+    spawn:
+        n :int
+        return: int
+        one:
+            w :@KernelLmx sys.thread(@OneTurnWorker)
+            if: w = 0
+                return: 1
+            post:
+                ask:
+                    w\hello\one(n)
+                answer:
+                    ThreadsSeen\take\accept
+            return: 0
+    turn:
+        ThreadsMain\turns := ThreadsMain\turns + 1
+        if: ThreadsMain\turns > 200000
+            return: 9
+        if: ThreadsMain\turns = 1
+            ThreadsMain\before := Resident\now()
+        if: ThreadsMain\spawned < 10000
+            k :int 0
+            while: k < 100 && ThreadsMain\spawned < 10000
+                ThreadsMain\spawn\one(ThreadsMain\spawned)
+                ThreadsMain\spawned := ThreadsMain\spawned + 1
+                k := k + 1
+            sys.endturn()
+        if: ThreadsSeen\calls < 10000
+            sys.endturn()
+        ThreadsMain\after := Resident\now()
+        c.printf("10000 threads, one turn each, resident KiB: before=%ld after=%ld answers=%d\n" ThreadsMain\before ThreadsMain\after ThreadsSeen\calls)
+        if: ThreadsSeen\calls != 10000
+            return: 2
+        return: 0
+end: ThreadsMain

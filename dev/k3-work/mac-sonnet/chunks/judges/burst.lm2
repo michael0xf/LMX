@@ -1,0 +1,80 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# BURST, for the judges of the arena chunks (mac-haiku for mac-sonnet, 28 December 2026).
+# One Thread takes 10000 letters in one burst and drains them all. Prints the resident size in KiB (ps):
+# before the burst, right after all the letters are sent, and after all are answered. Returns 0 when 10000 answers came.
+Resident:
+    return: long
+    now:
+        command :[64]char
+        line :[64]char
+        c.snprintf(@command[0] 64U "ps -o rss= -p %d" (cast: (int) c.getpid()))
+        pipe :@c.FILE c.popen(@command[0] "r")
+        if: pipe = 0
+            return: -1L
+        got :long -1L
+        if: c.fgets(@line[0] 64 pipe) != 0
+            got := c.atol(@line[0])
+        c.pclose(pipe)
+        return: got
+
+BurstWorker:
+    kept :int 0
+    take:
+        i :int
+        return: int
+        one:
+            BurstWorker\kept := BurstWorker\kept + 1
+            return: 1
+
+BurstSeen:
+    calls :int 0
+    take:
+        value :int
+        accept:
+            BurstSeen\calls := BurstSeen\calls + value
+
+BurstMain:
+    import: @layout
+    turns :int 0
+    sent :int 0
+    worker :@KernelLmx 0
+    before :long 0
+    after_send :long 0
+    after_drain :long 0
+    return: int
+    send:
+        w :@KernelLmx
+        n :int
+        return: int
+        one:
+            post:
+                ask:
+                    w\take\one(n)
+                answer:
+                    BurstSeen\take\accept
+            return: 0
+    turn:
+        BurstMain\turns := BurstMain\turns + 1
+        if: BurstMain\turns > 20000
+            return: 9
+        if: BurstMain\turns = 1
+            BurstMain\before := Resident\now()
+            BurstMain\worker := sys.thread(@BurstWorker)
+            if: BurstMain\worker = 0
+                return: 1
+            while: BurstMain\sent < 10000
+                BurstMain\send\one(BurstMain\worker, BurstMain\sent)
+                BurstMain\sent := BurstMain\sent + 1
+            BurstMain\after_send := Resident\now()
+        if: BurstSeen\calls < 10000
+            sys.endturn()
+        BurstMain\after_drain := Resident\now()
+        c.printf("burst of 10000 letters, resident KiB: before=%ld after_send=%ld after_drain=%ld\n" BurstMain\before BurstMain\after_send BurstMain\after_drain)
+        if: BurstSeen\calls != 10000
+            return: 2
+        return: 0
+end: BurstMain

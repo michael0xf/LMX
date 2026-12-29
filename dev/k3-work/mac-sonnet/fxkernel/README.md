@@ -4,7 +4,7 @@
 
 1. `libraries/fx/fx.lm2` of this folder into `lmx-dev/libraries/fx/`: the package `fx`, at its root the group `FxKernel` with the nineteen signatures of `src/kernel_contracts.lmx`;
 2. the one line `import: fx.*` at the head of the library's `src/failures.lmx` (every file that calls `FxKernel\` also takes a list of `FxThrows`, so it is seen by all of them; the 71 entries `FxKernel\…` stay), and the manifest of docs/spec;
-3. `tools/lmx_dev/acceptance_by_tool_wsl.sh`: a row's note may name a package and a library together (`packages: fx; library: FOLDER; …`).
+3. `tools/lmx_dev/acceptance_by_tool_wsl.sh`: laid so that a row's note may name a package and a library together (`packages: fx; library: FOLDER; …`). On main the script reads each prefix only at the start of a note (lines 139 and 144), so the combined form works only after this lay, on 232 (`dev/k3-work/mac-haiku/fx-bridge/DRIVER-NOTES.md`).
 
 **Bodies.** Written: `fieldNames`, `acceptsRequirement` (mac-sonnet); `arrayInfo`, `arrayRead`, `arrayAdmit`, `arrayWrite` (mac-numbers, inside this file: their own `apply.py` is not laid after this). The other thirteen write their name to stderr (`FxKernel\attempt is not written yet`) and throw `FxKernelFailure`, which the contract gives for "unresolved"; no made-up value is answered.
 

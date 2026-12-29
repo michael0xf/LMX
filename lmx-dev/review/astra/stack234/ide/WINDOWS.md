@@ -26,17 +26,17 @@ bash "$WIN/build-win.sh" "$TINYCC_GIT" "$TOOL" "$winout"
 
 ## Результат
 
-29 декабря 2026 года. Исходники Commander из [a9a3a673c](https://github.com/michael0xf/LMX/commit/a9a3a673cc89a7c7b8d2d344b0086bf0d4c38843) с обоими патчами клиента и форматированием JSON. Сборка прошла со вторым поколением Tool на выпущенном ядре 233 (d17032612) с пятью частями построителя, включая apply_emit_mine.py, и частями 234 до расширения отладчика включительно. Проверены заголовки PE x64 у Tool, Commander и программ test_files, test_sessions, test_console. В импорте Commander найдены InitializeSRWLock, AcquireSRWLockExclusive, ReleaseSRWLockExclusive, SleepConditionVariableSRW, WakeAllConditionVariable и InterlockedExchangeAdd. Резерв стека составляет 8 МиБ.
+29 декабря 2026 года. Исходники Commander из [a9a3a673c](https://github.com/michael0xf/LMX/commit/a9a3a673cc89a7c7b8d2d344b0086bf0d4c38843) с обоими патчами клиента и форматированием JSON. Сборка прошла со вторым поколением Tool на выпущенном ядре 233 (d17032612) с пятью частями построителя, включая apply_emit_mine.py, и частями 234 до расширения отладчика включительно. В сборку вошло исправление [tool-checks.patch](../tool-checks.patch) для возврата кода отказа при неудачной проверке `test:` из командной строки. Проверены заголовки PE x64 у Tool, Commander и программ test_files, test_sessions, test_console. В импорте Commander найдены InitializeSRWLock, AcquireSRWLockExclusive, ReleaseSRWLockExclusive, SleepConditionVariableSRW, WakeAllConditionVariable и InterlockedExchangeAdd. Резерв стека составляет 8 МиБ.
 
-Короткий путь использовал 7 332 834 сохранённых байт и добавил 1 372 136. Размер lm_program_c_rows в сборке для Windows равен 960, включая завершающую запись. Из них 34 позиции относятся к `nc_dbg_*` и `nc_view_*`. В каталоге SQLite значатся 100 файлов, 1763 метода и 7165 вызовов. PRAGMA quick_check вернула ok.
+Короткий путь использовал 7 331 608 сохранённых байт и добавил 1 372 136. Размер lm_program_c_rows в сборке для Windows равен 960, включая завершающую запись. Из них 34 позиции относятся к `nc_dbg_*` и `nc_view_*`. В каталоге SQLite значатся 100 файлов, 1763 метода и 7165 вызовов. PRAGMA quick_check вернула ok.
 
 | Файл | SHA-256 проверенной сборки |
 | --- | --- |
-| C исходного Tool | fcc4aacd6b2a50526002c281deb87310333ae7f52fc339cce9b42a8c47245f6f |
-| lmx.exe | b4d5dc92d3c420ea9468a9c62dc1de0f79c4bce53aa9b92d9bf4b4c02b14a943 |
-| C приложения | 616939c1a8c0a82061097a9a746a61292c719853385fe8408bd203eabd6fd8f7 |
-| lmx_commander.exe | ecc925225687215679dc4f1c76da1d92cb142c4bc0d7fb40966fc05151c4db8a |
-| lmx_commander.lmx | 0d14d2826b8f3c6811e59ba4c9fdd3f65be18621018a7b9ec3d98e749e5addc6 |
+| C исходного Tool | 61ab963a5b9a13e21140b45b86ea639e88d159cb89d9c7b2c67ad1d658d75281 |
+| lmx.exe | ad5f46cb86df558d1ae272cf5745147cebcbb4f6c1c523fb8b445499f22cce83 |
+| C приложения | 05872ede2246cc0f130a95d8a80e1de8f699ee6bc8726d3ad9b80c4c7e1bf87e |
+| lmx_commander.exe | d95947ba5d53df6a9d58568d0e9a7347e3a17ee8ce78bb40bf7383951c15632f |
+| lmx_commander.lmx | 4d9d5a4bfdd4a31c1b336edf0afb037b7323d4ec11b2cc87d9cc5aceb617595a |
 
 У сторонних библиотек остались предупреждения TinyCC о повторных определениях F_OK, W_OK и R_OK в TTF и возможном выходе без возврата значения в md4c и llhttp. Для продукта сохранены строгие ключи строки win из lmx.build.
 

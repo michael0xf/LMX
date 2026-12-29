@@ -1,0 +1,51 @@
+# named_through_letter (plan 70, the letter road of the refusal row of named_through.lm2, mac 30 December): the declarations and the run of
+# named_through.lm2, entered by BookDriver through Probe. A named actual in a call through a typed reference is refused by words
+# ("a call through a pointer gives its arguments by position: the names of a signature are ignored", LMX_semantics 7.5.1).
+NamedThrough:
+    import: @layout
+    minus:
+        int: a b
+        return: int
+        take:
+            return: a - b
+    Shape:
+        int: a b
+        return: int
+    S :: @Shape
+    return: int
+    run:
+        less :@S @(NamedThrough\minus\take)
+        if: less(b := 5, a := 20) != 15
+            return: 1
+        if: less(20, b := 5) != 15
+            return: 2
+        if: less(a := 20, b := 5) != 15
+            return: 3
+        return: 0
+Probe:
+    return: int
+    run:
+        return: NamedThrough\run()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

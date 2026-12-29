@@ -1,4 +1,4 @@
-# ru :2491 (chapter 14, group assignment), the letter road: the same program, entry by the BookDriver (expected 341).
+# ru :2494 (chapter 14, group assignment), the letter road: the same program, entry by the BookDriver (expected 341).
 Probe:
     return: int
     run:

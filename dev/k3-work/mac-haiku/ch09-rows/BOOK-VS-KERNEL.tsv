@@ -1,7 +1,7 @@
 row	book line	the book says	expectation	kernel
-ch09_satisfies_cached_t/_l	ru 1513, 1414, 4012	a finished satisfies result is cached; the same pair checked twice: the test runs once	1	not run
-ch09_immutable_array_write_t/_l	ru 1660	immutable covers an Array with its descriptor and elements: the write H\immutable\cells[0] := 9 is refused	отказ (words not written)	not run
+ch09_satisfies_cached_t/_l	ru 1513, 1414, 4018	a finished satisfies result is cached; the same pair checked twice: the test runs once	1	not run
+ch09_immutable_array_write_t/_l	ru 1660	immutable covers an Array with its descriptor and elements: the write is refused	отказ (words not written)	not run
 ch09_immutable_sys_resize_t/_l	ru 1660	immutable covers a dynamic Array with its descriptor: sys.resize is refused	отказ (words not written)	not run
-ch09_immutable_existing_t/_l	ru 1662	immutable: Existing does not make a published mutable Structure immutable by its mark: the write Existing\x := 5 passes	5	not run
+ch09_immutable_existing_t/_l	ru 1662	immutable: Existing does not make a published mutable Structure immutable: Existing\x := 5 passes	5	not run
 ch09_immutable_identity_t/_l	ru 1660	every reference keeps the identity of an immutable Structure: the same address by two paths	0	not run
-not written: 1515 (address matching and graph changes)	ru 1515	address matching does not track graph changes; the paragraph says nothing about the second satisfies call	—	no row (asked mac-opus)
+not written: 1515	ru 1515	address matching does not track graph changes; the paragraph says nothing about the second satisfies call	—	no row (asked mac-opus)

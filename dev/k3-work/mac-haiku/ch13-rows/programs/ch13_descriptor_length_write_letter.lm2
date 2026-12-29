@@ -1,16 +1,19 @@
+# ch13_descriptor_length_write, the letter road: the same body as the translator form, entered by BookDriver (expectation 2)
 include: "<stddef.h>"
 
-# ch13_descriptor_length_write (book 13.4, line 2386; 13.3, line 2377)
+# ch13_descriptor_length_write (book 13.4, line 2389): (d\length)@ := 2U writes S's actual length field; the same field read back gives 2.
+# length(S) is not used: the book defines it as a count (lines 2370, 2377) and no line ties it to the header write (expectation 2).
+S:
+    a :int 1
+    b :int 2
+    c :int 3
+
 Probe:
     return: int
-    S:
-        a :int 1
-        b :int 2
-        c :int 3
     run:
         d :@ sys.descriptor(S)
         (d\length)@ := 2U
-        return: (cast: (int) length(S))
+        return: (cast: (int) (d\length)@)
 
 BookDriver:
     turns :int 0

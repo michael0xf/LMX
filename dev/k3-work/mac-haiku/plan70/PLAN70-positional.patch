@@ -1,0 +1,236 @@
+--- a/lmx-dev/kernel-3/programs/book/e085.lm2
++++ b/lmx-dev/kernel-3/programs/book/e085.lm2
+@@ -16,7 +16,7 @@
+     return: int
+     run:
+         differs :int 0
+-        got :int sumPtr(a := 2, b := 3)
++        got :int sumPtr(2 3)
+         if: got != 5
+             sys.platform\text_code\line("e085 sumPtr, book 5" (cast: (int) (got)))
+             differs := 1
+--- a/lmx-dev/kernel-3/programs/book/e087.lm2
++++ b/lmx-dev/kernel-3/programs/book/e087.lm2
+@@ -17,7 +17,7 @@
+     return: int
+     run:
+         differs :int 0
+-        byLabel :int chosen(text := "x", count := 3)
++        byLabel :int chosen(3 "x")
+         if: byLabel != 3
+             sys.platform\text_code\line("e087 chosen by public labels, book 3" (cast: (int) (byLabel)))
+             differs := 1
+--- a/lmx-dev/kernel-3/programs/book_e085.lm2
++++ b/lmx-dev/kernel-3/programs/book_e085.lm2
+@@ -16,7 +16,7 @@
+     return: int
+     run:
+         differs :int 0
+-        got :int sumPtr(a := 2, b := 3)
++        got :int sumPtr(2 3)
+         if: got != 5
+             sys.platform\text_code\line("e085 sumPtr, book 5" (cast: (int) (got)))
+             differs := 1
+--- a/lmx-dev/kernel-3/programs/book_e087.lm2
++++ b/lmx-dev/kernel-3/programs/book_e087.lm2
+@@ -17,7 +17,7 @@
+     return: int
+     run:
+         differs :int 0
+-        byLabel :int chosen(text := "x", count := 3)
++        byLabel :int chosen(3 "x")
+         if: byLabel != 3
+             sys.platform\text_code\line("e087 chosen by public labels, book 3" (cast: (int) (byLabel)))
+             differs := 1
+--- a/lmx-dev/kernel-3/programs/root_call.lm2
++++ b/lmx-dev/kernel-3/programs/root_call.lm2
+@@ -16,7 +16,7 @@
+     import: @layout
+     return: int
+     run:
+-        got :int sumPtr(a := 2, b := 3)
++        got :int sumPtr(2 3)
+         if: got != 5
+             return: 1
+         return: 0
+--- a/lmx-dev/kernel-3/programs/root_kernel_name.lm2
++++ b/lmx-dev/kernel-3/programs/root_kernel_name.lm2
+@@ -13,6 +13,6 @@
+     import: @layout
+     return: int
+     run:
+-        if: chosen(a := 2, b := 3) != 5
++        if: chosen(2 3) != 5
+             return: 1
+         return: 0
+--- a/lmx-dev/kernel-3/programs/rules/s1128_01a.lm2
++++ b/lmx-dev/kernel-3/programs/rules/s1128_01a.lm2
+@@ -20,7 +20,7 @@
+     return: int
+     run:
+         chosen :@Sig @(First\select)
+-        if: chosen(shift := Cnt\two(), count := Cnt\one()) != 34
++        if: chosen(Cnt\one() Cnt\two()) != 34
+             return: 1
+         if: Cnt\a != 1
+             return: 2
+--- a/lmx-dev/kernel-3/programs/rules/s1128_01a_interpreted.lm2
++++ b/lmx-dev/kernel-3/programs/rules/s1128_01a_interpreted.lm2
+@@ -20,7 +20,7 @@
+     return: int
+     run:
+         chosen :@Sig @(First\select)
+-        if: chosen(shift := Cnt\two(), count := Cnt\one()) != 34
++        if: chosen(Cnt\one() Cnt\two()) != 34
+             return: 1
+         if: Cnt\a != 1
+             return: 2
+--- a/lmx-dev/kernel-3/programs/rules/s1134_01a.lm2
++++ b/lmx-dev/kernel-3/programs/rules/s1134_01a.lm2
+@@ -9,7 +9,7 @@
+     return: int
+     run:
+         p :@Sig @(Swapped\join)
+-        if: p(a := 1, b := 2) != 12
++        if: p(1 2) != 12
+             return: 1
+         if: p(1 2) != 12
+             return: 2
+--- a/lmx-dev/kernel-3/programs/rules/s1134_01a_interpreted.lm2
++++ b/lmx-dev/kernel-3/programs/rules/s1134_01a_interpreted.lm2
+@@ -9,7 +9,7 @@
+     return: int
+     run:
+         p :@Sig @(Swapped\join)
+-        if: p(a := 1, b := 2) != 12
++        if: p(1 2) != 12
+             return: 1
+         if: p(1 2) != 12
+             return: 2
+--- a/lmx-dev/kernel-3/tests/array_literal.lm2
++++ b/lmx-dev/kernel-3/tests/array_literal.lm2
+@@ -41,7 +41,7 @@
+                 return: 4
+             k := k + 1
+         measured :@LiteralSignature @(LiteralWords\measure)
+-        through :int measured(count := 3, text := "abc")
++        through :int measured(3 "abc")
+         if: through != named
+             return: 5
+         return: 0
+--- a/lmx-dev/kernel-3/tests/field_signed_named.lm2
++++ b/lmx-dev/kernel-3/tests/field_signed_named.lm2
+@@ -24,5 +24,5 @@
+         handler :@S @(addition\add)
+     return: int
+     run:
+-        return: Box\handler(b := 3 a := 4)
++        return: Box\handler(4 3)
+ end: FieldSignedNamed
+--- a/lmx-dev/kernel-3/tests/root_call_write.lm2
++++ b/lmx-dev/kernel-3/tests/root_call_write.lm2
+@@ -20,7 +20,7 @@
+     return: int
+     run:
+         \sumPtr := @(SumContext\sum)
+-        got :int sumPtr(a := 2, b := 3)
++        got :int sumPtr(2 3)
+         if: got != 5
+             return: 1
+         return: 0
+--- a/lmx-dev/kernel-3/tests/sig_count_refused.lm2
++++ b/lmx-dev/kernel-3/tests/sig_count_refused.lm2
+@@ -10,4 +10,4 @@
+     return: int
+     run:
+         chosen :@SelectSignature @(First\select)
+-        return: chosen(text := "x", count := 3)
++        return: chosen(3 "x")
+--- a/lmx-dev/kernel-3/tests/sig_fewer_refused.lm2
++++ b/lmx-dev/kernel-3/tests/sig_fewer_refused.lm2
+@@ -8,4 +8,4 @@
+     return: int
+     run:
+         chosen :@SelectSignature @(First\select)
+-        return: chosen(text := "x", count := 3)
++        return: chosen(3 "x")
+--- a/lmx-dev/kernel-3/tests/sig_names_right.lm2
++++ b/lmx-dev/kernel-3/tests/sig_names_right.lm2
+@@ -9,4 +9,4 @@
+     return: int
+     run:
+         chosen :@SelectSignature @(First\select)
+-        return: chosen(text := "x", count := 3) - 3
++        return: chosen(3 "x") - 3
+--- a/lmx-dev/kernel-3/tests/sig_order_refused.lm2
++++ b/lmx-dev/kernel-3/tests/sig_order_refused.lm2
+@@ -9,4 +9,4 @@
+     return: int
+     run:
+         chosen :@SelectSignature @(First\select)
+-        return: chosen(text := "x", count := 3)
++        return: chosen(3 "x")
+--- a/lmx-dev/kernel-3/tests/sig_result_refused.lm2
++++ b/lmx-dev/kernel-3/tests/sig_result_refused.lm2
+@@ -9,4 +9,4 @@
+     return: int
+     run:
+         chosen :@SelectSignature @(First\select)
+-        return: (cast: (int) chosen(text := "x", count := 3))
++        return: (cast: (int) chosen(3 "x"))
+--- a/lmx-dev/kernel-3/tests/signature_field.lm2
++++ b/lmx-dev/kernel-3/tests/signature_field.lm2
+@@ -13,5 +13,5 @@
+     import: @layout
+     return: int
+     run:
+-        return: Holder\f(b := 3, a := 2)
++        return: Holder\f(2 3)
+ end: SignatureField
+--- a/lmx-dev/kernel-3/tests/signature_field_changed.lm2
++++ b/lmx-dev/kernel-3/tests/signature_field_changed.lm2
+@@ -19,8 +19,8 @@
+     import: @layout
+     return: int
+     run:
+-        first :int Holder\f(b := 3, a := 2)
++        first :int Holder\f(2 3)
+         Holder\f := @(Difference\of)
+         p :@Holder @Holder
+-        return: first + p\f(b := 3, a := 9) + Holder\f(9 4)
++        return: first + p\f(9 3) + Holder\f(9 4)
+ end: SignatureFieldChanged
+--- a/lmx-dev/kernel-3/tests/signature_inline.lm2
++++ b/lmx-dev/kernel-3/tests/signature_inline.lm2
+@@ -39,17 +39,17 @@
+         if: got != 5
+             return: 1
+         local :@SumSignature @(SumContext\sum)
+-        named :int local(a := 2, b := 3)
++        named :int local(2 3)
+         if: named != 5
+             return: 2
+         chosen :@SelectSignature @(First\select)
+-        labels :int chosen(extra := 9, count := 3)
++        labels :int chosen(3 9)
+         if: labels != 3
+             return: 3
+         word :[]char "ab"
+         measured :@WordSignature @(Words\measure)
+         direct :int Words\measure(n := 3, s := word)
+-        through :int measured(count := 3, text := word)
++        through :int measured(3 word)
+         if: through != direct
+             return: 4
+         return: 0
+--- a/lmx-dev/kernel-3/tests/signature_literal.lm2
++++ b/lmx-dev/kernel-3/tests/signature_literal.lm2
+@@ -17,7 +17,7 @@
+     run:
+         differs :int 0
+         measured :@WordSignature @(Words\measure)
+-        got :int measured(count := 3, text := "x")
++        got :int measured(3 "x")
+         if: got != 3
+             differs := 1
+         return: differs

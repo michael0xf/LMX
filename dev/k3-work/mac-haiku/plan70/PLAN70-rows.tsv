@@ -1,0 +1,25 @@
+# case	test file	entry	expected exit	note
+named_through	named_through.lm2	NamedThrough\run	0	refusal row of named_through (mac): probe value 0, the driver names the tool exit and its first line; expected refused after the run
+signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written at its alias in the root of the file as the TYPE of DATA and of locals (e085, e087): positional, named, public labels, an Array input
+array_literal	array_literal.lm2	ArrayLiteral\run	0	a written literal as the actual of an Array input, direct and through a signature, in a condition and a loop (e087): the answers of a named Array
+signature_literal	signature_literal.lm2	SignatureLiteral\run	0	a string literal to an Array input through a variable of a signature (e087)
+root_call	../programs/root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15 the field is a declaration that is not one record	a write to a pointer of the root is not written yet
+book_e085	../programs/book_e085.lm2	E085\run	0	book e085
+book_e087	../programs/book_e087.lm2	E087\run	0	book e087
+root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
+block_e085	../programs/book/e085.lm2	E085\run	0	the author's block, example 82 (LMX_semantics.en.md:1047); example 85 (LMX_semantics.en.md:1083)
+block_e087	../programs/book/e087.lm2	E087\run	0	the author's block, example 87 (LMX_semantics.en.md:1129)
+field_signed_named	field_signed_named.lm2	FieldSignedNamed\run	43	the labels are those of the signature
+signature_field	signature_field.lm2	SignatureField\run	23	a field whose TYPE is a signature written under its alias, `S :: (int: a b; return: int)`: called with the labels of the signature
+signature_field_changed	signature_field_changed.lm2	SignatureFieldChanged\run	34	another method of the same signature stored into it; by the name of the Structure and behind a pointer; labels and positions
+rule_s1134_01a	../programs/rules/s1134_01a.lm2	Probe\run	0	LMX_semantics.en.md:1086: Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names.
+rule_s1134_01a_interpreted	../programs/rules/s1134_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1128_01a	../programs/rules/s1128_01a.lm2	Probe\run	0	LMX_semantics.en.md:1128: Each expression runs once.
+rule_s1128_01a_interpreted	../programs/rules/s1128_01a_interpreted.lm2	-	0	the same in the interpreter
+sig_order_refused	sig_order_refused.lm2	SigOrderRefused\run	refused:11 the method does not satisfy the signature of the place	s1110/02b: the order of TYPEs differs
+sig_count_refused	sig_count_refused.lm2	SigCountRefused\run	refused:11 the method does not satisfy the signature of the place	an input more than the signature
+sig_fewer_refused	sig_fewer_refused.lm2	SigFewerRefused\run	refused:11 the method does not satisfy the signature of the place	an input fewer
+sig_result_refused	sig_result_refused.lm2	SigResultRefused\run	refused:11 the method does not satisfy the signature of the place	another result
+sig_names_right	sig_names_right.lm2	SigNamesRight\run	0	other names of inputs stay right
+named_through_letter	named_through_letter.lm2	-	0	refusal row, letter road (mac): probe value 0; expected refused after the run

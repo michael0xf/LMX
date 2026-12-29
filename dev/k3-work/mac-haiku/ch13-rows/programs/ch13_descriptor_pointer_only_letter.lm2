@@ -1,7 +1,7 @@
 # ch13_descriptor_pointer_only, the letter road: the same body as the translator form, entered by BookDriver (expectation 3)
 include: "<stddef.h>"
 
-# ch13_descriptor_pointer_only (book 13.4, line 2386): `d\length := p` changes only the pointer in d; the real header of S is not changed,
+# ch13_descriptor_pointer_only (book 13.4, line 2389): `d\length := p` changes only the pointer in d; the real header of S is not changed,
 # so length(S) stays 3. The pointer targets a size_t n, because the length field is a pointer to size_t (expectation 3 from the phrase).
 S:
     a :int 1

@@ -1,6 +1,8 @@
 include: "<stddef.h>"
 
-# ch13_descriptor_order (book 13.4, lines 2384-2388): length of S read through sys.descriptor(S)
+# ch13_descriptor_order (book 13.4, lines 2387-2389): (d\length)@ reads the actual length field of S through sys.descriptor(S).
+# The book does not state that this field holds length(S) (lines 2370 and 2377 define length(S) as a count). With S of three fields the
+# value would be 3 under that identity, which is not written: expectation не написано until the book gives the sentence.
 S:
     a :int 1
     b :int 2

@@ -1,4 +1,4 @@
-# ch13_dispatch_by_data (book 13.1, line 2326): dispatch(methods, code, args) chooses a variant by the data. The book does not name the rule of that choice:
+# ch13_dispatch_by_data (book 13.1, line 2329): dispatch(methods, code, args) chooses a variant by the data. The book does not name the rule of that choice:
 # the expectation is "не написано" (no number is written until the book names the rule).
 Probe:
     return: int

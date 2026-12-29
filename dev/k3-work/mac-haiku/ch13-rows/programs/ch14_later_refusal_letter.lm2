@@ -1,4 +1,4 @@
-# ru :2626 (chapter 14), the letter road: the same program with explicit graph paths (expected 117). See the translator form.
+# ru :2632 (chapter 14), the letter road: the same program with explicit graph paths (expected 117). See the translator form.
 LateStep:
     return: int
     hits :int 0

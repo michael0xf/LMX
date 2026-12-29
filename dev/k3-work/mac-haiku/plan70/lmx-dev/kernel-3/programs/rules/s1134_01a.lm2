@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:1134: «For two inputs of type int, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.»
+Sig :: (int: a b; return: int)
+Swapped:
+    int: b a
+    return: int
+    join:
+        return: b * 10 + a
+Probe:
+    return: int
+    run:
+        p :@Sig @(Swapped\join)
+        if: p(1 2) != 12
+            return: 1
+        if: p(1 2) != 12
+            return: 2
+        if: Swapped\join(a := 1, b := 2) != 21
+            return: 3
+        return: 0

@@ -1,0 +1,12 @@
+SelectSignature :: (count :int; text :[]char; return: int)
+First:
+    n :int
+    s :[]char
+    return: size_t
+    select:
+        return: n
+SigResultRefused:
+    return: int
+    run:
+        chosen :@SelectSignature @(First\select)
+        return: (cast: (int) chosen(3 "x"))

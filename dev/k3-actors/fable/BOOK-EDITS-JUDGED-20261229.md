@@ -248,6 +248,32 @@ the journal entry is gone (16–17 December: read from git history, 89c85100a~1)
 | a250a3a0c, grammar, Mix marks | «A declaration has a boundary of its own: a mark after its value becomes the next cell of the enclosing sequence, and a mark written inside a declaration is placed before it. A declaration is one cell, so a run opened inside it encloses the whole declaration.» | **OURS (sections 91 and its continuation, mine).** His sentence beside it: «Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level.» **To him, second list.** |
 | ca89c51e4 | `\[\](3)` in the description of a figure | No rule. |
 
+## O. Ours of 1–18 December, from Opus's half (dev/k3-work/opus/BOOK-EDITS-1-18-DECEMBER-20261229.md): read by their diffs
+
+| Commit | His sentence | Ours | Verdict |
+| --- | --- | --- | --- |
+| 08f8b425e (17 Dec), grammar 3.2 | «Thus `counter++` has head `++` and one field `counter`.» | «…has head `var++`… A sign that has a prefix and a postfix form with one operand takes the name of its form as the head: `++var`, `var++`, `--var` and `var--`… and `var@` for the postfix dereference; prefix `@` keeps its sign.» | **OURS; it REPLACED his sentence** (a check of ours of 17 Dec). Stands in the book today (:754). **To him, first list.** |
+| e8e8707a8 (16 Dec), the row `identity(T arg)` | «The first input supplies the type, as in `identity(type(x) x)`.» | «`T` is supplied automatically from `arg`, as in `identity(x)`; a call may name it: `identity(T := type(x), x)`.» | **OURS; it REPLACED the book's own example.** Stands today (:2707). The sentences B and C of the same commit («The automatic input takes no position in an ordinary call» and the rest) left the book with his patch of 24 Dec (5ccda45ea). **To him, first list.** |
+| c4ed3a0e0 (17 Dec), grammar 6.1 | «Standalone `\` denotes that scope and `@\` takes its address.» | added: «So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.» | Ours, from two sentences of the book. **Second list.** |
+| e8e8707a8, the row `if` | «Evaluate the condition once; execute the body when true.» | added: «The condition is the first complete expression of the arguments, as for `while` and `until`; it is a value position, also inside a round group…» | Ours; his words of 24 Dec agree («if… примет нечто после первого аргумента-условия»). **Second list.** |
+
+## TURNED BY THE AUTHOR (29 December, late, my chat, on the list below)
+
+- **`success` (H, a2eeacef8).** «так там он самозакрываться должен по success!!! И что, теперь без отказа значит закрыться уже?»
+  His sentence of 15.9 is back (d52120445, read by me in both editions): only user code sets `success`; `success = 1`
+  stops the Thread. Read in the kernel of main (not run): a made Thread whose main algorithm returned is not closed and
+  nobody sets its `success` (layout.lm2 :359; post.lm2 :458 is the delivery of a plain letter); only R0 ends when its
+  code comes to its end (executor.lm2 :226-241). **Asked of him, no answer yet:** does the root of a minimal program end
+  when its code comes to its end (the kernel today), or only by `success := 1`. 17.1 is not touched until he answers.
+- **The name table (G, 49d9dd866).** «значение чего????? Значения лежат в арене в {type value}». «Common» in the rules of
+  14 December means ONE table for every kind of name (01-LMX-rules.ru.md :16; architecture :56), not one table for all
+  arenas; we had read it the second way and removed his word. His six sentences are back (d52120445). The table is
+  common and lies in the arena of its graph; the contract's «not in a common one» (c93a1137f) is mac-opus's to mend.
+- **A name declared below (M, 89b7f3eae).** «На каком основании?? Это было только когда b объявлено в data, выше, которое
+  собирается в кадр». Our exception is out of 7.1 (d52120445). The kernel takes `a :int b` with `b` below on all roads:
+  a refusal by words is owed, NOT made before the count is shown to him
+  (dev/k3-work/mac-numbers/NAMES-BELOW-20261229.tsv; values under `@` in a column of their own, not touched).
+
 ## THE WHOLE LIST (found on 29 Dec late: finder's table holds only commits that REMOVED or CHANGED a sentence)
 
 `git log --since=2026-12-19 -- html/LMX_semantics.*.md html/LMX_grammar.*.md html/LMX_semantics_guide.*.md`, Astra's
@@ -263,6 +289,11 @@ G, H, I, J, K, L, M, N — every commit of the list but the four below.
   them (Astra's patches are his own text).
 
 ## The short list for the author (ours, not his words; each with his text beside it)
+
+Shown to him in chat on 29 December, late. **Answered and turned: 3, 4, 7** (see «TURNED BY THE AUTHOR»). Added after
+it from Opus's half: 16 (08f8b425e, the head `var++` in place of his `++`) and 17 (e8e8707a8, `identity(x)` in place of
+the book's `identity(type(x) x)`) to the first list; 18 (c4ed3a0e0, `a\ b` is an error) and 19 (e8e8707a8, the
+condition is the first complete expression) to the second.
 
 **First list: our sentence narrows, widens or replaces a sentence of his.**
 1. d01f6d53f, 11.x — the two sides of an assignment have no defined order (his sentence spoke of the actuals of a call).

@@ -10,4 +10,4 @@ of retain (callback.lm2 :34 and :212, executor.lm2 :120, executor_mail.lm2 :261)
 A checkpoint keeps the addresses as they stood, not only the Array and the count: a value released and another retained after the point leave both as they were; and a table first made inside a trial, empty again at
 its end, must not refuse the return (tests/memory.lm2 asks that). KernelLinkFields goes; the two tests that measured it by the way measure ServiceFields.
 
-State: UNPROVEN, queued.
+State (29 December, macOS): three generations equal, C 49b7fbb0fb62f281, 48, pointers clean. Its 213 rows (Threads, letters, the collection, checkpoints, the executor) are queued.

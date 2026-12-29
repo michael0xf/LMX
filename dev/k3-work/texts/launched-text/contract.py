@@ -93,6 +93,7 @@ ed('provenance/semantics-book.md',[
  ("Обычный L3 Thread может хранить и использовать всё доступное R0, если эти значения переданы ему явно.","Актор может хранить и использовать всё, что доступно другому актору, если эти значения переданы ему явно.")])
 ed(S+'LMX_semantics_guide.en.md',[("R0 is one particular Thread, not the only persistent","the actor that runs a launched text is one particular Thread, not the only persistent")])
 ed(S+'LMX_semantics_guide.ru.md',[("R0 — один конкретный Thread, а не единственный","актор, который исполняет запущенный текст, — один конкретный Thread, а не единственный")])
+ed(S+'REVIEW_NOTES.md',[("starts the root as an ordinary\nL3 Thread beneath the stub parent and executes its CODE from the beginning.","has the stub parent start\nan actor that runs the launched text. The text is a Message to the interpreter and no actor; its\nroot executes once as CODE from the beginning.")])
 # two records of past days keep their words and get a note
 N='uperseded on 2026-12-29: a launched text is a Message, no actor ([DECISIONS](../DECISIONS.md#a-launched-text-is-a-message))'
 a='- Всегда запускается корень как обычный L3 Thread'; ed(S+'FABLE_CLARIFICATIONS.md',[(a,'- The next item is s'+N+'.\n'+a)])

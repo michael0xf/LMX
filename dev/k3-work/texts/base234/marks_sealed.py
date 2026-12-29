@@ -10,4 +10,11 @@ s=s.replace(a,a+'''                # the sets of the modifiers are asked behind 
                 arena\\marks_behind := (roots\\marked)@
                 (roots\\marked)@ := 0
 ''')
+# the marks that the arena had before the kernel is read are made again inside the run, as its other tables are
+b='                older_native :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)\n'
+if s.count(b)!=1: sys.exit('splice.lm2: %d places of the older tables'%s.count(b))
+s=s.replace(b,b+'''                older_marks :@KernelLmx (cast: (@KernelLmx) (roots\\marked)@)
+                (roots\\marked)@ := 0
+                ModifierMarks\\arena_donor_to_int\\joined(arena older_marks)
+''')
 open(p,'w',encoding='utf-8',newline='').write(s); print('the marks of the modifiers are sealed with the graph of the kernel')

@@ -13,6 +13,11 @@ run_probe() {
     local label=$1 file=$2 entry=$3 components dir="$work/$1"
     mkdir -p "$dir/src/test" "$dir/out"
     cp "$here/$file.lm2" "$dir/src/test/probe.lm2"
+    if [ "$label" = wide ]; then
+        for ((i=0; i<1000; i++)); do
+            printf 'Unused%d:\n    num :int %d\n' "$i" "$((9000+i))" >"$dir/src/test/unused$i.lm2"
+        done
+    fi
     if [ -n "$LMX_KERNEL" ]; then
         mkdir "$dir/src/kernel"
         cp "$LMX_KERNEL"/*.lm2 "$dir/src/kernel/"
@@ -31,14 +36,16 @@ run_probe() {
         *) "$dir/out/lmx" ;;
     esac
 }
-if [ "$#" -eq 0 ]; then set -- paths single batch alias cycle kept compiled; fi
+if [ "$#" -eq 0 ]; then set -- paths single batch alias cycle owner kept compiled; fi
 for label in "$@"; do
     case "$label" in
         paths)    run_probe paths tests/check CheckMerge.run ;;
         single)   run_probe single ../29-Dec-2026/independent_merge IndependentProbe.run ;;
+        wide)     run_probe wide ../29-Dec-2026/independent_merge IndependentProbe.run ;;
         batch)    run_probe batch batch Combined.run ;;
         alias)    run_probe alias ../29-Dec-2026/mail_alias Letter.turn ;;
         cycle)    run_probe cycle letters/cycle Letter.turn ;;
+        owner)    run_probe owner letters/owner Letter.turn ;;
         kept)     run_probe kept ../29-Dec-2026/mail_kept Letter.turn ;;
         compiled) run_probe compiled compiled Compiled.run ;;
         meter)    run_probe meter meter/meter MeterProbe.run ;;

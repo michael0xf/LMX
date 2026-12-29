@@ -1,0 +1,11 @@
+CollectionSuite:
+    return: int
+    run:
+        choice :int c.atoi(c.getenv("GC_CASE"))
+        if: choice = 11
+            return: TypesArenas\run()
+        if: choice = 12
+            return: PostNode\run()
+        if: choice = 13
+            return: WeakRows\run()
+        return: 127

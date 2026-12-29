@@ -1,0 +1,10 @@
+--- a/lmx-dev/kernel-3/tests/sljit_places.lm2
++++ b/lmx-dev/kernel-3/tests/sljit_places.lm2
+@@ -893,6 +893,6 @@
+             wrong += asked\differs(lowered "CollectionFields" "chunks" (cast: (size_t) ((cast: (@byte) @(one\chunks)) - base)))
+             wrong += asked\differs(lowered "CollectionFields" "cursor" (cast: (size_t) ((cast: (@byte) @(one\cursor)) - base)))
+-            wrong += asked\differs(lowered "CollectionFields" "budget" (cast: (size_t) ((cast: (@byte) @(one\budget)) - base)))
+             wrong += asked\differs(lowered "CollectionFields" "eternal" (cast: (size_t) ((cast: (@byte) @(one\eternal)) - base)))
++            wrong += asked\differs(lowered "CollectionFields" "last" (cast: (size_t) ((cast: (@byte) @(one\last)) - base)))
+             Memory\address\free(one)
+             return: wrong

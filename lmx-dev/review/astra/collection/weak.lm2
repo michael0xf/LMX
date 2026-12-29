@@ -1,0 +1,39 @@
+# A value reached only through a native binding may enable a second binding through a field.
+# An unrooted cycle in the very same chunk must lose both its bindings.
+WeakRows:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0
+            return: 1
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: arena = 0
+            return: 2
+        root :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+        if: root = 0 || Message\arena_graph\plain(arena root) = 0
+            return: 3
+        @KernelLmx:
+            holder := Graph\arena_parent_count\create(arena 0 1U)
+            key := Graph\arena_parent_count\create(arena 0 0U)
+            target := Graph\arena_parent_count\create(arena 0 0U)
+            left := Graph\arena_parent_count\create(arena 0 0U)
+            right := Graph\arena_parent_count\create(arena 0 0U)
+        if: holder = 0 || key = 0 || target = 0 || left = 0 || right = 0
+            return: 4
+        if: Graph\arena_owner_index_value\put(arena holder 0U (cast: (@byte) key)) != 0
+            return: 5
+        if: Tables\arena_key_value\native(arena key target) != 0 || Tables\arena_key_value\native(arena root holder) != 0
+            return: 6
+        if: Tables\arena_key_value\native(arena left right) != 0 || Tables\arena_key_value\native(arena right left) != 0
+            return: 7
+        if: Collection\arena_thread\collect(arena 0) != 0
+            return: 8
+        if: Tables\arena_key\native(arena root) != holder || Tables\arena_key\native(arena key) != target
+            return: 9
+        if: Tables\arena_key\native(arena left) != 0 || Tables\arena_key\native(arena right) != 0
+            return: 10
+        if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 11
+        return: 0
+end: WeakRows

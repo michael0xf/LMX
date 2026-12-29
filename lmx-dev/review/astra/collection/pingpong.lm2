@@ -1,0 +1,36 @@
+# 200 letters there and back, one at a time, to a Thread that is idle between them: a letter must wake by its bell, not wait for a period
+Worker:
+    echo:
+        n :int
+        return: int
+        back:
+            return: n
+Seen:
+    got :int 0
+    take:
+        value :int
+        note:
+            Seen\got := value
+Probe:
+    import: @layout
+    worker :@ 0
+    asked :int 0
+    return: int
+    turn:
+        if: Probe\worker = 0
+            Probe\worker := sys.thread(@Worker)
+        to :@ Probe\worker
+        if: to = 0
+            return: 2
+        if: Seen\got = Probe\asked
+            if: Probe\asked = 200
+                return: 0
+            Probe\asked := Probe\asked + 1
+            post:
+                ask:
+                    to\echo\back(Probe\asked)
+                answer:
+                    Seen\take\note
+        sys.endturn()
+        return: 1
+end: Probe

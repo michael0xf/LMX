@@ -1,0 +1,218 @@
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -24,26 +24,14 @@
+                         chunks := Collection\arena_set\create(scratch)
+                     if: queue = 0 || visited = 0 || chunks = 0
+                         return: 0
+-                    budget :size_t 1U
+-                    pass :int 0
+-                    while: pass < 2
+-                        chunk :@KernelChunk arena\first
+-                        if: pass = 1
+-                            chunk := arena\eternal_first
+-                        while: chunk != 0
+-                            if: budget > (cast: (size_t) -1) - chunk\used / sizeof(KernelLmx)
+-                                return: 0
+-                            budget := budget + chunk\used / sizeof(KernelLmx)
+-                            chunk := chunk\next
+-                        pass := pass + 1
+                     fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
+                     fields\scratch := RuntimeRecords\arena_value_to_ref_ref\make(scratch scratch)
+                     fields\queue := RuntimeRecords\arena_value_to_ref_ref\make(scratch queue)
+                     fields\visited := RuntimeRecords\arena_value_to_ref_ref\make(scratch visited)
+                     fields\chunks := RuntimeRecords\arena_value_to_ref_ref\make(scratch chunks)
+                     fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(scratch 0U)
+-                    fields\budget := RuntimeRecords\arena_value_to_ref_size_t\make(scratch budget)
+                     fields\eternal := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
++                    fields\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch 0)
+                     if: RuntimeRecords\item\complete(state) = 0
+                         return: 0
+                     return: state
+@@ -207,8 +195,12 @@
+                     while: (context\cursor)@ < queue\count
+                         value :@byte (cast: (@byte) queue\items[(context\cursor)@])
+                         (context\cursor)@ := (context\cursor)@ + 1U
+-                        if: set_value\contains(visited value) = 0
+-                            if: arena_set_value\add(scratch visited value) != 0 || state_value_ref_byte_to_int\scan(state value) != 0
++                        # The queue is a set already. Only the mail box and its cells have been scanned separately.
++                        # An attach needs a single set of all visited records afterwards (Ownership, words).
++                        if: visited\count = 0U || set_value\contains(visited value) = 0
++                            if: (context\eternal)@ != 0 && arena_set_value\add(scratch visited value) != 0
++                                return: 1
++                            if: state_value_ref_byte_to_int\scan(state value) != 0
+                                 return: 1
+                             ---
+                         ---
+@@ -218,17 +210,20 @@
+                     context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                     arena :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                    @KernelSet:
+-                        chunks := (cast: (@KernelSet) (context\chunks)@)
+-                        queue := (cast: (@KernelSet) (context\queue)@)
+-                    growing :int 1
+-                    while: growing != 0
+-                        if: Collection\arena_thread\state\drain(state) != 0
++                    queue :@KernelSet (cast: (@KernelSet) (context\queue)@)
++                    # A table's own storage need only be kept once. Only reaching another record can enable another
++                    # name or native binding. Keeping one more chunk alone does not make its other records reachable.
++                    if: Collection\arena_thread\state\drain(state) != 0
++                        return: 1
++                    if: state_table_to_int\marked(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
++                        return: 1
++                    while: 1
++                        if: state_table_to_int\named(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\named(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0
+                             return: 1
+-                        before :size_t chunks\count
+-                        if: state_table_to_int\named(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0 || state_table_to_int\named(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
++                        if: (context\cursor)@ = queue\count
++                            break
++                        if: Collection\arena_thread\state\drain(state) != 0
+                             return: 1
+-                        growing := (cast: (int) (chunks\count != before || (context\cursor)@ < queue\count))
+                     return: 0
+                 finish:
+                     context :@CollectionFields (cast: (@CollectionFields) state\storage)
+@@ -441,12 +436,19 @@
+             find:
+                 # a chunk of the collected arena's mutable chain whose used bytes hold [address, address + count)
+                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
++                # the chunk of the last answer first
++                last :@KernelChunk (cast: (@KernelChunk) (fields\last)@)
++                if: last != 0 && (cast: (uintptr_t) address) >= (cast: (uintptr_t) last\bytes)
++                    behind :size_t (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) last\bytes)))
++                    if: behind <= last\used && count <= last\used - behind
++                        return: last
+                 chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) (fields\arena)@), address, count)
+                 if: chunk = 0 || (chunk\sealed != 0 && (fields\eternal)@ = 0)
+                     return: 0
+                 offset :size_t (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) chunk\bytes)))
+                 if: offset > chunk\used || count > chunk\used - offset
+                     return: 0
++                (fields\last)@ := (cast: (@) chunk)
+                 return: chunk
+             ---
+         arena_address_count:
+@@ -499,15 +501,22 @@
+             # judge (sealed, another arena) is reached; a value inside the storage of an Array is its Array
+             reached:
+                 own :@CollectionFields (cast: (@CollectionFields) state\storage)
+-                if: address = 0 || state_address\swept(state address) = 0
++                queue :@KernelSet (cast: (@KernelSet) (own\queue)@)
++                if: address = 0 || set_value\contains(queue address) != 0
+                     return: 1
+                 of :@KernelArena (cast: (@KernelArena) (own\arena)@)
+                 if: address = (cast: (@) of\root)
+                     return: 1
+-                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(of, (cast: (@byte) address))
++                chunk :@KernelChunk state_chunk\find(state, (cast: (@byte) address), 0U)
++                if: chunk = 0
++                    return: 1
++                region :@KernelOwned Arena\chunk_address_to_ref_KernelOwned\find(chunk, (cast: (@byte) address))
+                 held :@ address
+                 if: region != 0
+                     held := region\owner
++                    if: set_value\contains(queue held) != 0
++                        return: 1
++                    ---
+                 return: set_value\contains((cast: (@KernelSet) (own\visited)@), held)
+             swept:
+                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
+@@ -553,10 +562,14 @@
+                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
+                 if: (cast: (uintptr_t) value) < sizeof(@)
+                     return: 0
+-                if: state_address\swept(state value) = 0
++                # a record met already was judged then
++                if: set_value\contains((cast: (@KernelSet) (fields\queue)@), value) != 0
++                    return: 0
++                chunk :@KernelChunk state_chunk\find(state, (cast: (@byte) value), 0U)
++                if: chunk = 0
+                     return: 0
+                 # a pointer into the storage of an Array holds the Array, which holds its storage, its length and its parent
+-                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held((cast: (@KernelArena) (fields\arena)@), (cast: (@byte) value))
++                region :@KernelOwned Arena\chunk_address_to_ref_KernelOwned\find(chunk, (cast: (@byte) value))
+                 held :@ value
+                 if: region != 0
+                     held := region\owner
+@@ -618,8 +631,6 @@
+                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
+                 if: value = 0 || (cast: (uintptr_t) value) < sizeof(@)
+                     return: 1
+-                if: state_address\swept(state value) = 0
+-                    return: 0
+                 # The contract of the graph: a pointer in it points at a record's value, into an owned Array region or one past it; the
+                 # kernel builds no other. A record's value follows its TypeRef word, so an address that does not stand at a word is no
+                 # record and cannot be judged. The TypeRef is a published descriptor, never moved: it is read where the record holds it,
+@@ -629,10 +640,12 @@
+                 # 2026 (docs/DECISIONS.md#no-global-lock-or-shared-registry, verbatim): «type это адрес дескриптора. Код дескриптор не меняет де
+                 # факто. Если пользователь решил испортить программу -- его дело пока мы не ввели защиту памяти»
+                 if: ((cast: (uintptr_t) value) % sys.alignof(@)) != 0U
+-                    return: 1
++                    return: (cast: (int) (state_address\swept(state value) != 0))
+                 prefix :@byte (value - sizeof(@))
+-                if: state_chunk\find(state prefix sizeof(@)) = 0
+-                    return: 1
++                # an address of no judged chunk is not judged; one of a judged chunk whose head is not held there is a failure
++                chunk :@KernelChunk state_chunk\find(state prefix sizeof(@))
++                if: chunk = 0
++                    return: (cast: (int) (state_address\swept(state value) != 0))
+                 type :@KernelLmx 0
+                 Memory\destination_source_count\copy(@type prefix sizeof(@))
+                 if: type = 0
+@@ -643,16 +656,18 @@
+                 count :size_t Types\item\bytes(type)
+                 if: count > (cast: (size_t) -1) - sizeof(@)
+                     return: 1
+-                if: state_address\swept(state (cast: (@) type)) != 0 && state_value_ref_to_int\push(state (cast: (@) type)) != 0
++                if: state_value_ref_to_int\push(state (cast: (@) type)) != 0
+                     return: 1
+-                return: state_address_count\keep(state, prefix, count + sizeof(@))
++                # the record stands where its head does: that chunk is kept, without asking again
++                if: count + sizeof(@) <= chunk\used - (cast: (size_t) ((cast: (uintptr_t) prefix) - (cast: (uintptr_t) chunk\bytes)))
++                    return: arena_set_value\add((cast: (@KernelArena) (fields\scratch)@), (cast: (@KernelSet) (fields\chunks)@), chunk)
++                return: 0
+             scan:
+                 fields :@CollectionFields (cast: (@CollectionFields) state\storage)
+                 arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
+                 if: value = (cast: (@byte) arena\root)
+                     return: 0
+-                if: state_address\swept(state value) = 0
+-                    return: 0
++                # every value of the queue passed the question of push
+                 if: shallow() != 0
+                     return: 1
+                 type :@KernelLmx Records\value\type_of(value)
+@@ -704,8 +719,6 @@
+             named:
+                 if: table = 0
+                     return: 0
+-                if: marked() != 0
+-                    return: 1
+                 cells :@@ (cast: (@@) table\storage)
+                 rows :@KernelLmx (cast: (@KernelLmx) cells[0])
+                 slots :@@ (cast: (@@) rows\storage)
+@@ -743,6 +756,8 @@
+                     return: 0
+                 context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                 arena :@KernelArena (cast: (@KernelArena) (context\arena)@)
++                # a settled table may give a chunk back: the last answer is forgotten
++                (context\last)@ := 0
+                 if: width = 2U
+                     return: RowTable\arena_table_width_to_int\settle(arena table 2U)
+                 return: Names\arena_table_to_int\settled_spellings(arena table)
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -597,9 +597,11 @@
+             native_count :@size_t, reserves_count :@size_t
+         CollectionFields:
+             arena :@@, scratch :@@, queue :@@, visited :@@, chunks :@@
+-            cursor :@size_t, budget :@size_t
++            cursor :@size_t
+             # 1 where the walk enters the sealed chunks as well: the walk of an attach, whose sealed records travel with the rest
+             eternal :@int
++            # the chunk of the last answer of state_chunk\find: the records of a graph lie together
++            last :@@
+         RunningWorkFields:
+             entry :@@, argument :@@, thread :@@, callback :@@
+             finished :@int, started :@int, status :@int

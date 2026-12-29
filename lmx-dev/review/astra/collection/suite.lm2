@@ -1,0 +1,25 @@
+CollectionSuite:
+    return: int
+    run:
+        choice :int c.atoi(c.getenv("GC_CASE"))
+        if: choice = 1
+            return: MemoryCheck\run()
+        if: choice = 2
+            return: OwnershipCheck\run()
+        if: choice = 3
+            return: CollectCurrentCheck\run()
+        if: choice = 4
+            return: CollectWaits\run()
+        if: choice = 5
+            return: RunningMessageCheck\run()
+        if: choice = 6
+            return: RunningCheck\run()
+        if: choice = 7
+            return: MailCheck\run()
+        if: choice = 8
+            return: ExecutorMailCheck\run()
+        if: choice = 9
+            return: PostValues\turn()
+        if: choice = 10
+            return: MemoryReturned\run()
+        return: 127

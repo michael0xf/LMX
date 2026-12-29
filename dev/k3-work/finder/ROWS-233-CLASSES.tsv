@@ -1,0 +1,1234 @@
+source	line	name	file_or_program	class	why	dup
+mac-haiku	2	array_group_compared	../programs/array_group_compared.lm2	SAME		
+mac-haiku	3	group_value	../programs/group_value.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	4	array_computed	array_computed.lm2	SAME		
+mac-haiku	5	array_links_copy	array_links_copy.lm2	SAME		
+mac-haiku	6	array_listed_structures	array_listed_structures.lm2	SAME		
+mac-haiku	7	array_literal	array_literal.lm2	SAME		
+mac-haiku	8	array_literal_call_and	array_literal_call_and.lm2	CHANGED	expected refused:15 an Array actual tha != refused:15	
+mac-haiku	9	array_literal_call_loop	array_literal_call_loop.lm2	CHANGED	expected refused:15 an Array actual tha != refused:15	
+mac-haiku	10	array_to_c	array_to_c.lm2	NEW	name not in base232	
+mac-haiku	11	array_two_axes_index	array_two_axes_index.lm2	SAME		
+mac-haiku	12	c_type_result	c_type_result.lm2	SAME		
+mac-haiku	13	call_result	call_result.lm2	SAME		
+mac-haiku	14	call_result_by_position	call_result_by_position.lm2	NEW	name not in base232	
+mac-haiku	15	call_result_more	call_result_more.lm2	SAME		
+mac-haiku	16	call_result_no_argument	call_result_no_argument.lm2	NEW	name not in base232	
+mac-haiku	17	choose_kept_type	choose_kept_type.lm2	SAME		
+mac-haiku	18	context_type	context_type.lm2	SAME		
+mac-haiku	19	copy_merge_frame	copy_merge_frame.lm2	SAME		
+mac-haiku	20	group_bare_name	group_bare_name.lm2	NEW	name not in base232	
+mac-haiku	21	group_bool	group_bool.lm2	NEW	name not in base232	
+mac-haiku	22	group_char	group_char.lm2	NEW	name not in base232	
+mac-haiku	23	group_contiguous	group_contiguous.lm2	NEW	name not in base232	
+mac-haiku	24	group_double	group_double.lm2	NEW	name not in base232	
+mac-haiku	25	group_float	group_float.lm2	NEW	name not in base232	
+mac-haiku	26	group_int	group_int.lm2	NEW	name not in base232	
+mac-haiku	27	group_int64_t	group_int64_t.lm2	NEW	name not in base232	
+mac-haiku	28	group_local_char_string	group_local_char_string.lm2	NEW	name not in base232	
+mac-haiku	29	group_local_int	group_local_int.lm2	NEW	name not in base232	
+mac-haiku	30	group_local_size_t_while	group_local_size_t_while.lm2	NEW	name not in base232	
+mac-haiku	31	group_local_two_groups	group_local_two_groups.lm2	NEW	name not in base232	
+mac-haiku	32	group_members	group_members.lm2	NEW	name not in base232	
+mac-haiku	33	group_mixed	group_mixed.lm2	NEW	name not in base232	
+mac-haiku	34	group_predicate	group_predicate.lm2	NEW	name not in base232	
+mac-haiku	35	group_return_not_written	group_return_not_written.lm2	CHANGED	expected refused:15 a call that can fai != 15	
+mac-haiku	36	group_size_t	group_size_t.lm2	NEW	name not in base232	
+mac-haiku	37	group_uint8_t	group_uint8_t.lm2	NEW	name not in base232	
+mac-haiku	38	lexical_path	lexical_path.lm2	SAME		
+mac-haiku	39	linear_grouping	linear_grouping.lm2	SAME		
+mac-haiku	40	linear_own	linear_own.lm2	SAME		
+mac-haiku	41	lmx_places	lmx_places.lm2	SAME		
+mac-haiku	42	nil_not_written	nil_not_written.lm2	CHANGED	expected 0 != 15	
+mac-haiku	43	number_in_record	number_in_record.lm2	SAME		
+mac-haiku	44	number_to_pointer	number_to_pointer.lm2	SAME		
+mac-haiku	45	path_written_head	path_written_head.lm2	SAME		
+mac-haiku	46	signature_aliases	signature_aliases.lm2	SAME		
+mac-haiku	47	signature_inline	signature_inline.lm2	SAME		
+mac-haiku	48	signature_literal	signature_literal.lm2	SAME		
+mac-haiku	49	signature_root_call	signature_root_call.lm2	NEW	name not in base232	
+mac-haiku	50	square_forms	square_forms.lm2	SAME		
+mac-haiku	51	type_block_of_structure	type_block_of_structure.lm2	SAME		
+mac-haiku	52	type_from_actual	type_from_actual.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	53	type_given_back	type_given_back.lm2	SAME		
+mac-haiku	54	type_of_array	type_of_array.lm2	SAME		
+mac-haiku	55	type_of_name	type_of_name.lm2	SAME		
+mac-haiku	56	type_of_primitive	type_of_primitive.lm2	SAME		
+mac-haiku	57	type_of_value	type_of_value.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	58	writer_view_graph_text	../programs/writer_view_graph_text.lm2	SAME		
+mac-haiku	59	type_input_written	../programs/type_input_written.lm2	SAME		
+mac-haiku	60	bare_array_result	../programs/bare_array_result.lm2	SAME		
+mac-haiku	61	bare_array_declared	../programs/bare_array_declared.lm2	SAME		
+mac-haiku	62	bare_array_argument	../programs/bare_array_argument.lm2	SAME		
+mac-haiku	63	bare_array_other_element	../programs/bare_array_other_element.lm2	SAME		
+mac-haiku	64	bare_array_extent	../programs/bare_array_extent.lm2	SAME		
+mac-haiku	65	type_field_book	../programs/type_field_book.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	66	type_field_second	../programs/type_field_second.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	67	type_fields_differ	../programs/type_fields_differ.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	68	type_field_same	../programs/type_field_same.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	69	type_field_pointer	../programs/type_field_pointer.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	70	type_field_bare	../programs/type_field_bare.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	71	bare_deref_result	../programs/bare_deref_result.lm2	CHANGED	expected 3 != 126	
+mac-haiku	72	field_no_value_int	../programs/field_no_value_int.lm2	SAME		
+mac-haiku	73	field_no_value_int_letter	../programs/field_no_value_int_letter.lm2	SAME		
+mac-haiku	74	field_no_value_array	../programs/field_no_value_array.lm2	SAME		
+mac-haiku	75	field_no_value_array_letter	../programs/field_no_value_array_letter.lm2	SAME		
+mac-haiku	76	field_no_value_after	../programs/field_no_value_after.lm2	SAME		
+mac-haiku	77	field_no_value_after_letter	../programs/field_no_value_after_letter.lm2	SAME		
+mac-haiku	78	field_no_value_absent	../programs/field_no_value_absent.lm2	SAME		
+mac-haiku	79	field_no_value_absent_letter	../programs/field_no_value_absent_letter.lm2	SAME		
+mac-haiku	80	package_alias_root	../programs/package_alias_root.lm2	SAME		
+mac-haiku	81	package_alias_root_letter	../programs/package_alias_root_letter.lm2	SAME		
+mac-haiku	82	lmx_book_step	../programs/lmx_book_step.lm2	SAME		
+mac-haiku	83	lmx_book_step_letter	../programs/lmx_book_step_letter.lm2	SAME		
+mac-haiku	84	lmx_step_after_store	../programs/lmx_step_after_store.lm2	SAME		
+mac-haiku	85	lmx_step_after_store_letter	../programs/lmx_step_after_store_letter.lm2	SAME		
+mac-haiku	86	lmx_step_sum	../programs/lmx_step_sum.lm2	SAME		
+mac-haiku	87	lmx_step_sum_letter	../programs/lmx_step_sum_letter.lm2	SAME		
+mac-haiku	88	lmx_operand_mul	../programs/lmx_operand_mul.lm2	SAME		
+mac-haiku	89	lmx_operand_mul_letter	../programs/lmx_operand_mul_letter.lm2	SAME		
+mac-haiku	90	lmx_operand_eq	../programs/lmx_operand_eq.lm2	SAME		
+mac-haiku	91	lmx_operand_eq_letter	../programs/lmx_operand_eq_letter.lm2	SAME		
+mac-haiku	92	lmx_operand_neg	../programs/lmx_operand_neg.lm2	SAME		
+mac-haiku	93	lmx_operand_neg_letter	../programs/lmx_operand_neg_letter.lm2	SAME		
+mac-haiku	94	lmx_operand_declarations	../programs/lmx_operand_declarations.lm2	SAME		
+mac-haiku	95	lmx_operand_unproven	../programs/lmx_operand_unproven.lm2	SAME		
+mac-haiku	96	lmx_operand_unproven_letter	../programs/lmx_operand_unproven_letter.lm2	SAME		
+mac-haiku	97	depth_operand	../programs/depth_operand.lm2	SAME		
+mac-haiku	98	depth_operand_letter	../programs/depth_operand_letter.lm2	SAME		
+mac-haiku	99	depth_statement	../programs/depth_statement.lm2	SAME		
+mac-haiku	100	depth_statement_letter	../programs/depth_statement_letter.lm2	SAME		
+mac-haiku	101	depth_once	../programs/depth_once.lm2	SAME		
+mac-haiku	102	depth_once_letter	../programs/depth_once_letter.lm2	SAME		
+mac-haiku	103	depth_own_name	../programs/depth_own_name.lm2	SAME		
+mac-haiku	104	depth_own_name_letter	../programs/depth_own_name_letter.lm2	SAME		
+mac-haiku	105	depth_unused	../programs/depth_unused.lm2	SAME		
+mac-haiku	106	depth_unused_letter	../programs/depth_unused_letter.lm2	SAME		
+mac-haiku	107	depth_no_input	../programs/depth_no_input.lm2	SAME		
+mac-haiku	108	depth_no_input_letter	../programs/depth_no_input_letter.lm2	SAME		
+mac-haiku	109	canonical_increment	../programs/canonical_increment.lm2	SAME		
+mac-haiku	110	canonical_increment_letter	../programs/canonical_increment_letter.lm2	SAME		
+mac-haiku	111	canonical_exact_name	../programs/canonical_exact_name.lm2	SAME		
+mac-haiku	112	canonical_exact_name_letter	../programs/canonical_exact_name_letter.lm2	SAME		
+mac-haiku	113	canonical_lazy_branch	../programs/canonical_lazy_branch.lm2	SAME		
+mac-haiku	114	canonical_lazy_branch_letter	../programs/canonical_lazy_branch_letter.lm2	SAME		
+mac-haiku	115	canonical_plus	../programs/canonical_plus.lm2	SAME		
+mac-haiku	116	canonical_plus_letter	../programs/canonical_plus_letter.lm2	SAME		
+mac-haiku	117	canonical_conditional	../programs/canonical_conditional.lm2	SAME		
+mac-haiku	118	canonical_conditional_letter	../programs/canonical_conditional_letter.lm2	SAME		
+mac-haiku	119	canonical_own	../programs/canonical_own.lm2	SAME		
+mac-haiku	120	canonical_own_letter	../programs/canonical_own_letter.lm2	SAME		
+mac-haiku	121	canonical_assign_inside	../programs/canonical_assign_inside.lm2	SAME		
+mac-haiku	122	canonical_assign_inside_letter	../programs/canonical_assign_inside_letter.lm2	SAME		
+mac-haiku	123	canonical_update_plain	../programs/canonical_update_plain.lm2	SAME		
+mac-haiku	124	canonical_update_plain_letter	../programs/canonical_update_plain_letter.lm2	SAME		
+mac-haiku	125	canonical_lazy_undeclared	../programs/canonical_lazy_undeclared.lm2	SAME		
+mac-haiku	126	canonical_no_such_sign	../programs/canonical_no_such_sign.lm2	SAME		
+mac-haiku	127	canonical_update_element	../programs/canonical_update_element.lm2	SAME		
+mac-haiku	128	canonical_update_element_letter	../programs/canonical_update_element_letter.lm2	SAME		
+mac-haiku	129	canonical_update_index_once	../programs/canonical_update_index_once.lm2	SAME		
+mac-haiku	130	canonical_update_index_once_letter	../programs/canonical_update_index_once_letter.lm2	SAME		
+mac-haiku	131	canonical_update_field	../programs/canonical_update_field.lm2	SAME		
+mac-haiku	132	canonical_update_field_letter	../programs/canonical_update_field_letter.lm2	SAME		
+mac-haiku	133	canonical_assign_element	../programs/canonical_assign_element.lm2	SAME		
+mac-haiku	134	canonical_statement_assign	../programs/canonical_statement_assign.lm2	SAME		
+mac-haiku	135	canonical_statement_assign_letter	../programs/canonical_statement_assign_letter.lm2	SAME		
+mac-haiku	136	canonical_statement_add	../programs/canonical_statement_add.lm2	SAME		
+mac-haiku	137	canonical_statement_add_letter	../programs/canonical_statement_add_letter.lm2	SAME		
+mac-haiku	138	canonical_statement_inc	../programs/canonical_statement_inc.lm2	SAME		
+mac-haiku	139	canonical_statement_inc_letter	../programs/canonical_statement_inc_letter.lm2	SAME		
+mac-haiku	140	canonical_statement_post	../programs/canonical_statement_post.lm2	SAME		
+mac-haiku	141	canonical_statement_post_letter	../programs/canonical_statement_post_letter.lm2	SAME		
+mac-haiku	142	canonical_statement_twice	../programs/canonical_statement_twice.lm2	SAME		
+mac-haiku	143	canonical_statement_twice_letter	../programs/canonical_statement_twice_letter.lm2	SAME		
+mac-haiku	144	canonical_statement_element	../programs/canonical_statement_element.lm2	SAME		
+mac-haiku	145	canonical_statement_element_letter	../programs/canonical_statement_element_letter.lm2	SAME		
+mac-haiku	146	canonical_statement_field	../programs/canonical_statement_field.lm2	SAME		
+mac-haiku	147	canonical_statement_field_letter	../programs/canonical_statement_field_letter.lm2	SAME		
+mac-haiku	148	library_path_own	../programs/library_path_own.lm2	SAME		
+mac-haiku	149	library_path_own_letter	../programs/library_path_own_letter.lm2	SAME		
+mac-haiku	150	library_path_nobody	../programs/library_path_nobody.lm2	SAME		
+mac-haiku	151	library_path_slice	../programs/library_path_slice.lm2	SAME		
+mac-haiku	152	library_path_split	../programs/library_path_split.lm2	SAME		
+mac-haiku	153	group_index_write	../programs/group_index_write.lm2	SAME		
+mac-haiku	154	group_index_write_letter	../programs/group_index_write_letter.lm2	SAME		
+mac-haiku	155	group_index_other	../programs/group_index_other.lm2	SAME		
+mac-haiku	156	group_index_other_letter	../programs/group_index_other_letter.lm2	SAME		
+mac-haiku	157	group_index_read_write	../programs/group_index_read_write.lm2	SAME		
+mac-haiku	158	group_index_read_write_letter	../programs/group_index_read_write_letter.lm2	SAME		
+mac-haiku	159	group_index_one_line	../programs/group_index_one_line.lm2	SAME		
+mac-haiku	160	group_index_one_line_letter	../programs/group_index_one_line_letter.lm2	SAME		
+mac-haiku	161	group_field_without_word	../programs/group_field_without_word.lm2	SAME		
+mac-haiku	162	group_index_past_end	../programs/group_index_past_end.lm2	SAME		
+mac-haiku	163	step_modified_named	../programs/step_modified_named.lm2	SAME		
+mac-haiku	164	step_modified_named_letter	../programs/step_modified_named_letter.lm2	SAME		
+mac-haiku	165	step_under_modifier	../programs/step_under_modifier.lm2	SAME		
+mac-haiku	166	step_under_modifier_letter	../programs/step_under_modifier_letter.lm2	SAME		
+mac-haiku	167	step_under_immutable	../programs/step_under_immutable.lm2	SAME		
+mac-haiku	168	step_under_immutable_letter	../programs/step_under_immutable_letter.lm2	SAME		
+mac-haiku	169	step_call_under_modifier	../programs/step_call_under_modifier.lm2	SAME		
+mac-haiku	170	step_call_under_modifier_letter	../programs/step_call_under_modifier_letter.lm2	SAME		
+mac-haiku	171	step_write_under_modifier	../programs/step_write_under_modifier.lm2	SAME		
+mac-haiku	172	step_write_under_modifier_letter	../programs/step_write_under_modifier_letter.lm2	SAME		
+mac-haiku	173	inner_declaration_s0599_01a	../programs/inner_declaration_s0599_01a.lm2	SAME		
+mac-haiku	174	inner_declaration_s0599_01a_letter	../programs/inner_declaration_s0599_01a_letter.lm2	SAME		
+mac-haiku	175	inner_declaration_s0599_01b	../programs/inner_declaration_s0599_01b.lm2	SAME		
+mac-haiku	176	inner_declaration_s0599_01b_letter	../programs/inner_declaration_s0599_01b_letter.lm2	SAME		
+mac-haiku	177	inner_declaration_read_after	../programs/inner_declaration_read_after.lm2	SAME		
+mac-haiku	178	inner_declaration_read_after_letter	../programs/inner_declaration_read_after_letter.lm2	SAME		
+mac-haiku	179	inner_declaration_while	../programs/inner_declaration_while.lm2	SAME		
+mac-haiku	180	inner_declaration_while_letter	../programs/inner_declaration_while_letter.lm2	SAME		
+mac-haiku	181	inner_declaration_double	../programs/inner_declaration_double.lm2	SAME		
+mac-haiku	182	inner_declaration_double_letter	../programs/inner_declaration_double_letter.lm2	SAME		
+mac-haiku	183	inner_declaration_two	../programs/inner_declaration_two.lm2	SAME		
+mac-haiku	184	inner_declaration_two_letter	../programs/inner_declaration_two_letter.lm2	SAME		
+mac-haiku	185	inner_declaration_if	../programs/inner_declaration_if.lm2	SAME		
+mac-haiku	186	inner_declaration_if_letter	../programs/inner_declaration_if_letter.lm2	SAME		
+mac-haiku	187	label_line	label_line.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	188	interpreter_label	interpreter_label.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	189	type_path_taken	../programs/type_path_taken.lm2	SAME		
+mac-haiku	190	type_path_taken_letter	../programs/type_path_taken_letter.lm2	SAME		
+mac-haiku	191	type_path_bare	../programs/type_path_bare.lm2	SAME		
+mac-haiku	192	type_path_bare_letter	../programs/type_path_bare_letter.lm2	SAME		
+mac-haiku	193	type_path_through	../programs/type_path_through.lm2	SAME		
+mac-haiku	194	type_path_through_letter	../programs/type_path_through_letter.lm2	SAME		
+mac-haiku	195	type_path_bare_through	../programs/type_path_bare_through.lm2	SAME		
+mac-haiku	196	type_path_bare_through_letter	../programs/type_path_bare_through_letter.lm2	SAME		
+mac-haiku	197	inner_every_assign	../programs/inner_every_assign.lm2	SAME		
+mac-haiku	198	inner_every_assign_letter	../programs/inner_every_assign_letter.lm2	SAME		
+mac-haiku	199	inner_every_bool	../programs/inner_every_bool.lm2	SAME		
+mac-haiku	200	inner_every_bool_letter	../programs/inner_every_bool_letter.lm2	SAME		
+mac-haiku	201	inner_every_call_declaration	../programs/inner_every_call_declaration.lm2	SAME		
+mac-haiku	202	inner_every_call_declaration_letter	../programs/inner_every_call_declaration_letter.lm2	SAME		
+mac-haiku	203	inner_every_call_named	../programs/inner_every_call_named.lm2	SAME		
+mac-haiku	204	inner_every_call_named_letter	../programs/inner_every_call_named_letter.lm2	SAME		
+mac-haiku	205	inner_every_cast	../programs/inner_every_cast.lm2	SAME		
+mac-haiku	206	inner_every_cast_letter	../programs/inner_every_cast_letter.lm2	SAME		
+mac-haiku	207	inner_every_char	../programs/inner_every_char.lm2	SAME		
+mac-haiku	208	inner_every_char_letter	../programs/inner_every_char_letter.lm2	SAME		
+mac-haiku	209	inner_every_condition	../programs/inner_every_condition.lm2	SAME		
+mac-haiku	210	inner_every_condition_letter	../programs/inner_every_condition_letter.lm2	SAME		
+mac-haiku	211	inner_every_float	../programs/inner_every_float.lm2	SAME		
+mac-haiku	212	inner_every_float_letter	../programs/inner_every_float_letter.lm2	SAME		
+mac-haiku	213	inner_every_nested	../programs/inner_every_nested.lm2	SAME		
+mac-haiku	214	inner_every_nested_letter	../programs/inner_every_nested_letter.lm2	SAME		
+mac-haiku	215	inner_every_pointer	../programs/inner_every_pointer.lm2	SAME		
+mac-haiku	216	inner_every_pointer_letter	../programs/inner_every_pointer_letter.lm2	SAME		
+mac-haiku	217	inner_every_return	../programs/inner_every_return.lm2	SAME		
+mac-haiku	218	inner_every_return_letter	../programs/inner_every_return_letter.lm2	SAME		
+mac-haiku	219	inner_every_struct_pointer	../programs/inner_every_struct_pointer.lm2	SAME		
+mac-haiku	220	inner_every_struct_pointer_letter	../programs/inner_every_struct_pointer_letter.lm2	SAME		
+mac-haiku	221	inner_every_while_literal	../programs/inner_every_while_literal.lm2	SAME		
+mac-haiku	222	inner_every_while_literal_letter	../programs/inner_every_while_literal_letter.lm2	SAME		
+mac-haiku	223	inner_every_widths	../programs/inner_every_widths.lm2	SAME		
+mac-haiku	224	inner_every_widths_letter	../programs/inner_every_widths_letter.lm2	SAME		
+mac-haiku	225	inner_every_bigint	../programs/inner_every_bigint.lm2	SAME		
+mac-haiku	226	inner_every_decimal	../programs/inner_every_decimal.lm2	SAME		
+mac-haiku	227	actual_assign_pair_assign	../programs/actual_assign_pair_assign.lm2	SAME		
+mac-haiku	228	actual_assign_pair_assign_letter	../programs/actual_assign_pair_assign_letter.lm2	SAME		
+mac-haiku	229	actual_assign_pair_declare	../programs/actual_assign_pair_declare.lm2	SAME		
+mac-haiku	230	actual_assign_pair_declare_letter	../programs/actual_assign_pair_declare_letter.lm2	SAME		
+mac-haiku	231	actual_assign_assign_alone	../programs/actual_assign_assign_alone.lm2	SAME		
+mac-haiku	232	actual_assign_assign_alone_letter	../programs/actual_assign_assign_alone_letter.lm2	SAME		
+mac-haiku	233	actual_assign_nested	../programs/actual_assign_nested.lm2	SAME		
+mac-haiku	234	actual_assign_nested_letter	../programs/actual_assign_nested_letter.lm2	SAME		
+mac-haiku	235	actual_assign_given_twice	../programs/actual_assign_given_twice.lm2	SAME		
+mac-haiku	236	actual_assign_given_twice_letter	../programs/actual_assign_given_twice_letter.lm2	SAME		
+mac-haiku	237	actual_assign_guarded	../programs/actual_assign_guarded.lm2	SAME		
+mac-haiku	238	actual_assign_guarded_letter	../programs/actual_assign_guarded_letter.lm2	SAME		
+mac-haiku	239	array_op_own_assign_square	../programs/array_op_own_assign_square.lm2	SAME		
+mac-haiku	240	array_op_own_assign_square_letter	../programs/array_op_own_assign_square_letter.lm2	SAME		
+mac-haiku	241	array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	SAME		
+mac-haiku	242	array_op_own_compare_int_refused_letter	../programs/array_op_own_compare_int_refused_letter.lm2	SAME		
+mac-haiku	243	array_op_own_vector_matrix	../programs/array_op_own_vector_matrix.lm2	SAME		
+mac-haiku	244	array_op_own_vector_matrix_letter	../programs/array_op_own_vector_matrix_letter.lm2	SAME		
+mac-haiku	245	array_op_s0710_01a	../programs/array_op_s0710_01a.lm2	SAME		
+mac-haiku	246	array_op_s0710_01a_letter	../programs/array_op_s0710_01a_letter.lm2	SAME		
+mac-haiku	247	array_op_s0710_02a	../programs/array_op_s0710_02a.lm2	SAME		
+mac-haiku	248	array_op_s0710_02a_letter	../programs/array_op_s0710_02a_letter.lm2	SAME		
+mac-haiku	249	array_op_s1_add	../programs/array_op_s1_add.lm2	SAME		
+mac-haiku	250	array_op_s1_add_letter	../programs/array_op_s1_add_letter.lm2	SAME		
+mac-haiku	251	array_op_s1_assign_back	../programs/array_op_s1_assign_back.lm2	SAME		
+mac-haiku	252	array_op_s1_assign_back_letter	../programs/array_op_s1_assign_back_letter.lm2	SAME		
+mac-haiku	253	array_op_s1_compare	../programs/array_op_s1_compare.lm2	SAME		
+mac-haiku	254	array_op_s1_compare_letter	../programs/array_op_s1_compare_letter.lm2	SAME		
+mac-haiku	255	array_op_s1_declared_place	../programs/array_op_s1_declared_place.lm2	SAME		
+mac-haiku	256	array_op_s1_declared_place_letter	../programs/array_op_s1_declared_place_letter.lm2	SAME		
+mac-haiku	257	array_op_s1_depth0	../programs/array_op_s1_depth0.lm2	SAME		
+mac-haiku	258	array_op_s1_depth0_letter	../programs/array_op_s1_depth0_letter.lm2	SAME		
+mac-haiku	259	array_op_s1_depth2	../programs/array_op_s1_depth2.lm2	SAME		
+mac-haiku	260	array_op_s1_depth2_letter	../programs/array_op_s1_depth2_letter.lm2	SAME		
+mac-haiku	261	array_op_s1_mul	../programs/array_op_s1_mul.lm2	SAME		
+mac-haiku	262	array_op_s1_mul_letter	../programs/array_op_s1_mul_letter.lm2	SAME		
+mac-haiku	263	array_op_s1_scalar	../programs/array_op_s1_scalar.lm2	SAME		
+mac-haiku	264	array_op_s1_scalar_letter	../programs/array_op_s1_scalar_letter.lm2	SAME		
+mac-haiku	265	array_op_s1_refuse_shape_depth	../programs/array_op_s1_refuse_shape_depth.lm2	SAME		
+mac-haiku	266	array_op_s1_refuse_shape_depth_letter	../programs/array_op_s1_refuse_shape_depth_letter.lm2	SAME		
+mac-haiku	267	array_op_s1_refuse_shape_mul	../programs/array_op_s1_refuse_shape_mul.lm2	SAME		
+mac-haiku	268	array_op_s1_refuse_shape_mul_letter	../programs/array_op_s1_refuse_shape_mul_letter.lm2	SAME		
+mac-haiku	269	array_op_s3_assign_matrix	../programs/array_op_s3_assign_matrix.lm2	SAME		
+mac-haiku	270	array_op_s3_assign_matrix_letter	../programs/array_op_s3_assign_matrix_letter.lm2	SAME		
+mac-haiku	271	array_op_s3_matrix_matrix	../programs/array_op_s3_matrix_matrix.lm2	SAME		
+mac-haiku	272	array_op_s3_matrix_matrix_letter	../programs/array_op_s3_matrix_matrix_letter.lm2	SAME		
+mac-haiku	273	array_op_s3_matrix_vector	../programs/array_op_s3_matrix_vector.lm2	SAME		
+mac-haiku	274	array_op_s3_matrix_vector_letter	../programs/array_op_s3_matrix_vector_letter.lm2	SAME		
+mac-haiku	275	assign_inside	../programs/assign_inside.lm2	SAME		
+mac-haiku	276	assign_inside_no_local	../programs/assign_inside_no_local.lm2	SAME		
+mac-haiku	277	assign_named_part	../programs/assign_named_part.lm2	SAME		
+mac-haiku	278	assign_no_input	../programs/assign_no_input.lm2	SAME		
+mac-haiku	279	assign_whole	../programs/assign_whole.lm2	SAME		
+mac-haiku	280	assign_twice	../programs/assign_twice.lm2	SAME		
+mac-haiku	281	assign_guarded	../programs/assign_guarded.lm2	SAME		
+mac-haiku	282	interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	SAME		
+mac-haiku	283	deref_result	../programs/deref_result.lm2	SAME		
+mac-haiku	284	deref_result_copy	../programs/deref_result_copy.lm2	SAME		
+mac-haiku	285	block_e064	../programs/book/e064.lm2	SAME		
+mac-haiku	286	block_e065	../programs/book/e065.lm2	SAME		
+mac-haiku	287	block_e066	../programs/book/e066.lm2	SAME		
+mac-haiku	288	block_e067	../programs/book/e067.lm2	SAME		
+mac-haiku	289	block_e068	../programs/book/e068.lm2	SAME		
+mac-haiku	290	block_e069	../programs/book/e069.lm2	SAME		
+mac-haiku	291	block_e070	../programs/book/e070.lm2	SAME		
+mac-haiku	292	block_e071	../programs/book/e071.lm2	SAME		
+mac-haiku	293	block_e072	../programs/book/e072.lm2	SAME		
+mac-haiku	294	block_e073	../programs/book/e073.lm2	SAME		
+mac-haiku	295	block_e075	../programs/book/e075.lm2	SAME		
+mac-haiku	296	block_e076	../programs/book/e076.lm2	SAME		
+mac-haiku	297	block_e079_path	../programs/book/e079_path.lm2	SAME		
+mac-haiku	298	block_e082	../programs/book/e082.lm2	SAME		
+mac-haiku	299	block_e083	../programs/book/e083.lm2	SAME		
+mac-haiku	300	block_e084	../programs/book/e084.lm2	SAME		
+mac-haiku	301	block_e085	../programs/book/e085.lm2	SAME		
+mac-haiku	302	block_e087	../programs/book/e087.lm2	SAME		
+mac-haiku	303	block_e088	../programs/book/e088.lm2	SAME		
+mac-haiku	304	block_e089	../programs/book/e089.lm2	SAME		
+mac-haiku	305	block_e090	../programs/book/e090.lm2	SAME		
+mac-haiku	306	block_e091	../programs/book/e091.lm2	SAME		
+mac-haiku	307	block_e091_iterate	../programs/book/e091_iterate.lm2	SAME		
+mac-haiku	308	block_e092	../programs/book/e092.lm2	SAME		
+mac-haiku	309	block_e095	../programs/book/e095.lm2	SAME		
+mac-haiku	310	block_e096	../programs/book/e096.lm2	SAME		
+mac-haiku	311	block_e097	../programs/book/e097.lm2	SAME		
+mac-haiku	312	block_e098	../programs/book/e098.lm2	SAME		
+mac-haiku	313	block_e100	../programs/book/e100.lm2	SAME		
+mac-haiku	314	block_e101	../programs/book/e101.lm2	SAME		
+mac-haiku	315	block_e102	../programs/book/e102.lm2	SAME		
+mac-haiku	316	block_e103	../programs/book/e103.lm2	SAME		
+mac-haiku	317	block_e105	../programs/book/e105.lm2	SAME		
+mac-haiku	318	block_e106	../programs/book/e106.lm2	SAME		
+mac-haiku	319	block_e107	../programs/book/e107.lm2	SAME		
+mac-haiku	320	block_e109	../programs/book/e109.lm2	SAME		
+mac-haiku	321	block_e110	../programs/book/e110.lm2	SAME		
+mac-haiku	322	block_e111	../programs/book/e111.lm2	SAME		
+mac-haiku	323	block_e116	../programs/book/e116.lm2	SAME		
+mac-haiku	324	block_e117	../programs/book/e117.lm2	SAME		
+mac-haiku	325	block_e118	../programs/book/e118.lm2	SAME		
+mac-haiku	326	block_e119	../programs/book/e119.lm2	SAME		
+mac-haiku	327	block_e120	../programs/book/e120.lm2	SAME		
+mac-haiku	328	block_e121	../programs/book/e121.lm2	SAME		
+mac-haiku	329	block_e123	../programs/book/e123.lm2	SAME		
+mac-haiku	330	block_e124	../programs/book/e124.lm2	SAME		
+mac-haiku	331	block_g007	../programs/book/g007.lm2	SAME		
+mac-haiku	332	block_g008	../programs/book/g008.lm2	SAME		
+mac-haiku	333	block_g009	../programs/book/g009.lm2	SAME		
+mac-haiku	334	block_g011	../programs/book/g011.lm2	SAME		
+mac-haiku	335	block_g012	../programs/book/g012.lm2	SAME		
+mac-haiku	336	block_g013	../programs/book/g013.lm2	SAME		
+mac-haiku	337	block_g014	../programs/book/g014.lm2	SAME		
+mac-haiku	338	block_g015	../programs/book/g015.lm2	SAME		
+mac-haiku	339	block_g016	../programs/book/g016.lm2	SAME		
+mac-haiku	340	block_g023	../programs/book/g023.lm2	SAME		
+mac-haiku	341	block_g024	../programs/book/g024.lm2	SAME		
+mac-haiku	342	block_g030	../programs/book/g030.lm2	SAME		
+mac-haiku	343	block_g031	../programs/book/g031.lm2	SAME		
+mac-haiku	344	block_g032	../programs/book/g032.lm2	SAME		
+mac-haiku	345	block_g034	../programs/book/g034.lm2	SAME		
+mac-haiku	346	block_g044	../programs/book/g044.lm2	SAME		
+mac-haiku	347	block_g047	../programs/book/g047.lm2	SAME		
+mac-haiku	348	block_g049	../programs/book/g049.lm2	SAME		
+mac-haiku	349	block_g060	../programs/book/g060.lm2	SAME		
+mac-haiku	350	block_g061	../programs/book/g061.lm2	SAME		
+mac-haiku	351	block_g062	../programs/book/g062.lm2	SAME		
+mac-haiku	352	block_g063	../programs/book/g063.lm2	SAME		
+mac-haiku	353	block_p_e067_remaining	../programs/book/p_e067_remaining.lm2	SAME		
+mac-haiku	354	block_p_e072_alone	../programs/book/p_e072_alone.lm2	SAME		
+mac-haiku	355	block_p_e076_normal	../programs/book/p_e076_normal.lm2	SAME		
+mac-haiku	356	block_p_e079_path	../programs/book/p_e079_path.lm2	SAME		
+mac-haiku	357	block_p_e080_nocall	../programs/book/p_e080_nocall.lm2	SAME		
+mac-haiku	358	block_p_e081_alone	../programs/book/p_e081_alone.lm2	SAME		
+mac-haiku	359	block_p_e081_noconst	../programs/book/p_e081_noconst.lm2	SAME		
+mac-haiku	360	block_p_e092_checked	../programs/book/p_e092_checked.lm2	SAME		
+mac-haiku	361	block_p_e099_elements	../programs/book/p_e099_elements.lm2	SAME		
+mac-haiku	362	block_p_e099_nothrows	../programs/book/p_e099_nothrows.lm2	SAME		
+mac-haiku	363	block_p_e101_alone	../programs/book/p_e101_alone.lm2	SAME		
+mac-haiku	364	block_p_e103_names	../programs/book/p_e103_names.lm2	SAME		
+mac-haiku	365	block_p_e106_alone	../programs/book/p_e106_alone.lm2	SAME		
+mac-haiku	366	block_p_e109_alone	../programs/book/p_e109_alone.lm2	SAME		
+mac-haiku	367	block_p_e112_alone	../programs/book/p_e112_alone.lm2	SAME		
+mac-haiku	368	block_p_e115_alone	../programs/book/p_e115_alone.lm2	SAME		
+mac-haiku	369	block_p_e124_f	../programs/book/p_e124_f.lm2	SAME		
+mac-haiku	370	block_p_g008_char	../programs/book/p_g008_char.lm2	SAME		
+mac-haiku	371	block_p_g042_call	../programs/book/p_g042_call.lm2	SAME		
+mac-haiku	372	block_p_g044_value	../programs/book/p_g044_value.lm2	SAME		
+mac-haiku	373	block_p_g047_values	../programs/book/p_g047_values.lm2	SAME		
+mac-haiku	374	block_e115	../programs/book/e115.lm2	SAME		
+mac-haiku	375	book_call132_default	../programs/book_call132_default.lm2	SAME		
+mac-haiku	376	book_g0596_01b	../programs/book_g0596_01b.lm2	SAME		
+mac-haiku	377	book_g0690_01a	../programs/book_g0690_01a.lm2	SAME		
+mac-haiku	378	book_grammar815_width	../programs/book_grammar815_width.lm2	SAME		
+mac-haiku	379	book_guide1066_pointrefs	../programs/book_guide1066_pointrefs.lm2	SAME		
+mac-haiku	380	book_guide1324_headerprobe	../programs/book_guide1324_headerprobe.lm2	SAME		
+mac-haiku	381	book_guide293_onebranch	../programs/book_guide293_onebranch.lm2	SAME		
+mac-haiku	382	book_guide323_windowpixel	../programs/book_guide323_windowpixel.lm2	SAME		
+mac-haiku	383	book_guide462_advanceindex	../programs/book_guide462_advanceindex.lm2	SAME		
+mac-haiku	384	book_guide487_sumcontext	../programs/book_guide487_sumcontext.lm2	SAME		
+mac-haiku	385	book_guide610_decimalpair	../programs/book_guide610_decimalpair.lm2	SAME		
+mac-haiku	386	book_guide657_shared	../programs/book_guide657_shared.lm2	SAME		
+mac-haiku	387	book_guide721_codegraph	../programs/book_guide721_codegraph.lm2	SAME		
+mac-haiku	388	book_image24_dispatchsize	../programs/book_image24_dispatchsize.lm2	SAME		
+mac-haiku	389	book_math6381_frameoffset	../programs/book_math6381_frameoffset.lm2	SAME		
+mac-haiku	390	book_math6431_advance	../programs/book_math6431_advance.lm2	SAME		
+mac-haiku	391	book_result54_prefixlength	../programs/book_result54_prefixlength.lm2	SAME		
+mac-haiku	392	book_seq5369_find	../programs/book_seq5369_find.lm2	SAME		
+mac-haiku	393	book_seq5383_sumrange	../programs/book_seq5383_sumrange.lm2	SAME		
+mac-haiku	394	book_sys98_countervalue	../programs/book_sys98_countervalue.lm2	SAME		
+mac-haiku	395	book_basic162_price	../programs/book_basic162_price.lm2	SAME		
+mac-haiku	396	book_basic179_guard	../programs/book_basic179_guard.lm2	SAME		
+mac-haiku	397	book_basic64_write	../programs/book_basic64_write.lm2	SAME		
+mac-haiku	398	interpreter_book	interpreter_book.lm2	SAME		
+mac-haiku	399	book_guide792_sumptr	../programs/book_guide792_sumptr.lm2	NEW	name not in base232	
+mac-haiku	400	declaration_actual_02a	declaration_actual_02a.lm2	SAME		
+mac-haiku	401	declaration_actual_03a	declaration_actual_03a.lm2	SAME		
+mac-haiku	402	declaration_actual_03b	declaration_actual_03b.lm2	SAME		
+mac-haiku	403	interpreter_declaration_actual	interpreter_declaration_actual.lm2	SAME		
+mac-haiku	404	deferred_recursion	deferred_recursion.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	405	deferred_read_held	deferred_read_held.lm2	SAME		
+mac-haiku	406	deferred_read_once_held	deferred_read_once_held.lm2	SAME		
+mac-haiku	407	deferred_read	deferred_read.lm2	CHANGED	expected 2 != refused:15 The parent of what ; name appears more than once in candidates	DUP
+mac-haiku	408	deferred_read_once	deferred_read_once.lm2	CHANGED	expected 1 != refused:15 The parent of what ; name appears more than once in candidates	DUP
+mac-haiku	409	deferred_other_name	deferred_other_name.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	410	interpreter_deferred	interpreter_deferred.lm2	SAME		
+mac-haiku	411	deferred_read	deferred_read.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	412	deferred_read_once	deferred_read_once.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	413	deferred_parent_length	deferred_parent_length.lm2	SAME		
+mac-haiku	414	deferred_parent_labelled	deferred_parent_labelled.lm2	SAME		
+mac-haiku	415	deferred_parent_code	deferred_parent_code.lm2	SAME		
+mac-haiku	416	deferred_sibling	deferred_sibling.lm2	SAME		
+mac-haiku	417	deferred_iterator	deferred_iterator.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	418	deferred_loop	deferred_loop.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	419	deferred_loop_first	deferred_loop_first.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	420	deferred_once_twin	deferred_once_twin.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	421	deferred_read	deferred_read.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	422	deferred_read_once	deferred_read_once.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	423	deferred_loop	deferred_loop.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	424	deferred_loop_first	deferred_loop_first.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	425	deferred_once_twin	deferred_once_twin.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	426	deferred_iterator	deferred_iterator.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	427	deferred_recursion	deferred_recursion.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	428	deferred_other_name	deferred_other_name.lm2	CHANGED	expected refused:11 The call of read ha != refused:11; name appears more than once in candidates	DUP
+mac-haiku	429	dot_package	../programs/dot_package.lm2	SAME		
+mac-haiku	430	refused_dot_package_value	../programs/refused_dot_package_value.lm2	SAME		
+mac-haiku	431	refused_dot_package_method	../programs/refused_dot_package_method.lm2	SAME		
+mac-haiku	432	from_lmx_after_refusal	from_lmx_after_refusal.lm2	SAME		
+mac-haiku	433	interpreter_copy	interpreter_copy.lm2	SAME		
+mac-haiku	434	interpreter_fill	interpreter_fill.lm2	SAME		
+mac-haiku	435	interpreter_groups	interpreter_groups.lm2	SAME		
+mac-haiku	436	interpreter_method	interpreter_method.lm2	SAME		
+mac-haiku	437	interpreter_path	interpreter_path.lm2	SAME		
+mac-haiku	438	interpreter_whole	interpreter_whole.lm2	SAME		
+mac-haiku	439	label_vertical	label_vertical.lm2	SAME		
+mac-haiku	440	label_brackets	label_brackets.lm2	SAME		
+mac-haiku	441	label_line	label_line.lm2	CHANGED	expected 4 != refused:15; name appears more than once in candidates	DUP
+mac-haiku	442	interpreter_label	interpreter_label.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	443	merge_retain_beside	../programs/merge_retain_beside.lm2	CHANGED	expected 1 != abort	
+mac-haiku	444	merge_retain_nested	../programs/merge_retain_nested.lm2	CHANGED	expected 1 != abort	
+mac-haiku	445	merge_retain_one_source	../programs/merge_retain_one_source.lm2	CHANGED	expected 1 != abort	
+mac-haiku	446	merge_copy_independent	../programs/merge_copy_independent.lm2	SAME		
+mac-haiku	447	merge_copy_one_source	../programs/merge_copy_one_source.lm2	SAME		
+mac-haiku	448	merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	SAME		
+mac-haiku	449	merge_two	../programs/merge_two.lm2	SAME		
+mac-haiku	450	merge_three	../programs/merge_three.lm2	SAME		
+mac-haiku	451	merge_same	../programs/merge_same.lm2	SAME		
+mac-haiku	452	merge_last	../programs/merge_last.lm2	SAME		
+mac-haiku	453	merge_pointer	../programs/merge_pointer.lm2	SAME		
+mac-haiku	454	merge_one_map	../programs/merge_one_map.lm2	SAME		
+mac-haiku	455	merge_to_model	../programs/merge_to_model.lm2	SAME		
+mac-haiku	456	merge_other_type	../programs/merge_other_type.lm2	SAME		
+mac-haiku	457	block_e074	../programs/book/e074.lm2	SAME		
+mac-haiku	458	nil_zero	nil_zero.lm2	SAME		
+mac-haiku	459	nil_explicit	nil_explicit.lm2	CHANGED	expected refused:15 A name that is not  != refused:15 a form is not writt	
+mac-haiku	460	nil_omitted_again	nil_omitted_again.lm2	SAME		
+mac-haiku	461	interpreter_forms	interpreter_forms.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	462	repeated_default_both	repeated_default_both.lm2	SAME		
+mac-haiku	463	repeated_default_written	repeated_default_written.lm2	SAME		
+mac-haiku	464	repeated_default_one	repeated_default_one.lm2	SAME		
+mac-haiku	465	repeated_default_running	repeated_default_running.lm2	SAME		
+mac-haiku	466	interpreter_repeated_default	interpreter_repeated_default.lm2	SAME		
+mac-haiku	467	repeated_input_position	repeated_input_position.lm2	SAME		
+mac-haiku	468	repeated_input_named	repeated_input_named.lm2	SAME		
+mac-haiku	469	repeated_input_write	repeated_input_write.lm2	SAME		
+mac-haiku	470	repeated_input_bare_read	repeated_input_bare_read.lm2	SAME		
+mac-haiku	471	repeated_input_bare_named	repeated_input_bare_named.lm2	SAME		
+mac-haiku	472	interpreter_repeated_inputs	interpreter_repeated_inputs.lm2	SAME		
+mac-haiku	473	repeated_owner_read	repeated_owner_read.lm2	SAME		
+mac-haiku	474	repeated_owner_given	repeated_owner_given.lm2	SAME		
+mac-haiku	475	repeated_owner_write	repeated_owner_write.lm2	SAME		
+mac-haiku	476	repeated_owner_deep	repeated_owner_deep.lm2	SAME		
+mac-haiku	477	repeated_owner_bare	repeated_owner_bare.lm2	CHANGED	expected refused:11 the name is declare != refused:11 the name is declare	
+mac-haiku	478	interpreter_repeated_owner	interpreter_repeated_owner.lm2	SAME		
+mac-haiku	479	repeated_local	repeated_local.lm2	SAME		
+mac-haiku	480	repeated_local_three	repeated_local_three.lm2	SAME		
+mac-haiku	481	repeated_local_inner	repeated_local_inner.lm2	SAME		
+mac-haiku	482	repeated_local_bare_read	repeated_local_bare_read.lm2	SAME		
+mac-haiku	483	repeated_local_bare_write	repeated_local_bare_write.lm2	SAME		
+mac-haiku	484	repeated_local_no_such	repeated_local_no_such.lm2	SAME		
+mac-haiku	485	interpreter_repeated_names	interpreter_repeated_names.lm2	SAME		
+mac-haiku	486	copy_computed	../programs/copy_computed.lm2	CHANGED	entry Probe\run != COPY_COMPUTED\run	
+mac-haiku	487	copy_conditional	../programs/copy_conditional.lm2	CHANGED	entry Probe\run != COPY_CONDITIONAL\run	
+mac-haiku	488	copy_conditional_other	../programs/copy_conditional_other.lm2	CHANGED	entry Probe\run != COPY_CONDITIONAL_OTHER\run	
+mac-haiku	489	copy_empty	../programs/copy_empty.lm2	CHANGED	entry Probe\run != COPY_EMPTY\run	
+mac-haiku	490	copy_mid	../programs/copy_mid.lm2	CHANGED	entry Probe\run != COPY_MID\run	
+mac-haiku	491	copy_negative	../programs/copy_negative.lm2	CHANGED	entry Probe\run != COPY_NEGATIVE\run	
+mac-haiku	492	copy_outside	../programs/copy_outside.lm2	CHANGED	entry Probe\run != COPY_OUTSIDE\run; expected 2 != abort	
+mac-haiku	493	copy_own	../programs/copy_own.lm2	CHANGED	entry Probe\run != COPY_OWN\run	
+mac-haiku	494	copy_reverse	../programs/copy_reverse.lm2	CHANGED	entry Probe\run != COPY_REVERSE\run	
+mac-haiku	495	copy_step	../programs/copy_step.lm2	CHANGED	entry Probe\run != COPY_STEP\run	
+mac-haiku	496	copy_zero_step	../programs/copy_zero_step.lm2	CHANGED	entry Probe\run != COPY_ZERO_STEP\run	
+mac-haiku	497	slice_declared	../programs/slice_declared.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	498	slice_row	../programs/slice_row.lm2	CHANGED	entry Probe\run != SLICE_ROW\run; expected 0 != refused:11 the conversion tabl; program text differs from base file; name appears more than once in candidates	DUP
+mac-haiku	499	slice_declared	../programs/slice_declared.lm2	CHANGED	expected 8 != refused:15 with this number of; name appears more than once in candidates	DUP
+mac-haiku	500	slice_row	../programs/slice_row.lm2	CHANGED	entry Probe\run != SLICE_ROW\run; expected 0 != refused:11 the conversion tabl; program text differs from base file; name appears more than once in candidates	DUP
+mac-haiku	501	sys_name_written	sys_name_written.lm2	SAME		
+mac-haiku	502	sys_name_cyrillic	sys_name_cyrillic.lm2	SAME		
+mac-haiku	503	sys_name_declared	sys_name_declared.lm2	SAME		
+mac-haiku	504	interpreter_sys_name	interpreter_sys_name.lm2	SAME		
+mac-haiku	505	group_value	../programs/group_value.lm2	CHANGED	expected 32 != refused:15 An operator applied; name appears more than once in candidates	DUP
+mac-haiku	506	root_caught	../programs/root_caught.lm2	SAME		
+mac-haiku	507	root_passed	../programs/root_passed.lm2	SAME		
+mac-haiku	508	root_uncaught	../programs/root_uncaught.lm2	SAME		
+mac-haiku	509	empty_named_list	../programs/empty_named_list.lm2	SAME		
+mac-haiku	510	empty_operator_list	../programs/empty_operator_list.lm2	SAME		
+mac-haiku	511	type_field_book	../programs/type_field_book.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	512	type_field_second	../programs/type_field_second.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	513	type_fields_differ	../programs/type_fields_differ.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	514	type_field_same	../programs/type_field_same.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	515	type_field_pointer	../programs/type_field_pointer.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	516	type_field_bare	../programs/type_field_bare.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	517	broadcast_times	../programs/broadcast_times.lm2	CHANGED	expected 32 != refused:15 an Array declared f	
+mac-haiku	518	broadcast_matrix	../programs/broadcast_matrix.lm2	CHANGED	expected refused:11 the depth leaves sc != refused:15 an Array declared f	
+mac-haiku	519	scalar_broadcast	../programs/scalar_broadcast.lm2	CHANGED	expected 6 != refused:15 A field named as an	
+mac-haiku	520	list_extra	../programs/list_extra.lm2	CHANGED	expected 1 != refused:15 A statement that is	
+mac-haiku	521	plain_group	../programs/plain_group.lm2	SAME		
+mac-haiku	522	plain_bare	../programs/plain_bare.lm2	SAME		
+mac-haiku	523	common_table	common_table.lm2	SAME		
+mac-haiku	524	refused_no_common_type	refused_no_common_type.lm2	CHANGED	expected refused:11 there is no common  != refused:11	
+mac-haiku	525	decimal_local	decimal_local.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	526	decimal_input	decimal_input.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	527	decimal_result	decimal_result.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	528	decimal_add	decimal_add.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	529	decimal_sum	decimal_sum.lm2	CHANGED	expected refused:11 the library of this != refused:15; name appears more than once in candidates	DUP
+mac-haiku	530	type_word_names	type_word_names.lm2	SAME		
+mac-haiku	531	refused_local_decimal	refused_local_decimal.lm2	MISSING	program not found
+mac-haiku	532	decimal_bare_operands	decimal_bare_operands.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	533	decimal_text	decimal_text.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	534	decimal_field	decimal_field.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	535	decimal_print	decimal_print.lm2	SAME		
+mac-haiku	536	decimal_fold_quantum	decimal_fold_quantum.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	537	decimal_field_minus	decimal_field_minus.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	538	bigint_print	bigint_print.lm2	SAME		
+mac-haiku	539	bigint_method_local	bigint_method_local.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	540	bigint_into_int	bigint_into_int.lm2	CHANGED	expected refused:11 the conversion tabl != refused:11	
+mac-haiku	541	bigint_into_pointer	bigint_into_pointer.lm2	CHANGED	expected refused:11 the conversion tabl != refused:15	
+mac-haiku	542	bigint_signs	bigint_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	543	interpreter_bigint	../programs/interpreter_bigint.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	544	real_places	real_places.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	545	real_suffix_refused	real_suffix_refused.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	546	real_no_package	real_places.lm2	CHANGED	expected refused:11 the library of this != refused:11 the library of this; name appears more than once in candidates	DUP
+mac-haiku	547	point_numerals	point_numerals.lm2	SAME		
+mac-haiku	548	decimal_point_numerals	decimal_point_numerals.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	549	pointer_path_nested	pointer_path_nested.lm2	SAME		
+mac-haiku	550	pointer_path_other_refused	pointer_path_other_refused.lm2	CHANGED	expected refused:15 a pointer place tak != refused:15 a form is not writt	
+mac-haiku	551	sizeof_told	sizeof_told.lm2	SAME		
+mac-haiku	552	real_signs	real_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	553	real_decimal_refused	real_decimal_refused.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	554	numbers_power	../../libraries/numbers/tests/power_check.lm2	MISSING	program not found
+mac-haiku	555	numbers_decimal_values	../../libraries/numbers/tests/decimal_values.lm2	MISSING	program not found
+mac-haiku	556	numbers_decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	MISSING	program not found
+mac-haiku	557	decimal_signs	decimal_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	558	decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	MISSING	program not found
+mac-haiku	559	decimal_values	../../libraries/numbers/tests/decimal_values.lm2	MISSING	program not found
+mac-haiku	560	decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	MISSING	program not found
+mac-haiku	561	power_check	../../libraries/numbers/tests/power_check.lm2	MISSING	program not found
+mac-haiku	562	operator_branches	../../libraries/numbers/tests/operator_branches.lm2	MISSING	program not found
+mac-haiku	563	decimal_compare_signs	decimal_compare_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	564	decimal_beside_int	decimal_beside_int.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	565	decimal_places	decimal_places.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	566	alias_path_root	alias_path_root.lm2	SAME		
+mac-haiku	567	array_group_inputs	array_group_inputs.lm2	SAME		
+mac-haiku	568	array_group_inputs_interpreted	array_group_inputs_interpreted.lm2	SAME		
+mac-haiku	569	array_queries	array_queries.lm2	SAME		
+mac-haiku	570	array_queries_compact	array_queries.lm2	SAME		
+mac-haiku	571	array_queries_letter	array_queries_letter.lm2	SAME		
+mac-haiku	572	array_queries_letter_axis	array_queries_letter_axis.lm2	SAME		
+mac-haiku	573	array_queries_letter_null	array_queries_letter_null.lm2	SAME		
+mac-haiku	574	array_target_return_plain_short	array_target_return_plain_short.lm2	SAME		
+mac-haiku	575	array_target_return_plain_short_interp	array_target_return_plain_short_interp.lm2	SAME		
+mac-haiku	576	array_target_assign	array_target_assign.lm2	MISSING	program not found
+mac-haiku	577	array_target_assign_letter	array_target_assign_letter.lm2	MISSING	program not found
+mac-haiku	578	array_target_assign_interp	array_target_assign_interp.lm2	MISSING	program not found
+mac-haiku	579	array_target_decl	array_target_decl.lm2	MISSING	program not found
+mac-haiku	580	array_target_decl_letter	array_target_decl_letter.lm2	MISSING	program not found
+mac-haiku	581	array_target_decl_interp	array_target_decl_interp.lm2	MISSING	program not found
+mac-haiku	582	array_target_call	array_target_call.lm2	MISSING	program not found
+mac-haiku	583	array_target_call_letter	array_target_call_letter.lm2	MISSING	program not found
+mac-haiku	584	array_target_call_interp	array_target_call_interp.lm2	MISSING	program not found
+mac-haiku	585	array_target_return	array_target_return.lm2	MISSING	program not found
+mac-haiku	586	array_target_return_letter	array_target_return_letter.lm2	MISSING	program not found
+mac-haiku	587	array_target_return_interp	array_target_return_interp.lm2	MISSING	program not found
+mac-haiku	588	array_target_slice	array_target_slice.lm2	MISSING	program not found
+mac-haiku	589	array_target_slice_letter	array_target_slice_letter.lm2	MISSING	program not found
+mac-haiku	590	array_target_slice_interp	array_target_slice_interp.lm2	MISSING	program not found
+mac-haiku	591	array_target_group	array_target_group.lm2	MISSING	program not found
+mac-haiku	592	array_target_group_letter	array_target_group_letter.lm2	MISSING	program not found
+mac-haiku	593	array_target_group_interp	array_target_group_interp.lm2	MISSING	program not found
+mac-haiku	594	array_target_assign_short	array_target_assign_short.lm2	MISSING	program not found
+mac-haiku	595	array_target_assign_short_letter	array_target_assign_short_letter.lm2	MISSING	program not found
+mac-haiku	596	array_target_assign_short_interp	array_target_assign_short_interp.lm2	MISSING	program not found
+mac-haiku	597	array_target_decl_short	array_target_decl_short.lm2	MISSING	program not found
+mac-haiku	598	array_target_decl_short_letter	array_target_decl_short_letter.lm2	MISSING	program not found
+mac-haiku	599	array_target_decl_short_interp	array_target_decl_short_interp.lm2	MISSING	program not found
+mac-haiku	600	array_target_call_short	array_target_call_short.lm2	MISSING	program not found
+mac-haiku	601	array_target_call_short_letter	array_target_call_short_letter.lm2	MISSING	program not found
+mac-haiku	602	array_target_call_short_interp	array_target_call_short_interp.lm2	MISSING	program not found
+mac-haiku	603	array_target_return_short	array_target_return_short.lm2	MISSING	program not found
+mac-haiku	604	array_target_return_short_letter	array_target_return_short_letter.lm2	MISSING	program not found
+mac-haiku	605	array_target_return_short_interp	array_target_return_short_interp.lm2	MISSING	program not found
+mac-haiku	606	array_target_slice_short	array_target_slice_short.lm2	MISSING	program not found
+mac-haiku	607	array_target_slice_short_letter	array_target_slice_short_letter.lm2	MISSING	program not found
+mac-haiku	608	array_target_slice_short_interp	array_target_slice_short_interp.lm2	MISSING	program not found
+mac-haiku	609	array_target_group_short	array_target_group_short.lm2	MISSING	program not found
+mac-haiku	610	array_target_group_short_letter	array_target_group_short_letter.lm2	MISSING	program not found
+mac-haiku	611	array_target_group_short_interp	array_target_group_short_interp.lm2	MISSING	program not found
+mac-haiku	612	arrow_values	arrow_values.lm2	SAME		
+mac-haiku	613	arrow_values_interpreted	arrow_values_interpreted.lm2	SAME		
+mac-haiku	614	required_named	required_named.lm2	SAME		
+mac-haiku	615	required_before	required_before.lm2	SAME		
+mac-haiku	616	required_strange	required_strange.lm2	SAME		
+mac-haiku	617	array_from_value	array_from_value.lm2	SAME		
+mac-haiku	618	array_from_value_letter	array_from_value_letter.lm2	SAME		
+mac-haiku	619	at_actual_undeclared	at_actual_undeclared.lm2	SAME		
+mac-haiku	620	at_declare_undeclared	at_declare_undeclared.lm2	SAME		
+mac-haiku	621	at_store_undeclared	at_store_undeclared.lm2	SAME		
+mac-haiku	622	at_declared_names	at_declared_names.lm2	SAME		
+mac-haiku	623	array_automatic	array_automatic.lm2	SAME		
+mac-haiku	624	array_automatic_letter	array_automatic_letter.lm2	SAME		
+mac-haiku	625	array_formal_taken	array_formal_taken.lm2	SAME		
+mac-haiku	626	array_formal_swapped	array_formal_swapped.lm2	SAME		
+mac-haiku	627	array_formal_seven	array_formal_seven.lm2	SAME		
+mac-haiku	628	array_formal_open_index	array_formal_open_index.lm2	SAME		
+mac-haiku	629	field_automatic	field_automatic.lm2	SAME		
+mac-haiku	630	field_automatic_letter	field_automatic_letter.lm2	SAME		
+mac-haiku	631	field_automatic_store	field_automatic_store.lm2	SAME		
+mac-haiku	632	axes_interpreted	axes_interpreted.lm2	MISSING	program not found
+mac-haiku	633	axes_wrap_interpreted	axes_wrap_interpreted.lm2	MISSING	program not found
+mac-haiku	634	probe_write_int	../programs/probe_write_int.lm2	SAME		
+mac-haiku	635	probe_write_double	../programs/probe_write_double.lm2	SAME		
+mac-haiku	636	probe_read_int	../programs/probe_read_int.lm2	SAME		
+mac-haiku	637	entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	SAME		
+mac-haiku	638	bare_index	bare_index.lm2	SAME		
+mac-haiku	639	bare_index_letter	bare_index_letter.lm2	SAME		
+mac-haiku	640	bigint_block	bigint_block.lm2	SAME		
+mac-haiku	641	big_literal	big_literal.lm2	SAME		
+mac-haiku	642	big_literal_interpreted	big_literal_interpreted.lm2	SAME		
+mac-haiku	643	big_numeral_is_bigint	../programs/big_numeral_is_bigint.lm2	NEW	name not in base232	
+mac-haiku	644	block_step	block_step.lm2	SAME		
+mac-haiku	645	block_step_letter	block_step_letter.lm2	SAME		
+mac-haiku	646	bool_result_interpreted	bool_result_interpreted.lm2	SAME		
+mac-haiku	647	bool_from_unranked	bool_from_unranked.lm2	SAME		
+mac-haiku	648	minus_of_minus_interpreted	minus_of_minus_interpreted.lm2	SAME		
+mac-haiku	649	cast_bigint_int	cast_bigint_int.lm2	SAME		
+mac-haiku	650	cast_bigint_double	cast_bigint_double.lm2	SAME		
+mac-haiku	651	cast_bigint_pointer	cast_bigint_pointer.lm2	SAME		
+mac-haiku	652	cast_decimal_int	cast_decimal_int.lm2	SAME		
+mac-haiku	653	cast_decimal_double	cast_decimal_double.lm2	SAME		
+mac-haiku	654	cast_decimal_pointer	cast_decimal_pointer.lm2	SAME		
+mac-haiku	655	cast_real_int	cast_real_int.lm2	SAME		
+mac-haiku	656	cast_real_double	cast_real_double.lm2	SAME		
+mac-haiku	657	cast_real_pointer	cast_real_pointer.lm2	SAME		
+mac-haiku	658	cast_bigint_field	cast_bigint_field.lm2	SAME		
+mac-haiku	659	cast_bigint_copy	cast_bigint_copy.lm2	SAME		
+mac-haiku	660	cast_bigint_address	cast_bigint_address.lm2	SAME		
+mac-haiku	661	cast_interpreted	cast_interpreted.lm2	SAME		
+mac-haiku	662	code_required_unreached	code_required_unreached.lm2	MISSING	program not found
+mac-haiku	663	code_required_given	code_required_given.lm2	MISSING	program not found
+mac-haiku	664	code_required_missing	code_required_missing.lm2	MISSING	program not found
+mac-haiku	665	code_required_interpreted	code_required_interpreted.lm2	MISSING	program not found
+mac-haiku	666	computed_index	computed_index.lm2	SAME		
+mac-haiku	667	computed_index_letter	computed_index_letter.lm2	SAME		
+mac-haiku	668	computed_list	computed_list.lm2	SAME		
+mac-haiku	669	computed_list_letter	computed_list_letter.lm2	SAME		
+mac-haiku	670	computed_list_count	computed_list_count.lm2	SAME		
+mac-haiku	671	condp_interpreted	condp_interpreted.lm2	SAME		
+mac-haiku	672	condp_dec_1	condp_dec_1.lm2	SAME		
+mac-haiku	673	condp_dec_0	condp_dec_0.lm2	SAME		
+mac-haiku	674	condp_dec_lit	condp_dec_lit.lm2	SAME		
+mac-haiku	675	condp_dec_n	condp_dec_n.lm2	SAME		
+mac-haiku	676	condp_big_1	condp_big_1.lm2	SAME		
+mac-haiku	677	condp_big_0	condp_big_0.lm2	SAME		
+mac-haiku	678	condp_big_lit	condp_big_lit.lm2	SAME		
+mac-haiku	679	condp_big_n	condp_big_n.lm2	SAME		
+mac-haiku	680	condp_assign	condp_assign.lm2	SAME		
+mac-haiku	681	condp_sum_place	condp_sum_place.lm2	SAME		
+mac-haiku	682	condp_sum_lit	condp_sum_lit.lm2	SAME		
+mac-haiku	683	condp_int	condp_int.lm2	SAME		
+mac-haiku	684	condp_double	condp_double.lm2	SAME		
+mac-haiku	685	condp_double0	condp_double0.lm2	SAME		
+mac-haiku	686	condp_double_branch	condp_double_branch.lm2	SAME		
+mac-haiku	687	condp_real_int	condp_real_int.lm2	SAME		
+mac-haiku	688	condp_arg	condp_arg.lm2	SAME		
+mac-haiku	689	condp_ret	condp_ret.lm2	SAME		
+mac-haiku	690	decimal_round	decimal_round.lm2	SAME		
+mac-haiku	691	decimal_round_interpreted	decimal_round_interpreted.lm2	SAME		
+mac-haiku	692	decimal_fraction_power	decimal_fraction_power.lm2	SAME		
+mac-haiku	693	decimal_fraction_power_interpreted	decimal_fraction_power_interpreted.lm2	SAME		
+mac-haiku	694	decimal_double_power	decimal_double_power.lm2	SAME		
+mac-haiku	695	sys_descriptor_parent	sys_descriptor_parent.lm2	SAME		
+mac-haiku	696	sys_descriptor_parent_letter	sys_descriptor_parent_letter.lm2	SAME		
+mac-haiku	697	sys_descriptor_array	sys_descriptor_array.lm2	SAME		
+mac-haiku	698	sys_descriptor_array_letter	sys_descriptor_array_letter.lm2	SAME		
+mac-haiku	699	sys_descriptor_structure	sys_descriptor_structure.lm2	SAME		
+mac-haiku	700	sys_descriptor_structure_letter	sys_descriptor_structure_letter.lm2	SAME		
+mac-haiku	701	array_flat_alias	array_flat_alias.lm2	SAME		
+mac-haiku	702	array_flat_alias_letter	array_flat_alias_letter.lm2	SAME		
+mac-haiku	703	fx_array	fx_array.lm2	SAME		
+mac-haiku	704	fx_array_letter	fx_array_letter.lm2	SAME		
+mac-haiku	705	group_values	group_values.lm2	SAME		
+mac-haiku	706	group_values_interpreted	group_values_interpreted.lm2	SAME		
+mac-haiku	707	group_numeric_refused	group_numeric_refused.lm2	SAME		
+mac-haiku	708	hex_reader	hex_reader.lm2	SAME		
+mac-haiku	709	import_at_sys	import_at_sys.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	710	import_at_db	import_at_db.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	711	import_at_sys	import_at_sys.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	712	import_at_db	import_at_db.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	713	import_at_deep	import_at_deep.lm2	SAME		
+mac-haiku	714	import_at_nearer	import_at_nearer.lm2	SAME		
+mac-haiku	715	import_at_root	import_at_root.lm2	SAME		
+mac-haiku	716	import_at_above	import_at_above.lm2	SAME		
+mac-haiku	717	import_at_below	import_at_below.lm2	CHANGED	expected refused:15 the source of this  != refused:15 A call of a method 	
+mac-haiku	718	import_at_beside	import_at_beside.lm2	CHANGED	expected refused:15 the source of this  != refused:15 A call of a method 	
+mac-haiku	719	interpreter_import_order	interpreter_import_order.lm2	SAME		
+mac-haiku	720	import_at_outer	import_at_outer.lm2	SAME		
+mac-haiku	721	import_at_outer_type	import_at_outer_type.lm2	SAME		
+mac-haiku	722	import_at_child_below	import_at_child_below.lm2	SAME		
+mac-haiku	723	import_at_child_above	import_at_child_above.lm2	SAME		
+mac-haiku	724	interpreter_import_child	interpreter_import_child.lm2	SAME		
+mac-haiku	725	include_dot	include_dot.lm2	SAME		
+mac-haiku	726	include_input	include_input.lm2	SAME		
+mac-haiku	727	include_import	include_import.lm2	SAME		
+mac-haiku	728	include_bare	include_bare.lm2	SAME		
+mac-haiku	729	include_third	include_third.lm2	SAME		
+mac-haiku	730	include_ring	include_ring.lm2	SAME		
+mac-haiku	731	include_unseen	include_unseen.lm2	SAME		
+mac-haiku	732	include_two	include_two.lm2	SAME		
+mac-haiku	733	include_file	include_file.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	734	include_package	include_package.lm2	SAME		
+mac-haiku	735	include_package_unseen	include_package_unseen.lm2	SAME		
+mac-haiku	736	include_package_own	include_package_own.lm2	SAME		
+mac-haiku	737	include_package_folder	include_package_folder.lm2	SAME		
+mac-haiku	738	array_axes_input_ok	array_axes_input_ok.lm2	SAME		
+mac-haiku	739	array_axes_input_ok_letter	array_axes_input_ok_letter.lm2	SAME		
+mac-haiku	740	array_axes_input_dyn	array_axes_input_dyn.lm2	SAME		
+mac-haiku	741	array_axes_input_dyn_letter	array_axes_input_dyn_letter.lm2	SAME		
+mac-haiku	742	array_axes_input_refused	array_axes_input_refused.lm2	SAME		
+mac-haiku	743	array_axes_input_refused_interp	array_axes_input_refused_interp.lm2	SAME		
+mac-haiku	744	array_axes_assign_ok	array_axes_assign_ok.lm2	SAME		
+mac-haiku	745	array_axes_assign_ok_letter	array_axes_assign_ok_letter.lm2	SAME		
+mac-haiku	746	array_axes_assign_dyn	array_axes_assign_dyn.lm2	SAME		
+mac-haiku	747	array_axes_assign_dyn_letter	array_axes_assign_dyn_letter.lm2	SAME		
+mac-haiku	748	array_axes_assign_refused	array_axes_assign_refused.lm2	SAME		
+mac-haiku	749	array_axes_assign_refused_interp	array_axes_assign_refused_interp.lm2	SAME		
+mac-haiku	750	array_axes_decl_ok	array_axes_decl_ok.lm2	SAME		
+mac-haiku	751	array_axes_decl_ok_letter	array_axes_decl_ok_letter.lm2	SAME		
+mac-haiku	752	array_axes_decl_dyn	array_axes_decl_dyn.lm2	SAME		
+mac-haiku	753	array_axes_decl_dyn_letter	array_axes_decl_dyn_letter.lm2	SAME		
+mac-haiku	754	array_axes_decl_refused	array_axes_decl_refused.lm2	SAME		
+mac-haiku	755	array_axes_decl_refused_interp	array_axes_decl_refused_interp.lm2	SAME		
+mac-haiku	756	array_axes_result_ok	array_axes_result_ok.lm2	SAME		
+mac-haiku	757	array_axes_result_ok_letter	array_axes_result_ok_letter.lm2	SAME		
+mac-haiku	758	array_axes_result_dyn	array_axes_result_dyn.lm2	SAME		
+mac-haiku	759	array_axes_result_dyn_letter	array_axes_result_dyn_letter.lm2	SAME		
+mac-haiku	760	array_axes_result_refused	array_axes_result_refused.lm2	SAME		
+mac-haiku	761	array_axes_result_refused_interp	array_axes_result_refused_interp.lm2	SAME		
+mac-haiku	762	array_axes_list_refused	array_axes_list_refused.lm2	SAME		
+mac-haiku	763	array_axes_list_refused_interp	array_axes_list_refused_interp.lm2	SAME		
+mac-haiku	764	array_axes_pointer_input_ok	array_axes_pointer_input_ok.lm2	SAME		
+mac-haiku	765	array_axes_pointer_input_ok_letter	array_axes_pointer_input_ok_letter.lm2	SAME		
+mac-haiku	766	array_axes_pointer_input_dyn	array_axes_pointer_input_dyn.lm2	SAME		
+mac-haiku	767	array_axes_pointer_input_dyn_letter	array_axes_pointer_input_dyn_letter.lm2	SAME		
+mac-haiku	768	array_axes_pointer_input_refused	array_axes_pointer_input_refused.lm2	SAME		
+mac-haiku	769	array_axes_pointer_input_refused_interp	array_axes_pointer_input_refused_interp.lm2	SAME		
+mac-haiku	770	array_axes_pointer_decl_ok	array_axes_pointer_decl_ok.lm2	SAME		
+mac-haiku	771	array_axes_pointer_decl_ok_letter	array_axes_pointer_decl_ok_letter.lm2	SAME		
+mac-haiku	772	array_axes_pointer_decl_dyn	array_axes_pointer_decl_dyn.lm2	SAME		
+mac-haiku	773	array_axes_pointer_decl_dyn_letter	array_axes_pointer_decl_dyn_letter.lm2	SAME		
+mac-haiku	774	array_axes_pointer_decl_refused	array_axes_pointer_decl_refused.lm2	SAME		
+mac-haiku	775	array_axes_pointer_decl_refused_interp	array_axes_pointer_decl_refused_interp.lm2	SAME		
+mac-haiku	776	array_axes_pointer_assign_ok	array_axes_pointer_assign_ok.lm2	SAME		
+mac-haiku	777	array_axes_pointer_assign_ok_letter	array_axes_pointer_assign_ok_letter.lm2	SAME		
+mac-haiku	778	array_axes_pointer_assign_dyn	array_axes_pointer_assign_dyn.lm2	SAME		
+mac-haiku	779	array_axes_pointer_assign_dyn_letter	array_axes_pointer_assign_dyn_letter.lm2	SAME		
+mac-haiku	780	array_axes_pointer_assign_refused	array_axes_pointer_assign_refused.lm2	SAME		
+mac-haiku	781	array_axes_pointer_assign_refused_interp	array_axes_pointer_assign_refused_interp.lm2	SAME		
+mac-haiku	782	array_axes_pointer_result_ok	array_axes_pointer_result_ok.lm2	SAME		
+mac-haiku	783	array_axes_pointer_result_ok_letter	array_axes_pointer_result_ok_letter.lm2	SAME		
+mac-haiku	784	array_axes_pointer_result_dyn	array_axes_pointer_result_dyn.lm2	SAME		
+mac-haiku	785	array_axes_pointer_result_refused	array_axes_pointer_result_refused.lm2	SAME		
+mac-haiku	786	array_axes_pointer_result_refused_interp	array_axes_pointer_result_refused_interp.lm2	SAME		
+mac-haiku	787	array_axes_input_open_refused	array_axes_input_open_refused.lm2	SAME		
+mac-haiku	788	array_axes_input_open_refused_interp	array_axes_input_open_refused_interp.lm2	SAME		
+mac-haiku	789	array_input_type	array_input_type.lm2	SAME		
+mac-haiku	790	array_input_resize	array_input_resize.lm2	SAME		
+mac-haiku	791	array_input_count_unfit	array_input_count_unfit.lm2	SAME		
+mac-haiku	792	array_input_interpreted	array_input_interpreted.lm2	SAME		
+mac-haiku	793	model_path_local	model_path_local.lm2	SAME		
+mac-haiku	794	include_alias	include_alias.lm2	SAME		
+mac-haiku	795	include_package_system	include_package_system.lm2	SAME		
+mac-haiku	796	package_deep_row	package_deep_row.lm2	SAME		
+mac-haiku	797	length_cell	length_cell.lm2	SAME		
+mac-haiku	798	length_row	length_row.lm2	SAME		
+mac-haiku	799	lmx_number_declared	lmx_number_declared.lm2	SAME		
+mac-haiku	800	lmx_number_stored	lmx_number_stored.lm2	SAME		
+mac-haiku	801	lmx_structure_taken	lmx_structure_taken.lm2	SAME		
+mac-haiku	802	long_numeral_decimal	long_numeral_decimal.lm2	SAME		
+mac-haiku	803	long_numeral_decimal_interpreted	long_numeral_decimal_interpreted.lm2	SAME		
+mac-haiku	804	document_long_suffix	document_long_suffix.lm2	SAME		
+mac-haiku	805	document_long_suffix_interpreted	document_long_suffix_interpreted.lm2	SAME		
+mac-haiku	806	math_linear	math_linear.lm2	SAME		
+mac-haiku	807	math_linear_letter	math_linear_letter.lm2	SAME		
+mac-haiku	808	math_linear_vector	math_linear_vector.lm2	SAME		
+mac-haiku	809	math_linear_empty_cond	math_linear_empty_cond.lm2	SAME		
+mac-haiku	810	math_linear_oblong	math_linear_oblong.lm2	SAME		
+mac-haiku	811	method_ref_bare	method_ref_bare.lm2	SAME		
+mac-haiku	812	method_ref_book	method_ref_book.lm2	SAME		
+mac-haiku	813	method_ref_const	method_ref_const.lm2	SAME		
+mac-haiku	814	method_ref_other	method_ref_other.lm2	SAME		
+mac-haiku	815	decimal_sum	decimal_sum.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	816	decimal_signs	decimal_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	817	decimal_ops	../../libraries/number/tests/decimal_ops.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	818	decimal_values	../../libraries/number/tests/decimal_values.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	819	decimal_compare	../../libraries/number/tests/decimal_compare.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	820	power_check	../../libraries/number/tests/power_check.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	821	operator_branches	../../libraries/number/tests/operator_branches.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	822	decimal_compare_signs	decimal_compare_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	823	decimal_beside_int	decimal_beside_int.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	824	decimal_places	decimal_places.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	825	decimal_case_array	decimal_case_array.lm2	SAME		
+mac-haiku	826	decimal_from_int	decimal_from_int.lm2	SAME		
+mac-haiku	827	decimal_int_sign	decimal_int_sign.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	828	power_signs	power_signs.lm2	SAME		
+mac-haiku	829	power_fold	power_fold.lm2	SAME		
+mac-haiku	830	power_real	power_real.lm2	SAME		
+mac-haiku	831	double_pow	single/double_dpow_L.lm2	SAME		
+mac-haiku	832	decimal_bare_operands	decimal_bare_operands.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	833	power_exponent_refused	power_exponent_refused.lm2	SAME		
+mac-haiku	834	type_from_actual	type_from_actual.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	835	decimal_text	decimal_text.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	836	decimal_field	decimal_field.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	837	interpreter_decimal	../programs/interpreter_decimal.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	838	interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	839	decimal_fold_quantum	decimal_fold_quantum.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	840	decimal_field_minus	decimal_field_minus.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	841	type_of_value	type_of_value.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	842	decimal_local	decimal_local.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	843	decimal_input	decimal_input.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	844	decimal_result	decimal_result.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	845	decimal_add	decimal_add.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	846	decimal_type_array	decimal_type_array.lm2	SAME		
+mac-haiku	847	decimal_type_keep	decimal_type_keep.lm2	SAME		
+mac-haiku	848	bigint_method_local	bigint_method_local.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	849	bigint_signs	bigint_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	850	bigint_add_sub	bigint_add_sub.lm2	SAME		
+mac-haiku	851	bigint_mul	bigint_mul.lm2	SAME		
+mac-haiku	852	bigint_divide	bigint_divide.lm2	SAME		
+mac-haiku	853	bigint_compare	bigint_compare.lm2	SAME		
+mac-haiku	854	bigint_unary_place	bigint_unary_place.lm2	SAME		
+mac-haiku	855	bigint_int_beside	bigint_int_beside.lm2	SAME		
+mac-haiku	856	bigint_methods	bigint_methods.lm2	SAME		
+mac-haiku	857	bigint_power	bigint_power.lm2	SAME		
+mac-haiku	858	interpreter_bigint	../programs/interpreter_bigint.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	859	bigint_integers	bigint_integers.lm2	SAME		
+mac-haiku	860	real_suffix_refused	real_suffix_refused.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	861	real_no_package	real_places.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	862	decimal_point_numerals	decimal_point_numerals.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	863	real_places	real_places.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	864	interpreter_number_steps	../programs/interpreter_number_steps.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	865	bigint_element_read	../programs/bigint_element_read.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	866	bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	867	float_into_int	float_into_int.lm2	SAME		
+mac-haiku	868	float_into_int_interpreted	float_into_int_interpreted.lm2	SAME		
+mac-haiku	869	written_fraction	written_fraction.lm2	SAME		
+mac-haiku	870	written_fraction_declared	written_fraction_declared.lm2	CHANGED	expected refused:11 the conversion tabl != refused:9 1.5 has a fraction; name appears more than once in candidates	DUP
+mac-haiku	871	written_no_number	written_no_number.lm2	CHANGED	expected refused:11 a written number is != refused:9 08 is no number; name appears more than once in candidates	DUP
+mac-haiku	872	written_no_number_operand	written_no_number_operand.lm2	SAME		
+mac-haiku	873	written_whole_numbers	written_whole_numbers.lm2	SAME		
+mac-haiku	874	written_fraction_declared	written_fraction_declared.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	875	written_no_number	written_no_number.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	876	written_default_read	written_default_read.lm2	SAME		
+mac-haiku	877	written_default_fraction	written_default_fraction.lm2	SAME		
+mac-haiku	878	written_default_unread	written_default_unread.lm2	SAME		
+mac-haiku	879	written_no_number_interpreted	written_no_number_interpreted.lm2	SAME		
+mac-haiku	880	o69a	o69a.lm2	NEW	name not in base232	
+mac-haiku	881	o69b	o69b.lm2	NEW	name not in base232	
+mac-haiku	882	s56d	s56d.lm2	NEW	name not in base232	
+mac-haiku	883	s56a	s56a.lm2	NEW	name not in base232	
+mac-haiku	884	s56b	s56b.lm2	NEW	name not in base232	
+mac-haiku	885	s2148	s2148.lm2	NEW	name not in base232	
+mac-haiku	886	s3020a	s3020a.lm2	NEW	name not in base232	
+mac-haiku	887	s3020b	s3020b.lm2	NEW	name not in base232	
+mac-haiku	888	numeral_octal	numeral_octal.lm2	MISSING	program not found
+mac-haiku	889	numeral_good	numeral_good.lm2	MISSING	program not found
+mac-haiku	890	array_group_operation	../programs/array_group_operation.lm2	SAME		
+mac-haiku	891	open_operand	open_operand.lm2	SAME		
+mac-haiku	892	open_operand_road_letter	open_operand_road_letter.lm2	SAME		
+mac-haiku	893	open_operand_short_traversed	open_operand_short_traversed.lm2	SAME		
+mac-haiku	894	open_operand_short_shape	open_operand_short_shape.lm2	SAME		
+mac-haiku	895	package_file_root	package_file_root.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	896	package_file_bare	package_file_bare.lm2	CHANGED	expected refused:15 A name that is not  != refused:15 a form is not writt; name appears more than once in candidates	DUP
+mac-haiku	897	package_rows	package_rows.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	898	package_file_root	package_file_root.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	899	package_file_bare	package_file_bare.lm2	CHANGED	expected refused:15 A name that is not  != refused:15 a form is not writt; name appears more than once in candidates	DUP
+mac-haiku	900	package_rows	package_rows.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	901	package_file_text	package_file_text.lm2	SAME		
+mac-haiku	902	pkg_running_endless	pkg_running_endless.lm2	SAME		
+mac-haiku	903	pkg_running_retry	pkg_running_retry.lm2	SAME		
+mac-haiku	904	interpreter_power	../programs/interpreter_power.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	905	interpreter_power	../programs/interpreter_power.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	906	real_power	real_power.lm2	MISSING	program not found
+mac-haiku	907	real_power_interpreted	real_power_interpreted.lm2	MISSING	program not found
+mac-haiku	908	book_two_powers	book_two_powers.lm2	MISSING	program not found
+mac-haiku	909	book_power_chain	book_power_chain.lm2	MISSING	program not found
+mac-haiku	910	book_power_assign	book_power_assign.lm2	MISSING	program not found
+mac-haiku	911	book_bigint_compound	book_bigint_compound.lm2	MISSING	program not found
+mac-haiku	912	real_decimal_signs	real_decimal_signs.lm2	SAME		
+mac-haiku	913	real_decimal_signs_interpreted	real_decimal_signs_interpreted.lm2	SAME		
+mac-haiku	914	sig_default_signature	sig_default_signature.lm2	SAME		
+mac-haiku	915	sig_default_method	sig_default_method.lm2	SAME		
+mac-haiku	916	sig_default_const	sig_default_const.lm2	SAME		
+mac-haiku	917	sig_default_store	sig_default_store.lm2	SAME		
+mac-haiku	918	sig_return_pointer	sig_return_pointer.lm2	SAME		
+mac-haiku	919	sig_in_group	sig_in_group.lm2	SAME		
+mac-haiku	920	sig_in_group_wrong	sig_in_group_wrong.lm2	SAME		
+mac-haiku	921	sig_in_group_modified	sig_in_group_modified.lm2	SAME		
+mac-haiku	922	signature_values	signature_values.lm2	SAME		
+mac-haiku	923	signature_values_interpreted	signature_values_interpreted.lm2	SAME		
+mac-haiku	924	satisfies_signature_no_method	satisfies_signature_no_method.lm2	SAME		
+mac-haiku	925	decimal_int_sign	decimal_int_sign.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	926	sig_order_refused	sig_order_refused.lm2	SAME		
+mac-haiku	927	sig_count_refused	sig_count_refused.lm2	SAME		
+mac-haiku	928	sig_fewer_refused	sig_fewer_refused.lm2	SAME		
+mac-haiku	929	sig_result_refused	sig_result_refused.lm2	SAME		
+mac-haiku	930	sig_names_right	sig_names_right.lm2	SAME		
+mac-haiku	931	sig_one_of_two	sig_one_of_two.lm2	SAME		
+mac-haiku	932	sig_pointer_copy	sig_pointer_copy.lm2	SAME		
+mac-haiku	933	sizes_vector	sizes_vector.lm2	SAME		
+mac-haiku	934	sizes_vector_letter	sizes_vector_letter.lm2	SAME		
+mac-haiku	935	real_signs	real_signs.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	936	real_decimal_refused	real_decimal_refused.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	937	slice_store	slice_store.lm2	SAME		
+mac-haiku	938	slice_store_letter	slice_store_letter.lm2	SAME		
+mac-haiku	939	slice_store_count	slice_store_count.lm2	SAME		
+mac-haiku	940	slice_fixed	slice_fixed.lm2	SAME		
+mac-haiku	941	slice_fixed_letter	slice_fixed_letter.lm2	SAME		
+mac-haiku	942	slice_fixed_short	slice_fixed_short.lm2	SAME		
+mac-haiku	943	slice_flat	slice_flat.lm2	SAME		
+mac-haiku	944	slice_flat_letter	slice_flat_letter.lm2	SAME		
+mac-haiku	945	slice_list_store_letter	slice_list_store_letter.lm2	CHANGED	expected 7 != 126; name appears more than once in candidates	DUP
+mac-haiku	946	slice_list_fill_letter	slice_list_fill_letter.lm2	CHANGED	expected 9 != 126; name appears more than once in candidates	DUP
+mac-haiku	947	slice_only	slice_only.lm2	SAME		
+mac-haiku	948	slice_only_road_letter	slice_only_road_letter.lm2	SAME		
+mac-haiku	949	slice_only_short	slice_only_short.lm2	SAME		
+mac-haiku	950	slice_only_counts	slice_only_counts.lm2	SAME		
+mac-haiku	951	slice_store_operation	slice_store_operation.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	952	slice_operand	slice_operand.lm2	SAME		
+mac-haiku	953	slice_operand_road_letter	slice_operand_road_letter.lm2	SAME		
+mac-haiku	954	slice_operand_short	slice_operand_short.lm2	SAME		
+mac-haiku	955	slice_operand_letter	slice_operand_letter.lm2	SAME		
+mac-haiku	956	slice_row	slice_row.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	957	slice_row_letter	slice_row_letter.lm2	SAME		
+mac-haiku	958	slice_row_outside	slice_row_outside.lm2	SAME		
+mac-haiku	959	slice_list_store_letter	slice_list_store_letter.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	960	slice_list_fill_letter	slice_list_fill_letter.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	961	slice_store_list	slice_store_list.lm2	SAME		
+mac-haiku	962	slice_store_list_letter	slice_store_list_letter.lm2	SAME		
+mac-haiku	963	slice_store_short	slice_store_short.lm2	SAME		
+mac-haiku	964	slice_store_operation	slice_store_operation.lm2	CHANGED	expected 11 != refused:15 An operator applied; name appears more than once in candidates	DUP
+mac-haiku	965	import_sys_star	import_sys_star.lm2	NEW	name not in base232	
+mac-haiku	966	interpreter_number_steps	../programs/interpreter_number_steps.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	967	bigint_element_read	../programs/bigint_element_read.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	968	bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	SAME	name appears more than once in candidates	DUP
+mac-haiku	969	array_strides	array_strides.lm2	SAME		
+mac-haiku	970	array_strides_letter	array_strides_letter.lm2	SAME		
+mac-haiku	971	array_strides_formal	array_strides_formal.lm2	SAME		
+mac-haiku	972	array_strides_unknown	array_strides_unknown.lm2	SAME		
+mac-haiku	973	type_search_bigint	type_search_bigint.lm2	SAME		
+mac-haiku	974	big_numeral_without_place	../programs/big_numeral_without_place.lm2	CHANGED	expected refused:11 the library of this != refused:11 a whole number past	
+mac-haiku	975	writer_heads	writer_heads.lm2	SAME		
+mac-haiku	976	ww_type	ww_type.lm2	NEW	name not in base232	
+mac-haiku	977	ww_late	ww_late.lm2	NEW	name not in base232	
+coder	2	array_other_type	array_other_type.lm2	CHANGED	program text differs from base file	
+coder	3	array_fill	array_fill.lm2	SAME		
+coder	4	array_block_copy	array_block_copy.lm2	SAME		
+coder	5	array_longlong_from_long	array_longlong_from_long.lm2	SAME		
+coder	6	dl_07_dyn_longer	dl_07_dyn_longer.lm2	SAME		
+coder	7	dl_08_dyn_shorter	dl_08_dyn_shorter.lm2	SAME		
+coder	8	dl_09_dyn_empty	dl_09_dyn_empty.lm2	SAME		
+coder	9	dl_10_2d_open_six	dl_10_2d_open_six.lm2	SAME		
+coder	10	dl_13_2d_flat_six	dl_13_2d_flat_six.lm2	SAME		
+coder	11	in_08_2d_flat_six	in_08_2d_flat_six.lm2	SAME		
+coder	12	in_15_open_2d_from_six	in_15_open_2d_from_six.lm2	SAME		
+coder	13	dl_12_2d_same	dl_12_2d_same.lm2	SAME		
+coder	14	dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	SAME		
+coder	15	dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	SAME		
+coder	16	in_07_2d_same	in_07_2d_same.lm2	SAME		
+coder	17	array_list_self	array_list_self.lm2	CHANGED	expected 31 != 0; program text differs from base file	
+coder	18	nested_whole	nested_whole.lm2	SAME		
+coder	19	group_fill	group_fill.lm2	SAME		
+coder	20	nested_count	nested_count.lm2	CHANGED	expected refused:11 the two Structures  != refused:11	
+coder	21	mail_own_word	mail_own_word.lm2	SAME		
+coder	22	root_read	root_read.lm2	SAME		
+coder	23	root_write	root_write.lm2	CHANGED	program text differs from base file	
+coder	24	root_hidden	root_hidden.lm2	SAME		
+coder	25	book_e105	book_e105.lm2	CHANGED	program text differs from base file	
+coder	26	root_once	root_once.lm2	CHANGED	program text differs from base file	
+coder	27	root_slot	root_slot.lm2	CHANGED	program text differs from base file	
+coder	28	block_defaults	block_defaults.lm2	SAME		
+coder	29	book_e067	book_e067.lm2	SAME		
+coder	30	book_g023	book_g023.lm2	SAME		
+coder	31	root_int_block	root_int_block.lm2	SAME		
+coder	32	root_int_write	root_int_write.lm2	CHANGED	program text differs from base file	
+coder	33	root_call	root_call.lm2	SAME		
+coder	34	root_call_write	root_call_write.lm2	CHANGED	expected refused:15 the field is a decl != refused:15; program text differs from base file	
+coder	35	book_e085	book_e085.lm2	CHANGED	program text differs from base file	
+coder	36	book_e087	book_e087.lm2	CHANGED	program text differs from base file	
+coder	37	root_kernel_name	root_kernel_name.lm2	SAME		
+coder	38	root_through	root_through.lm2	SAME		
+coder	39	root_through_own	root_through_own.lm2	SAME		
+coder	40	root_until_forms	root_until_forms.lm2	SAME		
+coder	41	root_for_forms	root_for_forms.lm2	SAME		
+coder	42	root_until_none	root_until_none.lm2	CHANGED	expected refused:11 until closes no blo != refused:11	
+coder	43	root_until_call	root_until_call.lm2	CHANGED	expected refused:11 until closes no blo != refused:11	
+coder	44	root_until_fence	root_until_fence.lm2	SAME		
+coder	45	root_until_method	root_until_method.lm2	SAME		
+coder	46	root_block_length	root_block_length.lm2	CHANGED	expected refused:15 a block of a TYPE a != refused:15	
+coder	47	root_list_call	root_list_call.lm2	SAME		
+coder	48	root_array_literal_call_and	root_array_literal_call_and.lm2	NEW	name not in base232	
+coder	49	root_array_literal_call_loop	root_array_literal_call_loop.lm2	NEW	name not in base232	
+coder	50	root_place_local	root_place_local.lm2	CHANGED	expected refused:11 a Structure declare != refused:11	
+coder	51	root_place_formal	root_place_formal.lm2	CHANGED	expected refused:11 a Structure declare != refused:11; program text differs from base file	
+coder	52	root_field_index	../programs/root_field_index.lm2	SAME		
+coder	53	root_field_copy	../programs/root_field_copy.lm2	SAME		
+coder	54	root_cast_forms	root_cast_forms.lm2	SAME		
+coder	55	root_unresolved_dot	root_unresolved_dot.lm2	CHANGED	expected refused:11 the name is not dec != refused:11	
+coder	56	root_unresolved_dot_known	root_unresolved_dot_known.lm2	CHANGED	expected 0 != refused:11; program text differs from base file	
+coder	57	root_e099	root_e099.lm2	CHANGED	expected refused:15 throws expression ( != refused:15; program text differs from base file	
+coder	58	root_group_three	root_group_three.lm2	SAME		
+coder	59	root_group_swap	root_group_swap.lm2	SAME		
+coder	60	root_group_count	root_group_count.lm2	CHANGED	expected refused:11 the two sides of a  != refused:11; program text differs from base file	
+coder	61	root_group_twice	root_group_twice.lm2	CHANGED	expected 0 != refused:15; program text differs from base file	
+coder	62	root_group_next	root_group_next.lm2	CHANGED	expected 0 != refused:15; program text differs from base file	
+coder	63	root_book_p_e099	root_book_p_e099.lm2	CHANGED	program text differs from base file	
+coder	64	include_file	include_file.lm2	CHANGED	expected refused:9 tool: an include nam != refused:15; name appears more than once in candidates	DUP
+coder	65	decl_zero_method	decl_zero_method.lm2	SAME		
+coder	66	to_lmx_fresh	to_lmx_fresh.lm2	SAME		
+coder	67	copy_path_stored	copy_path_stored.lm2	SAME		
+coder	68	to_lmx_forward	to_lmx_forward.lm2	SAME		
+coder	69	cast_address_width	cast_address_width.lm2	SAME		
+coder	70	refused_return_type	../programs/refused_return_type.lm2	CHANGED	expected refused:11 a return of a TYPE  != refused:11; program text differs from base file	
+coder	71	to_lmx_nested_refused	to_lmx_nested_refused.lm2	CHANGED	program text differs from base file	
+coder	72	record_under_import	record_under_import.lm2	SAME		
+coder	73	bare_at_store	bare_at_store.lm2	SAME		
+coder	74	interpreter_bare_store	interpreter_bare_store.lm2	SAME		
+coder	75	sys_array_grow	sys_array_grow.lm2	SAME		
+coder	76	sys_array_fixed	sys_array_fixed.lm2	SAME		
+coder	77	interpreter_sys_array	interpreter_sys_array.lm2	SAME		
+coder	78	interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	SAME		
+coder	79	sys_array_moved_storage	sys_array_moved_storage.lm2	SAME		
+coder	80	elem_model_assign	elem_model_assign.lm2	SAME		
+coder	81	elem_pointer_grow	elem_pointer_grow.lm2	SAME		
+coder	82	interpreter_elem_model_grow	interpreter_elem_model_grow.lm2	SAME		
+coder	83	interpreter_elem_model_assign	interpreter_elem_model_assign.lm2	SAME		
+coder	84	interpreter_elem_pointer_grow	interpreter_elem_pointer_grow.lm2	SAME		
+coder	85	admit_same_layout	admit_same_layout.lm2	SAME		
+coder	86	admit_more_after	admit_more_after.lm2	SAME		
+coder	87	admit_other_order	admit_other_order.lm2	SAME		
+coder	88	admit_other_type	admit_other_type.lm2	SAME		
+coder	89	admit_nested_order	admit_nested_order.lm2	SAME		
+coder	90	admit_nested_type	admit_nested_type.lm2	SAME		
+coder	91	admit_package_order	admit_package_order.lm2	SAME		
+coder	92	admit_package_type	admit_package_type.lm2	SAME		
+coder	93	admit_package_none	admit_package_none.lm2	SAME		
+coder	94	interpreter_admit_more_after	interpreter_admit_more_after.lm2	SAME		
+coder	95	interpreter_admit_order	interpreter_admit_order.lm2	SAME		
+coder	96	interpreter_admit_type	interpreter_admit_type.lm2	SAME		
+coder	97	interpreter_admit_nested_order	interpreter_admit_nested_order.lm2	SAME		
+coder	98	admit_alias_shape	admit_alias_shape.lm2	SAME		
+coder	99	admit_same_fields_field	admit_same_fields_field.lm2	SAME		
+coder	100	admit_same_fields_return	admit_same_fields_return.lm2	SAME		
+coder	101	admit_same_fields_initial	admit_same_fields_initial.lm2	SAME		
+coder	102	root_bare_pointer	root_bare_pointer.lm2	SAME		
+coder	103	root_bare_printed	root_bare_printed.lm2	SAME		
+coder	104	interpreter_root_bare	interpreter_root_bare.lm2	SAME		
+coder	105	admit_untyped_address	admit_untyped_address.lm2	SAME		
+coder	106	admit_bare_address	admit_bare_address.lm2	SAME		
+coder	107	bare_path_value	bare_path_value.lm2	SAME		
+coder	108	root_method_bare	../programs/root_method_bare.lm2	SAME		
+coder	109	lit_address	lit_address.lm2	SAME		
+coder	110	lit_address_root	../programs/lit_address_root.lm2	SAME		
+coder	111	lit_address_model	lit_address_model.lm2	SAME		
+coder	112	interpreter_lit_address	interpreter_lit_address.lm2	SAME		
+coder	113	lit_address_default	lit_address_default.lm2	SAME		
+coder	114	admit_array_model	admit_array_model.lm2	SAME		
+coder	115	admit_array_model_bare	admit_array_model_bare.lm2	CHANGED	expected refused:11 an Array is no addr != refused:11 the conversion tabl	
+coder	116	interpreter_array_model	interpreter_array_model.lm2	SAME		
+coder	117	sys_fixed_capacity	sys_fixed_capacity.lm2	SAME		
+coder	118	sys_fixed_reserve	sys_fixed_reserve.lm2	SAME		
+coder	119	sys_fixed_resize	sys_fixed_resize.lm2	SAME		
+coder	120	sys_fixed_dynamic	sys_fixed_dynamic.lm2	SAME		
+coder	121	array_default_given	../programs/array_default_given.lm2	SAME		
+coder	122	array_default_omitted	../programs/array_default_omitted.lm2	SAME		
+coder	123	return_group_refused	../programs/return_group_refused.lm2	SAME		
+coder	124	address_of_method_group	../programs/address_of_method_group.lm2	SAME		
+coder	125	address_of_group_with_method	../programs/address_of_group_with_method.lm2	SAME		
+coder	126	model_result_null	../programs/model_result_null.lm2	SAME		
+coder	127	model_result_init	../programs/model_result_init.lm2	SAME		
+coder	128	model_result_input	../programs/model_result_input.lm2	SAME		
+coder	129	root_owner_read	../programs/root_owner_read.lm2	SAME		
+coder	130	root_owner_write	../programs/root_owner_write.lm2	SAME		
+coder	131	root_owner_nested	../programs/root_owner_nested.lm2	SAME		
+coder	132	root_owner_shadow	../programs/root_owner_shadow.lm2	SAME		
+coder	133	root_owner_pointer	../programs/root_owner_pointer.lm2	SAME		
+coder	134	interpreter_root_owner	interpreter_root_owner.lm2	SAME		
+coder	135	root_owner_array	../programs/root_owner_array.lm2	SAME		
+coder	136	root_owner_computed	../programs/root_owner_computed.lm2	SAME		
+coder	137	root_owner_graph	../programs/root_owner_graph.lm2	SAME		
+coder	138	root_letter_read	../programs/root_letter_read.lm2	SAME		
+coder	139	root_letter_write	../programs/root_letter_write.lm2	SAME		
+coder	140	root_worker_read	../programs/root_worker_read.lm2	SAME		
+coder	141	root_worker_write	../programs/root_worker_write.lm2	SAME		
+coder	142	root_worker_array	../programs/root_worker_array.lm2	SAME		
+coder	143	root_worker_independent	../programs/root_worker_independent.lm2	SAME		
+texts	2	interpreter_decimal	../programs/interpreter_decimal.lm2	CHANGED	program text differs from base file; name appears more than once in candidates	DUP
+texts	3	interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	CHANGED	program text differs from base file; name appears more than once in candidates	DUP
+texts	4	interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	SAME		
+texts	5	interpreter_inputs	interpreter_inputs.lm2	SAME		
+texts	6	interpreter_pointers	interpreter_pointers.lm2	SAME		
+texts	7	interpreter_records	interpreter_records.lm2	SAME		
+texts	8	interpreter_signatures	interpreter_signatures.lm2	SAME		
+texts	9	interpreter_bare	interpreter_bare.lm2	CHANGED	program text differs from base file	
+texts	10	interpreter_sizes	interpreter_sizes.lm2	CHANGED	program text differs from base file	
+texts	11	interpreter_reach	interpreter_reach.lm2	CHANGED	program text differs from base file	
+texts	12	interpreter_zero	interpreter_zero.lm2	SAME		
+texts	13	interpreter_steps	interpreter_steps.lm2	SAME		
+texts	14	interpreter_index	interpreter_index.lm2	SAME		
+texts	15	interpreter_heads	interpreter_heads.lm2	SAME		
+texts	16	interpreter_through	interpreter_through.lm2	SAME		
+texts	17	interpreter_kept	interpreter_kept.lm2	CHANGED	program text differs from base file	
+texts	18	os_native_rows	os_native_rows.lm2	SAME		
+texts	19	interpreter_owner	interpreter_owner.lm2	SAME		
+texts	20	interpreter_parent	interpreter_parent.lm2	SAME		
+texts	21	interpreter_stopped	interpreter_stopped.lm2	SAME		
+texts	22	interpreter_alias	interpreter_alias.lm2	CHANGED	program text differs from base file	
+texts	23	interpreter_live	interpreter_live.lm2	SAME		
+texts	24	interpreter_standing	interpreter_standing.lm2	SAME		
+texts	25	interpreter_turns_hold	interpreter_turns_hold.lm2	CHANGED	program text differs from base file	
+texts	26	interpreter_number	interpreter_number.lm2	CHANGED	program text differs from base file	
+texts	27	interpreter_context	interpreter_context.lm2	SAME		
+texts	28	interpreter_lent	interpreter_lent.lm2	SAME		
+texts	29	interpreter_forms	interpreter_forms.lm2	CHANGED	program text differs from base file; name appears more than once in candidates	DUP
+texts	30	interpreter_told	interpreter_told.lm2	SAME		
+texts	31	interpreter_sys	interpreter_sys.lm2	SAME		
+texts	32	refused_path_address_record	refused_path_address_record.lm2	CHANGED	expected refused:15 A path that starts  != refused:15 a form is not writt	
+texts	33	refused_path_address_structure	refused_path_address_structure.lm2	CHANGED	expected refused:15 A path that starts  != refused:15 a form is not writt	
+haiku-conv	2	conv_retarget_run	conv_retarget_run.lm2	NEW	name not in base232	
+haiku-conv	3	conv_retarget_letter	conv_retarget_letter.lm2	NEW	name not in base232	
+haiku-conv	4	conv_add_row_run	conv_add_row_run.lm2	NEW	name not in base232	
+haiku-conv	5	conv_add_row_letter	conv_add_row_letter.lm2	NEW	name not in base232	
+haiku-conv	6	conv_replace_row_run	conv_replace_row_run.lm2	NEW	name not in base232	
+haiku-conv	7	conv_replace_row_letter	conv_replace_row_letter.lm2	NEW	name not in base232	
+haiku-conv	8	conv_remove_int_double_run	conv_remove_int_double_run.lm2	NEW	name not in base232	
+haiku-conv	9	conv_remove_int_double_letter	conv_remove_int_double_letter.lm2	NEW	name not in base232	
+haiku-conv	10	conv_child_at_creation_run	conv_child_at_creation_run.lm2	NEW	name not in base232	
+haiku-conv	11	conv_child_at_creation_letter	conv_child_at_creation_letter.lm2	NEW	name not in base232	
+haiku-conv	12	conv_later_change_run	conv_later_change_run.lm2	NEW	name not in base232	
+haiku-conv	13	conv_later_change_letter	conv_later_change_letter.lm2	NEW	name not in base232	
+haiku-conv	14	common_types_run	common_types_run.lm2	NEW	name not in base232	
+haiku-conv	15	common_types_letter	common_types_letter.lm2	NEW	name not in base232	
+haiku-conv	16	probe1_field_path_run	probe1_field_path_run.lm2	NEW	name not in base232	
+haiku-conv	17	probe1_field_path_letter	probe1_field_path_letter.lm2	NEW	name not in base232	
+haiku-conv	18	probe3_local_path_run	probe3_local_path_run.lm2	NEW	name not in base232	
+haiku-conv	19	probe3_local_path_letter	probe3_local_path_letter.lm2	NEW	name not in base232	
+haiku-book	3	book_118_letter	../programs/book_118_letter.lm2	NEW	name not in base232	
+haiku-book	4	book_118_run	../programs/book_118_run.lm2	NEW	name not in base232	
+haiku-book	5	book_119_letter	../programs/book_119_letter.lm2	NEW	name not in base232	
+haiku-book	6	book_120_run	../programs/book_120_run.lm2	NEW	name not in base232	
+haiku-book	7	book_121_letter	../programs/book_121_letter.lm2	NEW	name not in base232	
+haiku-book	8	book_122_letter	../programs/book_122_letter.lm2	NEW	name not in base232	
+haiku-book	9	book_123_letter	../programs/book_123_letter.lm2	NEW	name not in base232	
+haiku-book	10	book_124_letter	../programs/book_124_letter.lm2	NEW	name not in base232	
+haiku-book	11	book_125_letter	../programs/book_125_letter.lm2	NEW	name not in base232	
+haiku-book	12	book_126_letter	../programs/book_126_letter.lm2	NEW	name not in base232	
+haiku-book	13	book_126_run	../programs/book_126_run.lm2	NEW	name not in base232	
+haiku-book	14	book_127_letter	../programs/book_127_letter.lm2	NEW	name not in base232	
+haiku-book	15	book_128_letter	../programs/book_128_letter.lm2	NEW	name not in base232	
+haiku-book	16	book_20_letter	../programs/book_20_letter.lm2	NEW	name not in base232	
+haiku-book	17	book_21_letter	../programs/book_21_letter.lm2	NEW	name not in base232	
+haiku-book	18	book_22_letter	../programs/book_22_letter.lm2	NEW	name not in base232	
+haiku-book	19	book_22_run	../programs/book_22_run.lm2	NEW	name not in base232	
+haiku-book	20	book_23_letter	../programs/book_23_letter.lm2	NEW	name not in base232	
+haiku-book	21	book_23_run	../programs/book_23_run.lm2	NEW	name not in base232	
+haiku-book	22	book_24_letter	../programs/book_24_letter.lm2	NEW	name not in base232	
+haiku-book	23	book_25_letter	../programs/book_25_letter.lm2	NEW	name not in base232	
+haiku-book	24	book_25_run	../programs/book_25_run.lm2	NEW	name not in base232	
+haiku-book	25	book_28_letter	../programs/book_28_letter.lm2	NEW	name not in base232	
+haiku-book	26	book_28_run	../programs/book_28_run.lm2	NEW	name not in base232	
+haiku-book	27	book_31_letter	../programs/book_31_letter.lm2	NEW	name not in base232	
+haiku-book	28	book_31_run	../programs/book_31_run.lm2	NEW	name not in base232	
+haiku-book	29	book_32_run	../programs/book_32_run.lm2	NEW	name not in base232	
+haiku-book	30	book_34_run	../programs/book_34_run.lm2	NEW	name not in base232	
+haiku-book	31	book_35_letter	../programs/book_35_letter.lm2	NEW	name not in base232	
+haiku-book	32	book_36_letter	../programs/book_36_letter.lm2	NEW	name not in base232	
+haiku-book	33	book_36_run	../programs/book_36_run.lm2	NEW	name not in base232	
+haiku-book	34	book_38_letter	../programs/book_38_letter.lm2	NEW	name not in base232	
+haiku-book	35	book_40_letter	../programs/book_40_letter.lm2	NEW	name not in base232	
+haiku-book	36	book_40_run	../programs/book_40_run.lm2	NEW	name not in base232	
+haiku-book	37	book_51_letter	../programs/book_51_letter.lm2	NEW	name not in base232	
+haiku-book	38	book_51_run	../programs/book_51_run.lm2	NEW	name not in base232	
+haiku-book	39	book_53_letter	../programs/book_53_letter.lm2	NEW	name not in base232	
+haiku-book	40	book_85_letter	../programs/book_85_letter.lm2	NEW	name not in base232	
+haiku-book	41	book_86_letter	../programs/book_86_letter.lm2	NEW	name not in base232	
+haiku-book	42	book_87_letter	../programs/book_87_letter.lm2	NEW	name not in base232	
+haiku-book	43	book_88_letter	../programs/book_88_letter.lm2	NEW	name not in base232	
+haiku-book	44	book_89_letter	../programs/book_89_letter.lm2	NEW	name not in base232	
+haiku-book	45	book_90_letter	../programs/book_90_letter.lm2	NEW	name not in base232	
+haiku-book	46	book_91_letter	../programs/book_91_letter.lm2	NEW	name not in base232	
+haiku-book	47	mf01_moveField_compiled	mf01.lm2	NEW	name not in base232	
+haiku-book	48	mf01_moveField_letter	../programs/mf01_letter.lm2	MISSING	program not found
+haiku-book	49	book_122_run	../programs/book_122_run.lm2	NEW	name not in base232	
+haiku-book	50	book_37_run	../programs/book_37_run.lm2	NEW	name not in base232	
+haiku-book	51	book_37_letter	../programs/book_37_letter.lm2	NEW	name not in base232	
+haiku-type	2	ret_arr	ret_arr_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	3	ret_arr	ret_arr_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	4	ret_arr3	ret_arr3_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	5	ret_arr3	ret_arr3_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	6	decl_arr	decl_arr_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	7	decl_arr	decl_arr_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	8	input_arr	input_arr_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	9	input_arr	input_arr_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	10	post_index	post_index_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	11	post_index	post_index_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	12	post_var	post_var_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	13	post_var	post_var_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	14	post_xs	post_xs_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	15	post_xs	post_xs_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	16	prefix_plus	prefix_plus_run.lm2	NEW	name not in base232; name appears more than once in candidates	DUP
+haiku-type	17	prefix_plus	prefix_plus_letter.lm2	NEW	name not in base232; name appears more than once in candidates	DUP

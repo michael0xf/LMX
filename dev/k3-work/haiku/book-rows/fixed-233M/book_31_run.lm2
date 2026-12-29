@@ -1,0 +1,23 @@
+# book 31: primitives and methods are leaves of the parent topology; expected 177: stored CODE may read mutable external data and the check does not traverse it, so 83 + 23 + 71 = 177 (9.3.2).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Stable:
+    immutable:
+        level :int 83
+        pull:
+            return: int
+            run:
+                return: level + Other\tag
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    ---
+    return: int
+    get:
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        return: Stable\immutable\pull\run() + Probe\get\run()
+end: Probe

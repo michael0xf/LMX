@@ -1,0 +1,24 @@
+# book 25: an immutable external-resource descriptor does not prevent changes to the resource itself; expected 219: the write Other\tag := 59 shows through peek and through link, so 53 + 59 + (19 + 59 + 29) = 219 (9.3.2).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Desc:
+    immutable:
+        extent :int 53
+        peek:
+            return: int
+            run:
+                return: Other\tag
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    ---
+    return: int
+    get:
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        Other\tag := 59
+        return: Desc\immutable\extent + Desc\immutable\peek\run() + Probe\get\run()
+end: Probe

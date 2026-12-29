@@ -1,0 +1,35 @@
+# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
+Probe:
+    ---
+    return: int
+    stored:
+        immutable:
+            mark :int 47
+        run:
+            return: mark
+    run:
+        return: stored\run()
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

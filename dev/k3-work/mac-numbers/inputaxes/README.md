@@ -21,7 +21,8 @@
 
 - Второй прогон (29 декабря): генерации 2=3; 445 строк из 448. Красные: `array_axes_probe` (красная нарочно, хранит вывод пробы), `interpreter_check`
   (падение базы 232x «merge: the copy could not be made», исправлено в `texts/instance-arena`), `array_axes_pointer_result_refused`.
-- После него добавлена сверка в третий писатель результата (`return: @a` локального массива); третий прогон с ней ещё не кончен.
+- После него добавлена сверка в третий писатель результата (`return: @a` локального массива).
+- Третий прогон (29 декабря, 06:48): генерации 2=3; 446 из 448; красные только `array_axes_probe` (нарочно) и `interpreter_check` (падение базы, см. выше).
 - Поверх 232x + `lmx-dev/review/astra/merge-copier` (`merge-copier.patch`, `fast/instances.patch`) + `texts/instance-arena` части только наложены, не собраны.
 
 ## Не сделано (было и до правки)

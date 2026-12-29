@@ -44,5 +44,9 @@ the build copies only tables/{sheet,view,changes,workbook,file}.lm2; the script 
   (6546 definition blocks, prototypes, tables, text blocks) are equal: 0 differing. Only the tool's lmx.lmx differs (654 lines: the names
   of the source text, expected).
 - 231 by tg6 (`/tmp/k3-coder-fast-tg6/generations/tool-gcc`, C 4428bd932a7302d9): before exits 11 (the names declared twice, as expected);
-  after exits 11 with the first version of apply.py (`NcGpsUi\field\apply`, `NcGpsUi\menu\run`: `filter`; that was a missing transitive import).
-  The version here writes `NcGpsPlan\filter`; the result of its run is in the message of the run (commander-runs3.out).
+  after exits 0 with the version here (apply.py v2, commit a84c7fdd3). The first version exited 11 at `NcGpsUi\field\apply` and
+  `NcGpsUi\menu\run` (`filter`: a name that came through the transitive import of NcGpsPlan); the cast refusal that followed was the walk's
+  cascade and went with it.
+- The final 230 of the after tree (v2) against the before tree: the same 6546 definition blocks, 0 differing.
+- Logs: scratchpad judge231/commander-runs3.out (the runs of the after tree); the products are in /tmp/k3-coder-haiku-cmd-after2-230/out and
+  /tmp/k3-coder-haiku-cmd-after2-231/out (WSL).

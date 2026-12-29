@@ -1,0 +1,16 @@
+# a compound sign through a pointer is a write
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+            set:
+                \n := 8
+    free :int 3
+Probe:
+    return: int
+    run:
+        p :@int @(Top\immutable\Data\n)
+        p@ += 1
+        return: Top\immutable\Data\n
+end: Probe

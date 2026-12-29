@@ -1,0 +1,34 @@
+# a write through a pointer into an immutable value is refused before the value changes
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+Probe:
+    return: int
+    run:
+        p :@int @(Top\immutable\Data\n)
+        p@ := 9
+        return: Top\immutable\Data\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

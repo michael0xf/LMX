@@ -1,0 +1,36 @@
+# the code of the immutable Structure itself writes its field by the path: refused
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+            set:
+                \n := 8
+    free :int 3
+Probe:
+    return: int
+    run:
+        Top\immutable\Data\set()
+        return: Top\immutable\Data\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,15 @@
+# a slice of an Array under immutable takes no store
+Top:
+    immutable:
+        Data:
+            n :int 7
+            row :[2]int [4 5]
+            set:
+                \n := 8
+    free :int 3
+Probe:
+    return: int
+    run:
+        Top\immutable\Data\row[0:2] := 9
+        return: Top\immutable\Data\row[1]
+end: Probe

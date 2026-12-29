@@ -1,5 +1,5 @@
-# 233, first joint check (29 December): base232 (232K, over c2409cf9d) with shapewords (mac-haiku: the words name both shapes), ptrwords
-# and rowstore (mac-numbers), three generations from the final 231 tool; then the rows of these parts and the neighbours. The expectations of
+# 233, first joint check (29 December): base232 (232N, over c2409cf9d) with shapewords (mac-haiku: the words name both shapes), ptrwords,
+# rowstore, pointerpath (mac-numbers) and linkrows (not of 233: the literals by rows need it until the common method), three generations from the final 231 tool; then the rows of these parts and the neighbours. The expectations of
 # mac-haiku's rows are put into the forms the acceptance knows (abort, refused:11); the words are read from the runs afterwards.
 #   sh dev/k3-work/mac-numbers/check237.sh OUTDIR          (under build/<agent>/, must not exist; from the root, through window.py --jobs 2)
 set -e
@@ -14,15 +14,15 @@ git archive c2409cf9d lmx-dev/kernel-3 lmx-dev/libraries tools/lmx_dev third_par
 git archive HEAD tests/parser | tar -x -C "$T"
 (cd "$T" && git init -q . && git -c core.autocrlf=false apply --whitespace=nowarn --exclude='docs/*' "$W/opus/base232/232.patch")
 cp "$W/opus/base232/acceptance_cases-232.tsv" "$T/tools/lmx_dev/acceptance_cases.tsv"
-python3 -B "$W/mac-haiku/shapewords/apply.py" "$T/lmx-dev/kernel-3" --write >> "$D/assemble.log" 2>&1 || { echo "shapewords does not lay"; tail -3 "$D/assemble.log"; exit 1; }
-for p in ptrwords rowstore; do python3 -B "$W/mac-numbers/$p/apply.py" "$T" >> "$D/assemble.log" 2>&1 || { echo "$p does not lay"; tail -3 "$D/assemble.log"; exit 1; }; done
+python3 -B "$W/mac-haiku/shapewords/apply_text.py" "$T/lmx-dev/kernel-3" --write >> "$D/assemble.log" 2>&1 || { echo "shapewords does not lay"; tail -3 "$D/assemble.log"; exit 1; }
+for p in ptrwords rowstore pointerpath linkrows; do python3 -B "$W/mac-numbers/$p/apply.py" "$T" >> "$D/assemble.log" 2>&1 || { echo "$p does not lay"; tail -3 "$D/assemble.log"; exit 1; }; done
 python3 -B - "$T" "$W" <<'PYEOF'
 import pathlib, sys
 T, W = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 tests = T / "lmx-dev/kernel-3/tests"
 table = T / "tools/lmx_dev/acceptance_cases.tsv"
 rows = []
-for part, prefix in (("rowstore", "rs_"), ("grouping", "gr_"), ("axeswords", "aw_")):
+for part, prefix in (("rowstore", "rs_"), ("grouping", "gr_"), ("axeswords", "aw_"), ("rowrefs", "rr_"), ("pointerpath", "pp_"), ("pathbelow", "pb_"), ("linkrows", "lr_")):
     base = W / "mac-haiku" / part
     for line in (base / "ROWS.tsv").read_text().splitlines():
         c = line.split("\t")

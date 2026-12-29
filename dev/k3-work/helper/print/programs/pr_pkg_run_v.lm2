@@ -1,0 +1,8 @@
+import: helperprint.*
+# variant (a), mac-sonnet's request (29 December 2026): the call through a local, as the tests of fx write it (no package call written straight into a return).
+# Expected: exit 42; no bytes (the package prints nothing).
+Probe:
+    return: int
+    run:
+        v :int HelperPrint\print(42)
+        return: v

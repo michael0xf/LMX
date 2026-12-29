@@ -1,0 +1,3 @@
+# print-step-hp.tsv (helper, 29 December 2026; opus's step 1 and mac-sonnet's decisive experiment, between fx (works) and helperprint (refused)). fxk_raise_hp: the package folder helperprint holds fx.lm2 byte for byte, the test fxk_raise with import: helperprint.*. pr_pkg_path_run_fx: the tree's copy of the package fx with HelperPrintBody and HelperPrint appended, the program with import: fx.*. Expected: exit 8 and exit 42.
+fxk_raise_hp	../programs/fxk_raise_hp.lm2	Probe\run	8	packages: helperprint; step 1: fx.lm2 byte for byte as helperprint, the test with import: helperprint.*
+pr_pkg_path_run_fx	../programs/pr_pkg_path_run_fx.lm2	Probe\run	42	packages: fx; mac-sonnet: fx.lm2 plus HelperPrintBody and HelperPrint appended, import: fx.*

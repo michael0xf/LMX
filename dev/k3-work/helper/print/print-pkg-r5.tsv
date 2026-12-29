@@ -1,0 +1,2 @@
+# print-pkg-r5.tsv (helper, 29 December 2026; mac-sonnet's variant: the program begins with include <stddef.h>, as fx's test does, then import). Expected: exit 42; no bytes (the .out beside is empty).
+pr_pkg_path_run_inc	../programs/pr_pkg_path_run_inc.lm2	Probe\run	42	packages: helperprint; include <stddef.h> first, then Probe\run returns HelperPrint\print(42)

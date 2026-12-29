@@ -1,0 +1,13 @@
+changed src files, green -> red: docs/com.mtk.map/src/bytes.lmx docs/com.mtk.map/src/collections.lmx docs/com.mtk.map/src/cursor.lmx docs/com.mtk.map/src/io.lmx docs/com.mtk.map/src/native/pages.lm2 docs/com.mtk.map/src/storage.lmx 
+red: RED (exit 15); swapped in from green: none; last line: tool: exit 15
+all: GREEN (exit 0); swapped in from green: docs/com.mtk.map/src/bytes.lmx docs/com.mtk.map/src/collections.lmx docs/com.mtk.map/src/cursor.lmx docs/com.mtk.map/src/io.lmx docs/com.mtk.map/src/native/pages.lm2 docs/com.mtk.map/src/storage.lmx; last line: Mix owner, pages and cursors OK
+a1: RED (exit 15); swapped in from green: docs/com.mtk.map/src/bytes.lmx docs/com.mtk.map/src/collections.lmx docs/com.mtk.map/src/cursor.lmx; last line: tool: exit 15
+b2: GREEN (exit 0); swapped in from green: docs/com.mtk.map/src/io.lmx docs/com.mtk.map/src/native/pages.lm2 docs/com.mtk.map/src/storage.lmx; last line: Mix owner, pages and cursors OK
+a3: GREEN (exit 0); swapped in from green: docs/com.mtk.map/src/io.lmx docs/com.mtk.map/src/native/pages.lm2; last line: Mix owner, pages and cursors OK
+a4: RED (exit 15); swapped in from green: docs/com.mtk.map/src/io.lmx; last line: tool: exit 15
+b5: GREEN (exit 0); swapped in from green: docs/com.mtk.map/src/native/pages.lm2; last line: Mix owner, pages and cursors OK
+SWAPPED FROM GREEN INTO RED, the minimal set that turns the check green: docs/com.mtk.map/src/native/pages.lm2 
+git fetch origin main: exit 0
+current origin/main: 435429c82
+main: GREEN (exit 0); swapped in from green: none; last line: Mix owner, pages and cursors OK
+== wwm bisect done 12:16:06

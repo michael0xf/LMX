@@ -1,0 +1,8 @@
+# name-probe.tsv (helper, 29 December 2026; opus after step 1: does the NAME of a one-file package decide?). Each row: the fx test fxk_raise, import: NAME.*, with the package fx.lm2 byte for byte under the folder and file NAME. Expected exit 8 for every row (the fx test's own answer). The program files are neutral (nprobe_NN) so that their names do not carry the package name.
+nprobe_01	../programs/nprobe_01.lm2	Probe\run	8	packages: fxa; name of 3 letters
+nprobe_02	../programs/nprobe_02.lm2	Probe\run	8	packages: abcdefgh; name of 8 letters
+nprobe_03	../programs/nprobe_03.lm2	Probe\run	8	packages: abcdefghij; name of 10 letters
+nprobe_04	../programs/nprobe_04.lm2	Probe\run	8	packages: abcdefghijk; name of 11 letters
+nprobe_05	../programs/nprobe_05.lm2	Probe\run	8	packages: fxprint; name of 7 letters with print
+nprobe_06	../programs/nprobe_06.lm2	Probe\run	8	packages: helpprint; name of 9 letters with print
+nprobe_07	../programs/nprobe_07.lm2	Probe\run	8	packages: helperprint; the name that refused at step 1

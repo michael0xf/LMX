@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+import: helperprint.*
+# the variant of pr_pkg_path_run with the include first (mac-sonnet's request, 29 December 2026: fx's test fx_array.lm2 begins with include <stddef.h>, then import).
+# Expected: exit 42; no bytes (the package prints nothing).
+Probe:
+    return: int
+    run:
+        return: HelperPrint\print(42)

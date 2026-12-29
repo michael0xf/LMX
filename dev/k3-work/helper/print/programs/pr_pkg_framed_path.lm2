@@ -1,0 +1,7 @@
+import: helperprint.*
+# the framed package (tool.lm2 lines 924-935: a one-file package named as its folder is the Structure of that name, not joined; the names are reached through
+# the path of that Structure). Probe\run returns helperprint\HelperPrint\print(42). Expected: exit 42; no bytes (the package prints nothing).
+Probe:
+    return: int
+    run:
+        return: helperprint\HelperPrint\print(42)

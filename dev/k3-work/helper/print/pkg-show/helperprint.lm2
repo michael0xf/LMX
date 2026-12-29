@@ -1,0 +1,10 @@
+# helperprint with the method renamed show (variant (b), mac-sonnet's request, 29 December 2026): the body group HelperPrintBody holds show (its input x, its return,
+# and its method of, which returns x); the face HelperPrint holds the address of show.
+HelperPrintBody:
+    show:
+        x :int
+        return: int
+        of:
+            return: x
+HelperPrint:
+    show :@ @(HelperPrintBody\show\of)

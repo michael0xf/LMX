@@ -1,0 +1,7 @@
+import: helperprint.*
+# variant (b), mac-sonnet's request (29 December 2026): the method renamed show, in the package and in the program (in case the name print is taken).
+# Expected: exit 42; no bytes (the package prints nothing).
+Probe:
+    return: int
+    run:
+        return: HelperPrint\show(42)

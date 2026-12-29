@@ -1,0 +1,7 @@
+import: helperprint.*
+# the group path from inside a method of the program's own group (mac-sonnet's form, after fx's samples: tests/fx_array.lm2): Probe\run calls
+# HelperPrint\print(42) of the imported package and returns it. Expected: exit 42; no bytes (the package prints nothing).
+Probe:
+    return: int
+    run:
+        return: HelperPrint\print(42)

@@ -1,0 +1,3 @@
+# print-pkg-r7.tsv (helper, 29 December 2026; mac-sonnet's two cheap differences with fx): a) the call through a local in run, v :int HelperPrint\print(42) then return v; b) the method renamed show, in the package and the program. Expected: exit 42; no bytes (the .out beside each program is empty).
+pr_pkg_run_v	../programs/pr_pkg_run_v.lm2	Probe\run	42	packages: helperprint; a: run calls HelperPrint\print(42) through a local v, then returns v
+pr_pkg_show	../programs/pr_pkg_show.lm2	Probe\run	42	packages: helperprint; b: the method renamed show in the package and the program

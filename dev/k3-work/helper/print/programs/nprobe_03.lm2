@@ -1,0 +1,11 @@
+import: abcdefghij.*
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            FxKernel\raise(name := "X", payload := 0)
+            catch:
+                FxKernelFailure:
+                    got := 8
+        return: got

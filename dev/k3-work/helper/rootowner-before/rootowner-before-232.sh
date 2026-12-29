@@ -1,8 +1,8 @@
 #!/bin/sh
 # rootowner-before-232.sh (helper, 29 December 2026; speed's request, haiku's GO: 40 minutes, peak 600 MiB, through the room): the BEFORE runs of the eight
-# root_owner rows on the 232 tool, /home/mtk/k3-tool.
+# root_owner rows on the 232 tool, $HOME/k3-tool.
 # Method, as speed's rootowner/run.sh: each row is prepared by the acceptance with LMX_KEEP=1 from HEAD (git archive), so its sources folder (recipe.lm2,
-# sources, program.lm2) stays beside the row; the tool is built from /home/mtk/k3-tool's lmx.c with gcc -O1 -g -fno-omit-frame-pointer; the translation of the
+# sources, program.lm2) stays beside the row; the tool is built from $HOME/k3-tool's lmx.c with gcc -O1 -g -fno-omit-frame-pointer; the translation of the
 # row's sources runs once natively under perf stat (instructions:u) wrapped in /usr/bin/time (wall, user seconds, greatest resident set in KiB).
 # haiku's conditions: the measure is instructions:u and the peak; the room is busy during the runs, so every time is marked "под нагрузкой" in the times column and
 # the 1-minute load before each run is in load_1m; the times are not to be compared with other runs. Nothing is compared with an expectation: the acceptance
@@ -20,13 +20,14 @@ ROWS="root_owner_array root_owner_computed root_owner_graph root_owner_nested ro
 ulimit -s 524288
 mkdir -p "$W/tree" "$W/tool" "$RAW" || exit 2
 (cd "$R" && git -c safe.directory='*' archive HEAD lmx-dev/kernel-3 lmx-dev/libraries tools seed tests docs/spec/patterns/LMX_Fn_Receivers/src html/LMX_grammar.en.md) | tar -x -C "$W/tree" || exit 2
-cp /home/mtk/k3-tool/lmx.c /home/mtk/k3-tool/lmx.lmx /home/mtk/k3-tool/lmx.build "$W/tool/" || exit 2
+cp $HOME/k3-tool/lmx.c $HOME/k3-tool/lmx.lmx $HOME/k3-tool/lmx.build "$W/tool/" || exit 2
 /usr/bin/gcc -O1 -g -fno-omit-frame-pointer -w -D_GNU_SOURCE -pthread -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -o "$W/tool/lmx" "$W/tool/lmx.c" -latomic -lm || { echo "build failed"; exit 1; }
-echo "tool built from /home/mtk/k3-tool/lmx.c: sha $(sha256sum /home/mtk/k3-tool/lmx.c | cut -c1-12), binary $(sha256sum "$W/tool/lmx" | cut -c1-12)"
+echo "tool built from $HOME/k3-tool/lmx.c: sha $(sha256sum $HOME/k3-tool/lmx.c | cut -c1-12), binary $(sha256sum "$W/tool/lmx" | cut -c1-12)"
 printf 'row\tacceptance\texit\twall_s\tuser_s\tpeak_KiB\tinstructions_G\ttimes\tload_1m\twords\n' > "$RAW/BEFORE-232.tsv"
 for row in $ROWS; do
-  OUT="$W/acc-$row"
-  LMX_KEEP=1 timeout 1200 bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" /home/mtk/k3-tool/lmx "$OUT" --jobs 1 "$row" > "$RAW/$row.acceptance.log" 2>&1
+  OUT="/tmp/k3-coder-helper-rootowner-acc-$row"
+  rm -rf "$OUT"
+  LMX_KEEP=1 timeout 1200 bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" $HOME/k3-tool/lmx "$OUT" --jobs 1 "$row" > "$RAW/$row.acceptance.log" 2>&1
   verdict=$(cut -f2 "$OUT/$row/result.tsv" 2>/dev/null | head -n 1)
   [ -n "$verdict" ] || verdict="no verdict"
   S=$(dirname "$(find "$OUT" -path '*sources/recipe.lm2' 2>/dev/null | head -n 1)")

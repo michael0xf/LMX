@@ -1,0 +1,5 @@
+# program without an import, the dotted path helperprint.HelperPrint\print(42) (helper, 29 December 2026; opus's question). Expected 42 by the design.
+Probe:
+    return: int
+    run:
+        return: helperprint.HelperPrint\print(42)

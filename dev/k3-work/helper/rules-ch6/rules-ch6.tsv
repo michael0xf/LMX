@@ -14,11 +14,11 @@ rc_map_axes_equal_control_run	../programs/rc_map_axes_equal_control_run.lm2	RcPr
 rc_map_axes_equal_control_root	../programs/rc_map_axes_equal_control_root.lm2	-	12	root twin of the control
 rc_name_two_backticks_round_trip_run	../programs/rc_name_two_backticks_round_trip_run.lm2	RcNameRoundTrip\run	0	LMX_semantics 15.3.3 (3034): the name of two backticks stays apart through sys.toLmx and sys.fromLmx: 4 and 7 read back
 rc_name_two_backticks_round_trip_root	../programs/rc_name_two_backticks_round_trip_root.lm2	-	0	root twin of the round trip
-rc_key_zero_length_run	../programs/rc_key_zero_length_run.lm2	RcKeys\run	refused	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words
-rc_key_zero_length_root	../programs/rc_key_zero_length_root.lm2	-	refused	root twin of rc_key_zero_length_run
-rc_key_two_backticks_run	../programs/rc_key_two_backticks_run.lm2	RcKeys\run	refused	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words
-rc_key_two_backticks_root	../programs/rc_key_two_backticks_root.lm2	-	refused	root twin of rc_key_two_backticks_run
+rc_key_zero_length_run	../programs/rc_key_zero_length_run.lm2	RcKeys\run	abort	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_zero_length_root	../programs/rc_key_zero_length_root.lm2	-	abort	root twin of rc_key_zero_length_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_run	../programs/rc_key_two_backticks_run.lm2	RcKeys\run	abort	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_root	../programs/rc_key_two_backticks_root.lm2	-	abort	root twin of rc_key_two_backticks_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
 rc_key_absent_run	../programs/rc_key_absent_run.lm2	RcKeys\run	refused	3.4 (293): absence of a name is its own representation; sys.priority() has no required input: refused by words (12.1.1, as fable_pc reads it)
 rc_key_absent_root	../programs/rc_key_absent_root.lm2	-	refused	root twin of rc_key_absent_run
-rc_key_nul_run	../programs/rc_key_nul_run.lm2	RcKeys\run	refused	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a)
-rc_key_nul_root	../programs/rc_key_nul_root.lm2	-	refused	root twin of rc_key_nul_run
+rc_key_nul_run	../programs/rc_key_nul_run.lm2	RcKeys\run	abort	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a); abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_nul_root	../programs/rc_key_nul_root.lm2	-	abort	root twin of rc_key_nul_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134

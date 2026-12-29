@@ -1,0 +1,2 @@
+# print-framed.tsv (helper, 29 December 2026; the framed rule of tool.lm2 lines 924-935: a one-file package named as its folder is read as the Structure of its name). The program reaches HelperPrint through the path helperprint\HelperPrint\print(42). Expected: exit 42; no bytes.
+pr_pkg_framed_path	../programs/pr_pkg_framed_path.lm2	Probe\run	42	packages: helperprint; framed: the path helperprint\HelperPrint\print(42) from Probe\run

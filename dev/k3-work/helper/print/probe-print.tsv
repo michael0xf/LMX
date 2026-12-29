@@ -1,0 +1,4 @@
+pr_print_number_run	../programs/pr_print_number_run.lm2	PrPrint\run	0	one value: print(42), output 42
+pr_print_number_root	../programs/pr_print_number_root.lm2	-	0	root twin: print(42), output 42
+pr_print_values_run	../programs/pr_print_values_run.lm2	PrPrint\run	0	one group: print((6 9)), output 6 9
+pr_print_values_root	../programs/pr_print_values_root.lm2	-	0	root twin: print((6 9)), output 6 9

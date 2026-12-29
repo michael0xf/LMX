@@ -1,0 +1,2 @@
+owing calls 0; sum of chain before 0; sum after 0; closed 0; calls with a non-empty chain 0; max chain before an owing call 0
+writes of a waiting cell 0; max chain before a write 0

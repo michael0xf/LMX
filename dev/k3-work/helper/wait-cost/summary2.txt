@@ -1,0 +1,2 @@
+owing calls 17; sum of chain before 53668; sum after 53668; closed 0; calls with a non-empty chain 2; max chain before an owing call 26834
+writes of a waiting cell 26834; max chain before a write 9009

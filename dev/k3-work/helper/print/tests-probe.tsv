@@ -1,0 +1,4 @@
+# tests-probe.tsv (helper, 29 December 2026; the location control: the same fx test passes from tests/ (T1) and refuses from programs/ (T3); the name fxa passes from tests/ (T2)). The package probes again with their programs in tests/: E: fx.lm2 with HelperPrintBody and HelperPrint after its last line; F: fx.lm2 with them before the include (opus's request); H: the repo's two-level helperprint. Expected 42 for each.
+tp_end	tp_end.lm2	Probe\run	42	packages: fx; E: fx with the group block after its last line, the program in tests/
+tp_front	tp_front.lm2	Probe\run	42	packages: fx; F: fx with the group block before the include, the program in tests/
+tp_helper	tp_helper.lm2	Probe\run	42	packages: helperprint; H: the repo's two-level helperprint, the program in tests/

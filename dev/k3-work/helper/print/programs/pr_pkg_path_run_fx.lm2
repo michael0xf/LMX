@@ -1,0 +1,7 @@
+import: fx.*
+# mac-sonnet's decisive experiment (29 December 2026): the tree's copy of fx.lm2 with HelperPrintBody and HelperPrint appended (print/append-hp.lm2), and this
+# program with import: fx.* instead of helperprint.*. Expected: exit 42; no bytes.
+Probe:
+    return: int
+    run:
+        return: HelperPrint\print(42)

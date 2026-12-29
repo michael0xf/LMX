@@ -1,0 +1,4 @@
+# ctl-probe.tsv (helper, 29 December 2026; after the name probe refused all seven names with FxKernel, including fxa, and the fx control passed from tests/). Three cases: T1 the repo's fx test in tests/ (control: expect 8); T2 the same test with import: fxa.* in tests/ (the name, expect 8 if the name is free); T3 the repo's fx test in programs/ with packages: fx (the location, expect 8).
+ctl_tests_fx	ctl_tests_fx.lm2	Probe\run	8	packages: fx; T1 control: the fx test in tests/
+ctl_tests_fxa	ctl_tests_fxa.lm2	Probe\run	8	packages: fxa; T2: the test in tests/ with import fxa.*
+ctl_programs_fx	../programs/ctl_programs_fx.lm2	Probe\run	8	packages: fx; T3: the fx test in programs/

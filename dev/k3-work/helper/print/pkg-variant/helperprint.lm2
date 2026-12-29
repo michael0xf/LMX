@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+# helperprint, a variant (helper, 29 December 2026; mac-sonnet's fallback for the package, after fx's file, which begins with an include and has import: @layout
+# under its body group): the two-level form as before, with the include first and import: @layout under HelperPrintBody. Only the package changes; the program
+# pr_pkg_path_run.lm2 is the same as before.
+HelperPrintBody:
+    import: @layout
+    print:
+        x :int
+        return: int
+        of:
+            return: x
+HelperPrint:
+    print :@ @(HelperPrintBody\print\of)

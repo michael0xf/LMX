@@ -1,0 +1,6 @@
+# program without an import, the package reached by the dot (helper, 29 December 2026; opus's question: may a program reach a package without import:).
+# Expected 42 by the design (the words say the rest). packages: helperprint in the note.
+Probe:
+    return: int
+    run:
+        return: HelperPrint.print(42)

@@ -1,0 +1,5 @@
+# program-import-probe.tsv (helper, 29 December 2026; opus's question: may a PROGRAM (not a kernel test) reach a package? Four programs from programs/ on tool 232 (tool-gcc, short way); the answer is the words of each row. Expected 42 for the three helperprint programs, and 2 for the parts program (its text gives 2).
+pr_pkg_path_run	../programs/pr_pkg_path_run.lm2	Probe\run	42	packages: helperprint; import helperprint.* in the program, HelperPrint\print(42) in its method
+pimp_dot	../programs/pimp_dot.lm2	Probe\run	42	packages: helperprint; no import, the dot: HelperPrint.print(42)
+pimp_dotted	../programs/pimp_dotted.lm2	Probe\run	42	packages: helperprint; no import, the dotted path: helperprint.HelperPrint\print(42)
+parts_import_program	../programs/parts_import_program.lm2	Probe\run	2	packages: parts; the program's own import parts.*, its text gives 2

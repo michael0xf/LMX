@@ -1,0 +1,8 @@
+HelperPrintBody:
+    print:
+        x :int
+        return: int
+        of:
+            return: x
+HelperPrint:
+    print :@ @(HelperPrintBody\print\of)

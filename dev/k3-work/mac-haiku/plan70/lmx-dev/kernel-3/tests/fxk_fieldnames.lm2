@@ -1,0 +1,16 @@
+# under plan 70 an actual of a call through a pointer is given by position (LMX_semantics 7.5.1); the labels of the signature are not used
+import: fx.*
+Pair:
+    alpha :int 1
+    second :int 2
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            names :@ FxKernel\fieldNames(@Pair)
+            got := (cast: (int) length(names))
+            catch:
+                FxKernelFailure:
+                    got := 99
+        return: got

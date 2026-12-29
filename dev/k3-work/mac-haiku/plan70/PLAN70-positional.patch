@@ -118,6 +118,36 @@
          if: through != named
              return: 5
          return: 0
+--- a/lmx-dev/kernel-3/tests/field_call_named.lm2
++++ b/lmx-dev/kernel-3/tests/field_call_named.lm2
+@@ -1,4 +1,4 @@
+-# the labels are those of the signature
++# the labels are those of the signature; under plan 70 the actuals of a call through a pointer are given by position (7.5.1)
+ FieldCallNamed:
+     import: @layout
+     Box:
+@@ -19,5 +19,5 @@
+         handler :@ @(addition\add)
+     return: int
+     run:
+-        return: Box\handler(b := 3 a := 4)
++        return: Box\handler(4 3)
+ end: FieldCallNamed
+--- a/lmx-dev/kernel-3/tests/field_call_pointer.lm2
++++ b/lmx-dev/kernel-3/tests/field_call_pointer.lm2
+@@ -1,4 +1,4 @@
+-# the field of the Structure that a pointer points at, read, stored and called; the names are those of the method written in the declaration
++# the field of the Structure that a pointer points at, read, stored and called; a call through a pointer takes its actuals by position (7.5.1)
+ FieldCallPointer:
+     import: @layout
+     addition:
+@@ -20,5 +20,5 @@
+         p :@Box @Box
+         first :int p\f(3) + p\n
+         p\f := @(other\sum)
+-        return: first + p\f(a := 3) + Box\f(4)
++        return: first + p\f(3) + Box\f(4)
+ end: FieldCallPointer
 --- a/lmx-dev/kernel-3/tests/field_signed_named.lm2
 +++ b/lmx-dev/kernel-3/tests/field_signed_named.lm2
 @@ -24,5 +24,5 @@
@@ -127,6 +157,223 @@
 -        return: Box\handler(b := 3 a := 4)
 +        return: Box\handler(4 3)
  end: FieldSignedNamed
+--- a/lmx-dev/kernel-3/tests/fxk_fieldnames.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_fieldnames.lm2
+@@ -1,3 +1,4 @@
++# under plan 70 an actual of a call through a pointer is given by position (LMX_semantics 7.5.1); the labels of the signature are not used
+ import: fx.*
+ Pair:
+     alpha :int 1
+@@ -7,7 +8,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            names :@ FxKernel\fieldNames(source := @Pair)
++            names :@ FxKernel\fieldNames(@Pair)
+             got := (cast: (int) length(names))
+             catch:
+                 FxKernelFailure:
+--- a/lmx-dev/kernel-3/tests/fxk_signature.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_signature.lm2
+@@ -1,10 +1,11 @@
++# under plan 70 an actual of a call through a pointer is given by position (LMX_semantics 7.5.1); the labels of the signature are not used
+ import: fx.*
+ Probe:
+     return: int
+     run:
+         int: got := 0, other := 0
+         ---
+-            p :@ FxKernel\signature(subject := 0)
++            p :@ FxKernel\signature(0)
+             catch:
+                 FxKernelFailure:
+                     got := 7
+--- a/lmx-dev/kernel-3/tests/interpreter_book.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_book.lm2
+@@ -42,7 +42,7 @@
+             return: 2
+         if: InterpreterBook\text_expected\gives("Write:\n    return: int\n    run:\n        x :int 5\n        p :@int @x\n        p@ := 7\n        return: x\n---\nmain:\n    return: int\n    run:\n        return: Write\\run()\n" 7 0) = 0
+             return: 3
+-        if: InterpreterBook\text_expected\gives("Default:\n    value :int\n    factor :int 2\n    return: int\n    multiply:\n        return: value * factor\n\nScaleBy:\n    return: int\n    run:\n        return: Default\\multiply(7) + Default\\multiply(factor := 0, value := 7)\n---\nmain:\n    return: int\n    run:\n        return: ScaleBy\\run()\n" 14 0) = 0
++        if: InterpreterBook\text_expected\gives("Default:\n    value :int\n    factor :int 2\n    return: int\n    multiply:\n        return: value * factor\n\nScaleBy:\n    return: int\n    run:\n        return: Default\\multiply(7) + Default\\multiply(7, 0)\n---\nmain:\n    return: int\n    run:\n        return: ScaleBy\\run()\n" 14 0) = 0
+             return: 4
+         if: InterpreterBook\text_expected\gives("Doc:\n    first: 1\n    # продолжение\n    second: 2\n---\nmain:\n    return: int\n    run:\n        return: (cast: (int) length(@Doc))\n" 3 0) = 0
+             return: 5
+@@ -62,7 +62,7 @@
+             return: 12
+         if: InterpreterBook\text_expected\gives("SumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs + rhs\n---\nmain:\n    return: int\n    run:\n        return: SumContext\\sum(2, 3)\n" 5 0) = 0
+             return: 13
+-        if: InterpreterBook\text_expected\gives("DecimalPair:\n    tens :int\n    units :int\n    return: int\n    encode:\n        return: 10 * tens + units\n\nPositions:\n    return: int\n    run:\n        return: DecimalPair\\encode(units := 4, tens := 7)\n---\nmain:\n    return: int\n    run:\n        return: Positions\\run()\n" 74 0) = 0
++        if: InterpreterBook\text_expected\gives("DecimalPair:\n    tens :int\n    units :int\n    return: int\n    encode:\n        return: 10 * tens + units\n\nPositions:\n    return: int\n    run:\n        return: DecimalPair\\encode(7, 4)\n---\nmain:\n    return: int\n    run:\n        return: Positions\\run()\n" 74 0) = 0
+             return: 14
+         if: InterpreterBook\text_expected\gives("Shared:\n    x :int 1\n    return: int\n    read:\n        return: x\n    update:\n        read(8)\n        return: x\n---\nmain:\n    return: int\n    run:\n        return: Shared\\update()\n" 1 0) = 0
+             return: 15
+@@ -82,6 +82,6 @@
+             return: 22
+         if: InterpreterBook\text_expected\gives("CounterValue:\n    present :int\n    count :int\n    return: int\n    read:\n        return: present ? count : 42\n---\nmain:\n    return: int\n    run:\n        zero :int CounterValue\\read(1 0)\n        seven :int CounterValue\\read(1 7)\n        missing :int CounterValue\\read(0 0)\n        return: (zero = 0 && seven = 7 && missing = 42 ? 1 : 0)\n" 1 0) = 0
+             return: 23
+-        if: InterpreterBook\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs + rhs\n\nsumPtr :@SumSignature @(SumContext\\sum)\n---\nmain:\n    return: int\n    run:\n        first :int sumPtr(b := 3, a := 2)\n        second :int SumContext\\sum(rhs := 3, lhs := 2)\n        return: first * 10 + second\n" 55 0) = 0
++        if: InterpreterBook\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs + rhs\n\nsumPtr :@SumSignature @(SumContext\\sum)\n---\nmain:\n    return: int\n    run:\n        first :int sumPtr(2, 3)\n        second :int SumContext\\sum(2, 3)\n        return: first * 10 + second\n" 55 0) = 0
+             return: 24
+         return: 0
+--- a/lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2
+@@ -39,17 +39,17 @@
+         # f :@SumS @(SC\sum); return: f(2, 3)
+         if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(2, 3)\n" 23ULL) = 0
+             return: 1
+-        # f :@SumS @(SC\sum); return: f(a := 2, b := 3)
+-        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(a := 2, b := 3)\n" 23ULL) = 0
++        # f :@SumS @(SC\sum); return: f(2, 3)
++        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(2, 3)\n" 23ULL) = 0
+             return: 2
+-        # f :@SumS @(SC\sum); return: f(b := 2, a := 3)
+-        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(b := 2, a := 3)\n" 32ULL) = 0
++        # f :@SumS @(SC\sum); return: f(3, 2)
++        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(3, 2)\n" 32ULL) = 0
+             return: 3
+         # g :@SelS @(First\select); return: g(3, 9)
+         if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        g :@SelS @(First\\select)\n        return: g(3, 9)\n" 39ULL) = 0
+             return: 4
+-        # g :@SelS @(First\select); return: g(extra := 9, count := 3)
+-        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        g :@SelS @(First\\select)\n        return: g(extra := 9, count := 3)\n" 39ULL) = 0
++        # g :@SelS @(First\select); return: g(3, 9)
++        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        g :@SelS @(First\\select)\n        return: g(3, 9)\n" 39ULL) = 0
+             return: 5
+         # return: H\by()
+         if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        return: H\\by()\n" 23ULL) = 0
+--- a/lmx-dev/kernel-3/tests/interpreter_field_call.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_field_call.lm2
+@@ -39,14 +39,14 @@
+         # return: Box\handler(3 4)
+         if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(3 4)\n" 34U 0) = 0
+             return: 1
+-        # return: Box\handler(b := 3 a := 4)
+-        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(b := 3 a := 4)\n" 43U 0) = 0
++        # return: Box\handler(4 3)
++        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(4 3)\n" 43U 0) = 0
+             return: 2
+         # before :int Box\handler(9 4); Box\handler := @(Box\taking\take); return: before + Box\handler(9 4)
+         if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        before :int Box\\handler(9 4)\n        Box\\handler := @(Box\\taking\\take)\n        return: before + Box\\handler(9 4)\n" 99U 0) = 0
+             return: 3
+-        # Box\handler := @(Box\taking\take); return: Box\handler(b := 3 a := 9)
+-        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        Box\\handler := @(Box\\taking\\take)\n        return: Box\\handler(b := 3 a := 9)\n" 6U 0) = 0
++        # Box\handler := @(Box\taking\take); return: Box\handler(9 3)
++        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        Box\\handler := @(Box\\taking\\take)\n        return: Box\\handler(9 3)\n" 6U 0) = 0
+             return: 4
+         # through a pointer
+         if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\handler(3 4)\n" 34U 0) = 0
+--- a/lmx-dev/kernel-3/tests/interpreter_field_signed.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_field_signed.lm2
+@@ -39,14 +39,14 @@
+         # return: Box\handler(3 4)
+         if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(3 4)\n" 34U 0) = 0
+             return: 1
+-        # return: Box\handler(second := 3 first := 4)
+-        if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(second := 3 first := 4)\n" 43U 0) = 0
++        # return: Box\handler(4 3)
++        if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        return: Box\\handler(4 3)\n" 43U 0) = 0
+             return: 2
+         # h :@S Box\handler; return: h(3 4)
+         if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        h :@S Box\\handler\n        return: h(3 4)\n" 34U 0) = 0
+             return: 3
+-        # Box\handler := @(Box\taking\take); return: Box\handler(second := 3 first := 9)
+-        if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        Box\\handler := @(Box\\taking\\take)\n        return: Box\\handler(second := 3 first := 9)\n" 6U 0) = 0
++        # Box\handler := @(Box\taking\take); return: Box\handler(9 3)
++        if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        Box\\handler := @(Box\\taking\\take)\n        return: Box\\handler(9 3)\n" 6U 0) = 0
+             return: 4
+         # p :@Box @Box; p\handler := @(Box\taking\take); return: p\handler(9 4)
+         if: InterpreterFieldSigned\text_expected\gives("Shape:\n    first :int\n    second :int\n    return: int\nS :: @Shape\nBox:\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@S @(addition\\add)\nM:\n    return: int\n    run:\n        p :@Box @Box\n        p\\handler := @(Box\\taking\\take)\n        return: p\\handler(9 4)\n" 5U 0) = 0
+--- a/lmx-dev/kernel-3/tests/interpreter_signature_field.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_signature_field.lm2
+@@ -38,15 +38,15 @@
+     run:
+         wrong :int 0
+         # 0: a field
+-        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs5:\n    return: int\n    run:\n        return: Holder\\f(b := 3, a := 2)\n" 23U) = 0
++        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs5:\n    return: int\n    run:\n        return: Holder\\f(2, 3)\n" 23U) = 0
+             wrong := wrong + 1
+             c.printf("0: a field\n")
+         # 1: another method in it, and behind a pointer
+-        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nDifference:\n    int: from what\n    return: int\n    of:\n        return: from - what\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs9:\n    return: int\n    run:\n        first :int Holder\\f(b := 3, a := 2)\n        Holder\\f := @(Difference\\of)\n        p :@Holder @Holder\n        return: first + p\\f(b := 3, a := 9) + Holder\\f(9 4)\n" 34U) = 0
++        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nDifference:\n    int: from what\n    return: int\n    of:\n        return: from - what\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs9:\n    return: int\n    run:\n        first :int Holder\\f(2, 3)\n        Holder\\f := @(Difference\\of)\n        p :@Holder @Holder\n        return: first + p\\f(9, 3) + Holder\\f(9 4)\n" 34U) = 0
+             wrong := wrong + 2
+             c.printf("1: another method in it, and behind a pointer\n")
+         # 2: an input of the own group of the method
+-        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nZs3:\n    sumPtr :@SumSignature @(SumContext\\sum)\n    return: int\n    run:\n        return: sumPtr(b := 3, a := 2)\n" 23U) = 0
++        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nZs3:\n    sumPtr :@SumSignature @(SumContext\\sum)\n    return: int\n    run:\n        return: sumPtr(2, 3)\n" 23U) = 0
+             wrong := wrong + 4
+             c.printf("2: an input of the own group of the method\n")
+         return: (cast: (int) (wrong != 0))
+--- a/lmx-dev/kernel-3/tests/interpreter_signatures.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_signatures.lm2
+@@ -53,10 +53,10 @@
+             return: right
+     return: int
+     run:
+-        if: InterpreterSignatures\text_expected\gives("minus:\n    int: a b\n    return: int\n    take:\n        return: a - b\nShape:\n    int: a b\n    return: int\nS :: @Shape\nmain:\n    return: int\n    run:\n        less :@S @(minus\\take)\n        return: less(20, 5) * 100 + less(b := 5, a := 20)\n" 1515ULL) = 0
++        if: InterpreterSignatures\text_expected\gives("minus:\n    int: a b\n    return: int\n    take:\n        return: a - b\nShape:\n    int: a b\n    return: int\nS :: @Shape\nmain:\n    return: int\n    run:\n        less :@S @(minus\\take)\n        return: less(20, 5) * 100 + less(20, 5)\n" 1515ULL) = 0
+             return: 1
+         # the public labels of the signature are not those of the method: they go by position
+-        if: InterpreterSignatures\text_expected\gives("minus:\n    int: a b\n    return: int\n    take:\n        return: a - b\nS :: (from :int; off :int; return: int)\nmain:\n    return: int\n    run:\n        less :@S @(minus\\take)\n        return: less(off := 5, from := 20)\n" 15ULL) = 0
++        if: InterpreterSignatures\text_expected\gives("minus:\n    int: a b\n    return: int\n    take:\n        return: a - b\nS :: (from :int; off :int; return: int)\nmain:\n    return: int\n    run:\n        less :@S @(minus\\take)\n        return: less(20, 5)\n" 15ULL) = 0
+             return: 2
+         # another method into the same place
+         if: InterpreterSignatures\text_expected\gives("two:\n    int: a b\n    return: int\n    minus:\n        return: a - b\n    plus:\n        return: a + b\nS :: @two\nmain:\n    return: int\n    run:\n        op :@S @(two\\minus)\n        first :int op(7, 2)\n        op := @(two\\plus)\n        return: first * 10 + op(7, 2)\n" 59ULL) = 0
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/named_through_letter.lm2
+@@ -0,0 +1,51 @@
++# named_through_letter (plan 70, the letter road of the refusal row of named_through.lm2, mac 30 December): the declarations and the run of
++# named_through.lm2, entered by BookDriver through Probe. A named actual in a call through a typed reference is refused by words
++# ("a call through a pointer gives its arguments by position: the names of a signature are ignored", LMX_semantics 7.5.1).
++NamedThrough:
++    import: @layout
++    minus:
++        int: a b
++        return: int
++        take:
++            return: a - b
++    Shape:
++        int: a b
++        return: int
++    S :: @Shape
++    return: int
++    run:
++        less :@S @(NamedThrough\minus\take)
++        if: less(b := 5, a := 20) != 15
++            return: 1
++        if: less(20, b := 5) != 15
++            return: 2
++        if: less(a := 20, b := 5) != 15
++            return: 3
++        return: 0
++Probe:
++    return: int
++    run:
++        return: NamedThrough\run()
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
 --- a/lmx-dev/kernel-3/tests/root_call_write.lm2
 +++ b/lmx-dev/kernel-3/tests/root_call_write.lm2
 @@ -20,7 +20,7 @@

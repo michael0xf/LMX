@@ -1,0 +1,8 @@
+# case	test file	entry	expected exit	note
+interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interpreter A := B of declared Structures copies the fields; a different count or layout is refused before the first write, in the words of the compiled program
+interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter
+interpreter_called_pointer	interpreter_called_pointer.lm2	InterpreterCalledPointer\run	0	a call by a place that holds the address of a method reads that place
+interpreter_field_call	interpreter_field_call.lm2	InterpreterFieldCall\run	0	the same calls in the interpreter: positional, named, and after another method is stored, whose machine code the program does not have
+interpreter_field_signed	interpreter_field_signed.lm2	InterpreterFieldSigned\run	0	the same in the interpreter, the labels of the signature unlike the names of the methods
+interpreter_signature_field	interpreter_signature_field.lm2	InterpreterSignatureField\run	0	three programs of the same, in the interpreter
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx

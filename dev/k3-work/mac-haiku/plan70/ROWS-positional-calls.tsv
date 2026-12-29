@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+field_call_named	field_call_named.lm2	FieldCallNamed\run	43	named actuals through a bare field: the names of the method written in its declaration
+field_call_pointer	field_call_pointer.lm2	FieldCallPointer\run	44	the field of the Structure that a pointer points at: read, stored, called
+fxk_fieldnames	fxk_fieldnames.lm2	Probe\run	2	packages: fx; fieldNames: one entry per field
+fxk_signature	fxk_signature.lm2	Probe\run	7	packages: fx; a name without a body writes its name to stderr and throws FxKernelFailure

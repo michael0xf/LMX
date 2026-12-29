@@ -1,0 +1,23 @@
+# the labels are those of the signature; under plan 70 the actuals of a call through a pointer are given by position (7.5.1)
+FieldCallNamed:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@ @(addition\add)
+    return: int
+    run:
+        return: Box\handler(4 3)
+end: FieldCallNamed

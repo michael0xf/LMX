@@ -1,0 +1,17 @@
+# f) a field ref :@Model @Model of Structure H, assigned @Scrambled inside a method of H, then H\ref\n: expected 9 (or a refusal in words)
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+H:
+    ref :@Model @Model
+    return: int
+    fill:
+        H\ref := @Scrambled
+        return: H\ref\n
+Probe:
+    return: int
+    run:
+        return: H\fill()

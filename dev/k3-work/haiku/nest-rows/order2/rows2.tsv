@@ -1,0 +1,7 @@
+# the second set of order probes (haiku, 29 December 2026, coder's request; the same values: Model n 7 k 3; Scrambled k 4 n 9): e) a method with a pointer input reads p\n, called with @Scrambled; f) H\ref := @Scrambled inside a method of H, then H\ref\n; g) p := @Scrambled inside a method after p :@Model @Model, then p\n; i1) Maker\make()\n with return: @Model returning @Scrambled; i2) q :@Model Maker\make(), then q\n. The expected exit is the book's value (9); a refusal in words shows as REFUSED.
+# format: case, test file, entry, expected exit, note (tab-separated, as tools/lmx_dev/acceptance_cases.tsv)
+order_e_run	../programs/order_e_run.lm2	Probe\run	9	e) a method with input p :@Model called with @Scrambled: p\n reads Scrambled's n
+order_f_run	../programs/order_f_run.lm2	Probe\run	9	f) H\ref := @Scrambled inside a method of H, then H\ref\n (or a refusal in words)
+order_g_run	../programs/order_g_run.lm2	Probe\run	9	g) p :@Model @Model, p := @Scrambled inside a method, then p\n (or a refusal in words)
+order_i1_run	../programs/order_i1_run.lm2	Probe\run	9	i1) Maker\make()\n: a method with return: @Model returns @Scrambled (or a refusal in words)
+order_i2_run	../programs/order_i2_run.lm2	Probe\run	9	i2) q :@Model Maker\make(), then q\n

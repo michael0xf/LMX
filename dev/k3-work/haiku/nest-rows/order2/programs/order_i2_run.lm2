@@ -1,0 +1,16 @@
+# i2) the same method read through a pointer variable: q :@Model Maker\make(), then q\n: expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Maker:
+    return: @Model
+    make:
+        return: @Scrambled
+Probe:
+    return: int
+    run:
+        q :@Model Maker\make()
+        return: q\n

@@ -1,0 +1,13 @@
+# g) p :@Model @Model, then p := @Scrambled and p\n inside a method: expected 9 (or a refusal in words)
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @Scrambled
+        return: p\n

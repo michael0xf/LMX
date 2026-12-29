@@ -1,0 +1,16 @@
+# e) a method with a pointer input p :@Model is called with @Scrambled: p\n holds Scrambled's n = 9; expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\n
+Probe:
+    return: int
+    run:
+        return: Reader\get(@Scrambled)

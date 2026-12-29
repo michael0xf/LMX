@@ -2099,6 +2099,8 @@ A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a rectangle. Flat oper
 
 A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
 
+When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is invalid for `[2][3]int`. The list carries no TYPE of its own, so its elements are parted by the written extents. An Array has a declared TYPE, and its assignment compares the TYPEs (12.1.3).
+
 An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
 
 When the expression contains a variable, a call or a user-defined operator, its value becomes known at runtime. For `[][sizes[axis]]int` the program reads an Array element. For `[][length(row)]int` it calls a method. The builder stores the expressions in the fields of a single Structure. Its [system name](LMX_grammar.en.md#dynamic-type-postfix) shows where the results go in the type.
@@ -2519,7 +2521,7 @@ Assignment to an Array or slice writes values into the destination storage. The 
 
 A slice and an Array of a fixed length keep their size. An Array without a fixed length gets the length of the source. Filling with a scalar and assigning a one-element Array are different operations.
 
-Exact assignment, `:=`, requires a source that fits the destination under the [axis requirements](#sized-array-requirements); nothing is repeated. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
+Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
 
 Optimization preserves these guarantees. The [fuse](../docs/spec/FUSION.en.md) profile combines computations without intermediate Arrays and obtains the complete result before storing. Streaming and in-place computation require their own explicit contracts.
 

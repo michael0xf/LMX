@@ -1,0 +1,7 @@
+file	line (232L tree)	method	arena passed	where the node can stand	note
+kernel/interpreter.lm2	8696	a group of writes (flows)	state\arena	the base of the path (state\stored_into := base, 2245 and 2326): any Structure the path reached	own graph and kernel: the table answers; another arena: not
+kernel/interpreter.lm2	8799	entered aimed write	state\arena	the same	
+kernel/interpreter.lm2	8967	entered holder write	state\arena	the same	
+kernel/names.lm2	816	stored (a write through an address)	the current Thread's own arena	inside@: the Structure the field was found in, wherever the address leads	own graph and kernel only
+kernel/walk.lm2	3198 (asked at 37827, 37845, 37875)	state_immutable_to_int\holds	state\arena (the graph being translated)	place_owner of the path being translated	own graph and kernel
+kernel/graph_transfer.lm2	1297	the copier	the arena given to it	aim: a record of the receiving side	Astra's file: not edited here

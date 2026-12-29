@@ -32,14 +32,14 @@ Body:
         return: p[0] + p[1]
     stepped:
         throws: copy(@`*`\throws)
-        a :[]int [1 2 3 4]
+        a :[4]int [1 2 3 4]
         p :[4]int (a[::-1] * a)
         return: p[0] + p[1] + p[2] + p[3]
     bounded:
         throws: copy(@`+`\throws)
         a :[]int [1 2 3 4]
         k :int 1
-        p :[2]int (a[k:k + 2] + a[k:k + 2])
+        p :[2]int (a[(k):k + 2] + a[(k):k + 2])
         return: p[0] + p[1]
     before:
         throws: copy(@`[*]`\throws)

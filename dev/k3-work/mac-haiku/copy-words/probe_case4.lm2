@@ -1,0 +1,30 @@
+# probe_case4.lm2 (29 December 2026, for the check of the graph copy refusal words, case 4): the whole start as in copy_probe.lm2 and adjacent.lm2.
+# The pointer field holds an address inside the first chunk of the arena, not the start of a record, so GraphTransfer's copy of the program graph must refuse it:
+# exit 5, COPY FAILED on stdout, and the refusal words (warning with code 4) on stderr once they are written. Setup: exit 2 (no arena, no program graph, no first chunk), exit 4 (no fresh arena).
+# Exit 0: the copy went through (COPY OK). The method made by sys.translate is never run; it keeps the start whole.
+include: "<stdio.h>"
+Adjacent:
+    import: @layout
+    hit :@byte 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || arena\program_graph = 0 || arena\first = 0
+            return: 2
+        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh = 0
+            return: 4
+        Adjacent\hit := arena\first\bytes + arena\first\capacity - 128
+        copy :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
+        if: copy = 0
+            c.printf("COPY FAILED\n")
+            c.fflush(c.stdout)
+            return: 5
+        c.printf("COPY OK\n")
+        c.fflush(c.stdout)
+        return: 0
+    whole:
+        made :@KernelLmx sys.translate(@Adjacent)
+        if: made = 0
+            return: 7
+        return: 0

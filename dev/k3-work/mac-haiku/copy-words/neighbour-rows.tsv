@@ -1,0 +1,47 @@
+# case	test file	entry	expected exit	note
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
+graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	(b) a pointer place to a target outside the copied Structure: the target is copied too, read as 6 and written in the copy, the maker keeps 6
+copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)
+copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+copy_shared	copy_shared.lm2	SharingProbe\run	0	semantics 14.3.1 (0 is 2121); needs coder's apply221.py, without it the `:@ @X` record is not written
+copy_length	copy_length.lm2	Probe\run	2	copy of two fields
+copy_write	copy_write.lm2	Probe\run	6	a write through a copy reaches the shared record
+copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
+thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	a Thread of a branch of a graph read from a text while running, and a post to it
+thread_bare	../programs/thread_bare.lm2	Made\one	0	Thread and sys.thread without import: the names of the language
+copy_computed	../programs/copy_computed.lm2	Probe\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional	../programs/copy_conditional.lm2	Probe\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional_other	../programs/copy_conditional_other.lm2	Probe\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_empty	../programs/copy_empty.lm2	Probe\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_mid	../programs/copy_mid.lm2	Probe\run	227	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_negative	../programs/copy_negative.lm2	Probe\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_outside	../programs/copy_outside.lm2	Probe\run	2	a bound of a bracket slice outside the Array is clipped to its edge (TERNARY_AND_SLICES :52, WALK-NOTES 66); an abort before 229
+copy_own	../programs/copy_own.lm2	Probe\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_reverse	../programs/copy_reverse.lm2	Probe\run	82	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_step	../programs/copy_step.lm2	Probe\run	62	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_zero_step	../programs/copy_zero_step.lm2	Probe\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x in Probe\run	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+copy_path_other	../programs/copy_path_other.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	s2499/02b: the other field
+copy_path_store	../programs/copy_path_store.lm2	Cps\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Cps\run	a store by the path of a copy goes into the shared record
+copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	a path from outside into a Structure written as a copy (LMX_semantics 14.3, 17.3.11)
+copy_frame_shared	../programs/copy_frame_shared.lm2	Probe\run	7	a write into the source is seen through its copy in the frame
+copy_frame_other	../programs/copy_frame_other.lm2	Probe\run	8	the other field of the copy in the frame
+copy_frame_store	../programs/copy_frame_store.lm2	Probe\run	33	a store through the copy in the frame goes into the shared record
+copy_own_method	../programs/copy_own_method.lm2	Probe\run	13	the own method of a Structure written as a copy reads the fields of the source
+thread_copied_throws	thread_copied_throws.lm2	CopiedThrows\turn	0	a made Thread holds the failure list its method names; a post catch takes it, copied list or name, compiled and read
+thread_copied_throws_program	../programs/thread_copied_throws_program.lm2	-	0	a made Thread holds the failure list its method names (copied or written): a post catch takes the failure; compiled
+copy_empty_local	../programs/copy_empty_local.lm2	Probe\run	43	own: the copy of an empty group is an empty Structure of its own, two copies are two
+copy_empty_handed	../programs/copy_empty_handed.lm2	Probe\run	77	own: the same as an input of a call and as a result
+copy_of_call	../programs/copy_of_call.lm2	Probe\run	122	own: a call without inputs is no empty group: what it gives is copied
+copy_empty_grown	../programs/copy_empty_grown.lm2	Probe\run	30	own: a sequence that begins empty and grows
+copy_empty_fxtwo	../programs/copy_empty_fxtwo.lm2	Probe\run	114	own: the library's FxTwo word for word
+copy_empty_places	../programs/copy_empty_places.lm2	Probe\run	43	own: in brackets as an input, in a declaring block, in an assignment, as a result
+copy_literal	../programs/copy_literal.lm2	Probe\run	175	own: a Structure with a record of its own at each run

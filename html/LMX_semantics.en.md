@@ -1081,7 +1081,7 @@ SumContext:
 sumPtr :@SumSignature @(SumContext\sum)
 ```
 
-`sumPtr(α := 2, β := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
+`sumPtr(2 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
 
 <a id="fn-satisfies"></a>
 ### 7.5. Matching a signature
@@ -3629,7 +3629,7 @@ During a call, DATA supplies inputs while CODE executes the body and holds local
 <a id="root-entry"></a>
 ### 17.1. Program entry and a null parent
 
-**R0** is the program entry method. In both native and interpreted execution, it starts as a procedure without DATA or user arguments.
+**R0** is the root of the launched text. In both native and interpreted execution, it runs once as a procedure without DATA or user arguments.
 
 <a id="source-entry-profiles"></a>
 A launched text is not an actor. It is a Message to the interpreter, which runs the text once, from its beginning, as CODE. The same holds when the text is translated. An actor appears only where the program creates one explicitly. Main remains an ordinary name. A method description stored in DATA does not by itself become an entry point. For example, `Example\run()` is an ordinary call that must be reached by running root code or a message handler once its dependencies are available.

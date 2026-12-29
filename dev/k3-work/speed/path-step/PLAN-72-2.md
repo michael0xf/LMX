@@ -38,3 +38,10 @@ Judges: a copy and a made Thread read their own data; the table answers as befor
 Judges: generations equal; the table as before on both roads; a graph made in a frame served rightly by the same binary; bytes and instructions of one read before and after.
 
 **Order in `Walk` (opus and fable_pc):** speed first (72.2), then coder (72.4), then Astra's receivers (lmx-dev/review/astra/sljit/PAGE.md, accepted: one walk, a receiver for C, then for machine code). Every change of 72.2 sits at the DECISION, before printing, not inside string gluing: Astra moves the printing behind the receiver byte for byte.
+
+## First slice over 233J: what has to be written (by reading, 29 December; no code yet)
+
+1. **arena.lm2**, two methods: the position of an address (chunk ordinal in `first → next`, offset from `chunk\bytes`), used by the walk at compile; and the bases of the chunks of the built graph, filled once after `load` at start (large chunks stand before the others, so the ordinal is taken after the graph is whole).
+2. **walk.lm2** (:43047, `owner_step "owner_above_to_ref"` and the index steps): where the target is the graph of a callee that lies in the graph being compiled, write `base[k] + offset` instead of the chain; otherwise the chain as today.
+3. **unit / stub**: where the base table lives. A field of the arena record costs 3 loads (thread → arena → bases → entry), a file-scope pointer of the C costs 2: whether L2 can declare one is NOT checked.
+4. **Stands on 72.1** (fifth): the offsets at compile and at start must be the same graph; fifth's probe says 2000 of 2000 records at equal offsets under ASLR. The chunk ORDINALS were not part of that line as told: to check before the slice.

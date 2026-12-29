@@ -78,4 +78,13 @@ mend("row_table.lm2", [("""            given_back:
                     Names\\arena_names_to_int\\cached(arena)
                 if: Types\\arena_to_ref_KernelArena\\canonical(arena) = arena
 """)])
+# a donor's string is noted only where the arena has its text NOWHERE down its chain (opus, 29 December): `noted` looks in the arena's own table alone, so a word that
+# stands in a table behind was added again from the letter and hid the arena's own string: the letter's names were no longer the method's (post_named)
+mend("names.lm2", [("""                        if: cell@ != 0 && Names\\arena_spelled_to_int\\noted(arena (cast: (@KernelLmx) cell@)) != 0
+                            return: 1
+""", """                        if: cell@ != 0
+                            said :@KernelLmx (cast: (@KernelLmx) cell@)
+                            if: Names\\arena_bytes_count\\find(arena (cast: (@char) said\\storage) length(said)) = 0 && Names\\arena_spelled_to_int\\noted(arena said) != 0
+                                return: 1
+""")])
 print("ok the look goes down the chain of tables, each Array read as it is now, and a growth of its own refreshes the words: layout, arena, names, row_table")

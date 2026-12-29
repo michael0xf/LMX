@@ -233,6 +233,20 @@ class DomNode {
     return this.attributes[name] ?? null;
   }
 
+  // The DOM's toggleAttribute: without `force` it flips the attribute; with `force` it adds (true) or removes (false) it.
+  toggleAttribute(name, force) {
+    const present = Object.prototype.hasOwnProperty.call(this.attributes, name);
+    if (present && (force === undefined || !force)) {
+      delete this.attributes[name];
+      return false;
+    }
+    if (!present && (force === undefined || force)) {
+      this.setAttribute(name, '');
+      return true;
+    }
+    return present;
+  }
+
   addEventListener(type, callback) {
     const listeners = this.listeners.get(type) || [];
     listeners.push(callback);

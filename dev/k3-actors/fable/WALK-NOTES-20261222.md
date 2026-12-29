@@ -4286,3 +4286,22 @@ first, with rows for each kind of place and the fixed-length check of 12.1.3; th
 the author's texts apart (mac-finder bb8187061: 0 strict forms; `f(u)` and `return: u` being counted); then the
 refusal in one part or, if his texts have any, the lines to me first. Owed by me after it: one row for the table of
 11.3 and one sentence beside :2038 naming `u@`.
+
+**Section 104, `graph.names` and an element read through a bare `@` (29 Dec ~02:40; asked by Opus, found by coder;
+for 233; D, mine; nothing run).**
+Asked: (1) may the pattern's text `RxNames\names` (docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx :17)
+say `return: @[]@[]char` instead of the bare `return: @`; (2) should an element read through a bare `@` take the TYPE
+of the declaration, as it does for numbers.
+(1) NO. The library's comment (:13-16) and the book's page (html/operators/graph.en.md :48 «retaining typed absence
+for anonymous positions») describe a Structure with one record for each physical field: a ready `@[]char`, or an
+uninitialized `@[]char` with no payload for an unnamed field. A dense `[]@[]char` has no element without a value
+(semantics :151, 2.2); the unnamed field would become a null pointer, which :2874 distinguishes from an uninitialized
+value. The TYPE would describe another result: it changes an answer of the library, so it is no edit of ours.
+(2) YES, and it is no new rule: semantics en :1547 (approved 26 Dec) — a value found at runtime has the type its
+position states, the record's TYPE address is compared once, a difference goes to the actor's conversion table, no
+route → the access fails naming the field and both types, nothing stating a type → the translator refuses. Written
+for a step by name; an index through a place of unknown Structure reaches the same `{type value}` record. Numbers
+only is the kernel's debt. `ptr :@[]char g[0]` loads; `label :[]char g[0]` fails at run naming both types (no route
+pointer → Array, section 103) and the program writes `g[0]@`; mac-sonnet's fx_library_names.lm2 :7 is our program and
+is rewritten. Open on facts: what each road does at an unnamed field (the typed absence) — rows asked, not ruled.
+Owed after the part is green: «by name or by index» in :1547, both editions.

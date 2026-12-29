@@ -208,3 +208,19 @@ computed / mixed, by folder, DATA and CODE, by head TYPE) and the kernel's place
 The ruling waits for those counts and for S1 with its second half green. The question I will answer by them: one
 form for every group (dense values plus one fact per member beyond the value, kept once per group) or the dense form
 only where every member is a constant; cost in bytes per member for each, and what the frame's filling reads.
+
+## S1, the second half reported (sonnet, 29 Dec ~02:30; nothing run by me)
+
+sonnet with fifth: `continued` builds over a shadow, the same level; judge on 232g (S1 + append). At the start: 0 dead
+rows after every piece; peak 115 MB (232h: 114); 5.51 s against 4.56 s; instructions 14.04 G against 11.03 G after the
+Emit was lightened. After the TRANSLATION of a 7-line program: 24 dead rows (were 33): Structure 10, strings 10, atoms
+4; foreign `parent` 0; «+50 KB beside» the start. Three rows red by S1 mended (a composed TYPE names itself).
+**Judged (D, mine):** the builder's gate is 0 dead rows right after the Emit of an append, BEFORE any walk; asked for
+the count at two points, (a) built and not yet translated, (b) after the translation. If (a) is 0, the 24 are the
+translator's (walk.lm2 goes through the find-or-add `Names\arena_bytes_count\intern` at 148 places): the same class, the
+next work, not S1's gate; asked for the maker of each of the 24 as the input of my slices for the translator's own
+arena. The «+50 KB»: asked for its make-up; my guess, NOT checked: the old cell storage of the level appended to, left
+by one append; if so, the sum over the whole start decides between «a large storage in a block of its own, given back
+when replaced» (fifth's mechanism for tables, b538754e0) now and a plan line. Time and peak accepted; the release text
+may say «the builder does not write into the graph it builds» only with 0 at (a) and 0 at the start, both numbers
+beside it.

@@ -1,0 +1,514 @@
+file	line	method	word	class	climb	text
+build/texts/mc/f34/kernel/walk.lm2	2405	earlier	modifier/frozen (table)	от ребёнка	до верха	while: held != 0 && held != state\method && held\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (
+build/texts/mc/f34/kernel/walk.lm2	10306	written	modifier/frozen (table)	от ребёнка	до верха	while: owner != 0 && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0
+build/texts/mc/f34/kernel/walk.lm2	10633	declaring	const	от ребёнка	по levels (неясно)	if: levels = 0U && Builder\arena_word_to_size_t\ats(arena head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") =
+build/texts/mc/f34/kernel/walk.lm2	23224	word	modifier/frozen (table)	от ребёнка	до верха	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))
+build/texts/mc/f34/kernel/walk.lm2	27305	doubled_found	modifier/frozen (table)	от ребёнка	до верха	while: level != 0 && level\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) level))) != 0
+build/texts/mc/f34/kernel/walk.lm2	27433	level	?	от ребёнка	один уровень	if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(sta
+build/texts/mc/f34/kernel/walk.lm2	27563	of_group	modifier/frozen (table)	от ребёнка	до верха	while: holder != 0 && holder\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) holder))) != 0
+build/texts/mc/f34/kernel/walk.lm2	33396	spot	modifier/frozen (table)	от ребёнка	до верха	while: owner != 0 && owner != state\group && owner != state\copy_owner && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lo
+build/texts/mc/f34/kernel/walk.lm2	35415	chosen_occurrence	modifier/frozen (table)	от ребёнка	до верха	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast:
+build/texts/mc/f34/kernel/walk.lm2	39255	else	modifier/frozen (table)	от ребёнка	до верха	while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast:
+build/texts/mc/f34/kernel/builder.lm2	795	signed	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/builder.lm2	851	upward	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/builder.lm2	892	branch	case	у блока		return: (cast: (int) (over != 0 && length(over) = 4U && Printer\arena_name_word\equals(arena over "case") != 0))
+build/texts/mc/f34/kernel/builder.lm2	1018	scanned	modifier/frozen (table)	у блока		if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/builder.lm2	1451	first	independent	у блока		if: blocked_word != 0 && Printer\arena_name_word\equals(arena blocked_word "independent") != 0
+build/texts/mc/f34/kernel/builder.lm2	1494	unlisted	independent	у блока		if: stopped_word != 0 && Printer\arena_name_word\equals(arena stopped_word "independent") != 0
+build/texts/mc/f34/kernel/builder.lm2	1584	scanned	modifier/frozen (table)	у блока		if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/builder.lm2	1896	fill	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/builder.lm2	2024	held	modifier/frozen (table)	у блока		if: label != 0 && kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Typ
+build/texts/mc/f34/kernel/builder.lm2	2081	lexical	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/calls.lm2	304	else	context,required	у блока		if: Printer\arena_name_word\equals(arena word "context") != 0 || Printer\arena_name_word\equals(arena word "required") != 0 || Printer\arena_name_word\equals(ar
+build/texts/mc/f34/kernel/calls.lm2	381	else	const,required	у блока		if: Printer\arena_name_word\equals(arena word "required") != 0 || Printer\arena_name_word\equals(arena word "const") != 0
+build/texts/mc/f34/kernel/calls.lm2	391	else	context,dynamic	у блока		if: Printer\arena_name_word\equals(arena word "context") != 0 || Printer\arena_name_word\equals(arena word "dynamic") != 0
+build/texts/mc/f34/kernel/catalogue.lm2	643	path	modifier/frozen (table)	у блока		if: name != 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	725	carry	modifier/frozen (table)	у блока		if: label != 0 && (Printer\arena_name_word\equals(arena label "return") != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0)
+build/texts/mc/f34/kernel/graph_transfer.lm2	1189	rootless	independent	у блока		if: word != 0 && Printer\arena_name_word\equals(arena word "independent") != 0 && length(beside) = 0U
+build/texts/mc/f34/kernel/graph_transfer.lm2	1193	rootless	modifier/frozen (table)	у блока		if: wrapping = 0 || Modifiers\arena_name_to_int\modifier(arena wrapping) = 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1195	rootless	independent	у блока		if: Printer\arena_name_word\equals(arena wrapping "independent") != 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1206	qualified	independent	у блока		if: label != 0 && Printer\arena_name_word\equals(arena label "independent") != 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1208	qualified	immutable	у блока		if: label != 0 && Printer\arena_name_word\equals(arena label "immutable") != 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1218	qualified	independent	у блока		if: word != 0 && Printer\arena_name_word\equals(arena word "independent") != 0 && length(beside) = 0U
+build/texts/mc/f34/kernel/graph_transfer.lm2	1220	qualified	immutable	у блока		if: word != 0 && Printer\arena_name_word\equals(arena word "immutable") != 0 && length(beside) = 0U
+build/texts/mc/f34/kernel/graph_transfer.lm2	1249	broken	immutable	у блока		if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Printer\arena_name_word\equals(arena label "immutable") != 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1297	sound	modifier/frozen (table)	у блока		if: aim != 0 && Modifiers\arena_node_to_int\frozen(arena aim) = 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1327	named	modifier/frozen (table)	у блока		if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cells + at)) !
+build/texts/mc/f34/kernel/graph_transfer.lm2	1345	blocked	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/graph_transfer.lm2	1568	carried	independent	у блока		if: wrapping != 0 && Printer\arena_name_word\equals(arena wrapping "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	427	block	context	у блока		return: (cast: (int) (word != 0 && Printer\arena_name_word\equals(arena word "context") != 0))
+build/texts/mc/f34/kernel/interpreter.lm2	502	member_above	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	528	declared_in_graph	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	548	written_above	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	658	joined	const	у блока		if: word_of != 0 && Printer\arena_name_word\equals(state\arena word_of "const") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	776	owning	independent	у блока		if: own_name != 0 && Printer\arena_name_word\equals(state\arena own_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	783	owning	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	2356	headed	case	у блока		if: Printer\arena_place\field(arena before) = Printer\field\atom && over != 0 && length(over) = 4U && Printer\arena_name_word\equals(arena over "case") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	2947	bound	?	у блока		if: Printer\arena_place\field(state\arena cells + at_cell) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\are
+build/texts/mc/f34/kernel/interpreter.lm2	2964	bound	const	у блока		if: headed != 0 && Printer\arena_name_word\equals(state\arena headed "const") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	6540	statement	const	у блока		if: word != 0 && cell_kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "const") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	6620	statement	required	у блока		if: word != 0 && cell_kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "required") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	8696	else	modifier/frozen (table)	у блока		if: flow = Interpreter\flows\next && state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+build/texts/mc/f34/kernel/interpreter.lm2	8799	assigned	modifier/frozen (table)	у блока		if: state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+build/texts/mc/f34/kernel/interpreter.lm2	8967	stepped	modifier/frozen (table)	у блока		if: state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+build/texts/mc/f34/kernel/interpreter.lm2	10707	modified	const,required	у блока		if: Printer\arena_name_word\equals(state\arena over_it "const") = 0 && Printer\arena_name_word\equals(state\arena over_it "required") = 0 && Printer\arena_name_
+build/texts/mc/f34/kernel/interpreter.lm2	10872	filled	required	у блока		if: inside = Interpreter\flows\next && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "required") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	12473	below	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	12706	gathered	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	12728	gathered	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/l1_emit_decl.lm2	262	kind	const	у блока		if: L1Graph\head_equals\same(arena head "const") != 0
+build/texts/mc/f34/kernel/l1_emit_decl.lm2	264	kind	immutable	у блока		if: L1Graph\head_equals\same(arena head "immutable") != 0
+build/texts/mc/f34/kernel/l1_emit_fn.lm2	441	unit_text	const	у блока		if: L1Headers\heads\same(arena top_name "const" 5U) != 0 && L1Graph\slots\count(top_value) != 0U
+build/texts/mc/f34/kernel/l1_headers.lm2	52	found	modifier/frozen (table)	у блока		if: name != 0 && cell@ != 0 && Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena) && (Modifiers\arena_name_to_int\modifier(a
+build/texts/mc/f34/kernel/l1_headers.lm2	407	name	?	у блока		while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "con
+build/texts/mc/f34/kernel/l1_headers.lm2	457	of	immutable	у блока		if: head = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Headers\heads\same(arena head "immutable" 9U) = 0
+build/texts/mc/f34/kernel/l1_headers.lm2	479	of	?	у блока		if: inner != 0 && inner_head != 0 && Records\value\type_of((cast: (@byte) inner)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena inner_
+build/texts/mc/f34/kernel/l1_headers.lm2	670	of	?	у блока		while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && (L1Graph\head_equals\same(arena head
+build/texts/mc/f34/kernel/l1_state.lm2	90	test	const	у блока		if: L1Graph\pointer_depth\leading(arena head) != 0U || L1Graph\head_equals\same(arena head "const") != 0
+build/texts/mc/f34/kernel/l1_unit.lm2	172	tables	const	у блока		if: top_name = 0 || group = 0 || L1Headers\heads\same(arena top_name "const" 5U) = 0 || Records\value\type_of((cast: (@byte) group)) != Types\arena_to_ref_lmx\s
+build/texts/mc/f34/kernel/modifiers.lm2	87	frozen	immutable	у блока		if: label != 0 && Printer\arena_name_word\equals(arena label "immutable") != 0
+build/texts/mc/f34/kernel/modifiers.lm2	317	variant	case	у блока		if: label = 0 || Printer\arena_name_word\equals(arena label "case") = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+build/texts/mc/f34/kernel/modifiers.lm2	369	branch	case	у блока		if: label != 0 && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+build/texts/mc/f34/kernel/names.lm2	816	stored	modifier/frozen (table)	у блока		if: inside@ != 0 && Modifiers\arena_node_to_int\frozen(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) (cast: (@KernelLmx) inside@)) != 0
+build/texts/mc/f34/kernel/native_rows.lm2	46	reached	?	у блока		if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "im
+build/texts/mc/f34/kernel/native_thunks.lm2	34	write	const,prototype	у блока		if: L1Headers\heads\same(arena top_name "const" 5U) != 0 || L1Headers\heads\same(arena top_name "prototype" 9U) != 0 || L1Headers\heads\same(arena top_name "ext
+build/texts/mc/f34/kernel/unit.lm2	2495	declared	modifier/frozen (table)	у блока		if: field = Printer\field\frame && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0
+build/texts/mc/f34/kernel/unit_declarations.lm2	599	is_prototype_line	return	у блока		if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue throws throw catch L2") != 0 || Un
+build/texts/mc/f34/kernel/walk.lm2	816	method	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/walk.lm2	855	unfolded	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena step_name) != 0
+build/texts/mc/f34/kernel/walk.lm2	1978	constant	const	у блока		return: (cast: (int) (block_word != 0 && Printer\arena_name_word\equals(state\arena block_word "const") != 0))
+build/texts/mc/f34/kernel/walk.lm2	2036	cut	independent	у блока		if: said != 0 && Printer\arena_name_word\equals(arena said "independent") != 0
+build/texts/mc/f34/kernel/walk.lm2	2236	find	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/walk.lm2	3075	under	modifier/frozen (table)	у блока		if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/walk.lm2	3104	groups_only	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/walk.lm2	3133	indexed	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena label) != 0 && Walk\state_index_modified_to_int\indexed(state index (cast: (@KernelLmx) (cells + k)@) at) != 0
+build/texts/mc/f34/kernel/walk.lm2	3156	passed_over	modifier/frozen (table)	у блока		if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	3160	passed_over	case	у блока		if: label != 0 && length(label) = 4U && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\f
+build/texts/mc/f34/kernel/walk.lm2	3186	held	modifier/frozen (table)	у блока		if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	3198	holds	modifier/frozen (table)	у блока		return: Modifiers\arena_node_to_int\frozen(state\arena node)
+build/texts/mc/f34/kernel/walk.lm2	3214	module_level	modifier/frozen (table)	у блока		if: label = 0 || Modifiers\arena_name_to_int\modifier(arena label) = 0
+build/texts/mc/f34/kernel/walk.lm2	3250	put	modifier/frozen (table)	у блока		if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	3283	else	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena label) != 0 && Types\value_to_ref_lmx\family((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+build/texts/mc/f34/kernel/walk.lm2	5709	asked	?	у блока		if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "require
+build/texts/mc/f34/kernel/walk.lm2	5725	asking	required	у блока		if: field = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "required") != 0
+build/texts/mc/f34/kernel/walk.lm2	9653	only	const,required	у блока		else: if: Printer\arena_name_word\equals(arena head "const") = 0 && Printer\arena_name_word\equals(arena head "required") = 0 && Printer\arena_name_word\equals(
+build/texts/mc/f34/kernel/walk.lm2	10637	declaring	modifier/frozen (table)	у блока		if: levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
+build/texts/mc/f34/kernel/walk.lm2	10777	frame_cell	modifier/frozen (table)	у блока		if: Modifiers\arena_name_to_int\modifier(arena named) != 0 && Walk\state_index_modified_to_int\indexed(state index (cast: (@KernelLmx) (slots + at)@) at) != 0
+build/texts/mc/f34/kernel/walk.lm2	11047	named	?	у блока		if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "require
+build/texts/mc/f34/kernel/walk.lm2	11115	strange	?	у блока		if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "require
+build/texts/mc/f34/kernel/walk.lm2	11171	collect	modifier/frozen (table)	у блока		if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
+build/texts/mc/f34/kernel/walk.lm2	11175	collect	required	у блока		if: Printer\arena_name_word\equals(arena head "required") != 0
+build/texts/mc/f34/kernel/walk.lm2	11177	collect	const	у блока		if: Printer\arena_name_word\equals(arena head "const") != 0
+build/texts/mc/f34/kernel/walk.lm2	11179	collect	context	у блока		if: Printer\arena_name_word\equals(arena head "context") != 0
+build/texts/mc/f34/kernel/walk.lm2	11184	collect	modifier/frozen (table)	у блока		if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
+build/texts/mc/f34/kernel/walk.lm2	11219	scan	modifier/frozen (table)	у блока		if: named != 0 && here_asked\kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
+build/texts/mc/f34/kernel/walk.lm2	11577	headed	modifier/frozen (table)	у блока		if: levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
+build/texts/mc/f34/kernel/walk.lm2	12390	cells	?	у блока		if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + at) "context
+build/texts/mc/f34/kernel/walk.lm2	14054	statement_once	modifier/frozen (table)	у блока		if: length(body) > 0U && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Walk\state_modified_to_int\groups_only(state body) != 0
+build/texts/mc/f34/kernel/walk.lm2	15530	own	context	у блока		if: head != 0 && Printer\arena_name_word\equals(arena head "context") != 0 && Printer\arena_place\field(arena owned + block_at) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	16510	declares	const	у блока		if: block = 0 && Printer\arena_name_word\equals(arena label "const") = 0 && (length(label) = 0U || (cast: (@char) label\storage)[0] != '@')
+build/texts/mc/f34/kernel/walk.lm2	19647	context_taken	context	у блока		if: head = 0 || Printer\arena_name_word\equals(arena head "context") != 0 || body = 0
+build/texts/mc/f34/kernel/walk.lm2	19737	context_lines	context	у блока		if: kind != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena lines + line) "context") = 0
+build/texts/mc/f34/kernel/walk.lm2	19976	declares	context	у блока		if: kind = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context") != 0
+build/texts/mc/f34/kernel/walk.lm2	20083	written	context	у блока		if: kind = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context") != 0
+build/texts/mc/f34/kernel/walk.lm2	20345	expand	?	у блока		if: Printer\arena_place\field(arena cells + own) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + own) "conte
+build/texts/mc/f34/kernel/walk.lm2	20553	bound	const	у блока		return: (cast: (int) (label != 0 && Printer\arena_name_word\equals(arena label "const") != 0))
+build/texts/mc/f34/kernel/walk.lm2	20645	contextual	context	у блока		if: Printer\arena_place\field(arena over + up) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena over + up) "context")
+build/texts/mc/f34/kernel/walk.lm2	20651	contextual	?	у блока		if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context
+build/texts/mc/f34/kernel/walk.lm2	20792	member	case	у блока		if: outer != 0 && Printer\arena_name_word\equals(arena outer "case") != 0
+build/texts/mc/f34/kernel/walk.lm2	23989	path	independent	у блока		if: branch_name != 0 && Printer\arena_name_word\equals(state\arena branch_name "independent") != 0
+build/texts/mc/f34/kernel/walk.lm2	27476	cell	modifier/frozen (table)	у блока		if: label != 0 && label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	28062	used	modifier/frozen (table)	у блока		if: typed != 0 && Modifiers\arena_name_to_int\modifier(arena typed) != 0
+build/texts/mc/f34/kernel/walk.lm2	28681	structure	independent	у блока		if: cut_name != 0 && Printer\arena_name_word\equals(state\arena cut_name "independent") != 0
+build/texts/mc/f34/kernel/walk.lm2	33300	opened	modifier/frozen (table)	у блока		if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(aren
+build/texts/mc/f34/kernel/builder.lm2	725	acts	?	слово		if: verb != 0 && (Walk\lmx_text_to_int\among(verb ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --") != 0 || CDoor\arena_name_to_int\door(arena verb) != 0)
+build/texts/mc/f34/kernel/builder.lm2	736	holds_method	?	слово		if: name != 0 && length(name) != 0U && Builder\char_to_int\word(((cast: (@char) name\storage))[0]) != 0 && Walk\lmx_text_to_int\among(name "return if else while
+build/texts/mc/f34/kernel/builder.lm2	977	supplies	import	слово		if: label = name || Walk\lmx_text_to_int\among(label "import") != 0
+build/texts/mc/f34/kernel/builder.lm2	979	supplies	include	слово		if: Walk\lmx_text_to_int\among(label "include") != 0 && Builder\arena_include_to_int\c_header(arena cells + i) = 0
+build/texts/mc/f34/kernel/builder.lm2	1004	scanned	?	слово		if: reason@ = 0 && (length(label) = 4U || length(label) = 5U) && Walk\lmx_text_to_int\among(label "copy merge") != 0
+build/texts/mc/f34/kernel/builder.lm2	1006	scanned	os	слово		if: reason@ = 0 && length(label) = 2U && Walk\lmx_text_to_int\among(label "os") != 0 && Builder\arena_os_name_to_int\supplies(arena cells + at 0 name) != 0
+build/texts/mc/f34/kernel/builder.lm2	1049	seen_by_program	layout	слово		if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_
+build/texts/mc/f34/kernel/builder.lm2	1574	scanned	?	слово		if: reason@ = 0 && Walk\lmx_text_to_int\among(label "copy merge") != 0
+build/texts/mc/f34/kernel/builder.lm2	1874	fill	?	слово		if: Walk\lmx_text_to_int\among(label "copy merge") != 0
+build/texts/mc/f34/kernel/builder.lm2	1876	fill	os	слово		if: Walk\lmx_text_to_int\among(label "os") != 0
+build/texts/mc/f34/kernel/builder.lm2	1885	fill	include	слово		if: Walk\lmx_text_to_int\among(label "include") != 0 && Builder\arena_include_to_int\c_header(arena cells + at) = 0 && Builder\arena_include_to_int\source(arena
+build/texts/mc/f34/kernel/builder.lm2	2901	value	?	слово		if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	3397	told	?	слово		if: Walk\lmx_text_to_int\among(word "< > <= >= = != && || !") != 0 && (length(holder) = 2U || length(holder) = 1U)
+build/texts/mc/f34/kernel/interpreter.lm2	3399	told	?	слово		if: length(holder) = 1U && Walk\lmx_text_to_int\among(word "- + ~") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	5731	calling	?	слово		if: arrow_named != 0 && Walk\lmx_text_to_int\among(arrow_named "-> `->`") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	6493	statement	?	слово		if: word != 0 && cell_kind = Printer\field\frame && Walk\lmx_text_to_int\among(word "break continue redo retry") != 0 && length((cast: (@KernelLmx) slot@)) = 1U
+build/texts/mc/f34/kernel/interpreter.lm2	6510	statement	?	слово		if: Printer\arena_place\field(arena named_cell) = Printer\field\frame && named_kind != 0 && Walk\lmx_text_to_int\among(named_kind "while for each retryable") !=
+build/texts/mc/f34/kernel/interpreter.lm2	6722	computed	?	слово		if: cell_kind = Printer\field\frame && said_word != 0 && Walk\lmx_text_to_int\among(said_word "signature type") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	6774	computed	?	слово		if: arrow_name != 0 && Walk\lmx_text_to_int\among(arrow_name "-> `->`") != 0
+build/texts/mc/f34/kernel/interpreter.lm2	10321	else	?	слово		if: length(until_body) = 1U && Printer\arena_place\field(state\arena (cast: (@@) until_body\storage)) = Printer\field\frame && Names\arena_slot\lookup(state\are
+build/texts/mc/f34/kernel/interpreter_post.lm2	92	main	return	слово		found := (cast: (int) (Walk\lmx_text_to_int\among(name "return throws catch") = 0))
+build/texts/mc/f34/kernel/interpreter_post.lm2	94	else	modifier/frozen (table)	слово		if: Walk\lmx_text_to_int\among(name "import include end os layout test") = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+build/texts/mc/f34/kernel/l1_emit_expr.lm2	197	binary	?	слово		return: Text\words\among(chars, n, binary_words\text())
+build/texts/mc/f34/kernel/l1_text.lm2	27	name	?	слово		return: Text\words\among(bytes, count, reserved_text\words())
+build/texts/mc/f34/kernel/l1_text.lm2	145	name	?	слово		return: Text\words\among(bytes, count, platform_words_1\words()) != 0 || Text\words\among(bytes, count, platform_words_2\words()) != 0 || Text\words\among(bytes
+build/texts/mc/f34/kernel/modifiers.lm2	102	modifier	const	слово		if: count = 5U && Memory\left_right_count\compare(name\storage "const" count) = 0
+build/texts/mc/f34/kernel/modifiers.lm2	104	modifier	uninit	слово		if: count = 6U && Memory\left_right_count\compare(name\storage "uninit" count) = 0
+build/texts/mc/f34/kernel/modifiers.lm2	106	modifier	context	слово		if: count = 7U && Memory\left_right_count\compare(name\storage "context" count) = 0
+build/texts/mc/f34/kernel/modifiers.lm2	108	modifier	required	слово		if: count = 8U && Memory\left_right_count\compare(name\storage "required" count) = 0
+build/texts/mc/f34/kernel/modifiers.lm2	110	modifier	immutable	слово		if: count = 9U && Memory\left_right_count\compare(name\storage "immutable" count) = 0
+build/texts/mc/f34/kernel/modifiers.lm2	112	modifier	independent	слово		if: count = 11U && Memory\left_right_count\compare(name\storage "independent" count) = 0
+build/texts/mc/f34/kernel/operations.lm2	224	unbounded	?	слово		if: Walk\lmx_text_to_int\among(name "** **=") != 0
+build/texts/mc/f34/kernel/operations.lm2	254	unbounded	?	слово		if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0 && answer\common != 0
+build/texts/mc/f34/kernel/operations.lm2	290	infix	?	слово		if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena right) != 0)
+build/texts/mc/f34/kernel/operations.lm2	293	infix	?	слово		if: Walk\lmx_text_to_int\among(name "**") != 0
+build/texts/mc/f34/kernel/operations.lm2	322	infix	?	слово		if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 
+build/texts/mc/f34/kernel/operations.lm2	324	infix	?	слово		if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0
+build/texts/mc/f34/kernel/operations.lm2	336	infix	?	слово		if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /= %=") != 0
+build/texts/mc/f34/kernel/operations.lm2	355	infix	?	слово		if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0 && answer\common != 0
+build/texts/mc/f34/kernel/operations.lm2	396	infix	?	слово		if: kind = Operations\kinds\bitwise || (Walk\lmx_text_to_int\among(name "%") != 0 && Types\arena_type_to_int\real_cell(arena left) = 0 && Types\arena_type_to_in
+build/texts/mc/f34/kernel/operations.lm2	400	infix	?	слово		plus :int Walk\lmx_text_to_int\among(name "+")
+build/texts/mc/f34/kernel/operations.lm2	401	infix	?	слово		minus :int Walk\lmx_text_to_int\among(name "-")
+build/texts/mc/f34/kernel/scan.lm2	32	scan_registry_compact_atom_piece	?	слово		if: first = second && signs_sign\among("<>*" first) && start + 2U < end_index && text[start + 2U] = '='
+build/texts/mc/f34/kernel/scan.lm2	35	scan_registry_compact_atom_piece	?	слово		if: second = '=' && signs_sign\among(":!<>+-*/%&|^" first)
+build/texts/mc/f34/kernel/scan.lm2	37	scan_registry_compact_atom_piece	?	слово		if: first = second && signs_sign\among("&|+-<>:*" first)
+build/texts/mc/f34/kernel/tool.lm2	1383	else	const	слово		if: colon < sizes[k] && body[colon] = ':' && mods < mod_room && !(word_size = 5U && Memory\left_right_count\compare(body + pos "const" 5U) = 0)
+build/texts/mc/f34/kernel/unit.lm2	2128	declares	return	слово		if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0
+build/texts/mc/f34/kernel/unit.lm2	2248	data	context,test	слово		if: state\form != 0 && (Memory\left_right_count\compare(state\form "context" 7U) = 0 || Memory\left_right_count\compare(state\form "test (" 6U) = 0 || Memory\le
+build/texts/mc/f34/kernel/unit.lm2	2264	data	context	слово		if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
+build/texts/mc/f34/kernel/unit.lm2	2505	nested	?	слово		if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if
+build/texts/mc/f34/kernel/unit.lm2	2522	method	?	слово		if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if
+build/texts/mc/f34/kernel/unit.lm2	2533	method	?	слово		if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := += -= *
+build/texts/mc/f34/kernel/unit.lm2	2815	cell	?	слово		if: name != 0 && (CDoor\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
+build/texts/mc/f34/kernel/unit.lm2	2826	cell	?	слово		if: Walk\lmx_text_to_int\among(name ":=") = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0
+build/texts/mc/f34/kernel/unit.lm2	2842	cell	?	слово		if: field = Printer\field\atom && name != 0 && Walk\lmx_text_to_int\among(name "break continue return until end else") != 0
+build/texts/mc/f34/kernel/unit_declarations.lm2	620	is_method	return	слово		if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch L2") != 0
+build/texts/mc/f34/kernel/walk.lm2	468	sentence	?	слово		if: Walk\lmx_text_to_int\among(name "satisfies partial copy merge retryable retry splice replaceRange call dispatch foldl hasPrefix hasSuffix optional types nam
+build/texts/mc/f34/kernel/walk.lm2	471	sentence	import	слово		if: Walk\lmx_text_to_int\among(name "import") != 0 || (length(name) > 0U && ((cast: (@char) name\storage))[length(name) - 1U] = ']')
+build/texts/mc/f34/kernel/walk.lm2	1042	own_word	?	слово		three :int Walk\lmx_text_to_int\among(name "dispatch")
+build/texts/mc/f34/kernel/walk.lm2	1793	called	?	слово		if: Walk\lmx_text_to_int\among(label "var[] cast") != 0 || (length(label) > 0U && ((cast: (@char) label\storage))[length(label) - 1U] = '[')
+build/texts/mc/f34/kernel/walk.lm2	2564	form	?	слово		if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena cells + at) "if else while until return break continue os := throws 
+build/texts/mc/f34/kernel/walk.lm2	2995	pointer_word	?	слово		if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops name) "++ --") != 0 || Printer\arena_place\field(arena inner) != Printer\field\ato
+build/texts/mc/f34/kernel/walk.lm2	3001	pointer_word	?	слово		if: written = 0 || Walk\lmx_text_to_int\among(written "0") = 0
+build/texts/mc/f34/kernel/walk.lm2	3100	groups_only	end	слово		if: Walk\lmx_text_to_int\among(label "end include import os") != 0
+build/texts/mc/f34/kernel/walk.lm2	5471	written	?	слово		if: member = 0 || Walk\lmx_text_to_int\among(member "length parent storage") != 0
+build/texts/mc/f34/kernel/walk.lm2	5662	value	?	слово		if: kind = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena last) "true false null NULL 0") != 0
+build/texts/mc/f34/kernel/walk.lm2	5821	cell	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom && Names\arena
+build/texts/mc/f34/kernel/walk.lm2	5823	cell	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	5959	given	?	слово		if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + at) ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	6012	method	?	слово		if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\arena_place\field
+build/texts/mc/f34/kernel/walk.lm2	6051	method	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "if while for each until choose else os catch throws context import include break continue") != 0
+build/texts/mc/f34/kernel/walk.lm2	6054	method	return	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "return throw") != 0
+build/texts/mc/f34/kernel/walk.lm2	6056	method	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	6078	cell	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies @ choose") != 0
+build/texts/mc/f34/kernel/walk.lm2	6088	cell	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && last = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	6091	cell	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "&& ||") != 0 && last > 1U
+build/texts/mc/f34/kernel/walk.lm2	6591	cell	?	слово		if: Walk\lmx_text_to_int\among(label "sizeof type sys.alignof satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	6613	cell	?	слово		if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U && actual != 0
+build/texts/mc/f34/kernel/walk.lm2	6615	cell	?	слово		if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U
+build/texts/mc/f34/kernel/walk.lm2	6621	cell	?	слово		if: actual != 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
+build/texts/mc/f34/kernel/walk.lm2	6625	cell	catch	слово		if: field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
+build/texts/mc/f34/kernel/walk.lm2	6648	cell	?	слово		if: field = Printer\field\frame && Walk\lmx_text_to_int\among(label "undelivered unanswered") != 0
+build/texts/mc/f34/kernel/walk.lm2	6665	else	modifier/frozen (table)	слово		if: Walk\lmx_text_to_int\among(label "include end import os layout tls prototype ::") != 0 || Modifiers\arena_name_to_int\modifier(arena label) != 0
+build/texts/mc/f34/kernel/walk.lm2	6668	else	?	слово		if: Walk\lmx_text_to_int\among(label "if else while until case return") = 0
+build/texts/mc/f34/kernel/walk.lm2	6684	cell	?	слово		if: actual = 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
+build/texts/mc/f34/kernel/walk.lm2	6745	cell	?	слово		if: Walk\lmx_text_to_int\among(label "if else while until case") != 0
+build/texts/mc/f34/kernel/walk.lm2	6749	cell	?	слово		if: field = Printer\field\frame && label != 0 && Walk\lmx_text_to_int\among(label "each") != 0 && length(holder) > 2U
+build/texts/mc/f34/kernel/walk.lm2	6769	cell	?	слово		if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\lmx_text_to_int\among(label "if else while until case") != 0
+build/texts/mc/f34/kernel/walk.lm2	7024	stored	?	слово		if: part_field = Printer\field\atom && part_word != 0 && Walk\lmx_text_to_int\among(part_word ":") != 0
+build/texts/mc/f34/kernel/walk.lm2	7027	else	?	слово		if: part_field = Printer\field\atom && part_word != 0 && Walk\lmx_text_to_int\among(part_word "::") != 0
+build/texts/mc/f34/kernel/walk.lm2	7435	met	?	слово		if: word = 0 || holder = 0 || Walk\lmx_text_to_int\among(word "+ - * / % = != < <= > >= [*]") = 0
+build/texts/mc/f34/kernel/walk.lm2	7880	written	?	слово		if: Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena slot) "= != < <= > >=") != 0
+build/texts/mc/f34/kernel/walk.lm2	7882	written	?	слово		if: word = 0 || Walk\lmx_text_to_int\among(word "bool") = 0
+build/texts/mc/f34/kernel/walk.lm2	8283	stand	?	слово		if: Walk\lmx_text_to_int\among(word "if else while until for each break continue catch throw throws finally") != 0 || Operations\list_name_to_ref_sign\row(state
+build/texts/mc/f34/kernel/walk.lm2	8290	stand	modifier/frozen (table)	слово		if: name != 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0 && Walk\lmx_text_to_int\among(name "context required catch throws post finally") = 0
+build/texts/mc/f34/kernel/walk.lm2	8740	routed_into	?	слово		if: Printer\arena_place\field(arena value) = Printer\field\frame && headed_word != 0 && Walk\lmx_text_to_int\among(headed_word "\\") != 0
+build/texts/mc/f34/kernel/walk.lm2	8763	routed_into	?	слово		if: Printer\arena_place\field(arena value) = Printer\field\frame && said_by != 0 && Walk\lmx_text_to_int\among(said_by "\\") != 0
+build/texts/mc/f34/kernel/walk.lm2	9036	c_taken	?	слово		if: sign != 0 && Walk\lmx_text_to_int\among(sign "| & ^") != 0
+build/texts/mc/f34/kernel/walk.lm2	9793	names_no_type	Thread	слово		if: Walk\lmx_text_to_int\among(typed_word "Thread Message") = 0 && Walk\state_kernel_word_to_int\hides(state typed_word) != 0
+build/texts/mc/f34/kernel/walk.lm2	9928	undeclared	?	слово		if: Walk\lmx_text_to_int\among(word "return if while else break continue until include end import os true false null NULL sys c py const required immutable inde
+build/texts/mc/f34/kernel/walk.lm2	10127	type_word	?	слово		return: Walk\lmx_text_to_int\among(name "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t in
+build/texts/mc/f34/kernel/walk.lm2	11573	headed	const	слово		if: levels = 0U && Builder\arena_word_to_size_t\ats(arena head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") =
+build/texts/mc/f34/kernel/walk.lm2	11683	touched	?	слово		written :int Walk\lmx_text_to_int\among(name ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var @")
+build/texts/mc/f34/kernel/walk.lm2	11699	plain	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "if while elif") != 0
+build/texts/mc/f34/kernel/walk.lm2	11709	plain	?	слово		if: under != 0 && Walk\lmx_text_to_int\among(under "if while elif else") != 0 && Walk\state_slot_indent_text_to_int_pieces\plain(state cells + at 0U 0) = 0
+build/texts/mc/f34/kernel/walk.lm2	11761	counted	?	слово		if: step = 0 || Walk\lmx_text_to_int\among(step ":= +=") = 0
+build/texts/mc/f34/kernel/walk.lm2	11796	else	?	слово		if: under != 0 && Walk\lmx_text_to_int\among(under "if while elif else") != 0 && Walk\state_slot_indent_text_to_int_pieces\plain(state list + at 0U 0) = 0
+build/texts/mc/f34/kernel/walk.lm2	11977	rests	?	слово		if: index = 0 && Walk\lmx_text_to_int\among(name "while if elif else cast sizeof length \\ + - * / % = != < > <= >= && || ! & | ^ ~ << >> := += -= *= /= %= <<= 
+build/texts/mc/f34/kernel/walk.lm2	11979	rests	?	слово		if: index = 0 && length(holder) != 0U && Walk\lmx_text_to_int\among(name ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0
+build/texts/mc/f34/kernel/walk.lm2	12204	gives_none	return	слово		if: Walk\lmx_text_to_int\among(name "return if while else break continue until include end import os throws throw catch redo retry for each") != 0
+build/texts/mc/f34/kernel/walk.lm2	12260	mark	?	слово		if: operator_word != 0 && Walk\lmx_text_to_int\among(operator_word "? + - * / % == != < > <= >= && || ! & | ^ << >>") != 0
+build/texts/mc/f34/kernel/walk.lm2	12595	else	?	слово		if: indexing != 0 && length(indexing) > 1U && (((cast: (@char) indexing\storage))[length(indexing) - 1U] = '[' || Walk\lmx_text_to_int\among(indexing "var[]") !
+build/texts/mc/f34/kernel/walk.lm2	12605	else	?	слово		if: Walk\lmx_text_to_int\among(indexing "var[]") != 0 && length(parts) >= 2U && Printer\arena_place\field(arena part_cells) = Printer\field\square
+build/texts/mc/f34/kernel/walk.lm2	12607	else	?	слово		if: first_word != 0 && length(first_word) > 1U && ((cast: (@char) first_word\storage))[length(first_word) - 1U] = '[' && Walk\lmx_text_to_int\among(first_word "
+build/texts/mc/f34/kernel/walk.lm2	12628	else	?	слово		if: part_field = Printer\field\atom && part_word != 0 && Walk\lmx_text_to_int\among(part_word ":") != 0
+build/texts/mc/f34/kernel/walk.lm2	12631	else	?	слово		if: part_field = Printer\field\atom && part_word != 0 && Walk\lmx_text_to_int\among(part_word "::") != 0
+build/texts/mc/f34/kernel/walk.lm2	12648	else	?	слово		if: separators >= 1 && separators <= 2 && crowded = 0 && Walk\lmx_text_to_int\among(base_word "var[]") = 0 && structure_base = 0
+build/texts/mc/f34/kernel/walk.lm2	13719	statement_once	return	слово		if: state\piece_catches != 0 && name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Walk\lmx_text_to_int\among(word "return") != 0
+build/texts/mc/f34/kernel/walk.lm2	13733	statement_once	?	слово		if: state\ret_word != 0 && (field != Printer\field\frame || (name != 0 && Walk\lmx_text_to_int\among(name "? + - * / % == != < > <= >= && || ! & | ^ << >>") != 
+build/texts/mc/f34/kernel/walk.lm2	13756	statement_once	return	слово		if: name != 0 && Walk\lmx_text_to_int\among(word "return") != 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) 
+build/texts/mc/f34/kernel/walk.lm2	13763	statement_once	?	слово		if: name != 0 && state\piece_catches != 0 && Walk\lmx_text_to_int\among(word "break continue") != 0
+build/texts/mc/f34/kernel/walk.lm2	13771	statement_once	?	слово		if: name != 0 && state\piece_catches = 0 && Walk\lmx_text_to_int\among(word "break continue") != 0 && state\list != 0 && (cast: (@@) state\list\storage) + state
+build/texts/mc/f34/kernel/walk.lm2	13774	statement_once	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(word "redo retry") != 0
+build/texts/mc/f34/kernel/walk.lm2	13776	statement_once	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(word "break continue return") != 0
+build/texts/mc/f34/kernel/walk.lm2	13779	statement_once	return	слово		if: state\r0 != 0 && state\method = state\code_root && Walk\lmx_text_to_int\among(word "return") != 0
+build/texts/mc/f34/kernel/walk.lm2	13978	statement_once	required	слово		if: Walk\lmx_text_to_int\among(word "required") != 0 && state\group != 0 && state\method != 0 && state\method != state\code_root
+build/texts/mc/f34/kernel/walk.lm2	14007	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word "throw") != 0
+build/texts/mc/f34/kernel/walk.lm2	14009	statement_once	catch	слово		if: Walk\lmx_text_to_int\among(word "catch") != 0
+build/texts/mc/f34/kernel/walk.lm2	14011	statement_once	throws	слово		if: Walk\lmx_text_to_int\among(word "throws") != 0
+build/texts/mc/f34/kernel/walk.lm2	14014	statement_once	import	слово		if: Walk\lmx_text_to_int\among(word "import") != 0 && Walk\state_list_to_int_within\method(state state\list) != 0
+build/texts/mc/f34/kernel/walk.lm2	14016	statement_once	post	слово		if: Walk\lmx_text_to_int\among(word "post") != 0 && length(body) != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "ask answer timeout un
+build/texts/mc/f34/kernel/walk.lm2	14039	statement_once	include	слово		if: Walk\lmx_text_to_int\among(word "include end import os") != 0
+build/texts/mc/f34/kernel/walk.lm2	14042	statement_once	layout	слово		if: Walk\lmx_text_to_int\among(word "layout tls prototype") != 0
+build/texts/mc/f34/kernel/walk.lm2	14048	statement_once	layout	слово		if: Walk\lmx_text_to_int\among(word "layout tls prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena body) = 0
+build/texts/mc/f34/kernel/walk.lm2	14051	statement_once	?	слово		if: length(body) > 0U && length(name) = 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "sys.c") != 0
+build/texts/mc/f34/kernel/walk.lm2	14326	statement_once	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(word "break continue redo retry") != 0 && length(body) = 1U && Printer\arena_place\field(arena inner) = Printer\fiel
+build/texts/mc/f34/kernel/walk.lm2	14587	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\literal
+build/texts/mc/f34/kernel/walk.lm2	14590	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0 && length(body) != 0U
+build/texts/mc/f34/kernel/walk.lm2	14615	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") = 0 && Walk\lmx_text_to_int\among(word "+= -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0 && length(body)
+build/texts/mc/f34/kernel/walk.lm2	14619	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":= .:") != 0 && length(body) = 2U
+build/texts/mc/f34/kernel/walk.lm2	14620	statement_once	?	слово		sliced_store :int Walk\state_slot_indent_text_to_int_sliced\stored(state inner indent text (cast: (int) (Walk\lmx_text_to_int\among(word ".:") != 0)))
+build/texts/mc/f34/kernel/walk.lm2	14624	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+build/texts/mc/f34/kernel/walk.lm2	14629	statement_once	?	слово		if: state\flat != 0 && Walk\lmx_text_to_int\among(word ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0 && length(body) != 0U && Printer\arena
+build/texts/mc/f34/kernel/walk.lm2	14632	else	?	слово		alone :int Walk\lmx_text_to_int\among(word "var++ var-- ++var --var")
+build/texts/mc/f34/kernel/walk.lm2	14638	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+build/texts/mc/f34/kernel/walk.lm2	14654	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+build/texts/mc/f34/kernel/walk.lm2	14684	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	14703	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	14720	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && state\flat != 0
+build/texts/mc/f34/kernel/walk.lm2	14724	statement_once	?	слово		if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+build/texts/mc/f34/kernel/walk.lm2	14777	statement_once	const	слово		if: state\flat != 0 && Walk\lmx_text_to_int\among(word "const") != 0
+build/texts/mc/f34/kernel/walk.lm2	14815	block_declares	?	слово		if: before != 0 && Walk\lmx_text_to_int\among(head ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	16384	gathered	?	слово		if: Walk\lmx_text_to_int\among(label ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ -- @ var@") != 0
+build/texts/mc/f34/kernel/walk.lm2	16556	said	?	слово		if: kind = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = word && Walk\lmx_text_to_int\among(word "include import os end packages context co
+build/texts/mc/f34/kernel/walk.lm2	16564	said	?	слово		if: Printer\arena_place\field(arena inner) = Printer\field\frame && inner_name != 0 && Walk\lmx_text_to_int\among(inner_name "retryable while for each") != 0
+build/texts/mc/f34/kernel/walk.lm2	16574	said	?	слово		if: kind = Printer\field\atom && Walk\lmx_text_to_int\among(over_name "break continue redo retry throws catch") != 0
+build/texts/mc/f34/kernel/walk.lm2	17129	on	?	слово		if: length(held) = 0U || (field = Printer\field\group && length(held) != 1U) || (field = Printer\field\frame && (head = 0 || Walk\lmx_text_to_int\among(head "@ 
+build/texts/mc/f34/kernel/walk.lm2	17224	value	?	слово		if: sign = 0 || Walk\lmx_text_to_int\among(sign "@") = 0
+build/texts/mc/f34/kernel/walk.lm2	17362	counted	?	слово		if: Printer\arena_place\field(arena cells + at) = Printer\field\atom && word != 0 && Walk\lmx_text_to_int\among(word ": ::") != 0
+build/texts/mc/f34/kernel/walk.lm2	17375	sliced	?	слово		if: word = 0 || Walk\lmx_text_to_int\among(word "var[]") = 0
+build/texts/mc/f34/kernel/walk.lm2	17400	value	?	слово		if: sign = 0 || Walk\lmx_text_to_int\among(sign "@") = 0
+build/texts/mc/f34/kernel/walk.lm2	17711	measured	?	слово		if: length(after_last) = 1U && last_sign != 0 && Operations\list_node_to_int\usage(state\ops after_last) = 3 && Walk\lmx_text_to_int\among(last_sign "@") != 0
+build/texts/mc/f34/kernel/walk.lm2	18567	of_kernel	immutable	слово		if: word != 0 && length(word) = 9U && Memory\left_right_count\compare(word\storage "immutable" 9U) = 0
+build/texts/mc/f34/kernel/walk.lm2	19739	context_lines	?	слово		if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena lines + line) "if else while for each until choose catch") = 0
+build/texts/mc/f34/kernel/walk.lm2	19819	writes	?	слово		if: head != 0 && Walk\lmx_text_to_int\among(head ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --") != 0 && length(child) != 0U
+build/texts/mc/f34/kernel/walk.lm2	20193	taken	?	слово		if: Operations\list_name_to_ref_sign\row(state\ops last_word) != 0 || Walk\lmx_text_to_int\among(last_word "return const required dynamic immutable independent 
+build/texts/mc/f34/kernel/walk.lm2	20414	mentioned	?	слово		if: kind = Printer\field\frame && count != 0U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena cell) "if else while for each until choose catch") != 
+build/texts/mc/f34/kernel/walk.lm2	20762	touched	?	слово		if: written_sign != 0 && Walk\lmx_text_to_int\among(written_sign "var++ ++var var-- --var ++ -- @ var@ := += -= *= /= %= &= |= ^= <<= >>= **=") != 0
+build/texts/mc/f34/kernel/walk.lm2	20764	touched	?	слово		if: Walk\lmx_text_to_int\among(label "@ var@ ++ --") != 0
+build/texts/mc/f34/kernel/walk.lm2	20766	touched	?	слово		if: Walk\lmx_text_to_int\among(label ":= += -= *= /= %= &= |= ^= <<= >>= **=") != 0
+build/texts/mc/f34/kernel/walk.lm2	21282	path	?	слово		return: name != 0 && Walk\lmx_text_to_int\among(name "\\") != 0
+build/texts/mc/f34/kernel/walk.lm2	21344	else	?	слово		if: Walk\lmx_text_to_int\among(spelling "char schar uchar int8_t uint8_t short ushort int16_t uint16_t bool") != 0
+build/texts/mc/f34/kernel/walk.lm2	21347	else	?	слово		if: Walk\lmx_text_to_int\among(spelling "float") != 0
+build/texts/mc/f34/kernel/walk.lm2	21429	c_needed	?	слово		if: field = Printer\field\frame && (word = 0 || Walk\lmx_text_to_int\among(word "+ -") = 0)
+build/texts/mc/f34/kernel/walk.lm2	21886	untyped	?	слово		writes :int (cast: (int) (Walk\lmx_text_to_int\among(name "++ -- var++ var-- ++var --var := += -= *= /= %= &= |= ^= <<= >>=") != 0 || (use = 2 && Walk\lmx_text_
+build/texts/mc/f34/kernel/walk.lm2	21892	untyped	?	слово		if: kind = Printer\field\frame && length(holder) > 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "@") != 0
+build/texts/mc/f34/kernel/walk.lm2	21895	untyped	?	слово		if: use = 2 && length(holder) = 1U && Walk\lmx_text_to_int\among(name "@") != 0
+build/texts/mc/f34/kernel/walk.lm2	21897	untyped	?	слово		if: Printer\arena_place\field(arena address_cell) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena address_cell) "+ - * / %") !
+build/texts/mc/f34/kernel/walk.lm2	21963	bare_step	?	слово		if: name = 0 || length(holder) < 2U || Walk\lmx_text_to_int\among(name "\\") = 0
+build/texts/mc/f34/kernel/walk.lm2	22020	callable	return	слово		if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0 || Walk\lmx_text_to_int\among(name "if else while 
+build/texts/mc/f34/kernel/walk.lm2	22182	open_operand	?	слово		if: Operations\list_node_to_int\usage(state\ops holder) != 2 || Walk\lmx_text_to_int\among(name "+ -") = 0
+build/texts/mc/f34/kernel/walk.lm2	22381	place	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
+build/texts/mc/f34/kernel/walk.lm2	22481	token	?	слово		if: kind = Printer\field\frame && word != 0 && Walk\lmx_text_to_int\among(word "-> `->`") != 0
+build/texts/mc/f34/kernel/walk.lm2	22673	found	?	слово		if: Printer\arena_place\field(arena right) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena right) "-> `->`") != 0
+build/texts/mc/f34/kernel/walk.lm2	22702	of	?	слово		if: Walk\lmx_text_to_int\among(head "-> `->`") != 0
+build/texts/mc/f34/kernel/walk.lm2	22707	of	?	слово		if: length(holder) != 1U || Walk\lmx_text_to_int\among(head "signature type") = 0
+build/texts/mc/f34/kernel/walk.lm2	22891	type	return	слово		transfer := Walk\lmx_text_to_int\among(said "return break continue")
+build/texts/mc/f34/kernel/walk.lm2	22893	type	return	слово		transfer := Walk\lmx_text_to_int\among(said "return if while throw")
+build/texts/mc/f34/kernel/walk.lm2	23266	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "-> `->`") != 0
+build/texts/mc/f34/kernel/walk.lm2	23271	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "signature type satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	23323	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "var[]") != 0
+build/texts/mc/f34/kernel/walk.lm2	23325	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sizeof length sys.alignof") != 0
+build/texts/mc/f34/kernel/walk.lm2	23331	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "dispatch") != 0 && Walk\state_holder_to_int_call\own_word(state label (cast: (@KernelLmx) slot@)) != 0
+build/texts/mc/f34/kernel/walk.lm2	23335	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "call dispatch") != 0 && Walk\state_holder_to_int_call\own_word(state label (cast: (@KernelLmx) slot@)) != 0
+build/texts/mc/f34/kernel/walk.lm2	23339	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "copy merge") != 0 && Walk\state_name_to_ref_lmx\structure(state label) = 0 && length((cast: (@KernelLmx) slo
+build/texts/mc/f34/kernel/walk.lm2	23352	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
+build/texts/mc/f34/kernel/walk.lm2	23355	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "type") != 0 && Walk\state_name_to_ref_lmx\structure(state label) = 0
+build/texts/mc/f34/kernel/walk.lm2	23358	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "linear") != 0 && length((cast: (@KernelLmx) slot@)) = 1U && Walk\state_name_to_ref_lmx\structure(state label
+build/texts/mc/f34/kernel/walk.lm2	23366	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sys.name") != 0 && Walk\state_identifier_to_ref_lmx\written(state slot) != 0
+build/texts/mc/f34/kernel/walk.lm2	23372	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sys.indexof") != 0
+build/texts/mc/f34/kernel/walk.lm2	23381	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sys.descriptor") != 0
+build/texts/mc/f34/kernel/walk.lm2	23430	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
+build/texts/mc/f34/kernel/walk.lm2	23459	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sys.toLmx") != 0
+build/texts/mc/f34/kernel/walk.lm2	23462	call	?	слово		if: label != 0 && Walk\lmx_text_to_int\among(label "sys.fromLmx") != 0
+build/texts/mc/f34/kernel/walk.lm2	23957	path	?	слово		if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = 
+build/texts/mc/f34/kernel/walk.lm2	24136	infix	?	слово		if: kind = 0 || kind = Operations\kinds\step || (kind = Operations\kinds\other && Walk\lmx_text_to_int\among(name "**") = 0) || kind = Operations\kinds\address 
+build/texts/mc/f34/kernel/walk.lm2	24139	infix	?	слово		if: kind = Operations\kinds\comparison && Walk\lmx_text_to_int\among(name "= !=") != 0 && Walk\state_default_name_to_int\omitted(state holder name) >= 0
+build/texts/mc/f34/kernel/walk.lm2	24147	infix	?	слово		if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U && Walk\state_slot_held_to_int\held(state slot) != 0
+build/texts/mc/f34/kernel/walk.lm2	24149	infix	?	слово		if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U && state\absorbing != 0 && Printer\arena_place\field
+build/texts/mc/f34/kernel/walk.lm2	24180	infix	?	слово		if: kind != Operations\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0
+build/texts/mc/f34/kernel/walk.lm2	24192	infix	?	слово		if: outcome = 0 && kind = Operations\kinds\comparison && Walk\lmx_text_to_int\among(name "= !=") != 0
+build/texts/mc/f34/kernel/walk.lm2	24217	infix	?	слово		if: kind != Operations\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || (nothing = 0 && Walk\arena_type_to_int\link(arena other_side) = 0 && W
+build/texts/mc/f34/kernel/walk.lm2	24220	infix	?	слово		if: Walk\lmx_text_to_int\among(name ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	24226	infix	?	слово		fraction_exponent :int (cast: (int) (Walk\lmx_text_to_int\among(name "** **=") != 0 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1 && Walk\s
+build/texts/mc/f34/kernel/walk.lm2	24227	infix	?	слово		if: left\type != 0 && right\type != 0 && (Walk\lmx_text_to_int\among(name "** **= :=") = 0 || (fraction_exponent != 0 && Types\arena_type_to_int\decimal_cell(ar
+build/texts/mc/f34/kernel/walk.lm2	24244	infix	?	слово		if: (kind = Operations\kinds\arithmetic && Walk\lmx_text_to_int\among(name "+ - += -=") = 0) || kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(na
+build/texts/mc/f34/kernel/walk.lm2	24252	infix	?	слово		if: Walk\lmx_text_to_int\among(name "-") != 0 && Walk\state_cell_needed_to_int\written_number(state operands) != 0 && Walk\state_cell_needed_to_int\c_needed(sta
+build/texts/mc/f34/kernel/walk.lm2	24285	infix	?	слово		if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+build/texts/mc/f34/kernel/walk.lm2	24286	else	?	слово		if: Walk\lmx_text_to_int\among(name ".: ::") != 0
+build/texts/mc/f34/kernel/walk.lm2	24627	looped	?	слово		if: held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
+build/texts/mc/f34/kernel/walk.lm2	24655	unlooped	?	слово		if: kind = Printer\field\frame && held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
+build/texts/mc/f34/kernel/walk.lm2	24723	returns	return	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0
+build/texts/mc/f34/kernel/walk.lm2	24899	collected	?	слово		if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row
+build/texts/mc/f34/kernel/walk.lm2	24931	supplied	?	слово		if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row
+build/texts/mc/f34/kernel/walk.lm2	24948	leaving	?	слово		if: word = 0 || Walk\lmx_text_to_int\among(word "throw") = 0
+build/texts/mc/f34/kernel/walk.lm2	25468	under	?	слово		chooses := Walk\lmx_text_to_int\among(head "choose")
+build/texts/mc/f34/kernel/walk.lm2	25609	word	?	слово		if: name != 0 && (field = Printer\field\atom || field = Printer\field\frame) && Printer\arena_name\composite(arena name) = 0 && Walk\lmx_text_to_int\among(name 
+build/texts/mc/f34/kernel/walk.lm2	25641	left	?	слово		if: called != 0 && Printer\arena_name\composite(arena called) = 0 && Walk\lmx_text_to_int\among(called stop) != 0
+build/texts/mc/f34/kernel/walk.lm2	25912	met	?	слово		if: state\fin_count = 0U || state\fin_plain = slot || Walk\lmx_text_to_int\among(name "break continue redo retry return yield") = 0
+build/texts/mc/f34/kernel/walk.lm2	26033	scoped	?	слово		if: last != 0 && at + 1U < length(code) && Printer\arena_name\composite(arena last) = 0 && Walk\lmx_text_to_int\among(last "return break continue redo retry thr
+build/texts/mc/f34/kernel/walk.lm2	26952	names	return	слово		if: name != 0 && (kind = Printer\field\atom || kind = Printer\field\frame) && Walk\lmx_text_to_int\among(name "return") != 0
+build/texts/mc/f34/kernel/walk.lm2	26956	names	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "break continue redo retry") != 0
+build/texts/mc/f34/kernel/walk.lm2	26957	names	?	слово		if: kind != Printer\field\atom || (Walk\lmx_text_to_int\among(name "redo") != 0 && state\piece_looped = 0U) || (Walk\lmx_text_to_int\among(name "retry") != 0 &&
+build/texts/mc/f34/kernel/walk.lm2	26960	names	?	слово		if: state\piece_looped = 0U && Walk\lmx_text_to_int\among(name "break continue") != 0
+build/texts/mc/f34/kernel/walk.lm2	26970	names	?	слово		if: kind = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "retryable") != 0
+build/texts/mc/f34/kernel/walk.lm2	26981	names	?	слово		if: kind = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for until each") != 0
+build/texts/mc/f34/kernel/walk.lm2	27192	heads_statement	?	слово		return: Walk\lmx_text_to_int\among(name "if else while break continue until for each return throws throw catch post cast sizeof L2")
+build/texts/mc/f34/kernel/walk.lm2	28075	opens	?	слово		if: Walk\lmx_text_to_int\among(word "if else while return break continue until include end throw catch") != 0
+build/texts/mc/f34/kernel/walk.lm2	28170	hides	modifier/frozen (table)	слово		if: Walk\lmx_text_to_int\among(word "layout sys tls prototype include import end os external") != 0 || Modifiers\arena_name_to_int\modifier(state\arena word) !=
+build/texts/mc/f34/kernel/walk.lm2	28403	else	?	слово		if: field = Printer\field\frame && (sign = 0 || what != Builder\cells\operation || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = != && || ! ~ << >> & |
+build/texts/mc/f34/kernel/walk.lm2	28414	signed	?	слово		return: Walk\lmx_text_to_int\among(Names\arena_slot\lookup(state\arena slot) "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:")
+build/texts/mc/f34/kernel/walk.lm2	28445	plain	?	слово		if: sign = 0 || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:") = 0
+build/texts/mc/f34/kernel/walk.lm2	28462	kernels	?	слово		if: name = 0 || Walk\lmx_text_to_int\among(name "moveField") = 0
+build/texts/mc/f34/kernel/walk.lm2	28685	structure	modifier/frozen (table)	слово		if: state\named = 1 && state\twice != 0 && Walk\lmx_text_to_int\among(name "layout tls prototype") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name)
+build/texts/mc/f34/kernel/walk.lm2	28853	path	Thread	слово		if: current != 0 && Walk\lmx_text_to_int\among(part "Thread Message") != 0 && Walk\state_kernel_word_to_int\hides(state part) != 0
+build/texts/mc/f34/kernel/walk.lm2	30292	region	?	слово		if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for each") != 0
+build/texts/mc/f34/kernel/walk.lm2	30463	region	?	слово		if: kind = 0 || Walk\lmx_text_to_int\among(kind "while for each retryable") = 0
+build/texts/mc/f34/kernel/walk.lm2	30476	nameless	?	слово		if: Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Walk\lmx_text_to_int\among(head "if else while for until return break continue := throw catch L
+build/texts/mc/f34/kernel/walk.lm2	30574	built	?	слово		return: Walk\lmx_text_to_int\among(kind "while for each retryable")
+build/texts/mc/f34/kernel/walk.lm2	30721	jumped	?	слово		if: looped = 0 && Walk\lmx_text_to_int\among(word "continue redo") != 0
+build/texts/mc/f34/kernel/walk.lm2	30723	jumped	?	слово		if: looped != 0 && Walk\lmx_text_to_int\among(word "retry") != 0
+build/texts/mc/f34/kernel/walk.lm2	30727	jumped	?	слово		if: Walk\lmx_text_to_int\among(word "redo") != 0
+build/texts/mc/f34/kernel/walk.lm2	30729	jumped	?	слово		if: Walk\lmx_text_to_int\among(word "retry") != 0
+build/texts/mc/f34/kernel/walk.lm2	30731	jumped	?	слово		if: Walk\lmx_text_to_int\among(word "continue") != 0
+build/texts/mc/f34/kernel/walk.lm2	30733	jumped	?	слово		if: Walk\lmx_text_to_int\among(word "break") != 0
+build/texts/mc/f34/kernel/walk.lm2	31504	block	?	слово		if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Walk\lmx_text_to_int\among(head "if else while for until return break continue := t
+build/texts/mc/f34/kernel/walk.lm2	31526	assigned	?	слово		if: Printer\arena_place\field(arena members + member) != Printer\field\frame || Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + member) ":=")
+build/texts/mc/f34/kernel/walk.lm2	31585	structure	Thread	слово		if: state\structures = 0 && state\flow = 0 && (ats >= length(head) || Text\words\among((cast: (@char) head\storage) + ats, length(head) - ats, "Thread Message")
+build/texts/mc/f34/kernel/walk.lm2	32254	computed	?	слово		if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\lmx_text_to_int\among(chooser_word "choose") = 0
+build/texts/mc/f34/kernel/walk.lm2	32274	else	?	слово		if: query_word = 0 || Printer\arena_place\field(arena query) != Printer\field\frame || Walk\lmx_text_to_int\among(query_word "type") = 0
+build/texts/mc/f34/kernel/walk.lm2	32794	else	?	слово		if: through = 0 && Printer\arena_place\field(arena named_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena named_at) ":=") !
+build/texts/mc/f34/kernel/walk.lm2	33043	labelled	?	слово		if: sign = 0 || Walk\lmx_text_to_int\among(sign ":=") = 0
+build/texts/mc/f34/kernel/walk.lm2	33884	two	?	слово		if: Walk\lmx_text_to_int\among(name "+= -= *= /= %=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33886	two	?	слово		if: Walk\lmx_text_to_int\among(name "+ - * / % = != < <= > >=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33910	two	?	слово		if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33913	two	?	слово		if: Walk\lmx_text_to_int\among(name "!=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33915	two	?	слово		if: Walk\lmx_text_to_int\among(name "<") != 0
+build/texts/mc/f34/kernel/walk.lm2	33917	two	?	слово		if: Walk\lmx_text_to_int\among(name "<=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33919	two	?	слово		if: Walk\lmx_text_to_int\among(name ">") != 0
+build/texts/mc/f34/kernel/walk.lm2	33921	two	?	слово		if: Walk\lmx_text_to_int\among(name ">=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33923	two	?	слово		if: Walk\lmx_text_to_int\among(name "- -=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33925	two	?	слово		if: Walk\lmx_text_to_int\among(name "* *=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33927	two	?	слово		if: Walk\lmx_text_to_int\among(name "/ /=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33929	two	?	слово		if: Walk\lmx_text_to_int\among(name "% %=") != 0
+build/texts/mc/f34/kernel/walk.lm2	33972	before	?	слово		if: Walk\lmx_text_to_int\among(name "- + ++ --") = 0 || Walk\state_slot_to_int\decimal_value(state operand) != 4
+build/texts/mc/f34/kernel/walk.lm2	33974	before	?	слово		if: Walk\lmx_text_to_int\among(name "+") != 0
+build/texts/mc/f34/kernel/walk.lm2	33977	before	?	слово		if: Walk\lmx_text_to_int\among(name "++ --") != 0
+build/texts/mc/f34/kernel/walk.lm2	33980	before	?	слово		if: Walk\lmx_text_to_int\among(name "--") != 0
+build/texts/mc/f34/kernel/walk.lm2	33985	after	?	слово		if: Walk\lmx_text_to_int\among(name "++ --") = 0 || Walk\state_slot_to_int\decimal_value(state operand) != 4
+build/texts/mc/f34/kernel/walk.lm2	33988	after	?	слово		if: Walk\lmx_text_to_int\among(name "--") != 0
+build/texts/mc/f34/kernel/walk.lm2	34189	stored	?	слово		compound :int (cast: (int) (Walk\lmx_text_to_int\among(word ":=") = 0))
+build/texts/mc/f34/kernel/walk.lm2	34190	stored	?	слово		alone :int Walk\lmx_text_to_int\among(word "var++ var-- ++var --var")
+build/texts/mc/f34/kernel/walk.lm2	34497	resolved	?	слово		if: kind = Operations\kinds\comparison && (literal != 0 || Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena other_cell) "nil") != 0)
+build/texts/mc/f34/kernel/walk.lm2	34528	written	?	слово		if: Walk\lmx_text_to_int\among(sign_name "!=") != 0
+build/texts/mc/f34/kernel/walk.lm2	34530	written	?	слово		if: Walk\lmx_text_to_int\among(sign_name "<") != 0
+build/texts/mc/f34/kernel/walk.lm2	34532	written	?	слово		if: Walk\lmx_text_to_int\among(sign_name ">") != 0
+build/texts/mc/f34/kernel/walk.lm2	34534	written	?	слово		if: Walk\lmx_text_to_int\among(sign_name "<=") != 0
+build/texts/mc/f34/kernel/walk.lm2	34536	written	?	слово		if: Walk\lmx_text_to_int\among(sign_name ">=") != 0
+build/texts/mc/f34/kernel/walk.lm2	35654	plain	?	слово		if: Walk\lmx_text_to_int\among(name "linear") != 0 && length(holder) = 1U
+build/texts/mc/f34/kernel/walk.lm2	35663	plain	?	слово		if: Walk\lmx_text_to_int\among(name "copy merge") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0 && length(holder) != 0U
+build/texts/mc/f34/kernel/walk.lm2	35664	plain	?	слово		merging :int Walk\lmx_text_to_int\among(name "merge")
+build/texts/mc/f34/kernel/walk.lm2	35786	plain	?	слово		if: Walk\lmx_text_to_int\among(name "type") != 0
+build/texts/mc/f34/kernel/walk.lm2	35873	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length parent") != 0
+build/texts/mc/f34/kernel/walk.lm2	35878	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\frame
+build/texts/mc/f34/kernel/walk.lm2	35881	else	?	слово		if: length(after_it) = 1U && after_sign != 0 && Operations\list_node_to_int\usage(state\ops after_it) = 3 && Walk\lmx_text_to_int\among(after_sign "@") != 0
+build/texts/mc/f34/kernel/walk.lm2	35894	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0
+build/texts/mc/f34/kernel/walk.lm2	35900	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0
+build/texts/mc/f34/kernel/walk.lm2	35921	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_many_to_ref_lmx\structure(sta
+build/texts/mc/f34/kernel/walk.lm2	35927	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	35954	plain	?	слово		if: Walk\lmx_text_to_int\among(name "parent") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	35960	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0 && Walk\state_element_to_int\number(state operands) != 0
+build/texts/mc/f34/kernel/walk.lm2	35962	plain	?	слово		frame_operand :int (cast: (int) (Walk\lmx_text_to_int\among(name "length") != 0 && (length_bare != 0 || Printer\arena_place\field(arena operands) = Printer\fiel
+build/texts/mc/f34/kernel/walk.lm2	35963	plain	?	слово		if: Walk\lmx_text_to_int\among(name "parent") != 0 && Printer\arena_place\field(arena operands) = Printer\field\frame && Names\arena_slot\lookup(arena operands)
+build/texts/mc/f34/kernel/walk.lm2	35980	plain	?	слово		if: named_record = 0 && frame_operand != 0 && Walk\lmx_text_to_int\among(name "length") != 0 && Walk\arena_slot_to_int\path(arena operands) != 0
+build/texts/mc/f34/kernel/walk.lm2	36004	plain	?	слово		if: Walk\lmx_text_to_int\among(name "length") != 0
+build/texts/mc/f34/kernel/walk.lm2	36027	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_sized_
+build/texts/mc/f34/kernel/walk.lm2	36031	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U
+build/texts/mc/f34/kernel/walk.lm2	36052	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U
+build/texts/mc/f34/kernel/walk.lm2	36060	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sys.changeParent") != 0
+build/texts/mc/f34/kernel/walk.lm2	36071	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sys.indexof") != 0
+build/texts/mc/f34/kernel/walk.lm2	36085	plain	?	слово		if: Walk\lmx_text_to_int\among(name "sys.descriptor") != 0
+build/texts/mc/f34/kernel/walk.lm2	36122	plain	?	слово		if: Walk\lmx_text_to_int\among(name "moveField") != 0
+build/texts/mc/f34/kernel/walk.lm2	36136	else	?	слово		if: Walk\lmx_text_to_int\among(name "cast") != 0
+build/texts/mc/f34/kernel/walk.lm2	36150	else	?	слово		if: Walk\lmx_text_to_int\among(name "cast") != 0
+build/texts/mc/f34/kernel/walk.lm2	36157	else	?	слово		if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0
+build/texts/mc/f34/kernel/walk.lm2	36201	else	?	слово		if: Walk\lmx_text_to_int\among(name "cast") != 0 && at = 1U
+build/texts/mc/f34/kernel/walk.lm2	36206	else	?	слово		if: target_name != 0 && Walk\lmx_text_to_int\among(target_name "size_t ssize_t ptrdiff_t intptr_t uintptr_t") = 0 && Walk\state_size_to_int\grown(state 1U) = 0
+build/texts/mc/f34/kernel/walk.lm2	36214	else	?	слово		if: state\keys_wide != 0 && at = 1U && Walk\lmx_text_to_int\among(name "cast") != 0
+build/texts/mc/f34/kernel/walk.lm2	36285	framed	?	слово		if: arrow_word != 0 && Walk\lmx_text_to_int\among(arrow_word "-> `->`") != 0
+build/texts/mc/f34/kernel/walk.lm2	36287	framed	?	слово		if: arrow_word != 0 && Walk\lmx_text_to_int\among(arrow_word "signature type satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	36310	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "dispatch") != 0 && Walk\state_holder_to_int_call\own_word(state name holder) != 0
+build/texts/mc/f34/kernel/walk.lm2	36314	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "call dispatch") != 0 && Walk\state_holder_to_int_call\own_word(state name holder) != 0
+build/texts/mc/f34/kernel/walk.lm2	36322	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0
+build/texts/mc/f34/kernel/walk.lm2	36324	framed	?	слово		if: name != 0 && Walk\lmx_text_to_int\among(name "sys.name") != 0 && Walk\state_identifier_to_ref_lmx\written(state slot) != 0
+build/texts/mc/f34/kernel/walk.lm2	36346	framed	?	слово		if: (Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof type linear satisfies copy merge") != 0 && (Walk\lmx_text_to_int\among(name "type li
+build/texts/mc/f34/kernel/walk.lm2	36368	else	?	слово		if: Printer\arena_place\field(arena probe_cells + probe_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena probe_cells + prob
+build/texts/mc/f34/kernel/walk.lm2	36378	framed	?	слово		if: Walk\lmx_text_to_int\among(name "= !=") != 0 && Walk\state_default_name_to_int\omitted(state holder name) >= 0
+build/texts/mc/f34/kernel/walk.lm2	36520	through_call	?	слово		if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	37926	path	?	слово		if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = 
+build/texts/mc/f34/kernel/walk.lm2	38276	infix	?	слово		if: Walk\lmx_text_to_int\among(name "** **=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38278	infix	?	слово		int: compound := (cast: (int) (Walk\lmx_text_to_int\among(name "**=") != 0))
+build/texts/mc/f34/kernel/walk.lm2	38475	infix	?	слово		if: (signs_roots\decimal_written != 0 || signs_roots\real_written != 0) && Walk\lmx_text_to_int\among(name "+= -= *= /= %=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38501	infix	?	слово		if: Walk\lmx_text_to_int\among(name "-=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38503	infix	?	слово		if: Walk\lmx_text_to_int\among(name "*=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38505	infix	?	слово		if: Walk\lmx_text_to_int\among(name "/=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38507	infix	?	слово		if: Walk\lmx_text_to_int\among(name "%=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38558	infix	?	слово		if: (signs_roots\decimal_written != 0 || signs_roots\real_written != 0) && Walk\lmx_text_to_int\among(name "+ - * / % = != < <= > >=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38588	infix	?	слово		if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38591	infix	?	слово		if: Walk\lmx_text_to_int\among(name "!=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38593	infix	?	слово		if: Walk\lmx_text_to_int\among(name "<") != 0
+build/texts/mc/f34/kernel/walk.lm2	38595	infix	?	слово		if: Walk\lmx_text_to_int\among(name "<=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38597	infix	?	слово		if: Walk\lmx_text_to_int\among(name ">") != 0
+build/texts/mc/f34/kernel/walk.lm2	38599	infix	?	слово		if: Walk\lmx_text_to_int\among(name ">=") != 0
+build/texts/mc/f34/kernel/walk.lm2	38601	infix	?	слово		if: Walk\lmx_text_to_int\among(name "-") != 0
+build/texts/mc/f34/kernel/walk.lm2	38603	infix	?	слово		if: Walk\lmx_text_to_int\among(name "*") != 0
+build/texts/mc/f34/kernel/walk.lm2	38605	infix	?	слово		if: Walk\lmx_text_to_int\among(name "/") != 0
+build/texts/mc/f34/kernel/walk.lm2	38607	infix	?	слово		if: Walk\lmx_text_to_int\among(name "%") != 0
+build/texts/mc/f34/kernel/walk.lm2	38679	infix	?	слово		assigning :int Walk\lmx_text_to_int\among(name ":=")
+build/texts/mc/f34/kernel/walk.lm2	38737	prefix	?	слово		if: (one_roots\decimal_written != 0 || one_roots\real_written != 0) && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slo
+build/texts/mc/f34/kernel/walk.lm2	38738	prefix	?	слово		if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "+") != 0
+build/texts/mc/f34/kernel/walk.lm2	38759	prefix	?	слово		if: (one_roots\decimal_written != 0 || one_roots\real_written != 0) && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slo
+build/texts/mc/f34/kernel/walk.lm2	38761	prefix	?	слово		if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "--") != 0
+build/texts/mc/f34/kernel/walk.lm2	38786	prefix	?	слово		if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\stat
+build/texts/mc/f34/kernel/walk.lm2	38788	prefix	?	слово		if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0 && Walk\state_sl
+build/texts/mc/f34/kernel/walk.lm2	38804	suffix	?	слово		if: state\flat != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state above text) != 0
+build/texts/mc/f34/kernel/walk.lm2	38821	suffix	?	слово		if: (after_roots\decimal_written != 0 || after_roots\real_written != 0) && Walk\lmx_text_to_int\among(sign "++ --") != 0 && (Walk\state_slot_to_int\decimal_valu
+build/texts/mc/f34/kernel/walk.lm2	38823	suffix	?	слово		if: Walk\lmx_text_to_int\among(sign "--") != 0
+build/texts/mc/f34/kernel/walk.lm2	38844	suffix	?	слово		if: Walk\lmx_text_to_int\among(sign "@") = 0
+build/texts/mc/f34/kernel/walk.lm2	38972	bind_write	?	слово		if: Printer\arena_place\field(arena stands) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena stands) ":=") != 0
+build/texts/mc/f34/kernel/walk.lm2	40626	changed	?	слово		writes :int Walk\lmx_text_to_int\among(label ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var ++ --")
+build/texts/mc/f34/kernel/walk.lm2	40637	changed	?	слово		if: Walk\lmx_text_to_int\among(label ":=") = 0 || length(child) < 2U
+build/texts/mc/f34/kernel/walk.lm2	40642	changed	?	слово		if: aimed != 0 && length(child) = 1U && Walk\lmx_text_to_int\among(label "@") != 0 && Operations\list_node_to_int\usage(state\ops child) != 3
+build/texts/mc/f34/kernel/walk.lm2	40800	of	?	слово		if: Walk\lmx_text_to_int\among(word "copy merge") != 0
+build/texts/mc/f34/kernel/walk.lm2	40807	of	?	слово		if: Walk\lmx_text_to_int\among(word "sys.descriptor") != 0 && length(node) = 1U && (Walk\state_array_of_to_ref_lmx\of(state cells) != 0 || Walk\state_slot_type_
+build/texts/mc/f34/kernel/walk.lm2	41592	taken	?	слово		if: slot != root && Walk\lmx_text_to_int\among(word ":=") != 0 && length(node) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom
+build/texts/mc/f34/kernel/walk.lm2	41824	inside	?	слово		if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "sizeof type length sys.alignof satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	41968	taken_out	?	слово		if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "sizeof type length sys.alignof satisfies") != 0
+build/texts/mc/f34/kernel/walk.lm2	42066	statement_calls	?	слово		if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
+build/texts/mc/f34/kernel/walk.lm2	42754	cell	?	слово		if: word != 0 && Walk\lmx_text_to_int\among(word "if else while for each until") != 0
+build/texts/mc/f34/kernel/walk.lm2	42848	else	?	слово		if: sign != 0 && Walk\lmx_text_to_int\among(sign "@") != 0
+build/texts/mc/f34/kernel/walk.lm2	42851	else	?	слово		if: sign != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0
+build/texts/mc/f34/kernel/walk.lm2	42856	else	?	слово		if: Walk\lmx_text_to_int\among(word ":= += -= *= /= %= <<= >>= &= |= ^= **=") != 0 && first_written < 1
+build/texts/mc/f34/kernel/walk.lm2	42864	else	?	слово		if: framing != 0 && head_end != '[' && sign != 0 && Walk\lmx_text_to_int\among(sign calls_not) = 0 && Walk\lmx_text_to_int\among(word calls_not) = 0
+build/texts/mc/f34/kernel/walk.lm2	42912	at_slot	?	слово		block := (cast: (int) (Walk\lmx_text_to_int\among(word "if else while for each until") != 0))
+build/texts/mc/f34/kernel/walk.lm2	42988	within	?	слово		if: Walk\lmx_text_to_int\among(head "&& || choose ?:") != 0 && at != 0U
+build/texts/mc/f34/kernel/walk.lm2	42990	within	?	слово		if: Walk\lmx_text_to_int\among(head "while until") != 0 && at = 0U
+build/texts/mc/f34/kernel/walk.lm2	43042	else	?	слово		sys_given :int (cast: (int) (field = Printer\field\frame && Names\arena_slot\lookup(arena slot) != 0 && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena
+build/texts/mc/f34/kernel/walk.lm2	43509	read	?	слово		if: Walk\lmx_text_to_int\among(name "ask") != 0
+build/texts/mc/f34/kernel/walk.lm2	43511	read	?	слово		if: Walk\lmx_text_to_int\among(name "answer") != 0
+build/texts/mc/f34/kernel/walk.lm2	43513	read	?	слово		if: Walk\lmx_text_to_int\among(name "undelivered") != 0
+build/texts/mc/f34/kernel/walk.lm2	43515	read	catch	слово		if: Walk\lmx_text_to_int\among(name "catch") != 0
+build/texts/mc/f34/kernel/walk.lm2	43517	read	?	слово		if: Walk\lmx_text_to_int\among(name "unanswered") != 0
+build/texts/mc/f34/kernel/walk.lm2	43519	read	?	слово		if: Walk\lmx_text_to_int\among(name "timeout") != 0
+build/texts/mc/f34/kernel/walk.lm2	12470	array_local	?	неясно		written_literal :int (cast: (int) (from_cell != 0 && (Printer\arena_place\field(arena slot) = Printer\field\record || Printer\arena_place\field(arena slot) = Pr
+build/texts/mc/f34/kernel/walk.lm2	12925	else	?	неясно		named_text :int (cast: (int) (Printer\arena_place\field(arena given_last) = Printer\field\frame && Names\arena_slot\lookup(arena given_last) != 0 && Walk\lmx_te
+build/texts/mc/f34/kernel/walk.lm2	13767	statement_once	return	неясно		if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: 
+build/texts/mc/f34/kernel/walk.lm2	14075	statement_once	?	неясно		if: said = Builder\cells\word_return && Walk\arena_list_to_size_t\operands(arena body) = 1U && state\list = state\method && Printer\arena_place\field(arena inne
+build/texts/mc/f34/kernel/walk.lm2	30907	written	?	неясно		if: Printer\arena_place\field(arena owned + owned_at) = Printer\field\frame && Names\arena_slot\lookup(arena owned + owned_at) != 0 && Printer\arena_name_word\e
+build/texts/mc/f34/kernel/walk.lm2	31398	unwritten	?	неясно		if: Printer\arena_place\field(arena owned + owned_at) = Printer\field\frame && Names\arena_slot\lookup(arena owned + owned_at) != 0 && Printer\arena_name_word\e
+build/texts/mc/f34/kernel/walk.lm2	32838	else	?	неясно		sys_target :int (cast: (int) (Printer\arena_place\field(arena target) = Printer\field\frame && Names\arena_slot\lookup(arena target) != 0 && Walk\lmx_text_to_in
+build/texts/mc/f34/kernel/walk.lm2	39159	else	?	неясно		sys_given :int (cast: (int) (Printer\arena_place\field(arena given_slot) = Printer\field\frame && Names\arena_slot\lookup(arena given_slot) != 0 && Walk\lmx_tex

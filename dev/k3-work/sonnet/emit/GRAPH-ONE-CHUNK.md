@@ -18,3 +18,11 @@ the size. At success the chunk goes to the graph's arena and the new spellings a
    then; code compiled after it knows the new chunk's base. A collection does not move records; it returns whole chunks (`collection.lm2` ~268-273, by reading).
 
 **Judges:** the graph cell for cell as today's; one chunk for the kernel (count of chunks of the owner arena after the start); 0 dead rows; memory at rest not above 47–48 MB; the start.
+
+**The first part measured** (`apply_one_chunk.py` over 233M, the builder unchanged, 29 December, one run each; helper): generations equal, 5/5 cases, 0 dead rows. Sealed chain 388 chunks → 13: one
+chunk with every record and every Structure's cells, and the same 12 chunks of their own for what is over 64 KiB (17.2 MB, the grown tables' storages; none of it is a record of the graph).
+Start 13 208 → 13 222 M instructions; peak 101 076 → 101 488 KiB; resident at `arena_launch` 47 436 → 47 904 KiB. Not run: the whole table, Windows, macOS.
+
+**Where it is found.** The chunk of the graph is the sealed chain's LAST one (`arena\eternal_last` at the end of the start): large objects' chunks are linked before the others.
+
+**A first attempt that failed:** with the large objects taken into the reserve too, memory at rest rose by 16 MiB: the former storage of a grown table cannot go back from inside a chunk.

@@ -69,3 +69,15 @@ below it already. The table marks the child as well as the block, so `holds(leve
 same as with `const`, `case`, `context`, `required`: the reader stands at the block already, and asks one name, the same price as one question of the table.
 `walk.lm2:23989` asks the parent of the container; the container may be the block itself, which is marked too, so it stays as well. `modifiers.lm2:112` compares a word.
 The set of `independent` is for whoever asks of a child: the copier (its question «both `independent` and `immutable`», ASTRA.md).
+
+## Step 1 is judged (29 December, macOS, generation 1 over 232K)
+
+The judge (tests/judge_modifiers.lm2, by mac-haiku, mended here): on **494 837 addresses of 494 837** the answer of the tables is that of today's climb; no difference.
+Yes on both sides: immutable 492 947, const 131, independent 5, context 7, required 5, case 2. **`context`, `required`, `independent` and `case` are proved on the sample
+alone** (Sample in the judge): the kernel's own graph has no such block.
+
+The first run found 15 differences: a place that only bears the name of a modifier (`context :@CollectionFields …`) was marked as a block. A declaration is one cell whose
+first is the colon (Builder\arena_place_declared_to_ref_lmx); such a one is passed over now.
+
+Next: the readers of `immutable` ask the table (mac-sonnet, dcdc99c20). The same judges, asked by fable_pc: the source graph, after a merge, in a made Thread, in a letter,
+both roads; equal generations; the whole table; the instructions of a checked write and the memory of the start (301 against 856 at four levels on the page).

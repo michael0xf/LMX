@@ -1,0 +1,6 @@
+# correspondence rows (helper, 29 December 2026; coder's request, through fable_pc; after satisfies): case, test file, entry, expected exit, note. Texts and syntax
+# only; nothing is run here. Case 1 and case 3 are DRAFTS whose language form is not in the book (finder, 29 December); their expectations are stated in the note.
+case2_param_run	case2_param_run.lm2	CorrespondenceProbe\run	189	case 2 (formal p :@CoordinateModel on Scrambled, the book's T01 form, 1436-1446): exit 189 = 4797 mod 256; Scrambled\x is 9 after the call. Syntax checked (passed)
+case2_param_root	case2_param_root.lm2	-	189	root twin of case 2; the same value; syntax checked (passed)
+case1_witness_run	case1_witness_DRAFT.lm2	WitnessProbe\run	99	DRAFT, not checked: merge(Model; Later) is not in the book (merge(@Original @Replacement) at 2593 only); expected 99 = 9 * 10 + 9: the write of 9 reads back the same through result and through the accepted Structure; root twin not written until the form is known
+case3_satisfies_run	case3_satisfies_DRAFT.lm2	CheckProbe\run	fromform	DRAFT, not checked: the call form satisfies(Model Candidate Check\run) is a placeholder (LMX_semantics 223, 1436); expected counter 1 after two checks of the same pair: Counter\n = 1 (the exit is 10 + first + second and depends on the form)

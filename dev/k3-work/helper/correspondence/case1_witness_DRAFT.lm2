@@ -1,0 +1,23 @@
+# DRAFT, NOT CHECKED (helper, 29 December 2026; coder's case 1, the author's witness): Model has x in slot 0; Later has the same x in slot 2. The code of Later
+# over the result of merge(Model; Later) reads and writes the physical result.x, and the value is checked both through result and through the accepted Structure
+# (case 2's form). Expected exit 99 (9 * 10 + 9): the write of 9 reads back the same both ways.
+# The form merge(Model; Later) is NOT in the book (finder, 29 December: LMX_semantics.en.md:2593 has merge(@Original @Replacement) without a semicolon). The
+# lines below are the coder's wording written out with that form; fable_pc to give the real form before any run.
+Model:
+    x :int 3
+    k :int 5
+Later:
+    a :int 1
+    b :int 2
+    x :int 4
+Witness:
+    return: int
+    check:
+        result :Model
+        result := merge(Model; Later)
+        result\x := 9
+        return: result\x * 10 + result\x
+WitnessProbe:
+    return: int
+    run:
+        return: Witness\check()

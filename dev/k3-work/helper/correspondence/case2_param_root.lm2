@@ -1,0 +1,22 @@
+# the root twin of case2_param_run (the same statements at root). Expected exit 189 (4797 mod 256); the last value adds (Scrambled\x - 9) * 1000.
+CoordinateModel:
+    x :int
+    y :int
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+Consume:
+    p :@CoordinateModel
+    return: int
+    touch:
+        before :int (p\x * 10 + p\y)
+        p\x := 9
+        return: before * 100 + p\x * 10 + p\y
+touched :int Consume\touch(@Scrambled)
+CorrespondencePick:
+    x :int
+    return: int
+    of:
+        return: x
+CorrespondencePick\of(touched + (Scrambled\x - 9) * 1000)

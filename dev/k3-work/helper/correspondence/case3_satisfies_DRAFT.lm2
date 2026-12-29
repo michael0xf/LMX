@@ -1,0 +1,20 @@
+# DRAFT, NOT CHECKED (helper, 29 December 2026; coder's case 3): satisfies with a test that increments a counter; the same pair checked again does not increment
+# (expected counter 1). The book gives satisfies at LMX_semantics 223 («checks the fields used by Consumer») and at 1436; its call form with a test is not in
+# the book in this shape (finder, 29 December). The lines below are the coder's wording with a placeholder call; fable_pc to give the real form before any run.
+Model:
+    x :int 3
+Candidate:
+    x :int 4
+Counter:
+    n :int 0
+Check:
+    return: int
+    run:
+        Counter\n += 1
+        return: Counter\n
+CheckProbe:
+    return: int
+    run:
+        first :int satisfies(Model Candidate Check\run)
+        second :int satisfies(Model Candidate Check\run)
+        return: Counter\n * 10 + first + second

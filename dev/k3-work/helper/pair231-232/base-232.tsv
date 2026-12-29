@@ -1,0 +1,4 @@
+# tool C sha256 411c7371eeb01342, built binary sha256 b7be53eca379fd67, folder /home/mtk/k3-tool, tree /mnt/c/Nyasha_Planet/LMX, translate exit 0
+case	instructions	cpu_s	wall_s	peak_KiB	C_bytes	C_sha256	verdict
+start	11212649110	7.76	7.78	115492	-	-	ok
+translate	19023979014	9.45	9.52	136004	6125357	0bec90990da878fe	ok

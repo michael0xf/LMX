@@ -1,0 +1,17 @@
+# case	test file	entry	expected exit	note
+mac-haiku-length_write_t_inc	ch13_descriptor_length_write.lm2	Probe\run	2	book 13.4, line 2389; size_t root; inc
+mac-haiku-length_write_l_inc	ch13_descriptor_length_write_letter.lm2	-	2	book 13.4, line 2389; size_t root; letter road; inc
+mac-haiku-length_write_t_noinc	ch13_descriptor_length_write_noinc.lm2	Probe\run	2	book 13.4, line 2389; size_t root; noinc (include: left out, as the book writes size_t)
+mac-haiku-length_write_l_noinc	ch13_descriptor_length_write_noinc_letter.lm2	-	2	book 13.4, line 2389; size_t root; letter road; noinc
+mac-haiku-pointer_only_t_inc	ch13_descriptor_pointer_only.lm2	Probe\run	3	book 13.4, lines 2377, 2380, 2389; length(S) type not named; inc
+mac-haiku-pointer_only_l_inc	ch13_descriptor_pointer_only_letter.lm2	-	3	book 13.4, lines 2377, 2380, 2389; length(S) type not named; letter road; inc
+mac-haiku-pointer_only_t_noinc	ch13_descriptor_pointer_only_noinc.lm2	Probe\run	3	book 13.4, lines 2377, 2380, 2389; length(S) type not named; noinc (include: left out, as the book writes size_t)
+mac-haiku-pointer_only_l_noinc	ch13_descriptor_pointer_only_noinc_letter.lm2	-	3	book 13.4, lines 2377, 2380, 2389; length(S) type not named; letter road; noinc
+mac-haiku-exp_name_t_inc	ch13_exp_name_kept_whole.lm2	Probe\run	20	book 13.1, lines 2283 and 2347; inc
+mac-haiku-exp_name_l_inc	ch13_exp_name_kept_whole_letter.lm2	-	20	book 13.1, lines 2283 and 2347; letter road; inc
+mac-haiku-exp_name_t_noinc	ch13_exp_name_kept_whole_noinc.lm2	Probe\run	20	book 13.1, lines 2283 and 2347; noinc (include: left out, as the book writes size_t)
+mac-haiku-exp_name_l_noinc	ch13_exp_name_kept_whole_noinc_letter.lm2	-	20	book 13.1, lines 2283 and 2347; letter road; noinc
+mac-haiku-group_assign_t	ch14_group_assign.lm2	Probe\run	341	ru 2494
+mac-haiku-group_assign_l	ch14_group_assign_letter.lm2	-	341	ru 2494 (the letter road)
+mac-haiku-later_refusal_t	ch14_later_refusal.lm2	Probe\run	117	ru 2632
+mac-haiku-later_refusal_l	ch14_later_refusal_letter.lm2	-	117	ru 2632 (the letter road)

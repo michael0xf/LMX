@@ -1,0 +1,41 @@
+# without include: the book writes size_t as a primitive type name (16.x, without c.); the line include: "<stddef.h>" is left out (fable_pc, 30 December)
+# ch13_descriptor_length_write, the letter road: the same body as the translator form, entered by BookDriver (expectation 2)
+
+# ch13_descriptor_length_write (book 13.4, line 2389): (d\length)@ := n writes the actual length field of S; the same field read back gives n.
+# Expectation 2 (from the phrase). Only forms the book has: a size_t declaration with a value (as in line 2343), the write of line 2389,
+# the root of type size_t; no cast: and no suffix U (fable_pc, 30 December).
+S:
+    a :int 1
+    b :int 2
+    c :int 3
+
+Probe:
+    return: size_t
+    run:
+        d :@ sys.descriptor(S)
+        n :size_t 2
+        (d\length)@ := n
+        return: (d\length)@
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

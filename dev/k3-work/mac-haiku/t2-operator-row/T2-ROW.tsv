@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+mac-haiku-t2_operator_percent	t2_operator_percent.lm2	Probe\run	1	T2 (mac-sonnet): a registered operator Plain\addPercent read and translated by sys.fromLmx and sys.translate; expected 1 is the hand count of the success path, not a book phrase

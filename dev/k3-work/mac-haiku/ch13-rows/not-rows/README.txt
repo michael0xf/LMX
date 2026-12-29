@@ -1,0 +1,1 @@
+Not acceptance rows (fable_pc, 30 December): the book does not give the value of these programs (descriptor_order: the identity of the actual length field and length(S) is not stated; dispatch_by_data: the rule of choice is not named). Both places are in NO-SOURCE-ALL.md.

@@ -1,0 +1,41 @@
+# without include: the book writes size_t as a primitive type name (16.x, without c.); the line include: "<stddef.h>" is left out (fable_pc, 30 December)
+# ch13_descriptor_pointer_only, the letter road: the same body as the translator form, entered by BookDriver (expectation 3)
+
+# ch13_descriptor_pointer_only (book 13.4, line 2389): d\length := p changes only the pointer stored in d; the actual header of S is not
+# changed, and length(S) counts a, b, c (lines 2377 and 2380): expectation 3. Only forms the book has (no cast:, no suffix U).
+S:
+    a :int 1
+    b :int 2
+    c :int 3
+
+Probe:
+    return: size_t
+    run:
+        d :@ sys.descriptor(S)
+        n :size_t 1
+        p :@size_t @n
+        d\length := p
+        return: length(S)
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

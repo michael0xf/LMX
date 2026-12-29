@@ -1,0 +1,38 @@
+# without include: the book writes size_t as a primitive type name (16.x, without c.); the line include: "<stddef.h>" is left out (fable_pc, 30 December)
+# ch13_exp_name_kept_whole (book 13.1, lines 2283 and 2347): S\(i)field with i = 1 gives 20 (expectation from the phrase, a separate row).
+
+Probe:
+    return: int
+    S :@ (
+        field :int 10
+        7
+        field :int 20
+        7
+    )
+    i :size_t 1
+    run:
+        selected :int S\(i)field
+        return: selected
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

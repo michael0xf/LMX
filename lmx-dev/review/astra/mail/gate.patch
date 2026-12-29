@@ -1,0 +1,364 @@
+diff --git a/lmx-dev/kernel-3/kernel/atomic_doors.lm2 b/lmx-dev/kernel-3/kernel/atomic_doors.lm2
+index 6281510..78819cf 100644
+--- a/lmx-dev/kernel-3/kernel/atomic_doors.lm2
++++ b/lmx-dev/kernel-3/kernel/atomic_doors.lm2
+@@ -1,4 +1,4 @@
+-# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the five
++# The atomic operations as ordinary C doors (UNIT-DECLARATIONS 6.1; L2_L3_CODING_INSTRUCTION:302): the six
+ # prototypes of the calls memory.lm2 makes, standing as records so that the unit prints them by its own route
+ # (L1EmitHeader parts\prototypes); the hand-written receiver text is gone. A file of its own, because the
+ # bootstrap requires one top-level package Structure per input and Memory is already one. libatomic declares
+@@ -27,3 +27,8 @@ immutable:
+             value :uint
+             order :int
+             return: uint
++        __atomic_fetch_add_4:
++            place :@
++            value :uint
++            order :int
++            return: uint
+diff --git a/lmx-dev/kernel-3/kernel/mail_gate.lm2 b/lmx-dev/kernel-3/kernel/mail_gate.lm2
+new file mode 100644
+index 0000000..47158f7
+--- /dev/null
++++ b/lmx-dev/kernel-3/kernel/mail_gate.lm2
+@@ -0,0 +1,110 @@
++# A sleeping lock, a retained signal and a drain on close. The word and handle
++# belong to the caller. The native pair lasts only from open until destroy.
++immutable:
++    MailGate:
++        flag:
++            closed :int 1073741824
++        gate:
++            users :@int
++            handle :@@
++            return: int
++            open:
++                bytes :size_t Platform\mail_bytes\read()
++                block :@byte (cast: (@byte) Memory\count_size\allocate(1U bytes + 2U * sizeof(int)))
++                if: block = 0
++                    return: 1
++                if: Platform\mail_native\init(block) != 0
++                    Memory\address\free(block)
++                    return: 1
++                handle@ := block
++                Memory\flag_value\release(users 0)
++                return: 0
++            # Registration and the closing cut are totally ordered on one word.
++            # A late entrant must not even read handle. Its increment is undone
++            # on the owner's cell, outside the population the closer drains.
++            enter:
++                if: Platform\mail_word_delta\add(users 1) < 0
++                    Platform\mail_word_delta\add(users -1)
++                    return: 1
++                block :@byte (cast: (@byte) handle@)
++                if: Platform\mail_native\lock(block) != 0
++                    Platform\mail_word_delta\add(users -1)
++                    return: 1
++                if: Memory\flag\acquire(users) < 0
++                    leave()
++                    return: 1
++                return: 0
++            leave:
++                block :@byte (cast: (@byte) handle@)
++                if: Platform\mail_word_delta\add(users -1) < 0
++                    state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                    state[1] := state[1] - 1
++                    if: state[1] = 0
++                        Platform\mail_native\all(block)
++                    ---
++                return: Platform\mail_native\unlock(block)
++            # Only the consumer unpins the lock for work outside it. The entry
++            # stays registered, so close cannot free the handle before leave.
++            unlock:
++                return: Platform\mail_native\unlock((cast: (@byte) handle@))
++            lock:
++                return: Platform\mail_native\lock((cast: (@byte) handle@))
++            signal:
++                block :@byte (cast: (@byte) handle@)
++                state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                if: state[0] != 0
++                    return: 0
++                state[0] := 1
++                return: Platform\mail_native\one(block)
++            # Called with a registered lock. Only the owner closes. Snapshot
++            # everyone before the cut including sleepers and blocked entrants.
++            drain:
++                block :@byte (cast: (@byte) handle@)
++                state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                state[1] := Platform\mail_word_delta\add(users 0 - flag\closed) - 1
++                Platform\mail_native\all(block)
++                while: state[1] != 0
++                    if: Platform\mail_native_until\wait(block Platform\uint64_t\read() + 1000U) != 0
++                        resume()
++                        return: 1
++                return: unlock()
++            # On refusal, publish the intact queue before letting new users in.
++            resume:
++                Platform\mail_word_delta\add(users flag\closed)
++                return: leave()
++            # Called after drain, with no lock held and no other user.
++            destroy:
++                block :@byte (cast: (@byte) handle@)
++                if: Platform\mail_native\destroy(block) != 0
++                    return: 1
++                handle@ := 0
++                Memory\address\free(block)
++                Platform\mail_word_delta\add(users -1)
++                return: 0
++        ---
++        timed:
++            users :@int
++            handle :@@
++            milliseconds :uint
++            return: int
++            # 1 a signal, 0 the deadline, -1 a closed gate or an OS error.
++            wait:
++                until :uint64_t Platform\uint64_t\read() + milliseconds
++                if: MailGate\gate\enter(users handle) != 0
++                    return: -1
++                block :@byte (cast: (@byte) handle@)
++                state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                result :int 0
++                while: state[0] = 0 && Memory\flag\acquire(users) >= 0 && Platform\uint64_t\read() < until
++                    if: Platform\mail_native_until\wait(block until) != 0
++                        result := -1
++                        break
++                if: Memory\flag\acquire(users) < 0
++                    result := -1
++                else:
++                    if: state[0] != 0
++                        state[0] := 0
++                        result := 1
++                    ---
++                MailGate\gate\leave(users handle)
++                return: result
+diff --git a/lmx-dev/kernel-3/kernel/platform.lm2 b/lmx-dev/kernel-3/kernel/platform.lm2
+index 3727564..beedb65 100644
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -551,8 +551,6 @@ immutable:
+             ---
+         os:
+             win:
+-                # THE BELL (dev/k3-actors/fable/WAITING-FOR-A-LETTER-20261223.md): one bit and a way to sleep until it is set or a time comes. It guards no data: who rings makes the
+-                # change first, and who has waited reads the state again. A ring when nobody sleeps is kept, and the next wait returns at once. Here it is an event that resets itself
+                 bell_made:
+                     return: @
+                     open:
+@@ -579,6 +577,49 @@ immutable:
+                             return: 0
+                         return: -1
+                     ---
++                mail_bytes:
++                    return: size_t
++                    read:
++                        return: sizeof(c.SRWLOCK) + sizeof(c.CONDITION_VARIABLE)
++                mail_word_delta:
++                    word :@int
++                    delta :int
++                    return: int
++                    add:
++                        return: (cast: (int) c.InterlockedExchangeAdd((cast: (@c.LONG) word) delta))
++                mail_native:
++                    block :@byte
++                    return: int
++                    init:
++                        c.InitializeSRWLock((cast: (@c.SRWLOCK) block))
++                        c.InitializeConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
++                        return: 0
++                    destroy:
++                        return: 0
++                    lock:
++                        c.AcquireSRWLockExclusive((cast: (@c.SRWLOCK) block))
++                        return: 0
++                    unlock:
++                        c.ReleaseSRWLockExclusive((cast: (@c.SRWLOCK) block))
++                        return: 0
++                    one:
++                        c.WakeConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
++                        return: 0
++                    all:
++                        c.WakeAllConditionVariable((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))))
++                        return: 0
++                mail_native_until:
++                    block :@byte
++                    until :uint64_t
++                    return: int
++                    wait:
++                        now :uint64_t Platform\uint64_t\read()
++                        if: now >= until
++                            return: 0
++                        if: c.SleepConditionVariableSRW((cast: (@c.CONDITION_VARIABLE) (block + sizeof(c.SRWLOCK))) (cast: (@c.SRWLOCK) block) (cast: (c.DWORD) (until - now)) 0U) != 0
++                            return: 0
++                        return: (cast: (int) (c.GetLastError() != c.ERROR_TIMEOUT))
++                    ---
+                 stack_low:
+                     return: uintptr_t
+                     read:
+@@ -994,7 +1035,6 @@ immutable:
+                         return: 92
+                     ---
+                 ---
+-            # macOS has all of `default:` but two calls: what is not written here is default's
+             mac:
+                 bell_made:
+                     return: @
+@@ -1036,6 +1076,26 @@ immutable:
+                         c.pthread_mutex_unlock(lock)
+                         return: answer
+                     ---
++                mail_pair:
++                    block :@byte
++                    return: int
++                    condition:
++                        return: c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) c.NULL)
++                mail_native_until:
++                    block :@byte
++                    until :uint64_t
++                    return: int
++                    wait:
++                        now :uint64_t Platform\uint64_t\read()
++                        if: now >= until
++                            return: 0
++                        left :uint64_t until - now
++                        c.timespec: span := sys.c\zero(c.timespec)
++                        span\tv_sec := (cast: (c.time_t) (left / 1000U))
++                        span\tv_nsec := (cast: (long) ((left % 1000U) * 1000000U))
++                        rc :int c.pthread_cond_timedwait_relative_np((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) (cast: (@c.pthread_mutex_t) block) @span)
++                        return: (cast: (int) (rc != 0 && rc != c.ETIMEDOUT))
++                    ---
+                 stack_low:
+                     return: uintptr_t
+                     read:
+@@ -1125,6 +1185,62 @@ immutable:
+                         c.pthread_mutex_unlock(lock)
+                         return: answer
+                     ---
++                mail_bytes:
++                    return: size_t
++                    read:
++                        return: sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)
++                mail_word_delta:
++                    word :@int
++                    delta :int
++                    return: int
++                    add:
++                        # atomic fetch-add with acquire and release ordering
++                        return: (cast: (int) c.__atomic_fetch_add_4(word (cast: (uint) delta) 4))
++                mail_pair:
++                    block :@byte
++                    return: int
++                    condition:
++                        attributes :c.pthread_condattr_t sys.c\zero(c.pthread_condattr_t)
++                        if: c.pthread_condattr_init(@attributes) != 0
++                            return: 1
++                        rc :int c.pthread_condattr_setclock(@attributes c.CLOCK_MONOTONIC)
++                        if: rc = 0
++                            rc := c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) @attributes)
++                        c.pthread_condattr_destroy(@attributes)
++                        return: rc
++                mail_native:
++                    block :@byte
++                    return: int
++                    init:
++                        if: c.pthread_mutex_init((cast: (@c.pthread_mutex_t) block) c.NULL) != 0
++                            return: 1
++                        if: Platform\mail_pair\condition(block) != 0
++                            c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
++                            return: 1
++                        return: 0
++                    destroy:
++                        if: c.pthread_cond_destroy((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t)))) != 0
++                            return: 1
++                        return: c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
++                    lock:
++                        return: c.pthread_mutex_lock((cast: (@c.pthread_mutex_t) block))
++                    unlock:
++                        return: c.pthread_mutex_unlock((cast: (@c.pthread_mutex_t) block))
++                    one:
++                        return: c.pthread_cond_signal((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
++                    all:
++                        return: c.pthread_cond_broadcast((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
++                mail_native_until:
++                    block :@byte
++                    until :uint64_t
++                    return: int
++                    wait:
++                        c.timespec: stamp := sys.c\zero(c.timespec)
++                        stamp\tv_sec := (cast: (c.time_t) (until / 1000U))
++                        stamp\tv_nsec := (cast: (long) ((until % 1000U) * 1000000U))
++                        rc :int c.pthread_cond_timedwait((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) (cast: (@c.pthread_mutex_t) block) @stamp)
++                        return: (cast: (int) (rc != 0 && rc != c.ETIMEDOUT))
++                    ---
+                 stack_low:
+                     return: uintptr_t
+                     read:
+diff --git a/lmx-dev/kernel-3/tests/bell.lm2 b/lmx-dev/kernel-3/tests/bell.lm2
+index 574ffde..07fa940 100644
+--- a/lmx-dev/kernel-3/tests/bell.lm2
++++ b/lmx-dev/kernel-3/tests/bell.lm2
+@@ -1,37 +1,30 @@
+-include: "<stddef.h>"
+-
+-# Check of the bell of the platform (kernel/platform.lm2; dev/k3-actors/fable/WAITING-FOR-A-LETTER-20261223.md), in one thread of
+-# the machine: a ring before the wait is kept; a wait without a ring ends by its time; two rings are one. A thousand exchanges
+-# between two Threads are the case of the mail, when `post` rings. Each failed check returns its own code.
++# A ring before the wait survives. Two rings are one. Closing prevents re-entry.
+ BellCheck:
+     import: @layout
+     return: int
+     run:
+-        result :int BellCheck\checks\run()
+-        if: result = 0
+-            Platform\text\line("kernel bell: PASS")
+-        return: result
+-    checks:
+-        return: int
+-        run:
+-            bell :@ Platform\bell_made\open()
+-            if: bell = 0
+-                return: 1
+-            if: Platform\bell\ring(bell) != 0
+-                return: 2
+-            if: Platform\bell_waiter\wait(bell 1000U) != 1
+-                return: 3
+-            started :ulong Clock\ulong\now()
+-            if: Platform\bell_waiter\wait(bell 50U) != 0
+-                return: 4
+-            if: Clock\ulong\now() - started < 40U
+-                return: 5
+-            if: Platform\bell\ring(bell) != 0 || Platform\bell\ring(bell) != 0
+-                return: 6
+-            if: Platform\bell_waiter\wait(bell 1000U) != 1
+-                return: 7
+-            if: Platform\bell_waiter\wait(bell 1U) != 0
+-                return: 8
+-            if: Platform\bell\close(bell) != 0
+-                return: 9
+-            return: 0
++        users :int 0
++        bell :@ 0
++        if: MailGate\gate\open(@users @bell) != 0
++            return: 1
++        if: MailGate\gate\enter(@users @bell) != 0 || MailGate\gate\signal(@users @bell) != 0 || MailGate\gate\leave(@users @bell) != 0
++            return: 2
++        if: MailGate\timed\wait(@users @bell 1000U) != 1
++            return: 3
++        started :ulong Clock\ulong\now()
++        if: MailGate\timed\wait(@users @bell 50U) != 0
++            return: 4
++        if: Clock\ulong\now() - started < 40U
++            return: 5
++        if: MailGate\gate\enter(@users @bell) != 0 || MailGate\gate\signal(@users @bell) != 0 || MailGate\gate\signal(@users @bell) != 0 || MailGate\gate\leave(@users @bell) != 0
++            return: 6
++        if: MailGate\timed\wait(@users @bell 1000U) != 1
++            return: 7
++        if: MailGate\timed\wait(@users @bell 1U) != 0
++            return: 8
++        if: MailGate\gate\enter(@users @bell) != 0 || MailGate\gate\drain(@users @bell) != 0 || MailGate\gate\destroy(@users @bell) != 0
++            return: 9
++        if: MailGate\timed\wait(@users @bell 500U) != -1 || bell != 0 || users != 0 - MailGate\flag\closed
++            return: 10
++        Platform\text\line("kernel bell: PASS")
++        return: 0

@@ -106,6 +106,26 @@ def terminal(ui):
     ui.wait('Left-00.txt', 6)
 
 
+def find_tool(ui):
+    # A search result positions the cursor. Only the next Return opens it.
+    ui.event('Tab')
+    ui.event('Alt+Y')
+    ui.wait('Right > Tools', 5)
+    ui.event('Ctrl+G')
+    ui.wait('Find rows', 5)
+    ui.send('кальк\t\r')
+    menu = ui.wait(' 2 / ', 5)
+    assert 'Right > Tools' in menu and ' 2  Калькулятор' in menu, menu
+    assert 'Enter Calculate' not in menu and 'Left-00.txt' in menu, menu
+    ui.event('Return')
+    ui.wait('Enter Calculate', 5)
+    ui.event('Escape')
+    ui.wait(' 2  Калькулятор', 5)
+    ui.event('Escape')
+    ui.wait('Right-00.txt', 5)
+    ui.event('Tab')
+
+
 def exercise(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -119,6 +139,7 @@ def exercise(exe):
         ui = Sdl(str(exe), root)
         try:
             ui.wait('Left-00.txt', 8)
+            find_tool(ui)
             for side in (0, 1):
                 click(ui, side, 'next', upper=True)
                 after = ui.frame()

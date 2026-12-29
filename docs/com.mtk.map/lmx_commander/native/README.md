@@ -393,7 +393,7 @@ TOOL="$TOOL" python3 -B docs/com.mtk.map/http/shared/secure/tests/network.py "$a
 
 ## Проверка
 
-[Один сценарий](check.sh) собирает программу и запускает [десять групп проверок](CHECKS.md). Драйвер ждёт первого экрана до 30 секунд и продолжает сразу после его появления. Для проверки цветов [source_pty.lm2](tests/source_pty.lm2) читает [html/viewer.css](../../../../html/viewer.css) из той же выгрузки.
+[Один сценарий](check.sh) собирает программу и запускает [проверки терминала, IDE и модулей L2](CHECKS.md). Драйвер ждёт первого экрана до 30 секунд и продолжает сразу после его появления. Для проверки цветов [source_pty.lm2](tests/source_pty.lm2) читает [html/viewer.css](../../../../html/viewer.css) из той же выгрузки.
 
 ```sh
 sh "$N/check.sh" "$TOOL"

@@ -24,6 +24,7 @@ sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.st
     "$here/table_panels.lm2" "$here/qr_panels.lm2" "$here/rename_panels.lm2" "$here/pdf_panels.lm2" "$here/audio_panels.lm2" "$here/gps_panels.lm2" "$here/extras.lm2" \
     "$here/chat.lm2" "$here/chat_protocol.lm2" lmx-dev/libraries/check/pty/loopback.lm2 \
     "$here/terminal.lm2" "$here/terminal_edges.lm2" "$here/../typo.lm2" "$here/typo_check.lm2" "$here/source_pty.lm2" "$here/ide.lm2"
+failed=
 for test in "$@"; do
     echo "PTY $test (LMX)"
     run=$(mktemp -d /tmp/lmx.XXXXXXXX)
@@ -31,7 +32,19 @@ for test in "$@"; do
     if [ "$test" = apps ] && [ -n "${CHECK_SILENT:-}" ]; then exe=$CHECK_SILENT; fi
     data=/dev/null
     if [ "$test" = api ]; then data="$here/api.jsonl"; fi
-    CHECK_EXE="$exe" CHECK_WORK="$run" CHECK_CASE="$test" "$out/driver/product/lmx" < "$data"
+    CHECK_EXE="$exe" CHECK_WORK="$run" CHECK_CASE="$test" "$out/driver/product/lmx" < "$data" || {
+        rc=$?
+        echo "FAIL PTY $test (exit $rc)" >&2
+        failed="$failed $test"
+    }
     rm -rf "$run"
     run=
 done
+if [ -n "$failed" ]; then
+    if [ -n "${CHECK_FAILURES:-}" ]; then
+        echo "PTY$failed" >> "$CHECK_FAILURES"
+    else
+        echo "Failed PTY cases:$failed" >&2
+    fi
+    exit 1
+fi

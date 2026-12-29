@@ -1,282 +1,280 @@
-file	line	method	text	top_compared_with	what_is_asked	group_size_same_text
-walk	56	immutable\Walk\arena_to_ref_state\open	state\owner_above_slot := 0	other	unclear	1
-walk	90	immutable\Walk\state_to_int\platforms	if: branch = 0 || branch\parent = 0	0 (no parent)	is it of the top level	1
-walk	117	immutable\Walk\state_to_int\system_method	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1
-walk	119	immutable\Walk\state_to_int\system_method	while: top\parent\parent != 0	root	the root itself	1
-walk	142	immutable\Walk\state_to_int\kernel_method	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1
-walk	144	immutable\Walk\state_to_int\kernel_method	while: top\parent\parent != 0	root	the root itself	1
-walk	321	immutable\Walk\state_to_int\asking	if: state\method != 0 && state\method != state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	337	immutable\Walk\state_to_int\rooted	if: state\method != 0 && state\method != state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	479	immutable\Walk\state_group_name_to_ref_char\sentence	while: top_level\parent != 0	0 (no parent)	is it of the top level	1
-walk	732	immutable\Walk\state_first_second_name_number_to_ref_lmx\counted	while: stands != 0 && stands != here && stands\parent != 0	0 (no parent)	is it of the top level	1
-walk	828	immutable\Walk\state_slot_into_to_ref_lmx_numbered\unfolded	if: Walk\state_slot_into_to_ref_lmx_numbered\method(state slot @holds @number) = 0 || holds = 0 || holds\parent = 0	0 (no parent)	is it of the top level	1
-walk	832	immutable\Walk\state_slot_into_to_ref_lmx_numbered\unfolded	while: top\parent != 0 && top\parent\parent != 0	root	the root itself	1
-walk	1476	immutable\Walk\state_node_out_to_int\reference	owner_above :@KernelLmx Walk\method_group_to_ref_lmx\of(state named_method)\parent	other	unclear	1
-walk	1480	immutable\Walk\state_node_out_to_int\reference	while: owner_above != 0 && (owner_above\parent != 0 || (owner_above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state named_method) = 0 && Walk\state_hol	kernel cell test	is the cell of the kernel	1
-walk	1483	immutable\Walk\state_node_out_to_int\reference	while: hidden_name = 0 || (owner_above = state\code_root && hidden_root = 0)	state\code_root	the root itself	1
-walk	1484	immutable\Walk\state_node_out_to_int\reference	if: owner_above = state\code_root	state\code_root	the root itself	2
-walk	1492	immutable\Walk\state_node_out_to_int\reference	Walk\state_container_cell_size_to_int\before(state owner_above 0 @probe_total)	other	unclear	1
-walk	1496	immutable\Walk\state_node_out_to_int\reference	if: Walk\state_owner_to_int_hidden\taken(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0	other	unclear	1
-walk	1499	immutable\Walk\state_node_out_to_int\reference	if: Walk\state_owner_to_int\needed(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0	other	unclear	1
-walk	1501	immutable\Walk\state_node_out_to_int\reference	if: owner_above = state\code_root	state\code_root	the root itself	2
-walk	1504	immutable\Walk\state_node_out_to_int\reference	owner_above := owner_above\parent	other	unclear	1
-walk	1627	immutable\Walk\state_slot_to_ref_lmx_addressed\method	if: state\named = 1 && found != 0 && found\parent != 0	0 (no parent)	is it of the top level	1
-walk	1630	immutable\Walk\state_slot_to_ref_lmx_addressed\method	while: at < length(found\parent)	other	unclear	1
-walk	1819	immutable\Walk\state_copy_source_to_int\gives	if: holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1
-walk	1894	immutable\Walk\state_copy_source_to_int\imported	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1
-walk	1905	immutable\Walk\state_copy_source_to_int\imported_here	if: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1
-walk	2003	immutable\Walk\state_copy_source_to_int\found	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1
-walk	2167	immutable\Walk\state_into_to_int\find	while: holder != 0 && holder != state\method && holder\parent != 0 && length(holder) = 1U	0 (no parent)	is it of the top level	1
-walk	2233	immutable\Walk\state_into_to_int\find	while: into\hits = 0 && near = 0 && outer != 0 && (outer\parent != 0 || Walk\state_to_int\system_method(state) = 0)	0 (no parent)	is it of the top level	1
-walk	2346	immutable\Walk\state_slot_into_to_int\occurrence	if: into\place = 2 && into\owner != 0 && into\owner\parent != 0	0 (no parent)	is it of the top level	1
-walk	2405	immutable\Walk\state_name_size_to_size_t\earlier	while: held != 0 && held != state\method && held\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) held)))	0 (no parent)	is it of the top level	1
-walk	2783	immutable\Walk\state_holder_cell_to_int\listed	if: method = 0 || method = state\code_root || method\parent = 0	state\code_root	the root itself	1
-walk	2915	immutable\Walk\state_type_to_int\unnamed_result	if: held_owner = 0 || held_owner\parent = 0 || Walk\state_node_root_to_int\kernel_cell(state held_owner) != 0 || Walk\state_group_to_int\declares_result(state held_owner)	kernel cell test	is the cell of the kernel	1
-walk	2917	immutable\Walk\state_type_to_int\unnamed_result	owner_above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) held_owner\parent))	other	unclear	1
-walk	2918	immutable\Walk\state_type_to_int\unnamed_result	return: (cast: (int) (owner_above = 0 || Printer\arena_name_word\equals(arena owner_above "layout") = 0))	other	unclear	1
-walk	2929	immutable\Walk\state_type_to_int\bare	if: owner = 0 || owner\parent = 0 || Walk\state_group_to_int\declares_result(state owner) != 0	0 (no parent)	is it of the top level	1
-walk	3205	immutable\Walk\arena_rooted_to_int	module_level:	top level of the module	is it of the top level (module_level)	1
-walk	3206	immutable\Walk\arena_rooted_to_int\module_level	if: node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1
-walk	3209	immutable\Walk\arena_rooted_to_int\module_level	while: above\parent != 0	0 (no parent)	is it of the top level	1
-walk	3212	immutable\Walk\arena_rooted_to_int\module_level	if: label = 0 && above\parent\parent = 0	0 (no parent)	is it of the top level	1
-walk	3216	immutable\Walk\arena_rooted_to_int\module_level	above := above\parent	other	unclear	1
-walk	3321	immutable\Walk\state_model_to_ref_lmx\of_aim	if: owner = 0 || owner\parent = 0	0 (no parent)	is it of the top level	1
-walk	4495	immutable\Walk\state_model_cell_text_to_int\after_pointer	if: inner = 0 || inner\parent = 0	0 (no parent)	is it of the top level	1
-walk	5782	immutable\Walk\state_reads_to_int\cell	above := above\parent	other	unclear	1
-walk	5946	immutable\Walk\state_node_name_to_int_reads\reaches	above := above\parent	other	unclear	1
-walk	8232	immutable\Walk\arena_holder_to_int\addressed	if: holder\parent != 0	0 (no parent)	is it of the top level	1
-walk	8314	immutable\Walk\state_data_to_ref_lmx\node	if: found = 0 || state\named != 1 || found\parent = 0	0 (no parent)	is it of the top level	1
-walk	8323	immutable\Walk\state_data_to_ref_lmx\node	while: placed < length(found\parent)	other	unclear	1
-walk	9428	immutable\Walk\state_signature_to_int\kept	if: shape\parent != 0 && Walk\state_group_to_int\declares_result(state shape\parent) != 0 && Walk\state_holder_to_int_header\only(state shape) = 0	0 (no parent)	is it of the top level	1
-walk	9951	immutable\Walk\state_word_to_int\declared_anywhere	if: state\code_root != 0 && state\code_root\parent != 0	state\code_root	the root itself	1
-walk	9979	immutable\Walk\state_word_to_int\gathered	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1
-walk	9997	immutable\Walk\state_word_to_int\elsewhere	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	10022	immutable\Walk\state_word_to_int\looked_for	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1
-walk	10026	immutable\Walk\state_word_to_int\looked_for	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1
-walk	10107	immutable\Walk\state_node_to_int\os_level	if: node = 0 || node\parent = 0 || Walk\arena_rooted_to_int\module_level(arena node) != 0	top level of the module	is it of the top level (module_level)	1
-walk	10172	immutable\Walk\state_node_text_to_int\pathed	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1
-walk	10176	immutable\Walk\state_node_text_to_int\pathed	if: node\parent != 0 && (Walk\state_group_text_to_int\chain(state node\parent text) != 0 || LowerOut\text_char_to_int\put(text '\\') != 0)	0 (no parent)	is it of the top level	1
-walk	10276	immutable\Walk\state_node_text_to_int\written	while: owner != 0 && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0	0 (no parent)	is it of the top level	1
-walk	10315	immutable\Walk\state_group_text_to_int\chain	if: group != 0 && (group\parent = 0 || (group = state\code_root && Names\arena_address\lookup(arena (cast: (@) group)) = 0))	state\code_root	the root itself	1
-walk	10318	immutable\Walk\state_group_text_to_int\chain	if: group != 0 && group\parent != 0 && Walk\arena_rooted_to_int\module_level(arena group) != 0	top level of the module	is it of the top level (module_level)	1
-walk	10325	immutable\Walk\state_group_text_to_int\chain	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	top level of the module	is it of the top level (module_level)	1
-walk	12300	immutable\Walk\state_slot_indent_text_to_int\expression	if: wants_return != 0 && !(state\callee != 0 && state\callee\parent != 0 && Walk\state_group_to_int\declares_result(state Walk\method_group_to_ref_lmx\of(state state\call	0 (no parent)	is it of the top level	1
-walk	14908	immutable\Walk\state_slot_indent_text_to_int\view\else	if: viewed = 0 || state\named != 1 || viewed\parent = 0	0 (no parent)	is it of the top level	1
-walk	15317	immutable\Walk\state_text_to_int\graph_names	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1
-walk	15446	immutable\Walk\state_holder_text_to_int\own	if: state\tests_wanted != 0 && holder\parent = 0	0 (no parent)	is it of the top level	1
-walk	15782	immutable\Walk\state_holder_text_to_int\aliases	if: module\parent != 0	0 (no parent)	is it of the top level	1
-walk	15789	immutable\Walk\state_holder_text_to_int\aliases	if: module\parent\parent != 0	root	the root itself	1
-walk	15987	immutable\Walk\state_signature_node_to_int\signature_kept	if: state\c_keys = 0 || node = 0 || node\parent = 0 || NativeThunks\arena_structure_to_size_t\taken(arena node) != 0U	0 (no parent)	is it of the top level	1
-walk	16198	immutable\Walk\state_name_written_to_int\changed	if: state\code_root != 0 && state\code_root\parent = 0 && Walk\state_node_root_to_int\kernel_cell(state state\code_root) = 0	kernel cell test	is the cell of the kernel	1
-walk	16538	immutable\Walk\state_word_to_int_silent\said\else	above := above\parent	other	unclear	1
-walk	16543	immutable\Walk\state_word_to_int_silent\said	if: target\parent != 0 && Unit\state_slot_to_int\holds_method(state (cast: (@@) @target)) = 0 && Walk\state_holder_name_to_ref_lmx\level(state target\parent word) != 0	0 (no parent)	is it of the top level	1
-walk	16848	immutable\Walk\state_table_to_int\scan\else	if: found != 0 && (cast: (@byte) found) = (cast: (@byte) here@) && node\parent != 0 && Walk\arena_group_name_to_int\cut(arena node word) = 0	0 (no parent)	is it of the top level	1
-walk	16854	immutable\Walk\state_table_to_int\scan\else	if: outer != 0 && outer\parent != 0 && (outer\parent\parent = 0 || (outer\parent = state\code_root && Names\arena_address\lookup(arena (cast: (@) state\code_root)) = 0))	state\code_root	the root itself	1
-walk	16858	immutable\Walk\state_table_to_int\scan\else	while: found != 0 && level_node != 0 && level_node != found\parent	other	unclear	1
-walk	16876	immutable\Walk\state_table_to_int\scan	if: placed != 0 || (found != 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner))	0 (no parent)	is it of the top level	1
-walk	16890	immutable\Walk\state_table_to_int\scan	if: stepped = 1 && path_node = 0 && found != 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner)	0 (no parent)	is it of the top level	1
-walk	16909	immutable\Walk\state_table_to_int\scan	above := above\parent	other	unclear	1
-walk	16913	immutable\Walk\state_table_to_int\scan	if: below != 0 && inside = 0 && found != owner && Walk\state_node_root_to_int\kernel_cell(state found) != 0 && Walk\state_node_root_to_int\kernel_cell(state owner) = 0	kernel cell test	is the cell of the kernel	1
-walk	16917	immutable\Walk\state_table_to_int\scan	if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner)	0 (no parent)	is it of the top level	1
-walk	16941	immutable\Walk\state_table_to_int\scan	if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner) && is_group = 0	0 (no parent)	is it of the top level	1
-walk	17583	immutable\Walk\state_owner_cell_names_text_to_int\stepped	if: inner = 0 || inner\parent = 0	0 (no parent)	is it of the top level	1
-walk	18517	immutable\Walk\state_name_cell_owner_to_ref_lmx\bare	if: level != 0 && level\parent != 0	0 (no parent)	is it of the top level	1
-walk	18603	immutable\Walk\state_method_number_to_int\helper	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	18753	immutable\Walk\state_entry_to_int\shaped	if: method = state\code_root || method\parent = 0	state\code_root	the root itself	1
-walk	18818	immutable\Walk\state_module_text_to_int\printed	if: module != 0 && (module\parent = 0 || (module = state\code_root && Names\arena_address\lookup(arena (cast: (@) module)) = 0))	state\code_root	the root itself	1
-walk	18822	immutable\Walk\state_module_text_to_int\printed	if: state\arena\system_end != 0U && module != 0 && module\parent != 0	0 (no parent)	is it of the top level	1
-walk	18824	immutable\Walk\state_module_text_to_int\printed	while: top\parent\parent != 0	root	the root itself	1
-walk	18895	immutable\Walk\state_guard_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	19098	immutable\Walk\state_group_text_to_int_entire\written	while: outcome = 0 && up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state group) = 0 && Walk\s	kernel cell test	is the cell of the kernel	1
-walk	19119	immutable\Walk\state_node_text_to_int_path\written	if: node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1
-walk	19121	immutable\Walk\state_node_text_to_int_path\written	if: node\parent\parent != 0	root	the root itself	1
-walk	19176	immutable\Walk\state_callee_to_int_entered\due	if: state\flat = 0 || callee = 0 || Walk\state_node_root_to_int\kernel_cell(state callee) != 0	kernel cell test	is the cell of the kernel	1
-walk	19182	immutable\Walk\state_callee_to_int_entered\due	while: above != 0 && above\parent != 0	0 (no parent)	is it of the top level	1
-walk	19192	immutable\Walk\state_callee_to_int_entered\due	above := above\parent	other	unclear	1
-walk	19196	immutable\Walk\state_callee_to_int_entered\holds	if: state\flat = 0 || callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	1
-walk	19284	immutable\Walk\state_entry_text_to_int\name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	19315	immutable\Walk\state_entry_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	19581	immutable\Walk\state_holder_size_text_size_to_int\context_taken	while: above != 0 && above\parent != 0 && above != state\code_root	state\code_root	the root itself	1
-walk	19587	immutable\Walk\state_holder_size_text_size_to_int\context_taken	above := above\parent	other	unclear	2
-walk	19634	immutable\Walk\state_holder_size_text_size_to_int\context_taken	above := above\parent	other	unclear	2
-walk	19767	immutable\Walk\state_name_node_size_to_int\supplied_above	while: root\parent != 0	root	the root itself	1
-walk	19924	immutable\Walk\state_node_size_size_to_int_reach\from	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	20073	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: state\calls_alone != 0 && count = 1U && Names\arena_slot\lookup(arena steps) != 0 && node != 0 && node\parent != 0 && Walk\arena_group_name_to_int\cut(arena node Name	0 (no parent)	is it of the top level	1
-walk	20077	immutable\Walk\state_node_ref_size_size_to_int_path\taken	while: nearer = 0 && above != 0 && above\parent != 0 && (above != state\code_root || Names\arena_address\lookup(arena (cast: (@) above)) != 0)	state\code_root	the root itself	1
-walk	20084	immutable\Walk\state_node_ref_size_size_to_int_path\taken	above := above\parent	other	unclear	1
-walk	20109	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: found = 0 || found\parent = 0	0 (no parent)	is it of the top level	1
-walk	20119	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: state\calls_alone != 0 && (found\parent\parent = 0 || (found\parent = state\code_root && Names\arena_address\lookup(arena (cast: (@) state\code_root)) = 0))	state\code_root	the root itself	1
-walk	20134	immutable\Walk\state_node_text_size_to_int_generic\unseen	while: around != 0 && around\parent != 0	0 (no parent)	is it of the top level	1
-walk	20265	immutable\Walk\state_size_to_int_info\expand	while: flag = 3U && around != 0 && around\parent != 0	0 (no parent)	is it of the top level	1
-walk	20604	immutable\Walk\state_slot_name_to_int_array\read_only	while: root\parent != 0	root	the root itself	1
-walk	20613	immutable\Walk\state_slot_name_to_int_array\read_only	if: Walk\state_node_root_to_int\kernel_cell(state state\method) = 0	kernel cell test	is the cell of the kernel	1
-walk	21082	immutable\Walk\state_group_text_to_int_arrays\named	while: up != 0 && (up\parent != 0 || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state group) = 0 && Walk\state_root_place_to_size_t\next(state 0U) !	kernel cell test	is the cell of the kernel	1
-walk	22568	immutable\Walk\state_type_to_ref_lmx_signature\shape	if: node\parent != 0 && Walk\state_group_to_int\declares_result(state node\parent) != 0 && Walk\state_holder_to_int_header\only(state node) = 0	0 (no parent)	is it of the top level	1
-walk	22709	immutable\Walk\state_signature_value_to_int\satisfied	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1
-walk	22734	immutable\Walk\state_slot_to_ref_lmx_signature\addressed	if: method = 0 || method\parent = 0 || Walk\state_slot_to_int\callable(state (cast: (@@) @method)) = 0	0 (no parent)	is it of the top level	1
-walk	23148	immutable\Walk\state_slot_out_to_int\word	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0	0 (no parent)	is it of the top level	1
-walk	23153	immutable\Walk\state_slot_out_to_int\word	if: owner != 0 && owner\parent = 0	0 (no parent)	is it of the top level	1
-walk	23911	immutable\Walk\state_slot_out_to_int\path	while: held_in = 0 && out\container != 0 && out\container\parent != 0	0 (no parent)	is it of the top level	1
-walk	24457	immutable\Walk\state_slot_name_to_ref_lmx\exposed	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1
-walk	25800	immutable\Walk\state_taker_indent_text_to_int_finally\passed	if: taker = 0 || taker\parent = 0	0 (no parent)	is it of the top level	1
-walk	25802	immutable\Walk\state_taker_indent_text_to_int_finally\passed	home :@KernelLmx taker\parent\parent	0 (no parent)	is it of the top level	1
-walk	25893	immutable\Walk\state_slot_indent_text_to_int_finally\scoped	if: Walk\state_node_root_to_int\kernel_cell(state state\method) = 0 && at + 1U < length(code)	kernel cell test	is the cell of the kernel	1
-walk	26125	immutable\Walk\state_slot_indent_text_to_int_piece\statement	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	26325	immutable\Walk\state_slot_indent_text_to_int_piece\statement	if: piece_written != 0 && piece_written\parent != 0	0 (no parent)	is it of the top level	1
-walk	27216	immutable\Walk\state_holder_name_own_to_int\doubled	if: holder = 0 || holder\parent = 0 || own = 0	0 (no parent)	is it of the top level	1
-walk	27229	immutable\Walk\state_holder_name_own_to_int\doubled_found	while: level != 0 && level\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) level))) != 0	0 (no parent)	is it of the top level	1
-walk	27344	immutable\Walk\state_holder_name_to_ref_lmx\level	if: first != 0 && (state\named > 1 || state\twice != 0) && holder\parent = 0 && state\arena\system_end != 0U && state\method != 0 && Walk\state_to_int\system_method(state	0 (no parent)	is it of the top level	1
-walk	27349	immutable\Walk\state_holder_name_to_ref_lmx\level	if: (state\named > 1 || state\twice != 0) && holder\parent = 0 && state\arena\system_end != 0U	0 (no parent)	is it of the top level	1
-walk	27357	immutable\Walk\state_holder_name_to_ref_lmx\level	if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method 	0 (no parent)	is it of the top level	1
-walk	27487	immutable\Walk\state_auto_to_ref_lmx\of_group	while: holder != 0 && holder\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) holder))) != 0	0 (no parent)	is it of the top level	1
-walk	28061	immutable\Walk\state_root_own_to_ref_lmx\structure	if: state\method != 0 && state\method\parent = 0 && state\list = root && state\index < state\arena\system_end	root	the root itself	1
-walk	28090	immutable\Walk\state_kernel_word_to_int\hides	if: Walk\state_to_int\system_method(state) != 0 || (top\parent = 0 && state\index < state\arena\system_end)	0 (no parent)	is it of the top level	1
-walk	28092	immutable\Walk\state_kernel_word_to_int\hides	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	28109	immutable\Walk\state_kernel_to_int\holds	while: top\parent != 0 && top\parent != root	root	the root itself	1
-walk	28395	immutable\Walk\state_name_to_int_move\kernels	above := above\parent	other	unclear	1
-walk	28635	immutable\Walk\state_name_to_ref_lmx\connected	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	28747	immutable\Walk\state_name_to_ref_lmx\typedef	if: state\alias_owner\parent != 0	0 (no parent)	is it of the top level	1
-walk	28892	immutable\Walk\state_name_to_ref_lmx\aliased	if: registry_at = 0U && holder\parent != 0	0 (no parent)	is it of the top level	1
-walk	28976	immutable\Walk\state_sys_to_ref_lmx\method	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	29301	immutable\Walk\state_text_to_ref_lmx\owner_step	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	29306	immutable\Walk\state_text_to_ref_lmx\owner_step	state\owner_above_slot := 0	other	unclear	1
-walk	29592	immutable\Walk\state_text_text_to_ref_lmx\library	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	29619	immutable\Walk\state_text_text_text_to_ref_lmx\library	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	29799	immutable\Walk\state_node_to_int_kernel\within	if: state\kept_items = 0U || node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1
-walk	29802	immutable\Walk\state_node_to_int_kernel\within	while: item\parent\parent != 0	root	the root itself	1
-walk	29806	immutable\Walk\state_node_to_int_kernel\within	while: at < state\kept_items && at < length(item\parent)	other	unclear	1
-walk	29879	immutable\Walk\state_node_to_int_referred\read	while: root\parent != 0	root	the root itself	1
-walk	30089	immutable\Walk\state_owner_to_int_doubtful\inside	above := above\parent	other	unclear	1
-walk	30139	immutable\Walk\state_owner_to_int_hidden\passed	if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @reading)) = 0 && (reading\parent != owner || (owner\parent != 0 && (owner != state\code_root || Names\arena_add	state\code_root	the root itself	1
-walk	30398	immutable\Walk\state_slot_to_ref_lmx_label\nameless	if: Printer\arena_place\field(arena slot) != Printer\field\frame || head = 0 || Printer\arena_name\composite(arena head) != 0 || holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1
-walk	30429	immutable\Walk\state_slot_to_ref_lmx_label\until_body	if: Printer\arena_place\field(arena slot) != Printer\field\frame || holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1
-walk	30456	immutable\Walk\state_from_code_slot_name_to_int_label\declared	if: level\parent = 0	0 (no parent)	is it of the top level	1
-walk	30469	immutable\Walk\state_from_code_slot_name_to_int_label\declared	while: answer = 0 && level != 0 && level\parent != 0	0 (no parent)	is it of the top level	1
-walk	30508	immutable\Walk\state_region_to_ref_lmx_label\of	if: region = 0 || region = state\method || region\parent = 0	0 (no parent)	is it of the top level	1
-walk	30518	immutable\Walk\state_region_to_ref_lmx_label\of	if: holder = state\method || holder\parent = 0 || length(holder) != 1U	0 (no parent)	is it of the top level	1
-walk	30533	immutable\Walk\state_region_to_int_label\loop	if: region = 0 || region\parent = 0	0 (no parent)	is it of the top level	1
-walk	30828	immutable\Walk\state_slot_indent_text_to_int_yield\written	if: owning\parent = 0	0 (no parent)	is it of the top level	1
-walk	30950	immutable\Walk\state_slot_indent_text_to_int_yield\written	if: met\place = 1 && met\owner != 0 && met\owner != state\method && met\owner\parent != 0	0 (no parent)	is it of the top level	1
-walk	31319	immutable\Walk\state_stage_to_ref_char_yield\unwritten	if: owning\parent = 0	0 (no parent)	is it of the top level	1
-walk	31373	immutable\Walk\state_stage_to_ref_char_yield\unwritten	if: met\place = 1 && met\owner != 0 && met\owner != state\method && met\owner\parent != 0	0 (no parent)	is it of the top level	1
-walk	31398	immutable\Walk\state_whole_to_int\loop	if: state\method = 0 || state\method\parent = 0 || state\list != state\method || length(state\method) < 2U	0 (no parent)	is it of the top level	1
-walk	31471	immutable\Walk\state_door_to_ref_lmx\layout	while: root\parent != 0	root	the root itself	1
-walk	31658	immutable\Walk\state_language_to_ref_lmx\described	if: top\parent = 0	0 (no parent)	is it of the top level	1
-walk	31660	immutable\Walk\state_language_to_ref_lmx\described	while: top\parent\parent != 0	root	the root itself	1
-walk	31797	immutable\Walk\state_dotted_to_int\valued	while: top\parent != 0	0 (no parent)	is it of the top level	1
-walk	32625	immutable\Walk\state_step_out_to_int\advance	if: state\method != 0 && state\method\parent != 0 && Walk\state_into_to_int\find(state @rooted) = 1 && rooted\owner != 0 && rooted\owner\parent = 0 && rooted\owner != sta	0 (no parent)	is it of the top level	1
-walk	33277	immutable\Walk\state_root_places_to_int\opened	if: state\method = 0 || state\method\parent = 0 || state\head_places = 0 || state\head_places\count = 0U	0 (no parent)	is it of the top level	1
-walk	33280	immutable\Walk\state_root_places_to_int\opened	while: root\parent != 0	root	the root itself	1
-walk	33320	immutable\Walk\state_met_text_to_int\spot	while: owner != 0 && owner != state\group && owner != state\copy_owner && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena	0 (no parent)	is it of the top level	1
-walk	33338	immutable\Walk\state_met_text_to_int\spot	if: state\flat != 0 && ((owner != state\group && owner\parent = 0 && (owner != state\code_root || met\cell = 0 || Walk\state_name_written_to_int\changed(state state\wante	state\code_root	the root itself	1
-walk	33351	immutable\Walk\state_met_text_to_int\spot	if: copied_place = 0 && state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0 && Walk\arena_type_to_int\pointer(arena met\type) !	0 (no parent)	is it of the top level	1
-walk	33355	immutable\Walk\state_met_text_to_int\spot	if: copied_place = 0 && state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0	0 (no parent)	is it of the top level	1
-walk	35339	immutable\Walk\state_slot_text_to_int\chosen_occurrence	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) owner	0 (no parent)	is it of the top level	1
-walk	35343	immutable\Walk\state_slot_text_to_int\chosen_occurrence	above := above\parent	other	unclear	1
-walk	36567	immutable\Walk\state_slot_text_to_int\call_text	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	36789	immutable\Walk\state_slot_text_to_int\call_text\else	if: state\guard_callee = 0 && state\callee != 0 && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_callee_to_int_entered\holds(state Walk\me	kernel cell test	is the cell of the kernel	1
-walk	36954	immutable\Walk\state_slot_text_to_int\path_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	37023	immutable\Walk\state_slot_text_to_int\emit	if: saved = 0 || saved\parent = 0	0 (no parent)	is it of the top level	1
-walk	37108	immutable\Walk\state_slot_text_to_int\input_named	if: Walk\state_node_root_to_int\kernel_cell(state callee) = 0	kernel cell test	is the cell of the kernel	1
-walk	37437	immutable\Walk\state_slot_text_to_int\hidden	while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_root_place_to_size_t\	kernel cell test	is the cell of the kernel	1
-walk	37446	immutable\Walk\state_slot_text_to_int\hidden	above := above\parent	other	unclear	2
-walk	37704	immutable\Walk\state_slot_text_to_int\hidden	above := above\parent	other	unclear	2
-walk	38136	immutable\Walk\state_slot_text_to_int\typed	if: as_statement = 0 && state\callee != 0 && state\callee\parent != 0 && ((state\callee\parent = state\code_root && Names\arena_address\lookup(state\arena (cast: (@) stat	state\code_root	the root itself	1
-walk	38835	immutable\Walk\state_slot_binding_text_to_int\bind_write	if: of_sys = 0 && group != 0 && group\parent != 0	0 (no parent)	is it of the top level	1
-walk	39168	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) decla	0 (no parent)	is it of the top level	1
-walk	39182	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	if: active = 0 && hidden = 0 && sames <= 1U && state\flat != 0 && state\group != 0 && state\group != group && (group\parent = 0 || (group = state\code_root && Names\arena	state\code_root	the root itself	1
-walk	39354	immutable\Walk\state_slot_member_to_int\kernel_member	if: state\method = 0 || Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	39370	immutable\Walk\state_slot_member_to_int\kernel_member	record := (cast: (int) (model = 0 || Walk\state_node_root_to_int\kernel_cell(state model) != 0))	kernel cell test	is the cell of the kernel	1
-walk	39381	immutable\Walk\state_node_root_to_int	kernel_cell:	kernel cell test	is the cell of the kernel	1
-walk	39383	immutable\Walk\state_node_root_to_int\kernel_cell	if: arena\kernel_end = 0U || node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1
-walk	39386	immutable\Walk\state_node_root_to_int\kernel_cell	while: top\parent\parent != 0	root	the root itself	1
-walk	39517	immutable\Walk\state_node_to_ref_char\c_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-walk	39533	immutable\Walk\state_step_to_size_t\written	if: holder != 0 && holder\parent = 0	0 (no parent)	is it of the top level	1
-walk	39586	immutable\Walk\state_owner_text_to_int\graph_node	while: climb != 0 && climb\parent != 0	0 (no parent)	is it of the top level	1
-walk	39888	immutable\Walk\state_owner_leaf_text_to_int\graph_place	while: climb != 0 && climb\parent != 0	0 (no parent)	is it of the top level	1
-walk	40332	immutable\Walk\state_callee_to_int\guarded	if: callee = 0 || state\method = 0 || state\method = state\code_root || Walk\state_node_root_to_int\kernel_cell(state state\method) != 0 || Walk\state_node_root_to_int\ke	kernel cell test	is the cell of the kernel	1
-walk	40365	immutable\Walk\state_failing_text_to_int\opened	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	40378	immutable\Walk\state_failing_text_to_int\closed	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	40390	immutable\Walk\state_raising_to_int\argument	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1
-walk	42117	immutable\Walk\state_node_kernel_to_int\of_the_kernel	if: state\code_root = 0 || state\code_root\parent = 0 || arena\kernel_end = 0U || node = 0 || node\parent = 0	state\code_root	the root itself	1
-walk	42120	immutable\Walk\state_node_kernel_to_int\of_the_kernel	while: top\parent != 0 && top\parent\parent != 0	root	the root itself	1
-walk	42218	immutable\Walk\state_owner_text_size_to_int\based	while: start != 0 && start\parent != 0	0 (no parent)	is it of the top level	1
-walk	42222	immutable\Walk\state_owner_text_size_to_int\based	while: common != 0 && common\parent != 0	0 (no parent)	is it of the top level	1
-walk	42243	immutable\Walk\state_owner_text_size_to_int\based	while: above != 0 && above\parent != 0	0 (no parent)	is it of the top level	1
-walk	42245	immutable\Walk\state_owner_text_size_to_int\based	above := above\parent	other	unclear	1
-walk	42259	immutable\Walk\state_owner_text_size_to_int\based	above_call :@KernelLmx Walk\state_text_to_ref_lmx\owner_step(state "owner_above_to_ref" @(state\owner_above_slot))	other	unclear	1
-walk	42301	immutable\Walk\state_owner_mark_to_int\written	if: in_view = 0 && state\starting != 0 && state\own_start != 0 && Walk\state_node_root_to_int\kernel_cell(state callee) != 0	kernel cell test	is the cell of the kernel	1
-walk	42373	immutable\Walk\state_owner_text_text_to_int\graph_owner	if: above\parent = 0 && Walk\state_node_kernel_to_int\of_the_kernel(state owner) != 0	0 (no parent)	is it of the top level	1
-walk	43615	immutable\Walk\state_slot_serial_answer_indent_text_to_int\row	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1
-unit	73	immutable\Unit\arena_entries_methods_tests_lines_to_ref_state\ready	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1
-unit	89	immutable\Unit\arena_entries_methods_tests_lines_to_ref_state\ready	if: arena\kernel_end != 0U && top\parent = 0 && arena\kernel_end <= length(top)	0 (no parent)	is it of the top level	1
-unit	412	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	above := above\parent	other	unclear	1
-unit	737	immutable\Unit\arena_state_to_int_waiting\recorded	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-unit	973	immutable\Unit\state_root_key_to_int\from	if: (state\code_root = 0 || state\code_root\parent = 0) && Unit\arena_root_to_int\machine(arena root) != 0	state\code_root	the root itself	1
-unit	993	immutable\Unit\state_root_key_to_int\from	if: state\r0 != 0 && (state\code_root = 0 || state\code_root\parent = 0)	state\code_root	the root itself	1
-unit	1014	immutable\Unit\state_root_key_to_int\from	if: state\code_root\parent != 0	state\code_root	the root itself	1
-unit	1289	immutable\Unit\state_root_key_to_int\from	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1
-unit	1313	immutable\Unit\state_root_key_to_int\from	if: group\parent = 0 || (group = state\code_root && Names\arena_address\lookup(arena (cast: (@) group)) = 0)	state\code_root	the root itself	1
-unit	1525	immutable\Unit\arena_lmx_to_ref_lmx\os_branch	while: at != 0 && at\parent != 0	0 (no parent)	is it of the top level	1
-unit	1543	immutable\Unit\arena_lmx_to_ref_lmx\stranger	if: branch = 0 || branch\parent = 0	0 (no parent)	is it of the top level	1
-unit	1565	immutable\Unit\arena_node_branch_to_ref_lmx\variant	if: branch = 0 || branch\parent = 0 || node\parent = 0 || wanted = 0 || (cast: (@byte) node) = (cast: (@byte) branch)	0 (no parent)	is it of the top level	1
-unit	1599	immutable\Unit\state_node_to_int\selected	above := above\parent	other	unclear	1
-unit	1609	immutable\Unit\state_node_to_int\written	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1
-unit	1727	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1
-unit	1738	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0	top level of the module	is it of the top level (module_level)	1
-unit	1777	immutable\Unit\state_text_to_int\native_names	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1
-unit	1816	immutable\Unit\state_to_int_keys\keyed	while: root != 0 && root\parent != 0	root	the root itself	1
-unit	1842	immutable\Unit\state_to_int_keys\keyed	if: group = 0 || bound != 0 || Walk\state_node_root_to_int\kernel_cell(state node) != 0 || Walk\state_auto_to_ref_lmx\of_group(state group) != 0	kernel cell test	is the cell of the kernel	1
-unit	1882	immutable\Unit\state_node_to_int_header\given	while: holder != 0 && holder\parent != 0	0 (no parent)	is it of the top level	1
-unit	1898	immutable\Unit\state_node_to_int_header\given	above := above\parent	other	unclear	1
-unit	2254	immutable\Unit\state_holder_key_to_int\data	while: up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state holder) = 0 && Walk\state_root_plac	kernel cell test	is the cell of the kernel	1
-unit	2357	immutable\Unit\state_holder_to_int\depth	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	top level of the module	is it of the top level (module_level)	1
-unit	2559	immutable\Unit\state_asks_to_int\judged	kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))	kernel cell test	is the cell of the kernel	1
-unit	2675	immutable\Unit\state_to_int_fields\listed	while: program_top != 0 && program_top\parent != 0	0 (no parent)	is it of the top level	1
-unit	2683	immutable\Unit\state_to_int_fields\listed	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1
-unit	2692	immutable\Unit\state_to_int_fields\listed	if: out = 0 && one != 0 && (Walk\state_auto_to_ref_lmx\kept(state one) != 0 || (one\parent != 0 && Walk\state_auto_to_ref_lmx\kept(state one\parent) != 0))	0 (no parent)	is it of the top level	1
-interpreter	601	immutable\Interpreter\state_name_asked_met_to_int\near	while: up != 0 && up\parent != 0 && told = 0	0 (no parent)	is it of the top level	1
-interpreter	785	immutable\Interpreter\state_group_to_ref_InterpreterFrame\owning	above := above\parent	other	unclear	1
-interpreter	1161	immutable\Interpreter\state_type_to_ref_lmx_record\registered	if: owner = 0 || owner\parent = 0 || length(owner) = 0U	0 (no parent)	is it of the top level	1
-interpreter	1351	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	if: of_sys = 0 && callee\parent != 0 && callee\parent\parent != 0	root	the root itself	1
-interpreter	1352	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	around_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent\parent))	0 (no parent)	is it of the top level	1
-interpreter	1359	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	while: m < length(callee\parent)	other	unclear	1
-interpreter	1664	immutable\Interpreter\state_holder_last_to_int\called\else	if: (callee = 0 || callee\parent = 0) && length((cast: (@KernelLmx) steps[last])) = 0U	0 (no parent)	is it of the top level	1
-interpreter	1674	immutable\Interpreter\state_holder_last_to_int\called\else	if: held_target != 0 && held_target\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	1677	immutable\Interpreter\state_holder_last_to_int\called	if: (callee = 0 || callee\parent = 0) && Walk\arena_group_name_to_int\cut(state\arena state\frame\group Names\arena_slot\lookup(arena steps)) != 0	0 (no parent)	is it of the top level	1
-interpreter	1679	immutable\Interpreter\state_holder_last_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	1
-interpreter	2830	immutable\Interpreter\state_name_to_ref_lmx\own	while: root\parent != 0	root	the root itself	1
-interpreter	3051	immutable\Interpreter\state_type_type_to_int\passes	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1
-interpreter	3318	immutable\Interpreter\state_slot_to_ref_lmx\resulting	if: callee\parent = 0	0 (no parent)	is it of the top level	1
-interpreter	4564	immutable\Interpreter\state_slot_to_int_call\material	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1
-interpreter	5269	immutable\Interpreter\frame_top_to_int\owned	while: at != 0 && at\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	5904	immutable\Interpreter\state_slot_to_int\found_index	if: parent = 0	0 (no parent)	is it of the top level	1
-interpreter	5910	immutable\Interpreter\state_slot_to_int\found_index	while: at < length(parent)	other	unclear	1
-interpreter	7525	immutable\Interpreter\state_slot_to_int\called	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7543	immutable\Interpreter\state_slot_to_int\called\else	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7584	immutable\Interpreter\state_slot_to_int\called	if: written_target != 0 && written_target\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7593	immutable\Interpreter\state_slot_to_int\called	if: supplied_target != 0 && supplied_target\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7634	immutable\Interpreter\state_slot_to_int\called	if: bare_target != 0 && bare_target\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7658	immutable\Interpreter\state_slot_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	2
-interpreter	7668	immutable\Interpreter\state_slot_to_int\called	if: valued_target != 0 && valued_target\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	7690	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "sys.name") != 0 && length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) 	0 (no parent)	is it of the top level	1
-interpreter	7701	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "linear") != 0 && length(holder) = 1U	0 (no parent)	is it of the top level	1
-interpreter	7716	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Walk\arena_group_name_to_int\cut(state\arena state\frame\group word) != 0	0 (no parent)	is it of the top level	1
-interpreter	7722	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && first_doubled != 0	0 (no parent)	is it of the top level	1
-interpreter	7724	immutable\Interpreter\state_slot_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	2
-interpreter	9149	immutable\Interpreter\state_slot_to_int\eached\else	while: leading != 0 && leading\parent != holder	other	unclear	1
-interpreter	10292	immutable\Interpreter\state_structure_to_int\step_list\else	while: leading != 0 && leading\parent != code	other	unclear	1
-interpreter	10838	immutable\Interpreter\state_group_same_from_count_to_int\described	state\root_procedure := (cast: (int) (group\parent = 0 || Names\arena_address\lookup(arena (cast: (@) group)) = 0))	0 (no parent)	is it of the top level	1
-interpreter	11319	immutable\Interpreter\state_slot_same_position_from_count_to_int\filled\else	if: same = 0 && name != 0 && state\frame\caller != 0 && state\frame\group != 0 && (state\frame\group\parent = 0 || Names\arena_address\lookup(arena (cast: (@) state\frame	0 (no parent)	is it of the top level	1
-interpreter	11645	immutable\Interpreter\state_slot_name_seen_to_int\reads	if: callee != 0 && callee\parent != 0 && AddressTable\table_address\find(seen (cast: (@) callee)) < 0	0 (no parent)	is it of the top level	1
-interpreter	12119	immutable\Interpreter\state_group_slot_label_to_int\nearer	above := above\parent	other	unclear	1
-interpreter	12304	immutable\Interpreter\state_group_method_to_ref_InterpreterHead\found	if: method\parent != 0 && Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0	0 (no parent)	is it of the top level	1
-interpreter	12310	immutable\Interpreter\state_group_method_to_ref_InterpreterHead\found	if: method\parent != 0 && Interpreter\state_group_method_head_to_int\below(state group method head) != 0	0 (no parent)	is it of the top level	1
-interpreter	12485	immutable\Interpreter\state_group_method_head_to_int\below	while: failed = 0 && here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	12740	immutable\Interpreter\state_group_method_code_head_to_int\gathered	while: level != 0 && level\parent != 0 && given_kind = 0	0 (no parent)	is it of the top level	1
-interpreter	13018	immutable\Interpreter\state_group_method_from_count_to_int\entered	frame\rooted := (cast: (int) (method\parent = 0))	0 (no parent)	is it of the top level	1
-interpreter	13161	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: state\own_top != 0 && state\own_top\parent != 0	0 (no parent)	is it of the top level	1
-interpreter	13242	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: asked_root\parent != 0 && Names\arena_address\lookup(arena (cast: (@) asked_root)) != 0	0 (no parent)	is it of the top level	1
-interpreter	13246	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	if: arena\kernel_end != 0U && asked_root\parent = 0 && arena\kernel_end <= length(asked_root)	0 (no parent)	is it of the top level	1
-# ОБРАЗЕЦ ЧЕРНОВИКА: строки ниже — СЧЁТ/ПОДСКАЗКА; «what_is_asked» — грубая классификация по тексту строки, не проверена по смыслу.
-# Третий вид (обход ВСЕХ ячеек корня, без вердикта): 100 строк в C:/Users/mtkra/AppData/Local/Temp/claude/s/427285794013/scratchpad/cells232.tsv (локально); в этой таблице не включены.
+file	line	method	text	top_compared_with	what_is_asked	group_size_same_text	shape	verified
+walk	56	immutable\Walk\arena_to_ref_state\open	state\owner_above_slot := 0	other	unclear	1	other	do_not_touch
+walk	90	immutable\Walk\state_to_int\platforms	if: branch = 0 || branch\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	117	immutable\Walk\state_to_int\system_method	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	119	immutable\Walk\state_to_int\system_method	while: top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	142	immutable\Walk\state_to_int\kernel_method	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	144	immutable\Walk\state_to_int\kernel_method	while: top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	321	immutable\Walk\state_to_int\asking	if: state\method != 0 && state\method != state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	code_root_compare	do_not_touch
+walk	337	immutable\Walk\state_to_int\rooted	if: state\method != 0 && state\method != state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	code_root_compare	do_not_touch
+walk	479	immutable\Walk\state_group_name_to_ref_char\sentence	while: top_level\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	732	immutable\Walk\state_first_second_name_number_to_ref_lmx\counted	while: stands != 0 && stands != here && stands\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	828	immutable\Walk\state_slot_into_to_ref_lmx_numbered\unfolded	if: Walk\state_slot_into_to_ref_lmx_numbered\method(state slot @holds @number) = 0 || holds = 0 || holds\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	832	immutable\Walk\state_slot_into_to_ref_lmx_numbered\unfolded	while: top\parent != 0 && top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	1476	immutable\Walk\state_node_out_to_int\reference	owner_above :@KernelLmx Walk\method_group_to_ref_lmx\of(state named_method)\parent	other	unclear	1	other	do_not_touch
+walk	1480	immutable\Walk\state_node_out_to_int\reference	while: owner_above != 0 && (owner_above\parent != 0 || (owner_above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state named_method) = 0 && Walk\state_hol	kernel cell test	is the cell of the kernel	1	loop_up_to_top	do_not_touch
+walk	1483	immutable\Walk\state_node_out_to_int\reference	while: hidden_name = 0 || (owner_above = state\code_root && hidden_root = 0)	state\code_root	the root itself	1	code_root_compare	unclear
+walk	1484	immutable\Walk\state_node_out_to_int\reference	if: owner_above = state\code_root	state\code_root	the root itself	2	code_root_compare	unclear
+walk	1492	immutable\Walk\state_node_out_to_int\reference	Walk\state_container_cell_size_to_int\before(state owner_above 0 @probe_total)	other	unclear	1	other	do_not_touch
+walk	1496	immutable\Walk\state_node_out_to_int\reference	if: Walk\state_owner_to_int_hidden\taken(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0	other	unclear	1	other	do_not_touch
+walk	1499	immutable\Walk\state_node_out_to_int\reference	if: Walk\state_owner_to_int\needed(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0	other	unclear	1	other	do_not_touch
+walk	1501	immutable\Walk\state_node_out_to_int\reference	if: owner_above = state\code_root	state\code_root	the root itself	2	code_root_compare	unclear
+walk	1504	immutable\Walk\state_node_out_to_int\reference	owner_above := owner_above\parent	other	unclear	1	other	do_not_touch
+walk	1627	immutable\Walk\state_slot_to_ref_lmx_addressed\method	if: state\named = 1 && found != 0 && found\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	1630	immutable\Walk\state_slot_to_ref_lmx_addressed\method	while: at < length(found\parent)	other	unclear	1	other	do_not_touch
+walk	1819	immutable\Walk\state_copy_source_to_int\gives	if: holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	1894	immutable\Walk\state_copy_source_to_int\imported	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	1905	immutable\Walk\state_copy_source_to_int\imported_here	if: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	2003	immutable\Walk\state_copy_source_to_int\found	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	2167	immutable\Walk\state_into_to_int\find	while: holder != 0 && holder != state\method && holder\parent != 0 && length(holder) = 1U	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	2233	immutable\Walk\state_into_to_int\find	while: into\hits = 0 && near = 0 && outer != 0 && (outer\parent != 0 || Walk\state_to_int\system_method(state) = 0)	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	2346	immutable\Walk\state_slot_into_to_int\occurrence	if: into\place = 2 && into\owner != 0 && into\owner\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	2405	immutable\Walk\state_name_size_to_size_t\earlier	while: held != 0 && held != state\method && held\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) held)))	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	2783	immutable\Walk\state_holder_cell_to_int\listed	if: method = 0 || method = state\code_root || method\parent = 0	state\code_root	the root itself	1	B_parent_is_root	no
+walk	2915	immutable\Walk\state_type_to_int\unnamed_result	if: held_owner = 0 || held_owner\parent = 0 || Walk\state_node_root_to_int\kernel_cell(state held_owner) != 0 || Walk\state_group_to_int\declares_result(state held_owner)	kernel cell test	is the cell of the kernel	1	A_cell_is_root	do_not_touch
+walk	2917	immutable\Walk\state_type_to_int\unnamed_result	owner_above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) held_owner\parent))	other	unclear	1	other	do_not_touch
+walk	2918	immutable\Walk\state_type_to_int\unnamed_result	return: (cast: (int) (owner_above = 0 || Printer\arena_name_word\equals(arena owner_above "layout") = 0))	other	unclear	1	other	do_not_touch
+walk	2929	immutable\Walk\state_type_to_int\bare	if: owner = 0 || owner\parent = 0 || Walk\state_group_to_int\declares_result(state owner) != 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	3205	immutable\Walk\arena_rooted_to_int	module_level:	top level of the module	is it of the top level (module_level)	1	module_level_test	unclear
+walk	3206	immutable\Walk\arena_rooted_to_int\module_level	if: node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	3209	immutable\Walk\arena_rooted_to_int\module_level	while: above\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	3212	immutable\Walk\arena_rooted_to_int\module_level	if: label = 0 && above\parent\parent = 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	3216	immutable\Walk\arena_rooted_to_int\module_level	above := above\parent	other	unclear	1	other	do_not_touch
+walk	3321	immutable\Walk\state_model_to_ref_lmx\of_aim	if: owner = 0 || owner\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	4495	immutable\Walk\state_model_cell_text_to_int\after_pointer	if: inner = 0 || inner\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	5782	immutable\Walk\state_reads_to_int\cell	above := above\parent	other	unclear	1	other	do_not_touch
+walk	5946	immutable\Walk\state_node_name_to_int_reads\reaches	above := above\parent	other	unclear	1	other	do_not_touch
+walk	8232	immutable\Walk\arena_holder_to_int\addressed	if: holder\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	8314	immutable\Walk\state_data_to_ref_lmx\node	if: found = 0 || state\named != 1 || found\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	8323	immutable\Walk\state_data_to_ref_lmx\node	while: placed < length(found\parent)	other	unclear	1	other	do_not_touch
+walk	9428	immutable\Walk\state_signature_to_int\kept	if: shape\parent != 0 && Walk\state_group_to_int\declares_result(state shape\parent) != 0 && Walk\state_holder_to_int_header\only(state shape) = 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	9951	immutable\Walk\state_word_to_int\declared_anywhere	if: state\code_root != 0 && state\code_root\parent != 0	state\code_root	the root itself	1	code_root_compare	unclear
+walk	9979	immutable\Walk\state_word_to_int\gathered	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	9997	immutable\Walk\state_word_to_int\elsewhere	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	10022	immutable\Walk\state_word_to_int\looked_for	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	10026	immutable\Walk\state_word_to_int\looked_for	if: top = 0 || top\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	10107	immutable\Walk\state_node_to_int\os_level	if: node = 0 || node\parent = 0 || Walk\arena_rooted_to_int\module_level(arena node) != 0	top level of the module	is it of the top level (module_level)	1	A_cell_is_root	no
+walk	10172	immutable\Walk\state_node_text_to_int\pathed	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	10176	immutable\Walk\state_node_text_to_int\pathed	if: node\parent != 0 && (Walk\state_group_text_to_int\chain(state node\parent text) != 0 || LowerOut\text_char_to_int\put(text '\\') != 0)	0 (no parent)	is it of the top level	1	other	unclear
+walk	10276	immutable\Walk\state_node_text_to_int\written	while: owner != 0 && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	10315	immutable\Walk\state_group_text_to_int\chain	if: group != 0 && (group\parent = 0 || (group = state\code_root && Names\arena_address\lookup(arena (cast: (@) group)) = 0))	state\code_root	the root itself	1	B_parent_is_root	no
+walk	10318	immutable\Walk\state_group_text_to_int\chain	if: group != 0 && group\parent != 0 && Walk\arena_rooted_to_int\module_level(arena group) != 0	top level of the module	is it of the top level (module_level)	1	module_level_test	unclear
+walk	10325	immutable\Walk\state_group_text_to_int\chain	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	12300	immutable\Walk\state_slot_indent_text_to_int\expression	if: wants_return != 0 && !(state\callee != 0 && state\callee\parent != 0 && Walk\state_group_to_int\declares_result(state Walk\method_group_to_ref_lmx\of(state state\call	0 (no parent)	is it of the top level	1	other	unclear
+walk	14908	immutable\Walk\state_slot_indent_text_to_int\view\else	if: viewed = 0 || state\named != 1 || viewed\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	15317	immutable\Walk\state_text_to_int\graph_names	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	15446	immutable\Walk\state_holder_text_to_int\own	if: state\tests_wanted != 0 && holder\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	15782	immutable\Walk\state_holder_text_to_int\aliases	if: module\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	15789	immutable\Walk\state_holder_text_to_int\aliases	if: module\parent\parent != 0	root	the root itself	1	other	unclear
+walk	15987	immutable\Walk\state_signature_node_to_int\signature_kept	if: state\c_keys = 0 || node = 0 || node\parent = 0 || NativeThunks\arena_structure_to_size_t\taken(arena node) != 0U	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	16198	immutable\Walk\state_name_written_to_int\changed	if: state\code_root != 0 && state\code_root\parent = 0 && Walk\state_node_root_to_int\kernel_cell(state state\code_root) = 0	kernel cell test	is the cell of the kernel	1	B_parent_is_root	do_not_touch
+walk	16538	immutable\Walk\state_word_to_int_silent\said\else	above := above\parent	other	unclear	1	other	do_not_touch
+walk	16543	immutable\Walk\state_word_to_int_silent\said	if: target\parent != 0 && Unit\state_slot_to_int\holds_method(state (cast: (@@) @target)) = 0 && Walk\state_holder_name_to_ref_lmx\level(state target\parent word) != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	16848	immutable\Walk\state_table_to_int\scan\else	if: found != 0 && (cast: (@byte) found) = (cast: (@byte) here@) && node\parent != 0 && Walk\arena_group_name_to_int\cut(arena node word) = 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	16854	immutable\Walk\state_table_to_int\scan\else	if: outer != 0 && outer\parent != 0 && (outer\parent\parent = 0 || (outer\parent = state\code_root && Names\arena_address\lookup(arena (cast: (@) state\code_root)) = 0))	state\code_root	the root itself	1	code_root_compare	unclear
+walk	16858	immutable\Walk\state_table_to_int\scan\else	while: found != 0 && level_node != 0 && level_node != found\parent	other	unclear	1	other	do_not_touch
+walk	16876	immutable\Walk\state_table_to_int\scan	if: placed != 0 || (found != 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner))	0 (no parent)	is it of the top level	1	other	unclear
+walk	16890	immutable\Walk\state_table_to_int\scan	if: stepped = 1 && path_node = 0 && found != 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner)	0 (no parent)	is it of the top level	1	other	unclear
+walk	16909	immutable\Walk\state_table_to_int\scan	above := above\parent	other	unclear	1	other	do_not_touch
+walk	16913	immutable\Walk\state_table_to_int\scan	if: below != 0 && inside = 0 && found != owner && Walk\state_node_root_to_int\kernel_cell(state found) != 0 && Walk\state_node_root_to_int\kernel_cell(state owner) = 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	16917	immutable\Walk\state_table_to_int\scan	if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner)	0 (no parent)	is it of the top level	1	other	unclear
+walk	16941	immutable\Walk\state_table_to_int\scan	if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner) && is_group = 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	17583	immutable\Walk\state_owner_cell_names_text_to_int\stepped	if: inner = 0 || inner\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	18517	immutable\Walk\state_name_cell_owner_to_ref_lmx\bare	if: level != 0 && level\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	18603	immutable\Walk\state_method_number_to_int\helper	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	18753	immutable\Walk\state_entry_to_int\shaped	if: method = state\code_root || method\parent = 0	state\code_root	the root itself	1	B_parent_is_root	no
+walk	18818	immutable\Walk\state_module_text_to_int\printed	if: module != 0 && (module\parent = 0 || (module = state\code_root && Names\arena_address\lookup(arena (cast: (@) module)) = 0))	state\code_root	the root itself	1	B_parent_is_root	no
+walk	18822	immutable\Walk\state_module_text_to_int\printed	if: state\arena\system_end != 0U && module != 0 && module\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	18824	immutable\Walk\state_module_text_to_int\printed	while: top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	18895	immutable\Walk\state_guard_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	19098	immutable\Walk\state_group_text_to_int_entire\written	while: outcome = 0 && up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state group) = 0 && Walk\s	kernel cell test	is the cell of the kernel	1	loop_up_to_top	do_not_touch
+walk	19119	immutable\Walk\state_node_text_to_int_path\written	if: node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	19121	immutable\Walk\state_node_text_to_int_path\written	if: node\parent\parent != 0	root	the root itself	1	other	unclear
+walk	19176	immutable\Walk\state_callee_to_int_entered\due	if: state\flat = 0 || callee = 0 || Walk\state_node_root_to_int\kernel_cell(state callee) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	19182	immutable\Walk\state_callee_to_int_entered\due	while: above != 0 && above\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	19192	immutable\Walk\state_callee_to_int_entered\due	above := above\parent	other	unclear	1	other	do_not_touch
+walk	19196	immutable\Walk\state_callee_to_int_entered\holds	if: state\flat = 0 || callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	19284	immutable\Walk\state_entry_text_to_int\name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	19315	immutable\Walk\state_entry_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	19581	immutable\Walk\state_holder_size_text_size_to_int\context_taken	while: above != 0 && above\parent != 0 && above != state\code_root	state\code_root	the root itself	1	loop_up_to_top	unclear
+walk	19587	immutable\Walk\state_holder_size_text_size_to_int\context_taken	above := above\parent	other	unclear	2	other	do_not_touch
+walk	19634	immutable\Walk\state_holder_size_text_size_to_int\context_taken	above := above\parent	other	unclear	2	other	do_not_touch
+walk	19767	immutable\Walk\state_name_node_size_to_int\supplied_above	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	19924	immutable\Walk\state_node_size_size_to_int_reach\from	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	20073	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: state\calls_alone != 0 && count = 1U && Names\arena_slot\lookup(arena steps) != 0 && node != 0 && node\parent != 0 && Walk\arena_group_name_to_int\cut(arena node Name	0 (no parent)	is it of the top level	1	other	unclear
+walk	20077	immutable\Walk\state_node_ref_size_size_to_int_path\taken	while: nearer = 0 && above != 0 && above\parent != 0 && (above != state\code_root || Names\arena_address\lookup(arena (cast: (@) above)) != 0)	state\code_root	the root itself	1	loop_up_to_top	unclear
+walk	20084	immutable\Walk\state_node_ref_size_size_to_int_path\taken	above := above\parent	other	unclear	1	other	do_not_touch
+walk	20109	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: found = 0 || found\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	20119	immutable\Walk\state_node_ref_size_size_to_int_path\taken	if: state\calls_alone != 0 && (found\parent\parent = 0 || (found\parent = state\code_root && Names\arena_address\lookup(arena (cast: (@) state\code_root)) = 0))	state\code_root	the root itself	1	code_root_compare	unclear
+walk	20134	immutable\Walk\state_node_text_size_to_int_generic\unseen	while: around != 0 && around\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	20265	immutable\Walk\state_size_to_int_info\expand	while: flag = 3U && around != 0 && around\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	20604	immutable\Walk\state_slot_name_to_int_array\read_only	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	20613	immutable\Walk\state_slot_name_to_int_array\read_only	if: Walk\state_node_root_to_int\kernel_cell(state state\method) = 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	21082	immutable\Walk\state_group_text_to_int_arrays\named	while: up != 0 && (up\parent != 0 || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state group) = 0 && Walk\state_root_place_to_size_t\next(state 0U) !	kernel cell test	is the cell of the kernel	1	loop_up_to_top	do_not_touch
+walk	22568	immutable\Walk\state_type_to_ref_lmx_signature\shape	if: node\parent != 0 && Walk\state_group_to_int\declares_result(state node\parent) != 0 && Walk\state_holder_to_int_header\only(state node) = 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	22709	immutable\Walk\state_signature_value_to_int\satisfied	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	22734	immutable\Walk\state_slot_to_ref_lmx_signature\addressed	if: method = 0 || method\parent = 0 || Walk\state_slot_to_int\callable(state (cast: (@@) @method)) = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	23148	immutable\Walk\state_slot_out_to_int\word	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	23153	immutable\Walk\state_slot_out_to_int\word	if: owner != 0 && owner\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	23911	immutable\Walk\state_slot_out_to_int\path	while: held_in = 0 && out\container != 0 && out\container\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	24457	immutable\Walk\state_slot_name_to_ref_lmx\exposed	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	25800	immutable\Walk\state_taker_indent_text_to_int_finally\passed	if: taker = 0 || taker\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	25802	immutable\Walk\state_taker_indent_text_to_int_finally\passed	home :@KernelLmx taker\parent\parent	0 (no parent)	is it of the top level	1	other	unclear
+walk	25893	immutable\Walk\state_slot_indent_text_to_int_finally\scoped	if: Walk\state_node_root_to_int\kernel_cell(state state\method) = 0 && at + 1U < length(code)	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	26125	immutable\Walk\state_slot_indent_text_to_int_piece\statement	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	26325	immutable\Walk\state_slot_indent_text_to_int_piece\statement	if: piece_written != 0 && piece_written\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	27216	immutable\Walk\state_holder_name_own_to_int\doubled	if: holder = 0 || holder\parent = 0 || own = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	27229	immutable\Walk\state_holder_name_own_to_int\doubled_found	while: level != 0 && level\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) level))) != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	27344	immutable\Walk\state_holder_name_to_ref_lmx\level	if: first != 0 && (state\named > 1 || state\twice != 0) && holder\parent = 0 && state\arena\system_end != 0U && state\method != 0 && Walk\state_to_int\system_method(state	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	27349	immutable\Walk\state_holder_name_to_ref_lmx\level	if: (state\named > 1 || state\twice != 0) && holder\parent = 0 && state\arena\system_end != 0U	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	27357	immutable\Walk\state_holder_name_to_ref_lmx\level	if: first != 0 && state\twice = 0 && state\named = 1 && holder\parent = 0 && state\arena\system_end != 0U && Walk\state_to_int\system_method(state) = 0 && !(state\method 	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	27487	immutable\Walk\state_auto_to_ref_lmx\of_group	while: holder != 0 && holder\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) holder))) != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	28061	immutable\Walk\state_root_own_to_ref_lmx\structure	if: state\method != 0 && state\method\parent = 0 && state\list = root && state\index < state\arena\system_end	root	the root itself	1	B_parent_is_root	no
+walk	28090	immutable\Walk\state_kernel_word_to_int\hides	if: Walk\state_to_int\system_method(state) != 0 || (top\parent = 0 && state\index < state\arena\system_end)	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	28092	immutable\Walk\state_kernel_word_to_int\hides	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	28109	immutable\Walk\state_kernel_to_int\holds	while: top\parent != 0 && top\parent != root	root	the root itself	1	loop_up_to_top	unclear
+walk	28395	immutable\Walk\state_name_to_int_move\kernels	above := above\parent	other	unclear	1	other	do_not_touch
+walk	28635	immutable\Walk\state_name_to_ref_lmx\connected	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	28747	immutable\Walk\state_name_to_ref_lmx\typedef	if: state\alias_owner\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	28892	immutable\Walk\state_name_to_ref_lmx\aliased	if: registry_at = 0U && holder\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	28976	immutable\Walk\state_sys_to_ref_lmx\method	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	29301	immutable\Walk\state_text_to_ref_lmx\owner_step	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	29306	immutable\Walk\state_text_to_ref_lmx\owner_step	state\owner_above_slot := 0	other	unclear	1	other	do_not_touch
+walk	29592	immutable\Walk\state_text_text_to_ref_lmx\library	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	29619	immutable\Walk\state_text_text_text_to_ref_lmx\library	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	29799	immutable\Walk\state_node_to_int_kernel\within	if: state\kept_items = 0U || node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	29802	immutable\Walk\state_node_to_int_kernel\within	while: item\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	29806	immutable\Walk\state_node_to_int_kernel\within	while: at < state\kept_items && at < length(item\parent)	other	unclear	1	other	do_not_touch
+walk	29879	immutable\Walk\state_node_to_int_referred\read	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	30089	immutable\Walk\state_owner_to_int_doubtful\inside	above := above\parent	other	unclear	1	other	do_not_touch
+walk	30139	immutable\Walk\state_owner_to_int_hidden\passed	if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @reading)) = 0 && (reading\parent != owner || (owner\parent != 0 && (owner != state\code_root || Names\arena_add	state\code_root	the root itself	1	code_root_compare	unclear
+walk	30398	immutable\Walk\state_slot_to_ref_lmx_label\nameless	if: Printer\arena_place\field(arena slot) != Printer\field\frame || head = 0 || Printer\arena_name\composite(arena head) != 0 || holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	30429	immutable\Walk\state_slot_to_ref_lmx_label\until_body	if: Printer\arena_place\field(arena slot) != Printer\field\frame || holder = 0 || holder\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	30456	immutable\Walk\state_from_code_slot_name_to_int_label\declared	if: level\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	30469	immutable\Walk\state_from_code_slot_name_to_int_label\declared	while: answer = 0 && level != 0 && level\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	30508	immutable\Walk\state_region_to_ref_lmx_label\of	if: region = 0 || region = state\method || region\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	30518	immutable\Walk\state_region_to_ref_lmx_label\of	if: holder = state\method || holder\parent = 0 || length(holder) != 1U	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	30533	immutable\Walk\state_region_to_int_label\loop	if: region = 0 || region\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	30828	immutable\Walk\state_slot_indent_text_to_int_yield\written	if: owning\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	30950	immutable\Walk\state_slot_indent_text_to_int_yield\written	if: met\place = 1 && met\owner != 0 && met\owner != state\method && met\owner\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	31319	immutable\Walk\state_stage_to_ref_char_yield\unwritten	if: owning\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	31373	immutable\Walk\state_stage_to_ref_char_yield\unwritten	if: met\place = 1 && met\owner != 0 && met\owner != state\method && met\owner\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	31398	immutable\Walk\state_whole_to_int\loop	if: state\method = 0 || state\method\parent = 0 || state\list != state\method || length(state\method) < 2U	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	31471	immutable\Walk\state_door_to_ref_lmx\layout	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	31658	immutable\Walk\state_language_to_ref_lmx\described	if: top\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	31660	immutable\Walk\state_language_to_ref_lmx\described	while: top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	31797	immutable\Walk\state_dotted_to_int\valued	while: top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	32625	immutable\Walk\state_step_out_to_int\advance	if: state\method != 0 && state\method\parent != 0 && Walk\state_into_to_int\find(state @rooted) = 1 && rooted\owner != 0 && rooted\owner\parent = 0 && rooted\owner != sta	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	33277	immutable\Walk\state_root_places_to_int\opened	if: state\method = 0 || state\method\parent = 0 || state\head_places = 0 || state\head_places\count = 0U	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	33280	immutable\Walk\state_root_places_to_int\opened	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	33320	immutable\Walk\state_met_text_to_int\spot	while: owner != 0 && owner != state\group && owner != state\copy_owner && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	33338	immutable\Walk\state_met_text_to_int\spot	if: state\flat != 0 && ((owner != state\group && owner\parent = 0 && (owner != state\code_root || met\cell = 0 || Walk\state_name_written_to_int\changed(state state\wante	state\code_root	the root itself	1	B_parent_is_root	no
+walk	33351	immutable\Walk\state_met_text_to_int\spot	if: copied_place = 0 && state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0 && Walk\arena_type_to_int\pointer(arena met\type) !	0 (no parent)	is it of the top level	1	other	unclear
+walk	33355	immutable\Walk\state_met_text_to_int\spot	if: copied_place = 0 && state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\head_places != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	35339	immutable\Walk\state_slot_text_to_int\chosen_occurrence	while: owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena Names\arena_address\lookup(state\arena (cast: (@) owner	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	35343	immutable\Walk\state_slot_text_to_int\chosen_occurrence	above := above\parent	other	unclear	1	other	do_not_touch
+walk	36567	immutable\Walk\state_slot_text_to_int\call_text	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	36789	immutable\Walk\state_slot_text_to_int\call_text\else	if: state\guard_callee = 0 && state\callee != 0 && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_callee_to_int_entered\holds(state Walk\me	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	36954	immutable\Walk\state_slot_text_to_int\path_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	37023	immutable\Walk\state_slot_text_to_int\emit	if: saved = 0 || saved\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	37108	immutable\Walk\state_slot_text_to_int\input_named	if: Walk\state_node_root_to_int\kernel_cell(state callee) = 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	37437	immutable\Walk\state_slot_text_to_int\hidden	while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_root_place_to_size_t\	kernel cell test	is the cell of the kernel	1	loop_up_to_top	do_not_touch
+walk	37446	immutable\Walk\state_slot_text_to_int\hidden	above := above\parent	other	unclear	2	other	do_not_touch
+walk	37704	immutable\Walk\state_slot_text_to_int\hidden	above := above\parent	other	unclear	2	other	do_not_touch
+walk	38136	immutable\Walk\state_slot_text_to_int\typed	if: as_statement = 0 && state\callee != 0 && state\callee\parent != 0 && ((state\callee\parent = state\code_root && Names\arena_address\lookup(state\arena (cast: (@) stat	state\code_root	the root itself	1	code_root_compare	unclear
+walk	38835	immutable\Walk\state_slot_binding_text_to_int\bind_write	if: of_sys = 0 && group != 0 && group\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+walk	39168	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) decla	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	39182	immutable\Walk\state_slot_binding_text_to_int\bind_write\else	if: active = 0 && hidden = 0 && sames <= 1U && state\flat != 0 && state\group != 0 && state\group != group && (group\parent = 0 || (group = state\code_root && Names\arena	state\code_root	the root itself	1	B_parent_is_root	no
+walk	39354	immutable\Walk\state_slot_member_to_int\kernel_member	if: state\method = 0 || Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	39370	immutable\Walk\state_slot_member_to_int\kernel_member	record := (cast: (int) (model = 0 || Walk\state_node_root_to_int\kernel_cell(state model) != 0))	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	39381	immutable\Walk\state_node_root_to_int	kernel_cell:	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	39383	immutable\Walk\state_node_root_to_int\kernel_cell	if: arena\kernel_end = 0U || node = 0 || node\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+walk	39386	immutable\Walk\state_node_root_to_int\kernel_cell	while: top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	39517	immutable\Walk\state_node_to_ref_char\c_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+walk	39533	immutable\Walk\state_step_to_size_t\written	if: holder != 0 && holder\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	39586	immutable\Walk\state_owner_text_to_int\graph_node	while: climb != 0 && climb\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	39888	immutable\Walk\state_owner_leaf_text_to_int\graph_place	while: climb != 0 && climb\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	40332	immutable\Walk\state_callee_to_int\guarded	if: callee = 0 || state\method = 0 || state\method = state\code_root || Walk\state_node_root_to_int\kernel_cell(state state\method) != 0 || Walk\state_node_root_to_int\ke	kernel cell test	is the cell of the kernel	1	code_root_compare	do_not_touch
+walk	40365	immutable\Walk\state_failing_text_to_int\opened	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	40378	immutable\Walk\state_failing_text_to_int\closed	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	40390	immutable\Walk\state_raising_to_int\argument	if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	42117	immutable\Walk\state_node_kernel_to_int\of_the_kernel	if: state\code_root = 0 || state\code_root\parent = 0 || arena\kernel_end = 0U || node = 0 || node\parent = 0	state\code_root	the root itself	1	A_cell_is_root	yes
+walk	42120	immutable\Walk\state_node_kernel_to_int\of_the_kernel	while: top\parent != 0 && top\parent\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+walk	42218	immutable\Walk\state_owner_text_size_to_int\based	while: start != 0 && start\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	42222	immutable\Walk\state_owner_text_size_to_int\based	while: common != 0 && common\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	42243	immutable\Walk\state_owner_text_size_to_int\based	while: above != 0 && above\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+walk	42245	immutable\Walk\state_owner_text_size_to_int\based	above := above\parent	other	unclear	1	other	do_not_touch
+walk	42259	immutable\Walk\state_owner_text_size_to_int\based	above_call :@KernelLmx Walk\state_text_to_ref_lmx\owner_step(state "owner_above_to_ref" @(state\owner_above_slot))	other	unclear	1	other	do_not_touch
+walk	42301	immutable\Walk\state_owner_mark_to_int\written	if: in_view = 0 && state\starting != 0 && state\own_start != 0 && Walk\state_node_root_to_int\kernel_cell(state callee) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+walk	42373	immutable\Walk\state_owner_text_text_to_int\graph_owner	if: above\parent = 0 && Walk\state_node_kernel_to_int\of_the_kernel(state owner) != 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+walk	43615	immutable\Walk\state_slot_serial_answer_indent_text_to_int\row	while: here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	73	immutable\Unit\arena_entries_methods_tests_lines_to_ref_state\ready	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	89	immutable\Unit\arena_entries_methods_tests_lines_to_ref_state\ready	if: arena\kernel_end != 0U && top\parent = 0 && arena\kernel_end <= length(top)	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+unit	412	immutable\Unit\arena_entries_declarations_methods_errors_to_int\write	above := above\parent	other	unclear	1	other	do_not_touch
+unit	737	immutable\Unit\arena_state_to_int_waiting\recorded	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	973	immutable\Unit\state_root_key_to_int\from	if: (state\code_root = 0 || state\code_root\parent = 0) && Unit\arena_root_to_int\machine(arena root) != 0	state\code_root	the root itself	1	B_parent_is_root	no
+unit	993	immutable\Unit\state_root_key_to_int\from	if: state\r0 != 0 && (state\code_root = 0 || state\code_root\parent = 0)	state\code_root	the root itself	1	B_parent_is_root	no
+unit	1014	immutable\Unit\state_root_key_to_int\from	if: state\code_root\parent != 0	state\code_root	the root itself	1	code_root_compare	unclear
+unit	1289	immutable\Unit\state_root_key_to_int\from	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	1313	immutable\Unit\state_root_key_to_int\from	if: group\parent = 0 || (group = state\code_root && Names\arena_address\lookup(arena (cast: (@) group)) = 0)	state\code_root	the root itself	1	B_parent_is_root	no
+unit	1525	immutable\Unit\arena_lmx_to_ref_lmx\os_branch	while: at != 0 && at\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	1543	immutable\Unit\arena_lmx_to_ref_lmx\stranger	if: branch = 0 || branch\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+unit	1565	immutable\Unit\arena_node_branch_to_ref_lmx\variant	if: branch = 0 || branch\parent = 0 || node\parent = 0 || wanted = 0 || (cast: (@byte) node) = (cast: (@byte) branch)	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+unit	1599	immutable\Unit\state_node_to_int\selected	above := above\parent	other	unclear	1	other	do_not_touch
+unit	1609	immutable\Unit\state_node_to_int\written	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	1727	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	1738	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	1777	immutable\Unit\state_text_to_int\native_names	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	1816	immutable\Unit\state_to_int_keys\keyed	while: root != 0 && root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+unit	1842	immutable\Unit\state_to_int_keys\keyed	if: group = 0 || bound != 0 || Walk\state_node_root_to_int\kernel_cell(state node) != 0 || Walk\state_auto_to_ref_lmx\of_group(state group) != 0	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+unit	1882	immutable\Unit\state_node_to_int_header\given	while: holder != 0 && holder\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	1898	immutable\Unit\state_node_to_int_header\given	above := above\parent	other	unclear	1	other	do_not_touch
+unit	2254	immutable\Unit\state_holder_key_to_int\data	while: up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state holder) = 0 && Walk\state_root_plac	kernel cell test	is the cell of the kernel	1	loop_up_to_top	do_not_touch
+unit	2357	immutable\Unit\state_holder_to_int\depth	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	top level of the module	is it of the top level (module_level)	1	loop_up_to_top	yes
+unit	2559	immutable\Unit\state_asks_to_int\judged	kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))	kernel cell test	is the cell of the kernel	1	other	do_not_touch
+unit	2675	immutable\Unit\state_to_int_fields\listed	while: program_top != 0 && program_top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	2683	immutable\Unit\state_to_int_fields\listed	while: top != 0 && top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+unit	2692	immutable\Unit\state_to_int_fields\listed	if: out = 0 && one != 0 && (Walk\state_auto_to_ref_lmx\kept(state one) != 0 || (one\parent != 0 && Walk\state_auto_to_ref_lmx\kept(state one\parent) != 0))	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	601	immutable\Interpreter\state_name_asked_met_to_int\near	while: up != 0 && up\parent != 0 && told = 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	785	immutable\Interpreter\state_group_to_ref_InterpreterFrame\owning	above := above\parent	other	unclear	1	other	do_not_touch
+interpreter	1161	immutable\Interpreter\state_type_to_ref_lmx_record\registered	if: owner = 0 || owner\parent = 0 || length(owner) = 0U	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	1351	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	if: of_sys = 0 && callee\parent != 0 && callee\parent\parent != 0	root	the root itself	1	other	unclear
+interpreter	1352	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	around_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent\parent))	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	1359	immutable\Interpreter\state_callee_actuals_labels_to_int\handed	while: m < length(callee\parent)	other	unclear	1	other	do_not_touch
+interpreter	1664	immutable\Interpreter\state_holder_last_to_int\called\else	if: (callee = 0 || callee\parent = 0) && length((cast: (@KernelLmx) steps[last])) = 0U	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	1674	immutable\Interpreter\state_holder_last_to_int\called\else	if: held_target != 0 && held_target\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	1677	immutable\Interpreter\state_holder_last_to_int\called	if: (callee = 0 || callee\parent = 0) && Walk\arena_group_name_to_int\cut(state\arena state\frame\group Names\arena_slot\lookup(arena steps)) != 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	1679	immutable\Interpreter\state_holder_last_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	2830	immutable\Interpreter\state_name_to_ref_lmx\own	while: root\parent != 0	root	the root itself	1	loop_up_to_top	unclear
+interpreter	3051	immutable\Interpreter\state_type_type_to_int\passes	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	3318	immutable\Interpreter\state_slot_to_ref_lmx\resulting	if: callee\parent = 0	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+interpreter	4564	immutable\Interpreter\state_slot_to_int_call\material	if: method = 0 || method\parent = 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	5269	immutable\Interpreter\frame_top_to_int\owned	while: at != 0 && at\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	5904	immutable\Interpreter\state_slot_to_int\found_index	if: parent = 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	5910	immutable\Interpreter\state_slot_to_int\found_index	while: at < length(parent)	other	unclear	1	other	do_not_touch
+interpreter	7525	immutable\Interpreter\state_slot_to_int\called	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7543	immutable\Interpreter\state_slot_to_int\called\else	if: callee != 0 && callee\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7584	immutable\Interpreter\state_slot_to_int\called	if: written_target != 0 && written_target\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7593	immutable\Interpreter\state_slot_to_int\called	if: supplied_target != 0 && supplied_target\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7634	immutable\Interpreter\state_slot_to_int\called	if: bare_target != 0 && bare_target\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7658	immutable\Interpreter\state_slot_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	2	A_cell_is_root	no
+interpreter	7668	immutable\Interpreter\state_slot_to_int\called	if: valued_target != 0 && valued_target\parent != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	7690	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "sys.name") != 0 && length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) 	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	7701	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "linear") != 0 && length(holder) = 1U	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	7716	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && Walk\arena_group_name_to_int\cut(state\arena state\frame\group word) != 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	7722	immutable\Interpreter\state_slot_to_int\called	if: (callee = 0 || callee\parent = 0) && first_doubled != 0	0 (no parent)	is it of the top level	1	A_cell_is_root	no
+interpreter	7724	immutable\Interpreter\state_slot_to_int\called	if: callee = 0 || callee\parent = 0	0 (no parent)	is it of the top level	2	A_cell_is_root	no
+interpreter	9149	immutable\Interpreter\state_slot_to_int\eached\else	while: leading != 0 && leading\parent != holder	other	unclear	1	other	do_not_touch
+interpreter	10292	immutable\Interpreter\state_structure_to_int\step_list\else	while: leading != 0 && leading\parent != code	other	unclear	1	other	do_not_touch
+interpreter	10838	immutable\Interpreter\state_group_same_from_count_to_int\described	state\root_procedure := (cast: (int) (group\parent = 0 || Names\arena_address\lookup(arena (cast: (@) group)) = 0))	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+interpreter	11319	immutable\Interpreter\state_slot_same_position_from_count_to_int\filled\else	if: same = 0 && name != 0 && state\frame\caller != 0 && state\frame\group != 0 && (state\frame\group\parent = 0 || Names\arena_address\lookup(arena (cast: (@) state\frame	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+interpreter	11645	immutable\Interpreter\state_slot_name_seen_to_int\reads	if: callee != 0 && callee\parent != 0 && AddressTable\table_address\find(seen (cast: (@) callee)) < 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	12119	immutable\Interpreter\state_group_slot_label_to_int\nearer	above := above\parent	other	unclear	1	other	do_not_touch
+interpreter	12304	immutable\Interpreter\state_group_method_to_ref_InterpreterHead\found	if: method\parent != 0 && Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	12310	immutable\Interpreter\state_group_method_to_ref_InterpreterHead\found	if: method\parent != 0 && Interpreter\state_group_method_head_to_int\below(state group method head) != 0	0 (no parent)	is it of the top level	1	other	unclear
+interpreter	12485	immutable\Interpreter\state_group_method_head_to_int\below	while: failed = 0 && here != 0 && here\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	12740	immutable\Interpreter\state_group_method_code_head_to_int\gathered	while: level != 0 && level\parent != 0 && given_kind = 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	13018	immutable\Interpreter\state_group_method_from_count_to_int\entered	frame\rooted := (cast: (int) (method\parent = 0))	0 (no parent)	is it of the top level	1	B_parent_is_root	yes
+interpreter	13161	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: state\own_top != 0 && state\own_top\parent != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	13242	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: asked_root\parent != 0 && Names\arena_address\lookup(arena (cast: (@) asked_root)) != 0	0 (no parent)	is it of the top level	1	loop_up_to_top	yes
+interpreter	13246	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	if: arena\kernel_end != 0U && asked_root\parent = 0 && arena\kernel_end <= length(asked_root)	0 (no parent)	is it of the top level	1	B_parent_is_root	yes

@@ -107,6 +107,25 @@ swap(LIST,
            "else:",
            '    if: LowerOut\\text_word_to_int\\add(text "((cast: (@") != 0 || LowerOut\\text_lmx_to_int\\add(text Types\\arena_type_to_ref_lmx\\system_name(arena element)) != 0 || LowerOut\\text_word_to_int\\add(text ") ") != 0',
            "        return: 2"))
+# 6. `v[1] := […]` of an Array of several axes: one index is one element (opus, 29 December: words that name the row)
+chain = lines(16, 'if: Walk\\lmx_text_to_int\\among(word ":=") != 0 && length(body) = 2U') + lines(20, "mapped_assigned :int Walk\\state_mapped_assign_to_int\\assigned(state inner indent text)")
+assert text.count(chain) == 1, text.count(chain)
+text = text.replace(chain, chain.split("\n")[0] + "\n" + lines(20,
+    "one_word :@KernelLmx Names\\arena_slot\\lookup(arena inner)",
+    "if: Printer\\arena_place\\field(arena inner + 1U) = Printer\\field\\square && (Printer\\arena_place\\field(arena inner) = Printer\\field\\frame || Printer\\arena_place\\field(arena inner) = Printer\\field\\square) && one_word != 0 && Printer\\arena_name\\composite(arena one_word) = 0 && length(one_word) > 1U && ((cast: (@char) one_word\\storage))[length(one_word) - 1U] = '[' && length((cast: (@KernelLmx) inner@)) = 1U",
+    "    one_base :@KernelLmx Names\\arena_bytes_count\\intern(arena (cast: (@char) one_word\\storage) length(one_word) - 1U)",
+    "    kept_name :@KernelLmx state\\wanted",
+    "    kept_type :@KernelLmx state\\found",
+    "    state\\wanted := one_base",
+    "    state\\found := 0",
+    "    several :int 0",
+    "    if: one_base != 0 && Walk\\state_to_int\\find(state) = 1 && state\\found != 0 && Walk\\arena_type_to_int\\array(arena state\\found) != 0 && Walk\\arena_type_to_int\\pointer(arena state\\found) = 0",
+    "        one_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\\found\\storage)",
+    "        several := (cast: (int) (length((cast: (@KernelLmx) (one_fields\\axes)@)) > 1U))",
+    "    state\\wanted := kept_name",
+    "    state\\found := kept_type",
+    "    if: several != 0",
+    '        return: Walk\\state_rule_to_int\\refuse(state "one index of an Array of several axes is one element, and a written list is not one element: a row is written `x[i][:] := [...]`")') + chain.split("\n", 1)[1])
 walk.write_text(text)
 print("a written list is assigned to a whole Array of links")
 

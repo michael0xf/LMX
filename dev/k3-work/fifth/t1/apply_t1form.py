@@ -212,5 +212,37 @@ if trial:
                             result := 3
                         if: program_arena != 0
 """, "switch")
+# A TRIAL ONLY (--switch): the tool's arena before the program is read and after the translation: its root's cells, its name and spelling rows, its allocations
+if trial:
+    text = one(text, """                    if: items = 0U || items > length(onto)
+""", """                    if: home != 0 && onto != 0
+                        judged_arena := home
+                        judged_root := onto
+                        Tool\\arena_root_word_to_int\\judged(judged_arena judged_root "before")
+                    if: items = 0U || items > length(onto)
+""", "judge before")
+    text = one(text, """                # the program's arena goes with its graph
+""", """                if: judged_arena != 0
+                    Tool\\arena_root_word_to_int\\judged(judged_arena judged_root "after")
+                # the program's arena goes with its graph
+""", "judge after")
+    text = one(text, """                program_arena :@KernelArena 0
+""", """                program_arena :@KernelArena 0
+                judged_arena :@KernelArena 0
+                judged_root :@KernelLmx 0
+""", "judge locals")
+    text = one(text, """        arena_root_count_to_ref_KernelArena:
+""", """        arena_root_word_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            word :@char
+            return: int
+            judged:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
+                c.printf("T1JUDGE %s root=%lu names=%lu spellings=%lu allocations=%lu\\n" word (cast: (ulong) length(root)) (cast: (ulong) RowTable\\table_to_size_t\\counted((cast: (@KernelLmx) (roots\\names)@))) (cast: (ulong) RowTable\\table_to_size_t\\counted((cast: (@KernelLmx) (roots\\spellings_index)@))) (cast: (ulong) arena\\allocated))
+                return: 0
+        ---
+        arena_root_count_to_ref_KernelArena:
+""", "judge method")
 store("tool.lm2", text, nl)
 print("applied T1 form: behind_root, the pair, five climbs, the program's arena" + (" (trial switch LMX_NOAPART)" if trial else ""))

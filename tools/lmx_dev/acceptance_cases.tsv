@@ -3660,9 +3660,9 @@ instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
 instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
 instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
-assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	3	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
 assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
-swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
+swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	3	own: the same where two instances change places
 swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
 assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
 instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
@@ -3781,3 +3781,15 @@ assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open
 assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
 assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
 result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)
+
+root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
+root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides
+conv_retarget_run	conv_retarget_run.lm2	Probe\run	70	run road
+conv_add_row_run	conv_add_row_run.lm2	Probe\run	1	run road
+conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
+conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
+common_types_run	common_types_run.lm2	Probe\run	1	run road
+common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
+book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
+book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
+book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.

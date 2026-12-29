@@ -1,0 +1,37 @@
+# conv_replace_row: run road, one write replaces the whole added row so its receiver becomes New, but compiled code keeps the built-in route it chose at translation, so Check reads 7.0; expected 70
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+New:
+    x :int
+    ---
+    return: double
+    run:
+        return: 6.0
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Probe:
+    ---
+    return: int
+    run:
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        sys.conversions[r][2] := @New\run
+        return: Check\run(x := 7)

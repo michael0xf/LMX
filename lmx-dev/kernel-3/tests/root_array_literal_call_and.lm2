@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# array_literal_call_and.lm2 (examples, 23 December 2026; asked by opus): a written list with an element that is no finished value is not taken by an Array input: its elements
+# are computed where the call stands (not before a `&&` that does not reach it, and at every turn of a loop), which is not written yet: the translator says so.
+Sums:
+    xs :[]int
+    return: int
+    total:
+        return: xs[0] + xs[1]
+
+Made:
+    return: int
+    g:
+        return: 5
+
+ArrayLiteralCallAnd:
+    import: @layout
+    return: int
+    run:
+        if: 0 != 0 && Sums\total([Made\g() 2]) != 0
+            return: 1
+        return: 0

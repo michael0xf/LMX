@@ -72,8 +72,8 @@ Probe:
                     chunk := chunk\next
                 return: total
     run:
-        reader :@KernelLmx sys.thread(@Big\Worker)
-        quiet :@KernelLmx sys.thread(@Big\Quiet)
+        reader :@KernelLmx sys.thread(@(Big\Worker))
+        quiet :@KernelLmx sys.thread(@(Big\Quiet))
         if: reader = 0 || quiet = 0
             return: 3
         c.printf("reader\n")

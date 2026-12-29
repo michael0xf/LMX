@@ -11,7 +11,7 @@ Probe:
     return: int
     run:
         p :@int @(Top\free)
-        p ++
+        p++
         return: Top\free
 
 BookDriver:

@@ -29,11 +29,11 @@ WRITER = '''Writer:
 CASES = [
     # name, note, body (translator road, indented to the run method), expected, extra block
     ('pp_inc_imm', 'a write into an immutable value through p@ ++ (book 1679; 2478 for prefix and suffix changes)',
-     ['p :@int @(Top\\immutable\\Data\\n)', 'p@ ++', 'return: Top\\immutable\\Data\\n'], 'refused', ''),
+     ['p :@int @(Top\\immutable\\Data\\n)', 'p@++', 'return: Top\\immutable\\Data\\n'], 'refused', ''),
     ('pp_inc_free', 'p@ ++ on a free value writes once, as before (book 2478; im_write_free)',
-     ['p :@int @(Top\\free)', 'p@ ++', 'return: Top\\free'], '4', ''),
+     ['p :@int @(Top\\free)', 'p@++', 'return: Top\\free'], '4', ''),
     ('ptr_inc_self', 'the ++ over the pointer itself: the book gives a separate rule for pointer assignment (1978); the answer is recorded',
-     ['p :@int @(Top\\free)', 'p ++', 'return: Top\\free'], '-', ''),
+     ['p :@int @(Top\\free)', 'p++', 'return: Top\\free'], '-', ''),
     ('group_imm', 'a group assignment through two immutable pointers is refused before the first store (book 2494, 1679)',
      ['p :@int @(Top\\immutable\\Data\\n)', 'q :@int @(Top\\immutable\\Data\\row[0])', '(p@ q@) := (1 2)', 'return: Top\\immutable\\Data\\n'], 'refused', ''),
     ('group_free', 'a group assignment through two free pointers stores 1 and 2 after the check (book 2494): 1 * 10 + 2',

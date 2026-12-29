@@ -2,9 +2,11 @@
 H:
     immutable:
         items :[]int [1 2]
+Free:
+    items :[]int [1 2]
 Probe:
     return: int
     run:
         sys.resize(H\immutable\items, 3)
-        return: (cast: (int) length(H\immutable\items))
+        return: (cast: (int) length(H\immutable\items)) * 100 + H\immutable\items[0] * 10 + H\immutable\items[1]
 end: Probe

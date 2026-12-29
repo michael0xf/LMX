@@ -13,8 +13,8 @@ length/storage while preserving its descriptor» (edit-api-placement). Draft: de
    diagnostic dump that loses null slots … is not accepted as this codec»). It is what `sys.resize` adds and what a field moved to another parent leaves; a path by a name fell on it in the interpreter.
    `sys.toLmx` of a Structure with an empty slot gives 0, in 231 too (rows null_slot_moved, null_slot_saved): the contract asks that it be saved, and no written form is decided yet (asked of fable_pc).
 
-State (29 December, macOS, over 231, c2409cf9d, together with import-inside, which is laid first): three generations equal, C 5661e364bed2fe19, 48, pointers clean; own rows 17 of 17 of both parts.
-Neighbours are being asked by mac-haiku.
+State (29 December, 00:42, macOS, over 231, c2409cf9d, import-inside laid first): three generations equal, C 6a5c96e81fc0ca3e, 48, pointers clean; own rows 19 of 19 of both parts; the interpreter's
+twins give the same numbers, and structure_fixed_refused is refused there by other words («a place of this TYPE is not interpreted yet»). Neighbours (481 rows, mac-haiku) are being asked.
 Owed: `copy((4 5 6))`, a group with values written in code (refused by both roads); `sys.reserve` and `sys.capacity` of a Structure.
 Decided by fable_pc (28 December): storage is fixed only where the TYPE writes every extent (`[2]int`); every other Structure may be resized, one written in the program's text and an instance of a
 Model too, longer and shorter; no new stop. Rows: structure_written_resized, structure_fixed_refused.

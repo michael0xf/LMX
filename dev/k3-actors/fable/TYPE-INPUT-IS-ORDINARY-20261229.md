@@ -23,6 +23,20 @@ docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_RE
 
 3. And at once: «Это вообще не костыль а просто пространство имён. T и depth в любом случае группировщик найдёт».
 
+4. Of my «the grouper finds them itself, even where the call did not pass them»: «у нас эта неявная передача везде.
+   Depth получается лексической, а T формально как динамической. Но дело в том что группировщик это же не часть
+   лексики, а системная функция».
+
+**T5 (after 4f0774084), one sentence of T3 replaced by his words, both editions:**
+- Was: «It is no separate mechanism: `T` is a name of the method's namespace, and the grouper finds it.»
+- Now: «It is no separate mechanism: an input that a call does not pass is filled implicitly everywhere in the language.
+  `depth` comes lexically; `T` comes from the grouper, which is a system function and no part of the lexical
+  environment.»
+- Было: «Отдельного механизма здесь нет: `T` — имя из пространства имён метода, и группировщик его находит.»
+- Стало: «Отдельного механизма здесь нет: вход, который вызов не передал, заполняется неявно, как везде в языке.
+  `depth` приходит лексически; `T` даёт группировщик — системная функция, а не часть лексического окружения.»
+- And the sentence «The same holds for `depth`.» of the same paragraph is removed: T5 says it.
+
 ## The rule
 
 - **It is the namespace and nothing else:** `T` and `depth` are names the method declares; the grouper finds them in any

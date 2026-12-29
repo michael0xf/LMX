@@ -4,7 +4,7 @@ Holder:
 Probe:
     return: int
     run:
-        m :@ (merge(@Holder))
+        m :@ (merge(@Holder ()))
         m\n := 8
         return: m\n
 

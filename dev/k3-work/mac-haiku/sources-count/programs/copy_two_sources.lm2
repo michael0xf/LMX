@@ -1,0 +1,10 @@
+# copy_two_sources (mac-haiku, 30 December 2026; opus's 234 list via mac-numbers): copy with two sources: refused (copy takes exactly one). Book: LMX_semantics.en.md:2532 (copy takes one structural source, merge at least two); :2603 (a written group is a Structure, so () is a source).
+S:
+    n :int 7
+T:
+    n :int 1
+Probe:
+    return: int
+    run:
+        c :@ (copy(@S @T))
+        return: 0

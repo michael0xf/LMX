@@ -36,17 +36,22 @@ lay_in("walk.lm2", [
                     state\\found := 0
                     if: state\\wanted != 0 && Walk\\state_to_int\\find(state) = 1
                         made := state\\found
-                # `u@` of a name declared as a pointer place to an Array: the Array TYPE behind the declared one (the value of such a name is typed as the Array's already)
+                # `u@` of a pointer place to an Array, a name or a field of a Structure (`S\\field@`): the Array TYPE that the place holds, asked of the declaration
                 pointed_at :@@ Walk\\state_mapped_body_to_ref_ref\\dereferenced(state slot)
                 behind :int 0
-                if: pointed_at != slot && Walk\\state_array_name_to_int\\declared(state pointed_at) = 2
+                if: pointed_at != slot && (Walk\\state_array_name_to_int\\declared(state pointed_at) = 2 || Walk\\state_field_kind_to_int\\of(state pointed_at) = 2)
                     behind := 1
-                    state\\wanted := Names\\arena_slot\\lookup(arena pointed_at)
-                    state\\found := 0
-                    if: state\\wanted != 0 && Walk\\state_to_int\\find(state) = 1 && state\\found != 0
-                        made := state\\found
-                        if: Walk\\arena_type_to_int\\pointer(arena made) != 0
-                            made := Walk\\arena_type_to_ref_lmx\\target(arena made)
+                    if: Printer\\arena_place\\field(arena pointed_at) = Printer\\field\\atom
+                        state\\wanted := Names\\arena_slot\\lookup(arena pointed_at)
+                        state\\found := 0
+                        if: state\\wanted != 0 && Walk\\state_to_int\\find(state) = 1
+                            made := state\\found
+                    else:
+                        reached :@WalkType Walk\\state_to_ref_type\\cell(state)
+                        if: reached != 0 && Walk\\state_slot_out_to_int\\type(state pointed_at reached) = 0
+                            made := reached\\type
+                    if: made != 0 && Walk\\arena_type_to_int\\pointer(arena made) != 0
+                        made := Walk\\arena_type_to_ref_lmx\\target(arena made)
                 if: field = Printer\\field\\frame && behind = 0
                     shown :@WalkType Walk\\state_to_ref_type\\cell(state)
 """),
@@ -68,6 +73,16 @@ lay_in("walk.lm2", [
                 if: over = 0 || length(over) != 1U
                     return: slot
                 return: (cast: (@@) over\\storage)
+"""),
+    # an Array under `u@` whose length is not written is refused for the length, not by a note that typing `u@` as a value left behind
+    ("""                own :@KernelLmx Walk\\state_array_of_to_ref_lmx\\of(state slot)
+                if: own != 0
+                    rank :size_t Walk\\state_array_axis_to_size_t\\rank(state shape 0U)
+""", """                own :@KernelLmx Walk\\state_array_of_to_ref_lmx\\of(state slot)
+                if: own != 0
+                    if: Walk\\state_mapped_body_to_ref_ref\\dereferenced(state slot) != slot
+                        state\\form := 0
+                    rank :size_t Walk\\state_array_axis_to_size_t\\rank(state shape 0U)
 """),
     # the element text of an Array operand: the pointer's name for `u@`
     ("""                    said :int Walk\\state_slot_text_to_int\\node(state slot text)

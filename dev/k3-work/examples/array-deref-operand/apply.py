@@ -52,6 +52,16 @@ lay_in("walk.lm2", [
                             made := reached\\type
                     if: made != 0 && Walk\\arena_type_to_int\\pointer(arena made) != 0
                         made := Walk\\arena_type_to_ref_lmx\\target(arena made)
+                if: behind = 0
+                    opened_over :@KernelLmx Walk\\state_path_deref_to_ref_lmx\\opened(state slot 0)
+                    if: opened_over != 0
+                        behind := 1
+                        seen :@WalkType Walk\\state_to_ref_type\\cell(state)
+                        if: seen != 0 && Walk\\state_slot_out_to_int\\type(state slot seen) = 0
+                            made := seen\\type
+                        Walk\\state_path_deref_to_ref_lmx\\closed(state slot opened_over)
+                        if: made != 0 && Walk\\arena_type_to_int\\pointer(arena made) != 0
+                            made := Walk\\arena_type_to_ref_lmx\\target(arena made)
                 if: field = Printer\\field\\frame && behind = 0
                     shown :@WalkType Walk\\state_to_ref_type\\cell(state)
 """),
@@ -59,7 +69,40 @@ lay_in("walk.lm2", [
             state :@WalkState
             slot :@@
             return: @@
-""", """        state_mapped_body_to_ref_ref:
+""", """        state_path_deref_to_ref_lmx:
+            state :@WalkState
+            slot :@@
+            kept :@KernelLmx
+            return: @KernelLmx
+            # `S\\\\field@` where the field points to an Array: the `@` is bound to the last step, and in C the pointer is the Array. `opened` puts the field's name
+            # in place of its dereference and answers the node that stood there, 0 where slot is no such path; `closed` puts it back. Nothing stays changed
+            opened:
+                arena :@KernelArena state\\arena
+                if: Printer\\arena_place\\field(arena slot) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena slot) "\\\\") = 0
+                    return: 0
+                whole :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: whole = 0 || length(whole) < 2U
+                    return: 0
+                last :@@ (cast: (@@) whole\\storage) + (length(whole) - 1U)
+                if: Printer\\arena_place\\field(arena last) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena last) "var@") = 0
+                    return: 0
+                over :@KernelLmx (cast: (@KernelLmx) last@)
+                if: length(over) != 1U
+                    return: 0
+                inner :@@ (cast: (@@) over\\storage)
+                if: Printer\\arena_place\\field(arena inner) != Printer\\field\\atom
+                    return: 0
+                last@ := inner@
+                if: Walk\\state_field_kind_to_int\\of(state slot) != 2
+                    last@ := (cast: (@) over)
+                    return: 0
+                return: over
+            closed:
+                put :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\\storage) + (length((cast: (@KernelLmx) slot@)) - 1U)
+                put@ := (cast: (@) kept)
+                return: 0
+        ---
+        state_mapped_body_to_ref_ref:
             state :@WalkState
             slot :@@
             return: @@
@@ -83,6 +126,17 @@ lay_in("walk.lm2", [
                     if: Walk\\state_mapped_body_to_ref_ref\\dereferenced(state slot) != slot
                         state\\form := 0
                     rank :size_t Walk\\state_array_axis_to_size_t\\rank(state shape 0U)
+"""),
+    # the writer of a node: `S\\\\field@` of a field that points to an Array is written as `S\\\\field`
+    ("""            node:
+                dotted :@@ Walk\\state_slot_to_ref_ref_depthed\\call(state slot)
+""", """            node:
+                opened_path :@KernelLmx Walk\\state_path_deref_to_ref_lmx\\opened(state slot 0)
+                if: opened_path != 0
+                    opened_said :int Walk\\state_slot_text_to_int\\node(state slot text)
+                    Walk\\state_path_deref_to_ref_lmx\\closed(state slot opened_path)
+                    return: opened_said
+                dotted :@@ Walk\\state_slot_to_ref_ref_depthed\\call(state slot)
 """),
     # the element text of an Array operand: the pointer's name for `u@`
     ("""                    said :int Walk\\state_slot_text_to_int\\node(state slot text)

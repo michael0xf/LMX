@@ -219,6 +219,38 @@ ed('kernel/layout.lm2',[('''        WalkState:
             # the operand of the `@` being written, 0 where none is: it is a place, so a path to an immutable number is not written as its literal
             address_of :@@
 ''',1)])
+# sys.resize changes the value of an Array: under `immutable` the translator refuses a written path as it refuses a store, and the method itself asks, for a pointer (a case of mac-haiku)
+one('''                        written_array :@KernelLmx Walk\\state_array_of_to_ref_lmx\\of(state actuals + operand_at)
+''','''                        written_array :@KernelLmx Walk\\state_array_of_to_ref_lmx\\of(state actuals + operand_at)
+                        if: Printer\\arena_name_word\\equals(arena callee_word "resize") != 0 && Walk\\state_slot_to_int_under\\under_immutable(state actuals + operand_at) != 0
+                            return: Walk\\state_rule_to_int\\refuse(state "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+''')
+one('''        # 1 where the declaration holds a Mix mark among its parts: no record is made of it, and no value of it is taken yet
+''','''        state_slot_to_int_under:
+            state :@WalkState
+            slot :@@
+            return: int
+            # 1 where the path at slot ends at a place that stands under `immutable`
+            under_immutable:
+                if: Walk\\arena_slot_to_int\\path(state\\arena slot) = 0
+                    return: 0
+                cell :@WalkType Walk\\state_to_ref_type\\cell(state)
+                if: cell = 0
+                    return: 0
+                outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place_owner :@KernelLmx cell\\path_owner
+                state\\top := state\\top - 1U
+                return: (cast: (int) (outcome = 0 && place_owner != 0 && Walk\\state_immutable_to_int\\holds(state place_owner) != 0))
+        ---
+        # 1 where the declaration holds a Mix mark among its parts: no record is made of it, and no value of it is taken yet
+''')
+ed('kernel/sys.lm2',[('''                if: Arrays\\arena_item_count\\resize(arena operand count) != 0
+''','''                if: ModifierMarks\\arena_word_node_to_int\\under(arena ModifierMarks\\words\\immutable_word operand) != 0
+                    Platform\\text\\warn("sys.resize: the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+                    c.abort()
+                if: Arrays\\arena_item_count\\resize(arena operand count) != 0
+''',1)])
 # the words name the section, never a line
 wr('kernel/walk.lm2',w)
 for f in ('kernel/walk.lm2','kernel/interpreter.lm2','kernel/names.lm2'):

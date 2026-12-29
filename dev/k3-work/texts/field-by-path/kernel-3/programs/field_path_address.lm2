@@ -1,0 +1,19 @@
+# `@(path)` of a computed declaration addresses its record: not written yet
+Count:
+    n :int 0
+F:
+    return: int
+    f:
+        Count\n := Count\n + 1
+        return: 5
+Inner:
+    a :int F\f()
+    return: int
+    get:
+        return: a
+Probe:
+    return: int
+    run:
+        written :@ @(Inner\a)
+        return: (cast: (int) (written = 0))
+end: Probe

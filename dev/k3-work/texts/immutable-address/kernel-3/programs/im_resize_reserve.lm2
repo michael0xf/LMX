@@ -1,0 +1,10 @@
+# a reserve changes no value: an immutable Array takes it
+H:
+    immutable:
+        items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        sys.reserve(H\immutable\items, 8U)
+        return: (cast: (int) length(H\immutable\items))
+end: Probe

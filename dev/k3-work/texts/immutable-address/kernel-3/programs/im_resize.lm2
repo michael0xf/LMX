@@ -1,0 +1,10 @@
+# the length of an immutable Array does not change (a case of mac-haiku)
+H:
+    immutable:
+        items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        sys.resize(H\immutable\items, 3)
+        return: (cast: (int) length(H\immutable\items))
+end: Probe

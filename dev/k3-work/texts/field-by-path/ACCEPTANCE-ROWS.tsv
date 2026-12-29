@@ -14,4 +14,6 @@ field_path_const_sum	../programs/field_path_const_sum.lm2	Probe\run	5	the same, 
 field_path_const_sum_letter	../programs/field_path_const_sum_letter.lm2	-	5	the same, an expression of a constant (LMX_semantics, an explicit path); the interpreter, by a letter
 field_path_folded	../programs/field_path_folded.lm2	Probe\run	5	an expression of numbers is ready in the graph (LMX_semantics, an explicit path)
 field_path_folded_letter	../programs/field_path_folded_letter.lm2	-	5	an expression of numbers is ready in the graph (LMX_semantics, an explicit path); the interpreter, by a letter
-field_path_uncalled	../programs/field_path_uncalled.lm2	Probe\run	15	a path to `a :int f()` does not call f: the counter stays 0, a method calls it (LMX_semantics, an explicit path)
+field_path_call_once	../programs/field_path_call_once.lm2	Probe\run	15	the value of `a :int f()` is computed by the method that is entered, once, and by nothing before (LMX_semantics, an explicit path)
+field_path_call	../programs/field_path_call.lm2	Probe\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)	a path to `a :int f()` calls nothing: where a number is due it is refused by words (LMX_semantics, an explicit path)
+field_path_address	../programs/field_path_address.lm2	Probe\run	refused:15 the address of the record of a computed declaration	`@(path)` of a computed declaration addresses its record: not written yet (LMX_semantics, an explicit path)

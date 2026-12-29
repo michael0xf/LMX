@@ -1,0 +1,18 @@
+# a path to `a :int f()` calls nothing: where a number is due it is refused by words
+Count:
+    n :int 0
+F:
+    return: int
+    f:
+        Count\n := Count\n + 1
+        return: 5
+Inner:
+    a :int F\f()
+    return: int
+    get:
+        return: a
+Probe:
+    return: int
+    run:
+        return: Inner\a
+end: Probe

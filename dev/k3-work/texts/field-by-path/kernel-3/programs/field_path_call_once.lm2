@@ -1,4 +1,4 @@
-# a path to `a :int f()` does not call f: the counter stays 0, a method calls it
+# the value of `a :int f()` is computed by the method that is entered, once, and by nothing before
 Count:
     n :int 0
 F:
@@ -14,7 +14,6 @@ Inner:
 Probe:
     return: int
     run:
-        written :@ @(Inner\a)
         before :int Count\n
         got :int Inner\get()
         return: before * 100 + Count\n * 10 + got

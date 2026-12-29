@@ -65,4 +65,33 @@ ed('interpreter.lm2',[('''                        Interpreter\\state_rule_to_int
                             return: 0
                         Interpreter\\state_rule_to_int\\refuse(state "a named block of several expressions in an operation is not interpreted yet")
 ''',1)])
+# `@(path)` of such a declaration addresses its record (LMX_semantics #computed-field-address): the form is not written yet, and is said so, not refused by the rule
+ed('walk.lm2',[('''                    marked :int Walk\\state_slot_text_to_int\\marked_address(state operand text)
+''','''                    if: Walk\\state_slot_to_int_recorded\\computed(state operand) != 0
+                        return: Walk\\state_form_to_int\\note(state "the address of the record of a computed declaration" 0)
+                    marked :int Walk\\state_slot_text_to_int\\marked_address(state operand text)
+''',1),
+('''        # 1 where the declaration `name :T value` of a system numeric TYPE holds an expression or a name for its value: a computed declaration
+''','''        state_slot_to_int_recorded:
+            state :@WalkState
+            slot :@@
+            return: int
+            # 1 where the path at slot ends at a computed declaration of the graph
+            computed:
+                arena :@KernelArena state\\arena
+                if: state\\flat = 0 || Walk\\arena_slot_to_int\\path(arena slot) = 0
+                    return: 0
+                cell :@WalkType Walk\\state_to_ref_type\\cell(state)
+                if: cell = 0
+                    return: 0
+                outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place :@@ cell\\path_cell
+                state\\top := state\\top - 1U
+                if: outcome != 0 || place = 0 || Printer\\arena_place\\field(arena place) != Printer\\field\\declaration
+                    return: 0
+                return: Walk\\state_node_to_int_computed\\written(state (cast: (@KernelLmx) place@))
+        ---
+        # 1 where the declaration `name :T value` of a system numeric TYPE holds an expression or a name for its value: a computed declaration
+''',1)])
 print('a path to a computed declaration: the words of the refusal')

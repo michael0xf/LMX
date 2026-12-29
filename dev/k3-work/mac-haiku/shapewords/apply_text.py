@@ -42,13 +42,14 @@ HELD = [
     ('walk', 'state_slot_indent_text_to_int', 0, OLD_SHAPE, HELD_NOTE),
     ('walk', 'state_slot_indent_text_to_int', 1, OLD_SHAPE, HELD_NOTE),
     ('walk', 'state_field_array_to_int', 0, OLD_SHAPE, HELD_NOTE),
-    ('interp', 'state_type_slot_to_int', 0, OLD_SHAPE, HELD_NOTE),
+    ('interp', 'state_type_slot_to_int', 1, OLD_SHAPE, HELD_NOTE),
     ('interp', 'state_type_model_slot_to_int', 0, OLD_SHAPE, HELD_NOTE),
     ('interp', 'state_target_value_broadcast_to_int_slice', 0, OLD_SHAPE, HELD_NOTE),
     ('interp', 'state_value_record_element_from_count_step_to_int_listed', 0, OLD_SHAPE, HELD_NOTE),
 ]
-# old calls that are new in 233D (opus's patch): not applied; the owner decides. All six come from examples' group-expand work (plan 65):
-# apply_cells.py holds the same added blocks, and the interpreter call sits next to Walk\state_list_slot_to_ref_ref\flat.
+# old calls that are new in 233D (opus's patch): not applied; the owner decides. Five in walk and the interpreter call at 4202 come from
+# examples' group-expand work (plan 65, apply_cells.py: lines 383, 433, 438, 443, 492 and 810). The interpreter call at 4207 is an old
+# call of the 232N base (held), not theirs.
 NEW_NOTE = 'new in 233D, not applied: examples, group-expand (plan 65), apply_cells.py'
 NEW_233D = [
     ('walk', 'state_list_row_to_int', 0, OLD_SHAPE, NEW_NOTE + ', line 3941'),
@@ -56,7 +57,7 @@ NEW_233D = [
     ('walk', 'state_list_row_to_int', 2, OLD_SHAPE, NEW_NOTE + ', line 3996'),
     ('walk', 'state_list_row_to_int', 3, OLD_SHAPE, NEW_NOTE + ', line 4001'),
     ('walk', 'state_list_slot_to_ref_ref', 0, OLD_SHAPE, NEW_NOTE + ', line 4050'),
-    ('interp', 'state_type_slot_to_int', 1, OLD_SHAPE, NEW_NOTE + ', line 4207'),
+    ('interp', 'state_type_slot_to_int', 0, OLD_SHAPE, NEW_NOTE + ', line 4202 (after if: laid = 0)'),
 ]
 # the count of every old call in the file, listed ones included: a different count means the tree is not the base
 EXPECTED_TOTAL = {('walk', OLD_SHAPE): 15, ('walk', OLD_COUNT): 3, ('interp', OLD_SHAPE): 10}

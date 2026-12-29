@@ -18,8 +18,8 @@ walk.lm2	state_slot_indent_text_to_int_chosen	0	COUNT	7762	kind	taken	applied by
 walk.lm2	state_slot_indent_text_to_int	0	COUNT	13360	kind	given_array	applied by --write
 walk.lm2	state_slot_binding_text_to_int	0	COUNT	39630	wanted_array	had_array	applied by --write
 interpreter.lm2	state_type_slot_object_to_int	0	SHAPE	3898	type	Records\value\type_of(source)	applied by --write
-interpreter.lm2	state_type_slot_to_int	0	SHAPE	4202	-	-	held: not a TYPE here or not decided
-interpreter.lm2	state_type_slot_to_int	1	SHAPE	4207	-	-	new in 233D, not applied: examples, group-expand (plan 65), apply_cells.py, line 4207
+interpreter.lm2	state_type_slot_to_int	0	SHAPE	4202	-	-	new in 233D, not applied: examples, group-expand (plan 65), apply_cells.py, line 4202 (after if: laid = 0)
+interpreter.lm2	state_type_slot_to_int	1	SHAPE	4207	-	-	held: not a TYPE here or not decided
 interpreter.lm2	state_type_model_slot_to_int	0	SHAPE	4245	-	-	held: not a TYPE here or not decided
 interpreter.lm2	state_target_value_broadcast_to_int_slice	0	SHAPE	4911	-	-	held: not a TYPE here or not decided
 interpreter.lm2	state_value_record_element_from_count_step_to_int_listed	0	SHAPE	4966	-	-	held: not a TYPE here or not decided

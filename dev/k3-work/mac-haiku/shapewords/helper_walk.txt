@@ -1,0 +1,30 @@
+        # the refusal of an Array given to a place of another shape: where both TYPEs have known element counts that are equal, the words name them
+        # as they are written (`a [3][2]int Array is given to [1][3][2]int`); otherwise the words given stand (the count, or a shape that is unknown)
+        state_shape_words_to_int:
+            state :@WalkState
+            receiver :@KernelLmx
+            source :@KernelLmx
+            words :@char
+            return: int
+            refuse:
+                arena :@KernelArena state\arena
+                if: receiver = 0 || source = 0
+                    return: Walk\state_rule_to_int\refuse(state words)
+                size_t: receiver_product := 0U, receiver_unknown := 0U, source_product := 0U, source_unknown := 0U
+                if: Arrays\arena_description_product_unknown\read(arena receiver @receiver_product @receiver_unknown) != 0 || Arrays\arena_description_product_unknown\read(arena source @source_product @source_unknown) != 0
+                    return: Walk\state_rule_to_int\refuse(state words)
+                if: receiver_unknown != 0U || source_unknown != 0U || receiver_product != source_product
+                    return: Walk\state_rule_to_int\refuse(state words)
+                said :@LowerText LowerOut\to_ref_text\new()
+                if: said = 0
+                    return: Walk\state_rule_to_int\refuse(state words)
+                if: LowerOut\text_word_to_int\add(said "a ") != 0 || Walk\state_type_text_to_int_words\said(state source said) != 0 || LowerOut\text_word_to_int\add(said " Array is given to ") != 0 || Walk\state_type_text_to_int_words\said(state receiver said) != 0 || LowerOut\text_char_to_int\put(said '\0') != 0
+                    LowerOut\text_to_int\release(said)
+                    return: Walk\state_rule_to_int\refuse(state words)
+                # the words are copied into the arena before the builder is released, so the refusal keeps a pointer that outlives the call
+                kept :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) said\bytes) said\used)
+                LowerOut\text_to_int\release(said)
+                if: kept = 0
+                    return: Walk\state_rule_to_int\refuse(state words)
+                return: Walk\state_rule_to_int\refuse(state (cast: (@char) kept\storage))
+        ---

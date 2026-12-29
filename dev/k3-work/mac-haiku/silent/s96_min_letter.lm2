@@ -1,0 +1,41 @@
+# s96_min_letter (the letter road): a merged copy (merge of Owner) whose method peek reads the link of its copied lexical owner. The path write m\link := @Other
+# changes the result's link only. Book 14.3.3 (lines 2605-2611, sentence 96: "Its slots differ from those of copied lexical owners,
+# even when references in both reach the same nested Structure"): peek still reaches Nest, so the value is 4. The kernel: 8?
+Nest:
+    v :int 4
+Other:
+    v :int 8
+Owner:
+    link :@ @Nest
+    return: int
+    peek:
+        return: link\v
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner))
+        m\link := @Other
+        return: m\peek()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

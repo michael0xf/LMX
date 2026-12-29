@@ -1,31 +1,30 @@
 # name	file	entry	expected	note
-group_expand_whole	programs/group_expand_whole.lm2	Probe\run	78	blind derivation agrees with examples
-group_expand_whole_letter	programs/group_expand_whole_letter.lm2	-	78	blind derivation agrees with examples; the letter road
-group_expand_swap	programs/group_expand_swap.lm2	Probe\run	12	blind derivation agrees with examples
-group_expand_swap_letter	programs/group_expand_swap_letter.lm2	-	12	blind derivation agrees with examples; the letter road
-group_expand_nested	programs/group_expand_nested.lm2	Probe\run	56	blind derivation agrees with examples
-group_expand_nested_letter	programs/group_expand_nested_letter.lm2	-	56	blind derivation agrees with examples; the letter road
-group_expand_group_left	programs/group_expand_group_left.lm2	Probe\run	78	blind derivation agrees with examples
-group_expand_group_left_letter	programs/group_expand_group_left_letter.lm2	-	78	blind derivation agrees with examples; the letter road
-group_expand_group_right	programs/group_expand_group_right.lm2	Probe\run	56	blind derivation agrees with examples
-group_expand_group_right_letter	programs/group_expand_group_right_letter.lm2	-	56	blind derivation agrees with examples; the letter road
-group_expand_path	programs/group_expand_path.lm2	Probe\run	78	blind derivation agrees with examples
-group_expand_path_letter	programs/group_expand_path_letter.lm2	-	78	blind derivation agrees with examples; the letter road
-group_expand_elem_model	programs/group_expand_elem_model.lm2	Probe\run	73	blind derivation agrees with examples
-group_expand_elem_model_letter	programs/group_expand_elem_model_letter.lm2	-	73	blind derivation agrees with examples; the letter road
-group_expand_elem_elem	programs/group_expand_elem_elem.lm2	Probe\run	23	blind derivation agrees with examples
-group_expand_elem_elem_letter	programs/group_expand_elem_elem_letter.lm2	-	23	blind derivation agrees with examples; the letter road
-group_expand_elem_swap	programs/group_expand_elem_swap.lm2	Probe\run	21	blind derivation agrees with examples
-group_expand_elem_swap_letter	programs/group_expand_elem_swap_letter.lm2	-	21	blind derivation agrees with examples; the letter road
-group_expand_pointer	programs/group_expand_pointer.lm2	Probe\run	92	blind derivation agrees with examples
-group_expand_pointer_letter	programs/group_expand_pointer_letter.lm2	-	92	blind derivation agrees with examples; the letter road
-group_expand_array_field	programs/group_expand_array_field.lm2	Probe\run	?	DISPUTED: 41 does not follow from the book per the verifier (root code reaches no Probe\run; exit 0); waits for examples
-group_expand_array_field_letter	programs/group_expand_array_field_letter.lm2	-	?	DISPUTED: 41 does not follow from the book per the verifier (root code reaches no Probe\run; exit 0); waits for examples; the letter road
-group_expand_copy_call	programs/group_expand_copy_call.lm2	Probe\run	78	blind derivation agrees with examples
-group_expand_copy_call_letter	programs/group_expand_copy_call_letter.lm2	-	78	blind derivation agrees with examples; the letter road
-group_expand_shape_bad	programs/group_expand_shape_bad.lm2	Probe\run	?	DISPUTED: refused depends on a static diagnosis of the count (A := B); waits for examples
-group_expand_shape_bad_letter	programs/group_expand_shape_bad_letter.lm2	-	?	DISPUTED: refused depends on a static diagnosis of the count (A := B); waits for examples; the letter road
-group_expand_count_bad	programs/group_expand_count_bad.lm2	Probe\run	refused:11	refused: the blind derivation agrees (count_bad: the run stops before return)
-group_expand_count_bad_letter	programs/group_expand_count_bad_letter.lm2	-	126	refused: the blind derivation agrees (count_bad: the run stops before return); the letter road
-group_expand_method_between	programs/group_expand_method_between.lm2	Probe\run	?	no expectation (examples): the book gives a refusal, no number; for fable_pc
-group_expand_method_between_letter	programs/group_expand_method_between_letter.lm2	-	?	no expectation (examples): the book gives a refusal, no number; for fable_pc; the letter road
+group_expand_whole	programs/group_expand_whole.lm2	Probe\run	78	agrees with the blind derivation
+group_expand_whole_letter	programs/group_expand_whole_letter.lm2	-	78	agrees with the blind derivation; the letter road
+group_expand_swap	programs/group_expand_swap.lm2	Probe\run	12	agrees with the blind derivation
+group_expand_swap_letter	programs/group_expand_swap_letter.lm2	-	12	agrees with the blind derivation; the letter road
+group_expand_nested	programs/group_expand_nested.lm2	Probe\run	56	agrees with the blind derivation
+group_expand_nested_letter	programs/group_expand_nested_letter.lm2	-	56	agrees with the blind derivation; the letter road
+group_expand_group_left	programs/group_expand_group_left.lm2	Probe\run	78	agrees with the blind derivation
+group_expand_group_left_letter	programs/group_expand_group_left_letter.lm2	-	78	agrees with the blind derivation; the letter road
+group_expand_group_right	programs/group_expand_group_right.lm2	Probe\run	56	agrees with the blind derivation
+group_expand_group_right_letter	programs/group_expand_group_right_letter.lm2	-	56	agrees with the blind derivation; the letter road
+group_expand_path	programs/group_expand_path.lm2	Probe\run	78	agrees with the blind derivation
+group_expand_path_letter	programs/group_expand_path_letter.lm2	-	78	agrees with the blind derivation; the letter road
+group_expand_elem_model	programs/group_expand_elem_model.lm2	Probe\run	73	agrees with the blind derivation
+group_expand_elem_model_letter	programs/group_expand_elem_model_letter.lm2	-	73	agrees with the blind derivation; the letter road
+group_expand_elem_elem	programs/group_expand_elem_elem.lm2	Probe\run	23	agrees with the blind derivation
+group_expand_elem_elem_letter	programs/group_expand_elem_elem_letter.lm2	-	23	agrees with the blind derivation; the letter road
+group_expand_elem_swap	programs/group_expand_elem_swap.lm2	Probe\run	21	agrees with the blind derivation
+group_expand_elem_swap_letter	programs/group_expand_elem_swap_letter.lm2	-	21	agrees with the blind derivation; the letter road
+group_expand_pointer	programs/group_expand_pointer.lm2	Probe\run	92	agrees with the blind derivation
+group_expand_pointer_letter	programs/group_expand_pointer_letter.lm2	-	92	agrees with the blind derivation; the letter road
+group_expand_array_field	programs/group_expand_array_field.lm2	Probe\run	41	agrees with the blind derivation [examples: entry Probe\run is the row's column]
+group_expand_array_field_letter	programs/group_expand_array_field_letter.lm2	-	41	agrees with the blind derivation [examples: entry Probe\run is the row's column]; the letter road
+group_expand_copy_call	programs/group_expand_copy_call.lm2	Probe\run	78	agrees with the blind derivation
+group_expand_copy_call_letter	programs/group_expand_copy_call_letter.lm2	-	78	agrees with the blind derivation; the letter road
+group_expand_shape_bad	programs/group_expand_shape_bad.lm2	Probe\run	refused:11	refused: the translator knows both forms and refuses at translation (letter road: refused at run, 126) [examples]
+group_expand_shape_bad_letter	programs/group_expand_shape_bad_letter.lm2	-	126	refused: the translator knows both forms and refuses at translation (letter road: refused at run, 126) [examples]; the letter road
+group_expand_count_bad	programs/group_expand_count_bad.lm2	Probe\run	refused:11	refused: the translator knows both forms and refuses at translation (letter road: refused at run, 126) [examples]
+group_expand_count_bad_letter	programs/group_expand_count_bad_letter.lm2	-	126	refused: the translator knows both forms and refuses at translation (letter road: refused at run, 126) [examples]; the letter road
+# method_between: no expectation and not run: the book gives a refusal with no number; a note for fable_pc [examples]

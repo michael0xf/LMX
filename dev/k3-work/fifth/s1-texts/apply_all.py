@@ -15,6 +15,8 @@ if "--no-chunks" not in sys.argv and not given:
 if "sealed_slots" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "layout.lm2").read_text(encoding="utf-8"):
     steps.append(("fifth/name-table/apply_cachefix.py", tree / "lmx-dev" / "kernel-3" / "kernel"))
 steps.append(("sonnet/apply_native_rows.py", tree))
+# the check of interpreter_records that read its own arena's first chunk (fable_pc and opus, 29 December: mended in the row, with S1)
+steps.append(("fifth/steady-chunk/apply_steady.py", tree))
 if "--t1" in sys.argv:
     steps.append(("fifth/t1/apply_t1form.py", tree))
     steps.append(("helper/t1-climbs/apply_q1.py", tree))

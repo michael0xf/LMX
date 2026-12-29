@@ -1,0 +1,19 @@
+row	file	line	method	what	when_it_runs	answer	reading_status
+A	post.lm2	120	inbox slot release	Ownership\arena\release(donor) of the slot's source arena	when the receiving inbox takes the slot	yes: the letter's arena is released after the receiver takes it	read the line; enclosing method not read
+A	post.lm2	401	post handed to destination	Ownership\arena\release(donor) after destination_source_handed_count_to_int\attach(arena donor letter_given 1U)	after the letter is attached to the destination (handed)	yes: release follows the handing	read the lines 396–402
+A	post.lm2	650	post handed to destination (second form)	same pattern as 401	after attach	yes	read the lines 646–651
+A	exchange.lm2	1266	call not sent: gone = 0	Ownership\arena\release(donor)	when the letter is not sent (send failed) — inside if gone = 0	yes: release of the donor when delivery failed	read 1262–1267
+A	exchange.lm2	1231, 1240	failure branches of a call	release(donor)	on failure paths	partial: branch context not read	not read in body
+A	exchange.lm2	1287	failure branch	release(donor)	failure path	partial	not read in body
+A	exchange.lm2	1407	failure branch	release(donor)	failure path	partial	not read in body
+A	executor_mail.lm2	110	letter environment build fails	Ownership\arena\release(donor), return 1	when the environment cannot be made	yes: release on failure before send	read 104–111
+A	executor_mail.lm2	114	letter build fails	release(donor)	failure path before send	yes	read 111–115
+A	executor_mail.lm2	121, 166, 169	failure branches	release(donor)	failure paths	partial	not read in body
+B	graph_transfer.lm2	1596–1617	instances.make	calls from_list\merged(arena arena @entry 1U @why slots count retire); slots[0] := made	per call that makes instances	made in the caller's arena (arena argument: arrays.lm2:459, 662; interpreter.lm2:4089, 4241, 5015)	yes read
+B	graph_transfer.lm2	1622–1640 (from_list.merged)	scratch arena opened by Message\canonical_chunk_size\open(Types canonical(source) ...), copy made into destination	scratch then destination	per merge	the copy goes through a scratch arena of the source's canonical chunk size; the destination gets the result	read
+B	arrays.lm2	459, 662	calls of instances.make	—	when cells are added / [N]Model elements made	instances in the array's arena; parent: by merge (arrays.lm2:647 comment); context_merge body not read	partial
+B	graph_transfer.lm2	232, 279, 404	reads of Types canonical(source)	—	—	no WRITE into the source's Names/Types/counters found by grep of these lines (reads only); context_merge body not read in full	partial: grep only
+C	collection.lm2	(arena_thread\collect)	the sweep	—	—	the sweep is called from one place: turn.lm2:197 (inside Turn\item_now_body_status, turn.lm2:135)	yes read
+C	turn.lm2	197 (inside item_now_body_status, 135)	call Collection\arena_thread\collect(arena item)	—	at the end of a turn (finish)	called from stub.lm2:86 (only when fields\mail != 0, a Thread that sends or gets letters) and thread.lm2:985 (boundary of a turn)	yes read
+C	stub.lm2	86	Turn\item_now_body_status\finish(thread ...)	—	end of the root's turn for a Thread with mail	a COMPILED program's Thread reaches the sweep at this line only if its Thread has mail (post:); without mail the else branch runs and no sweep	yes read
+C	collection.lm2	~289 (arena_thread guard)	if arena\interpreted != 0 return 0	—	every sweep judgement	an INTERPRETED arena is skipped by the sweep until the run is over (the comment at collection.lm2:289)	yes read

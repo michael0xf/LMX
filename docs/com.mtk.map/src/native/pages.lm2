@@ -5,28 +5,6 @@ include: "<string.h>"
 # the application. Pages never interpret it. The owner lends one scratch
 # location/receipt for the duration of its turn. No other turn can see it.
 MapTypes:
-    Doc:
-        id :int 0
-        scope :@Doc 0
-        document :@Doc 0
-        container :@Doc 0
-        nextId :int 1
-        first :@Page 0
-        last :@Page 0
-        place :@Place 0
-        count :int 0
-        limit :int 4096
-        revision :int 0
-        txDepth :int 0
-        dirty :int 0
-        healthy :int 1
-        published :int 0
-        textPages :int 0
-        collaboration :@ 0
-        readers :@ 0
-        fresh :@Anchor 0
-        receipt :@Receipt 0
-        older :@Doc 0
     Page:
         document :@Doc 0
         prev :@Page 0
@@ -63,6 +41,28 @@ MapTypes:
         documentId :int 0
         revision :int 0
         affected :int 0
+    Doc:
+        id :int 0
+        scope :@Doc 0
+        document :@Doc 0
+        container :@Doc 0
+        nextId :int 1
+        first :@Page 0
+        last :@Page 0
+        place :@Place 0
+        count :int 0
+        limit :int 4096
+        revision :int 0
+        txDepth :int 0
+        dirty :int 0
+        healthy :int 1
+        published :int 0
+        textPages :int 0
+        collaboration :@ 0
+        readers :@ 0
+        fresh :@Anchor 0
+        receipt :@Receipt 0
+        older :@Doc 0
     Pool:
         documents :@Doc 0
         count :int 0

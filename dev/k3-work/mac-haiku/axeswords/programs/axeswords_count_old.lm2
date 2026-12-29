@@ -1,0 +1,10 @@
+# axeswords_count_old: the declaration p :[3]int a with a [2]int: the counts differ, so the old words stay (refused:11)
+include: "<stddef.h>"
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2]int [11 12]
+        p :[3]int a
+        return: p[0]
+end: Probe

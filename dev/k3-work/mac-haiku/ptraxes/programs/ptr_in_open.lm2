@@ -1,0 +1,14 @@
+# ptraxes_in_open: a pointer to an array in several axes, input (the call), open: the first axis open, the second known as in b
+Take:
+    v :[][2]int
+    return: int
+    of:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        b :[3][2]int [11 12 13 14 15 16]
+        u :@[3][2]int @b
+        return: Take\of(u@)
+end: Probe

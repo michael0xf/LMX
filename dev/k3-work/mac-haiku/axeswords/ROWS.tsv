@@ -1,0 +1,9 @@
+# name	file	entry	expected	note
+axeswords_input_refused	programs/array_axes_input_refused.lm2	Probe\run	refused:11	input (the binding of a formal): [2][3]int given where [3][2]int is taken; the products are equal, so the NEW words: the Array does not take that shape: its written extents and the source's differ
+axeswords_input_refused_interp	programs/array_axes_input_refused_interp.lm2	ArrayAxesInterp\run	refused	input, the interpreter road of the same text: the words it prints are the interpreter's own (apply.py does not change them): record them
+axeswords_decl_refused	programs/array_axes_decl_refused.lm2	Probe\run	refused:11	in place (the declaration p :[3][2]int a from a [2][3]int): the NEW words (equal products)
+axeswords_decl_refused_interp	programs/array_axes_decl_refused_interp.lm2	ArrayAxesInterp\run	refused	in place, the interpreter road: the words are the interpreter's own: record them
+axeswords_assign_refused	programs/array_axes_assign_refused.lm2	Probe\run	refused:11	assignment p := a ([3][2]int from [2][3]int): the NEW words if the translator reaches place 2 or 3: record which place it is
+axeswords_assign_refused_interp	programs/array_axes_assign_refused_interp.lm2	ArrayAxesInterp\run	refused	assignment, the interpreter road: the words are the interpreter's own: record them
+axeswords_count_old	programs/axeswords_count_old.lm2	Probe\run	refused:11	the declaration p :[3]int a with a [2]int: the counts differ, so the OLD words stay (exactly the count of its extents)
+axeswords_count_old_interp	programs/axeswords_count_old_interp.lm2	ArrayAxesInterp\run	refused	the same on the interpreter road: the old words are expected

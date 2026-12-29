@@ -1,0 +1,10 @@
+Model:
+    n :int 7
+    k :int 3
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\n := 1
+        xs[0] := Model
+        return: xs[0]\n * 10 + xs[0]\k

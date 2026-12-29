@@ -1,0 +1,11 @@
+A:
+    u :[3]int [1 2 3]
+    k :int 1
+B:
+    u :[3]int [4 5 6]
+    k :int 2
+Probe:
+    return: int
+    run:
+        (A B) := (B A)
+        return: A\u[0] * 10 + B\u[0]

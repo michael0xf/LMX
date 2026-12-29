@@ -1,0 +1,37 @@
+# name	file	entry	expected	note
+ptr_in_ok	programs/ptr_in_ok.lm2	Probe\run	171	input (the call), ok: the same shape as b; ok
+ptr_in_ok_letter	programs/ptr_in_ok_letter.lm2	-	171	input (the call), ok: the same shape as b; the letter road (BookDriver)
+ptr_in_ok_interp	programs/ptr_in_ok_interp.lm2	ArrayTargetInterp\run	0	input (the call), ok: the same shape as b; the same text on the interpreter road
+ptr_in_open	programs/ptr_in_open.lm2	Probe\run	171	input (the call), open: the first axis open, the second known as in b; ok
+ptr_in_open_letter	programs/ptr_in_open_letter.lm2	-	171	input (the call), open: the first axis open, the second known as in b; the letter road (BookDriver)
+ptr_in_open_interp	programs/ptr_in_open_interp.lm2	ArrayTargetInterp\run	0	input (the call), open: the first axis open, the second known as in b; the same text on the interpreter road
+ptr_in_bad	programs/ptr_in_bad.lm2	Probe\run	refused	input (the call), bad: another shape: the written axes differ in order; refused by the translator; the code and the words are read from the run
+ptr_in_bad_letter	programs/ptr_in_bad_letter.lm2	-	126	input (the call), bad: another shape: the written axes differ in order; the letter road (BookDriver)
+ptr_in_bad_interp	programs/ptr_in_bad_interp.lm2	ArrayAxesInterp\run	refused	input (the call), bad: another shape: the written axes differ in order; the same text on the interpreter road
+ptr_in_openbad	programs/ptr_in_openbad.lm2	Probe\run	refused	input (the call), openbad: an open axis with a known second axis that differs; refused by the translator; the code and the words are read from the run
+ptr_in_openbad_letter	programs/ptr_in_openbad_letter.lm2	-	126	input (the call), openbad: an open axis with a known second axis that differs; the letter road (BookDriver)
+ptr_in_openbad_interp	programs/ptr_in_openbad_interp.lm2	ArrayAxesInterp\run	refused	input (the call), openbad: an open axis with a known second axis that differs; the same text on the interpreter road
+ptr_decl_ok	programs/ptr_decl_ok.lm2	Probe\run	171	in place (the declaration), ok: the same shape as b; ok
+ptr_decl_ok_letter	programs/ptr_decl_ok_letter.lm2	-	171	in place (the declaration), ok: the same shape as b; the letter road (BookDriver)
+ptr_decl_ok_interp	programs/ptr_decl_ok_interp.lm2	ArrayTargetInterp\run	0	in place (the declaration), ok: the same shape as b; the same text on the interpreter road
+ptr_decl_open	programs/ptr_decl_open.lm2	Probe\run	171	in place (the declaration), open: the first axis open, the second known as in b; ok
+ptr_decl_open_letter	programs/ptr_decl_open_letter.lm2	-	171	in place (the declaration), open: the first axis open, the second known as in b; the letter road (BookDriver)
+ptr_decl_open_interp	programs/ptr_decl_open_interp.lm2	ArrayTargetInterp\run	0	in place (the declaration), open: the first axis open, the second known as in b; the same text on the interpreter road
+ptr_decl_bad	programs/ptr_decl_bad.lm2	Probe\run	refused	in place (the declaration), bad: another shape: the written axes differ in order; refused by the translator; the code and the words are read from the run
+ptr_decl_bad_letter	programs/ptr_decl_bad_letter.lm2	-	126	in place (the declaration), bad: another shape: the written axes differ in order; the letter road (BookDriver)
+ptr_decl_bad_interp	programs/ptr_decl_bad_interp.lm2	ArrayAxesInterp\run	refused	in place (the declaration), bad: another shape: the written axes differ in order; the same text on the interpreter road
+ptr_decl_openbad	programs/ptr_decl_openbad.lm2	Probe\run	refused	in place (the declaration), openbad: an open axis with a known second axis that differs; refused by the translator; the code and the words are read from the run
+ptr_decl_openbad_letter	programs/ptr_decl_openbad_letter.lm2	-	126	in place (the declaration), openbad: an open axis with a known second axis that differs; the letter road (BookDriver)
+ptr_decl_openbad_interp	programs/ptr_decl_openbad_interp.lm2	ArrayAxesInterp\run	refused	in place (the declaration), openbad: an open axis with a known second axis that differs; the same text on the interpreter road
+ptr_res_ok	programs/ptr_res_ok.lm2	Probe\run	171	result (the return), ok: the same shape as b; ok
+ptr_res_ok_letter	programs/ptr_res_ok_letter.lm2	-	171	result (the return), ok: the same shape as b; the letter road (BookDriver)
+ptr_res_ok_interp	programs/ptr_res_ok_interp.lm2	ArrayTargetInterp\run	0	result (the return), ok: the same shape as b; the same text on the interpreter road
+ptr_res_open	programs/ptr_res_open.lm2	Probe\run	171	result (the return), open: the first axis open, the second known as in b; ok
+ptr_res_open_letter	programs/ptr_res_open_letter.lm2	-	171	result (the return), open: the first axis open, the second known as in b; the letter road (BookDriver)
+ptr_res_open_interp	programs/ptr_res_open_interp.lm2	ArrayTargetInterp\run	0	result (the return), open: the first axis open, the second known as in b; the same text on the interpreter road
+ptr_res_bad	programs/ptr_res_bad.lm2	Probe\run	refused	result (the return), bad: another shape: the written axes differ in order; refused by the translator; the code and the words are read from the run
+ptr_res_bad_letter	programs/ptr_res_bad_letter.lm2	-	126	result (the return), bad: another shape: the written axes differ in order; the letter road (BookDriver)
+ptr_res_bad_interp	programs/ptr_res_bad_interp.lm2	ArrayAxesInterp\run	refused	result (the return), bad: another shape: the written axes differ in order; the same text on the interpreter road
+ptr_res_openbad	programs/ptr_res_openbad.lm2	Probe\run	refused	result (the return), openbad: an open axis with a known second axis that differs; refused by the translator; the code and the words are read from the run
+ptr_res_openbad_letter	programs/ptr_res_openbad_letter.lm2	-	126	result (the return), openbad: an open axis with a known second axis that differs; the letter road (BookDriver)
+ptr_res_openbad_interp	programs/ptr_res_openbad_interp.lm2	ArrayAxesInterp\run	refused	result (the return), openbad: an open axis with a known second axis that differs; the same text on the interpreter road

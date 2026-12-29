@@ -1,0 +1,33 @@
+# ptraxes_decl_openbad: a pointer to an array in several axes, in place (the declaration), openbad: an open axis with a known second axis that differs
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        b :[3][2]int [11 12 13 14 15 16]
+        u :@[][3]int @b
+        c :[3][2]int
+        c := u@
+        return: c[2][1] * 10 + c[0][0]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

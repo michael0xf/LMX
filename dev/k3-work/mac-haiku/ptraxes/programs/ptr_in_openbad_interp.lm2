@@ -1,0 +1,33 @@
+# ptraxes interpreter text, refused: the program as a string; the words of the refusal are printed
+include: "<stddef.h>"
+include: "<string.h>"
+ArrayAxesInterp:
+    import: @layout
+    text_refused:
+        text :@char
+        return: int
+        # 1 where the last method of the text is refused by the interpreter; the words are printed, none are written here
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            Memory\address\free(value)
+            if: rule != 0
+                Platform\text\line(rule)
+            return: (cast: (int) (flow != Interpreter\flows\returned && rule != 0))
+    return: int
+    run:
+        if: ArrayAxesInterp\text_refused\gives("Take:\n    v :[][3]int\n    return: int\n    of:\n        return: v[2][1] * 10 + v[0][0]\nP:\n    return: int\n    run:\n        b :[3][2]int [11 12 13 14 15 16]\n        u :@[3][2]int @b\n        return: Take\\of(u@)\n") = 0
+            return: 1
+        return: 0

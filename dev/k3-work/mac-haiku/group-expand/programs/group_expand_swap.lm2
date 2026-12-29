@@ -1,0 +1,11 @@
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        (A B) := (B A)
+        return: A\x * 1000 + A\y * 100 + B\x * 10 + B\y - 7800

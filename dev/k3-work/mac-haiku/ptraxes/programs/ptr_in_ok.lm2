@@ -1,0 +1,14 @@
+# ptraxes_in_ok: a pointer to an array in several axes, input (the call), ok: the same shape as b
+Take:
+    v :[3][2]int
+    return: int
+    of:
+        return: v[2][1] * 10 + v[0][0]
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        b :[3][2]int [11 12 13 14 15 16]
+        u :@[3][2]int @b
+        return: Take\of(u@)
+end: Probe

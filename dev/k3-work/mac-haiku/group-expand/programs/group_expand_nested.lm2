@@ -1,0 +1,17 @@
+A:
+    a :int 1
+    s:
+        b :int 2
+        t:
+            c :int 3
+B:
+    a :int 4
+    s:
+        b :int 5
+        t:
+            c :int 6
+Probe:
+    return: int
+    run:
+        A := B
+        return: A\a * 100 + A\s\b * 10 + A\s\t\c - 400

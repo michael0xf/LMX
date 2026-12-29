@@ -1,0 +1,11 @@
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        A := copy(@B)
+        return: A\x * 10 + A\y

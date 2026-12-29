@@ -1,0 +1,40 @@
+A:
+    a :int 1
+    s:
+        b :int 2
+        t:
+            c :int 3
+B:
+    a :int 4
+    s:
+        b :int 5
+        t:
+            c :int 6
+Probe:
+    return: int
+    run:
+        A := B
+        return: A\a * 100 + A\s\b * 10 + A\s\t\c - 400
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

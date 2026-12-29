@@ -1,0 +1,13 @@
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        x :int 0
+        y :int 0
+        (x y) := B
+        return: x * 10 + y

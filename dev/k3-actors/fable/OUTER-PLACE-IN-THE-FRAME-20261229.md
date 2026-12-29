@@ -399,3 +399,65 @@ me.
 
 **For him later, as a list and not a change:** semantics :3609 «R0's graph pointer is local; there is no permanent
 global root pointer or static C mirror of the program data» (redaction) against his rule.
+
+**His word that settles 72.4 (29 December):** «СПЕЦИАЛЬНО все изменения работающего графа объявлены опасными и
+предлагается строить новый при желании что-то поменять или создать. И вы этого никак понять не можете...» The book
+has it (semantics ru :2465: an edit of a working graph is not forbidden, does not refresh native methods, and new
+code acts only after an explicit compilation and `endturn`). So 72.4 is short: what a frame makes — a `merge`, a made
+actor, a letter — is a NEW graph, a static structure of its own, compiled on itself. Nothing is designed to let native
+code follow a working graph that changes; if the kernel holds such a thing (a mark of stale code, a recompilation on
+the trace of an edit, a hot replacement of a method's code), it is listed for me and not extended. The correspondence
+at a reception stays what the contract says: a matter of the frame.
+
+## 72.2 and 72.4 made exact (after Opus's reading, 29 December; D, mine)
+
+My sentence «a new graph is a static structure of its own, compiled on itself» read literally gives a thousand
+compilations for a thousand instances. That is not meant, and his words say otherwise: «Ссылки на нативную реализацию
+копируются только для тела которое не менялось» (12 October).
+
+- **The code is shared** as long as the layout is the one it was compiled for. A compilation of its own happens only
+  where the program asks for one (an explicit compilation, at `endturn`).
+- **The base of a method's own Structure comes with the call** — one pointer, as `this` in C++; the method reads its
+  own data, and what is copied together with it, by offsets from that base. A method that may run on a copy cannot
+  hold its own Structure as a constant.
+- **A constant (or chunk base + offset of the one built graph) is a place that is never copied**: what lies under
+  `immutable` — the kernel's modules, immutable code and data. His words of 12 October: «independent: const: immutable:
+  должен лежать в старой арене, всё остальное -- нет».
+- So in 72.2 «`lm0_graph` goes» is true of the OUTER places: the fetching of a callee's graph through the root (164 of
+  the 172 climbs of the kernel's C) and the reading of an immutable place by a climb. The pointer of the method's own
+  Structure stays.
+- **The judges of 72.2, corrected:** no `up()` in the kernel's C stays (its code is immutable modules, and its two
+  readers of a root place read a place that is never copied). For a program, a climb may remain only inside a mutable
+  chain that is copied together with the Structure; such places are counted in Mix and Commander before and after.
+- **Still not written (72.4):** how the one shared code reaches a mutable place of its Thread's graph that is outside
+  its own Structure (the state of a module at the root, which a made actor gets as its own copy): by the base of the
+  Thread's graph and the same offsets if the copy keeps the layout, or by the correspondence if it does not. It waits
+  for finder's table and the counts; nothing is announced.
+
+**Why an edit is only «dangerous» (his words, 29 December, closing the topic):** «Почему только объявлены опасными?
+Потому что если СИ структуру СИ код не использует прямо, то с ней можно делать что хочешь. Никто не мешает Си
+передать этот адрес в функцию чтобы та что-то делала хоть пироги пекла или как-то интерпретировала по своему. ВСЁ».
+The danger is only for compiled code that uses the changed part directly; the rest is data. The interpreter, the
+`sys.*` methods and the editing of a graph are functions handed the address: nothing special is designed for them in
+any slice of 72.
+
+## ONE GRAPH: no second working copy (his words, 29 December) — 72.1 reworded, SLJIT turned
+
+«Пониженный граф это форма бага, очередной "рабочий" дубль второй. Это Астра опять сочинила. Sljit надо написать
+аналог нативных методов, а не второй граф» — to my ruling that SLJIT's lowered graph (`sys.fromLmx` of the L1 text)
+«may exist during compilation» and be kept alive with the code for a time. Both rulings are cancelled.
+
+- **SLJIT** is written as the analogue of native methods: machine code for the methods of the working graph, by the
+  rule of 72 (shared code, the base of the own Structure with the call, constants only under `immutable`). No lowered
+  graph, not as an intermediate either; no guard that keeps one alive. sonnet gathers the facts (where the second
+  graph is built, what is taken from it, where to take that without it); Opus names the one executor (`sys.translate`'s
+  machine code is cloud-opus's by AGENTS).
+- **72.1, reworded.** My «the tool writes the text, reads it back and builds the graph again» made a second graph in
+  one process. Rightly: the product runs on the graph it was compiled on. The tool builds the graph from the text that
+  ships, by the same builder, and compiles on it; no graph «from the sources with the dead drafts» stands beside it.
+  Judges: (chunk ordinal, offset) of records equal at the compilation and at the start; ONE graph of the program in
+  the tool's process at the translation (live roots and bytes counted).
+- **The same class, already given out by Opus:** the expansion of a Structure's name that writes the leaves as text and
+  reads them by the reader again (walk.lm2 :5310).
+- **Asked of finder:** every place of the kernel and the drafts where a graph or a part of it is written as text and
+  read back, or built a second time.

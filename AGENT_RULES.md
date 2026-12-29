@@ -170,6 +170,8 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 
 Прежде чем проектировать или писать форму языка, операцию или часть ядра, исполнитель ищет её черновик. Начинать с [библиотеки операций](docs/spec/patterns/LMX_Fn_Receivers/), затем [`docs/com.mtk.map`](docs/com.mtk.map/), [`docs/runtime_server`](docs/runtime_server/), [`docs/tasks`](docs/tasks/), `docs/spec/examples`, остальные `docs/spec/patterns`, `docs/core_catalog` и `lmx-dev/redesign/astra`. Общую опись ведёт finder: `dev/k3-work/finder/ASTRA-DRAFTS-20261228.md`.
 
+Черновик подключают, если он следует правилам автора. Черновик, который заводит второй рабочий экземпляр графа, — ошибка: его несут fable_pc, а не подключают ([решение](docs/DECISIONS.md#no-second-working-graph)).
+
 Найденный черновик подключают: ядро получает то, что черновик у него спрашивает, а сам черновик правят там, где он расходится с книгой. Вторую реализацию рядом с черновиком пишут, только если в пункте плана сказано, почему черновик не подходит.
 
 В пункте плана и в письме о готовой части стоит строка «черновик: путь» или «черновика нет, искал там-то».

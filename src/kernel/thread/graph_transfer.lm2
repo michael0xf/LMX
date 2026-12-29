@@ -1779,6 +1779,28 @@ immutable:
                             result := 0
                         else:
                             (made_roots\operators)@ := table
+                    # its maker's tables of conversions and common TYPEs as they stand at the making: the standard ones shared, the maker's own copied by the same map
+                    # a destination where this fails is thrown away whole by its caller: the revert does not put these fields back, so nobody may keep such an arena
+                    own_maker :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+                    own_made :@KernelRootFields (cast: (@KernelRootFields) destination\root\storage)
+                    if: result != 0 && (own_maker\conversions)@ != (own_made\conversions)@
+                        mine :@ (own_maker\conversions)@
+                        if: mine != (own_maker\conversions_built)@
+                            mine := context_value\copy(context, (cast: (@byte) mine) 0)
+                        cell :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(destination Types\arena_to_ref_lmx\pointer(destination) sizeof(@) sys.alignof(@) @mine))
+                        if: mine = 0 || cell = 0
+                            result := 0
+                        else:
+                            own_made\conversions := cell
+                    if: result != 0 && (own_maker\common_rows)@ != (own_made\common_rows)@
+                        paired :@ (own_maker\common_rows)@
+                        if: paired != (own_maker\common_built)@
+                            paired := context_value\copy(context, (cast: (@byte) paired) 0)
+                        other :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(destination Types\arena_to_ref_lmx\pointer(destination) sizeof(@) sys.alignof(@) @paired))
+                        if: paired = 0 || other = 0
+                            result := 0
+                        else:
+                            own_made\common_rows := other
                     if: result = 0 || GraphTransfer\env\pointers(context) != 0
                         result := 0
                     ---

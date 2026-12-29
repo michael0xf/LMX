@@ -72,8 +72,12 @@ InterpreterRecords:
         # the last fields of a long record, and a path through a pointer that stands in it
         if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\chunk_size\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\chunk_size)) = 0
             return: 4
-        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\first\\capacity\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\first\capacity)) = 0
+        steady :@KernelArena Arena\chunk_size\create(4096U)
+        if: steady = 0 || Arena\arena_count_alignment\allocate(steady 8U 8U) = 0
             return: 5
+        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\first\\capacity\n" (cast: (@) steady) 0 (cast: (ulonglong) steady\first\capacity)) = 0
+            return: 5
+        Arena\arena\release(steady)
         if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: (cast: (int) ((cast: (ulonglong) (cast: (uintptr_t) @(a\\door))) - (cast: (ulonglong) (cast: (uintptr_t) a))))\n" (cast: (@) arena) 0 (cast: (ulonglong) ((cast: (uintptr_t) @(arena\door)) - (cast: (uintptr_t) arena)))) = 0
             return: 6
         # a header of a Structure is a record of the registry too, for one who points to it so

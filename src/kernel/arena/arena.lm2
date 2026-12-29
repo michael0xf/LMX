@@ -44,20 +44,23 @@ immutable:
                 arena\own_candidate := 0
                 arena\start_mode := 0
                 arena\natives_sealed := 0
-                arena\aimed_methods := 0
-                arena\aimed_addresses := 0
+                arena\aimed_serial := 0U
                 arena\packages_found := 0
                 arena\waiting_cells := 0
                 arena\waiting_lost := 0
+                arena\waiting_arena := 0
                 arena\collections := 0U
                 arena\aimed_left := 0
                 arena\aimed_again := 0
                 arena\aimed_none := 0
                 arena\code_from := 0U
                 arena\code_to := 0U
-                arena\code_hidden := 0
                 arena\lent := 0
                 arena\journal := 0
+                arena\shadow := 0
+                arena\shadow_of := 0
+                arena\owing_held := 0
+                arena\owing_from := 0U
                 arena\names_slots := 0
                 arena\names_mask := 0U
                 arena\names_behind := 0
@@ -282,6 +285,9 @@ immutable:
                     return: 1
                 if: release_attached() != 0
                     return: 1
+                if: arena\waiting_arena != 0
+                    Arena\arena\release(arena\waiting_arena)
+                    arena\waiting_arena := 0
                 @KernelChunk: chunk sealed
                 chunk := Memory\cell\acquire(@(arena\first))
                 sealed := Memory\cell\acquire(@(arena\eternal_first))

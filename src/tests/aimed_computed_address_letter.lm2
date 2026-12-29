@@ -1,0 +1,41 @@
+# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+Step:
+    a :int 3
+    b :int a * 2
+    return: int
+    join:
+        return: 10 * a + b
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    ---
+    return: int
+    run:
+        p :@ @(Step\join)
+        return: Via\go(p) - 36
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -69,16 +69,18 @@ CallbackCheck:
                 return: 9
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
-            if: (fields\root_token)@ = 0 || (roots\execution_roots)@ = 0
+            if: (fields\root_token)@ != packet || ExecutionRoots\arena_value_to_int\retained(arena (cast: (@byte) packet)) = 0
                 return: 10
             if: Collection\arena_thread\collect(arena owner) != 0 || Arena\arena_address\held_value(arena, (cast: (@byte) packet)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) async_packet)) = 0
                 return: 28
             token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
-            (fields\root_token)@ := packet
+            # a handle that nothing retains
+            owner_token :@KernelLmx owner
+            (fields\root_token)@ := owner_token
             if: Callback\packet\publish_sync(packet) = 0
                 return: 25
             owner_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)
-            if: (owner_fields\callback_packet)@ != 0 || (fields\root_token)@ != packet
+            if: (owner_fields\callback_packet)@ != 0 || (fields\root_token)@ != owner_token
                 return: 26
             if: Callback\packet\release(packet) = 0 || (fields\entry)@ = 0 || (fields\owner)@ != owner
                 return: 27
@@ -93,13 +95,13 @@ CallbackCheck:
             Thread\item\make_current(owner)
             if: Callback\packet\publish_sync(packet) != 0
                 return: 15
-            if: (owner_fields\callback_packet)@ != packet || (fields\root_token)@ != 0 || (roots\execution_roots)@ != async_token
+            if: (owner_fields\callback_packet)@ != packet || (fields\root_token)@ != 0 || ExecutionRoots\arena_token_token_to_int\others(arena async_token 0) != 0 || ExecutionRoots\arena_value_to_int\retained(arena (cast: (@byte) async_token)) = 0
                 return: 16
             if: Collection\arena_thread\collect(arena owner) != 0 || Arena\arena_address\held_value(arena, (cast: (@byte) packet)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) async_packet)) = 0
                 return: 29
             if: Callback\packet\enter(packet) != 0 || Callback\packet\read(packet) != 8 || Callback\packet\enter(async_packet) != 0 || Callback\packet\read(async_packet) != 8
                 return: 30
-            if: Callback\packet\release(async_packet) != 0 || (async_fields\root_token)@ != 0 || (roots\execution_roots)@ != 0 || (owner_fields\callback_packet)@ != packet
+            if: Callback\packet\release(async_packet) != 0 || (async_fields\root_token)@ != 0 || ExecutionRoots\arena_token_token_to_int\others(arena 0 0) != 0 || (owner_fields\callback_packet)@ != packet
                 return: 24
             if: Callback\packet\publish_sync(packet) = 0
                 return: 17

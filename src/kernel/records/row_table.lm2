@@ -118,6 +118,48 @@ immutable:
                     one := after
                 return: 0
         ---
+        # SEVERAL ROWS OF ONE KEY in a hashed table of width 2 (the index of the TYPE rows by their target): a row goes into the first free slot of its key's run, so of the rows of
+        # one key the one added first is met first. Nothing is journalled and nothing grows: such a table is derived from other rows and is made again instead. 0, or 1 where it is full
+        table_key_word_to_int:
+            table :@KernelLmx
+            key :@
+            word :@
+            return: int
+            added:
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                slots :@@ (cast: (@@) rows\storage)
+                mask :size_t length(rows) / 2U - 1U
+                if: (counted@ + 1U) * 4U > (mask + 1U) * 3U
+                    return: 1
+                at :size_t (Names\address_to_size_t\hash(key) & mask)
+                while: slots[at * 2U] != 0
+                    at := (at + 1U) & mask
+                slots[at * 2U + 1U] := word
+                slots[at * 2U] := key
+                counted@ := counted@ + 1U
+                return: 0
+        ---
+        # the next row of the key: at@ is (size_t) -1 at the first call and is left on the row given. The address of the row's word, 0 after the last
+        table_key_at_to_ref_ref:
+            table :@KernelLmx
+            key :@
+            at :@size_t
+            return: @@
+            next:
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                slots :@@ (cast: (@@) rows\storage)
+                mask :size_t length(rows) / 2U - 1U
+                here :size_t (Names\address_to_size_t\hash(key) & mask)
+                if: at@ <= mask
+                    here := (at@ + 1U) & mask
+                while: slots[here * 2U] != 0
+                    if: slots[here * 2U] = key
+                        at@ := here
+                        return: slots + (here * 2U + 1U)
+                    here := (here + 1U) & mask
+                return: 0
+        ---
         journal_entry:
             journal :@KernelTableJournal
             return: @@

@@ -1607,6 +1607,48 @@ immutable:
                 Memory\address\free(held)
                 return: 0
         ---
+        # the store into a row (rowed) or a column of an Array of two axes: `inner` is the length of a row; the source stands whole before the first write
+        chain_destination_inner_rowed_scalar_bounds_source_to_int:
+            destination :@KernelLmx
+            inner :size_t
+            rowed :int
+            scalar :longlong
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            from :@byte
+            given :size_t
+            width :size_t
+            spread :int
+            return: int
+            stored:
+                total :longlong (cast: (longlong) length(destination))
+                offset :longlong Arrays\chain_source_inner_scalar_flags_bounds_to_longlong\offset(destination inner rowed scalar flags start stop step)
+                taken :size_t (cast: (size_t) Arrays\chain_source_inner_scalar_flags_bounds_to_longlong\count(destination inner rowed scalar flags start stop step))
+                if: given != taken && (spread = 0 || given != 1U)
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: a slice and its source do not have the same count of elements\n", 1)
+                stride :longlong step
+                if: rowed = 0
+                    stride := step * (cast: (longlong) inner)
+                held :@byte (cast: (@byte) Memory\count_size\allocate(given * width + 1U 1U))
+                if: held = 0
+                    Platform\no_local_memory\end()
+                Memory\destination_source_count\copy(held from given * width)
+                into :@byte (cast: (@byte) destination\storage)
+                done :size_t 0U
+                while: done < taken
+                    one :size_t done
+                    if: given = 1U
+                        one := 0U
+                    at :longlong offset + (cast: (longlong) done) * stride
+                    if: at < 0LL || at >= total
+                        Thread\raise_to_int\failed("lmx: the failure interpreter: an index outside the Array\n", 1)
+                    Memory\destination_source_count\copy(into + (cast: (size_t) at) * width, held + one * width, width)
+                    done := done + 1U
+                Memory\address\free(held)
+                return: 0
+        ---
         # `sys.descriptor(S)` of an Array value: a new Structure whose three cells hold the addresses of S's own header fields, named as they are
         value_header_to_ref_lmx:
             value :@KernelLmx

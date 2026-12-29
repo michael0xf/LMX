@@ -20,40 +20,60 @@ immutable:
                     made := Types\arena_spelled_description\get(arena common)
                 if: first = 0 || second = 0 || made = 0
                     return: 1
+                if: CommonTable\arena_to_int\owned(arena) != 0
+                    return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 table :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
                 if: table = 0
-                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 3U 16U)
+                    table := ConversionTable\arena_count_to_ref_lmx\made(arena 7U)
                     if: table = 0
                         return: 1
                     (roots\common_rows)@ := table
-                number :long RowTable\arena_table_width_to_long\opened(arena table 3U)
+                number :long ConversionTable\arena_table_to_long\free(arena table)
                 if: number < 0L
                     return: 1
-                at :size_t (cast: (size_t) number)
-                failed :int RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U) (cast: (@) first))
-                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U) (cast: (@) second))
-                failed += RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U) (cast: (@) made))
-                return: failed
+                slots :@@ (cast: (@@) table\storage) + (cast: (size_t) number) * 3U
+                slots[1] := (cast: (@) second)
+                slots[2] := (cast: (@) made)
+                slots[0] := (cast: (@) first)
+                return: 0
         ---
         arena_left_right_to_ref_lmx:
             arena :@KernelArena
             @KernelLmx: left right
             return: @KernelLmx
-            # the common TYPE of the ordered pair by its row, 0 where the table has none
             find:
                 if: arena = 0 || left = 0 || right = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 table :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
-                at :size_t RowTable\table_to_size_t\counted(table)
+                if: table = 0
+                    return: 0
+                slots :@@ (cast: (@@) table\storage)
+                at :size_t length(table) / 3U
                 while: at > 0U
                     at := at - 1U
-                    one :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 0U)
-                    two :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 1U)
-                    if: one@ = (cast: (@) left) && two@ = (cast: (@) right)
-                        both :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 3U at 2U)
-                        return: (cast: (@KernelLmx) both@)
+                    if: slots[at * 3U] = (cast: (@) left) && slots[at * 3U + 1U] = (cast: (@) right)
+                        return: (cast: (@KernelLmx) slots[at * 3U + 2U])
+                return: 0
+        ---
+        arena_to_int:
+            arena :@KernelArena
+            return: int
+            owned:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: roots\common_built = 0 || (roots\common_rows)@ != (roots\common_built)@
+                    return: 0
+                if: arena\journal != 0
+                    return: 1
+                table :@KernelLmx ConversionTable\arena_table_to_ref_lmx\copied(arena (cast: (@KernelLmx) (roots\common_rows)@))
+                if: table = 0
+                    return: 1
+                word :@ (cast: (@) table)
+                cell :@@ (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) @word))
+                if: cell = 0
+                    return: 1
+                roots\common_rows := cell
                 return: 0
         ---
         build:
@@ -69,4 +89,9 @@ immutable:
                 refused := refused + CommonTable\add\row(arena "bigint" "bigint" "bigint")
                 refused := refused + CommonTable\add\row(arena "bigint" "int" "bigint")
                 refused := refused + CommonTable\add\row(arena "int" "bigint" "bigint")
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                word :@ (roots\common_rows)@
+                roots\common_built := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) @word))
+                if: roots\common_built = 0
+                    return: 1
                 return: refused

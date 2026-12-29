@@ -1,0 +1,30 @@
+# the index of a path is computed once, in a compound assignment too
+Out:
+    k :int 2
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    outer :@Out @Out
+    detail:
+        n :int 7
+        deep:
+            z :int 6
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Count:
+    i :size_t 0U
+    return: size_t
+    next:
+        Count\i += 1U
+        return: Count\i
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        i :size_t 1U
+        xs[Count\next()]\detail\n += 2
+        return: xs[1]\detail\n * 10 + (cast: (int) Count\i)
+end: Probe

@@ -23,6 +23,8 @@ immutable:
                     child := 0
                 if: copied != 0
                     child := Thread\arena_graph_limit_view\create(child_arena copied limit source_arena)
+                if: child != 0 && ConversionTable\arena_child_to_int\inherited(source_arena child_arena) != 0
+                    child := 0
                 if: child = 0
                     Checkpoint\arena_point\revert(child_arena checkpoint)
                 else:

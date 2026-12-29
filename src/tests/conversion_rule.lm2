@@ -1,6 +1,6 @@
 # the rule of the arithmetic TYPEs (haiku, 23 December 2026): the 76 pairs that the table wrote by hand keep their kinds
 # from ConversionTable\arithmetic_kind\of, which reads the class, the sign and the rank of each TYPE from its own record; the
-# table holds no row for them, and admission answers from the rule (a row of the table wins where it exists). Kinds: 0
+# standard table holds them as rows, written by the rule; admission answers from the rule for an arena on the standard table. Kinds: 0
 # identity, 1 widen, 2 narrow, 3 sign, 4 float, 5 trunc, 6 flag.
 ConversionRuleCheck:
     import: @layout
@@ -32,7 +32,14 @@ ConversionRuleCheck:
                 admitted := 0
             if: ConversionTable\admits\allowed(arena from_type to_type) != admitted
                 return: 5
+            # the standard table holds a row for every pair of two TYPEs the rule admits (fable_pc, 29 December)
+            listed :int 0
             if: ConversionTable\row\find(arena from_type to_type) >= 0L
+                listed := 1
+            wanted :int admitted
+            if: from_type = to_type
+                wanted := 0
+            if: listed != wanted
                 return: 6
             pair := pair + 1
         # two spellings of one TYPE need no row: the rule gives identity (int and int32_t), and a long double is narrowed to float

@@ -142,12 +142,24 @@ immutable:
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     cache := roots\signs_cache
                 if: cache != 0 && cache@ != 0
-                    held :@byte (cast: (@byte) cache@)
-                    rows :size_t ((cast: (@size_t) held)@)
+                    held :@KernelLmx (cast: (@KernelLmx) cache@)
+                    rows :size_t RowTable\table_to_size_t\counted(held)
                     copy :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(rows sizeof(ExpressionSign)))
                     if: copy = 0
                         return: 0
-                    Memory\destination_source_count\copy((cast: (@byte) copy) held + sizeof(@) rows * sizeof(ExpressionSign))
+                    taken :size_t 0U
+                    while: taken < rows
+                        sign :@ExpressionSign (copy + taken)
+                        name_at :@@ RowTable\table_width_row_column_to_ref_ref\cell(held 2U taken 0U)
+                        numbers_at :@@ RowTable\table_width_row_column_to_ref_ref\cell(held 2U taken 1U)
+                        sign\name := (cast: (@KernelLmx) name_at@)
+                        packed :size_t (cast: (size_t) (cast: (uintptr_t) numbers_at@))
+                        sign\uses := (cast: (int) (packed & 255U))
+                        sign\priority := (cast: (int) ((packed >> 8) & 255U))
+                        sign\threshold := (cast: (int) ((packed >> 16) & 255U))
+                        sign\rightward := (cast: (int) ((packed >> 24) & 1U))
+                        sign\kind := (cast: (int) ((packed >> 25) & 127U))
+                        taken := taken + 1U
                     count@ := rows
                     return: copy
                 if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
@@ -160,13 +172,47 @@ immutable:
                     Memory\address\free(signs)
                     return: 0
                 # keeping them is only a saving: where there is no room the next ask makes them again
+                # keeping them is only a saving: where there is no room the next ask makes them again
                 if: cache != 0
-                    made :@byte Arena\arena_count_alignment\allocate(arena sizeof(@) + count@ * sizeof(ExpressionSign) sys.alignof(@))
-                    if: made != 0
-                        (cast: (@size_t) made)@ := count@
-                        Memory\destination_source_count\copy(made + sizeof(@) (cast: (@byte) signs) count@ * sizeof(ExpressionSign))
-                        cache@ := (cast: (@) made)
+                    saved :int Operations\arena_sign_rows_to_int\kept(arena signs count@)
                 return: signs
+        ---
+        # the signs kept in the graph of the arena: a table of numbers, {name, uses, priority, threshold, rightward and kind packed into one} a row; numbers that do not fit
+        # their bits are not kept
+        arena_sign_rows_to_int:
+            arena :@KernelArena
+            signs :@ExpressionSign
+            count :size_t
+            return: int
+            kept:
+                taken :size_t 0U
+                while: taken < count
+                    sign :@ExpressionSign (signs + taken)
+                    if: sign\uses < 0 || sign\uses > 255 || sign\priority < 0 || sign\priority > 255 || sign\threshold < 0 || sign\threshold > 255 || sign\rightward < 0 || sign\rightward > 1 || sign\kind < 0 || sign\kind > 127
+                        return: 1
+                    taken := taken + 1U
+                shaped :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\pointer_array(arena)\storage)
+                numbers :@KernelLmx Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) (cast: (@KernelLmx) (shaped\axes)@))
+                if: numbers = 0
+                    return: 1
+                table :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena numbers arena\root 0 2U count / 2U + 1U)
+                if: table = 0
+                    return: 1
+                taken := 0U
+                while: taken < count
+                    at_sign :@ExpressionSign (signs + taken)
+                    number :long RowTable\arena_table_width_to_long\opened(arena table 2U)
+                    if: number < 0L
+                        return: 1
+                    packed :size_t (cast: (size_t) at_sign\uses) | ((cast: (size_t) at_sign\priority) << 8) | ((cast: (size_t) at_sign\threshold) << 16) | ((cast: (size_t) at_sign\rightward) << 24) | ((cast: (size_t) at_sign\kind) << 25)
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 2U taken 0U) (cast: (@) at_sign\name)) != 0
+                        return: 1
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table 2U taken 1U) (cast: (@) (cast: (uintptr_t) packed))) != 0
+                        return: 1
+                    taken := taken + 1U
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                (roots\signs_cache)@ := (cast: (@) table)
+                return: 0
         ---
         arena_signs_count_to_int:
             arena :@KernelArena

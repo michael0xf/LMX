@@ -138,11 +138,11 @@ immutable:
                     roots :@KernelRootFields (cast: (@KernelRootFields) root\storage)
                     # the dense tables of the roots: the descriptions this arena made (`find` and `intern` answer them), the conversions and the common TYPEs. A table
                     # of the kernel's rows may stand in a sealed chunk that a mark does not pass through, so its Array, its count and every value are named
-                    if: state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\type_rows)@) 1U) != 0 || state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\conversions)@) 3U) != 0 || state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\common_rows)@) 3U) != 0
+                    if: state_table_width_to_int\kept(state (cast: (@KernelLmx) (roots\type_rows)@) 1U) != 0 || state_value_ref_to_int\push(state (roots\conversions)@) != 0 || state_value_ref_to_int\push(state (roots\common_rows)@) != 0
                         return: 1
                     if: (roots\operators)@ != 0 && state_value_ref_to_int\push(state, (roots\operators)@) != 0
                         return: 1
-                    if: state_value_ref_to_int\push(state, (roots\owner)@) != 0 || state_value_ref_to_int\push(state, (roots\thread)@) != 0 || state_value_ref_to_int\push(state, (roots\execution_roots)@) != 0 || state_value_ref_to_int\push(state thread) != 0
+                    if: state_value_ref_to_int\push(state, (roots\owner)@) != 0 || state_value_ref_to_int\push(state, (roots\thread)@) != 0 || state_table_to_int\retained(state (cast: (@KernelLmx) (roots\execution_roots)@) 1U) != 0 || state_value_ref_to_int\push(state thread) != 0
                         return: 1
                     # the current Thread is a root as well: a Thread of this arena that is current keeps its record while the collection runs
                     current_thread :@KernelLmx Thread\ref_lmx\current()
@@ -226,7 +226,9 @@ immutable:
                         if: Collection\arena_thread\state\drain(state) != 0
                             return: 1
                         before :size_t chunks\count
-                        if: state_table_to_int\named(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0 || state_table_to_int\named(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
+                        if: state_table_to_int\marked(state (cast: (@KernelLmx) (roots\aimed)@) 2U) != 0
+                            return: 1
+                        if: state_table_to_int\named(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\code_hidden)@) 1U) != 0 || state_table_to_int\named(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\marked(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
                             return: 1
                         growing := (cast: (int) (chunks\count != before || (context\cursor)@ < queue\count))
                     return: 0
@@ -244,9 +246,15 @@ immutable:
                     (roots\type_index)@ := 0
                     # the list of waiting cells goes too: nothing holds its nodes, and it may name Structures that leave
                     arena\waiting_cells := 0
+                    arena\packages_found := 0
+                    if: arena\waiting_arena != 0
+                        Arena\arena\release(arena\waiting_arena)
+                        arena\waiting_arena := 0
                     arena\waiting_lost := 1
                     arena\collections := arena\collections + 1U
                     if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0
+                        return: 1
+                    if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\aimed)@) 2U) != 0
                         return: 1
                     if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\native)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\reserves)@) 2U) != 0
                         return: 1
@@ -714,6 +722,20 @@ immutable:
                     if: slots[at * width] != 0 && state_address\reached(state slots[at * width]) != 0
                         if: state_value_ref_to_int\push(state slots[at * width + 1U]) != 0
                             return: 1
+                    at := at + 1U
+                return: 0
+            # the execution roots: the table stays whole, and every address of it is a root
+            retained:
+                if: table = 0
+                    return: 0
+                if: marked() != 0
+                    return: 1
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                slots :@@ (cast: (@@) rows\storage)
+                at :size_t 0U
+                while: at < length(rows) / width
+                    if: slots[at * width] != 0 && state_value_ref_to_int\push(state slots[at * width]) != 0
+                        return: 1
                     at := at + 1U
                 return: 0
             # no journal: no checkpoint is open when a collection runs

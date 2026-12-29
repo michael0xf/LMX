@@ -445,16 +445,7 @@ immutable:
                 # the watcher's packet is a root of the arena while its OS thread may still enter it (P2-CALLBACK-CARRIER): the executor's token
                 # and that packet's stand on the list of roots, each once
                 held :@KernelLmx Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) (watch\callback)@))
-                row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
-                own_rows :int 0
-                packet_rows :int 0
-                while: row != 0
-                    if: row = token
-                        own_rows := own_rows + 1
-                    if: row = held
-                        packet_rows := packet_rows + 1
-                    link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
-                    row := (cast: (@KernelLmx) (link\next)@)
+                int: own_rows := ExecutionRoots\arena_value_to_int\retained(arena (cast: (@byte) token)), packet_rows := ExecutionRoots\arena_value_to_int\retained(arena (cast: (@byte) held))
                 if: own_rows != 1 || packet_rows != 1
                     return: 17
                 deadline :size_t (watch\deadline)@
@@ -485,7 +476,7 @@ immutable:
                 # the retry skipped the completed stages: no stop and no keep ran again
                 if: (fields\stops)@ != 1 || (fields\keeps)@ != 1
                     return: 15
-                if: (roots\opened)@ = 0 || live@ != root || (roots\execution_roots)@ != extra
+                if: (roots\opened)@ = 0 || live@ != root || ExecutionRoots\arena_value_to_int\retained(arena (cast: (@byte) extra)) = 0 || ExecutionRoots\arena_token_token_to_int\others(arena extra token) != 0
                     return: 12
                 if: ExecutionRoots\arena_token\release(arena extra) != 0 || Executor\item_to_int\close(launch) != 0
                     return: 13

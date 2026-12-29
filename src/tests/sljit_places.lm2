@@ -130,6 +130,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelRootFields" "thread" (cast: (size_t) ((cast: (@byte) @(one\thread)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "opened" (cast: (size_t) ((cast: (@byte) @(one\opened)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "conversions" (cast: (size_t) ((cast: (@byte) @(one\conversions)) - base)))
+            wrong += asked\differs(lowered "KernelRootFields" "conversions_built" (cast: (size_t) ((cast: (@byte) @(one\conversions_built)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "parser" (cast: (size_t) ((cast: (@byte) @(one\parser)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "spellings_index" (cast: (size_t) ((cast: (@byte) @(one\spellings_index)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "type_index" (cast: (size_t) ((cast: (@byte) @(one\type_index)) - base)))
@@ -143,21 +144,14 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelRootFields" "real_class" (cast: (size_t) ((cast: (@byte) @(one\real_class)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "real_written" (cast: (size_t) ((cast: (@byte) @(one\real_written)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "common_rows" (cast: (size_t) ((cast: (@byte) @(one\common_rows)) - base)))
+            wrong += asked\differs(lowered "KernelRootFields" "common_built" (cast: (size_t) ((cast: (@byte) @(one\common_built)) - base)))
+            wrong += asked\differs(lowered "KernelRootFields" "aimed" (cast: (size_t) ((cast: (@byte) @(one\aimed)) - base)))
+            wrong += asked\differs(lowered "KernelRootFields" "code_hidden" (cast: (size_t) ((cast: (@byte) @(one\code_hidden)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "type_words" (cast: (size_t) ((cast: (@byte) @(one\type_words)) - base)))
             wrong += asked\differs(lowered "KernelRootFields" "operators" (cast: (size_t) ((cast: (@byte) @(one\operators)) - base)))
             Memory\address\free(one)
             return: wrong
         of_5:
-            one :@KernelLinkFields (cast: (@KernelLinkFields) Memory\count_size\allocate(1U sizeof(KernelLinkFields)))
-            if: one = 0
-                return: 1
-            base :@byte (cast: (@byte) one)
-            wrong :int asked\differs(lowered "KernelLinkFields" 0 sizeof(KernelLinkFields))
-            wrong += asked\differs(lowered "KernelLinkFields" "value" (cast: (size_t) ((cast: (@byte) @(one\value)) - base)))
-            wrong += asked\differs(lowered "KernelLinkFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
-            Memory\address\free(one)
-            return: wrong
-        of_6:
             one :@P0Document (cast: (@P0Document) Memory\count_size\allocate(1U sizeof(P0Document)))
             if: one = 0
                 return: 1
@@ -174,7 +168,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "P0Document" "root" (cast: (size_t) ((cast: (@byte) @(one\root)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_7:
+        of_6:
             one :@ReadState (cast: (@ReadState) Memory\count_size\allocate(1U sizeof(ReadState)))
             if: one = 0
                 return: 1
@@ -203,7 +197,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReadState" "user_count" (cast: (size_t) ((cast: (@byte) @(one\user_count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_8:
+        of_7:
             one :@ReadList (cast: (@ReadList) Memory\count_size\allocate(1U sizeof(ReadList)))
             if: one = 0
                 return: 1
@@ -238,7 +232,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReadList" "depth" (cast: (size_t) ((cast: (@byte) @(one\depth)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_9:
+        of_8:
             one :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
             if: one = 0
                 return: 1
@@ -249,7 +243,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "DoorDocument" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_10:
+        of_9:
             one :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
             if: one = 0
                 return: 1
@@ -270,7 +264,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "DoorInput" "told" (cast: (size_t) ((cast: (@byte) @(one\told)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_11:
+        of_10:
             one :@ExchangeWait (cast: (@ExchangeWait) Memory\count_size\allocate(1U sizeof(ExchangeWait)))
             if: one = 0
                 return: 1
@@ -294,7 +288,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExchangeWait" "door" (cast: (size_t) ((cast: (@byte) @(one\door)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_12:
+        of_11:
             one :@ExchangeLeaving (cast: (@ExchangeLeaving) Memory\count_size\allocate(1U sizeof(ExchangeLeaving)))
             if: one = 0
                 return: 1
@@ -306,7 +300,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExchangeLeaving" "donor" (cast: (size_t) ((cast: (@byte) @(one\donor)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_13:
+        of_12:
             one :@PostParts (cast: (@PostParts) Memory\count_size\allocate(1U sizeof(PostParts)))
             if: one = 0
                 return: 1
@@ -322,7 +316,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PostParts" "formed_last" (cast: (size_t) ((cast: (@byte) @(one\formed_last)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_14:
+        of_13:
             one :@ExchangeAsk (cast: (@ExchangeAsk) Memory\count_size\allocate(1U sizeof(ExchangeAsk)))
             if: one = 0
                 return: 1
@@ -342,7 +336,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExchangeAsk" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_15:
+        of_14:
             one :@KernelChunk (cast: (@KernelChunk) Memory\count_size\allocate(1U sizeof(KernelChunk)))
             if: one = 0
                 return: 1
@@ -357,7 +351,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelChunk" "owned" (cast: (size_t) ((cast: (@byte) @(one\owned)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_16:
+        of_15:
             one :@KernelOwned (cast: (@KernelOwned) Memory\count_size\allocate(1U sizeof(KernelOwned)))
             if: one = 0
                 return: 1
@@ -366,6 +360,50 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelOwned" "start" (cast: (size_t) ((cast: (@byte) @(one\start)) - base)))
             wrong += asked\differs(lowered "KernelOwned" "bytes" (cast: (size_t) ((cast: (@byte) @(one\bytes)) - base)))
             wrong += asked\differs(lowered "KernelOwned" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
+            Memory\address\free(one)
+            return: wrong
+        of_16:
+            one :@KernelEmit (cast: (@KernelEmit) Memory\count_size\allocate(1U sizeof(KernelEmit)))
+            if: one = 0
+                return: 1
+            base :@byte (cast: (@byte) one)
+            wrong :int asked\differs(lowered "KernelEmit" 0 sizeof(KernelEmit))
+            wrong += asked\differs(lowered "KernelEmit" "from" (cast: (size_t) ((cast: (@byte) @(one\from)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "to" (cast: (size_t) ((cast: (@byte) @(one\to)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "met" (cast: (size_t) ((cast: (@byte) @(one\met)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "made" (cast: (size_t) ((cast: (@byte) @(one\made)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "names" (cast: (size_t) ((cast: (@byte) @(one\names)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "base" (cast: (size_t) ((cast: (@byte) @(one\base)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "word" (cast: (size_t) ((cast: (@byte) @(one\word)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "made_room" (cast: (size_t) ((cast: (@byte) @(one\made_room)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "slots" (cast: (size_t) ((cast: (@byte) @(one\slots)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "slots_room" (cast: (size_t) ((cast: (@byte) @(one\slots_room)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "kids" (cast: (size_t) ((cast: (@byte) @(one\kids)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "kids_count" (cast: (size_t) ((cast: (@byte) @(one\kids_count)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "kids_room" (cast: (size_t) ((cast: (@byte) @(one\kids_room)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "spellings" (cast: (size_t) ((cast: (@byte) @(one\spellings)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "texts" (cast: (size_t) ((cast: (@byte) @(one\texts)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "atoms" (cast: (size_t) ((cast: (@byte) @(one\atoms)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "spellings_room" (cast: (size_t) ((cast: (@byte) @(one\spellings_room)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "open" (cast: (size_t) ((cast: (@byte) @(one\open)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "opened_base" (cast: (size_t) ((cast: (@byte) @(one\opened_base)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "open_count" (cast: (size_t) ((cast: (@byte) @(one\open_count)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "open_room" (cast: (size_t) ((cast: (@byte) @(one\open_room)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "current" (cast: (size_t) ((cast: (@byte) @(one\current)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_structure" (cast: (size_t) ((cast: (@byte) @(one\t_structure)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_name" (cast: (size_t) ((cast: (@byte) @(one\t_name)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_characters" (cast: (size_t) ((cast: (@byte) @(one\t_characters)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_meta" (cast: (size_t) ((cast: (@byte) @(one\t_meta)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_pointer" (cast: (size_t) ((cast: (@byte) @(one\t_pointer)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "t_atom" (cast: (size_t) ((cast: (@byte) @(one\t_atom)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "last_parent" (cast: (size_t) ((cast: (@byte) @(one\last_parent)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "last_made" (cast: (size_t) ((cast: (@byte) @(one\last_made)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "table" (cast: (size_t) ((cast: (@byte) @(one\table)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "behind" (cast: (size_t) ((cast: (@byte) @(one\behind)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "first" (cast: (size_t) ((cast: (@byte) @(one\first)) - base)))
+            wrong += asked\differs(lowered "KernelEmit" "failed" (cast: (size_t) ((cast: (@byte) @(one\failed)) - base)))
             Memory\address\free(one)
             return: wrong
         of_17:
@@ -394,22 +432,25 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelArena" "program_graph" (cast: (size_t) ((cast: (@byte) @(one\program_graph)) - base)))
             wrong += asked\differs(lowered "KernelArena" "lent" (cast: (size_t) ((cast: (@byte) @(one\lent)) - base)))
             wrong += asked\differs(lowered "KernelArena" "natives_sealed" (cast: (size_t) ((cast: (@byte) @(one\natives_sealed)) - base)))
-            wrong += asked\differs(lowered "KernelArena" "aimed_methods" (cast: (size_t) ((cast: (@byte) @(one\aimed_methods)) - base)))
-            wrong += asked\differs(lowered "KernelArena" "aimed_addresses" (cast: (size_t) ((cast: (@byte) @(one\aimed_addresses)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "aimed_serial" (cast: (size_t) ((cast: (@byte) @(one\aimed_serial)) - base)))
             wrong += asked\differs(lowered "KernelArena" "packages_found" (cast: (size_t) ((cast: (@byte) @(one\packages_found)) - base)))
             wrong += asked\differs(lowered "KernelArena" "waiting_cells" (cast: (size_t) ((cast: (@byte) @(one\waiting_cells)) - base)))
             wrong += asked\differs(lowered "KernelArena" "journal" (cast: (size_t) ((cast: (@byte) @(one\journal)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "shadow" (cast: (size_t) ((cast: (@byte) @(one\shadow)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "shadow_of" (cast: (size_t) ((cast: (@byte) @(one\shadow_of)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "owing_held" (cast: (size_t) ((cast: (@byte) @(one\owing_held)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "owing_from" (cast: (size_t) ((cast: (@byte) @(one\owing_from)) - base)))
             wrong += asked\differs(lowered "KernelArena" "names_slots" (cast: (size_t) ((cast: (@byte) @(one\names_slots)) - base)))
             wrong += asked\differs(lowered "KernelArena" "names_mask" (cast: (size_t) ((cast: (@byte) @(one\names_mask)) - base)))
             wrong += asked\differs(lowered "KernelArena" "names_behind" (cast: (size_t) ((cast: (@byte) @(one\names_behind)) - base)))
             wrong += asked\differs(lowered "KernelArena" "waiting_lost" (cast: (size_t) ((cast: (@byte) @(one\waiting_lost)) - base)))
+            wrong += asked\differs(lowered "KernelArena" "waiting_arena" (cast: (size_t) ((cast: (@byte) @(one\waiting_arena)) - base)))
             wrong += asked\differs(lowered "KernelArena" "collections" (cast: (size_t) ((cast: (@byte) @(one\collections)) - base)))
             wrong += asked\differs(lowered "KernelArena" "aimed_left" (cast: (size_t) ((cast: (@byte) @(one\aimed_left)) - base)))
             wrong += asked\differs(lowered "KernelArena" "aimed_again" (cast: (size_t) ((cast: (@byte) @(one\aimed_again)) - base)))
             wrong += asked\differs(lowered "KernelArena" "aimed_none" (cast: (size_t) ((cast: (@byte) @(one\aimed_none)) - base)))
             wrong += asked\differs(lowered "KernelArena" "code_from" (cast: (size_t) ((cast: (@byte) @(one\code_from)) - base)))
             wrong += asked\differs(lowered "KernelArena" "code_to" (cast: (size_t) ((cast: (@byte) @(one\code_to)) - base)))
-            wrong += asked\differs(lowered "KernelArena" "code_hidden" (cast: (size_t) ((cast: (@byte) @(one\code_hidden)) - base)))
             wrong += asked\differs(lowered "KernelArena" "allocated" (cast: (size_t) ((cast: (@byte) @(one\allocated)) - base)))
             wrong += asked\differs(lowered "KernelArena" "collected" (cast: (size_t) ((cast: (@byte) @(one\collected)) - base)))
             wrong += asked\differs(lowered "KernelArena" "platforms" (cast: (size_t) ((cast: (@byte) @(one\platforms)) - base)))
@@ -525,20 +566,6 @@ SljitPlaces:
             Memory\address\free(one)
             return: wrong
         of_24:
-            one :@KernelTypeIndex (cast: (@KernelTypeIndex) Memory\count_size\allocate(1U sizeof(KernelTypeIndex)))
-            if: one = 0
-                return: 1
-            base :@byte (cast: (@byte) one)
-            wrong :int asked\differs(lowered "KernelTypeIndex" 0 sizeof(KernelTypeIndex))
-            wrong += asked\differs(lowered "KernelTypeIndex" "heads" (cast: (size_t) ((cast: (@byte) @(one\heads)) - base)))
-            wrong += asked\differs(lowered "KernelTypeIndex" "links" (cast: (size_t) ((cast: (@byte) @(one\links)) - base)))
-            wrong += asked\differs(lowered "KernelTypeIndex" "rows" (cast: (size_t) ((cast: (@byte) @(one\rows)) - base)))
-            wrong += asked\differs(lowered "KernelTypeIndex" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
-            wrong += asked\differs(lowered "KernelTypeIndex" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
-            wrong += asked\differs(lowered "KernelTypeIndex" "mask" (cast: (size_t) ((cast: (@byte) @(one\mask)) - base)))
-            Memory\address\free(one)
-            return: wrong
-        of_25:
             one :@KernelContext (cast: (@KernelContext) Memory\count_size\allocate(1U sizeof(KernelContext)))
             if: one = 0
                 return: 1
@@ -555,7 +582,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelContext" "descriptor_stale" (cast: (size_t) ((cast: (@byte) @(one\descriptor_stale)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_26:
+        of_25:
             one :@ExecutorFields (cast: (@ExecutorFields) Memory\count_size\allocate(1U sizeof(ExecutorFields)))
             if: one = 0
                 return: 1
@@ -577,7 +604,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorFields" "keeps" (cast: (size_t) ((cast: (@byte) @(one\keeps)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_27:
+        of_26:
             one :@ReservationFields (cast: (@ReservationFields) Memory\count_size\allocate(1U sizeof(ReservationFields)))
             if: one = 0
                 return: 1
@@ -591,7 +618,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReservationFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_28:
+        of_27:
             one :@OrphanFields (cast: (@OrphanFields) Memory\count_size\allocate(1U sizeof(OrphanFields)))
             if: one = 0
                 return: 1
@@ -601,7 +628,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "OrphanFields" "reclaimed" (cast: (size_t) ((cast: (@byte) @(one\reclaimed)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_29:
+        of_28:
             one :@TransferFields (cast: (@TransferFields) Memory\count_size\allocate(1U sizeof(TransferFields)))
             if: one = 0
                 return: 1
@@ -625,7 +652,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "TransferFields" "batch" (cast: (size_t) ((cast: (@byte) @(one\batch)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_30:
+        of_29:
             one :@TransferPairFields (cast: (@TransferPairFields) Memory\count_size\allocate(1U sizeof(TransferPairFields)))
             if: one = 0
                 return: 1
@@ -638,7 +665,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "TransferPairFields" "linked" (cast: (size_t) ((cast: (@byte) @(one\linked)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_31:
+        of_30:
             one :@NativeEntryFields (cast: (@NativeEntryFields) Memory\count_size\allocate(1U sizeof(NativeEntryFields)))
             if: one = 0
                 return: 1
@@ -647,7 +674,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "NativeEntryFields" "body" (cast: (size_t) ((cast: (@byte) @(one\body)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_32:
+        of_31:
             one :@MessageFields (cast: (@MessageFields) Memory\count_size\allocate(1U sizeof(MessageFields)))
             if: one = 0
                 return: 1
@@ -659,7 +686,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "MessageFields" "graph" (cast: (size_t) ((cast: (@byte) @(one\graph)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_33:
+        of_32:
             one :@ThreadFields (cast: (@ThreadFields) Memory\count_size\allocate(1U sizeof(ThreadFields)))
             if: one = 0
                 return: 1
@@ -705,7 +732,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ThreadFields" "callback_packet" (cast: (size_t) ((cast: (@byte) @(one\callback_packet)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_34:
+        of_33:
             one :@KernelCRow (cast: (@KernelCRow) Memory\count_size\allocate(1U sizeof(KernelCRow)))
             if: one = 0
                 return: 1
@@ -716,7 +743,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelCRow" "thunk" (cast: (size_t) ((cast: (@byte) @(one\thunk)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_35:
+        of_34:
             one :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
             if: one = 0
                 return: 1
@@ -729,7 +756,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "KernelNativeRow" "address" (cast: (size_t) ((cast: (@byte) @(one\address)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_36:
+        of_35:
             one :@ScheduleFields (cast: (@ScheduleFields) Memory\count_size\allocate(1U sizeof(ScheduleFields)))
             if: one = 0
                 return: 1
@@ -748,7 +775,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ScheduleFields" "donor" (cast: (size_t) ((cast: (@byte) @(one\donor)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_37:
+        of_36:
             one :@ManagerFields (cast: (@ManagerFields) Memory\count_size\allocate(1U sizeof(ManagerFields)))
             if: one = 0
                 return: 1
@@ -758,7 +785,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ManagerFields" "cursor" (cast: (size_t) ((cast: (@byte) @(one\cursor)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_38:
+        of_37:
             one :@PostFields (cast: (@PostFields) Memory\count_size\allocate(1U sizeof(PostFields)))
             if: one = 0
                 return: 1
@@ -782,7 +809,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PostFields" "bell" (cast: (size_t) ((cast: (@byte) @(one\bell)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_39:
+        of_38:
             one :@PostInboxSlotFields (cast: (@PostInboxSlotFields) Memory\count_size\allocate(1U sizeof(PostInboxSlotFields)))
             if: one = 0
                 return: 1
@@ -792,7 +819,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PostInboxSlotFields" "source_arena" (cast: (size_t) ((cast: (@byte) @(one\source_arena)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_40:
+        of_39:
             one :@PostLinkFields (cast: (@PostLinkFields) Memory\count_size\allocate(1U sizeof(PostLinkFields)))
             if: one = 0
                 return: 1
@@ -802,7 +829,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PostLinkFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_41:
+        of_40:
             one :@PostCursorFields (cast: (@PostCursorFields) Memory\count_size\allocate(1U sizeof(PostCursorFields)))
             if: one = 0
                 return: 1
@@ -815,7 +842,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PostCursorFields" "open" (cast: (size_t) ((cast: (@byte) @(one\open)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_42:
+        of_41:
             one :@ServiceFields (cast: (@ServiceFields) Memory\count_size\allocate(1U sizeof(ServiceFields)))
             if: one = 0
                 return: 1
@@ -825,7 +852,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ServiceFields" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_43:
+        of_42:
             one :@ServiceEntryFields (cast: (@ServiceEntryFields) Memory\count_size\allocate(1U sizeof(ServiceEntryFields)))
             if: one = 0
                 return: 1
@@ -842,7 +869,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ServiceEntryFields" "overdue" (cast: (size_t) ((cast: (@byte) @(one\overdue)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_44:
+        of_43:
             one :@DeliverServiceFields (cast: (@DeliverServiceFields) Memory\count_size\allocate(1U sizeof(DeliverServiceFields)))
             if: one = 0
                 return: 1
@@ -852,7 +879,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "DeliverServiceFields" "registry" (cast: (size_t) ((cast: (@byte) @(one\registry)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_45:
+        of_44:
             one :@CheckpointFields (cast: (@CheckpointFields) Memory\count_size\allocate(1U sizeof(CheckpointFields)))
             if: one = 0
                 return: 1
@@ -882,9 +909,11 @@ SljitPlaces:
             wrong += asked\differs(lowered "CheckpointFields" "reserves_rows" (cast: (size_t) ((cast: (@byte) @(one\reserves_rows)) - base)))
             wrong += asked\differs(lowered "CheckpointFields" "native_count" (cast: (size_t) ((cast: (@byte) @(one\native_count)) - base)))
             wrong += asked\differs(lowered "CheckpointFields" "reserves_count" (cast: (size_t) ((cast: (@byte) @(one\reserves_count)) - base)))
+            wrong += asked\differs(lowered "CheckpointFields" "running_rows" (cast: (size_t) ((cast: (@byte) @(one\running_rows)) - base)))
+            wrong += asked\differs(lowered "CheckpointFields" "running_noted" (cast: (size_t) ((cast: (@byte) @(one\running_noted)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_46:
+        of_45:
             one :@CollectionFields (cast: (@CollectionFields) Memory\count_size\allocate(1U sizeof(CollectionFields)))
             if: one = 0
                 return: 1
@@ -900,7 +929,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "CollectionFields" "eternal" (cast: (size_t) ((cast: (@byte) @(one\eternal)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_47:
+        of_46:
             one :@RunningWorkFields (cast: (@RunningWorkFields) Memory\count_size\allocate(1U sizeof(RunningWorkFields)))
             if: one = 0
                 return: 1
@@ -915,7 +944,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "RunningWorkFields" "status" (cast: (size_t) ((cast: (@byte) @(one\status)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_48:
+        of_47:
             one :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) Memory\count_size\allocate(1U sizeof(ProcessDeadlineFields)))
             if: one = 0
                 return: 1
@@ -928,7 +957,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ProcessDeadlineFields" "armed" (cast: (size_t) ((cast: (@byte) @(one\armed)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_49:
+        of_48:
             one :@CallbackFields (cast: (@CallbackFields) Memory\count_size\allocate(1U sizeof(CallbackFields)))
             if: one = 0
                 return: 1
@@ -944,7 +973,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "CallbackFields" "home" (cast: (size_t) ((cast: (@byte) @(one\home)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_50:
+        of_49:
             one :@RetentionVisitFields (cast: (@RetentionVisitFields) Memory\count_size\allocate(1U sizeof(RetentionVisitFields)))
             if: one = 0
                 return: 1
@@ -955,7 +984,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "RetentionVisitFields" "bytes" (cast: (size_t) ((cast: (@byte) @(one\bytes)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_51:
+        of_50:
             one :@ReparentFields (cast: (@ReparentFields) Memory\count_size\allocate(1U sizeof(ReparentFields)))
             if: one = 0
                 return: 1
@@ -972,7 +1001,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReparentFields" "external" (cast: (size_t) ((cast: (@byte) @(one\external)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_52:
+        of_51:
             one :@ReparentBranchFields (cast: (@ReparentBranchFields) Memory\count_size\allocate(1U sizeof(ReparentBranchFields)))
             if: one = 0
                 return: 1
@@ -982,7 +1011,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReparentBranchFields" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_53:
+        of_52:
             one :@ReparentEdgeFields (cast: (@ReparentEdgeFields) Memory\count_size\allocate(1U sizeof(ReparentEdgeFields)))
             if: one = 0
                 return: 1
@@ -994,7 +1023,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ReparentEdgeFields" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_54:
+        of_53:
             one :@ExecutorEnvelopeFields (cast: (@ExecutorEnvelopeFields) Memory\count_size\allocate(1U sizeof(ExecutorEnvelopeFields)))
             if: one = 0
                 return: 1
@@ -1004,7 +1033,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorEnvelopeFields" "payload" (cast: (size_t) ((cast: (@byte) @(one\payload)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_55:
+        of_54:
             one :@SysDiagnosticFields (cast: (@SysDiagnosticFields) Memory\count_size\allocate(1U sizeof(SysDiagnosticFields)))
             if: one = 0
                 return: 1
@@ -1016,7 +1045,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "SysDiagnosticFields" "missing" (cast: (size_t) ((cast: (@byte) @(one\missing)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_56:
+        of_55:
             one :@SysTranslateFields (cast: (@SysTranslateFields) Memory\count_size\allocate(1U sizeof(SysTranslateFields)))
             if: one = 0
                 return: 1
@@ -1026,7 +1055,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "SysTranslateFields" "errors" (cast: (size_t) ((cast: (@byte) @(one\errors)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_57:
+        of_56:
             one :@SysCompileFields (cast: (@SysCompileFields) Memory\count_size\allocate(1U sizeof(SysCompileFields)))
             if: one = 0
                 return: 1
@@ -1041,7 +1070,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "SysCompileFields" "own" (cast: (size_t) ((cast: (@byte) @(one\own)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_58:
+        of_57:
             one :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) Memory\count_size\allocate(1U sizeof(ExecutorSettingsFields)))
             if: one = 0
                 return: 1
@@ -1054,7 +1083,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorSettingsFields" "refused" (cast: (size_t) ((cast: (@byte) @(one\refused)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_59:
+        of_58:
             one :@ExecutorRefusedFields (cast: (@ExecutorRefusedFields) Memory\count_size\allocate(1U sizeof(ExecutorRefusedFields)))
             if: one = 0
                 return: 1
@@ -1065,7 +1094,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorRefusedFields" "words" (cast: (size_t) ((cast: (@byte) @(one\words)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_60:
+        of_59:
             one :@ExecutorEnvironmentFields (cast: (@ExecutorEnvironmentFields) Memory\count_size\allocate(1U sizeof(ExecutorEnvironmentFields)))
             if: one = 0
                 return: 1
@@ -1074,7 +1103,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorEnvironmentFields" "workingDirectory" (cast: (size_t) ((cast: (@byte) @(one\workingDirectory)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_61:
+        of_60:
             one :@ExecutorExitFields (cast: (@ExecutorExitFields) Memory\count_size\allocate(1U sizeof(ExecutorExitFields)))
             if: one = 0
                 return: 1
@@ -1085,7 +1114,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExecutorExitFields" "standard_error" (cast: (size_t) ((cast: (@byte) @(one\standard_error)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_62:
+        of_61:
             one :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
             if: one = 0
                 return: 1
@@ -1103,7 +1132,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PrinterState" "digits" (cast: (size_t) ((cast: (@byte) @(one\digits)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_63:
+        of_62:
             one :@GraphWalkState (cast: (@GraphWalkState) Memory\count_size\allocate(1U sizeof(GraphWalkState)))
             if: one = 0
                 return: 1
@@ -1130,7 +1159,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "GraphWalkState" "again" (cast: (size_t) ((cast: (@byte) @(one\again)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_64:
+        of_63:
             one :@WriterForm (cast: (@WriterForm) Memory\count_size\allocate(1U sizeof(WriterForm)))
             if: one = 0
                 return: 1
@@ -1149,7 +1178,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "WriterForm" "depth" (cast: (size_t) ((cast: (@byte) @(one\depth)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_65:
+        of_64:
             one :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
             if: one = 0
                 return: 1
@@ -1168,7 +1197,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "WriterState" "pending" (cast: (size_t) ((cast: (@byte) @(one\pending)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_66:
+        of_65:
             one :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
             if: one = 0
                 return: 1
@@ -1181,7 +1210,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "AddressTableFields" "table_room" (cast: (size_t) ((cast: (@byte) @(one\table_room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_67:
+        of_66:
             one :@InstancePart (cast: (@InstancePart) Memory\count_size\allocate(1U sizeof(InstancePart)))
             if: one = 0
                 return: 1
@@ -1198,7 +1227,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InstancePart" "kind" (cast: (size_t) ((cast: (@byte) @(one\kind)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_68:
+        of_67:
             one :@InstanceFix (cast: (@InstanceFix) Memory\count_size\allocate(1U sizeof(InstanceFix)))
             if: one = 0
                 return: 1
@@ -1210,7 +1239,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InstanceFix" "to_array" (cast: (size_t) ((cast: (@byte) @(one\to_array)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_69:
+        of_68:
             one :@InstanceName (cast: (@InstanceName) Memory\count_size\allocate(1U sizeof(InstanceName)))
             if: one = 0
                 return: 1
@@ -1222,7 +1251,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InstanceName" "name" (cast: (size_t) ((cast: (@byte) @(one\name)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_70:
+        of_69:
             one :@InstancePlan (cast: (@InstancePlan) Memory\count_size\allocate(1U sizeof(InstancePlan)))
             if: one = 0
                 return: 1
@@ -1250,7 +1279,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InstancePlan" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_71:
+        of_70:
             one :@GraphPutState (cast: (@GraphPutState) Memory\count_size\allocate(1U sizeof(GraphPutState)))
             if: one = 0
                 return: 1
@@ -1270,7 +1299,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "GraphPutState" "failed" (cast: (size_t) ((cast: (@byte) @(one\failed)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_72:
+        of_71:
             one :@GraphToolState (cast: (@GraphToolState) Memory\count_size\allocate(1U sizeof(GraphToolState)))
             if: one = 0
                 return: 1
@@ -1308,7 +1337,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "GraphToolState" "run" (cast: (size_t) ((cast: (@byte) @(one\run)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_73:
+        of_72:
             one :@GraphToolPairs (cast: (@GraphToolPairs) Memory\count_size\allocate(1U sizeof(GraphToolPairs)))
             if: one = 0
                 return: 1
@@ -1324,7 +1353,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "GraphToolPairs" "held_two" (cast: (size_t) ((cast: (@byte) @(one\held_two)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_74:
+        of_73:
             one :@L1CUses (cast: (@L1CUses) Memory\count_size\allocate(1U sizeof(L1CUses)))
             if: one = 0
                 return: 1
@@ -1333,7 +1362,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "L1CUses" "tls" (cast: (size_t) ((cast: (@byte) @(one\tls)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_75:
+        of_74:
             one :@L1ExprJob (cast: (@L1ExprJob) Memory\count_size\allocate(1U sizeof(L1ExprJob)))
             if: one = 0
                 return: 1
@@ -1350,7 +1379,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "L1ExprJob" "closer" (cast: (size_t) ((cast: (@byte) @(one\closer)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_76:
+        of_75:
             one :@L1FnName (cast: (@L1FnName) Memory\count_size\allocate(1U sizeof(L1FnName)))
             if: one = 0
                 return: 1
@@ -1363,7 +1392,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "L1FnName" "defined" (cast: (size_t) ((cast: (@byte) @(one\defined)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_77:
+        of_76:
             one :@L1FnUnitFields (cast: (@L1FnUnitFields) Memory\count_size\allocate(1U sizeof(L1FnUnitFields)))
             if: one = 0
                 return: 1
@@ -1377,7 +1406,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "L1FnUnitFields" "stack_room" (cast: (size_t) ((cast: (@byte) @(one\stack_room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_78:
+        of_77:
             one :@L1StmtFrame (cast: (@L1StmtFrame) Memory\count_size\allocate(1U sizeof(L1StmtFrame)))
             if: one = 0
                 return: 1
@@ -1389,7 +1418,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "L1StmtFrame" "closes" (cast: (size_t) ((cast: (@byte) @(one\closes)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_79:
+        of_78:
             one :@AdmissionAxis (cast: (@AdmissionAxis) Memory\count_size\allocate(1U sizeof(AdmissionAxis)))
             if: one = 0
                 return: 1
@@ -1400,7 +1429,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "AdmissionAxis" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_80:
+        of_79:
             one :@AdmissionRow (cast: (@AdmissionRow) Memory\count_size\allocate(1U sizeof(AdmissionRow)))
             if: one = 0
                 return: 1
@@ -1411,7 +1440,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "AdmissionRow" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_81:
+        of_80:
             one :@AdmissionWalk (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))
             if: one = 0
                 return: 1
@@ -1426,7 +1455,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "AdmissionWalk" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_82:
+        of_81:
             one :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(1U sizeof(BuilderStep)))
             if: one = 0
                 return: 1
@@ -1438,7 +1467,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "BuilderStep" "declares" (cast: (size_t) ((cast: (@byte) @(one\declares)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_83:
+        of_82:
             one :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
             if: one = 0
                 return: 1
@@ -1457,7 +1486,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "StaticValue" "cell_high" (cast: (size_t) ((cast: (@byte) @(one\cell_high)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_84:
+        of_83:
             one :@InterpreterOuter (cast: (@InterpreterOuter) Memory\count_size\allocate(1U sizeof(InterpreterOuter)))
             if: one = 0
                 return: 1
@@ -1469,7 +1498,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InterpreterOuter" "below" (cast: (size_t) ((cast: (@byte) @(one\below)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_85:
+        of_84:
             one :@InterpreterHead (cast: (@InterpreterHead) Memory\count_size\allocate(1U sizeof(InterpreterHead)))
             if: one = 0
                 return: 1
@@ -1492,7 +1521,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InterpreterHead" "name_checked" (cast: (size_t) ((cast: (@byte) @(one\name_checked)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_86:
+        of_85:
             one :@InitialPlace (cast: (@InitialPlace) Memory\count_size\allocate(1U sizeof(InitialPlace)))
             if: one = 0
                 return: 1
@@ -1502,7 +1531,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InitialPlace" "outer" (cast: (size_t) ((cast: (@byte) @(one\outer)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_87:
+        of_86:
             one :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
             if: one = 0
                 return: 1
@@ -1580,7 +1609,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InterpreterState" "payload_count" (cast: (size_t) ((cast: (@byte) @(one\payload_count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_88:
+        of_87:
             one :@InterpreterFrame (cast: (@InterpreterFrame) Memory\count_size\allocate(1U sizeof(InterpreterFrame)))
             if: one = 0
                 return: 1
@@ -1613,7 +1642,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InterpreterFrame" "level" (cast: (size_t) ((cast: (@byte) @(one\level)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_89:
+        of_88:
             one :@InterpreterLink (cast: (@InterpreterLink) Memory\count_size\allocate(1U sizeof(InterpreterLink)))
             if: one = 0
                 return: 1
@@ -1625,7 +1654,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "InterpreterLink" "writable" (cast: (size_t) ((cast: (@byte) @(one\writable)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_90:
+        of_89:
             one :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(1U sizeof(ExpressionSign)))
             if: one = 0
                 return: 1
@@ -1639,7 +1668,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ExpressionSign" "kind" (cast: (size_t) ((cast: (@byte) @(one\kind)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_91:
+        of_90:
             one :@OperationList (cast: (@OperationList) Memory\count_size\allocate(1U sizeof(OperationList)))
             if: one = 0
                 return: 1
@@ -1684,7 +1713,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "OperationList" "user_row" (cast: (size_t) ((cast: (@byte) @(one\user_row)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_92:
+        of_91:
             one :@WalkType (cast: (@WalkType) Memory\count_size\allocate(1U sizeof(WalkType)))
             if: one = 0
                 return: 1
@@ -1706,7 +1735,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "WalkType" "container" (cast: (size_t) ((cast: (@byte) @(one\container)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_93:
+        of_92:
             one :@BuilderLevel (cast: (@BuilderLevel) Memory\count_size\allocate(1U sizeof(BuilderLevel)))
             if: one = 0
                 return: 1
@@ -1731,7 +1760,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "BuilderLevel" "import_room" (cast: (size_t) ((cast: (@byte) @(one\import_room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_94:
+        of_93:
             one :@BuilderLevels (cast: (@BuilderLevels) Memory\count_size\allocate(1U sizeof(BuilderLevels)))
             if: one = 0
                 return: 1
@@ -1747,7 +1776,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "BuilderLevels" "sources_used" (cast: (size_t) ((cast: (@byte) @(one\sources_used)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_95:
+        of_94:
             one :@ScopeIndex (cast: (@ScopeIndex) Memory\count_size\allocate(1U sizeof(ScopeIndex)))
             if: one = 0
                 return: 1
@@ -1770,7 +1799,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "ScopeIndex" "import_count" (cast: (size_t) ((cast: (@byte) @(one\import_count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_96:
+        of_95:
             one :@PlaceEntry (cast: (@PlaceEntry) Memory\count_size\allocate(1U sizeof(PlaceEntry)))
             if: one = 0
                 return: 1
@@ -1787,7 +1816,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PlaceEntry" "member_flag" (cast: (size_t) ((cast: (@byte) @(one\member_flag)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_97:
+        of_96:
             one :@PlaceName (cast: (@PlaceName) Memory\count_size\allocate(1U sizeof(PlaceName)))
             if: one = 0
                 return: 1
@@ -1807,7 +1836,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PlaceName" "flag_context" (cast: (size_t) ((cast: (@byte) @(one\flag_context)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_98:
+        of_97:
             one :@PlaceList (cast: (@PlaceList) Memory\count_size\allocate(1U sizeof(PlaceList)))
             if: one = 0
                 return: 1
@@ -1836,7 +1865,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PlaceList" "import_count" (cast: (size_t) ((cast: (@byte) @(one\import_count)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_99:
+        of_98:
             one :@NeedTable (cast: (@NeedTable) Memory\count_size\allocate(1U sizeof(NeedTable)))
             if: one = 0
                 return: 1
@@ -1862,7 +1891,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "NeedTable" "overflow" (cast: (size_t) ((cast: (@byte) @(one\overflow)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_100:
+        of_99:
             one :@CellAsked (cast: (@CellAsked) Memory\count_size\allocate(1U sizeof(CellAsked)))
             if: one = 0
                 return: 1
@@ -1877,7 +1906,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "CellAsked" "head" (cast: (size_t) ((cast: (@byte) @(one\head)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_101:
+        of_100:
             one :@OwnerPlace (cast: (@OwnerPlace) Memory\count_size\allocate(1U sizeof(OwnerPlace)))
             if: one = 0
                 return: 1
@@ -1889,7 +1918,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "OwnerPlace" "place" (cast: (size_t) ((cast: (@byte) @(one\place)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_102:
+        of_101:
             one :@NameHit (cast: (@NameHit) Memory\count_size\allocate(1U sizeof(NameHit)))
             if: one = 0
                 return: 1
@@ -1906,7 +1935,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "NameHit" "asked" (cast: (size_t) ((cast: (@byte) @(one\asked)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_103:
+        of_102:
             one :@FailureVisit (cast: (@FailureVisit) Memory\count_size\allocate(1U sizeof(FailureVisit)))
             if: one = 0
                 return: 1
@@ -1916,7 +1945,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "FailureVisit" "above" (cast: (size_t) ((cast: (@byte) @(one\above)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_104:
+        of_103:
             one :@PathVisit (cast: (@PathVisit) Memory\count_size\allocate(1U sizeof(PathVisit)))
             if: one = 0
                 return: 1
@@ -1927,7 +1956,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "PathVisit" "above" (cast: (size_t) ((cast: (@byte) @(one\above)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_105:
+        of_104:
             one :@FailureList (cast: (@FailureList) Memory\count_size\allocate(1U sizeof(FailureList)))
             if: one = 0
                 return: 1
@@ -1939,7 +1968,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "FailureList" "visits" (cast: (size_t) ((cast: (@byte) @(one\visits)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_106:
+        of_105:
             one :@FailureValues (cast: (@FailureValues) Memory\count_size\allocate(1U sizeof(FailureValues)))
             if: one = 0
                 return: 1
@@ -1953,7 +1982,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "FailureValues" "texts" (cast: (size_t) ((cast: (@byte) @(one\texts)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_107:
+        of_106:
             one :@HeadPlaces (cast: (@HeadPlaces) Memory\count_size\allocate(1U sizeof(HeadPlaces)))
             if: one = 0
                 return: 1
@@ -1967,7 +1996,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "HeadPlaces" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_108:
+        of_107:
             one :@CallBinding (cast: (@CallBinding) Memory\count_size\allocate(1U sizeof(CallBinding)))
             if: one = 0
                 return: 1
@@ -1981,7 +2010,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "CallBinding" "group" (cast: (size_t) ((cast: (@byte) @(one\group)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_109:
+        of_108:
             one :@OperationAnswer (cast: (@OperationAnswer) Memory\count_size\allocate(1U sizeof(OperationAnswer)))
             if: one = 0
                 return: 1
@@ -1993,7 +2022,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "OperationAnswer" "other" (cast: (size_t) ((cast: (@byte) @(one\other)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_110:
+        of_109:
             one :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
             if: one = 0
                 return: 1
@@ -2497,7 +2526,7 @@ SljitPlaces:
             wrong += asked\differs(lowered "WalkState" "rule" (cast: (size_t) ((cast: (@byte) @(one\rule)) - base)))
             Memory\address\free(one)
             return: wrong
-        of_111:
+        of_110:
             one :@LowerText (cast: (@LowerText) Memory\count_size\allocate(1U sizeof(LowerText)))
             if: one = 0
                 return: 1
@@ -2513,7 +2542,7 @@ SljitPlaces:
     return: int
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-        source :@char "Probe:\n    import: @layout\n    all:\n        return: int\n        spelled:\n            r0 :@KernelLmx 0\n            r1 :@LmxDecimal 0\n            r2 :@LmxReal 0\n            r3 :@KernelTypeFields 0\n            r4 :@KernelRootFields 0\n            r5 :@KernelLinkFields 0\n            r6 :@P0Document 0\n            r7 :@ReadState 0\n            r8 :@ReadList 0\n            r9 :@DoorDocument 0\n            r10 :@DoorInput 0\n            r11 :@ExchangeWait 0\n            r12 :@ExchangeLeaving 0\n            r13 :@PostParts 0\n            r14 :@ExchangeAsk 0\n            r15 :@KernelChunk 0\n            r16 :@KernelOwned 0\n            r17 :@KernelArena 0\n            r18 :@KernelSeen 0\n            r19 :@KernelCellMemo 0\n            r20 :@KernelPages 0\n            r21 :@KernelSet 0\n            r22 :@KernelRelocation 0\n            r23 :@KernelTableJournal 0\n            r24 :@KernelTypeIndex 0\n            r25 :@KernelContext 0\n            r26 :@ExecutorFields 0\n            r27 :@ReservationFields 0\n            r28 :@OrphanFields 0\n            r29 :@TransferFields 0\n            r30 :@TransferPairFields 0\n            r31 :@NativeEntryFields 0\n            r32 :@MessageFields 0\n            r33 :@ThreadFields 0\n            r34 :@KernelCRow 0\n            r35 :@KernelNativeRow 0\n            r36 :@ScheduleFields 0\n            r37 :@ManagerFields 0\n            r38 :@PostFields 0\n            r39 :@PostInboxSlotFields 0\n            r40 :@PostLinkFields 0\n            r41 :@PostCursorFields 0\n            r42 :@ServiceFields 0\n            r43 :@ServiceEntryFields 0\n            r44 :@DeliverServiceFields 0\n            r45 :@CheckpointFields 0\n            r46 :@CollectionFields 0\n            r47 :@RunningWorkFields 0\n            r48 :@ProcessDeadlineFields 0\n            r49 :@CallbackFields 0\n            r50 :@RetentionVisitFields 0\n            r51 :@ReparentFields 0\n            r52 :@ReparentBranchFields 0\n            r53 :@ReparentEdgeFields 0\n            r54 :@ExecutorEnvelopeFields 0\n            r55 :@SysDiagnosticFields 0\n            r56 :@SysTranslateFields 0\n            r57 :@SysCompileFields 0\n            r58 :@ExecutorSettingsFields 0\n            r59 :@ExecutorRefusedFields 0\n            r60 :@ExecutorEnvironmentFields 0\n            r61 :@ExecutorExitFields 0\n            r62 :@PrinterState 0\n            r63 :@GraphWalkState 0\n            r64 :@WriterForm 0\n            r65 :@WriterState 0\n            r66 :@AddressTableFields 0\n            r67 :@InstancePart 0\n            r68 :@InstanceFix 0\n            r69 :@InstanceName 0\n            r70 :@InstancePlan 0\n            r71 :@GraphPutState 0\n            r72 :@GraphToolState 0\n            r73 :@GraphToolPairs 0\n            r74 :@L1CUses 0\n            r75 :@L1ExprJob 0\n            r76 :@L1FnName 0\n            r77 :@L1FnUnitFields 0\n            r78 :@L1StmtFrame 0\n            r79 :@AdmissionAxis 0\n            r80 :@AdmissionRow 0\n            r81 :@AdmissionWalk 0\n            r82 :@BuilderStep 0\n            r83 :@StaticValue 0\n            r84 :@InterpreterOuter 0\n            r85 :@InterpreterHead 0\n            r86 :@InitialPlace 0\n            r87 :@InterpreterState 0\n            r88 :@InterpreterFrame 0\n            r89 :@InterpreterLink 0\n            r90 :@ExpressionSign 0\n            r91 :@OperationList 0\n            r92 :@WalkType 0\n            r93 :@BuilderLevel 0\n            r94 :@BuilderLevels 0\n            r95 :@ScopeIndex 0\n            r96 :@PlaceEntry 0\n            r97 :@PlaceName 0\n            r98 :@PlaceList 0\n            r99 :@NeedTable 0\n            r100 :@CellAsked 0\n            r101 :@OwnerPlace 0\n            r102 :@NameHit 0\n            r103 :@FailureVisit 0\n            r104 :@PathVisit 0\n            r105 :@FailureList 0\n            r106 :@FailureValues 0\n            r107 :@HeadPlaces 0\n            r108 :@CallBinding 0\n            r109 :@OperationAnswer 0\n            r110 :@WalkState 0\n            r111 :@LowerText 0\n            return: 0\n    ---\nProbe\\all\\spelled()\n"
+        source :@char "Probe:\n    import: @layout\n    all:\n        return: int\n        spelled:\n            r0 :@KernelLmx 0\n            r1 :@LmxDecimal 0\n            r2 :@LmxReal 0\n            r3 :@KernelTypeFields 0\n            r4 :@KernelRootFields 0\n            r5 :@P0Document 0\n            r6 :@ReadState 0\n            r7 :@ReadList 0\n            r8 :@DoorDocument 0\n            r9 :@DoorInput 0\n            r10 :@ExchangeWait 0\n            r11 :@ExchangeLeaving 0\n            r12 :@PostParts 0\n            r13 :@ExchangeAsk 0\n            r14 :@KernelChunk 0\n            r15 :@KernelOwned 0\n            r16 :@KernelEmit 0\n            r17 :@KernelArena 0\n            r18 :@KernelSeen 0\n            r19 :@KernelCellMemo 0\n            r20 :@KernelPages 0\n            r21 :@KernelSet 0\n            r22 :@KernelRelocation 0\n            r23 :@KernelTableJournal 0\n            r24 :@KernelContext 0\n            r25 :@ExecutorFields 0\n            r26 :@ReservationFields 0\n            r27 :@OrphanFields 0\n            r28 :@TransferFields 0\n            r29 :@TransferPairFields 0\n            r30 :@NativeEntryFields 0\n            r31 :@MessageFields 0\n            r32 :@ThreadFields 0\n            r33 :@KernelCRow 0\n            r34 :@KernelNativeRow 0\n            r35 :@ScheduleFields 0\n            r36 :@ManagerFields 0\n            r37 :@PostFields 0\n            r38 :@PostInboxSlotFields 0\n            r39 :@PostLinkFields 0\n            r40 :@PostCursorFields 0\n            r41 :@ServiceFields 0\n            r42 :@ServiceEntryFields 0\n            r43 :@DeliverServiceFields 0\n            r44 :@CheckpointFields 0\n            r45 :@CollectionFields 0\n            r46 :@RunningWorkFields 0\n            r47 :@ProcessDeadlineFields 0\n            r48 :@CallbackFields 0\n            r49 :@RetentionVisitFields 0\n            r50 :@ReparentFields 0\n            r51 :@ReparentBranchFields 0\n            r52 :@ReparentEdgeFields 0\n            r53 :@ExecutorEnvelopeFields 0\n            r54 :@SysDiagnosticFields 0\n            r55 :@SysTranslateFields 0\n            r56 :@SysCompileFields 0\n            r57 :@ExecutorSettingsFields 0\n            r58 :@ExecutorRefusedFields 0\n            r59 :@ExecutorEnvironmentFields 0\n            r60 :@ExecutorExitFields 0\n            r61 :@PrinterState 0\n            r62 :@GraphWalkState 0\n            r63 :@WriterForm 0\n            r64 :@WriterState 0\n            r65 :@AddressTableFields 0\n            r66 :@InstancePart 0\n            r67 :@InstanceFix 0\n            r68 :@InstanceName 0\n            r69 :@InstancePlan 0\n            r70 :@GraphPutState 0\n            r71 :@GraphToolState 0\n            r72 :@GraphToolPairs 0\n            r73 :@L1CUses 0\n            r74 :@L1ExprJob 0\n            r75 :@L1FnName 0\n            r76 :@L1FnUnitFields 0\n            r77 :@L1StmtFrame 0\n            r78 :@AdmissionAxis 0\n            r79 :@AdmissionRow 0\n            r80 :@AdmissionWalk 0\n            r81 :@BuilderStep 0\n            r82 :@StaticValue 0\n            r83 :@InterpreterOuter 0\n            r84 :@InterpreterHead 0\n            r85 :@InitialPlace 0\n            r86 :@InterpreterState 0\n            r87 :@InterpreterFrame 0\n            r88 :@InterpreterLink 0\n            r89 :@ExpressionSign 0\n            r90 :@OperationList 0\n            r91 :@WalkType 0\n            r92 :@BuilderLevel 0\n            r93 :@BuilderLevels 0\n            r94 :@ScopeIndex 0\n            r95 :@PlaceEntry 0\n            r96 :@PlaceName 0\n            r97 :@PlaceList 0\n            r98 :@NeedTable 0\n            r99 :@CellAsked 0\n            r100 :@OwnerPlace 0\n            r101 :@NameHit 0\n            r102 :@FailureVisit 0\n            r103 :@PathVisit 0\n            r104 :@FailureList 0\n            r105 :@FailureValues 0\n            r106 :@HeadPlaces 0\n            r107 :@CallBinding 0\n            r108 :@OperationAnswer 0\n            r109 :@WalkState 0\n            r110 :@LowerText 0\n            return: 0\n    ---\nProbe\\all\\spelled()\n"
         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         graph :@KernelLmx sys.fromLmx(arena text)
         if: graph = 0
@@ -2639,7 +2668,6 @@ SljitPlaces:
         wrong += records\of_108(lowered)
         wrong += records\of_109(lowered)
         wrong += records\of_110(lowered)
-        wrong += records\of_111(lowered)
         if: wrong != 0
             Platform\text_code\line("places that differ from C" wrong)
             return: 5

@@ -1,0 +1,8 @@
+# post_xs: xs[0]@ is postfix; xs is an array of pointers to int and element 0 points to 5; expected 5
+Probe:
+    ---
+    return: int
+    run:
+        five :int 5
+        xs :[]@int [@five]
+        return: xs[0]@

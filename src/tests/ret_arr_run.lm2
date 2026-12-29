@@ -1,0 +1,9 @@
+# ret_arr: return: @[]@ in a method shape that is declared and never called; expected 7
+Holder:
+    pick:
+        return: @[]@
+Probe:
+    ---
+    return: int
+    run:
+        return: 7

@@ -1,0 +1,20 @@
+# an Array of pointers: the same paths go to what the element points at
+Out:
+    k :int 2
+    cells :[2]int [6 8]
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    outer :@Out @Out
+    detail:
+        n :int 7
+        cells :[3]int [1 2 3]
+Probe:
+    return: int
+    run:
+        a :@Model (merge(@Model, ()))
+        xs :[2]@Model [a @Model]
+        xs[0]\detail\n := 9
+        xs[0]\row[1] := 8
+        return: a\detail\n * 10 + a\row[1] + Model\detail\n + Model\row[1]
+end: Probe

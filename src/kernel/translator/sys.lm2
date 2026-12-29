@@ -260,6 +260,26 @@ immutable:
                     Platform\text\warn("sys.operators: memory is short")
                     c.abort()
                 return: table
+        # `sys.conversions` and `sys.commonTypes`: the actor's table of conversions and of common TYPEs, data of the program (three cells a row); its own copy is made before
+        # the address is given (the author, 29 December)
+        conversion_table:
+            arena :@KernelArena
+            return: @KernelLmx
+            conversion_table:
+                if: ConversionTable\arena_to_int\owned(arena) != 0
+                    Platform\text\warn("sys.conversions: memory is short, or a point of return is open")
+                    c.abort()
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: (cast: (@KernelLmx) (roots\conversions)@)
+        common_table:
+            arena :@KernelArena
+            return: @KernelLmx
+            common_table:
+                if: CommonTable\arena_to_int\owned(arena) != 0
+                    Platform\text\warn("sys.commonTypes: memory is short, or a point of return is open")
+                    c.abort()
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: (cast: (@KernelLmx) (roots\common_rows)@)
         # `sys.capacity(S)` (the page's table; LMX_semantics :2142 and the section on Arrays): a dynamic Array's capacity, its length where no reserve is recorded; a fixed Array has none,
         # so the program is stopped by words, as `sys.priority` stops it
         capacity:

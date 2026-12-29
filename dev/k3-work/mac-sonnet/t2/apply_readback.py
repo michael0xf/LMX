@@ -25,6 +25,11 @@ body = one(body, head, head + '            # the arena of this translation alone
 body = one(body, 'Translator\\arena_bytes_count_name_out_out_to_int\\read(arena ', 'Translator\\arena_bytes_count_name_out_out_to_int\\read(work ', 4)
 body = one(body, 'NativeThunks\\write(arena := arena,', 'NativeThunks\\write(arena := work,')
 body = one(body, 'L1Unit\\write(arena := arena,', 'L1Unit\\write(arena := work,')
+# the walk notes the free names in the graph's arena, and the print asks them of its own: without this no definition is marked free and the whole kernel is
+# translated anew (sonnet, 29 December, by the two C texts)
+at = body.rfind('\n', 0, body.index('L1Unit\\write(arena := work,')) + 1
+indent = body[at:len(body) - len(body[at:].lstrip(' '))]
+body = body[:at] + indent + 'work\\free_names := arena\\free_names\n' + body[at:]
 # the node a refusal names is carried into the answer
 named = body.count('refused(arena made detail culprit)')
 if named == 0:

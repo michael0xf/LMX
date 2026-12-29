@@ -1,0 +1,23 @@
+file	method	index	line_232K	line_232N	moved	receiver	source	status
+walk.lm2	state_array_text_to_int	0	4240	4240	no	into	from	applied
+walk.lm2	state_slot_indent_text_to_int_chosen	0	7367	7367	no	kind	taken	applied
+walk.lm2	state_slot_indent_text_to_int	0	12936	12936	no	kind	given_array	applied
+walk.lm2	state_type_value_name_to_int_elements	0	17956	17964	+8	into	from	applied
+walk.lm2	state_slot_binding_text_to_int	0	39180	39188	+8	wanted_array	had_array	applied
+interpreter.lm2	state_type_slot_object_to_int	0	3878	3878	no	type	Records\value\type_of(source)	applied
+interpreter.lm2	state_slot_to_int	0	8197	8197	no	type	Records\value\type_of((cast: (@byte) written_array))	applied
+interpreter.lm2	state_slot_kind_same_position_from_count_to_int	0	11255	11255	no	kind	answer\type	applied
+interpreter.lm2	state_slot_same_position_from_count_to_int	0	11324	11324	no	type	answer\type	applied
+interpreter.lm2	state_slot_same_position_from_count_to_int	1	11412	11412	no	kind	given\type	applied
+walk.lm2	state_array_list_to_int	0	held	3946	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_array_text_to_int	1	held	4247	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_many_size_text_to_int	0	held	5117	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_many_size_text_to_int	1	held	5126	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_mapped_product_text_to_int	0	held	8088	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_slot_indent_text_to_int	0	held	13045	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_slot_indent_text_to_int	1	held	14145	-	-	-	held (not a TYPE here or not decided)
+walk.lm2	state_field_array_to_int	0	held	18078	-	-	-	held (not a TYPE here or not decided)
+interpreter.lm2	state_type_slot_to_int	0	held	4178	-	-	-	held (not a TYPE here or not decided)
+interpreter.lm2	state_type_model_slot_to_int	0	held	4216	-	-	-	held (not a TYPE here or not decided)
+interpreter.lm2	state_target_value_broadcast_to_int_slice	0	held	4882	-	-	-	held (not a TYPE here or not decided)
+interpreter.lm2	state_value_record_element_from_count_step_to_int_listed	0	held	4937	-	-	-	held (not a TYPE here or not decided)

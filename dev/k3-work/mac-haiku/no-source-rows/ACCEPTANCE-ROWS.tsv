@@ -1,0 +1,15 @@
+# rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
+ns_depth_over_rank_t	../mac-haiku/no-source-rows/programs/ns_depth_over_rank.lm2	Probe\run	отказ	ru 721: глубина больше ранга K (здесь 3 при двух осях) — ошибка
+ns_depth_over_rank_l	../mac-haiku/no-source-rows/programs/ns_depth_over_rank_letter.lm2	-	отказ	ru 721: глубина больше ранга K (здесь 3 при двух осях) — ошибка
+ns_depth_negative_t	../mac-haiku/no-source-rows/programs/ns_depth_negative.lm2	Probe\run	отказ	ru 721: отрицательная глубина в Map — ошибка
+ns_depth_negative_l	../mac-haiku/no-source-rows/programs/ns_depth_negative_letter.lm2	-	отказ	ru 721: отрицательная глубина в Map — ошибка
+ns_axis_vector_t	../mac-haiku/no-source-rows/programs/ns_axis_vector.lm2	Probe\run	отказ	ru 727: размеры перебираемых осей должны совпадать; [2]int и [3]int
+ns_axis_vector_l	../mac-haiku/no-source-rows/programs/ns_axis_vector_letter.lm2	-	отказ	ru 727: размеры перебираемых осей должны совпадать; [2]int и [3]int
+ns_axis_matrix_t	../mac-haiku/no-source-rows/programs/ns_axis_matrix.lm2	Probe\run	отказ	ru 727: размеры осей [2][3] и [3][2] не совпадают
+ns_axis_matrix_l	../mac-haiku/no-source-rows/programs/ns_axis_matrix_letter.lm2	-	отказ	ru 727: размеры осей [2][3] и [3][2] не совпадают
+ns_name_zero_t	../mac-haiku/no-source-rows/programs/ns_name_zero.lm2	Probe\run	отказ	ru 293: имя длины 0 — отдельное представление; операции с таким именем нет (ru 732, sys.priority)
+ns_name_zero_l	../mac-haiku/no-source-rows/programs/ns_name_zero_letter.lm2	-	отказ	ru 293: имя длины 0 — отдельное представление; операции с таким именем нет (ru 732, sys.priority)
+ns_name_backquotes_t	../mac-haiku/no-source-rows/programs/ns_name_backquotes.lm2	Probe\run	отказ	ru 293: имя из двух обратных кавычек — отдельное представление
+ns_name_backquotes_l	../mac-haiku/no-source-rows/programs/ns_name_backquotes_letter.lm2	-	отказ	ru 293: имя из двух обратных кавычек — отдельное представление
+ns_name_absent_t	../mac-haiku/no-source-rows/programs/ns_name_absent.lm2	Probe\run	отказ	ru 293: отсутствие имени — отдельное представление
+ns_name_absent_l	../mac-haiku/no-source-rows/programs/ns_name_absent_letter.lm2	-	отказ	ru 293: отсутствие имени — отдельное представление

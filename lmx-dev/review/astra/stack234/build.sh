@@ -9,7 +9,7 @@ build=$(realpath -m "$2")
 mkdir "$build"
 ulimit -s 65536
 . "$root/tools/lmx_dev/target_row.sh"
-git -C "$root" archive 7a222fa51 seed/linux | tar -xf - -C "$build"
+git -C "$root" archive d170326123a8a9b5d28598662812dbebb453311e seed/linux | tar -xf - -C "$build"
 compile() (
     cd "$1"
     lmx_target "$PWD/lmx.build" ""

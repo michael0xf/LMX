@@ -5,8 +5,9 @@ set -euo pipefail
 [[ $# = 1 || $# = 2 ]] || { echo "usage: bash $0 NEW_DIRECTORY [TABLE_COMMIT]" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
-pin=07e9aa34dc3326bd12928d8d3f6bed5461e70af4
-table=$(git -C "$root" rev-parse --verify "${2:-$pin}^{commit}")
+base=d170326123a8a9b5d28598662812dbebb453311e
+pin=7cac7e4b2a10bc1bd8ab396c850474809a37516c
+table=$(git -C "$root" rev-parse --verify "${2:-$base}^{commit}")
 out=$(realpath -m "$1")
 mkdir "$out"
 cd "$out"
@@ -16,8 +17,8 @@ w=dev/k3-work
 a=lmx-dev/review/astra
 gc=$a/collection/turns
 m=$a/mail
-git -C "$root" archive 7a222fa51 "$k" tests/parser | tar -xf - -C tree
-git -C "$root" archive "$pin" "$w/opus/base233/233M-over-7a222fa51.patch" \
+git -C "$root" archive "$base" "$k" tests/parser | tar -xf - -C tree
+git -C "$root" archive "$pin" "$w/sonnet/emit/apply_emit_mine.py" \
     "$w/sonnet/emit/apply_actor_reader.py" "$w/fifth/static/apply_waits.py" \
     "$w/sonnet/emit/apply_one_chunk.py" "$w/speed/static72/apply1.py" \
     "$w/texts/modifier-tables" "$w/mac-sonnet/modifier-readers/apply.py" \
@@ -25,12 +26,12 @@ git -C "$root" archive "$pin" "$w/opus/base233/233M-over-7a222fa51.patch" \
     "$m" "$gc" "$a/debug/cases" | tar -xf - -C parts
 git -C "$root" archive "$table" "$w/finder/ROOT-ENDTURN-20261229.tsv" tools/lmx_dev/acceptance_cases.tsv | tar -xf - -C parts
 git -C "$root" archive "$table" lmx-dev/libraries | tar -xf - -C tree
-# 233M carries a few tests of its own. Overlay the table's other sources before any 234 changes.
-(cd tree && git apply "../parts/$w/opus/base233/233M-over-7a222fa51.patch")
-git -C "$root" archive "$table" "$k/tests" "$k/programs" | tar -xf - -C parts
-cp -Rn "parts/$k/tests/." "tree/$k/tests/"
-cp -Rn "parts/$k/programs/." "tree/$k/programs/"
-# 233M uses the old interpreter_whole check. diagnostics.patch brings it to the table's version.
+# Include new cases from a later table without replacing the published 233 sources.
+if [[ "$table" != "$base" ]]; then
+    git -C "$root" archive "$table" "$k/tests" "$k/programs" | tar -xf - -C parts
+    cp -Rn "parts/$k/tests/." "tree/$k/tests/"
+    cp -Rn "parts/$k/programs/." "tree/$k/programs/"
+fi
 (cd parts && git apply "$here/drivers.patch")
 printf '%s\n' "$table" > table.commit
 w="$out/parts/$w"
@@ -40,10 +41,11 @@ dbg="$out/parts/$a/debug"
 cases="$out/parts/tools/lmx_dev/acceptance_cases.tsv"
 cd tree
 
-# The four builder steps, in order. speed takes the kernel folder.
+# The five builder steps, in order. speed takes the kernel folder.
 python3 "$w/sonnet/emit/apply_actor_reader.py" .
 python3 "$w/fifth/static/apply_waits.py" .
 python3 "$w/sonnet/emit/apply_one_chunk.py" .
+python3 "$w/sonnet/emit/apply_emit_mine.py" .
 python3 "$w/speed/static72/apply1.py" "$k/kernel"
 
 # Mail and repeated turns. The copier needs the destination tables before their readers.
@@ -58,7 +60,8 @@ git apply "$here/settings.patch"
 
 # Each layer can be lifted separately. diagnostics and launch-success touch only tests/programs.
 git apply "$gc/turns.patch"
-git apply "$gc/diagnostics.patch"
+# The second hunk (interpreter_whole) already shipped in d17032612.
+git apply --exclude="$k/tests/interpreter_whole.lm2" "$gc/diagnostics.patch"
 git apply "$gc/models.patch"
 git apply "$gc/each.patch"
 git apply "$gc/launch-success.patch"

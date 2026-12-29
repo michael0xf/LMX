@@ -1,6 +1,6 @@
-# Стопка 234 на 233M
+# Стопка 234 на выпущенном ядре 233
 
-[Задание Opus от 29 декабря](../../../../dev/k3-work/astra-web/TO-ASTRA-2.md) · [Таблица 3829 строк](https://github.com/michael0xf/LMX/blob/07e9aa34dc3326bd12928d8d3f6bed5461e70af4/tools/lmx_dev/acceptance_cases.tsv) · [Порядок и команды](prepare.sh)
+[Задание Opus от 29 декабря](../../../../dev/k3-work/astra-web/TO-ASTRA-2.md) · [Таблица 3829 строк](https://github.com/michael0xf/LMX/blob/d170326123a8a9b5d28598662812dbebb453311e/tools/lmx_dev/acceptance_cases.tsv) · [Порядок и команды](prepare.sh)
 
 ## Как собрать
 
@@ -18,24 +18,24 @@ tool="$out/build/g2/lmx"
 
 Подготовка пишет в новый каталог. В work/tree лежат исходники, в work/ports/cases.tsv исходная таблица с заменёнными точками входа, в work/cases.tsv ещё 12 дополнительных проверок. В work/ports/report.tsv записано решение для каждого из 738 путей. Для повторного переноса с другой таблицей можно передать prepare.sh вторым аргументом коммит с ней до интеграции 234. Версии исходников ядра и всех частей закреплены независимо от этого параметра.
 
-[Сборка](build.sh) компилирует seed/linux из 7a222fa51 и получает три поколения. Продукт использует lmx.c, lmx.lmx и lmx.build рядом с исполняемым файлом. Для короткого пути берите всё второе поколение. На Linux x86-64 с GCC 14.2 второе и третье совпали побайтно.
+[Сборка](build.sh) компилирует seed/linux из d17032612 и получает три поколения. Продукт использует lmx.c, lmx.lmx и lmx.build рядом с исполняемым файлом. Для короткого пути берите всё второе поколение. На Linux x86-64 с GCC 14.2 второе и третье совпали побайтно.
 
 | Файл | SHA-256 |
 | --- | --- |
-| lmx.c | f2371e31557df7ff4f1728d2732364515d08a74eb19cc3d56641e8c929534d03 |
-| C без строк метаданных text | e4bea228b0a52c4840740366548389ae46f3cee2cb849e2dae30a8241bcb5be3 |
-| lmx.lmx | 5f1e7d7307cfbeae7126bfc6b2980aa4e0ec7af2f0fd4ff36a9c065aeee721e6 |
+| lmx.c | 8f44890dabdface8dc2f06b0294bf3b53e343e6d53faaab834e4a26edf4595dc |
+| C без строк метаданных text | 6e5fc73cc6dc8f1a28cc3e9bf9ae5d7840ac92eb87c76eb3bd15aa90822f3c73 |
+| lmx.lmx | 9f966ceda728849bae52bc078b084d205014a723a5e65f3ace2a28ba3c182f4d |
 | lmx.build | 556bb5a48174994f796b208a29421dbdcb024e72973313326fc935a8223e1a5b |
-| lmx | f9be491065b3a7864c58cbebd8a93cf17d0fd6e249dcf75a20c37152ad49ae92 |
+| lmx | 15cb743d0cac76a54b013e76507a60a219a15f99b9d2e75c70063f1975a8ef05 |
 
 ## Порядок по файлам
 
-База — [233M](../../../../dev/k3-work/opus/base233/README.md) поверх 7a222fa51. Для точного повтора prepare.sh достаёт прежние файлы из 07e9aa34d в work/parts. Все новые заплатки в этом каталоге накладываются из корня отдельного дерева, кроме drivers.patch, который правит копию скрипта в work/parts. Файлы раздельные, чтобы при общей сборке между ними можно было вставить другие части.
+База — [выпуск 233](https://github.com/michael0xf/LMX/commit/d170326123a8a9b5d28598662812dbebb453311e). Для точного повтора prepare.sh достаёт части 234 из 7cac7e4b2 в work/parts. Все новые заплатки в этом каталоге накладываются из корня отдельного дерева, кроме drivers.patch, который правит копию скрипта в work/parts. Файлы раздельные, чтобы при общей сборке между ними можно было вставить другие части.
 
-1. [Чтение от актора](../../../../dev/k3-work/sonnet/emit/apply_actor_reader.py), [ожидающие имена](../../../../dev/k3-work/fifth/static/apply_waits.py), [блок графа](../../../../dev/k3-work/sonnet/emit/apply_one_chunk.py), [адреса](../../../../dev/k3-work/speed/static72/apply1.py).
+1. [Чтение от актора](../../../../dev/k3-work/sonnet/emit/apply_actor_reader.py), [ожидающие имена](../../../../dev/k3-work/fifth/static/apply_waits.py), [блок графа](../../../../dev/k3-work/sonnet/emit/apply_one_chunk.py), [проверка адреса в блоке построителя](../../../../dev/k3-work/sonnet/emit/apply_emit_mine.py), [адреса](../../../../dev/k3-work/speed/static72/apply1.py).
 2. [Почта](../mail/base233/mail.patch), [инициализация условия Windows](win-mail.patch), [повтор до success](../mail/repeat.patch). В реализации Windows SRWLOCK и CONDITION_VARIABLE инициализируются каждый один раз. У mail_pair есть собственная ветвь Windows, чтобы генератор не выдавал pthread_condattr_t для этой цели.
 3. [Таблицы модификаторов](../../../../dev/k3-work/texts/modifier-tables/apply.py), [копировщик](../mail/modifiers.patch), [чтение меток](../../../../dev/k3-work/mac-sonnet/modifier-readers/apply.py), [запись по адресу](../../../../dev/k3-work/texts/immutable-address/apply.py), [согласование номеров](settings.patch). В последнем шаге у ModifierMarks остаётся номер 46 в списке групп Walk. Две группы Schedule, добавленные почтой, занимают 47 и 48. До согласования второе вхождение номера 46 было недоступно, чтение sys.actor не проходило перевод. Остальные изменения Walk из работ 72.2 и 72.4 сюда не включены.
-4. [Корни и границы](../collection/turns/turns.patch), [диагностика для исходных тестов 232](../collection/turns/diagnostics.patch), [массив экземпляров](../collection/turns/models.patch), [источник each](../collection/turns/each.patch), [завершение пяти программ](../collection/turns/launch-success.patch), [холостой ход](../collection/turns/idle.patch).
+4. [Корни и границы](../collection/turns/turns.patch), [диагностика только для interpreter_books, правка interpreter_whole вошла в выпуск 233](../collection/turns/diagnostics.patch), [массив экземпляров](../collection/turns/models.patch), [источник each](../collection/turns/each.patch), [завершение пяти программ](../collection/turns/launch-success.patch), [холостой ход](../collection/turns/idle.patch).
 5. [Точки и элементы массивов](debug.patch). Этот вариант заменяет прежний debug.patch. Чтение получает и актора с его операторами, и карту только для запрошенного снимка. У арены сохранён graph_base. Перенос позиций через Emit и команды описаны на [странице IDE](../debug/README.md).
 6. [Выход из активации](landing.patch). В record_turn после sys.endturn оставалась цепочка OwnerPlace из покинутых кадров C. Следующее письмо читало её в Thread при сравнении имени владельца. На Linux воспроизведён SIGSEGV и с защитой, и без неё. После выхода из запуска Stub сбрасывает цепочку и покинутые обработчики до приёма писем. При выходе из нативного вызова по почте Exchange восстанавливает значения внешнего вызова. В record_turn_letter первый выход происходит из запуска, второй уже из письма. В обоих тестах следующая активация видит исходные 40. Прежний record_twice сохранён с собственным ответом 55.
 7. [Проверка повторного входа](post-main.patch), [дополнение описи](drivers.py), [точка входа BookDriver](drivers.patch), [перенос](../mail/base233/prepare.pl). Старый post_main ждал, что после возврата главного алгоритма счётчик навсегда останется равным трём. По [решению автора](../../../../docs/DECISIONS.md#an-actor-repeats-until-success) проверяем дальнейший рост счётчика, повторную инициализацию локальной переменной и семь ответов. Код успеха остаётся 0. В [debug_slice](debug-limit.patch) родитель даёт отлаживаемому актору 8000 мс на ожидание команд. С прежним пределом 1000 мс он прерывал обмен под нагрузкой. Число ходов (400), ответов (16) и итоговое значение (80) сохранены.

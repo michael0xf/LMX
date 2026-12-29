@@ -228,4 +228,16 @@ s = p.read_bytes().decode('utf-8')
 a = s.index('            # the capacity of the last chunk of the arena\'s own size that was taken from the heap, 0 before the first')
 b = s.index('            grown :size_t\n', a) + len('            grown :size_t\n')
 p.write_bytes((s[:a] + s[b:]).encode('utf-8'))
+# tests/interpreter_turns_hold: the first measure of the bytes a Thread holds was taken at its third turn. With equal chunks the steady state comes once the
+# first chunk of 64 KiB has been filled and given back (the sixth turn here, 8040 bytes a turn); from there to the 400th turn the number does not move
+test = K.parent / 'tests' / 'interpreter_turns_hold.lm2'
+if test.exists():
+    text = test.read_bytes().decode('utf-8')
+    old_measure = '            if: n = 3\n                after_three := '
+    said = "            # the first measure is taken after the third turn on every machine: a block may be filled to the brim by the first turns\n"
+    if text.count(old_measure) != 1 or text.count(said) != 1:
+        sys.exit('interpreter_turns_hold.lm2: the first measure is not where it was')
+    text = text.replace(said, "            # the first measure is taken after the tenth turn: by then an arena's first chunk of 64 KiB has been filled and given back, and no turn adds to what is held\n")
+    test.write_bytes(text.replace(old_measure, '            if: n = 10\n                after_three := ').encode('utf-8'))
+    print('tests/interpreter_turns_hold: the first measure at turn 10')
 print('chunks: equal, from the system at 64 KiB, the index by granule, lookups by it, the scratch given back, the copier looks canonical before the ancestors')

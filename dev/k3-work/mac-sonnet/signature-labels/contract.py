@@ -63,7 +63,6 @@ chosen :@SelectSignature @(First\\select)
 between(B, '#### Публичные метки и собственный контракт кандидата', 'по-прежнему попадают в позиции кандидата 1 и 2.',
         '''#### Имена сигнатуры игнорируются
 
-<!-- редакция 3 декабря с «публичными метками» снята по слову автора от 1 декабря: имена в сигнатуре полностью игнорируются -->
 Из описания, данного `::`, берутся только типы, по порядку, как будто это перечисление типов. Записанные там имена полностью игнорируются, как в C; вложенные структуры тоже игнорируются. Поэтому вызов через указатель передаёт аргументы по позиции.
 
 ''' + EXAMPLE + '''`chosen(3 "x")` даёт `n` значение `3`, а `s` — строку, и метод возвращает `3`. Имена `count` и `text` поясняют читателю смысл позиций и в вызове не участвуют: `chosen(text := "x", count := 3)` отвергается на обеих дорогах, потому что у вызова через указатель нет имён, по которым сопоставить аргумент. Прямой вызов использует имена из `First`: `First\\select(s := "x", n := 3)`.
@@ -73,7 +72,6 @@ between(B, '#### Публичные метки и собственный кон�
 between(B, '#### Public labels and the candidate\'s own contract', 'still reaches candidate positions 1 and 2.',
         '''#### The names of a signature are ignored
 
-<!-- the redaction of 3 December with «public labels» is withdrawn by the author's words of 1 December: the names in a signature are wholly ignored -->
 From the description given to `::` only the types are taken, in their order, as if it were a list of types. The names written there are ignored entirely, as in C; nested Structures are ignored too. A call through a pointer therefore passes its arguments by position.
 
 ''' + EXAMPLE + '''`chosen(3 "x")` gives `n` the value `3` and `s` the string, and the method returns `3`. The names `count` and `text` tell a reader what the positions mean and take no part in the call: `chosen(text := "x", count := 3)` is refused on both roads, because a call through a pointer has no names to match an argument by. A direct call uses the names of `First`: `First\\select(s := "x", n := 3)`.
@@ -89,7 +87,7 @@ ed(B, [
     ('а не метки сигнатуры. Положительное сравнение сигнатур никогда не док', 'а не имена сигнатуры. Положительное сравнение сигнатур никогда не док'),
     ('not the signature labels. A positive signature comparison never prove', 'not the signature\'s names. A positive signature comparison never prove'),
     ('Через ссылку, ограниченную сигнатурой, `a` является публичной меткой этой сигнатуры и отображается на позицию кандидата; прямые вызовы используют собственные имена кандидата.',
-     'Через ссылку, ограниченную сигнатурой, такой аргумент отвергается: там передают только по позиции ([вызов имена сигнатуры игнорируются](#fn-public-labels)); прямые вызовы используют собственные имена метода.'),
+     'Через ссылку, ограниченную сигнатурой, такой аргумент отвергается: там передают только по позиции ([имена сигнатуры игнорируются](#fn-public-labels)); прямые вызовы используют собственные имена метода.'),
     ('Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate\'s position; direct calls use the candidate\'s own names.',
      'Through a signature-constrained reference such an actual is refused: actuals there go by position alone ([the names of a signature are ignored](#fn-public-labels)); direct calls use the method\'s own names.'),
     (' Через ссылку, ограниченную сигнатурой, отображение «публичная метка → позиция» использует только обычное внешнее имя фактического аргумента.',
@@ -180,9 +178,6 @@ ed(P + 'src/regex/support.lmx', [('pattern(source := source, position := positio
 ed(P + 'examples/fn_and_assignment.lmx', [('oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples)', 'oldStyle(9 2.0 @FxFnReadySamples)')])
 ed(P + 'examples/fn_equivalence.lmx', [('acceptsGenerated(amount := 2, factor := 1.5, suffix := "abc")', 'acceptsGenerated(2 1.5 "abc")'),
                                         ('oldAcceptsNewProcedure(amount := 3, suffix := "xy")', 'oldAcceptsNewProcedure(3 "xy")')])
-H = 'docs/spec/comparision/haskell_comparision/source/lmx/'
-for f in ('H02.lm3', 'procedural/H02.lm3'):
-    ed(H + f, [('selected(a := 2, b := 7)', 'selected(2 7)')])
 # the array example: its register script would also take back a sentence corrected by hand in the README, so the one line is changed in its three places
 A = 'docs/spec/examples/array_expressions/'
 for f in ('matrix_bridge_models.lm3', 'README.md', 'doc_examples/src/array_expressions__008_matrix_bridge_models.lm3'):
@@ -195,6 +190,9 @@ def builder(path, *args):
 
 builder(P + 'tools/assemble.py')
 if '--no-comparisons' not in sys.argv:
+    H = 'docs/spec/comparision/haskell_comparision/source/lmx/'
+    for f in ('H02.lm3', 'procedural/H02.lm3'):
+        ed(H + f, [('selected(a := 2, b := 7)', 'selected(2 7)')])
     # these three also bring what their sources changed since they were last built (on an untouched main: Perl 9 files, Haskell 3, the guide of examples 10 lines)
     builder('docs/spec/comparision/haskell_comparision/tools/rebuild.py')
     builder('docs/spec/comparision/tools/select_variants.py', '--guide-only')

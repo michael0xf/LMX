@@ -639,6 +639,7 @@ This is one ordinary body with the common argument and result rules. Ordinary ca
 
 The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions. Which type is common to a pair is given by a table of pairs that lies beside the conversion table and is ordinary LMX data; for machine types its rows are the rules of C99. A pair without a row, such as `decimal` and `double`, has no common type, and the program writes the conversion.
 
+<a id="when-the-translator-supplies-the-type"></a>
 **When does the translator supply the type?** Suppose a method declares an input `T :lmx`. A call can always pass the type itself, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`; an explicit pass always comes first, and nothing implicit takes its place. Where a call does not pass `T`, the expression supplies its own: the type the grouper has computed, for an ordinary call as for the sides of an operator. This is no separate mechanism — an input that a call does not pass is filled implicitly everywhere in the language — and it is done at translation. The grouper is a system function, no part of the lexical environment. `depth` is bound lexically, or written at the call by the modifier `.(d)` ([6.2.4](#operation-depth)). Registered operators know nothing of these bindings and follow their own rules, which is why they are registered separately: in an application of a registered operator form the grouper determines the common type of the supplied sides and passes it first, and the sides follow under the ordinary call rules.
 
 Only arguments supplied to inputs of type `T`, such as `left :T`, `T: left right`, `items :[]T` or `p :@T`, determine `T`. An input of a separate type converts its argument to that type and takes no part. An omitted argument supplies no type information. If no argument fills an input of type `T`, the call writes the type itself.
@@ -715,7 +716,7 @@ Grouping and reference transport retain the original `{type value}` records, the
 
 The modifier `.(expression)` supplies an integer to the operation or method directly after it. In `a .(d + 1)+ b` it applies to addition, and in `a .(2)[*] b` to the matrix operation. Its expression is evaluated once on demand and skipped in an unused branch.
 
-When supplied to an [operator](#expression-structure-parent-guard), `depth := n` is the last argument. The modifier creates no frame variable. A visible name `depth` alone does not affect traversal.
+When supplied to an [operator](#expression-structure-parent-guard), `depth := n` is the last argument. The modifier creates no frame variable. A registered operator takes its depth only from the modifier `.(d)`: a visible name `depth` does not change its traversal. An ordinary call binds `depth` lexically ([6.2](#when-the-translator-supplies-the-type)).
 
 For standard elementwise traversal, called **Map**, depth counts the Array’s traversed axes. Its total number of axes is its **rank**. On a rank-K Array, 0 selects all K axes; positive d selects the first d axes and supplies a cell of rank K − d. This traversal rejects d greater than K and negative depth. A custom method can give a negative int its own meaning without selecting standard Map; traversal restrictions do not apply to the integer value itself or to a stored graph record.
 
@@ -3062,7 +3063,7 @@ An ordinary method call runs inside the current Message; it does not create a se
 <a id="messages"></a>
 ### 15.5. Messages, Threads, and serial turns
 
-A plain letter or template may be a minimal, nonexecuting `LmxMsg`. Receiving it does not start execution: a separate operation creates a new Thread. A Thread is admitted wherever a Message is required; accessing its additional execution fields requires the Thread type.
+A plain letter or template may be a minimal, nonexecuting `LmxMsg`. Receiving it does not start execution: a separate operation creates a new Thread. A program writes it as `worker :@Thread sys.thread(@Counter)`; the mail manager is the default one. A Thread is admitted wherever a Message is required; accessing its additional execution fields requires the Thread type.
 
 To follow a letter, distinguish [message creation](operators/message.en.md#base-message-operations), delivery and the recipient’s turn. In the [multiple-recipient example](LMX_semantics_guide.en.md#post-transport) one computation supplies several deliveries. A network hop adds another question: [how are the values represented as bytes](reading/binary-messages.en.md#reading-example-binary-messages-values)?
 

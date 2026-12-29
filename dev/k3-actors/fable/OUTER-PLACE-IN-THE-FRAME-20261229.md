@@ -14,6 +14,15 @@ form of the same day («the ready resolution kept in the steps of every written 
 3. «И уже созданный в кадре актор уходит со своим новым чистым графом -- то есть кадр создал отдельный чистый граф. Им
    может быть актор или message».
 
+4. «Ну а как иначе? Как вы можете создать письмо или актор которые не уходят никуда и которыми прирастает исходная
+   структура????? Это же абсурд!!!»
+5. «В машинном смысле письмо уходит в почту и потом удаляется после отсылки, а актор это новый поток. Разумеется ими
+   чистый граф создателя не прирастает в итоге!!»
+6. «Ещё в сотый раз повторяю: _из кадра ничего не уходит в чистый граф без явного присваивания_ !!!!»
+7. «Только "\" открывает ворота в чистый граф»
+8. «Если вы создали актор и явно присвоили его своему графу то получите многопоточные эффекты, ничего этого мы не
+   отслеживаем и не запрещаем.»
+
 Earlier words that stand: 24 December, of a written path: «Путь не должен никуда уходить. Путь остается как есть»; of
 copy, merge, import: «Разумеется это только кадр! Граф лежит как написан только без форматирования!! И все остальные:
 merge, import это только кадр!»; 29 December, to Opus: «Копировщик merge должен трогать только используемую в указанной
@@ -28,6 +37,25 @@ merge, import это только кадр!»; 29 December, to Opus: «Копи�
   the used part and nothing else, and from then on its owner works with that graph only.
 - So the question is asked inside the new graph and the frame: how the one machine code of a method, shared by every
   copy, reaches its outer places in a graph that holds only the used part.
+
+- A letter is built in the frame, goes to the mail and is removed after it is sent; an actor is a new thread with its
+  own graph. The creator's clean graph grows by neither. Nothing leaves a frame for the clean graph without an explicit
+  assignment, and the gate into the graph is `\`. A program that assigns a created actor into its own graph gets the
+  effects of several threads; the kernel neither tracks nor forbids it.
+- **Asked of finder, by reading the kernel (through Opus):** where a letter lies before and after it is sent; what the
+  making of a Thread writes into the creator's arena and graph; where the copies of a merge lie and what they are tied
+  to; every place that writes into a record of the graph with no assignment of the program. Whatever breaks sentences
+  5–7 is a fault of the kernel.
+- **A place to come back to, not asked now:** the book says since 26 December, by his words of 25 December, that the
+  graph is written in three ways (a path that begins with `\`, an index, the lexical environment where the first name
+  is not declared in the frame). Sentence 7 names one gate. Not changed; raised only if a design turns on it.
+
+**Facts received (speed, 29 December; his reading, counts by spelling):** paths whose first name is not local — static
+root-level Structure / through import or include / neither: kernel 23 833 / 231 / 0, libraries 252 / 473 / 0, Commander
+6 700 / 339 / 3; so about 1 000 of ~97 000 are not static, mostly the libraries' imports. The ways compiled code reaches
+outside its Structure, with the writers and the C lines: dev/k3-work/speed/path-step/ACCESS-WAYS.md (the climb with a
+cell number; the handed graph pointer; hidden formals; a place held by a local at the head; an owner's active frame; a
+piece's context). **The share of each way, static places in the kernel's generation-3 C (speed, not runtime):** hidden formals 580, climbs by a cell number 172 chains (428 `up()`), a local at the head 2, held frames 0, pieces 0 — about three quarters go by hidden formals already, one quarter by the climb. Still to come: the distinct outer places a method uses (finder is counting).
 
 ## What was wrong in my form
 

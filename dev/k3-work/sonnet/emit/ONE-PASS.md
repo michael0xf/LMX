@@ -1,0 +1,19 @@
+# A record written once, straight into its place (sonnet for fable_pc and opus, 29 December; fifth reads; no code; after 233)
+
+**Today.** The Reader makes records in the builder's arena, the Builder settles them there in place (replacing some), then `Emit` walks what is reachable and writes all of it a second time into
+the graph's arena. Start of 233D with presize: 13.19 G instructions, `Emit` 2.36 G of them; 48 MB at rest, 0 dead name rows, 0 stray parents. 232: 11.21 G, 73 MB, 141 927 dead rows.
+
+**A. The Builder writes the graph, the Reader's tree stays input** (proposed). The Reader's records live in the builder's arena and are only read. For each Structure the Builder first decides its
+final cells from the input (operations, literals under a declaration, `:T`, interned spellings: all local to the Structure, fifth), then allocates the record in the graph's arena with that length and
+fills it; children are written after their parent, so `parent` is right at once. A name that stands later or above (the graph sees in all directions) leaves its cell empty, listed; the list is
+filled at the end, one write a cell. An atom nothing names is written as it is, not bound. Where a call is, is never asked. Negative literals take their TYPE by lookup before it is made.
+No record is written twice and none dies in the graph by construction; `Emit` goes. **Estimate:** −1.7 to −2.0 G (`Emit` less the interning of names, 0.3 G, which stays; less what reading the
+input costs beside settling in place, not known), the start about 11.2 to 11.5 G; the peak lower, not measured.
+
+**B. Keep `Emit`, make it cheaper.** Its walk must follow references, because dead records lie among the live ones. **Estimate:** at most 0.3 G more after presize (0.14 G, measured).
+
+**C. Give the builder's chunks to the graph without copying.** **Estimate:** −2 G, but the replaced records stay: 232 shows the size, 7.3 MB of unreached records and 141 927 dead name
+rows. It breaks 0 dead rows and the 48 MB at rest; not proposed.
+
+**To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
+forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

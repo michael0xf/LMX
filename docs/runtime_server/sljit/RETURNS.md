@@ -3,10 +3,12 @@
 [Проверка](check/returns.lm2) читает DATA и CODE через `sys.fromLmx`. Вызовы скомпилированных методов получают отдельные значения. Если метод вернул два поля со значениями `(3, 9)`, можно изменить полученную девятку на 21. Исходные поля и результат следующего вызова по-прежнему содержат `(3, 9)`.
 
 ```lm2
-Point:
-    x :int 3
-    inner:
-        y :int 9
+independent:
+    Point:
+        x :int 3
+        inner:
+            y :int 9
+import: @independent
 Move:
     p :@Point
     return: Point

@@ -7,7 +7,7 @@ CombinedCheck:
         return: int
         run:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            source :@char "Library:\n    Point:\n        x :int 3\n    Bump:\n        p :Point\n        return: int\n        run:\n            p\\x += 1\n            return: p\\x\n    Twice:\n        p :Point\n        return: int\n        run:\n            p\\x *= 2\n            return: p\\x\nUser:\n    import: @Library\n    Signature:\n        p :Point\n        return: int\n    Op :: @Signature\n    Main:\n        f :@Op\n        a :@[]Point\n        i :int\n        return: int\n        run:\n            direct :@Op @(Bump\\run)\n            if: i = 0\n                return: direct(a[i])\n            return: f(a[i]) * 100 + Bump\\run(a[i]) * 10 + a[i]\\x\n"
+            source :@char "Library:\n    independent:\n        Point:\n            x :int 3\n    import: @independent\n    Bump:\n        p :Point\n        return: int\n        run:\n            p\\x += 1\n            return: p\\x\n    Twice:\n        p :Point\n        return: int\n        run:\n            p\\x *= 2\n            return: p\\x\nUser:\n    import: @Library @Library\\independent\n    Signature:\n        p :Point\n        return: int\n    Op :: @Signature\n    Main:\n        f :@Op\n        a :@[]Point\n        i :int\n        return: int\n        run:\n            direct :@Op @(Bump\\run)\n            if: i = 0\n                return: direct(a[i])\n            return: f(a[i]) * 100 + Bump\\run(a[i]) * 10 + a[i]\\x\n"
             text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
             root :@KernelLmx sys.fromLmx(arena text)
             if: root = 0
@@ -18,7 +18,9 @@ CombinedCheck:
                 return: 224
             group :@KernelLmx SljitEmit\node_word\named(user "Main")
             body :@KernelLmx SljitEmit\node_word\named(group "run")
-            model :@KernelLmx SljitEmit\node_word\named(library "Point")
+            model :@KernelLmx ArrayCheck\model\named(library "Point")
+            if: model = 0
+                return: 224
             targets :[2]@KernelLmx
             targets[0] := SljitEmit\node_word\named(SljitEmit\node_word\named(library "Bump") "run")
             targets[1] := SljitEmit\node_word\named(SljitEmit\node_word\named(library "Twice") "run")
@@ -65,7 +67,7 @@ CombinedCheck:
         return: int
         run:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            source :@char "Library:\n    Point:\n        x :int 3\n    Edit:\n        a :[2][3]Point\n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n            return: a\n    Pick:\n        p :@[]Point\n        return: Point\n        run:\n            return: p[1][0]\nUser:\n    import: @Library\n    Signature:\n        a :[2][3]Point\n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n        return: int\n        run:\n            a :[2][3]Point\n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            return: 100 * p\\x + 10 * b[1][0]\\x + a[3]\\x\n"
+            source :@char "Library:\n    independent:\n        Point:\n            x :int 3\n    import: @independent\n    Edit:\n        a :[2][3]Point\n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n            return: a\n    Pick:\n        p :@[]Point\n        return: Point\n        run:\n            return: p[1][0]\nUser:\n    import: @Library @Library\\independent\n    Signature:\n        a :[2][3]Point\n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n        return: int\n        run:\n            a :[2][3]Point\n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            return: 100 * p\\x + 10 * b[1][0]\\x + a[3]\\x\n"
             text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
             root :@KernelLmx sys.fromLmx(arena text)
             if: root = 0

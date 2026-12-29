@@ -38,8 +38,10 @@ end: ImportClient
 
 ```lm2
 Library:
-    Point:
-        x :int 3
+    independent:
+        Point:
+            x :int 3
+    import: @independent
     Bump:
         p :Point
         return: int
@@ -53,7 +55,7 @@ Library:
             p\x *= 2
             return: p\x
 User:
-    import: @Library
+    import: @Library @Library\independent
     Signature:
         p :Point
         return: int
@@ -74,7 +76,7 @@ User:
 
 ## Как проверить сразу три копии
 
-Во второй части [той же проверки](check/combined.lm2) `User` импортирует из `Library` шаблон `Point` и метод `Pick\run`. У ссылки `f` известна только сигнатура. Владелец публикует точку входа через `linked\compile` и затем передаёт в `f` адрес `Edit\run`.
+Во второй части [той же проверки](check/combined.lm2) `User` импортирует шаблон `Point` из `Library\independent` и метод `Pick\run` из `Library`. У ссылки `f` известна только сигнатура. Владелец публикует точку входа через `linked\compile` и затем передаёт в `f` адрес `Edit\run`.
 
 1. Матрица `a` состоит из двух строк по три точки. В каждой точке поле `x` равно 3.
 2. Вызов `f(a)` передаёт копию. Метод прибавляет 4 к `a[0][3]\x` и возвращает [матрицу](ARRAYS.md) в `b`. По правилу единого смещения `b[1][0]\x` теперь равно 7.

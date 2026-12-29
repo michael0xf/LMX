@@ -1,0 +1,33 @@
+# book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
+Probe:
+    return: int
+    immutable:
+        held:
+            weight :int 12
+    run:
+        held\weight := 99
+        return: held\weight
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

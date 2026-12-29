@@ -1,0 +1,7 @@
+book_123_letter	book_123_letter.lm2	-	76	kernel gap, handed over by haiku (plan 67): book 123 (13.6 — html/LMX_semantics.en.md:2405): The `moveField` method moves an existing Structure to a selected element of the destination parent.
+book_124_letter	book_124_letter.lm2	-	106	kernel gap, handed over by haiku (plan 67): book 124 (13.6 — html/LMX_semantics.en.md:2405): It stores the Structure's address in that element, changes its `parent`, and empties its former slot.
+book_125_letter	book_125_letter.lm2	-	137	kernel gap, handed over by haiku (plan 67): book 125 (13.6 — html/LMX_semantics.en.md:2405): The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent.
+book_127_letter	book_127_letter.lm2	-	142	kernel gap, handed over by haiku (plan 67): book 127 (13.6 — html/LMX_semantics.en.md:2407): Deep merge sets new parent links through its shared map.
+book_128_letter	book_128_letter.lm2	-	88	kernel gap, handed over by haiku (plan 67): book 128 (13.6 — html/LMX_semantics.en.md:2409): Changing `parent` and moving a field affect different parts of that representation, so a move updates both consistently.
+book_36_letter	book_36_letter.lm2	-	26	kernel gap, handed over by haiku (plan 67): book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.
+book_36_run	book_36_run.lm2	Probe\run	26	kernel gap, handed over by haiku (plan 67): book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.

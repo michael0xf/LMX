@@ -1,0 +1,43 @@
+# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: after the method call, the pointer change and the merge, the write to Held is still refused.
+Probe:
+    return: int
+    immutable:
+        Held:
+            weight :int 12
+            peek:
+                return: int
+                run:
+                    return: weight
+    Spare:
+        weight :int 5
+    run:
+        peeked :int Held\peek\run()
+        alias_ptr :lmx @Held
+        alias_ptr := @Spare
+        merged :@ (merge(@Held @Spare))
+        Held\weight := 99
+        return: Held\weight
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

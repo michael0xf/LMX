@@ -1,0 +1,39 @@
+# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary throw/catch handles the failure. expected 57: the write weight := 56 made before the failing assignment survives (56), the target keeps its old value 1 (no partial result), and the ordinary catch: interpreter takes the failure. Not checked: a failing immutable construction itself; the tool refuses a write to an immutable place at translation, so no runtime immutable failure is written here (uncertain).
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        weight :int 0
+        target :[2]int [1 2]
+        source :[]int [7 8 9]
+        weight := 56
+        target := source
+        catch:
+            interpreter:
+                return: weight + target[0]
+        return: 0
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

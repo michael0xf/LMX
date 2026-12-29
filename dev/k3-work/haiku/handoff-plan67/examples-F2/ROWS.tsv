@@ -1,0 +1,9 @@
+book_35_letter	book_35_letter.lm2	-	126	kernel gap, handed over by haiku (plan 67): book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
+book_37_letter	book_37_letter.lm2	-	57	kernel gap, handed over by haiku (plan 67): book 37, letter twin of the rewritten program
+book_38_letter	book_38_letter.lm2	-	126	kernel gap, handed over by haiku (plan 67): book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
+book_40_letter	book_40_letter.lm2	-	68	kernel gap, handed over by haiku (plan 67): book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.
+book_51_letter	book_51_letter.lm2	-	73	kernel gap, handed over by haiku (plan 67): book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.
+book_53_letter	book_53_letter.lm2	-	126	kernel gap, handed over by haiku (plan 67): book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.
+book_85_letter	book_85_letter.lm2	-	158	kernel gap, handed over by haiku (plan 67): book 85 (11.3 — html/LMX_semantics.en.md:2005): An Array instance arises under the common place-filling rules.
+book_88_letter	book_88_letter.lm2	-	203	kernel gap, handed over by haiku (plan 67): book 88 (11.3 — html/LMX_semantics.en.md:2007): Declaring a pointer creates its place and required type descriptions, not a target Array instance.
+book_89_letter	book_89_letter.lm2	-	218	kernel gap, handed over by haiku (plan 67): book 89 (11.3 — html/LMX_semantics.en.md:2007): Ready static primitive, pointer and Array descriptions are shared across the process.

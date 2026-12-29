@@ -1,0 +1,5 @@
+NegativeSetting:
+    return: int
+    run:
+        sys.actor\limit := -1
+        return: 1

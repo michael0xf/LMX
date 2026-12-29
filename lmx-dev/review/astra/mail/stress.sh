@@ -12,7 +12,8 @@ case "${2:-stress}" in
     stress) file=stress; entry=Stress ;;
     idle) file=idle; entry=IdleActors; METER_POST=0 ;;
     gate-close) file=gate-close; entry=GateClose; METER_POST=0 ;;
-    *) echo "Usage: $0 TOOL [stress | gate-close | idle]" >&2; exit 2 ;;
+    handoff) file=handoff/handoff; entry=HandoffCheck; METER_POST=0 ;;
+    *) echo "Usage: $0 TOOL [stress | gate-close | idle | handoff]" >&2; exit 2 ;;
 esac
 cp "$here/$file.lm2" "$work/src/test/probe.lm2"
 components=

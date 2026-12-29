@@ -4,6 +4,10 @@ SelfSettings:
         prior :ulong sys.actor\limit
         if: prior != 1000U || sys.actor\period != 200U
             return: 1
+        sys.actor\limit := 5000
+        sys.actor\period := 70
+        if: sys.actor\limit != 5000U || sys.actor\period != 70U
+            return: 4
         sys.actor\limit := 11003U
         sys.actor\period := 507
         if: sys.actor\limit != 11003U || sys.actor\period != 507U

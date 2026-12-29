@@ -1,0 +1,334 @@
+diff --git a/lmx-dev/kernel-3/kernel/mail_gate.lm2 b/lmx-dev/kernel-3/kernel/mail_gate.lm2
+index 47158f7..7653128 100644
+--- a/lmx-dev/kernel-3/kernel/mail_gate.lm2
++++ b/lmx-dev/kernel-3/kernel/mail_gate.lm2
+@@ -10,7 +10,7 @@ immutable:
+             return: int
+             open:
+                 bytes :size_t Platform\mail_bytes\read()
+-                block :@byte (cast: (@byte) Memory\count_size\allocate(1U bytes + 2U * sizeof(int)))
++                block :@byte (cast: (@byte) Memory\count_size\allocate(1U bytes + 3U * sizeof(int)))
+                 if: block = 0
+                     return: 1
+                 if: Platform\mail_native\init(block) != 0
+@@ -56,11 +56,37 @@ immutable:
+                     return: 0
+                 state[0] := 1
+                 return: Platform\mail_native\one(block)
++            # Reserve only a receiver already between turns. No system lock is held during a transfer.
++            # State 2 belongs to the driver until it returns the next turn, including on refusal.
++            reserve_turn:
++                if: enter() != 0
++                    return: 1
++                block :@byte (cast: (@byte) handle@)
++                state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                if: state[2] != 1
++                    leave()
++                    return: 1
++                state[2] := 2
++                return: leave()
++            return_turn:
++                if: enter() != 0
++                    return: 1
++                block :@byte (cast: (@byte) handle@)
++                state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                if: state[2] = 2
++                    state[2] := 0
++                    # A letter may have rung already while the receiver was reserved. Wake even in that case.
++                    state[0] := 1
++                    Platform\mail_native\all(block)
++                return: leave()
+             # Called with a registered lock. Only the owner closes. Snapshot
+             # everyone before the cut including sleepers and blocked entrants.
+             drain:
+                 block :@byte (cast: (@byte) handle@)
+                 state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                if: state[2] = 2
++                    leave()
++                    return: 1
+                 state[1] := Platform\mail_word_delta\add(users 0 - flag\closed) - 1
+                 Platform\mail_native\all(block)
+                 while: state[1] != 0
+@@ -88,17 +114,34 @@ immutable:
+             milliseconds :uint
+             return: int
+             # 1 a signal, 0 the deadline, -1 a closed gate or an OS error.
++            wait:
++                return: timed_receiver\wait(users handle milliseconds 0)
++            rest:
++                return: timed_receiver\wait(users handle milliseconds 1)
++        timed_receiver:
++            users :@int
++            handle :@@
++            milliseconds :uint
++            between :int
++            return: int
+             wait:
+                 until :uint64_t Platform\uint64_t\read() + milliseconds
+                 if: MailGate\gate\enter(users handle) != 0
+                     return: -1
+                 block :@byte (cast: (@byte) handle@)
+                 state :@int (cast: (@int) (block + Platform\mail_bytes\read()))
++                if: between != 0
++                    state[2] := 1
+                 result :int 0
+                 while: state[0] = 0 && Memory\flag\acquire(users) >= 0 && Platform\uint64_t\read() < until
+                     if: Platform\mail_native_until\wait(block until) != 0
+                         result := -1
+                         break
++                if: between != 0
++                    # An expired wait or new letter cannot start a turn in the middle of a change of owner.
++                    while: state[2] = 2
++                        Platform\mail_native_until\wait(block Platform\uint64_t\read() + 1000U)
++                    state[2] := 0
+                 if: Memory\flag\acquire(users) < 0
+                     result := -1
+                 else:
+diff --git a/lmx-dev/kernel-3/kernel/orphan.lm2 b/lmx-dev/kernel-3/kernel/orphan.lm2
+index d275068..a181614 100644
+--- a/lmx-dev/kernel-3/kernel/orphan.lm2
++++ b/lmx-dev/kernel-3/kernel/orphan.lm2
+@@ -63,6 +63,16 @@ immutable:
+                 thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                 if: fields = 0 || thread = 0 || limit = 0U || (thread\orphaned)@ != 0
+                     return: status\invalid
++                if: Reparent\branch\reserve(child) != 0
++                    return: status\deferred
++                result :int reserved()
++                Reparent\branch\release(child)
++                return: result
++            reserved:
++                fields :@OrphanFields ledger_to_ref_OrphanFields\fields(ledger)
++                thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
++                if: (thread\result)@ != 0
++                    return: status\owner_refused
+                 @KernelLmx: owner previous
+                 owner := (cast: (@KernelLmx) (fields\owner)@)
+                 previous := Thread\item_to_ref_lmx\parent(child)
+@@ -81,8 +91,6 @@ immutable:
+                 # owner once appended, and its schedule is valid because its arena was read from it)
+                 if: Thread\parent_child\removable(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
+                     return: status\invalid
+-                # the state of the child in its previous parent's registry is read before the first change: the owner's registration keeps it (repair 5)
+-                carried :int Service\service_target\state(Thread\item_to_ref_lmx\service(previous) child)
+                 # the first change is made of what the adoption allocates: the room in the owner with the record of the registration, made
+                 # whole, and the capacity row of the previous parent's Array; it changes no membership
+                 row :@KernelLmx Thread\arena_parent_child_to_ref_lmx\prepare(arena owner child)
+@@ -92,7 +100,6 @@ immutable:
+                 Schedule\child_now\rebase(child now)
+                 Thread\parent_child\remove(previous child)
+                 Thread\arena_parent_child_row\append(arena owner child row)
+-                Service\service_target_value_to_int\set_state(Thread\item_to_ref_lmx\service(owner) child carried)
+                 schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+                 slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                 if: (slot\lane)@ = 0
+@@ -120,6 +127,12 @@ immutable:
+                     # not yet, not refused: the lane of the orphan has not ended, or its own children are not settled; the owner tries on a later step
+                     if: Thread\item_to_int\lane_ended(child) = 0
+                         return: status\deferred
++                    schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
++                    join_outcome :int RunningLane\schedule\join(schedule)
++                    if: join_outcome = Manager\status\deferred
++                        return: status\deferred
++                    if: join_outcome != 0
++                        return: status\invalid
+                     if: Thread\item_to_size_t\count(child) != 0U
+                         # the children of the orphan settle by their closing pass, as those of any closing Thread do
+                         closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+@@ -134,16 +147,10 @@ immutable:
+                     # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
+                     if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
+                         return: status\invalid
+-                    # the first change is the capacity row of the owner's Array, made before the lane exits; it changes no membership
++                    # Keep the capacity row before changing membership.
+                     if: Thread\parent_child\keep(owner child) != Thread\status\ok
+                         return: status\invalid
+-                    # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
+-                    schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+-                    join_outcome :int RunningLane\schedule\join(schedule)
+-                    if: join_outcome = Manager\status\deferred
+-                        return: status\deferred
+-                    if: join_outcome != 0
+-                        return: status\invalid
++                    # the mail closes next (it refuses before it changes anything), then only forms without checks
+                     # the orphaned child's activation context is its Thread's: closed before the first change of the block,
+                     # because the statements after it have no rollback (a refusal here leaves everything as it was)
+                     if: Thread\arena_item\close_context(arena) != 0
+@@ -182,6 +189,10 @@ immutable:
+                             if: Clock\stamp_now\read((thread\orphan_started)@ now) >= (thread\orphan_limit)@
+                                 if: Thread\item_now_deadline\request(child now 0U) != 0 || Thread\item_now\close(child now) != 0
+                                     return: status\invalid
++                                # A live lane still owns the whole subtree. Only the inline driver may finish it here.
++                                if: Service\service_target\state(Thread\item_to_ref_lmx\service(owner) child) = Service\member\lane
++                                    index += 1U
++                                    continue
+                                 # the orphan is given back only once its children are settled (CORE §7, child-end-control-cells): the closing pass
+                                 # settles them; while one stays unsettled the orphan keeps handoff_ready 0 and is given back at a later step
+                                 closed :int Settle\item_arena_now\closing_children(child Thread\item_to_ref_KernelArena\arena(child) now)
+diff --git a/lmx-dev/kernel-3/kernel/post.lm2 b/lmx-dev/kernel-3/kernel/post.lm2
+index 5253912..f637782 100644
+--- a/lmx-dev/kernel-3/kernel/post.lm2
++++ b/lmx-dev/kernel-3/kernel/post.lm2
+@@ -167,6 +167,16 @@ immutable:
+         box_to_int:
+             box :@KernelLmx
+             return: int
++            reserve_turn:
++                fields :@PostFields box_to_ref_PostFields\fields(box)
++                if: fields = 0
++                    return: status\invalid
++                return: MailGate\gate\reserve_turn(fields\monitor_held fields\bell)
++            return_turn:
++                fields :@PostFields box_to_ref_PostFields\fields(box)
++                if: fields = 0
++                    return: status\invalid
++                return: MailGate\gate\return_turn(fields\monitor_held fields\bell)
+             ring:
+                 fields :@PostFields box_to_ref_PostFields\fields(box)
+                 if: fields = 0
+@@ -416,6 +426,13 @@ immutable:
+             box :@KernelLmx
+             milliseconds :uint
+             return: int
++            rest:
++                fields :@PostFields box_to_ref_PostFields\fields(box)
++                if: fields = 0
++                    return: status\invalid
++                if: MailGate\timed\rest(fields\monitor_held fields\bell milliseconds) < 0
++                    return: status\invalid
++                return: status\ok
+             await:
+                 fields :@PostFields box_to_ref_PostFields\fields(box)
+                 if: fields = 0
+diff --git a/lmx-dev/kernel-3/kernel/reparent.lm2 b/lmx-dev/kernel-3/kernel/reparent.lm2
+index adc44df..84a348c 100644
+--- a/lmx-dev/kernel-3/kernel/reparent.lm2
++++ b/lmx-dev/kernel-3/kernel/reparent.lm2
+@@ -7,6 +7,50 @@ immutable:
+             ok :int 0
+             invalid :int 1
+             owner_refused :int 2
++        # Both parent registries are in the driver's hands. Reserve the next turn of every live lane in this branch
++        # before reading its graph or children. A busy lane is tried on a later turn. No mutex spans the walk.
++        branch:
++            subject :@KernelLmx
++            return: int
++            reserve:
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(subject)
++                if: fields = 0
++                    return: 1
++                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                if: slot = 0
++                    return: 1
++                lane :@KernelLmx (cast: (@KernelLmx) (slot\lane)@)
++                if: lane != 0 && RunningWork\item\thread_done(lane) = 0
++                    if: Post\box_to_int\reserve_turn((cast: (@KernelLmx) (fields\mail)@)) != 0
++                        return: 1
++                    ---
++                if: Memory\cell\acquire(slot\runner) != 0 || (fields\state)@ = Thread\state\turn
++                    release_one()
++                    return: 1
++                count :size_t Thread\item_to_size_t\count(subject)
++                index :size_t 0U
++                while: index < count
++                    if: Reparent\branch\reserve(Thread\item_index\at(subject index)) != 0
++                        while: index > 0U
++                            index := index - 1U
++                            Reparent\branch\release(Thread\item_index\at(subject index))
++                        release_one()
++                        return: 1
++                    index += 1U
++                return: 0
++            release_one:
++                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(subject)
++                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
++                if: (slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (slot\lane)@)) = 0
++                    return: Post\box_to_int\return_turn((cast: (@KernelLmx) (fields\mail)@))
++                return: 0
++            release:
++                index :size_t Thread\item_to_size_t\count(subject)
++                while: index > 0U
++                    index := index - 1U
++                    Reparent\branch\release(Thread\item_index\at(subject index))
++                return: release_one()
++        ---
+         arena_items_value:
+             arena :@KernelArena
+             items :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index cc027d2..f7e434c 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -94,9 +94,9 @@ immutable:
+                     own :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+                     if: own != 0 && Memory\cell\acquire(slot\runner) = 0 && (own\main_due != 0 || own\turn_ended != 0)
+                         # a short sleep as in 230, ended by the bell: «на endturn он засыпает но не на долго» (the author, 17 December)
+-                        Post\box_milliseconds_to_int\await(box 1U)
++                        Post\box_milliseconds_to_int\rest(box 1U)
+                         continue
+-                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
++                    Post\box_milliseconds_to_int\rest(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                 # still running is left to the parent, which steps or settles it
+                 if: Thread\item_to_int\running(owner) = 0
+diff --git a/lmx-dev/kernel-3/kernel/thread.lm2 b/lmx-dev/kernel-3/kernel/thread.lm2
+index 078f20d..9953948 100644
+--- a/lmx-dev/kernel-3/kernel/thread.lm2
++++ b/lmx-dev/kernel-3/kernel/thread.lm2
+@@ -9,6 +9,7 @@ immutable:
+             invalid :int 1
+             stopped :int 2
+             owner_refused :int 3
++            deferred :int 4
+             # what `dispatch` answers for a step of a Thread whose turn is lent: it started no body, and the step ends without the boundary
+             lent :int -1000000
+         state:
+@@ -424,7 +425,21 @@ immutable:
+             prepare:
+                 if: arena_parent_count\reserve(arena parent 1U) != status\ok
+                     return: 0
+-                return: Service\arena_service_target_target_arena_to_ref_lmx\prepare(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child))
++                row :@KernelLmx Service\arena_service_target_target_arena_to_ref_lmx\prepare(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child))
++                previous :@KernelLmx item_to_ref_lmx\parent(child)
++                if: row = 0 || previous = 0
++                    return: row
++                old :@KernelLmx Service\service_address_to_ref_lmx\row(item_to_ref_lmx\service(previous) child)
++                if: old = 0
++                    return: 0
++                source :@ServiceEntryFields (cast: (@ServiceEntryFields) old\storage)
++                target :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
++                (target\state)@ := (source\state)@
++                (target\ended)@ := (source\ended)@
++                (target\body)@ := (source\body)@
++                (target\success)@ := (source\success)@
++                (target\overdue)@ := (source\overdue)@
++                return: row
+             ---
+         arena_parent_child_row:
+             arena :@KernelArena
+@@ -438,8 +453,8 @@ immutable:
+                 Arrays\arena_item_count\resize(arena, children, previous + 1U)
+                 values :@@ (cast: (@@) children\storage)
+                 values[previous] := child
+-                Memory\cell_value\release(fields\parent parent)
+                 Service\service_row\attach(item_to_ref_lmx\service(parent) row)
++                Memory\cell_value\release(fields\parent parent)
+                 return: status\ok
+             ---
+         child_parent:
+@@ -449,6 +464,15 @@ immutable:
+                 fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+                 if: fields = 0 || parent = 0
+                     return: status\invalid
++                if: Reparent\branch\reserve(child) != 0
++                    return: status\deferred
++                result :int reserved()
++                Reparent\branch\release(child)
++                return: result
++            reserved:
++                fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
++                if: (fields\result)@ != 0
++                    return: status\owner_refused
+                 previous :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
+                 if: previous = parent
+                     return: status\invalid

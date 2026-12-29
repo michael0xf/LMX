@@ -1,0 +1,172 @@
+include: "<stdint.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+
+# The driver owns both registries. The separate lane alternates work and mailbox waits.
+# A request inside its first turn must be deferred, even though that turn also waits for a letter.
+HandoffCheck:
+    import: @layout
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        work:
+            item :@KernelLmx Thread\ref_lmx\current()
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(item))
+            box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+            if: (fields\turn)@ = 1U
+                sys.actor\period := 5000
+                sys.actor\limit := 5000
+                if: Post\box_to_size_t\inbox(box) = 0U
+                    Post\box_milliseconds_to_int\await(box 10000U)
+                if: ThreadMail\item_queue_to_ref_lmx\take(item Post\lane\inbox) = 0
+                    Platform\code\exit(31)
+                return: 0
+            # Each new parent has a different limit. Shrinking our own also rings the current parent.
+            sys.actor\limit := 5000
+            sys.actor\limit := 4500
+            span :ulong Schedule\slot_to_ulong\silence(slot)
+            if: span != 30000U && span != 60000U
+                Platform\code\exit(32)
+            if: ThreadMail\item_queue_to_ref_lmx\take(item Post\lane\inbox) != 0
+                if: (fields\turn)@ < 3U
+                    Platform\code\exit(33)
+                Memory\flag_value\store(fields\success 1)
+            return: 0
+    ---
+    common_limit:
+        common :@KernelArena
+        limit :ulong
+        return: @KernelLmx
+        create:
+            arena :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+            if: arena = 0
+                return: 0
+            return: Thread\arena_graph_limit\create(arena, Graph\arena_parent_count\create(arena 0 0U), limit)
+    ---
+    item:
+        item :@KernelLmx
+        return: int
+        release:
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            if: Thread\item_to_size_t\count(item) != 0U || Service\service_to_size_t\count(Thread\item_to_ref_lmx\service(item)) != 0U
+                return: 1
+            if: Thread\arena_item\close_context(home) != 0 || ThreadMail\arena_item\close(home item) != 0
+                return: 1
+            return: Ownership\arena\release(home)
+    ---
+    return: int
+    run:
+        sys.actor\limit := 120000U
+        root :@KernelLmx Thread\ref_lmx\current()
+        common :@KernelArena Types\arena_to_ref_KernelArena\canonical(Thread\item_to_ref_KernelArena\arena(root))
+        current :@KernelLmx common_limit\create(common 30000U)
+        child :@KernelLmx common_limit\create(common 1000U)
+        if: current = 0 || child = 0
+            return: 1
+        home :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+        local :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
+        if: Thread\arena_parent_child\add(home current child) != 0 || Thread\item_entry\bind(child lexical\work) != 0
+            return: 2
+        schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+        slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+        start :ulong Clock\ulong\now()
+        if: Schedule\item_now\wait(schedule start) != 0 || RunningLane\arena_schedule\start(local schedule) != 0
+            return: 3
+        while: Schedule\fields_to_ulong\limit(slot) = 1000U
+            if: Clock\stamp_now\read(start Clock\ulong\now()) > 5000U
+                Platform\code\exit(4)
+            Platform\ms\milliseconds(1U)
+        busy :@KernelLmx common_limit\create(common 60000U)
+        if: busy = 0 || Thread\child_parent\move(child busy) != Thread\status\deferred
+            Platform\code\exit(5)
+        rejected :@KernelLmx Orphan\arena_owner\create(Thread\item_to_ref_KernelArena\arena(busy) busy)
+        if: rejected = 0 || Orphan\ledger_child_now_limit\adopt(rejected child start 60000U) != Orphan\status\deferred
+            Platform\code\exit(20)
+        if: Thread\item_to_ref_lmx\parent(child) != current || Thread\item_index\at(current 0U) != child || item\release(busy) != 0
+            Platform\code\exit(21)
+        first :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+        begin :@KernelLmx Message\arena_graph\plain(first, Graph\arena_parent_count\create(first 0 0U))
+        if: begin = 0 || ThreadMail\arena_item_target_donor_queue\accept(local child begin first Post\lane\inbox) != Post\status\ok
+            Platform\code\exit(22)
+        int: i := 0, rounds := 20000, reused := 0, lost := 0
+        if: c.getenv("HANDOFF_SHORT") != 0
+            rounds := 1000
+        last :uintptr_t 0U
+        while: i < rounds
+            declared :ulong 60000U
+            if: i % 2 != 0
+                declared := 30000U
+            next :@KernelLmx common_limit\create(common declared)
+            if: next = 0
+                Platform\code\exit(6)
+            if: (cast: (uintptr_t) next) = last
+                reused += 1
+            before :ulong Clock\ulong\now()
+            ledger :@KernelLmx 0
+            if: i + 1 = rounds
+                ledger := Orphan\arena_owner\create(Thread\item_to_ref_KernelArena\arena(next) next)
+                if: ledger = 0
+                    Platform\code\exit(7)
+                ---
+            while: 1
+                outcome :int 0
+                if: ledger != 0
+                    outcome := Orphan\ledger_child_now_limit\adopt(ledger child Clock\ulong\now() 60000U)
+                    if: outcome != 0 && outcome != Orphan\status\deferred
+                        Platform\code\exit(8)
+                    ---
+                else:
+                    outcome := Thread\child_parent\move(child next)
+                    if: outcome != 0 && outcome != Thread\status\deferred
+                        Platform\code\exit(23)
+                    ---
+                if: outcome = 0
+                    break
+                if: Clock\stamp_now\read(before Clock\ulong\now()) > 3000U
+                    Platform\code\exit(24)
+                if: Thread\item_to_ref_lmx\parent(child) != current || Thread\item_to_size_t\count(next) != 0U
+                    Platform\code\exit(25)
+                ---
+            # Save only the number to count immediate reuse. No access to current after release.
+            last := (cast: (uintptr_t) current)
+            if: item\release(current) != 0
+                Platform\code\exit(9)
+            current := next
+            if: Thread\item_to_ref_lmx\parent(child) != current || Thread\item_to_size_t\count(current) != 1U
+                Platform\code\exit(11)
+            if: Service\service_target\state(Thread\item_to_ref_lmx\service(current) child) != Service\member\lane
+                lost += 1
+            if: Schedule\slot_to_ulong\silence(slot) != declared || Clock\stamp_now\read(Schedule\slot_to_ulong\started(slot) before) != 0U
+                Platform\code\exit(12)
+            if: Thread\item_now\poll_children(current Clock\ulong\now()) != 0 || Thread\item_to_int\running(child) = 0 || Settle\item\ready(child) != 0
+                Platform\code\exit(13)
+            if: i = 0
+                Platform\ms\milliseconds(2U)
+            i += 1
+        donor :@KernelArena Message\canonical_chunk_size\open(common 8192U)
+        letter :@KernelLmx Message\arena_graph\plain(donor, Graph\arena_parent_count\create(donor 0 0U))
+        if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(local child letter donor Post\lane\inbox) != Post\status\ok
+            Platform\code\exit(14)
+        final :@ThreadFields Thread\item_to_ref_ThreadFields\fields(current)
+        box :@KernelLmx (cast: (@KernelLmx) (final\mail)@)
+        waiting :ulong Clock\ulong\now()
+        joined :int RunningLane\schedule\join(schedule)
+        while: joined = Manager\status\deferred
+            if: Clock\stamp_now\read(waiting Clock\ulong\now()) > 3000U
+                Platform\code\exit(15)
+            Post\box_milliseconds_to_int\await(box 500U)
+            joined := RunningLane\schedule\join(schedule)
+        if: joined != 0 || Settle\item\ready(child) = 0
+            Platform\code\exit(16)
+        ok :int Memory\flag\load(fields\success)
+        if: Thread\parent_child\remove(current child) != 0 || item\release(child) != 0 || item\release(current) != 0
+            return: 17
+        c.printf("handoff: %d transfers, %d immediately reused addresses, %d lost lane registrations, %lu ms\n" rounds reused lost (Clock\ulong\now() - start))
+        if: ok = 0
+            return: 18
+        if: lost != 0
+            return: 19
+        Platform\text\line("handoff: PASS")
+        return: 0

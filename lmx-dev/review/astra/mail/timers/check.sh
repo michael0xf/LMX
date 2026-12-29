@@ -31,24 +31,28 @@ timer_program() {
         local program="$directory/out/lmx"
         "${CC:-gcc}" $CFLAGS -o "$program" "$directory/out/lmx.c" $LIBS
         case "$name" in
-            invalid)
+            invalid|negative)
                 "$program" > "$directory/invalid.log" 2>&1 || result=$?
                 test "$result" = 16
                 grep -F 'sys.actor: expected a positive finite number' "$directory/invalid.log" ;;
             interpreted)
                 ACTOR_SOURCE="$(cat "$here/own.lm2")" "$program"
-                ACTOR_SOURCE="$(cat "$here/invalid.lm2")" "$program" > "$directory/invalid.log" 2>&1 || result=$?
-                test "$result" = 12
-                grep -F 'sys.actor: expected a positive finite number' "$directory/invalid.log" ;;
+                local refused
+                for refused in invalid negative; do
+                    result=0
+                    ACTOR_SOURCE="$(cat "$here/$refused.lm2")" "$program" > "$directory/$refused.log" 2>&1 || result=$?
+                    test "$result" = 12
+                    grep -F 'sys.actor: expected a positive finite number' "$directory/$refused.log"
+                done ;;
             *) "$program" ;;
         esac
     fi
     printf 'timers %s PASS\n' "$name"
 }
-if [[ $# = 0 ]]; then set -- liveness changes own interpreted invalid non_integer; fi
+if [[ $# = 0 ]]; then set -- liveness changes own interpreted invalid negative non_integer; fi
 for test_name in "$@"; do
     case "$test_name" in
-        liveness|changes|own|interpreted|invalid|non_integer) timer_program "$test_name" ;;
+        liveness|changes|own|interpreted|invalid|negative|non_integer) timer_program "$test_name" ;;
         *) echo "Unknown timers case $test_name" >&2; exit 2 ;;
     esac
 done

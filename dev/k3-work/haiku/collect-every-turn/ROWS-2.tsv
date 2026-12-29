@@ -1,0 +1,12 @@
+collect_i_merge_100_letter	collect_i_merge_100_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): merge, 100 turns
+collect_c_merge_100_run	collect_c_merge_100_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge, 100 turns
+collect_i_control_100_letter	collect_i_control_100_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): control, 100 turns
+collect_c_control_100_run	collect_c_control_100_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): control, 100 turns
+collect_i_merge_1000_letter	collect_i_merge_1000_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): merge, 1000 turns
+collect_c_merge_1000_run	collect_c_merge_1000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge, 1000 turns
+collect_i_control_1000_letter	collect_i_control_1000_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): control, 1000 turns
+collect_c_control_1000_run	collect_c_control_1000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): control, 1000 turns
+collect_i_merge_10000_letter	collect_i_merge_10000_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): merge, 10000 turns
+collect_c_merge_10000_run	collect_c_merge_10000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge, 10000 turns
+collect_i_control_10000_letter	collect_i_control_10000_letter.lm2	-	0	collect-every-turn, interpreted road (haiku, 30 December): control, 10000 turns
+collect_c_control_10000_run	collect_c_control_10000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): control, 10000 turns

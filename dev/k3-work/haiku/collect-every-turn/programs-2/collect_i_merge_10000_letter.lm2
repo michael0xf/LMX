@@ -1,0 +1,38 @@
+# collect-every-turn (haiku, 30 December 2026): interpreted road, the merge stands in the Probe that the letter runs, one letter a turn, 10000 turns
+S:
+    a :int 1
+    b :int 2
+    inner:
+        c :int 3
+    ---
+    return: int
+    get:
+        return: a
+Probe:
+    ---
+    return: int
+    run:
+        m :@ merge(@S)
+        return: 0
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        me :@ Thread.ref_lmx\current()
+        post:
+            ask:
+                me\Probe\run()
+            answer:
+                BookDriver\receive\put
+        if: BookDriver\turns < 10000
+            sys.endturn()
+        return: 0
+BookDriver\start()

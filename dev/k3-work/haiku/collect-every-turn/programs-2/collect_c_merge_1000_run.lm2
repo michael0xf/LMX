@@ -1,0 +1,21 @@
+# collect-every-turn (haiku, 30 December 2026): compiled road, the merge stands in start itself, 1000 turns; the entry is BookDriver\start
+S:
+    a :int 1
+    b :int 2
+    inner:
+        c :int 3
+    ---
+    return: int
+    get:
+        return: a
+BookDriver:
+    turns :int 0
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        m :@ merge(@S)
+        if: BookDriver\turns < 1000
+            sys.endturn()
+        return: 0
+end: BookDriver

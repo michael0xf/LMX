@@ -1,0 +1,11 @@
+# import_sys_star.lm2 (rows-234, mac-haiku). Row note: import: sys.platform.* puts the members of sys\platform under their bare names. Expected 0.
+# Book sentence followed: html/LMX_grammar.en.md:1098, "`.*` stands only after the name of a package. A Structure inside a package is
+# imported by its address, `import: @sys.platform`; there is no form `import: sys.platform.*`." The note's literal form is refused by that
+# sentence and by docs/DECISIONS.md:743, so the program uses the admitted address form. It gives the bare names that the note describes
+# (the same form as src/tests/import_at_sys.lm2). text_code\line is called by its bare name.
+ImportSysStar:
+    import: @sys.platform
+    return: int
+    run:
+        text_code\line("sys star" 7)
+        return: 0

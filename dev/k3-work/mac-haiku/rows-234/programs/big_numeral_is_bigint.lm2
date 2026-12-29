@@ -1,0 +1,15 @@
+# big_numeral_is_bigint.lm2 (rows-234, mac-haiku). Row note: packages: number; a whole number past 2^64 with no place is a bigint. Expected 0.
+# Book sentence followed: docs/spec/LMX_semantics.en.md:667, a decimal integer with no typed place is the first machine type that holds
+# it, and "beyond 2^64 − 1, `bigint`"; line 668 gives the same rule for octal and hexadecimal spellings. The checks use exact results
+# that a 64-bit wraparound would change: 2^64 / 2 is 2^63; the hexadecimal 0x10000000000000000 is the decimal 2^64; a 30-digit literal
+# keeps its last three digits exactly. The row's packages: number is supplied by the build; the program names no import.
+BigNumeral:
+    return: int
+    run:
+        if: 18446744073709551616 / 2 != 9223372036854775808
+            return: 1
+        if: 123456789012345678901234567890 % 1000 != 890
+            return: 2
+        if: 0x10000000000000000 != 18446744073709551616
+            return: 3
+        return: 0

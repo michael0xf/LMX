@@ -1,0 +1,10 @@
+# s56a.lm2 (rows-234, mac-haiku). Row note: book s0056/03a. Expected 1.
+# Book sentence followed: html/LMX_semantics.en.md:64, "Only errors that prevent grouping or recording a final primitive can stop the
+# build. The builder imposes no other restrictions on names or forms." The space between `value` and the colon is a form the builder
+# does not restrict, so the Doc is built, and length(@Doc) is returned.
+Doc:
+    value : 08
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

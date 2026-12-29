@@ -1,0 +1,12 @@
+# case	test file	entry	expected exit	note
+book_guide792_sumptr	book_guide792_sumptr.lm2	BOOK_GUIDE792_SUMPTR\run	55	234 batch 3 (opus, the 233 list): book guide 792: sumPtr by position (2 3) and the method by names (LMX_semantics_guide.en.md:783-799)
+big_numeral_is_bigint	big_numeral_is_bigint.lm2	BigNumeral\run	0	234 batch 3 (opus, the 233 list): packages: number is supplied by the build; a literal past 2^64 is a bigint (LMX_semantics.en.md:667-668)
+o69a	o69a.lm2	Probe\run	1	234 batch 3 (opus, the 233 list): FLAG for opus: the book probe o-types0069/01a returns 0 under the current rule (types.en.md:71, :77); the program is the probe unchanged
+o69b	o69b.lm2	Probe\run	0	234 batch 3 (opus, the 233 list): FLAG for opus: the book probe o-types0069/01b returns 1 under the current rule (types.en.md:71, :77); the program is the probe unchanged
+s56a	s56a.lm2	Probe\run	1	234 batch 3 (opus, the 233 list): FLAG for opus: the book reading of s0056/03a is 3 (astra-web STATEMENTS.tsv:683; LMX_grammar.en.md:790-792: the spaced colon is an atom); the translator road records a TinyCC compile error on this form, a translator defect to report (html/LMX_semantics.en.md:64)
+s2148	s2148.lm2	Probe\run	99	234 batch 3 (opus, the 233 list): FLAG for opus: book s2148/01b has no handler; its recorded result is an interpreter refusal (STATEMENTS.tsv:182). The program as written adds catch: interpreter: got := 99 (LMX_semantics.en.md:2192, :1853), so it returns 99; which program the row names is for opus
+s3020a	s3020a.lm2	Probe\run	11	234 batch 3 (opus, the 233 list): a Thread is admitted wherever a Message is required (html/LMX_semantics.en.md:3068): 1 * 10 + 1 = 11
+s3020b	s3020b.lm2	Probe\run	10	234 batch 3 (opus, the 233 list): a plain Message has no Thread fields (html/LMX_semantics.en.md:3068): 1 * 10 + 0 = 10
+import_sys_star	import_sys_star.lm2	ImportSysStar\run	0	234 batch 3 (opus, the 233 list): FLAG for opus: the row note names import: sys.platform.*, which the book refuses (LMX_grammar.en.md:1098; DECISIONS.md:743); the program uses import: @sys.platform (the admitted form); the note needs correcting
+ww_type	ww_type.lm2	WwType\run	0	234 batch 3 (opus, the 233 list): import visibility (LMX_semantics.en.md:3357); needs the include ww_type.inc/dir.lm2 beside the test in the run tree: the only copy is in mac-numbers wwm/probe
+ww_late	ww_late.lm2	WwTypeC\run	0	234 batch 3 (opus, the 233 list): import after the group (LMX_semantics.en.md:3357); the same include need as ww_type

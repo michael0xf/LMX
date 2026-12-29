@@ -1,0 +1,6 @@
+# o69b.lm2 (rows-234, mac-haiku): the book probe o-types0069/01b, unchanged. The 233 row expects 0; under the current type rule (html/operators/types.en.md:71, :77) the probe returns 1, so the row is stale: opus decides (the probe is not changed to fit the row).
+Probe:
+    return: int
+    run:
+        size :size_t sizeof(bool)
+        return: (cast: (int) (size = sizeof(char)))

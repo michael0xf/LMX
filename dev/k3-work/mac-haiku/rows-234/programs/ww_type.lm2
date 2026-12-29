@@ -1,0 +1,19 @@
+include: "ww_type.inc/dir.lm2"
+
+# ww_type.lm2 (rows-234, mac-haiku). Row note: "p" (the row gives no sentence). Expected 0.
+# Book sentence followed: docs/spec/LMX_semantics.en.md:3357, "An imported name belongs to the level of its `import` line on a par with
+# the declarations of that level." Here `import: @dir.Dir` comes first and brings Service into the level of WwType, so the method group
+# and run both see it. group\sum(s) = 7 - 7 = 0 and group\other(s) = 0, so run returns 0.
+WwType:
+    import: @dir.Dir
+    return: int
+    group:
+        v :@Service
+        return: int
+        sum:
+            return: v\port - 7
+        other:
+            return: 0
+    run:
+        s :@Service @(dir.Dir\Service)
+        return: group\sum(s) + group\other(s)

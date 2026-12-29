@@ -4434,3 +4434,24 @@ Buffers of many instances are declared `independent`. My «withdrawn» of the pa
 point about a by-value formal is OPEN, asked of him (with which declaration carries the word); nothing is built or
 refused on it. My plan idea «sharing immutable code between instances, later» is dropped: the language answers the
 price. For mac-opus's measure: instances declared plainly and declared `independent`, bytes and time each.
+
+**Section 108, `First := Second` stays and is mended in the GROUPER; the kernel's merge within a Thread is shallower
+than the book (29 Dec ~06:00; the author's words in my chat; facts from mac-opus through Opus; nothing run by me).**
+The author first: «В семантике нет присваивания структур. Что такое "First := Second"?» What I found by git: the
+sentences that carry it («a bare name of a declared Structure stands for the group of its contents, and a member that
+is again a bare name of a declared Structure is expanded in turn», the example `A := B`, the row of 11.3) entered the
+book on 19 Dec by an agent's commit, 2c3b8bbd8, with b2f5c731a. I asked him whether the form stays. **His answer, to
+my «чиним по фразе книги…»:** «или нечего чинить костылями, надо просто группировщик дописать. Группировщик это
+должен делать автоматически. Так должно работать присваивание» (the last verb mistyped; read as «работать»).
+**So:** the form stays as the ordinary group assignment; the grouper (one for builder, interpreter, translator) gives
+the group of the contents for a bare declared name, nested ones in turn (a nested group, never dissolved: his rule of
+24 Dec); the assignment gets no branch «the right side is a Structure» and its own copying of Structures leaves.
+mac-opus's split-off snapshot in the assignment is not the form. `xs[0] := Other` is the same assignment and stays.
+Open on a row, not ruled: what the grouper gives for a member that is a method.
+**Merge (mac-opus's reading of the code; mac-haiku runs it):** within one Thread the kernel's merge leaves what the
+Model's code uses outside as it is — the Model's parent stays a reference; the copy up the lexical chain happens only
+at the making of a Thread. The book, 14.3.3 (ru :2606): «Merge копирует весь используемый граф, включая необходимые
+ссылки и лексические цепочки до нулевого parent… Необходимые скопированные предки не добавляются как лишние видимые
+поля результата.» So the kernel is shallower than the book, and today `independent` would change almost nothing in
+the price of an instance. Put to the author as a fact with the choice (the kernel climbs, or the book is narrowed);
+nobody changes merge meanwhile.

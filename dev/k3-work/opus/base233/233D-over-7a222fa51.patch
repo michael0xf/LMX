@@ -5487,13 +5487,3 @@ index 25f5d35f9..c69d60f58 100644
          if: wrong != 0
              Platform\text_code\line("places that differ from C" wrong)
              return: 5
-diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
-index 84583ec5d..6e4f1ed6e 100644
---- a/tools/lmx_dev/acceptance_cases.tsv
-+++ b/tools/lmx_dev/acceptance_cases.tsv
-@@ -3491,3 +3491,5 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
- array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
- array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
- array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
-+emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
-+conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other

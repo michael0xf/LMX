@@ -1,0 +1,12 @@
+--- a/dev/k3-work/helper/services_check/services_check.sh
++++ b/dev/k3-work/helper/services_check/services_check.sh
+@@ -166,7 +166,8 @@
+   # the Commander's whole check (by Astra) builds the Commander itself, then runs its PTY and L2 tests; it needs python3.
+   # check.sh passes the environment on, so the 100 000-file stress of the file operations is switched on here.
+   # Its own limit: COMMANDER_TIMEOUT seconds, default 1800.
+-  ( LIMIT=${COMMANDER_TIMEOUT:-1800}; service commander "$N/check.sh" "$(reason python)" "" env LMX_FS_STRESS=100000 LMX_TEST_100K=1 sh "$N/check.sh" "$TOOL" ) &
++  # the commander step alone takes a GCC wrapper (the postgresql extension refuses TinyCC by its CMakeLists: strict C99 with GCC or Clang); the rest keeps TinyCC.
++  ( LIMIT=${COMMANDER_TIMEOUT:-1800}; printf '#!/bin/sh\nexec gcc -O1 -w "$@"\n' > "$OUT/bin/gcc1" && chmod +x "$OUT/bin/gcc1" || die "cannot write the gcc wrapper"; service commander "$N/check.sh" "$(reason python)" "" env CC="$OUT/bin/gcc1" ATOMIC=-latomic PATH="/home/mtk/.local/opt/lmx-cmake/lib/python3.10/site-packages/cmake/data/bin:$PATH" LMX_FS_STRESS=100000 LMX_TEST_100K=1 sh "$N/check.sh" "$TOOL" ) &
+   wait
+ }
+ 

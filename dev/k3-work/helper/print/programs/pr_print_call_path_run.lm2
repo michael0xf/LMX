@@ -1,0 +1,9 @@
+# the same call inside a method (helper, 29 December 2026): PrPrint\run calls PrPrint\print(42), the method declared in PrPrint. Expected: exit 42; no bytes.
+# If the translator refuses the path call inside a method, the refusal words are the answer (the same form as pr_print_number_run).
+PrPrint:
+    x :int
+    return: int
+    print:
+        return: x
+    run:
+        return: PrPrint\print(42)

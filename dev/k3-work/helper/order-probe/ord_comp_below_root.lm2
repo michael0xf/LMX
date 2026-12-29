@@ -1,0 +1,10 @@
+S:
+    a :int b
+    b :int f()
+    return: int
+    f:
+        return: 5
+    return: int
+    get:
+        return: a * 10 + b
+S\get()

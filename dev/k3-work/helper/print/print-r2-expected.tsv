@@ -1,0 +1,7 @@
+# print-r2-expected.tsv (helper, 29 December 2026): the bytes that run.out must hold, byte for byte (a printf format; an empty field means no bytes).
+pr_print_number_root	42\n
+pr_print_values_root	6 9\n
+pr_print_number_run	42\n
+pr_print_values_run	6 9\n
+pr_print_call_path_root
+pr_print_call_path_run

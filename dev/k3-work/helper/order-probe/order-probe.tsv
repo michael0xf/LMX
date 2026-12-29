@@ -1,0 +1,9 @@
+# order-probe.tsv (helper, 29 December 2026; opus's probe of the field order: the letter road and a computed initial value, b :int f(), on 232 and 233D). The expected column is ?: nothing is expected beforehand; the harness records the exit number or the first line of the refusal.
+ord_letter_above_const	../programs/ord_letter_above_const.lm2	-	?	letter road: b :int 5 above a :int b
+ord_letter_below_const	../programs/ord_letter_below_const.lm2	-	?	letter road: a :int b above b :int 5
+ord_letter_above_comp	../programs/ord_letter_above_comp.lm2	-	?	letter road: b :int f() above a :int b
+ord_letter_below_comp	../programs/ord_letter_below_comp.lm2	-	?	letter road: a :int b above b :int f()
+ord_comp_above_run	../programs/ord_comp_above_run.lm2	OrProbe\run	?	compiled run: b :int f() above a :int b
+ord_comp_below_run	../programs/ord_comp_below_run.lm2	OrProbe\run	?	compiled run: a :int b above b :int f()
+ord_comp_above_root	../programs/ord_comp_above_root.lm2	-	?	compiled root: b :int f() above a :int b
+ord_comp_below_root	../programs/ord_comp_below_root.lm2	-	?	compiled root: a :int b above b :int f()

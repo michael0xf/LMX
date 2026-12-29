@@ -1,0 +1,6 @@
+import: helperprint.*
+# the bare name inside a method (opus's experiment): run returns print(42). Expected: exit 42; no bytes.
+PrPrint:
+    return: int
+    run:
+        return: print(42)

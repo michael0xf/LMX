@@ -1,0 +1,7 @@
+# print-r2.tsv (helper, 29 December 2026; fable_pc's request: the probe checks the printed bytes and the exit code). The exit column is the harness's verdict; the bytes are checked by probe-print-r2.sh against print-r2-expected.tsv (byte for byte, in run.out).
+pr_print_number_root	../programs/pr_print_number_root.lm2	-	0	root: print(42); bytes 42 and a line end
+pr_print_values_root	../programs/pr_print_values_root.lm2	-	0	root: print((6 9)); bytes 6 9 and a line end
+pr_print_number_run	../programs/pr_print_number_run.lm2	PrPrint\run	0	method run: print(42); bytes 42 and a line end
+pr_print_values_run	../programs/pr_print_values_run.lm2	PrPrint\run	0	method run: print((6 9)); bytes 6 9 and a line end
+pr_print_call_path_root	../programs/pr_print_call_path_root.lm2	-	42	root: PrPrint\print(42) of a declared method; no bytes
+pr_print_call_path_run	../programs/pr_print_call_path_run.lm2	PrPrint\run	42	method run: PrPrint\print(42) of a declared method; no bytes

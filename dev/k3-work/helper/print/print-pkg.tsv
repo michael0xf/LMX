@@ -1,0 +1,4 @@
+# print-pkg.tsv (helper, 29 December 2026; opus's experiment: a method of a package of its own, beside fx). Each note begins `packages: helperprint;`, so the preparation attaches lmx-dev/libraries/helperprint. Expected: exit 42; the output is empty (the package prints nothing).
+pr_pkg_bare_root	../programs/pr_pkg_bare_root.lm2	-	42	packages: helperprint; root: print(42) bare after the import
+pr_pkg_bare_run	../programs/pr_pkg_bare_run.lm2	PrPrint\run	42	packages: helperprint; method run: return print(42) bare
+pr_pkg_path_root	../programs/pr_pkg_path_root.lm2	-	42	packages: helperprint; root: HelperPrint\print(42) by the group path

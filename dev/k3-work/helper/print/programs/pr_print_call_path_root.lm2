@@ -1,0 +1,8 @@
+# the call by the full path from the root (helper, 29 December 2026; fable_pc's question c): PrPrint\print(42) calls the method print declared in PrPrint,
+# not the library print (not connected); the method returns its argument. Expected: exit 42; no bytes (nothing is printed).
+PrPrint:
+    x :int
+    return: int
+    print:
+        return: x
+PrPrint\print(42)

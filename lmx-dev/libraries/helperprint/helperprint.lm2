@@ -1,0 +1,7 @@
+# helperprint (helper, 29 December 2026; opus's experiment: a method of a package of its own, beside fx). The group HelperPrint has the method print: it returns
+# its argument and prints nothing (the library print is not written here). A program reaches it by import: helperprint.* (the table's note names the package).
+HelperPrint:
+    x :int
+    return: int
+    print:
+        return: x

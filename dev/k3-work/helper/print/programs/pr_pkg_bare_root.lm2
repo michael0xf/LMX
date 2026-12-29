@@ -1,0 +1,3 @@
+import: helperprint.*
+# the bare name after the import (opus's experiment): print(42) reaches HelperPrint's method print. Expected: exit 42; no bytes (the package prints nothing).
+print(42)

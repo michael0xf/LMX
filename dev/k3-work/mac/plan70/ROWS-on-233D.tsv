@@ -1,0 +1,31 @@
+array_literal	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) measured
+assign_fixed	FAIL exit 134, expected 102
+assign_method_between	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. a
+assign_nested_words	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. flat
+assign_swap_field	FAIL exit 134, expected 95
+book_e085	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) sumPtr
+book_e087	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) chosen
+field_call_named	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) handler
+field_call_pointer	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) f
+field_signed_named	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) handler
+fxk_fieldnames	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) fieldNames
+fxk_signature	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) signature
+interpreter_book	FAIL exit 24, expected 0
+interpreter_called_pointer	FAIL exit 2, expected 0
+interpreter_field_call	FAIL exit 2, expected 0
+interpreter_field_signed	FAIL exit 2, expected 0
+interpreter_signature_field	FAIL exit 1, expected 0
+interpreter_signatures	FAIL exit 1, expected 0
+interpreter_whole	FAIL exit 2, expected 0
+named_through	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) less
+root_call	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) sumPtr
+root_kernel_name	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) chosen
+rule_s1128_01a	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) chosen
+rule_s1128_01a_interpreted	FAIL exit 126, expected 0
+rule_s1134_01a	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) p
+rule_s1134_01a_interpreted	FAIL exit 126, expected 0
+sig_names_right	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) chosen
+signature_field	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) f
+signature_field_changed	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) f
+signature_inline	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) local
+signature_literal	REFUSED the tool's exit 11: a call through a pointer gives its arguments by position: the names of a signature are ignored (LMX_semantics 7.5.1) measured

@@ -27,3 +27,5 @@
 - **But the two graphs are not built by the same sequence**: the compile runs on the graph built from the SOURCES joined (with dead drafts of declarations, 137 802 name rows of them), the run builds from the written text `lmx.lmx`. Offsets of the compile graph therefore do NOT hold at run. They would if the compile ran on a graph read back from the very text that is written (one more read in the compile process; cost: a second build of the graph), or if the run built from the same sources the same way.
 - Chunk count of the kernel's graph: NOT measured. ESTIMATE from 152.6 MB live at start: about 13 doubling chunks (4 KB … 16 MB, ~32 MB) plus ~8 of 16 MB, plus one per large object (the name tables among them). Commander: not measured.
 - What the code would read once: one chunk-base table (about two dozen words for the kernel), then base + offset; with a single base only if the graph is in one contiguous block.
+
+Agreement with fifth on A and B: not yet (asked 29 December; T1's arena of the program changes the order of chunks). Chunk counts and the price of 72.1: helper, after the 232 table (MEASURE-72.md).

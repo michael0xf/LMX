@@ -1,0 +1,62 @@
+# case	test file	entry	expected exit	note
+p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
+walk_check	walk_check.lm2	WalkCheck\run	0	
+choose_type	choose_type.lm2	ChooseType\run	0	a computed step (choose(type(x))) takes the first case branch of the TYPE; a path names case
+type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
+choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it
+choose_operation	choose_operation.lm2	ChooseOperation\run	0	the operations whose TYPE is one everywhere, and a cast
+refused_choose_operation	refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	a choice by the TYPE of uint + long in a product for every platform
+book_e105	../programs/book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
+type_of_array	type_of_array.lm2	TypeOfArray\run	0	type(x) of an Array as a value: one description for two []int, another for []char (e103)
+choose_kept_type	choose_kept_type.lm2	ChooseKeptType\run	0	choose(T) with T :lmx type(y): the branch of y's TYPE, chosen at translation (e107)
+sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof of an Array is the size of its elements: constant extents, an open one by length, a written Array TYPE
+book_example_103	book_example_103.lm2	E103\run	0	a name that is a word of a TYPE of C: e103: example 103 (LMX_semantics.en.md:2064)
+decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: number; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+type_of_primitive	type_of_primitive.lm2	TypeOfPrimitive\run	0	type(x) of a primitive place with a value and with none: the one description of its declared TYPE (:339, :2054)
+type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: number; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
+type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the shared description that type(x) reads (:2054)
+block_e071	../programs/book/e071.lm2	E071\run	0	the author's block, example 71 (LMX_semantics.en.md:475)
+block_e103	../programs/book/e103.lm2	E103\run	0	the author's block, example 105 (LMX_semantics.en.md:2216)
+block_e105	../programs/book/e105.lm2	E105\run	0	the author's block, example 58 (LMX_grammar.en.md:1100); example 107 (LMX_semantics.en.md:2257)
+block_e107	../programs/book/e107.lm2	E107\run	0	the author's block, example 108 (LMX_semantics.en.md:2278); example 109 (LMX_semantics.en.md:2295)
+block_p_e103_names	../programs/book/p_e103_names.lm2	P_E103_NAMES\run	0	the author's block, example 105 (LMX_semantics.en.md:2216), the block's `short` (a word of C99) named `brief`
+type_of_places	type_of_places.lm2	Probe\run	0	type(x) as a value of Arrays and scalars in a program with no import of the kernel's layout
+refused_type_pointer_array	refused_type_pointer_array.lm2	TypePointerArray\run	0	CHANGES the 221 row: was refused:15, now answers 0
+type_of_pointer	type_of_pointer.lm2	TypeOfPointer\run	0	type of a local pointer is the shared description of its declared TYPE
+return_type_word	return_type_word.lm2	ReturnTypeWord\run	0	`return: int` in a called body without a described result returns with no value
+rule_s0239_02a	../programs/rules/s0239_02a.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02a_interpreted	../programs/rules/s0239_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_02b	../programs/rules/s0239_02b.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02b_interpreted	../programs/rules/s0239_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2026_01a	../programs/rules/s2026_01a.lm2	Probe\run	0	LMX_semantics.en.md:2026: `destination` retains its `[]int` type, length 3 and original descriptor. `reference` points to the existing `source` of type `[3]int`.
+rule_s2026_01a_interpreted	../programs/rules/s2026_01a_interpreted.lm2	-	0	the same in the interpreter
+empty_value	empty_value.lm2	EmptyValue\run	0	a written empty value is written back, an Array never filled is not; read back, copied, assigned (with assigned.py)
+rule_s2089_02a	../programs/rules/s2089_02a.lm2	Probe\run	0	LMX_semantics.en.md:2089: Written row boundaries check rectangular input and flatten it, but neither become persistent shape metadata nor specialize the type.
+rule_s2089_02a_interpreted	../programs/rules/s2089_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2099_01a	../programs/rules/s2099_01a.lm2	Probe\run	0	LMX_semantics.en.md:2099: In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
+rule_s2099_01a_interpreted	../programs/rules/s2099_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2152_01a	../programs/rules/s2152_01a.lm2	Probe\run	0	LMX_semantics.en.md:2110: `[](N)T` for positive integer N: N axes with unspecified sizes.
+rule_s2152_01a_interpreted	../programs/rules/s2152_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2171_01a	../programs/rules/s2171_01a.lm2	Probe\run	0	LMX_semantics.en.md:2052: A dynamic Array may allocate extra storage: its capacity is at least its length.
+rule_s2171_01a_interpreted	../programs/rules/s2171_01a_interpreted.lm2	-	0	the same in the interpreter
+sys_descriptor	../programs/sys_descriptor.lm2	SysDescriptor\run	110	sys.descriptor of a system TYPE gives the description itself
+sys_descriptor_interpreted	../programs/sys_descriptor_interpreted.lm2	-	110	the same on the interpreter
+signature_values	signature_values.lm2	SignatureValues\run	0	one signature for every way of writing it
+signature_values_interpreted	signature_values_interpreted.lm2	-	0	the same interpreted
+slot_type_s2177_05a	slot_type_s2177_05a.lm2	SlotTypeS2177A\run	17	book s2177/05a: a raw view puts another record into the slot; type(S\x) reads it
+slot_type_s2177_05b	slot_type_s2177_05b.lm2	SlotTypeS2177B\run	7	book s2177/05b: without the write the TYPEs differ
+slot_type_fields_differ	slot_type_fields_differ.lm2	SlotTypeFieldsDiffer\run	0	the TYPEs of an int field and a double field differ, read at run
+type_at	../programs/type_at.lm2	TypeAt\run	15	type@ to the end of a chain, nil on a null, a pointer to an Array
+type_at_interpreted	../programs/type_at_interpreted.lm2	-	15	the same on the interpreter
+type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	guard (type-field, green on 226 with the seven): book s2177
+type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	guard (type-field): the second field
+type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	guard (type-field): int and double are two TYPEs
+type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	guard (type-field): one field twice
+type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	guard (type-field): a pointer field
+type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	guard (type-field): the field by its bare name
+array_input_type	array_input_type.lm2	ArrayInputType\run	0	an open Array input has the TYPE of its declaration
+array_automatic	array_automatic.lm2	Probe\run	0	T :lmx, A :T: elements by both coordinates, type, a copy, the shape by the queries
+array_automatic_letter	array_automatic_letter.lm2	-	77	the same by a letter
+type_of_automatic_scalar	../programs/type_of_automatic_scalar.lm2	Probe\run	0	type() of a scalar input of an automatic TYPE, at two TYPEs
+g1138_01a	g1138_01a.lm2	Probe\run	8	
+type_written_actual	type_written_actual.lm2	Probe\run	10	a written Array TYPE given to `t :lmx` is the description that type(xs) gives; `[]@` is another

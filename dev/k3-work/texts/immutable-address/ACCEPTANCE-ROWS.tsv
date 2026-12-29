@@ -1,0 +1,3 @@
+immutable_address	../programs/immutable_address.lm2	Probe\run	refused:11 the place is immutable: no address of it is taken (LMX_semantics :1548) n in Probe\run	own: no address of a primitive inside an immutable value is taken; the interpreter refuses by the same words (it gave the address, and the write through it changed the value)
+immutable_address_element	../programs/immutable_address_element.lm2	Probe\run	refused:11 the place is immutable: no address of it is taken (LMX_semantics :1548) 1 in Probe\run	own: nor of an element of its Array
+immutable_address_structure	../programs/immutable_address_structure.lm2	Probe\run	7	own: the address of the immutable Structure itself is taken, and its fields are read through it

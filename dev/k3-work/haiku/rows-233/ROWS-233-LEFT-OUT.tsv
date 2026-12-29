@@ -1,0 +1,108 @@
+name	source	why
+ret_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: PASS
+ret_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: PASS
+ret_arr3	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 4: tool: the recipe cannot be read: /tmp/k3-coder-haiku-new233/ret_arr3/sources/recipe.lm2
+ret_arr3	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 4: tool: the recipe cannot be read: /tmp/k3-coder-haiku-new233/ret_arr3/sources/recipe.lm2
+decl_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: every method is walked, for:
+decl_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: every method is walked, for:
+input_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Holder
+input_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Holder
+post_index	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+post_index	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+post_var	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+post_var	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+post_xs	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+post_xs	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+prefix_plus	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+prefix_plus	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe
+array_to_c	mac-haiku	red: not run
+call_result_by_position	mac-haiku	red: not run
+call_result_no_argument	mac-haiku	red: not run
+group_bare_name	mac-haiku	red: not run
+group_bool	mac-haiku	red: not run
+group_char	mac-haiku	red: not run
+group_contiguous	mac-haiku	red: not run
+group_double	mac-haiku	red: not run
+group_float	mac-haiku	red: not run
+group_int	mac-haiku	red: not run
+group_int64_t	mac-haiku	red: not run
+group_local_char_string	mac-haiku	red: not run
+group_local_int	mac-haiku	red: not run
+group_local_size_t_while	mac-haiku	red: not run
+group_local_two_groups	mac-haiku	red: not run
+group_members	mac-haiku	red: not run
+group_mixed	mac-haiku	red: not run
+group_predicate	mac-haiku	red: not run
+group_size_t	mac-haiku	red: not run
+group_uint8_t	mac-haiku	red: not run
+signature_root_call	mac-haiku	red: not run
+book_guide792_sumptr	mac-haiku	red: not run
+big_numeral_is_bigint	mac-haiku	red: not run
+o69a	mac-haiku	red: not run
+o69b	mac-haiku	red: not run
+s56d	mac-haiku	red: not run
+s56a	mac-haiku	red: not run
+s56b	mac-haiku	red: not run
+s2148	mac-haiku	red: not run
+s3020a	mac-haiku	red: not run
+s3020b	mac-haiku	red: not run
+import_sys_star	mac-haiku	red: not run
+ww_type	mac-haiku	red: not run
+ww_late	mac-haiku	red: not run
+conv_retarget_letter	haiku-conv	red: FAIL exit 70, expected 60
+conv_replace_row_letter	haiku-conv	red: FAIL exit 70, expected 60
+conv_remove_int_double_run	haiku-conv	red: REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask
+conv_remove_int_double_letter	haiku-conv	red: FAIL exit 126, expected 70
+conv_child_at_creation_run	haiku-conv	red: REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask
+conv_child_at_creation_letter	haiku-conv	red: FAIL exit 126, expected 30
+conv_later_change_run	haiku-conv	red: REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask
+conv_later_change_letter	haiku-conv	red: FAIL exit 126, expected 60
+probe1_field_path_run	haiku-conv	red: REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. f
+probe1_field_path_letter	haiku-conv	red: FAIL exit 126, expected 1
+probe3_local_path_run	haiku-conv	red: REFUSED the tool's exit 15: A statement that is a bare word is not written yet. x
+probe3_local_path_letter	haiku-conv	red: FAIL exit 126, expected 1
+book_118_letter	haiku-book	red: not run
+book_118_run	haiku-book	red: not run
+book_119_letter	haiku-book	red: not run
+book_120_run	haiku-book	red: not run
+book_121_letter	haiku-book	red: not run
+book_122_letter	haiku-book	red: not run
+book_123_letter	haiku-book	red: not run
+book_124_letter	haiku-book	red: not run
+book_125_letter	haiku-book	red: not run
+book_126_letter	haiku-book	red: not run
+book_126_run	haiku-book	red: not run
+book_127_letter	haiku-book	red: not run
+book_128_letter	haiku-book	red: not run
+book_20_letter	haiku-book	red: not run
+book_21_letter	haiku-book	red: not run
+book_22_letter	haiku-book	red: FAIL exit 126, expected 102
+book_22_run	haiku-book	red: REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_23_letter	haiku-book	red: FAIL exit 126, expected 210
+book_23_run	haiku-book	red: REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_24_letter	haiku-book	red: FAIL exit 126, expected 193
+book_25_letter	haiku-book	red: FAIL exit 126, expected 219
+book_25_run	haiku-book	red: REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_28_letter	haiku-book	red: FAIL exit 126, expected 150
+book_28_run	haiku-book	red: REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. immutable
+book_31_letter	haiku-book	red: FAIL exit 126, expected 177
+book_31_run	haiku-book	red: REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_32_run	haiku-book	red: REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_34_run	haiku-book	red: REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions
+book_36_letter	haiku-book	red: FAIL exit 126, expected 26
+book_36_run	haiku-book	red: REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value box
+book_40_letter	haiku-book	red: FAIL exit 126, expected 68
+book_40_run	haiku-book	red: REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions
+book_51_letter	haiku-book	red: FAIL exit 126, expected 73
+book_51_run	haiku-book	red: REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions
+book_85_letter	haiku-book	red: FAIL exit 126, expected 158
+book_86_letter	haiku-book	red: FAIL exit 126, expected 154
+book_87_letter	haiku-book	red: FAIL exit 126, expected 181
+book_88_letter	haiku-book	red: FAIL exit 126, expected 203
+book_89_letter	haiku-book	red: FAIL exit 126, expected 218
+book_90_letter	haiku-book	red: FAIL exit 126, expected 221
+book_91_letter	haiku-book	red: FAIL exit 126, expected 187
+mf01_moveField_compiled	haiku-book	red: not run
+book_122_run	haiku-book	red: not run
+book_37_run	haiku-book	red: REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value spare
+book_37_letter	haiku-book	red: FAIL exit 126, expected 57

@@ -1,0 +1,119 @@
+name	source	status	decision
+root_array_literal_call_and	coder	PASS	added
+root_array_literal_call_loop	coder	PASS	added
+conv_retarget_run	haiku-conv	PASS	added
+conv_add_row_run	haiku-conv	PASS	added
+conv_add_row_letter	haiku-conv	PASS	added
+conv_replace_row_run	haiku-conv	PASS	added
+common_types_run	haiku-conv	PASS	added
+common_types_letter	haiku-conv	PASS	added
+book_35_letter	haiku-book	PASS	added
+book_38_letter	haiku-book	PASS	added
+book_53_letter	haiku-book	PASS	added
+array_to_c	mac-haiku	not run	red, for opus; not added
+call_result_by_position	mac-haiku	not run	red, for opus; not added
+call_result_no_argument	mac-haiku	not run	red, for opus; not added
+group_bare_name	mac-haiku	not run	red, for opus; not added
+group_bool	mac-haiku	not run	red, for opus; not added
+group_char	mac-haiku	not run	red, for opus; not added
+group_contiguous	mac-haiku	not run	red, for opus; not added
+group_double	mac-haiku	not run	red, for opus; not added
+group_float	mac-haiku	not run	red, for opus; not added
+group_int	mac-haiku	not run	red, for opus; not added
+group_int64_t	mac-haiku	not run	red, for opus; not added
+group_local_char_string	mac-haiku	not run	red, for opus; not added
+group_local_int	mac-haiku	not run	red, for opus; not added
+group_local_size_t_while	mac-haiku	not run	red, for opus; not added
+group_local_two_groups	mac-haiku	not run	red, for opus; not added
+group_members	mac-haiku	not run	red, for opus; not added
+group_mixed	mac-haiku	not run	red, for opus; not added
+group_predicate	mac-haiku	not run	red, for opus; not added
+group_size_t	mac-haiku	not run	red, for opus; not added
+group_uint8_t	mac-haiku	not run	red, for opus; not added
+signature_root_call	mac-haiku	not run	red, for opus; not added
+book_guide792_sumptr	mac-haiku	not run	red, for opus; not added
+big_numeral_is_bigint	mac-haiku	not run	red, for opus; not added
+o69a	mac-haiku	not run	red, for opus; not added
+o69b	mac-haiku	not run	red, for opus; not added
+s56d	mac-haiku	not run	red, for opus; not added
+s56a	mac-haiku	not run	red, for opus; not added
+s56b	mac-haiku	not run	red, for opus; not added
+s2148	mac-haiku	not run	red, for opus; not added
+s3020a	mac-haiku	not run	red, for opus; not added
+s3020b	mac-haiku	not run	red, for opus; not added
+import_sys_star	mac-haiku	not run	red, for opus; not added
+ww_type	mac-haiku	not run	red, for opus; not added
+ww_late	mac-haiku	not run	red, for opus; not added
+conv_retarget_letter	haiku-conv	FAIL exit 70, expected 60	red, for opus; not added
+conv_replace_row_letter	haiku-conv	FAIL exit 70, expected 60	red, for opus; not added
+conv_remove_int_double_run	haiku-conv	REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask	red, for opus; not added
+conv_remove_int_double_letter	haiku-conv	FAIL exit 126, expected 70	red, for opus; not added
+conv_child_at_creation_run	haiku-conv	REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask	red, for opus; not added
+conv_child_at_creation_letter	haiku-conv	FAIL exit 126, expected 30	red, for opus; not added
+conv_later_change_run	haiku-conv	REFUSED the tool's exit 15: post (a method that stands in no group of the Thread's graph) ask	red, for opus; not added
+conv_later_change_letter	haiku-conv	FAIL exit 126, expected 60	red, for opus; not added
+probe1_field_path_run	haiku-conv	REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. f	red, for opus; not added
+probe1_field_path_letter	haiku-conv	FAIL exit 126, expected 1	red, for opus; not added
+probe3_local_path_run	haiku-conv	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. x	red, for opus; not added
+probe3_local_path_letter	haiku-conv	FAIL exit 126, expected 1	red, for opus; not added
+book_118_letter	haiku-book	not run	red, for opus; not added
+book_118_run	haiku-book	not run	red, for opus; not added
+book_119_letter	haiku-book	not run	red, for opus; not added
+book_120_run	haiku-book	not run	red, for opus; not added
+book_121_letter	haiku-book	not run	red, for opus; not added
+book_122_letter	haiku-book	not run	red, for opus; not added
+book_123_letter	haiku-book	not run	red, for opus; not added
+book_124_letter	haiku-book	not run	red, for opus; not added
+book_125_letter	haiku-book	not run	red, for opus; not added
+book_126_letter	haiku-book	not run	red, for opus; not added
+book_126_run	haiku-book	not run	red, for opus; not added
+book_127_letter	haiku-book	not run	red, for opus; not added
+book_128_letter	haiku-book	not run	red, for opus; not added
+book_20_letter	haiku-book	not run	red, for opus; not added
+book_21_letter	haiku-book	not run	red, for opus; not added
+book_22_letter	haiku-book	FAIL exit 126, expected 102	red, for opus; not added
+book_22_run	haiku-book	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe	red, for opus; not added
+book_23_letter	haiku-book	FAIL exit 126, expected 210	red, for opus; not added
+book_23_run	haiku-book	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe	red, for opus; not added
+book_24_letter	haiku-book	FAIL exit 126, expected 193	red, for opus; not added
+book_25_letter	haiku-book	FAIL exit 126, expected 219	red, for opus; not added
+book_25_run	haiku-book	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe	red, for opus; not added
+book_28_letter	haiku-book	FAIL exit 126, expected 150	red, for opus; not added
+book_28_run	haiku-book	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. immutable	red, for opus; not added
+book_31_letter	haiku-book	FAIL exit 126, expected 177	red, for opus; not added
+book_31_run	haiku-book	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe	red, for opus; not added
+book_32_run	haiku-book	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe	red, for opus; not added
+book_34_run	haiku-book	REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions	red, for opus; not added
+book_36_letter	haiku-book	FAIL exit 126, expected 26	red, for opus; not added
+book_36_run	haiku-book	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value box	red, for opus; not added
+book_40_letter	haiku-book	FAIL exit 126, expected 68	red, for opus; not added
+book_40_run	haiku-book	REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions	red, for opus; not added
+book_51_letter	haiku-book	FAIL exit 126, expected 73	red, for opus; not added
+book_51_run	haiku-book	REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions	red, for opus; not added
+book_85_letter	haiku-book	FAIL exit 126, expected 158	red, for opus; not added
+book_86_letter	haiku-book	FAIL exit 126, expected 154	red, for opus; not added
+book_87_letter	haiku-book	FAIL exit 126, expected 181	red, for opus; not added
+book_88_letter	haiku-book	FAIL exit 126, expected 203	red, for opus; not added
+book_89_letter	haiku-book	FAIL exit 126, expected 218	red, for opus; not added
+book_90_letter	haiku-book	FAIL exit 126, expected 221	red, for opus; not added
+book_91_letter	haiku-book	FAIL exit 126, expected 187	red, for opus; not added
+mf01_moveField_compiled	haiku-book	not run	red, for opus; not added
+book_122_run	haiku-book	not run	red, for opus; not added
+book_37_run	haiku-book	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value spare	red, for opus; not added
+book_37_letter	haiku-book	FAIL exit 126, expected 57	red, for opus; not added
+ret_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: PASS	left out
+ret_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: PASS	left out
+ret_arr3	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 4: tool: the recipe cannot be read: /tmp/k3-coder-haiku-new233/ret_arr3/sources/recipe.lm2	left out
+ret_arr3	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 4: tool: the recipe cannot be read: /tmp/k3-coder-haiku-new233/ret_arr3/sources/recipe.lm2	left out
+decl_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: every method is walked, for:	left out
+decl_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: every method is walked, for:	left out
+input_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Holder	left out
+input_arr	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Holder	left out
+post_index	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+post_index	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+post_var	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+post_var	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+post_xs	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+post_xs	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+prefix_plus	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out
+prefix_plus	haiku-type	TYPE_AT: speed takes it out of 233; answer apart: REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Probe	left out

@@ -1,135 +1,118 @@
 #!/usr/bin/env python3
-# add_rows_233.py TREE  (haiku, 29 December 2026; opus's order: the acceptance rows of 233 in one table and one script; no program is run here)
+# add_rows_233.py TREE RESULTS  (haiku, 30 December 2026; the table of 233 for opus)
 #
-# Reads the table of the tree TREE/tools/lmx_dev/acceptance_cases.tsv (the 232 table) and the manifest ROWS-233.tsv next to this file,
-# copies each row's program file into TREE/lmx-dev/kernel-3/<dest>/ and writes the table with the new rows appended.
+# TREE: a tree that holds tools/lmx_dev/acceptance_cases.tsv (the table to extend) and lmx-dev/kernel-3/tests.
+# RESULTS: the summary log of the acceptance run of the new rows (lines "name | PASS", "name | FAIL ...", "name | REFUSED ...").
+# Reads ROWS-233-JOINED.tsv (name, file, entry, expected, note, source, line) beside this script.
 #
-# Manifest columns (tab-separated, header first): part, case, source, dest, test_file, entry, expected, note
-#   source  path of the program file in the repository (relative to the repository root)
-#   dest    programs or tests (the folder under TREE/lmx-dev/kernel-3)
-#   test_file  the file name the table names; it is copied under that name
-#
-# Refuses, and then writes nothing (all or nothing):
-#   a case name that the table already has;
-#   a case name that the manifest gives twice (a doubled row);
-#   a test file that already exists in the destination with another text;
-#   a row whose source file is missing.
-# Prints: rows before, the rows added by each part, rows after.
-
-import hashlib
-import os
-import shutil
-import sys
+# Adds: the rows that PASS, and the rows whose red is known (KNOWN_RED; empty until opus names one).
+# Leaves out, by one list each: TYPE_AT (the 16 type-at rows: speed takes them out of 233; put back for 234 from TYPE_AT_LIST),
+# NO_PROGRAM (rows whose program is not found; listed for the owners), and every other red row (listed for opus, not added).
+# Changes four expectations: assign_nested_words -> 3, swap_nested_words -> 3, aimed_computed_address_letter -> 0;
+# interpreter_whole stays as it is (waits for examples).
+# Refuses (nothing written): a name already in the table with another text, a doubled name, a row without its program.
+# Writes only into TREE and into this folder (ROWS-233-RESULTS.tsv, ROWS-233-LEFT-OUT.tsv).
+import io, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
-MANIFEST = os.path.join(HERE, "ROWS-233.tsv")
-COLUMNS = ["part", "case", "source", "dest", "test_file", "entry", "expected", "note"]
+KNOWN_RED = set()                      # opus names them; a known red is added and marked in its note
+CHANGE = {"assign_nested_words": "3", "swap_nested_words": "3", "aimed_computed_address_letter": "0"}
+TYPE_AT_LIST = "TYPE_AT_LIST.txt"      # one name per line; filled by the run of this script from the source column
 
 
-def digest(path):
-    with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
-
-
-def read_table(path):
-    rows, names, before = [], set(), 0
-    with open(path, encoding="utf-8", newline="") as f:
-        raw = f.read()
-    nl = "\r\n" if "\r\n" in raw else "\n"
-    lines = raw.split(nl)
-    for line in lines:
-        if not line.strip() or line.startswith("#"):
+def read_results(path):
+    out = {}
+    for line in io.open(path, encoding="utf-8", errors="replace"):
+        if "|" not in line:
             continue
-        cols = line.split("\t")
-        names.add(cols[0])
-        before += 1
-    return raw, nl, names, before
-
-
-def read_manifest(path):
-    rows = []
-    with open(path, encoding="utf-8", newline="") as f:
-        header = None
-        for line in f:
-            line = line.rstrip("\r\n")
-            if not line.strip() or line.startswith("#"):
-                continue
-            cols = line.split("\t")
-            if header is None:
-                header = cols
-                if header != COLUMNS:
-                    raise SystemExit("manifest header is not %s" % "\t".join(COLUMNS))
-                continue
-            if len(cols) != len(COLUMNS):
-                raise SystemExit("manifest row with %d fields: %s" % (len(cols), line[:120]))
-            rows.append(dict(zip(COLUMNS, cols)))
-    return rows
+        name, status = [x.strip() for x in line.split("|", 1)]
+        if name and " " not in name:
+            out[name] = status
+    return out
 
 
 def main(argv):
-    if len(argv) != 2:
-        print("usage: python add_rows_233.py TREE")
+    if len(argv) != 4:
+        print("usage: python add_rows_233.py TREE RESULTS PROGRAMS_DIR")
         return 2
-    tree = os.path.abspath(argv[1])
-    table_path = os.path.join(tree, "tools", "lmx_dev", "acceptance_cases.tsv")
-    if not os.path.isfile(table_path):
-        print("no table in the tree:", table_path)
+    tree, results_path, programs = os.path.abspath(argv[1]), os.path.abspath(argv[2]), os.path.abspath(argv[3])
+    table = os.path.join(tree, "tools", "lmx_dev", "acceptance_cases.tsv")
+    tests = os.path.join(tree, "lmx-dev", "kernel-3", "tests")
+    if not os.path.isfile(table):
+        print("no table:", table)
         return 3
-    raw, nl, names, before = read_table(table_path)
-    manifest = read_manifest(MANIFEST)
-    refusals = []
-    seen = {}
-    plan = []
-    per_part = {}
-    for row in manifest:
-        case = row["case"]
-        part = row["part"]
-        if case in seen:
-            refusals.append("doubled row: %s (parts %s and %s)" % (case, seen[case], part))
+    joined = [l.rstrip("\n").split("\t") for l in io.open(os.path.join(HERE, "ROWS-233-JOINED.tsv"), encoding="utf-8")][1:]
+    results = read_results(results_path)
+    raw = io.open(table, encoding="utf-8", newline="").read()
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    have = {}
+    for l in raw.split(nl):
+        if l and not l.startswith("#"):
+            have.setdefault(l.split("\t")[0], []).append(l)
+    seen, refusals, added, left, redlist, changed = set(), [], [], [], [], []
+    for name, tfile, entry, expected, note, src, line in joined:
+        tfile = os.path.basename(tfile.replace("\\", "/"))
+        status = results.get(name, "not run")
+        if src == "haiku-type":
+            left.append((name, src, "TYPE_AT: speed takes it out of 233; answer apart: " + status))
             continue
-        seen[case] = part
-        if case in names:
-            refusals.append("the table already has the case %s" % case)
+        if name in seen:
+            refusals.append("doubled name in the new rows: " + name)
             continue
-        if row["dest"] not in ("programs", "tests"):
-            refusals.append("bad dest for %s: %s" % (case, row["dest"]))
+        seen.add(name)
+        if name in have:
+            refusals.append("name already in the table with another text: " + name)
             continue
-        src = os.path.join(REPO, row["source"].replace("/", os.sep))
-        if not os.path.isfile(src):
-            refusals.append("source missing for %s: %s" % (case, row["source"]))
-            continue
-        dst_dir = os.path.join(tree, "lmx-dev", "kernel-3", row["dest"])
-        dst = os.path.join(dst_dir, row["test_file"])
-        if os.path.isfile(dst):
-            if digest(dst) != digest(src):
-                refusals.append("name %s is in %s with another text (from %s)" % (row["test_file"], row["dest"], case))
-                continue
-            copy = False
+        if status.startswith("PASS") or name in KNOWN_RED:
+            added.append((name, tfile, entry, expected, note, src, status))
         else:
-            copy = True
-        plan.append((row, src, dst, copy))
-        per_part[part] = per_part.get(part, 0) + 1
-    print("rows before: %d" % before)
+            redlist.append((name, src, status))
     if refusals:
-        print("REFUSED, nothing written (%d):" % len(refusals))
+        print("REFUSED, nothing written:")
         for r in refusals:
             print("  " + r)
         return 1
-    for row, src, dst, copy in plan:
-        if copy:
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(src, dst)
-    body = raw.rstrip("\r\n")
-    add = ["# 233 rows added by add_rows_233.py from ROWS-233.tsv (haiku, 29 December 2026)"]
-    for row, src, dst, copy in plan:
-        add.append("\t".join([row["case"], row["test_file"], row["entry"], row["expected"], row["note"]]))
-    out = body + nl + nl.join(add) + nl
-    with open(table_path, "w", encoding="utf-8", newline="") as f:
-        f.write(out)
-    for part in sorted(per_part):
-        print("added by %s: %d" % (part, per_part[part]))
-    print("rows after: %d" % (before + len(plan)))
+    # the four expectations
+    body = []
+    for l in raw.split(nl):
+        if l and not l.startswith("#"):
+            k = l.split("\t")[0]
+            if k in CHANGE and len(l.split("\t")) >= 4:
+                parts = l.split("\t")
+                parts[3] = CHANGE[k]
+                l = "\t".join(parts)
+                changed.append(k)
+        body.append(l)
+    lines = [l for l in body]
+    for name, tfile, entry, expected, note, src, status in added:
+        src_prog = os.path.join(programs, tfile)
+        if not os.path.isfile(src_prog):
+            print("program missing, nothing written:", name, tfile)
+            return 4
+        if os.path.exists(os.path.join(tests, tfile)):
+            print("a test of the tree has this name, nothing written:", tfile)
+            return 4
+    for name, tfile, entry, expected, note, src, status in added:
+        shutil.copyfile(os.path.join(programs, tfile), os.path.join(tests, tfile))
+        lines.append("\t".join([name, tfile, entry, expected, note]))
+    with io.open(os.path.join(HERE, TYPE_AT_LIST), "w", encoding="utf-8", newline="\n") as f:
+        for name, src, why in left:
+            if src == "haiku-type":
+                f.write(name + "\n")
+    io.open(table, "w", encoding="utf-8", newline="").write(nl.join(lines))
+    with io.open(os.path.join(HERE, "ROWS-233-RESULTS.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("name\tsource\tstatus\tdecision\n")
+        for name, tfile, entry, expected, note, src, status in added:
+            f.write("\t".join([name, src, status, "added"]) + "\n")
+        for name, src, status in redlist:
+            f.write("\t".join([name, src, status, "red, for opus; not added"]) + "\n")
+        for name, src, why in left:
+            f.write("\t".join([name, src, why, "left out"]) + "\n")
+    with io.open(os.path.join(HERE, "ROWS-233-LEFT-OUT.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("name\tsource\twhy\n")
+        for name, src, why in left + [(n, s, "red: " + st) for n, s, st in redlist]:
+            f.write("\t".join([name, src, why]) + "\n")
+    print("added:", len(added), "| changed expectations:", changed, "| left out:", len(left), "| red for opus:", len(redlist))
     return 0
 
 

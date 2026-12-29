@@ -65,7 +65,8 @@ QueueMain:
             return: 0
     turn:
         QueueMain\turns := QueueMain\turns + 1
-        if: QueueMain\turns > 20000
+        if: QueueMain\turns > 2000000
+            c.printf("queued: the turn guard ran out at 2000000 turns, answers=%d\n" QueueSeen\calls)
             return: 9
         if: QueueMain\turns = 1
             QueueMain\res_before := Resident\now()

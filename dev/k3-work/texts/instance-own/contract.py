@@ -33,4 +33,18 @@ def para(f,first,last,new):
 # the source of both editions; docs/spec/LMX_semantics.{en,ru}.md are built from it: python3 tools/build_semantics.py
 para('provenance/semantics-book.md','**An Array of Structures.**','the same assignment turns the pointer.',EN)
 para('provenance/semantics-book.md','**Массив структур.**','то же присваивание переставляет указатель.',RU)
+# the debts of the kernel, beside those of the written group (group-literal/contract.py is laid first)
+p=os.path.join(R,'docs/spec/kernel-implementation.en.md'); s=open(p,encoding='utf-8',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'; s=s.replace('\r\n','\n')
+a="makes a record of absence at a skipped position, which the kernel's own question `empty` treats as the same.\n"
+if s.count(a)!=1: sys.exit('kernel-implementation.en.md: %d places of the null slot'%s.count(a))
+s=s.replace(a,a+"""
+An Array of Structures held by value has two debts, neither a rule of the language; both are told by words:
+
+- the translator takes one step from an element, `arr[i]\\n`; a longer path (`arr[i]\\detail\\n`, `arr[i]\\row[1]`) and a call of a method by such a path are refused:
+  take the address of the element into a place first, `p :@Model @arr[i]`, and go on from `p` (a field of a block that holds another block is refused
+  there too). The interpreter reads and writes the fields by the longer path;
+- an assignment of one Structure to another, `arr[0] := Other`, stops the program where Model holds a nested Structure or an Array:
+  «a nested Structure in an assignment of a Structure is not written yet», «an Array in an assignment of a Structure is not written yet».
+""")
+open(p,'w',encoding='utf-8',newline='').write(s.replace('\n',nl))
 print('the contract of an Array of Structures lies')

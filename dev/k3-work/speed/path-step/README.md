@@ -40,3 +40,13 @@ Bytes added (32 B a path of 1-2 steps, 40 of three): **per occurrence 2.26 MB**,
 1. An outer place is resolved to the owner RECORD itself (it may lie in the kernel's arena, behind) and the index inside that owner, never a cell index in the reading unit's root: the first-owner cell and the step pointers give exactly that; the program root then holds no references into the kernel.
 2. A path that lies in the graph behind (the kernel's methods) is resolved at the kernel's build and never rewritten by translating or running a program: the kernel is read-only to a program; a program that needs its own resolution keeps it in its own graph.
 3. Names of a level behind are found by the chain (unit_root / behind), without copying its cells into the program root.
+
+## Counts by reading (finder, PATH-COUNT-232.md, 667d7a2f2; names matched by spelling, not checked by the build)
+
+| first name not declared in the file | kernel | libraries | Commander |
+| --- | --- | --- | --- |
+| a root-level Structure of the tree (static) | 23 833 | 252 | 6 700 |
+| through `import:` / `include:` | 231 | 473 | 339 |
+| neither | 0 | 0 | 3 |
+
+Kernel, all 63 620 paths: static to the end 28 494, ending in a call 33 913, stopping at an index 1 213. Pointer stops are not tellable from the text.

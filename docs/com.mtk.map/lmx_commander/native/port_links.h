@@ -161,7 +161,15 @@ static void nc_link_write(NcLinks *links,const char *label,const char *kind,cons
     snprintf(record,sizeof record,"%016llx.lmx",hash);
     int size=nc_link_bytes(links->known,record,previous,sizeof previous);
     if (size==len && !memcmp(body,previous,len)) return;
-    int dir=external?nc_link_group(links,path):links->app;
+    /* Desktop files live under their source folder. Android package IDs have
+       no slash, so they stay in the Applications directory itself. */
+    int grouped=0,dir=links->app;
+    if (external) {
+        dir=nc_link_group(links,path);
+        if (dir>=0) grouped=1;
+        else if (strchr(path,'/')) return;
+        else dir=links->app;
+    }
     if (dir<0) return;
     for (int i=1;i<=256;i++) {
         if (i==1) strcpy(file+n,".link");
@@ -173,6 +181,6 @@ static void nc_link_write(NcLinks *links,const char *label,const char *kind,cons
             break;
         }
     }
-    if (external) close(dir);
+    if (grouped) close(dir);
 }
 #endif

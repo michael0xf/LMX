@@ -292,18 +292,18 @@ Directories, menus, dialog boxes and text share one format. The viewer displays 
 
 In the [window description](../docs/com.mtk.map/lmx_commander/layout.lmx), the top menu and function keys are two button bars. Between them a `workspace` item groups the two panels and the terminal. You can insert the same item in any list, for instance between two paragraphs.
 
-Choose **F2 → Nested document**. In the [example](../docs/com.mtk.map/lmx_commander/example.lmx), the first and fourth entries are text. A button bar takes the place of row 2 and another workspace takes the place of row 3. The lists inside it each start at 1.
+In the [Mix graphical demo](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/validation/temporary), the left pane shows a [document with four entries](../docs/com.mtk.map/lmx_commander/example.lmx). Rows 1 and 4 contain plain text. Row 2 holds buttons. Row 3 contains another Commander workspace, with its own command line and two panes, “Последние” (Recent) and “Черновик” (Draft). Each pane has its own search box and starts numbering at 1. The outer pane on the right shows `address.lm2` with `MixPath` highlighted.
 
-In the terminal, open the document [on both panels](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/nested.txt). Press **Enter** on row 3 and then **Ctrl+O**. Run `echo Микс` in the nested terminal. Press **Esc** to return control to the outer window. The second instance has its own log without that command.
+[![Row 3 contains a command line and two inner panes between two paragraphs. The outer pane on the right displays source code.](../docs/com.mtk.map/lmx_commander/lmx-commander.png)](../docs/com.mtk.map/lmx_commander/lmx-commander.png)
 
-The graphical window shows the same document below.
+The command line already contains `echo Микс`. The `echo` command prints the text that follows it, here the word `Микс` (Mix). The demo handles `echo` itself. Click that line and press **Ctrl+O**. Only the inner panes disappear. Press **Enter** to see the output, then **Ctrl+O** again to restore the panes.
 
-[![A document containing a second workspace on the left. On the right, the search has highlighted MixPath in the source file.](../docs/com.mtk.map/lmx_commander/lmx-commander.png)](../docs/com.mtk.map/lmx_commander/lmx-commander.png)
+**Try two independent copies in LMX Commander.** Choose **F2 → Вложенный документ** (Nested document) on the left. Press **Tab**, open the same example on the right and press **Tab** again to return to the left. Press **Enter** to focus the inner workspace, then **Ctrl+O** and **Enter**. Press **Esc** to return control to the outer workspace. The log on the left now contains the output. On the right the command is still waiting to run. In the full build the system shell runs `echo Микс` (`/bin/sh` on Linux or `cmd.exe` on Windows). You can also see [the same example in the terminal](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/nested.txt).
 
-The right panel shows a match for `MixPath` in `address.lm2`. Inside the nested terminal on the left, **Ctrl+O** hides only the inner panels. Press **F10** to return to the enclosing workspace.
+[![Two copies of the document in LMX Commander. The left terminal has printed Микс. The right copy still shows the pending command and both inner panes.](../docs/com.mtk.map/lmx_commander/lmx-commander-nested.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-nested.png)
 
-The document specifies the font. The outer workspace uses a height of 20 pixels, the inner workspace 16 and its terminal 18. Rotating the display changes the arrangement of the panels and preserves their contents.
+In portrait orientation both pairs of panes stack vertically. The search query and selections stay in place. The demo uses a line height of 20 pixels for the outer workspace, 16 for the inner workspace and 18 for its terminal.
 
-[![Top and bottom panels with a terminal line under the menu and two rows of five function keys at the bottom.](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)
+[![In portrait orientation the Recent and Draft panes are stacked inside the upper document.](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)
 
 [The LMX language](language.en.md) · [Building a microservice](microservice.en.md) · [All project documents](index.en.md#project-documents)

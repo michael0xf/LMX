@@ -7,30 +7,35 @@
 <style>
 /*site*/
 *{box-sizing:border-box}
-body{margin:0;background:#02091d;color:#d2fbff}
+body{margin:0;background:#010180;color:#55ffff}
 main{padding:10px;display:grid;gap:6px}
 button,input{font:inherit;background:none;color:inherit;border:none;cursor:pointer}
-button:hover,button:focus-visible{background:#74f9ff;color:#02091d}
-.bar{display:flex;flex-wrap:wrap;background:#0e405c;justify-content:space-around;gap:1px}
-.bar button{flex:1 1 auto;padding:3px 6px;color:#86ffff}
+button:hover,button:focus-visible{background:#74f9ff;color:#010180}
+.bar{display:flex;flex-wrap:wrap;background:#00aaaa;justify-content:space-around;gap:1px}
+.bar button{flex:1 1 auto;padding:3px 6px;color:#000000}
 .bar.grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
 .bar.grid button{min-width:0;white-space:nowrap;padding-inline:1px;font-size:clamp(9px,2.2vw,1em)}
 .bar.grid.functions button{font-size:clamp(9px,1.26vw,1em)}
 .bar.grid.stagger{grid-template-columns:repeat(var(--halves),minmax(0,1fr))}
 .bar.grid.stagger button{grid-column:span 2;text-align:left;padding-inline:0;font-size:clamp(9px,2vw,1em)}
 .bar.grid.stagger button:first-child{grid-column:2 / span 2}
-.bar button:hover{background:#116387}
-b{color:#ffe26c;font-weight:normal}
+.bar button:hover{background:#55ffff}
+.bar.grid b{color:#fff}
+.bar.inset button{color:#55ffff}
+b{color:#ffff55;font-weight:normal}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.panel{background:#06245c;border:1px solid #2674a6;min-width:0;container-type:inline-size;display:flex;flex-direction:column}
-.panel.active{border-color:#60ffff}
-.trail{display:flex;overflow:auto;background:#051839;align-items:center}
-.trail button{white-space:nowrap;color:#b8e3fa;padding:3px 7px}
+.panel{background:#010180;border:1px solid #00aaaa;min-width:0;container-type:inline-size;display:flex;flex-direction:column}
+.panel.active{border-color:#55ffff}
+.trail{display:flex;overflow:auto;background:#010180;align-items:center}
+.trail button{white-space:nowrap;color:#55ffff;padding:3px 7px}
 .trail button:hover{background:#15577b}
-.trail .now{background:#71eded;color:#001546}
+.trail .now{background:#00aaaa;color:#000000}
 .trail .future{color:#8291aa}
-.find-bar{background:#020c20}
+.find-bar{background:#010180}
+.find-bar input,.find-bar button{background:#010180;color:#55ffff;border:1px solid #00aaaa;border-radius:0}
 .find-bar input{cursor:text}
+.find-bar input::placeholder{color:#aaa}
+.find-bar button:hover,.bar.inset button:hover{background:#153297}
 @container (max-width:480px){
 .find-bar{gap:1px}
 .find-bar button{min-width:18px;padding:1px 2px;height:26px;font-size:12px}
@@ -42,26 +47,28 @@ b{color:#ffe26c;font-weight:normal}
 .line{display:flex;white-space:pre;min-height:var(--ch);align-items:baseline}
 .line img.app-icon{width:2ch;height:1em;margin-right:2ch;object-fit:contain;vertical-align:middle}
 .line:hover{background:#0b4376}
-.number{flex:none;color:#78b3dc;text-align:right;padding:0 6px;user-select:none}
+.number{flex:none;color:#aaaaaa;text-align:right;padding:0 6px;user-select:none}
 .caption{flex:auto;cursor:pointer}
 .detail{color:#a7d8ec;padding:0 8px}
 .detail:empty{display:none}
 .line:not(.source)>.caption{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.marked>span{color:#ffe26c}
+.marked>span{color:#ffff55}
 .panel.light .marked>span{color:#753300}
-.selected{background:#164886}
-.active>.list>.selected{background:#47d1dd;color:#02143b}
+.selected{background:#153297}
+.active>.list>.selected{background:#00aaaa;color:#000000}
 .active>.list>.selected>span{color:inherit}
-.active>.list>.selected.source{background:#164886;box-shadow:inset 3px 0 #55ffff;color:#d2fbff}
-.panel.light .source{background:#06245c;color:#d2fbff}
-.panel.light .source.selected{background:#164886}
-.panel.light .source .number{color:#78b3dc}
-.info{display:flex;justify-content:space-between;border-top:1px solid #236092;color:#76dbfa;gap:6px;padding:1px 6px}
+.active>.list>.selected.source{background:#153297;box-shadow:inset 3px 0 #55ffff;color:#55ffff}
+.panel.light .source{background:#010180;color:#55ffff}
+.panel.light .source.selected{background:#153297}
+.panel.light .source .number{color:#aaaaaa}
+.info{display:flex;justify-content:space-between;border-top:1px solid #00aaaa;color:#55ffff;gap:6px;padding:1px 6px}
 .info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .info b,.info button{white-space:nowrap}
 .info button{font-size:.88em}
 @media(max-width:550px){.info button{font-size:11px}.info b{font-size:12px}}
-.inset{margin:5px;border:1px solid #427390;background:#041332;padding:5px}
+.embedded-row{display:flex;align-items:baseline}
+.embedded-row>.inset{flex:auto;min-width:0;margin-left:0}
+.inset{margin:5px;border:1px solid #55ffff;background:#010180;padding:5px}
 .inset .find-bar{gap:2px;flex-wrap:wrap}
 .inset .find-bar button{min-width:18px;height:26px;padding:1px 3px;font-size:12px}
 .inset .find-bar input{padding:2px;flex-basis:52px}
@@ -71,10 +78,10 @@ b{color:#ffe26c;font-weight:normal}
 .line{overflow:hidden}
 .line>.detail{flex:none}
 .inset .line{font-size:inherit}
-.term{white-space:pre;overflow:auto;padding:2px 6px;color:#c6efff;background:#02091d}
+.term{white-space:pre;overflow:auto;padding:2px 6px;color:#ffffff;background:#010180}
 .term div{min-height:var(--ch)}
-.caret{background:#f7d576;color:#02091d}
-mark{background:#ffda66;color:#101521}
+.caret{background:#ffff55;color:#010180}
+mark{background:#ffff55;color:#000000}
 @media(max-width:720px){main{padding:3px}.pair{gap:2px}.inset{padding:1px;margin:1px}}
 .pair.single,.pair.stacked{grid-template-columns:minmax(0,1fr)}
 .pair.stacked>.panel>.list{height:calc(var(--rows)*var(--ch));min-height:0}
@@ -356,14 +363,15 @@ function panel(p,a,side){
     turn({key:e.deltaY>0?'WHEELDOWN':'WHEELUP'});
   };
   for(const r of p.rows){
+    const number=String(r.i+1).padStart(String(p.count).length);
     if(r.buttons || r.child){
-      const inside=row(r,where);
+      const line=node('div','embedded-row'), inside=row(r,where);
       inside.classList.add('inset');
-      list.append(inside);
+      line.append(node('span','number',number+' '),inside);
+      list.append(line);
       continue;
     }
     const line=node('div','line'+(p.focus===r.i?' selected':'')+(r.marked?' marked':''));
-    const number=String(r.i+1).padStart(String(p.count).length);
     line.append(node('span','number',number+(r.marked?'*':' ')));
     if(r.ink)line.classList.add('source');
     const text=caption(r);

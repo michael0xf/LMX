@@ -8,6 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from tools.lmx_dev import catalogue
+from document import decode
 
 
 class Engine:
@@ -122,10 +123,15 @@ class Engine:
         self.file.write_bytes(raw)
         actions = tuple(map(int, self.exchange('30 ' + str(self.file))))
         kinds = ('', 'menu', 'calculate', 'audio', 'note', 'archive')
-        if (len(actions) != len(entries) or any(i <= 0 or i >= len(kinds) for i in actions)
-                or len({key for key, _ in entries}) != len(entries)):
+        if len(actions) != len(entries) or len({key for key, _ in entries}) != len(entries):
             raise ValueError('Некорректная привязка Tools')
-        return {key: kinds[i] for (key, _), i in zip(entries, actions)}
+        # Native-only menu items may omit action. A supplied action still
+        # has to be recognised by MixaTools, even outside the Canvas subset.
+        if 0 in actions:
+            menu = next(row for row in decode(self, raw)['item'] if row['key'] == 'TOOLS')
+            if any(i == 0 and 'action' in row for i, row in zip(actions, menu['payload']['item'])):
+                raise ValueError('Некорректная привязка Tools')
+        return {key: kinds[i] for (key, _), i in zip(entries, actions) if 0 < i < len(kinds)}
 
     def legacy(self, operation, value='', slot=0):
         if slot not in (0, 1):

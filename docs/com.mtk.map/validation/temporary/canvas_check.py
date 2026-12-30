@@ -27,7 +27,10 @@ def window_check(e, root):
                [1, 15, [576] * 5, 17, 12], [2, 13, [640] * 5, 16, 10]]
     choice = choose_font(e, samples, ['a', 'b', 'c'], 16)
     assert (choice['name'], choice['size'], choice['cw'], choice['ch']) == ('b', 14, 10, 16)
-    session.update({'metrics': {k: samples for k in state['styles']}})
+    # The actual document requests the system monospace family only.
+    mono = [[0, px, [640] * 5, px, px - 4] for px in (16, 18, 20)]
+    session.update({'metrics': {k: mono for k in state['styles']}})
+    assert {f['ch'] for f in session.fonts.values()} == {16, 18, 20}
     session.update({'path': '0/0.2', 'key': 'TAB'})
     assert child.side == 1 and app.side == 0
     session.update({'path': '0/0.2', 'key': 'TOGGLE'})
@@ -122,6 +125,8 @@ def tools(e, root):
     assert len(apps) == 2 and apps[0].image == sample and not apps[1].image
 
     session = Session(e, root)
+    # Desktop entries follow the built-in apps. Make the full menu visible.
+    session.update(dict(width=1200, height=64, screenWidth=1200, screenHeight=900))
     app = session.app
     session.update({})
     assert [p.folder.name for p in app.pages] == ['MIX', 'LMX']

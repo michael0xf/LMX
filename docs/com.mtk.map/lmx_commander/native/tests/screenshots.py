@@ -279,11 +279,25 @@ def panes():
         keys(ui, 'portrait', 'layouts ru pt', 'Ctrl+O')
         ui.send('echo LMX\r')
         ui.wait('[exit 0]', 5)
+        # Pull the separator up until the terminal is wide and shallow.
+        # The keyboard must reflow beside the text without closing it.
         ui.event('Alt+K')
         press(ui, 'RU')
-        snapshot(ui, 'keyboard-side')
+
+        def keypad():
+            ui.event('keybounds')
+            return tuple(map(int, (ui.tmp / 'sdl.bounds').read_text().split()[:4]))
+
+        initial = keypad()
+        ui.event('divider hold 12')
+        x, y, width, height = keypad()
+        assert x > 0 and width < initial[2], (initial, (x, y, width, height))
+        snapshot(ui, 'keyboard-side', 'echo LMX', 'reply.lmx')
+        ui.event('divider release 12')
+        assert keypad() == (x, y, width, height)
         press(ui, '⇄')
-        snapshot(ui, 'keyboard-side-flip')
+        assert keypad() == (0, y, width, height)
+        snapshot(ui, 'keyboard-side-flip', 'echo LMX', 'reply.lmx')
 
 
 def terminal():

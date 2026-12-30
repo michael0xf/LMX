@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from keyboard_sdl import Sdl, tap
+from navigation_sdl import buttons
 
 
 def check(exe, root):
@@ -58,6 +59,10 @@ def check(exe, root):
         ui.event('Return')
         frame = ui.wait('after.txt', 5)
         assert frame.count(note) == 1 and frame.splitlines()[1] == '>', frame
+        ui.event('resize 1000 720')
+        ui.event('divider 40')
+        # The notebook starts at the divider, without a file-frame inset.
+        assert buttons(ui, 1)[1][0] == 40
     finally:
         ui.close()
     saved = auto.read_text()
@@ -65,6 +70,9 @@ def check(exe, root):
     ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='')
     try:
         assert ui.wait('after.txt', 10).count(note) == 1
+        # A workspace stores a proportion, independent of window width.
+        ui.event('resize 1100 720')
+        assert buttons(ui, 1)[1][0] == 44
     finally:
         ui.close()
     # Explicit panel paths bypass automatic restore and automatic saving.
@@ -89,4 +97,4 @@ if __name__ == '__main__':
         raise SystemExit(__doc__)
     with TemporaryDirectory() as temp:
         check(Path(sys.argv[1]).resolve(), Path(temp))
-    print('Session autosave, restore, copied documents, Enter and click OK')
+    print('Session autosave, split ratio, restore, copied documents, Enter and click OK')

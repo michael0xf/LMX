@@ -26,6 +26,43 @@ static void nc_test_key(SDL_Keycode k,SDL_Keymod m) {
     e.type=SDL_EVENT_KEY_DOWN; e.key.key=k; e.key.mod=m;
     nc_test_assert(SDL_PushEvent(&e),"push key");
 }
+/* Push physical pointer events. The divider owns one complete column
+   or row, while SDL expects logical window coordinates even at 2x density. */
+enum { NC_GRIP_DRAG, NC_GRIP_RESET, NC_GRIP_HOLD, NC_GRIP_RELEASE };
+static void nc_test_grip_button(Uint32 type,int clicks,float x,float y) {
+    SDL_Event e={0};
+    e.type=type;
+    e.button.button=SDL_BUTTON_LEFT;
+    e.button.down=type==SDL_EVENT_MOUSE_BUTTON_DOWN;
+    e.button.clicks=(Uint8)clicks;
+    e.button.x=x; e.button.y=y;
+    nc_test_assert(SDL_PushEvent(&e),"divider button");
+}
+static void nc_test_divider(int cut,int mode) {
+    nc_test_assert(ui.grip && ui.px>0 && ui.py>0,"visible divider");
+    const float sx=(float)ui.cw*ui.logicalW/ui.px, sy=(float)ui.ch*ui.logicalH/ui.py;
+    const float x=(ui.stacked ? ui.cols/2+0.5f : ui.divider-0.5f)*sx;
+    const float y=(ui.stacked ? ui.divider+2.5f : ui.rows/2+0.5f)*sy;
+    if (mode==NC_GRIP_RESET) {
+        for (int click=1;click<=2;click++) {
+            nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_DOWN,click,x,y);
+            nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_UP,click,x,y);
+        }
+        return;
+    }
+    const float u=ui.stacked ? x : (cut-0.5f)*sx;
+    const float v=ui.stacked ? (cut+2.5f)*sy : y;
+    if (mode!=NC_GRIP_RELEASE) {
+        nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_DOWN,1,x,y);
+        SDL_Event move={0};
+        move.type=SDL_EVENT_MOUSE_MOTION;
+        move.motion.state=SDL_BUTTON_LMASK;
+        move.motion.x=u; move.motion.y=v;
+        move.motion.xrel=u-x; move.motion.yrel=v-y;
+        nc_test_assert(SDL_PushEvent(&move),"drag divider");
+    }
+    if (mode!=NC_GRIP_HOLD) nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_UP,1,u,v);
+}
 static int nc_test_photos(void) {
     static int phase=0,index=0;
     static const char *names[]={"a.bmp","b.gif","c.jpg","d.png","e.webp"};
@@ -231,22 +268,20 @@ static void nc_test_drive(void) {
         nc_test_assert(nc_test_has("Сортировка"),"panel menu");
         nc_test_key(SDLK_ESCAPE,0); break;
     case 11:
-        nc_test_assert(ui.panels && ui.stacked,"two vertical panels");
-        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=80; e.button.y=(ui.divider+1.5f)*ui.ch*ui.logicalH/ui.py;
-        nc_test_assert(SDL_PushEvent(&e),"start divider"); break;
+        nc_test_assert(ui.panels && ui.stacked && ui.divider==(ui.rows-5)/2,"equal vertical panels");
+        nc_test_divider((ui.rows-5)/2-3,NC_GRIP_HOLD); break;
     case 12:
-        nc_test_assert(ui.divider==(ui.rows-4)/2,"equal vertical panels");
-        e.type=SDL_EVENT_MOUSE_MOTION; e.motion.x=80; e.motion.y=ui.logicalH/3;
-        e.motion.state=SDL_BUTTON_LMASK;
-        nc_test_assert(SDL_PushEvent(&e),"move divider"); break;
+        nc_test_assert(ui.drag && ui.divider==(ui.rows-5)/2-3,"drag divider up");
+        nc_test_divider(ui.divider,NC_GRIP_RELEASE); break;
     case 13:
-        nc_test_assert(ui.stacked && ui.divider==(ui.rows-4)/2,"fixed divider while dragging");
-        e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
-        nc_test_assert(SDL_PushEvent(&e),"release divider"); break;
+        nc_test_assert(!ui.drag && ui.divider==(ui.rows-5)/2-3,"retain divider after release");
+        nc_test_divider((ui.rows-5)/2+2,NC_GRIP_DRAG); break;
     case 14:
-        nc_test_assert(ui.stacked && ui.divider==(ui.rows-4)/2,"fixed divider after release");
-        puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, mouse, fixed halves");
+        nc_test_assert(ui.stacked && ui.divider==(ui.rows-5)/2+2,"drag divider down");
+        nc_test_divider(0,NC_GRIP_RESET); break;
+    case 15:
+        nc_test_assert(ui.stacked && ui.divider==(ui.rows-5)/2,"double click restores halves");
+        puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, drag and reset");
         nc_test_key(SDLK_F10,0); break;
     default: nc_test_assert(0,"F10");
     }

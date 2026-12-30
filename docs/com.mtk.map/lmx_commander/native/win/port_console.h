@@ -129,12 +129,13 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
     if (rec.EventType == MOUSE_EVENT) {
         MOUSE_EVENT_RECORD *m = &rec.Event.MouseEvent;
         if (m->dwEventFlags == MOUSE_WHEELED) return (SHORT)HIWORD(m->dwButtonState)>0 ? 1203 : 1204;
-        if (!m->dwEventFlags && (m->dwButtonState & 1)) {
+        if ((m->dwButtonState & 1) || !m->dwEventFlags) {
             CONSOLE_SCREEN_BUFFER_INFO info;
             if (!GetConsoleScreenBufferInfo(nc_out,&info)) return 0;
             *x = m->dwMousePosition.X-info.srWindow.Left;
             *y = m->dwMousePosition.Y-info.srWindow.Top;
-            return 1202;
+            if (m->dwEventFlags==MOUSE_MOVED) return 1211;
+            return (m->dwButtonState & 1) ? 1202 : 1212;
         }
     }
     if (rec.EventType != KEY_EVENT) return 0;
@@ -144,6 +145,10 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
           && !(k->dwControlKeyState & (LEFT_CTRL_PRESSED|RIGHT_CTRL_PRESSED));
     if (k->wVirtualKeyCode == VK_TAB && (k->dwControlKeyState & SHIFT_PRESSED)) return 1111;
     if (k->dwControlKeyState & (LEFT_CTRL_PRESSED | RIGHT_CTRL_PRESSED)) {
+        if (k->wVirtualKeyCode == VK_UP || k->wVirtualKeyCode == VK_DOWN)
+            return 1215+(k->wVirtualKeyCode == VK_DOWN);
+        if (k->wVirtualKeyCode == VK_LEFT || k->wVirtualKeyCode == VK_RIGHT)
+            return 1217+(k->wVirtualKeyCode == VK_RIGHT);
         if (k->wVirtualKeyCode == VK_HOME) return 1112;
         if (k->wVirtualKeyCode == VK_END) return 1113;
     }

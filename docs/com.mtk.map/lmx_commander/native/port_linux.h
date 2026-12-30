@@ -27,7 +27,7 @@ static void nc_quit_signal(int sig) { nc_stopped = sig; }
 static void nc_restore(void) {
     if (!nc_raw) return;
     nc_raw = 0;
-    if (!nc_plain) fputs("\033[?2004l\033[?1006l\033[?1000l\033[m\033[?25h\033[?7h\033[?1049l", stdout);
+    if (!nc_plain) fputs("\033[?2004l\033[?1006l\033[?1002l\033[?1000l\033[m\033[?25h\033[?7h\033[?1049l", stdout);
     fflush(stdout);
     tcsetattr(0, TCSANOW, &nc_saved);
 }

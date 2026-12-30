@@ -283,6 +283,22 @@ static NcInk nc_ink(int role,int light) {
 #include "gui/port_sdl.h"
 #else
 #define nc_panel_grid(stacked,edge) ((void)0)
+#define nc_panel_grip(shown,focused,dragging) ((void)0)
+#include <time.h>
+static inline int nc_panel_press(int x,int y) {
+    static int last_x=-1,last_y=-1;
+    static uint64_t last;
+#ifdef _WIN32
+    uint64_t at=(uint64_t)clock()*1000/CLOCKS_PER_SEC;
+#else
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC,&now)) return 1210;
+    uint64_t at=(uint64_t)now.tv_sec*1000+now.tv_nsec/1000000;
+#endif
+    if (x==last_x && y==last_y && at-last<=400) { last_x=-1; return 1213; }
+    last_x=x; last_y=y; last=at;
+    return 1210;
+}
 #ifdef NC_COMPARE
 #include "tests/compare_frame.h"
 #else

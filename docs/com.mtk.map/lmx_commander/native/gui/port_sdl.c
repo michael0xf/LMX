@@ -20,8 +20,8 @@ typedef struct {
     int keyboard,restoreKeyboard;
     int select,anchor,extent,editor,press;
     int firstCol,lastCol,firstRow,lastRow;
-    int divider,stacked,panels;
-    SDL_Cursor *pointer,*ibeam;
+    int divider,stacked,panels,grip,focused,drag,hot;
+    SDL_Cursor *pointer,*ibeam,*ew,*ns;
 } NcGui;
 static NcGui ui;
 #include "picture.h"
@@ -151,6 +151,8 @@ void nc_gui_close(void) {
     nc_close_small_faces();
     if (ui.font) nc_font_close(ui.font);
     if (ui.canvas) SDL_DestroySurface(ui.canvas);
+    if (ui.ew) SDL_DestroyCursor(ui.ew);
+    if (ui.ns) SDL_DestroyCursor(ui.ns);
     if (ui.pointer) SDL_DestroyCursor(ui.pointer);
     if (ui.ibeam) SDL_DestroyCursor(ui.ibeam);
     if (ui.window) SDL_DestroyWindow(ui.window);
@@ -200,6 +202,8 @@ int nc_gui_open(int height) {
         ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
         if (ui.window && SDL_GetWindowSurface(ui.window) && nc_start_input()) {
+            ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
+            ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
             ui.pointer=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_POINTER);
             ui.ibeam=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_TEXT);
             return 1;
@@ -337,6 +341,8 @@ static void nc_caret(const NcFrame *f) {
 }
 #include "item_faces.h"
 #include "key_faces.h"
+static void nc_repaint(void);
+#include "divider.h"
 #include "nav_faces.h"
 #include "pill.h"
 /* Linear selections span whole intervening rows. Two NC_VT rectangles
@@ -594,6 +600,7 @@ void nc_present(const NcFrame *f) {
     nc_math_blit();
     if (f->keypad && ui.keyboard) nc_draw_keys(f->light);
     nc_workspace_outline(f);
+    nc_grip_draw();
     nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
@@ -707,6 +714,10 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
     if (ctrl && k==SDLK_TAB) return 1511;
+    if (ctrl && !(m&SDL_KMOD_SHIFT) && !ui.editor && !nc_table_active) {
+        if (k==SDLK_UP || k==SDLK_DOWN) return 1215+(k==SDLK_DOWN);
+        if (k==SDLK_LEFT || k==SDLK_RIGHT) return 1217+(k==SDLK_RIGHT);
+    }
     int shift=(m&SDL_KMOD_SHIFT)!=0;
     if (ctrl && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return shift?1534:1533;
     if (ctrl && shift && event->scancode==SDL_SCANCODE_F) return 1535;
@@ -817,6 +828,8 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
+    int grip=nc_grip_event(&e,x,y);
+    if (grip>=0) return grip;
     if (brush.active && ui.select!=1 && !(SDL_GetModState()&SDL_KMOD_SHIFT) && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||
                          e.type==SDL_EVENT_MOUSE_BUTTON_DOWN || e.type==SDL_EVENT_MOUSE_BUTTON_UP))
         return nc_paint_mouse(&e,x,y);
@@ -835,7 +848,12 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         return nc_size()?1201:0;
     case SDL_EVENT_WINDOW_EXPOSED: nc_repaint(); break;
+    case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+        if (ui.hot) { ui.hot=0; nc_repaint(); }
+        break;
     case SDL_EVENT_WINDOW_FOCUS_LOST:
+        ui.hot=0;
+        if (ui.drag) return 1214;
         brush.stroke=brush.pan=0;
         free(ui.editing); ui.editing=NULL;
         ui.press=ui.select=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint();

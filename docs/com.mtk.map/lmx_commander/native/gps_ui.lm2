@@ -66,12 +66,10 @@ NcGpsUi:
             NcGpsUi\State\msg := (cast: (@char) c.calloc(1024U 1U))
             if: NcGpsUi\State\source = 0 || NcGpsUi\State\line = 0 || NcGpsUi\State\msg = 0
                 return: 0
-            c.nc_panel_motion(1)
             if: NcGpsFile.input\open(NcGpsUi\State\source) = 0
                 return: prompt\open(18)
             return: prompt\open(1)
         release:
-            c.nc_panel_motion(0)
             NcGpsPlot.session\close()
             NcGpsFile.session\close()
             action\close()

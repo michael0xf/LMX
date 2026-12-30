@@ -73,6 +73,12 @@ def check(program, path):
         ui.event('Left')
         ui.event('Alt+K')
         ui.wait('Alt+K Keypad', 5)
+        # Drag across the calculator keypad without changing the active
+        # input line or the insertion point. A double click restores halves.
+        for point in ('40', '60', 'reset'):
+            ui.event('divider ' + point)
+            frame = ui.wait('Alt+K Keypad', 5)
+            assert 'b := 8' in frame and 'Test.txt' in frame, frame
         tap(ui, '[+]')
         assert 'Test.txt' not in ui.wait('[−]', 4)
         ui.event('portrait')

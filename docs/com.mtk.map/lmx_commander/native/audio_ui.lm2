@@ -116,12 +116,10 @@ NcAudioUi:
             NcAudioUi\State\loop := 0
             if: NcAudioUi\State\line = 0 || NcAudioPlot.session\open() = 0
                 return: 0
-            c.nc_panel_motion(1)
             if: start\open(NcPair.page\main() 0) = 0 || start\open(NcPair.page\other() 1) = 0
                 return: 0
             return: 1
         release:
-            c.nc_panel_motion(0)
             NcAudioUi\session\stop()
             NcAudioUi\session\cancel()
             NcAudioPlan.session\close()

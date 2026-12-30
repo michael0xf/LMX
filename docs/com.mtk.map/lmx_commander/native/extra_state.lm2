@@ -305,12 +305,15 @@ NcState:
                     NcWindow\Pad\rows[NcWindow\Pad\count] := copy
                     NcWindow\Pad\count += 1
                 i += 1U
+            NcDesk.proportion\restore(index\get(root "split"))
             NcWindow\State\side := index\get(root "active") = 1
             NcWindow\State\full := index\get(root "expanded") = 1
             NcWindow\State\shown := 1
             return: 1
         capture:
             field\put(root "workspace" "LMX Commander")
+            if: NcDesk\State\split != 5000
+                number\put(root "split" NcDesk\State\split)
             number\put(root "active" NcWindow\State\side)
             number\put(root "expanded" NcWindow\State\full)
             i :int 0
@@ -378,7 +381,7 @@ NcState:
             Store\arena := a
             Store\failed := 0
             if: Types\arena_to_int\start(a) = 0
-                room :int 5 + NcPins\Store\count + NcWindow\Pad\count
+                room :int 6 + NcPins\Store\count + NcWindow\Pad\count
                 root :@KernelLmx Graph\arena_parent_count\create(a 0 (cast: (size_t) room))
                 if: root != 0
                     root\length := 0U

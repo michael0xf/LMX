@@ -64,7 +64,7 @@ static int nc_test_vim(void) {
     case 13:
         snprintf(size,sizeof size,"columns=%d",ui.cols);
         if (!nc_test_has(size)) return 1;
-        snprintf(size,sizeof size,"lines=%d",(ui.rows-4)/2-4);
+        snprintf(size,sizeof size,"lines=%d",(ui.rows-5)/2-4);
         if (!nc_test_has(size)) return 1;
         nc_test_key(SDLK_RETURN,0); break;
     case 14:

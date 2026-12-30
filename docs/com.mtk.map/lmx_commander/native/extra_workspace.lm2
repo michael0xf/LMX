@@ -14,12 +14,65 @@ NcDesk:
         paneH :int 0
         peerX :int 0
         peerY :int 0
-        halfPad :int 0
+        peerW :int 0
+        peerH :int 0
+        firstPad :int 0
+        secondPad :int 0
         fullPad :int 0
-    # Compute the available slots at device startup and after a real
-    # geometry change. Opening, swapping and expanding only choose slots.
+        split :int 5000
+        edge :int 0
+        span :int 0
+        limit :int 0
+        dragging :int 0
+        savedSplit :int 5000
+    # The divider uses one cell of its own, outside both child rectangles.
+    # The preferred ratio survives temporary minimums on a small screen.
     gridSize:
         return: int
+        apply:
+            w :int State\cols
+            h :int State\rows
+            stacked :int NcWindow\State\stacked
+            span :int w
+            limit :int 13
+            if: stacked
+                span := h - 5
+                limit := 6
+            if: span < 2
+                span := 2
+            if: 2 * limit > span
+                limit := span / 2
+            State\span := span
+            State\limit := limit
+            edge :int (span * State\split + 5000) / 10000
+            if: State\split = 5000
+                edge := span / 2
+            if: edge < limit
+                edge := limit
+            if: edge > span - limit
+                edge := span - limit
+            State\edge := edge
+            remaining :int span - edge
+            if: State\split = 5000
+                remaining := edge
+            State\paneW := edge - 1
+            State\peerW := remaining - 1
+            State\paneH := h - 3
+            State\peerH := h - 3
+            State\peerX := edge
+            State\peerY := 2
+            if: stacked
+                State\paneW := w
+                State\peerW := w
+                State\paneH := edge
+                State\peerH := remaining
+                State\peerX := 0
+                State\peerY := 3 + edge
+            State\firstPad := (State\paneH + (State\paneH < 8 || State\paneW < 12)) / 2
+            State\secondPad := (State\peerH + (State\peerH < 8 || State\peerW < 12)) / 2
+            State\fullPad := h / 2
+            c.nc_panel_grid(stacked edge)
+            return: 1
         refresh:
             w :int NcConsole.device\width()
             h :int NcConsole.device\height()
@@ -31,24 +84,108 @@ NcDesk:
             State\rows := h
             State\px := x
             State\py := y
-            stacked :int MixaShell.geometry\stacked(x y)
-            NcWindow\State\stacked := stacked
-            edge :int w / 2
-            State\paneW := edge - 1
-            State\paneH := h - 3
-            State\peerX := edge
-            State\peerY := 2
-            if: stacked
-                edge := (h - 4) / 2
-                State\paneW := w
-                State\paneH := edge
-                State\peerX := 0
-                State\peerY := 2 + edge
-            # The app footer occupies one row in normal views.
-            State\halfPad := (State\paneH + (State\paneH < 8 || State\paneW < 12)) / 2
-            State\fullPad := h / 2
-            c.nc_panel_grid(stacked edge)
+            State\dragging := 0
+            NcWindow\State\stacked := MixaShell.geometry\stacked(x y)
+            return: apply()
+    proportion:
+        part :int
+        return: int
+        restore:
+            if: part <= 0 || part >= 10000
+                part := 5000
+            State\split := part
+            return: gridSize\apply()
+        move:
+            if: part < State\limit
+                part := State\limit
+            if: part > State\span - State\limit
+                part := State\span - State\limit
+            if: part = State\edge
+                return: 0
+            if: part = State\span / 2
+                return: proportion\restore(5000)
+            return: proportion\restore((10000 * part + State\span / 2) / State\span)
+    divider:
+        return: int
+        visible:
+            if: State\cols < 24 || State\rows < 10 || NcWindow\State\shown = 0 || NcWindow\State\full || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results
+                return: 0
+            return: c.nc_app_graphics || NcWindow\State\popup < 3
+        paint:
+            shown :int visible()
+            if: shown = 0
+                State\dragging := 0
+                if: State\focus = 27
+                    State\focus := 0
+            c.nc_panel_grip(shown (State\focus = 27) State\dragging)
+            if: c.nc_app_graphics || shown = 0 || c.nc_plain
+                return: 0
+            ink :int 4
+            if: State\dragging
+                ink := 1
+            if: NcWindow\State\stacked
+                NcConsole.line\put(State\edge + 2 0 State\cols 1 "")
+                NcConsole.line\put(State\edge + 2 (State\cols / 2 - 3) 7 ink " · ↕ · ")
+            else:
+                row :int 2
+                while: row < State\rows - 1
+                    NcConsole.line\put(row (State\edge - 1) 1 3 "│")
+                    row += 1
+                NcConsole.line\put(State\rows / 2 (State\edge - 1) 1 ink "↔")
             return: 1
+    # Resize before dispatch to the current app. A drag must never send
+    # a click, a brush stroke, a text selection or a key to either child.
+    sizing:
+        k :int
+        return: int
+        handle:
+            if: divider\visible() = 0
+                return: 0
+            stacked :int NcWindow\State\stacked
+            x :int NcConsole\Screen\mouseX
+            y :int NcConsole\Screen\mouseY
+            part :int x + 1
+            if: stacked
+                part := y - 2
+            if: k = 1202 && c.nc_app_graphics = 0 && part = State\edge && y >= 2 && y < State\rows - 1 - stacked
+                k := c.nc_panel_press(x y)
+            if: k = 1210
+                State\dragging := 1
+                State\savedSplit := State\split
+                State\focus := 0
+                return: 1
+            if: k = 1213
+                State\dragging := 0
+                proportion\restore(5000)
+                return: 1
+            if: State\dragging
+                if: k = 1211 || k = 1212
+                    proportion\move(part)
+                    if: k = 1212
+                        State\dragging := 0
+                    return: 1
+                if: k = 27 || k = 1214
+                    State\dragging := 0
+                    proportion\restore(State\savedSplit)
+                    return: 1
+                if: k != 1201
+                    State\dragging := 0
+            if: (stacked && (k = 1215 || k = 1216)) || (stacked = 0 && (k = 1217 || k = 1218))
+                p :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+                if: State\focus = 0 && NcWindow\State\line[0] = 0 && NcWindow\State\popup = 0 && p\mode = 0 && p\menu = 0 && p\tables = 0 && p\database = 0 && p\terminalId = 0 && p\chat = 0 && p != NcWindow\State\reader && NcPair\State\kind = 0 && p != NcChild\State\graphic
+                    proportion\move(State\edge + 1 - 2 * (k = 1215 || k = 1217))
+                    return: 1
+            if: State\focus = 27
+                if: k = 13 || k = 1105
+                    proportion\restore(5000)
+                    return: 1
+                if: k = 27
+                    State\focus := 0
+                    return: 1
+                if: k = 1101 || k = 1107 || k = 1102 || k = 1108
+                    proportion\move(State\edge + 1 - 2 * (k = 1101 || k = 1107))
+                    return: 1
+            return: 0
     book:
         p :@NcWindow.Page
         return: int
@@ -388,6 +525,8 @@ NcDesk:
                 return: (p\navMask & (1 << (id - 13))) != 0
             if: NcWindow\State\full || NcWindow\State\popup >= 3
                 return: 0
+            if: id = 27
+                return: divider\visible()
             return: id <= 26 || (id >= 30 && id <= 39) || (id = 50 && NcWindow\State\popup = 0)
         activate:
             if: id >= 51

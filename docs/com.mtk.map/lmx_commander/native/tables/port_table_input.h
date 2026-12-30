@@ -47,13 +47,6 @@ static int nc_table_bracket(int byte) {
     return 1815;
 }
 #endif
-static void nc_panel_motion(int on) {
-#if !defined(NC_GUI) && !defined(_WIN32) && defined(LMX_COMMANDER_LINUX_H)
-    if (!nc_plain) fputs(on ? "\033[?1002h" : "\033[?1002l\033[?1000h",stdout);
-#else
-    (void)on;
-#endif
-}
 static void nc_table_focus(int on) {
 #if !defined(NC_GUI) && !defined(_WIN32) && defined(LMX_COMMANDER_LINUX_H)
     if (on) nc_bracket=nc_table_bracket;

@@ -5,7 +5,7 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
-from navigation_sdl import Sdl, buttons, click
+from navigation_sdl import Sdl, buttons, click, tap
 
 
 def frames(ui, density):
@@ -69,6 +69,75 @@ def opposite(ui, prefix):
     selected(ui, second.group())
 
 
+def divider(ui, density):
+    # Measure the two rendered navigation bars. A half-width first panel
+    # ends just before column cut, a stacked panel has a dedicated gap row.
+    def check(cut, stacked=False):
+        y, first = buttons(ui, 0)
+        bottom, second = buttons(ui, 1)
+        actual = (second[0] - first[0], bottom - y)
+        assert actual == ((0, cut + 1) if stacked else (cut, 0)), (actual, cut, ui.frame())
+        frame = ui.frame()
+        assert 'L000.txt' in frame and 'R000.txt' in frame, frame
+
+    ui.event('resize 1100 760')
+    check(55)
+    ui.event('Ctrl+Left')
+    check(54)
+    ui.event('Ctrl+Right')
+    check(55)
+    # A pending command takes precedence over resizing.
+    ui.send('echo two words')
+    ui.event('Ctrl+Left')
+    check(55)
+    ui.event('Escape')
+    for cut in (66, 44):
+        ui.event(f'divider {cut}')
+        check(cut)
+        frames(ui, density)
+    # Drag without releasing. Escape cancels the live movement.
+    ui.event('divider hold 55')
+    check(55)
+    ui.event('Escape')
+    ui.event('divider release 55')
+    check(44)
+    # Visiting full-screen mode leaves the split intact.
+    tap(ui, '[+]')
+    assert 'R000.txt' not in ui.wait('[−]', 5)
+    tap(ui, '[−]')
+    check(44)
+    # Keep the 40/60 division when resizing and turning to portrait.
+    ui.event('resize 1200 780')
+    check(48)
+    ui.event('resize 620 1100')
+    check(20, stacked=True)
+    ui.event('Ctrl+Down')
+    check(21, stacked=True)
+    ui.event('Ctrl+Up')
+    check(20, stacked=True)
+    for cut in (30, 20):
+        ui.event(f'divider {cut}')
+        check(cut, stacked=True)
+        frames(ui, density)
+    ui.event('divider reset')
+    check(25, stacked=True)
+    ui.event('divider 30')
+    ui.event('resize 1100 760')
+    check(66)
+    ui.event('divider reset')
+    check(55)
+    # Back-tab past the command line and ten function keys to the grip.
+    for _ in range(12):
+        ui.event('Shift+Tab')
+    ui.event('Right')
+    check(56)
+    ui.event('Return')
+    check(55)
+    ui.event('Escape')
+    ui.event('Ctrl+Tab')
+    ui.event('resize 1024 720')
+
+
 def exercise(exe, density):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -83,6 +152,7 @@ def exercise(exe, density):
             frame = ui.wait('1 360 bytes in 80 files', 8, occurrences=2)
             assert frame.count('Name') == 4, frame
             frames(ui, density)
+            divider(ui, density)
             opposite(ui, 'R')
             opposite(ui, 'L')
             ui.event('Home')
@@ -109,7 +179,7 @@ def exercise(exe, density):
             opposite(ui, 'R')
         finally:
             ui.close()
-    print(f'PASS SDL {density}x double file frames, columns, sizes, clicks, paging and resize')
+    print(f'PASS SDL {density}x double file frames, columns, clicks, paging, divider drag and double click')
 
 
 if __name__ == '__main__':

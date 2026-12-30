@@ -100,7 +100,7 @@ NcConsole:
             Screen\keys := keys
             NcConsole\device\geometry()
             if: c.nc_plain = 0
-                c.fputs("\033[?1049h\033[?7l\033[?1000h\033[?1006h" c.stdout)
+                c.fputs("\033[?1049h\033[?7l\033[?1002h\033[?1006h" c.stdout)
             return: 1
         leave:
             c.nc_frame_close()
@@ -275,7 +275,7 @@ NcConsole:
             if: c.read(0 @ch 1U) = 1
                 return: (cast: (int) ch)
             return: -2
-    # SGR mouse report. Only button presses and wheel events are used.
+    # SGR button motion and release belong to the control that caught the press.
     mouse:
         sequence :@char
         return: int
@@ -293,8 +293,17 @@ NcConsole:
                 if: (b & 16) && Screen\tool >= 10 && Screen\table
                     return: 1821 + (b & 1)
                 return: 1203 + (b & 1)
-            if: (b & 35) = 32 && Screen\tool >= 11 && Screen\table
-                return: 1823
+            if: c.strchr(sequence 109) != 0
+                if: NcDesk\State\dragging && (b & 3) = 0
+                    return: 1212
+                return: 0
+            if: (b & 32) != 0
+                if: (b & 3) = 0
+                    if: NcDesk\State\dragging
+                        return: 1211
+                    if: Screen\tool >= 11 && Screen\table
+                        return: 1823
+                return: 0
             if: (b & 16) != 0 && Screen\table
                 return: 1817
             return: 1202
@@ -341,6 +350,10 @@ NcConsole:
                 if: k = 'C' || k = 'D'
                     return: 1808 - (k - 'C')
             if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '5'
+                if: k = 'A' || k = 'B'
+                    return: 1215 + k - 'A'
+                if: k = 'C' || k = 'D'
+                    return: 1218 - (k - 'C')
                 if: k = 'H'
                     return: 1112
                 if: k = 'F'
@@ -349,7 +362,7 @@ NcConsole:
                 return: 1501 + k - 'P'
             if: n = 6 && seq[1] = '1' && (seq[2] = '1' || seq[2] = '2') && seq[3] = ';' && seq[4] = '3' && k = '~'
                 return: 1501 + seq[2] - '1'
-            if: n > 3 && seq[1] = '<' && k = 'M'
+            if: n > 3 && seq[1] = '<' && (k = 'M' || k = 'm')
                 return: NcConsole\mouse\decode(@seq[0])
             # SS3 F1 to F4 and both cursor key variants.
             if: n = 2

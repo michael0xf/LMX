@@ -67,6 +67,17 @@ def geometry(exe):
             box, cols, rows, cw, ch = bounds(ui)
             height = (rows - 3) * ch
             assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
+            # Drag through the terminal and through its live keyboard.
+            # The other panel remains available, and releasing over a key
+            # must not type anything or close the keyboard.
+            for cut in (cols//2-8, cols//2+8):
+                ui.event(f'divider {cut}')
+                moved = bounds(ui)[0]
+                assert moved == (cut*cw, 2*ch + height//2, (cols - cut - 1)*cw, height//2), moved
+                frame = ui.frame()
+                assert 'pane-log' in frame and 'Left.txt' in frame, frame
+            ui.event('divider reset')
+            assert bounds(ui)[0] == box
             ui.event('Ctrl+O')
             assert not keycaps(ui) and 'Right.txt' in ui.frame()
 
@@ -95,20 +106,27 @@ def geometry(exe):
             ui.event('resize 620 640')
             short, cols, rows, cw, ch = bounds(ui)
             width = cols*cw
-            assert short == (width//2, 2*ch, width//2, (rows - 4)//2*ch), short
+            assert short == (width//2, 2*ch, width//2, (rows - 5)//2*ch), short
             # On a taller screen both outer panels remain equal. The
             # keyboard now occupies the lower half of the top panel.
             ui.event('resize 540 1280')
             box, cols, rows, cw, ch = bounds(ui)
-            half = (rows - 4)//2*ch//2
+            half = (rows - 5)//2*ch//2
             assert box == (0, 2*ch + half, cols*cw, half), box
+            for cut in (20, 36):
+                ui.event(f'divider {cut}')
+                moved = bounds(ui)[0]
+                assert moved == (0, 2*ch + cut*ch//2, cols*cw, cut*ch//2), moved
+                assert 'pane-log' in ui.frame()
+            ui.event('divider reset')
+            assert bounds(ui)[0] == box
             assert 'Right.txt' in ui.frame()
             tap(ui, '[Kbd]')
             ui.event('Ctrl+O')
             assert 'Right.txt' in ui.wait('Left.txt', 5)
         finally:
             ui.close()
-    print('PASS SDL terminal menu, command log, equal halves, resize, rotation and fullscreen')
+    print('PASS SDL terminal menu, command log, divider drag, keyboard bounds, rotation and fullscreen')
 
 
 def exercise(exe):

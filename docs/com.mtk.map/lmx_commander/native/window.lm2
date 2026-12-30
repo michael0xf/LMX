@@ -3550,6 +3550,7 @@ NcWindow:
             NcQrEditor.focus\update()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
+            NcDesk.divider\paint()
             if: w < 24 || h < 10
                 if: State\phase = 1
                     if: State\agent
@@ -3587,11 +3588,13 @@ NcWindow:
                     p :@Page side\get(i)
                     p\x := 0
                     p\y := 2
+                    p\w := NcDesk\State\paneW
+                    p\h := NcDesk\State\paneH
                     if: i
                         p\x := NcDesk\State\peerX
                         p\y := NcDesk\State\peerY
-                    p\w := NcDesk\State\paneW
-                    p\h := NcDesk\State\paneH
+                        p\w := NcDesk\State\peerW
+                        p\h := NcDesk\State\peerH
                     if: State\full
                         p\x := 0
                         p\y := 0
@@ -4192,6 +4195,13 @@ NcWindow:
         k :int
         return: int
         press:
+            if: NcDesk.sizing\handle(k)
+                return: 1
+            if: k >= 1210 && k <= 1214
+                return: 0
+            # Keep ordinary navigation for text editors and terminal clients.
+            if: k >= 1215 && k <= 1218
+                k := k - 114 + 4 * (k >= 1217)
             k := NcDesk.route\input(k)
             if: k = 0
                 return: 1

@@ -110,6 +110,8 @@ int nc_gui_open(int height);
 void nc_gui_close(void);
 void nc_gui_modes(int editor,int panels);
 void nc_panel_grid(int stacked,int edge);
+void nc_panel_grip(int shown,int focused,int dragging);
+#define nc_panel_press(x,y) 1210
 int nc_gui_geometry(int *w,int *h,int *px,int *py);
 int nc_gui_event(int wait,char *text,int *x,int *y);
 int nc_picture_active(void);

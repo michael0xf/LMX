@@ -12,7 +12,9 @@ NcControls:
         return: int
         reserve:
             if: c.nc_app_graphics && p\h >= 6
-                p\padY := p\y + NcDesk\State\halfPad
+                p\padY := p\y + NcDesk\State\firstPad
+                if: p = NcWindow\State\right
+                    p\padY := p\y + NcDesk\State\secondPad
                 if: NcWindow\State\full
                     p\padY := NcDesk\State\fullPad
             return: p\padY

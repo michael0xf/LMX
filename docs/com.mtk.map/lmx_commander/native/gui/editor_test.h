@@ -82,21 +82,14 @@ static void nc_test_shared(void) {
         nc_test_assert(SDL_PushEvent(&e),"selection release");
     }
     else if (!strncmp(command,"divider ",8)) {
-        int to;
-        nc_test_assert(ui.panels && sscanf(command+8,"%d",&to)==1,"drag to cell");
-        SDL_Event e={0};
-        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
-        e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=(ui.stacked?1.5f:ui.divider-0.5f)*ui.cw*ui.logicalW/ui.px;
-        e.button.y=(ui.stacked?ui.divider+1.5f:6.5f)*ui.ch*ui.logicalH/ui.py;
-        nc_test_assert(SDL_PushEvent(&e),"grab divider");
-        e.type=SDL_EVENT_MOUSE_MOTION;
-        e.motion.x=(ui.stacked?1.5f:to-0.5f)*ui.cw*ui.logicalW/ui.px;
-        e.motion.y=(ui.stacked?to+1.5f:6.5f)*ui.ch*ui.logicalH/ui.py;
-        nc_test_assert(SDL_PushEvent(&e),"drag divider");
-        e.type=SDL_EVENT_MOUSE_BUTTON_UP;
-        e.button.button=SDL_BUTTON_LEFT;
-        nc_test_assert(SDL_PushEvent(&e),"release divider");
+        const char *arg=command+8;
+        int to=0,mode=NC_GRIP_DRAG;
+        if (!strcmp(arg,"reset")) mode=NC_GRIP_RESET;
+        else if (!strncmp(arg,"hold ",5)) { mode=NC_GRIP_HOLD; arg+=5; }
+        else if (!strncmp(arg,"release ",8)) { mode=NC_GRIP_RELEASE; arg+=8; }
+        nc_test_assert(mode==NC_GRIP_RESET || (sscanf(arg,"%d",&to)==1 && to>0 &&
+                       to<(ui.stacked ? ui.rows-5 : ui.cols)),"divider target");
+        nc_test_divider(to,mode);
     }
     else if (!strcmp(command,"keylabels")) {
         FILE *keys=fopen("sdl.keys","wb");

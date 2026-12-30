@@ -135,9 +135,9 @@ static void nc_test_drive(void) {
     SDL_Event e={0};
     switch (++step) {
     case 1:
-        nc_test_assert(nc_ink(40,0).fg==0x55ffff && nc_ink(40,0).bg==0x0000aa &&
+        nc_test_assert(nc_ink(40,0).fg==0x55ffff && nc_ink(40,0).bg==0x010180 &&
             nc_ink(41,0).fg==0 && nc_ink(41,0).bg==0x00aaaa &&
-            nc_ink(42,0).fg==0xffffff && nc_ink(44,0).fg==0xffff55,"DOS file pane colours");
+            nc_ink(42,0).fg==0xffffff && nc_ink(44,0).fg==0xffff55,"file pane colours");
         nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff00aaaa,"Commander menu pixels");
         {
             const NcFrame *f=ui.frame;
@@ -159,13 +159,13 @@ static void nc_test_drive(void) {
             for (int i=0;i<(int)SDL_arraysize(source);i++) {
                 cells[1].role=source[i].role;
                 NcInk ink=nc_window_ink(&sample,1);
-                nc_test_assert(ink.fg==source[i].rgb && ink.bg==0x0000aa,"LMX source colours on DOS blue");
+                nc_test_assert(ink.fg==source[i].rgb && ink.bg==0x010180,"LMX source colours on dark blue");
             }
             cells[0].role=1;
             cells[1].role=3;
             cells[2].role=NC_VT; cells[2].fg=0x123456; cells[2].bg=0x654321;
             nc_test_assert(nc_window_ink(&sample,0).bg==0x00aaaa &&
-                nc_window_ink(&sample,1).bg==0x0000aa &&
+                nc_window_ink(&sample,1).bg==0x010180 &&
                 nc_window_ink(&sample,2).fg==0x123456 &&
                 nc_window_ink(&sample,2).bg==0x654321,"Commander palette and independent child terminal colours");
         }

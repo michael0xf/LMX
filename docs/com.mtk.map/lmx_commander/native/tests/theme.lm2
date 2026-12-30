@@ -10,7 +10,7 @@ ThemeCheck:
                 PseudoTerminal.style\has("\033[48;2;146;223;235;38;2;2;20;59m")
                 PseudoTerminal.style\lacks("\033[48;2;146;223;235;38;2;8;29;71m")
             else:
-                PseudoTerminal.style\has("\033[48;2;0;0;170;38;2;85;255;255m")
+                PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;85;255;255m")
                 PseudoTerminal.style\has("\033[48;2;0;170;170;38;2;0;0;0m")
                 PseudoTerminal.style\lacks("\033[48;2;0;170;170;38;2;85;255;255m")
     menu:

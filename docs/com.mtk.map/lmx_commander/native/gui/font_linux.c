@@ -74,6 +74,9 @@ static FT_Face match_face(Font *font, const char *name, FcCharSet *needed) {
     return face;
 }
 
+// Verify monospacing in design metrics, then use the same grid-fitted
+// advance for the cell, the shaper and the bitmap.
+#define NC_HINT FT_LOAD_TARGET_MONO
 static int fixed_advance(FT_Face face) {
     FT_Pos advance = 0;
     for (const char *s="AiW.0"; *s; ++s) {
@@ -83,7 +86,8 @@ static int fixed_advance(FT_Face face) {
         if (width<=0 || (advance && advance!=width)) return 0;
         advance = width;
     }
-    return (int)((advance+63)/64);
+    if (FT_Load_Char(face, '0', NC_HINT)) return 0;
+    return (int)((face->glyph->advance.x+63)/64);
 }
 
 void *nc_font_open(const char *family, int requested_px, int *cell_width, int *cell_height) {
@@ -91,6 +95,8 @@ void *nc_font_open(const char *family, int requested_px, int *cell_width, int *c
         requested_px<1 || requested_px>512) return NULL;
     Font *font = calloc(1,sizeof *font);
     if (!font || FT_Init_FreeType(&font->library)) goto fail;
+    // The picker tries odd heights too. Fit the outline to the actual cell.
+    requested_px = (requested_px+1)&~1;
     font->pixels = requested_px;
     FT_Face face = font->primary.face = match_face(font,family,NULL);
     if (!face) goto fail;
@@ -106,8 +112,9 @@ void *nc_font_open(const char *family, int requested_px, int *cell_width, int *c
     font->primary.shaper = hb_ft_font_create_referenced(face);
     font->buffer = hb_buffer_create();
     if (!font->primary.shaper || !font->buffer) goto fail;
+    hb_ft_font_set_load_flags(font->primary.shaper,NC_HINT);
     *cell_width = (advance+1)&~1;
-    *cell_height = (requested_px+1)&~1;
+    *cell_height = requested_px;
     FT_Size_Metrics m = face->size->metrics;
     font->baseline = (*cell_height + (m.ascender+m.descender)/64)/2;
     return font;
@@ -153,25 +160,25 @@ static Face *choose(Font *font) {
     item->face = face;
     item->shaper = hb_ft_font_create_referenced(face);
     if (!item->shaper) { release_face(item); return NULL; }
+    hb_ft_font_set_load_flags(item->shaper,NC_HINT);
     return item;
 }
 
-// FreeType's BGRA strikes already contain premultiplied colors. Gray and
-// monochrome bitmaps are coverage masks for the cell's foreground color.
-static unsigned composite(unsigned bg, unsigned fg, const unsigned char *p,
-                          unsigned x, unsigned mode) {
-    unsigned alpha, result = 0xff000000u;
-    if (mode==FT_PIXEL_MODE_BGRA) {
-        p += x*4;
-        alpha = p[3];
-    } else if (mode==FT_PIXEL_MODE_GRAY) alpha = p[x];
-    else if (mode==FT_PIXEL_MODE_MONO) alpha = (p[x/8] & (128u>>(x%8))) ? 255 : 0;
-    else return bg;
-    for (unsigned k=0; k<3; ++k) {
-        unsigned src = mode==FT_PIXEL_MODE_BGRA ? p[k]*255u : ((fg>>(8*k))&255)*alpha;
-        unsigned dst = ((bg>>(8*k))&255)*(255-alpha);
-        result |= ((src+dst+127)/255)<<(8*k);
-    }
+// Text uses only the two palette colours. Some bitmap fonts supply a
+// grayscale strike even when we request a monochrome outline.
+static unsigned glyph_pixel(unsigned bg, unsigned fg, const unsigned char *p,
+                            unsigned x, unsigned mode) {
+    if (mode==FT_PIXEL_MODE_MONO) return (p[x/8] & (128u>>(x%8))) ? fg : bg;
+    if (mode==FT_PIXEL_MODE_GRAY) return p[x]>=128 ? fg : bg;
+    if (mode!=FT_PIXEL_MODE_BGRA) return bg;
+    // Preserve the actual colour of an emoji, with a binary outline.
+    // BGRA strikes are premultiplied. Never interpolate with the cell.
+    p += x*4;
+    if (p[3]<128) return bg;
+    if (p[3]==255) return 0xff000000u | (p[2]<<16) | (p[1]<<8) | p[0];
+    unsigned result = 0xff000000u;
+    for (unsigned k=0; k<3; ++k)
+        result |= ((255u*p[k]+p[3]/2)/p[3])<<(8*k);
     return result;
 }
 
@@ -210,8 +217,9 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
     if (face->size->metrics.y_ppem*scale>height)
         scale = (double)height/face->size->metrics.y_ppem;
     double origin = (width-advance*scale/64)/2;
+    FT_Int32 flags = FT_LOAD_RENDER | FT_LOAD_COLOR | NC_HINT;
     for (unsigned i=0; i<count; ++i) {
-        if (FT_Load_Glyph(face,info[i].codepoint,FT_LOAD_RENDER|FT_LOAD_COLOR)) return 0;
+        if (FT_Load_Glyph(face,info[i].codepoint,flags)) return 0;
         FT_GlyphSlot glyph = face->glyph;
         FT_Bitmap bm = glyph->bitmap;
         int x0 = (int)(origin + ((pen+pos[i].x_offset)/64.0+glyph->bitmap_left)*scale+0.5);
@@ -225,7 +233,7 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
             for (int x=x0<0 ? 0:x0; x<width; ++x) {
                 unsigned sx = (unsigned)((x-x0)/scale);
                 if (sx>=bm.width) break;
-                dst[x] = composite(dst[x],foreground,src,sx,bm.pixel_mode);
+                dst[x] = glyph_pixel(dst[x],foreground,src,sx,bm.pixel_mode);
             }
         }
     }

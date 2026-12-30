@@ -105,10 +105,10 @@ static void nc_frame_caret(int y,int x,int role) {
 #define NC_KEY_BUTTON_WIDTH 5
 #define NC_INDEX 0x1000000u
 typedef struct { unsigned fg,bg; } NcInk;
-/* Use exact DOS RGB values in both front ends. An ANSI index alone can
+/* Use exact RGB values in both front ends. An ANSI index alone can
    select a different colour in each terminal emulator's local theme. */
 enum {
-    NC_BLACK=0x000000, NC_BLUE=0x0000aa, NC_RED=0xaa0000, NC_CYAN=0x00aaaa,
+    NC_BLACK=0x000000, NC_BLUE=0x010180, NC_RED=0xaa0000, NC_CYAN=0x00aaaa,
     NC_GRAY=0xaaaaaa, NC_BRIGHT_BLUE=0x5555ff, NC_BRIGHT_CYAN=0x55ffff,
     NC_YELLOW=0xffff55, NC_WHITE=0xffffff
 };

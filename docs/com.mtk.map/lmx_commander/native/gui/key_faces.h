@@ -162,50 +162,54 @@ static NcInk nc_face_ink(int role,int light) {
     if (role==6) return (NcInk){0xe7eaff,0x364d86};
     return (NcInk){0x122c56,0xc4e0fa};
 }
-/* Shrinking the font renderer's destination makes narrow vertical strokes
-   disappear. For longer labels, rasterize at the normal cell size first
-   and average the covered pixels when fitting them into the disk. */
-static void nc_face_label(const NcFace *b,int r,unsigned bg,unsigned fg) {
+/* Draw long labels at their final pixel size. Cache by caption length
+   and key radius so a repaint never needs to resample a bitmap. */
+typedef struct { void *font; int r,cw,ch; } NcLabelFont;
+static NcLabelFont labels[sizeof pad.face[0].label];
+static void nc_close_labels(void) {
+    for (int i=0;i<(int)SDL_arraysize(labels);i++)
+        if (labels[i].font) nc_font_close(labels[i].font);
+    memset(labels,0,sizeof labels);
+}
+static void nc_face_label(const NcFace *b,int r,unsigned fg) {
     int columns=0,bytes=(int)strlen(b->label);
     for (int i=0;i<bytes;++i) if ((b->label[i]&192)!=128) ++columns;
-    int w=ui.cw*columns,h=ui.ch,stride=ui.canvas->pitch/4;
-    if (columns==1 && h<=2*r+1) {
+    if (!columns || columns>=(int)SDL_arraysize(labels)) return;
+    if (columns==1 && ui.ch<=2*r+1) {
         /* A fallback face may need more than one monospace cell. */
-        w=SDL_min(2*ui.cw,2*r);
-        nc_draw(b->x-w/2,b->y-h/2,w,b->label,bytes,fg);
+        int w=SDL_min(2*ui.cw,2*r);
+        nc_draw(b->x-w/2,b->y-ui.ch/2,w,b->label,bytes,fg);
         return;
     }
-    unsigned *center=(unsigned *)ui.canvas->pixels+b->y*stride+b->x;
-    if (w<=r*5/3 && h<=r*3/2) {
-        nc_font_draw(ui.font,b->label,bytes,center-h/2*stride-w/2,stride,w,h,fg);
-        return;
-    }
-    if (w<1 || h<1 || w>512 || h>256 || r<3) return;
-    int width=r*5/3,height=width*h/w;
-    if (height>r*3/2) { height=r*3/2; width=height*w/h; }
-    if (!width || !height) return;
-    unsigned *pixels=malloc((size_t)w*h*sizeof *pixels);
-    if (!pixels) return;
-    for (int i=0;i<w*h;i++) pixels[i]=bg;
-    if (nc_font_draw(ui.font,b->label,bytes,pixels,w,w,h,fg)) {
-        for (int y=0;y<height;y++) for (int x=0;x<width;x++) {
-            unsigned red=0,green=0,blue=0;
-            int left=x*w,top=y*h;
-            for (int v=top/height;v*height<top+h;v++) {
-                int dy=SDL_min((v+1)*height,top+h)-SDL_max(v*height,top);
-                for (int u=left/width;u*width<left+w;u++) {
-                    int dx=SDL_min((u+1)*width,left+w)-SDL_max(u*width,left);
-                    unsigned weight=dx*dy,p=pixels[v*w+u];
-                    red+=weight*((p>>16)&255); green+=weight*((p>>8)&255); blue+=weight*(p&255);
-                }
+    void *face=ui.font;
+    int cw=ui.cw,ch=ui.ch;
+    int maxw=8*r/5,maxh=6*r/5; /* rectangle inscribed in the key */
+    if (cw*columns>maxw || ch>maxh) {
+        NcLabelFont *f=&labels[columns];
+        if (f->r!=r) {
+            if (f->font) nc_font_close(f->font);
+            f->r=r;
+            f->font=NULL;
+            int px=SDL_min(maxh,maxw*ch/(cw*columns));
+            for (px=(px+1)&~1;px>=4;px-=2) {
+                void *small=nc_font_open("monospace",px,&f->cw,&f->ch);
+                if (!small) continue;
+                if (f->cw*columns<=maxw && f->ch<=maxh) { f->font=small; break; }
+                nc_font_close(small);
             }
-            int index=(y-height/2)*stride+x-width/2;
-            unsigned area=w*h;
-            if (red!=area*((bg>>16)&255) || green!=area*((bg>>8)&255) || blue!=area*(bg&255))
-                center[index]=0xff000000u|(red/area<<16)|(green/area<<8)|(blue/area);
         }
+        if (!f->font) return;
+        face=f->font; cw=f->cw; ch=f->ch;
     }
-    free(pixels);
+    int stride=ui.canvas->pitch/4;
+    unsigned *dst=(unsigned *)ui.canvas->pixels+(b->y-ch/2)*stride+b->x-cw*columns/2;
+    for (int i=0;i<bytes;) {
+        int n=nc_utf8(b->label+i);
+        if (!n) break;
+        nc_font_draw(face,b->label+i,n,dst,stride,cw,ch,fg);
+        i+=n;
+        dst+=cw;
+    }
 }
 static void nc_draw_keys(int light) {
     int r=pad.r, stride=ui.canvas->pitch/4;
@@ -216,21 +220,13 @@ static void nc_draw_keys(int light) {
             b->x-r<0 || b->x+r>=ui.px || b->y-r<0 || b->y+r>=ui.py) continue;
         NcInk ink=nc_face_ink(b->role,light);
         unsigned bg=nc_pixel(ink.bg);
-        /* A one-pixel antialiased rim, clipped to the hit circle. */
+        /* Exactly the same disk as the hit test, including the outer pixels. */
         for (int y=-r;y<=r;++y) {
             unsigned *p=(unsigned *)ui.canvas->pixels+(b->y+y)*stride+b->x;
-            for (int x=-r;x<=r;++x) {
-                int d=r*r-x*x-y*y;
-                if (d<0) continue;
-                if (d>=r || (b->row==6 && !y && ((b->col==4 && x==r) || (b->col==5 && x==-r)))) p[x]=bg;
-                else {
-                    unsigned a=128+127*d/r, z=256-a, prev=p[x];
-                    p[x]=0xff000000u|((((bg&0xff00ff)*a+(prev&0xff00ff)*z)>>8)&0xff00ff)|
-                         ((((bg&0xff00)*a+(prev&0xff00)*z)>>8)&0xff00);
-                }
-            }
+            for (int x=-r;x<=r;++x)
+                if (x*x+y*y<=r*r) p[x]=bg;
         }
-        nc_face_label(b,r,bg,nc_pixel(ink.fg));
+        nc_face_label(b,r,nc_pixel(ink.fg));
     }
 }
 #endif

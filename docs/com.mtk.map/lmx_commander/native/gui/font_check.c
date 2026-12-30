@@ -22,7 +22,7 @@ static void sample(void *font, const char *text, int bytes, int width, int heigh
             unsigned color = all[y * pitch + x];
             if (x < 3 || x >= 3 + width || y == 0 || y > height) CHECK(color == bg);
             else if (color != bg) {
-                CHECK((color >> 24) == 255);
+                CHECK(color == 0xffffffffu);
                 ++ink;
             }
         }

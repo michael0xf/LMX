@@ -83,10 +83,21 @@ void nc_keyboard_active(int on) {
     }
 }
 
+#ifdef NC_SDL_TEST
+/* The dummy display has no DPI setting. Exercise the real font picker
+   and draw a full-resolution canvas for high-density screenshots. */
+static int nc_test_density(void) {
+    const char *high=getenv("LMX_SDL_HIDPI");
+    return high && !strcmp(high,"1") && !strcmp(SDL_GetCurrentVideoDriver(),"dummy") ? 2 : 1;
+}
+#endif
 int nc_gui_pixels(int height) {
     if (!height) height=ui.requested;
     float scale=SDL_GetWindowDisplayScale(ui.window);
     if (!(scale>0 && scale<=8)) scale=1;
+#ifdef NC_SDL_TEST
+    scale*=nc_test_density();
+#endif
     return SDL_max(1,(int)(height*scale+.5f));
 }
 static int nc_size(void) {
@@ -106,6 +117,7 @@ static int nc_size(void) {
     ui.select=0;
     return 1;
 }
+static void nc_close_labels(void);
 int nc_gui_use_font(void *face,int w,int h) {
     int oldw=ui.cw,oldh=ui.ch;
     ui.cw=w; ui.ch=h;
@@ -115,6 +127,7 @@ int nc_gui_use_font(void *face,int w,int h) {
         fprintf(stderr,"LMX Commander: invalid window or font size (%d x %d)\n",w,h);
         return 0;
     }
+    nc_close_labels();
     if (ui.font) nc_font_close(ui.font);
     ui.font=face; ui.height=ui.requested;
     return 1;
@@ -129,6 +142,7 @@ void nc_gui_close(void) {
     nc_paint_end();
     nc_collect_picture(1);
     if (ui.window) SDL_StopTextInput(ui.window);
+    nc_close_labels();
     if (ui.font) nc_font_close(ui.font);
     if (ui.canvas) SDL_DestroySurface(ui.canvas);
     if (ui.ew) SDL_DestroyCursor(ui.ew);
@@ -173,6 +187,10 @@ int nc_gui_open(int height) {
             if (width>usable.w) width=usable.w;
             if (height_px>usable.h) height_px=usable.h;
         }
+#ifdef NC_SDL_TEST
+        width*=nc_test_density();
+        height_px*=nc_test_density();
+#endif
         ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
         if (ui.window && SDL_GetWindowSurface(ui.window) && nc_start_input()) {

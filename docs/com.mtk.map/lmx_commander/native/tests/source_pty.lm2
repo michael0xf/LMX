@@ -3,7 +3,7 @@ include: "<string.h>"
 include: "<stdlib.h>"
 
 SourcePtyCheck:
-    blue :int 170   # RGB 0, 0, 170
+    blue :int 65920   # RGB 1, 1, 128
     document:
         css :@char
         title :@char
@@ -23,7 +23,7 @@ SourcePtyCheck:
                 ScreenRows.color\verify(css ".lmx-token-string" blue "\"😀\"")
                 ScreenRows.color\verify(css ".lmx-token-comment" blue "# comment")
             else:
-                PseudoTerminal.style\lacks("\033[48;2;0;0;170;38;2;255;85;255m42")
+                PseudoTerminal.style\lacks("\033[48;2;1;1;128;38;2;255;85;255m42")
             if: c.strstr(title ".lm2") != 0
                 PseudoTerminal.picture\save("source.txt")
             check.screen\step("\033" "/demo/Right")
@@ -75,6 +75,6 @@ SourcePtyCheck:
             check.screen\step("\033" "/demo/Right")
             check.screen\step("\033[B\033OR" "head: 17")
             check.line\lacks(0 "Reader ")
-            PseudoTerminal.style\lacks("\033[48;2;0;0;170;38;2;255;85;255m17")
+            PseudoTerminal.style\lacks("\033[48;2;1;1;128;38;2;255;85;255m17")
             check.screen\step("\033" "/demo/Right")
             return: check.terminal\close()

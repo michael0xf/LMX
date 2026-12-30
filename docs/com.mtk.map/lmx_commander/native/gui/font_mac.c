@@ -102,7 +102,7 @@ void *nc_font_open(const char *family, int requested_px, int *width, int *height
         kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
     CGColorSpaceRelease(rgb);
     if (!f->canvas) goto fail;
-    CGContextSetShouldAntialias(f->canvas, true);
+    CGContextSetShouldAntialias(f->canvas, false);
     CGContextSetShouldSmoothFonts(f->canvas, false);
     *width = f->w;
     *height = f->h;

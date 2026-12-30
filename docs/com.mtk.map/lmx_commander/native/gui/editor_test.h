@@ -28,7 +28,8 @@ static void nc_test_shared(void) {
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
     else if (!strcmp(command,"portrait")) {
-        nc_test_assert(SDL_SetWindowSize(ui.window,540,860),"portrait resize");
+        int scale=nc_test_density();
+        nc_test_assert(SDL_SetWindowSize(ui.window,540*scale,860*scale),"portrait resize");
         SDL_SyncWindow(ui.window);
         SDL_Event e={0};
         e.type=SDL_EVENT_WINDOW_RESIZED;

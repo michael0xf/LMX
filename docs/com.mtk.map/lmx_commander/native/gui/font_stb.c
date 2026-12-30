@@ -70,15 +70,6 @@ static int scalar(const unsigned char **cursor, const unsigned char *end) {
     return c;
 }
 
-static unsigned blend(unsigned bg, unsigned fg, unsigned alpha) {
-    unsigned color = 0xff000000u;
-    for (int k = 0; k < 24; k += 8) {
-        unsigned a = (fg >> k) & 255, b = (bg >> k) & 255;
-        color |= ((a * alpha + b * (255 - alpha) + 127) / 255) << k;
-    }
-    return color;
-}
-
 int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
                  int pitch, int width, int height, unsigned foreground) {
     Font *font = handle;
@@ -123,7 +114,7 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
         for (int y = y0 < 0 ? -y0 : 0; y < h && y0 + y < height; ++y) {
             unsigned *dst = pixels + (size_t)(y0 + y) * pitch;
             for (int x = x0 < 0 ? -x0 : 0; x < w && x0 + x < width; ++x)
-                dst[x0+x] = blend(dst[x0+x], foreground, mask[(size_t)y * w + x]);
+                if (mask[(size_t)y * w + x] >= 128) dst[x0+x] = foreground;
         }
         stbtt_FreeBitmap(mask, NULL);
     }

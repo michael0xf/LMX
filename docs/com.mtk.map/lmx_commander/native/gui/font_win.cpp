@@ -10,6 +10,7 @@
 #include "font.h"
 #include <windows.h>
 #include <dwrite.h>
+#include <math.h>
 #include <new>
 #include <initializer_list>
 #include <stdlib.h>
@@ -32,7 +33,7 @@ struct Cell {
 
 // DirectWrite shapes the whole cluster and dispatches each fallback run
 // with the appropriate font face. No HDC, device DPI or pixel order leaks
-// into the font ABI. Use grey coverage even on a rotated LCD.
+// into the font ABI. Use one binary sample per pixel.
 struct Font final : IDWriteTextRenderer {
     LONG refs = 1;
     Local<IDWriteFactory> factory;
@@ -85,9 +86,9 @@ struct Font final : IDWriteTextRenderer {
         Cell &cell = *static_cast<Cell *>(ctx);
         Local<IDWriteGlyphRunAnalysis> analysis;
         HRESULT hr = factory.p->CreateGlyphRunAnalysis(run, 1, nullptr,
-            DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, mode, x, y, &analysis.p);
+            DWRITE_RENDERING_MODE_ALIASED, mode, floorf(x + 0.5f), floorf(y + 0.5f), &analysis.p);
         if (FAILED(hr)) return hr;
-        const DWRITE_TEXTURE_TYPE aa = DWRITE_TEXTURE_CLEARTYPE_3x1;
+        const DWRITE_TEXTURE_TYPE aa = DWRITE_TEXTURE_ALIASED_1x1;
         RECT r = {};
         hr = analysis.p->GetAlphaTextureBounds(aa, &r);
         if (FAILED(hr)) return hr;
@@ -96,7 +97,7 @@ struct Font final : IDWriteTextRenderer {
         if (r.right > cell.width) r.right = cell.width;
         if (r.bottom > cell.height) r.bottom = cell.height;
         if (r.left >= r.right || r.top >= r.bottom) return S_OK;
-        UINT32 count = (r.right - r.left) * (r.bottom - r.top) * 3;
+        UINT32 count = (r.right - r.left) * (r.bottom - r.top);
         if (count > capacity) {
             BYTE *room = static_cast<BYTE *>(realloc(mask, count));
             if (!room) return E_OUTOFMEMORY;
@@ -108,17 +109,8 @@ struct Font final : IDWriteTextRenderer {
         const BYTE *coverage = mask;
         for (LONG row = r.top; row < r.bottom; ++row) {
             unsigned *out = cell.bits + size_t(row) * cell.pitch;
-            for (LONG col = r.left; col < r.right; ++col, coverage += 3) {
-                unsigned a = (coverage[0] + coverage[1] + coverage[2] + 1) / 3;
-                if (!a) continue;
-                unsigned pixel = 0xff000000u;
-                for (int shift = 0; shift <= 16; shift += 8) {
-                    unsigned fg = (cell.color >> shift) & 255u;
-                    unsigned bg = (out[col] >> shift) & 255u;
-                    pixel |= ((fg * a + bg * (255 - a) + 127) / 255) << shift;
-                }
-                out[col] = pixel;
-            }
+            for (LONG col = r.left; col < r.right; ++col)
+                if (*coverage++) out[col] = cell.color;
         }
         return S_OK;
     }
@@ -155,7 +147,7 @@ struct Font final : IDWriteTextRenderer {
         if (FAILED(factory.p->CreateTextFormat(family, fonts, DWRITE_FONT_WEIGHT_NORMAL,
                 DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, em, language, &format.p))) return false;
         *w = (int((target * advance + line - 1) / line) + 1) & ~1;
-        *h = (target + 1) & ~1;
+        *h = target;
         baseline = (*h + scale * (m.ascent - m.descent)) * 0.5f;
         return true;
     }
@@ -164,6 +156,7 @@ struct Font final : IDWriteTextRenderer {
 
 void *nc_font_open(const char *family, int requested_px, int *width, int *height) {
     if (!family || !*family || !width || !height || requested_px < 1 || requested_px > 512) return nullptr;
+    requested_px = (requested_px + 1) & ~1;
     WCHAR name[256];
     if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, family, -1, name, 256)) return nullptr;
     Font *font = new (std::nothrow) Font;

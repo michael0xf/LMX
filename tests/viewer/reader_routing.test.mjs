@@ -312,17 +312,19 @@ test("relative source links use the reader but HTML navigation and external repo
 test("Commander and LMX Tools open full-size figures in both languages", () => {
   const api = routing();
   for (const lang of ["en", "ru"]) {
-    for (const page of ["commander", "tools", ...toolPages]) {
+    for (const page of ["commander", "tools", "math", "ide", "db-navigator", ...toolPages]) {
       const source = new URL('html/' + page + '.' + lang + '.md', api.site);
       const article = readFileSync(new URL("../../html/" + page + "." + lang + ".md", import.meta.url), "utf8");
       const pictures = [...article.matchAll(/\[!\[[^\]]*\]\(\.\.\/([^)]*\.png)\)\]\(\.\.\/\1\)/g)];
       const names = pictures.map(match => match[1].split("/").pop());
       if (page === "commander") {
-        assert.equal(names[0], "lmx-commander-files.png");
-        assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
-        assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
+        assert.equal(names[0], "lmx-commander-start.png");
+        assert.ok(names.includes("lmx-commander-files.png"));
+        assert.deepEqual(names.slice(-3), ["lmx-commander.png", "lmx-commander-nested.png", "lmx-commander-vertical.png"]);
+        assert.ok(pictures.at(-3).index > article.indexOf('<a id="document">'));
       }
-      if (page === "tools") assert.deepEqual(names, ["lmx-commander-tools.png", "lmx-commander-apps.png"]);
+      if (page === "tools") assert.deepEqual(names, ["lmx-commander-tools.png", "lmx-commander-apps.png", "lmx-commander-roles.png"]);
+      assert.ok(names.length, page);
       if (toolPages.includes(page)) {
         const figure = page === "processes" ? "child" : page;
         assert.ok(names.includes("lmx-commander-" + figure + ".png"));
@@ -338,6 +340,8 @@ test("Commander and LMX Tools open full-size figures in both languages", () => {
         assert.equal(file.readUInt32BE(0), 0x89504e47);
         if (page === "keyboard") assert.ok(file.readUInt32BE(16) >= 540 && file.readUInt32BE(20) >= 720);
         assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
+        const versioned = "../" + path + "?v=810b36e1b54c4c62";
+        assert.equal(api.linkUrl(versioned, source), new URL(versioned, source).href);
       }
     }
   }

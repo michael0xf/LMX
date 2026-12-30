@@ -23,6 +23,31 @@ class SearchPublicationTests(unittest.TestCase):
         destination.write_bytes(data)
         return Path(path)
 
+    def test_screenshot_versions_follow_only_the_published_image_bytes(self):
+        base = "https://example.org/LMX/"
+        first = self.put("docs/first.png", b"original")
+        self.put("html/second(1).png", b"unchanged")
+        other = "https://example.com/docs/first.png"
+        example = "```md\n![sample](../docs/first.png)\n```\n"
+        source = (example + "[full]: <../docs/first.png?v=old#top>\n"
+                  "[![Окно](../docs/first.png)](../docs/first.png)\n"
+                  f"![other]({other})\n![two](second\\(1\\).png?x=1#top)\n")
+        pages = [self.root / self.put(f"html/manual.{lang}.md", source.encode())
+                 for lang in ("ru", "en")]
+        for data in (b"original", b"original", b"regenerated"):
+            (self.root / first).write_bytes(data)
+            site.version_screenshot_links(self.root, base)
+            version = hashlib.sha256(data).hexdigest()[:16]
+            unchanged = hashlib.sha256(b"unchanged").hexdigest()[:16]
+            for page in pages:
+                text = page.read_text()
+                self.assertEqual(text.count(f"../docs/first.png?v={version}"), 3)
+                self.assertIn(f"[full]: <../docs/first.png?v={version}#top>", text)
+                self.assertIn(f"second\\(1\\).png?x=1&v={unchanged}#top", text)
+                self.assertIn(f"![other]({other})", text)
+                self.assertIn(example, text)
+                self.assertEqual(text.count("v="), 4)
+
     def test_full_pages_rules_include_allowed_siblings_and_explicit_binary_exclusions(self):
         paths = [self.put("docs/a.md", b"# Full prose"), self.put("docs/other.md", b"# Sibling"),
                  self.put("docs/private.txt", b"excluded"), self.put("image.png", b"PNG"),

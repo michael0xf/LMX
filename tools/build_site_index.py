@@ -81,11 +81,11 @@ JEKYLL_POLICY_PROVENANCE = {
 }
 
 
-def markdown_targets(text):
-    """Read local link destinations without treating code blocks as documentation."""
+def markdown_target_matches(text):
+    """Locate link destinations, keeping their offsets in the original Markdown."""
     lines = []
     fence = None
-    for line in text.splitlines():
+    for line in text.splitlines(keepends=True):
         marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
         if fence:
             if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
@@ -94,12 +94,23 @@ def markdown_targets(text):
             fence = marker[1]
         else:
             lines.append(line)
-    prose = "\n".join(lines)
+            continue
+        # Mask code without shifting the destinations that follow it.
+        lines.append(" " * (len(line) - 1) + "\n")
+    prose = "".join(lines)
     # Inline links/images and reference definitions use the same destination syntax.
     target = r"(?:<([^>\n]+)>|((?:\\.|[^\s)])+))"
     for pattern in (r"\]\(\s*" + target, r"(?m)^ {0,3}\[[^\]\n]+\]:\s*" + target):
         for match in re.finditer(pattern, prose):
-            yield re.sub(r"\\([\\ ()])", r"\1", match[1] or match[2])
+            start, end = match.span(1 if match[1] else 2)
+            href = re.sub(r"\\([\\ ()])", r"\1", text[start:end])
+            yield start, end, href
+
+
+def markdown_targets(text):
+    """Read local link destinations without treating code blocks as documentation."""
+    for _, _, href in markdown_target_matches(text):
+        yield href
 
 
 def method_help_document(relative, language):
@@ -1438,6 +1449,37 @@ def rebuild_staged_search_index(target):
             "search_bytes": sum(path.stat().st_size for path in files)}
 
 
+def version_screenshot_links(target, base):
+    """Give each local PNG one content version for both the image and its full-size link."""
+    versions = {}
+    for page in target.rglob("*.md"):
+        raw = page.read_bytes()
+        if b".png" not in raw:
+            continue
+        text = raw.decode("utf-8", errors="surrogateescape")
+        edits = []
+        for start, end, href in markdown_target_matches(text):
+            if ".png" not in href or not urlsplit(href).path.endswith(".png"):
+                continue
+            name = local_document(href, page.relative_to(target), base)
+            if name is None or not (target / name).is_file():
+                continue
+            if name not in versions:
+                versions[name] = hashlib.sha256((target / name).read_bytes()).hexdigest()[:16]
+            # Retain the author's Markdown escapes, other parameters and fragment.
+            url = urlsplit(text[start:end])
+            params = [p for p in url.query.split("&") if p and p.partition("=")[0] != "v"]
+            params.append("v=" + versions[name])
+            updated = url._replace(query="&".join(params)).geturl()
+            if updated != text[start:end]:
+                edits.append((start, end, updated))
+        if edits:
+            # Inline links and reference definitions are discovered in separate passes.
+            for start, end, updated in sorted(edits, reverse=True):
+                text = text[:start] + updated + text[end:]
+            page.write_bytes(text.encode("utf-8", errors="surrogateescape"))
+
+
 def stage_site(target, docs, search_inputs):
     """Copy the site-only tree (docs/ + html/ + reader modules) for public Pages."""
     target = Path(target)
@@ -1515,6 +1557,7 @@ def stage_site(target, docs, search_inputs):
     shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True,
                     ignore=skip_generated)
     refresh_c_api_catalog(ROOT, destination=target)
+    version_screenshot_links(target, base)
     search_report = rebuild_staged_search_index(target)
     # Actions Pages deploys the artifact as static files; keep Jekyll off.
     (target / ".nojekyll").write_text("", encoding="utf-8", newline="\n")

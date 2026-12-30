@@ -49,12 +49,13 @@ def opposite(ui, prefix):
         if len(hits) == 2:
             pairs.append((y, line, *hits))
     assert len(pairs) >= 4, frame
-    # A previous resize may leave the same file selected. Clicking it
-    # again would open the reader immediately.
+    # Open a text item in place and return to the same selection.
     y, line, first, second = next(pair for pair in pairs[2:] if frame.count(pair[3].group()) == 1)
     sep = line.index('│', first.end(), second.start())
     x = second.start() + 2
     ui.event(f'tap {x} {y}')
+    ui.wait('contents ' + second.group(), 5)
+    ui.event('Escape')
     selected(ui, second.group())
     ui.event('Left')
     selected(ui, first.group())
@@ -89,9 +90,10 @@ def exercise(exe, density):
             assert 'L000.txt' not in ui.frame()
             click(ui, 0, 'prev')
             ui.wait('L000.txt', 5)
-            ui.event('divider 30')
+            # Narrow the whole window. Both halves switch to one column.
+            ui.event('resize 640 580')
             frame = ui.frame()
-            assert frame.count('Name') == 3, frame
+            assert frame.count('Name') == 2, frame
             assert frame.count('↑🔍') == frame.count('🔎↓') == frame.count('all') == 2, frame
             click(ui, 0, 'find', upper=True)
             ui.send('L071\r')
@@ -99,10 +101,11 @@ def exercise(exe, density):
             # itself has to be displayed in the list and in the field.
             ui.wait('L071.txt', 5)
             assert ui.frame().count('L071') >= 2
+            ui.event('resize 1024 720')
+            assert ui.frame().count('Name') == 4
             opposite(ui, 'R')
             ui.event('portrait')
-            ui.wait('Bottom', 5)
-            ui.event('divider 18')
+            assert ui.wait('Bottom', 5).count('Name') == 4
             opposite(ui, 'R')
         finally:
             ui.close()

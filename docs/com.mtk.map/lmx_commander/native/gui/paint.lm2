@@ -42,6 +42,7 @@ NcPaint:
             if: c.nm_viewing()
                 NcWindow\State\note := "Откройте локальную копию"
                 return: 1
+            NcChild\State\graphic := NcWindow.side\get(NcWindow\State\side)
             State\frames := 0
             State\direct := direct
             State\saved := 0
@@ -55,6 +56,7 @@ NcPaint:
     editor:
         return: int
         close:
+            NcChild\State\graphic := 0
             c.nc_paint_end()
             c.free(State\line)
             State\line := 0
@@ -345,10 +347,18 @@ NcPaint:
         caption :@char
         return: int
         show:
+            w :int NcConsole\device\width()
             width :int NcConsole\measure\length(caption)
+            edge :int col + width
+            if: w < 68
+                col := col * w / 68
+                edge := edge * w / 68
+            if: edge <= col
+                return: 0
             if: x < 0
-                NcConsole\line\put(row col width 1 caption)
-            if: row = y && x >= col && x < col + width
+                role :int NcChild.button\register(NcConsole\Region\x + col NcConsole\Region\y + row (edge - col) 1 caption)
+                NcConsole\line\put(row col (edge - col) role caption)
+            if: row = y && x >= col && x < edge
                 return: key
             return: 0
     toolbar:
@@ -403,7 +413,7 @@ NcPaint:
             if: State\frames
                 hint := "← → Выбор кадра   ↑ ↓ Переставить   F3 Рисовать   Пробел Пуск/пауза"
             if: State\dialog = 0
-                c.nc_picture_rect(0 3 w (h - 5))
+                c.nc_picture_rect(NcConsole\Region\x (NcConsole\Region\y + 3) w (h - 5))
             else:
                 hint := "Enter — применить   Esc — отменить   Ctrl+U — очистить"
                 if: State\dialog = 5

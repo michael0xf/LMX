@@ -45,8 +45,12 @@ static int nc_var_path(NcVars *v,char *path) {
                                          v->side?"right":"left")<4096;
 }
 #endif
-/* Parse data, not expressions. ClearShell exports one name=value per line.
-   Stage imports separately, so a malformed file never erases a live set. */
+/* Use calculator.lmx declarations for the built-ins everywhere. */
+static const char nc_var_constants[] =
+    "pi :double 3.141592653589793\ne :double 2.718281828459045\nc :longlong 299792458";
+
+/* Stage numeric records separately. Older ClearShell exports used name=value
+   and the old per-panel cache used a tab. No instructions run on import. */
 static int nc_var_read(NcVars *v,FILE *f,int group) {
     char line[512];
     int seen=0;
@@ -54,9 +58,19 @@ static int nc_var_read(NcVars *v,FILE *f,int group) {
         if (!strchr(line,'\n') && !feof(f)) return 0;
         char *key=line+strspn(line," \t\r\n");
         if (!*key) continue;
-        char *value=strchr(key,group?'=':'\t'), *end;
-        if (!value) return 0;
-        *value++=0;
+        char *value=strchr(key,':'), *end;
+        int legacy=!value;
+        if (legacy) {
+            value=strchr(key,group?'=':'\t');
+            if (!value) return 0;
+            *value++=0;
+        } else {
+            *value++=0;
+            if (*value=='=') ++value;
+            else if (!strncmp(value,"double ",7)) value+=7;
+            else if (!strncmp(value,"longlong ",9)) value+=9;
+            else return 0;
+        }
         end=key+strlen(key);
         while (end>key && (end[-1]==' ' || end[-1]=='\t')) *--end=0;
         value+=strspn(value," \t");
@@ -69,7 +83,7 @@ static int nc_var_read(NcVars *v,FILE *f,int group) {
         if (!nc_var_name(key)) return 0;
         int i=nc_var_find(v,key);
         if (i>=128) return 0;
-        if (group) {
+        if (legacy && group) {
             /* Accept decimal exponents and leading + from BigDecimal files. */
             snprintf(v->value[i],sizeof v->value[i],"%.17g",strtod(value,NULL));
         } else {
@@ -118,7 +132,7 @@ static void nc_var_save(NcVars *v) {
     FILE *f=fdopen(fd,"wb");
     if (!f) {close(fd);remove(temp);return;}
 #endif
-    for (int i=0;i<v->used;++i) fprintf(f,"%s\t%s\n",v->name[i],v->value[i]);
+    for (int i=0;i<v->used;++i) fprintf(f,"%s := %s\n",v->name[i],v->value[i]);
     int bad=ferror(f);
     if (fclose(f)) bad=1;
 #ifdef _WIN32
@@ -150,8 +164,8 @@ static char *nc_var_group(NcVars *v,const char *path,int save) {
 #endif
     if (!f) return save?"Укажите новое имя файла":"Не удалось открыть файл";
     if (save) {
-        fprintf(f,"pi=3.141592653589793\ne=2.718281828459045\nc=299792458\n");
-        for (int i=0;i<v->used;i++) fprintf(f,"%s=%s\n",v->name[i],v->value[i]);
+        fprintf(f,"%s\n",nc_var_constants);
+        for (int i=0;i<v->used;i++) fprintf(f,"%s := %s\n",v->name[i],v->value[i]);
         int bad=ferror(f);
         if (fclose(f) || bad) return "Ошибка записи файла";
     } else {
@@ -168,8 +182,8 @@ static char *nc_var_group(NcVars *v,const char *path,int save) {
 }
 static char *nc_var_list(NcVars *v) {
     char *s=v->display;
-    s+=sprintf(s,"pi = 3.141592653589793\ne = 2.718281828459045\nc = 299792458");
-    for (int i=0;i<v->used;i++) s+=sprintf(s,"\n%s = %s",v->name[i],v->value[i]);
+    s+=sprintf(s,"%s",nc_var_constants);
+    for (int i=0;i<v->used;i++) s+=sprintf(s,"\n%s := %s",v->name[i],v->value[i]);
     return v->display;
 }
 static void nc_var_clear(NcVars *v) {

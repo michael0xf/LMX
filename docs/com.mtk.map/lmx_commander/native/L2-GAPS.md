@@ -138,7 +138,7 @@ Sample:
 
 ## Координаты ошибки исполнения на ядре 226
 
-Сохраните пример в `zero.lmx` и выполните `lmx_commander --run zero.lmx`.
+Сохраните пример в `zero.lmx` и выполните `lmx_commander run: "zero.lmx"`.
 
 ```lmx
 Div:

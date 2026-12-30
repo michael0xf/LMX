@@ -63,12 +63,20 @@
         value :int
         return: int
         # 0 tick, 1 play index, 2 pause/resume, 3/4 seek by one second,
-        # 5/6 previous/next, 7 stop, 8 seek to second. End of list stops.
+        # 5/6 previous/next, 7 stop, 8 seek to second, 9 shuffle, 10 repeat.
         step:
             shelf :@Shelf (cast: (@Shelf) handle)
-            if: shelf = 0 || shelf\music = 0 || action < 0 || action > 8
+            if: shelf = 0 || shelf\music = 0 || action < 0 || action > 10
                 return: -1
+            if: action = 9
+                shelf\shuffle := 1 - shelf\shuffle
+                return: 0
+            if: action = 10
+                shelf\repeatList := 1 - shelf\repeatList
+                return: 0
             active :@ shelf\audio
+            if: active = 0 && action >= 3 && action <= 6
+                action := 1
             if: action = 0
                 if: active = 0 || shelf\stopped || c.ma_sound_at_end(active) = 0
                     return: 0
@@ -112,7 +120,12 @@
                 direction :int -1
                 if: action = 6
                     direction := 1
-                value := MixaPlaylist\select\next(shelf\size shelf\selected direction 0 0)
+                if: shelf\shuffle && shelf\size > 1
+                    value := c.rand() % (shelf\size - 1)
+                    if: value >= shelf\selected
+                        value += 1
+                else:
+                    value := MixaPlaylist\select\next(shelf\size shelf\selected direction shelf\repeatList 0)
                 if: value < 0
                     action := 7
             playback\stop(shelf)

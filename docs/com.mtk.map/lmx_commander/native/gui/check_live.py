@@ -30,14 +30,19 @@ for number, code in enumerate(('OP', 'OQ', 'OR', 'OS', '[15~', '[17~', '[18~',
 
 
 class Sdl:
-    def __init__(self, exe, tmp, **env):
+    def __init__(self, exe, tmp, *, startup=False, **env):
         self.tmp = Path(tmp).resolve()
         self.old = ''
         config = dict(env, LMX_SDL_EDITOR='1', SDL_VIDEO_DRIVER='dummy',
                       HOME=str(self.tmp), TMPDIR=str(self.tmp), PATH='/usr/bin:/bin',
-                      LMX_LEFT='Left', LMX_RIGHT='Right', LC_ALL='C.UTF-8')
+                      LC_ALL='C.UTF-8')
+        config.setdefault('LMX_LEFT', 'Left')
+        config.setdefault('LMX_RIGHT', 'Right')
         if os.name == 'nt':
             config = win_env(self.tmp, config)
+        if startup:
+            config.pop('LMX_LEFT', None)
+            config.pop('LMX_RIGHT', None)
         self.app = Popen([exe], cwd=self.tmp, env=config, stdin=DEVNULL)
 
     def event(self, command):

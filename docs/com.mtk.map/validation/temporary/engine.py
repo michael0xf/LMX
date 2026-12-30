@@ -1,6 +1,7 @@
 # TEMPORARY — временная обвязка для проверки черновика Mix.
 """Local test adapter. The algorithms run in the generated LMX program."""
 from pathlib import Path
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,8 @@ class Engine:
         if any(c.isspace() for c in str(self.file)):
             raise ValueError('use a TMPDIR with no spaces')
         self.process = subprocess.Popen([root / 'engine/lmx'], stdin=subprocess.PIPE,
-                                        stdout=subprocess.PIPE, text=True, encoding='utf-8')
+                                        stdout=subprocess.PIPE, text=True, encoding='utf-8',
+                                        env=dict(os.environ, HOME=self.private.name))
 
     def __enter__(self):
         return self
@@ -139,7 +141,10 @@ class Engine:
         # Private local bridge, no command interpreter. The native kit owns
         # selected/excepted paths and the reverse index across every UI turn.
         text = str(value)
-        if len(text.encode()) >= 1024 or any(c in text for c in '\n\r\0\\'):
+        if operation == 8:
+            if len(text.encode()) >= 4096 or any(c in text for c in '\n\r\0'):
+                raise ValueError('Введите одну строку LMX')
+        elif len(text.encode()) >= 1024 or any(c in text for c in '\n\r\0\\'):
             raise ValueError('Путь не поддерживается ноябрьским файловым портом')
         self.file.write_bytes(text.encode())
         request = f'16 {operation + 10 * slot} {self.file}'
@@ -147,7 +152,7 @@ class Engine:
             fields = self.exchange(request)
             if operation == 8:
                 if fields[0] != '0':
-                    raise ValueError('Ошибка десятичного выражения · код ' + fields[0])
+                    raise ValueError('Ошибка выражения LMX')
                 return fields[1]
             return int(fields[0])
         self.process.stdin.write(request + '\n')

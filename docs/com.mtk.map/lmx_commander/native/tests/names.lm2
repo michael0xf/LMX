@@ -55,12 +55,12 @@ NamesCheck:
             check.line\has(0 "1.2  Лес")
             check.line\has(0 "2.2  Лес-03.txt")
             check.screen\step("\033[F\r\033y" "Калькулятор")
-            # Check the selection independently of the number of installed tools.
-            check.screen\step("\007кальк\t\r" " 2 / ")
-            check.line\has((PseudoTerminal\Device\rows - 1) " 2 / ")
+            # Search selects an ordinary shortcut file. Its footer is independent
+            # of the system launchers and of the current sort order.
+            check.screen\step("\007кальк\t\r" "Калькулятор.link")
             check.line\lacks(0 "Enter Eval")
-            check.line\has(3 "Right > Приложения")
-            check.line\has(5 " 2  Калькулятор")
+            check.line\has(3 "Right > /demo/.lmx/app")
+            check.line\has((PseudoTerminal\Device\rows - 2) "Калькулятор.link")
             check.screen\step("\033" "Лес-03")
             check.screen\step("\t\033" "Лес-01")
             check.window\resize(58 32)

@@ -13,7 +13,7 @@ QrPanels:
         changed:
             return: "Rua das Flores, 14\nВход со двора 🌿"
         command:
-            return: "\033y\033[F\033[A\033[A\033[A\033[A\r"
+            return: "application: \"QR\"\r"
     file:
         path :@char
         expected :@char

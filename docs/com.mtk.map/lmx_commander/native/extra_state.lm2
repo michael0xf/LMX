@@ -1,0 +1,391 @@
+include: "<port_state.h>"
+
+# ClearShell stores the open adapters in display order, each with its own
+# named fields. Keep only data. Never dispatch a command when opening a
+# workspace, and never put a live pointer, process or device in the graph.
+NcState:
+    import: @layout
+    Store:
+        arena :@ 0
+        failed :int 0
+    ---
+    group:
+        owner :@KernelLmx
+        key :@char
+        count :int
+        return: @KernelLmx
+        add:
+            if: owner = 0 || Store\failed
+                return: 0
+            field :@KernelLmx Graph\arena_parent_count\create(Store\arena owner (cast: (size_t) count))
+            if: field = 0
+                Store\failed := 1
+                return: 0
+            field\length := 0U
+            slots :@@ (cast: (@@) owner\storage)
+            i :size_t length(owner)
+            slots[i] := field
+            owner\length := i + 1U
+            if: Names\arena_slot_bytes_count\bind(Store\arena @slots[i] key c.strlen(key)) != 0
+                Store\failed := 1
+                return: 0
+            return: field
+    field:
+        owner :@KernelLmx
+        key :@char
+        value :@char
+        put:
+            if: value = 0
+                return
+            item :@KernelLmx group\add(owner key 1)
+            if: item = 0
+                return
+            slots :@@ (cast: (@@) item\storage)
+            slots[0] := Literal\arena_bytes_count\text(Store\arena value c.strlen(value))
+            if: slots[0] = 0
+                Store\failed := 1
+            item\length := 1U
+    number:
+        owner :@KernelLmx
+        key :@char
+        value :int
+        put:
+            text :[32]char
+            c.snprintf(@text[0] 32U "%d" value)
+            field\put(owner key @text[0])
+    attribute:
+        node :@KernelLmx
+        name :@char
+        return: @char
+        get:
+            value :@KernelLmx MixaData\string\get(Store\arena node name)
+            if: value = 0 || c.memchr(value\storage 0 length(value)) != 0
+                return: ""
+            return: (cast: (@char) value\storage)
+    index:
+        node :@KernelLmx
+        name :@char
+        return: int
+        get:
+            return: c.nc_state_number(attribute\get(node name))
+    # Repeated fields are traversed once in document order.
+    row:
+        node :@KernelLmx
+        i :size_t
+        key :@char
+        return: @KernelLmx
+        get:
+            slots :@@ (cast: (@@) node\storage)
+            ask :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(Store\arena slots + i @ask)
+            if: ask\kind = Printer\field\frame && Printer\arena_name_word\equals(Store\arena ask\name key)
+                return: (cast: (@KernelLmx) slots[i])
+            return: 0
+    textRow:
+        node :@KernelLmx
+        i :size_t
+        key :@char
+        return: @char
+        get:
+            item :@KernelLmx row\get(node i key)
+            if: item = 0 || length(item) != 1U
+                return: 0
+            ask :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(Store\arena (cast: (@@) item\storage) @ask)
+            if: ask\kind != Printer\field\literal || ask\family != Types\arena_to_ref_lmx\characters(Store\arena)
+                return: 0
+            value :@KernelLmx (cast: (@KernelLmx) ask\value)
+            if: value = 0 || c.memchr(value\storage 0 length(value)) != 0
+                return: 0
+            return: (cast: (@char) value\storage)
+    pane:
+        root :@KernelLmx
+        side :int
+        capture:
+            p :@NcWindow.Page NcWindow\side\get(side)
+            b :@CmdMarks.Book CmdMarks\panel\get(side)
+            marks :int 0
+            if: b != 0
+                marks := b\used
+            panel :@KernelLmx group\add(root "panel" (24 + p\trailCount + marks))
+            name :@char "left"
+            if: side
+                name := "right"
+            field\put(panel "name" name)
+            field\put(panel "directory" NcDirectory\location\base(p\folder))
+            mode :@char "files"
+            if: p\mode = 11
+                mode := "roots"
+            if: p\mode = 7
+                mode := "notes"
+            if: p\mode = 14
+                mode := "calculator"
+            if: p\mode = 15
+                mode := "text"
+            if: NcFileList.links\here(p)
+                mode := "applications"
+            if: p\menu != 0 && p\trailAt >= 0
+                mode := "menu"
+                field\put(panel "menu" p\trailKeys[p\trailAt])
+            field\put(panel "view" mode)
+            at :int p\focus
+            top :int p\top
+            if: p\mode != 0 || p\menu != 0
+                at := p\saved
+                top := p\oldTop
+            if: at >= 0 && at < NcDirectory\count\size(p\folder)
+                field\put(panel "file" NcDirectory\row\name(p\folder at))
+            number\put(panel "position" at)
+            number\put(panel "first" top)
+            number\put(panel "focus" p\focus)
+            number\put(panel "top" p\top)
+            number\put(panel "current" p\trailAt)
+            if: p\appOrigin >= 0
+                number\put(panel "origin" (p\appOrigin + 1))
+            if: p\lastRead != 0
+                field\put(panel "reading" p\lastRead)
+                number\put(panel "line" p\lastRow)
+                number\put(panel "column" p\lastCol)
+                number\put(panel "scroll" p\lastTop)
+            if: p\calcLine != 0
+                field\put(panel "input" p\calcLine)
+                number\put(panel "suffix" p\calcSuffix)
+                number\put(panel "round" p\calcRound)
+            i :int 0
+            positions :@int p\trailPositions
+            while: i < p\trailCount
+                trail :@KernelLmx group\add(panel "visit" 3)
+                field\put(trail "key" p\trailKeys[i])
+                number\put(trail "focus" positions[2 * i])
+                number\put(trail "top" positions[2 * i + 1])
+                i += 1
+            i := 0
+            while: i < marks
+                field\put(panel "mark" b\rows[i])
+                i += 1
+    current:
+        p :@NcWindow.Page
+        return: int
+        busy:
+            if: p\mode = 6 && NcEmbed\owner\active(p\sample)
+                return: 1
+            return: p\terminalId != 0 || p\database != 0 || p\tables != 0 || p\chat || p\mode = 13 || p\mode = 12 || p\mode = 14
+    history:
+        panel :@KernelLmx
+        side :int
+        p :@NcWindow.Page
+        load:
+            NcWindow\trailPage\release(p)
+            CmdMarks\list\clear(side)
+            i :size_t 0U
+            while: i < length(panel)
+                visit :@KernelLmx row\get(panel i "visit")
+                if: visit != 0
+                    key :@char attribute\get(visit "key")
+                    if: key[0] != 0 && c.strlen(key) < 8192U && NcWindow\trail\visit(p key) && p\trailAt >= 0
+                        pos :@int p\trailPositions
+                        pos[2 * p\trailAt] := index\get(visit "focus")
+                        pos[2 * p\trailAt + 1] := index\get(visit "top")
+                mark :@char textRow\get(panel i "mark")
+                if: mark != 0 && (mark[0] = '+' || mark[0] = '-') && mark[1] = '/' && c.strlen(mark) < 8192U
+                    if: CmdMarks\item\marked(side mark + 1) != (mark[0] = '+')
+                        CmdMarks\item\toggle(side mark + 1)
+                i += 1U
+            at :int index\get(panel "current")
+            if: at < p\trailCount
+                p\trailAt := at
+            if: p\trailAt < 0
+                NcWindow\trail\visit(p NcDirectory\location\base(p\folder))
+            p\appOrigin := index\get(panel "origin") - 1
+            if: p\appOrigin >= p\trailCount
+                p\appOrigin := -1
+    page:
+        panel :@KernelLmx
+        side :int
+        return: int
+        restore:
+            p :@NcWindow.Page NcWindow\side\get(side)
+            path :@char attribute\get(panel "directory")
+            if: path[0] != '/' || c.strlen(path) >= 8192U
+                return: 0
+            view :@char attribute\get(panel "view")
+            apps :int 0
+            if: c.strcmp(view "applications") = 0
+                apps := NcFileList.links\browse(p)
+            if: NcWindow\directory\change(p path) = 0 && apps = 0
+                return: 0
+            at :int NcDirectory\rowByName\find(p\folder attribute\get(panel "file"))
+            found :int at >= 0
+            if: at < 0
+                at := index\get(panel "position")
+            p\focus := at
+            p\top := index\get(panel "first")
+            NcWindow\shift\move(p 9)
+            c.free(p\lastRead)
+            p\lastRead := 0
+            reading :@char attribute\get(panel "reading")
+            if: reading[0] = '/' && c.strlen(reading) < 8192U
+                p\lastRead := c.strdup(reading)
+                p\lastRow := index\get(panel "line")
+                p\lastCol := index\get(panel "column")
+                p\lastTop := index\get(panel "scroll")
+            input :@char attribute\get(panel "input")
+            if: c.strcmp(view "calculator") = 0 || input[0] != 0
+                NcCalculator.panel\open(p)
+                # An inactive calculator can still hold the user's working text.
+                if: p\calcLine != 0 && p\calcLine[0] = 0 && c.nc_state_calc_line(input)
+                    c.strcpy(p\calcLine input)
+                    p\calcSuffix := index\get(panel "suffix")
+                    if: c.nc_state_suffix(input p\calcSuffix) = 0
+                        p\calcSuffix := 0
+                    if: index\get(panel "round") = 20
+                        p\calcRound := 20
+                if: c.strcmp(view "calculator") != 0
+                    NcWindow\listing\close(p)
+            if: c.strcmp(view "notes") = 0
+                NcWindow\notebook\show(p)
+            if: c.strcmp(view "roots") = 0
+                NcMachine.places\show(p)
+            if: found && c.strcmp(view "text") = 0 && p\focus >= 0 && p\focus < p\count && NcDirectory\info\folder(p\folder p\focus) = 0
+                NcDesk.book\open(p)
+            if: c.strcmp(view "menu") = 0
+                menu :@char attribute\get(panel "menu")
+                if: menu[0] != 0 && NcWindow\data\item(NcWindow\State\menus menu) != 0
+                    NcWindow\menuOpen\show(p menu)
+            if: p\mode != 14 && (p\mode != 0 || p\menu != 0)
+                p\focus := index\get(panel "focus")
+                p\top := index\get(panel "top")
+                # Notes and wrapped text acquire their row counts at draw time.
+                if: p\mode != 7 && p\mode != 15
+                    NcWindow\shift\move(p 9)
+            history\load(panel side p)
+            return: 1
+    model:
+        root :@KernelLmx
+        return: int
+        restore:
+            if: root = 0 || c.strcmp(attribute\get(root "workspace") "LMX Commander") != 0
+                return: 0
+            if: NcWindow\State\reader != 0 || NcChild\State\graphic != 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcPair\State\kind || current\busy(NcWindow\side\get(0)) || current\busy(NcWindow\side\get(1))
+                NcWindow\State\note := "Сначала закройте открытые приложения"
+                return: 1
+            i :size_t 0U
+            left :int 0
+            right :int 0
+            while: i < length(root)
+                panel :@KernelLmx row\get(root i "panel")
+                if: panel != 0
+                    name :@char attribute\get(panel "name")
+                    if: left = 0 && c.strcmp(name "left") = 0
+                        left := page\restore(panel 0)
+                    if: right = 0 && c.strcmp(name "right") = 0
+                        right := page\restore(panel 1)
+                i += 1U
+            if: left = 0 && right = 0
+                NcWindow\State\note := "Не удалось открыть каталоги сеанса"
+                return: 0
+            # Preserve the in-memory notebook on repeated or manual opens.
+            empty :int NcWindow\Pad\count = 0
+            i := 0U
+            while: i < length(root)
+                pin :@char textRow\get(root i "bookmark")
+                if: pin != 0 && pin[0] = '/' && c.strlen(pin) < 8192U
+                    NcPins\bookmark\add(pin)
+                note :@char textRow\get(root i "note")
+                if: empty && note != 0 && c.strlen(note) < 4096U
+                    if: NcWindow\Pad\count = NcWindow\Pad\room
+                        rows :@@char (cast: (@@char) c.realloc(NcWindow\Pad\rows length(root) * sizeof(@)))
+                        if: rows = 0
+                            break
+                        NcWindow\Pad\rows := rows
+                        NcWindow\Pad\room := (cast: (int) length(root))
+                    copy :@char c.strdup(note)
+                    if: copy = 0
+                        break
+                    NcWindow\Pad\rows[NcWindow\Pad\count] := copy
+                    NcWindow\Pad\count += 1
+                i += 1U
+            NcWindow\State\side := index\get(root "active") = 1
+            NcWindow\State\full := index\get(root "expanded") = 1
+            NcWindow\State\shown := 1
+            return: 1
+        capture:
+            field\put(root "workspace" "LMX Commander")
+            number\put(root "active" NcWindow\State\side)
+            number\put(root "expanded" NcWindow\State\full)
+            i :int 0
+            while: i < NcPins\Store\count
+                field\put(root "bookmark" NcPins\Store\paths[i])
+                i += 1
+            i := 0
+            while: i < NcWindow\Pad\count
+                field\put(root "note" NcWindow\Pad\rows[i])
+                i += 1
+            pane\capture(root 0)
+            pane\capture(root 1)
+            return: Store\failed = 0
+    file:
+        dir :@char
+        name :@char
+        return: int
+        read:
+            bytes :@char c.nc_state_read(dir name)
+            if: bytes = 0
+                return: 0
+            if: bytes[0] = 0
+                c.free(bytes)
+                if: dir != 0
+                    NcWindow\State\note := "Повреждённый сеанс или размер больше 1 МиБ"
+                    return: 1
+                return: 0
+            a :@KernelArena Arena\chunk_size\create(4096U)
+            if: dir != 0
+                NcWindow\State\note := 0
+            ok :int 0
+            if: a != 0
+                Store\arena := a
+                if: Types\arena_to_int\start(a) = 0
+                    text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(a bytes c.strlen(bytes)))
+                    if: text != 0
+                        root :@KernelLmx sys.fromLmx(a text)
+                        ok := model\restore(root)
+                Arena\arena\release(a)
+                Store\arena := 0
+            c.free(bytes)
+            # A manually opened workspace never falls through to script/run,
+            # including truncated documents and missing directories.
+            if: dir != 0 && ok = 0
+                if: NcWindow\State\note = 0
+                    NcWindow\State\note := "Не удалось прочитать сеанс"
+                return: 1
+            return: ok
+    document:
+        p :@NcWindow.Page
+        return: int
+        open:
+            return: file\read(NcDirectory\location\base(p\folder) NcDirectory\row\name(p\folder p\focus))
+    session:
+        return: int
+        load:
+            return: file\read(0 0)
+        save:
+            if: c.getenv("LMX_LEFT") != 0 || c.getenv("LMX_RIGHT") != 0
+                return: 0
+            a :@KernelArena Arena\chunk_size\create(4096U)
+            if: a = 0
+                return: 0
+            ok :int 0
+            Store\arena := a
+            Store\failed := 0
+            if: Types\arena_to_int\start(a) = 0
+                room :int 5 + NcPins\Store\count + NcWindow\Pad\count
+                root :@KernelLmx Graph\arena_parent_count\create(a 0 (cast: (size_t) room))
+                if: root != 0
+                    root\length := 0U
+                    if: model\capture(root)
+                        text :@KernelLmx sys.toLmx(a root)
+                        if: text != 0
+                            ok := c.nc_state_write(text\storage length(text))
+            Arena\arena\release(a)
+            Store\arena := 0
+            return: ok

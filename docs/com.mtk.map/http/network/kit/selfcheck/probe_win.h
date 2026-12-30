@@ -113,7 +113,7 @@ static int sc_spawn(int slot,int tty,const char *rel,const char *home,
     p=sc_setting(p,L"TMP=",sc_tmp,NULL);
     *p=0;
     /* A child of lmx inherits the console. A Windows GUI does not attach
-       to ConPTY, so read its install --help output via the standard pipes.
+       to ConPTY, so read its script output via the standard pipes.
        Keep the JSON client on its own redirected byte streams. */
     int console = tty || (verb && strcmp(rel, "window/lmx") != 0);
     return nc_win_create(slot,exe,line,sc_tmp,!!key,console,32,110)==slot;

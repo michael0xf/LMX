@@ -52,6 +52,17 @@ NcWindow:
         mode :int 0
         terminalId :int 0
         readerHere :int 0
+        book :@ 0
+        appOrigin :int -1
+        outerY :int 0
+        outerH :int 0
+        toolRows :int 0
+        padY :int 0
+        toolCount :int 0
+        navMask :int 0
+        actionCount :int 0
+        actionPositions :@int 0
+        launcher :int 0
         menu :@ 0
         caption :@char 0
         saved :int 0
@@ -64,6 +75,11 @@ NcWindow:
         calcVars :@char 0
         calcResults :@@char 0
         calcRound :int 2
+        calcButton :int 0
+        calcWalk :int 0
+        calcCount :int 0
+        calcClear :int 0
+        answer :@char 0
         calcVarsTop :int 0
         calcFile :@char 0
         calcFileMode :int 0
@@ -71,8 +87,6 @@ NcWindow:
         calcMessage :@char 0
         calcSuffix :int 0
         calcError :@char 0
-        formula :@char 0
-        answer :@char 0
         pending :@char 0
         lastRead :@char 0
         lastRow :int 0
@@ -325,6 +339,8 @@ NcWindow:
                 c.free(keys[p\trailCount])
             c.free(keys)
             c.free(p\trailPositions)
+            c.free(p\actionPositions)
+            p\actionPositions := 0
             p\trailKeys := 0
             p\trailPositions := 0
             p\trailRoom := 0
@@ -587,6 +603,8 @@ NcWindow:
             MixaList\View\top := p\top
             MixaList\View\focus := p\focus
             MixaList\View\height := p\h - 2
+            if: NcDesk.grid\enabled(p)
+                MixaList\View\height := NcDesk.grid\capacity(p)
             if: NcFileList\view\enabled(p)
                 MixaList\View\height := NcFileList\view\capacity(p)
             if: p\h < 3
@@ -667,10 +685,6 @@ NcWindow:
             if: NcScript.entry\enabled() = 0 || c.strlen(name) > 4096U
                 return: 0
             name += c.strspn(name " \t")
-            explicitRun :int c.strncmp(name "--run " 6U) = 0
-            if: explicitRun
-                name += 6
-                name += c.strspn(name " \t")
             storage :[4098]char
             out :@char @storage[1]
             i :int 0
@@ -812,13 +826,8 @@ NcWindow:
             else:
                 if: s[0] != 0
                     record\add(0 s)
-                if: c.strcmp(s "pty less") = 0
-                    return: pager\open(p)
-                if: c.strncmp(s "pty " 4U) = 0
-                    spawned :int program\start(p s + 4U 1)
-                else:
-                    if: s[0] != 0 && script\command(p s) = 0
-                        launched :int program\start(p s 0)
+                if: s[0] != 0 && NcCommand.source\submit(p s) = 0 && script\command(p s) = 0
+                    launched :int program\start(p s 0)
             return: 1
         paint:
             w :int NcConsole\device\width()
@@ -979,7 +988,7 @@ NcWindow:
             n :int CmdMarks\list\count(index)
             p\count := 1
             if: n > 0
-                p\count += n + CmdMarks\list\excluded(index) + 5
+                p\count += n + CmdMarks\list\excluded(index) + 4
             if: p\pending != 0
                 p\count += 1
             return: shift\move(p 9)
@@ -1011,12 +1020,10 @@ NcWindow:
                 if: i = 1
                     return: batch\prepare(p 5 0)
                 if: i = 2
-                    return: batch\prepare(p 5 1)
-                if: i = 3
                     return: batch\prepare(p 6 0)
-                if: i = 4
+                if: i = 3
                     return: batch\prepare(p 8 0)
-                i -= 5
+                i -= 4
             pending :@char p\pending
             closed :int listing\close(p)
             if: i = 0 && pending != 0
@@ -1079,8 +1086,6 @@ NcWindow:
             n :int CmdMarks\list\count(State\side)
             if: n = 0
                 return: 0
-            if: c.strcmp(pending "HERE") = 0
-                return: batch\prepare(p 5 1)
             entries :@KernelLmx MixaTools\tools\entries(State\arena State\menus)
             unrelated :int (data\item(entries pending) != 0)
             if: c.strcmp(pending "F3") = 0 || c.strcmp(pending "F4") = 0 || c.strcmp(pending "F7") = 0
@@ -1114,12 +1119,10 @@ NcWindow:
                 if: pos = 1
                     caption := "F5  Копировать в другую панель"
                 if: pos = 2
-                    caption := "Копировать сюда"
-                if: pos = 3
                     caption := "F6  Переместить"
-                if: pos = 4
+                if: pos = 3
                     caption := "F8  Удалить"
-                pos -= 5
+                pos -= 4
             if: pos = 0 && p\pending != 0
                 return: c.snprintf(out 512U "%3d  Продолжить  %s" (i + 1) p\pending)
             return: c.snprintf(out 512U "%3d  %s" (i + 1) caption)
@@ -1827,7 +1830,7 @@ NcWindow:
         return: int
         press:
             p :@Page (cast: (@Page) State\reader)
-            if: k = 1202 && State\editable
+            if: k = 1202 && State\editable && (c.nc_app_graphics = 0 || NcDbEditor\State\prompt)
                 x :int NcConsole\Screen\mouseX
                 y :int NcConsole\Screen\mouseY
                 peer :@Page side\get(1 - State\side)
@@ -2190,6 +2193,10 @@ NcWindow:
         return: int
         close:
             p\appCard := 0
+            if: p\book != 0
+                c.nc_book_free(p\book)
+                p\book := 0
+                p\caption := 0
             if: p\archive != 0
                 NcArchive\rows\close(p\archive)
                 p\archive := 0
@@ -2206,21 +2213,16 @@ NcWindow:
                 p\provider := 0
             return: 1
         applications:
-            if: menuOpen\show(p "APPS") = 0
-                return: 0
-            slot :int 0
-            while: slot < p\count
-                row :@KernelLmx rows\at(p\menu slot)
-                if: c.strcmp(literal\read(row "key") "DESKTOP") = 0
-                    break
-                slot += 1
-            if: slot >= p\count
+            if: p\mode = 11
+                listing\close(p)
+            if: NcFileList.links\here(p)
+                return: NcDesk.apps\back(p)
+            if: p = State\reader || p\tables != 0 || p\database != 0 || p\terminalId != 0 || p\chat || NcPair\State\kind
+                State\note := "Esc   Закройте приложение"
                 return: 1
-            p\provider := CommanderTools\list\open(c.getenv("LMX_APPLICATIONS") 1)
-            p\mode := 2
-            p\slot := slot
-            p\count += CommanderTools\rows\count(p\provider) - 1
-            return: shift\move(p 10)
+            listing\close(p)
+            p\appOrigin := p\trailAt
+            return: NcFileList.links\browse(p)
         player:
             if: CommanderTools\backend\audio() = 0
                 State\note := "Audio playback requires the window edition"
@@ -2324,7 +2326,7 @@ NcWindow:
             p\appCard := 0
             if: CommanderTools\shortcut\launch(p\provider n) = 0
                 State\note := "Не удалось открыть приложение. Обновите список."
-            return: 1
+            return: listing\close(p)
     representation:
         p :@Page
         i :int
@@ -2355,6 +2357,8 @@ NcWindow:
             at :int toolRow\menu(p i)
             if: at >= 0
                 row :@KernelLmx rows\at(p\menu at)
+                if: p\mode = 2 && c.nc_app_graphics
+                    return: c.snprintf(out 512U "%3d    %s" (i + 1) label\text(row))
                 return: c.snprintf(out 512U "%3d  %s" (i + 1) label\text(row))
             n :int i - p\slot
             name :@char CommanderTools\entry\label(p\provider n)
@@ -2410,14 +2414,20 @@ NcWindow:
                 op := 1
                 if: CommanderTools\rows\current(p\provider) = p\focus
                     op := 2
-            if: key = 2000 && c.strcmp(NcConsole\text\key() " ") = 0
+            if: key = 32 || (key = 2000 && c.strcmp(NcConsole\text\key() " ") = 0)
                 op := 2
                 if: CommanderTools\rows\current(p\provider) < 0
                     op := 1
             if: key = 1107 || key = 1108
                 op := key - 1104
+            if: key = 1112 || key = 1113
+                op := key - 1107
             if: key = 24
                 op := 7
+            if: key = 18
+                op := 9
+            if: key = 12
+                op := 10
             if: op = 0
                 return: 0
             if: CommanderTools\player\step(p\provider op p\focus) != 0
@@ -2634,7 +2644,7 @@ NcWindow:
                 if: CommanderTools\backend\audio() = 0 && c.NC_EXTERNAL_PLAYER
                     exe :@char install.application\find("player")
                     if: exe = 0
-                        State\note := "Install player: lmx install list / lmx install add player VERSION"
+                        State\note := "Install player: lmx install: list / lmx install: add \"player\" \"VERSION\""
                         return: 1
                     id :int NcSessions\application\start(NcDirectory\location\base(p\folder) exe (NcConsole\device\height() - 1) NcConsole\device\width())
                     c.free(exe)
@@ -3344,7 +3354,9 @@ NcWindow:
         selected :int
         return: int
         paint:
-            if: NcPair\State\kind != 0
+            if: NcChild.pair\hosted(p)
+                return: NcChild.pair\draw(p)
+            if: NcPair\State\kind != 0 && p != State\overlay && c.nc_app_graphics = 0
                 return: NcPair.view\paint(p selected)
             if: sshPane\paint(p selected)
                 return: 1
@@ -3374,6 +3386,8 @@ NcWindow:
             if: p\mode = 1
                 synced :int terminals\sync(p)
                 p\choice := NcPins\key\at(p\focus)
+            if: p\mode = 15
+                p\count := c.nc_book_layout(p\book NcDesk.grid\width(p) @(p\focus))
             ok :int shift\move(p 9)
             title :@char NcDirectory\location\base(p\folder)
             if: p\menu != 0 || p\mode != 0
@@ -3387,6 +3401,8 @@ NcWindow:
                 return: applicationCard\draw(p)
             if: NcFileList\view\enabled(p)
                 return: NcFileList\panel\draw(p selected)
+            if: NcDesk.grid\enabled(p)
+                return: NcDesk.grid\draw(p)
             i :int p\top
             buf :[4128]char
             while: i < p\count && i - p\top < p\h - 2
@@ -3507,15 +3523,21 @@ NcWindow:
                     row :@KernelLmx rows\at(bar i)
                     value :@char label\text(row)
                     if: bottom
-                        c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
+                        if: c.nc_app_graphics
+                            c.snprintf(@buf[0] 256U "F%d %s" (i + 1) value)
+                        else:
+                            c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
                         value := @buf[0]
                         if: i = 2 && State\popup = 0 && State\inputMode = 0 && State\phase = 0 && State\results = 0
                             focused :@Page side\get(State\side)
                             if: focused\terminalId != 0 || focused\mode = 13 || focused = State\reader || (focused\chat && focused\chatChoice < 0)
-                                value := sizeKey\label() + 1
+                                value := sizeKey\label()
                                 if: NcConsole\measure\length(value) > endX - x
                                     value := sizeKey\label() + 3
-                    NcConsole\line\put(y x endX - x 1 value)
+                    role :int 1
+                    if: NcDesk.bar\active(bottom i)
+                        role := 4
+                    NcConsole\line\put(y x endX - x role value)
                 i += 1
             return: 0
     surface:
@@ -3523,7 +3545,6 @@ NcWindow:
         draw:
             w :int NcConsole\device\width()
             h :int NcConsole\device\height()
-            State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
             sshMenu\bind()
             NcTable.clip\focus()
             NcQrEditor.focus\update()
@@ -3545,56 +3566,71 @@ NcWindow:
                 NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")
                 NcConsole\cursor\finish(-1 0)
                 return: 0
-            if: State\popup = 4
+            if: c.nc_app_graphics = 0 && State\popup = 4
                 return: NcTree\screen\draw(w h)
-            if: State\popup = 3
+            if: c.nc_app_graphics = 0 && State\popup = 3
                 return: NcShared\screen\draw(w h)
             prompt :int h - 1
             if: State\shown
                 prompt := 1
-                topCode :int buttons\draw(State\top 0 -1 0)
-                if: State\editable && State\reader = side\get(State\side) && State\popup = 0 && State\inputMode = 0 && State\results = 0 && State\phase = 0
-                    if: NcIde\State\owner != 0
-                        NcIde\bar\draw(-1 0)
-                    else:
-                        NcDbEditor.toolbar\draw(-1 0)
-                else:
+                if: State\full = 0
+                    topCode :int buttons\draw(State\top 0 -1 0)
                     buttons\draw(State\bottom 1 -1 0)
-                space :int h - 3 - State\stacked
+                else:
+                    prompt := h - 1
+                    if: State\inputMode != 0
+                        prompt := h - 2
+                if: NcDbEditor\State\prompt || (c.nc_app_graphics = 0 && State\reader = side\get(State\side) && State\editable && NcIde\State\owner = 0)
+                    NcDbEditor.toolbar\draw(-1 0)
                 i :int 0
                 while: i < 2
                     p :@Page side\get(i)
-                    p\x := c.nc_start_at(i w 0)
+                    p\x := 0
                     p\y := 2
-                    p\w := c.nc_part_size(i w 0)
-                    p\h := space
-                    if: State\stacked
-                        p\x := 0
-                        p\y := 2 + c.nc_start_at(i space 1)
-                        p\w := w
-                        p\h := c.nc_part_size(i space 1)
+                    if: i
+                        p\x := NcDesk\State\peerX
+                        p\y := NcDesk\State\peerY
+                    p\w := NcDesk\State\paneW
+                    p\h := NcDesk\State\paneH
                     if: State\full
                         p\x := 0
-                        p\y := 2
+                        p\y := 0
                         p\w := w
-                        p\h := space
-                    if: State\popup = 0 && (State\full = 0 || i = State\side)
+                        p\h := h
+                        if: c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0)
+                            p\h -= 2
+                            prompt := h - 2
+                    p\outerY := p\y
+                    p\outerH := p\h
+                    if: (State\popup = 0 || i != State\side) && (State\full = 0 || i = State\side)
+                        NcDesk.frame\prepare(p)
+                        if: p\mode = 14
+                            NcControls.keyArea\reserve(p)
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         result :int panel\paint(p (i = State\side))
                         if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
+                        NcDesk.frame\paint(p)
                     i += 1
                 if: State\popup
                     q :@Page (cast: (@Page) State\overlay)
-                    q\x := 0
-                    q\y := 2
-                    q\w := w
-                    q\h := space
-                    if: State\popup = 2
-                        appearance\paint(q)
+                    owner :@Page side\get(State\side)
+                    q\x := owner\x
+                    q\y := owner\outerY
+                    q\w := owner\w
+                    q\outerY := owner\outerY
+                    q\outerH := owner\outerH
+                    q\h := owner\outerH
+                    NcDesk.frame\prepare(q)
+                    if: State\popup >= 3
+                        NcChild.inset\shared(q)
                     else:
-                        shown :int panel\paint(q 1)
+                        if: State\popup = 2
+                            appearance\paint(q)
+                        else:
+                            shown :int panel\paint(q 1)
+                    NcDesk.frame\paint(q)
             else:
                 if: console\paint()
                     return: 0
@@ -3602,8 +3638,12 @@ NcWindow:
                 return: sshDialog\draw(w h)
             if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
-            NcConsole\line\put(prompt 0 2 3 "> ")
-            NcConsole\line\put(prompt 2 w - 2 3 State\line)
+            if: State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0
+                ink :int 3
+                if: NcDesk\State\focus = 50
+                    ink := 4
+                NcConsole\line\put(prompt 0 2 ink "> ")
+                NcConsole\line\put(prompt 2 w - 2 3 State\line)
             if: State\inputMode > 0
                 NcConsole\line\put(prompt 0 2 4 "? ")
                 NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
@@ -3624,7 +3664,10 @@ NcWindow:
             if: State\popup = 0 && State\inputMode = 0 && NcSessions\job\remote(State\active) != 0
                 return: sshHint\paint(prompt w)
             focused :@Page side\get(State\side)
-            if: NcPair\State\kind != 0 && focused != NcPair\State\chat && State\popup = 0 && State\inputMode = 0 && State\results = 0
+            if: State\popup >= 3 || (c.nc_app_graphics && (NcChild.pair\hosted(focused) || focused = NcChild\State\graphic || focused\database != 0 || (focused\tables != 0 && focused\chat = 0)))
+                NcConsole\cursor\finish(NcConsole\Region\caretY NcConsole\Region\caretX)
+                return: 1
+            if: NcPair\State\kind != 0 && c.nc_app_graphics = 0 && focused != NcPair\State\chat && State\popup = 0 && State\inputMode = 0 && State\results = 0
                 return: NcPair.bar\paint(w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\tables != 0 && focused\chat = 0 && State\results = 0
                 return: NcTable.bar\paint(focused w prompt)
@@ -3636,6 +3679,9 @@ NcWindow:
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
                 return: 1
+            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 6 && focused\mode != 13)
+                NcConsole\cursor\finish(-1 0)
+                return: 1
             if: State\popup = 0 && State\shown && State\inputMode = 0 && focused\mode = 14
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
@@ -3645,7 +3691,7 @@ NcWindow:
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
-            if: State\reader != 0 && State\inputMode = 0 && State\shown && focused\terminalId = 0
+            if: focused = State\reader && State\inputMode = 0 && State\shown && focused\terminalId = 0
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             n :int (cast: (int) c.strlen(State\line))
@@ -3909,11 +3955,11 @@ NcWindow:
                     State\popup := 0
                     return: mouse\click(NcConsole\device\mouseX() y)
                 i :int y - p\y - 1 + p\top
+                if: State\popup = 1
+                    i := NcDesk.hit\index(p NcConsole\device\mouseX() y)
                 if: i < p\top || i >= p\count || y >= p\y + p\h - 1
                     return: 1
-                if: i != p\focus
-                    p\focus := i
-                    return: 1
+                p\focus := i
                 k := 13
             if: State\popup = 2 && k = 13
                 State\popup := 0
@@ -3931,12 +3977,16 @@ NcWindow:
         return: int
         choose:
             peerPage :@Page side\get(1 - State\side)
+            if: p\mode = 15 && key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
+                listing\close(p)
             if: key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
                 if: p\mode = 14 || (peerPage\mode = 14 && (key[1] = '5' || key[1] = '6'))
                     State\note := "Select a file panel"
                     return: 1
                 if: (p\mode >= 11 && p\mode <= 13) || (peerPage\mode >= 11 && peerPage\mode <= 13 && (key[1] = '5' || key[1] = '6'))
                     return: NcMachine.action\start(p (key[1] - '0'))
+            if: p\mode = 11 && (c.strcmp(key "APPS") = 0 || c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0)
+                listing\close(p)
             if: p\mode >= 11 && p\mode <= 13
                 State\note := "Esc returns to local files"
                 return: 1
@@ -3946,6 +3996,8 @@ NcWindow:
                 p\backToTerms := 0
             if: NcRemoteTerm\State\mode && c.strcmp(key "SHARED") = 0
                 State\note := "Detach the remote terminal with Alt+D first"
+                return: 1
+            if: NcControls.command\run(p key)
                 return: 1
             if: shared\choose(key)
                 return: 1
@@ -4072,6 +4124,8 @@ NcWindow:
                     return: parent\up(p)
                 return: directory\change(p NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus)))
             if: p\mode = 0 && p\focus < p\count
+                if: NcFileList.links\open(p)
+                    return: 1
                 return: action\choose(p "F3")
             return: 0
     mouse:
@@ -4082,11 +4136,15 @@ NcWindow:
             active :@Page side\get(State\side)
             if: active\database != 0 && (y < active\y || y >= NcConsole\device\height() - 2)
                 return: 1
-            hit :int buttons\draw(State\top 0 x y)
+            hit :int 0
+            if: State\full = 0
+                hit := buttons\draw(State\top 0 x y)
             if: hit > 0
                 row :@KernelLmx rows\at(State\top (hit - 1))
                 return: action\choose(side\get(State\side) literal\read(row "key"))
-            fn :int buttons\draw(State\bottom 1 x y)
+            fn :int 0
+            if: State\full = 0
+                fn := buttons\draw(State\bottom 1 x y)
             if: fn > 0
                 return: event\press(1000 + fn)
             i :int 0
@@ -4108,10 +4166,18 @@ NcWindow:
                     n :int y - p\y - 1 + p\top
                     if: NcFileList\view\enabled(p)
                         n := NcFileList\hit\index(p x y)
+                    if: NcDesk.grid\enabled(p)
+                        n := NcDesk.hit\index(p x y)
                     if: n >= p\top && n < p\count && y < p\y + p\h - 1
-                        if: n = p\focus
-                            return: entry\open(p)
+                        same :int n = p\focus
                         p\focus := n
+                        if: p\mode = 15
+                            return: 1
+                        if: p\mode = 0 && p\menu = 0 && NcDirectory\info\folder(p\folder n) = 0
+                            if: NcFileList.links\open(p) || NcState.document\open(p) || NcDesk.book\open(p)
+                                return: 1
+                        if: same || p\menu != 0
+                            return: entry\open(p)
                     return: 1
                 i += 1
             return: 0
@@ -4126,9 +4192,13 @@ NcWindow:
         k :int
         return: int
         press:
+            k := NcDesk.route\input(k)
+            if: k = 0
+                return: 1
             k := NcKeyPanel\route\input(k)
             if: sshKey\press(k)
                 return: 1
+            k := NcClip.event\press(NcDesk.pane\current() k)
             if: k = 1521
                 k := 1010
             if: k != 0
@@ -4140,15 +4210,15 @@ NcWindow:
             if: card\mode = 2 && card\appCard && k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
                 if: k = 13 && State\line[0] = 0
                     return: applicationCard\confirm(card)
-                card\appCard := 0
+                listing\close(card)
                 if: k = 27 || k = 1202
                     return: 1
             if: k = 1202 && trailClick\follow()
                 return: 1
             if: k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
-                if: NcPair\State\kind != 0
+                if: NcPair\State\kind != 0 && (c.nc_app_graphics = 0 || NcChild.pair\hosted(card) || k = 1010)
                     if: k != 1010
-                        return: NcPair.event\press(k)
+                        return: NcChild.key\press(card k)
                     if: NcPair\State\kind = 9 && NcRenameUi.session\guard()
                         return: 1
                     if: NcPair\State\kind = 12 && NcGpsUi.session\guard()
@@ -4189,13 +4259,18 @@ NcWindow:
             if: k = 1201
                 fit :int NcSessions\fit\resize(NcConsole\device\height() - 1 NcConsole\device\width())
                 return: 1
-            if: State\popup = 4
-                if: NcTree\keyboard\press(k) = 0 || NcShared\State\tree = 0
-                    State\popup := 0
-                return: 1
-            if: State\popup = 3
-                if: NcShared\keyboard\press(k) = 0
-                    State\popup := 0
+            if: State\popup >= 3
+                target :@Page (cast: (@Page) State\overlay)
+                if: c.nc_app_graphics
+                    NcChild.inset\enter(target)
+                if: State\popup = 4
+                    if: NcTree\keyboard\press(k) = 0 || NcShared\State\tree = 0
+                        State\popup := 0
+                else:
+                    if: NcShared\keyboard\press(k) = 0
+                        State\popup := 0
+                if: c.nc_app_graphics
+                    NcChild.inset\leave(target)
                 return: 1
             if: State\phase != 0
                 return: consent\press(k)
@@ -4229,7 +4304,7 @@ NcWindow:
                     return: chatKey\press(current k)
                 if: k = 1397 && current\mode != 13 && peer\mode != 13 && peer\terminalId = 0
                     return: chatPanel\show(peer current)
-                if: current\mode = 14 && State\reader = 0
+                if: current\mode = 14
                     if: NcCalculator.key\handle(current k)
                         return: 1
             if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11 && current\mode <= 13
@@ -4311,7 +4386,7 @@ NcWindow:
                 return: NcMachine.places\show(targetPane)
             if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
-            if: State\reader != 0 && State\inputMode = 0
+            if: State\reader != 0 && current = State\reader && State\inputMode = 0
                 if: NcIde\State\owner = 0
                     return: editing\press(k)
                 if: current = State\reader
@@ -4394,11 +4469,15 @@ NcWindow:
                     return: 1
                 if: p\backToTerms
                     return: terminals\show(p)
+                if: NcFileList.links\here(p)
+                    return: NcDesk.apps\back(p)
                 return: listing\close(p)
             if: k = 13
                 if: p\mode = 0 && p\menu = 0 && p\focus >= 0 && p\focus < p\count
                     name :@char NcDirectory\row\name(p\folder p\focus)
                     if: script\matches(p name) && NcDirectory\info\folder(p\folder p\focus) = 0
+                        if: NcState.document\open(p)
+                            return: 1
                         return: script\run(p name)
                 return: entry\open(p)
             if: k = 1421
@@ -4472,6 +4551,7 @@ NcWindow:
             if: NcConsole\device\enter() = 0
                 c.fputs("LMX Commander needs a terminal\n" c.stderr)
                 return: 4
+            NcDesk.gridSize\refresh()
             line :[4096]char
             line[0] := 0
             State\line := @line[0]
@@ -4505,6 +4585,14 @@ NcWindow:
             NcTree\Scratch\id := @requestId[0]
             NcTree\Scratch\label := @label[0]
             NcTree\Scratch\peers := @peers[0]
+            firstPath :@char c.getenv("LMX_LEFT")
+            secondPath :@char c.getenv("LMX_RIGHT")
+            resume :int (firstPath = 0 || firstPath[0] = 0) && (secondPath = 0 || secondPath[0] = 0)
+            if: resume = 0 || NcState.session\load() = 0
+                if: firstPath = 0 || firstPath[0] = 0
+                    provider\applications(side\get(0))
+                if: secondPath = 0 || secondPath[0] = 0
+                    NcMachine.places\show(side\get(1))
             listening :int NcApi\tick\open()
             network :int NcNetwork.loop\open()
             if: listening < 0 || network < 0
@@ -4560,6 +4648,8 @@ NcWindow:
                 k :int c.nm_take(NcConsole\Screen\keys @(NcConsole\Screen\mouseX) @(NcConsole\Screen\mouseY))
                 if: k = 0
                     k := NcConsole\event\read(pause)
+                if: k = 1201
+                    NcDesk.gridSize\refresh()
                 if: k != 0
                     dirty := event\press(k)
                     # Keyboard, mouse, reader and confirmation dialogs may
@@ -4661,6 +4751,8 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
+            if: resume
+                NcState.session\save()
             c.nc_ssh_discard()
             NcPair.session\close()
             NcKeyPanel\control\close()

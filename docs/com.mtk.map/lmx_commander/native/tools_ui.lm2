@@ -32,6 +32,8 @@ CommanderTools:
         descriptor :int -1
         selected :int 0
         stopped :int 0
+        shuffle :int 0
+        repeatList :int 0
     ---
     calc:
         text :@char
@@ -940,6 +942,8 @@ CommanderTools:
             shelf\size := 0
             shelf\capacity := 0
             shelf\stopped := 0
+            shelf\shuffle := 0
+            shelf\repeatList := 0
             shelf\idle := CommanderTools\Pool\free
             CommanderTools\Pool\free := shelf
             return: 0

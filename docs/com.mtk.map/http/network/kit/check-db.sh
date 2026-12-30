@@ -11,7 +11,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 env -i LC_ALL=C HOME="$work" LMX_KIT_HOME="$work/profile" TERM=dumb PATH=/nonexistent \
-    "$kit/terminal/lmx" --db-clients </dev/null >"$work/result"
+    "$kit/terminal/lmx" dbClients </dev/null >"$work/result"
 if ! grep -E '^MySQL .+, PostgreSQL .+, MongoDB .+$' "$work/result"; then
     cat "$work/result" >&2
     echo 'Missing database clients in the full kit.' >&2

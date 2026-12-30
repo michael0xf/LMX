@@ -1,9 +1,21 @@
+include: "<port_controls.h>"
 include: "<string.h>"
 
 # Cell adaptation of ClearShell EditText and ButtonPanel, including the
 # layout / hit contract of mixa_buttons.lm2. All positions are absolute.
 # Pass a negative pointer column to paint, otherwise only test the hit.
 NcControls:
+    # A panel with its own keypad reserves the same lower half for every
+    # layout. Both rendering and hit testing use the same whole-cell edge.
+    keyArea:
+        p :@NcWindow.Page
+        return: int
+        reserve:
+            if: c.nc_app_graphics && p\h >= 6
+                p\padY := p\y + NcDesk\State\halfPad
+                if: NcWindow\State\full
+                    p\padY := NcDesk\State\fullPad
+            return: p\padY
     tile:
         x :int
         y :int
@@ -28,6 +40,59 @@ NcControls:
                 if: i = height / 2
                     NcConsole.line\put(y + i x + offset width - offset ink label)
                 i += 1
+            return: 0
+    # Keep a single hit target for any number of newline-separated rows.
+    # The high hundred is focus (a TTY highlight or a visible SDL ring).
+    pill:
+        x :int
+        y :int
+        width :int
+        height :int
+        ink :int
+        label :@char
+        mouseX :int
+        mouseY :int
+        return: int
+        place:
+            if: width < 1 || height < 1
+                return: 0
+            if: mouseX >= 0
+                return: mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
+            role :int ink
+            if: ink >= 100
+                role := 4
+            lines :int 1
+            scan :@char c.strchr(label 10)
+            copy :@char 0
+            if: scan != 0
+                copy := c.strdup(label)
+                if: copy = 0
+                    return: 0
+                label := copy
+                while: scan != 0 && lines < height
+                    lines += 1
+                    scan := c.strchr(scan + 1 10)
+            first :int (height - lines + 1) / 2
+            widest :int 0
+            i :int 0
+            while: i < height
+                NcConsole.line\put(y + i x width role "")
+                if: i >= first && i < first + lines
+                    next :@char c.strchr(label 10)
+                    if: next != 0
+                        next[0] := 0
+                    size :int NcConsole.measure\length(label)
+                    if: size > width
+                        size := width
+                    if: widest < size
+                        widest := size
+                    offset :int (width - size) / 2
+                    NcConsole.line\put(y + i x + offset width - offset role label)
+                    if: next != 0
+                        label := next + 1
+                i += 1
+            c.free(copy)
+            c.nc_frame_pill(x y width height first lines widest ink)
             return: 0
     # The editor and the Commander's command line both use a UTF-8 byte
     # suffix. Scroll in screen cells and never start on a continuation byte.
@@ -97,3 +162,58 @@ NcControls:
                 text := rest
                 i += 1
             return: i
+    # FileAdapter actions operate on the directory under the menu. Use the
+    # same history and safety checks as the corresponding desktop keys.
+    command:
+        p :@NcWindow.Page
+        key :@char
+        return: int
+        run:
+            if: c.strncmp(key "SHELL_" 6U) != 0
+                return: 0
+            NcWindow.listing\close(p)
+            if: c.strcmp(key "SHELL_SWAP") = 0
+                return: NcWindow.panels\swap()
+            if: c.strcmp(key "SHELL_BOOKMARK") = 0
+                return: NcWindow.terminals\save(p)
+            if: c.strcmp(key "SHELL_UP") = 0
+                NcWindow.parent\up(p)
+                return: 1
+            if: c.strcmp(key "SHELL_HOME") = 0
+                path :@char c.getenv("HOME")
+                if: c.nc_drives
+                    path := c.getenv("USERPROFILE")
+                if: path != 0
+                    NcWindow.directory\change(p path)
+                return: 1
+            d :@NcDirectory.Folder (cast: (@NcDirectory.Folder) p\folder)
+            if: d = 0
+                return: 1
+            name :@char NcDirectory.row\name(p\folder p\focus)
+            if: c.strcmp(key "SHELL_CLONE") = 0
+                other :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+                if: other\mode != 0 || other\terminalId || other\tables != 0 || other\chat || other\database != 0 || other = NcWindow\State\reader
+                    NcWindow\State\note := "Esc   Верните соседнюю панель к файлам"
+                    return: 1
+                if: NcWindow.directory\change(other d\directory)
+                    other\focus := NcDirectory.rowByName\find(other\folder name)
+                    NcWindow.shift\move(other 9)
+                return: 1
+            if: c.strcmp(key "SHELL_COPY") = 0
+                if: c.nc_app_graphics
+                    c.nc_table_publish(NcDirectory.child\join(p\folder name))
+                    NcWindow\State\note := "Путь скопирован"
+                else:
+                    NcWindow.selectedPath\insert(p)
+                return: 1
+            if: c.strcmp(key "SHELL_NAME") = 0
+                NcDirectory.order\sort((cast: (@@) d\items) d\count)
+            else:
+                if: c.nc_control_sort(d\directory d\items d\count (c.strcmp(key "SHELL_TIME") = 0)) = 0
+                    NcWindow\State\note := "Недостаточно памяти"
+                    return: 1
+            c.free(d\card)
+            d\card := 0
+            p\focus := NcDirectory.rowByName\find(p\folder name)
+            NcWindow.shift\move(p 9)
+            return: 1

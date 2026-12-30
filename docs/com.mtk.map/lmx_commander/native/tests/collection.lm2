@@ -19,6 +19,7 @@ CollectionCheck:
                 return: 1
             if: Panels.file\put("Left/single" "alone") = 0 || Panels.file\put("Right/other" "other") = 0 || Panels.test\open() = 0
                 return: 1
+            check.window\resize(208 24)
             check.screen\step("" "single")
             check.screen\step("\033[B\033[2~" "*tree")
             check.screen\step("\r" "*keep")
@@ -43,15 +44,14 @@ CollectionCheck:
                     PseudoTerminal.failure\report("Panel swap did not move the selected item to the left" "*other")
                 i += 1
             check.screen\step("\025\t" "3 selected")
-            check.screen\step("\033y" "Калькулятор")
-            check.screen\step("\033[B\r" "Продолжить  CALC")
+            check.screen\step("application: \"CALC\"\r" "Продолжить  CALC")
             PseudoTerminal.picture\save("collection.txt")
             check.line\has(0 "+/demo/Left/tree/a/again")
             check.line\has(0 "-/demo/Left/tree/a")
             check.screen\step("\033[B\033[B\033[2~" "2 selected")
             check.line\lacks(0 "+/demo/Left/single")
             check.screen\step("\033[F\033[A\r" "Enter Eval")
-            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 = 0.30")
+            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 # 0.30")
             check.screen\step("\033" "2 selected")
             check.screen\step("\033m" "Выделения")
             check.screen\step("\033[15~" "Group  COPY")
@@ -81,20 +81,22 @@ CollectionCheck:
             attempt :int 0
             while: attempt < 2 && check.terminal\failed() = 0
                 check.screen\step("\033[F\033[2~\033[H\033[B\r" "keep")
-                check.screen\step("\033m" "Копировать сюда")
-                check.screen\step("\033[B\033[B\033[B\r" "Group  COPY")
+                check.screen\step("\033m" "F5  Копировать в другую панель")
+                check.screen\step("\033[B\033[B\r" "Group  COPY")
                 if: attempt
                     check.screen\step("y" "R Retry")
                     check.line\lacks(0 "S Skip")
-                    if: check.terminal\failed() = 0 && c.rename("Left/tree/single" "Left/tree/previous") != 0
-                        PseudoTerminal.failure\report("Cannot move the earlier copy" "Left/tree/single")
+                    if: check.terminal\failed() = 0 && c.rename("Right/single" "Right/previous") != 0
+                        PseudoTerminal.failure\report("Cannot move the earlier copy" "Right/single")
                     check.screen\step("r" "Done")
                 else:
                     check.screen\step("y" "Done")
-                if: check.terminal\failed() = 0 && Panels.file\same("Left/tree/single" "alone") = 0
-                    PseudoTerminal.failure\report("Copy into the same panel failed" "Left/tree/single")
+                if: check.terminal\failed() = 0 && Panels.file\same("Right/single" "alone") = 0
+                    PseudoTerminal.failure\report("Copy to the other panel failed" "Right/single")
                 check.screen\step("\033[H\r" "single")
                 attempt += 1
+            if: check.terminal\failed() = 0 && c.unlink("Right/single") != 0
+                PseudoTerminal.failure\report("Cannot clear the destination before moving" "Right/single")
             check.screen\step("\033[F\033[2~\033[17~" "Group  MOVE")
             check.screen\step("y" "Done")
             if: check.terminal\failed() = 0 && (c.access("Left/single" c.F_OK) = 0 || Panels.file\same("Right/single" "alone") = 0)

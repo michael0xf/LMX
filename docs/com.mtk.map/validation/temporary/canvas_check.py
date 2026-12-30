@@ -161,20 +161,20 @@ def tools(e, root):
         assert app.page.title == 'Пример' and 'never-run' not in str(app.page.raw)
         turn('ESC')
         choose('CALC')
-        for char in '0.1+0.2':
+        for char in '0.1 + 0.2':
             turn(char)
         turn('ENTER')
-        assert app.page.title == 'Результат' and app.page.current.caption == '0.3'
+        assert app.page.title == 'Результат' and app.page.current.caption == '0.30'
         turn('ENTER')
-        assert app.console.text == '0.3'
+        assert app.console.text == '0.30'
         choose('CONTINUE')
-        assert app.page.editor.text == '0.3'
-        turn('+')
-        turn('2')
+        assert app.page.editor.text == '0.30'
+        for char in ' + 2':
+            turn(char)
         turn('ENTER')
-        assert app.page.current.caption == '2.3'
+        assert app.page.current.caption == '2.30'
         choose('CORRECT')
-        assert app.page.editor.text == '0.3+2'
+        assert app.page.editor.text == '0.30 + 2'
         app.visit(0)
         turn('APPS')
         assert choose('PLAYER')['panels'][side]['media'] == 'FOLDER'
@@ -184,6 +184,29 @@ def tools(e, root):
         assert app.pages[1-side] is other
         app.visit(0)
     print('Applications, two sides, launcher icons, calculator continuation and audio directory OK')
+
+
+def commands(e, root):
+    session = Session(e, root)
+    session.update(dict(width=1200, height=64, screenWidth=1200, screenHeight=900))
+    app = session.app
+
+    def command(line):
+        app.visit(0)
+        app.console.text = line
+        app.console.pos = len(line)
+        app.command()
+        return app.page
+
+    assert command('go: "2"').focus == 1
+    assert command('menu: "FILES"').title == 'Файлы'
+    assert command('application: "CALC"').title == 'Калькулятор'
+    assert command('command: "F9"').title == 'Меню'
+    assert e.legacy(8, 'a :int 12', 0) == '12.00'
+    assert e.legacy(8, 'a :int 40', 1) == '40.00'
+    assert e.legacy(8, 'a + 2', 0) == '14.00'
+    assert e.legacy(8, 'a + 2', 1) == '42.00'
+    print('LMX commands and panel-local calculator variables OK')
 
 
 def screens(e, root):
@@ -243,6 +266,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
     with Engine(sys.argv[1]) as engine:
-        for test in (window_check, source_view, tools, screens):
+        for test in (window_check, source_view, tools, screens, commands):
             with tempfile.TemporaryDirectory() as tmp:
                 test(engine, Path(tmp))

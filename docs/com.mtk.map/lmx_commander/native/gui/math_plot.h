@@ -10,14 +10,14 @@ void nc_math_close(void) {
     if (nc_plot) SDL_DestroySurface(nc_plot);
     nc_plot=NULL;
 }
-int nc_math_begin(int left,int refresh) {
-    int width=ui.px-left*ui.cw, height=(ui.rows-3)*ui.ch;
+int nc_math_begin(int x,int y,int w,int h,int left,int refresh) {
+    int width=(w-left)*ui.cw, height=(h-3)*ui.ch;
     int side=width<height?width:height;
     if (side<2 || !ui.canvas) {
         nc_math_close();
         return -1;
     }
-    SDL_Rect dst={left*ui.cw+(width-side)/2,ui.ch+(height-side)/2,side,side};
+    SDL_Rect dst={(x+left)*ui.cw+(width-side)/2,(y+1)*ui.ch+(height-side)/2,side,side};
     nc_plot_dst=dst;
     if (!nc_plot || nc_plot->w!=side) {
         nc_math_close();

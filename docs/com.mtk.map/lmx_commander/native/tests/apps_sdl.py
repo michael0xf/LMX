@@ -68,16 +68,31 @@ def run(exe, root):
         ui.wait('Left.txt', 10)
         for side in (0, 1):
             if side:
-                ui.event('Tab')
+                ui.event('Ctrl+Tab')
                 tap(ui, 'Applications')
             else:
                 ui.event('Alt+Y')
-            frame = ui.wait('Калькулятор', 5)
+            frame = ui.wait('Base64.link', 5)
+            directory = root / '.lmx/app'
+            calculator = directory / 'Калькулятор.link'
+            if side:
+                assert not calculator.exists(), "Moved shortcut was re-created"
+                assert (directory / 'Moved.link').read_text() == 'application: "CALC"\n'
+            else:
+                assert calculator.read_text() == 'application: "CALC"\n'
+                calculator.rename(directory / 'Moved.link')
+            icons = directory / 'applications'
+            assert [p.name for p in icons.iterdir()] == ['Example.link']
+            source = data / 'applications/sample.desktop'
+            assert (icons / 'Example.link').read_text() == f'desktop: "{source}"\n'
             assert ('Left.txt' in frame) == bool(side) and ('Right.txt' in frame) != bool(side), frame
-            ui.event('End')
-            frame = ui.wait('Example', 5)
+            ui.event('Home')
+            ui.event('Down')
+            ui.event('Return')
+            frame = ui.wait('Example.link', 5)
             assert frame.count('Example') == 1 and '[sample]' not in frame, frame
             check_icon(ui, side)
+            ui.event('Down')
             ui.event('Return')
             card = ui.wait('sample.desktop', 5)
             assert 'Enter Запустить' not in card, card

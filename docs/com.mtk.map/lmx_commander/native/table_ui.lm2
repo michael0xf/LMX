@@ -1786,10 +1786,12 @@ NcTable:
                     s\linkAt := k
                     return: mouse\select(p x y)
                 if: s\mode = 0 || s\mode = 4
-                    if: y = NcConsole\device\height() - 1
+                    if: y = NcConsole\device\height() - 1 || (c.nc_app_graphics && y = p\outerY + p\outerH - 1)
                         if: v\selected || s\mode = 4
                             return: 1
                         slot :int x * 9 / NcConsole\device\width()
+                        if: c.nc_app_graphics
+                            slot := (x - p\x) * 9 / p\w
                         if: slot = 8
                             return: keys\press(p other 27)
                         return: keys\press(p other (1002 + slot))

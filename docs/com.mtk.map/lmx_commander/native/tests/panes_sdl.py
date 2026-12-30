@@ -17,7 +17,7 @@ def pair(ui, left, right):
 
 
 def start(ui):
-    ui.event('text pty cat')
+    ui.event('text terminal: "cat"')
     ui.event('Return')
 
 
@@ -52,10 +52,9 @@ def geometry(exe):
             tap(ui, 'Right')
             ui.event('End')
             frame = ui.wait('Обновить   Ctrl+R', 5)
-            assert '8 / 8' in frame and 'Right > Панель' in frame, frame
+            assert '13 / 13' in frame and 'Right > Панель' in frame, frame
             # Refresh now ends the menu. Select the terminal by its label.
             tap(ui, 'Терминал   Ctrl+O')
-            ui.event('Return')
             frame = ui.wait('Terminal   Ctrl+O', 5)
             assert 'Left.txt' in frame and 'Right.txt' not in frame
             ui.send('echo pane-log\r')
@@ -64,27 +63,28 @@ def geometry(exe):
             box, cols, rows, cw, ch = bounds(ui)
             height = (rows - 3) * ch
             assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
-            ui.event('divider 28')
-            box, *_ = bounds(ui)
-            assert box == (28*cw, 2*ch + height//2, (cols - 29)*cw, height//2), box
+            ui.event('resize 880 620')
+            box, cols, rows, cw, ch = bounds(ui)
+            height = (rows - 3) * ch
+            assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
             ui.event('Ctrl+O')
             assert not keycaps(ui) and 'Right.txt' in ui.frame()
 
-            ui.event('Tab')
+            ui.event('Ctrl+Tab')
             ui.event('Ctrl+O')
             frame = ui.wait('pane-log', 5)
             assert 'Right.txt' in frame and 'Left.txt' not in frame
             ui.event('portrait')
             ui.wait('Bottom', 5)
-            tap(ui, '3 Expand')
-            ui.wait('Restore', 5)
+            tap(ui, '[+]')
+            ui.wait('[−]', 5)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            width, half = cols*cw, (rows - 4)*ch//2
-            assert box == (0, 2*ch + half, width, half), box
+            width, half = cols*cw, rows*ch//2
+            assert box == (0, half, width, half), box
             assert 'Right.txt' not in ui.frame()
             press(ui, '⇄')
-            assert bounds(ui)[0] == (0, 2*ch, width, half)
+            assert bounds(ui)[0] == (0, 0, width, half)
             press(ui, '⇄')
             tap(ui, '[Kbd]')
             assert not keycaps(ui) and 'Right.txt' not in ui.frame()
@@ -92,20 +92,23 @@ def geometry(exe):
             ui.wait('Right.txt', 5)
             ui.event('Alt+K')
             # The top pane is now shallow. The keys sit beside the log.
-            short = bounds(ui)[0]
-            assert short[0] == width//2 and short[2] == width//2, short
-            ui.event('divider 20')
-            assert bounds(ui)[0] == (0, 12*ch, width, 10*ch)
-            # Drag through a gap below the bottom row of keys.
-            ui.event('divider 27')
-            assert bounds(ui)[0] == (0, 2*ch + 27*ch//2, width, 27*ch//2)
+            ui.event('resize 620 640')
+            short, cols, rows, cw, ch = bounds(ui)
+            width = cols*cw
+            assert short == (width//2, 2*ch, width//2, (rows - 4)//2*ch), short
+            # On a taller screen both outer panels remain equal. The
+            # keyboard now occupies the lower half of the top panel.
+            ui.event('resize 540 1280')
+            box, cols, rows, cw, ch = bounds(ui)
+            half = (rows - 4)//2*ch//2
+            assert box == (0, 2*ch + half, cols*cw, half), box
             assert 'Right.txt' in ui.frame()
             tap(ui, '[Kbd]')
             ui.event('Ctrl+O')
             assert 'Right.txt' in ui.wait('Left.txt', 5)
         finally:
             ui.close()
-    print('PASS SDL terminal menu, command log, half-pane bounds, divider, rotation and fullscreen')
+    print('PASS SDL terminal menu, command log, equal halves, resize, rotation and fullscreen')
 
 
 def exercise(exe):
@@ -184,7 +187,7 @@ def exercise(exe):
             ui.event('Ctrl+D')
             frame = ui.wait('Left.txt', 5)
             assert frame.count('one') == 2, frame
-            ui.event('Tab')
+            ui.event('Ctrl+Tab')
             ui.send('last\r')
             ui.wait('last', 5, occurrences=2)
 

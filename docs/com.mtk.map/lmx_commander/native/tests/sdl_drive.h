@@ -173,6 +173,7 @@ static void nc_test_drive(void) {
                 nc_window_ink(&sample,2).bg==0x654321,"Commander palette and independent child terminal colours");
         }
         nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Applications"),"landscape");
+        nc_test_assert(!ui.stacked && ui.divider==ui.cols/2,"equal horizontal panels");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");
         nc_test_key(SDLK_F9,0); break;
     case 2:
@@ -223,7 +224,9 @@ static void nc_test_drive(void) {
         nc_test_assert(SDL_SaveBMP(ui.canvas,"portrait.bmp"),"portrait snapshot");
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
         e.button.x=2; e.button.y=3;
-        nc_test_assert(SDL_PushEvent(&e),"click"); break;
+        nc_test_assert(SDL_PushEvent(&e),"press panel menu");
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP;
+        nc_test_assert(SDL_PushEvent(&e),"release panel menu"); break;
     case 10:
         nc_test_assert(nc_test_has("Сортировка"),"panel menu");
         nc_test_key(SDLK_ESCAPE,0); break;
@@ -233,16 +236,17 @@ static void nc_test_drive(void) {
         e.button.x=80; e.button.y=(ui.divider+1.5f)*ui.ch*ui.logicalH/ui.py;
         nc_test_assert(SDL_PushEvent(&e),"start divider"); break;
     case 12:
-        nc_test_assert(ui.drag,"capture divider");
+        nc_test_assert(ui.divider==(ui.rows-4)/2,"equal vertical panels");
         e.type=SDL_EVENT_MOUSE_MOTION; e.motion.x=80; e.motion.y=ui.logicalH/3;
+        e.motion.state=SDL_BUTTON_LMASK;
         nc_test_assert(SDL_PushEvent(&e),"move divider"); break;
     case 13:
-        nc_test_assert(ui.split<450 && ui.divider<ui.total/2,"adjust divider");
+        nc_test_assert(ui.stacked && ui.divider==(ui.rows-4)/2,"fixed divider while dragging");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
         nc_test_assert(SDL_PushEvent(&e),"release divider"); break;
     case 14:
-        nc_test_assert(!ui.drag,"release");
-        puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, mouse, divider");
+        nc_test_assert(ui.stacked && ui.divider==(ui.rows-4)/2,"fixed divider after release");
+        puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, mouse, fixed halves");
         nc_test_key(SDLK_F10,0); break;
     default: nc_test_assert(0,"F10");
     }

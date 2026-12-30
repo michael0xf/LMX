@@ -11,15 +11,22 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
 #if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned char attrs;
     unsigned short appIcon;
+    unsigned pill,caption;
     unsigned fg,bg;
 #endif
     int trail;
 } NcCell;
 typedef struct { int x,y,w,h,active,firstRow,focusRow,files; } NcPaneRect;
+typedef struct { int x,y,w,h,first,lines,widest,role,focus; } NcPill;
+typedef struct { int pos,w,h; unsigned text,detail; } NcCaption;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2];
     int paneCount;
+    NcPill *pills;
+    unsigned pillCount,pillRoom;
+    NcCaption *captions;
+    unsigned captionCount,captionRoom;
     unsigned long long serial;
     int imageX,imageY,imageWidth,imageHeight,keypad;
 #endif
@@ -32,6 +39,10 @@ static NcFrame nc_frame;
 static int nc_plain;
 
 static void nc_frame_close(void) {
+#if defined(NC_GUI) || defined(NC_MIRROR)
+    free(nc_frame.pills);
+    free(nc_frame.captions);
+#endif
     free(nc_frame.cells);
     free(nc_frame.text);
     memset(&nc_frame,0,sizeof nc_frame);
@@ -49,6 +60,7 @@ static void nc_frame_begin(int w,int h,int light) {
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
+    f->pillCount=f->captionCount=0;
     ++f->serial;
 #endif
     f->cols=w; f->rows=h; f->light=light;
@@ -57,6 +69,27 @@ static void nc_frame_begin(int w,int h,int light) {
     for (size_t i=0;i<n;++i) f->cells[i]=(NcCell){0,0,1,40};
     f->failed=0;
 }
+/* Each glyph stays in the ordinary text frame for copying, TTY output
+   and accessibility. A later overlay clears the covered cells' IDs. */
+#ifdef NC_GUI
+static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int widest,int ink) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
+    if (f->pillCount==f->pillRoom) {
+        if (f->pillRoom>=4194304U) return;
+        unsigned room=f->pillRoom?f->pillRoom*2:64;
+        NcPill *next=realloc(f->pills,room*sizeof *next);
+        if (!next) return;
+        f->pills=next;
+        f->pillRoom=room;
+    }
+    f->pills[f->pillCount++]=(NcPill){x,y,w,h,first,lines,widest,ink%100,ink>=100};
+    for (int i=0;i<h;i++)
+        for (int j=0;j<w;j++) f->cells[(y+i)*f->cols+x+j].pill=f->pillCount;
+}
+#else
+#define nc_frame_pill(x,y,w,h,first,lines,widest,ink) ((void)0)
+#endif
 static inline void nc_frame_ink(int role) { nc_frame.role=role; }
 /* Mark the cells that actually show a history label. The token travels
    with the title when SDL lifts it and is cleared by any later repaint.
@@ -75,6 +108,45 @@ static inline int nc_frame_trail_at(int x,int y) {
 }
 #ifdef NC_GUI
 #define nc_app_graphics 1
+/* Keep a full copy separate from the clipped terminal cells. A repaint may
+   outlive the source directory. An overlay invalidates the covered cells. */
+static inline void nc_caption(int y,int x,int w,int h,const char *text,const char *detail) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || w<1 || h<1 || w>f->cols-x || h>f->rows-y || !text) return;
+    if (f->captionCount==f->captionRoom) {
+        if (f->captionRoom>=4194304U) return;
+        unsigned room=f->captionRoom?f->captionRoom*2:64;
+        NcCaption *items=realloc(f->captions,room*sizeof *items);
+        if (!items) return;
+        f->captions=items; f->captionRoom=room;
+    }
+    size_t len=strlen(text)+1,extra=detail?strlen(detail)+1:0;
+    size_t need=f->used+len+extra;
+    if (need>64u*1024*1024) return;
+    if (need>f->room) {
+        size_t room=f->room?f->room*2:8192;
+        if (room<need) room=need;
+        char *next=realloc(f->text,room);
+        if (!next) return;
+        f->text=next; f->room=room;
+    }
+    int pos=y*f->cols+x;
+    unsigned off=(unsigned)f->used;
+    memcpy(f->text+off,text,len);
+    if (extra) memcpy(f->text+off+len,detail,extra);
+    f->used=need;
+    f->captions[f->captionCount++]=(NcCaption){pos,w,h,off,extra?off+(unsigned)len:0};
+    for (int i=0;i<h;i++) for (int j=0;j<w;j++)
+        f->cells[pos+i*f->cols+j].caption=f->captionCount;
+}
+int nc_gui_cached_icon(NcFrame *f,int y,int x,const char *path);
+static inline int nc_cached_icon(int y,int x,const char *path) {
+    return nc_gui_cached_icon(&nc_frame,y,x,path);
+}
+void nc_gui_builtin_icon(NcFrame *f,int y,int x,const char *key);
+static inline void nc_builtin_icon(int y,int x,const char *key) {
+    nc_gui_builtin_icon(&nc_frame,y,x,key);
+}
 int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char *name);
 void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder);
 void nc_app_png(const char *data,size_t size);
@@ -86,6 +158,9 @@ static inline void nc_file_icon(int y,int x,int width,const char *path,int folde
 }
 #else
 #define nc_app_graphics 0
+#define nc_caption(y,x,w,h,text,detail) ((void)0)
+#define nc_cached_icon(y,x,path) 0
+#define nc_builtin_icon(y,x,key) ((void)0)
 #define nc_app_icon(y,x,width,path,name) 1
 #define nc_app_png(data,size) ((void)0)
 #define nc_file_icon(y,x,width,path,folder) ((void)0)
@@ -207,8 +282,7 @@ static NcInk nc_ink(int role,int light) {
 #include "gui/port_vterm.h"
 #include "gui/port_sdl.h"
 #else
-#define nc_start_at(i,n,s) ((i)*((n)/2))
-#define nc_part_size(i,n,s) ((n)/2-!(s))
+#define nc_panel_grid(stacked,edge) ((void)0)
 #ifdef NC_COMPARE
 #include "tests/compare_frame.h"
 #else

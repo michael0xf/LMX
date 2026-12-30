@@ -21,6 +21,7 @@ NcCalculator:
             NcWindow.listing\close(p)
             p\saved := p\focus
             p\oldTop := p\top
+            p\calcButton := 0
             p\mode := 14
             p\count := 0
             p\focus := -1
@@ -29,7 +30,13 @@ NcCalculator:
             NcWindow.trail\visit(p "CALC")
             return: 1
         draw:
-            return: surface\place(p -1 -1)
+            surface\place(p -1 -1)
+            p\calcCount := p\calcWalk
+            if: p\calcButton > p\calcCount
+                p\calcButton := 0
+            if: p\calcButton > 0 && p = NcWindow.side\get(NcWindow\State\side)
+                NcWindow\State\caretY := -1
+            return: 1
         close:
             NcEval\variables\close(p)
             if: p\calcResults != 0
@@ -42,12 +49,10 @@ NcCalculator:
             c.free(p\calcFile)
             p\calcFile := 0
             c.free(p\calcError)
-            c.free(p\formula)
             c.free(p\answer)
             p\calcResults := 0
             p\calcLine := 0
             p\calcError := 0
-            p\formula := 0
             p\answer := 0
             p\calcSuffix := 0
             return: 1
@@ -57,6 +62,7 @@ NcCalculator:
             p\calcVarsTop := 0
             p\calcFileMode := 0
             p\calcMessage := 0
+            p\calcClear := 0
             p\focus := -1
             return: 1
         evaluate:
@@ -79,24 +85,19 @@ NcCalculator:
             delim :char text[end]
             text[end] := 0
             status :int NcEval\line\run(p (text + first) @out[0])
-            expression :@char c.strdup(text + first)
             text[end] := delim
             if: status != 0
-                c.free(expression)
                 p\calcError := c.strdup(@out[0])
                 return: 1
             value :@char c.strdup(@out[0])
             result :@char c.strdup(@out[0])
-            if: expression = 0 || value = 0 || result = 0
-                c.free(expression)
+            if: value = 0 || result = 0
                 c.free(value)
                 c.free(result)
                 NcWindow\State\note := "Недостаточно памяти"
                 return: 1
-            c.free(p\formula)
             c.free(p\answer)
             c.free(p\calcResults[row])
-            p\formula := expression
             p\answer := value
             p\calcResults[row] := result
             # Enter advances the caret, but the result belongs to the
@@ -144,25 +145,96 @@ NcCalculator:
             row :int bounds\read(p @first @end)
             suffix :int p\calcSuffix
             at :@char line + (n - suffix)
-            if: text[0] = 10
+            # Pasted line breaks split the editor buffer without evaluating it.
+            added :int 0
+            scan :@char c.strchr(text 10)
+            while: scan != 0
+                added += 1
+                scan := c.strchr(scan + 1 10)
+            if: added
                 count :int row + 1
                 rest :@char line + end
                 while: rest[0] != 0
                     if: rest[0] = 10
                         count += 1
                     rest += 1
-                if: count >= 4096
+                if: count + added > 4096
                     NcWindow\State\note := "Поле заполнено"
                     return: 1
                 while: count > row + 1
-                    p\calcResults[count] := p\calcResults[count - 1]
                     count -= 1
-                p\calcResults[row + 1] := 0
+                    p\calcResults[count + added] := p\calcResults[count]
+                while: added > 0
+                    p\calcResults[row + added] := 0
+                    added -= 1
             c.free(p\calcResults[row])
             p\calcResults[row] := 0
             c.memmove(at + add at (cast: (size_t) (suffix + 1)))
             c.memcpy(at text (cast: (size_t) add))
             return: panel\reset(p)
+    # Current-line actions from the ClearShell input area. Only the source
+    # goes to the clipboard. Output annotations are never pasted as input.
+    edit:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        run:
+            text :@char p\calcLine
+            if: k = 21
+                if: p\calcClear = 0
+                    panel\reset(p)
+                    p\calcClear := 1
+                    return: 1
+                i :int 0
+                while: i < 4096
+                    c.free(p\calcResults[i])
+                    p\calcResults[i] := 0
+                    i += 1
+                c.free(p\answer)
+                p\answer := 0
+                text[0] := 0
+                p\calcSuffix := 0
+                return: panel\reset(p)
+            if: k = 22
+                data :@char c.nc_control_paste()
+                if: data = 0 || data[0] = 0
+                    NcWindow\State\note := "Буфер обмена пуст"
+                else:
+                    input\insert(p data)
+                c.free(data)
+                return: 1
+            first :int 0
+            end :int 0
+            row :int bounds\read(p @first @end)
+            if: k = 3
+                if: first = end && first > 0
+                    end := first - 1
+                    first := end
+                    while: first > 0 && text[first - 1] != 10
+                        first -= 1
+                last :char text[end]
+                text[end] := 0
+                c.nc_table_publish(text + first)
+                text[end] := last
+                NcWindow\State\note := "Строка скопирована"
+                return: 1
+            if: k = 4
+                c.free(p\calcResults[row])
+                p\calcResults[row] := 0
+                if: text[end] = 10
+                    end += 1
+                    while: row < 4095
+                        p\calcResults[row] := p\calcResults[row + 1]
+                        row += 1
+                    p\calcResults[row] := 0
+                else:
+                    if: first > 0
+                        first -= 1
+                tail :size_t c.strlen(text + end)
+                p\calcSuffix := (cast: (int) tail)
+                c.memmove(text + first text + end tail + 1U)
+                return: panel\reset(p)
+            return: 0
     # The name is relative to the panel's own working directory. F2
     # saves a new set and F3 replaces the current set after validation.
     group:
@@ -204,6 +276,49 @@ NcCalculator:
                 p\calcMessage := 0
                 p\calcFileSuffix := NcWindow.inputLine\edit(p\calcFile p\calcFileSuffix k)
             return: 1
+    # Traverse exactly the controls that fit on this frame, in reading
+    # order. The editor is stop 0. Return 0 at either end to the host.
+    tab:
+        p :@NcWindow.Page
+        direction :int
+        return: int
+        enter:
+            p\calcButton := 0
+            if: direction < 0
+                p\calcButton := p\calcCount
+            return: 1
+        step:
+            next :int p\calcButton + direction
+            if: next < 0 || next > p\calcCount
+                p\calcButton := 0
+                return: 0
+            p\calcButton := next
+            return: 1
+    # Mouse, keyboard and paint share layout and action dispatch. A negative
+    # row with a nonnegative column requests the focused button's action.
+    button:
+        p :@NcWindow.Page
+        left :int
+        top :int
+        width :int
+        height :int
+        ink :int
+        label :@char
+        x :int
+        y :int
+        return: int
+        place:
+            if: width < 1 || height < 1
+                return: 0
+            p\calcWalk += 1
+            if: x >= 0 && y < 0
+                if: p\calcButton != p\calcWalk
+                    return: 0
+                p\calcButton := 0
+                return: 1
+            if: p\calcButton = p\calcWalk && p = NcWindow.side\get(NcWindow\State\side)
+                ink += 100
+            return: NcControls.pill\place(left top width height ink label x y)
     filePrompt:
         p :@NcWindow.Page
         top :int
@@ -234,9 +349,9 @@ NcCalculator:
                     return: 1
             if: bottom > row + 1
                 half :int width / 2
-                if: NcControls.tile\place(left bottom half 1 31 "Enter OK" x y)
+                if: button\place(p left bottom half 1 31 "Enter OK" x y)
                     return: group\handle(p 13)
-                if: NcControls.tile\place((left + half) bottom (width - half) 1 32 "Esc Back" x y)
+                if: button\place(p (left + half) bottom (width - half) 1 32 "Esc Back" x y)
                     return: group\handle(p 27)
             return: 1
     key:
@@ -244,6 +359,18 @@ NcCalculator:
         k :int
         return: int
         handle:
+            if: k = 9
+                return: tab\step(p 1)
+            if: k = 1111
+                return: tab\step(p -1)
+            if: k = 1511
+                return: 0
+            if: p\calcButton
+                if: k = 13
+                    return: surface\place(p 0 -1)
+                p\calcButton := 0
+                if: k = 27
+                    return: 1
             if: p\calcVarsTop > 0
                 if: group\handle(p k)
                     return: 1
@@ -256,6 +383,14 @@ NcCalculator:
                     return: 1
                 if: k = 27 || k = 13
                     return: panel\reset(p)
+            if: p\calcClear
+                if: k = 13 || k = 21
+                    return: edit\run(p 21)
+                if: k = 27
+                    return: panel\reset(p)
+                p\calcClear := 0
+            if: k = 4 || k = 21 || (c.nc_app_graphics && (k = 3 || k = 22))
+                return: edit\run(p k)
             if: k = 13
                 return: panel\evaluate(p)
             if: k = 2000
@@ -323,6 +458,7 @@ NcCalculator:
         y :int
         return: int
         click:
+            p\calcButton := 0
             return: surface\place(p x y)
     action:
         p :@NcWindow.Page
@@ -339,11 +475,7 @@ NcCalculator:
                 return: input\insert(p "\n")
             if: c.strcmp(label "Eval") = 0
                 return: key\handle(p 13)
-            if: c.strcmp(label "Edit") = 0
-                if: p\formula != 0
-                    return: input\insert(p p\formula)
-                return: 1
-            if: c.strcmp(label "Ans") = 0
+            if: c.strcmp(label "Result") = 0
                 if: p\answer != 0
                     return: input\insert(p p\answer)
                 return: 1
@@ -368,13 +500,13 @@ NcCalculator:
                 panel\reset(p)
                 NcEval\variables\clear(p)
                 return: 1
-            if: c.strcmp(label "␣") = 0
+            if: c.strcmp(label "Space") = 0
                 return: input\insert(p " ")
             if: c.strcmp(label "√") = 0
                 return: input\insert(p "sqrt(")
-            if: c.strcmp(label "^") = 0
+            if: c.strcmp(label "**") = 0
                 return: input\insert(p " ** ")
-            if: c.strcmp(label "=") = 0
+            if: c.strcmp(label ":=") = 0
                 return: input\insert(p " := ")
             if: c.strcmp(label "sin") = 0
                 return: input\insert(p "sin(")
@@ -397,8 +529,7 @@ NcCalculator:
                 c.snprintf(@operatorText[0] 8U " %s " label)
                 return: input\insert(p @operatorText[0])
             return: input\insert(p label)
-    # Longer captions take wider buttons. Split Show/Clear variables over
-    # two rows if a complete one-line label would cross the next button.
+    # Keep the ClearShell row order, allowing space for LMX operators.
     strip:
         p :@NcWindow.Page
         top :int
@@ -423,15 +554,20 @@ NcCalculator:
                 spans := "1111111112"
                 slots := 11
             if: row = 3
-                names := "* 0 # . = ^ √ Show Clear"
+                names := "* 0 # . := ** √ Show Clear"
                 colors := "111000105"
                 spans := "111111133"
                 slots := 13
             if: row = 4
-                names := "Edit Ans Eval ␣ ↩"
-                colors := "54013"
-                spans := "22311"
-            gap :int p\w >= 45
+                names := "Eval Space ↩"
+                colors := "013"
+                spans := "432"
+                if: p\answer != 0
+                    names := "Result Eval Space ↩"
+                    colors := "4013"
+                    spans := "3322"
+                    slots := 10
+            gap :int p\w >= 52
             left :int p\x + 1
             available :int p\w - 2 + gap
             slot :int 0
@@ -449,6 +585,12 @@ NcCalculator:
                 start :int left + slot * available / slots
                 slot += spans[index] - '0'
                 width :int left + slot * available / slots - start - gap
+                # A fractional grid cell must not inflate some circles by a
+                # full character. Use a common diameter for each row.
+                if: spans[index] = '1'
+                    sizeX :int available / slots - gap
+                    start += (width - sizeX) / 2
+                    width := sizeX
                 ink :int 30 + (colors[index] - '0')
                 label :@char @word[0]
                 if: row = 0 && index = 6 && width < 9
@@ -461,29 +603,43 @@ NcCalculator:
                         if: row = 2
                             label := "R20"
                 if: row = 4
-                    if: index = 0 && width < 4
-                        label := "↑"
-                    if: index = 2 && width >= 9
+                    if: c.strcmp(label "Result") = 0 && width < 6
+                        label := "Ans"
+                    if: c.strcmp(label "Space") = 0 && width < 5
+                        label := "␣"
+                    if: c.strcmp(label "Eval") = 0 && width >= 9
                         label := "Eval line"
-                    if: index < 2 && p\formula = 0
-                        ink := 36
-                split :int 0
                 if: row = 3 && index >= 7
                     if: width >= 15
                         label := "Show variables"
                         if: index = 8
                             label := "Clear variables"
                     else:
-                        split := height >= 2 && width >= 9
-                if: split && x < 0
-                    NcControls.tile\place(start top width 1 ink label x y)
-                    NcControls.tile\place(start (top + 1) width 1 ink "variables" x y)
-                    if: height > 2
-                        NcControls.tile\place(start (top + 2) width (height - 2) ink "" x y)
-                else:
-                    if: NcControls.tile\place(start top width height ink label x y)
-                        return: action\run(p @word[0])
+                        if: height >= 2 && width >= 9
+                            label := "Show\nvariables"
+                            if: index = 8
+                                label := "Clear\nvariables"
+                if: button\place(p start top width height ink label x y)
+                    return: action\run(p @word[0])
                 index += 1
+            return: 0
+    editBar:
+        p :@NcWindow.Page
+        top :int
+        x :int
+        y :int
+        return: int
+        place:
+            quarter :int (p\w - 2) / 4
+            left :int p\x + 1
+            if: button\place(p left top quarter 1 31 "^C Copy line" x y)
+                return: edit\run(p 3)
+            if: button\place(p (left + quarter) top quarter 1 32 "^V Paste" x y)
+                return: edit\run(p 22)
+            if: button\place(p (left + quarter * 2) top quarter 1 33 "^D Del line" x y)
+                return: edit\run(p 4)
+            if: button\place(p (left + quarter * 3) top (p\w - 2 - quarter * 3) 1 35 "^U Clear" x y)
+                return: edit\run(p 21)
             return: 0
     # Show a complete answer below the editor if it does not fit inline.
     # After Enter this is the preceding row, even when the next row has
@@ -531,7 +687,7 @@ NcCalculator:
                 used :int NcControls.paragraph\draw(extra -1 top width (rows - 1) 3)
                 rows -= used
                 if: x < 0
-                    NcConsole.line\put(top + rows (left - 2) 2 3 "= ")
+                    NcConsole.line\put(top + rows (left - 2) 2 3 "# ")
                     NcControls.paragraph\draw(extra left (top + rows) width used 3)
                 else:
                     if: y >= top + rows
@@ -567,7 +723,7 @@ NcCalculator:
                     if: value != 0
                         col :int NcConsole.measure\length(text + first)
                         if: col + 3 + NcConsole.measure\length(value) <= width
-                            NcConsole.line\put(top + i (left + col) 3 3 " = ")
+                            NcConsole.line\put(top + i (left + col) 3 3 " # ")
                             NcConsole.line\put(top + i (left + col + 3) (width - col - 3) 3 value)
                 else:
                     if: y = top + i || (end = n && y > top + i)
@@ -587,6 +743,7 @@ NcCalculator:
         y :int
         return: int
         place:
+            p\calcWalk := 0
             paint :int x < 0
             if: paint
                 NcWindow.heading\paint(p p\caption (p = NcWindow.side\get(NcWindow\State\side)))
@@ -608,18 +765,48 @@ NcCalculator:
             stripTop :int bottom - 1
             if: full
                 stripTop := bottom - (5 * height + 4 * gap)
+            edits :int c.nc_app_graphics && p\w >= 50 && room >= 22 && p\calcVarsTop = 0
+            if: edits
+                stripTop -= 1 + gap
             if: room <= 2
                 stripTop := bottom
-            rows :int stripTop - margin - top
+            editorEnd :int stripTop
+            if: p\padY
+                # Keep the editor, status and caret fixed across layout changes.
+                room := bottom + 1 - p\padY
+                bottom := p\padY - 1
+                editorEnd := bottom
+                stripTop := p\padY
+                full := p\w >= 35 && room >= 5
+                edits := full && p\w >= 50 && room >= 7 && p\calcVarsTop = 0
+                gap := room >= 9 + 2 * edits
+                height := (room - 4 * gap - edits * (1 + gap)) / 5
+                if: full
+                    stripTop += (room - 5 * height - 4 * gap - edits * (1 + gap)) / 2
+                else:
+                    stripTop += room / 2
+                if: NcKeyPanel\State\page = p
+                    full := 0
+                    edits := 0
+                    stripTop := bottom
+                    p\calcButton := 0
+                if: top + margin >= editorEnd
+                    margin := 0
+            rows :int editorEnd - margin - top
             message :@char p\calcError
             if: p\calcFileMode != 0
                 return: filePrompt\place(p top bottom x y)
             if: p\calcVarsTop > 0 && message != 0
                 if: rows > 1 && p\w >= 23
                     half :int (p\w - 2) / 2
-                    if: NcControls.tile\place((p\x + 1) top half 1 31 "F2 Save .var" x y)
+                    save :@char "F2 Save .var"
+                    load :@char "F3 Load .var"
+                    if: half < 13
+                        save := "F2 Save"
+                        load := "F3 Load"
+                    if: button\place(p (p\x + 1) top half 1 31 save x y)
                         return: group\handle(p 1002)
-                    if: NcControls.tile\place((p\x + 2 + half) top (p\w - half - 3) 1 32 "F3 Load .var" x y)
+                    if: button\place(p (p\x + 2 + half) top (p\w - half - 3) 1 32 load x y)
                         return: group\handle(p 1003)
                     rows -= 1
                     top += 1
@@ -668,20 +855,31 @@ NcCalculator:
                         return: 1
                     stripTop += height + gap
                     row += 1
+                if: edits && editBar\place(p stripTop x y)
+                    return: 1
             else:
-                if: stripTop < bottom
-                    if: p\w >= 15
+                if: stripTop != bottom
+                    if: p\w >= 20
                         if: strip\place(p stripTop 1 4 x y)
                             return: 1
                     else:
-                        if: NcControls.tile\place(p\x + 1 stripTop p\w - 2 1 30 "Eval" x y)
+                        if: button\place(p p\x + 1 stripTop p\w - 2 1 30 "Eval" x y)
                             return: key\handle(p 13)
             if: paint && p\h >= 6
+                if: p\calcClear
+                    NcConsole.line\put(bottom p\x p\w 5 "Clear text?   Enter Confirm   Esc Cancel")
+                    return: 1
+                if: p\calcButton && p = NcWindow.side\get(NcWindow\State\side)
+                    NcConsole.line\put(bottom p\x p\w 46 "Enter Press  Tab Next  Shift+Tab Prev  Esc Input")
+                    return: 1
                 if: p\calcVarsTop > 0
                     if: p\calcMessage != 0
                         NcConsole.line\put(bottom p\x p\w 46 p\calcMessage)
                     else:
                         NcConsole.line\put(bottom p\x p\w 46 "Variables   ↑ ↓ Scroll   Esc Back")
                 else:
-                    NcConsole.line\put(bottom p\x p\w 46 "Enter Eval   ↑ ↓ Line   ↩ New line   Esc Close")
+                    hints :@char "Enter Eval   Tab Buttons   ↑ ↓ Line   Esc Close"
+                    if: NcKeyPanel\State\page = p
+                        hints := "Enter Eval   Alt+K Keypad   ↑ ↓ Line   Esc Close"
+                    NcConsole.line\put(bottom p\x p\w 46 hints)
             return: 1

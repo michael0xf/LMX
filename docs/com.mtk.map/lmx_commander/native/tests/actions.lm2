@@ -54,7 +54,7 @@ ActionsCheck:
             Panels.expect\that((c.access(dir c.F_OK) != 0) "Deletion left directory intact" dir)
             check.screen\step("printf \"LMX\\n\"\r" "[exit 0]")
             PseudoTerminal.picture\save("console.txt")
-            check.screen\step("pty cat -n\r" "cat -n")
+            check.screen\step("terminal: \"cat -n\"\r" "cat -n")
             PseudoTerminal.repeated\wait("A17\r" "A17" 2)
             PseudoTerminal.picture\save("pty.txt")
             Panels.expect\that((check.occurrences\count(0 "A17") = 2) "Expected PTY echo and numbered response" "A17")

@@ -137,7 +137,7 @@ MixaFiles:
                 builder\append(doc, key := row\id, caption := row\path, payload := row, action := port\drop)
             i += 1
         # The same action IDs as Files. The list is never flattened to paths.
-        builder\commands(doc, "CLEAR F5 HERE F6 F8 PACKAGE")
+        builder\commands(doc, "CLEAR F5 F6 F8 PACKAGE")
         if: command\unrelated
             builder\continuation(doc, port\remember(command))
         return: doc

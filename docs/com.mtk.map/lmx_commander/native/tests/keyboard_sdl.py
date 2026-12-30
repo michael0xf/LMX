@@ -240,7 +240,7 @@ def panels(ui):
     ui.wait('Bookmark saved', 5)
     ui.event('Alt+K')
     ui.wait('demo.txt', 5)
-    ui.event('Tab')
+    ui.event('Ctrl+Tab')
 
 
 def symbols(ui):
@@ -297,13 +297,26 @@ def compose(ui):
     assert '  1:2  ' in frame, frame
 
 
-def check_editor_bar(ui, lines):
+def check_editor_bar(ui):
+    # A fullscreen page keeps its own title and keyboard. Commander buttons
+    # return only in half-screen mode. Closing Kbd reveals the editor tools.
     frame = ui.frame()
-    body = frame.splitlines()[:-lines]
-    assert frame.count('F9 Run query') == frame.count('F2 Save') == frame.count('^G Find') == 1, frame
-    assert not any('F9 Run query' in row or 'F2 Save' in row or '^G Find' in row for row in body), frame
-    assert any('Edit ' in row and '  1:' in row and '[Kbd]' not in row for row in body), frame
-    assert '[Kbd]🔎↓' in frame, frame
+    assert frame.startswith('Edit ') and '  1:' in frame.splitlines()[0], frame
+    assert frame.count('[−]') == frame.count('⎗') == 1, frame
+    assert '[Kbd]🔎↓' in frame and 'F1 Help' not in frame and '[+]' not in frame, frame
+    ui.event('Alt+K')
+    frame = ui.wait('^G Find', 5)
+    assert not keycaps(ui)
+    toolbar = frame.splitlines()[-1]
+    labels = ('^G Find', 'F2 Save', 'F9 Run', 'Esc Back')
+    assert all(frame.count(label) == 1 and label in toolbar for label in labels), frame
+    assert [toolbar.index(label) for label in labels] == sorted(toolbar.index(label) for label in labels)
+    tap(ui, '^G Find')
+    ui.wait('Find text', 5)
+    ui.event('Escape')
+    ui.wait('[−]', 5)
+    ui.event('Alt+K')
+    ui.wait('[Kbd]🔎↓', 5)
 
 
 def layouts(ui):
@@ -315,11 +328,11 @@ def layouts(ui):
     press(ui, 'x', '⌫')
     ui.wait('aхвост', 5)
     tap(ui, 'F3 Expand')
-    ui.wait('F3 Restore', 5)
+    ui.wait('[−]', 5)
     wide = check_grid(ui, 2, side_block=True)
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
-    check_editor_bar(ui, 1)
-    assert ui.frame().splitlines()[-1].startswith('F9 Run query')
+    check_editor_bar(ui)
+    assert keycaps(ui) == wide
     press(ui, 'a', '←', 'Del')
     ui.wait('aхвост', 5)
     press(ui, 'x', '⌫')
@@ -350,37 +363,19 @@ def layouts(ui):
     press(ui, 'F3')
     large = check_grid(ui, 2)
     assert large[0].radius > small[0].radius
-    # The wrapped editor toolbar offsets the upper line by half a button.
-    check_editor_bar(ui, 2)
-    upper, lower = ui.frame().splitlines()[-2:]
-    ui.event('keybounds')
-    cols = int((ui.tmp / 'sdl.bounds').read_text().split()[4])
-    assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (cols // 6, cols // 2), upper
-    assert (lower.index('^G Find'), lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, cols // 3, 2 * cols // 3), lower
-    assert ui.frame().count('⎗') == 1
-    tap(ui, 'F3 Restore')
-    ui.wait('F3 Expand', 5)
-    tap(ui, '^G Find')
-    ui.wait('Find text', 5)
-    ui.event('Escape')
-    ui.wait('F3 Expand', 5)
-    assert keycaps(ui) == small and ui.frame().count('⎗') == 2
+    check_editor_bar(ui)
+    assert keycaps(ui) == large
+    tap(ui, '[−]')
+    frame = ui.wait('F3 Expand', 5)
+    assert keycaps(ui) == small and frame.count('⎗') == 2, frame
+    upper, lower = frame.splitlines()[-2:]
+    assert upper.index('F1 Help') < upper.index('F3 Expand') < upper.index('F5 Copy'), upper
+    assert lower.index('F6 RenMov') < lower.index('F8 Delete') < lower.index('F10 Quit'), lower
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     assert bmp[:2] == b'BM'
     width = int.from_bytes(bmp[18:22], 'little')
     assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
-    # Both staggered rows must have an uninterrupted cyan background,
-    # including the blank areas beyond the first and last buttons.
-    ui.event('keybounds')
-    cell = int((ui.tmp / 'sdl.bounds').read_text().split()[-1])
-    offset = int.from_bytes(bmp[10:14], 'little')
-    pixel = int.from_bytes(bmp[28:30], 'little') // 8
-    stride = (width * pixel + 3) & ~3
-    for row in (1, 2):
-        start = offset + (row * cell - 1) * stride
-        assert all(bmp[i:i+3] == bytes((0xaa, 0xaa, 0x00))
-                   for i in range(start, start + width * pixel, pixel)), row
     press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)
     # Both arrows cross a whole UTF-8 character.

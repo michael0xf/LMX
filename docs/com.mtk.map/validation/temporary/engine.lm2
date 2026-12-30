@@ -1,6 +1,15 @@
 # TEMPORARY — временная обвязка для проверки черновика Mix.
 include: "<stdio.h>"
 include: "<stdlib.h>"
+# The web adapter has no SDL dependency. Each side keeps its own state.
+NcWindow:
+    import: @layout
+    Page:
+        calcVars :@char 0
+        calcRound :int 2
+    State:
+        right :@ 0
+
 MixExercise:
     import: @layout
     tools:
@@ -46,6 +55,9 @@ MixExercise:
             if: c.mixa_selection_init(@first) != 0 || c.mixa_selection_init(@second) != 0
                 return: 8
             terminal :@c.VTerm 0
+            left :@NcWindow.Page (merge(@NcWindow.Page ()))
+            right :@NcWindow.Page (merge(@NcWindow.Page ()))
+            NcWindow\State\right := right
             rows :int 0
             cols :int 0
             cmd :int 0
@@ -146,15 +158,14 @@ MixExercise:
                         c.puts(".")
                     else:
                         if: x = 8
-                            ops :@c.MixaCalcOp (cast: (@c.MixaCalcOp) c.calloc(256U sizeof(c.MixaCalcOp)))
-                            numbers :@c.decNumber (cast: (@c.decNumber) c.calloc(257U sizeof(c.decNumber)))
-                            if: ops = 0 || numbers = 0
-                                return: 11
-                            a[0] := 0
-                            status :int MixaNovember\calculator\evaluate(b a ops numbers)
-                            c.printf("%d %s\n" status a)
-                            c.free(ops)
-                            c.free(numbers)
+                            panel :@NcWindow.Page left
+                            if: selection = @second
+                                panel := right
+                            status :int NcEval\line\run(panel b a)
+                            if: status = 0
+                                c.printf("0 %s\n" a)
+                            else:
+                                c.puts("1")
                         else:
                             c.printf("%d\n" MixaNovember\files\apply(selection b x))
                     c.fflush(c.stdout)

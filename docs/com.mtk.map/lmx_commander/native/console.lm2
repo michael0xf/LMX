@@ -29,6 +29,41 @@ NcConsole:
         textKeys :int 0
         keys :@char 0
     ---
+    # The children use the same device API, with local dimensions and input.
+    Region:
+        page :@ 0
+        x :int 0
+        y :int 0
+        rows :int 0
+        cols :int 0
+        caretX :int 0
+        caretY :int -1
+    ---
+    region:
+        x :int
+        y :int
+        w :int
+        h :int
+        enter:
+            Region\x := x
+            Region\y := y
+            Region\rows := Screen\rows
+            Region\cols := Screen\cols
+            Region\caretY := -1
+            Screen\rows := h
+            Screen\cols := w
+            Screen\mouseX -= x
+            Screen\mouseY -= y
+    host:
+        leave:
+            Screen\rows := Region\rows
+            Screen\cols := Region\cols
+            Screen\mouseX += Region\x
+            Screen\mouseY += Region\y
+            Region\page := 0
+            Region\cols := 0
+            Region\x := 0
+            Region\y := 0
     asset:
         index :int
         return: @char
@@ -113,6 +148,11 @@ NcConsole:
         row :int
         col :int
         finish:
+            if: Region\cols
+                if: row >= 0
+                    Region\caretX := Region\x + col
+                    Region\caretY := Region\y + row
+                return
             c.nc_frame_finish(row col)
     span:
         rest :@@char
@@ -203,6 +243,15 @@ NcConsole:
         color :int
         text :@char
         put:
+            if: Region\cols
+                if: row < 0 || col < 0 || row >= Screen\rows || col >= Screen\cols
+                    return
+                if: width > Screen\cols - col
+                    width := Screen\cols - col
+                row += Region\y
+                col += Region\x
+                if: color = 46 && row = Region\y + Screen\rows - 1 && width < Screen\cols
+                    color := NcChild.button\register(col row width color text)
             width := c.nc_frame_line(row col width color)
             if: width <= 0
                 return
@@ -211,6 +260,8 @@ NcConsole:
                 c.nc_frame_glyph(" " 1U 1)
                 width -= 2
             n :int NcConsole\glyphs\cells(text width 1)
+            if: c.nc_app_graphics && Region\cols && NcConsole\measure\length(text) > width
+                c.nc_caption(row col width 1 text 0)
     poll:
         wait :int
         return: int
@@ -268,6 +319,16 @@ NcConsole:
                 return: 1813
             if: Screen\table && c.strcmp(@seq[0] "[13;5u") = 0
                 return: 1814
+            if: c.strcmp(@seq[0] "[13;5u") = 0 || c.strcmp(@seq[0] "[27;5;13~") = 0
+                return: 1533
+            if: c.strcmp(@seq[0] "[13;6u") = 0
+                return: 1534
+            if: c.strcmp(@seq[0] "[2;5~") = 0
+                return: 1531
+            if: c.strcmp(@seq[0] "[5;5~") = 0
+                return: 1538
+            if: c.strcmp(@seq[0] "[6;5~") = 0
+                return: 1539
             if: c.strcmp(@seq[0] "[200~") = 0 && c.nc_bracket != 0
                 c.nc_bracket(-1)
                 Screen\bracket := 1

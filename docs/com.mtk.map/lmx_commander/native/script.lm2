@@ -167,13 +167,13 @@ NcScript:
                     c.fputs("usage: lmx service > generated.lm2 (in a new folder with service.lmx)\n" c.stderr)
                     return: 2
                 return: ServiceMain.output\generate("wbx")
-            if: length(arg) = 5U && c.memcmp(arg\storage "--run" 5U) = 0
+            if: (length(arg) = 4U && c.memcmp(arg\storage "run:" 4U) = 0) || (length(arg) = 5U && c.memcmp(arg\storage "--run" 5U) = 0)
                 if: length(args) != 3U
-                    c.fputs("usage: lmx --run FILE.lmx\n" c.stderr)
+                    c.fputs("usage: lmx run: \"FILE.lmx\"\n" c.stderr)
                     return: 2
                 arg := (cast: (@KernelLmx) words[2])
-                if: length(arg) = 6U && c.memcmp(arg\storage "--help" 6U) = 0
-                    c.puts("lmx --run FILE.lmx")
+                if: (length(arg) = 4U && c.memcmp(arg\storage "help" 4U) = 0) || (length(arg) = 6U && c.memcmp(arg\storage "--help" 6U) = 0)
+                    c.puts("lmx run: \"FILE.lmx\"")
                     return: 0
             else:
                 text :@char (cast: (@char) arg\storage)

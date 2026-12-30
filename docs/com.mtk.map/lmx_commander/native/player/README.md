@@ -17,12 +17,12 @@
 Если плеер ещё не установлен, посмотрите список. Подставьте вместо `VERSION` указанную в нём версию. Для установки без сети в `DIR` нужны подписанный список и архив по пути из записи `player`.
 
 ```sh
-./lmx install list --from "$DIR" --yes
-./lmx install add player VERSION --from "$DIR"
-./lmx install add player VERSION --from "$DIR" --yes
-./lmx install run player VERSION --check
-./lmx install run player VERSION --list "$HOME/Music"
-./lmx install run player VERSION "$HOME/Music"
+./lmx install: list from "$DIR" yes
+./lmx install: add "player" "VERSION" from "$DIR"
+./lmx install: add "player" "VERSION" from "$DIR" yes
+./lmx install: run "player" "VERSION" --check
+./lmx install: run "player" "VERSION" --list "$HOME/Music"
+./lmx install: run "player" "VERSION" "$HOME/Music"
 ```
 
 Выберите запись клавишами **↑** и **↓** и нажмите **Enter**. **Пробел** ставит на паузу и продолжает воспроизведение. **←** и **→** перемещают позицию на секунду. **Ctrl+X** останавливает звук, **Esc** закрывает плеер. После установки нескольких версий Commander выбирает последнюю из подходящих установленных записей в порядке списка. Удалите выбранную версию командой `./lmx install remove player VERSION --yes`.

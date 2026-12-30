@@ -1,0 +1,155 @@
+# Place a two-view application inside the owning pane. Its two source
+# directories keep their identity while the child draws and processes input.
+NcChild:
+    import: @layout
+    State:
+        graphic :@ 0
+        inputSide :int -1
+        side :int 0
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+        otherX :int 0
+        otherY :int 0
+        otherW :int 0
+        otherH :int 0
+    ---
+    pair:
+        p :@NcWindow.Page
+        return: int
+        hosted:
+            return: c.nc_app_graphics && NcPair\State\kind && p = NcPair\State\home
+        enter:
+            q :@NcWindow.Page NcPair.page\other()
+            State\side := NcWindow\State\side
+            State\x := p\x
+            State\y := p\y
+            State\w := p\w
+            State\h := p\h
+            State\otherX := q\x
+            State\otherY := q\y
+            State\otherW := q\w
+            State\otherH := q\h
+            NcWindow\State\side := (p = NcWindow\State\right)
+            if: State\inputSide >= 0
+                NcWindow\State\side := State\inputSide
+            q\x := p\x
+            q\y := p\y
+            q\w := p\w
+            q\h := p\h
+            if: p\w >= 72 || p\h < 14
+                p\w := State\w / 2
+                q\x += p\w
+                q\w -= p\w
+            else:
+                p\h := State\h / 2
+                q\y += p\h
+                q\h -= p\h
+            return: 1
+        leave:
+            q :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)
+            p\x := State\x
+            p\y := State\y
+            p\w := State\w
+            p\h := State\h
+            q\x := State\otherX
+            q\y := State\otherY
+            q\w := State\otherW
+            q\h := State\otherH
+            State\inputSide := NcWindow\State\side
+            if: NcPair\State\kind = 0
+                State\inputSide := -1
+            NcWindow\State\side := State\side
+            return: 1
+        draw:
+            enter()
+            q :@NcWindow.Page NcPair.page\other()
+            NcPair.view\paint(p (p = NcPair.page\current()))
+            NcPair.view\paint(q (q = NcPair.page\current()))
+            NcConsole.region\enter(State\x State\y State\w (State\h + 2))
+            NcConsole\Region\page := p
+            NcPair.bar\paint(State\w State\h)
+            NcConsole.host\leave()
+            return: leave()
+    key:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            if: pair\hosted(p) = 0
+                return: NcPair.event\press(k)
+            if: k = 21
+                return: 1
+            pair\enter(p)
+            if: k = 1202 && NcConsole.device\mouseY() >= State\y + State\h
+                NcConsole.region\enter(State\x State\y State\w (State\h + 2))
+                NcPair.event\press(k)
+                NcConsole.host\leave()
+            else:
+                if: k = 1202
+                    q :@NcWindow.Page NcPair.page\other()
+                    x :int NcConsole.device\mouseX()
+                    y :int NcConsole.device\mouseY()
+                    NcPair.focus\set(p)
+                    if: x >= q\x && y >= q\y
+                        NcPair.focus\set(q)
+                NcPair.event\press(k)
+            return: pair\leave(p)
+    inset:
+        p :@NcWindow.Page
+        return: int
+        special:
+            return: p = State\graphic || (p = NcWindow\State\overlay && NcWindow\State\popup >= 3)
+        enter:
+            NcConsole.region\enter(p\x p\y p\w p\h)
+            NcConsole\Region\page := p
+            return: 1
+        leave:
+            NcConsole.host\leave()
+            return: 1
+        shared:
+            enter()
+            if: NcWindow\State\popup = 4
+                NcTree.screen\draw(p\w p\h)
+            else:
+                NcShared.screen\draw(p\w p\h)
+            return: leave()
+        hints:
+            if: p\chat || p\toolRows = 0
+                return: 0
+            if: p\database = 0 && p\tables = 0
+                return: 0
+            NcConsole.region\enter(p\x p\y p\w (p\h + 2))
+            NcConsole\Region\page := p
+            if: p\database != 0
+                NcDatabase.bar\paint(p p\w p\h)
+            else:
+                NcTable.bar\paint(p p\w p\h)
+            NcConsole.host\leave()
+            return: 1
+    # Register actual rendered targets, not another list of hotkeys. Enter
+    # replays the same cell hit as a pointer; resize rebuilds the list.
+    button:
+        x :int
+        y :int
+        w :int
+        role :int
+        text :@char
+        return: int
+        register:
+            p :@NcWindow.Page (cast: (@NcWindow.Page) NcConsole\Region\page)
+            if: p = 0 || w < 1 || text = 0 || text[0] = 0 || p\actionCount >= 24
+                return: role
+            if: p\actionPositions = 0
+                p\actionPositions := (cast: (@int) c.calloc(48U sizeof(int)))
+            if: p\actionPositions = 0
+                return: role
+            a :@int p\actionPositions
+            n :int p\actionCount
+            a[2 * n] := x + w / 2
+            a[2 * n + 1] := y
+            p\actionCount += 1
+            if: p = NcDesk.pane\current() && NcDesk\State\focus = 51 + n
+                return: 4
+            return: role

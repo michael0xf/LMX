@@ -1,0 +1,69 @@
+include: "<string.h>"
+# A Commander request is one named LMX frame with one string argument.
+# Read and dispatch it synchronously, without exposing arena bytes to a job.
+NcCommand:
+    import: @layout
+    request:
+        p :@NcWindow.Page
+        key :@char
+        arg :@char
+        return: int
+        dispatch:
+            if: c.strcmp(key "terminal") = 0
+                if: c.strcmp(arg "less") = 0
+                    return: NcWindow.pager\open(p)
+                return: NcWindow.program\start(p arg 1)
+            if: c.strcmp(key "shell") = 0
+                return: NcWindow.program\start(p arg 0)
+            if: c.strcmp(key "run") = 0
+                if: NcWindow.script\matches(p arg) = 0
+                    return: 0
+                return: NcWindow.script\run(p arg)
+            if: p = NcWindow\State\reader || p\chat || p\terminalId != 0 || p\database != 0 || p\tables != 0 || NcPair\State\kind
+                return: 0
+            NcWindow\State\shown := 1
+            if: c.strcmp(key "application") = 0 || c.strcmp(key "desktop") = 0
+                return: NcFileList.shortcut\run(p key arg)
+            if: c.strcmp(key "menu") = 0
+                if: NcWindow.data\item(NcWindow\State\menus arg) = 0
+                    return: 0
+                return: NcWindow.action\choose(p arg)
+            if: c.strcmp(key "command") = 0
+                return: NcWindow.action\choose(p arg)
+            return: 0
+    source:
+        p :@NcWindow.Page
+        text :@char
+        return: int
+        submit:
+            text += c.strspn(text " \t")
+            size :size_t c.strspn(text "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+            tail :@char text + size
+            tail += c.strspn(tail " \t")
+            if: size < 2U
+                return: 0
+            if: tail[0] != ':'
+                return: 0
+            if: size >= 32U
+                NcWindow\State\note := "LMX   Неизвестная команда"
+                return: 1
+            key :[32]char
+            c.memcpy(@key[0] text size)
+            key[size] := 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            ok :int 0
+            if: arena != 0
+                if: Types\arena_to_int\start(arena) = 0
+                    doc :@P0Document Reader\arena_source_count\read(arena text c.strlen(text))
+                    if: doc != 0 && doc\code = 0 && doc\root != 0 && length(doc\root) = 1U
+                        value :@KernelLmx MixaData\string\get(arena doc\root @key[0])
+                        if: value != 0 && length(value) > 0U && length(value) < 4096U && c.memchr(value\storage 0 length(value)) = 0
+                            arg :[4096]char
+                            c.memcpy(@arg[0] value\storage length(value))
+                            arg[length(value)] := 0
+                            ok := request\dispatch(p @key[0] @arg[0])
+                    Document\document\close(doc)
+                Arena\arena\release(arena)
+            if: ok = 0
+                NcWindow\State\note := "LMX   Проверьте команду и аргумент"
+            return: 1

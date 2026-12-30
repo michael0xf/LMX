@@ -1,0 +1,573 @@
+include: "<port_operations.h>"
+include: "<port_book.h>"
+include: "<string.h>"
+
+NcDesk:
+    import: @layout
+    State:
+        focus :int 0
+        cols :int 0
+        rows :int 0
+        px :int 0
+        py :int 0
+        paneW :int 0
+        paneH :int 0
+        peerX :int 0
+        peerY :int 0
+        halfPad :int 0
+        fullPad :int 0
+    # Compute the available slots at device startup and after a real
+    # geometry change. Opening, swapping and expanding only choose slots.
+    gridSize:
+        return: int
+        refresh:
+            w :int NcConsole.device\width()
+            h :int NcConsole.device\height()
+            x :int NcConsole.device\pixelsX()
+            y :int NcConsole.device\pixelsY()
+            if: w = State\cols && h = State\rows && x = State\px && y = State\py
+                return: 0
+            State\cols := w
+            State\rows := h
+            State\px := x
+            State\py := y
+            stacked :int MixaShell.geometry\stacked(x y)
+            NcWindow\State\stacked := stacked
+            edge :int w / 2
+            State\paneW := edge - 1
+            State\paneH := h - 3
+            State\peerX := edge
+            State\peerY := 2
+            if: stacked
+                edge := (h - 4) / 2
+                State\paneW := w
+                State\paneH := edge
+                State\peerX := 0
+                State\peerY := 2 + edge
+            # The app footer occupies one row in normal views.
+            State\halfPad := (State\paneH + (State\paneH < 8 || State\paneW < 12)) / 2
+            State\fullPad := h / 2
+            c.nc_panel_grid(stacked edge)
+            return: 1
+    book:
+        p :@NcWindow.Page
+        return: int
+        open:
+            leaf :@char NcDirectory\row\name(p\folder p\focus)
+            path :@CmdFiles.Path CmdFiles\frames\make()
+            if: path = 0
+                return: 0
+            if: CmdFiles\resolve\pin(path 0 NcDirectory\child\join(p\folder leaf)) >= 0 && CmdFiles\path\stat(path) = 1
+                stream :@CmdFiles.Stream CmdFiles\streams\make()
+                if: stream != 0
+                    if: CmdFiles\io\input(path stream) >= 0
+                        info :@c.CmdFsStat (cast: (@c.CmdFsStat) path\entry)
+                        p\book := c.nc_book_read(stream\input info\st_size)
+                    CmdFiles\io\release(path stream)
+            CmdFiles\frame\close(path)
+            if: p\book = 0
+                return: 0
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\caption := leaf
+            p\focus := 0
+            p\top := 0
+            p\mode := 15
+            return: 1
+    grid:
+        p :@NcWindow.Page
+        return: int
+        enabled:
+            return: p\h >= 3 && (p\menu != 0 || p\mode = 15 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10)
+        columns:
+            return: 1 + (p\w >= 24)
+        width:
+            w :int (p\w + 1) / columns() - 1
+            if: w > 1024
+                w := 1024
+            return: w
+        rows:
+            if: p\menu != 0 && columns() = 2 && p\count > 1 && p\count <= capacity()
+                return: (p\count + 1) / 2
+            return: p\h - 2
+        capacity:
+            return: (p\h - 2) * columns()
+        draw:
+            lines :int rows()
+            w :int width()
+            buf :[4128]char
+            i :int 0
+            if: columns() = 2
+                while: i < p\h - 2
+                    NcConsole\line\put(p\y + i + 1 p\x + w 1 40 "│")
+                    i += 1
+                i := 0
+            while: i < lines * columns()
+                x :int p\x + (i / lines) * (w + 1)
+                y :int p\y + 1 + i % lines
+                at :int p\top + i
+                if: at < p\count
+                    role :int 40 + (at = p\focus && (p = NcWindow\side\get(NcWindow\State\side) || p = NcWindow\State\overlay))
+                    if: p\mode = 15
+                        c.nc_book_line(p\book at @buf[0])
+                        NcConsole\line\put(y x w role @buf[0])
+                    else:
+                        NcWindow\representation\paint(p at @buf[0])
+                        NcFileList.menu\draw(p at x y w role @buf[0])
+                i += 1
+            c.snprintf(@buf[0] 512U " %d / %d" (p\focus + (p\count > 0)) p\count)
+            if: p\mode = 8
+                c.snprintf(@buf[0] 512U "ZIP   %d entries   List only   Esc Back" p\count)
+            if: p\mode = 7
+                c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" NcWindow\Pad\count)
+            if: p\mode = 5
+                c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Esc Back" CmdMarks\list\count(p = NcWindow\State\right))
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 40 @buf[0])
+            return: 1
+    hit:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        return: int
+        index:
+            col :int (x - p\x) / (grid\width(p) + 1)
+            if: x < p\x || col >= grid\columns(p) || (x - p\x) % (grid\width(p) + 1) = grid\width(p) || y <= p\y || y >= p\y + p\h - 1
+                return: -1
+            if: y > p\y + grid\rows(p)
+                return: -1
+            return: p\top + y - p\y - 1 + col * grid\rows(p)
+    # The action key is shared by drawing, keyboard activation and pointer hits.
+    tool:
+        p :@NcWindow.Page
+        i :int
+        return: int
+        key:
+            if: p = NcWindow\State\overlay && NcWindow\State\popup = 2
+                return: 27
+            if: p = NcWindow\State\reader && NcIde\State\owner != 0
+                return: 1001 + i
+            if: i = p\toolCount - 1
+                return: 27
+            if: p = NcWindow\State\reader
+                if: i = 0
+                    return: 7
+                if: i = 1
+                    return: 1004 - 2 * NcWindow\State\editable
+                return: 1009
+            if: p\mode = 15
+                if: i < 2
+                    return: 1103 + i
+                return: 1001 + i
+            if: p\mode = 4
+                if: i = 0
+                    return: 1112
+                if: i = 1
+                    return: 1107
+                if: i = 2
+                    return: 13
+                if: i = 3
+                    return: 1108
+                if: i = 4
+                    return: 1113
+                if: i = 5
+                    return: 32
+                if: i = 6
+                    return: 18
+                if: i = 7
+                    return: 12
+                return: 24
+            if: p\terminalId != 0 || p\mode = 13
+                return: 1410
+            return: 13
+    caption:
+        p :@NcWindow.Page
+        i :int
+        return: @char
+        text:
+            if: p = NcWindow\State\reader && NcIde\State\owner != 0
+                return: NcIde.button\labelAt(i)
+            k :int tool\key(p i)
+            if: p\mode = 4
+                track :@CommanderTools.Shelf (cast: (@CommanderTools.Shelf) p\provider)
+                if: k = 1112
+                    return: "^Home ◀◀"
+                if: k = 1107
+                    return: "← 1 s"
+                if: k = 13
+                    return: "Enter ▶"
+                if: k = 1108
+                    return: "1 s →"
+                if: k = 1113
+                    return: "^End ▶▶"
+                if: k = 32
+                    return: "Space Ⅱ"
+                if: k = 18
+                    if: track != 0 && track\shuffle
+                        return: "^R RND ●"
+                    return: "^R RND"
+                if: k = 12
+                    if: track != 0 && track\repeatList
+                        return: "^L Loop●"
+                    return: "^L Loop"
+                if: k = 24
+                    return: "^X Stop"
+                if: k = 27
+                    return: "Esc Hide"
+            if: k = 27
+                return: "Esc Back"
+            if: k = 1002
+                return: "F2 Save"
+            if: k = 1003
+                return: "F3 View"
+            if: k = 1004
+                return: "F4 Edit"
+            if: k = 1009
+                return: "F9 Run"
+            if: k = 1103
+                return: "PgUp"
+            if: k = 1104
+                return: "PgDn"
+            if: k = 7
+                return: "^G Find"
+            if: k = 32
+                return: "Pause"
+            if: k = 1410
+                return: "Alt+D"
+            return: "Enter"
+    strip:
+        p :@NcWindow.Page
+        mx :int
+        my :int
+        return: int
+        place:
+            if: p\toolRows < 1 || p\toolCount = 0
+                return: 0
+            cols :int (p\toolCount + p\toolRows - 1) / p\toolRows
+            i :int 0
+            while: i < p\toolCount
+                row :int i / cols
+                n :int cols
+                if: (row + 1) * n > p\toolCount
+                    n := p\toolCount - row * cols
+                x :int p\x + (i % cols) * p\w / n
+                y :int p\outerY + p\outerH - p\toolRows + row
+                w :int p\x + (i % cols + 1) * p\w / n - x
+                ink :int 34
+                if: tool\key(p i) = 27 || tool\key(p i) = 1010
+                    ink := 35
+                if: i + 1 = State\focus && p = pane\current()
+                    ink += 100
+                if: NcControls.pill\place(x y w 1 ink caption\text(p i) mx my)
+                    return: i + 1
+                i += 1
+            return: 0
+    frame:
+        p :@NcWindow.Page
+        return: int
+        prepare:
+            p\actionCount := 0
+            p\navMask := 0
+            p\launcher := 0
+            p\toolCount := 0
+            p\toolRows := 0
+            p\padY := 0
+            if: p\h < 8 || p\w < 12 || (NcKeyPanel\State\page = p && p\mode != 14)
+                return: 0
+            if: NcChild.pair\hosted(p) || (p\chat = 0 && (p\database != 0 || p\tables != 0))
+                if: c.nc_app_graphics
+                    p\toolRows := 2
+                    p\h -= 2
+                return: 1
+            if: NcChild.inset\special(p)
+                return: 1
+            if: p\menu != 0 || p\mode != 0 || p\tables != 0 || p\database != 0 || p\chat || p\terminalId != 0
+                p\toolCount := 2
+            if: p\mode = 4
+                p\toolCount := 10
+            if: p\mode = 15
+                p\toolCount := 5
+            if: p\mode = 14 || p\chat || p\terminalId != 0 || p\mode = 13 || (p = NcWindow\State\overlay && NcWindow\State\popup = 2)
+                p\toolCount := 1
+            if: p = NcWindow\State\reader
+                p\toolCount := 3 + NcWindow\State\editable
+                if: NcIde\State\owner != 0
+                    p\toolCount := 10
+            if: c.nc_app_graphics = 0
+                p\toolCount := 0
+            if: p\toolCount
+                cols :int p\w / 9
+                p\toolRows := (p\toolCount + cols - 1) / cols
+                if: p\toolRows > p\h - 7
+                    p\toolRows := p\h - 7
+                p\h -= p\toolRows
+            return: 1
+        left:
+            return: p\x + p\w - 4 - 5 * (p\y = p\outerY && p\launcher)
+        paint:
+            NcChild.inset\hints(p)
+            strip\place(p -1 -1)
+            if: p\w >= 12
+                ink :int 32
+                if: State\focus = 11 && p = pane\current()
+                    ink += 100
+                title :@char "[+]"
+                if: NcWindow\State\full
+                    title := "[−]"
+                NcControls.pill\place(left() p\outerY 4 1 ink title -1 -1)
+            return: 1
+    pane:
+        return: @NcWindow.Page
+        current:
+            if: NcWindow\State\popup
+                return: (cast: (@NcWindow.Page) NcWindow\State\overlay)
+            return: NcWindow.side\get(NcWindow\State\side)
+    bar:
+        bottom :int
+        i :int
+        return: int
+        selected:
+            p :@NcWindow.Page pane\current()
+            if: bottom = 0 && i = 3
+                return: NcFileList.links\here(p)
+            if: bottom || p\menu = 0 || NcWindow\State\popup > 1
+                return: 0
+            item :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
+            key :@char NcWindow.literal\read(item "key")
+            if: i = 0 || i = 5
+                if: NcWindow\State\side != (i = 5)
+                    return: 0
+                key := "SIDE"
+            return: p\menu = NcWindow.data\payload(NcWindow\State\menus key)
+        active:
+            if: State\focus = 21 + 9 * bottom + i
+                return: 1
+            return: selected()
+        activate:
+            if: bottom
+                return: 1001 + i
+            same :int selected()
+            if: NcWindow\State\popup
+                NcWindow\State\popup := 0
+            else:
+                if: same
+                    if: i = 3
+                        apps\back(pane\current())
+                    else:
+                        NcWindow.listing\close(pane\current())
+            if: same
+                return: 0
+            row :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
+            key :@char NcWindow.literal\read(row "key")
+            if: i = 0 || i = 5
+                NcWindow\State\side := i = 5
+            p :@NcWindow.Page pane\current()
+            if: i = 3
+                NcWindow.provider\applications(p)
+                return: 0
+            if: p = NcWindow\State\reader || p\mode >= 3 || p\tables != 0 || p\database != 0 || p\chat || p\terminalId != 0
+                if: i = 0 || i = 5
+                    key := "SIDE"
+                NcWindow.shared\open(key)
+                return: 0
+            NcWindow.action\choose(p key)
+            return: 0
+    target:
+        p :@NcWindow.Page
+        id :int
+        return: int
+        exists:
+            if: id >= 51
+                return: id <= 50 + p\actionCount
+            if: id = 0 || id = 11
+                return: 1
+            if: id <= 10
+                return: id <= p\toolCount
+            if: id = 12
+                return: p\launcher
+            if: id <= 20
+                return: (p\navMask & (1 << (id - 13))) != 0
+            if: NcWindow\State\full || NcWindow\State\popup >= 3
+                return: 0
+            return: id <= 26 || (id >= 30 && id <= 39) || (id = 50 && NcWindow\State\popup = 0)
+        activate:
+            if: id >= 51
+                pos :@int p\actionPositions
+                NcConsole\Screen\mouseX := pos[(id - 51) * 2]
+                NcConsole\Screen\mouseY := pos[(id - 51) * 2 + 1]
+                return: 1202
+            if: id <= 10
+                return: tool\key(p id - 1)
+            if: id = 11
+                NcWindow\State\full := 1 - NcWindow\State\full
+                return: 0
+            if: id = 12
+                return: 1407
+            if: id <= 20
+                NcConsole\Screen\mouseX := p\x + p\w / 2
+                NcConsole\Screen\mouseY := p\y
+                return: 1540 + id - 12
+            if: id <= 26
+                return: bar\activate(0 id - 21)
+            if: id <= 39
+                return: bar\activate(1 id - 30)
+            return: 0
+    focus:
+        side :int
+        return: int
+        select:
+            NcWindow\State\side := side
+            p :@NcWindow.Page NcWindow.side\get(side)
+            NcWindow\State\active := 0
+            if: p\terminalId > 0
+                NcWindow\State\active := p\terminalId
+            State\focus := 0
+            return: 0
+    tab:
+        p :@NcWindow.Page
+        direction :int
+        return: int
+        step:
+            if: p\mode = 14 && State\focus = 0 && NcCalculator.tab\step(p direction)
+                return: 0
+            id :int State\focus
+            while: 1
+                if: id >= 51
+                    id += direction
+                    if: id = 50
+                        id := 0
+                    if: id > 50 + p\actionCount
+                        id := 1
+                else:
+                    if: (direction > 0 && id = 50) || (direction < 0 && id = 0)
+                        if: NcWindow\State\full = 0 && NcWindow\State\popup = 0
+                            focus\select(1 - NcWindow\State\side)
+                            p := pane\current()
+                        id := 50 * (direction < 0)
+                    else:
+                        id += direction
+                        if: direction > 0 && id = 1 && p\actionCount
+                            id := 51
+                        if: direction < 0 && id = 0 && p\actionCount
+                            id := 50 + p\actionCount
+                if: target\exists(p id)
+                    break
+            State\focus := id
+            if: id = 0 && p\mode = 14
+                NcCalculator.tab\enter(p direction)
+            return: 0
+    pointer:
+        x :int
+        y :int
+        return: int
+        key:
+            State\focus := 0
+            if: NcWindow\State\full = 0
+                top :int NcWindow.buttons\draw(NcWindow\State\top 0 x y)
+                if: top
+                    return: bar\activate(0 top - 1)
+                bottom :int NcWindow.buttons\draw(NcWindow\State\bottom 1 x y)
+                if: bottom
+                    return: bar\activate(1 bottom - 1)
+                if: y = 1
+                    State\focus := 50
+                    return: 0
+            i :int 0
+            while: i < 2
+                p :@NcWindow.Page NcWindow.side\get(i)
+                if: (NcWindow\State\full = 0 || i = NcWindow\State\side) && x >= p\x && x < p\x + p\w && y >= p\outerY && y < p\outerY + p\outerH
+                    if: i != NcWindow\State\side
+                        NcWindow\State\popup := 0
+                        focus\select(i)
+                    if: NcWindow\State\popup
+                        p := pane\current()
+                    left :int frame\left(p)
+                    if: y = p\outerY && x >= left && x < left + 4
+                        focus\select(i)
+                        return: target\activate(p 11)
+                    hit :int strip\place(p x y)
+                    if: hit
+                        focus\select(i)
+                        return: target\activate(p hit)
+                    break
+                i += 1
+            return: 1202
+    route:
+        k :int
+        return: int
+        input:
+            if: k <= 0 || k = 1201 || NcWindow\State\shown = 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results || NcDbEditor\State\prompt || NcIde\State\prompt
+                return: k
+            p :@NcWindow.Page pane\current()
+            if: k = 1202 && c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0 || p = NcWindow\State\reader)
+                return: k
+            if: k = 1202
+                if: NcWindow\State\popup >= 3
+                    left :int frame\left(p)
+                    if: NcConsole\device\mouseY() = p\outerY && NcConsole\device\mouseX() >= left && NcConsole\device\mouseX() < left + 4
+                        return: target\activate(p 11)
+                    return: k
+                return: pointer\key(NcConsole\device\mouseX() NcConsole\device\mouseY())
+            if: NcWindow\State\popup >= 3 && k != 9 && k != 1111 && State\focus = 0
+                return: k
+            if: p\mode = 0 && p\menu = 0 && p\tables = 0 && p\database = 0 && p\terminalId = 0 && p\chat = 0 && p != NcWindow\State\reader && NcWindow\State\popup = 0 && NcChild.pair\hosted(p) = 0 && p != NcChild\State\graphic
+                if: k = 1533 || k = 10 || k = 1534 || k = 1535 || k = 1536 || k = 1537 || (k = 6 && (NcWindow\State\line[0] != 0 || p\trailAt + 1 >= p\trailCount))
+                    chosen :@NcWindow.Page p
+                    if: k = 1534 || k = 1535
+                        chosen := NcWindow.side\get(1 - NcWindow\State\side)
+                    if: k = 1536 || k = 1537
+                        chosen := NcWindow.side\get(k - 1536)
+                    return: NcClip.path\insert(chosen k)
+                if: k = 1538
+                    NcWindow.parent\up(p)
+                    return: 0
+                if: k = 1539
+                    NcWindow.entry\open(p)
+                    return: 0
+                if: k = 18
+                    NcWindow.listing\refresh(p)
+                    return: 0
+            if: k = 1533 || k = 1534
+                return: 13
+            if: k = 1511
+                NcWindow\State\popup := 0
+                NcWindow\State\full := 0
+                if: NcPair\State\kind && c.nc_app_graphics = 0
+                    return: 9
+                return: focus\select(1 - NcWindow\State\side)
+            if: c.nc_app_graphics && (k = 9 || k = 1111)
+                return: tab\step(p 1 - 2 * (k = 1111))
+            if: State\focus = 50
+                if: k = 2000 || k = 8 || k = 1107 || k = 1108 || k = 1105 || k = 1106 || k = 1110
+                    NcWindow.commandLine\edit(k)
+                    return: 0
+                if: k = 13
+                    State\focus := 0
+                    NcWindow.console\submit()
+                    return: 0
+            id :int State\focus
+            State\focus := 0
+            if: id > 0 && id != 50 && k = 13 && target\exists(p id)
+                result :int target\activate(p id)
+                if: id >= 21 && id <= 26 && bar\selected(0 (id - 21))
+                    State\focus := id
+                return: result
+            if: k = 1421 && NcWindow\State\popup = 0 && p != NcWindow\State\reader
+                return: bar\activate(0 3)
+            if: (k = 1107 || k = 1108) && grid\enabled(p) && grid\columns(p) = 2 && NcWindow\State\line[0] = 0
+                p\focus += grid\rows(p) * (1 - 2 * (k = 1107))
+                NcWindow.shift\move(p 9)
+                return: 0
+            if: p\mode = 15 && (k = 13 || k = 1109) && NcWindow\State\line[0] = 0
+                if: k = 13
+                    NcWindow.shift\move(p 4)
+                return: 0
+            return: k
+    apps:
+        p :@NcWindow.Page
+        return: int
+        back:
+            pos :int p\appOrigin
+            p\appOrigin := -1
+            if: pos >= 0 && pos < p\trailAt
+                return: NcWindow.browse\move(p pos - p\trailAt)
+            return: NcWindow.parent\up(p)

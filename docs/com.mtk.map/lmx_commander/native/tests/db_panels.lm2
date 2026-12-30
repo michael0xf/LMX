@@ -52,10 +52,10 @@ DbPanels:
     panels:
         pair:
             # Tools, End, Up opens Databases just above Chat.
-            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "source")
             check.screen\step("\r" "green")
-            check.screen\step("\t\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\t\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "target")
             check.screen\step("\r" "old")
             check.screen\step("\t" "green")
@@ -356,7 +356,7 @@ DbPanels:
             # Use a slow view rather than a wall-clock delay. Cancellation must
             # leave the object list usable before any old reply can arrive.
             Panels.expect\that(sql\run("Left/left.db" "CREATE TABLE tall(id INTEGER PRIMARY KEY,label TEXT,grouping INTEGER); WITH RECURSIVE seq(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM seq WHERE i<194) INSERT INTO tall SELECT i,printf('record%03d',i),i%2 FROM seq; CREATE VIEW wait AS WITH RECURSIVE seq(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM seq WHERE i<20000000) SELECT sum(i) FROM seq") "Cannot create test data" "tall")
-            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "tall")
             check.screen\step("\033[F\r" "Reading")
             check.screen\step("\033" "Cancelled")
@@ -385,7 +385,7 @@ DbPanels:
                 return: check.terminal\close() + 1
             c.snprintf(@absent[0] 4200U "\033OQ%s/Left/does not exist.db\r" @folder[0])
             c.snprintf(@path[0] 4200U "\033OQ%s/Left/left.db\r" @folder[0])
-            check.screen\step("\033y\033[F\033[A\r" "Databases")
+            check.screen\step("application: \"DATABASES\"\r" "Databases")
             check.screen\step(@absent[0] "Cannot open existing SQLite file")
             Panels.expect\that((c.access("Left/does not exist.db" c.F_OK) != 0) "Missing file was created" "SQLite")
             check.screen\step("\033[2~" "Name:")
@@ -397,7 +397,7 @@ DbPanels:
             check.line\lacks(0 "right.db")
             check.screen\step("\033OR" "right.db")
             # Reopen the same file on the other side, close just that session.
-            check.screen\step("\t\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\tapplication: \"DATABASES\"\r" "Databases")
             check.line\has(0 "Orders")
             PseudoTerminal.repeated\wait("\033[F\r" "source" 2)
             PseudoTerminal.repeated\wait("\r" "green" 2)
@@ -413,7 +413,7 @@ DbPanels:
         scratch:
             if: fixture\start("query") = 0
                 return: 1
-            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "source")
             check.screen\step("\033[20~" "Edit  Query")
             check.screen\step("SELECT label\rFROM source WHERE id=1" "id=1")

@@ -151,7 +151,7 @@ check_windows_clients() {
                 echo "Missing Windows database marker in $app: $marker" >&2; return 1; }
         done
     done
-    printf '%s\n' 'Static Windows database checks passed. Run terminal\lmx.exe --db-clients separately on Windows.' >&2
+    printf '%s\n' 'Static Windows database checks passed. Run terminal\lmx.exe dbClients separately on Windows.' >&2
 }
 sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do

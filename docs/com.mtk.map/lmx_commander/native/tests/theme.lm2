@@ -17,8 +17,8 @@ ThemeCheck:
         options:
             check.screen\step("\033[20~\033[B\033[B\033[B\033[B\r" "О программе / About")
             check.line\has(0 "Настройки")
-            check.line\lacks(0 "Left.txt")
-            check.line\lacks(0 "Right.txt")
+            if: check.occurrences\count(3 "/demo/Left") + check.occurrences\count(3 "/demo/Right") != 1
+                PseudoTerminal.failure\report("Options must replace exactly one panel" "Options")
         appearance:
             menu\options()
             check.screen\step("\033[B\r" "Сбросить оформление")
@@ -64,7 +64,7 @@ ThemeCheck:
             check.screen\step("\033" "Left.txt")
             menu\appearance()
             Panels.frame\step("\033[B\r" "Светлая палитра")
-            ScreenRows.content\only(0 "обычный" "Right.txt")
+            ScreenRows.content\both(0 "обычный" "Right.txt")
             Panels.frame\step("\033" "Left.txt")
             ScreenRows.snapshot\same(22 beforePalette)
             palette\verify(1)
@@ -97,13 +97,14 @@ ThemeCheck:
             check.screen\step("\033[F" "SOFTWARE.")
             check.line\has(0 "THE SOFTWARE IS PROVIDED")
             check.screen\step("\033[H" "MIT License")
-            check.window\resize(44 12)
+            # Keep 44 columns available to About in the right panel.
+            check.window\resize(88 12)
             check.screen\step("" "https://michael0xf.github.io/LMX/")
             check.line\has(0 "mtkravchenko@gmail.com")
             check.screen\step("\033[6~" "documentation files")
             check.line\lacks(0 "MIT License")
             check.screen\step("\033[F" "SOFTWARE.")
-            check.window\resize(144 28)
+            check.window\resize(288 28)
             Panels.frame\step("" "MIT License")
             check.line\has(0 "SOFTWARE.")
             Panels.frame\step("\033" "Right.txt")

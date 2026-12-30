@@ -20,20 +20,25 @@ NotesCheck:
         run:
             if: Panels.test\prepare() = 0 || c.mkdir("Left/dest" 448) != 0
                 return: 1
-            if: Panels.file\put("Left/single" "changed") = 0 || Panels.file\put("Left/dest/single" "alone") = 0
+            if: Panels.file\put("Left/single" "changed") = 0
                 return: 1
             if: Panels.file\put("Right/other" "opposite file") = 0 || Panels.test\open() = 0
                 return: 1
-            notes :@char "\033y\033[B\033[B\033[B\r"
+            notes :@char "application: \"NOTES\"\r"
+            check.window\resize(208 24)
             check.screen\step("" "single")
             check.screen\step("\t\033[F\033[2~\t" "*other")
             check.screen\step("\033[F\033[2~\033[H\033[B\r" "/demo/Left/dest")
-            check.screen\step("\033m" "Копировать сюда")
-            check.screen\step("\033[B\033[B\033[B\r" "Group  COPY")
+            if: Panels.file\put("Right/single" "alone") = 0
+                return: 1
+            check.screen\step("\033m" "F5  Копировать в другую панель")
+            check.screen\step("\033[B\033[B\r" "Group  COPY")
             check.screen\step("y" "R Retry")
             check.screen\step("\033" "Cancelled")
-            if: Panels.file\same("Left/dest/single" "alone") = 0
-                PseudoTerminal.failure\report("Cancelled copy replaced the file" "Left/dest/single")
+            if: Panels.file\same("Right/single" "alone") = 0
+                PseudoTerminal.failure\report("Cancelled copy replaced the file" "Right/single")
+            if: c.unlink("Right/single") != 0
+                return: 1
             check.screen\step(notes "Продолжить  NOTES")
             check.line\has(0 "+/demo/Left/single")
             check.screen\step("\033[B\r" "0 selected")
@@ -57,7 +62,7 @@ NotesCheck:
             check.line\has(0 "1  Левое окно")
             check.screen\step("\033[B\r" "0 selected")
             check.screen\step("\033" "other")
-            check.screen\step("\033[F\r" "opposite file")
+            check.screen\step("\033[H\033[B\r" "opposite file")
             if: preview\left() = 0
                 PseudoTerminal.failure\report("Expected the preview in the left panel" "View  /demo/Right")
             check.line\lacks(0 "Левое окно")
@@ -70,13 +75,14 @@ NotesCheck:
             if: check.occurrences\count(0 "Левое окно!") != 2
                 PseudoTerminal.failure\report("Expected the change on each side" "Левое окно!")
             check.screen\step("\033" "other")
-            check.screen\step("\033[F\033[2~" "*other")
+            check.screen\step("\033[H\033[B\033[2~" "*other")
             check.screen\step("\033OQ\033[B\r" "Продолжить  SAMPLE")
             check.screen\step("\033[F\033[A\r" "echo Микс")
             if: c.access("ran" c.F_OK) = 0 || c.access("Left/dest/ran" c.F_OK) = 0
                 PseudoTerminal.failure\report("A note was executed as a command" "touch ran")
             if: check.terminal\close() != 0 || Panels.test\open() = 0
                 return: 1
+            check.window\resize(208 24)
             check.screen\step("" "single")
             check.screen\step(notes "+ Новая строка")
             check.line\lacks(0 "Левое окно")

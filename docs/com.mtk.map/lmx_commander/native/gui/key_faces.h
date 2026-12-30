@@ -28,13 +28,25 @@ static struct {
 /* Split the owner's original rectangle just once. Keep a whole number
    of text cells on the content side and centre the keys in exactly
    half the pixels. An odd spare half-cell stays at the inner seam. */
-int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
+int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped,int slot_y) {
+    /* Editing and changing alphabets only replace the labels. */
+    static int view[9], content[4];
+    int request[]={*x,*y,*w,*h,flipped,slot_y,ui.cw,ui.ch,1};
     pad.n=0;
+    if (!memcmp(view,request,sizeof view)) {
+        *x=content[0]; *y=content[1]; *w=content[2]; *h=content[3];
+        return 1;
+    }
+    view[8]=0;
     pad.x=*x*ui.cw; pad.w=*w*ui.cw;
     pad.y=*y*ui.ch; pad.h=*h*ui.ch;
     /* Fit the 13 by 7 key grid below the content, or beside it for a
-       wide, short pane. Do not move the outer draggable divider. */
-    if (*h>=6 && (pad.w*7<=pad.h*13 || *w<24)) {
+       wide, short pane. Do not move the outer divider. */
+    if (slot_y>*y && slot_y<*y+*h) {
+        /* Replace an application's keypad without splitting its editor again. */
+        pad.y=slot_y*ui.ch;
+        pad.h=(*y+*h-slot_y)*ui.ch;
+    } else if (*h>=6 && (pad.w*7<=pad.h*13 || *w<24)) {
         pad.h/=2;
         if (flipped) *y+=*h-*h/2;
         else pad.y+=*h*ui.ch-pad.h;
@@ -88,6 +100,8 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
         pad.group_gap=2*unit+spare/expanded;
         pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
     }
+    memcpy(view,request,sizeof view);
+    content[0]=*x; content[1]=*y; content[2]=*w; content[3]=*h;
     return 1;
 }
 

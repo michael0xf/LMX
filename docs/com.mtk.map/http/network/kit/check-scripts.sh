@@ -8,21 +8,28 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 run() {
+    expected=$1
+    shift
     status=0
     env -i LC_ALL=C HOME="$work" LMX_KIT_HOME="$work/profile" TERM=dumb PATH=/nonexistent \
-        "$kit/lmx" --run "$work/my script.lmx" >"$work/actual" || status=$?
-    if [ "$status" != "$1" ] || ! cmp "$work/expected" "$work/actual"; then
-        printf 'Expected exit %s, got %s. Actual script output follows.\n' "$1" "$status" >&2
+        "$kit/lmx" "$@" >"$work/actual" || status=$?
+    if [ "$status" != "$expected" ] || ! cmp "$work/expected" "$work/actual"; then
+        printf 'Expected exit %s, got %s. Actual script output follows.\n' "$expected" "$status" >&2
         cat "$work/actual" >&2
         exit 1
     fi
 }
 printf '%s\n' 'c.puts("hello")' >"$work/my script.lmx"
 printf '%s\n' hello >"$work/expected"
-run 0
+run 0 run: "$work/my script.lmx"
+run 0 "run: \"$work/my script.lmx\""
 printf '%s\n' 'Status:' '    return: int' '    run:' '        return: 7' 'c.puts("hello")' 'Status\run()' >"$work/my script.lmx"
 printf '%s\n' 7 >>"$work/expected"
-run 7
+run 7 run: "$work/my script.lmx"
+run 7 "run: \"$work/my script.lmx\""
+if "$kit/lmx" 'run: "unterminated.lmx' >"$work/actual" 2>&1; then exit 1; else test "$?" = 2; fi
+"$kit/lmx" help | grep -Fq 'lmx run:'
+"$kit/lmx" install: help | grep -Fq 'lmx install: list'
 echo 'PASS script output and exit status with and without return.'
 
 # Use the real service model and launcher in an empty directory. No compiler,

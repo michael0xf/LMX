@@ -31,11 +31,11 @@ ChatProtocol:
             if: Panels.variables\start(@extra[0] 4) = 0
                 return: 1
             check.screen\step("" "Left.txt")
-            check.screen\step("\033y\033[F\r" "model-one")
+            check.screen\step("application: \"CHAT\"\r" "model-one")
             check.screen\step("say \"hi\"\r" "Esc Stop")
             left :int ChatStream.server\receive(listener "{\"model\":\"model-one\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"say \\\"hi\\\"\"}]}")
             Panels.expect\that(left >= 0 "Wrong first payload" "chat")
-            check.screen\step("\t\033y\033[F\r" "model-two")
+            check.screen\step("\tapplication: \"CHAT\"\r" "model-two")
             check.screen\step("Два\r" "Два")
             right :int ChatStream.server\receive(listener "{\"model\":\"model-two\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Два\"}]}")
             Panels.expect\that(right >= 0 "Wrong second payload" "chat")
@@ -250,7 +250,8 @@ ChatPreviewCheck:
             check.line\has(0 "\"stream\"")
             check.line\lacks(0 "Left.txt")
             check.line\lacks(0 "private-body")
-            check.window\resize(72 12)
+            # Start the second page with the final user message.
+            check.window\resize(72 11)
             check.screen\step("" "\"messages\"")
             check.screen\step("\033[6~" "\"коты!\"")
             check.screen\step("\033[5~" "\"messages\"")

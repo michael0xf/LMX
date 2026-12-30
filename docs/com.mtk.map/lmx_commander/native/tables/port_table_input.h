@@ -68,7 +68,61 @@ static void nc_table_drop(void) {
 }
 #ifdef NC_GUI
 void nc_table_publish(const char *text);
+#elif defined(_WIN32)
+#include <windows.h>
+static void nc_table_publish(const char *text) {
+    DWORD mode;
+    HWND owner=GetConsoleWindow();
+    if (!text || !owner || !GetConsoleMode(GetStdHandle(STD_OUTPUT_HANDLE),&mode)) return;
+    /* CF_UNICODETEXT includes a final NUL and uses CRLF. Prepare the whole
+       block before opening the clipboard so conversion errors leave it intact. */
+    int n=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,text,-1,NULL,0);
+    if (n<=0) return;
+    SIZE_T length=(SIZE_T)n;
+    for (const char *p=text;*p;p++)
+        if (*p=='\n' && (p==text || p[-1]!='\r')) length++;
+    HGLOBAL block=GlobalAlloc(GMEM_MOVEABLE,length*sizeof(WCHAR));
+    if (!block) return;
+    WCHAR *wide=(WCHAR *)GlobalLock(block);
+    if (!wide) { GlobalFree(block); return; }
+    int ok=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,text,-1,wide,n)==n;
+    if (ok && length>(SIZE_T)n) {
+        while (n) {
+            WCHAR ch=wide[--n];
+            wide[--length]=ch;
+            if (ch=='\n' && (!n || wide[n-1]!='\r')) wide[--length]='\r';
+        }
+    }
+    GlobalUnlock(block);
+    if (ok && OpenClipboard(owner)) {
+        if (EmptyClipboard() && SetClipboardData(CF_UNICODETEXT,block))
+            block=NULL; /* The clipboard now owns the allocation. */
+        CloseClipboard();
+    }
+    if (block) GlobalFree(block);
+}
 #else
-static void nc_table_publish(const char *text) { (void)text; }
+#include <unistd.h>
+#include <mbedtls/base64.h>
+/* Only explicit Copy commands call this port. The terminal must be active
+   and in the foreground. Do not emit an OSC into pipes or plain transcripts. */
+static void nc_table_publish(const char *text) {
+    if (!text || !nc_raw || nc_plain || !isatty(STDOUT_FILENO) ||
+        tcgetpgrp(STDOUT_FILENO)!=getpgrp()) return;
+    const unsigned char *src=(const unsigned char *)text;
+    size_t left=strlen(text);
+    fputs("\033]52;c;",stdout);
+    /* Whole triples keep padding confined to the last block. */
+    while (left) {
+        unsigned char chunk[4097];
+        size_t used=0,n=left<3072 ? left : 3072;
+        if (mbedtls_base64_encode(chunk,sizeof chunk,&used,src,n) ||
+            fwrite(chunk,1,used,stdout)!=used) break;
+        src+=n;
+        left-=n;
+    }
+    fputc('\a',stdout);
+    fflush(stdout);
+}
 #endif
 #endif

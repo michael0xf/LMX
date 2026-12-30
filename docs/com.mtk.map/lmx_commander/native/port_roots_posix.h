@@ -210,7 +210,14 @@ static int nr_discover(cJSON *list) {
     free(mounts);
     return ok;
 #elif defined(__linux__)
-    FILE *file = fopen("/proc/self/mountinfo", "r");
+    const char *path = "/proc/self/mountinfo";
+#ifdef NC_SDL_TEST
+    /* Use the test desktop's removable volumes instead of publishing
+       paths mounted by the machine running the screenshot suite. */
+    const char *fixture = getenv("LMX_SDL_MOUNTINFO");
+    if (fixture && *fixture) path = fixture;
+#endif
+    FILE *file = fopen(path, "r");
     int ok;
     if (!file) return errno == ENOENT || errno == EACCES || errno == EPERM;
     ok = nr_mountinfo(list, file);

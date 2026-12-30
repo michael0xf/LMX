@@ -734,7 +734,7 @@ class Manager:
                 self.press(key, True)
         elif act == 'calculate':
             text = self.page.editor.text
-            result = self.engine.legacy(8, text)
+            result = self.engine.legacy(8, text, self.side)
             title, choices = self.menus['CALC_RESULT']
             rows = [Item('result', result, (0, result), 'quote', text)]
             edits = {'CONTINUE': result, 'CORRECT': text, 'CALC': ''}
@@ -937,6 +937,29 @@ class Manager:
                 return
         else:
             c.log.append('> ' + text)
+        # Reuse the LMX Reader and the same IDs as a click in the menu.
+        # The demo exposes only its registered actions and PTY fixtures.
+        if re.match(r'\s*[a-zA-Z]+\s*:', text):
+            command = doc.decode(self.engine, ('document:\n    ' + text.strip() + '\n').encode())
+            if len(command) != 1:
+                raise ValueError('Введите одну команду LMX')
+            kind, value = next(iter(command.items()))
+            if not isinstance(value, str):
+                raise ValueError('Ожидается строка')
+            if kind == 'terminal':
+                self.launch('cat' if value == 'cat -n' else value)
+            elif ((kind == 'application' and value in self.modules)
+                  or (kind == 'menu' and value in self.menus and value != 'CALC_RESULT')
+                  or (kind == 'command' and re.fullmatch(r'F(?:[1-9]|10)', value))):
+                self.shown = 1
+                self.press(value)
+            elif kind == 'go' and value.isdecimal() and 1 <= int(value) <= len(self.page.items):
+                self.page.focus = int(value) - 1
+                self.page.move(self.engine, self.height, 9)
+            else:
+                raise ValueError('Команда LMX недоступна на стенде')
+            return
+        # Only the emulated system shell uses shell quoting.
         words = shlex.split(text)
         if not words:
             return
@@ -946,8 +969,6 @@ class Manager:
             c.log.append('Каталог не подключён')
         elif self.transcript and op in PLAIN and not args:
             self.transcript.start(op, p.folder)
-        elif op == 'pty' and len(args) == 1:
-            self.launch(args[0])
         elif op == 'pwd':
             self.transcript.record(str(p.folder))
         elif op == 'ls':
@@ -959,15 +980,10 @@ class Manager:
             c.log.clear()
         elif op == 'cd' and len(args) == 1:
             self.change(p.folder / args[0])
-        elif op == 'go' and len(args) == 1 and 1 <= int(args[0]) <= len(self.page.items):
-            self.page.focus = int(args[0]) - 1
-            self.page.move(self.engine, self.height, 9)
-        elif op == 'quit':
-            self.quit()
         else:
-            c.log.append('pwd   ls   cd <путь>   echo   clear   go <номер>   quit')
+            c.log.append('pwd   ls   cd   echo   clear   go: "3"   command: "F10"')
             if self.transcript:
-                c.log.append('uname   date   wc   pty cat   pty less   Alt+T')
+                c.log.append('uname   date   wc   terminal: "cat -n"   terminal: "less"   Alt+T')
 
     def press(self, key, reviewed=False):
         route, = self.engine.run(23, self.active_child is not None, self.shown, key == 'TERMINALS')
@@ -1108,15 +1124,15 @@ HELP = """Tab меняет сторону. Ctrl+U меняет панели ме
 Ctrl+O скрывает обе панели или возвращает их из терминала.
 Alt+B сохраняет путь. Alt+T открывает общий список. Delete удаляет закладку.
 date, uname, wc используют журнал. Ctrl+D закрывает ввод.
-pty cat и pty less открывают отдельные терминалы.
+terminal: "cat -n" и terminal: "less" открывают отдельные терминалы.
 ↑ ↓ Home End PgUp PgDn перемещают выделение. Insert ставит метку.
 F2 открывает меню стороны, F9 открывает общее меню. Esc возвращает прежний список.
-Alt+Y открывает Tools. Приложения, калькулятор и плеер доступны в каждой панели.
+Alt+Y открывает приложения. В строке ввода работают menu: "FILES" и application: "CALC".
 Enter открывает строку или исполняет набранную команду.
 F3 открывает файл напротив. «Расширить» разворачивает просмотр. Esc сворачивает его.\nF4 правит строку в памяти.
 F5 копирует в другую панель в каталоге примера. F6–F8 готовят план.
 Для F7 имя вводится прямо в списке. Ctrl+R обновляет каталог.
-Команды   pwd   ls   cd <путь>   echo   clear   go <номер>   quit
+Команды   pwd   ls   cd <путь>   echo   clear   go: "3"   command: "F10"
 Стрелки ← → сдвигают длинный текст, при наборе перемещают каретку.
 Ctrl+B / Ctrl+F назад и вперёд. Ctrl+G поиск.\nF10 завершает просмотр."""
 

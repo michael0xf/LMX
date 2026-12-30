@@ -27,13 +27,16 @@ static void nc_test_shared(void) {
     nc_test_assert(n && n<sizeof command && !ferror(in) && fclose(in)==0,"read SDL event");
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
-    else if (!strcmp(command,"portrait")) {
-        int scale=nc_test_density();
-        nc_test_assert(SDL_SetWindowSize(ui.window,540*scale,860*scale),"portrait resize");
+    else if (!strcmp(command,"portrait") || !strncmp(command,"resize ",7)) {
+        int scale=nc_test_density(),w=540,h=860;
+        if (command[0]=='r') nc_test_assert(
+            sscanf(command+7,"%d %d",&w,&h)==2 && w>=300 && w<=2400 && h>=160 && h<=1800,
+            "logical window bounds");
+        nc_test_assert(SDL_SetWindowSize(ui.window,w*scale,h*scale),"test resize");
         SDL_SyncWindow(ui.window);
         SDL_Event e={0};
         e.type=SDL_EVENT_WINDOW_RESIZED;
-        nc_test_assert(SDL_PushEvent(&e),"portrait event");
+        nc_test_assert(SDL_PushEvent(&e),"resize event");
     }
     else if (!strcmp(command,"snapshot")) {
         nc_test_assert(ui.canvas && SDL_SaveBMP(ui.canvas,"sdl.bmp"),"save keyboard frame");
@@ -62,6 +65,21 @@ static void nc_test_shared(void) {
         fprintf(out,"%d %d %d %d %d %d %d %d\n",pad.x,pad.y,pad.w,pad.h,
                 ui.cols,ui.rows,ui.cw,ui.ch);
         nc_test_assert(fclose(out)==0,"close keyboard rectangle");
+    }
+    else if (!strncmp(command,"select ",7)) {
+        int x,y,u,v;
+        nc_test_assert(sscanf(command+7,"%d %d %d %d",&x,&y,&u,&v)==4,"selection coordinates");
+        SDL_Event e={0};
+        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
+        e.button.x=(x+0.5f)*ui.cw*ui.logicalW/ui.px;
+        e.button.y=(y+0.5f)*ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"selection start");
+        e.type=SDL_EVENT_MOUSE_MOTION; e.motion.state=SDL_BUTTON_LMASK;
+        e.motion.x=(u+0.5f)*ui.cw*ui.logicalW/ui.px;
+        e.motion.y=(v+0.5f)*ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"selection drag");
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
+        nc_test_assert(SDL_PushEvent(&e),"selection release");
     }
     else if (!strncmp(command,"divider ",8)) {
         int to;
@@ -145,8 +163,9 @@ static void nc_test_shared(void) {
         const char *name=command;
         SDL_Event e={0};
         e.type=SDL_EVENT_KEY_DOWN;
-        if (!strncmp(name,"Shift+",6)) { e.key.mod=SDL_KMOD_LSHIFT; name+=6; }
-        if (!strncmp(name,"Ctrl+",5)) { e.key.mod=SDL_KMOD_LCTRL; name+=5; }
+        if (!strncmp(name,"Shift+",6)) { e.key.mod|=SDL_KMOD_LSHIFT; name+=6; }
+        if (!strncmp(name,"Ctrl+",5)) { e.key.mod|=SDL_KMOD_LCTRL; name+=5; }
+        if (!strncmp(name,"Shift+",6)) { e.key.mod|=SDL_KMOD_LSHIFT; name+=6; }
         if (!strncmp(name,"Alt+",4)) { e.key.mod=SDL_KMOD_LALT; name+=4; }
         e.key.scancode=SDL_GetScancodeFromName(name);
         e.key.key=SDL_GetKeyFromScancode(e.key.scancode,SDL_KMOD_NONE,false);

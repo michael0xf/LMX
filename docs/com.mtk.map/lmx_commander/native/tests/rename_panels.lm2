@@ -26,7 +26,7 @@ RenamePanels:
             return: 1
     plan:
         open:
-            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\r" "Переименование")
+            check.screen\step("application: \"RENAME_GROUP\"\r" "Переименование")
         check:
             check.screen\step("\033[15~" "Проверено")
         review:

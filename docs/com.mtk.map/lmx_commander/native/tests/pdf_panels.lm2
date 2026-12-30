@@ -136,7 +136,7 @@ PdfPanels:
             check.screen\step("\033[B" "A.pdf")
             if: multi
                 check.screen\step("\033[2~\033[B\033[2~\033[B\033[2~" "3 selected")
-            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\033[A\r" "Страницы 1–3")
+            check.screen\step("application: \"MAKE_PDF\"\r" "Страницы 1–3")
             return: 1
     mixed:
         return: int

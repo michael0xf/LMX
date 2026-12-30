@@ -10,7 +10,7 @@ AppsCheck:
         save :int
         run:
             # Closing the F9 overlay must leave the other panel visible.
-            check.screen\step("\033[20~\033[B\r" "Копировать сюда")
+            check.screen\step("\033[20~\033[B\r" "Копировать   F5")
             check.line\has(0 other)
             check.line\lacks(0 side)
             check.screen\step("\033" side)
@@ -23,8 +23,8 @@ AppsCheck:
             check.line\has(0 "SSH — Подключения")
             check.line\has(0 other)
             check.line\lacks(0 side)
-            check.screen\step("\r" side)
-            check.screen\step("\033y" "Base64")
+            check.screen\step("\033" side)
+            check.screen\step("\033y" "Base64.link")
             check.line\has(0 "Калькулятор")
             check.line\lacks(0 side)
             if: save
@@ -55,34 +55,33 @@ AppsCheck:
             check.line\has(0 "Контрольные суммы")
             check.line\has(0 "Сравнение байтов")
             check.line\has(0 "Чат")
-            check.screen\step("\033[F" "Пример  [orange]")
+            # All launchers from this source are ordinary files in one directory.
+            check.screen\step("\033[H\033[B\r" "Пример.link")
             Panels.expect\that((check.occurrences\count(0 "Пример") = 1) "Hidden launcher or symlink appeared" side)
-            check.screen\step("\r" "viewer.desktop")
+            check.screen\step("\033[B\r" "viewer.desktop")
             check.line\lacks(0 "touch ran")
             check.line\lacks(0 "Enter Запустить")
             check.screen\step("\r" "Запуск недоступен")
-            check.screen\step("\033" "Пример  [orange]")
+            check.screen\step("\033" "Пример.link")
             Panels.expect\that((c.access("ran" c.F_OK) != 0) "Opening a launcher executed it" side)
             check.screen\step("\033" side)
-            check.screen\step("\033y" "Калькулятор")
-            check.screen\step("\033[B\r" "Enter Eval")
-            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 = 0.30")
+            check.screen\step("application: \"CALC\"\r" "Eval")
+            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 # 0.30")
             if: save
                 PseudoTerminal.picture\save("calculator.txt")
             check.line\has(0 other)
             check.screen\step("\033" side)
-            check.screen\step("\033y" "Калькулятор")
             silent :@char c.getenv("CHECK_SILENT")
             if: silent = 0 || silent[0] = 0
                 muted :@char c.getenv("LMX_NO_AUDIO")
-                message :@char "Install player: lmx install list"
+                message :@char "Install player: lmx install: list"
                 if: muted != 0 && muted[0] = '1'
                     message := "Audio playback is disabled in this build"
-                check.screen\step("\033[B\033[B\r" message)
+                check.screen\step("application: \"PLAYER\"\r" message)
                 check.line\has(0 other)
                 check.screen\step("\033" side)
                 return
-            check.screen\step("\033[B\033[B\r" "Enter Play")
+            check.screen\step("application: \"PLAYER\"\r" "Enter Play")
             check.screen\step("\r" "0:00/0:06")
             check.line\has(0 other)
             check.screen\step(" " "= 2.mp3")

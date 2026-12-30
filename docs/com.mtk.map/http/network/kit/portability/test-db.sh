@@ -11,7 +11,7 @@ app="$kit/terminal/lmx"
 cat > "$app" <<'CHECK'
 #!/bin/sh
 set -eu
-[ "$#" = 1 ] && [ "$1" = --db-clients ] || exit 2
+[ "$#" = 1 ] && [ "$1" = dbClients ] || exit 2
 [ -z "${LMX_TEST_MARKER:-}" ] && [ "$PATH" = /nonexistent ] || exit 3
 [ -d "$HOME" ] && [ "$LMX_KIT_HOME" = "$HOME/profile" ] || exit 4
 [ "$TERM" = dumb ] || exit 5

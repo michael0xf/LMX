@@ -438,6 +438,7 @@ NcDatabase:
                 if: copied != 0
                     c.free(Book\copied)
                     Book\copied := copied
+                    c.nc_table_publish(copied)
                     State\note := "Copied value. Ctrl+V in an edit or filter"
                 return: 1
             # Enter opens a cell. Explicit marks on this side also select

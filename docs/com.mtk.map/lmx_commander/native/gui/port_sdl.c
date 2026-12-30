@@ -18,9 +18,10 @@ typedef struct {
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
     int keyboard,restoreKeyboard;
-    int select,anchor,extent,editor;
-    int split,divider,stacked,total,drag,panels;
-    SDL_Cursor *ew,*ns,*pointer,*ibeam;
+    int select,anchor,extent,editor,press;
+    int firstCol,lastCol,firstRow,lastRow;
+    int divider,stacked,panels;
+    SDL_Cursor *pointer,*ibeam;
 } NcGui;
 static NcGui ui;
 #include "picture.h"
@@ -114,10 +115,11 @@ static int nc_size(void) {
     ui.cols=w/ui.cw; ui.rows=h/ui.ch;
     if (!ui.cols) ui.cols=1;
     if (!ui.rows) ui.rows=1;
-    ui.select=0;
+    ui.press=ui.select=0;
     return 1;
 }
 static void nc_close_labels(void);
+static void nc_close_small_faces(void);
 int nc_gui_use_font(void *face,int w,int h) {
     int oldw=ui.cw,oldh=ui.ch;
     ui.cw=w; ui.ch=h;
@@ -128,6 +130,7 @@ int nc_gui_use_font(void *face,int w,int h) {
         return 0;
     }
     nc_close_labels();
+    nc_close_small_faces();
     if (ui.font) nc_font_close(ui.font);
     ui.font=face; ui.height=ui.requested;
     return 1;
@@ -145,10 +148,9 @@ void nc_gui_close(void) {
     nc_icons_close();
     if (ui.window) SDL_StopTextInput(ui.window);
     nc_close_labels();
+    nc_close_small_faces();
     if (ui.font) nc_font_close(ui.font);
     if (ui.canvas) SDL_DestroySurface(ui.canvas);
-    if (ui.ew) SDL_DestroyCursor(ui.ew);
-    if (ui.ns) SDL_DestroyCursor(ui.ns);
     if (ui.pointer) SDL_DestroyCursor(ui.pointer);
     if (ui.ibeam) SDL_DestroyCursor(ui.ibeam);
     if (ui.window) SDL_DestroyWindow(ui.window);
@@ -198,9 +200,6 @@ int nc_gui_open(int height) {
         ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
         if (ui.window && SDL_GetWindowSurface(ui.window) && nc_start_input()) {
-            ui.split=500;
-            ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
-            ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
             ui.pointer=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_POINTER);
             ui.ibeam=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_TEXT);
             return 1;
@@ -336,8 +335,10 @@ static void nc_caret(const NcFrame *f) {
         ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
     SDL_SetTextInputArea(ui.window,&r,0);
 }
+#include "item_faces.h"
 #include "key_faces.h"
 #include "nav_faces.h"
+#include "pill.h"
 /* Linear selections span whole intervening rows. Two NC_VT rectangles
    can now share a row or column, so also clip to the anchor's pane. */
 static int nc_same_terminal(const NcFrame *f,int anchor,int i) {
@@ -345,6 +346,34 @@ static int nc_same_terminal(const NcFrame *f,int anchor,int i) {
     if (!ui.panels) return 1;
     if (ui.stacked) return (anchor/f->cols<ui.divider+2)==(i/f->cols<ui.divider+2);
     return (anchor%f->cols<ui.divider)==(i%f->cols<ui.divider);
+}
+/* One selection for every text-producing view. Limit a linear range to
+   the pane and list column it started in, even across a vertical split. */
+static void nc_select_start(const NcFrame *f,int x,int y) {
+    ui.anchor=ui.extent=y*f->cols+x;
+    ui.terminalSelection=f->cells[ui.anchor].role==NC_VT;
+    ui.firstCol=0; ui.lastCol=f->cols; ui.firstRow=y; ui.lastRow=y+1;
+    for(int n=0;n<f->paneCount;n++) {
+        const NcPaneRect *p=&f->panes[n];
+        if (x<p->x || x>=p->x+p->w || y<p->y || y>=p->y+p->h) continue;
+        ui.firstCol=p->x; ui.lastCol=p->x+p->w;
+        ui.firstRow=p->y; ui.lastRow=p->y+p->h;
+        for(int j=p->x;j<p->x+p->w;j++) {
+            const NcCell *c=f->cells+y*f->cols+j;
+            if (c->len==3 && !memcmp(f->text+c->off,"│",3) && c->role==40) {
+                if(j<x)ui.firstCol=j+1;
+                if(j>x){ui.lastCol=j;break;}
+            }
+        }
+        break;
+    }
+    if (ui.terminalSelection && !f->paneCount) {ui.firstRow=0;ui.lastRow=f->rows;}
+}
+static int nc_selection_contains(const NcFrame *f,int i) {
+    if (ui.anchor<0 || ui.anchor>=f->rows*f->cols) return 0;
+    int x=i%f->cols,y=i/f->cols;
+    return x>=ui.firstCol && x<ui.lastCol && y>=ui.firstRow && y<ui.lastRow &&
+           (!ui.terminalSelection || nc_same_terminal(f,ui.anchor,i));
 }
 /* The QR panel owns this rectangle until the next publish or close. Only
    the cells still belonging to it may be blitted, never over a popup. */
@@ -457,7 +486,12 @@ static void nc_workspace_outline(const NcFrame *f) {
         nc_fill(l,t+ph-1,pw,1,edge);
         nc_fill(l,t,1,ph,edge);
         nc_fill(l+pw-1,t,1,ph,edge);
-        nc_fill(l+1,t+ph-ui.ch,pw-2,1,edge);
+        /* The calculator and its alphabetic keyboard share the lower
+           slot. Keep the border on the seam, clear of the last key row. */
+        int line=t+ph-ui.ch;
+        if (f->keypad && ui.keyboard && l==pad.x && pw==pad.w &&
+            line>=pad.y && line<pad.y+pad.h) line=pad.y;
+        nc_fill(l+1,line,pw-2,1,edge);
     }
 }
 
@@ -466,15 +500,15 @@ static void nc_workspace_outline(const NcFrame *f) {
 static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
     const NcCell *p=f->cells+i;
     int span=1,used=0;
-    while (i%f->cols+span<f->cols && !p[span].start && p[span].role==1) span++;
+    while (i%f->cols+span<f->cols && !p[span].start && p[span].role==p->role) span++;
     for (int j=0;j<span;j++) if (p[j].len) used=j+p[j].width;
-    nc_fill(x,y,span*ui.cw,ui.ch,nc_pixel(NC_CYAN));
+    nc_fill(x,y,span*ui.cw,ui.ch,nc_pixel(p->role==4?NC_YELLOW:NC_CYAN));
     x+=(span-used)*ui.cw/2;
     int number=y!=0;
     for (int j=0;j<span;j++) {
         if (!p[j].len) continue;
         const char *s=f->text+p[j].off;
-        if (*s<'0' || *s>'9') number=0;
+        if ((*s<'0' || *s>'9') && !(j==0 && *s=='F')) number=0;
         int left=x+j*ui.cw,width=p[j].width*ui.cw;
         if (number) nc_fill(left,y,width,ui.ch,nc_pixel(NC_BLUE));
         nc_draw(left,y,width,s,p[j].len,nc_pixel(number?NC_YELLOW:NC_BLACK));
@@ -486,11 +520,12 @@ void nc_present(const NcFrame *f) {
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
     nc_fill(0,0,ui.px,ui.py,nc_pixel(nc_ink(40,f->light).bg));
+    for (unsigned id=1;id<=f->pillCount;id++) nc_pill_draw(f,id);
     for (int i=0;i<f->cols*f->rows;++i) {
         const NcCell *p=f->cells+i;
-        if (!p->width) continue;
+        if (!p->width || p->pill) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
-        if (nc_window_chrome && !f->light && p->role==1 && p->start && !ui.select &&
+        if (nc_window_chrome && ui.panels && !f->light && (p->role==1 || p->role==4) && p->start && !ui.select &&
             (i<f->cols || i/f->cols>=f->rows-1-ui.stacked)) {
             i+=nc_menu_item(f,i,x,y)-1;
             continue;
@@ -528,7 +563,7 @@ void nc_present(const NcFrame *f) {
             if (p->role==NC_NAV_OFF+5 || p->role==NC_NAV_HINT) ink.fg=f->light?0x517284:NC_GRAY;
         }
         if (p->attrs&NC_NAV_MATCH) ink=(NcInk){NC_BLACK,NC_YELLOW};
-        if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || nc_same_terminal(f,ui.anchor,i))) ink=(NcInk){NC_BLACK,NC_BRIGHT_CYAN};
+        if (ui.select && i>=lo && i<=hi && nc_selection_contains(f,i)) ink=(NcInk){NC_BLACK,NC_BRIGHT_CYAN};
         if (p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon) {
             nc_fill(x,y,2*ui.cw,ui.ch,nc_pixel(ink.bg));
             nc_draw_icon(p->appIcon,x,y,nc_pixel(ink.fg));
@@ -553,6 +588,7 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
+    if (!ui.select) nc_draw_captions(f);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();
@@ -583,7 +619,8 @@ static void nc_copy(void) {
     int last=-1;
     for (int i=start;i<=end;++i) {
         const NcCell *p=f->cells+i;
-        if (terminal && !nc_same_terminal(f,origin,i)) continue;
+        if (ui.select && !nc_selection_contains(f,i)) continue;
+        if (!ui.select && terminal && !nc_same_terminal(f,origin,i)) continue;
         int row=i/f->cols;
         if (last>=0 && row!=last) {
             while (at && s[at-1]==' ') --at;
@@ -633,6 +670,19 @@ static int nc_zoom(int height) {
 extern int nc_table_active, nc_panel_zoom;
 extern int nc_table_clipboard(const char *);
 void nc_table_publish(const char *text) { SDL_SetClipboardText(text); }
+char *nc_control_paste(void) {
+    char *raw=SDL_GetClipboardText();
+    char *copy=raw?strdup(raw):NULL;
+    SDL_free(raw);
+    if (!copy) return NULL;
+    char *out=copy;
+    for (char *p=copy;*p;++p) {
+        if (*p=='\r' && p[1]=='\n') continue;
+        *out++=(*p=='\r')?'\n':*p;
+    }
+    *out=0;
+    return copy;
+}
 extern int nc_ssh_clipboard(const char *);
 static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     SDL_Keycode k=event->key;
@@ -657,12 +707,27 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
     if (ctrl && k==SDLK_TAB) return 1511;
+    int shift=(m&SDL_KMOD_SHIFT)!=0;
+    if (ctrl && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return shift?1534:1533;
+    if (ctrl && shift && event->scancode==SDL_SCANCODE_F) return 1535;
+    if (ctrl && k==SDLK_LEFTBRACKET) return 1536;
+    if (ctrl && k==SDLK_RIGHTBRACKET) return 1537;
+    if (ctrl && k==SDLK_PAGEUP) return 1538;
+    if (ctrl && k==SDLK_PAGEDOWN) return 1539;
     if (ctrl && (k==SDLK_EQUALS || k==SDLK_PLUS || k==SDLK_KP_PLUS)) return nc_zoom(ui.height+1);
     if (ctrl && (k==SDLK_MINUS || k==SDLK_KP_MINUS)) return nc_zoom(ui.height-1);
     if (ctrl && k==SDLK_0) return nc_zoom(ui.initial);
-    if ((ctrl && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_C)) { nc_copy(); return 0; }
+    int meta=(m&SDL_KMOD_GUI)!=0;
+    if ((ctrl && k==SDLK_INSERT) || ((ctrl || meta) && event->scancode==SDL_SCANCODE_C)) {
+        if (ui.select || (ui.editor==2 && (shift || meta || k==SDLK_INSERT))) { nc_copy(); return 0; }
+        if (ui.editor==2) return 3;
+        if (k==SDLK_INSERT) return shift?1532:1531;
+        return 3;
+    }
     if (ui.select==2) ui.select=0;
-    if ((nc_table_active && ctrl && k==SDLK_V) || ((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
+    if ((ctrl && (ui.editor!=2 || shift) && event->scancode==SDL_SCANCODE_V) ||
+        (shift && k==SDLK_INSERT) || (meta && event->scancode==SDL_SCANCODE_V)) {
+        if (ui.editor==3) return 22;
         char *text=SDL_GetClipboardText();
         int code=nc_table_clipboard(text);
         if (!code) code=nc_ssh_clipboard(text);
@@ -719,30 +784,17 @@ static int nc_hit(float x,float y,int *col,int *row) {
 }
 void nc_gui_modes(int editor,int panels) {
     ui.editor=editor; ui.panels=panels;
-    if (!panels) ui.drag=0;
 }
-int nc_gui_part(int side,int total,int stacked,int extent) {
-    int min=stacked?3:12, cut=total*ui.split/1000;
-    if (2*min>total) min=total/2;
-    if (cut<min) cut=min;
-    if (cut>total-min) cut=total-min;
-    ui.divider=cut; ui.total=total; ui.stacked=stacked;
-    if (!extent) return side?cut:0;
-    if (ui.split==500) return total/2-!stacked;
-    return (side?total-cut:cut)-!stacked;
-}
-static int nc_on_divider(int x,int y) {
-    if (!ui.panels || y<2 || y>=ui.rows-1-ui.stacked) return 0;
-    return ui.stacked?y==ui.divider+1:x==ui.divider-1;
+void nc_panel_grid(int stacked,int edge) {
+    ui.divider=edge; ui.stacked=stacked;
 }
 static SDL_Cursor *nc_hover_cursor(int x,int y) {
-    if (nc_on_divider(x,y)) return ui.stacked?ui.ns:ui.ew;
     const NcFrame *f=ui.frame;
     if (f && !f->failed && x<f->cols && y<f->rows) {
         const NcCell *p=f->cells+y*f->cols+x;
         if (p->role==NC_NAV_TOP && y+1<f->rows) p+=f->cols;
         if (nc_nav_field(p->role) && p->role!=NC_NAV_OFF+5) return ui.ibeam;
-        if (p->trail || p->role==NC_KEY_BUTTON ||
+        if (p->pill || p->trail || p->role==NC_KEY_BUTTON ||
             (p->role>NC_NAV && p->role<=NC_NAV+8)) return ui.pointer;
     }
     return SDL_GetDefaultCursor();
@@ -765,7 +817,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
-    if (brush.active && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||
+    if (brush.active && ui.select!=1 && !(SDL_GetModState()&SDL_KMOD_SHIFT) && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||
                          e.type==SDL_EVENT_MOUSE_BUTTON_DOWN || e.type==SDL_EVENT_MOUSE_BUTTON_UP))
         return nc_paint_mouse(&e,x,y);
     switch (e.type) {
@@ -786,18 +838,18 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_FOCUS_LOST:
         brush.stroke=brush.pan=0;
         free(ui.editing); ui.editing=NULL;
-        ui.select=ui.drag=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint();
+        ui.press=ui.select=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint();
         return ui.keyboard?1525:0;
     case SDL_EVENT_KEY_DOWN: return nc_key_event(&e.key,out);
     case SDL_EVENT_TEXT_EDITING:
         free(ui.editing);
         ui.editing=e.edit.text && *e.edit.text?strdup(e.edit.text):NULL;
         ui.editStart=e.edit.start; ui.editLength=e.edit.length;
-        ui.select=0;
+        ui.press=ui.select=0;
         nc_repaint(); break;
     case SDL_EVENT_TEXT_INPUT:
         free(ui.editing); ui.editing=NULL;
-        ui.select=0;
+        ui.press=ui.select=0;
         return nc_queue(e.text.text,out);
     case SDL_EVENT_MOUSE_WHEEL: {
         float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
@@ -811,23 +863,31 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     }
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
-            int hit=nc_key_hit(e.button.x,e.button.y);
-            if (hit>0) return hit;
-            /* The last row of the upper pane doubles as the divider.
-               A gap between keys on that row must still allow a drag. */
-            if (hit<0) {
-                if (nc_on_divider(*x,*y)) ui.drag=1;
+            ui.press=ui.select=0;
+            if ((SDL_GetModState()&SDL_KMOD_SHIFT) && ui.frame && !ui.frame->failed && ui.frame->cols==ui.cols && *y<ui.frame->rows) {
+                nc_select_start(ui.frame,*x,*y);
+                ui.select=1;
+                nc_repaint();
                 break;
             }
+            int hit=nc_key_hit(e.button.x,e.button.y);
+            if (hit>0) return hit;
+            if (hit<0) break;
             if (nc_launcher_at(ui.frame,*x,*y)) { ui.select=0; return 1526; }
             const NcFrame *frame=ui.frame;
             if (frame && !frame->failed && *x<frame->cols && *y<frame->rows) {
-                int role=frame->cells[*y*frame->cols+*x].role;
+                const NcCell *target=frame->cells+*y*frame->cols+*x;
+                if (target->pill) {
+                    int px=(int)(e.button.x*ui.px/ui.logicalW);
+                    int py=(int)(e.button.y*ui.py/ui.logicalH);
+                    if (!nc_pill_inside(nc_pill_box(frame->pills+target->pill-1),px,py)) break;
+                }
+                int role=target->role;
                 if (role==NC_NAV_TOP && *y+1<frame->rows) {
                     role=frame->cells[(*y+1)*frame->cols+*x].role;
                     if (role==NC_KEY_BUTTON && nc_launcher_at(frame,*x,*y+1)) {
                         ++*y;
-                        ui.select=0;
+                        ui.press=ui.select=0;
                         return 1526;
                     }
                     if (role<NC_NAV || role>NC_NAV_MISS) break;
@@ -835,44 +895,39 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
                 }
                 if (role==NC_NAV_FOCUS || role==NC_NAV_HINT || role==NC_NAV_MISS) role=NC_NAV+5;
                 if (role>NC_NAV && role<=NC_NAV_OFF+8) {
-                    ui.select=0;
+                    ui.press=ui.select=0;
                     if (role>=NC_NAV_OFF) break;
                     return NC_NAV_TAP+role-NC_NAV;
                 }
             }
-            if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
-            if (SDL_GetModState()&SDL_KMOD_SHIFT) {
-                const NcFrame *f=ui.frame;
-                if (!f || f->failed || f->cols!=ui.cols || *y>=f->rows) break;
-                ui.select=1; ui.anchor=ui.extent=*y*ui.cols+*x;
-                ui.terminalSelection=f->cells[ui.anchor].role==NC_VT;
-                nc_repaint();
-            } else {
-                ui.select=0;
-                if (nc_table_active && (SDL_GetModState()&SDL_KMOD_CTRL)) return 1817;
-                if (nc_table_active && e.button.clicks==2) return 1818;
-                return 1202;
+            if (nc_table_active && (SDL_GetModState()&SDL_KMOD_CTRL)) return 1817;
+            if (nc_table_active && e.button.clicks==2) return 1818;
+            if (frame && !frame->failed && frame->cols==ui.cols && *y<frame->rows &&
+                !nc_table_active && !frame->cells[*y*frame->cols+*x].pill && e.button.clicks<2) {
+                nc_select_start(frame,*x,*y);
+                ui.press=1;
+                break;
             }
+            return 1202;
         }
         break;
     case SDL_EVENT_MOUSE_MOTION:
         if (!nc_hit(e.motion.x,e.motion.y,x,y)) break;
-        if (ui.drag && ui.total) {
-            /* Round up so converting back to cells lands on the chosen edge. */
-            ui.split=((ui.stacked?*y-1:*x+1)*1000+ui.total-1)/ui.total;
-            if (ui.split<1) ui.split=1;
-            if (ui.split>999) ui.split=999;
-            return 1201;
-        }
         SDL_SetCursor(nc_hover_cursor(*x,*y));
         if (nc_panel_zoom>=11 && nc_table_active && !ui.select && (e.motion.state & SDL_BUTTON_LMASK)) return 1823;
+        if (ui.press && *y*ui.cols+*x!=ui.anchor && (e.motion.state & SDL_BUTTON_LMASK)) {
+            ui.press=0; ui.select=1;
+        }
         if (ui.select==1) {
             ui.extent=*y*ui.cols+*x;
             nc_repaint();
         }
         break;
     case SDL_EVENT_MOUSE_BUTTON_UP:
-        ui.drag=0;
+        if (ui.press && e.button.button==SDL_BUTTON_LEFT) {
+            ui.press=0; *x=ui.anchor%ui.cols; *y=ui.anchor/ui.cols;
+            return 1202;
+        }
         if (ui.select==1) { ui.select=2; nc_copy(); }
         break;
     }

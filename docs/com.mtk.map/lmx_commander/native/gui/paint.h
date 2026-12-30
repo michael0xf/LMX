@@ -72,7 +72,7 @@ int nc_paint_begin(int blank) {
     brush.active=1;
     brush.zoom=8;
     brush.ink=0xff126bd6;
-    ui.select=ui.drag=0;
+    ui.press=ui.select=0;
     return 1;
 }
 static unsigned nc_paint_pixel(void) {
@@ -292,10 +292,11 @@ static void nc_paint_view(int lens,int x,int y,int w,int h) {
 }
 static void nc_blit_paint(const NcFrame *f) {
     if (!brush.image.data || !f->imageHeight || f->rows!=ui.rows || f->cols!=ui.cols) return;
-    int split=ui.px/2,top=f->imageY*ui.ch,height=f->imageHeight*ui.ch;
+    int left=f->imageX*ui.cw,width=f->imageWidth*ui.cw;
+    int split=width/2,top=f->imageY*ui.ch,height=f->imageHeight*ui.ch;
     if (split<4 || height<1 || top<0 || top+height>ui.py) return;
-    nc_paint_view(0,0,top,split-1,height);
-    nc_paint_view(1,split+1,top,ui.px-split-1,height);
+    nc_paint_view(0,left,top,split-1,height);
+    nc_paint_view(1,left+split+1,top,width-split-1,height);
 }
 /* Return a redraw event to the regular Commander loop. Only pixels inside
    one valid viewport can be sampled. Crossing the gutter ends a stroke. */
@@ -308,6 +309,9 @@ static int nc_paint_mouse(const SDL_Event *e,int *col,int *row) {
     float fy=motion?e->motion.y:wheel?e->wheel.mouse_y:e->button.y;
     int x=(int)(fx*ui.px/ui.logicalW),y=(int)(fy*ui.py/ui.logicalH);
     *col=x/ui.cw; *row=y/ui.ch;
+    if (down && e->button.button==SDL_BUTTON_LEFT && (!ui.frame || !ui.frame->imageHeight ||
+            *col<ui.frame->imageX || *col>=ui.frame->imageX+ui.frame->imageWidth ||
+            *row>=ui.frame->imageY+ui.frame->imageHeight)) return 1202;
     if (!brush.image.data || !ui.frame || !ui.frame->imageHeight) return 0;
     if (down && e->button.button==SDL_BUTTON_LEFT && *row<ui.frame->imageY) return 1202;
     if (brush.strip) return 0;

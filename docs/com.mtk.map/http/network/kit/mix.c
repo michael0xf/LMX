@@ -338,41 +338,133 @@ static int run_local(const char *app,const char *action) {
     char *args[]={path,NULL};
     return launch(args);
 }
-static int usage(void) {
+static int help(FILE *out) {
     fputs("LMX Commander\n"
-          "    lmx about                      lmx --db-clients\n"
-          "    lmx FILE.lmx                   lmx --run FILE.lmx\n"
-          "    lmx service > generated.lm2    Read service.lmx and create program.lm2\n"
-          "    lmx install --help             lmx install list\n"
+          "    lmx help                       lmx about\n"
+          "    lmx dbClients                  lmx terminal\n"
+          "    lmx hello.lmx                  lmx run: \"My file.lmx\"\n"
+          "    lmx service                    Generate program.lm2 from service.lmx\n"
+          "    lmx install: help              lmx install: list\n"
 #ifdef LMX_DISTRIBUTION
           "    lmx                            lmx check\n"
-          "    lmx --version                  See README.en.md or README.ru.md.\n"
+          "    lmx version                    See README.en.md or README.ru.md.\n"
 #endif
-          "    lmx init                       lmx documents IP [PORT]\n"
-          "    lmx host-panel IP [PORT]       lmx panel IP [PORT]\n"
+          "    lmx init                       lmx documents: \"IP\" [PORT]\n"
+          "    lmx hostPanel: \"IP\" [PORT]     lmx panel: \"IP\" [PORT]\n"
 #if !defined(LMX_DISTRIBUTION) || defined(KIT_WINDOW)
-          "    lmx window                     lmx terminal\n"
-          "    lmx host-window IP [PORT]      lmx window IP [PORT]\n"
+          "    lmx window\n"
+          "    lmx hostWindow: \"IP\" [PORT]    lmx window: \"IP\" [PORT]\n"
 #endif
-          "    lmx offer-agent IP [PAIR_PORT] lmx join-agent IP [PAIR_PORT]\n"
-          "    lmx offer-agent2 IP [PAIR_PORT] lmx join-agent2 IP [PAIR_PORT]\n"
-          "    lmx offer IP [PAIR_PORT]       lmx join IP [PAIR_PORT]\n"
-          "    lmx node IP DIRECTORY [PORT]  (default policy denies all)\n"
-          "Defaults: 4480 for pairing, 4481 for Mix.\n",stderr);
-    return 2;
+          "    lmx offerAgent: \"IP\" [PORT]    lmx joinAgent: \"IP\" [PORT]\n"
+          "    lmx offerAgent2: \"IP\" [PORT]   lmx joinAgent2: \"IP\" [PORT]\n"
+          "    lmx offer: \"IP\" [PORT]         lmx join: \"IP\" [PORT]\n"
+          "    lmx node: \"IP\" \"DIRECTORY\" [PORT]  (default policy denies all)\n"
+          "Default ports are 4480 for pairing and 4481 for Mix.\n",out);
+    return out==stderr?2:0;
+}
+static int usage(void) { return help(stderr); }
+
+/* The same command can arrive as shell arguments or as one LMX line.
+   Split only a known command's inline operands. Never re-tokenize a path
+   that the operating system already supplied as a separate argument. */
+static int operands(char *p,char **args) {
+    int count=2;
+    while (*(p+=strspn(p," \t"))) {
+        if (count>=32) return 0;
+        if (*p=='"') {
+            char *dst=args[count++]=++p;
+            while (*p && *p!='"') {
+                if (*p=='\\' && (p[1]=='\\' || p[1]=='"')) ++p;
+                *dst++=*p++;
+            }
+            if (*p!='"') return 0;
+            *dst=0;
+            ++p;
+            if (*p && *p!=' ' && *p!='\t') return 0;
+        } else {
+            args[count++]=p;
+            p+=strcspn(p," \t\"");
+            if (*p=='"') return 0;
+            if (*p) *p++=0;
+        }
+    }
+    args[count]=NULL;
+    return count;
+}
+
+/* The installer is shared with Compact. Translate options only in their
+   own slots. Arguments following install: run belong to the started app. */
+static int install_args(int argc,char **argv) {
+    if (argc==3 && !strcmp(argv[2],"help")) {
+        puts("lmx install: list [online] [from \"DIR\"] [yes]\n"
+             "lmx install: add \"NAME\" \"VERSION\" [online] [from \"DIR\"] [yes]\n"
+             "lmx install: run \"NAME\" \"VERSION\" [ARG ...]\n"
+             "lmx install: remove \"NAME\" \"VERSION\" [yes]\n"
+             "Omit yes for a preview. Only online yes permits HTTPS.\n"
+             "Refresh the list separately before an online install.");
+        return 0;
+    }
+    argv[1]="install";
+    if (!strcmp(argv[2],"run")) return argc>=5?-1:usage();
+    int list=!strcmp(argv[2],"list");
+    if (!list && (argc<5 || (strcmp(argv[2],"add") && strcmp(argv[2],"remove"))))
+        return usage();
+    for (int i=list?3:5;i<argc;i++) {
+        if (!strcmp(argv[i],"online")) argv[i]="--online";
+        else if (!strcmp(argv[i],"yes")) argv[i]="--yes";
+        else if (!strcmp(argv[i],"from") && i+1<argc) {
+            argv[i]="--from";
+            ++i;
+        } else return usage();
+    }
+    return -1;
 }
 static int run(int argc,char **argv) {
+    static const struct { const char *verb; char *command; } commands[]={
+        {"run:", "run:"}, {"install:", "install:"},
+        {"documents:", "documents"}, {"node:", "node"},
+        {"hostPanel:", "host-panel"}, {"panel:", "panel"},
+        {"hostWindow:", "host-window"}, {"window:", "window"},
+        {"offer:", "offer"}, {"join:", "join"},
+        {"offerAgent:", "offer-agent"}, {"joinAgent:", "join-agent"},
+        {"offerAgent2:", "offer-agent2"}, {"joinAgent2:", "join-agent2"},
+        {NULL,NULL}
+    };
+    char *words[33];
+    if (argc>=2) {
+        for (int i=0;commands[i].verb;i++) {
+            size_t n=strlen(commands[i].verb);
+            if (strncmp(argv[1],commands[i].verb,n)) continue;
+            char *p=argv[1]+n;
+            if (*p) {
+                if (argc!=2 || (*p!=' ' && *p!='\t') || strpbrk(p,"\r\n")) return usage();
+                words[0]=argv[0];
+                argc=operands(p,words);
+                argv=words;
+            }
+            if (argc<3) return usage();
+            argv[1]=commands[i].command;
+            if (!strcmp(argv[1],"install:")) {
+                int result=install_args(argc,argv);
+                if (result>=0) return result;
+            }
+            break;
+        }
+    }
+    /* Accept old kit invocations as well, including the bundled self-check. */
+    if (argc==2 && !strcmp(argv[1],"--db-clients")) argv[1]="dbClients";
+    if (argc>=2 && !strcmp(argv[1],"--run")) argv[1]="run:";
     size_t len=argc==2?strlen(argv[1]):0;
-    if ((argc==2 && (!strcmp(argv[1],"about") || !strcmp(argv[1],"--db-clients") ||
+    if ((argc==2 && (!strcmp(argv[1],"about") || !strcmp(argv[1],"dbClients") ||
                      (len>=4 && !strcmp(argv[1]+len-4,".lmx")))) ||
-        (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run") || !strcmp(argv[1],"service")))) {
+        (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"run:") || !strcmp(argv[1],"service")))) {
         char app[CAP],exe[CAP];
         location(app);
         join(exe,app,"terminal" SEP "lmx" EXE);
         argv[0]=exe;
         return launch(argv);
     }
-    if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
+    if (argc==2 && (!strcmp(argv[1],"help") || !strcmp(argv[1],"--help"))) return help(stdout);
     if (argc==1 || (argc==2 && !strcmp(argv[1],"terminal"))
 #if !defined(LMX_DISTRIBUTION) || defined(KIT_WINDOW)
         || (argc==2 && !strcmp(argv[1],"window"))
@@ -388,13 +480,13 @@ static int run(int argc,char **argv) {
         location(app);
         return check_local(app);
     }
-    if (argc==2 && !strcmp(argv[1],"--version")) {
+    if (argc==2 && (!strcmp(argv[1],"version") || !strcmp(argv[1],"--version"))) {
         puts("LMX " KIT_VERSION);
         return 0;
     }
 #ifndef KIT_WINDOW
     if (argc>1 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"host-window")))
-        stop("Terminal edition. Use panel or host-panel.");
+        stop("Terminal edition. Use panel: or hostPanel:.");
 #endif
 #else
     if (argc==2 && !strcmp(argv[1],"check"))

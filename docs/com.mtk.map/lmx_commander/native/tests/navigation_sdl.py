@@ -1,4 +1,5 @@
 """Use mouse presses on both headers of an NC_SDL_CHECK build."""
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -40,6 +41,44 @@ def follow(ui, label):
     raise AssertionError((label, frame))
 
 
+def folder_actions(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'Left').mkdir()
+        (root / 'Right').mkdir()
+        (root / 'Right/right.txt').touch()
+        for name, size, date in [('aa.txt', 3, 100), ('bb.txt', 8, 200), ('cc.txt', 1, 300)]:
+            file = root / 'Left' / name
+            file.write_text('x' * size)
+            os.utime(file, (date, date))
+        ui = Sdl(str(exe), root)
+        try:
+            ui.wait('aa.txt', 8)
+            ui.event('Down')
+            tap(ui, 'Files')
+            ui.wait('По размеру', 5)
+            tap(ui, 'Files')
+            assert 'По размеру' not in ui.frame()
+            for caption, first in [('По размеру', 'bb.txt'), ('По дате', 'cc.txt'),
+                                   ('По имени', 'aa.txt')]:
+                tap(ui, 'Files')
+                tap(ui, caption)
+                frame = ui.wait('aa.txt', 4)
+                assert frame.index(first) == min(frame.index(s) for s in ('aa.txt', 'bb.txt', 'cc.txt')), frame
+            tap(ui, 'Files')
+            tap(ui, 'Скопировать путь')
+            ui.event('clipboard')
+            # Reordering a snapshot keeps the selected path, including the extension.
+            assert (root / 'sdl.clipboard').read_text().endswith('/Left/aa.txt')
+            tap(ui, 'Left')
+            tap(ui, 'Этот каталог')
+            frame = ui.wait('aa.txt', 5, occurrences=2)
+            assert 'right.txt' not in frame, frame
+        finally:
+            ui.close()
+    print('PASS SDL menu toggle, sort, copy path and clone folder')
+
+
 def history(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -52,9 +91,10 @@ def history(exe):
         ui = Sdl(str(exe), root, LMX_SDL_HIDPI='1')
         try:
             ui.wait('home.txt', 8)
-            ui.send('\t\033[B\r\033[B\r')
+            ui.event('Ctrl+Tab')
+            ui.send('\033[B\r\033[B\r')
             ui.wait('two.txt', 5)
-            ui.event('Tab')
+            ui.event('Ctrl+Tab')
             # Skip an intermediate level while the opposite pane owns
             # focus. The retained forward branch must still be clickable.
             follow(ui, 'Right')
@@ -72,12 +112,12 @@ def history(exe):
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
             ui.event('Alt+Y')
-            frame = ui.wait('Калькулятор', 5)
+            frame = ui.wait('.lmx/app', 5)
             assert ' > Шаг > Два' not in frame, frame
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
-            follow(ui, 'Приложения')
-            ui.wait('Калькулятор', 5)
+            follow(ui, 'app')
+            ui.wait('.lmx/app', 5)
             ui.event('Escape')
             ui.wait('home.txt', 5)
             # A second click in the field positions the UTF-8 caret.
@@ -155,7 +195,7 @@ def long_query(ui):
 def terminal(ui):
     # Two copies per line (TTY echo and cat). Only the query field should
     # contribute a third ELL. A leaked Return would also add a blank line.
-    ui.event('text pty cat')
+    ui.event('text terminal: "cat"')
     ui.event('Return')
     ui.wait('cat', 5)
     ui.event('text HELLO')
@@ -176,20 +216,20 @@ def terminal(ui):
 
 def find_tool(ui):
     # A search result positions the cursor. Only the next Return opens it.
-    ui.event('Tab')
+    ui.event('Ctrl+Tab')
     ui.event('Alt+Y')
-    ui.wait('Right > Приложения', 5)
+    ui.wait('.lmx/app', 5)
     ui.event('Ctrl+G')
     ui.wait('Find rows', 5)
     ui.send('кальк\t\r')
-    menu = ui.wait(' 2 / ', 5)
-    assert 'Right > Приложения' in menu and ' 2  Калькулятор' in menu, menu
+    menu = ui.wait('Калькулятор.link', 5)
+    assert '.lmx/app' in menu and 'Калькулятор.link' in menu, menu
     assert 'Enter Eval' not in menu and 'Left-00.txt' in menu, menu
     ui.event('Return')
     ui.wait('Enter Eval', 5)
     ui.event('Escape')
     ui.wait('Right-00.txt', 5)
-    ui.event('Tab')
+    ui.event('Ctrl+Tab')
 
 
 def exercise(exe):
@@ -240,7 +280,7 @@ def exercise(exe):
             ui.event('F3')
             ui.wait('row 000', 4)
             ui.event('F3')
-            ui.wait('Restore', 4)
+            ui.wait('[−]', 4)
             click(ui, 0, 'next', upper=True)
             assert 'row 000' not in ui.frame()
             click(ui, 0, 'prev')
@@ -287,5 +327,6 @@ def exercise(exe):
 
 if __name__ == '__main__':
     program = Path(sys.argv[1]).resolve()
+    folder_actions(program)
     history(program)
     exercise(program)

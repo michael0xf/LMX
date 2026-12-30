@@ -28,6 +28,7 @@ NcMath:
             State\input := (cast: (@char) c.calloc(32U 1U))
             if: State\input = 0
                 return: 1
+            NcChild\State\graphic := NcWindow.side\get(NcWindow\State\side)
             State\active := 1
             State\running := 0
             return: app\reset()
@@ -35,6 +36,7 @@ NcMath:
             c.nc_math_close()
             c.free(State\input)
             State\input := 0
+            NcChild\State\graphic := 0
             State\active := 0
             return: 1
         reset:
@@ -485,9 +487,10 @@ NcMath:
         draw:
             line :[128]char
             selected :int State\row = i
-            c.snprintf(@line[0] 128U " %s = %.10g" name value)
+            c.snprintf(@line[0] 128U " %s := %.10g" name value)
             if: selected && State\editing
-                c.snprintf(@line[0] 128U " %s = %s_" name State\input)
+                c.snprintf(@line[0] 128U " %s := %s_" name State\input)
+            selected := NcChild.button\register(NcConsole\Region\x (NcConsole\Region\y + 3 + i) 23 selected @line[0])
             NcConsole\line\put(3 + i 0 23 selected @line[0])
     screen:
         w :int
@@ -505,7 +508,8 @@ NcMath:
             if: State\running = 0
                 i :int 0
                 while: i < 8
-                    NcConsole\line\put(i + 1 0 23 (i = demo) label\name(i))
+                    role :int NcChild.button\register(NcConsole\Region\x (NcConsole\Region\y + i + 1) 23 (i = demo) label\name(i))
+                    NcConsole\line\put(i + 1 0 23 role label\name(i))
                     i += 1
             else:
                 NcConsole\line\put(1 0 23 6 label\name(demo))
@@ -518,7 +522,7 @@ NcMath:
                         NcConsole\line\put(7 0 23 4 " F3 Скрыть прежний")
                     line :[80]char
                     y :double (2.0 - State\a) * (2.0 - State\a) + State\b
-                    c.snprintf(@line[0] 80U " y(2) = %.8g" y)
+                    c.snprintf(@line[0] 80U " y(2) # %.8g" y)
                     NcConsole\line\put(8 0 23 3 @line[0])
                 hint := " ↑ ↓ Выбрать   ← → Изменить   Enter Ввести   Ctrl+Z Отмена   Esc Назад"
                 if: State\editing
@@ -527,7 +531,7 @@ NcMath:
             if: State\error
                 hint := " Проверьте число и его диапазон. Esc — отмена"
             NcConsole\line\put(h - 1 0 w 4 hint)
-            redraw :int c.nc_math_begin(23 State\dirty)
+            redraw :int c.nc_math_begin(NcConsole\Region\x NcConsole\Region\y w h 23 State\dirty)
             if: redraw < 0
                 NcConsole\line\put(2 24 (w - 24) 5 "Нет памяти для графика")
             if: redraw > 0

@@ -175,6 +175,9 @@ NcKeyPanel:
             if: row = 0 && col = 2
                 label := "⇄"
                 if: hit
+                    owner :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
+                    if: owner != 0 && owner\padY
+                        return: control\close()
                     State\flipped := 1 - State\flipped
                     return: 0
             if: hit
@@ -300,7 +303,7 @@ NcKeyPanel:
             if: p\y = 2 && NcWindow\State\inputMode != 0
                 p\y += 1
                 p\h -= 1
-            if: c.nc_keyboard_begin(@(p\x) @(p\y) @(p\w) @(p\h) State\flipped) = 0
+            if: c.nc_keyboard_begin(@(p\x) @(p\y) @(p\w) @(p\h) State\flipped p\padY) = 0
                 return: control\close()
             selected :@char c.nc_key_title(NcKeyboard\State\layout)
             if: NcKeyboard\State\manual = 0 || (NcKeyboard\State\layout != 4 && selected[0] = 0)
@@ -324,6 +327,7 @@ NcKeyPanel:
             return: 1
         toggle:
             if: (p\w >= 16 || (p = State\page && p\w >= 5)) && NcWindow\State\phase = 0
+                p\launcher := 1
                 if: NcNav\State\raised
                     NcNav\State\launcher := c.NC_KEY_BUTTON_WIDTH
                 else:

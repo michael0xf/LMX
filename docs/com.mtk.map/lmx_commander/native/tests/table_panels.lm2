@@ -76,8 +76,8 @@ TablePanels:
             check.screen\step("\025" "A↓")
             rows\compare(4 1)
             check.screen\step("\033OR" "A↓")
-            ScreenRows.line\words(7 "3 00124 Чашка \"Море\" 3 7,00")
-            ScreenRows.line\words(8 "2 00123 Чай; зелёный 4 12,50")
+            ScreenRows.line\words(5 "3 00124 Чашка \"Море\" 3 7,00")
+            ScreenRows.line\words(6 "2 00123 Чай; зелёный 4 12,50")
             check.screen\step("\033OR" "A↓")
             rows\compare(4 1)
             check.screen\step("\025" "A↓")
@@ -108,7 +108,7 @@ TablePanels:
         blank:
             if: fixture\open("blank" sample\price() sample\order()) = 0
                 return: 1
-            check.screen\step("\033y\033[F\033[A\033[A\r" "Пустой лист")
+            check.screen\step("application: \"TABLES\"\r" "Пустой лист")
             check.screen\step("\r" "A1")
             check.screen\step("\033OR" "A1")
             check.line\lacks(0 "order.tsv")
@@ -174,7 +174,7 @@ TablePanels:
             # F10 from the other pane's text viewer must keep our draft.
             check.screen\step("7\033[21~" "Завершите ввод")
             check.screen\step("\r" "C3")
-            check.screen\step("\t\033[B\033y\033[F\033[A\033[A\r" "Как текст")
+            check.screen\step("\t\033[Bapplication: \"TABLES\"\r" "Как текст")
             check.screen\step("\033[F\r" "00125")
             check.screen\step("\033[21~" "несохранённые изменения")
             check.screen\step("\033" "C3")

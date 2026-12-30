@@ -11,6 +11,6 @@ NcDbCommand:
                 if: args != 0 && length(args) = 2U
                     words :@@ (cast: (@@) args\storage)
                     flag :@KernelLmx (cast: (@KernelLmx) words[1])
-                    if: length(flag) = 12U && c.memcmp(flag\storage "--db-clients" 12U) = 0
+                    if: (length(flag) = 9U && c.memcmp(flag\storage "dbClients" 9U) = 0) || (length(flag) = 12U && c.memcmp(flag\storage "--db-clients" 12U) = 0)
                         return: DbClientCheck.offline\run()
             return: NcWindow.app\run()

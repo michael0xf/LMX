@@ -128,7 +128,7 @@ AudioPanels:
             check.window\resize(184 38)
             check.screen\step("" "peer.wav")
             check.screen\step("\033[B\t\033[B\t" "tone.wav")
-            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "Редактор звука")
+            check.screen\step("application: \"EDIT_AUDIO\"\r" "Редактор звука")
             check.line\has(0 "96000 кадров")
             check.screen\step("\t\033[F\t" "Курсор 96000")
             return: 1

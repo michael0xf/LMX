@@ -18,14 +18,14 @@ section=="surface:" && $1=="NcKeyPanel\\panel\\toggle(p)" {
     print "                        NcNav\\pane\\paint(p)"
     next
 }
-section=="surface:" && $1=="q\\h" {
+section=="surface:" && $1=="NcDesk\\frame\\prepare(q)" {
     print
     print "                    NcNav\\pane\\prepare(q)"
     next
 }
 section=="surface:" && $1=="shown" {
     print
-    print "                    NcNav\\pane\\paint(q)"
+    print "                            NcNav\\pane\\paint(q)"
     next
 }
 section=="surface:" && $1=="NcConsole\\frame\\begin()" {

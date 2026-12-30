@@ -3,7 +3,7 @@
 
 /* The frame only keeps slot numbers. A repaint must not dereference a
    discarded directory entry or reopen its shortcut, even after a resize. */
-enum { NC_APP_ICON, NC_FILE_ICON, NC_FOLDER_ICON };
+enum { NC_APP_ICON, NC_FILE_ICON, NC_FOLDER_ICON, NC_BUILTIN_ICON };
 typedef struct {
     char *key;
     int kind;
@@ -129,10 +129,9 @@ static const char *nc_file_type(const char *ext) {
         if (!SDL_strcasecmp(ext,types[i].ext)) return types[i].name;
     return "text-x-generic";
 }
-static SDL_Surface *nc_type_icon(const char *name,int folder) {
+static SDL_Surface *nc_theme_icon(const char *name,const char *group) {
     static const char *const themes[]={"Adwaita","hicolor","gnome"};
     static const int sizes[]={32,48,24,16,64,96,128};
-    const char *group=folder?"places":"mimetypes";
     for (size_t i=0;i<SDL_arraysize(themes);i++) for (size_t j=0;j<SDL_arraysize(sizes);j++) {
         char path[256];
         snprintf(path,sizeof path,"/usr/share/icons/%s/%dx%d/%s/%s.png",
@@ -150,6 +149,53 @@ static SDL_Surface *nc_type_icon(const char *name,int folder) {
 }
 #endif
 
+/* Internal tools use ordinary icons from the desktop theme when present.
+   The fallback is a real UTF-8 glyph rendered at the current system size. */
+static const struct { const char *id,*theme,*glyph; } nc_builtin_icons[]={
+    {"BROWSE","system-file-manager","▤"},{"CALC","accessories-calculator","±"},
+    {"PLAYER","multimedia-player","♫"},{"NOTES","accessories-text-editor","✎"},
+    {"ARCHIVE","utilities-file-archiver","▦"},{"JOBS","utilities-system-monitor","⌛"},
+    {"PAINT","applications-graphics","✎"},{"SSH","utilities-terminal","↔"},
+    {"MATH","accessories-calculator","Σ"},{"BASE64",NULL,"64"},
+    {"JSON_FORMAT",NULL,"{}"},{"LINE_ENDINGS",NULL,"↵"},{"URL_CODEC",NULL,"%"},
+    {"HEX_DUMP",NULL,"0x"},{"IMAGE_STATS",NULL,"▧"},{"HISTOGRAM",NULL,"▥"},
+    {"ZIP_CHECK",NULL,"✓"},{"JSON_LINES",NULL,"≡"},{"CHECKSUMS",NULL,"#"},
+    {"TEXT_STATS",NULL,"¶"},{"XML_TREE",NULL,"<>"},{"BYTE_DIFF",NULL,"≠"},
+    {"PHOTO_BATCH","camera-photo","▣"},{"MARKDOWN",NULL,"M"},
+    {"JSON_TREE",NULL,"⇳"},{"DUPLICATES",NULL,"≡"},{"TRACK_GPS",NULL,"⌖"},
+    {"EDIT_AUDIO",NULL,"♪"},{"MAKE_PDF",NULL,"P"},{"RENAME_GROUP",NULL,"→"},
+    {"QR",NULL,"▩"},{"IDE","utilities-terminal",">_"},{"TABLES","x-office-spreadsheet","▦"},
+    {"DATABASES",NULL,"⊕"},{"CHAT","internet-chat","@"}
+};
+static size_t nc_builtin_index(const char *key) {
+    size_t i=0;
+    while (i<SDL_arraysize(nc_builtin_icons) && strcmp(key,nc_builtin_icons[i].id)) ++i;
+    return i;
+}
+void nc_gui_builtin_icon(NcFrame *f,int y,int x,const char *key) {
+    if (photo.worker) return;
+    NcCachedIcon *slot=nc_icon_slot(f,y,x,2,NC_BUILTIN_ICON,key);
+#if !defined(_WIN32) && !defined(NC_MAC_APPS)
+    size_t i=nc_builtin_index(key);
+    if (slot && i<SDL_arraysize(nc_builtin_icons) && nc_builtin_icons[i].theme)
+        slot->surface=nc_theme_icon(nc_builtin_icons[i].theme,"apps");
+#else
+    (void)slot;
+#endif
+}
+int nc_gui_cached_icon(NcFrame *f,int y,int x,const char *path) {
+    if (f->failed || x<0 || y<0 || y>=f->rows || x>f->cols-2) return 0;
+    for (size_t i=0;i<SDL_arraysize(nc_icons);i++) {
+        NcCachedIcon *icon=nc_icons+i;
+        if (icon->kind==NC_APP_ICON && icon->key && !strcmp(icon->key,path)) {
+            NcCell *row=f->cells+y*f->cols+x;
+            row[0].appIcon=row[1].appIcon=(unsigned short)(i+1);
+            icon->seen=f->serial;
+            return 1;
+        }
+    }
+    return 0;
+}
 int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char *name) {
 #if defined(_WIN32) || defined(NC_MAC_APPS)
     (void)name;
@@ -157,9 +203,9 @@ int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char
     if (slot) slot->surface=nc_shell_icon(path,NC_APP_ICON);
     return 1;
 #else
-    (void)path;
+    (void)name;
     if (photo.worker) return 1;
-    nc_pending_icon=nc_icon_slot(f,y,x,width,NC_APP_ICON,name);
+    nc_pending_icon=nc_icon_slot(f,y,x,width,NC_APP_ICON,path);
     return !nc_pending_icon;
 #endif
 }
@@ -183,7 +229,7 @@ void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int fold
 #else
     const char *key=folder?"folder":nc_file_type(ext);
     NcCachedIcon *slot=nc_icon_slot(f,y,x,width,kind,key);
-    if (slot) slot->surface=nc_type_icon(key,folder);
+    if (slot) slot->surface=nc_theme_icon(key,folder?"places":"mimetypes");
 #endif
 }
 static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
@@ -192,7 +238,20 @@ static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
     /* The left edge of a file column can be the panel's double frame.
        Leave its two strokes, the gap, and one pixel of breathing room. */
     int width=2*ui.cw;
-    if (icon->kind!=NC_APP_ICON) {
+    if (icon->kind==NC_BUILTIN_ICON && !icon->surface) {
+        size_t i=nc_builtin_index(icon->key);
+        const char *s=i<SDL_arraysize(nc_builtin_icons)?nc_builtin_icons[i].glyph:"•";
+        int bytes=(int)strlen(s),stride=ui.canvas->pitch/4;
+        if (x<0 || y<0 || x+width>ui.px || y+ui.ch>ui.py) return;
+        unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
+        if (bytes==2 && (unsigned char)s[0]<128) {
+            nc_font_draw(ui.font,s,1,dst,stride,ui.cw,ui.ch,ink);
+            nc_font_draw(ui.font,s+1,1,dst+ui.cw,stride,ui.cw,ui.ch,ink);
+        } else if (!nc_font_draw(ui.font,s,bytes,dst,stride,width,ui.ch,ink))
+            nc_font_draw(ui.font,icon->key,1,dst,stride,width,ui.ch,ink);
+        return;
+    }
+    if (icon->kind!=NC_APP_ICON && icon->kind!=NC_BUILTIN_ICON) {
         int margin=SDL_min(width/3,4*nc_gui_pixels(1));
         x+=margin;
         width-=margin;

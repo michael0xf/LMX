@@ -12,14 +12,11 @@ ChatCheck:
             if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "body") = 0 || Panels.file\put("Right/Right.txt" "peer") = 0 || Panels.test\open() = 0
                 return: 1
             check.screen\step("" "Left.txt")
-            check.screen\step("\033[B\033y" "Калькулятор")
-            check.screen\step("\033[F" "Чат")
-            check.screen\step("\r" "Enter Send")
+            check.screen\step("\033[Bapplication: \"CHAT\"\r" "Enter Send")
             check.screen\step("кот!\033[D\177\177ит" "? кит!")
             check.screen\step("\033[3~" "? кит")
             check.line\lacks(0 "кит!")
-            check.screen\step("\t\033y" "Калькулятор")
-            check.screen\step("\033[F\rtouch ran" "? touch ran")
+            check.screen\step("\tapplication: \"CHAT\"\rtouch ran" "? touch ran")
             check.line\has(0 "? кит")
             check.screen\step("\r" "No agent profile")
             check.line\has(0 "? touch ran")

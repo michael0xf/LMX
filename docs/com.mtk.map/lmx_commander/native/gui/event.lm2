@@ -8,6 +8,13 @@
             panels :int NcWindow\State\shown && NcWindow\State\full = 0 && NcWindow\State\popup = 0 && NcWindow\State\phase = 0
             if: NcWindow\State\active > 0 || NcMachine.focus\terminal()
                 editing := 2
+            focused :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            if: focused != NcWindow\State\reader && editing = 1
+                editing := 0
+            if: NcNav\State\editing != 0 || NcDesk\State\focus = 50
+                editing := 0
+            if: focused\mode = 14 && NcWindow\State\shown && NcWindow\State\inputMode = 0 && NcWindow\State\popup = 0 && NcDesk\State\focus != 50
+                editing := 3
             c.nc_gui_modes(editing panels)
             k :int c.nc_gui_event(wait keys @(Screen\mouseX) @(Screen\mouseY))
             if: k = c.NC_GUI_FONT

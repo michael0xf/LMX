@@ -845,53 +845,41 @@ NcIde:
             c.snprintf(buf 8704U "%s  %s" title name)
             NcConsole\line\put(p\y p\x p\w selected buf)
             return: 1
-    bar:
-        x :int
-        y :int
-        return: int
-        draw:
-            width :int NcConsole\device\width()
-            row :int NcConsole\device\height() - 1
-            i :int 0
-            while: i < 10
-                label :@char "1 Files"
+    button:
+        i :int
+        return: @char
+        labelAt:
+            label :@char "F1 Files"
+            if: i = 1
+                label := "F2 Save"
+            if: i = 2
+                label := "F3 Size"
+            if: i = 3
+                label := "F4 Edit"
+            if: i = 4
+                label := "F5 Check"
+            if: i = 5
+                label := "F6 Output"
+            if: i = 6
+                label := "F7 Errors"
+            if: i = 7
+                label := "F8 Stop"
+            if: i = 8
+                label := "F9 Run"
+            if: i = 9
+                label := "F10 Quit"
+            if: State\view = 6
                 if: i = 1
-                    label := "2 Save"
+                    label := "F2 Pause"
                 if: i = 2
-                    label := "3 Size"
-                if: i = 3
-                    label := "4 Edit"
+                    label := "F3 Cont"
                 if: i = 4
-                    label := "5 Check"
-                if: i = 5
-                    label := "6 Output"
+                    label := "F5 Step"
                 if: i = 6
-                    label := "7 Errors"
-                if: i = 7
-                    label := "8 Stop"
+                    label := "F7 Read"
                 if: i = 8
-                    label := "9 Run"
-                if: i = 9
-                    label := "10 Quit"
-                if: State\view = 6
-                    if: i = 1
-                        label := "2 Pause"
-                    if: i = 2
-                        label := "3 Cont"
-                    if: i = 4
-                        label := "5 Step"
-                    if: i = 6
-                        label := "7 Read"
-                    if: i = 8
-                        label := "9 Debug"
-                left :int width * i / 10
-                right :int width * (i + 1) / 10
-                if: x < 0
-                    NcConsole\line\put(row left right - left 1 label)
-                if: y = row && x >= left && x < right
-                    return: 1001 + i
-                i += 1
-            return: 0
+                    label := "F9 Debug"
+            return: label
     key:
         p :@NcWindow.Page
         k :int
@@ -927,7 +915,7 @@ NcIde:
             if: k = 1202
                 x :int NcConsole\Screen\mouseX
                 y :int NcConsole\Screen\mouseY
-                k := bar\draw(x y)
+                k := 0
                 if: k = 0
                     if: State\view = 6
                         return: debugKey\press(p 1202)

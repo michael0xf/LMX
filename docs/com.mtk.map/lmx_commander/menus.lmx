@@ -34,6 +34,21 @@ document:
                 key: "MARKS"
                 caption: "Выделения   Alt+M"
             item:
+                key: "SHELL_UP"
+                caption: "На уровень вверх   Backspace"
+            item:
+                key: "SHELL_HOME"
+                caption: "Домашняя папка"
+            item:
+                key: "SHELL_CLONE"
+                caption: "Этот каталог на обеих панелях"
+            item:
+                key: "SHELL_SWAP"
+                caption: "Поменять панели   Ctrl+U"
+            item:
+                key: "SHELL_BOOKMARK"
+                caption: "В закладки   Alt+B"
+            item:
                 key: "REFRESH"
                 caption: "Обновить   Ctrl+R"
     item:
@@ -87,9 +102,6 @@ document:
                 key: "F8"
                 caption: "Удалить   F8"
             item:
-                key: "HERE"
-                caption: "Копировать сюда"
-            item:
                 key: "MARKS"
                 caption: "Выделения и исключения   Alt+M"
             item:
@@ -98,6 +110,18 @@ document:
             item:
                 key: "SHARE"
                 caption: "Поделиться"
+            item:
+                key: "SHELL_COPY"
+                caption: "Скопировать путь"
+            item:
+                key: "SHELL_NAME"
+                caption: "По имени   А → Я"
+            item:
+                key: "SHELL_TIME"
+                caption: "По дате   Новые сверху"
+            item:
+                key: "SHELL_SIZE"
+                caption: "По размеру   Большие сверху"
             item:
                 key: "REFRESH"
                 caption: "Обновить   Ctrl+R"

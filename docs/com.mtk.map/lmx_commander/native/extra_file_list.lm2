@@ -4,13 +4,36 @@ include: "<port_item.h>"
 # using the same geometry for drawing, mouse hits and keyboard movement.
 NcFileList:
     import: @layout
+    snapshot:
+        p :@NcWindow.Page
+        return: @c.NcFileCard
+        get:
+            d :@NcDirectory.Folder (cast: (@NcDirectory.Folder) p\folder)
+            if: d = 0
+                return: 0
+            if: d\card = 0
+                d\card := c.nc_item_card(d\directory d\items d\count)
+            return: (cast: (@c.NcFileCard) d\card)
     view:
         p :@NcWindow.Page
         return: int
         enabled:
             return: p\mode = 0 && p\menu = 0 && p\folder != 0 && p\h >= 7 && p\w >= 16
+        stride:
+            if: c.nc_app_graphics = 0 || p\h < 10 || p\mode != 0 || p\menu != 0
+                return: 1
+            # Leave room for the date. Long UTF-8 names can use more than
+            # one line. All items in the directory share the same pitch.
+            width :int p\w / columns() - 5
+            card :@c.NcFileCard snapshot\get(p)
+            if: card = 0 || width < 1
+                return: 2
+            step :int 2 + card\widest / (width * 3)
+            if: step > p\h - 4
+                return: p\h - 4
+            return: step
         rows:
-            return: p\h - 4
+            return: (p\h - 4) / stride()
         columns:
             return: 1 + (p\w >= 40)
         capacity:
@@ -22,7 +45,10 @@ NcFileList:
         return: int
         index:
             row :int y - p\y - 2
-            if: row < 0 || row >= view\rows(p)
+            if: row < 0
+                return: -1
+            row := row / view\stride(p)
+            if: row >= view\rows(p)
                 return: -1
             if: view\columns(p) = 2
                 middle :int p\x + p\w / 2
@@ -31,6 +57,40 @@ NcFileList:
                 if: x > middle
                     row += view\rows(p)
             return: p\top + row
+    # Resolve each desktop link against a known catalogue before requesting
+    # a native icon. Share the scan on cache misses in the current frame.
+    icon:
+        p :@NcWindow.Page
+        name :@char
+        path :@char
+        folder :int
+        x :int
+        y :int
+        catalogue :@@
+        draw:
+            kind :[16]char
+            id :[8192]char
+            if: folder = 0 && c.nc_link_read(NcDirectory\location\base(p\folder) name @kind[0] @id[0])
+                # Keep both glyph cells clear of the pane's left border.
+                x += 1
+                if: c.strcmp(@kind[0] "application") = 0
+                    c.nc_builtin_icon(y x @id[0])
+                    return
+                if: c.nc_cached_icon(y x @id[0])
+                    return
+                if: catalogue[0] = 0
+                    catalogue[0] := CommanderTools\list\open(c.getenv("LMX_APPLICATIONS") 1)
+                n :int 0
+                while: n < CommanderTools\rows\count(catalogue[0])
+                    if: c.strcmp(@id[0] CommanderTools\entry\path(catalogue[0] n)) = 0
+                        if: c.nc_app_icon(y x 2 @id[0] CommanderTools\entry\icon(catalogue[0] n)) = 0
+                            size :size_t 0U
+                            data :@char CommanderTools\installed\png(catalogue[0] n @size)
+                            c.nc_app_png(data size)
+                            c.free(data)
+                        return
+                    n += 1
+            c.nc_file_icon(y x 2 path folder)
     item:
         p :@NcWindow.Page
         index :int
@@ -38,6 +98,7 @@ NcFileList:
         y :int
         w :int
         selected :int
+        catalogue :@@
         draw:
             name :@char NcDirectory\row\name(p\folder index)
             folder :int NcDirectory\info\folder(p\folder index)
@@ -57,19 +118,30 @@ NcFileList:
                 role := 41
             text :[4128]char
             if: c.nc_app_graphics
-                c.snprintf(@text[0] 4128U "  %s%s" prefix name)
+                if: folder = 0 && c.nc_link_suffix(name)
+                    c.snprintf(@text[0] 4128U "%s  %s" prefix name)
+                else:
+                    c.snprintf(@text[0] 4128U "  %s%s" prefix name)
             else:
                 c.snprintf(@text[0] 4128U "%s%s" prefix name)
             NcConsole\line\put(y x w role @text[0])
             if: c.nc_app_graphics
-                c.nc_file_icon(y x 2 path folder)
+                icon\draw(p name path folder x y catalogue)
+                h :int view\stride(p)
+                info :@char 0
+                if: h > 1
+                    info := c.nc_item_metadata(snapshot\get(p) index)
+                    j :int 1
+                    while: j < h
+                        NcConsole\line\put((y + j) x w role "")
+                        j += 1
+                    NcConsole\line\put((y + h - 1) (x + 3) (w - 3) role info)
+                c.nc_caption(y (x + 3) (w - 3) h name info)
     footer:
         p :@NcWindow.Page
+        catalogue :@@
         draw:
-            d :@NcDirectory.Folder (cast: (@NcDirectory.Folder) p\folder)
-            if: d\card = 0
-                d\card := c.nc_item_card(d\directory d\items d\count)
-            card :@c.NcFileCard (cast: (@c.NcFileCard) d\card)
+            card :@c.NcFileCard snapshot\get(p)
             if: card = 0
                 return
             y :int p\y + p\h - 2
@@ -89,7 +161,10 @@ NcFileList:
                 if: width
                     NcConsole\line\put(y (p\x + p\w - width - 1) width 40 detail)
                 if: c.nc_app_graphics
-                    c.nc_file_icon(y p\x 2 path NcDirectory\info\folder(p\folder p\focus))
+                    icon\draw(p name path NcDirectory\info\folder(p\folder p\focus) p\x y catalogue)
+                    space :int p\w - left - width - 2
+                    if: NcConsole\measure\length(name) >= space
+                        c.nc_caption(y (p\x + left) space 1 name 0)
             summary :[160]char
             count :int CmdMarks\list\count((p = NcWindow\State\right))
             if: count
@@ -108,11 +183,12 @@ NcFileList:
         selected :int
         return: int
         draw:
+            catalogue :@ 0
             h :int view\rows(p)
             cols :int view\columns(p)
             if: cols = 2
                 j :int 0
-                while: j <= h
+                while: j <= p\h - 4
                     NcConsole\line\put((p\y + j + 1) (p\x + p\w / 2) 1 40 "│")
                     j += 1
             col :int 0
@@ -130,8 +206,96 @@ NcFileList:
                     index :int p\top + col * h + row
                     if: index >= p\count
                         break
-                    item\draw(p index x (p\y + row + 2) w selected)
+                    item\draw(p index x (p\y + row * view\stride(p) + 2) w selected @catalogue)
                     row += 1
                 col += 1
-            footer\draw(p)
+            footer\draw(p @catalogue)
+            if: catalogue != 0
+                CommanderTools\rows\close(catalogue)
             return: 1
+    # Commands and shortcuts share exactly one entry point. Only the
+    # catalogue can resolve desktop paths. A hit still shows the card.
+    shortcut:
+        p :@NcWindow.Page
+        kind :@char
+        id :@char
+        return: int
+        run:
+            if: c.strcmp(kind "application") = 0
+                items :@KernelLmx MixaTools\tools\entries(NcWindow\State\arena NcWindow\State\menus)
+                if: c.strcmp(id "DESKTOP") = 0 || NcWindow\data\item(items id) = 0
+                    return: 0
+                if: links\here(p) && p\appOrigin >= 0
+                    NcDesk.apps\back(p)
+                return: NcWindow\action\choose(p id)
+            if: c.strcmp(kind "desktop") != 0
+                return: 0
+            catalogue :@ CommanderTools\list\open(c.getenv("LMX_APPLICATIONS") 1)
+            n :int 0
+            while: n < CommanderTools\rows\count(catalogue)
+                if: c.strcmp(id CommanderTools\entry\path(catalogue n)) = 0
+                    NcWindow\listing\close(p)
+                    p\saved := p\focus
+                    p\oldTop := p\top
+                    p\provider := catalogue
+                    p\mode := 2
+                    p\caption := CommanderTools\entry\label(catalogue n)
+                    p\appCard := n + 1
+                    return: 1
+                n += 1
+            if: catalogue != 0
+                CommanderTools\rows\close(catalogue)
+            return: 0
+    links:
+        p :@NcWindow.Page
+        return: int
+        here:
+            return: p\mode = 0 && p\menu = 0 && p\folder != 0 && c.nc_link_here(NcDirectory\location\base(p\folder))
+        browse:
+            links :c.NcLinks
+            if: c.nc_link_directory(@links) = 0
+                NcWindow\State\note := "Не удалось открыть каталог приложений"
+                return: 0
+            items :@KernelLmx MixaTools\tools\entries(NcWindow\State\arena NcWindow\State\menus)
+            i :int 0
+            while: i < 256
+                row :@KernelLmx NcWindow\rows\at(items i)
+                if: row = 0
+                    break
+                id :@char NcWindow\literal\read(row "key")
+                if: c.strcmp(id "DESKTOP") != 0 && c.strcmp(id "BROWSE") != 0
+                    c.nc_link_write(@links NcWindow\literal\read(row "caption") "application" id)
+                i += 1
+            catalogue :@ CommanderTools\list\open(c.getenv("LMX_APPLICATIONS") 1)
+            i := 0
+            while: i < CommanderTools\rows\count(catalogue)
+                c.nc_link_write(@links CommanderTools\entry\label(catalogue i) "desktop" CommanderTools\entry\path(catalogue i))
+                i += 1
+            if: catalogue != 0
+                CommanderTools\rows\close(catalogue)
+            c.close(links\app)
+            c.close(links\known)
+            return: NcWindow\directory\change(p @links\path[0])
+        open:
+            name :@char NcDirectory\row\name(p\folder p\focus)
+            kind :[16]char
+            id :[8192]char
+            if: c.nc_link_read(NcDirectory\location\base(p\folder) name @kind[0] @id[0]) = 0
+                return: 0
+            if: shortcut\run(p @kind[0] @id[0]) = 0
+                NcWindow\State\note := "Приложение недоступно"
+            return: 1
+    menu:
+        p :@NcWindow.Page
+        i :int
+        x :int
+        y :int
+        w :int
+        style :int
+        line :@char
+        draw:
+            NcConsole\line\put(y x w style line)
+            if: c.nc_app_graphics = 0
+                return
+            if: NcConsole\measure\length(line) >= w
+                c.nc_caption(y x w 1 line 0)

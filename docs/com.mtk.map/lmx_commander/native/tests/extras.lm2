@@ -4,16 +4,6 @@ include: "<stdio.h>"
 include: "<unistd.h>"
 
 ExtraChecks:
-    tools:
-        up :int
-        caption :@char
-        open:
-            check.screen\step("\033y\033[F" "Чат")
-            i :int 0
-            while: i < up
-                check.screen\step("\033[A" "Чат")
-                i += 1
-            check.screen\step("\r" caption)
     cases:
         return: int
         duplicates:
@@ -27,7 +17,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("" "first")
-            tools\open(9 "Групп 2 · файлов 4")
+            check.screen\step("application: \"DUPLICATES\"\r" "Групп 2 · файлов 4")
             check.line\has(0 "проверено побайтно")
             check.line\lacks(0 "other")
             check.screen\step("\033[15~" "Групп 2 · файлов 4")
@@ -40,7 +30,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "guide.md")
-            tools\open(11 "Пример и ссылка")
+            check.screen\step("application: \"MARKDOWN\"\r" "Пример и ссылка")
             check.line\has(0 "Второй")
             check.screen\step("\033[18~" "Второй")
             check.screen\step("\t\033OR" "Markdown · Просмотр")
@@ -55,7 +45,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "a.json")
-            tools\open(10 "9007199254740993")
+            check.screen\step("application: \"JSON_TREE\"\r" "9007199254740993")
             check.screen\step("\033[B" "Строка 2 · байт 8")
             check.screen\step("\033OQ\033OR" "JSON · Дерево")
             check.line\lacks(0 "9007199254740993")
@@ -64,7 +54,7 @@ ExtraChecks:
             check.line\has(0 "9007199254740993")
             check.screen\step("\033" "b.json")
             check.screen\step("\t\033[B" "b.json")
-            tools\open(10 "Ошибка разбора JSON")
+            check.screen\step("application: \"JSON_TREE\"\r" "Ошибка разбора JSON")
             check.screen\step("\033" "a.json")
             return: check.terminal\close()
         photos:
@@ -81,7 +71,7 @@ ExtraChecks:
             check.window\resize(180 38)
             check.screen\step("" "A.png")
             check.screen\step("\033[B\033[2~\033[B\033[2~" "2 selected")
-            tools\open(12 "Фото · Исходники")
+            check.screen\step("application: \"PHOTO_BATCH\"\r" "Фото · Исходники")
             check.screen\step("\033OS1\r\033[17~" "A.png.lmx-1.jpg")
             check.screen\step("\033[15~" "Проба без записи")
             check.line\has(0 "2 × 1 → 1 × 1")
@@ -100,7 +90,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "words.txt")
-            tools\open(15 "Строк 3 · слов 5 · разных 3")
+            check.screen\step("application: \"TEXT_STATS\"\r" "Строк 3 · слов 5 · разных 3")
             check.line\has(0 "Символов 25 · байтов 45")
             check.line\has(0 "15 быстро бежит ёж")
             check.line\has(0 "Исходник · строка 2")
@@ -114,7 +104,7 @@ ExtraChecks:
             check.screen\step("\033" "words.txt")
             Panels.expect\that(Panels.file\same("Left/words.txt" sample) "Statistics modified its source" "words.txt")
             check.screen\step("\t\033[B" "empty.txt")
-            tools\open(15 "Пустой файл")
+            check.screen\step("application: \"TEXT_STATS\"\r" "Пустой файл")
             check.line\has(0 "Строк 0 · слов 0 · разных 0")
             check.screen\step("\033" "words.txt")
             return: check.terminal\close()
@@ -128,7 +118,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "a.xml")
-            tools\open(14 "@имя='Чай'")
+            check.screen\step("application: \"XML_TREE\"\r" "@имя='Чай'")
             check.line\has(0 "# 15 &amp; 20")
             check.screen\step("\033[B" "Строка 3 · байт 3")
             check.screen\step("\033OQ" "XML · Дерево")
@@ -142,7 +132,7 @@ ExtraChecks:
             check.screen\step("\033" "b.xml")
             Panels.expect\that(Panels.file\same("Left/a.xml" sample) "XML changed the source" "a.xml")
             check.screen\step("\t\033[B" "b.xml")
-            tools\open(14 "Ошибка разбора XML")
+            check.screen\step("application: \"XML_TREE\"\r" "Ошибка разбора XML")
             check.line\has(0 "Имена открывающего и закрывающего тегов не совпадают")
             check.line\has(0 "Строка 2 · байт 19")
             check.screen\step("\033" "a.xml")
@@ -156,11 +146,11 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "one.bin")
-            tools\open(13 "Значение байта")
+            check.screen\step("application: \"BYTE_DIFF\"\r" "Значение байта")
             check.line\has(0 "65   0x41   01000001")
             check.screen\step("\033" "one.bin")
             check.screen\step("\t\033[B\t" "two.bin")
-            tools\open(13 "Смещение 1 · 0x42")
+            check.screen\step("application: \"BYTE_DIFF\"\r" "Смещение 1 · 0x42")
             check.line\has(0 "Смещение 1 · 0x58")
             check.screen\step("\033[18~" "Смещение 5 · 0x46")
             check.screen\step("\033[18~" "Смещение 6 · Нет байта")
@@ -179,7 +169,7 @@ ExtraChecks:
             Panels.expect\that(Panels.file\same("Right/two.bin" "AXCDEZ7") "Byte viewer changed its peer" "two.bin")
             if: Panels.file\put("Right/two.bin" "ABCDEF") = 0
                 return: 1
-            tools\open(13 "Файлы одинаковы")
+            check.screen\step("application: \"BYTE_DIFF\"\r" "Файлы одинаковы")
             check.screen\step("\033OS" "Смещение (10")
             if: Panels.file\put("Right/two.bin" "X") = 0
                 return: 1
@@ -198,7 +188,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "one")
-            tools\open(16 "352441c2")
+            check.screen\step("application: \"CHECKSUMS\"\r" "352441c2")
             check.line\has(0 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
             check.line\has(0 "44bc2cf5ad770999")
             check.line\lacks(0 "Суммы совпадают")
@@ -212,7 +202,7 @@ ExtraChecks:
             check.screen\step("\033OS\026\r" "Образец совпадает · CRC32")
             check.screen\step("\033" "two")
             check.screen\step("\t\033[B" "two")
-            tools\open(16 "Суммы совпадают")
+            check.screen\step("application: \"CHECKSUMS\"\r" "Суммы совпадают")
             check.screen\step("\025\033OR" "Контрольные суммы · two")
             check.line\lacks(0 "Контрольные суммы · one")
             check.screen\step("\033" "Контрольные суммы · one")
@@ -233,7 +223,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "log.jsonl")
-            tools\open(17 "Записей 3 · ошибок 1")
+            check.screen\step("application: \"JSON_LINES\"\r" "Записей 3 · ошибок 1")
             check.line\has(0 "JSON Lines · Дерево")
             check.line\has(0 "JSON Lines · Записи")
             check.screen\step("\t\033[B" "Строка 1 · байт 11")
@@ -276,7 +266,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "check.zip")
-            tools\open(18 "Проверено 3 · проблем 0")
+            check.screen\step("application: \"ZIP_CHECK\"\r" "Проверено 3 · проблем 0")
             check.line\has(0 "1 / 4  sample.txt")
             check.line\has(0 "CRC32 по каталогу 352441c2")
             check.line\has(0 "Каталог  inside/")
@@ -304,7 +294,7 @@ ExtraChecks:
             if: Panels.file\put("Left/data" "foo") = 0 || Panels.test\open() = 0
                 return: 1
             check.screen\step("" "data")
-            check.screen\step("\033[B\033y\007base64\t\r\r" "Zm9v")
+            check.screen\step("\033[Bapplication: \"BASE64\"\r" "Zm9v")
             check.line\has(0 "66 6F 6F")
             check.screen\step("\033OS" "Ошибка Base64")
             check.screen\step("\033OS" "Zm9v")
@@ -326,7 +316,7 @@ ExtraChecks:
             if: ok = 0 || Panels.file\put("Left/bad.jpg" "broken") = 0 || Panels.test\open() = 0
                 return: 1
             check.screen\step("" "mix.png")
-            check.screen\step("\033[B\t\033[B\033y\007сведения об изобр\t\r\r" "RGB 128, 128, 0")
+            check.screen\step("\033[B\t\033[Bapplication: \"IMAGE_STATS\"\r" "RGB 128, 128, 0")
             check.line\has(0 "Полупрозрачных 1")
             if: check.occurrences\count(0 "Ошибка декодирования") = 0
                 check.screen\step("" "Ошибка декодирования")
@@ -343,7 +333,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(156 36)
             check.screen\step("\033[B\t\033[B\t" "a.bin")
-            tools\open(19 "Разных 2")
+            check.screen\step("application: \"HISTOGRAM\"\r" "Разных 2")
             check.screen\step("\033OS" "Только встреченные")
             check.line\has(0 "41  3  75.00%")
             check.line\has(0 "41  2  50.00%")

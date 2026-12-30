@@ -54,23 +54,29 @@ section=="tool:" && $1=="choose:" {
     choosePaint++
     next
 }
-section=="surface:" && $1=="NcConsole\\frame\\begin()" {
+section=="panel:" && $1=="paint:" {
     print
-    print "            if: c.nc_paint_active()"
-    print "                return: NcPaint.screen\\draw(w h)"
-    print "            if: NcMath\\State\\active"
-    print "                return: NcMath.screen\\draw(w h)"
+    print "            if: p = NcChild\\State\\graphic"
+    print "                NcChild.inset\\enter(p)"
+    print "                if: c.nc_paint_active()"
+    print "                    NcPaint.screen\\draw(p\\w p\\h)"
+    print "                else:"
+    print "                    NcMath.screen\\draw(p\\w p\\h)"
+    print "                return: NcChild.inset\\leave(p)"
     drawPaint++
     next
 }
-section=="event:" && $1=="press:" {
-    print
-    print "            if: c.nc_paint_active() && k >= 0 && k != 1201"
-    print "                return: NcPaint.key\\press(k)"
-    print "            if: NcMath\\State\\active && k >= 0 && k != 1201"
-    print "                return: NcMath.key\\press(k)"
+section=="event:" && $3=="NcKeyPanel\\route\\input(k)" {
+    print "            if: NcChild\\State\\graphic = side\\get(State\\side) && State\\popup = 0 && k > 0 && k != 1201 && k != 1521"
+    print "                view :@Page side\\get(State\\side)"
+    print "                NcChild.inset\\enter(view)"
+    print "                if: c.nc_paint_active()"
+    print "                    NcPaint.key\\press(k)"
+    print "                else:"
+    print "                    NcMath.key\\press(k)"
+    print "                NcChild.inset\\leave(view)"
+    print "                return: 1"
     keyPaint++
-    next
 }
 END {if (editImage!=1 || enterPaint!=1 || choosePaint!=1 || drawPaint!=1 || keyPaint!=1) exit 2}
 { print }

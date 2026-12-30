@@ -18,8 +18,8 @@ static int nc_test_vim(void) {
     switch (stage) {
     case 0:
         nc_test_text(!strcmp(getenv("LMX_SDL_VIM"),"vim")?
-            "pty vim -Nu NONE -i NONE -n ../probe.txt":
-            "pty vi -Nu NONE -i NONE -n ../probe.txt"); break;
+            "terminal: \"vim -Nu NONE -i NONE -n ../probe.txt\"":
+            "terminal: \"vi -Nu NONE -i NONE -n ../probe.txt\""); break;
     case 1:
         nc_test_key(SDLK_RETURN,0); break;
     case 2:
@@ -39,8 +39,8 @@ static int nc_test_vim(void) {
         snprintf(size,sizeof size,"columns=%d",ui.cols/2-1);
         if (!nc_test_has(size)) return 1;
         /* Menu, prompt and footer surround the two panels. Each
-           panel also reserves its own title and two navigation rows. */
-        snprintf(size,sizeof size,"lines=%d",ui.rows-3-3);
+           panel also has a title, two navigation rows and an action bar. */
+        snprintf(size,sizeof size,"lines=%d",ui.rows-3-4);
         if (!nc_test_has(size)) return 1;
         nc_test_key(SDLK_RETURN,0); break;
     case 7:
@@ -64,7 +64,7 @@ static int nc_test_vim(void) {
     case 13:
         snprintf(size,sizeof size,"columns=%d",ui.cols);
         if (!nc_test_has(size)) return 1;
-        snprintf(size,sizeof size,"lines=%d",(ui.rows-4)/2-3);
+        snprintf(size,sizeof size,"lines=%d",(ui.rows-4)/2-4);
         if (!nc_test_has(size)) return 1;
         nc_test_key(SDLK_RETURN,0); break;
     case 14:

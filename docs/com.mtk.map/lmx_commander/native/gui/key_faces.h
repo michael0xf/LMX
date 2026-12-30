@@ -180,6 +180,26 @@ static NcInk nc_face_ink(int role,int light) {
    disappear. For longer labels, rasterize at the normal cell size first
    and average the covered pixels when fitting them into the disk. */
 static void nc_face_label(const NcFace *b,int r,unsigned bg,unsigned fg) {
+    /* U+232B is often supplied by a wide fallback glyph and gets clipped
+       in a single cell. Paint the conventional Backspace icon instead. */
+    if (!strcmp(b->label,"⌫") && r>=4) {
+        int half=SDL_max(2,r/2), tip=b->x-half, right=b->x+half;
+        int left=tip+half/2, top=b->y-half/2, bottom=b->y+half/2;
+        int stroke=SDL_max(1,r/12), rise=bottom-top;
+        nc_fill(left,top,right-left+1,stroke,fg);
+        nc_fill(left,bottom-stroke+1,right-left+1,stroke,fg);
+        nc_fill(right-stroke+1,top,stroke,rise+1,fg);
+        for (int y=top;y<=bottom;y++) {
+            int dx=abs(y-b->y)*(left-tip)/SDL_max(1,b->y-top);
+            nc_fill(tip+dx,y,stroke,1,fg);
+        }
+        int center=(left+right)/2, arm=SDL_max(1,half/3);
+        for (int i=-arm;i<=arm;i++) {
+            nc_fill(center+i,b->y+i,stroke,stroke,fg);
+            nc_fill(center+i,b->y-i,stroke,stroke,fg);
+        }
+        return;
+    }
     int columns=0,bytes=(int)strlen(b->label);
     for (int i=0;i<bytes;++i) if ((b->label[i]&192)!=128) ++columns;
     int w=ui.cw*columns,h=ui.ch,stride=ui.canvas->pitch/4;

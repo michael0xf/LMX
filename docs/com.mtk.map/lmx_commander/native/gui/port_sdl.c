@@ -184,6 +184,30 @@ static unsigned nc_pixel(unsigned c) {
         0x555555,0xff5555,0x55ff55,0xffff55,0x5555ff,0xff55ff,0x55ffff,0xffffff};
     return 0xff000000u|(c>=NC_INDEX?ega[c&15]:c);
 }
+/* Commander chrome uses the original blue workspace palette. ANSI indices
+   remain unchanged for the child terminal (NC_VT) and for the TTY port. */
+static NcInk nc_window_ink(const NcFrame *f,int i) {
+    const NcCell *p=f->cells+i;
+    NcInk ink=nc_cell_ink(p,f->light);
+    if (p->role==NC_VT || f->light) return ink;
+    int row=i/f->cols;
+    int bar=p->role==1 && (row==0 || row>=f->rows-1-ui.stacked);
+    if (bar) return (NcInk){0x60ffff,0x0e405c};
+    if (row+1<f->rows && p->role<10) {
+        int next=f->cells[i+f->cols].role;
+        if (next==NC_NAV_TOP || (next>NC_NAV && next<=NC_NAV_OFF+8) ||
+            next==NC_NAV_FOCUS || next==NC_NAV_HINT || next==NC_NAV_MISS) {
+            if ((p->role==0 || p->role==1) && p->len)
+                return (NcInk){0x02143b,0x71eded};
+            return (NcInk){0xa7d8ec,0x051839};
+        }
+    }
+    if (p->role==0) return (NcInk){0xd2fbff,0x06245c};
+    if (p->role==1) return (NcInk){0x02143b,0x47d1dd};
+    if (p->role==3) return (NcInk){0xd2fbff,0x02091d};
+    if (ink.bg==NC_INDEX+4) ink.bg=0x06245c;
+    return ink;
+}
 static void nc_fill(int x,int y,int width,int height,unsigned pixel) {
     SDL_Rect r={x,y,width,height};
     SDL_FillSurfaceRect(ui.canvas,&r,pixel);
@@ -248,7 +272,9 @@ static void nc_caret(const NcFrame *f) {
         }
         x=nc_preedit(x,y,right*ui.cw);
     }
-    nc_fill(x,y+ui.ch-2,ui.cw,2,0xffffff55);
+    if (f->y==1 && !ui.editing && !f->cells[at].len)
+        nc_fill(x,y,ui.cw,ui.ch,0xffffdb74);
+    else nc_fill(x,y+ui.ch-2,ui.cw,2,0xffffff55);
     SDL_Rect r={x*ui.logicalW/ui.px,y*ui.logicalH/ui.py,
         ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
     SDL_SetTextInputArea(ui.window,&r,0);
@@ -309,11 +335,40 @@ int nc_qr_clip(const unsigned char *png,int n) {
     return SDL_SetClipboardData(nc_qr_ask,nc_qr_drop,clip,mime,1);
 }
 
+/* Outline existing panes only when their navigation header is present.
+   This leaves overlays, child-terminal contents and the keyboard geometry alone. */
+static void nc_pane_outline(const NcFrame *f,int x,int y,int w,int h) {
+    if (w<2 || h<4 || x<0 || y<0 || x+w>f->cols || y+h>f->rows) return;
+    int header=0;
+    for (int col=x;col<x+w;col++) {
+        int role=f->cells[(y+1)*f->cols+col].role;
+        if (role==NC_NAV_TOP || (role>NC_NAV && role<=NC_NAV_OFF+8)) header=1;
+    }
+    if (!header) return;
+    int l=x*ui.cw,t=y*ui.ch,pw=w*ui.cw,ph=h*ui.ch;
+    unsigned edge=0xff2674a6;
+    nc_fill(l,t,pw,1,edge);
+    nc_fill(l,t+ph-1,pw,1,edge);
+    nc_fill(l,t,1,ph,edge);
+    nc_fill(l+pw-1,t,1,ph,edge);
+    nc_fill(l,t+ph-ui.ch,pw,1,edge);
+}
+static void nc_workspace_outline(const NcFrame *f) {
+    if (f->light || !ui.panels || f->keypad || f->rows<10) return;
+    int h=f->rows-3-ui.stacked,cut=ui.divider;
+    if (ui.stacked) {
+        nc_pane_outline(f,0,2,f->cols,cut);
+        nc_pane_outline(f,0,2+cut,f->cols,h-cut);
+    } else {
+        nc_pane_outline(f,0,2,cut-1,h);
+        nc_pane_outline(f,cut,2,f->cols-cut-1,h);
+    }
+}
 void nc_present(const NcFrame *f) {
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
-    nc_fill(0,0,ui.px,ui.py,nc_pixel(nc_ink(40,f->light).bg));
+    nc_fill(0,0,ui.px,ui.py,f->light?nc_pixel(nc_ink(40,1).bg):0xff02091d);
     for (int i=0;i<f->cols*f->rows;++i) {
         const NcCell *p=f->cells+i;
         if (!p->width) continue;
@@ -339,11 +394,11 @@ void nc_present(const NcFrame *f) {
             i+=span-1;
             continue;
         }
-        NcInk ink=nc_cell_ink(p,f->light);
+        NcInk ink=nc_window_ink(f,i);
         int extra=0;
         if (p->role==NC_NAV+5 || p->role==NC_NAV_HINT || p->role==NC_NAV_MISS || p->role==NC_NAV_OFF+5 || p->role==NC_NAV_FOCUS) {
             extra=nc_nav_extra(f,i);
-            ink.bg=f->light?0xf4fbff:0x0d141c;
+            ink.bg=f->light?0xf4fbff:0x101316;
             if (p->role==NC_NAV_MISS) ink.fg=f->light?0x8c131e:0xff9780;
             if (p->role==NC_NAV_OFF+5 || p->role==NC_NAV_HINT) ink.fg=f->light?0x517284:0x7c929e;
         }
@@ -355,6 +410,7 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
+    nc_workspace_outline(f);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();

@@ -31,16 +31,25 @@ static void nc_nav_lens(int x,int y,int size,int stroke,int right,unsigned ink) 
 }
 
 static void nc_draw_nav(int x,int y,int w,int h,int action,int enabled,int light) {
-    unsigned edge=light?0xff8ccada:0xff145054;
-    unsigned face=light?0xffb8ecf3:0xff0d151c;
-    unsigned ink=light?0xff063059:0xff43edee;
+    unsigned edge=light?0xff8ccada:0xff0a686a;
+    unsigned face=light?0xffb8ecf3:0xff101316;
+    unsigned ink=light?0xff063059:0xff60ffff;
     if (!enabled) {
         face=light?0xffd4ebf3:0xff0d1821;
         ink=light?0xff65869b:0xff7295b6;
     }
-    nc_fill(x,y,w,h,edge);
-    if (w<4 || h<4) return;
-    nc_fill(x+1,y+2,w-2,h-4,face);
+    /* The narrow gutters and rounded corners match the original toolbar.
+       The whole cell span still owns the hit test. */
+    unsigned backdrop=light?0xffdcf8ff:0xff020c20;
+    nc_fill(x,y,w,h,backdrop);
+    if (w<7 || h<9) {
+        nc_fill(x,y,w,h,edge);
+        return;
+    }
+    nc_fill(x+2,y+1,w-4,h-2,edge);
+    nc_fill(x+1,y+3,w-2,h-6,edge);
+    nc_fill(x+3,y+2,w-6,h-4,face);
+    nc_fill(x+2,y+4,w-4,h-8,face);
     if (action==4) {
         /* Each font backend accepts one cluster, including the bitmap port. */
         int step=SDL_min(ui.cw,(w-2)/3);

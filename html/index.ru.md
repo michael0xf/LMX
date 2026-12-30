@@ -32,13 +32,10 @@
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
 13. <a id="downloads"></a>**Скачать LMX Commander** · [Подписи и контрольные суммы](verify-downloads.ru.md)
     - **Commander 233-r1 с Клавой** · без подписи · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS) · [Как запустить](read.html?doc=keyboard&lang=ru)
-    - Полная графическая версия — [Linux x86-64 · 229-r3 · ZIP 18,15 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · после распаковки 55,78 МБ
-    - Полная графическая версия — [Windows x64 · 229-r3 · ZIP 16,53 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · после распаковки 50,10 МБ
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)
     - [ИИ-чат](read.html?doc=chat&lang=ru) · [Локальный API](read.html?doc=agents&lang=ru) · [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) · [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru)
     - [Калькулятор](read.html?doc=calculator&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru) · [LMX Tools](read.html?doc=tools&lang=ru#applications)
-    - [Кандидат 230-r1 без подписи · архивы и контрольные суммы](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1)
     - [Таблицы](read.html?doc=tools&lang=ru#tables) · [QR-код](read.html?doc=tools&lang=ru#qr) · [Переименование](read.html?doc=tools&lang=ru#rename) · [Собрать PDF](read.html?doc=tools&lang=ru#pdf) · [Редактор звука](read.html?doc=tools&lang=ru#audio) · [GPS-треки](read.html?doc=tools&lang=ru#gps)
     - [Дубликаты](read.html?doc=tools&lang=ru#duplicates) · [Markdown](read.html?doc=tools&lang=ru#markdown) · [Навигатор JSON](read.html?doc=tools&lang=ru#json) · [Обработка фото](read.html?doc=tools&lang=ru#photos) · [GIF в Paint](read.html?doc=tools&lang=ru#gif)
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

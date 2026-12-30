@@ -205,7 +205,8 @@ NcKeyPanel:
                     text := "Esc"
                     code := 27
                 if: col = 8
-                    code := c.nc_key_nav(layoutId 4 shift NcKeyboard\State\altgr text)
+                    text := "⌫"
+                    code := 8
                 if: col = 9
                     text := "Del"
                     code := 1110

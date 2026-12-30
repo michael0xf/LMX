@@ -47,6 +47,11 @@ int main(void) {
     CHECK(!nc_font_draw(f, "x", 1, pixels, w - 1, w, h, 0xffffffffu));
     free(pixels);
     nc_font_close(f);
-    printf("PASS ncfont: %dx%d, clusters, padding and invalid input\n", w, h);
+    int bigger_w=0,bigger_h=0;
+    f=nc_font_open("monospace",32,&bigger_w,&bigger_h);
+    CHECK(f && bigger_w>=w && bigger_h>h);
+    sample(f, "\\", 1, bigger_w, bigger_h);
+    nc_font_close(f);
+    printf("PASS ncfont: %dx%d to %dx%d, clusters, padding and invalid input\n", w, h, bigger_w, bigger_h);
     return 0;
 }

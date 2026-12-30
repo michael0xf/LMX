@@ -40,18 +40,6 @@ document:
     font:
         height: "20"
         item:
-            caption: "MS Gothic"
-        item:
-            caption: "NSimSun"
-        item:
-            caption: "Consolas"
-        item:
-            caption: "Cascadia Mono"
-        item:
-            caption: "Lucida Console"
-        item:
-            caption: "Courier New"
-        item:
             caption: "monospace"
     item:
         key: "menu"

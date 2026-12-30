@@ -32,13 +32,10 @@ For example, in a folder of drawings it helps to see the price of each part alon
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 13. <a id="downloads"></a>**Download LMX Commander** · [Signatures and checksums](verify-downloads.en.md)
     - **Commander 233-r1 with Klava** · unsigned · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS) · [How to run](read.html?doc=keyboard&lang=en)
-    - Full graphical edition — [Linux x86-64 · 229-r3 · ZIP 18.15 MB](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · 55.78 MB unpacked
-    - Full graphical edition — [Windows x64 · 229-r3 · ZIP 16.53 MB](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · 50.10 MB unpacked
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Klava](read.html?doc=keyboard&lang=en)
     - [Calculator](read.html?doc=calculator&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en) · [LMX Tools](read.html?doc=tools&lang=en#applications)
-    - [Unsigned 230-r1 candidate · downloads and checksums](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1)
     - [Tables](read.html?doc=tools&lang=en#tables) · [QR code](read.html?doc=tools&lang=en#qr) · [Batch rename](read.html?doc=tools&lang=en#rename) · [Assemble PDF](read.html?doc=tools&lang=en#pdf) · [Audio editor](read.html?doc=tools&lang=en#audio) · [GPS tracks](read.html?doc=tools&lang=en#gps)
     - [Duplicates](read.html?doc=tools&lang=en#duplicates) · [Markdown](read.html?doc=tools&lang=en#markdown) · [JSON navigator](read.html?doc=tools&lang=en#json) · [Batch photos](read.html?doc=tools&lang=en#photos) · [GIF in Paint](read.html?doc=tools&lang=en#gif)
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

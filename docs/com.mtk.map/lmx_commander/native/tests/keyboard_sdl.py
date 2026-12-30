@@ -75,6 +75,7 @@ def check_grid(ui, extra, side_block=False):
         assert [k.index for k in rows[row]] == list(range(count)), (row, caps)
     assert [k.label for k in rows[0][:5]] == ['Esc', 'AI', '⇄', 'US', 'EL']
     assert [k.label for k in rows[0][-3:]] == ['#+=', '⌫', 'Del']
+    assert rows[0][-2].x < rows[0][-1].x  # Backspace left of Del, not just logical key order
     assert [k.label for k in rows[1]] == [*(f'F{i}' for i in range(1, 11)), 'Á', '⇪']
     assert ''.join(k.label for k in rows[2]) == '1234567890-='
     assert rows[4][-1].label == 'Ins'
@@ -311,6 +312,8 @@ def layouts(ui):
     # Del in the compact header still deletes the character at the cursor.
     press(ui, 'x', '←', 'Del')
     ui.wait('aхвост', 5)
+    press(ui, 'x', '⌫')
+    ui.wait('aхвост', 5)
     tap(ui, 'F3 Expand')
     ui.wait('F3 Restore', 5)
     wide = check_grid(ui, 2, side_block=True)
@@ -318,6 +321,8 @@ def layouts(ui):
     check_editor_bar(ui, 1)
     assert ui.frame().splitlines()[-1].startswith('F9 Run query')
     press(ui, 'a', '←', 'Del')
+    ui.wait('aхвост', 5)
+    press(ui, 'x', '⌫')
     ui.wait('aхвост', 5)
     for k in block:
         ui.event(f'pixel {k.x} {k.y}')

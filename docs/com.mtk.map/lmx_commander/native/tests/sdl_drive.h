@@ -136,7 +136,18 @@ static void nc_test_drive(void) {
     switch (++step) {
     case 1:
         nc_test_assert(nc_pixel(nc_ink(1,0).bg)==0xff00aaaa && nc_pixel(nc_ink(2,0).bg)==0xff0000aa,"ANSI colours");
-        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff00aaaa,"top bar pixels");
+        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff0e405c,"original top bar pixels");
+        {
+            NcCell cells[3]={{0}};
+            NcFrame sample={.cells=cells,.cols=1,.rows=3};
+            cells[0].role=1;
+            cells[1].role=3;
+            cells[2].role=NC_VT; cells[2].fg=0x123456; cells[2].bg=0x654321;
+            nc_test_assert(nc_window_ink(&sample,0).bg==0x0e405c &&
+                nc_window_ink(&sample,1).bg==0x02091d &&
+                nc_window_ink(&sample,2).fg==0x123456 &&
+                nc_window_ink(&sample,2).bg==0x654321,"original chrome and independent child terminal colours");
+        }
         nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Tools"),"landscape");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");
         nc_test_key(SDLK_F9,0); break;

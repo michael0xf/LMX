@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+app/release.keystore
+app/signing.properties
+app/src/full/jniLibs/
+app/src/full/assets/
+app/src/compact/jniLibs/
+app/src/main/jniLibs/

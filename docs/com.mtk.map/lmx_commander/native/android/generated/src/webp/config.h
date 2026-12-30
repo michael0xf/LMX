@@ -1,0 +1,1 @@
+/* No WEBP_HAVE_* or WEBP_USE_THREAD. */

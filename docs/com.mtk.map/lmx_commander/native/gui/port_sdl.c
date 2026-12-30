@@ -32,6 +32,9 @@ typedef struct {
     int divider,reclaimed,stacked,panels,grip,focused,drag,hot;
     NcGrip tracks[NC_TRACKS];
     int held,savedShare;
+    SDL_FingerID finger,finger2;
+    int fingers;
+    float scroll;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
 } NcGui;
 static NcGui ui;
@@ -60,25 +63,30 @@ static SDL_Scancode nc_key_position(int ascii) {
     }
 }
 #include "key_maps.h"
-static int nc_start_input(void) {
+static int nc_block_screen_keyboard(void) {
 #ifdef SDL_PLATFORM_ANDROID
-    /* Start hardware input without asking Android to open the IME. This
-       also applies when closing the panel or restoring keyboard focus. */
-    if (!SDL_SetHintWithPriority(SDL_HINT_ENABLE_SCREEN_KEYBOARD,"0",SDL_HINT_OVERRIDE)) return 0;
+    /* Commander has its own Klava. Keep the Android IME closed for the
+       whole run, including when a hardware keyboard is attached. */
+    return SDL_SetHintWithPriority(SDL_HINT_ENABLE_SCREEN_KEYBOARD,"0",SDL_HINT_OVERRIDE);
+#else
+    return 1;
 #endif
+}
+static int nc_start_input(void) {
+    if (!nc_block_screen_keyboard()) return 0;
     return SDL_StartTextInput(ui.window);
 }
 static void nc_hide_keyboard(void) {
-    if (!ui.keyboard || !SDL_ScreenKeyboardShown(ui.window) || !SDL_TextInputActive(ui.window)) return;
-    /* SDL only hides a visible keyboard when auto-show is enabled at
-       StopTextInput. Keep text events for any physical keyboard. */
+    if (!ui.window || !SDL_ScreenKeyboardShown(ui.window)) return;
+    /* SDL hides the IME only while auto-show is enabled. Keep text input
+       alive afterwards so a hardware keyboard still types. */
     SDL_SetHintWithPriority(SDL_HINT_ENABLE_SCREEN_KEYBOARD,"1",SDL_HINT_OVERRIDE);
-    int stopped=SDL_StopTextInput(ui.window);
-    int hidden=SDL_SetHintWithPriority(SDL_HINT_ENABLE_SCREEN_KEYBOARD,"0",SDL_HINT_OVERRIDE);
+    int stopped=SDL_TextInputActive(ui.window)?SDL_StopTextInput(ui.window):1;
+    nc_block_screen_keyboard();
     if (stopped) {
         ui.restoreKeyboard=1;
         free(ui.editing); ui.editing=NULL;
-        if (hidden) SDL_StartTextInput(ui.window);
+        SDL_StartTextInput(ui.window);
     }
 #ifndef SDL_PLATFORM_ANDROID
     SDL_ResetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD);
@@ -88,8 +96,8 @@ void nc_keyboard_active(int on) {
     if (!ui.window || ui.keyboard==!!on) return;
     ui.keyboard=!!on;
     nc_key_invalidate();
-    if (on) nc_hide_keyboard();
-    else if (ui.restoreKeyboard) {
+    nc_hide_keyboard();
+    if (!on && ui.restoreKeyboard) {
         nc_start_input();
         ui.restoreKeyboard=0;
     }
@@ -181,6 +189,10 @@ int nc_gui_open(int height) {
 #endif
     ui.requested=ui.initial=height>=8 && height<=48?height:20;
     SDL_SetMainReady();
+    /* Touch is a first-class pointer on phones and on desktop touch screens.
+       Finger events are translated below; do not also synthesize a second mouse. */
+    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS,"0");
+    nc_block_screen_keyboard();
 #ifdef LMX_BUNDLED_MUSL
     /* Use the supplied X11 software path on desktops with XWayland.
        An explicit driver always wins, including the SDL test driver. */
@@ -211,7 +223,11 @@ int nc_gui_open(int height) {
         height_px*=nc_test_density();
 #endif
         ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
+#ifdef SDL_PLATFORM_ANDROID
+            SDL_WINDOW_FULLSCREEN|SDL_WINDOW_HIGH_PIXEL_DENSITY);
+#else
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
+#endif
         if (ui.window && SDL_GetWindowSurface(ui.window) && nc_start_input()) {
             ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
             ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
@@ -831,6 +847,72 @@ static void nc_repaint(void) {
 #include "../tests/sdl_drive.h"
 #include "editor_test.h"
 #endif
+static float nc_touch_x(float nx) { return nx*(float)ui.logicalW; }
+static float nc_touch_y(float ny) { return ny*(float)ui.logicalH; }
+static void nc_touch_mouse(SDL_Event *e,SDL_EventType type,float nx,float ny,int down) {
+    float px=nc_touch_x(nx), py=nc_touch_y(ny);
+    SDL_MouseButtonFlags buttons=down?SDL_BUTTON_LMASK:0;
+    memset(e,0,sizeof *e);
+    e->type=type;
+    if (type==SDL_EVENT_MOUSE_MOTION) {
+        e->motion.x=px; e->motion.y=py; e->motion.state=buttons;
+    } else if (type==SDL_EVENT_MOUSE_WHEEL) {
+        e->wheel.mouse_x=px; e->wheel.mouse_y=py; e->wheel.y=ny; e->wheel.direction=SDL_MOUSEWHEEL_NORMAL;
+    } else {
+        e->button.button=SDL_BUTTON_LEFT; e->button.down=down;
+        e->button.clicks=1; e->button.x=px; e->button.y=py;
+    }
+}
+/* One finger uses the same press, drag and click path as the left mouse button.
+   Two fingers scroll the pane under the first finger. */
+static int nc_touch_event(SDL_Event *e,int *x,int *y) {
+    if (e->type!=SDL_EVENT_FINGER_DOWN && e->type!=SDL_EVENT_FINGER_UP &&
+        e->type!=SDL_EVENT_FINGER_MOTION && e->type!=SDL_EVENT_FINGER_CANCELED)
+        return 0;
+    float nx=e->tfinger.x, ny=e->tfinger.y, dy=e->tfinger.dy;
+    SDL_FingerID id=e->tfinger.fingerID;
+    if (e->type==SDL_EVENT_FINGER_DOWN) {
+        if (!ui.fingers) {
+            ui.finger=id; ui.fingers=1; ui.scroll=0;
+            nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_DOWN,nx,ny,1);
+            return 0;
+        }
+        if (ui.fingers==1 && id!=ui.finger) {
+            ui.finger2=id; ui.fingers=2; ui.scroll=0;
+            ui.press=ui.select=0;
+        }
+        return 0;
+    }
+    if (e->type==SDL_EVENT_FINGER_MOTION) {
+        if (ui.fingers>=2) {
+            ui.scroll+=dy*(float)ui.logicalH;
+            if (ui.scroll<=-(float)ui.ch || ui.scroll>=(float)ui.ch) {
+                float steps=ui.scroll/(float)ui.ch;
+                ui.scroll-=steps*(float)ui.ch;
+                nc_touch_mouse(e,SDL_EVENT_MOUSE_WHEEL,nx,ny,0);
+                e->wheel.y=steps>0?1.f:-1.f;
+                if (nc_hit(e->wheel.mouse_x,e->wheel.mouse_y,x,y)) return steps>0?1203:1204;
+            }
+            return 0;
+        }
+        if (ui.fingers==1 && id==ui.finger) {
+            nc_touch_mouse(e,SDL_EVENT_MOUSE_MOTION,nx,ny,1);
+            return 0;
+        }
+        return 0;
+    }
+    if (ui.fingers>=2 && (id==ui.finger || id==ui.finger2)) {
+        if (id==ui.finger) ui.finger=ui.finger2;
+        ui.fingers=1; ui.scroll=0;
+        return 0;
+    }
+    if (ui.fingers==1 && id==ui.finger) {
+        ui.fingers=0; ui.scroll=0;
+        nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_UP,nx,ny,0);
+        return 0;
+    }
+    return 0;
+}
 int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (nc_collect_picture(0)) return 1201;
     if (nc_paint_tick(&wait)) return 1205;
@@ -842,6 +924,8 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
+    int touch=nc_touch_event(&e,x,y);
+    if (touch) return touch;
     int grip=nc_grip_event(&e,x,y);
     if (grip>=0) return grip;
     if (brush.active && ui.select!=1 && !(SDL_GetModState()&SDL_KMOD_SHIFT) && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||
@@ -855,7 +939,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         nc_key_invalidate();
         return ui.keyboard?1201:0;
     case SDL_EVENT_SCREEN_KEYBOARD_SHOWN:
-        /* The Android show request can complete after our panel opens. */
+        /* The Android IME must stay closed: Commander types through Klava. */
         nc_hide_keyboard(); break;
     case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
         return nc_zoom(ui.height);

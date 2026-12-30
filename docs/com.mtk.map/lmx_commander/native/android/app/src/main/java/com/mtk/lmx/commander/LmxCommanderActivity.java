@@ -1,0 +1,188 @@
+package com.mtk.lmx.commander;
+
+import android.Manifest;
+import android.app.role.RoleManager;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+
+import com.mtk.shell.AppPermissionsActivity;
+
+import org.libsdl.app.SDLActivity;
+
+/**
+ * Same startup permission path as ClearShell: request the startup runtime
+ * permissions, then open the permissions screen when anything the manifest
+ * asked for is still denied. The HOME filter lets this activity become the
+ * default shell the same way ClearShell does.
+ */
+public class LmxCommanderActivity extends SDLActivity {
+    private static final String[] STARTUP_PERMISSIONS = new String[] {
+            Manifest.permission.CAMERA,
+            Manifest.permission.READ_CONTACTS
+    };
+    private static final int REQUEST_STARTUP_PERMISSIONS = 100;
+    private static final int REQUEST_HOME_ROLE = 103;
+    private static boolean startupPermissionsChecked;
+    private boolean movingToHomeTask;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        copyProgramGraph();
+        super.onCreate(savedInstanceState);
+        hideSystemKeyboard();
+        if (moveToHomeTaskIfNeeded()) {
+            return;
+        }
+        checkPermissions();
+    }
+
+    @Override
+    protected String[] getLibraries() {
+        return new String[] { "SDL3", "nc_image", "main" };
+    }
+
+    private void hideSystemKeyboard() {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null && getWindow() != null) {
+            imm.hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
+        }
+    }
+
+    private void copyProgramGraph() {
+        File dest = new File(getFilesDir(), "lmx.lmx");
+        AssetManager assets = getAssets();
+        try (InputStream in = assets.open("lmx.lmx");
+             OutputStream out = new FileOutputStream(dest)) {
+            byte[] buffer = new byte[65536];
+            int n;
+            while ((n = in.read(buffer)) > 0) {
+                out.write(buffer, 0, n);
+            }
+        } catch (Exception ignored) {
+            dest.delete();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        hideSystemKeyboard();
+        moveToHomeTaskIfNeeded();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_STARTUP_PERMISSIONS) {
+            getWindow().getDecorView().post(this::maybeOpenStartupPermissions);
+        }
+    }
+
+    private void checkPermissions() {
+        ArrayList<String> missing = new ArrayList<>();
+        for (String permission : STARTUP_PERMISSIONS) {
+            if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+                missing.add(permission);
+            }
+        }
+        if (!missing.isEmpty()) {
+            requestPermissions(missing.toArray(new String[0]), REQUEST_STARTUP_PERMISSIONS);
+            return;
+        }
+        getWindow().getDecorView().post(this::maybeOpenStartupPermissions);
+    }
+
+    private void maybeOpenStartupPermissions() {
+        if (startupPermissionsChecked) {
+            return;
+        }
+        startupPermissionsChecked = true;
+        if (!AppPermissionsActivity.hasDeniedPermissionsForSelf(this)) {
+            return;
+        }
+        Intent intent = new Intent(this, AppPermissionsActivity.class);
+        intent.putExtra(AppPermissionsActivity.EXTRA_PACKAGE_NAME, getPackageName());
+        startActivity(intent);
+    }
+
+    private boolean isDefaultHomeApp() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            RoleManager roleManager = getSystemService(RoleManager.class);
+            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
+                return roleManager.isRoleHeld(RoleManager.ROLE_HOME);
+            }
+        }
+        Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+        homeIntent.addCategory(Intent.CATEGORY_HOME);
+        ResolveInfo home = getPackageManager().resolveActivity(homeIntent,
+                PackageManager.MATCH_DEFAULT_ONLY);
+        return home != null && home.activityInfo != null
+                && getPackageName().equals(home.activityInfo.packageName);
+    }
+
+    boolean requestHomeRole() {
+        if (isDefaultHomeApp()) {
+            Toast.makeText(this, "LMX Commander is already the Home app", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        Intent intent = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            RoleManager roleManager = getSystemService(RoleManager.class);
+            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
+                intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME);
+            }
+        }
+        if (intent == null) {
+            intent = new Intent(Settings.ACTION_HOME_SETTINGS);
+        }
+        try {
+            startActivityForResult(intent, REQUEST_HOME_ROLE);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Home app settings are not available on this device",
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+    }
+
+    private boolean moveToHomeTaskIfNeeded() {
+        if (movingToHomeTask) {
+            return true;
+        }
+        Intent launchIntent = getIntent();
+        if (!isDefaultHomeApp()
+                || (launchIntent != null && launchIntent.hasCategory(Intent.CATEGORY_HOME))) {
+            return false;
+        }
+        Intent homeIntent = new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        try {
+            movingToHomeTask = true;
+            startActivity(homeIntent);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                finishAndRemoveTask();
+            } else {
+                finish();
+            }
+            return true;
+        } catch (ActivityNotFoundException e) {
+            movingToHomeTask = false;
+            return false;
+        }
+    }
+}

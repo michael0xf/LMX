@@ -1,0 +1,80 @@
+import java.util.Properties
+
+plugins {
+    id "com.android.application"
+}
+
+def signingProperties = new Properties()
+def signingPropertiesFile = file("signing.properties")
+if (signingPropertiesFile.isFile()) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+
+android {
+    namespace "com.mtk.lmx.commander"
+    compileSdk 34
+    signingConfigs {
+        release {
+            storeFile file(signingProperties.getProperty("storeFile", "release.keystore"))
+            storePassword signingProperties.getProperty("storePassword", "")
+            keyAlias signingProperties.getProperty("keyAlias", "keyalias")
+            keyPassword signingProperties.getProperty("keyPassword", "")
+        }
+    }
+    defaultConfig {
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName "233-r10"
+        ndk {
+            abiFilters "x86_64", "arm64-v8a"
+        }
+    }
+    flavorDimensions "edition"
+    productFlavors {
+        full {
+            dimension "edition"
+            applicationId "com.mtk.lmx.commander"
+        }
+        compact {
+            dimension "edition"
+            applicationId "com.mtk.lmx.compact"
+        }
+    }
+    sourceSets {
+        main {
+            jniLibs.srcDirs = []
+        }
+        full {
+            assets.srcDirs = ["src/full/assets"]
+            jniLibs.srcDirs = ["src/full/jniLibs"]
+        }
+        compact {
+            manifest.srcFile "src/compact/AndroidManifest.xml"
+            java.srcDirs = ["src/compact/java"]
+            jniLibs.srcDirs = ["src/compact/jniLibs"]
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+    }
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}

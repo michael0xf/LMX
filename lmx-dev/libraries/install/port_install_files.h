@@ -103,6 +103,8 @@ static int li_remove(const char *p) {
 #if defined(__APPLE__)
 #define LI_PLATFORM "macos-" LI_CPU
 #include <sys/utsname.h>
+#elif defined(__ANDROID__)
+#define LI_PLATFORM "android-" LI_CPU
 #elif defined(__linux__) && defined(__GLIBC__)
 #define LI_PLATFORM "linux-" LI_CPU "-gnu"
 #include <gnu/libc-version.h>

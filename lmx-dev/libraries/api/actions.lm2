@@ -23,12 +23,16 @@ AppActions:
         fill:
             McpActions.add\tool("spawn" "AppActions.spawn.start" "Start a child counter and return its index" "" 1)
             McpActions.add\tool("post" "AppActions.mail.send" "Add to the selected counter (default 0). Zero reads it." "value:i actor:i?" 1)
-            McpActions.add\tool("about" "AppActions.info.read" "Read the license and built-in SQLite version" "" 0)
+            McpActions.add\tool("about" "AppActions.info.read" "Read the license, SQLite version and actor limit in milliseconds" "" 0)
     info:
         return: @c.cJSON
         read:
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(Thread\ref_lmx\current()))
+            if: slot = 0
+                return: 0
+            bound :uint64_t Memory\size_place_order\load(sizeof(ulong) slot\limit Memory\orders\acquire)
             out :@c.cJSON c.cJSON_CreateObject()
-            if: out = 0 || c.cJSON_AddStringToObject(out "about" c.lmx_about) = 0 || c.cJSON_AddStringToObject(out "sqlite" c.sqlite3_libversion()) = 0
+            if: out = 0 || c.cJSON_AddStringToObject(out "about" c.lmx_about) = 0 || c.cJSON_AddStringToObject(out "sqlite" c.sqlite3_libversion()) = 0 || c.cJSON_AddNumberToObject(out "limit" bound) = 0
                 c.cJSON_Delete(out)
                 return: 0
             return: out

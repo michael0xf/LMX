@@ -1,0 +1,5 @@
+module CLMX [system] {
+    header "CLMX.h"
+    link "lmx"
+    export *
+}

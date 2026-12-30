@@ -142,6 +142,12 @@ def _load(path):
     message = getattr(lib, "lmx_message", None)
     if message is not None:
         message.restype, message.argtypes = Val, [Ctx, _P, _N]
+    # ABI 1 libraries can also be built without the compact loader.
+    for name, args in (("lmx_loader_check", []),
+                       ("lmx_loader_apply", [_S, _S, _S, _S, _I, _I])):
+        fn = getattr(lib, name, None)
+        if fn is not None:
+            fn.restype, fn.argtypes = _I, args
     return lib
 
 

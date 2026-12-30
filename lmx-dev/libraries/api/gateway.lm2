@@ -39,9 +39,12 @@ Embedded:
             # A message lends the root a turn. Serve pending mail before
             # the request and publish outgoing mail before returning.
             me :@KernelLmx Thread\ref_lmx\current()
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(me))
+            if: slot = 0 || slot\limit = 0
+                return: -1
             Exchange\item_end\turned(me 0)
             AgentKeys.rights := 2
-            rc :int door.message\send(c.li_message_bytes() c.li_message_length() 0 @(Embedded\receive\dispatch))
+            rc :int door.delivery\send(c.li_message_bytes() c.li_message_length() 0 @(Embedded\receive\dispatch) slot\limit)
             AgentKeys.rights := 0
             Exchange\item_end\turned(me 1)
             return: rc

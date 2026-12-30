@@ -150,6 +150,8 @@ if (!five) goto error;
 
 Соберите [встраиваемую библиотеку](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) из исходников для архитектуры своего приложения. В Linux она называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Используйте заголовок `lmx.h` и библиотеку одной версии. Для отправки сообщений из C и Python нужна функция `lmx_message`.
 
+[В комплекте Embedded](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/bindings) есть адаптеры для C++, Python, C#, JavaScript и TypeScript в Node.js, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Swift, Ruby, Dart с Flutter Native, Visual Basic .NET, Zig и Julia. В каждом каталоге есть пример вызова. Для C подключите заголовок `#include "lmx.h"` и укажите библиотеку при компоновке. В Linux из каталога SDK достаточно выполнить `cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example`.
+
 <a id="messages"></a>
 ## Как обратиться к актору
 
@@ -164,9 +166,13 @@ request = """message:
         invoke:
             method: "tools/list"
 """
-with lmx.Context() as c, c.message(request) as reply:
-    print(reply.dumps())
+with lmx.Context() as c:
+    print(c.message_text(request))
 ```
+
+Поле `limit` в локальном сообщении Embedded задаёт нижнюю границу времени хода корневого актора в миллисекундах. Например, чтобы увеличить предел до двух часов, поместите `limit: 7200000` рядом с `id`. Если действующий предел больше или равен указанному, он сохранится. Без этого поля значение также сохраняется. Для проверки вызовите `about` и прочитайте `limit`. Время ожидания ответа дочернего актора задаётся отдельно.
+
+Функция `message_text` возвращает строку и освобождает временный документ. Чтобы работать с его полями, откройте документ через `with c.message(request) as reply:`. В C вызовите `lmx_release` для каждого полученного значения. Сборщик актора может запуститься, пока ваша программа ещё читает ответ.
 
 В ответ на `tools/list` программа из комплекта предложит четыре действия. С помощью `catalogue` можно найти действие по имени, а `about` вернёт сведения о программе. Два других действия позволяют поработать с дочерними акторами.
 

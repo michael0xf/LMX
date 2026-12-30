@@ -9,6 +9,11 @@ built-in signed list. This check needs no compiler, Python, network access
 or user profile. Run `./check about` to print the MIT license, author,
 email address and website. On Windows use `check.exe`.
 
+The [bindings guide](bindings/README.md) lists the C++ header, Python
+package and all language adapters, their dependencies and tests. To
+build a C client, include `lmx.h` and link the shared library as in
+the commands below. Python imports `lmx` directly from this directory.
+
 ## Sending a message
 
 Use `lmx_message(context, bytes, length)` from C or `context.message(source)`
@@ -25,9 +30,20 @@ request = """message:
         invoke:
             method: "tools/list"
 """
-with lmx.Context() as c, c.message(request) as reply:
-    print(reply.dumps())
+with lmx.Context() as c:
+    print(c.message_text(request))
 ```
+
+For a local Embedded message, add `limit: 7200000` alongside `id` to
+request a longer root actor turn in milliseconds. Only a larger integer
+updates the actor's existing setting. Omission, zero and smaller values
+preserve it across calls. Invalid values such as fractions, negative
+numbers and values outside the clock range are rejected. The example
+application's `about` action returns the current `limit`. It is separate
+from the wait for a child reply and the lifetime of a returned document.
+
+`message_text` copies the response and releases temporary handles. Use
+`with c.message(request) as reply:` for access to individual fields.
 
 Each context starts its own application graph on the first message.
 The caller runs the root actor. Its graph and mailbox survive between

@@ -1,0 +1,71 @@
+const std = @import("std");
+const lmx = @import("lmx.zig");
+const t = std.testing;
+
+test "LMX document and actor" {
+    const a = t.allocator;
+    var c = try lmx.Context.open();
+    defer c.close() catch @panic("live handles");
+    var doc = try c.read("count: 0\n");
+    defer doc.release();
+    try t.expectError(error.Busy, c.close());
+    try doc.putLong("count", 1);
+    const source = try doc.dump(a);
+    defer a.free(source);
+    try t.expectEqualStrings("count: 1", source);
+    var count = try doc.get("count");
+    defer count.release();
+    try t.expectEqual(@as(c_long, 1), try count.asLong());
+    var text = try c.text("Привет");
+    defer text.release();
+    try doc.append("item", &text);
+    var item = try doc.nth("item", 0);
+    defer item.release();
+    const utf8 = try item.view(a);
+    defer a.free(utf8);
+    try t.expectEqualStrings("Привет", utf8);
+    var key = try doc.key(1);
+    defer key.release();
+    const key_bytes = try key.view(a);
+    defer a.free(key_bytes);
+    try t.expectEqualStrings("item", key_bytes);
+    var at = try doc.at(1);
+    defer at.release();
+    try t.expectEqual(lmx.Kind.structure, try at.kind());
+    try doc.erase(1);
+    try t.expectEqual(@as(usize, 1), try doc.count());
+    var raw = try c.bytes("a\x00b");
+    defer raw.release();
+    const data = try raw.view(a);
+    defer a.free(data);
+    try t.expectEqualStrings("a\x00b", data);
+    var real = try c.double(1.25);
+    defer real.release();
+    try t.expectEqual(@as(f64, 1.25), try real.asDouble());
+    var obj = try c.new(.structure);
+    defer obj.release();
+    var flag = try c.boolean(true);
+    defer flag.release();
+    try obj.put("enabled", &flag);
+    var number = try c.long(3);
+    defer number.release();
+    try t.expectError(error.Unavailable, obj.bind("absent"));
+    if (obj.invoke(a, &.{&number}, null)) |_| return error.UnexpectedMethod else |_| {}
+    try t.expectError(error.Unavailable, c.call("missing", &obj, null));
+    try t.expect((try c.status()) != 0);
+    const info = try c.errorText(a);
+    defer a.free(info);
+    var diag = try c.diagnostic();
+    defer diag.release();
+    const msg = "message:\n    id: \"zig-1\"\n    limit: 7200000\n    expression:\n        invoke:\n            method: \"tools/list\"\n";
+    const reply = try c.request(a, msg);
+    defer a.free(reply);
+    try t.expect(std.mem.indexOf(u8, reply, "zig-1") != null);
+    try t.expect(std.mem.indexOf(u8, reply, "catalogue") != null);
+}
+test "all declarations compile" {
+    t.refAllDeclsRecursive(lmx.Context);
+    t.refAllDeclsRecursive(lmx.Value);
+    try t.expectEqual(@as(c_int, 0), lmx.loaderCheck());
+    _ = &lmx.loaderApply;
+}

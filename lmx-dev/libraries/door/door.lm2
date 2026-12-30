@@ -25,6 +25,17 @@ message:
     receive :@Provider
     return: int
     send:
+        return: door.delivery\send(source size client receive 0)
+# Only a local host can lend a turn and expose its actor's own limit.
+# A regular door (including /mcp) accepts the original two fields.
+delivery:
+    source :@char
+    size :size_t
+    client :@
+    receive :@Provider
+    limit :@ulong
+    return: int
+    send:
         if: receive = 0 || source = 0 || size = 0U || c.memchr(source 0 size) != 0
             return: 0
         arena :@KernelArena Arena\chunk_size\create(4096U)
@@ -36,7 +47,7 @@ message:
             doc :@P0Document Reader\arena_source_count\read(arena source size)
             if: doc != 0
                 if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
-                    result := door.envelope\dispatch(arena doc\root client receive)
+                    result := door.envelope\dispatch(arena doc\root client receive limit)
                 Document\document\close(doc)
         Arena\arena\release(arena)
         return: result
@@ -93,18 +104,39 @@ envelope:
     root :@KernelLmx
     client :@
     receive :@Provider
+    limit :@ulong
     return: int
     dispatch:
         if: root = 0 || length(root) != 1U || receive = 0
             return: 0
         packet :@KernelLmx door.field\read(arena root "message")
-        if: packet = 0 || length(packet) != 2U
+        if: packet = 0 || (length(packet) != 2U && (length(packet) != 3U || limit = 0))
             return: 0
-        id :[33]char
+        # The provider can collect the actor arena before encoding the reply.
+        # Keep the correlation token with the request until receive returns.
+        id :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena 33U 1U))
+        if: id = 0
+            return: -1
         name :@KernelLmx door.field\text(arena packet "id")
-        if: door.token\copy(name @id[0]) = 0
+        if: door.token\copy(name id) = 0
             return: 0
         action :@KernelLmx door.field\read(arena packet "expression")
         if: action = 0 || length(action) != 1U
             return: 0
-        return: receive(client arena action @id[0])
+        if: length(packet) = 3U
+            bound :@KernelLmx door.field\read(arena packet "limit")
+            if: bound = 0 || length(bound) != 1U
+                return: 0
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) bound\storage) @asked)
+            negative :int 0
+            value :ulonglong 0ULL
+            if: asked\kind != Printer\field\literal || Types\arena_record_to_int\integer(arena asked\value @negative @value) != 0 || negative != 0
+                return: 0
+            # Keep the same finite clock range as sys.actor\limit.
+            if: value > (cast: (ulonglong) ((cast: (ulong) -1) / 2U)) || value >= (cast: (ulonglong) Clock\size_t\half())
+                return: 0
+            # The receiving actor owns the turn. A request may only extend it.
+            if: value > Memory\size_place_order\load(sizeof(ulong) limit Memory\orders\acquire)
+                Memory\size_place_value_order\store(sizeof(ulong) limit (cast: (uint64_t) value) Memory\orders\release)
+        return: receive(client arena action id)

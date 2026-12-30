@@ -34,15 +34,27 @@ shutdown && /^    KernelArena [*] arena = / {
     guard++
     next
 }
-shutdown && /^    l_Thread_item_to_int_leave_/ {
-    print
+# Only guard the end notification. 233 leaves the root on three paths:
+# missing arena, failed settle and successful shutdown. A retry needs
+# the root to remain current for Settle, just like a first attempt.
+shutdown && /^    if \(arena == 0\) [{]$/ {
     print "    }"
+    notified++
+}
+shutdown && /^    l_Thread_item_to_int_leave_/ {
     leave++
-    next
+    if (leave == 2) {
+        print "    if (li_port) { li_port->settling = 1; return -1; }"
+        retry++
+    }
 }
 shutdown && /the program ends with a Thread of its own still at work/ {
-    print "    if (li_port) { li_port->settling = 1; return -1; }"
-    retry++
+    if (leave != 2) exit 2
+    missed++
+}
+shutdown && /^    l_Ownership_arena_release_/ {
+    if (leave != 3 || missed != 1) exit 2
+    settled++
     shutdown=0
 }
 /^    if \(l_Platform_tls_key_make_[a-z0-9]+\(\) != 0\) [{]$/ {
@@ -71,6 +83,6 @@ entry && /^    return l_Stub_finish_run_/ {
 }
 { print }
 END { if (start!=1 || begin!=1 || landing!=1 || finish!=1 || database!=1 || key!=1 ||
-          env!=1 || path!=1 || args!=1 || guard!=1 || leave!=1 || retry!=1) exit 2 }
+          env!=1 || path!=1 || args!=1 || guard!=1 || notified!=1 || leave!=3 || retry!=1 || settled!=1) exit 2 }
 ' "$1" > "$1.tmp" || { echo "Unsupported SDK entry in generated kernel." >&2; exit 2; }
 mv "$1.tmp" "$1"

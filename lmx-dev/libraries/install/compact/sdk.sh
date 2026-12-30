@@ -8,6 +8,16 @@ cp "$api/lmx.h" "$api/message.c" "$api/actors.c" "$api/example.c" "$api/example.
 cp "$here/../api/lmx_module.h" "$here/../api/tests/table.c" "$sdk/"
 mkdir -p "$sdk/lmx"
 cp "$here/../api/python/lmx/"*.py "$sdk/lmx/"
+# Use an explicit source list. Keep local runtimes, caches and compiled
+# examples out of release archives, even after in-tree client builds.
+bindings=$here/../api/bindings
+mkdir -p "$sdk/bindings"
+cp "$bindings/files.txt" "$sdk/bindings/"
+while IFS= read -r file; do
+    case "$file" in ""|/*|*..*) exit 2 ;; esac
+    mkdir -p "$sdk/bindings/$(dirname "$file")"
+    cp "$bindings/$file" "$sdk/bindings/$file"
+done <"$bindings/files.txt"
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/exports.txt"
 {
     sed -n 's/^LMX_API .*LMX_CALL \(lmx_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx.h"
@@ -35,7 +45,8 @@ case "$target" in
     win)
         dll=lmx.dll
         { printf '%s\n' 'LIBRARY lmx.dll' EXPORTS; cat "$sdk/exports.txt"; } >"$sdk/lmx.def"
-        set -- -shared "$sdk/lmx.def" "-Wl,--out-implib,$sdk/liblmx.dll.a" ;;
+        # The SDK must load on hosts without the MinGW runtime installed.
+        set -- -shared -static "$sdk/lmx.def" "-Wl,--out-implib,$sdk/liblmx.dll.a" ;;
 esac
 set -- -I"$sdk" "$@"
 binary=$sdk/$dll
@@ -63,6 +74,10 @@ sdk_exports() {
         win)
             dump=$("$cc" -print-prog-name=objdump)
             "$dump" -p "$binary" >"$out/symbols"
+            if grep -Ei 'DLL Name: (libgcc_s[^ ]*|libwinpthread[^ ]*)[.]dll' "$out/symbols" >&2; then
+                echo 'Unexpected dependency on a separate MinGW runtime.' >&2
+                exit 1
+            fi
             awk '/^\[Ordinal\/Name Pointer\] Table/ { names=1; next }
                  names && /^$/ { exit }
                  names && /^[[:space:]]*\[/ { print $NF }' "$out/symbols" >"$out/exported" ;;

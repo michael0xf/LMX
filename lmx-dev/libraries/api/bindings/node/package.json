@@ -1,0 +1,12 @@
+{
+  "name": "lmx-embedded",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js and TypeScript client for the LMX Embedded C ABI",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "engines": { "node": ">=18" },
+  "dependencies": { "koffi": "^3.6.0" },
+  "devDependencies": { "typescript": ">=5.4 <8", "@types/node": "^22.0.0" },
+  "scripts": { "test": "node test.js && tsc --strict --noEmit --target es2022 --types node --module node16 test.ts" }
+}

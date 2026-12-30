@@ -17,6 +17,9 @@ cd "$work/C API"
 cc=${SDK_CC:-${CC:-gcc}}
 cxx=${CXX:-g++}
 python=${PYTHON:-python3}
+if [ -d "$sdk/bindings" ]; then
+    "$python" -B "$sdk/bindings/check_abi.py"
+fi
 suffix=
 case $(uname -s) in
     Linux) dll=liblmx.so; set -- -L. '-Wl,-rpath,$ORIGIN' -llmx ;;
@@ -80,6 +83,8 @@ finally:
 
 sys.path.insert(0, str(Path.cwd()))
 import lmx
+if hasattr(lmx, 'Loader'):
+    assert lmx.Loader().check() == 0
 with lmx.Context() as c, c.read(b'count: 0\n') as document:
     document['count'] += 1
     assert document.dump_bytes() == data

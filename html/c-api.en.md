@@ -150,6 +150,8 @@ The [C example](c-api/example.c) and [Python example](c-api/example.py) use the 
 
 Build the [embeddable library](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) from source for your application’s architecture. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the `lmx.h` header and the library from the same version. Sending messages from C or Python requires `lmx_message`.
 
+[The Embedded kit](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/bindings) includes adapters for C++, Python, C#, JavaScript and TypeScript on Node.js, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Swift, Ruby, Dart with Flutter Native, Visual Basic .NET, Zig and Julia. Each directory contains an example. In C, add `#include "lmx.h"` and link the library. On Linux, run `cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example` in the SDK directory.
+
 <a id="messages"></a>
 ## Sending a message to an actor
 
@@ -164,9 +166,13 @@ request = """message:
         invoke:
             method: "tools/list"
 """
-with lmx.Context() as c, c.message(request) as reply:
-    print(reply.dumps())
+with lmx.Context() as c:
+    print(c.message_text(request))
 ```
+
+The optional `limit` field in a local Embedded message raises the root actor’s turn limit in milliseconds. To request two hours, place `limit: 7200000` alongside `id`. An equal or smaller number or an omitted field leaves the current setting intact. Call `about` to read the current `limit`. Waiting for a child reply has its own timeout.
+
+`message_text` returns a string and releases the temporary document. For field access, use `with c.message(request) as reply:`. In C, call `lmx_release` on each value you own. The actor’s collector may run while your program is still reading the reply.
 
 The application in the kit lists four actions in response to `tools/list`. Use `catalogue` to look up an action by name and `about` to read information about the program. The other two actions let you work with child actors.
 

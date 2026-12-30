@@ -99,6 +99,26 @@ def _data(source):
     raise TypeError("expected str or bytes")
 
 
+class Loader:
+    """Serialize loader calls. Network requests require both opt-ins."""
+
+    def __init__(self, path=None):
+        self._lib = _abi.load(path)
+
+    def _function(self, name):
+        fn = getattr(self._lib, name, None)
+        if fn is None:
+            raise ModuleError(Status.UNAVAILABLE, f"Missing export {name}")
+        return fn
+
+    def check(self):
+        return self._function("lmx_loader_check")()
+
+    def apply(self, action, name=None, version=None, folder=None, *, online=False, consent=False):
+        args = [None if s is None else _name(s) for s in (name, version, folder)]
+        return self._function("lmx_loader_apply")(_name(action), *args, bool(online), bool(consent))
+
+
 class _Owned:
     @property
     def closed(self):
@@ -194,6 +214,11 @@ class Context(_Owned):
         if send is None:
             raise ModuleError(Status.UNAVAILABLE, "This LMX library does not export lmx_message")
         return self._own(send(ctx, data, len(data)), Document)
+
+    def message_text(self, source):
+        """Copy the serialized reply and release all temporary native values."""
+        with self.message(source) as reply:
+            return reply.dumps()
 
     def new(self, kind=Kind.STRUCT):
         return self._own(self._lib.lmx_new(self._ptr, Kind(kind)))

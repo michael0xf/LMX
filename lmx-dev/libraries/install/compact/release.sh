@@ -192,6 +192,7 @@ for item in $products; do
             for file in "$dll" "check$suffix" check.c lmx_loader.h lmx.h lmx_module.h message.c actors.c example.c example.py table.c exports.txt; do
                 cp "$stage/sdk/product/$file" "$sdk/"
             done
+            cp -R "$stage/sdk/product/bindings" "$sdk/"
             mkdir "$sdk/lmx"
             cp "$stage/sdk/product/lmx/"*.py "$sdk/lmx/"
             notices "$sdk"

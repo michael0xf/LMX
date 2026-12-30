@@ -118,7 +118,7 @@ if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
     sh "$here/compact/graph.sh" "$out/product/lmx" "$out/embedded.c"
     unit=$out/embedded.c
 fi
-if [ "$mode" = loader ] && [ "$target" = win ] && "$cc" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
+if { [ "$mode" = loader ] || [ "$mode" = sdk ]; } && [ "$target" = win ] && "$cc" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
     # The generated Windows unit includes windows.h before the libcurl port.
     vf="$vf -DMICROSOFT_WINDOWS_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS=0 -include winsock2.h -Wl,--no-insert-timestamp"
     # The package row also supports TinyCC's advapi32.lib.def.

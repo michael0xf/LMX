@@ -12,7 +12,7 @@ import lmx
 
 
 class MessageIsolationTest(unittest.TestCase):
-    def call(self, ctx, tag, tool, branch="result", **arguments):
+    def call(self, ctx, tag, tool, branch="result", *, limit=None, **arguments):
         source = f'''message:
     id: "{tag}"
     expression:
@@ -21,6 +21,8 @@ class MessageIsolationTest(unittest.TestCase):
             params:
                 name: "{tool}"
 '''
+        if limit is not None:
+            source = source.replace("    expression:", f"    limit: {limit}\n    expression:")
         if arguments:
             source += "                arguments:\n"
             for key, value in arguments.items():
@@ -39,6 +41,33 @@ class MessageIsolationTest(unittest.TestCase):
     def post(self, ctx, tag, value, expected, **target):
         answer = self.call(ctx, tag, "post", value=value, **target)
         self.assertEqual(answer, {"result": expected}, tag)
+
+    def test_actor_limit(self):
+        with lmx.Context(self.library) as a, lmx.Context(self.library) as b:
+            def read(ctx, requested=None):
+                return self.call(ctx, "timer", "about", limit=requested)["limit"]
+            initial = read(a)
+            self.assertGreater(initial, 0)
+            larger = initial + 1234
+            self.assertEqual(read(a, larger), larger)
+            for limit in (None, 0, 1, initial, larger):
+                self.assertEqual(read(a, limit), larger)
+            self.assertEqual(read(b), initial)
+            for extra in ('limit: -1', 'limit: 1.5', 'limit: "4"', 'limit: 18446744073709551615U',
+                          'limit: 123456789\n    limit: 123456790', 'other: 123456789'):
+                with self.assertRaises(lmx.LMXError, msg=extra):
+                    a.message_text('message:\n    id: "test"\n    ' + extra +
+                                   '\n    expression:\n        invoke:\n            method: "tools/list"\n')
+                self.assertEqual(read(a), larger)
+
+    def test_copied_response(self):
+        ctx = lmx.Context(self.library)
+        source = 'message:\n    id: "copy"\n    expression:\n        invoke:\n            method: "tools/list"\n'
+        for _ in range(8):
+            copy = ctx.message_text(source)
+        ctx.close()  # Would raise BusyError if any temporary value were still live.
+        self.assertIn("correlation", copy)
+        self.assertIn("copy", copy)
 
     def test_siblings(self):
         with lmx.Context(self.library) as ctx:

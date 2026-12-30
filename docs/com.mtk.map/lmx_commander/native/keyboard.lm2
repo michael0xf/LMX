@@ -1,6 +1,5 @@
 include: "<port_keyboard.h>"
 include: "<string.h>"
-include: "<stdio.h>"
 
 # Layout and modifiers have no dependency on Commander panes. The host can
 # translate physical US positions. Each activation emits one scalar or key.
@@ -309,8 +308,11 @@ NcKeyPanel:
                 code := 1001 + col
                 # Every keyboard port should forward Fα, Fβ, Fγ as the
                 # physical F10, F11, F12. Only the displayed names change.
-                if: code < 1010
-                    c.snprintf(text 12U "F%d" (code - 1000))
+                if: col >= 0 && col < 9
+                    digits :@char "123456789"
+                    text[0] := 'F'
+                    text[1] := digits[col]
+                    text[2] := 0
                 if: code = 1010
                     text := "Fα"
                 if: code = 1011

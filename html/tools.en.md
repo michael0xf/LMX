@@ -26,7 +26,7 @@ In the [full LMX build](index.html?lang=en#downloads), select a file and press *
 
 [![Applications list in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
-Press **Alt+Y** or choose **Applications** to open `~/.lmx/app` in the selected panel. On Windows the folder is `%USERPROFILE%\.lmx\app`. It contains shortcuts for built-in applications. Shortcuts for installed applications are grouped in subfolders by source directory.
+Press **Alt+Y** or choose **Applications** to open [`data/app`](commander-download.en.md#data) in the selected panel. It contains shortcuts for built-in applications. Shortcuts for installed applications are grouped in subfolders by source directory.
 
 Shortcuts are regular `.link` files. Use **F5** to copy them and **F6** to move or rename them. Commander adds new programs and keeps your arrangement. Press **Esc** to return to the original directory.
 

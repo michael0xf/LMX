@@ -10,7 +10,7 @@ In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lm
 
 [![First launch of Commander with application shortcuts on the left and available roots on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-start.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-start.png)
 
-When you exit, Commander saves the session to `~/.lmx/lastState.lmx` (on Windows, `%USERPROFILE%\.lmx\lastState.lmx`). On the next launch it restores both panels, the selected files, navigation histories, bookmarks, notes and calculator input.
+When you exit, Commander saves the session to [`data/lastState.lmx`](commander-download.en.md#data). On the next launch it restores both panels, the selected files, navigation histories, bookmarks, notes and calculator input.
 
 To keep a separate workspace, copy the file under another name with the `.lmx` extension. Click the copy or select it and press **Enter**. Commander reads the document as data. It never runs commands from the file. If an editor or another application has unsaved work, finish that work and close the application first.
 

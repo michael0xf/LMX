@@ -26,7 +26,7 @@ Press **⌫ Таблицы** (Tables) or **Backspace** to return from **Books** 
 
 Press **⌫ Соединения** (Connections) to return from the table list to the connections. SQLite lists include system tables. Press **F7 Схема** (Schema) to open `sqlite_schema` and inspect definitions of tables, views, indexes and triggers. **Ctrl+R** refreshes the list.
 
-The navigator creates `.lmx/demo.sqlite3` in your home directory on first use. It fills the sample tables once. If you change the number of copies, your edits survive a restart.
+The navigator creates [`data/demo.sqlite3`](commander-download.en.md#data) on first use. It fills the sample tables once. If you change the number of copies, your edits survive a restart.
 
 <a id="catalogue"></a>
 ## Kernel catalogues and system tables

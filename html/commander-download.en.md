@@ -6,13 +6,15 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
 2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
-3. Extract the entire archive. On **macOS**, open `LMX Commander.app` — it is an application, and you can move it to Applications. On Linux and Windows, open a terminal in the `LMX` folder, run the file check and choose how to start Commander.
+3. Extract the entire archive into a folder where you can create files. On **macOS**, open `LMX Commander.app`. On Linux and Windows, open a terminal in the `LMX` folder, run the file check and choose how to start Commander.
 
 | System | Check files | Open a window | Run in a terminal |
 | --- | --- | --- | --- |
 | Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
 | Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
 | macOS arm64 | `./lmx check` | `LMX Commander.app` or `./lmx` | `./lmx terminal` |
+
+On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 
 On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
 
@@ -86,8 +88,20 @@ To connect at startup, the owner runs `./lmx hostWindow: "192.168.1.20"` and the
 
 Next time, repeat only step 3. To work alone, run `./lmx init` once and use the owner's commands in step 3 with `127.0.0.1`.
 
+<a id="data"></a>
 ## Keys and LMX updates
 
-Your profile lives in `$HOME/.lmx-machines` on Linux and macOS, or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
+Starting with 233-r12, LMX stores its data in the `data` folder beside the top-level `lmx` or `lmx.exe` launcher. On macOS the folder sits beside `LMX Commander.app`. On Android each app uses its own `filesDir/data`. If you move the program to another folder, move `data` with it.
 
-Save your work, close the panels and stop the document service with **Ctrl+C**. Keep a private backup of your entire profile, including the journal. Extract the new archive over the application folder and replace the old files. Run `./lmx check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.
+Your sharing profile lives in `data/machines`. If you set `LMX_KIT_HOME`, that folder takes precedence. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
+
+Before updating, save your work, close Commander and stop the document service with **Ctrl+C**. Back up the entire `data` folder and any separate profile you configured. Extract the new archive, replacing the program files and keeping `data` intact.
+
+**When upgrading from an older version**, copy your data manually before the first launch. Your home folder is `$HOME` on Linux and macOS or `%USERPROFILE%` on Windows. Copy only the items you have, keeping the originals and avoiding overwriting newer files.
+
+- Copy the contents of `.lmx` from your home folder into `data`. This includes your shortcuts in `app/`, your session in `lastState.lmx` and local databases.
+- From your home folder, copy `.lmx-ssh.sqlite3` to `data/ssh.sqlite3` and the contents of `.lmx-modules` to `data/modules`.
+- Copy `.lmx-calculator-left.vars` and `.lmx-calculator-right.vars` into `data` as `calculator-left.vars` and `calculator-right.vars`. If a rename operation was interrupted, also copy `.lmx-rename.pending` to `data` under its original name.
+- Copy the entire profile from `$HOME/.lmx-machines` or `%LOCALAPPDATA%\LMX-Machines` to `data/machines`, including the journal and keys. On Linux and macOS keep the profile directory at mode `0700`. If you still use `LMX_KIT_HOME`, leave the profile in place.
+
+Run `./lmx check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.

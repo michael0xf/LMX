@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 [Полная сборка LMX](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Для Linux, Windows и macOS доступна полная сборка 233-r11, для Android — 233-r10. Компактная версия для компьютеров — 233-r2, для Android — 233-r10. Список контрольных сумм охватывает все восемь файлов.
+Для Linux и Windows доступна полная сборка 233-r12, для macOS — 233-r11, для Android — 233-r10. Компактная версия для Linux и Windows — 233-r3, для macOS — 233-r2, для Android — 233-r10. Список контрольных сумм охватывает все восемь файлов.
 
-Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r11/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
+Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r12/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
 **Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
@@ -26,7 +26,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell
-$archives = 'LMX-233-r11-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
+$archives = 'LMX-233-r12-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
@@ -38,9 +38,9 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 <a id="abi1"></a>
 ## Встраиваемая библиотека
 
-На странице [«Язык LMX»](read.html?doc=language&lang=ru#embedded) скачайте архив LMX Embedded для своей системы и [контрольные суммы Embedded](downloads/233-abi1-r2/SHA256SUMS). Этот список относится к трём архивам с библиотекой. Все три архива без подписи.
+На странице [«Язык LMX»](read.html?doc=language&lang=ru#embedded) скачайте архив LMX Embedded для своей системы и [контрольные суммы Embedded](downloads/233-abi1-r3/SHA256SUMS). Этот список относится к трём архивам с библиотекой. Все три архива без подписи.
 
-В Linux выполните `sha256sum --check --ignore-missing SHA256SUMS`. В macOS — `shasum -a 256 --ignore-missing -c SHA256SUMS`. В Windows PowerShell выполните `Get-FileHash .\LMX-Embedded-233-abi1-r2-windows-x64.zip -Algorithm SHA256` и сравните результат со строкой для этого файла в `SHA256SUMS`.
+В Linux выполните `sha256sum --check --ignore-missing SHA256SUMS`. В macOS — `shasum -a 256 --ignore-missing -c SHA256SUMS`. В Windows PowerShell выполните `Get-FileHash .\LMX-Embedded-233-abi1-r3-windows-x64.zip -Algorithm SHA256` и сравните результат со строкой для этого файла в `SHA256SUMS`.
 
 Распакуйте архив. В папке `LMX-Embedded` запустите `./check` в Linux или macOS или `.\check.exe` в Windows. Чтобы проверить загрузчик, выполните `./compact/lmx check` в Linux или macOS или `.\compact\lmx.exe check` в Windows.
 
@@ -49,7 +49,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 <a id="installer"></a>
 ## Как LMX сам устанавливает компиляторы и Python
 
-[Компактная сборка LMX](read.html?doc=language&lang=ru#compact) — это **автоматический установщик**. Он работает и в полной сборке. Перед установкой он показывает, откуда и сколько предстоит скачать и куда попадут файлы. После подтверждения LMX скачивает и проверяет архив, распаковывает его в папку `.lmx-modules` в вашем домашнем каталоге и выводит путь к программе. Системный `PATH` остаётся прежним.
+[Компактная сборка LMX](read.html?doc=language&lang=ru#compact) — это **автоматический установщик**. Он работает и в полной сборке. Перед установкой он показывает, откуда и сколько предстоит скачать и куда попадут файлы. После подтверждения LMX скачивает и проверяет архив, распаковывает его в папку `data/modules` рядом с программой и выводит путь к программе. Системный `PATH` остаётся прежним. В прежних версиях, включая сборку 233-r2 для macOS, модули хранятся в `~/.lmx-modules`. [Перенос данных](commander-download.ru.md#data).
 
 В Windows x64 и macOS arm64 можно выбрать Python, TinyCC или Clang. В Windows x64 доступен и GCC. Чтобы увидеть список для своей системы, откройте терминал в папке `LMX` и выполните `.\lmx.exe install list` в Windows PowerShell или `./lmx install list` в macOS.
 

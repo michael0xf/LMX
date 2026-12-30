@@ -13,7 +13,7 @@ Commander opens the SSH connection and displays the remote screen using the bund
 - **macOS** — Commander **does not use** the system `/usr/bin/ssh`, Terminal.app or Keychain.
 - **Windows** — Commander **does not use** `ssh.exe`, PuTTY, Plink or ConPTY. Connecting requires neither `cmd.exe` nor PowerShell.
 
-On all three platforms, the remote host provides the shell and pseudoterminal. Commander does not contact `ssh-agent` or read `~/.ssh/config` or `~/.ssh/known_hosts`. When you first connect, enter the host address instead of an OpenSSH alias. Commander stores profiles and host key fingerprints in `.lmx-ssh.sqlite3` in your home directory.
+On all three platforms, the remote host provides the shell and pseudoterminal. Commander does not contact `ssh-agent` or read `~/.ssh/config` or `~/.ssh/known_hosts`. When you first connect, enter the host address instead of an OpenSSH alias. Commander stores profiles and host key fingerprints in [`data/ssh.sqlite3`](commander-download.en.md#data).
 
 The [full LMX build](index.html?lang=en#downloads) for Linux and Windows includes SSH in both window and terminal modes.
 

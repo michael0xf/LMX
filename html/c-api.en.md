@@ -19,9 +19,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-**Let’s start by downloading the [compact LMX build](read.html?doc=language&lang=en#compact). For Linux x86-64, that’s just 2.92 MB in a ZIP archive and 10.58 MB unpacked. What else you need to download depends on the job. The loader shows which modules you need and how much space they take.**
+Let’s start by downloading the [compact LMX build](read.html?doc=language&lang=en#compact). For Linux x86-64, that’s just 2.79 MB in a ZIP archive and 10.34 MB unpacked. What else you need to download depends on the job. The loader shows which modules you need and how much space they take.
 
-**The [full LMX build](index.html?lang=en#downloads) for the same system takes up 28.66 MB in a ZIP archive and 86.34 MB unpacked. This one library even has room for spreadsheets**, [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full LMX build](index.html?lang=en#downloads) for the same system takes up 28.68 MB in a ZIP archive and 86.39 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

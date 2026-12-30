@@ -9,8 +9,8 @@
 7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
-10. <a id="compact"></a>**Download LMX 233-r2 · compact build**
-    - [Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Unsigned · [SHA-256](downloads/233-r11/SHA256SUMS)
+10. <a id="compact"></a>**Download LMX 233-r3 · compact build**
+    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64 · 233-r2](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Unsigned · [SHA-256](downloads/233-r12/SHA256SUMS)
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
 The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
@@ -108,11 +108,11 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 **Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
 <a id="embedded"></a>
-## Download LMX Embedded 233-abi1-r2
+## Download LMX Embedded 233-abi1-r3
 
-Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build 233-r2](#compact) for the selected system.
+Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build](#compact) for the selected system.
 
-[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · [macOS arm64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
+[Linux x86-64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r3/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
 
 Extract `LMX-Embedded`. The root contains `lmx.h` and the Python package `lmx`. The other adapters and their examples are in `bindings/`. [Embeddable library API](read.html?doc=c-api&lang=en)
 

@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-The full build is 233-r11 on Linux, Windows and macOS and 233-r10 on Android. The compact build is 233-r2 on desktop systems and 233-r10 on Android. The checksum file covers all eight downloads.
+The full build is 233-r12 on Linux and Windows, 233-r11 on macOS and 233-r10 on Android. The compact build is 233-r3 on Linux and Windows, 233-r2 on macOS and 233-r10 on Android. The checksum file covers all eight downloads.
 
-Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r11/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r12/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -26,7 +26,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r11-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
+$archives = 'LMX-233-r12-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
@@ -38,9 +38,9 @@ After checking an APK, transfer it to the Android device. For a ZIP archive, ext
 <a id="abi1"></a>
 ## Embeddable library
 
-On [The LMX language](read.html?doc=language&lang=en#embedded), download the LMX Embedded archive for your system and the [Embedded checksums](downloads/233-abi1-r2/SHA256SUMS). This list covers the three library archives. All three archives are unsigned.
+On [The LMX language](read.html?doc=language&lang=en#embedded), download the LMX Embedded archive for your system and the [Embedded checksums](downloads/233-abi1-r3/SHA256SUMS). This list covers the three library archives. All three archives are unsigned.
 
-On Linux, run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, run `shasum -a 256 --ignore-missing -c SHA256SUMS`. In Windows PowerShell, run `Get-FileHash .\LMX-Embedded-233-abi1-r2-windows-x64.zip -Algorithm SHA256` and compare the result with the matching entry in `SHA256SUMS`.
+On Linux, run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, run `shasum -a 256 --ignore-missing -c SHA256SUMS`. In Windows PowerShell, run `Get-FileHash .\LMX-Embedded-233-abi1-r3-windows-x64.zip -Algorithm SHA256` and compare the result with the matching entry in `SHA256SUMS`.
 
 Extract the archive. In `LMX-Embedded`, run `./check` on Linux or macOS, or `.\check.exe` on Windows. To check the loader, run `./compact/lmx check` on Linux or macOS, or `.\compact\lmx.exe check` on Windows.
 
@@ -49,7 +49,7 @@ Extract the archive. In `LMX-Embedded`, run `./check` on Linux or macOS, or `.\c
 <a id="installer"></a>
 ## How LMX installs compilers and Python for you
 
-The [compact LMX build](read.html?doc=language&lang=en#compact) is the **automatic installer**. The same installer also runs in the full build. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `.lmx-modules` in your home directory and prints the path to the program. Your system `PATH` stays unchanged.
+The [compact LMX build](read.html?doc=language&lang=en#compact) is the **automatic installer**. The same installer also runs in the full build. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `data/modules` beside the program and prints the path to the program. Your system `PATH` stays unchanged. Earlier builds, including 233-r2 for macOS, store modules in `~/.lmx-modules`. [Move existing data](commander-download.en.md#data).
 
 On Windows x64 and macOS arm64 you can choose Python, TinyCC or Clang. Windows x64 also offers GCC. To see the list for your system, open a terminal in the `LMX` folder and run `.\lmx.exe install list` in Windows PowerShell or `./lmx install list` on macOS.
 

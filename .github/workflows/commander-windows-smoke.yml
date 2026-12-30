@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/commander-windows-smoke.yml'
-      - 'dev/commander/releases/230-r1/LMX-Commander-Window-230-r1-windows-x64.zip'
-      - 'dev/commander/releases/230-r1/SHA256SUMS'
+      - 'html/downloads/233-r12/LMX-233-r12-windows-x64.zip'
+      - 'html/downloads/233-r12/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -19,15 +19,15 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /dev/commander/releases/230-r1/SHA256SUMS
-            /dev/commander/releases/230-r1/LMX-Commander-Window-230-r1-windows-x64.zip
+            /html/downloads/233-r12/SHA256SUMS
+            /html/downloads/233-r12/LMX-233-r12-windows-x64.zip
             /docs/com.mtk.map/http/network/kit/check_window.py
       - name: Check both programs in the committed archive and verify self-test cleanup
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = Join-Path $env:GITHUB_WORKSPACE 'dev/commander/releases/230-r1'
-          $name = 'LMX-Commander-Window-230-r1-windows-x64.zip'
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r12'
+          $name = 'LMX-233-r12-windows-x64.zip'
           $zip = Join-Path $dir $name
           $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
           if ((Get-Content -LiteralPath (Join-Path $dir 'SHA256SUMS')) -cnotcontains "$sha  $name") {
@@ -36,8 +36,7 @@ jobs:
           Write-Host "$sha  $name"
           $out = Join-Path $env:RUNNER_TEMP 'unpacked'
           Expand-Archive -LiteralPath $zip -DestinationPath $out
-          Set-Location (Join-Path $out 'LMX-Commander')
-          $env:LMX_KIT_HOME = Join-Path $env:RUNNER_TEMP 'profile'
+          Set-Location (Join-Path $out 'LMX')
           $checker = Join-Path $env:GITHUB_WORKSPACE 'docs/com.mtk.map/http/network/kit/check_window.py'
           python -B $checker .\window --open
           if ($LASTEXITCODE -ne 0) { throw 'Opening the SDL window failed' }
@@ -47,12 +46,52 @@ jobs:
               $env:TMP = $env:TEMP
             }
             Write-Host "Checking in $location TEMP"
-            & .\mix.exe check
+            & .\lmx.exe check
             $status = $LASTEXITCODE
-            $left = @(Get-ChildItem -LiteralPath $env:TEMP -Force -Directory -Filter 'mix-check-*')
+            $left = @(Get-ChildItem -LiteralPath $env:TEMP, '.\data' -Force -Directory -Filter 'mix-check-*')
             foreach ($item in $left) {
               Get-ChildItem -Force -LiteralPath $item.FullName -Recurse |
                 ForEach-Object { Write-Host $_.FullName.Substring($item.FullName.Length) $_.Attributes }
             }
-            if ($status -ne 0 -or $left.Count -ne 0) { throw "mix check returned $status and left $($left.Count) directories" }
+            if ($status -ne 0 -or $left.Count -ne 0) { throw "lmx check returned $status and left $($left.Count) directories" }
+          }
+
+      - name: Verify that lmx.exe returns while its graphical window stays open
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $kit = Join-Path $env:RUNNER_TEMP 'unpacked\LMX'
+          $window = Join-Path $kit 'window\lmx.exe'
+          $command = [Diagnostics.ProcessStartInfo]::new((Join-Path $kit 'lmx.exe'))
+          $command.WorkingDirectory = $env:RUNNER_TEMP
+          $command.UseShellExecute = $false
+          $command.RedirectStandardOutput = $true
+          $command.RedirectStandardError = $true
+          foreach ($mode in '', 'window') {
+            $command.Arguments = $mode
+            $launcher = [Diagnostics.Process]::Start($command)
+            try {
+              $stdout = $launcher.StandardOutput.ReadToEndAsync()
+              $stderr = $launcher.StandardError.ReadToEndAsync()
+              if (!$launcher.WaitForExit(10000)) { throw 'The caller is still waiting for the GUI' }
+              if (!$stdout.Wait(3000) -or !$stderr.Wait(3000)) { throw 'The GUI inherited a caller pipe' }
+              if ($launcher.ExitCode -ne 0) { throw $stderr.Result }
+              $deadline = [DateTime]::UtcNow.AddSeconds(45)
+              do {
+                Start-Sleep -Milliseconds 250
+                $ui = Get-Process -Name lmx -ErrorAction SilentlyContinue |
+                  Where-Object { $_.Path -eq $window -and $_.MainWindowHandle -ne 0 }
+                if ($ui -and (Test-Path -LiteralPath (Join-Path $kit 'data\app\Base64.link'))) { break }
+                if ([DateTime]::UtcNow -ge $deadline) { throw 'No Commander window or portable application directory' }
+              } while ($true)
+              if (!$ui.Responding) { throw 'Commander window stopped responding' }
+              Write-Host "PASS lmx.exe $mode returned and Commander is responsive"
+            } finally {
+              if (!$launcher.HasExited) { $launcher.Kill() }
+              $launcher.Dispose()
+              Get-Process -Name lmx -ErrorAction SilentlyContinue |
+                Where-Object { $_.Path -eq $window } | ForEach-Object {
+                  if (!$_.CloseMainWindow() -or !$_.WaitForExit(5000)) { $_.Kill(); $_.WaitForExit() }
+                }
+            }
           }

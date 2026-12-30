@@ -206,12 +206,12 @@ def calculator():
         choose(ui, 'Калькулятор')
         ui.wait('Calculator.lmx', 5)
         ui.send('price := 120\rdelivery := 80\r(price + delivery) * 1.15\r')
-        snapshot(ui, 'calculator', '230.00', 'delivery := 80', 'Round20')
-        ui.event('Alt+K')
+        ui.wait('230.00', 6)
+        snapshot(ui, 'calculator', '230.00', 'delivery := 80', 'Calculator.lmx')
         press(ui, 'US')
         snapshot(ui, 'calculator-keyboard', '230.00', 'delivery := 80', 'Calculator.lmx')
         press(ui, 'Скр')
-        ui.wait('Round20', 5)
+        ui.wait('Calculator.lmx', 5)
 
 
 def math_app():
@@ -250,15 +250,15 @@ def keyboard():
         select(ui, ui.tmp / 'Left', 'Notes.txt')
         keys(ui, 'F4', 'F3', 'Alt+K')
         ui.wait('Санкт-Петербург', 5)
-        press(ui, 'RU')
+        press(ui, 'US', 'RU')
         snapshot(ui, 'keyboard-wide')
         press(ui, '⇄')
         snapshot(ui, 'keyboard-wide-flip')
         press(ui, '⇄')
         ui.event('portrait')
         snapshot(ui, 'keyboard')
-        for name, labels in [('us', ['US']), ('el', ['EL']), ('pt', ['PT', '~']),
-                             ('accent', ['⌫', '´']), ('altgr', ['⌫', 'RU', 'Á']),
+        for name, labels in [('us', ['US']), ('el', ['αΩ']), ('pt', ['RU', 'RU', '~']),
+                             ('accent', ['⌫', '´']), ('altgr', ['⌫', 'US', 'RU', 'Á']),
                              ('fn', ['Á', 'Fn']), ('symbols', ['#+=']), ('symbols-more', ['…'])]:
             press(ui, *labels)
             snapshot(ui, 'keyboard-' + name)
@@ -280,7 +280,7 @@ def panes():
         ui.send('Москва\rАфины\rСанкт-Петербург')
         ui.wait('Санкт-Петербург', 5)
         ui.event('Alt+K')
-        press(ui, 'RU')
+        press(ui, 'US', 'RU')
         snapshot(ui, 'terminal-panes', 'São Paulo', 'Санкт-Петербург')
         ui.event('portrait')
         snapshot(ui, 'terminal-portrait')
@@ -296,7 +296,7 @@ def panes():
         # Pull the separator up until the terminal is wide and shallow.
         # The keyboard must reflow beside the text without closing it.
         ui.event('Alt+K')
-        press(ui, 'RU')
+        press(ui, 'US', 'RU')
 
         def keypad():
             ui.event('keybounds')

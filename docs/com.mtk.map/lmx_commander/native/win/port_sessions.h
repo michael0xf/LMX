@@ -215,6 +215,7 @@ static int nc_win_script(const char *cwd, const char *path) {
     for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
     if (slot > 17 || !n || n >= 4096 || !path || strchr(path, '"')) return -1;
     if (nc_dbg_token(path) ||
+        (path[0] == '-' && path[1] == 'p' && path[2] && strspn(path + 2, "0123456789") == strlen(path + 2)) ||
         (path[0] == '-' && path[1] && strspn(path + 1, "0123456789") == strlen(path + 1))) {
         WCHAR arg[64], command[4192];
         if (!MultiByteToWideChar(CP_UTF8, 0, path, -1, arg, 64)) return -1;

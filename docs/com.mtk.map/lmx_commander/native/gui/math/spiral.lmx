@@ -1,0 +1,21 @@
+import: @Plot
+α :double 4.0
+q :double 0.969
+
+t :double α * 3.141592653589793 / 180.0
+a :double q * cos(t)
+b :double q * sin(t)
+x :double 0.66
+y :double 0.66
+k :int 0
+while: k < 96
+    # Четыре поворота на 90°
+    line\draw(x y (-y) x 0x50EACB)
+    line\draw((-y) x (-x) (-y) 0x67ABFF)
+    line\draw((-x) (-y) y (-x) 0xD387FF)
+    line\draw(y (-x) x y 0xFFBE72)
+    # Поворот и сжатие следующего квадрата
+    nx :double a * x - b * y
+    y := b * x + a * y
+    x := nx
+    k += 1

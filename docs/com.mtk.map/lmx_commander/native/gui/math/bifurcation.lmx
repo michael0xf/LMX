@@ -1,0 +1,18 @@
+import: @Plot
+left :double 2.8
+right :double 4.0
+
+i :int 0
+while: i <= 1024
+    u :double i / 1024.0
+    r :double left + (right - left) * u
+    x :double 1.92 * u - 0.96
+    y :double 0.32
+    j :int 0
+    while: j < 480
+        y := r * y * (1.0 - y)
+        if: j >= 320
+            v :double 1.92 * y - 0.96
+            dot\draw(x v 0 0x352827)
+        j += 1
+    i += 1

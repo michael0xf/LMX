@@ -70,11 +70,12 @@ def check_grid(ui, extra, side_block=False):
     caps = keycaps(ui)
     assert len(caps) == 79 + extra
     rows = [[k for k in caps if k.row == i] for i in range(7)]
-    assert [k.index for k in rows[0]] == [0, 1, 2, 3, 4, *range(5, 5 + extra), 7, 8, 9]
+    assert [k.index for k in rows[0]] == [0, 1, 2, 3, 4, *range(7 - extra, 7), 7, 8, 9]
     for row, count in enumerate((12, 12, 13, 12, 13, 9), 1):
         assert [k.index for k in rows[row]] == list(range(count)), (row, caps)
-    assert [k.label for k in rows[0][:5]] == ['Esc', 'AI', '⇄', 'US', 'EL']
-    assert [k.label for k in rows[0][-3:]] == ['#+=', '⌫', 'Del']
+    languages = ['US', 'αΩ'] + (['RU'] if extra == 2 else [])
+    assert [k.label for k in rows[0]] == [
+        'Esc', 'AI', '⇄', *languages, 'ƒx', '#+=', '⌫', 'Del']
     assert rows[0][-2].x < rows[0][-1].x  # Backspace left of Del, not just logical key order
     assert [k.label for k in rows[1]] == [*(f'F{i}' for i in range(1, 11)), 'Á', '⇪']
     assert ''.join(k.label for k in rows[2]) == '1234567890-='
@@ -161,7 +162,7 @@ def check_grid(ui, extra, side_block=False):
 
 
 def check_circles(ui):
-    for ids, extra in [('us gr', 0), ('us ru', 1), ('ru pt gb fr', 2)]:
+    for ids, extra in [('us gr', 1), ('us ru', 2), ('ru pt gb fr', 2)]:
         ui.event('layouts ' + ids)
         caps = check_grid(ui, extra)
     a, s = key(ui, 'a'), key(ui, 's')
@@ -248,18 +249,36 @@ def symbols(ui):
     seen, signs = set(), set()
     while True:
         caps = keycaps(ui)
-        page = tuple(k.label for k in caps if k.row in (3, 4, 5))
+        labels = {(k.row, k.index): k.label for k in caps}
+        # Only the 26 letters are replaced. All US punctuation stays put.
+        assert ''.join(labels[2, i] for i in range(12)) == '1234567890-='
+        assert ''.join(labels[3, i] for i in range(1, 13)) == '!@#$%^&*()[]'
+        assert labels[4, 9] + labels[4, 10] == ";'"
+        assert ''.join(labels[5, i] for i in range(8, 13)) == ",./\\`"
+        page = tuple(labels[4, i] for i in range(9)) + tuple(labels[5, i] for i in range(1, 8))
         if page in seen:
             assert page == first
             break
-        chars = {k.label for k in caps if k.row and len(k.label) == 1}
-        assert not any(c.isalpha() for c in chars), chars
+        assert len(set(page)) == 16 and not signs.intersection(page), page
+        assert all(len(c) == 1 and not c.isalpha() for c in page), page
         if not seen:
             first = page
-            assert set(digits + punctuation) <= chars, set(digits + punctuation) - chars
-        assert ''.join(k.label for k in caps if k.row == 3 and k.index) == '!@#$%^&*()_+'
+            chars = [k.label for k in caps if k.row in (2, 3, 4, 5) and len(k.label) == 1]
+            for ch in digits + punctuation:
+                assert chars.count(ch) == 1, (ch, chars)
+            # Check physical positions even when a second key has the
+            # same label. Tapping the real left bracket must insert '{'.
+            press(ui, '⇧')
+            shifted = {(k.row, k.index): k.label for k in keycaps(ui)}
+            assert ''.join(shifted[2, i] for i in range(12)) == '!@#$%^&*()_+'
+            assert shifted[3, 11] + shifted[3, 12] == '{}'
+            assert shifted[4, 9] + shifted[4, 10] == ':"'
+            assert ''.join(shifted[5, i] for i in range(8, 13)) == '<>?|~'
+            ui.event('tapkey 3 11')
+            ui.wait('ё{хвост', 5)
+            press(ui, '⌫')
         seen.add(page)
-        signs.update(chars)
+        signs.update(page)
         press(ui, '…')
     # Hidden GB/FR layouts still contribute to the symbol pages.
     assert {'₽', '€', '¤'} <= signs, signs
@@ -269,7 +288,15 @@ def symbols(ui):
 def compose(ui):
     # The caret is between a and хвост. A pending accent changes neither
     # the text nor the caret. Backspace and Esc each cancel just the accent.
-    press(ui, 'PT', '~')
+    # The selected device language cycles in place. Its neighbour ƒx
+    # must not receive a tap while switching from RU to PT.
+    press(ui, 'RU')
+    ru = key(ui, 'RU')
+    key(ui, 'я')
+    press(ui, 'RU')
+    pt = key(ui, 'PT')
+    assert (pt.x, pt.y, pt.index) == (ru.x, ru.y, ru.index)
+    press(ui, '~')
     frame = ui.wait('aхвост', 5)
     assert '  1:2  ' in frame, frame
     press(ui, '⌫', '´', 'Esc')
@@ -287,9 +314,9 @@ def compose(ui):
     type_keys('~´', '~', '␣', '´', '´')
     type_keys('~b', '~', 'b')  # no composition, emit both characters
     type_keys('~é', '~', '´', 'e')  # new dead key starts a second pair
-    type_keys('άΪ', 'EL', '΄', 'α', '⇧', '¨', '⇧', 'Ι')
+    type_keys('άΪ', 'αΩ', '΄', 'α', '⇧', '¨', '⇧', 'Ι')
     # The same tilde is literal on PT AltGr, US Shift and the symbol page.
-    type_keys('~a', 'PT', 'Á', '~', 'a')
+    type_keys('~a', 'RU', 'RU', 'Á', '~', 'a')
     type_keys('~a', 'US', '⇧', '~', 'a')
     type_keys('~', '#+=', '~')
     press(ui, 'US', *('⌫' for _ in entered))
@@ -377,10 +404,10 @@ def layouts(ui):
     assert bmp[:2] == b'BM'
     width = int.from_bytes(bmp[18:22], 'little')
     assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
-    press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
+    press(ui, 'ж', '⇧', 'Ж', '␣', 'αΩ', 'α', 'β', 'RU', 'RU', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)
     # Both arrows cross a whole UTF-8 character.
-    press(ui, '←', '␣', '→', '´', 'e', 'RU', 'ё')
+    press(ui, '←', '␣', '→', '´', 'e', 'PT', 'ё')
     symbols(ui)
     ui.wait('aB яжЖ αβ çéё@хвост', 5)
     press(ui, '⇄', '↵')
@@ -521,7 +548,7 @@ def exercise(exe, chat, keyboard=None):
         try:
             ui.wait('demo.txt', 30)
             # US and Greek are fixed. Imported copies must not occupy
-            # the two extra slots, and non-English layouts take priority.
+            # the shared language slot. Non-English layouts take priority.
             ui.event('layouts' if keyboard else 'layouts gb ru us gr')
             if keyboard:
                 launcher(ui)
@@ -530,14 +557,13 @@ def exercise(exe, chat, keyboard=None):
             ui.event('F4')
             ui.wait('хвост', 5)
             tap(ui, '[Kbd]')
-            key(ui, 'US')
+            press(ui, 'US')
             header = [cap.label for cap in keycaps(ui) if cap.row == 0]
-            languages = [label for label in header if label in {'US', 'EL', 'RU', 'PT', 'GB', 'FR'}]
-            assert languages == ['US', 'EL', 'RU', 'PT' if keyboard else 'GB'], header
+            assert header[3:8] == ['US', 'αΩ', 'RU', 'ƒx', '#+='], header
             if keyboard:
                 layouts(ui)
             else:
-                press(ui, 'GB', '⇧', '£')
+                press(ui, 'RU', 'RU', '⇧', '£')
                 ui.wait('£хвост', 5)
                 press(ui, '⌫')
                 ui.wait('  1:1  ', 5)

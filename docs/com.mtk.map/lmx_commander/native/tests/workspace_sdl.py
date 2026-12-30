@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 
-from keyboard_sdl import Sdl, key, tap
+from keyboard_sdl import Sdl, key, keycaps, tap
 
 
 def clipboard(ui):
@@ -75,7 +75,8 @@ def check(program, path):
         # Moving the caret into a line and alternating layout, orientation
         # and panel size must not change the active line or insertion point.
         ui.event('Left')
-        ui.event('Alt+K')
+        key(ui, 'ƒx')
+        key(ui, 'sin')
         key(ui, 'US')
         # Drag across the calculator keypad without changing the active
         # input line or the insertion point. A double click restores halves.
@@ -93,7 +94,8 @@ def check(program, path):
         ui.wait('Test.txt', 5)
         ui.event('resize 1280 800')
         ui.event('Alt+K')
-        ui.wait('Round20', 5)
+        ui.wait('Calculator.lmx', 5)
+        assert not keycaps(ui)
         ui.send('1')
         frame = ui.wait('a + b # → 23.00', 5)
         assert 'b := 18' in frame and frame.count('# →') == 1, frame

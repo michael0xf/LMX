@@ -1,0 +1,35 @@
+import: @Plot
+h :double 0.0
+k :double 0.0
+
+# Сетка от −5 до 5 по x, от −3 до 9 по y
+i :int -4
+while: i <= 8
+    ink :int 0x183350
+    if: i = 0
+        ink := 0x8CAAC7
+    if: i <= 4
+        u :double i / 5.0
+        line\draw(u (-1.0) u 1.0 ink)
+    if: i >= -2
+        v :double (i - 3.0) / 6.0
+        line\draw((-1.0) v 1.0 v ink)
+    i += 1
+dot\draw(0.4 (1.0 / 6.0) 9 0xFFBE61)
+
+j :int 0
+px :double 0.0
+py :double 0.0
+while: j <= 1000
+    x :double j * 0.01 - 5.0
+    y :double (x - h) * (x - h) + k
+    nx :double x / 5.0
+    ny :double (y - 3.0) / 6.0
+    if: j > 0
+        line\draw(px py nx ny 0x52E5EA)
+    if: j = 700
+        note\show(y)
+        dot\draw(nx ny 6 0x52E5EA)
+    px := nx
+    py := ny
+    j += 1

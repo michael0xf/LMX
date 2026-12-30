@@ -8,6 +8,13 @@ studio && (section=="math:" || section=="mathKey:") && $0=="            return: 
     if (method=="press:")  { print "            return: NcMath.key\\press(p k)"; pressMath++ }
     next
 }
+studio && section=="panel:" && $0=="        tick:" {
+    print
+    print "            if: p\\mode = 16"
+    print "                return: NcMath.app\\tick(p)"
+    tickMath++
+    next
+}
 studio { print; next }
 section=="history:" && $1=="remember:" {
     print
@@ -79,7 +86,7 @@ section=="event:" && $3=="NcKeyPanel\\route\\input(k)" {
     print "                return: 1"
     keyPaint++
 }
-END {if (studio && (drawMath!=1 || closeMath!=1 || pressMath!=1)) exit 2}
+END {if (studio && (drawMath!=1 || closeMath!=1 || pressMath!=1 || tickMath!=1)) exit 2}
 END {if (!studio && (editImage!=1 || enterPaint!=1 || choosePaint!=1 || drawPaint!=1 || keyPaint!=1)) exit 2}
 { print }
 END { if (!studio && (opened!=1 || closed!=1 || pressed!=1 || painted!=1)) exit 2 }

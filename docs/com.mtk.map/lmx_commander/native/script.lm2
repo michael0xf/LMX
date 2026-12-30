@@ -1,3 +1,4 @@
+include: "<port_plot.h>"
 include: "<port_ide_debug.h>"
 include: "<port_ide_numbers.h>"
 include: "<stdlib.h>"
@@ -15,6 +16,8 @@ NcScript:
         read:
             # --run -N reads the IDE snapshot from the pipe. Only digits
             # after the dash select this mode. - and -1.lmx remain filenames.
+            if: c.nc_plt_token(path)
+                return: c.nc_plt_worker_finish(source\snapshot(path + 1))
             if: c.nc_dbg_token(path)
                 return: source\snapshot(path)
             if: path[0] = '-' && path[1] != 0 && c.strspn(path + 1 "0123456789") = c.strlen(path + 1)
@@ -113,7 +116,7 @@ NcScript:
                     c.printf("-%llu\n" result\magnitude)
                 else:
                     c.printf("%llu\n" result\magnitude)
-            return: status
+            return: c.nc_plt_return(status)
     # A debug run needs a live owner of the local channel while the target
     # is busy. Only the owner calls NcApi. A whole file is one worker graph.
     worker:

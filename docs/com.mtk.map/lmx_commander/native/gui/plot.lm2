@@ -1,0 +1,43 @@
+include: "<math.h>"
+include: "<stdio.h>"
+
+# Scripts import Plot from the window program's graph. The typed calls here
+# also give the interpreter its C signatures, including double -> double.
+Plot:
+    line:
+        x :double
+        y :double
+        nx :double
+        ny :double
+        ink :int
+        draw:
+            c.nc_plt_line(x y nx ny ink)
+    dot:
+        x :double
+        y :double
+        size :int
+        ink :int
+        draw:
+            c.nc_plt_dot(x y size ink)
+    note:
+        value :double
+        show:
+            c.nc_plt_note(value)
+    round:
+        value :double
+        return: int
+        floor:
+            rounded :double c.floor(value)
+            return: (cast: (int) rounded)
+    argument :double
+    return: double
+    sin:
+        return: c.sin(argument)
+    cos:
+        return: c.cos(argument)
+    sqrt:
+        return: c.sqrt(argument)
+    exp:
+        return: c.exp(argument)
+    floor:
+        return: c.floor(argument)

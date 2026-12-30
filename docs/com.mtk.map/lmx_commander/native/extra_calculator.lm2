@@ -22,6 +22,7 @@ NcCalculator:
             p\oldTop := p\top
             p\calcButton := 0
             p\mode := 14
+            p\calcResume := 1
             p\count := 0
             p\focus := -1
             p\top := 0
@@ -166,6 +167,26 @@ NcCalculator:
         k :int
         return: int
         press:
+            # Only the engineering layout emits these sheet actions.
+            # Its printable keys use normal editor input, including selection.
+            if: k >= 1760 && k <= 1766
+                if: k = 1760
+                    NcKeyPanel.control\close()
+                    p\calcResume := 1
+                    return: action\run(p "Show")
+                if: k = 1761
+                    return: action\run(p "Result")
+                if: k = 1762
+                    return: action\run(p "Clear")
+                if: k = 1763
+                    p\calcLine[0] := 0
+                    p\calcSuffix := 0
+                    return: panel\reset(p)
+                if: k = 1764
+                    return: action\run(p "Round2")
+                if: k = 1765
+                    return: action\run(p "Round20")
+                return: action\run(p "Eval")
             if: NcKeyPanel\State\page = p
                 p\calcButton := 0
                 return: 0

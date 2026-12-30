@@ -112,6 +112,8 @@ NcStudio:
             v :@Local (cast: (@Local) p\studio)
             if: p\mode = 16
                 math\close(p)
+            if: p\mode = 14 && NcKeyPanel\State\page = p
+                NcKeyPanel.control\close()
             v\sheet := 0
             v\due := 0U
             return: 1

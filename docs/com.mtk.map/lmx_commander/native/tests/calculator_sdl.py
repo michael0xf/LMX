@@ -4,7 +4,7 @@ from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 
-from keyboard_sdl import Sdl, key, press, tap
+from keyboard_sdl import Sdl, key, keycaps, press, tap
 from panes_sdl import inner
 
 
@@ -18,40 +18,52 @@ def button(ui, row_label, caption):
     raise AssertionError((row_label, caption, frame))
 
 
+def engineering(ui):
+    # Read the actual SDL hit map. Every numeric column shares one x
+    # coordinate, even though the ordinary US layout has staggered rows.
+    caps = {b.label: b for b in keycaps(ui)}
+    for label in ('ƒx', 'US', 'Tab', 'Ins', '⇧', '↵', 'Vars', 'sin', 'cos', 'tan',
+                  '√', 'π', 'ln', 'lg', 'rad', 'deg', 'exp', 'R2', 'R20'):
+        assert label in caps, caps
+    assert caps['ƒx'].row == 0
+    for column in ('7410', '852.', '963±', '/*-+'):
+        buttons = [caps[c] for c in column]
+        assert len({b.x for b in buttons}) == 1, buttons
+        assert [b.row for b in buttons] == [2, 3, 4, 5], buttons
+    return caps
+
+
 def round_hit(ui, frame):
-    # A click inside the first key's grid cell but outside the painted
-    # circle must not enter a digit. Its centre must enter exactly one.
-    rows = (ui.tmp / 'sdl.frame').read_text().splitlines()
-    row = next(i for i, line in enumerate(rows) if line.strip().startswith('1   2'))
-    column = rows[row].index('2')
+    # One corner of the bounding square is outside the painted disk.
+    cap = key(ui, '1')
+    x, y, radius = cap.x, cap.y, cap.radius
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     start, = unpack_from('<I', bmp, 10)
     width, height, _, depth = unpack_from('<iiHH', bmp, 18)
     stride = (width * depth + 31) // 32 * 4
-    cw, ch = width // len(rows[0]), abs(height) // len(rows)
 
     def pixel(x, y):
-        address = start + (height - 1 - y if height > 0 else y) * stride + x * (depth // 8)
+        row = height - 1 - y if height > 0 else y
+        address = start + row * stride + x * (depth // 8)
         return int.from_bytes(bmp[address:address+3], 'little')
 
-    first = rows[row].index('1')
-    edge = ((first + column) // 2 + 1) * cw
-    points = [(x, y) for y in range((row - 1) * ch, (row + 2) * ch)
-              for x in range(cw, edge) if pixel(x, y) == 0x55ffff]
-    xs, ys = zip(*points)
-    assert max(xs) - min(xs) == max(ys) - min(ys) > cw, points[:5]
-    assert pixel(min(xs), min(ys)) == 0x010180
-    ui.event(f'pixel {min(xs)} {min(ys)}')
+    rim = pixel(x - radius, y)
+    assert rim == pixel(x + radius, y) == pixel(x, y - radius) == pixel(x, y + radius)
+    assert rim != pixel(x - radius, y - radius)
+    ui.event(f'pixel {x - radius} {y - radius}')
     assert ui.frame() == frame
-    ui.event(f'pixel {(min(xs) + max(xs)) // 2} {(min(ys) + max(ys)) // 2}')
+    ui.event(f'pixel {x} {y}')
     ui.wait('    1 1', 5)
-    tap(ui, 'Backspace')
+    press(ui, '⌫')
 
 
 def open_panel(ui):
     ui.send('application: "CALC"\r')
-    return ui.wait('Calculator.lmx', 6)
+    frame = ui.wait('Calculator.lmx', 6)
+    key(ui, 'ƒx')
+    key(ui, 'sin')
+    return frame
 
 
 def setup(root):
@@ -83,33 +95,27 @@ def exercise(exe):
             ui.wait('Left.txt', 45)
             frame = open_panel(ui)
             assert 'Right.txt' in frame and 'Left.txt' not in frame, frame
-            for caption in ('IDE Edit', 'F2 Save', 'F5 Check', 'sin', 'cos', 'tan',
-                            'pi', '√', 'Round2', 'Round20', 'Show', 'Space', '↩'):
-                assert caption in frame, frame
-            for caption in ('Result', 'Backspace', 'Clear variables', 'Eval', 'Del line'):
-                assert caption not in frame, frame
-            # ClearShell's four number rows share a pitch and a left edge.
-            cols = [next(line.index(d) for line in frame.splitlines() if line.lstrip().startswith(d + '   '))
-                    for d in '147*']
-            assert len(set(cols)) == 1, frame
+            assert 'IDE Edit' in frame, frame
+            caps = engineering(ui)
+            for caption in ('Ans', 'ClrV', 'AC', 'Eval'):
+                assert caption not in caps, caps
             round_hit(ui, frame)
-            # Tab and pointer clicks activate the same buttons.
-            ui.event('Tab')
-            ui.event('Tab')
-            ui.event('Shift+Tab')
-            ui.event('Return')
-            ui.wait('    1 1', 5)
-            tap(ui, 'Backspace')
-            button(ui, '1   2', '2')
-            button(ui, '√', '*')
-            button(ui, 'Backspace', '3')
-            tap(ui, 'Eval')
+            press(ui, '2', '*', '3', 'Eval')
             frame = ui.wait('2 * 3 # → 6.00', 6)
             assert 'Right.txt' in frame, frame
-            tap(ui, '↩')
-            tap(ui, 'Result')
-            ui.send(' + 1')
+            press(ui, '↵', 'Ans', '+', '1')
             ui.wait('6.00 + 1 # → 7.00', 6)
+            # All labels insert LMX into the shared editor. A single Shift
+            # applies only to the next function, including multi-byte captions.
+            press(ui, 'AC', 'sin', 'rad', '9', '0', ')', ')')
+            ui.wait('sin(toRadians(90)) # → 1.00', 6)
+            press(ui, '↵', '⇧', 'asin', '1', ')', '+', 'cos', '0', ')')
+            ui.wait('asin(1) + cos(0) # → 2.57', 6)
+            press(ui, '↵', '⇧', '∛', '2', '7', ')', '+', '2', 'x²')
+            ui.wait('cbrt(27) + 2 ** 2 # → 7.00', 6)
+            press(ui, '↵', 'x', ':=', '±', '2', '↵', 'abs', 'x', ')', '+', 'π')
+            ui.wait('abs(x) + pi # → 5.14', 6)
+            assert 'x := -2\nabs(x) + pi # → 5.14' in copy(ui)
             # Only arithmetic and mathematical functions produce answers.
             # Simple assignments still supply unrounded values to later rows.
             # Neither a unary sign nor an operator in a note is a calculation.
@@ -117,7 +123,7 @@ def exercise(exe):
             replace(ui, plain + '\n(price + delivery) * 1.15\nsqrt(9)')
             frame = ui.wait('sqrt(9) # → 3.00', 6)
             assert frame.count('# →') == 2, frame
-            tap(ui, 'Eval')
+            press(ui, 'Eval')
             assert copy(ui) == plain + '\n(price + delivery) * 1.15 # → 230.00\nsqrt(9) # → 3.00'
             # A previous generated suffix disappears when only the literal remains.
             replace(ui, 'x := 7 + 1\nx - 1\n7 % 3\n2 ** 3')
@@ -138,9 +144,9 @@ def exercise(exe):
             # Live answers form part of the same editable IDE document.
             replace(ui, 'x := 3\r\nx := x + 1\r\nx * 2 # цена')
             frame = ui.wait('x * 2 # цена # → 8.00', 6)
-            assert 'x := x + 1 # → 4.00' in frame and 'Clear' in frame, frame
-            tap(ui, 'Eval')
-            tap(ui, 'Eval')
+            assert 'x := x + 1 # → 4.00' in frame and key(ui, 'ClrV'), frame
+            press(ui, 'Eval')
+            press(ui, 'Eval')
             assert 'x := x + 1 # → 4.00' in ui.frame()
             button(ui, 'x := 3', '3')
             ui.event('Delete')
@@ -156,24 +162,31 @@ def exercise(exe):
             assert 'unknown + 1 # → имя не найдено' in frame and '2+3' in frame, frame
             doc = copy(ui)
             assert doc.startswith('# пояснение\n') and 'Demo:\n    return: 3\n' in doc, doc
-            # The movable divider belongs to the calculator, including
-            # while its own keypad has been replaced with Клава.
+            # A different keyboard layout uses the same band. Hiding the
+            # keyboard leaves the IDE, with no legacy keypad underneath it.
             replace(ui, '(120 + 80) * 1.15')
             ui.wait('(120 + 80) * 1.15 # → 230.00', 6)
             start = inner(ui)
             ui.event('inner 2 9')
             moved = inner(ui)
             assert start != moved and any(row[:3] == (2, 1, 9) for row in moved), moved
-            tap(ui, '[Kbd]')
-            key(ui, 'US')
-            keyboard = ui.frame()
-            assert '# → 230.00' in keyboard and inner(ui) == moved, keyboard
-            assert all(key not in keyboard for key in ('Round20', 'Backspace', 'Eval')), keyboard
-            press(ui, 'US', '↵', '2', '3', '←', '⌫', '1')
+            press(ui, 'US')
+            assert 'sin' not in [b.label for b in keycaps(ui)]
+            assert '# → 230.00' in ui.frame() and inner(ui) == moved
+            press(ui, '↵', '2', '3', '←', '⌫', '1')
             ui.wait('    2 13', 6)
+            press(ui, 'ƒx')
+            engineering(ui)
+            assert inner(ui) == moved
             ui.event('Alt+K')
-            frame = ui.wait('Round20', 5)
-            assert '    2 13' in frame and '13 # →' not in frame, frame
+            frame = ui.wait('    2 13', 5)
+            assert not keycaps(ui) and '13 # →' not in frame, frame
+            for caption in ('Round20', 'Backspace', 'Show variables', 'Eval'):
+                assert caption not in frame, frame
+            assert 'F2 Save' in frame and 'F5 Check' in frame, frame
+            ui.event('Alt+K')
+            engineering(ui)
+            assert inner(ui) == moved
             ui.event('End')
             ui.send(' + 1')
             ui.wait('13 + 1 # → 14.00', 6)
@@ -183,15 +196,12 @@ def exercise(exe):
             # the original variable value, not its previous rounded display.
             replace(ui, 'a := 1.0 / 4.0\na * 2')
             ui.wait('a * 2 # → 0.50', 6)
-            tap(ui, 'Round20')
+            press(ui, 'R20')
             ui.wait('a * 2 # → 0.5' + '0' * 19, 6)
-            tap(ui, 'Round2')
+            press(ui, 'R2')
             ui.wait('a * 2 # → 0.50', 6)
             ui.event('Return')
-            tap(ui, '√')
-            ui.send('9) + ')
-            button(ui, 'sin', 'cos')
-            ui.send('0)')
+            press(ui, '√', '9', ')', '+', 'cos', '0', ')')
             ui.wait('sqrt(9) + cos(0) # → 4.00', 6)
             # Both panels host a real, independent editor.
             ui.event('Ctrl+Tab')
@@ -208,13 +218,15 @@ def exercise(exe):
             # The variable controls temporarily replace the keypad. Esc
             # dismisses them even when the calculator fills the whole window.
             tap(ui, '[+]')
-            tap(ui, 'Show')
+            press(ui, 'Vars')
             frame = ui.wait('Variables', 5)
+            assert not keycaps(ui)
             assert 'a := 0.25' in frame and 'pi :double 3.14' in frame, frame
             ui.event('Escape')
-            assert 'Right.txt' not in ui.wait('Round20', 4)
+            engineering(ui)
+            assert 'Right.txt' not in ui.frame()
             tap(ui, '[−]')
-            tap(ui, 'Show')
+            press(ui, 'Vars')
             ui.event('Tab')
             ui.event('Return')
             ui.wait('Enter OK', 3)
@@ -239,14 +251,13 @@ def exercise(exe):
             ui.event('Escape')
             replace(ui, 'price * 1.15')
             ui.wait('price * 1.15 # → 138.00', 6)
-            button(ui, 'Show', 'Clear')
-            tap(ui, 'Show')
+            press(ui, 'ClrV', 'Vars')
             frame = ui.wait('Variables', 6)
             assert 'price := 120' not in frame and 'pi :double 3.14' in frame, frame
             ui.event('Escape')
             ui.event('resize 560 540')
             replace(ui, '0.1 + 0.2')
-            button(ui, '↩', 'Eval')
+            press(ui, 'Eval')
             frame = ui.wait('0.1 + 0.2 # → 0.30', 6)
             assert 'Right.txt' in frame, frame
             ui.event('Escape')
@@ -267,7 +278,7 @@ def restart(exe):
                 if first:
                     ui.send('x := 3\rx := x + 1\ry := x / 2.0\rx := 1.0 / 0.0')
                     ui.wait('x := 1.0 / 0.0 # → деление на ноль', 6)
-                    tap(ui, 'Show')
+                    press(ui, 'Vars')
                     ui.wait('x := 4', 6)
                     ui.event('Escape')
                 else:
@@ -281,8 +292,8 @@ def restart(exe):
                 if first:
                     ui.send('x := 90')
                     ui.wait('x := 90', 6)
-                    tap(ui, 'Eval')
-                    tap(ui, 'Show')
+                    press(ui, 'Eval')
+                    press(ui, 'Vars')
                     frame = ui.wait('x := 90', 6, occurrences=2)
                     assert '# →' not in frame, frame
                     ui.event('Escape')

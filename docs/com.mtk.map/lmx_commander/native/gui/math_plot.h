@@ -56,7 +56,7 @@ void nc_math_dot(double x,double y,int size,int color) {
         nc_math_pixel(cx,cy,(unsigned)color,size==0);
         return;
     }
-    int radius=(size*nc_plot->w+500)/1000;
+    int radius=size>16000 ? 16 : (int)(((long long)size*nc_plot->w+500)/1000);
     if (radius<1) radius=1;
     if (radius>16) radius=16;
     for (int j=-radius;j<=radius;++j)

@@ -1,0 +1,32 @@
+import: @Plot
+m :double 5.0
+n :double 8.0
+
+π :double 3.141592653589793
+i :int 0
+while: i <= 320
+    u :double π * i / 320.0
+    a :double cos(m * u)
+    b :double cos(n * u)
+    x :double 0.006 * i - 0.96
+    j :int 0
+    while: j <= 320
+        v :double π * j / 320.0
+        z :double a * cos(n * v)
+        z := z - b * cos(m * v)
+        y :double 0.006 * j - 0.96
+        # Золотые узлы и голубое свечение
+        g :double 1.0 / (1.0 + 32.0 * z * z)
+        h :double g * g * g * g
+        r :double 12.0 + 44.0 * g + 199.0 * h
+        if: z < 0.0
+            r += 58.0 * (1.0 - g)
+        red :int round\floor(r)
+        green :int round\floor(26 + 208.0 * g)
+        b0 :double 65.0 + 186.0 * g - 110.0 * h
+        blue :int round\floor(b0)
+        ink :int red * 65536 + green * 256
+        ink += blue
+        dot\draw(x y 3 ink)
+        j += 1
+    i += 1

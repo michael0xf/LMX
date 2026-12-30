@@ -675,6 +675,9 @@ static int nc_queue(const char *value,char *out) {
     ui.input=strdup(value); ui.offset=0;
     return nc_next_text(out);
 }
+int nc_key_text(const char *value,char *out) {
+    return nc_queue(value,out);
+}
 int nc_key_miss(int pending,const char *next,int dead,char *out) {
     char pair[9];
     char *tail=SDL_UCS4ToUTF8((uint32_t)pending,pair);

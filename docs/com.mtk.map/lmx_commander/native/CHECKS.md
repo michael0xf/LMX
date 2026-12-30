@@ -111,12 +111,15 @@ sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" typo
 python3 -B "$N/tests/keyboard_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/navigation_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/calculator_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/math_source_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/workspace_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/studio_sdl.py" "$GUI_COMMANDER"
 LMX_SDL_MATH=1 SDL_VIDEO_DRIVER=dummy "$GUI_COMMANDER"
 python3 -B "$N/tests/panes_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/state_sdl.py" "$GUI_COMMANDER"
 ```
+
+[Проверка Math](tests/math_source_sdl.py) сравнивает пиксели после правки формулы, цвета и границы цикла в IDE. Она проверяет метод с матричным произведением `[*]`, отмену незавершённого расчёта, сохранение последнего рисунка при сбое и возврат к примеру через **F12**.
 
 [Проверка калькулятора](tests/calculator_sdl.py) вводит выражения в IDE с помощью мыши, клавиатуры и буфера обмена. Строки `price := 120` и `delivery := 80` остаются без комментария. У выражения `(price + delivery) * 1.15` появляется ответ `# → 230.00`. Проверяются пересчёт после паузы и по **Eval**, функции LMX, ввод новых строк, пояснения пользователя, деление на ноль, повторная вставка листа и сохранение по **F2**.
 

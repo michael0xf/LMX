@@ -1,0 +1,43 @@
+import: @Plot
+Percent:
+    base :int
+    rate :int
+    return: int
+    addPercent:
+        return: base + base * rate / 100
+Registration:
+    operation :@ @(Percent\addPercent)
+    template:
+        left :int 1
+        right :int 1
+Demo:
+    import: @layout
+    return: int
+    run:
+        at :size_t length(sys.operators)
+        sys.resize(sys.operators, at + 1U)
+        sys.operators[at] := @Registration
+        text :[]char "P:\n    return: int\n    run:\n        return: 200 Percent\\addPercent 5 * 2\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0 || length(graph) != 1U
+            return: -1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+        if: group = 0 || length(group) != 2U
+            return: -1
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[1])
+        result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: result = 0
+            return: -1
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 result @rule 0 0)
+        x :int -2
+        if: flow = Interpreter\flows\returned && result\state = Static\states\known
+            x := (cast: (int) result\magnitude)
+        Memory\address\free(result)
+        return: x
+x :int Demo\run()
+note\show(x)
+u :double x / 500.0
+dot\draw(u 0.0 1 0xEB705C)

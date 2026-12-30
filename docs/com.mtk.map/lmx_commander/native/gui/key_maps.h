@@ -18,11 +18,12 @@ static void nc_key_set(NcKeyMap *m,int level,int key,uint32_t ch,int dead) {
 static int nc_same_keys(const NcKeyMap *a,const NcKeyMap *b) {
     return !memcmp(a->ch,b->ch,sizeof a->ch) && !memcmp(a->dead,b->dead,sizeof a->dead);
 }
+enum { NC_SYMBOL_FIXED=10, NC_SYMBOL_PAGE=16 };
 static struct {
     NcKeyMap fixed[2],imported[40],*shown[4];
     int count,ready,initial;
     int device[4][5];
-    uint32_t symbols[1024];
+    uint32_t symbols[2048]; /* room for every sign accepted by nc_is_sign */
     int length;
 } keymaps;
 #ifdef NC_SDL_TEST
@@ -166,7 +167,7 @@ static int nc_is_sign(uint32_t c) {
         (c>=0x3008 && c<=0x3011) || (c>=0xff01 && c<=0xff5e && nc_is_sign(c-0xfee0));
 }
 static void nc_sign(uint32_t c) {
-    if (!nc_is_sign(c) || c=='-' || c=='=' || c==96 || c==92 || keymaps.length>=1024) return;
+    if (!nc_is_sign(c) || (size_t)keymaps.length>=sizeof keymaps.symbols/sizeof *keymaps.symbols) return;
     for (int j=0;j<keymaps.length;j++) if (keymaps.symbols[j]==c) return;
     keymaps.symbols[keymaps.length++]=c;
 }
@@ -235,23 +236,22 @@ static void nc_key_prepare(void) {
         for (int i=0;i<2;i++)
             memcpy(keymaps.fixed[i].nav,current->nav,sizeof current->nav);
     }
-    /* The first 12 symbols sit below the entire US number row. Collect
-       all user maps, including those without a visible language button. */
-    nc_signs("!@#$%^&*()_+");
-    /* Reserve space on page one for the rest of printable ASCII. The
-       grave and backslash are already separate physical keys. */
-    nc_signs(".,:;?'\"/|[]{}<>~");
+    /* Only the 26 US letter positions change. Keep Shift+1 through
+       Shift+0 below the digits and put the other shifted US signs first
+       on the two lower rows. Unshifted punctuation has its own keys. */
+    nc_signs("!@#$%^&*()");
+    nc_signs("_+{}<>:\"?|~");
+    /* Include every device layout, even those without a language button. */
     for (int level=0;level<4;level++)
         for (int i=0;i<keymaps.count;i++)
             for (const char *s=nc_positions;*s;s++) {
                 uint32_t ch=keymaps.imported[i].ch[level][(int)*s];
                 if (ch>127) nc_sign(ch);
             }
-    /* Do not leave holes on a keyboard with only US punctuation. */
-    if (keymaps.length<33) {
-        const char *p="№€£°…—«»±×÷";
-        while (keymaps.length<33 && *p) nc_sign(SDL_StepUTF8(&p,NULL));
-    }
+    /* Complete only the last page, after all imported signs. */
+    const char *p="№€£°±×÷—«»¥©®™§…≠≈≤≥∞√∑∏∫∆∇∂∈∉∅∩∪⊂⊃⊆⊇";
+    while ((keymaps.length-NC_SYMBOL_FIXED)%NC_SYMBOL_PAGE && *p)
+        nc_sign(SDL_StepUTF8(&p,NULL));
 }
 int nc_key_default(void) {
     nc_key_prepare();
@@ -308,11 +308,20 @@ int nc_key_nav(int layout,int index,int shift,int altgr,char *label) {
 }
 int nc_key_pages(void) {
     nc_key_prepare();
-    return (keymaps.length-12+20)/21;
+    return (keymaps.length-NC_SYMBOL_FIXED+NC_SYMBOL_PAGE-1)/NC_SYMBOL_PAGE;
 }
 int nc_key_symbol(int position,int page,char *out) {
-    if (position<0 || position>=33 || page<0 || page>=nc_key_pages()) return 0;
-    int i=position<12?position:position+page*21;
+    /* Index into qwertyuiop[]asdfghjkl;'zxcvbnm,./. Leave punctuation
+       to the ordinary US map, including its Shift level. */
+    static const signed char slots[]={
+         0, 1, 2, 3, 4, 5, 6, 7, 8, 9,-1,-1,
+        10,11,12,13,14,15,16,17,18,-1,-1,
+        19,20,21,22,23,24,25,-1,-1,-1
+    };
+    if ((unsigned)position>=sizeof slots/sizeof *slots || slots[position]<0 ||
+        page<0 || page>=nc_key_pages()) return 0;
+    int i=slots[position];
+    if (i>=NC_SYMBOL_FIXED) i+=page*NC_SYMBOL_PAGE;
     return i<keymaps.length && nc_key_utf(keymaps.symbols[i],out);
 }
 #endif

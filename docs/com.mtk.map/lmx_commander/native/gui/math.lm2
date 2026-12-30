@@ -1,9 +1,10 @@
+include: "plot.lm2"
 include: "<math.h>"
 include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<string.h>"
 
-include: "<port_eval.h>"
+include: "math_examples.lm2"
 
 # Math owns the graph and explanation. The source, tabs, selection, search,
 # debugger and all text input belong to the very same IDE as a regular file.
@@ -17,13 +18,15 @@ NcMath:
         changed :int 0
         dirty :int 1
         version :longlong -1
-        a :double 0.0
-        b :double 0.0
-        oldA :double 0.0
-        oldB :double 0.0
+        view :@ 0
+        job :@ 0
+        text :@char 0
+        size :size_t 0U
+        sent :size_t 0U
+        eof :int 0
+        due :uint64_t 0U
         history :int 0
         overlay :int 0
-        problem :int 0
         left :int 0
         top :int 0
         width :int 0
@@ -49,56 +52,6 @@ NcMath:
             if: i = 6
                 return: "7. Спираль квадратов"
             return: "8. Фигуры Хладни"
-        first:
-            if: i = 0
-                return: "h"
-            if: i = 1
-                return: "ω"
-            if: i = 2
-                return: "ρ"
-            if: i = 3
-                return: "α"
-            if: i = 4
-                return: "α"
-            if: i = 5
-                return: "left"
-            if: i = 6
-                return: "α"
-            return: "m"
-        second:
-            if: i = 0
-                return: "k"
-            if: i = 1
-                return: "γ"
-            if: i = 2
-                return: "σ"
-            if: i = 3
-                return: "seeds"
-            if: i = 4
-                return: "β"
-            if: i = 5
-                return: "right"
-            if: i = 6
-                return: "q"
-            return: "n"
-        # Each program computes a sample of the displayed experiment.
-        # The first two bindings also drive the native high-density plot.
-        source:
-            if: i = 0
-                return: "h :double 0.0\nk :double 0.0\nx :double 2.0\ny :double (x - h) * (x - h) + k\n"
-            if: i = 1
-                return: "ω :double 2.01\nγ :double 0.004\nt :double 1.0\nr :double 0.94 * c.exp(-γ * t)\nx :double r * c.sin(3.0 * t)\ny :double r * c.sin(ω * t)\n"
-            if: i = 2
-                return: "ρ :double 28.0\nσ :double 10.0\nx :double 1.0\ny :double 1.0\nz :double 1.0\ndx :double σ * (y - x)\ndy :double x * (ρ - z) - y\ndz :double x * y - 8.0 * z / 3.0\ny := y + dy * 0.005\n"
-            if: i = 3
-                return: "α :double 137.50776\nseeds :double 1200.0\nn :double 8.0\nr :double 0.95 * c.sqrt(n / seeds)\nφ :double n * α * 3.141592653589793 / 180.0\nx :double r * c.cos(φ)\ny :double r * c.sin(φ)\n"
-            if: i = 4
-                return: "α :double -1.4\nβ :double 1.6\nx :double 1.0\ny :double 0.7\nnx :double c.sin(α * y) + c.cos(α * x)\ny := c.sin(β * x) + 0.7 * c.cos(β * y)\nx := nx\n"
-            if: i = 5
-                return: "left :double 2.8\nright :double 4.0\nr :double (left + right) / 2.0\ny :double 0.32\ni :int 0\nwhile: i < 480\n    y := r * y * (1.0 - y)\n    i += 1\n"
-            if: i = 6
-                return: "α :double 4.0\nq :double 0.969\nt :double α * 3.141592653589793 / 180.0\na :double q * c.cos(t)\nb :double q * c.sin(t)\nx :double 0.66 * (a - b)\ny :double 0.66 * (a + b)\n"
-            return: "m :double 5.0\nn :double 8.0\nu :double 1.0\nv :double 2.0\na :double c.cos(m * u) * c.cos(n * v)\nb :double c.cos(m * v) * c.cos(n * u)\ny :double a - b\n"
         explain:
             if: i = 0
                 return: "Вершина параболы находится в точке (h, k). Задайте h от −5 до 5 и k от −3 до 9. Как провести кривую через точку (2, 0)?"
@@ -115,329 +68,149 @@ NcMath:
             if: i = 6
                 return: "96 квадратов. Угол α от −180° до 180°, масштаб q от 0.5 до 1. Что изменится при смене знака угла?"
             return: "Числа полуволн m и n должны быть разными целыми от 1 до 16. Когда светятся обе диагонали пластины?"
-    program:
-        demo :int
-        buffer :@char
-        return: int
-        write:
-            return: c.snprintf(buffer 1024U "%sout :[80]char\nc.snprintf(@out[0] 80U \"%%.9g\" y)\nc.puts(@out[0])\n" label\source(demo))
-    plot:
-        a :double
-        b :double
-        old :int
-        curve:
-            # Map x in [-5,5] and y in [-3,9] to the viewport.
-            if: old = 0
-                i :int -4
-                while: i <= 8
-                    line :double (cast: (double) i)
-                    ink :int 0x183350
-                    if: i = 0
-                        ink := 0x8CAAC7
-                    if: i <= 4
-                        c.nc_math_line((line / 5.0) (-1.0) (line / 5.0) 1.0 ink)
-                    if: i >= -2
-                        y :double (line - 3.0) / 6.0
-                        c.nc_math_line((-1.0) y 1.0 y ink)
-                    i += 1
-                c.nc_math_dot(0.4 (1.0 / 6.0) 9 0xFFBE61)
-            color :int 0x52E5EA
-            if: old
-                color := 0xAA83FF
-            j :int 0
-            px :double 0.0
-            py :double 0.0
-            while: j <= 1000
-                x :double (cast: (double) j) * 0.01 - 5.0
-                y :double ((x - a) * (x - a) + b - 3.0) / 6.0
-                x := x / 5.0
-                if: j > 0
-                    c.nc_math_line(px py x y color)
-                px := x
-                py := y
-                j += 1
-            c.nc_math_dot(0.4 (((2.0 - a) * (2.0 - a) + b - 3.0) / 6.0) 6 color)
-        harmonograph:
-            ω :double a
-            γ :double b
-            x :double 0.0
-            y :double 0.0
-            i :int 1
-            while: i <= 20000
-                t :double (cast: (double) i) * 0.01
-                # Keep the unary calls typed like the editable programs.
-                # The IDE interpreter shares the native signatures used here.
-                fade :double c.exp(0.0 - γ * t)
-                nx :double c.sin(3.0 * t)
-                ny :double c.sin(ω * t)
-                nx := nx * (0.94 * fade)
-                ny := ny * (0.94 * fade)
-                c.nc_math_line(x y nx ny 0x68E5CE)
-                x := nx
-                y := ny
-                i += 1
-        lorenz:
-            ρ :double a
-            σ :double b
-            # Heun's method. Restart each run from the same point.
-            x :double 1.0
-            y :double 1.0
-            z :double 1.0
-            i :int 0
-            while: i < 16000
-                dx :double σ * (y - x)
-                dy :double x * (ρ - z) - y
-                dz :double x * y - 8.0 * z / 3.0
-                nx :double x + dx * 0.005
-                ny :double y + dy * 0.005
-                nz :double z + dz * 0.005
-                px :double x
-                pz :double z
-                x := x + (dx + σ * (ny - nx)) * 0.0025
-                y := y + (dy + nx * (ρ - nz) - ny) * 0.0025
-                z := z + (dz + nx * ny - 8.0 * nz / 3.0) * 0.0025
-                color :int 0x56D3F5
-                if: y > x
-                    color := 0xE590AC
-                c.nc_math_line((px / 23.0) ((pz - 25.0) / 26.0) (x / 23.0) ((z - 25.0) / 26.0) color)
-                i += 1
-        sunflower:
-            α :double a * 0.017453292519943295
-            i :int 1
-            count :int (cast: (int) b)
-            size :int (cast: (int) (340.0 / c.sqrt(b)))
-            while: i <= count
-                n :double (cast: (double) i)
-                radius :double c.sqrt(n / b)
-                radius := radius * 0.95
-                φ :double n * α
-                ink :int 0xFFC852
-                if: radius < 0.62
-                    ink := 0xF49942
-                if: radius < 0.3
-                    ink := 0xD7693C
-                c.nc_math_dot((radius * c.cos(φ)) (radius * c.sin(φ)) size ink)
-                i += 1
-        clifford:
-            α :double a
-            β :double b
-            x :double 0.0
-            y :double 0.0
-            i :int 0
-            while: i < 180000
-                nx :double c.sin(α * y) + c.cos(α * x)
-                y := c.sin(β * x) + 0.7 * c.cos(β * y)
-                x := nx
-                if: i >= 100
-                    c.nc_math_dot((0.47 * x) (0.47 * y) 0 0x182437)
-                i += 1
-        bifurcation:
-            i :int 0
-            while: i <= 1024
-                u :double (cast: (double) i) / 1024.0
-                r :double a + (b - a) * u
-                x :double 0.32
-                j :int 0
-                while: j < 480
-                    x := r * x * (1.0 - x)
-                    if: j >= 320
-                        c.nc_math_dot((1.92 * u - 0.96) (1.92 * x - 0.96) 0 0x352827)
-                    j += 1
-                i += 1
-        spiral:
-            α :double a * 3.141592653589793 / 180.0
-            q :double b
-            x :double q * c.cos(α)
-            y :double q * c.sin(α)
-            R :[2][2]double
-            R[0][0] := x
-            R[0][1] := -y
-            R[1][0] := y
-            R[1][1] := x
-            P :[2][4]double [0.66 -0.66 -0.66 0.66; 0.66 0.66 -0.66 -0.66]
-            Q :[2][4]double
-            k :int 0
-            while: k < 96
-                Q := R [*] P
-                i :int 0
-                while: i < 4
-                    j :int (i + 1) % 4
-                    ink :int 0x50EACB
-                    if: i = 1
-                        ink := 0x67ABFF
-                    if: i = 2
-                        ink := 0xD387FF
-                    if: i = 3
-                        ink := 0xFFBE72
-                    c.nc_math_line(P[0][i] P[1][i] P[0][j] P[1][j] ink)
-                    i += 1
-                i := 0
-                while: i < 4
-                    P[0][i] := Q[0][i]
-                    P[1][i] := Q[1][i]
-                    i += 1
-                k += 1
-        chladni:
-            m :double a
-            n :double b
-            u :[321][1]double
-            v :[1][321]double
-            H :[321][321]double
-            i :int 0
-            while: i <= 320
-                t :double 3.141592653589793 * i / 320.0
-                u[i][0] := c.cos(m * t)
-                v[0][i] := c.cos(n * t)
-                i += 1
-            H := u [*] v
-            i := 0
-            while: i <= 320
-                j :int 0
-                while: j <= 320
-                    z :double H[i][j] - H[j][i]
-                    # A narrow gold ridge at each node, with a wider cyan halo.
-                    glow :double 1.0 / (1.0 + 32.0 * z * z)
-                    ridge :double glow * glow * glow * glow
-                    red :double 12.0 + 44.0 * glow + 199.0 * ridge
-                    if: z < 0.0
-                        red := red + 58.0 * (1.0 - glow)
-                    green :double 26.0 + 208.0 * glow
-                    blue :double 65.0 + 186.0 * glow - 110.0 * ridge
-                    ink :int (cast: (int) red) * 65536 + (cast: (int) green) * 256 + (cast: (int) blue)
-                    c.nc_math_dot((0.006 * i - 0.96) (0.006 * j - 0.96) 3 ink)
-                    j += 1
-                i += 1
-    picture:
-        demo :int
-        a :double
-        b :double
-        old :int
-        draw:
-            if: demo = 0
-                plot\curve(a b old)
-            if: demo = 1
-                plot\harmonograph(a b old)
-            if: demo = 2
-                plot\lorenz(a b old)
-            if: demo = 3
-                plot\sunflower(a b old)
-            if: demo = 4
-                plot\clifford(a b old)
-            if: demo = 5
-                plot\bifurcation(a b old)
-            if: demo = 6
-                plot\spiral(a b old)
-            if: demo = 7
-                plot\chladni(a b old)
-    parameter:
-        demo :int
-        a :double
-        b :double
-        return: int
-        valid:
-            if: demo = 0
-                return: a >= -5.0 && a <= 5.0 && b >= -3.0 && b <= 9.0
-            if: demo = 1
-                return: a >= 0.0 && a <= 12.0 && b >= 0.0 && b <= 1.0
-            if: demo = 2
-                return: a >= 0.0 && a <= 60.0 && b > 0.0 && b <= 30.0
-            if: demo = 3
-                return: a >= -360.0 && a <= 360.0 && b >= 1.0 && b <= 10000.0 && c.floor(b) = b
-            if: demo = 4
-                return: a >= -10.0 && a <= 10.0 && b >= -10.0 && b <= 10.0
-            if: demo = 5
-                return: a >= 0.0 && a < b && b <= 4.0
-            if: demo = 6
-                return: a >= -180.0 && a <= 180.0 && b >= 0.5 && b <= 1.0
-            return: a >= 1.0 && a <= 16.0 && b >= 1.0 && b <= 16.0 && c.floor(a) = a && c.floor(b) = b && a != b
-    # Only the two numeric bindings are live. Running the complete sample
-    # (including output or user-added statements) is an explicit IDE action.
-    bindings:
+    # A private child uses exactly the IDE's script reader and interpreter.
+    # Keep its pipes out of the interactive list and reap it on replacement.
+    worker:
         info :@Info
-        text :@char
-        vars :@c.NcVars
         return: int
-        read:
-            out :[4096]char
-            count :int 0
-            while: text != 0 && count < 2
-                next :@char c.strchr(text 10)
-                if: next != 0
-                    next[0] := 0
-                    next += 1
-                end :@char c.strchr(text 13)
-                if: end != 0
-                    end[0] := 0
-                if: text[0] != 0 && text[0] != '#'
-                    if: c.nc_eval_candidate(text) = 0 || NcEval.line\eval(vars text @out[0])
-                        return: 1
-                    count += 1
-                text := next
-            # Identify the model from the two names, including after Undo.
-            demo :int 0
-            while: demo < 8
-                first :@char c.nc_var_value(vars label\first(demo))
-                second :@char c.nc_var_value(vars label\second(demo))
-                if: first != 0 && second != 0
-                    a :double c.strtod(first 0)
-                    b :double c.strtod(second 0)
-                    if: parameter\valid(demo a b) = 0
-                        return: 2
-                    if: demo != info\demo
-                        info\overlay := 0
-                        info\history := 0
-                        info\demo := demo
-                        info\dirty := 1
-                    else:
-                        if: info\a != a || info\b != b
-                            info\history := info\version >= 0
-                            info\oldA := info\a
-                            info\oldB := info\b
-                            info\dirty := 1
-                    info\a := a
-                    info\b := b
-                    return: 0
-                demo += 1
+        stop:
+            job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
+            if: job\pid > 0
+                NcSessions.process\wait(job 1)
+            c.free(info\text)
+            info\text := 0
+            c.nc_plt_cancel((cast: (@c.NcPlotView) info\view))
             return: 1
+        launch:
+            path :@char c.strdup(NcWindow\State\filename)
+            if: path = 0
+                return: 0
+            leaf :@char c.strrchr(path '/')
+            cwd :@char path
+            if: leaf = 0 || leaf = path
+                cwd := "/"
+            else:
+                leaf[0] := 0
+            info\size := c.strlen(info\text)
+            info\sent := 0U
+            info\eof := 0
+            token :[32]char
+            c.snprintf(@token[0] 32U "-p%llu" (cast: (ulonglong) info\size))
+            job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
+            status :int NcSessions.start\connect(job cwd @token[0] 0 1)
+            c.free(path)
+            return: status = 0
+        poll:
+            job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
+            if: job\pid <= 0
+                return: 0
+            view :@c.NcPlotView (cast: (@c.NcPlotView) info\view)
+            if: info\text != 0
+                if: info\sent < info\size
+                    want :size_t info\size - info\sent
+                    if: want > 4096U
+                        want := 4096U
+                    n :int NcSessions.transfer\write(job\input (info\text + info\sent) (cast: (int) want))
+                    if: n < 0
+                        worker\stop(info)
+                        return: c.nc_plt_fail(view "Не удалось передать текст")
+                    info\sent += (cast: (size_t) n)
+                if: info\sent = info\size
+                    NcSessions.pipe\eof(job)
+                    c.free(info\text)
+                    info\text := 0
+            block :[8192]char
+            i :int 0
+            while: info\eof = 0 && i < 128
+                got :int NcSessions.transfer\read(job\output @block[0] 8192)
+                if: got = 0
+                    return: 0
+                if: got < 0
+                    info\eof := 1
+                    break
+                if: c.nc_plt_receive(view @block[0] got) = 0
+                    worker\stop(info)
+                    return: c.nc_plt_fail(view "Слишком большой рисунок")
+                i += 1
+            if: info\eof = 0
+                return: 0
+            status :int NcSessions.process\wait(job 0)
+            if: status < 0
+                return: 0
+            return: c.nc_plt_finish(view status)
     model:
         info :@Info
         return: int
         update:
-            if: info\version = CmdText\Changes\version
+            if: info\version = CmdText\Changes\version && info\due != 1U
                 return: 0
-            info\problem := 1
-            info\changed := 1
-            if: CmdText\progress\size() <= 65536
-                text :@char CmdText\snapshot\read(0)
-                if: text != 0
-                    vars :@c.NcVars c.nc_var_scratch()
-                    if: vars != 0
-                        original :[1024]char
-                        copy :@char c.strdup(text)
-                        if: copy != 0
-                            info\problem := bindings\read(info copy vars)
-                            c.free(copy)
-                        program\write(info\demo @original[0])
-                        info\changed := c.strcmp(text @original[0]) != 0
-                        c.free(vars)
-                    c.free(text)
+            view :@c.NcPlotView (cast: (@c.NcPlotView) info\view)
+            fresh :int info\version < 0
+            edit :int info\version != CmdText\Changes\version
             info\version := CmdText\Changes\version
+            info\due := 0U
+            worker\stop(info)
+            if: edit && fresh = 0
+                info\changed := 1
+                info\due := sys.platform\uint64_t\read() + 250U
+                return: 1
+            text :@char CmdText\snapshot\read(0)
+            if: text = 0
+                return: c.nc_plt_fail(view "Не удалось прочитать текст")
+            info\changed := c.strcmp(text c.nc_plt_example(info\demo)) != 0
+            if: info\changed
+                info\text := text
+                if: worker\launch(info) = 0
+                    worker\stop(info)
+                    return: c.nc_plt_fail(view "Не удалось запустить LMX")
+            else:
+                c.free(text)
+                c.nc_plt_local(view)
+                NcMathExamples.select\draw(info\demo)
+                c.nc_plt_commit(view)
+                info\dirty := 1
+                info\history := c.nc_plt_history(view)
             return: 1
     app:
         p :@NcWindow.Page
         return: int
         open:
             info :@Info (merge(@Info ()))
-            text :[1024]char
-            program\write(0 @text[0])
-            if: info != 0 && NcStudio.document\open(p "Math.lmx" @text[0])
+            if: info = 0
+                return: 0
+            info\job := (merge(@(NcSessions\Job) ()))
+            if: info\job = 0
+                return: 0
+            view :@c.NcPlotView c.nc_plt_new()
+            if: view = 0
+                return: 0
+            if: NcStudio.document\open(p "Math.lmx" c.nc_plt_example(0))
+                info\view := view
                 p\mathSheet := info
+            else:
+                c.nc_plt_drop(view)
             return: 1
         close:
-            if: p\mathSheet != 0
+            info :@Info (cast: (@Info) p\mathSheet)
+            if: info != 0
+                worker\stop(info)
+                c.nc_plt_drop((cast: (@c.NcPlotView) info\view))
                 p\mathSheet := 0
                 c.nc_math_close()
             return: 1
+        tick:
+            info :@Info (cast: (@Info) p\mathSheet)
+            if: info = 0
+                return: 0
+            if: info\due > 1U && sys.platform\uint64_t\read() >= info\due
+                info\due := 1U
+                return: 1
+            view :@c.NcPlotView (cast: (@c.NcPlotView) info\view)
+            result :int worker\poll(info)
+            if: result > 0
+                info\dirty := 1
+                info\history := c.nc_plt_history(view)
+            return: result != 0
     example:
         p :@NcWindow.Page
         info :@Info
@@ -448,13 +221,11 @@ NcMath:
                 info\pending := demo + 1
                 info\menu := 0
                 return: 1
-            text :[1024]char
-            program\write(demo @text[0])
-            if: NcStudio.source\replace(p @text[0])
-                # A built-in sample is the baseline for a new scratch tab.
-                # If the tab already has a file, keep the normal save prompt.
+            if: NcStudio.source\replace(p c.nc_plt_example(demo))
                 if: CmdText\State\source = 0
                     CmdText\State\dirty := 0
+                worker\stop(info)
+                c.nc_plt_reset((cast: (@c.NcPlotView) info\view))
                 info\version := -1
                 info\demo := demo
                 info\history := 0
@@ -474,9 +245,7 @@ NcMath:
             if: redraw < 0
                 NcConsole.line\put(y + 1 x w 5 "Нет памяти для графика")
             if: redraw > 0
-                picture\draw(info\demo info\a info\b 0)
-                if: info\demo = 0 && info\overlay && info\history
-                    plot\curve(info\oldA info\oldB 1)
+                c.nc_plt_draw((cast: (@c.NcPlotView) info\view) info\overlay)
                 info\dirty := 0
     button:
         p :@NcWindow.Page
@@ -521,9 +290,11 @@ NcMath:
                 if: button\place(p (x + w / 2) (y + 2) (w - w / 2) "Esc Отмена" 0 mx my)
                     return: 27
                 return: 0
-            compare :int info\graph && info\demo = 0 && info\history && info\menu = 0
+            compare :int info\graph && info\history && info\menu = 0
             reset :int info\changed && info\menu = 0
-            n :int 1 + compare + reset
+            job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
+            running :int job\pid > 0 && info\menu = 0
+            n :int 1 + compare + reset + running
             text :@char "F11 Примеры"
             if: w / n < 12
                 text := "Примеры"
@@ -540,6 +311,10 @@ NcMath:
                     text := "Сначала"
                 if: button\place(p (x + w / n) y (2 * w / n - w / n) text 0 mx my)
                     return: 1012
+            if: editing && running
+                at :int 1 + reset
+                if: button\place(p (x + w * at / n) y (w * (at + 1) / n - w * at / n) "F8 Стоп" 0 mx my)
+                    return: 1008
             if: editing && compare
                 text := "Сравнить"
                 if: info\overlay
@@ -568,27 +343,14 @@ NcMath:
             if: mx >= 0 || h < 2
                 return: 0
             demo :int info\demo
-            line :[256]char
-            c.snprintf(@line[0] 256U "%s   %s := %.10g   %s := %.10g" label\name(demo) label\first(demo) info\a label\second(demo) info\b)
-            NcConsole.line\put(y + 1 x w 6 @line[0])
+            NcConsole.line\put(y + 1 x w 6 label\name(demo))
             if: h >= 3
-                if: info\problem = 1
-                    c.snprintf(@line[0] 256U "Проверьте первые строки с %s и %s" label\first(demo) label\second(demo))
-                    NcConsole.line\put(y + 2 x w 5 @line[0])
-                else:
-                    if: info\problem = 2
-                        NcConsole.line\put(y + 2 x w 5 "Значения вне диапазона")
-                    else:
-                        if: demo = 0
-                            value :double (2.0 - info\a) * (2.0 - info\a) + info\b
-                            c.snprintf(@line[0] 80U "y(2)  # %.9g" value)
-                            NcConsole.line\put(y + 2 x w 3 @line[0])
-                        else:
-                            NcConsole.line\put(y + 2 x w 3 "F9  Вычислить пример")
+                status :@char c.nc_plt_status((cast: (@c.NcPlotView) info\view))
+                if: info\due || job\pid > 0
+                    status := "Вычисление…"
+                NcConsole.line\put(y + 2 x w 0 status)
             if: h >= 4
-                lines :int NcControls.paragraph\draw(label\explain(demo) x (y + 3) w (h - 3) 3)
-                if: lines < h - 3
-                    NcControls.paragraph\draw("Меняйте параметры в первых двух строках IDE." x (y + 3 + lines) w (h - 3 - lines) 0)
+                NcControls.paragraph\draw(label\explain(demo) x (y + 3) w (h - 3) 3)
             return: 0
     sheet:
         p :@NcWindow.Page
@@ -676,9 +438,16 @@ NcMath:
                     if: key[0] >= '1' && key[0] <= '8'
                         return: example\load(p info (key[0] - '1'))
                 return: 1
+            if: k = 1008
+                job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
+                if: job\pid > 0 || info\due
+                    info\due := 0U
+                    worker\stop(info)
+                    c.nc_plt_fail((cast: (@c.NcPlotView) info\view) "Вычисление остановлено")
+                    return: 1
             if: k = 1012 && info\changed
                 return: example\load(p info info\demo)
-            if: k = 1013 && info\demo = 0 && info\history
+            if: k = 1013 && info\history
                 info\overlay := 1 - info\overlay
                 info\dirty := 1
                 return: 1

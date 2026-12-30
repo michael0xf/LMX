@@ -18,6 +18,7 @@ static int nc_test_math_divider(int kind) {
 static void nc_test_math(void) {
     static int phase;
     static unsigned preview[8];
+    if (nc_test_has("Вычисление…")) return;
     static const char *const sample[]={
         "h :double 0.0","ω :double 2.01","ρ :double 28.0","α :double 137.50776",
         "α :double -1.4","left :double 2.8","α :double 4.0","m :double 5.0"
@@ -37,7 +38,7 @@ static void nc_test_math(void) {
     case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: {
         int i=phase-2;
         nc_test_assert(nc_test_has(sample[i]) && !nc_test_has("Проверьте") &&
-                       !nc_test_has("вне диапазона"),"Math IDE source and parameters");
+                       nc_test_has("import: @Plot"),"Math IDE source and parameters");
         preview[i]=nc_test_math_plot();
         for (int j=0;j<i;j++)
             nc_test_assert(preview[i]!=preview[j],"Eight distinct Math plots");
@@ -47,8 +48,9 @@ static void nc_test_math(void) {
         break;
     }
     case 10:
-        nc_test_assert(nc_test_math_plot()==preview[0] && nc_test_has("y(2)  # 4"),
+        nc_test_assert(nc_test_math_plot()==preview[0] && nc_test_has("note  # 4"),
                        "Menu selection restores the parabola");
+        nc_test_key(SDLK_DOWN,0);
         nc_test_key(SDLK_END,0);
         nc_test_key(SDLK_BACKSPACE,0);
         nc_test_key(SDLK_BACKSPACE,0);
@@ -56,7 +58,7 @@ static void nc_test_math(void) {
         nc_test_text("1");
         break;
     case 11:
-        nc_test_assert(nc_test_has("y(2)  # 1") && nc_test_has("Сравнить") &&
+        nc_test_assert(nc_test_has("note  # 1") && nc_test_has("Сравнить") &&
                        nc_test_math_plot()!=preview[0],"Edit in IDE updates the plot");
         nc_test_key(SDLK_F12,0);
         break;

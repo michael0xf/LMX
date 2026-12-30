@@ -79,6 +79,7 @@ NcWindow:
         calcVars :@char 0
         calcRound :int 2
         calcButton :int 0
+        calcResume :int 0
         calcWalk :int 0
         calcCount :int 0
         answer :@char 0
@@ -3626,7 +3627,11 @@ NcWindow:
                         NcStudio.focus\bind(p)
                         NcDesk.frame\prepare(p)
                         if: p\mode = 14 && NcStudio.sheet\active(p)
-                            NcControls.keyArea\reserve(p)
+                            if: p\calcResume && p\calcVarsTop = 0 && i = State\side && State\popup = 0
+                                p\calcResume := 0
+                                NcKeyPanel.calculator\show(p)
+                            if: NcKeyPanel\State\page = p || p\calcVarsTop || NcKeyPanel.control\available() = 0
+                                NcControls.keyArea\reserve(p)
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         result :int panel\paint(p (i = State\side))

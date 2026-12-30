@@ -1,5 +1,8 @@
 #ifndef NC_PORT_KEYBOARD_H
 #define NC_PORT_KEYBOARD_H
+#include "port_engineering.h"
+int nc_key_text(const char *value,char *out);
+void nc_key_grid(int engineering);
 /* Only the window target builds the keyboard and correction modules. */
 void nc_keyboard_active(int on);
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y);

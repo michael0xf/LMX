@@ -1,0 +1,20 @@
+import: @Plot
+α :double 137.50776
+seeds :double 1200.0
+
+angle :double α * 0.017453292519943295
+size :int 0
+size := round\floor(340.0 / sqrt(seeds))
+i :int 1
+while: i <= seeds
+    r :double 0.95 * sqrt(i / seeds)
+    φ :double i * angle
+    ink :int 0xFFC852
+    if: r < 0.62
+        ink := 0xF49942
+    if: r < 0.3
+        ink := 0xD7693C
+    x :double r * cos(φ)
+    y :double r * sin(φ)
+    dot\draw(x y size ink)
+    i += 1

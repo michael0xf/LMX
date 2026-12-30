@@ -19,7 +19,7 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,side_block,rows;
+    int x,y,w,h,r,n,side_block,rows,engineering;
     double gap_x,gap_y,group_gap;
     double function_top,function_step;
     NcFace face[81];
@@ -110,22 +110,23 @@ static double nc_row_top(int line) {
     return line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.group_gap;
 }
 
+void nc_key_grid(int engineering) { pad.engineering=engineering; }
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
         /* Align compact Delete with Caps Lock at the right edge. */
-        int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
+        int extra=1+(*nc_key_title(2)!=0);
         double start=pad.side_block?0:(extra?0.5:1);
         if (col<3) return start+col;
         if (col==9) return pad.side_block && !extra?11:12;
-        return start+col+1+(col==8)-(col>=7?2-extra:0);
+        return start+col+1+(col==8)-(col>=6?2-extra:0);
     }
     if (row==1) return col+(col>=9); /* F1 at the left edge, one empty slot before F10. */
     if (row==6) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
     }
-    /* Numbers and letters retain their stagger in both layouts. */
+    if (pad.engineering) return col; /* vertical columns 7410, 852., 963±, operators */
     return col+((row&1)?0:0.5);
 }
 

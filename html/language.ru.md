@@ -10,7 +10,7 @@
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
 10. <a id="compact"></a>**Скачать LMX 233-r3 · компактная сборка**
-    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r13/SHA256SUMS)
+    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r14/SHA256SUMS)
 11. [LMX Embedded и адаптеры для 19 языков](#embedded)
 
 Компактная сборка LMX — это [автоматический установщик](verify-downloads.ru.md#installer). В неё входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.

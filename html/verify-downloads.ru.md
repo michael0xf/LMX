@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 [Полная сборка LMX](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Полная сборка для Linux, Windows и macOS — 233-r13, для Android — 233-r12. Компактная версия для Linux, Windows и macOS — 233-r3, для Android — 233-r12. Список контрольных сумм охватывает все девять файлов.
+Полная сборка для Linux (оконная и терминальная) и Windows — 233-r14, для macOS — 233-r13, для Android — 233-r12. Компактная версия для Linux, Windows и macOS — 233-r3, для Android — 233-r12. Список контрольных сумм охватывает все десять файлов.
 
-Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r13/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
+Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r14/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
 **Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
@@ -26,7 +26,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell
-$archives = 'LMX-233-r13-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
+$archives = 'LMX-233-r14-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```

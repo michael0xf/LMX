@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/commander-windows-smoke.yml'
-      - 'html/downloads/233-r12/LMX-233-r12-windows-x64.zip'
-      - 'html/downloads/233-r12/SHA256SUMS'
+      - 'html/downloads/233-r14/LMX-233-r14-windows-x64.zip'
+      - 'html/downloads/233-r14/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -19,15 +19,15 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /html/downloads/233-r12/SHA256SUMS
-            /html/downloads/233-r12/LMX-233-r12-windows-x64.zip
+            /html/downloads/233-r14/SHA256SUMS
+            /html/downloads/233-r14/LMX-233-r14-windows-x64.zip
             /docs/com.mtk.map/http/network/kit/check_window.py
       - name: Check both programs in the committed archive and verify self-test cleanup
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r12'
-          $name = 'LMX-233-r12-windows-x64.zip'
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r14'
+          $name = 'LMX-233-r14-windows-x64.zip'
           $zip = Join-Path $dir $name
           $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
           if ((Get-Content -LiteralPath (Join-Path $dir 'SHA256SUMS')) -cnotcontains "$sha  $name") {

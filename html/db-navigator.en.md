@@ -4,7 +4,7 @@ A customer ordered two books. How many did the warehouse ship? Open the MySQL or
 
 [Connections](#connections) · [Run a query](#query) · [Rows and cells](#records) · [Orders and shipments](#order) · [Filters](#filter) · [Agent](#agent)
 
-[Download the full LMX build](index.html?lang=en#downloads) · Linux x86-64 · Windows x64
+[Download the full LMX build](index.html?lang=en#downloads) · Linux x86-64 · Windows x64 · macOS arm64
 
 <a id="connections"></a>
 ## Connections

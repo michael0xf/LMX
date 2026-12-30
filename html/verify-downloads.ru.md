@@ -15,6 +15,12 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
+**macOS** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
+
+```sh
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell

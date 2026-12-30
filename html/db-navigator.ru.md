@@ -4,7 +4,7 @@
 
 [Подключения](#connections) · [Выполнить запрос](#query) · [Строки и ячейки](#records) · [Заказ и отгрузка](#order) · [Отбор](#filter) · [Агент](#agent)
 
-[Скачать полную сборку LMX](index.html?lang=ru#downloads) · Linux x86-64 · Windows x64
+[Скачать полную сборку LMX](index.html?lang=ru#downloads) · Linux x86-64 · Windows x64 · macOS arm64
 
 <a id="connections"></a>
 ## Список подключений

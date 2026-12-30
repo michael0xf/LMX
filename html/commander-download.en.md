@@ -12,8 +12,11 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 | --- | --- | --- | --- |
 | Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
 | Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
+| macOS arm64 | `./lmx check` | `./lmx` | `./lmx terminal` |
 
 On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
+
+On **macOS**, the archive is for Apple silicon (arm64) and targets macOS 11 or later. The window uses Cocoa. The archives are unsigned. If the system refuses to open the program after a browser download, allow it in System Settings → Privacy & Security, or remove the quarantine from the unpacked folder: `xattr -dr com.apple.quarantine LMX`.
 
 In the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). Hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 
@@ -80,6 +83,6 @@ Next time, repeat only step 3. To work alone, run `./lmx init` once and use the 
 
 ## Keys and LMX updates
 
-Your profile lives in `$HOME/.lmx-machines` on Linux or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
+Your profile lives in `$HOME/.lmx-machines` on Linux and macOS, or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
 
 Save your work, close the panels and stop the document service with **Ctrl+C**. Keep a private backup of your entire profile, including the journal. Extract the new archive over the application folder and replace the old files. Run `./lmx check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.

@@ -42,6 +42,9 @@ if [ "$#" = 3 ]; then
         # loader supplies libc itself. The symlink is for GNU ld only.
         ln -s ld-musl-x86_64.so.1 "$work/window/libc.musl-x86_64.so.1"
         LMX_BUNDLED_MUSL=1 NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+    elif [ "$TARGET" = mac ]; then
+        # miniaudio and apps_mac.m need Apple clang; GNU GCC has no blocks or ARC.
+        NC_SDL=1 CC=clang sh "$cmd/build.sh" "$tool" "$work/window"
     else
         NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
     fi

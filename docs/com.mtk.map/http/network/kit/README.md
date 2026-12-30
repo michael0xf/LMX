@@ -87,7 +87,9 @@ MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
 * На Mac нужны GCC и средства разработки Xcode. Укажите настоящий GCC
   через `HOSTCC`, например `HOSTCC=gcc-15`, если командой `gcc` вызывается
   Apple Clang. Цель по умолчанию — `mac`. Для всего комплекта сборщик
-  устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
+  устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. Программы LMX собирает GCC.
+  Библиотеки окна (SDL3, шрифты, изображения) собирает Apple Clang: SDL Metal
+  требует `-fobjc-arc`, которого у GNU GCC нет. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
   подключает системные CoreFoundation и SystemConfiguration к libcurl.
 * На машине сборки нужны также Info-ZIP (`zip`, `unzip`) и
   `sha256sum` или CMake. Как и для рабочей сборки, используйте путь

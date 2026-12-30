@@ -100,12 +100,14 @@ case ${LMX_KIT_WINDOW:-0} in
                         echo 'Set SDL_RUNTIME to the musl desktop runtime with ld-musl-x86_64.so.1.' >&2
                         exit 2
                     } ;;
-                arm64-gnu|mac)
-                    # These builders each have their own compiler override.
+                arm64-gnu)
                     export SDL_CC=${SDL_CC:-$hostcc} FONT_CC=${FONT_CC:-$hostcc} PLATFORM_CC=${PLATFORM_CC:-$hostcc}
                     for compiler in "$SDL_CC" "$FONT_CC" "$PLATFORM_CC"; do
                         require_release_gcc "$compiler" || exit 2
                     done ;;
+                mac)
+                    # SDL Metal needs Apple clang (-fobjc-arc). GNU GCC has no ARC.
+                    export SDL_CC=${SDL_CC:-cc} FONT_CC=${FONT_CC:-clang} PLATFORM_CC=${PLATFORM_CC:-cc} ;;
                 win) [ -n "${SDL_RUNTIME:-}" ] || { echo 'Set SDL_RUNTIME to the Windows runtime.' >&2; exit 2; } ;;
                 *) echo 'Select one desktop RELEASE_TARGET for LMX_KIT_WINDOW=1.' >&2; exit 2 ;;
             esac
@@ -195,7 +197,9 @@ CHECK_ARM64
         if [ "$target" = win ] || [ "$target" = linux ]; then
             set -- "$@" "$SDL_RUNTIME"
         else
-            TOOL="$tool" CC="$hostcc" sh "$here/window.sh" --runtime "$stage/runtime"
+            window_cc=$hostcc
+            if [ "$target" = mac ]; then window_cc=${SDL_CC:-cc}; fi
+            TOOL="$tool" CC="$window_cc" sh "$here/window.sh" --runtime "$stage/runtime"
             set -- "$@" "$stage/runtime"
         fi
     fi

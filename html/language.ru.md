@@ -105,8 +105,8 @@ LMX совмещает выразительность динамических �
 
 В компактную сборку входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander).
 
-[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · Без подписи · [SHA-256](downloads/233-r6/SHA256SUMS)
+[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-r6/SHA256SUMS)
 
-Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или `.\lmx.exe install list` в Windows PowerShell.
+Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
 
 В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md). Для сборки собственных программ можно [установить транслятор LMX и компилятор C](verify-downloads.ru.md#compiler).

@@ -26,7 +26,7 @@ sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
 
 ## Загрузки на сайте
 
-[Полная сборка LMX](https://michael0xf.github.io/LMX/?lang=ru#downloads) и [компактный загрузчик](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru#compact) запускаются из корня папки `LMX` командой `./lmx` в Linux или `.\lmx.exe` в Windows. Варианты 233-r2 используют [список № 16](modules.lmx). [Контрольные суммы](../../../html/verify-downloads.ru.md) относятся к самим архивам. Архивы 233-r2 не подписаны.
+[Полная сборка LMX](https://michael0xf.github.io/LMX/?lang=ru#downloads) и [компактный загрузчик](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru#compact) запускаются из корня папки `LMX` командой `./lmx` в Linux и macOS или `.\lmx.exe` в Windows. Варианты 233-r2 используют [список № 16](modules.lmx). [Контрольные суммы](../../../html/verify-downloads.ru.md) относятся к самим архивам. Архивы 233-r2 не подписаны.
 
 ## Предыдущие подписанные выпуски
 

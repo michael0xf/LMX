@@ -15,6 +15,12 @@ Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r6/SHA256SUMS)
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
+**macOS** · In the download folder, run this command and look for `OK` next to your filename.
+
+```sh
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell

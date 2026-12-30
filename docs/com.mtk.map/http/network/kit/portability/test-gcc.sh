@@ -27,7 +27,7 @@ reject_release() {
 }
 reject_release 'require GCC' HOSTCC="$work/frontend"
 reject_release 'require GCC' LMX_DB_CC="$work/frontend"
-if [ "$(uname -m)" != x86_64 ]; then
+if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" != x86_64 ]; then
     reject_release 'require GCC' LMX_KIT_WINDOW=1 SDL_CC="$work/frontend"
 fi
 if [ "$(uname -m)" = x86_64 ]; then

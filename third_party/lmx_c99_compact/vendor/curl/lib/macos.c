@@ -27,7 +27,14 @@
 
 #include "macos.h"
 
+#if defined(__clang__)
 #include <SystemConfiguration/SCDynamicStoreCopySpecific.h>
+#else
+/* GNU GCC cannot parse Apple dispatch headers pulled in by this include. */
+typedef const void *CFDictionaryRef;
+CFDictionaryRef SCDynamicStoreCopyProxies(const void *store);
+void CFRelease(const void *object);
+#endif
 
 CURLcode Curl_macos_init(void)
 {

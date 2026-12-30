@@ -1,0 +1,10 @@
+# nr_write.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 7. Note: the store to element 0 changes that element alone (docs/spec/LMX_semantics.en.md:3019 (an Array of Structures: arr :[2]Model gives two new instances; only element 0 changes))
+Box:
+    n :int 5
+Xs:
+    row :[2]Box
+Probe:
+    return: int
+    run:
+        Xs\row[0]\n := 7
+        return: Xs\row[0]\n

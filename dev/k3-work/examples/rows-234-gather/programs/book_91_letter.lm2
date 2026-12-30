@@ -1,0 +1,80 @@
+# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array actuals of equal extent satisfy one computed formal, giving 43 and 89, and the nested default and the stored default twice are added (book line 2009).
+Other:
+    stored :int 7
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 41
+    cells :[4]int
+Probe:
+    mid :Mid
+    trio :[4]int
+    link :@Other @Other
+    return: int
+    total:
+        count :int
+        items :[count]int
+        return: items[1] + items[2] + items[3]
+    return: int
+    run:
+        outside :@Other @Other
+        Probe\trio[1] := 11
+        Probe\trio[2] := 13
+        Probe\trio[3] := 19
+        Probe\mid\cells[1] := 23
+        Probe\mid\cells[2] := 29
+        Probe\mid\cells[3] := 37
+        return: Probe\total(4, Probe\trio) + Probe\total(4, Probe\mid\cells) + Probe\mid\deep + Probe\link\stored + outside\peek()
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

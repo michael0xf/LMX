@@ -1,0 +1,20 @@
+# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: two Array fields of one shared description keep separate elements, and the stored value is read through three pointer paths and added with the nested default (book line 2007).
+Other:
+    stored :int 53
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 19
+    cells :[4]int
+    held :@Other @Other
+Probe:
+    mid :Mid
+    slots :[4]int
+    link :@Other @Other
+    return: int
+    run:
+        outside :@Other @Other
+        Probe\slots[1] := 17
+        Probe\mid\cells[1] := 23
+        return: Probe\slots[1] + Probe\mid\cells[1] + Probe\mid\deep + Probe\mid\held\peek() + Probe\link\stored + outside\peek()

@@ -1,0 +1,62 @@
+# letter twin of dev/k3-work/examples/array-dot/programs/array_dot_beside.lm2: the same body, then the BookDriver block of dev/k3-work/mac-haiku/group-literal/programs/literal_merge_char_letter.lm2 (a product beside an elementwise sign, s = a + (v [*] w))
+# beside an elementwise sign: s = a + (v [*] w), s[0] = 33
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[3]int [4 5 6]
+        a :[3]int [1 1 1]
+        s :[3]int (a + (v [*] w))
+        return: s[0]
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

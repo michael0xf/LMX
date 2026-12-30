@@ -235,10 +235,17 @@ t = swap(t, r'''            stood_for:
                 of_index :int Printer\arena_place\field(arena (cast: (@@) element\storage))
                 if: of_index = Printer\field\atom || of_index = Printer\field\literal
                     return: 0
-                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
-                if: walking = 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || length(word) < 2U
                     return: 0
-                return: Walk\state_element_to_ref_lmx\model(walking slot)
+                named :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                found :@@ 0
+                if: named != 0 && Interpreter\state_name_to_int\selected(state named) = Interpreter\flows\next
+                    found := Interpreter\state_name_to_ref_ref\visible(state named)
+                if: found = 0
+                    return: 0
+                # an Array of instances by value; `[]@Model` holds pointers and gives 0
+                return: Interpreter\state_type_to_ref_lmx\instanced(state Records\value\type_of((cast: (@byte) found@)))
             stood_for:
 ''')
 t = swap(t, r'''Interpreter\state_slot_to_ref_lmx\stood_for(state cells) != 0)''', r'''Interpreter\state_slot_to_ref_lmx\stood_for(state cells) != 0 || Interpreter\state_slot_to_ref_lmx\computing(state cells) != 0)''')

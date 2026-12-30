@@ -1,0 +1,28 @@
+# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array actuals of equal extent satisfy one computed formal, giving 43 and 89, and the nested default and the stored default twice are added (book line 2009).
+Other:
+    stored :int 7
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 41
+    cells :[4]int
+Probe:
+    mid :Mid
+    trio :[4]int
+    link :@Other @Other
+    return: int
+    total:
+        count :int
+        items :[count]int
+        return: items[1] + items[2] + items[3]
+    return: int
+    run:
+        outside :@Other @Other
+        Probe\trio[1] := 11
+        Probe\trio[2] := 13
+        Probe\trio[3] := 19
+        Probe\mid\cells[1] := 23
+        Probe\mid\cells[2] := 29
+        Probe\mid\cells[3] := 37
+        return: Probe\total(4, Probe\trio) + Probe\total(4, Probe\mid\cells) + Probe\mid\deep + Probe\link\stored + outside\peek()

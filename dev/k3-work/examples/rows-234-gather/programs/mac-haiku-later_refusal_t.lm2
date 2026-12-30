@@ -1,0 +1,24 @@
+# ru :2632 (chapter 14): a later refusal does not roll back the effects made before it. `tick` writes the graph cell
+# LateStep\hits (explicit path: a bare name would stay in the frame of tick and read 0, as mac-opus pointed out), then throws
+# the named refusal Late(LateStep\hits, 7). The catch takes code 1 and extra 7, so r = 17; hits keeps 1: 1 * 100 + 17 = 117.
+LateStep:
+    return: int
+    hits :int 0
+    tick:
+        throws: Late
+        LateStep\hits := LateStep\hits + 1
+        if: LateStep\hits > 0
+            throw: Late(LateStep\hits, 7)
+        return: 0
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := LateStep\tick()
+        catch:
+            int: code extra
+            Late:
+                r := code * 10 + extra
+        return: LateStep\hits * 100 + r
+end: Probe
+

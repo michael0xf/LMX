@@ -1,0 +1,16 @@
+# book 20: For a pointer, const prevents pointer replacement; expected 11: the book says const prevents the replacement, so the refused replacement of the const pointer exits 11.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        const: lock :@Other @Other
+        lock := @Other
+        return: lock\tag + Probe\get()

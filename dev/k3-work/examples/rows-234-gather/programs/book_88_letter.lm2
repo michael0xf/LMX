@@ -1,0 +1,73 @@
+# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: the pointer is only aimed at the Array field, so a write through it lands in that field, and the other reads are added (book line 2007).
+Other:
+    stored :int 47
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 43
+Probe:
+    mid :Mid
+    slots :[4]int
+    link :@Other @Other
+    return: int
+    run:
+        outside :@Other @Other
+        view :@[4]int
+        Probe\slots[2] := 23
+        Probe\slots[3] := 29
+        view := @Probe\slots
+        view@[2] := 37
+        return: Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

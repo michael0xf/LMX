@@ -1,0 +1,8 @@
+# array_dot_slice (mac-haiku, 29 December 2026): a slice of a vector, v[0:2] (its end is not taken), as the left vector of `v [*] w`; source: the array-dot probes (ARRAY_EXPRESSIONS :183) and slice_operand (mac-numbers); expected 14
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[2]int [4 5]
+        return: v[0:2] [*] w

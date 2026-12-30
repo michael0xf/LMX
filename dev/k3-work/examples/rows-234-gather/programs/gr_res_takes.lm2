@@ -1,0 +1,14 @@
+Give:
+    u :[3][2]int
+    return: [3][2]int
+    of:
+        return: u
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[3][2]int [1 2 3 4 5 6]
+        xs :[3][2]int
+        xs := Give\of(a)
+        return: xs[2][1] * 10 + xs[0][0]
+end: Probe

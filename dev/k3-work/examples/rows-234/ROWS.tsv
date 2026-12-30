@@ -1,0 +1,24 @@
+im_resize	../programs/im_resize.lm2	Probe\run	refused:11 the place is immutable: nothing writes it (LMX_semantics 9.3.2)	the length of an immutable Array does not change (a case of mac-haiku) (LMX_semantics 9.3.2)
+im_resize_letter	../programs/im_resize_letter.lm2	-	126	the length of an immutable Array does not change (a case of mac-haiku) (LMX_semantics 9.3.2); the interpreter, by a letter
+im_resize_free	../programs/im_resize_free.lm2	Probe\run	37	a free Array beside it grows as before (LMX_semantics 9.3.2)
+im_resize_free_letter	../programs/im_resize_free_letter.lm2	-	37	a free Array beside it grows as before (LMX_semantics 9.3.2); the interpreter, by a letter
+im_resize_pointer	../programs/im_resize_pointer.lm2	Probe\run	134	the same through a pointer: the method asks the table (LMX_semantics 9.3.2)
+im_resize_pointer_letter	../programs/im_resize_pointer_letter.lm2	-	126	the same through a pointer: the method asks the table (LMX_semantics 9.3.2); the interpreter, by a letter
+im_resize_reserve	../programs/im_resize_reserve.lm2	Probe\run	212	a reserve changes neither the length nor the values: an immutable Array takes it (LMX_semantics 9.3.2)
+im_resize_reserve_letter	../programs/im_resize_reserve_letter.lm2	-	212	a reserve changes neither the length nor the values: an immutable Array takes it (LMX_semantics 9.3.2); the interpreter, by a letter
+group_once_store	../programs/group_once_store.lm2	Probe\run	27	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign)
+group_once_store_letter	../programs/group_once_store_letter.lm2	-	27	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign); the interpreter, by a letter
+group_once_value	../programs/group_once_value.lm2	Probe\run	21	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign)
+group_once_value_letter	../programs/group_once_value_letter.lm2	-	21	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign); the interpreter, by a letter
+group_once_scalar	../programs/group_once_scalar.lm2	Probe\run	35	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign)
+group_once_scalar_letter	../programs/group_once_scalar_letter.lm2	-	35	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign); the interpreter, by a letter
+group_once_swap	../programs/group_once_swap.lm2	Probe\run	61	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign)
+group_once_swap_letter	../programs/group_once_swap_letter.lm2	-	61	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign); the interpreter, by a letter
+group_once_order	../programs/group_once_order.lm2	Probe\run	19	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign)
+group_once_order_letter	../programs/group_once_order_letter.lm2	-	19	the base of a place of a group assignment is computed once, before the values, in the order written (#group-assign); the interpreter, by a letter
+book_37_letter	../programs/book_37_letter.lm2	-	57	book 37, letter twin of the rewritten program
+book_40_letter	../programs/book_40_letter.lm2	-	68	book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.
+book_51_letter	../programs/book_51_letter.lm2	-	73	book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.
+book_85_letter	../programs/book_85_letter.lm2	-	158	book 85 (11.3 — html/LMX_semantics.en.md:2005): An Array instance arises under the common place-filling rules.
+book_88_letter	../programs/book_88_letter.lm2	-	203	book 88 (11.3 — html/LMX_semantics.en.md:2007): Declaring a pointer creates its place and required type descriptions, not a target Array instance.
+book_89_letter	../programs/book_89_letter.lm2	-	218	book 89 (11.3 — html/LMX_semantics.en.md:2007): Ready static primitive, pointer and Array descriptions are shared across the process.

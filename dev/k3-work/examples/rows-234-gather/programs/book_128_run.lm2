@@ -1,0 +1,28 @@
+# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest, the nested deep field is read through the new element path, and the two are summed.
+Other:
+    mark :int 61
+    cells :[3]int
+Source:
+    weight :int 83
+    carried:
+        count :int 47
+        inner:
+            deep :int 29
+        link :@Other @Other
+        ---
+        return: int
+        peek:
+            return: weight
+Dest:
+    weight :int 59
+    spare:
+        hold :int 73
+    filler:
+        hold :int 67
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        Dest\moveField(@Source\carried, 2)
+        return: Dest\carried\peek() + Dest\carried\inner\deep

@@ -1,0 +1,21 @@
+# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: the pointer is only aimed at the Array field, so a write through it lands in that field, and the other reads are added (book line 2007).
+Other:
+    stored :int 47
+    return: int
+    peek:
+        return: Other\stored
+Mid:
+    deep :int 43
+Probe:
+    mid :Mid
+    slots :[4]int
+    link :@Other @Other
+    return: int
+    run:
+        outside :@Other @Other
+        view :@[4]int
+        Probe\slots[2] := 23
+        Probe\slots[3] := 29
+        view := @Probe\slots
+        view@[2] := 37
+        return: Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()

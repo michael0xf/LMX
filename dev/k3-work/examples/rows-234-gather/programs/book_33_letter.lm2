@@ -1,0 +1,80 @@
+# book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    immutable(pool :[3]int (41; 52; 63))
+    Keep:
+        aim :@[3]int @pool
+        return: int
+        fetch:
+            return: aim@[2]
+    immutable(keep :Keep)
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    run:
+        return: keep\fetch()
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

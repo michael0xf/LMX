@@ -1,0 +1,68 @@
+# book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
+Probe:
+    return: int
+    probe_base :int 45
+    box:
+        n :int 23
+        reach:
+            return: int
+            run:
+                return: n + probe_base
+    independent:
+        Root:
+            n :int 1
+    run:
+        return: box\reach\run()
+end: Probe
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

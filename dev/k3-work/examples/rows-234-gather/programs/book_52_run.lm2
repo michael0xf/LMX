@@ -1,0 +1,23 @@
+# book 52: const: (a :int ...; b :int ...) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    pack:
+        const: (a :int 27; b :int 58)
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    run:
+        return: pack\a + pack\b

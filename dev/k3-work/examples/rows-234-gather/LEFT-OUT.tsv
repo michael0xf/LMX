@@ -1,0 +1,132 @@
+-	texts/letters-234/ACCEPTANCE-ROWS.tsv	no such table
+gr_open_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the same program as another row (mac-finder, group B)
+gr_open_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the same program as another row (mac-finder, group B)
+field_path_const_of_const	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_of_const_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_two_blocks	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_two_blocks_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_near_variable	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_near_variable_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_double	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_double_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_double_written	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_double_written_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_circle	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_circle_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_array_extent	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+field_path_const_array_extent_letter	mac-haiku/const-rows/ROWS.tsv	mac-opus hands it in
+merge_one_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+merge_one_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+merge_no_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+merge_no_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+merge_empty_group_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+merge_empty_group_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_no_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_no_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_two_sources_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_two_sources_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_one_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+copy_one_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+import_no_source_t	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+import_no_source_l	mac-haiku/sources-count/ROWS.tsv	the same program as another row (mac-finder, group B)
+inst_decl_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_decl_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_grow_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_regrow_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_inner_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_text_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listbare_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_nest	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_arr	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_in	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_out	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+inst_listptr_meth	mac-haiku/instances-u3/ACCEPTANCE-ROWS.tsv	no ground for the expectation in the note
+book_22_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_22_letter.lm2
+book_23_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_23_letter.lm2
+book_24_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_24_letter.lm2
+book_25_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_25_letter.lm2
+book_28_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_28_letter.lm2
+book_31_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_31_letter.lm2
+book_86_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_86_letter.lm2
+book_87_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_87_letter.lm2
+book_90_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_90_letter.lm2
+book_91_letter	haiku/rows-234/ROWS-F1-PASS.tsv	the program is not found: book_91_letter.lm2
+collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_merge_100_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_100_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_control_100_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_control_1000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-2.tsv	migrate.pl does not carry it over
+collect_c_control_10000_run	haiku/collect-every-turn/ROWS-2.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_100_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_merge_100_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_100_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_control_100_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_merge_1000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_1000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_control_1000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_merge_10000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_10000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_control_10000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_merge_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_merge_20000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+collect_i_control_20000_letter	haiku/collect-every-turn/ROWS-4.tsv	migrate.pl does not carry it over
+collect_c_control_20000_run	haiku/collect-every-turn/ROWS-4.tsv	a letter with the old entry `BookDriver\start`: to be carried over after 234
+rs_step_assign_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+rs_chain_read_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+rs_chain_write_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_asg_takes_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_in_takes_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_res_takes_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_list_takes_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_six_back_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_six_back_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_26_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_26_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_32_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_32_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_count_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_decl_open_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_asg_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_asg_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_in_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_res_form_refused	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+gr_res_form_refused_letter	mac-numbers/rows233/ACCEPTANCE-ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_declared_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_inside_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_open_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_open_differ_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_return_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+array_dot_double_letter	mac-haiku/array-dot/ROWS.tsv	the fourth and later row of one rule (three are taken)
+book_30_letter	haiku/book-rows/round2/ROWS-round2-20261229.tsv	the fourth and later row of one rule (three are taken)
+book_122_letter	haiku/book-rows/round2/ROWS-round2-20261229.tsv	the fourth and later row of one rule (three are taken)

@@ -1,0 +1,13 @@
+# the same through a pointer: the method asks the table
+H:
+    immutable:
+        items :[]int [1 2]
+Free:
+    items :[]int [1 2]
+Probe:
+    return: int
+    run:
+        p :@[]int @(H\immutable\items)
+        sys.resize(p, 3)
+        return: (cast: (int) length(H\immutable\items)) * 100 + H\immutable\items[0] * 10 + H\immutable\items[1]
+end: Probe

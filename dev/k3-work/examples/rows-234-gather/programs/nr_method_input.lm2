@@ -1,0 +1,15 @@
+# nr_method_input.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: the input arg :Xs is passed by position; its element 0 is 5
+Box:
+    n :int 5
+Xs:
+    row :[2]Box
+Reader:
+    arg :Xs
+    return: int
+    read:
+        return: arg\row[0]\n
+Probe:
+    return: int
+    run:
+        x :Xs
+        return: Reader\read(x)

@@ -1,0 +1,86 @@
+BrModel:
+    n :int 0
+    inner:
+        n :int 0
+BrA:
+    n :int 1
+    inner:
+        n :int 11
+BrB:
+    n :int 2
+    inner:
+        n :int 12
+BrC:
+    n :int 3
+    inner:
+        n :int 13
+BrD:
+    n :int 4
+    inner:
+        n :int 14
+BrE:
+    n :int 5
+    inner:
+        n :int 15
+BrF:
+    n :int 6
+    inner:
+        n :int 16
+
+BrProbe:
+    return: int
+    run:
+        v :[][]@BrModel [[@BrA @BrB] [@BrC @BrD]]
+        return: v[0][1]\n
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\BrProbe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

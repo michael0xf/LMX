@@ -1,0 +1,9 @@
+# nr_ptr_array.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 5. Note: an Array of pointers: its elements are the pointed Boxes, nothing is made (docs/spec/LMX_semantics.en.md:3022)
+Box:
+    n :int 5
+Xs:
+    row :[2]@Box [@Box @Box]
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]\n

@@ -1,0 +1,7 @@
+# nr_reduce_int.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: 4. Note: an open int Array with an initializer gives element 0 = 4 (docs/spec/LMX_semantics.en.md 12.1.1, arr :[]T [values])
+Xs:
+    row :[]int [4 6]
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]

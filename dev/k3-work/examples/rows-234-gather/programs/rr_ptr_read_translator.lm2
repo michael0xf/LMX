@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    A :int 1
+    B :int 2
+    C :int 3
+    D :int 4
+    E :int 5
+    F :int 6
+    run:
+        t :[][3]@ [[@A @B @C] [@D @E @F]]
+        if: t[1][0] = @D
+            return: 1
+        return: 0
+end: Probe

@@ -1,0 +1,15 @@
+# ch13_exp_name_kept_whole (book 13.1, lines 2283 and 2347): S\(i)field with i = 1 gives 20 (expectation from the phrase, a separate row).
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    S :@ (
+        field :int 10
+        7
+        field :int 20
+        7
+    )
+    i :size_t 1
+    run:
+        selected :int S\(i)field
+        return: selected

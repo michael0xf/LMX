@@ -1,0 +1,80 @@
+# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest, not of Source, and count is added.
+Other:
+    mark :int 53
+    cells :[9]int
+Source:
+    weight :int 71
+    carried:
+        count :int 47
+        inner:
+            deep :int 29
+        link :@Other @Other
+        ---
+        return: int
+        peek:
+            return: weight
+Dest:
+    weight :int 59
+    spare:
+        hold :int 73
+    filler:
+        hold :int 67
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        Dest\moveField(@Source\carried, 2)
+        return: Dest\carried\peek() + Dest\carried\count
+
+
+AcceptanceDriver:
+    maker :@ 0
+    sent :int 0
+    ready :int 0
+    result :int 0
+    begin:
+        who :@
+        connect:
+            AcceptanceDriver\maker := who
+    receive:
+        value :int
+        put:
+            AcceptanceDriver\result := value
+            AcceptanceDriver\ready := 1
+    sys.actor\period := 1
+    if: AcceptanceDriver\maker != 0
+        up :@ AcceptanceDriver\maker
+        if: AcceptanceDriver\ready != 0
+            post:
+                ask:
+                    up\AcceptanceLaunch\finish\report(AcceptanceDriver\result)
+            success := 1
+        else:
+            if: AcceptanceDriver\sent = 0
+                AcceptanceDriver\sent := 1
+                post:
+                    ask:
+                        up\Probe\run()
+                    answer:
+                        AcceptanceDriver\receive\put
+                    undelivered:
+                        AcceptanceDriver\receive\put(126)
+AcceptanceLaunch:
+    import: @layout
+    finish:
+        value :int
+        report:
+            Stub\code\report(value)
+            success := 1
+    ---
+    return: int
+    start:
+        child :@KernelLmx sys.thread(@AcceptanceDriver)
+        if: child = 0
+            return: 125
+        post:
+            ask:
+                child\begin\connect(Thread\ref_lmx\current())
+        return: 0
+AcceptanceLaunch\start()

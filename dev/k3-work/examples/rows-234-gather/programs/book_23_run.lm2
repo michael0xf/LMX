@@ -1,0 +1,20 @@
+# book 23: immutable applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements; expected 210: the book says all three are protected values that stay readable, so 37 + 41 + 61 + 71 = 210.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Frozen:
+    immutable:
+        prim :int 37
+        Tree:
+            leaf :int 41
+        arr :[5]int [43 47 53 59 61]
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        return: Frozen\immutable\prim + Frozen\immutable\Tree\leaf + Frozen\immutable\arr[4] + Probe\get()

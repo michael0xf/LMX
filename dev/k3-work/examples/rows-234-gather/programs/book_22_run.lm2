@@ -1,0 +1,18 @@
+# book 22: The modifier remains in the graph, for example on the path D\const\Inner; expected 102: the book says the path reaches Inner, so k reads 31 and the total is 31 + 71.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+D:
+    const:
+        Inner:
+            k :int 31
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        return: D\const\Inner\k + Probe\get()

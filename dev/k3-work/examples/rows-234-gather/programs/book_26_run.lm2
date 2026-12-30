@@ -1,0 +1,15 @@
+# book 26: A new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the book says the mark is set before publication, so the new value reads 61 and the total is 61 + 71 = 132.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        immutable: fresh :int 61
+        return: fresh + Probe\get()

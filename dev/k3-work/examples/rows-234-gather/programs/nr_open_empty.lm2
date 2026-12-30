@@ -1,0 +1,9 @@
+# nr_open_empty.lm2 (mac-haiku, for mac-opus part 1: Xs\row[0]\n variants). Expected: -. Note: an open Array with no initializer: the book has no row for it; the answer is recorded
+Box:
+    n :int 5
+Xs:
+    row :[]Box
+Probe:
+    return: int
+    run:
+        return: Xs\row[0]\n

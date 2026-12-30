@@ -44,6 +44,8 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 | Esc | Cancel or leave the viewer |
 | Fα | Exit Commander |
 
+Click an image or select it and press **Enter**. The image opens in the other panel and the file list keeps focus. Choose another image the same way to update the preview. **Tab** moves between the list and the viewer. **Esc** closes the preview. **F3** opens the image and focuses the viewer immediately.
+
 **LMX Paint in window mode.** Open an image with **F4**, press **F2** and choose a format with **Tab** or type the extension. For a multipage PDF or TIFF, first press **F3**, select a page with **PgUp** and **PgDn**, then press **F4**. Paint extracts a single embedded image from a PDF page or SVG at its original resolution. You can place a JPEG photo in a PDF and extract it again without recompression. No additional libraries are required.
 
 <a id="applications"></a>

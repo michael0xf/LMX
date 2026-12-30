@@ -21,7 +21,6 @@ loader:
             mirror :@char 0
             hash :@char 0
             license :@char 0
-            kernel :int 0
             archive :@char 0
             binary :@char 0
         Index:
@@ -118,7 +117,10 @@ loader:
             r\mirror := field\take(book "        mirror: " 1)
             r\hash := field\take(book "        sha256: " 1)
             r\license := field\take(book "        license: " 1)
-            r\kernel := word\number(field\take(book "        lmx: " 0))
+            # Older signed lists include a kernel tag. Consume it without
+            # interpreting it, so lists without the tag also work.
+            if: book\cursor != 0 && c.strncmp(book\cursor "        lmx: " 13U) = 0
+                field\take(book "        lmx: " 0)
             r\archive := field\take(book "        archive: " 1)
             r\binary := field\take(book "        entry: " 1)
             if: book\cursor = 0 || word\valid(r\name) = 0 || word\valid(r\version) = 0 || word\valid(r\platform) = 0
@@ -129,7 +131,7 @@ loader:
                 return: 0
             if: c.strcmp(r\archive "file") = 0 && (word\valid(r\binary) = 0 || c.strchr(r\binary 47) != 0)
                 return: 0
-            if: r\bytes = 0U || r\kernel = 0 || word\path(r\path) = 0 || word\path(r\binary) = 0 || word\url(r\primary) = 0
+            if: r\bytes = 0U || word\path(r\path) = 0 || word\path(r\binary) = 0 || word\url(r\primary) = 0
                 return: 0
             if: c.strcmp(r\mirror "-") && word\url(r\mirror) = 0
                 return: 0
@@ -284,31 +286,15 @@ loader:
         r :@Row
         return: int
         here:
-            if: r\kernel > 226
-                return: 0
             if: c.strcmp(r\platform "any") = 0
                 return: 1
             if: c.strcmp(r\platform c.LI_PLATFORM) != 0
                 return: 0
-            if: c.strcmp(r\kind "tool") != 0
-                return: 1
-            rev :int c.li_os_release()
-            xpack :int c.strcmp(r\name "gcc") = 0 || c.strcmp(r\name "clang") = 0
-            if: c.strncmp(r\platform "linux-" 6U) = 0
-                return: rev >= 217 && (xpack = 0 || rev >= 228)
-            if: c.strncmp(r\platform "macos-" 6U) = 0
-                if: xpack || c.strcmp(r\platform "macos-arm64") = 0
-                    return: rev >= 20
-                if: c.strcmp(r\name "python") = 0
-                    return: rev >= 19
-                return: rev >= 13
-            if: c.strncmp(r\platform "windows-" 8U) = 0
-                if: xpack
-                    return: rev >= 1000 && c.li_ucrt()
-                if: c.strcmp(r\name "python") = 0 && c.strncmp(r\version "3.13." 5U) = 0
-                    return: rev >= 603
-                return: rev >= 1000
-            return: 0
+            # Windows compilers use the Universal CRT. Check for the
+            # dependency itself, independently of the host version.
+            if: c.strcmp(r\kind "tool") = 0 && c.strncmp(r\platform "windows-" 8U) = 0 && c.strcmp(r\name "python") != 0
+                return: c.li_ucrt()
+            return: 1
     # Read-only lookups never create data directories. Both the command
     # line and embedded applications use the same portable module layout.
     directory:
@@ -651,7 +637,7 @@ loader:
             ok :int 1
             if: req\name != 0
                 if: r = 0
-                    c.fprintf(c.stderr "No compatible %s %s for %s on this OS and LMX version. Run install list.\n" req\name req\version c.LI_PLATFORM)
+                    c.fprintf(c.stderr "No matching %s %s for %s. Run install list.\n" req\name req\version c.LI_PLATFORM)
                     ok := 0
                 else:
                     ok := publish\add(req book r)

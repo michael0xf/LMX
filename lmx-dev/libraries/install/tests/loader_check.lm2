@@ -112,8 +112,15 @@ LoaderCheck:
                 return: 4
             if: call\expect("add" "toy" "99" 0 1 "local files" 2 0 0) = 0 || call\expect("add" "absent" "1" 0 1 "local files" 2 0 0) = 0
                 return: 5
-            if: call\expect("add" "elsewhere" "1" 1 1 "local files" 2 0 0) = 0 || call\expect("add" "newkernel" "1" 1 1 "local files" 2 0 0) = 0
+            if: call\expect("add" "elsewhere" "1" 1 1 "local files" 2 0 0) = 0
                 return: 6
+            # A legacy lmx tag must not hide a module for this platform.
+            if: call\expect("list" 0 0 0 0 0 0 "newkernel 1" "toy 1") = 0
+                return: 31
+            if: call\expect("add" "newkernel" "1" 0 1 "local files" 0 "Installed newkernel 1" 0) = 0 || disk\check("loader/product/data/modules/newkernel@1/toy.lm2" original) = 0
+                return: 32
+            if: call\expect("remove" "newkernel" "1" 0 1 0 0 "Removed newkernel 1" 0) = 0
+                return: 33
             if: call\expect("list" 0 0 0 0 "newer" 0 "toy 2" 0) = 0 || call\expect("list" 0 0 0 0 0 0 "toy 2" 0) = 0
                 return: 7
             if: call\expect("list" 0 0 0 0 "tampered" 0 "toy 2" 0) = 0 || call\expect("list" 0 0 0 0 "older" 0 "toy 2" 0) = 0

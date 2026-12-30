@@ -97,14 +97,14 @@ static int li_remove(const char *p) {
 #include <dirent.h>
 #if defined(__APPLE__)
 #define LI_PLATFORM "macos-" LI_CPU
-#include <sys/utsname.h>
 #elif defined(__ANDROID__)
 #define LI_PLATFORM "android-" LI_CPU
 #elif defined(__linux__) && defined(__GLIBC__)
 #define LI_PLATFORM "linux-" LI_CPU "-gnu"
-#include <gnu/libc-version.h>
 #elif defined(__linux__)
 #define LI_PLATFORM "linux-" LI_CPU "-musl"
+#elif defined(__DJGPP__)
+#define LI_PLATFORM "freedos-i386"
 #else
 #define LI_PLATFORM "unknown"
 #endif
@@ -166,25 +166,6 @@ static int li_data(const char *p,int create) {
 #else
     struct stat st;
     return !lstat(p,&st) && S_ISDIR(st.st_mode) && st.st_uid==geteuid() && !(st.st_mode&0022);
-#endif
-}
-/* Facts about the host for the signed platform row. */
-static int li_os_release(void) {
-#if defined(__linux__) && defined(__GLIBC__)
-    const char *v=gnu_get_libc_version(), *dot=strchr(v,'.');
-    return dot?100*atoi(v)+atoi(dot+1):0;
-#elif defined(__APPLE__)
-    struct utsname u;
-    return uname(&u)==0 ? atoi(u.release):0;
-#elif defined(_WIN32)
-    OSVERSIONINFOW v;
-    typedef LONG (WINAPI *query_t)(OSVERSIONINFOW *);
-    query_t query=(query_t)GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"RtlGetVersion");
-    memset(&v,0,sizeof v);
-    v.dwOSVersionInfoSize=sizeof v;
-    return query && !query(&v) ? (int)(100*v.dwMajorVersion+v.dwMinorVersion):0;
-#else
-    return 0;
 #endif
 }
 static int li_ucrt(void) {

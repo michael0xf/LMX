@@ -196,7 +196,7 @@ function row(r,where){
       if(/^F\d+$/.test(key)) b.append(node('b','',key.slice(1)+' '));
       b.append(label);
       if(key==='TERMINALS')b.title=r.switchKey;
-      if(key==='TOOLS')b.title=r.toolsKey;
+      if(key==='APPS')b.title=r.toolsKey;
       bar.append(b);
     }
     return bar;
@@ -446,7 +446,7 @@ function workspace(a){
 addEventListener('keydown',e=>{
   if(!active || e.metaKey || e.isComposing)return;
   if(e.altKey){
-    const key=({KeyB:'BOOKMARK',KeyT:'TERMINALS',KeyY:'TOOLS'})[e.code];
+    const key=({KeyB:'BOOKMARK',KeyT:'TERMINALS',KeyY:'APPS'})[e.code];
     if(key && !e.ctrlKey && (key==='TERMINALS'||active.shown)){
       e.preventDefault();
       send({path:active.path,key});

@@ -26,29 +26,33 @@ TrailCheck:
             PseudoTerminal.raw\watch()
             check.window\resize(160 20)
             check.screen\step("" "dir00")
-            check.screen\step(@keys[0] "23 / 25")
+            check.screen\step(@keys[0] "dir21")
+            check.line\has(18 "dir21")
             before :[32769]char
             after :[32769]char
-            ScreenRows.prefix\read(4 24 @before[0])
+            ScreenRows.prefix\read(5 24 @before[0])
             check.screen\step("\r" "old.txt")
             # The directory moves one row while we are inside it. Up by
             # either key must select the child by name, preserving Forward.
             if: c.mkdir("Left/before" 448) != 0
                 return: 1
-            check.screen\step("\177" "24 / 26")
+            check.screen\step("\177" "before")
+            check.line\has(18 "dir21")
             check.line\has(3 " > dir21")
             PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;170;170;170mdir21")
             check.screen\step("\r" "old.txt")
             if: c.rmdir("Left/before") != 0
                 return: 1
-            check.screen\step("\033[H\r" "23 / 25")
+            check.screen\step("\033[H\r" "dir00")
+            check.line\has(18 "dir21")
             check.line\has(3 " > dir21")
             check.screen\step("\006" "old.txt")
             check.screen\step("\t\033y" "Калькулятор")
-            check.screen\step("\t\002" "23 / 25")
+            check.screen\step("\t\002" "dir00")
+            check.line\has(18 "dir21")
             check.line\has(3 " > dir21")
             check.line\has(0 "Калькулятор")
-            ScreenRows.prefix\read(4 24 @after[0])
+            ScreenRows.prefix\read(5 24 @after[0])
             if: c.strcmp(@before[0] @after[0]) != 0
                 PseudoTerminal.failure\report("The restored row differs" @before[0])
             PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;170;170;170mdir21")
@@ -57,31 +61,43 @@ TrailCheck:
             check.screen\step("\002\033[B\r" "/demo/Left/dir22")
             check.line\lacks(3 "dir21")
             check.screen\step("\006" "/demo/Left/dir22")
-            check.screen\step("\002" "24 / 25")
+            check.screen\step("\002" "dir00")
+            check.line\has(18 "dir22")
             if: c.rmdir("Left/dir22") != 0
                 PseudoTerminal.failure\report("Cannot remove directory" "dir22")
             check.screen\step("\006" "Cannot open directory")
-            check.line\has(0 "24 / 25")
+            check.line\has(18 "dir22")
             if: c.mkdir("Left/dir22" 448) != 0
                 PseudoTerminal.failure\report("Cannot restore directory" "dir22")
             check.screen\step("\006" "/demo/Left/dir22")
             check.screen\step("\033[20~\r" "Сортировка")
-            check.screen\step("\033[B\r" "Копировать сюда")
+            # Files is the second top-level menu. Its own history link
+            # and the one to the left must work without dispatching a row.
+            check.screen\step("\033[<0;35;1M" "Копировать сюда")
             check.line\has(3 "Панель > Файлы")
-            check.screen\step("\002" "Сортировка")
+            check.screen\step("\033[<0;18;3M" "Сортировка закладок")
             check.line\has(3 "Панель > Файлы")
             PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;170;170;170mФайлы")
             PseudoTerminal.picture\save("trail.txt")
-            check.screen\step("\006" "Копировать сюда")
-            check.screen\step("\002\033[B\033[B\r" "Исходный порядок")
+            check.screen\step("\033[<0;26;3M" "Копировать сюда")
+            check.screen\step("\033[<0;2;3M" "dir00")
+            check.line\has(18 "dir22")
+            check.line\has(3 "/demo/Left > dir22 > Панель > Файлы")
+            # The PTY transcript shortens CHECK_WORK to /demo. Mouse
+            # coordinates still refer to the full path in the real screen.
+            prefix :int (cast: (int) c.strlen(c.getenv("CHECK_WORK")))
+            c.snprintf(@keys[0] 80U "\033[<0;%d;3M" (prefix + 27))
+            check.screen\step(@keys[0] "Копировать сюда")
+            check.screen\step("\002\033[F\033[A\033[A\033[A\r" "Исходный порядок")
             ScreenRows.content\only(3 "Панель > Сортировка" "Файлы")
             check.screen\step("\025\002" "Сортировка")
             check.screen\step("\t\002" "other.txt")
             check.line\has(0 "Панель")
-            check.line\has(3 "/demo/Right > Tools")
+            check.line\has(3 "/demo/Right > Приложения")
             if: ScreenRows.portion\has(20 79 "Калькулятор")
                 PseudoTerminal.failure\report("Unexpected calculator in the first panel" "Калькулятор")
-            check.screen\step("\006" "Калькулятор")
+            c.snprintf(@keys[0] 80U "\033[<0;%d;3M" (prefix + 13))
+            check.screen\step(@keys[0] "Калькулятор")
             if: ScreenRows.portion\has(20 79 "Калькулятор") = 0
                 PseudoTerminal.failure\report("Missing calculator in the first panel" "Калькулятор")
             check.line\lacks(0 "other.txt")

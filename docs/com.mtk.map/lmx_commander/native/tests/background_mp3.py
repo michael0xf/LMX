@@ -33,9 +33,9 @@ def controls(ui, *keys):
 def open_player(ui):
     menu = controls(ui, 'Alt+Y')
     item = re.search(r'\b(\d+) +MP3-', menu, re.I)
-    require(item, 'No MP3 command in Tools', menu)
+    require(item, 'No MP3 command in Applications', menu)
     frame = controls(ui, 'Home', *(['Down'] * (int(item[1]) - 1)), 'Return')
-    require('Tools > MP3-' in frame, 'Did not open the MP3 pane', frame)
+    require('Приложения > MP3-' in frame, 'Did not open the MP3 pane', frame)
     return frame
 
 

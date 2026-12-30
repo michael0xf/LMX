@@ -145,9 +145,12 @@ static void nc_test_drive(void) {
             nc_test_assert(f->paneCount==2,"both pane outlines on first paint");
             for (int i=0;i<2;i++) {
                 const NcPaneRect *p=&f->panes[i];
-                int corner=p->y*ui.ch*(ui.canvas->pitch/4)+p->x*ui.cw;
-                nc_test_assert(p->active==(i==0) && pixels[corner]==(i?0xff00aaaa:0xff55ffff),
-                    "active and inactive pane colours");
+                int unit=nc_gui_pixels(1),stride=ui.canvas->pitch/4;
+                int edge=(p->y+1)*ui.ch*stride+p->x*ui.cw;
+                unsigned cyan=i?0xff00aaaa:0xff55ffff;
+                nc_test_assert(p->files && p->active==(i==0) &&
+                    pixels[edge]==cyan && pixels[edge+unit]!=cyan && pixels[edge+2*unit]==cyan,
+                    "active and inactive double file frames");
             }
             NcCell cells[3]={{0}};
             NcFrame sample={.cells=cells,.cols=1,.rows=3};
@@ -169,7 +172,7 @@ static void nc_test_drive(void) {
                 nc_window_ink(&sample,2).fg==0x123456 &&
                 nc_window_ink(&sample,2).bg==0x654321,"Commander palette and independent child terminal colours");
         }
-        nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Tools"),"landscape");
+        nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Applications"),"landscape");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");
         nc_test_key(SDLK_F9,0); break;
     case 2:

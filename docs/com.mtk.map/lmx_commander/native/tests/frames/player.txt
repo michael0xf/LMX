@@ -1,20 +1,48 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left                      Files                     Commands                  Applications              Options                   Right
 >
-Left > Tools > MP3-плеер                        /demo/Right
-  1 >2.mp3                                        1 /..
-  2  10.MP3                                       2  10.MP3
-                                                  3  2.mp3
-                                                  4  Right.txt
-
-
-
-
-
-
-
-
-
-
-
-= 2.mp3                 [*----------] 0:00/0:06  1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+Left > Приложения > MP3-плеер                                                 /demo/Right
+  1 >2.mp3                                                                                     Name                 │                 Name
+  2  10.MP3                                                                   /..                                   │
+                                                                               10.MP3                               │
+                                                                               2.mp3                                │
+                                                                               Right.txt                            │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                                                                    │
+                                                                               ..                                      agent agent  Folder  30-12-26 01:11
+= 2.mp3                                       [*------------------] 0:00/0:06                        1 / 4   47 840 bytes in 3 files
+1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

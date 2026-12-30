@@ -51,7 +51,10 @@ def geometry(exe):
             ui.wait('Left.txt', 8)
             tap(ui, 'Right')
             ui.event('End')
-            ui.wait('Терминал   Ctrl+O', 5)
+            frame = ui.wait('Обновить   Ctrl+R', 5)
+            assert '8 / 8' in frame and 'Right > Панель' in frame, frame
+            # Refresh now ends the menu. Select the terminal by its label.
+            tap(ui, 'Терминал   Ctrl+O')
             ui.event('Return')
             frame = ui.wait('Terminal   Ctrl+O', 5)
             assert 'Left.txt' in frame and 'Right.txt' not in frame

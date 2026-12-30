@@ -1,20 +1,20 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left            Files           Commands        Applications    Options         Right
 >
 /demo/Left                                      View  /demo/Left/view.lm2
-  1 /..                                             1 Глава:
-  2  view.lm2                                       2     ёж :int 42 # comment
-  3  view.lm3                                       3     note: "😀 " # text
-  4  view.lmx
-  5  view.txt
-  6  x.lm2
-  7  y.LM3
-  8  z.lmx
-
-
-
-
-
-
-
- 2 / 8  LMX Commander  Alt+B Bookmark  Alt+T    1:1  ^G Find  F3 Expand  Esc Close
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+         Name          │         Name               1 Глава:
+/..                    │                            2     ёж :int 42 # comment
+ view.lm2              │                            3     note: "😀 " # text
+ view.lm3              │
+ view.lmx              │
+ view.txt              │
+ x.lm2                 │
+ y.LM3                 │
+ z.lmx                 │
+                       │
+                       │
+                       │
+                       │
+                       │
+ view.lm2    agent agent  69 B  30-12-26 01:12
+      2 / 8   1 048 927 bytes in 7 files        1:1  ^G Find  F3 Expand  Esc Close
+1 Help   2 Menu    3 Expand 4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

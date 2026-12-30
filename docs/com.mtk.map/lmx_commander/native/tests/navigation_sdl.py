@@ -29,6 +29,74 @@ def click(ui, side, name, upper=False):
     ui.event(f'tap {x + b//2} {y - int(upper)}')
 
 
+def follow(ui, label):
+    # Use only the displayed links. Directory labels can also occur
+    # inside the current path and in either file column.
+    frame = ui.frame()
+    for y, row in enumerate(frame.splitlines()):
+        if ' > ' in row and label in row:
+            ui.event(f'tap {row.index(label) + len(label) // 2} {y}')
+            return
+    raise AssertionError((label, frame))
+
+
+def history(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'Left').mkdir()
+        (root / 'Left/fixed.txt').touch()
+        (root / 'Right/Шаг/Два').mkdir(parents=True)
+        (root / 'Right/home.txt').touch()
+        (root / 'Right/Шаг/one.txt').touch()
+        (root / 'Right/Шаг/Два/two.txt').touch()
+        ui = Sdl(str(exe), root, LMX_SDL_HIDPI='1')
+        try:
+            ui.wait('home.txt', 8)
+            ui.send('\t\033[B\r\033[B\r')
+            ui.wait('two.txt', 5)
+            ui.event('Tab')
+            # Skip an intermediate level while the opposite pane owns
+            # focus. The retained forward branch must still be clickable.
+            follow(ui, 'Right')
+            frame = ui.wait('home.txt', 5)
+            assert ' > Шаг > Два' in frame and 'fixed.txt' in frame, frame
+            follow(ui, 'Два')
+            ui.wait('two.txt', 5)
+            ui.event('Ctrl+U')
+            ui.event('portrait')
+            ui.wait('Bottom', 5)
+            follow(ui, 'Шаг')
+            ui.wait('one.txt', 5)
+            ui.event('Ctrl+F')
+            ui.wait('two.txt', 5)
+            follow(ui, 'Right')
+            ui.wait('home.txt', 5)
+            ui.event('Alt+Y')
+            frame = ui.wait('Калькулятор', 5)
+            assert ' > Шаг > Два' not in frame, frame
+            follow(ui, 'Right')
+            ui.wait('home.txt', 5)
+            follow(ui, 'Приложения')
+            ui.wait('Калькулятор', 5)
+            ui.event('Escape')
+            ui.wait('home.txt', 5)
+            # A second click in the field positions the UTF-8 caret.
+            # Both the raised and the regular half accept clicks.
+            click(ui, 1, 'find', upper=True)
+            ui.event('text абвг')
+            frame = ui.wait('абвг', 5)
+            y, _ = buttons(ui, 1)
+            x = cell_row(frame.splitlines()[y]).index('абвг')
+            ui.event(f'tap {x + 2} {y}')
+            ui.event('text X')
+            frame = ui.wait('абXвг', 5)
+            assert 'fixed.txt' in frame and 'home.txt' in frame, frame
+            ui.event('Escape')
+        finally:
+            ui.close()
+    print('PASS SDL HiDPI history, multi-level links, swap, rotation and search caret')
+
+
 def laptop(ui):
     # No system override. Fn changes only the four arrow positions,
     # independently of the alphabet and without consuming Ctrl.
@@ -110,17 +178,15 @@ def find_tool(ui):
     # A search result positions the cursor. Only the next Return opens it.
     ui.event('Tab')
     ui.event('Alt+Y')
-    ui.wait('Right > Tools', 5)
+    ui.wait('Right > Приложения', 5)
     ui.event('Ctrl+G')
     ui.wait('Find rows', 5)
     ui.send('кальк\t\r')
     menu = ui.wait(' 2 / ', 5)
-    assert 'Right > Tools' in menu and ' 2  Калькулятор' in menu, menu
-    assert 'Enter Calculate' not in menu and 'Left-00.txt' in menu, menu
+    assert 'Right > Приложения' in menu and ' 2  Калькулятор' in menu, menu
+    assert 'Enter Eval' not in menu and 'Left-00.txt' in menu, menu
     ui.event('Return')
-    ui.wait('Enter Calculate', 5)
-    ui.event('Escape')
-    ui.wait(' 2  Калькулятор', 5)
+    ui.wait('Enter Eval', 5)
     ui.event('Escape')
     ui.wait('Right-00.txt', 5)
     ui.event('Tab')
@@ -173,6 +239,14 @@ def exercise(exe):
             ui.event('Down')
             ui.event('F3')
             ui.wait('row 000', 4)
+            ui.event('F3')
+            ui.wait('Restore', 4)
+            click(ui, 0, 'next', upper=True)
+            assert 'row 000' not in ui.frame()
+            click(ui, 0, 'prev')
+            ui.wait('row 000', 4)
+            ui.event('Escape')
+            ui.wait('Left-00.txt', 4)
             click(ui, 1, 'next')
             after = ui.frame()
             click(ui, 1, 'prev')
@@ -212,4 +286,6 @@ def exercise(exe):
 
 
 if __name__ == '__main__':
-    exercise(Path(sys.argv[1]).resolve())
+    program = Path(sys.argv[1]).resolve()
+    history(program)
+    exercise(program)

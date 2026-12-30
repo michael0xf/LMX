@@ -1,4 +1,4 @@
-# A tool is an ordinary row in the trusted local Tools menu. Other menus
+# A tool is an ordinary row in the trusted local Applications menu. Other menus
 # refer to it by key. Never read a launcher from an external document.
 MixaTools:
     import: @layout
@@ -26,7 +26,7 @@ MixaTools:
         page :@KernelLmx
         return: @KernelLmx
         entries:
-            item :@KernelLmx MixaTools\list\find(arena page "TOOLS")
+            item :@KernelLmx MixaTools\list\find(arena page "APPS")
             return: MixaData\lookup\get(arena item "payload" 0U)
     item:
         arena :@KernelArena

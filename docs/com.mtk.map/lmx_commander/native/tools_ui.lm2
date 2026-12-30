@@ -26,6 +26,7 @@ CommanderTools:
         capacity :int 0
         folder :@ 0
         music :int 0
+        system :int 0
         audio :@ 0
         engine :@ 0
         descriptor :int -1
@@ -237,6 +238,18 @@ CommanderTools:
         regular:
             info :c.CmdFsStat
             return: c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW) = 0 && c.S_ISREG(info\st_mode)
+        bundle:
+            flags :int c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW
+            app :int c.openat(parent name flags)
+            if: app < 0
+                return: 0
+            contents :int c.openat(app "Contents" flags)
+            c.close(app)
+            if: contents < 0
+                return: 0
+            ok :int launcher\regular(contents "Info.plist")
+            c.close(contents)
+            return: ok
         open:
             info :c.CmdFsStat
             if: c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW) != 0 || c.S_ISREG(info\st_mode) = 0
@@ -340,6 +353,26 @@ CommanderTools:
                 c.free(image)
             c.close(root)
             return: 0
+        flat:
+            key :@char entry\icon(handle index)
+            if: strings\icon(key) = 0
+                return: 0
+            dir :int c.open(theme (c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW))
+            if: dir < 0
+                return: 0
+            name :[134]char
+            c.strcpy(@name[0] key)
+            suffix :@char c.strrchr(key '.')
+            if: suffix = 0 || c.strcmp(suffix ".png") != 0
+                c.strcat(@name[0] ".png")
+            n :size_t 0U
+            image :@char bytes\load(dir @name[0] 65536U @n)
+            c.close(dir)
+            if: header\small(image n)
+                count[0] := n
+                return: image
+            c.free(image)
+            return: 0
     strings:
         input :@char
         return: int
@@ -398,6 +431,8 @@ CommanderTools:
         filename :@char
         name :@char
         icon :@char
+        path :@char
+        info :@c.CmdFsStat
         return: int
         add:
             if: shelf\size = shelf\capacity
@@ -407,22 +442,29 @@ CommanderTools:
                     return: 1
                 shelf\entries := wider
                 shelf\capacity := room
-            row :@@char (cast: (@@char) c.calloc(3U sizeof(@)))
+            row :@@char (cast: (@@char) c.calloc(5U sizeof(@)))
             if: row = 0
                 return: 1
             row[0] := c.strdup(name)
             row[1] := c.strdup(filename)
             row[2] := c.strdup(icon)
+            if: path != 0
+                row[3] := c.strdup(path)
+                row[4] := (cast: (@char) c.malloc(sizeof(c.CmdFsStat)))
+                if: row[4] != 0
+                    c.memcpy(row[4] info sizeof(c.CmdFsStat))
             table :@@ shelf\entries
             table[shelf\size] := row
             shelf\size += 1
-            return: row[0] = 0 || row[1] = 0 || row[2] = 0
+            return: row[0] = 0 || row[1] = 0 || row[2] = 0 || (path != 0 && (row[3] = 0 || row[4] = 0))
     # Read only the display metadata of the primary Desktop Entry group.
     # Never interpret Exec, TryExec, environment variables or actions.
     desktop:
         shelf :@Shelf
         filename :@char
         data :@char
+        path :@char
+        info :@c.CmdFsStat
         return: int
         parse:
             label :@char 0
@@ -452,7 +494,7 @@ CommanderTools:
                 value :@char CommanderTools\trim\both(sep + 1U)
                 if: c.strcmp(key "Hidden") = 0 || c.strcmp(key "NoDisplay") = 0
                     if: CommanderTools\strings\enabled(value)
-                        return: 0
+                        return: CommanderTools\collect\add(shelf filename "" "" path info)
                 if: c.strcmp(key "Type") = 0
                     app := c.strcmp(value "Application") = 0
                 if: c.strcmp(key "Name") = 0
@@ -467,7 +509,7 @@ CommanderTools:
                 label := russian
             if: app = 0 || CommanderTools\strings\printable(label) = 0 || c.strlen(label) > 640U
                 return: 0
-            return: CommanderTools\collect\add(shelf filename label icon)
+            return: CommanderTools\collect\add(shelf filename label icon path info)
     order:
         a :@
         b :@
@@ -500,13 +542,246 @@ CommanderTools:
             if: x[0] != y[0]
                 return: x[0] != 0
             return: c.strcmp(first[1] second[1]) > 0
+    # A missing override searches the user data tree first. An empty
+    # override deliberately disables system entries, e.g. in a fixture.
+    xdg:
+        index :int
+        out :@char
+        return: int
+        # 1 directory, 0 skip invalid component, -1 end of search path.
+        root:
+            if: index = 0
+                user :@char c.getenv("XDG_DATA_HOME")
+                if: user != 0 && user[0] = '/'
+                    if: c.strlen(user) >= 8192U
+                        return: 0
+                    c.strcpy(out user)
+                    return: 1
+                home :@char c.getenv("HOME")
+                if: home = 0 || home[0] != '/' || c.strlen(home) > 8176U
+                    return: 0
+                c.snprintf(out 8192U "%s/.local/share" home)
+                return: 1
+            dirs :@char c.getenv("XDG_DATA_DIRS")
+            if: dirs = 0 || dirs[0] = 0
+                dirs := "/usr/local/share:/usr/share"
+            i :int 1
+            while: i < index
+                dirs := c.strchr(dirs ':')
+                if: dirs = 0
+                    return: -1
+                dirs := dirs + 1U
+                i += 1
+            n :size_t c.strcspn(dirs ":")
+            if: dirs[0] != '/' || n >= 8192U
+                return: 0
+            c.memcpy(out dirs n)
+            out[n] := 0
+            return: 1
+    installed:
+        handle :@
+        index :int
+        count :@size_t
+        return: @char
+        # Search standard theme locations, then the unthemed pixmap folder.
+        png:
+            count[0] := 0U
+            key :@char entry\icon(handle index)
+            if: c.nc_apps_windows || strings\icon(key) = 0
+                return: 0
+            base :[8192]char
+            path :[8256]char
+            home :@char c.getenv("HOME")
+            if: home != 0 && home[0] = '/' && c.strlen(home) < 8192U
+                c.snprintf(@path[0] 8256U "%s/.icons/hicolor" home)
+                user :@char thumbnail\png(handle index @path[0] count)
+                if: user != 0
+                    return: user
+            i :int 0
+            while: i < 64
+                found :int xdg\root(i @base[0])
+                i += 1
+                if: found < 0
+                    break
+                if: found = 0
+                    continue
+                c.snprintf(@path[0] 8256U "%s/icons/hicolor" @base[0])
+                image :@char thumbnail\png(handle index @path[0] count)
+                if: image != 0
+                    return: image
+                c.snprintf(@path[0] 8256U "%s/pixmaps" @base[0])
+                image := thumbnail\flat(handle index @path[0] count)
+                if: image != 0
+                    return: image
+            return: 0
+    # The first installed launcher for an ID wins. A higher-priority
+    # Hidden entry masks the corresponding system file without a visible row.
+    catalogue:
+        shelf :@Shelf
+        id :@char
+        return: int
+        has:
+            table :@@ shelf\entries
+            i :int 0
+            while: i < shelf\size
+                row :@@char (cast: (@@char) table[i])
+                if: c.nc_apps_windows
+                    if: c.strcasecmp(row[1] id) = 0
+                        return: 1
+                else:
+                    if: c.strcmp(row[1] id) = 0
+                        return: 1
+                i += 1
+            return: 0
+    # Descend through checked directory descriptors only. Windows shortcut
+    # files stay opaque: the shell receives their path solely for the icon.
+    applicationTree:
+        shelf :@Shelf
+        folder :@
+        path :@char
+        length :size_t
+        relative :size_t
+        depth :int
+        return: int
+        read:
+            parent :int c.dirfd(folder)
+            while: shelf\size < 8192
+                c.errno := 0
+                item :@c.dirent c.readdir(folder)
+                if: item = 0
+                    return: c.errno != 0
+                name :@char item\d_name
+                if: c.strcmp(name ".") = 0 || c.strcmp(name "..") = 0 || strings\printable(name) = 0
+                    continue
+                end :size_t length + 1U + c.strlen(name)
+                if: end >= 8192U
+                    continue
+                info :c.CmdFsStat
+                if: c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW) != 0
+                    continue
+                path[length] := '/'
+                c.strcpy(path + length + 1U name)
+                extension :@char c.strrchr(name '.')
+                if: c.nc_apps_mac && c.S_ISDIR(info\st_mode) && extension != 0 && c.strcasecmp(extension ".app") = 0
+                    # Application bundles are leaves. Never enumerate helper
+                    # applications hidden inside Contents/Frameworks.
+                    if: extension != name && launcher\bundle(parent name) && catalogue\has(shelf path + relative) = 0
+                        extension[0] := 0
+                        if: collect\add(shelf path + relative name "" path @info)
+                            return: 1
+                    continue
+                if: c.S_ISDIR(info\st_mode) && depth < 8
+                    fd :int c.openat(parent name (c.O_RDONLY | c.O_NOFOLLOW | c.O_DIRECTORY | c.O_CLOEXEC))
+                    if: fd >= 0
+                        child :@ c.fdopendir(fd)
+                        if: child = 0
+                            c.close(fd)
+                        else:
+                            error :int CommanderTools\applicationTree\read(shelf child path end relative (depth + 1))
+                            c.closedir(child)
+                            if: error
+                                return: 1
+                    continue
+                if: (c.nc_apps_mac && shelf\system) || c.S_ISREG(info\st_mode) = 0 || extension = 0 || extension = name
+                    continue
+                if: c.nc_apps_windows
+                    if: c.strcasecmp(extension ".lnk") != 0 && c.strcasecmp(extension ".url") != 0
+                        continue
+                    if: catalogue\has(shelf path + relative)
+                        continue
+                    extension[0] := 0
+                    if: collect\add(shelf path + relative name "" path @info)
+                        return: 1
+                else:
+                    if: c.strcmp(extension ".desktop") != 0
+                        continue
+                    data :@char bytes\load(parent name 131072U 0)
+                    if: data = 0
+                        continue
+                    id :@char c.strdup(path + relative)
+                    if: id = 0
+                        c.free(data)
+                        return: 1
+                    slash :@char c.strchr(id '/')
+                    while: slash != 0
+                        slash[0] := '-'
+                        slash := c.strchr(slash + 1U '/')
+                    error :int 0
+                    if: catalogue\has(shelf id) = 0
+                        error := desktop\parse(shelf id data path @info)
+                    c.free(id)
+                    c.free(data)
+                    if: error
+                        return: 1
+            return: 0
+    applications:
+        shelf :@Shelf
+        folder :@char
+        return: int
+        scan:
+            absolute :@char c.realpath(folder 0)
+            if: absolute = 0
+                return: 0
+            length :size_t c.strlen(absolute)
+            if: length >= 8192U
+                c.free(absolute)
+                return: 0
+            path :[8192]char
+            c.strcpy(@path[0] absolute)
+            c.free(absolute)
+            dir :@ c.opendir(@path[0])
+            if: dir = 0
+                return: 0
+            error :int applicationTree\read(shelf dir @path[0] length (length + 1U) 0)
+            c.closedir(dir)
+            if: error
+                return: -1
+            return: 1
+        discover:
+            if: folder != 0
+                return: folder[0] != 0 && applications\scan(shelf folder) = 1
+            path :[8192]char
+            i :int 0
+            if: c.nc_apps_mac
+                home :@char c.getenv("HOME")
+                if: home != 0 && home[0] = '/' && c.strlen(home) < 8178U
+                    c.snprintf(@path[0] 8192U "%s/Applications" home)
+                    if: applications\scan(shelf @path[0]) < 0
+                        return: 0
+                return: applications\scan(shelf "/Applications") >= 0 && applications\scan(shelf "/System/Applications") >= 0
+            if: c.nc_apps_windows
+                while: i < 2
+                    if: c.nc_apps_folder(i @path[0] 8192) && applications\scan(shelf @path[0]) < 0
+                        return: 0
+                    i += 1
+                return: 1
+            while: i < 64
+                result :int xdg\root(i @path[0])
+                i += 1
+                if: result < 0
+                    break
+                if: result && c.strlen(@path[0]) < 8178U
+                    c.strcat(@path[0] "/applications")
+                    if: applications\scan(shelf @path[0]) < 0
+                        return: 0
+            return: 1
+    row:
+        address :@
+        release:
+            item :@@char (cast: (@@char) address)
+            c.free(item[0])
+            c.free(item[1])
+            c.free(item[2])
+            c.free(item[3])
+            c.free(item[4])
+            c.free(item)
     list:
         folder :@char
         mode :int
         return: @
         # 1 desktop entries, 2 tracks directly inside a directory.
         open:
-            if: folder = 0 || (mode != 1 && mode != 2)
+            if: (folder = 0 && mode = 2) || (mode != 1 && mode != 2)
                 return: 0
             shelf :@Shelf (cast: (@Shelf) CommanderTools\Pool\free)
             if: shelf = 0
@@ -515,40 +790,48 @@ CommanderTools:
                 CommanderTools\Pool\free := shelf\idle
             if: shelf = 0
                 return: 0
-            shelf\folder := c.opendir(folder)
             shelf\selected := -1
-            if: shelf\folder = 0
-                shelf\idle := CommanderTools\Pool\free
-                CommanderTools\Pool\free := shelf
-                return: 0
-            shelf\music := 0
-            if: mode = 2
-                shelf\music := 1
-            while: 1
-                c.errno := 0
-                item :@c.dirent c.readdir(shelf\folder)
-                if: item = 0
-                    if: c.errno != 0
-                        CommanderTools\rows\close(shelf)
-                        return: 0
-                    break
-                filename :@char item\d_name
-                extension :@char c.strrchr(filename '.')
-                if: extension = 0 || CommanderTools\strings\printable(filename) = 0
-                    continue
-                result :int 0
-                if: mode = 2
-                    if: c.strcasecmp(extension ".mp3") = 0 && launcher\regular(c.dirfd(shelf\folder) filename)
-                        result := CommanderTools\collect\add(shelf filename filename "")
-                else:
-                    if: c.strcmp(extension ".desktop") = 0
-                        data :@char bytes\load(c.dirfd(shelf\folder) filename 131072U 0)
-                        if: data != 0
-                            result := CommanderTools\desktop\parse(shelf filename data)
-                            c.free(data)
-                if: result != 0
+            shelf\music := mode = 2
+            shelf\system := mode = 1 && folder = 0
+            if: mode = 1
+                if: applications\discover(shelf folder) = 0
                     CommanderTools\rows\close(shelf)
                     return: 0
+                # Drop hidden IDs only after scanning the lower-priority roots.
+                entries :@@ shelf\entries
+                keep :int 0
+                at :int 0
+                while: at < shelf\size
+                    item :@@char (cast: (@@char) entries[at])
+                    label :@char item[0]
+                    if: label[0] = 0
+                        row\release(item)
+                    else:
+                        entries[keep] := item
+                        keep += 1
+                    at += 1
+                shelf\size := keep
+            else:
+                shelf\folder := c.opendir(folder)
+                if: shelf\folder = 0
+                    CommanderTools\rows\close(shelf)
+                    return: 0
+                while: 1
+                    c.errno := 0
+                    item :@c.dirent c.readdir(shelf\folder)
+                    if: item = 0
+                        if: c.errno != 0
+                            CommanderTools\rows\close(shelf)
+                            return: 0
+                        break
+                    filename :@char item\d_name
+                    extension :@char c.strrchr(filename '.')
+                    if: extension = 0 || CommanderTools\strings\printable(filename) = 0
+                        continue
+                    if: c.strcasecmp(extension ".mp3") = 0 && launcher\regular(c.dirfd(shelf\folder) filename)
+                        if: CommanderTools\collect\add(shelf filename filename "" 0 0)
+                            CommanderTools\rows\close(shelf)
+                            return: 0
             table :@@ shelf\entries
             gap :int 1
             while: gap < shelf\size / 3
@@ -590,6 +873,47 @@ CommanderTools:
             table :@@ shelf\entries
             row :@@char (cast: (@@char) table[index])
             return: row[2]
+        path:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || index < 0 || index >= shelf\size || shelf\music
+                return: ""
+            table :@@ shelf\entries
+            row :@@char (cast: (@@char) table[index])
+            return: row[3]
+    shortcut:
+        handle :@
+        index :int
+        return: int
+        available:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            return: shelf != 0 && shelf\system && index >= 0 && index < shelf\size && c.nc_apps_can_start()
+        # Re-discover the same visible, installed item just before handoff.
+        # Rescanning rejects deleted, replaced and hidden shortcuts, including
+        # symlinks or reparse points introduced after the card was opened.
+        launch:
+            if: shortcut\available(handle index) = 0
+                return: 0
+            path :@char entry\path(handle index)
+            fresh :@ CommanderTools\list\open(0 1)
+            n :int rows\count(fresh)
+            i :int 0
+            while: i < n && c.strcmp(entry\path(fresh i) path) != 0
+                i += 1
+            valid :int 0
+            if: i < n
+                shelf :@Shelf (cast: (@Shelf) handle)
+                scan :@Shelf (cast: (@Shelf) fresh)
+                previous :@@ shelf\entries
+                current :@@ scan\entries
+                a :@@char (cast: (@@char) previous[index])
+                b :@@char (cast: (@@char) current[i])
+                was :@c.CmdFsStat (cast: (@c.CmdFsStat) a[4])
+                now :@c.CmdFsStat (cast: (@c.CmdFsStat) b[4])
+                first :c.timespec was\st_ctim
+                last :c.timespec now\st_ctim
+                valid := was\st_dev = now\st_dev && was\st_ino = now\st_ino && was\st_size = now\st_size && first\tv_sec = last\tv_sec && first\tv_nsec = last\tv_nsec
+            rows\close(fresh)
+            return: valid && c.nc_apps_start(path)
     rows:
         handle :@
         return: int
@@ -603,15 +927,12 @@ CommanderTools:
             if: shelf = 0
                 return: 0
             playback\stop(shelf)
-            c.closedir(shelf\folder)
+            if: shelf\folder != 0
+                c.closedir(shelf\folder)
             table :@@ shelf\entries
             i :int 0
             while: i < shelf\size
-                row :@@char (cast: (@@char) table[i])
-                c.free(row[0])
-                c.free(row[1])
-                c.free(row[2])
-                c.free(row)
+                row\release(table[i])
                 i += 1
             c.free(table)
             shelf\entries := 0

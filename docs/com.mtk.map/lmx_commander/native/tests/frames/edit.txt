@@ -1,20 +1,20 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left            Files           Commands        Applications    Options         Right
 >
 /demo/Left                                      Edit *  /demo/Left/order.lmx
-  1 /..                                             1 # Тест
-  2  order.lmx                                      2 order:
-                                                    3     id: "A17"
-                                                    4     city: "Киев"
-                                                    5
-
-
-
-
-
-
-
-
-
-
- 2 / 2  LMX Commander  Alt+B Bookmark  Alt+T    2:1  F2 Save  F9 Run query  ^G Find  F3 Expand
+         Name          │         Name               1 # Тест
+/..                    │                            2 order:
+ order.lmx             │                            3     id: "A17"
+                       │                            4     city: "Киев"
+                       │                            5
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+ order.lmx   agent agent  45 B  30-12-26 01:11
+          2 / 2   45 bytes in 1 file            2:1  F2 Save  F9 Run query  ^G Find  F3 Expand
 F9 Run query            F2 Save                 F3 Expand               Esc Close

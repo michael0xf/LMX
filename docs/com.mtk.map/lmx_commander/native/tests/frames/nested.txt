@@ -1,4 +1,4 @@
-Left              Files              Commands           Terminals          Tools              Options            Right
+Left                  Files                 Commands              Applications          Options               Right
 >
 Внутри документа                                                  Внутри документа
 Здесь обычная строка, за ней панель кнопок.                       Здесь обычная строка, за ней панель кнопок.

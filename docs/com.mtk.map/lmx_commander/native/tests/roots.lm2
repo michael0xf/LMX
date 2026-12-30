@@ -16,11 +16,11 @@ RootsCheck:
     # Locate the visible entry on the left independently of local sort order.
     entry:
         name :@char
+        row :int
         choose:
             line :[32769]char
             keys :[128]char
             c.strcpy(@keys[0] "\033[H")
-            row :int 4
             while: row < 39 && check.terminal\failed() = 0
                 ScreenRows.prefix\read(row 89 @line[0])
                 if: c.strstr(@line[0] name) != 0
@@ -39,7 +39,9 @@ RootsCheck:
             check.screen\step("\177" "/demo/Documents")
             ScreenRows.line\starts(39 " 1 / ")
             check.screen\step("\033[B\r" "at-home.txt")
-            entry\choose("/Left")
+            # The folder view has a header above the names. Places has none.
+            Panels.expect\that(ScreenRows.portion\has(4 89 "Name") "Expected a file header" "Name")
+            entry\choose("/Left" 5)
             check.screen\step("\r" "in-left.txt")
             check.screen\step("\177" "at-home.txt")
             check.line\lacks(3 "Places")
@@ -79,7 +81,7 @@ RootsCheck:
             if: timer = 0
                 navigation\visit()
             # Inserting Desktop moves Documents down. Enter must follow the same path.
-            entry\choose("/demo/Documents")
+            entry\choose("/demo/Documents" 4)
             check.line\lacks(0 "/demo/Desktop")
             if: c.mkdir("Desktop" 448) != 0
                 PseudoTerminal.failure\report("Cannot create directory" "Desktop")

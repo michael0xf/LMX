@@ -35,8 +35,4 @@ static void nc_draw_nav(const NcFrame *f,int i,int span,int x,int y,int h) {
         x+=width;
     }
 }
-static int nc_nav_field(int role) {
-    return role==NC_NAV+5 || role==NC_NAV_HINT || role==NC_NAV_MISS ||
-           role==NC_NAV_OFF+5 || role==NC_NAV_FOCUS;
-}
 #endif

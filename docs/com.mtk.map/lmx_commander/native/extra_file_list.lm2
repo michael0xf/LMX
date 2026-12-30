@@ -1,0 +1,137 @@
+include: "<port_item.h>"
+
+# One snapshot and one cursor per pane. Number the items down each column,
+# using the same geometry for drawing, mouse hits and keyboard movement.
+NcFileList:
+    import: @layout
+    view:
+        p :@NcWindow.Page
+        return: int
+        enabled:
+            return: p\mode = 0 && p\menu = 0 && p\folder != 0 && p\h >= 7 && p\w >= 16
+        rows:
+            return: p\h - 4
+        columns:
+            return: 1 + (p\w >= 40)
+        capacity:
+            return: rows() * columns()
+    hit:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        return: int
+        index:
+            row :int y - p\y - 2
+            if: row < 0 || row >= view\rows(p)
+                return: -1
+            if: view\columns(p) = 2
+                middle :int p\x + p\w / 2
+                if: x = middle
+                    return: -1
+                if: x > middle
+                    row += view\rows(p)
+            return: p\top + row
+    item:
+        p :@NcWindow.Page
+        index :int
+        x :int
+        y :int
+        w :int
+        selected :int
+        draw:
+            name :@char NcDirectory\row\name(p\folder index)
+            folder :int NcDirectory\info\folder(p\folder index)
+            path :@char NcDirectory\child\join(p\folder name)
+            marked :int CmdMarks\item\marked((p = NcWindow\State\right) path)
+            role :int 40
+            prefix :@char " "
+            if: folder
+                if: c.strcmp(name "..") != 0
+                    role := 42
+                if: c.nc_app_graphics = 0
+                    prefix := "/"
+            if: marked
+                prefix := "*"
+                role := 44
+            if: selected && index = p\focus
+                role := 41
+            text :[4128]char
+            if: c.nc_app_graphics
+                c.snprintf(@text[0] 4128U "  %s%s" prefix name)
+            else:
+                c.snprintf(@text[0] 4128U "%s%s" prefix name)
+            NcConsole\line\put(y x w role @text[0])
+            if: c.nc_app_graphics
+                c.nc_file_icon(y x 2 path folder)
+    footer:
+        p :@NcWindow.Page
+        draw:
+            d :@NcDirectory.Folder (cast: (@NcDirectory.Folder) p\folder)
+            if: d\card = 0
+                d\card := c.nc_item_card(d\directory d\items d\count)
+            card :@c.NcFileCard (cast: (@c.NcFileCard) d\card)
+            if: card = 0
+                return
+            y :int p\y + p\h - 2
+            if: p\focus >= 0 && p\focus < p\count
+                name :@char NcDirectory\row\name(p\folder p\focus)
+                path :@char NcDirectory\child\join(p\folder name)
+                c.nc_item_select(card path p\focus)
+                detail :@char card\detail
+                width :int NcConsole\measure\length(detail)
+                if: width + 5 + NcConsole\measure\length(name) > p\w
+                    detail := card\short_detail
+                    width := NcConsole\measure\length(detail)
+                if: width + 8 > p\w
+                    width := 0
+                left :int 1 + 2 * c.nc_app_graphics
+                NcConsole\line\put(y (p\x + left) (p\w - left - width - 2) 40 name)
+                if: width
+                    NcConsole\line\put(y (p\x + p\w - width - 1) width 40 detail)
+                if: c.nc_app_graphics
+                    c.nc_file_icon(y p\x 2 path NcDirectory\info\folder(p\folder p\focus))
+            summary :[160]char
+            count :int CmdMarks\list\count((p = NcWindow\State\right))
+            if: count
+                c.snprintf(@summary[0] 160U "%d selected  Alt+M   %s" count card\total)
+            else:
+                if: c.nc_app_graphics = 0
+                    c.snprintf(@summary[0] 160U "%d / %d   %s" (p\focus + 1) p\count card\total)
+                else:
+                    c.snprintf(@summary[0] 160U "%s" card\total)
+            pad :int (p\w - NcConsole\measure\length(@summary[0])) / 2
+            if: pad < 1
+                pad := 1
+            NcConsole\line\put((y + 1) (p\x + pad) (p\w - 2 * pad) 46 @summary[0])
+    panel:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        draw:
+            h :int view\rows(p)
+            cols :int view\columns(p)
+            if: cols = 2
+                j :int 0
+                while: j <= h
+                    NcConsole\line\put((p\y + j + 1) (p\x + p\w / 2) 1 40 "│")
+                    j += 1
+            col :int 0
+            while: col < cols
+                x :int p\x
+                w :int p\w
+                if: cols = 2
+                    w := p\w / 2
+                    if: col
+                        x += w + 1
+                        w := p\w - w - 1
+                NcConsole\line\put((p\y + 1) (x + (w - 4) / 2) 4 44 "Name")
+                row :int 0
+                while: row < h
+                    index :int p\top + col * h + row
+                    if: index >= p\count
+                        break
+                    item\draw(p index x (p\y + row + 2) w selected)
+                    row += 1
+                col += 1
+            footer\draw(p)
+            return: 1

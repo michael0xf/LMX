@@ -20,7 +20,7 @@ typedef struct {
     int keyboard,restoreKeyboard;
     int select,anchor,extent,editor;
     int split,divider,stacked,total,drag,panels;
-    SDL_Cursor *ew,*ns;
+    SDL_Cursor *ew,*ns,*pointer,*ibeam;
 } NcGui;
 static NcGui ui;
 #include "picture.h"
@@ -137,16 +137,20 @@ int nc_gui_geometry(int *w,int *h,int *px,int *py) {
     return 1;
 }
 void nc_math_close(void);
+static void nc_icons_close(void);
 void nc_gui_close(void) {
     nc_math_close();
     nc_paint_end();
     nc_collect_picture(1);
+    nc_icons_close();
     if (ui.window) SDL_StopTextInput(ui.window);
     nc_close_labels();
     if (ui.font) nc_font_close(ui.font);
     if (ui.canvas) SDL_DestroySurface(ui.canvas);
     if (ui.ew) SDL_DestroyCursor(ui.ew);
     if (ui.ns) SDL_DestroyCursor(ui.ns);
+    if (ui.pointer) SDL_DestroyCursor(ui.pointer);
+    if (ui.ibeam) SDL_DestroyCursor(ui.ibeam);
     if (ui.window) SDL_DestroyWindow(ui.window);
     free(ui.editing); free(ui.input);
     SDL_Quit();
@@ -197,6 +201,8 @@ int nc_gui_open(int height) {
             ui.split=500;
             ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
             ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
+            ui.pointer=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_POINTER);
+            ui.ibeam=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_TEXT);
             return 1;
         }
     }
@@ -263,6 +269,7 @@ static void nc_fill(int x,int y,int width,int height,unsigned pixel) {
     SDL_FillSurfaceRect(ui.canvas,&r,pixel);
 }
 #include "paint.h"
+#include "app_icons.h"
 #include "math_plot.h"
 static void nc_draw(int x,int y,int w,const char *s,int len,unsigned fg) {
     if (x<0 || y<0 || x+w>ui.px || y+ui.ch>ui.py || !len || (len==1 && *s==' ')) return;
@@ -385,6 +392,55 @@ int nc_qr_clip(const unsigned char *png,int n) {
     return SDL_SetClipboardData(nc_qr_ask,nc_qr_drop,clip,mime,1);
 }
 
+/* Leave a gap in both rules for the actual title / totals. Width-zero
+   trailing cells of wide characters are part of the caption as well. */
+static void nc_file_rule(const NcFrame *f,const NcPaneRect *pane,int row,int y,int unit,unsigned edge) {
+    const NcCell *cells=f->cells+row*f->cols+pane->x;
+    int first=pane->w,end=0;
+    for (int col=0;col<pane->w;col++) {
+        const NcCell *p=cells+col;
+        if (!p->len || (p->len==1 && f->text[p->off]==' ')) continue;
+        if (first>col) first=col;
+        end=col+p->width;
+    }
+    int start=pane->x*ui.cw,limit=start+pane->w*ui.cw;
+    int before=end?start+first*ui.cw-ui.cw/2:limit;
+    int after=end?start+end*ui.cw+ui.cw/2:limit;
+    for (int d=0;d<=2*unit;d+=2*unit) {
+        int pad=row==pane->y?d:2*unit-d;
+        int x=start+pad,stop=limit-pad;
+        if (before>x) nc_fill(x,y+d,SDL_min(before,stop)-x,unit,edge);
+        if (after<stop) nc_fill(after,y+d,stop-after,unit,edge);
+    }
+}
+static void nc_file_outline(const NcFrame *f,const NcPaneRect *p,unsigned edge) {
+    int u=nc_gui_pixels(1),left=p->x*ui.cw,right=left+p->w*ui.cw;
+    int top=p->y*ui.ch+(ui.ch-3*u)/2;
+    int bottom=(p->y+p->h-1)*ui.ch+(ui.ch-3*u)/2;
+    nc_file_rule(f,p,p->y,top,u,edge);
+    nc_file_rule(f,p,p->y+p->h-1,bottom,u,edge);
+    for (int d=0;d<=2*u;d+=2*u) {
+        nc_fill(left+d,top+d,u,bottom-top+3*u-2*d,edge);
+        nc_fill(right-u-d,top+d,u,bottom-top+3*u-2*d,edge);
+    }
+    /* The L2 file layout emits the separator only in two-column mode. */
+    int info=p->y+p->h-2;
+    if (info>p->firstRow) nc_fill(left+2*u,info*ui.ch,right-left-4*u,u,edge);
+}
+static int nc_file_divider(const NcFrame *f,int i,int x,int y) {
+    const NcCell *cell=f->cells+i;
+    if (cell->role!=40 || cell->len!=3 || memcmp(f->text+cell->off,"│",3)) return 0;
+    for (int j=0;j<f->paneCount;j++) {
+        const NcPaneRect *p=&f->panes[j];
+        if (p->files && i%f->cols==p->x+p->w/2 && i/f->cols>=p->firstRow &&
+            i/f->cols<p->y+p->h-2) {
+            int u=nc_gui_pixels(1);
+            nc_fill(x+(ui.cw-u)/2,y,u,ui.ch,nc_pixel(p->active?NC_BRIGHT_CYAN:NC_CYAN));
+            return 1;
+        }
+    }
+    return 0;
+}
 /* Use the rectangles of this frame, including when the keyboard has
    taken half of a pane. The initial frame precedes the first SDL event. */
 static void nc_workspace_outline(const NcFrame *f) {
@@ -393,6 +449,10 @@ static void nc_workspace_outline(const NcFrame *f) {
         const NcPaneRect *p=&f->panes[i];
         int l=p->x*ui.cw,t=p->y*ui.ch,pw=p->w*ui.cw,ph=p->h*ui.ch;
         unsigned edge=nc_pixel(p->active?NC_BRIGHT_CYAN:NC_CYAN);
+        if (p->files) {
+            nc_file_outline(f,p,edge);
+            continue;
+        }
         nc_fill(l,t,pw,1,edge);
         nc_fill(l,t+ph-1,pw,1,edge);
         nc_fill(l,t,1,ph,edge);
@@ -469,6 +529,12 @@ void nc_present(const NcFrame *f) {
         }
         if (p->attrs&NC_NAV_MATCH) ink=(NcInk){NC_BLACK,NC_YELLOW};
         if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || nc_same_terminal(f,ui.anchor,i))) ink=(NcInk){NC_BLACK,NC_BRIGHT_CYAN};
+        if (p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon) {
+            nc_fill(x,y,2*ui.cw,ui.ch,nc_pixel(ink.bg));
+            nc_draw_icon(p->appIcon,x,y,nc_pixel(ink.fg));
+            ++i;
+            continue;
+        }
         nc_fill(x,y-extra,w,ui.ch+extra,nc_pixel(ink.bg));
         if (!f->light && nc_nav_field(p->role)) {
             int top=y-extra,height=ui.ch+extra;
@@ -481,7 +547,8 @@ void nc_present(const NcFrame *f) {
             if (i%f->cols+p->width>=f->cols || !nc_nav_field(p[p->width].role))
                 nc_fill(x+w-1,top+2,1,height-4,nc_pixel(NC_CYAN));
         }
-        if (p->len) nc_draw(x,y-extra/2,w,f->text+p->off,p->len,nc_pixel(ink.fg));
+        if (p->len && (f->light || !nc_file_divider(f,i,x,y)))
+            nc_draw(x,y-extra/2,w,f->text+p->off,p->len,nc_pixel(ink.fg));
         if (p->role==NC_NAV_FOCUS) nc_fill(x,y+ui.ch-1,w,1,nc_pixel(NC_BRIGHT_CYAN));
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
@@ -668,6 +735,18 @@ static int nc_on_divider(int x,int y) {
     if (!ui.panels || y<2 || y>=ui.rows-1-ui.stacked) return 0;
     return ui.stacked?y==ui.divider+1:x==ui.divider-1;
 }
+static SDL_Cursor *nc_hover_cursor(int x,int y) {
+    if (nc_on_divider(x,y)) return ui.stacked?ui.ns:ui.ew;
+    const NcFrame *f=ui.frame;
+    if (f && !f->failed && x<f->cols && y<f->rows) {
+        const NcCell *p=f->cells+y*f->cols+x;
+        if (p->role==NC_NAV_TOP && y+1<f->rows) p+=f->cols;
+        if (nc_nav_field(p->role) && p->role!=NC_NAV_OFF+5) return ui.ibeam;
+        if (p->trail || p->role==NC_KEY_BUTTON ||
+            (p->role>NC_NAV && p->role<=NC_NAV+8)) return ui.pointer;
+    }
+    return SDL_GetDefaultCursor();
+}
 static void nc_repaint(void) {
     if (ui.frame && !ui.frame->failed) nc_present(ui.frame);
 }
@@ -785,7 +864,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
             if (ui.split>999) ui.split=999;
             return 1201;
         }
-        SDL_SetCursor(nc_on_divider(*x,*y)?(ui.stacked?ui.ns:ui.ew):SDL_GetDefaultCursor());
+        SDL_SetCursor(nc_hover_cursor(*x,*y));
         if (nc_panel_zoom>=11 && nc_table_active && !ui.select && (e.motion.state & SDL_BUTTON_LMASK)) return 1823;
         if (ui.select==1) {
             ui.extent=*y*ui.cols+*x;

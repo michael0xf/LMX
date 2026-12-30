@@ -1,20 +1,20 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left            Files           Commands        Applications    Options         Right
 >
-Left > Tools                                    /demo/Right
-  1  Приложения                                   1 /..
-  2  Калькулятор                                  2  reply.lmx
-  3  MP3-плеер
-  4  Блокнот
-  5  Архивы ZIP
-  6  Процессы
-  7  SSH — Подключения
-  8  Base64
-  9  Сведения об изображении
- 10  Гистограмма байтов
- 11  Проверка ZIP
- 12  JSON Lines
- 13  Контрольные суммы
- 14  Статистика текста
- 15  Навигатор XML
- 1 / 29  LMX Commander                           1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
+Left > Приложения                               /demo/Right
+  1  📁   Файлы                                           Name          │         Name
+  2  Калькулятор                                /..                    │
+  3  MP3-плеер                                   reply.lmx             │
+  4  Блокнот                                                           │
+  5  Архивы ZIP                                                        │
+  6  Процессы                                                          │
+  7  SSH — Подключения                                                 │
+  8  Base64                                                            │
+  9  Форматирование JSON                                               │
+ 10  Переносы строк                                                    │
+ 11  URL-кодирование                                                   │
+ 12  Hex-дамп                                                          │
+ 13  Сведения об изображении                                           │
+ 14  Гистограмма байтов                                                │
+ 15  Проверка ZIP                                ..        agent agent  Folder  30-12-26 01:11
+ 1 / 33  LMX Commander                                     1 / 2   0 bytes in 1 file
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

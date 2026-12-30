@@ -56,8 +56,36 @@ CommanderCheck:
                 return: 56
             CommanderTools\rows\close(launchers)
             c.puts("PNG bytes, dimension limit, icon path rejection and symlink filtering OK")
+            if: c.nc_apps_mac
+                bundle :@ CommanderTools\list\open("Bundles" 1)
+                if: CommanderTools\rows\count(bundle) != 1 || c.strcmp(CommanderTools\entry\label(bundle 0) "Sample") != 0
+                    return: 63
+                if: CommanderTools\shortcut\available(bundle 0) || c.strcmp(CommanderTools\entry\file(bundle 0) "Utilities/Sample.app") != 0
+                    return: 64
+                CommanderTools\rows\close(bundle)
+                c.puts("macOS application bundles, nested packages and aliases OK")
+            else:
+                desktop :@ CommanderTools\list\open(0 1)
+                if: desktop = 0 || CommanderTools\rows\count(desktop) != 2
+                    return: 57
+                if: c.strcmp(CommanderTools\entry\label(desktop 1) "Пример") != 0 || c.strstr(CommanderTools\entry\path(desktop 1) "/user/applications/demo.desktop") = 0
+                    return: 58
+                if: c.strcmp(CommanderTools\entry\file(desktop 0) "sub-extra.desktop") != 0 || c.strstr(CommanderTools\entry\path(desktop 0) "/system/applications/sub/extra.desktop") = 0
+                    return: 59
+                image := CommanderTools\installed\png(desktop 0 @count)
+                if: image = 0 || count != 68U
+                    return: 60
+                c.free(image)
+                image := CommanderTools\installed\png(desktop 1 @count)
+                if: image = 0 || count != 68U
+                    return: 61
+                c.free(image)
+                CommanderTools\rows\close(desktop)
+                c.puts("Installed applications, XDG priority, hidden overrides, nested IDs and theme/pixmap icons OK")
+            if: CommanderTools\list\open("" 1) != 0
+                return: 62
             apps :@ CommanderTools\list\open("apps" 1)
-            if: apps = 0 || CommanderTools\rows\count(apps) != 2
+            if: apps = 0 || CommanderTools\rows\count(apps) != 2 || CommanderTools\shortcut\available(apps 1)
                 return: 10
             if: c.strcmp(CommanderTools\entry\label(apps 1) "Тест") != 0
                 return: 11

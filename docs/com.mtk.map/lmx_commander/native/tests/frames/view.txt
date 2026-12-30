@@ -1,20 +1,20 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left            Files           Commands        Applications    Options         Right
 >
 /demo/Left                                      View  /demo/Left/order.lmx
-  1 /..                                             1 order:
-  2  order.lmx                                      2     id: "A17"
-                                                    3     city: "Киев"
-
-
-
-
-
-
-
-
-
-
-
-
- 2 / 2  LMX Commander  Alt+B Bookmark  Alt+T    1:1  ^G Find  F3 Expand  Esc Close
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+         Name          │         Name               1 order:
+/..                    │                            2     id: "A17"
+ order.lmx             │                            3     city: "Киев"
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+                       │
+ order.lmx   agent agent  45 B  30-12-26 01:11
+          2 / 2   45 bytes in 1 file            1:1  ^G Find  F3 Expand  Esc Close
+1 Help   2 Menu    3 Expand 4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

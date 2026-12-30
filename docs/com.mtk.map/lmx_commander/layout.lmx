@@ -51,17 +51,14 @@ document:
                 key: "LEFTMENU"
                 caption: "Left"
             item:
-                key: "PICKFILES"
+                key: "FILES"
                 caption: "Files"
             item:
-                key: "PICKCOMMANDS"
+                key: "COMMANDS"
                 caption: "Commands"
             item:
-                key: "TERMINALS"
-                caption: "Terminals"
-            item:
-                key: "TOOLS"
-                caption: "Tools"
+                key: "APPS"
+                caption: "Applications"
             item:
                 key: "OPTIONS"
                 caption: "Options"

@@ -32,14 +32,14 @@ MixaCheck:
                 return: 31
             if: which = 3
                 entries :@KernelLmx MixaTools\tools\entries(arena page)
-                apps :@KernelLmx MixaTools\list\find(arena entries "APPS")
+                apps :@KernelLmx MixaTools\list\find(arena entries "BROWSE")
                 calculator :@KernelLmx MixaTools\list\find(arena entries "CALC")
                 player :@KernelLmx MixaTools\list\find(arena entries "PLAYER")
-                if: MixaTools\item\action(arena apps) != 1 || MixaTools\item\action(arena calculator) != 2 || MixaTools\item\action(arena player) != 3
+                if: apps = 0 || MixaTools\list\find(arena entries "APPS") != 0 || MixaTools\item\action(arena calculator) != 2 || MixaTools\item\action(arena player) != 3
                     return: 57
                 icons :@KernelLmx MixaTools\list\find(arena page "APPS")
                 list :@KernelLmx MixaData\lookup\get(arena icons "payload" 0U)
-                if: MixaTools\list\find(arena list "CALC") = 0 || MixaTools\list\find(arena list "PLAYER") = 0
+                if: list != entries || MixaTools\list\find(arena list "DESKTOP") = 0
                     return: 58
                 return: 0
             rows :size_t 0U
@@ -84,7 +84,7 @@ MixaCheck:
             c.printf("bars %d, buttons %d, workspaces %d\n" bars buttons workspaces)
             if: workspaces != 1
                 return: 35
-            if: which = 0 && (rows != 3U || bars != 2 || buttons != 17)
+            if: which = 0 && (rows != 3U || bars != 2 || buttons != 16)
                 return: 36
             if: which = 1 && (rows != 4U || bars != 1 || buttons != 3)
                 return: 37

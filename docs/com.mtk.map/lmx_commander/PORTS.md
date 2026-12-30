@@ -14,9 +14,9 @@
 | `app_fmpanel`, `app_path`, `dir_win32`, `file_manager`, `file_win32`, `fileio_win32`, `files`, `shell_files` | Left или Right → Каталог, Том и папки, Поиск имён, Файлы | На стенде только дерево примера. Переходы, чтение, поиск, правка абзаца в памяти, просмотр имён в ZIP. |
 | `selection`, `selection_walk`, `copy`, `fm_copy` | Выделения, Файлы → Копировать, Копировать сюда | Первые три модуля собираются из оригиналов. План, подтверждение и правило пути описаны ниже. |
 | `fm_remove`, `remove`, `remove_confirm` | Файлы → Удалить | Общая коллекция, отдельное подтверждение. На стенде F6, F7 и F8 дают план. |
-| `app_panel`, `app_win32` | Tools → Приложения | Встроенные команды и ярлыки рабочего стола. Порт Linux читает названия и значки, открывает карточки. Исходный порт Win32 хранит ссылки на значки. |
-| `calculator_syntax` | Tools → Калькулятор | Оригинальный разбор и вычисление в [L2](ports/november.lm2) через decNumber. До 256 байтов ввода, 34 значащие цифры. Enter на результате переносит его в терминал. |
-| `audio`, `audio_button`, `audio_launch`, `audio_mp3`, `audio_panel`, `audio_scan`, `audio_win32`, `shell_audio` | Tools → MP3-плеер | Список файлов каталога, автопереход, имя и время в одной строке, пауза, перемотка бегунком и шаг в секунду. Правила переходов в [playlist.lm2](playlist.lm2), декодер предоставляет устройство. |
+| `app_panel`, `app_win32` | Applications | Встроенные команды и ярлыки рабочего стола. Порт Linux читает названия и значки, открывает карточки. Исходный порт Win32 хранит ссылки на значки. |
+| [ClearShell](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/) | Applications → Калькулятор | [Калькулятор](native/extra_calculator.lm2) принимает выражения LMX. |
+| `audio`, `audio_button`, `audio_launch`, `audio_mp3`, `audio_panel`, `audio_scan`, `audio_win32`, `shell_audio` | Applications → MP3-плеер | Список файлов каталога, автопереход, имя и время в одной строке, пауза, перемотка бегунком и шаг в секунду. Правила переходов в [playlist.lm2](playlist.lm2), декодер предоставляет устройство. |
 | `cmdline`, `cmdline_dispatch`, `console_window`, `process_marker`, `process_win32`, `shell_process` | Команды → Процессы | Журнал 0.1.2 и независимые экраны 0.1.1 входят в [общее управление](README.md#терминалы-и-закладки). Стенд запускает процессы Linux. Старый разбор маркера cwd и ConPTY пока не подключены. |
 | `share`, `share_action`, `share_button`, `share_win32` | Файлы → Поделиться | Копирование пути в терминал, подготовка списка с исключениями. Для отправки нужен клиент. |
 | `notification_log`, `service`, `permissions`, `autostart` | Уведомления, Options → Служба, Разрешения устройства, Автозапуск | Временное окно обозначает отсутствующие системные службы. Разрешения Android отдельны от [прав на данные](../rights/README.md). |
@@ -37,7 +37,7 @@
 
 Сохранились результаты разных серий. [Контроллер](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L230) прошёл 85 проверок с имитацией устройства и 30 с [выводом через Win32](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_native_selftest.lm1). Для [сборки списка из каталога и запуска MP3](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_mp3_selftest.lm1) записано [35 проверок без ошибок](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L534). У отдельного порта `audio_mp3` в [сводке L2](../../../dev/mixa_sandbox/lmx_commander/STATUS.txt#L56) свой результат 36/36.
 
-[Проверка Tools](native/tests/tools.sh) сверяет воспроизведение каталога и переходы в [playlist.lm2](playlist.lm2). [Проверка окна](native/tests/apps.lm2) работает через PTY с тестовым выходом miniaudio. [Отдельная проверка Chromium](../validation/temporary/player_check.py) воспроизводит два файла в браузере, меняет позицию, ставит воспроизведение на паузу и дожидается конца каталога.
+[Проверка приложений](native/tests/tools.sh) сверяет воспроизведение каталога и переходы в [playlist.lm2](playlist.lm2). [Проверка окна](native/tests/apps.lm2) работает через PTY с тестовым выходом miniaudio. [Отдельная проверка Chromium](../validation/temporary/player_check.py) воспроизводит два файла в браузере, меняет позицию, ставит воспроизведение на паузу и дожидается конца каталога.
 
 ## Коллекция принадлежит стороне
 

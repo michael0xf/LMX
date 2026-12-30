@@ -9,9 +9,24 @@ AppsCheck:
         other :@char
         save :int
         run:
-            check.screen\step("\033y" "Калькулятор")
+            # Closing the F9 overlay must leave the other panel visible.
+            check.screen\step("\033[20~\033[B\r" "Копировать сюда")
+            check.line\has(0 other)
+            check.line\lacks(0 side)
+            check.screen\step("\033" side)
+            check.screen\step("\033[20~\033[B\033[B\r" "Планы операций")
+            check.line\has(0 other)
+            check.line\lacks(0 side)
+            check.screen\step("\033" side)
+            # Both F9 and Alt+Y use the same list in the active panel.
+            check.screen\step("\033[20~\033[B\033[B\033[B\r" "Калькулятор")
             check.line\has(0 "SSH — Подключения")
-            check.screen\step("\r" "Base64")
+            check.line\has(0 other)
+            check.line\lacks(0 side)
+            check.screen\step("\r" side)
+            check.screen\step("\033y" "Base64")
+            check.line\has(0 "Калькулятор")
+            check.line\lacks(0 side)
             if: save
                 PseudoTerminal.picture\save("applications.txt")
             check.line\has(0 other)
@@ -44,18 +59,17 @@ AppsCheck:
             Panels.expect\that((check.occurrences\count(0 "Пример") = 1) "Hidden launcher or symlink appeared" side)
             check.screen\step("\r" "viewer.desktop")
             check.line\lacks(0 "touch ran")
+            check.line\lacks(0 "Enter Запустить")
+            check.screen\step("\r" "Запуск недоступен")
+            check.screen\step("\033" "Пример  [orange]")
             Panels.expect\that((c.access("ran" c.F_OK) != 0) "Opening a launcher executed it" side)
             check.screen\step("\033" side)
             check.screen\step("\033y" "Калькулятор")
-            check.screen\step("\033[B\r" "Enter Calculate")
-            check.screen\step("0.1+0.2\r" "Результат  0.3")
+            check.screen\step("\033[B\r" "Enter Eval")
+            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 = 0.30")
             if: save
                 PseudoTerminal.picture\save("calculator.txt")
             check.line\has(0 other)
-            check.screen\step("\r" "? 0.3")
-            check.screen\step("+2\r" "Результат  2.3")
-            check.screen\step("\033[B\r" "? 0.3+2")
-            check.screen\step("\033" "Результат  2.3")
             check.screen\step("\033" side)
             check.screen\step("\033y" "Калькулятор")
             silent :@char c.getenv("CHECK_SILENT")
@@ -104,7 +118,7 @@ AppsCheck:
                 return: 1
             if: Panels.environment\start("LMX_APPLICATIONS=Applications") = 0
                 return: 1
-            check.window\resize(156 36)
+            check.window\resize(156 48)
             check.screen\step("" "Left.txt")
             panel\run("Left.txt" "Right.txt" 1)
             check.screen\step("\t" "Right.txt")

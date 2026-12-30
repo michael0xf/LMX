@@ -57,8 +57,20 @@ NcWindow:
         saved :int 0
         oldTop :int 0
         provider :@ 0
+        appCard :int 0
         slot :int 0
         elapsed :int 0
+        calcLine :@char 0
+        calcVars :@char 0
+        calcResults :@@char 0
+        calcRound :int 2
+        calcVarsTop :int 0
+        calcFile :@char 0
+        calcFileMode :int 0
+        calcFileSuffix :int 0
+        calcMessage :@char 0
+        calcSuffix :int 0
+        calcError :@char 0
         formula :@char 0
         answer :@char 0
         pending :@char 0
@@ -391,6 +403,8 @@ NcWindow:
                 return: archive\show(p key + 4)
             if: c.strcmp(key "NOTES") = 0
                 return: notebook\show(p)
+            if: c.strcmp(key "CALC") = 0
+                return: NcCalculator.panel\open(p)
             if: c.strcmp(key "PLAYER") = 0
                 provider\player(p)
                 return: p\mode = 4
@@ -422,6 +436,8 @@ NcWindow:
                 return: "Документ"
             if: c.strcmp(key "NOTES") = 0
                 return: "Блокнот"
+            if: c.strcmp(key "CALC") = 0
+                return: "Калькулятор"
             if: c.strncmp(key "ZIP/" 4U) = 0
                 return: key + 4
             section :@KernelLmx data\item(State\menus key)
@@ -434,11 +450,14 @@ NcWindow:
         selected :int
         return: int
         paint:
-            NcConsole\line\put(p\y p\x p\w selected title)
-            if: p\trailCount < 2
-                return: 1
+            # The SDL file panel uses one cell at each edge for its frame.
+            inset :int c.nc_app_graphics && p\mode = 0 && p\menu = 0 && p\w >= 18
+            room :int p\w - 2 * inset
             width :int NcConsole\measure\length(title)
-            spare :int p\w - width
+            if: width > room
+                width := room
+            sideIndex :int p = State\right
+            spare :int room - width
             # Keep the full title visible. Reserve room for the nearest
             # forward entry first, then as many preceding entries as fit.
             last :int p\trailAt
@@ -460,9 +479,16 @@ NcWindow:
                     break
                 spare -= n
                 last += 1
+            x :int p\x + inset * (1 + spare / 2)
+            if: inset = 0
+                NcConsole\line\put(p\y p\x p\w selected title)
+            else:
+                NcConsole\line\put(p\y p\x p\w 40 "")
             if: first = last
+                if: inset
+                    NcConsole\line\put(p\y x width selected title)
+                c.nc_frame_trail(p\y x width sideIndex p\trailAt)
                 return: 1
-            x :int p\x
             i :int first
             while: i <= last
                 color :int selected
@@ -478,8 +504,29 @@ NcWindow:
                     label := trailTitle\text(p i)
                 cells :int NcConsole\measure\length(label)
                 NcConsole\line\put(p\y x cells color label)
+                c.nc_frame_trail(p\y x cells sideIndex i)
                 x += cells
                 i += 1
+            return: 1
+    trailClick:
+        return: int
+        follow:
+            if: State\shown = 0 || State\popup || State\phase || State\inputMode || State\results || NcPair\State\kind || NcDbEditor\State\prompt || NcIde\State\prompt
+                return: 0
+            token :int c.nc_frame_trail_at(NcConsole\device\mouseX() NcConsole\device\mouseY())
+            if: token < 0
+                return: 0
+            i :int token % 2
+            p :@Page side\get(i)
+            if: (State\full && i != State\side) || p\trailAt < 0 || token / 2 >= p\trailCount
+                return: 1
+            # A neighbouring text viewer still owns the editor keystrokes.
+            # Use the clicked page for the jump, then restore that owner.
+            owner :int State\side
+            State\side := i
+            browse\move(p (token / 2 - p\trailAt))
+            if: State\reader != 0
+                State\side := owner
             return: 1
     parent:
         p :@Page
@@ -540,8 +587,16 @@ NcWindow:
             MixaList\View\top := p\top
             MixaList\View\focus := p\focus
             MixaList\View\height := p\h - 2
+            if: NcFileList\view\enabled(p)
+                MixaList\View\height := NcFileList\view\capacity(p)
             if: p\h < 3
                 MixaList\View\height := 1
+            # Keep the selected row at the same screen position on a
+            # page jump. The list still clamps both ends of the range.
+            if: key = 3
+                MixaList\View\top -= MixaList\View\height
+            if: key = 4
+                MixaList\View\top += MixaList\View\height
             ok :int MixaList\move\apply(@(MixaList\View) key)
             p\top := MixaList\View\top
             p\focus := MixaList\View\focus
@@ -1079,10 +1134,10 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
-            if: (other\tables != 0 || other\database != 0 || other\terminalId != 0 || other\mode = 13) && (op = 5 || op = 6)
+            if: (other\tables != 0 || other\database != 0 || other\terminalId != 0 || other\mode = 13 || other\mode = 14) && (op = 5 || op = 6)
                 State\note := "Select a file panel as the destination"
                 return: 1
-            if: other\mode >= 11 && (op = 5 || op = 6)
+            if: other\mode >= 11 && other\mode <= 12 && (op = 5 || op = 6)
                 return: NcMachine.action\start(p op)
             folder :@char NcDirectory\location\base(other\folder)
             if: op = 8
@@ -1212,7 +1267,7 @@ NcWindow:
             target :@char ""
             if: op = 5 || op = 6
                 peer :@Page side\get(1 - State\side)
-                if: peer\tables != 0 || peer\database != 0 || peer\terminalId != 0 || peer\mode = 13
+                if: peer\tables != 0 || peer\database != 0 || peer\terminalId != 0 || peer\mode = 13 || peer\mode = 14
                     State\note := "Select a file panel as the destination"
                     return: 1
                 target := NcDirectory\child\join(peer\folder leaf)
@@ -2097,7 +2152,7 @@ NcWindow:
                 rc :int CmdFiles\drive\retry()
                 State\phase := 2
             return: 1
-    # The trusted Tools menu supplies the action. Desktop files contribute
+    # The trusted Applications menu supplies the action. Desktop files contribute
     # only display metadata. The terminal never executes a launcher.
     archive:
         p :@Page
@@ -2134,6 +2189,7 @@ NcWindow:
         p :@Page
         return: int
         close:
+            p\appCard := 0
             if: p\archive != 0
                 NcArchive\rows\close(p\archive)
                 p\archive := 0
@@ -2160,10 +2216,7 @@ NcWindow:
                 slot += 1
             if: slot >= p\count
                 return: 1
-            folder :@char c.getenv("LMX_APPLICATIONS")
-            if: folder = 0
-                folder := "/usr/share/applications"
-            p\provider := CommanderTools\list\open(folder 1)
+            p\provider := CommanderTools\list\open(c.getenv("LMX_APPLICATIONS") 1)
             p\mode := 2
             p\slot := slot
             p\count += CommanderTools\rows\count(p\provider) - 1
@@ -2202,26 +2255,6 @@ NcWindow:
                 p\top := Playback\top
                 return: shift\move(p 9)
             return: shift\move(p 10)
-        result:
-            answer :[128]char
-            if: CommanderTools\calc\evaluate(State\line @answer[0]) != 0
-                State\inputMode := 10
-                State\note := "Invalid expression    Backspace Correct    Esc Cancel"
-                return: 1
-            expression :@char c.strdup(State\line)
-            value :@char c.strdup(@answer[0])
-            if: expression = 0 || value = 0
-                c.free(expression)
-                c.free(value)
-                State\inputMode := 10
-                State\note := "Cannot save result"
-                return: 1
-            c.free(p\formula)
-            c.free(p\answer)
-            p\formula := expression
-            p\answer := value
-            c.strcpy(State\line "")
-            return: menuOpen\show(p "CALC_RESULT")
     toolRow:
         p :@Page
         index :int
@@ -2234,6 +2267,64 @@ NcWindow:
             if: index < p\slot + n
                 return: -1
             return: index - n + 1
+    applicationIcon:
+        p :@Page
+        i :int
+        line :@char
+        draw:
+            # Skip the actual row number even for catalogues exceeding 999 items.
+            start :size_t c.strspn(line " ")
+            start := start + c.strspn(line + start "0123456789") + 1U
+            offset :int (cast: (int) start)
+            if: offset + 2 > p\w
+                return
+            iconAt\draw(p (i - p\slot) (p\y + 1 + i - p\top) (p\x + offset))
+    iconAt:
+        p :@Page
+        n :int
+        y :int
+        x :int
+        draw:
+            path :@char CommanderTools\entry\path(p\provider n)
+            key :@char CommanderTools\entry\icon(p\provider n)
+            if: c.nc_app_icon(y x 2 path key) = 0
+                count :size_t 0U
+                image :@char CommanderTools\installed\png(p\provider n @count)
+                c.nc_app_png(image count)
+                c.free(image)
+    applicationCard:
+        p :@Page
+        return: int
+        draw:
+            n :int p\appCard - 1
+            line :[1024]char
+            name :@char CommanderTools\entry\label(p\provider n)
+            if: c.nc_app_graphics && p\w >= 8
+                c.snprintf(@line[0] 1024U "    %s" name)
+                NcConsole\line\put(p\y + 1 p\x p\w 41 @line[0])
+                iconAt\draw(p n (p\y + 1) (p\x + 1))
+            else:
+                NcConsole\line\put(p\y + 1 p\x p\w 41 name)
+            if: p\h >= 4
+                NcConsole\line\put(p\y + 2 p\x p\w 40 CommanderTools\entry\file(p\provider n))
+            if: p\h >= 5
+                NcConsole\line\put(p\y + 3 p\x p\w 40 CommanderTools\entry\path(p\provider n))
+            if: p\h >= 6 && c.nc_app_graphics = 0
+                NcConsole\line\put(p\y + 4 p\x p\w 40 CommanderTools\entry\icon(p\provider n))
+            hint :@char "Esc Назад"
+            if: CommanderTools\shortcut\available(p\provider n)
+                hint := "Enter Запустить   Esc Назад"
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 4 hint)
+            return: 1
+        confirm:
+            n :int p\appCard - 1
+            if: CommanderTools\shortcut\available(p\provider n) = 0
+                State\note := "Запуск недоступен"
+                return: 1
+            p\appCard := 0
+            if: CommanderTools\shortcut\launch(p\provider n) = 0
+                State\note := "Не удалось открыть приложение. Обновите список."
+            return: 1
     representation:
         p :@Page
         i :int
@@ -2267,6 +2358,8 @@ NcWindow:
                 return: c.snprintf(out 512U "%3d  %s" (i + 1) label\text(row))
             n :int i - p\slot
             name :@char CommanderTools\entry\label(p\provider n)
+            if: c.nc_app_graphics
+                return: c.snprintf(out 512U "%3d    %s" (i + 1) name)
             icon :@char CommanderTools\entry\icon(p\provider n)
             if: icon[0] = 0
                 return: c.snprintf(out 512U "%3d  %s" (i + 1) name)
@@ -2528,28 +2621,15 @@ NcWindow:
             if: c.strcmp(key "SSH") = 0
                 listing\close(p)
                 return: sshMenu\open()
-            if: c.strcmp(key "CONTINUE") = 0 || c.strcmp(key "CORRECT") = 0
-                if: p\answer = 0 || p\formula = 0
-                    return: 0
-                if: c.strcmp(key "CONTINUE") = 0
-                    c.strcpy(State\line p\answer)
-                else:
-                    c.strcpy(State\line p\formula)
-                State\inputMode := 10
-                return: 1
             items :@KernelLmx MixaTools\tools\entries(State\arena State\menus)
             row :@KernelLmx data\item(items key)
             if: row = 0
                 return: 0
             action :int MixaTools\item\action(State\arena row)
-            if: action = 1 && c.strcmp(key "APPS") = 0
-                return: provider\applications(p)
             if: action = 2
-                State\inputMode := 10
-                c.strcpy(State\line "")
-                return: 1
+                return: NcCalculator\panel\open(p)
             if: action = 3
-                # Only the explicit Tools choice may start a separate app.
+                # Only the explicit Applications choice may start a separate app.
                 # Navigating history calls provider\player directly.
                 if: CommanderTools\backend\audio() = 0 && c.NC_EXTERNAL_PLAYER
                     exe :@char install.application\find("player")
@@ -2643,10 +2723,10 @@ NcWindow:
             if: c.nc_drives && c.strcmp(key "PTYCAT") = 0
                 return: "Терминал · cmd.exe"
             if: NcConsole\device\width() < 70
-                if: c.strcmp(key "PICKCOMMANDS") = 0
+                if: c.strcmp(key "COMMANDS") = 0
                     return: "Cmd"
-                if: c.strcmp(key "TERMINALS") = 0
-                    return: "Terms"
+                if: c.strcmp(key "APPS") = 0
+                    return: "Apps"
                 if: c.strcmp(key "OPTIONS") = 0
                     return: "Opts"
             if: State\stacked
@@ -3274,6 +3354,8 @@ NcWindow:
                 return: NcDatabase.view\paint(p selected)
             if: p\chat
                 return: chat\paint(p)
+            if: p\mode = 14
+                return: NcCalculator.panel\draw(p)
             if: p\mode = 13
                 NcRemoteTerm.view\paint(p\x p\y p\w p\h (p = side\get(State\side)))
                 return: 1
@@ -3296,20 +3378,20 @@ NcWindow:
             title :@char NcDirectory\location\base(p\folder)
             if: p\menu != 0 || p\mode != 0
                 title := p\caption
-            resultTitle :[256]char
-            if: p\answer != 0 && p\menu != 0 && p\menu = data\payload(State\menus "CALC_RESULT")
-                c.snprintf(@resultTitle[0] 256U "%s  %s" title p\answer)
-                title := @resultTitle[0]
-            if: p\mode >= 11
+            if: p\mode >= 11 && p\mode <= 13
                 NcConsole\line\put(p\y p\x p\w selected title)
             else:
                 trailPage\remember(p)
                 heading\paint(p title selected)
+            if: p\mode = 2 && p\appCard
+                return: applicationCard\draw(p)
+            if: NcFileList\view\enabled(p)
+                return: NcFileList\panel\draw(p selected)
             i :int p\top
             buf :[4128]char
             while: i < p\count && i - p\top < p\h - 2
                 style :int 0
-                if: p\mode = 1 || p\mode >= 11
+                if: p\mode = 1 || (p\mode >= 11 && p\mode <= 13)
                     if: p\mode = 1
                         terminalRow\paint(i @buf[0])
                     else:
@@ -3334,6 +3416,8 @@ NcWindow:
                 if: selected && i = p\focus
                     style := 1
                 NcConsole\line\put(p\y + 1 + i - p\top p\x p\w (40 + style) @buf[0])
+                if: c.nc_app_graphics && p\mode = 2 && toolRow\menu(p i) < 0
+                    applicationIcon\draw(p i @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
             count :int CmdMarks\list\count((p = State\right))
@@ -3395,10 +3479,13 @@ NcWindow:
         hitY :int
         return: int
         draw:
-            amount :int 7
+            amount :int 0
+            while: amount < 256 && rows\at(bar amount) != 0
+                amount += 1
+            if: amount = 0
+                return: 0
             line :int 0
             if: bottom
-                amount := 10
                 line := NcConsole\device\height() - 1 - State\stacked
             cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
             lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
@@ -3524,8 +3611,6 @@ NcWindow:
                     NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Tab All   Esc Cancel")
                 if: State\inputMode = 13
                     NcRemoteTerm.menu\paint(prompt + 1 w h)
-                if: State\inputMode = 10
-                    NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
                 if: NcKeyPanel\control\available() && State\shown && State\inputMode != 13
                     NcConsole\line\put(prompt + 1 (w - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             if: State\machineJob && State\phase = 2
@@ -3550,6 +3635,9 @@ NcWindow:
                     NcConsole\cursor\finish(-1 0)
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
+                return: 1
+            if: State\popup = 0 && State\shown && State\inputMode = 0 && focused\mode = 14
+                NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             if: State\popup = 0 && State\shown && focused\mode = 13
                 NcConsole\cursor\finish(NcRemoteTerm\State\caretY NcRemoteTerm\State\caretX)
@@ -3794,12 +3882,6 @@ NcWindow:
             State\popup := 1
             return: 1
         choose:
-            if: c.strcmp(key "LEFTFILES") = 0 || c.strcmp(key "RIGHTFILES") = 0
-                State\side := (c.strcmp(key "RIGHTFILES") = 0)
-                return: menuOpen\show(side\get(State\side) "FILES")
-            if: c.strcmp(key "LEFTCOMMANDS") = 0 || c.strcmp(key "RIGHTCOMMANDS") = 0
-                State\side := (c.strcmp(key "RIGHTCOMMANDS") = 0)
-                return: menuOpen\show(side\get(State\side) "COMMANDS")
             if: c.strcmp(key "SHARED") = 0
                 State\shown := 1
                 State\popup := 3
@@ -3850,9 +3932,12 @@ NcWindow:
         choose:
             peerPage :@Page side\get(1 - State\side)
             if: key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
-                if: p\mode >= 11 || (peerPage\mode >= 11 && (key[1] = '5' || key[1] = '6'))
+                if: p\mode = 14 || (peerPage\mode = 14 && (key[1] = '5' || key[1] = '6'))
+                    State\note := "Select a file panel"
+                    return: 1
+                if: (p\mode >= 11 && p\mode <= 13) || (peerPage\mode >= 11 && peerPage\mode <= 13 && (key[1] = '5' || key[1] = '6'))
                     return: NcMachine.action\start(p (key[1] - '0'))
-            if: p\mode >= 11
+            if: p\mode >= 11 && p\mode <= 13
                 State\note := "Esc returns to local files"
                 return: 1
             if: p\mode = 1 && c.strcmp(key "F9") = 0
@@ -3864,6 +3949,11 @@ NcWindow:
                 return: 1
             if: shared\choose(key)
                 return: 1
+            if: c.strcmp(key "APPS") = 0
+                State\shown := 1
+                return: provider\applications(p)
+            if: c.strcmp(key "BROWSE") = 0
+                return: listing\close(p)
             if: (p\mode = 7 || p\mode = 9 || p\mode = 10) && key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
                 State\note := "Return to the directory with Esc"
                 return: 1
@@ -3939,8 +4029,6 @@ NcWindow:
                 return: files\prepare(p 8)
             if: c.strcmp(key "FIND") = 0
                 return: namePrompt\show(p 0)
-            if: c.strcmp(key "BROWSE") = 0
-                return: listing\close(p)
             if: c.strcmp(key "ROOT") = 0
                 return: directory\change(p "/")
             if: c.strcmp(key "REFRESH") = 0
@@ -3957,7 +4045,7 @@ NcWindow:
         p :@Page
         return: int
         open:
-            if: p\mode >= 11
+            if: p\mode >= 11 && p\mode <= 13
                 return: NcMachine.panel\enter(p)
             if: p\mode = 8
                 State\note := "ZIP list only   Esc Back"
@@ -3975,9 +4063,7 @@ NcWindow:
             if: p\menu != 0
                 at :int toolRow\menu(p p\focus)
                 if: at < 0
-                    index :int p\focus - p\slot
-                    c.snprintf(State\details 1024U "%s   %s   %s" CommanderTools\entry\label(p\provider index) CommanderTools\entry\file(p\provider index) CommanderTools\entry\icon(p\provider index))
-                    State\note := State\details
+                    p\appCard := p\focus - p\slot + 1
                     return: 1
                 row :@KernelLmx rows\at(p\menu at)
                 return: action\choose(p literal\read(row "key"))
@@ -4014,10 +4100,14 @@ NcWindow:
                         return: NcDatabase.mouse\select(p x y)
                     if: p = State\reader || p\chat || p\mode = 13
                         return: 1
+                    if: p\mode = 14
+                        return: NcCalculator.mouse\click(p x y)
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
                         return: 1
                     n :int y - p\y - 1 + p\top
+                    if: NcFileList\view\enabled(p)
+                        n := NcFileList\hit\index(p x y)
                     if: n >= p\top && n < p\count && y < p\y + p\h - 1
                         if: n = p\focus
                             return: entry\open(p)
@@ -4046,6 +4136,15 @@ NcWindow:
             if: k = 0
                 return: 1
             State\note := 0
+            card :@Page side\get(State\side)
+            if: card\mode = 2 && card\appCard && k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
+                if: k = 13 && State\line[0] = 0
+                    return: applicationCard\confirm(card)
+                card\appCard := 0
+                if: k = 27 || k = 1202
+                    return: 1
+            if: k = 1202 && trailClick\follow()
+                return: 1
             if: k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
                 if: NcPair\State\kind != 0
                     if: k != 1010
@@ -4130,7 +4229,10 @@ NcWindow:
                     return: chatKey\press(current k)
                 if: k = 1397 && current\mode != 13 && peer\mode != 13 && peer\terminalId = 0
                     return: chatPanel\show(peer current)
-            if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11
+                if: current\mode = 14 && State\reader = 0
+                    if: NcCalculator.key\handle(current k)
+                        return: 1
+            if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11 && current\mode <= 13
                 if: NcMachine.keys\press(current k)
                     return: 1
             if: State\shown && State\popup != 2 && State\inputMode = 0 && State\reader = 0 && (k = 7 || k = 14 || k = 16)
@@ -4165,8 +4267,6 @@ NcWindow:
                     owner :@Page side\get(State\side)
                     if: typed = 13
                         return: NcMachine.terminal\attach(owner)
-                    if: typed = 10
-                        return: provider\result(owner)
                     if: owner\mode = 12 && typed >= 5 && typed <= 7
                         if: c.strlen(State\line) = 0U
                             return: 1
@@ -4281,6 +4381,12 @@ NcWindow:
                 return: shift\move(p k - 1196)
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
+            if: (k = 1107 || k = 1108) && NcFileList\view\enabled(p) && NcFileList\view\columns(p) = 2
+                step :int NcFileList\view\rows(p)
+                if: k = 1107
+                    step := 0 - step
+                p\focus += step
+                return: shift\move(p 9)
             if: k = 27
                 if: c.strlen(State\line) != 0U
                     c.strcpy(State\line "")
@@ -4296,8 +4402,7 @@ NcWindow:
                         return: script\run(p name)
                 return: entry\open(p)
             if: k = 1421
-                State\shown := 1
-                return: menuOpen\show(p "TOOLS")
+                return: action\choose(p "APPS")
             if: k >= 1001 && k <= 1010
                 row :@KernelLmx rows\at(State\bottom (k - 1001))
                 return: action\choose(p literal\read(row "key"))
@@ -4646,8 +4751,7 @@ NcWindow:
             l :@Page (cast: (@Page) State\left)
             NcEmbed\owner\close(l\sample)
             provider\close(l)
-            c.free(l\formula)
-            c.free(l\answer)
+            NcCalculator.panel\close(l)
             c.free(l\lastRead)
             NcDbEditor.control\release()
             NcTable.life\close(l)
@@ -4661,8 +4765,7 @@ NcWindow:
             provider\close(r)
             NcAudioCuts.session\reset()
             playback\release()
-            c.free(r\formula)
-            c.free(r\answer)
+            NcCalculator.panel\close(r)
             c.free(r\lastRead)
             NcTable.life\close(r)
             NcDatabase.panel\close(r)

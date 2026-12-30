@@ -15,7 +15,7 @@ def window_check(e, root):
     app, child = session.app, session.targets['0/0.2']
     assert app.page.items[0].payload['book']['chapter'] == '11'
     assert app.page.items[1].kind == 'buttons' and len(state['rows'][2]['buttons']) == 10
-    assert len(state['rows'][0]['buttons']) == 7
+    assert len(state['rows'][0]['buttons']) == 6
     assert [x['height'] for x in state['styles'].values()] == ['20', '16', '18']
     duplicate = doc.external(e, (doc.DRAFT / 'layout.lmx').read_bytes())
     assert duplicate.items[1].kind == 'workspace'
@@ -133,7 +133,7 @@ def tools(e, root):
     assert app.upper == app.menus['F9'][1] and all(t.at == 0 for t in app.trails)
     raw = (doc.DRAFT / 'menus.lmx').read_bytes()
     try:
-        e.tools(raw.replace(b'action: "audio"', b'action: "unknown"'), app.menus['TOOLS'][1])
+        e.tools(raw.replace(b'action: "audio"', b'action: "unknown"'), app.menus['APPS'][1])
     except ValueError:
         pass
     else:
@@ -151,9 +151,11 @@ def tools(e, root):
             turn('TAB')
         other = app.pages[1-side]
         assert turn('F9')['full'] == 1
-        assert not choose('TOOLS')['full'] and app.side == side
         with patch('manager.applications', return_value=apps):
-            panel = choose('APPS')['panels'][side]
+            launched = choose('APPS')
+            assert not launched['full'] and app.side == side
+            panel = launched['panels'][side]
+            assert not any(item.key == 'APPS' for item in app.page.items)
         assert any(item.get('icon') == sample for item in panel['rows'])
         choose('desktop:demo.desktop')
         assert app.page.title == 'Пример' and 'never-run' not in str(app.page.raw)
@@ -174,14 +176,14 @@ def tools(e, root):
         choose('CORRECT')
         assert app.page.editor.text == '0.3+2'
         app.visit(0)
-        turn('TOOLS')
+        turn('APPS')
         assert choose('PLAYER')['panels'][side]['media'] == 'FOLDER'
         session.update(dict(path='0', tracks=['1.mp3', '2.MP3'], folder='Папка'))
         assert app.page.current.payload == 'TRACK-0'
         assert turn('DOWN')['panels'][side]['media'] == 'TRACK-1'
         assert app.pages[1-side] is other
         app.visit(0)
-    print('Tools, two sides, launcher icons, calculator continuation and audio directory OK')
+    print('Applications, two sides, launcher icons, calculator continuation and audio directory OK')
 
 
 def screens(e, root):
@@ -200,15 +202,15 @@ def screens(e, root):
     for w,h in [(900,500), (500,900), (500,500)]:
         rows = state(w,h)
         ws = rows[1]['child']
-        assert len(rows[0]['buttons']) == 7 and len(rows[2]['buttons']) == 10
+        assert len(rows[0]['buttons']) == 6 and len(rows[2]['buttons']) == 10
         assert rows[2]['leading'] == int(h > w) and rows[0]['leading'] == 0
         assert rows[2]['columns'] == (5 if h > w else 10)
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
         assert session.targets['0/0.2'].side == 0 and app.trail.at == 2
-    assert turn('PICKFILES')['full'] == 1
-    assert turn('RIGHTFILES')['active'] == 1 and not app.full and app.page.title == 'Файлы'
-    assert turn('PICKCOMMANDS')['full'] == 1
-    assert turn('LEFTCOMMANDS')['active'] == 0 and not app.full and app.page.title == 'Команды'
+    turn('RIGHTMENU')
+    assert turn('FILES')['active'] == 1 and not app.full and app.page.title == 'Файлы'
+    turn('LEFTMENU')
+    assert turn('COMMANDS')['active'] == 0 and not app.full and app.page.title == 'Команды'
     for side in (0,1):
         turn(('LEFTMENU','RIGHTMENU')[side])
         ws = turn('APPS')

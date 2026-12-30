@@ -15,7 +15,7 @@ ThemeCheck:
                 PseudoTerminal.style\lacks("\033[48;2;0;170;170;38;2;85;255;255m")
     menu:
         options:
-            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\033[B\r" "О программе / About")
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\r" "О программе / About")
             check.line\has(0 "Настройки")
             check.line\lacks(0 "Left.txt")
             check.line\lacks(0 "Right.txt")

@@ -128,7 +128,7 @@ class Engine:
         # Native-only menu items may omit action. A supplied action still
         # has to be recognised by MixaTools, even outside the Canvas subset.
         if 0 in actions:
-            menu = next(row for row in decode(self, raw)['item'] if row['key'] == 'TOOLS')
+            menu = next(row for row in decode(self, raw)['item'] if row['key'] == 'APPS')
             if any(i == 0 and 'action' in row for i, row in zip(actions, menu['payload']['item'])):
                 raise ValueError('Некорректная привязка Tools')
         return {key: kinds[i] for (key, _), i in zip(entries, actions) if 0 < i < len(kinds)}

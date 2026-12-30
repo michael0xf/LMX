@@ -8,7 +8,7 @@ HTML = COMMANDER.parents[2] / 'html'
 
 # Keep existing public fragment names even where they differ from menu keys.
 FRAGMENTS = {
-    'APPS': 'applications', 'CALC': 'calculator', 'ARCHIVE': 'archives',
+    'BROWSE': 'applications', 'CALC': 'calculator', 'ARCHIVE': 'archives',
     'JOBS': 'processes', 'DATABASES': 'database', 'XML_TREE': 'xml',
     'BYTE_DIFF': 'bytes', 'PHOTO_BATCH': 'photos', 'JSON_TREE': 'json',
     'TRACK_GPS': 'gps', 'EDIT_AUDIO': 'audio', 'MAKE_PDF': 'pdf',
@@ -19,9 +19,12 @@ FRAGMENTS = {
 class HelpTest(unittest.TestCase):
     def test_tools(self):
         menu = (COMMANDER / 'menus.lmx').read_text(encoding='utf-8')
-        tools = menu.split('        key: "TOOLS"\n', 1)[1].split('\n    item:', 1)[0]
+        tools = menu.split('\n        key: "APPS"\n', 1)[1].split('\n    item:', 1)[0]
         keys = re.findall(r'^ {16}key: "([^"]+)"', tools, re.M)
-        self.assertIn('APPS', keys)
+        self.assertNotIn('APPS', keys)
+        self.assertNotIn('key: "TOOLS"', menu)
+        self.assertEqual(keys.pop(), 'DESKTOP')
+        self.assertIn('BROWSE', keys)
         self.assertEqual(len(keys), len(set(keys)))
         expected = {FRAGMENTS.get(key, key.lower().replace('_', '-')) for key in keys}
         self.assertEqual(len(keys), len(expected))

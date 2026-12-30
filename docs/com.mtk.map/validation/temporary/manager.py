@@ -285,7 +285,7 @@ class Manager:
         raw_menu = (doc.DRAFT / 'menus.lmx').read_bytes()
         data_menu = doc.decode(engine, raw_menu)
         self.menus = {i['key']: (i['caption'], doc.buttons(i)) for i in data_menu['item']}
-        self.modules = engine.tools(raw_menu, self.menus['TOOLS'][1])
+        self.modules = engine.tools(raw_menu, self.menus['APPS'][1])
         self.independent_keys = set(data_menu['full'].split())
         if self.root:
             for slot in (0, 1):
@@ -1011,14 +1011,7 @@ class Manager:
                 return
             if self.full and key in ('TAB', 'SWAP'):
                 return
-            if key in ('LEFTFILES', 'RIGHTFILES', 'LEFTCOMMANDS', 'RIGHTCOMMANDS'):
-                self.full = 0
-                self.side = int(key.startswith('RIGHT'))
-                kind = 'FILES' if key.endswith('FILES') else 'COMMANDS'
-                self.pending = self.menus[kind][0]
-                self.menu(kind)
-                return
-            if key == 'TOOLS':
+            if key in ('APPS', 'FILES', 'COMMANDS'):
                 # Leave the independent F9 trail. The caller's side owns both
                 # the tools list and any documents launched from it.
                 self.side = self.target(4)

@@ -1,0 +1,121 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<port_eval.h>"
+
+NcEval:
+    import: @layout
+    storage:
+        p :@NcWindow.Page
+        return: @c.NcVars
+        get:
+            if: p\calcVars = 0
+                p\calcVars := (cast: (@char) c.nc_var_load(p = NcWindow\State\right))
+            return: (cast: (@c.NcVars) p\calcVars)
+    variables:
+        p :@NcWindow.Page
+        return: @char
+        show:
+            v :@c.NcVars storage\get(p)
+            if: v = 0
+                return: 0
+            return: c.nc_var_list(v)
+        clear:
+            v :@c.NcVars storage\get(p)
+            if: v != 0
+                c.nc_var_clear(v)
+            return: 0
+        close:
+            c.free(p\calcVars)
+            p\calcVars := 0
+            return: 0
+    # Use the same structural fields as the IDE. A top-level assignment to
+    # a named atom updates that place only after a successful return.
+    target:
+        arena :@KernelArena
+        text :@char
+        name :@char
+        return: int
+        read:
+            doc :@P0Document Reader\arena_source_count\read(arena text c.strlen(text))
+            declaration :int 0
+            if: doc != 0 && doc\code = 0 && doc\root != 0 && length(doc\root) > 0U
+                slots :@@ (cast: (@@) doc\root\storage)
+                ask :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots @ask)
+                if: ask\kind = Printer\field\record
+                    declaration := 1
+                if: ask\kind = Printer\field\frame && Printer\arena_name_word\equals(arena ask\name ":=")
+                    node :@KernelLmx (cast: (@KernelLmx) slots[0])
+                    if: node != 0 && length(node) = 2U
+                        Graph\cell_asked\fill(arena (cast: (@@) node\storage) @ask)
+                        if: ask\kind = Printer\field\atom
+                            declaration := 2
+                if: declaration && ask\name != 0
+                    if: length(ask\name) >= 128U
+                        declaration := -1
+                    else:
+                        c.snprintf(name 128U "%.*s" (cast: (int) length(ask\name)) (cast: (@char) ask\name\storage))
+            Document\document\close(doc)
+            return: declaration
+    line:
+        p :@NcWindow.Page
+        text :@char
+        out :@char
+        return: int
+        run:
+            c.strcpy(out "Недостаточно памяти")
+            v :@c.NcVars storage\get(p)
+            if: v = 0
+                return: 1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 1
+            status :int 1
+            if: Types\arena_to_int\start(arena) = 0
+                name :[128]char
+                name[0] := 0
+                kind :int target\read(arena text @name[0])
+                source :@char 0
+                if: kind >= 0
+                    source := c.nc_eval_source(v (cast: (@char) c.nc_calculator_doc) text @name[0] (kind = 1))
+                if: source = 0
+                    c.strcpy(out "Нельзя сохранить переменную")
+                else:
+                    status := expression\eval(arena source out v @name[0] p\calcRound)
+                    c.free(source)
+            Arena\arena\release(arena)
+            return: status
+    expression:
+        arena :@KernelArena
+        source :@char
+        out :@char
+        vars :@c.NcVars
+        key :@char
+        places :int
+        return: int
+        eval:
+            refusal :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source c.strlen(source) @refusal)
+            if: root = 0
+                c.strcpy(out "Ошибка выражения LMX")
+                if: refusal != 0
+                    c.snprintf(out 4096U "%s" refusal\message)
+                    Document\document\close(refusal)
+                return: 1
+            result :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: result = 0
+                return: 1
+            Memory\destination_value_count\fill(result 0 sizeof(StaticValue))
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena root root 0 result @rule)
+            if: flow != Interpreter\flows\returned
+                if: rule = 0
+                    rule := "Error"
+                c.snprintf(out 4096U "%s" rule)
+                Memory\address\free(result\rule)
+                return: 1
+            if: c.nc_eval_print(vars key places out result\floating result\negative result\magnitude result\exponent result\floated) != 0
+                c.strcpy(out "Нет конечного результата")
+                return: 1
+            return: 0

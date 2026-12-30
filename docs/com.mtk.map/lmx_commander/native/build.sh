@@ -90,9 +90,10 @@ elif [ "${LMX_NO_AUDIO:-0}" = 1 ]; then
     mv "$dir/src/modules/window.new" "$dir/src/modules/window.lm2"
 fi
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
-for name in layout menus example; do
+for name in layout menus example calculator; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
     asset="$docs/$name.lmx"
+    if [ "$name" = calculator ]; then asset="$here/calculator.lmx"; fi
     if [ "$name" = menus ] && [ "${NC_SDL:-0}" != 1 ]; then
         # A terminal has no pixel surface. Omit the whole window-only item.
         awk '

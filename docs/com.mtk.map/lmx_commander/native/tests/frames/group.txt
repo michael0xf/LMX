@@ -1,20 +1,20 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left            Files           Commands        Applications    Options         Right
 >
-a > tree > /demo/Left > Выделения               /demo/Right
-  1 /..                                           1 /..
-  2 *tree                                         2 *other
-  3  single
-
-
+/demo/Left > Выделения                          /demo/Right
+         Name          │         Name                    Name          │         Name
+/..                    │                        /..                    │
+*tree                  │                        *other                 │
+ single                │                                               │
+                       │                                               │
 Group  COPY
 1/3  +/demo/Left/tree
 /demo/Right
-Y Confirm   Up/Down Inspect   Esc Cancel
-
-
-
-
-
-
-2 selected   Alt+M List                         1 selected   Alt+M List
+Y Confirm   Esc Cancel   Up/Down Inspect
+                       │                                               │
+                       │                                               │
+                       │                                               │
+                       │                                               │
+                       │                                               │
+ single       agent agent  5 B  30-12-26 01:11   other        agent agent  5 B  30-12-26 01:11
+     2 selected  Alt+M   5 bytes in 1 file           1 selected  Alt+M   5 bytes in 1 file
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

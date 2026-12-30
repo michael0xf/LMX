@@ -1,3 +1,5 @@
+include: "<string.h>"
+
 NestedCheck:
     start:
         return: int
@@ -17,8 +19,14 @@ NestedCheck:
             check.line\lacks(0 "Фотографии")
             check.line\has(0 "Right.txt")
             check.screen\step("\r" "[exit 0]")
-            if: PseudoTerminal.exact\has("Микс") = 0
+            # The right-hand list has a column divider even on empty rows.
+            # Check only the complete 66-column command output on the left.
+            row :[32769]char
+            ScreenRows.prefix\read(19 66 @row[0])
+            if: c.strncmp(@row[0] "Микс" c.strlen("Микс")) != 0 || c.strspn(@row[c.strlen("Микс")] " ") != 62U
                 PseudoTerminal.failure\report("No separate line of command output" "Микс")
+            ScreenRows.line\starts(18 "echo Микс")
+            ScreenRows.line\starts(20 "[exit 0]")
             check.screen\step("\033" "Enter Focus")
             check.screen\step("\002" "Меню пользователя")
             check.screen\step("\006" "[exit 0]")

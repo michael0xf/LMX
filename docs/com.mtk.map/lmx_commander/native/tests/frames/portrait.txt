@@ -1,30 +1,30 @@
-Top     Files   Cmd     Terms   Tools   Opts    Bottom
+Top      Files    Cmd       Apps     Opts     Bottom
 >
-/demo/Left > Tools
-  1 /..
-  2 /Входящие
-  3  заказ.lmx
-
-
-
-
-
-
-
-
- 2 / 3  LMX Commander  Alt+B Bookmark  Alt+T
+/demo/Left > Приложения
+            Name            │           Name
+/..                         │
+/Входящие                   │
+ заказ.lmx                  │
+                            │
+                            │
+                            │
+                            │
+                            │
+                            │
+ Входящие           agent agent  Folder  30-12-26 01:11
+               2 / 3   21 bytes in 1 file
 /demo/Right
-  1 /..
-  2  reply.lmx
-
-
-
-
-
-
-
-
-
- 1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
+            Name            │           Name
+/..                         │
+ reply.lmx                  │
+                            │
+                            │
+                            │
+                            │
+                            │
+                            │
+                            │
+ ..                 agent agent  Folder  30-12-26 01:11
+               1 / 2   0 bytes in 1 file
      1 Help    2 Menu    3 View    4 Edit    5 Copy
 6 RenMov  7 MkDir   8 Delete  9 PullDn  10 Quit

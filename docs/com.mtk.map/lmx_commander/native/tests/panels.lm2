@@ -50,7 +50,7 @@ Panels:
             if: c.getcwd(@home[5] 4091U) = 0
                 c.perror("CHECK_WORK")
                 return: 0
-            env :@@char (cast: (@@char) c.calloc((8U + (cast: (size_t) count)) sizeof(@)))
+            env :@@char (cast: (@@char) c.calloc((9U + (cast: (size_t) count)) sizeof(@)))
             if: env = 0
                 return: 0
             env[0] := @home[0]
@@ -64,6 +64,13 @@ Panels:
             while: i < count
                 env[7 + i] := items[i]
                 i += 1
+            # Keep End on the same built-in command across test hosts.
+            # An explicit launcher fixture takes precedence over this default.
+            i := 0
+            while: i < count && c.strncmp(items[i] "LMX_APPLICATIONS=" 17U) != 0
+                i += 1
+            if: i = count
+                env[7 + count] := "LMX_APPLICATIONS="
             pid :int PseudoTerminal.child\connect(exe env)
             if: pid < 0
                 PseudoTerminal.failure\report("Cannot start Commander, check the absolute path CHECK_EXE" c.strerror(c.errno))

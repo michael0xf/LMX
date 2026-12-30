@@ -39,7 +39,7 @@ printf '[Desktop Entry]\nType=Application\nName=\300\200\n' > apps/utf8.desktop
 cp apps/edit.desktop outside.desktop
 ln -s ../outside.desktop apps/alias.desktop
 mkfifo apps/pipe.desktop
-# One-pixel PNG and the four desktop launchers of the Tools fixture.
+# One-pixel PNG and the four desktop launchers of the Applications fixture.
 mkdir -p launchers theme/32x32/apps invalid/32x32/apps escape/32x32/apps
 printf '\211\120\116\107\015\012\032\012\000\000\000\015\111\110\104\122\000\000\000\001\000\000\000\001\010\004\000\000\000\265\034\014\002\000\000\000\013\111\104\101\124\170\332\143\144\370\017\000\001\005\001\001\047\030\343\146\000\000\000\000\111\105\116\104\256\102\140\202' > theme/32x32/apps/demo.png
 cp theme/32x32/apps/demo.png invalid/32x32/apps/demo.png
@@ -67,6 +67,21 @@ LC_ALL=C write_silence 230 >tracks/2.mp3
 LC_ALL=C write_silence 39 >tracks/10.MP3
 cp tracks/2.mp3 tracks/sub/other.mp3
 ln -s sub/other.mp3 tracks/link.mp3
-./bin/lmx
+# User entries take precedence over system entries. A hidden override
+# must not reveal the lower-priority entry when both roots are searched.
+mkdir -p user/applications user/icons/hicolor/32x32/apps system/applications/sub system/pixmaps
+mkdir -p Bundles/Utilities/Sample.app/Contents/Nested.app/Contents Bundles/Fake.app
+touch Bundles/Utilities/Sample.app/Contents/Info.plist Bundles/Utilities/Sample.app/Contents/Nested.app/Contents/Info.plist
+ln -s Utilities/Sample.app Bundles/Alias.app
+cp launchers/demo.desktop user/applications/demo.desktop
+cp launchers/hidden.desktop user/applications/hidden.desktop
+cp apps/edit.desktop system/applications/hidden.desktop
+cp apps/edit.desktop system/applications/demo.desktop
+cp apps/edit.desktop system/applications/sub/extra.desktop
+printf 'Icon=extra.png\n' >> system/applications/sub/extra.desktop
+cp theme/32x32/apps/demo.png user/icons/hicolor/32x32/apps/
+cp theme/32x32/apps/demo.png system/pixmaps/extra.png
+ln -s sub system/applications/alias
+HOME=$work XDG_DATA_HOME=$work/user XDG_DATA_DIRS="relative:$work/system:$work/system" ./bin/lmx
 cmp theme/32x32/apps/demo.png chosen.png
 test ! -e ran

@@ -1,0 +1,99 @@
+include: "<string.h>"
+
+# Cell adaptation of ClearShell EditText and ButtonPanel, including the
+# layout / hit contract of mixa_buttons.lm2. All positions are absolute.
+# Pass a negative pointer column to paint, otherwise only test the hit.
+NcControls:
+    tile:
+        x :int
+        y :int
+        width :int
+        height :int
+        ink :int
+        label :@char
+        mouseX :int
+        mouseY :int
+        return: int
+        place:
+            if: width < 1 || height < 1
+                return: 0
+            if: mouseX >= 0
+                return: mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
+            offset :int (width - NcConsole.measure\length(label)) / 2
+            if: offset < 0
+                offset := 0
+            i :int 0
+            while: i < height
+                NcConsole.line\put(y + i x width ink "")
+                if: i = height / 2
+                    NcConsole.line\put(y + i x + offset width - offset ink label)
+                i += 1
+            return: 0
+    # The editor and the Commander's command line both use a UTF-8 byte
+    # suffix. Scroll in screen cells and never start on a continuation byte.
+    field:
+        text :@char
+        suffix :int
+        x :int
+        y :int
+        width :int
+        ink :int
+        mouseX :int
+        return: int
+        # Paint returns the absolute caret column. A click returns the new
+        # suffix, even if the label contains a double-width glyph.
+        place:
+            n :int (cast: (int) c.strlen(text))
+            if: suffix < 0 || suffix > n
+                suffix := 0
+            index :int n - suffix
+            caret :int NcConsole.measure\length(text) - NcConsole.measure\length(text + index)
+            first :@char text
+            if: caret >= width
+                skip :int caret - width + 1
+                used :int NcConsole.span\cells(@first text skip 0)
+                if: used < skip
+                    used := NcConsole.span\cells(@first text (skip + 1) 0)
+                caret -= used
+            if: mouseX < 0
+                NcConsole.line\put(y x width ink first)
+                return: x + caret
+            target :@char first
+            if: mouseX > x
+                NcConsole.span\cells(@target first (mouseX - x) 0)
+            return: (cast: (int) c.strlen(target))
+    # A wrapped label uses the same cell measurement as single-line fields.
+    # A negative x counts the clickable rows without repainting the frame.
+    paragraph:
+        text :@char
+        x :int
+        y :int
+        width :int
+        rows :int
+        ink :int
+        return: int
+        draw:
+            i :int 0
+            while: i < rows && text != 0 && text[0] != 0
+                rest :@char text
+                used :int NcConsole.span\cells(@rest text width 0)
+                if: rest = text
+                    break
+                # Prefer word boundaries for interpreter diagnostics. Long
+                # numeric results can still occupy the entire available row.
+                if: rest[0] != 0 && i + 1 < rows
+                    split :@char rest
+                    while: split != text && split[0] != ' '
+                        split -= 1
+                    if: split != text
+                        used -= NcConsole.measure\length(split) - NcConsole.measure\length(rest)
+                        rest := split + 1
+                if: x >= 0
+                    if: i + 1 = rows && rest[0] != 0 && width > 1
+                        NcConsole.line\put(y + i x (width - 1) ink text)
+                        NcConsole.line\put(y + i (x + width - 1) 1 ink "…")
+                    else:
+                        NcConsole.line\put(y + i x used ink text)
+                text := rest
+                i += 1
+            return: i

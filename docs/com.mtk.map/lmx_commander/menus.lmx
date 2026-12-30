@@ -7,7 +7,7 @@ document:
     terminalsKey: "Alt+T"
     toolsKey: "Alt+Y"
     terminalsTitle: "Терминалы и закладки"
-    full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS SHARED COLORS POINTER RESET"
+    full: "F9 OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS SHARED COLORS POINTER RESET"
     item:
         key: "SIDE"
         caption: "Панель"
@@ -16,59 +16,26 @@ document:
                 key: "BROWSE"
                 caption: "Каталог"
             item:
-                key: "FILES"
-                caption: "Файлы"
+                key: "ROOT"
+                caption: "Том и папки"
             item:
                 key: "TERMINALS"
-                caption: "Терминалы и закладки"
+                caption: "Терминалы и закладки   Alt+T"
+            item:
+                key: "TERMPANE"
+                caption: "Терминал   Ctrl+O"
             item:
                 key: "SORT"
-                caption: "Сортировка"
-            item:
-                key: "COMMANDS"
-                caption: "Команды"
+                caption: "Сортировка закладок"
             item:
                 key: "FIND"
                 caption: "Поиск имён"
             item:
-                key: "ROOT"
-                caption: "Том и папки"
-            item:
                 key: "MARKS"
-                caption: "Выделения"
-            item:
-                key: "APPS"
-                caption: "Значки приложений"
-            item:
-                key: "CALC"
-                caption: "Калькулятор"
-            item:
-                key: "PLAYER"
-                caption: "MP3-плеер"
-            item:
-                key: "NOTES"
-                caption: "Блокнот"
-            item:
-                key: "ARCHIVE"
-                caption: "Архивы ZIP"
-            item:
-                key: "CONTACTS"
-                caption: "Контакты"
-            item:
-                key: "NOTIFY"
-                caption: "Уведомления"
-            item:
-                key: "JOBS"
-                caption: "Процессы"
+                caption: "Выделения   Alt+M"
             item:
                 key: "REFRESH"
-                caption: "Обновить"
-            item:
-                key: "SAMPLE"
-                caption: "Вложенный документ"
-            item:
-                key: "TERMPANE"
-                caption: "Терминал   Ctrl+O"
+                caption: "Обновить   Ctrl+R"
     item:
         key: "F2"
         caption: "Меню пользователя"
@@ -81,16 +48,7 @@ document:
                 caption: "Вложенный документ"
             item:
                 key: "APPS"
-                caption: "Значки приложений"
-            item:
-                key: "CALC"
-                caption: "Калькулятор"
-            item:
-                key: "PLAYER"
-                caption: "MP3-плеер"
-            item:
-                key: "NOTES"
-                caption: "Блокнот"
+                caption: "Приложения   Alt+Y"
             item:
                 key: "BROWSE"
                 caption: "Каталог"
@@ -99,16 +57,10 @@ document:
                 caption: "Выделения"
             item:
                 key: "F3"
-                caption: "Просмотр"
+                caption: "Просмотр   F3"
             item:
                 key: "F4"
-                caption: "Правка строки"
-            item:
-                key: "FILES"
-                caption: "Файлы"
-            item:
-                key: "COMMANDS"
-                caption: "Команды"
+                caption: "Правка   F4"
             item:
                 key: "FIND"
                 caption: "Поиск имён"
@@ -118,31 +70,28 @@ document:
         payload:
             item:
                 key: "F3"
-                caption: "Просмотр"
+                caption: "Просмотр   F3"
             item:
                 key: "F4"
-                caption: "Правка строки"
+                caption: "Правка   F4"
             item:
                 key: "F5"
-                caption: "Копировать в другую панель"
+                caption: "Копировать   F5"
+            item:
+                key: "F6"
+                caption: "Переместить   F6"
+            item:
+                key: "F7"
+                caption: "Создать каталог   F7"
+            item:
+                key: "F8"
+                caption: "Удалить   F8"
             item:
                 key: "HERE"
                 caption: "Копировать сюда"
             item:
                 key: "MARKS"
-                caption: "Выделения и исключения"
-            item:
-                key: "F6"
-                caption: "Переместить"
-            item:
-                key: "F7"
-                caption: "Новый каталог"
-            item:
-                key: "F8"
-                caption: "Удалить"
-            item:
-                key: "FIND"
-                caption: "Поиск имён"
+                caption: "Выделения и исключения   Alt+M"
             item:
                 key: "ARCHIVE"
                 caption: "Архивы ZIP"
@@ -151,50 +100,41 @@ document:
                 caption: "Поделиться"
             item:
                 key: "REFRESH"
-                caption: "Обновить"
+                caption: "Обновить   Ctrl+R"
     item:
         key: "COMMANDS"
         caption: "Команды"
         payload:
             item:
-                key: "APPS"
-                caption: "Значки приложений"
-            item:
-                key: "CALC"
-                caption: "Калькулятор"
-            item:
-                key: "PLAYER"
-                caption: "MP3-плеер"
-            item:
-                key: "NOTES"
-                caption: "Блокнот"
-            item:
-                key: "CONTACTS"
-                caption: "Контакты"
-            item:
-                key: "SHARE"
-                caption: "Поделиться"
-            item:
-                key: "JOBS"
-                caption: "Процессы"
+                key: "FIND"
+                caption: "Поиск имён"
             item:
                 key: "HISTORY"
                 caption: "Команды терминала"
             item:
-                key: "NOTIFY"
-                caption: "Уведомления"
+                key: "TERMINALS"
+                caption: "Терминалы и закладки   Alt+T"
+            item:
+                key: "JOBS"
+                caption: "Процессы"
+            item:
+                key: "MARKS"
+                caption: "Выделения   Alt+M"
             item:
                 key: "PLANS"
                 caption: "Планы операций"
             item:
                 key: "F2"
-                caption: "Меню пользователя"
+                caption: "Меню пользователя   F2"
             item:
                 key: "SAMPLE"
                 caption: "Вложенный документ"
             item:
+                key: "DEVICE"
+                caption: "Устройство"
+            item:
                 key: "F1"
-                caption: "Справка"
+                caption: "Справка   F1"
     item:
         key: "OPTIONS"
         caption: "Настройки"
@@ -224,13 +164,12 @@ document:
                 key: "ABOUT"
                 caption: "О программе / About"
     item:
-        key: "TOOLS"
-        caption: "Tools"
+        key: "APPS"
+        caption: "Приложения"
         payload:
             item:
-                key: "APPS"
-                action: "menu"
-                caption: "Приложения"
+                key: "BROWSE"
+                caption: "📁  Файлы"
             item:
                 key: "CALC"
                 action: "calculate"
@@ -363,121 +302,6 @@ document:
                 key: "CHAT"
                 action: "chat"
                 caption: "Чат"
-    item:
-        key: "APPS"
-        caption: "Приложения"
-        payload:
-            item:
-                key: "BROWSE"
-                caption: "📁  Файлы"
-            item:
-                key: "CALC"
-                caption: "🧮  Калькулятор"
-            item:
-                key: "PLAYER"
-                caption: "🎧  MP3-плеер"
-            item:
-                key: "PAINT"
-                caption: "🎨  LMX Paint"
-            item:
-                key: "SSH"
-                caption: "SSH — Подключения"
-            item:
-                key: "MATH"
-                caption: "📈  LMX Math"
-            item:
-                key: "NOTES"
-                caption: "📝  Блокнот"
-            item:
-                key: "ARCHIVE"
-                caption: "🗄  Архивы"
-            item:
-                key: "JOBS"
-                caption: "🖥  Процессы"
-            item:
-                key: "F1"
-                caption: "❓  Справка"
-            item:
-                key: "IDE"
-                caption: "LMX IDE"
-            item:
-                key: "TABLES"
-                caption: "Таблицы"
-            item:
-                key: "QR"
-                caption: "QR-код"
-            item:
-                key: "RENAME_GROUP"
-                caption: "Переименование"
-            item:
-                key: "MAKE_PDF"
-                caption: "Собрать PDF"
-            item:
-                key: "EDIT_AUDIO"
-                caption: "Редактор звука"
-            item:
-                key: "TRACK_GPS"
-                caption: "GPS-треки"
-            item:
-                key: "DATABASES"
-                caption: "Базы данных"
-            item:
-                key: "CHAT"
-                caption: "Чат"
-            item:
-                key: "DUPLICATES"
-                caption: "Дубликаты"
-            item:
-                key: "MARKDOWN"
-                caption: "Markdown"
-            item:
-                key: "JSON_TREE"
-                caption: "Навигатор JSON"
-            item:
-                key: "PHOTO_BATCH"
-                caption: "Пакетная обработка фото"
-            item:
-                key: "TEXT_STATS"
-                caption: "Статистика текста"
-            item:
-                key: "XML_TREE"
-                caption: "Навигатор XML"
-            item:
-                key: "BYTE_DIFF"
-                caption: "Сравнение байтов"
-            item:
-                key: "CHECKSUMS"
-                caption: "Контрольные суммы"
-            item:
-                key: "JSON_LINES"
-                caption: "JSON Lines"
-            item:
-                key: "ZIP_CHECK"
-                caption: "Проверка ZIP"
-            item:
-                key: "HISTOGRAM"
-                caption: "Гистограмма байтов"
-            item:
-                key: "IMAGE_STATS"
-                caption: "Сведения об изображении"
-            item:
-                key: "BASE64"
-                caption: "Base64"
-            item:
-                key: "JSON_FORMAT"
-                caption: "Форматирование JSON"
-            item:
-                key: "LINE_ENDINGS"
-                caption: "Переносы строк"
-            item:
-                key: "URL_CODEC"
-                caption: "URL-кодирование"
-            item:
-                key: "HEX_DUMP"
-                caption: "Hex-дамп"
-            item:
-                key: "DEVICE"
-                caption: "📱  Устройство"
             item:
                 key: "DESKTOP"
                 caption: "Приложения компьютера"
@@ -629,43 +453,20 @@ document:
                 key: "LEFTMENU"
                 caption: "Left"
             item:
-                key: "PICKFILES"
+                key: "FILES"
                 caption: "Files"
             item:
-                key: "PICKCOMMANDS"
+                key: "COMMANDS"
                 caption: "Commands"
             item:
-                key: "TERMINALS"
-                caption: "Terminals"
-            item:
-                key: "TOOLS"
-                caption: "Tools"
+                key: "APPS"
+                caption: "Applications"
             item:
                 key: "OPTIONS"
                 caption: "Options"
             item:
                 key: "RIGHTMENU"
                 caption: "Right"
-    item:
-        key: "PICKFILES"
-        caption: "Файлы"
-        payload:
-            item:
-                key: "LEFTFILES"
-                caption: "Слева"
-            item:
-                key: "RIGHTFILES"
-                caption: "Справа"
-    item:
-        key: "PICKCOMMANDS"
-        caption: "Команды"
-        payload:
-            item:
-                key: "LEFTCOMMANDS"
-                caption: "Слева"
-            item:
-                key: "RIGHTCOMMANDS"
-                caption: "Справа"
     item:
         key: "SORT"
         caption: "Сортировка"

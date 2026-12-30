@@ -12,6 +12,23 @@ static inline void nc_key_frame(void) { nc_frame.keypad=1; }
 #define NC_NAV_MATCH 4
 #define NC_NAV_TOP 90
 #define NC_NAV_TAP 1540
+static inline int nc_nav_field(int role) {
+    return role==NC_NAV+5 || role==NC_NAV_HINT || role==NC_NAV_MISS ||
+           role==NC_NAV_OFF+5 || role==NC_NAV_FOCUS;
+}
+/* Query padding, text, and the empty part of a focused field may have
+   different roles. Use their actual contiguous cells after layout. */
+static inline int nc_nav_field_width(int x,int y,int *left) {
+    const NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || x>=f->cols || y>=f->rows) return 0;
+    const NcCell *row=f->cells+y*f->cols;
+    if (!nc_nav_field(row[x].role)) return 0;
+    int start=x,end=x+1;
+    while (start>0 && nc_nav_field(row[start-1].role)) --start;
+    while (end<f->cols && nc_nav_field(row[end].role)) ++end;
+    *left=start;
+    return end-start;
+}
 static inline int nc_nav_action(const char *id) {
     static const char *const names[]={"prev-page","half-page-up","find-up","search-all",
                                       "find-input","find-down","half-page-down","next-page"};
@@ -72,14 +89,17 @@ static inline void nc_nav_double(int x,int y,int w) {
 }
 /* The body and all its existing mouse handlers use y+1. Only the title
    is drawn one row higher to free a line for the document's header. */
-static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,int focus) {
+static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,int focus,int files) {
     NcFrame *f=&nc_frame;
     if (!f->failed && y>=rows && y<f->rows && x>=0 && w>0 && x+w<=f->cols) {
-        NcCell *row=f->cells+y*f->cols+x;
-        memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
+        if (rows>0) {
+            NcCell *row=f->cells+y*f->cols+x;
+            memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
+            nc_frame_line(y,x,w,40);
+        }
         if (f->paneCount<2 && height>0 && height<=f->rows-y)
             f->panes[f->paneCount++]=(NcPaneRect){x,y-rows,w,height+rows,active,
-                y+1,focus>=0 && focus<height-2?y+1+focus:-1};
+                y+1,focus>=0 && focus<height-2?y+1+focus:-1,files};
     }
 }
 #include "font.h"

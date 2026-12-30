@@ -10,14 +10,17 @@
 typedef struct { unsigned off; unsigned short len; unsigned char width, role, start;
 #if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned char attrs;
+    unsigned short appIcon;
     unsigned fg,bg;
 #endif
+    int trail;
 } NcCell;
-typedef struct { int x,y,w,h,active,firstRow,focusRow; } NcPaneRect;
+typedef struct { int x,y,w,h,active,firstRow,focusRow,files; } NcPaneRect;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2];
     int paneCount;
+    unsigned long long serial;
     int imageX,imageY,imageWidth,imageHeight,keypad;
 #endif
     NcCell *cells;
@@ -46,6 +49,7 @@ static void nc_frame_begin(int w,int h,int light) {
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
+    ++f->serial;
 #endif
     f->cols=w; f->rows=h; f->light=light;
     f->x=f->y=f->previous=-1;
@@ -54,6 +58,38 @@ static void nc_frame_begin(int w,int h,int light) {
     f->failed=0;
 }
 static inline void nc_frame_ink(int role) { nc_frame.role=role; }
+/* Mark the cells that actually show a history label. The token travels
+   with the title when SDL lifts it and is cleared by any later repaint.
+   Zero is inert, including spaces between links and in modal overlays. */
+static inline void nc_frame_trail(int y,int x,int width,int side,int index) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows || index<0) return;
+    if (width>f->cols-x) width=f->cols-x;
+    NcCell *cell=f->cells+y*f->cols+x;
+    for (int i=0;i<width;i++) cell[i].trail=1+2*index+side;
+}
+static inline int nc_frame_trail_at(int x,int y) {
+    const NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return -1;
+    return f->cells[y*f->cols+x].trail-1;
+}
+#ifdef NC_GUI
+#define nc_app_graphics 1
+int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char *name);
+void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder);
+void nc_app_png(const char *data,size_t size);
+static inline int nc_app_icon(int y,int x,int width,const char *path,const char *name) {
+    return nc_gui_app_icon(&nc_frame,y,x,width,path,name);
+}
+static inline void nc_file_icon(int y,int x,int width,const char *path,int folder) {
+    nc_gui_file_icon(&nc_frame,y,x,width,path,folder);
+}
+#else
+#define nc_app_graphics 0
+#define nc_app_icon(y,x,width,path,name) 1
+#define nc_app_png(data,size) ((void)0)
+#define nc_file_icon(y,x,width,path,folder) ((void)0)
+#endif
 static int nc_frame_line(int y,int x,int width,int role) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows || width<=0) return 0;
@@ -113,6 +149,21 @@ enum {
     NC_YELLOW=0xffff55, NC_WHITE=0xffffff
 };
 static NcInk nc_ink(int role,int light) {
+    /* ClearShell.java ShellButton pairs, also used by mixa_buttons.
+       An opaque cell has no wallpaper. Keep the original RGB channels. */
+    static const NcInk control[]={
+        {0x001000,0x80ff80}, /* 30 green */
+        {0x001010,0x40ffc0}, /* 31 alternate green */
+        {0x001000,0xffffc0}, /* 32 arrows */
+        {0x301800,0xffc000}, /* 33 editing */
+        {0x000060,0x40ffff}, /* 34 functions */
+        {0x200000,0xff8080}, /* 35 clear */
+        {0x000000,0x808080}, /* 36 disabled */
+        {0xffffff,0x000000}, /* 37 EditText */
+        {0x101000,0xffc080}, /* 38 constants */
+        {0xffff40,0x000060}  /* 39 selection */
+    };
+    if (role>=30 && role<40) return control[role-30];
     /* Source roles are assigned by NcWindow.palette in window.lm2.
        Keep these in sync with the .lmx-token-* rules in html/viewer.css. */
     static const unsigned source[]={

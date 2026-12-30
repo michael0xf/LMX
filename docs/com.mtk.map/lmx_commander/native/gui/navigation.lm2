@@ -52,7 +52,7 @@ NcNav:
         return: int
         prepare:
             State\launcher := 0
-            State\raised := p\w >= 18 && p\h >= 5 && State\header != 0
+            State\raised := p\w >= 18 && p\h >= 5 && State\header != 0 && (p\mode != 14 || p\terminalId != 0)
             if: State\raised
                 if: p\h >= 11
                     State\raised := 2
@@ -62,11 +62,22 @@ NcNav:
         paint:
             if: State\raised
                 focusRow :int -1
-                if: p\terminalId = 0 && p != NcWindow\State\reader && p\mode = 0 && p\menu = 0
+                files :int fileList()
+                if: files
                     focusRow := p\focus - p\top
-                c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)) focusRow)
-                return: bar\draw(p p\x p\y p\w)
+                    if: focusRow >= 0 && NcFileList.view\enabled(p)
+                        focusRow := 1 + focusRow % NcFileList.view\rows(p)
+                c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)) focusRow files)
+                return: bar\draw(p (p\x + files) p\y (p\w - 2 * files))
+            if: p\mode = 14 && p\terminalId = 0
+                c.nc_nav_lift(p\x p\y p\w 0 p\h (p = NcWindow\side\get(NcWindow\State\side)) -1 0)
             return: 0
+        fileList:
+            if: p\terminalId != 0 || p = NcWindow\State\reader || p\mode || p\menu != 0 || p\folder = 0
+                return: 0
+            if: p\chat || p\database != 0 || p\tables != 0 || NcPair\State\kind
+                return: 0
+            return: NcWindow\Names\shown = 0 || p != NcWindow\Names\owner
         docked:
             return: p\terminalId != 0
         slot:
@@ -151,18 +162,9 @@ NcNav:
                 x += 1
                 width -= 1
             if: enabled && State\editing = p
-                role := c.NC_NAV_FOCUS
-                at :int (cast: (int) c.strlen(text)) - State\suffix
-                last :char text[at]
-                text[at] := 0
-                start :@char text
-                n :int NcConsole\measure\length(text)
-                if: n >= width
-                    skip :int NcConsole\span\cells(@start text (n - width + 2) 0)
-                State\caretX := x + NcConsole\measure\length(start)
+                State\caretX := NcControls.field\place(text State\suffix x y width c.NC_NAV_FOCUS -1)
                 State\caretY := y
-                text[at] := last
-                text := start
+                return
             else:
                 if: NcWindow\State\inputMode = 3 && p = NcWindow\State\reader
                     text := NcWindow\State\line
@@ -212,8 +214,13 @@ NcNav:
                 button := 2
             if: button > 6
                 button := 6
+            # Keep the two-cell lens together with its arrow, and leave
+            # room for all three letters of "all" on a narrowed pane.
+            findWidth :int button
+            if: button < 3 && available >= 18
+                findWidth := 3
             edge :int button
-            if: available - 7 * button < 5
+            if: available - 2 * button - 3 * findWidth < 5
                 edge := 1
             mask :int pane\capabilities(p)
             i :int 0
@@ -232,10 +239,12 @@ NcNav:
                         bit := 1
                     if: action = 2 || action = 7
                         bit := 2
+                    if: action = 3 || action = 4 || action = 6
+                        n := findWidth
                     if: action = 4
                         bit := 8
                     if: action = 5
-                        n := width - 5 * button - 2 * edge
+                        n := width - 2 * button - 3 * findWidth - 2 * edge
                         queryWidth :int n - State\launcher
                         field\draw(p x y queryWidth mask caption)
                         if: State\launcher
@@ -255,6 +264,8 @@ NcNav:
         return: int
         step:
             h :int NcWindow\viewport\height(p 0)
+            if: pane\fileList(p) && NcFileList.view\enabled(p)
+                h := NcFileList.view\capacity(p)
             if: action = 2 || action = 7
                 h := (2 * h + 1) / 3
             if: action < 3
@@ -268,7 +279,9 @@ NcNav:
         list:
             if: action = 1 || action = 8
                 return: NcWindow\shift\move(p (3 + (action = 8)))
-            p\focus += step()
+            delta :int step()
+            p\focus += delta
+            p\top += delta
             return: NcWindow\shift\move(p 9)
         document:
             if: action = 1 || action = 8
@@ -401,7 +414,23 @@ NcNav:
             text :@char c.nc_nav_query(pane\slot(p))
             paging :int action < 3 || action > 6
             State\localSlot := -1
-            if: paging = 0 && (action = 5 || text[0] = 0)
+            if: action = 5
+                x :int NcConsole\Screen\mouseX
+                y :int NcConsole\Screen\mouseY
+                left :int 0
+                width :int c.nc_nav_field_width(x y @left)
+                if: width <= 0
+                    return: 1
+                if: width > 6
+                    left += 1
+                    width -= 1
+                # Inactive fields show the start, even for a long query.
+                if: State\editing != p
+                    State\suffix := (cast: (int) c.strlen(text))
+                State\suffix := NcControls.field\place(text State\suffix left y width c.NC_NAV_FOCUS x)
+                State\editing := p
+                return: 1
+            if: paging = 0 && text[0] = 0
                 State\editing := p
                 State\suffix := 0
                 return: 1

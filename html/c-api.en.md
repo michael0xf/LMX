@@ -148,9 +148,14 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Build the [embeddable library](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) from source for your application’s architecture. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the `lmx.h` header and the library from the same version. Sending messages from C or Python requires `lmx_message`.
+For Linux x86-64 and Windows x64, [download LMX Embedded](read.html?doc=language&lang=en#embedded). The kit includes the library, headers, the compact build and [adapters and examples for 19 languages](read.html?doc=language&lang=en#adapters). For other targets, [build the library from source](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
 
-[The Embedded kit](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/bindings) includes adapters for C++, Python, C#, JavaScript and TypeScript on Node.js, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Swift, Ruby, Dart with Flutter Native, Visual Basic .NET, Zig and Julia. Each directory contains an example. In C, add `#include "lmx.h"` and link the library. On Linux, run `cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example` in the SDK directory.
+The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. To build and run the example on Linux, open a terminal in the `LMX-Embedded` folder.
+
+```sh
+cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
+./example
+```
 
 <a id="messages"></a>
 ## Sending a message to an actor

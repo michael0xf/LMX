@@ -38,7 +38,13 @@ After checking an APK, transfer it to the Android device. For a ZIP archive, ext
 <a id="abi1"></a>
 ## Embeddable library
 
-To use LMX from C or Python, [build the library for your application](c-api.en.md#availability).
+On [The LMX language](read.html?doc=language&lang=en#embedded), download the LMX Embedded archive for your system and the [Embedded checksums](downloads/233-abi1-r2/SHA256SUMS). This list covers the two library archives. Both archives are unsigned.
+
+On Linux, run `sha256sum --check --ignore-missing SHA256SUMS`. In Windows PowerShell, run `Get-FileHash .\LMX-Embedded-233-abi1-r2-windows-x64.zip -Algorithm SHA256` and compare the result with the matching entry in `SHA256SUMS`.
+
+Extract the archive. In `LMX-Embedded`, run `./check` on Linux or `.\check.exe` on Windows. To check the loader, run `./compact/lmx check` or `.\compact\lmx.exe check` respectively.
+
+[Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)
 
 <a id="compiler"></a>
 ## Translator and GCC

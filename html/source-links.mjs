@@ -11,6 +11,7 @@ const TEXT_EXTENSIONS = new Set([
   "css", "html", "htm", "xml", "yaml", "yml", "toml", "ini", "cfg", "csv", "tsv", "sql", "cmake", "proto",
   "log", "sha256", "list", "patch", "cabal", "build", "def", "defines", "sources", "pub",
   "expect", "map",
+  "dart", "kt", "lua", "php", "ps1", "rb", "swift", "vb", "zig",
 ]);
 // Published build helpers and vendor notices without a usual text extension.
 // This only admits literal display; none of these files are executed.

@@ -72,13 +72,14 @@ static inline void nc_nav_double(int x,int y,int w) {
 }
 /* The body and all its existing mouse handlers use y+1. Only the title
    is drawn one row higher to free a line for the document's header. */
-static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active) {
+static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,int focus) {
     NcFrame *f=&nc_frame;
     if (!f->failed && y>=rows && y<f->rows && x>=0 && w>0 && x+w<=f->cols) {
         NcCell *row=f->cells+y*f->cols+x;
         memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
         if (f->paneCount<2 && height>0 && height<=f->rows-y)
-            f->panes[f->paneCount++]=(NcPaneRect){x,y-rows,w,height+rows,active};
+            f->panes[f->paneCount++]=(NcPaneRect){x,y-rows,w,height+rows,active,
+                y+1,focus>=0 && focus<height-2?y+1+focus:-1};
     }
 }
 #include "font.h"

@@ -61,7 +61,10 @@ NcNav:
             return: 0
         paint:
             if: State\raised
-                c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)))
+                focusRow :int -1
+                if: p\terminalId = 0 && p != NcWindow\State\reader && p\mode = 0 && p\menu = 0
+                    focusRow := p\focus - p\top
+                c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)) focusRow)
                 return: bar\draw(p p\x p\y p\w)
             return: 0
         docked:

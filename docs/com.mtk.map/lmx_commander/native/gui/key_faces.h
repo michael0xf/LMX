@@ -1,7 +1,6 @@
 #ifndef NC_KEY_FACES_H
 #define NC_KEY_FACES_H
-/* Draw an actual keyboard even on devices whose fonts lack U+2328.
-   A dialog overwriting any cell of the button also removes its hit area. */
+/* A dialog overwriting any cell of the button also removes its hit area. */
 static int nc_launcher_at(const NcFrame *f,int col,int row) {
     if (!f || f->failed || col<0 || col>=f->cols || row<0 || row>=f->rows) return 0;
     const NcCell *line=f->cells+row*f->cols;
@@ -12,25 +11,6 @@ static int nc_launcher_at(const NcFrame *f,int col,int row) {
     for (int j=0;j<NC_KEY_BUTTON_WIDTH;j++)
         if (line[left+j].role!=NC_KEY_BUTTON || (j && line[left+j].start)) return 0;
     return 1;
-}
-static void nc_draw_launcher(int x,int y,int h) {
-    int w=NC_KEY_BUTTON_WIDTH*ui.cw;
-    unsigned ink=0xff09224d,face=0xffffdb74;
-    nc_fill(x,y,w,h,ink);
-    int cut=SDL_max(1,h/6);
-    for (int j=0;j<h;j++) {
-        int inset=SDL_max(0,cut-SDL_min(j,h-1-j));
-        nc_fill(x+inset,y+j,w-2*inset,1,face);
-    }
-    int pitch=SDL_max(1,SDL_min((w-4)/7,h/4));
-    int size=SDL_max(1,pitch*2/3);
-    int l=x+(w-6*pitch-size)/2, t=y+(h-2*pitch-size)/2;
-    for (int row=0;row<2;row++)
-        for (int k=0;k<7-row;k++)
-            nc_fill(l+k*pitch+row*(pitch/2),t+row*pitch,size,size,ink);
-    nc_fill(l,t+2*pitch,size,size,ink);
-    nc_fill(l+pitch,t+2*pitch,4*pitch+size,size,ink);
-    nc_fill(l+6*pitch,t+2*pitch,size,size,ink);
 }
 /* Compositing and input share pixel geometry. The character grid only
    supplies the bounding box of the pane. */
@@ -180,38 +160,15 @@ static NcInk nc_face_ink(int role,int light) {
    disappear. For longer labels, rasterize at the normal cell size first
    and average the covered pixels when fitting them into the disk. */
 static void nc_face_label(const NcFace *b,int r,unsigned bg,unsigned fg) {
-    /* A Japanese font can map U+005C to a yen sign. Keep a literal
-       backslash recognizable without changing the input code or U+00A5. */
-    if (!strcmp(b->label,"\\") && r>=4) {
-        int half=SDL_max(2,SDL_min(r*2/3,ui.ch*2/5));
-        int stroke=SDL_max(1,half/4);
-        for (int y=-half;y<=half;y++)
-            nc_fill(b->x+y/2-stroke/2,b->y+y,stroke,1,fg);
-        return;
-    }
-    /* U+232B is often supplied by a wide fallback glyph and gets clipped
-       in a single cell. Paint the conventional Backspace icon instead. */
-    if (!strcmp(b->label,"⌫") && r>=4) {
-        int half=SDL_max(2,r/2), tip=b->x-half, right=b->x+half;
-        int left=tip+half/2, top=b->y-half/2, bottom=b->y+half/2;
-        int stroke=SDL_max(1,r/12), rise=bottom-top;
-        nc_fill(left,top,right-left+1,stroke,fg);
-        nc_fill(left,bottom-stroke+1,right-left+1,stroke,fg);
-        nc_fill(right-stroke+1,top,stroke,rise+1,fg);
-        for (int y=top;y<=bottom;y++) {
-            int dx=abs(y-b->y)*(left-tip)/SDL_max(1,b->y-top);
-            nc_fill(tip+dx,y,stroke,1,fg);
-        }
-        int center=(left+right)/2, arm=SDL_max(1,half/3);
-        for (int i=-arm;i<=arm;i++) {
-            nc_fill(center+i,b->y+i,stroke,stroke,fg);
-            nc_fill(center+i,b->y-i,stroke,stroke,fg);
-        }
-        return;
-    }
     int columns=0,bytes=(int)strlen(b->label);
     for (int i=0;i<bytes;++i) if ((b->label[i]&192)!=128) ++columns;
     int w=ui.cw*columns,h=ui.ch,stride=ui.canvas->pitch/4;
+    if (columns==1 && h<=2*r+1) {
+        /* A fallback face may need more than one monospace cell. */
+        w=SDL_min(2*ui.cw,2*r);
+        nc_draw(b->x-w/2,b->y-h/2,w,b->label,bytes,fg);
+        return;
+    }
     unsigned *center=(unsigned *)ui.canvas->pixels+b->y*stride+b->x;
     if (w<=r*5/3 && h<=r*3/2) {
         nc_font_draw(ui.font,b->label,bytes,center-h/2*stride-w/2,stride,w,h,fg);
@@ -246,6 +203,7 @@ static void nc_face_label(const NcFace *b,int r,unsigned bg,unsigned fg) {
 }
 static void nc_draw_keys(int light) {
     int r=pad.r, stride=ui.canvas->pitch/4;
+    nc_fill(pad.x,pad.y,pad.w,pad.h,nc_pixel(nc_ink(40,light).bg));
     for (int i=0;i<pad.n;++i) {
         const NcFace *b=&pad.face[i];
         if (b->x-r<pad.x || b->x+r>=pad.x+pad.w || b->y-r<pad.y || b->y+r>=pad.y+pad.h ||

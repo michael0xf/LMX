@@ -41,7 +41,11 @@ static void nc_vt_row(VTerm *vt,int row,int y,int x,int width) {
             for (size_t i=0; i<n; i+=4)
                 nc_frame_glyph(text+i,n-i>4?4:n-i,i?0:span);
         }
-        unsigned fg=nc_vt_rgb(screen,cell.fg), bg=nc_vt_rgb(screen,cell.bg);
+        /* Only the terminal defaults follow the workspace. A program's
+           explicit ANSI, indexed or true-colour requests still win. */
+        NcInk base=nc_ink(40,nc_frame.light);
+        unsigned fg=VTERM_COLOR_IS_DEFAULT_FG(&cell.fg)?base.fg:nc_vt_rgb(screen,cell.fg);
+        unsigned bg=VTERM_COLOR_IS_DEFAULT_BG(&cell.bg)?base.bg:nc_vt_rgb(screen,cell.bg);
         for (int k=0;k<span;++k) {
             NcCell *p=nc_frame.cells+start+k;
             p->role=NC_VT;

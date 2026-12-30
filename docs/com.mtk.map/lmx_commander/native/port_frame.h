@@ -13,7 +13,7 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
     unsigned fg,bg;
 #endif
 } NcCell;
-typedef struct { int x,y,w,h,active; } NcPaneRect;
+typedef struct { int x,y,w,h,active,firstRow,focusRow; } NcPaneRect;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2];

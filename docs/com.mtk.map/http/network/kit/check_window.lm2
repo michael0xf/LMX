@@ -15,16 +15,23 @@ KitWindow:
     start:
         return: int
         pair:
-            file :int c.open("lmx_commander.lmx" c.O_RDONLY)
+            exe :@char "lmx"
+            graph :@char "lmx.lmx"
+            if: c.access(exe c.F_OK) != 0
+                exe := "lmx_commander"
+                graph := "lmx_commander.lmx"
+            if: c.access("lmx-gui" c.F_OK) = 0
+                exe := "lmx-gui"
+            file :int c.open(graph c.O_RDONLY)
             if: file < 0 || c.lseek(file 0 c.SEEK_END) <= 0 || c.close(file) != 0
-                c.fputs("Missing or empty lmx_commander.lmx\n" c.stderr)
+                c.fprintf(c.stderr "Missing or empty %s\n" graph)
                 return: 0
             size :size_t 0U
-            data :@ c.SDL_LoadFile("lmx_commander" @size)
+            data :@ c.SDL_LoadFile(exe @size)
             present :int data != 0 && c.memmem(data size "SDL_CreateWindow" 16U) != 0
             c.SDL_free(data)
             if: present = 0
-                c.fputs("lmx_commander is missing the SDL window entry point\n" c.stderr)
+                c.fprintf(c.stderr "%s is missing the SDL window entry point\n" exe)
             return: present
         open:
             c.SDL_SetMainReady()

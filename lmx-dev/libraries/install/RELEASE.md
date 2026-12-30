@@ -7,24 +7,30 @@
 Все три сценария выпуска проверяют, что их компилятор — GCC. Для сборки на Linux укажите путь к готовому переводчику в `TOOL`. У каждого выхода должна быть своя новая папка.
 
 ```sh
-export CC=gcc HOSTCC=gcc LMX_VERSION=226-r2
+export CC=gcc HOSTCC=gcc LMX_VERSION=233-r2
 D=lmx-dev/libraries/install
 K=docs/com.mtk.map/http/network/kit
 export INSTALL_LIST="$PWD/$D/modules.lmx" INSTALL_PUB="$PWD/$D/modules.pub"
-sh "$K/release.sh" "$TOOL" out-terminal
-LMX_KIT_WINDOW=1 sh "$K/release.sh" "$TOOL" out-window
+LMX_KIT_WINDOW=1 LMX_DB_CLIENTS=1 sh "$K/release.sh" "$TOOL" out-full
+LMX_PRODUCT=loader sh "$D/compact/release.sh" "$TOOL" out-compact
+
+# Дополнительные цели для разработчиков
 sh "$D/compact/release.sh" "$TOOL" out-embedded
 LMX_PRODUCT=tool sh "$D/compact/release.sh" "$TOOL" out-translator
 sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
 ```
 
-Полный Commander включает SQLite и клиенты MySQL, PostgreSQL и MongoDB. Перед упаковкой проверяются уведомления о лицензиях и ответ программы на `--db-clients`. Для нативного ARM64 с glibc используется суффикс `linux-arm64-gnu`. Не выдавайте этот архив за совместимый с musl. Для выпуска без серверных клиентов нужно явно указать `LMX_DB_CLIENTS=0` и подписать его на сайте как вариант с SQLite.
+Полная сборка LMX открывает Commander и включает SQLite и клиенты MySQL, PostgreSQL и MongoDB. Перед упаковкой проверяются уведомления о лицензиях и ответ программы на `--db-clients`. Для нативного ARM64 с glibc используется суффикс `linux-arm64-gnu`. Не выдавайте этот архив за совместимый с musl. Для выпуска без серверных клиентов нужно явно указать `LMX_DB_CLIENTS=0` и подписать его на сайте как вариант с SQLite.
 
-Встраиваемый комплект содержит одну динамическую библиотеку, заголовок и проверочный пример. Отдельный загрузчик выпускается по запросу `LMX_PRODUCT=loader`. Переводчик распространяется отдельным ZIP. Для него `prepare.sh` выбирает пакет GCC той же платформы из каталога. Если в каталоге нет подходящего GCC, создание записи останавливается. Встроенный список должен предшествовать списку с суммами готовых программ. После публикации обновите список командой `./mix install list --online --yes`.
+Встраиваемый комплект содержит одну динамическую библиотеку, заголовок и проверочный пример. Отдельный загрузчик выпускается по запросу `LMX_PRODUCT=loader`. Переводчик распространяется отдельным ZIP. Для него `prepare.sh` выбирает пакет GCC той же платформы из каталога. Если в каталоге нет подходящего GCC, создание записи останавливается. Встроенный список должен предшествовать списку с суммами готовых программ. После публикации обновите список командой `./lmx install list --online --yes`.
 
-## Подписанные программы на сайте
+## Загрузки на сайте
 
-[Графический Commander 229-r3 для Linux x86-64 и Windows x64](https://michael0xf.github.io/LMX/?lang=ru#downloads) собран GCC. В комплект входят терминальный режим, MP3-плеер и клиенты баз данных. Компиляторы и Python устанавливаются отдельно. [Встраиваемая библиотека](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru) поставляется с ядром, установщиком модулей и libcurl. [Проверка подписи и установка транслятора с GCC](../../../html/verify-downloads.ru.md).
+[Полная сборка LMX](https://michael0xf.github.io/LMX/?lang=ru#downloads) и [компактный загрузчик](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru#compact) запускаются из корня папки `LMX` командой `./lmx` в Linux или `.\lmx.exe` в Windows. Варианты 233-r2 используют [список № 16](modules.lmx). [Контрольные суммы](../../../html/verify-downloads.ru.md) относятся к самим архивам. Архивы 233-r2 не подписаны.
+
+## Предыдущие подписанные выпуски
+
+Графический Commander 229-r3 для Linux x86-64 и Windows x64 собран GCC. В комплект входят терминальный режим, MP3-плеер и клиенты баз данных. Компиляторы и Python устанавливаются отдельно. Встраиваемая библиотека поставляется с ядром, установщиком модулей и libcurl.
 
 В обе сборки Commander 229-r3 встроен список № 15. [Список № 16](modules.lmx) добавляет эти две сборки и сохраняет все записи списка № 15. Архивы LMX-Embedded 229-abi1-preview1 для C и Python опубликованы отдельно от загрузчика. Для `embedded` и `lmx-tool` сохранены адреса 226-r2. При публикации одного нового приложения проверьте, что все используемые записи прежних выпусков остались в подписываемом списке и указывают на существующие архивы.
 

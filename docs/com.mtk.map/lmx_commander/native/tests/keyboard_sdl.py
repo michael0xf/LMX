@@ -353,8 +353,10 @@ def layouts(ui):
     # The wrapped editor toolbar offsets the upper line by half a button.
     check_editor_bar(ui, 2)
     upper, lower = ui.frame().splitlines()[-2:]
-    assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (7, 22), upper
-    assert (lower.index('^G Find'), lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, 15, 30), lower
+    ui.event('keybounds')
+    cols = int((ui.tmp / 'sdl.bounds').read_text().split()[4])
+    assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (cols // 6, cols // 2), upper
+    assert (lower.index('^G Find'), lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, cols // 3, 2 * cols // 3), lower
     assert ui.frame().count('⎗') == 1
     tap(ui, 'F3 Restore')
     ui.wait('F3 Expand', 5)
@@ -368,7 +370,7 @@ def layouts(ui):
     assert bmp[:2] == b'BM'
     width = int.from_bytes(bmp[18:22], 'little')
     assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
-    # Both staggered rows must have an uninterrupted cyan background,
+    # Both staggered rows must have an uninterrupted dark blue background,
     # including the blank areas beyond the first and last buttons.
     ui.event('keybounds')
     cell = int((ui.tmp / 'sdl.bounds').read_text().split()[-1])
@@ -377,7 +379,7 @@ def layouts(ui):
     stride = (width * pixel + 3) & ~3
     for row in (1, 2):
         start = offset + (row * cell - 1) * stride
-        assert all(bmp[i:i+3] == bytes((170, 170, 0))
+        assert all(bmp[i:i+3] == bytes((0x5c, 0x40, 0x0e))
                    for i in range(start, start + width * pixel, pixel)), row
     press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)

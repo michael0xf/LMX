@@ -1,0 +1,94 @@
+# Alpine v3.24 x86_64. Rows are tab-separated. The hashes cover the entire downloaded archives.
+# apk | SHA256 | repository | name | version | origin | aports revision | license | SONAME:filename ...
+apk	052de5639df635a03cfae1d7504ed4ed75c4e2d2cfff59efc116bb847c1f4ac4	main	alsa-lib	1.2.15.3-r0	alsa-lib	2939b0cfc6acaf6eeb012f4e371d46c537d4e9f9	LGPL-2.1-or-later	libasound.so.2:libasound.so.2.0.0
+apk	62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c	main	brotli-libs	1.2.1-r0	brotli	8313352127992a9d82e2c2024494f6c38a4dffb4	MIT	libbrotlidec.so.1:libbrotlidec.so.1.2.1 libbrotlicommon.so.1:libbrotlicommon.so.1.2.1
+apk	10b9c934c3265e6f7dbb3796a5fe7002205961e90312b3f3433644bdeb17026b	main	dbus-libs	1.16.6-r0	dbus	66869b7995da16fb73be68f2f57ee7b225db5f5d	AFL-2.1 OR GPL-2.0-or-later	libdbus-1.so.3:libdbus-1.so.3.38.5
+apk	7634cf2fb1066ec97c8f41ec90ec9f036540e056276b7bf9a10dc4ec9e44d238	main	fontconfig	2.17.1-r1	fontconfig	07061cb5a28861b108b09adc09ebd4fd962e549f	MIT	libfontconfig.so.1:libfontconfig.so.1.16.1
+apk	09d76fde675a9ca3cfeb83d72fb09cb2e9ccf79b2937daa05a1af9a37a6b7815	main	freetype	2.14.3-r0	freetype	ad16b0afc1a315c4095a75ff72ebbe3cfa29b671	FTL OR GPL-2.0-or-later	libfreetype.so.6:libfreetype.so.6.20.6
+apk	74681073325d28e160539a6ec8562be810c583b38aed9cb298ed3e233e75264a	main	glib	2.88.4-r1	glib	5f610f5ee08259e73fa9f5cee64314f777abb8c5	LGPL-2.1-or-later	libglib-2.0.so.0:libglib-2.0.so.0.8800.4
+apk	2caa36d901f79215753ce3b614818ca71596baf2bbb2c21b6eadcf073d81b552	main	graphite2	1.3.14-r6	graphite2	0016c47e531622da02431c8958156d300ba3ec12	LGPL-2.1-or-later OR MPL-1.1	libgraphite2.so.3:libgraphite2.so.3.2.1
+apk	01f7862265ef2256bbadd0fc998df3d1243dee606df3bd8284471cf390f86f29	main	harfbuzz	13.2.1-r0	harfbuzz	0e23da21a00fc68f2e5ddc352354a9d11d12ee24	MIT	libharfbuzz.so.0:libharfbuzz.so.0.61321.0
+apk	407597c04b41dbfe8a05b35d45a3453e32fae7df84aed3a06ff48dd4df1338b6	main	libbsd	0.12.2-r0	libbsd	02365e78d654a7beb23fd35d7d69f4a649009ede	BSD-3-Clause	libbsd.so.0:libbsd.so.0.12.2
+apk	2737e2b23ed08d4911ee62cd0163b5f4bf0379cacf4dc35b23a00209584c98fd	main	libbz2	1.0.8-r6	bzip2	33283848034c9885d984c8e8697c645c57324938	bzip2-1.0.6	libbz2.so.1:libbz2.so.1.0.8
+apk	8dacff300ec3bd3edeb0523a07ad3be12153feb61edbcc47a96868860ffb56cf	community	libdecor	0.2.5-r0	libdecor	12d03198dce353cffeb336ef9fca031a2272c2f9	MIT	libdecor-0.so.0:libdecor-0.so.0.200.5
+apk	3779d8b0dfac33f82fd4ca0749318066e6beabe77cd788aa2d9f502e74a87b07	main	libexpat	2.11.0-r0	expat	e3335f476c69ffe92817447e265ce2f18323e4ae	MIT	libexpat.so.1:libexpat.so.1.14.0
+apk	b20cb6ad84888133688e3b90e3bf10dcb11d2264e74465bcda9b728f2ffacbe4	main	libffi	3.8.3-r0	libffi	45a0d26f95d0df04a333893536665219275ad52f	MIT	libffi.so.8:libffi.so.8.5.3
+apk	cb03919cba5624b5e8759d04f3b31913b02585355988b914bc31de4746ff5ef6	main	libintl	1.0-r0	gettext	a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391	LGPL-2.1-or-later	libintl.so.8:libintl.so.8.4.6
+apk	f6d68d072fcefc8edd4ffe3afc341ca391f8a9a209130628fb065d98b18a2792	main	libmd	1.2.0-r0	libmd	87b78bc6890645c317d3167bdbb0187502d0cda9	BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain	libmd.so.0:libmd.so.0.2.0
+apk	d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7	main	libpng	1.6.59-r0	libpng	8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b	Libpng	libpng16.so.16:libpng16.so.16.59.0
+apk	016efc189c6d566061ffe206ed0780e32686c1a8c832a3917d35d2c66d61a40f	main	libx11	1.8.14-r0	libx11	e129d974905f6cf078e41390b58241a73519f572	X11	libX11.so.6:libX11.so.6.4.0 libX11-xcb.so.1:libX11-xcb.so.1.0.0
+apk	3506cdba7ed916a6f814a010fbb127dbfdae4147107f64a15f5fa2651c5d8510	main	libxau	1.0.12-r0	libxau	6bd45b53fb316dc01bda59f5feaf1e127eb64f22	MIT	libXau.so.6:libXau.so.6.0.0
+apk	7935d5ad9c7137b7b3f1292d62f55f7e0cc5c919155218c3060ea46503b3f211	main	libxcb	1.17.0-r2	libxcb	5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1	MIT	libxcb.so.1:libxcb.so.1.1.0
+apk	5be10886e7361c8a9a6ae68b83ea664a6bd6a021043a9203fe6c8b878e99c0cd	main	libxcursor	1.2.3-r0	libxcursor	1d6d12ed6f5cc1fc2e382d0bdc6fc90712745e8a	MIT	libXcursor.so.1:libXcursor.so.1.0.2
+apk	2a93f44f3f85c1eda9ed53691c35d0742b5fcd8e0057cd7380934025936cbf6f	main	libxdmcp	1.1.5-r1	libxdmcp	614e9166706cec427fc3d907b8d981390a42e088	MIT	libXdmcp.so.6:libXdmcp.so.6.0.0
+apk	8afe1ee6ab8cb656e12f20dc5b7fb2d4103faee4a38298b94f26ab52e597cbc8	main	libxext	1.3.7-r0	libxext	4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942	MIT	libXext.so.6:libXext.so.6.4.0
+apk	cb00578d1b83abe8baf291f311f194d4deca0f9cf525f47ab10e3bd7c0e54e24	main	libxfixes	6.0.2-r0	libxfixes	9d33b3af389f39ad78c80e3274aaf5adbbdb8150	MIT	libXfixes.so.3:libXfixes.so.3.1.0
+apk	e41ff864833603ab1065ac37680b47838436f78d4d9510604723341fcb933723	main	libxi	1.8.4-r0	libxi	d7f98a7160b7857b74d67d052ae0cc56c833a90c	MIT AND X11	libXi.so.6:libXi.so.6.1.0
+apk	f52efd26a9069b1c3edc89cab399f7f81bdc47c9e88a54e017c470bd9734b003	main	libxkbcommon	1.13.1-r0	libxkbcommon	76aa0b70442b4172a6770da5875b1bcbe38f3965	MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation	libxkbcommon.so.0:libxkbcommon.so.0.13.1
+apk	c64856b77001cdf31a32841729b1950ad45e6981c16d09f9fdf08824ab1c0271	main	libxrandr	1.5.5-r0	libxrandr	4a608248a9e09710a60f3d9027f19a14a5971dac	MIT	libXrandr.so.2:libXrandr.so.2.2.0
+apk	724aa6c6353e70869e0eb5aa5461e8fc0753b99db765de47a3ae238573dbdcf8	main	libxrender	0.9.13-r0	libxrender	5ccdccc7a1dbc47bea804a77db56dfecf31b10ad	MIT	libXrender.so.1:libXrender.so.1.3.0
+apk	dd81a000fecd7d496daf2d535e3f09aee7c2103d493d55b79335665edf4bd918	community	libxscrnsaver	1.2.5-r0	libxscrnsaver	7af1732d369eb26a4588f1f4945a105b113937a3	MIT	libXss.so.1:libXss.so.1.0.0
+apk	e6426212f638e23091a22e1a792684d0e105c5d7a020f3ba30c43b7d2f4e955b	main	libxtst	1.2.6-r0	libxtst	9b53c2882fa653cbe6c1df82ac18a7b7f511aa06	MIT	libXtst.so.6:libXtst.so.6.1.0
+apk	2919897914820f42a17a8d7d37df310d2dfad1c82ebe5f539cc5c765f916752a	main	pcre2	10.49-r0	pcre2	3d497cbb3217749c4fb85f90f3b6f7908b0c1f95	BSD-3-Clause	libpcre2-8.so.0:libpcre2-8.so.0.16.1
+apk	e9e4537d455f8b710a1f6fed7607c3cdb492fdc155684cf38e1b054bba809427	community	sdl3	3.4.10-r0	sdl3	e93f781ac8fb3883d95b9813aeb6ed62743d95b2	Zlib	libSDL3.so.0:libSDL3.so.0.4.10
+apk	a728f7103217cafdc83ff6ad0d679c197dbbe280bd5788c8336259f7a39cb303	main	wayland-libs-client	1.25.0-r0	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT	libwayland-client.so.0:libwayland-client.so.0.25.0
+apk	16ec369226507abaeb84b496ce2bb1a4ef29987ea91ba6bedc40bb0e0af274e7	main	wayland-libs-cursor	1.25.0-r0	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT	libwayland-cursor.so.0:libwayland-cursor.so.0.25.0
+apk	c944a59c91ce89972b4cf0ecbb46dfcd43f95c4b86ee63b5522b9a843a3d6af9	main	wayland-libs-egl	1.25.0-r0	wayland	5960a969742897aba03257e84f0aa40f3c1e84d6	MIT	libwayland-egl.so.1:libwayland-egl.so.1.25.0
+apk	7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb	main	zlib	1.4-r0	zlib	bdf501c870a92a05c097857401f69c48c4810384	Zlib	libz.so.1:libz.so.1.4
+apk	3f9df27e0451f8e1b32941c70bf73d7f3ec136b1b665921538f638d039a04e25	main	lame-libs	3.100-r5	lame	ffd76e0bae9921b604c4d3fab6e236e6c7b4039a	LGPL-2.0-or-later	libmp3lame.so.0:libmp3lame.so.0.0.0
+apk	aa1c243b7ece661644ed262f00a2606ce3fe467156b403bee609f95d1626c780	community	libasyncns	0.8-r5	libasyncns	a9e2a2dc46f377eb25884f7fea9834492de7f518	LGPL-2.0-or-later	libasyncns.so.0:libasyncns.so.0.3.1
+apk	683e75654d71965a504acd09fa5829cd7f376b4317b9fc905ebc7944f97965bb	main	libflac	1.4.3-r2	flac	253ee9b07f7696cc02f7dda9df81793e506a6c2d	BSD-3-Clause AND GPL-2.0-or-later	libFLAC.so.12:libFLAC.so.12.1.0
+apk	597c42559f346f9dc019e4165c9408baeb3d6aad828d548916b55fa51fe81183	main	libogg	1.3.6-r0	libogg	c17e8cd839de47006a648ae64294616569946b3f	BSD-3-Clause	libogg.so.0:libogg.so.0.8.6
+apk	d6dce9bdc404a69d4a7902d947de52e22ab96e867c7901f7ef51026e23534aa3	community	libpulse	17.0-r7	pulseaudio	e4821ce2dcff6f6918f0c32b3f5d9573887c4c6b	LGPL-2.1-or-later	libpulse.so.0:libpulse.so.0.24.3 libpulsecommon-17.0.so:pulseaudio/libpulsecommon-17.0.so
+apk	56b9aff207756be28b7cbb013a5ae063761e2721ecc1b10ca393d670eff808f2	main	libsndfile	1.2.2-r2	libsndfile	3acdcc403bf369664fa1f448972400bc9e79cb98	LGPL-2.1-or-later	libsndfile.so.1:libsndfile.so.1.0.37
+apk	3a9f459499e52caf84c091ddea59a4da183152ab97cff39980a5703674d40c47	main	libvorbis	1.3.7-r2	libvorbis	fc95c59998285564fbcb0bfb2443898c62e10171	BSD-3-Clause	libvorbis.so.0:libvorbis.so.0.4.9 libvorbisenc.so.2:libvorbisenc.so.2.0.12
+apk	3cab9a9a4b414a77dd9947e227e32d6108361ebdf8c6c1ee61345d9c42abc6f3	main	mpg123-libs	1.33.5-r0	mpg123	017919108b432743fd6862fb290980809c9cf60f	LGPL-2.1-only	libmpg123.so.0:libmpg123.so.0.49.4
+apk	8aecfcbe5b02eb8642ebc8703880ac3bbcdbeac537495bd98c5e4269c904f9e0	main	opus	1.6.1-r0	opus	6664b23b1c7a2d0887ff2cb0edc93fccb1474c8b	BSD-3-Clause	libopus.so.0:libopus.so.0.11.1
+# build | SHA256 | repository | name | version
+build	5a2545628a11602590bc6131809d54cfa7d11ff6b746372869573c2f00c872c3	main	fontconfig-dev	2.17.1-r1
+build	423641ce2ebc18338c520ddabd64cd007d3f8a1e83b846d755e86f0a14addf3c	main	freetype-dev	2.14.3-r0
+build	bc1cc0c15488260560135548fe684494cf0589b1e6e6138e8f7b19b950615029	main	harfbuzz-dev	13.2.1-r0
+build	68a66da8e260dfc2b9e9e79ca7dc27a86761f2ef37ce528691e4f703fd8b004a	main	musl	1.2.6-r5
+# src | SHA256 | origin | distfile | license files in order
+src	7b079d614d582cade7ab8db2364e65271d0877a37df8757ac4ac0c8970be861e	alsa-lib	alsa-lib-1.2.15.3.tar.bz2	COPYING
+src	98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f	brotli	brotli-1.2.1.tar.gz	LICENSE
+src	ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269	bzip2	bzip2-1.0.8.tar.gz	LICENSE
+src	b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a	dbus	dbus-1.16.6.tar.xz	COPYING LICENSES/AFL-2.1.txt LICENSES/Apache-2.0.txt LICENSES/BSD-3-Clause.txt LICENSES/GPL-2.0-or-later.txt LICENSES/MIT.txt
+src	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa	expat	expat-2.11.0.tar.xz	COPYING
+src	9f5cae93f4fffc1fbc05ae99cdfc708cd60dfd6612ffc0512827025c026fa541	fontconfig	fontconfig-2.17.1.tar.xz	COPYING
+src	36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f	freetype	freetype-2.14.3.tar.xz	docs/FTL.TXT LICENSE.TXT
+src	71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7	gettext	gettext-1.0.tar.xz	gettext-runtime/COPYING gettext-runtime/intl/COPYING.LIB
+src	25fd169f3b2f91fe2391ad297883ce0fcf30c69fc789ffd1c9672d1332b1c5a8	glib	glib-2.88.4.tar.xz	LICENSES/LGPL-2.1-or-later.txt LICENSES/MIT.txt
+src	7a3b342c5681921ce2e0c2496509d30b5b078399d5a7bd2358f95166d57d91df	graphite2	graphite2-1.3.14.tar.gz	COPYING LICENSE
+src	6695da3eb7e1be0aa3092fe4d81433a33b47f4519259c759d729e3a9a55c1429	harfbuzz	harfbuzz-13.2.1.tar.xz	COPYING
+src	b88cc9163d0c652aaf39a99991d974ddba1c3a9711db8f1b5838af2a14731014	libbsd	libbsd-0.12.2.tar.xz	COPYING
+src	39c109a9a7eae943ba34d18a282c447d5729f9c486c8bc05ea305e4acd341522	libdecor	libdecor-0.2.5.tar.gz	LICENSE
+src	ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2	libffi	libffi-3.8.3.tar.gz	LICENSE
+src	ac15ffb8430502fbaccdec66c5a82ee0eab0b0f36220df56710feadfeb13d0a0	libmd	libmd-1.2.0.tar.xz	COPYING
+src	2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5	libpng	libpng-1.6.59.tar.gz	LICENSE LICENSES/MIT-0.txt LICENSES/MIT.txt
+src	bbc78c46217174655c2b32b138ad119f3ac15f50808b4d0b3a2677a4b1afc950	libx11	libX11-1.8.14.tar.xz	COPYING
+src	74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb	libxau	libXau-1.0.12.tar.xz	COPYING
+src	599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55	libxcb	libxcb-1.17.0.tar.xz	COPYING
+src	fde9402dd4cfe79da71e2d96bb980afc5e6ff4f8a7d74c159e1966afb2b2c2c0	libxcursor	libXcursor-1.2.3.tar.xz	COPYING
+src	d8a5222828c3adab70adf69a5583f1d32eb5ece04304f7f8392b6a353aa2228c	libxdmcp	libXdmcp-1.1.5.tar.xz	COPYING
+src	6c643c7035cdacf67afd68f25d01b90ef889d546c9fcd7c0adf7c2cf91e3a32d	libxext	libXext-1.3.7.tar.xz	COPYING
+src	39f115d72d9c5f8111e4684164d3d68cc1fd21f9b27ff2401b08fddfc0f409ba	libxfixes	libXfixes-6.0.2.tar.xz	COPYING
+src	ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc	libxi	libXi-1.8.4.tar.xz	COPYING
+src	aeb951964c2f7ecc08174cb5517962d157595e9e3f38fc4a130b91dc2f9fec18	libxkbcommon	xkbcommon-1.13.1.tar.gz	LICENSE
+src	72b922c2e765434e9e9f0960148070bd4504b288263e2868a4ccce1b7cf2767a	libxrandr	libXrandr-1.5.5.tar.xz	COPYING
+src	3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64	libxrender	libXrender-0.9.13.tar.xz	COPYING
+src	5057365f847253e0e275871441e10ff7846c8322a5d88e1e187d326de1cd8d00	libxscrnsaver	libXScrnSaver-1.2.5.tar.xz	COPYING
+src	f94f0b37c07d80d877f3eda2c2405cc7e62aa9842f6310354aa349e3d66a4fe5	libxtst	libXtst-1.2.6.tar.xz	COPYING
+src	53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384	pcre2	pcre2-10.49.tar.bz2	COPYING LICENCE.md
+src	12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785	sdl3	SDL3-3.4.10.tar.gz	LICENSE.txt
+src	c065f040afdff3177680600f249727e41a1afc22fccf27222f15f5306faa1f03	wayland	wayland-1.25.0.tar.xz	COPYING
+src	02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584	zlib	zlib-1.4.tar.gz	LICENSE
+src	ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e	lame	lame-3.100.tar.gz	COPYING LICENSE
+src	4f1a66e746cbe54ff3c2fbada5843df4fbbbe7481d80be003e8d11161935ab74	libasyncns	libasyncns-0.8.tar.gz	LICENSE
+src	6c58e69cd22348f441b861092b825e591d0b822e106de6eb0ee4d05d27205b70	flac	flac-1.4.3.tar.xz	COPYING.Xiph
+src	83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638	libogg	libogg-1.3.6.tar.gz	COPYING
+src	053794d6671a3e397d849e478a80b82a63cb9d8ca296bd35b73317bb5ceb87b5	pulseaudio	pulseaudio-17.0.tar.xz	LICENSE LGPL
+src	3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e	libsndfile	libsndfile-1.2.2.tar.xz	COPYING
+src	b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b	libvorbis	libvorbis-1.3.7.tar.xz	COPYING
+src	0d7ebc8da0aff3ca383c8c6b5a6adbe402ee5bb256685b8c5499f3a739f9d6dd	mpg123	mpg123-1.33.5.tar.bz2	COPYING doc/LICENSE doc/PATENTS
+src	6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1	opus	opus-1.6.1.tar.gz	COPYING

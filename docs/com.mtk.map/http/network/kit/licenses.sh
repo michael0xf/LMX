@@ -18,9 +18,12 @@ cp "$root/LICENSE" "$dest/LMX.txt"
 if [ "$target" = win ]; then
     cp "$root/docs/com.mtk.map/http/network/kit/portability/winpthreads-COPYING.txt" "$dest/winpthreads.txt"
 fi
-if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
+if [ "$target" = linux ] && { [ "${LMX_KIT_TARGET:-}" = static ] || [ "${LMX_KIT_TARGET:-}" = linux ]; }; then
     musl_notice=${MUSL_COPYRIGHT:-"$root/docs/com.mtk.map/http/network/kit/portability/musl-COPYRIGHT.txt"}
     cp "$musl_notice" "$dest/musl.txt"
+    if [ -d "$kit/window" ] && [ -n "${SDL_RUNTIME:-}" ] && [ -d "$SDL_RUNTIME/licenses" ]; then
+        cp -R "$SDL_RUNTIME/licenses" "$dest/window"
+    fi
 fi
 cd "$root/third_party/lmx_c99_compact/vendor"
 for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc dr_libs xxhash jsmn; do
@@ -85,7 +88,7 @@ db_licenses() {
     set --
     suffix=
     if [ "$target" = win ]; then suffix=.exe; fi
-    for app in "$kit/terminal/lmx_commander$suffix" "$kit/window/lmx_commander$suffix"; do
+    for app in "$kit/window/lmx-gui" "$kit/terminal/lmx$suffix" "$kit/window/lmx$suffix" "$kit/terminal/lmx_commander$suffix" "$kit/window/lmx_commander$suffix"; do
         if [ -f "$app" ]; then set -- "$@" "$app"; fi
     done
     [ "$#" -gt 0 ] || return 0

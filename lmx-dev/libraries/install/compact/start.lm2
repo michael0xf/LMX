@@ -14,7 +14,7 @@ standalone:
     verify:
         if: crypto.sodium\start\init() < 0
             return: 2
-        book :@loader\Index loader\choice\accept(0 c.strdup((cast: (@char) c.li_builtin)) "embedded")
+        book :@loader\independent\Index loader\choice\accept(0 c.strdup((cast: (@char) c.li_builtin)) "embedded")
         if: book = 0
             return: 2
         c.printf("OK: embedded graph, signed list %d (%d records), target %s.\n" book\serial book\count c.LI_PLATFORM)

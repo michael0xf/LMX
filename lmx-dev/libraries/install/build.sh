@@ -24,11 +24,25 @@ if [ "$mode" = sdk ]; then
     cc=gcc
     if [ "$target" != "$host" ]; then cc=x86_64-w64-mingw32-gcc; fi
 fi
+static_loader=0
+if [ "$mode:$target:$(uname -m)" = loader:linux:x86_64 ]; then
+    static_loader=1
+    cc=${MUSL_CC:-musl-gcc}
+fi
 if [ "$mode" = sdk ] && [ "$target" != win ]; then
     export LMX_INSTALL_CC=${CC:-$cc}
     cc=$here/compact/pic.sh
 else
     cc=${CC:-$cc}
+fi
+if [ "$static_loader" = 1 ]; then
+    # Check the target headers, including when CC is a release wrapper.
+    "$cc" -std=c99 -E -x c - >/dev/null <<'CHECK_MUSL'
+#include <features.h>
+#if defined(__GLIBC__) || !defined(__linux__) || !defined(__x86_64__)
+#error LMX Compact for Linux x86-64 requires a musl compiler (musl-gcc).
+#endif
+CHECK_MUSL
 fi
 mkdir -p "$out/src/modules" "$out/product"
 pkgs="crypto install"
@@ -42,8 +56,8 @@ CC="$cc" TARGET="$target" sh "$here/https/build.sh" "$out/https"
 # The CLI fixture only needs the installer. Published Commander builds stay full.
 start=${LMX_INSTALL_TEST_START:-full}
 case "$mode" in
-    loader) start=compact ;;
-    sdk) start=full ;;
+    # The compact distribution limits linked packages, not the kernel graph.
+    loader|sdk) start=full ;;
 esac
 case "$start" in full|compact) ;; *) exit 2 ;; esac
 printf '%s\n' 'recipe:' "    start: $start" '    packages: modules crypto install' '    product: "lmx.c"' '    checks:' > "$out/recipe.lm2"
@@ -90,6 +104,9 @@ fi
 packages_apply "$out/rows"
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
+if [ "$static_loader" = 1 ]; then
+    vf="$vf -static -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s"
+fi
 [ "$target" != mac ] || vf="$vf -D_DARWIN_C_SOURCE"
 suffix=
 [ "$target" != win ] || suffix=.exe
@@ -100,7 +117,12 @@ set --
 if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
     sh "$here/compact/graph.sh" "$out/product/lmx" "$out/embedded.c"
     unit=$out/embedded.c
-    binary=$out/product/lmx-loader$suffix
+fi
+if [ "$mode" = loader ] && [ "$target" = win ] && "$cc" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
+    # The generated Windows unit includes windows.h before the libcurl port.
+    vf="$vf -DMICROSOFT_WINDOWS_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS=0 -include winsock2.h -Wl,--no-insert-timestamp"
+    # The package row also supports TinyCC's advapi32.lib.def.
+    LIBS=$(printf '%s\n' "$LIBS" | sed 's/-ladvapi32[.]lib/-ladvapi32/g')
 fi
 if [ "$mode" = sdk ]; then
     sh "$lib/api/kernel.sh" "$out/product/lmx.c" "$out/lmx_kernel_api.h"

@@ -23,9 +23,11 @@ case $(uname -s) in
     *) exit 2 ;;
 esac
 target=${TARGET:-$host}
+native_target=$target
 suffix=
 case "$target" in
     linux)
+        native_target=host
         case $(uname -m) in
             x86_64) system=linux-x86_64 ;;
             aarch64|arm64) system=linux-arm64 ;;
@@ -50,7 +52,7 @@ unset LMX_KIT_NO_ATOMIC
 if [ "$target" = linux ] && "$cc" -std=c99 "$kit/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
     export LMX_KIT_NO_ATOMIC=1
 fi
-CC="$kit/release-cc.sh" LMX_KIT_CC="$cc" LMX_KIT_TARGET="$target" \
+CC="$kit/release-cc.sh" LMX_KIT_CC="$cc" LMX_KIT_TARGET="$native_target" \
     sh "$player/build.sh" "$tool" "$stage/app"
 cd "$stage/app"
 exe=lmx_player$suffix

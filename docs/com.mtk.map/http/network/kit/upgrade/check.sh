@@ -6,7 +6,9 @@ here=$(cd "$(dirname "$0")" && pwd -P)
 old=$(cd "$2" && pwd -P)
 next=$(cd "$3" && pwd -P)
 for kit in "$old" "$next"; do
-    for app in mix tree/lmx client/lmx pair/mix-pair; do
+    launcher=lmx
+    if [ "$kit" = "$old" ] && [ ! -x "$old/lmx" ]; then launcher=mix; fi
+    for app in "$launcher" tree/lmx client/lmx "pair/$launcher-pair"; do
         [ -x "$kit/$app" ] || { echo "Missing $kit/$app" >&2; exit 2; }
     done
 done
@@ -32,5 +34,9 @@ mkdir -p "$install" "$home/profiles/first editor" "$home/profiles/second editor"
 cp -R "$old/." "$install"
 cp -R "$old" "$home/old"
 cp -R "$next" "$home/new"
-export CHECK_PAIR="$install/mix" CHECK_CLIENT="$install/client/lmx" CHECK_WORK="$home"
+if [ ! -x "$old/lmx" ]; then
+    cp "$old/mix" "$install/lmx"
+    cp "$old/mix" "$home/old/lmx"
+fi
+export CHECK_PAIR="$install/lmx" CHECK_CLIENT="$install/client/lmx" CHECK_WORK="$home"
 "$work/check/product/lmx" < "$here/upgrade.jsonl"

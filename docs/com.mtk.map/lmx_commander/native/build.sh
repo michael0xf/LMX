@@ -252,9 +252,13 @@ if [ "$target" = win ] && "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | gr
     done
     vt_sources=
 fi
+entry=$dir/product/lmx.c
 set --
 if [ "${NC_SDL:-0}" = 1 ]; then
     . "$here/gui/link.sh"
+    if [ "$target" = linux ] && { [ "${NC_SDL_CHECK:-0}" != 1 ] || [ "${LMX_BUNDLED_MUSL:-0}" = 1 ]; }; then
+        entry=$here/gui/launch.c
+    fi
 elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
     [ "$target" = linux ] || { echo 'the SDL mirror test requires Linux' >&2; exit 2; }
     runtime=$(cd "$NC_MIRROR_RUNTIME" && pwd)
@@ -268,7 +272,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
+    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$entry" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
 lmx_catalogue "$root" "$tool" "$dir/product"
 mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
 mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"

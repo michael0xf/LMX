@@ -14,7 +14,7 @@ case "$TARGET" in
     linux)
         suffix=
         set -- -pthread
-        for bin in "$kit"/check/lmx "$kit"/pair/mix-pair "$kit"/client/lmx "$kit"/tree/lmx "$kit"/terminal/lmx_commander; do
+        for bin in "$kit"/check/lmx "$kit"/pair/lmx-pair "$kit"/client/lmx "$kit"/tree/lmx "$kit"/terminal/lmx; do
             needed=$(readelf -Wd "$bin")
             case "$needed" in *"[libatomic.so.1]"*) set -- -DKIT_NEEDS_LIBATOMIC -ldl -pthread; break ;; esac
         done ;;
@@ -57,4 +57,4 @@ packages_write "$lib/crypto" crypto "$tmp/rows" || exit 2
 packages_apply "$tmp/rows" || exit 2
 "$CC" -std=c99 -Werror -Wimplicit-function-declaration -I"$lib/wwm" \
     -DLMX_DISTRIBUTION -I"$tmp" $CFLAGS "$here/mix.c" "$client"/objects/*.o \
-    "$@" $LIBS -o "$kit/mix$suffix"
+    "$@" $LIBS -o "$kit/lmx$suffix"

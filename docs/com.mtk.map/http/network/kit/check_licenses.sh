@@ -36,7 +36,7 @@ LMX_KIT_TARGET=static sh "$here/licenses.sh" "$tmp/static" linux
 cmp "$here/portability/musl-COPYRIGHT.txt" "$tmp/static/licenses/musl.txt"
 grep -Fq '"Trilogy ' "$root/lmx-dev/libraries/db/clients/clients.c"
 grep -Fq 'c-ares SRV/TXT lookup' "$root/third_party/lmx_c99_compact/extensions/databases/cmake/mongoc_cares.h"
-printf '\000Trilogy sample\000c-ares SRV/TXT lookup\000' > "$tmp/new/terminal/lmx_commander"
+printf '\000Trilogy sample\000c-ares SRV/TXT lookup\000' > "$tmp/new/terminal/lmx"
 LMX_DB_CLIENTS=0 LMX_OPENSSL_NOTICE="$tmp/other-LICENSE.txt" \
     sh "$here/licenses.sh" "$tmp/new" linux
 db=$tmp/new/licenses/DB-NOTICES.txt
@@ -51,13 +51,13 @@ if grep -q 'cares/src/lib/thirdparty/apple' "$db"; then exit 1; fi
 cmp "$tmp/old/licenses/NOTICES.txt" "$tmp/new/licenses/NOTICES.txt"
 
 # The window installer stages just the new window, without the terminal.
-printf '\000Trilogy sample\000Unknown frame descriptor\000' > "$tmp/mac/window/lmx_commander"
+printf '\000Trilogy sample\000Unknown frame descriptor\000' > "$tmp/mac/window/lmx"
 LMX_NO_AUDIO=1 sh "$here/licenses.sh" "$tmp/mac" mac
 test -s "$tmp/mac/licenses/miniaudio.txt"
 mkdir -p "$tmp/quiet/window"
-printf '%s\n' 'Audio playback is disabled in this build' > "$tmp/quiet/window/lmx_commander.lmx"
+printf '%s\n' 'Audio playback is disabled in this build' > "$tmp/quiet/window/lmx.lmx"
 mkdir "$tmp/quiet/terminal"
-cp "$tmp/quiet/window/lmx_commander.lmx" "$tmp/quiet/terminal/"
+cp "$tmp/quiet/window/lmx.lmx" "$tmp/quiet/terminal/"
 LMX_NO_AUDIO=0 sh "$here/licenses.sh" "$tmp/quiet" win
 test ! -e "$tmp/quiet/licenses/miniaudio.txt"
 test -s "$tmp/quiet/licenses/SDL3.txt"
@@ -68,7 +68,7 @@ grep -Fq 'Zstandard' "$tmp/mac/licenses/DB-NOTICES.txt"
 if grep -Fq 'c-ares (MIT)' "$tmp/mac/licenses/DB-NOTICES.txt"; then exit 1; fi
 zstd_license=$root/third_party/lmx_c99_compact/vendor/zstd/LICENSE
 tail -c "$(wc -c < "$zstd_license" | tr -d ' ')" "$tmp/mac/licenses/DB-NOTICES.txt" | cmp - "$zstd_license"
-cp "$tmp/mac/window/lmx_commander" "$tmp/bad/terminal/"
+cp "$tmp/mac/window/lmx" "$tmp/bad/terminal/"
 if LMX_ZSTD_NOTICE="$tmp/missing" sh "$here/licenses.sh" "$tmp/bad" mac 2>"$tmp/error"; then
     exit 1
 fi

@@ -32,7 +32,7 @@ sh "$here/../build.sh" "$tool" "$work/kit"
     "$HOSTCC" --version | head -n 1
     xcrun --show-sdk-version
 } >"$work/report/README.txt"
-for app in mix terminal/lmx_commander tree/lmx client/lmx pair/mix-pair check/lmx; do
+for app in lmx terminal/lmx tree/lmx client/lmx pair/lmx-pair check/lmx; do
     file=$(printf '%s' "$app" | tr / _)
     otool -L "$work/kit/$app" > "$work/libraries"
     printf '%s:\n' "$app" >>"$work/report/libraries.txt"

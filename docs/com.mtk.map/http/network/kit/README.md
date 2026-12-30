@@ -2,6 +2,11 @@
 
 [Первые шаги](START.md) · [Клавиши Commander](../../../lmx_commander/native/MACHINES.md) · [Знакомство](../pair/README.md) · [Права гостя](../share/README.md)
 
+В распакованной папке `LMX` запустите `./lmx` в Linux или `.\lmx.exe` в Windows.
+Откроется LMX Commander. Для работы в терминале выполните `./lmx terminal`.
+Чтобы исполнить программу без открытия панелей, укажите её имя, например
+`./lmx hello.lmx` или `./lmx --run "My file.lmx"`.
+
 ## Графика и звук
 
 Ключи можно сочетать и ставить в любом порядке перед позиционными аргументами
@@ -27,21 +32,21 @@ CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "
 **[Полный граф ядра входит в обе поставки и остаётся в памяти](../../../../DECISIONS.md#kernel-graph-in-both-builds).**
 Обе используют [режим `start: full`](../../../../spec/kernel-implementation.ru.md#start-modes).
 Встраиваемый LMX содержит текст графа внутри библиотеки. В комплекте Commander
-[упаковщик](pack.sh) кладёт `lmx_commander.lmx` рядом с исполняемым файлом в каждом варианте, терминальном и оконном.
+[упаковщик](pack.sh) кладёт `lmx.lmx` рядом с исполняемым файлом в каждом варианте, терминальном и оконном.
 
-Для сборки нужен Tool 226 или новее. В терминальном комплекте команда `./mix --run hello.lmx`
+Для сборки нужен Tool 226 или новее. В терминальном комплекте команда `./lmx --run hello.lmx`
 [исполняет файл в Commander](../../../lmx_commander/native/README.md#запуск-файла-lmx).
 Достаточно распаковать архив и указать путь к своему файлу.
 
 Из нового каталога с [описанием службы](../../orders/service.lmx) выполните
-`/path/to/mix service > generated.lm2`. Построитель создаст исходники службы и
+`/path/to/lmx service > generated.lm2`. Построитель создаст исходники службы и
 точку входа в `program.lm2`. Для компиляции нужен [Tool и компилятор C](../../../../../lmx-dev/libraries/service/README.md).
 
-В комплекте для Linux и macOS команда `./mix` открывает подключение к общим
-документам по **Alt+N**. **Tab** переключает владельца и гостя. Введите
+В Linux и macOS запустите `./lmx` и нажмите **Alt+N**, чтобы подключиться
+к общим документам. **Tab** переключает владельца и гостя. Введите
 адрес службы в виде `IP[:порт]` и нажмите **Enter**. Подготовка профилей
-прежняя — `mix init`, знакомство через `mix offer` и `mix join`, запуск службы
-командой `mix documents IP`. Сценарий `sh check.sh TOOL KIT remote`
+прежняя — `lmx init`, знакомство через `lmx offer` и `lmx join`, запуск службы
+командой `lmx documents IP`. Сценарий `sh check.sh TOOL KIT remote`
 проверяет этот путь от знакомства до массовой правки **F7**, отмены и
 восстановления текста из журнала после перезапуска.
 
@@ -53,7 +58,8 @@ CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "
 существующий каталог в доступной для записи папке. Сборка ничего не публикует.
 
 ```sh
-HOSTCC=gcc LMX_VERSION=226-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
+export SDL_RUNTIME="$PWD/linux-runtime"
+HOSTCC=gcc LMX_VERSION=233-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 ```
 
 Выпуски Commander, плеера и встраиваемой библиотеки собираются GCC.
@@ -63,15 +69,15 @@ HOSTCC=gcc LMX_VERSION=226-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$
 
 По умолчанию получается один архив для машины сборки с SQLite и клиентами
 MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
-Для клиентов нужен CMake от 3.26. Их собирает тот же GCC, либо указанный
-отдельно в `LMX_DB_CC`. Для урезанного комплекта только с SQLite явно
-укажите `LMX_DB_CLIENTS=0`. Сборщик останавливается при отсутствии поддержки
-выбранной конфигурации. Перехода к урезанной сборке при ошибке нет.
+Для клиентов нужен CMake от 3.26. На Linux x86-64 сборщик использует
+`musl-gcc` для приложений и клиентов. `MUSL_CC` и `LMX_DB_CC` позволяют
+задать путь к нему. `HOSTCC` собирает проверки на машине разработчика.
+Если клиенты не удалось собрать, выпуск останавливается.
 
 * В Linux нужна программа `readelf` из Binutils. Цель по умолчанию
   для x86-64 — `linux`, для ARM64 с glibc — `arm64-gnu`.
-  Если [проба компоновки](portability/atomics.c) показывает, что компилятору
-  нужна libatomic, путь к ней можно задать в `ATOMIC`.
+  В Linux x86-64 компилятор должен поддерживать
+  [атомарные операции](portability/atomics.c) без внешней libatomic.
 * Для кросс-сборки Windows с Linux x86-64 предусмотрен `RELEASE_TARGET=win`.
   Нужен MinGW-w64 x64 с моделью потоков POSIX. По умолчанию `WINDOWS_CC`
   и `LMX_DB_CC` указывают на `x86_64-w64-mingw32-gcc`. Для проверки
@@ -87,20 +93,33 @@ MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
   `sha256sum` или CMake. Как и для рабочей сборки, используйте путь
   к исходникам без пробелов. В распакованном комплекте компилятора нет.
 
-Для компьютера без glibc соберите отдельный статический архив. На машине
-сборки дополнительно нужен `musl-gcc`, его путь можно задать в `MUSL_CC`.
-Распакованным программам не требуются ни этот компилятор, ни установленная musl.
+### Linux x86-64
+
+В `LMX-233-r2-linux-x86_64.zip` входят окно, терминал и сетевые компоненты.
+Все работают без установленной glibc или musl. Главная программа, терминал
+и четыре помощника скомпонованы статически. Статическая программа
+`window/lmx` открывает `window/lmx-gui` через соседний загрузчик
+`ld-musl-x86_64.so.1`. Он находит библиотеки в том же каталоге. Сценарии
+и запуск из панелей используют тот же граф `window/lmx.lmx`.
+
+Перед сборкой укажите в `SDL_RUNTIME` каталог с загрузчиком musl, собранными
+для musl библиотеками SDL3, шрифтов, изображений и их зависимостями.
+[Полный список файлов](runtime.sh) включает модули X11 и Wayland,
+которые SDL загружает при работе. Положите уведомления о лицензиях в
+`$SDL_RUNTIME/licenses`. Сборщик перенесёт их в `licenses/window`.
+Проверьте комплект библиотек до упаковки.
 
 ```sh
-HOSTCC=gcc LMX_DB_CLIENTS=0 LMX_VERSION=226-r2 RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
+K=docs/com.mtk.map/http/network/kit
+MUSL_CC=musl-gcc sh "$K/check_window.sh" "$TOOL" "$SDL_RUNTIME" --runtime
 ```
 
 ### Linux ARM64
 
 На ARM64 с glibc выполните обычную команду выпуска. Сборщик проверит
-little-endian AArch64 и соберёт `LMX-Commander-226-r2-linux-arm64-gnu.zip`.
+little-endian AArch64 и соберёт `LMX-233-r2-linux-arm64-gnu.zip`.
 В каталоге загрузчика у этого архива единственная платформа `linux-arm64-gnu`.
-Как и на x86-64, требуемая версия glibc ограничена 2.35. При проверке
+Для этой цели требуемая версия glibc ограничена 2.35. При проверке
 импортов учитывается начальная версия символов glibc 2.17 для AArch64.
 
 Для отдельного статического комплекта с musl задайте `RELEASE_TARGET=arm64`.
@@ -112,65 +131,66 @@ AArch64 с musl. На самой ARM64 эта цель использует `mus
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
-HOSTCC=gcc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=226-r2 \
+HOSTCC=gcc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=233-r2 \
     LMX_DB_CLIENTS=0 sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
 ```
 
-Для статических архивов ARM64 и x86-64 сборщик копирует в `licenses/musl.txt`
+Для сборок на musl под ARM64 и x86-64 сборщик копирует в `licenses/musl.txt`
 [уведомления musl](portability/musl-COPYRIGHT.txt) из [исходников в Zig 0.14.1](https://github.com/ziglang/zig/blob/0.14.1/lib/libc/musl/COPYRIGHT).
 Если в вашем SDK файл отличается, укажите его путь в `MUSL_COPYRIGHT`.
 
-В ZIP `LMX-Commander-226-r2-linux-arm64.zip` входят шесть статических программ
+В ZIP `LMX-233-r2-linux-arm64.zip` входят шесть статических программ
 и SQLite. Клиенты серверных БД в эту сборку не входят. До сборки проверяется
 [целевая архитектура](portability/arm64.c), после неё — заголовки всех шести ELF
 и отсутствие внешних импортов. Статический архив подходит и для `linux-arm64-musl`, и для `linux-arm64-gnu`.
-Распакуйте ZIP на ARM64 и выполните `./mix check`. Для проверки на другой
+Распакуйте ZIP на ARM64 и выполните `./lmx check`. Для проверки на другой
 архитектуре Linux служит [самопроверка через QEMU](selfcheck/arm64.sh).
 
 ```sh
 QEMU_AARCH64=qemu-aarch64 sh "$K/selfcheck/arm64.sh" "$KIT"
 ```
 
-Здесь `KIT` указывает на распакованный каталог `LMX-Commander`. Если ядро
+Здесь `KIT` указывает на распакованный каталог `LMX`. Если ядро
 не умеет передавать дочерние процессы эмулятору через binfmt, программа
-сначала сверяет файлы комплекта обычной командой `mix check`. После сообщения
+сначала сверяет файлы комплекта обычной командой `lmx check`. После сообщения
 о невозможности запустить дочерний процесс сценарий вызывает ту же проверку
 LMX через QEMU. Для дочерних программ он подставляет пути к эмулятору во
 временной папке. Распакованный комплект остаётся без изменений.
 
 ### Оконный выпуск
 
-Для окна задайте `LMX_KIT_WINDOW=1` и одну цель из `linux`, `arm64-gnu`, `mac`, `win`.
-На Linux и Mac сборщик [готовит библиотеки окна](window.sh) или берёт
+Для целей `linux` и `win` сборщик выпуска включает окно по умолчанию.
+Для `arm64-gnu` и `mac` задайте `LMX_KIT_WINDOW=1`.
+На ARM64 с glibc и Mac сборщик [готовит библиотеки окна](window.sh) или берёт
 готовый комплект из `SDL_RUNTIME`. Для кросс-сборки Windows укажите в
 `SDL_RUNTIME` папку с `SDL3.dll`, `ncfont.dll`, `nc_image.dll` для x64.
 [Требования к окну и шрифтам](WINDOW.md) относятся только к этому варианту.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
-HOSTCC=gcc LMX_KIT_WINDOW=1 RELEASE_TARGET=linux LMX_VERSION=226-r2 \
+HOSTCC=gcc MUSL_CC=musl-gcc RELEASE_TARGET=linux LMX_VERSION=233-r2 SDL_RUNTIME="$PWD/linux-runtime" \
     sh "$K/release.sh" "$TOOL" "$PWD/window-out"
 ```
 
-Имя архива — `LMX-Commander-Window-226-r2-linux-x86_64.zip`. Внутри есть и
-терминальная версия. `./mix` и `./mix window` открывают локальное окно,
-`./mix terminal` — терминал. Для работы вдвоём служат `./mix host-window IP`
-и `./mix window IP`. Проверка `./mix check` сверяет SHA-256 программы окна,
-её графа и трёх библиотек. Она запускает встроенный загрузчик оконного
+Имя архива — `LMX-233-r2-linux-x86_64.zip`. Внутри есть и
+терминальная версия. `./lmx` и `./lmx window` открывают локальное окно,
+`./lmx terminal` — терминал. Для работы вдвоём служат `./lmx host-window IP`
+и `./lmx window IP`. Проверка `./lmx check` сверяет SHA-256 программы окна,
+её графа и всех библиотек окна. Она запускает встроенный загрузчик оконного
 Commander без открытия окна. Проверку вывода на рабочий стол выполняют
 отдельно, например в Linux командой
 `sh "$K/check_window.sh" "$TOOL" "$KIT/window" --open`.
 
 Ключ `noaudio` убирает воспроизведение звука. Ключ `nographics` имеет
 приоритет над `LMX_KIT_WINDOW` и исключает всю папку `window` вместе с её
-библиотеками, в этом случае имя архива снова начинается с `LMX-Commander-226-r2-`.
+библиотеками. Имя архива сохраняется, поэтому для разных вариантов укажите разные каталоги вывода.
 
 Для полной версии Windows x64 запустите сборщик из корня репозитория.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
 HOSTCC=gcc WINDOWS_CC=x86_64-w64-mingw32-gcc RELEASE_TARGET=win \
-    LMX_VERSION=228 LMX_KIT_WINDOW=1 SDL_RUNTIME="$PWD/win-runtime" \
+    LMX_VERSION=233-r2 LMX_KIT_WINDOW=1 SDL_RUNTIME="$PWD/win-runtime" \
     LMX_DB_CLIENTS=1 LMX_DB_BUILD="$PWD/db-win-x64" LMX_DB_JOBS=3 \
     sh "$K/release.sh" "$TOOL" "$PWD/windows-out"
 ```
@@ -178,24 +198,24 @@ HOSTCC=gcc WINDOWS_CC=x86_64-w64-mingw32-gcc RELEASE_TARGET=win \
 В `win-runtime` положите три DLL для x64, перечисленные выше. В каталоге
 `db-win-x64` останутся библиотеки и тест `test_socket.exe` для запуска
 на Windows. Без `LMX_DB_BUILD` сборщик использует временный каталог.
-Архив `LMX-Commander-Window-228-windows-x64.zip` появится в `windows-out`.
+Архив `LMX-233-r2-windows-x64.zip` появится в `windows-out`.
 
 ### Что проверяет сборщик
 
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
 в режиме C99 и проверяет импорты всех шести программ терминального комплекта.
 На родной платформе [проверка клиентов](check-db.sh) требует уведомления о лицензиях
-и запускает `terminal/lmx_commander --db-clients` в пустом профиле без доступа
+и запускает `terminal/lmx --db-clients` в пустом профиле без доступа
 к программам из PATH. Встроенная проверка выводит версии MySQL, PostgreSQL и MongoDB
 и выполняет локальные пробы без подключения к серверу.
 
 При кросс-сборке Windows сборщик проверяет лицензии в `licenses/DB-NOTICES.txt`
 и наличие строк трёх клиентов и встроенной проверки в каждом варианте Commander.
 Исполняемые файлы Windows на Linux он не запускает. На Windows распакуйте
-архив и запустите проверку в PowerShell из каталога `LMX-Commander`.
+архив и запустите проверку в PowerShell из каталога `LMX`.
 
 ```powershell
-.\terminal\lmx_commander.exe --db-clients
+.\terminal\lmx.exe --db-clients
 if ($LASTEXITCODE -ne 0) { throw "Database client check failed" }
 ```
 
@@ -207,26 +227,20 @@ Commander выводит панели построчно, без цвета и �
 останавливается. Для повторной сборки укажите ту же версию. Сборщик использует
 указанную версию без добавочных суффиксов.
 
-На Linux для сборки с `_GNU_SOURCE` [заголовок выпуска](linux-c99.h)
-сохраняет правила чтения чисел C99. На новых системах glibc иначе выбирает
-`__isoc23_sscanf` и `__isoc23_strtoul` из версии 2.38. Перед упаковкой
-[проверяются зависимости](glibc.sh) каждой из шести программ. Сборка
-останавливается, если любая из них требует glibc новее 2.35.
-Если в комплект входят клиенты баз данных, это ограничение действует
-и на их зависимости. Собирайте их с заголовками и статическими библиотеками
-целевой системы. В прежней сборке на Debian 13 у libpq, BSON и системной libcrypto появлялись
-импорты glibc 2.38. Заголовок C99 самого Commander их не меняет. При смене
-комплекта библиотек укажите новый каталог `LMX_DB_BUILD`, чтобы CMake
-повторил свои пробы. [Откуда взялись импорты](portability/README.md#комплект-с-клиентами-баз-данных-в-linux).
-
-Проверить распакованные файлы можно также отдельно.
+В Linux x86-64 [проверка ELF](check-musl.sh) отклоняет импорт glibc,
+системный динамический загрузчик и отсутствующие библиотеки окна.
+После распаковки проверку можно повторить из корня репозитория.
 
 ```sh
-sh docs/com.mtk.map/http/network/kit/glibc.sh "$KIT/mix" "$KIT/terminal/lmx_commander" \
-    "$KIT/pair/mix-pair" "$KIT/client/lmx" "$KIT/tree/lmx" "$KIT/check/lmx"
+sh docs/com.mtk.map/http/network/kit/check-musl.sh "$KIT"
 ```
 
-Внутри ZIP всегда одна папка `LMX-Commander`. Время файлов закреплено
+Для ARM64 с glibc [заголовок](linux-c99.h) сохраняет правила чтения
+чисел C99. [Проверка версий](glibc.sh) ограничивает импорты этой цели
+версией 2.35. При смене компилятора или SDK укажите новый каталог
+`LMX_DB_BUILD`, чтобы CMake повторил пробы с нужными заголовками.
+
+Внутри ZIP всегда одна папка `LMX`. Время файлов закреплено
 на 1 января 2000 года по UTC, права заданы явно. Пути упорядочены по
 байтам, имена владельцев, uid, gid и дополнительные поля времени исключены.
 Для сравнения используйте одну ревизию, одинаковые Tool, компиляторы,
@@ -236,16 +250,16 @@ sh docs/com.mtk.map/http/network/kit/glibc.sh "$KIT/mix" "$KIT/terminal/lmx_comm
 
 ```sh
 (cd out && sha256sum -c SHA256SUMS)    # на Mac — shasum -a 256 -c SHA256SUMS
-HOSTCC=gcc LMX_VERSION=226-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
+HOSTCC=gcc LMX_VERSION=233-r2 SDL_RUNTIME="$PWD/linux-runtime" sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
 cmp out/SHA256SUMS again/SHA256SUMS
 for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; done
 ```
 
-После распаковки выполните `./mix check` или `.\mix.exe check` из папки
+После распаковки выполните `./lmx check` или `.\lmx.exe check` из папки
 программы. Для временных профилей нужен локальный адрес 127.0.0.1.
 Внешняя сеть не нужна. [Самопроверка](selfcheck/probe.lm2) запускает
-программы из комплекта, вызывает `mix install --help`, создаёт короткий
-файл LMX и сверяет вывод и код завершения `mix --run`.
+программы из комплекта, вызывает `lmx install --help`, создаёт короткий
+файл LMX и сверяет вывод и код завершения при запуске по имени файла и через `lmx --run`.
 Отдельная проверка для разработчика
 `sh docs/com.mtk.map/http/network/kit/selfcheck/negative.sh "$TOOL" "$KIT"`
 на Unix убирает клиент и портит граф в частной копии распакованного
@@ -253,7 +267,7 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 файла окна. Если программа зависит от libatomic, в Linux проверяется
 и отказ при недоступной библиотеке. Во всех случаях проверяются код 2 и имя файла.
 
-Команда `mix install` передаёт запрос [загрузчику модулей](../../../../../lmx-dev/libraries/install/)
+Команда `lmx install` передаёт запрос [загрузчику модулей](../../../../../lmx-dev/libraries/install/)
 в составе Commander. Панели при этом не открываются, профиль Mix не требуется.
 Вместе с программой собираются открытый ключ и подписанный начальный список.
 На машине без системного набора корней, в том числе на Windows, укажите
@@ -271,7 +285,9 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 ```
 
 Эта команда собирает терминальный Commander, службу владельца, клиент Mix,
-знакомство и общую программу запуска. В Linux и macOS Commander по умолчанию
+программу знакомства и общий файл запуска. Выполните `"$HOME/LMX/lmx"`
+для запуска в терминале. Если при сборке указать папку SDL, та же команда
+откроет окно Commander. В Linux и macOS Commander по умолчанию
 включает [клиенты MySQL, PostgreSQL и MongoDB](../../../../../lmx-dev/libraries/db/clients/README.md).
 Для них нужны CMake от 3.26, GNU Make, nm и Python от 3.8.
 Статические libssl и libcrypto собираются из [OpenSSL 3.5.10](../../../../../third_party/lmx_c99_compact/vendor/openssl/README.md)
@@ -314,7 +330,7 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
 Передавайте пользователю всю выходную папку. Файлы программ и их графы
 нужны попарно. Разработчику, обновляющему готовый комплект, следует
 заменять программы и библиотеки вместе. Личные ключи и настройки хранятся
-отдельно. Для запуска достаточно `mix` или `mix.exe` в корне папки.
+отдельно. Для запуска достаточно `lmx` или `lmx.exe` в корне папки.
 
 ## Документы и журнал
 
@@ -381,7 +397,7 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
 `KIT`. Для сценариев с клиентами MCP проверяющей машине нужен Python 3.9+.
 Для комплекта разработчика используется его адаптер stdio, а для ZIP
 с собственной проверкой — [адаптер из репозитория](../mcp/agent.py).
-Самой команде `mix check` Python не нужен.
+Самой команде `lmx check` Python не нужен.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit

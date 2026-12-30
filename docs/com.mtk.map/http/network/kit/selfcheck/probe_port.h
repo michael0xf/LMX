@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 /* Both a first line and a normal exit can require a complete kernel
-   startup. In particular, mix init starts two processes sequentially. */
+   startup. In particular, lmx init starts two processes sequentially. */
 #if defined(__aarch64__) || defined(_M_ARM64)
 #define SC_WAIT_MS 120000u
 #else

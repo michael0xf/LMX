@@ -16,7 +16,7 @@ from live import F7, F9
 
 
 def check(folder, base, stack):
-    app = folder / ('mix' + EXE)
+    app = folder / ('lmx' + EXE)
     adapter = mcp_adapter(folder)
     owner, peer, bot = (base/name for name in ('owner', 'peer', 'bot'))
     env = dict(system_env(), LMX_KIT_HOME=str(owner))

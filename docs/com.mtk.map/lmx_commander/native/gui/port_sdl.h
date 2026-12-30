@@ -72,14 +72,19 @@ static inline void nc_nav_double(int x,int y,int w) {
 }
 /* The body and all its existing mouse handlers use y+1. Only the title
    is drawn one row higher to free a line for the document's header. */
-static inline void nc_nav_lift(int x,int y,int w,int rows) {
+static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active) {
     NcFrame *f=&nc_frame;
     if (!f->failed && y>=rows && y<f->rows && x>=0 && w>0 && x+w<=f->cols) {
         NcCell *row=f->cells+y*f->cols+x;
         memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
+        if (f->paneCount<2 && height>0 && height<=f->rows-y)
+            f->panes[f->paneCount++]=(NcPaneRect){x,y-rows,w,height+rows,active};
     }
 }
-void nc_gui_family(const char *family);
+#include "font.h"
+#define NC_GUI_FONT 1291
+int nc_gui_pixels(int height);
+int nc_gui_use_font(void *face,int w,int h);
 int nc_gui_open(int height);
 void nc_gui_close(void);
 void nc_gui_modes(int editor,int panels);

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Embed only the program graph, in the generated translation unit.
+# Embed the complete graph emitted by the recipe in the generated translation unit.
 # Keep every file operation of the translated application unchanged.
 set -eu
 [ "$#" = 2 ] && [ -s "$1.c" ] && [ -s "$1.lmx" ] || exit 2

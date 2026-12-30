@@ -63,7 +63,7 @@ sh "$portable/sign_fixture.sh" "$tool" "$work"
 INSTALL_LIST="$work/modules.lmx" INSTALL_PUB="$work/test.pub" \
     sh "$pkg/build.sh" "$tool" "$work/build" loader
 sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" 'ReleaseCheck.start\run()' "$pkg/tests/release_check.lm2"
-cp "$work/build/product/lmx-loader" "$work/only the loader/lmx"
+cp "$work/build/product/lmx" "$work/only the loader/lmx"
 export CHECK_LOADER="$work/only the loader/lmx" CHECK_VERSION="$version" CHECK_UPDATE="$update"
 cd "$work/only the loader"
 PATH='' "$CHECK_LOADER" check

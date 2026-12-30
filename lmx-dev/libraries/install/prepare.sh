@@ -203,9 +203,11 @@ for file do
     esac
     stem=${base%-$system.zip}
     case "$stem" in
+        LMX-[0-9]*) name=lmx; rev=${stem#LMX-}; entry=LMX/lmx ;;
         LMX-Commander-Window-*) name=commander-window; rev=${stem#LMX-Commander-Window-}; entry=LMX-Commander/mix ;;
         LMX-Commander-*) name=commander; rev=${stem#LMX-Commander-}; entry=LMX-Commander/mix ;;
         LMX-Player-*) name=player; rev=${stem#LMX-Player-}; entry=lmx_player ;;
+        LMX-Compact-*) name=loader; rev=${stem#LMX-Compact-}; entry=LMX/lmx ;;
         LMX-Loader-*) name=loader; rev=${stem#LMX-Loader-}; entry=LMX-Loader/lmx-loader ;;
         LMX-Embedded-*) name=embedded; rev=${stem#LMX-Embedded-}; entry=LMX-Embedded/check ;;
         LMX-Tool-*) name=lmx-tool; rev=${stem#LMX-Tool-}; entry=LMX-Tool/lmx ;;
@@ -220,6 +222,17 @@ for file do
         fail "Test archive in a production catalogue: $base"
     fi
     grep -Fxq "$entry$suffix" "$work/entries" || fail "Missing $entry$suffix in $base"
+    if [ "$name" = lmx ]; then
+        # Older Commander packages keep their own root, entry point and names.
+        for component in terminal/lmx client/lmx tree/lmx pair/lmx-pair check/lmx; do
+            grep -Fxq "LMX/$component$suffix" "$work/entries" || fail "Missing $component$suffix in $base"
+            grep -Fxq "LMX/$component.lmx" "$work/entries" || fail "Missing $component.lmx in $base"
+        done
+        if grep -q '^LMX/window/' "$work/entries"; then
+            grep -Fxq "LMX/window/lmx$suffix" "$work/entries" || fail "Missing window/lmx$suffix in $base"
+            grep -Fxq "LMX/window/lmx.lmx" "$work/entries" || fail "Missing window/lmx.lmx in $base"
+        fi
+    fi
     if [ "$name" = commander-window ]; then
         grep -Fxq "LMX-Commander/window/lmx_commander$suffix" "$work/entries" || fail "No window in $base"
     fi
@@ -237,9 +250,16 @@ for file do
         needs=gcc@$gcc_version
     fi
     row "$name" "$rev" app "$platform" "$needs" "apps/$base" "$entry$suffix" "MIT + notices"
+    # Each static x86-64 release serves both Linux catalogues. Older archives
+    # with the same suffix may require glibc, so check the musl notice too.
+    if [ "$system" = linux-x86_64 ] && grep -Fxq LMX/licenses/musl.txt "$work/entries"; then
+        case "$name" in
+            lmx|loader) row "$name" "$rev" app linux-x86_64-musl - "apps/$base" "$entry$suffix" "MIT + notices" ;;
+        esac
+    fi
     # The standalone ARM64 Commander is statically linked. Other ARM64
     # products are native glibc builds and have no implicit musl variant.
-    if [ "$system" = linux-arm64 ] && [ "$name" = commander ]; then
+    if [ "$system" = linux-arm64 ] && { [ "$name" = commander ] || [ "$name" = lmx ]; }; then
         row "$name" "$rev" app linux-arm64-musl - "apps/$base" "$entry$suffix" "MIT + notices"
     fi
 done

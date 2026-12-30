@@ -29,12 +29,12 @@ KitFailures:
         return: int
         run:
             client :@char "../Kit with spaces/client/lmx"
-            graph :@char "../Kit with spaces/terminal/lmx_commander.lmx"
+            graph :@char "../Kit with spaces/terminal/lmx.lmx"
             if: c.rename(client "../removed") != 0 || output\mentions("client/lmx") = 0 || c.rename("../removed" client) != 0
                 return: 1
             if: c.getenv("CHECK_WINDOW") != 0
-                gui :@char "../Kit with spaces/window/lmx_commander"
-                if: c.rename(gui "../removed") != 0 || output\mentions("window/lmx_commander") = 0 || c.rename("../removed" gui) != 0
+                gui :@char "../Kit with spaces/window/lmx"
+                if: c.rename(gui "../removed") != 0 || output\mentions("window/lmx") = 0 || c.rename("../removed" gui) != 0
                     return: 1
                 c.puts("PASS missing graphical Commander diagnosed before start")
             if: c.getenv("CHECK_ATOMIC") != 0
@@ -52,7 +52,7 @@ KitFailures:
             byteValue :int c.fgetc(file)
             if: byteValue = c.EOF || c.fseek(file 0 c.SEEK_SET) != 0 || c.fputc((byteValue ^ 1) file) = c.EOF || c.fclose(file) != 0
                 return: 1
-            if: output\mentions("terminal/lmx_commander.lmx") = 0
+            if: output\mentions("terminal/lmx.lmx") = 0
                 return: 1
             c.puts("PASS missing client and changed Commander graph diagnosed before start")
             return: 0

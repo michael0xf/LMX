@@ -81,7 +81,7 @@ def client(folder, port, keys, adapter=None):
 
 
 def verify(folder, work):
-    app = folder / ('mix' + EXE)
+    app = folder / ('lmx' + EXE)
     adapter = mcp_adapter(folder)
     owner, guest, agent = (work/name for name in ('first editor', 'second editor', 'agent'))
     settings = dict(system_env(), LMX_KIT_HOME=str(owner), LMX_WWM_ROLES='agent=edit',

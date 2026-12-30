@@ -13,9 +13,7 @@ typedef struct {
     SDL_Window *window;
     SDL_Surface *canvas;
     void *font;
-    const char *family[64];
-    int count,initial,height,cw,ch,px,py,cols,rows,logicalW,logicalH;
-    float scale;
+    int requested,initial,height,cw,ch,px,py,cols,rows,logicalW,logicalH;
     const NcFrame *frame;
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
@@ -85,28 +83,11 @@ void nc_keyboard_active(int on) {
     }
 }
 
-void nc_gui_family(const char *family) {
-    if (family && family[0] && ui.count<64) ui.family[ui.count++]=family;
-}
-static int nc_typeface(int height) {
+int nc_gui_pixels(int height) {
+    if (!height) height=ui.requested;
     float scale=SDL_GetWindowDisplayScale(ui.window);
     if (!(scale>0 && scale<=8)) scale=1;
-    if (height<8) height=8;
-    if (height>48) height=48;
-    if (ui.font && height==ui.height && ui.scale==scale) return 1;
-    for (int i=0;i<=ui.count;++i) {
-        const char *family=i==ui.count?"monospace":ui.family[i];
-        int w=0,h=0;
-        void *face=nc_font_open(family,(int)(height*scale+.5f),&w,&h);
-        if (!face) continue;
-        if (w<=0 || h<=0 || w>1024 || h>1024) { nc_font_close(face); continue; }
-        if (ui.font) nc_font_close(ui.font);
-        ui.font=face; ui.height=height; ui.scale=scale;
-        ui.cw=(w+1)&~1; ui.ch=(h+1)&~1;
-        return 1;
-    }
-    fprintf(stderr,"Commander: no fixed-pitch system font\n");
-    return 0;
+    return SDL_max(1,(int)(height*scale+.5f));
 }
 static int nc_size(void) {
     int w,h;
@@ -123,6 +104,19 @@ static int nc_size(void) {
     if (!ui.cols) ui.cols=1;
     if (!ui.rows) ui.rows=1;
     ui.select=0;
+    return 1;
+}
+int nc_gui_use_font(void *face,int w,int h) {
+    int oldw=ui.cw,oldh=ui.ch;
+    ui.cw=w; ui.ch=h;
+    if (w<1 || h<1 || w>1024 || h>1024 || !nc_size()) {
+        ui.cw=oldw; ui.ch=oldh;
+        nc_font_close(face);
+        fprintf(stderr,"LMX Commander: invalid window or font size (%d x %d)\n",w,h);
+        return 0;
+    }
+    if (ui.font) nc_font_close(ui.font);
+    ui.font=face; ui.height=ui.requested;
     return 1;
 }
 int nc_gui_geometry(int *w,int *h,int *px,int *py) {
@@ -152,9 +146,22 @@ int nc_gui_open(int height) {
 #endif
     signal(SIGPIPE,SIG_IGN);
 #endif
-    ui.initial=height>=8 && height<=48?height:20;
+    ui.requested=ui.initial=height>=8 && height<=48?height:20;
     SDL_SetMainReady();
-    if (SDL_Init(SDL_INIT_VIDEO)) {
+#ifdef LMX_BUNDLED_MUSL
+    /* Use the supplied X11 software path on desktops with XWayland.
+       An explicit driver always wins, including the SDL test driver. */
+    const char *display=getenv("DISPLAY");
+    if (display && *display && !getenv("SDL_VIDEO_DRIVER") && !getenv("SDL_VIDEODRIVER"))
+        SDL_SetHintWithPriority(SDL_HINT_VIDEO_DRIVER,"x11",SDL_HINT_DEFAULT);
+#endif
+    int video=SDL_Init(SDL_INIT_VIDEO);
+    if (video) {
+#if defined(__linux__) && !defined(NC_SDL_TEST)
+        const char *driver=SDL_GetCurrentVideoDriver();
+        if (driver && (!strcmp(driver,"dummy") || !strcmp(driver,"offscreen")))
+            fprintf(stderr,"LMX Commander: SDL driver '%s' has no visible window. Unset SDL_VIDEO_DRIVER and SDL_VIDEODRIVER to use your desktop.\n",driver);
+#endif
         /* A window is measured in pixels on Windows and X11: without the display's content scale it opens
            half as large on a 200 % screen. On macOS the scale is 1 here. It never exceeds the usable area. */
         SDL_DisplayID display=SDL_GetPrimaryDisplay();
@@ -168,7 +175,7 @@ int nc_gui_open(int height) {
         }
         ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
-        if (ui.window && nc_typeface(ui.initial) && nc_size() && nc_start_input()) {
+        if (ui.window && SDL_GetWindowSurface(ui.window) && nc_start_input()) {
             ui.split=500;
             ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
             ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
@@ -176,6 +183,9 @@ int nc_gui_open(int height) {
         }
     }
     fprintf(stderr,"SDL3: %s\n",SDL_GetError());
+#ifdef __linux__
+    if (!video) fputs("LMX Commander: open a graphical session or run ./terminal/lmx from the package directory.\n",stderr);
+#endif
     nc_gui_close();
     return 0;
 }
@@ -186,13 +196,27 @@ static unsigned nc_pixel(unsigned c) {
 }
 /* Commander chrome uses the original blue workspace palette. ANSI indices
    remain unchanged for the child terminal (NC_VT) and for the TTY port. */
+/* The terminal mirror paints the TTY frame at its exact cell positions. */
+#ifdef NC_MIRROR
+static const int nc_window_chrome=0;
+#else
+static const int nc_window_chrome=1;
+#endif
 static NcInk nc_window_ink(const NcFrame *f,int i) {
     const NcCell *p=f->cells+i;
     NcInk ink=nc_cell_ink(p,f->light);
-    if (p->role==NC_VT || f->light) return ink;
+    if (!nc_window_chrome || p->role==NC_VT || f->light) return ink;
     int row=i/f->cols;
     int bar=p->role==1 && (row==0 || row>=f->rows-1-ui.stacked);
     if (bar) return (NcInk){0x60ffff,0x0e405c};
+    if (p->role==40 && !p->len && f->paneCount) {
+        int x=i%f->cols,inside=0;
+        for (int j=0;j<f->paneCount;j++) {
+            const NcPaneRect *r=&f->panes[j];
+            if (row>=r->y && row<r->y+r->h && x>=r->x && x<r->x+r->w) inside=1;
+        }
+        if (!inside) ink.bg=0x02091d;
+    }
     if (row+1<f->rows && p->role<10) {
         int next=f->cells[i+f->cols].role;
         if (next==NC_NAV_TOP || (next>NC_NAV && next<=NC_NAV_OFF+8) ||
@@ -205,6 +229,8 @@ static NcInk nc_window_ink(const NcFrame *f,int i) {
     if (p->role==0) return (NcInk){0xd2fbff,0x06245c};
     if (p->role==1) return (NcInk){0x02143b,0x47d1dd};
     if (p->role==3) return (NcInk){0xd2fbff,0x02091d};
+    if (p->role==6) return (NcInk){0x76dbfa,0x06245c};
+    if (p->role==8) return (NcInk){0xd2fbff,0x164886};
     if (ink.bg==NC_INDEX+4) ink.bg=0x06245c;
     return ink;
 }
@@ -335,34 +361,39 @@ int nc_qr_clip(const unsigned char *png,int n) {
     return SDL_SetClipboardData(nc_qr_ask,nc_qr_drop,clip,mime,1);
 }
 
-/* Outline existing panes only when their navigation header is present.
-   This leaves overlays, child-terminal contents and the keyboard geometry alone. */
-static void nc_pane_outline(const NcFrame *f,int x,int y,int w,int h) {
-    if (w<2 || h<4 || x<0 || y<0 || x+w>f->cols || y+h>f->rows) return;
-    int header=0;
-    for (int col=x;col<x+w;col++) {
-        int role=f->cells[(y+1)*f->cols+col].role;
-        if (role==NC_NAV_TOP || (role>NC_NAV && role<=NC_NAV_OFF+8)) header=1;
-    }
-    if (!header) return;
-    int l=x*ui.cw,t=y*ui.ch,pw=w*ui.cw,ph=h*ui.ch;
-    unsigned edge=0xff2674a6;
-    nc_fill(l,t,pw,1,edge);
-    nc_fill(l,t+ph-1,pw,1,edge);
-    nc_fill(l,t,1,ph,edge);
-    nc_fill(l+pw-1,t,1,ph,edge);
-    nc_fill(l,t+ph-ui.ch,pw,1,edge);
-}
+/* Use the rectangles of this frame, including when the keyboard has
+   taken half of a pane. The initial frame precedes the first SDL event. */
 static void nc_workspace_outline(const NcFrame *f) {
-    if (f->light || !ui.panels || f->keypad || f->rows<10) return;
-    int h=f->rows-3-ui.stacked,cut=ui.divider;
-    if (ui.stacked) {
-        nc_pane_outline(f,0,2,f->cols,cut);
-        nc_pane_outline(f,0,2+cut,f->cols,h-cut);
-    } else {
-        nc_pane_outline(f,0,2,cut-1,h);
-        nc_pane_outline(f,cut,2,f->cols-cut-1,h);
+    if (f->light) return;
+    for (int i=0;i<f->paneCount;i++) {
+        const NcPaneRect *p=&f->panes[i];
+        int l=p->x*ui.cw,t=p->y*ui.ch,pw=p->w*ui.cw,ph=p->h*ui.ch;
+        unsigned edge=p->active?0xff60ffff:0xff2674a6;
+        nc_fill(l,t,pw,1,edge);
+        nc_fill(l,t+ph-1,pw,1,edge);
+        nc_fill(l,t,1,ph,edge);
+        nc_fill(l+pw-1,t,1,ph,edge);
+        nc_fill(l+1,t+ph-ui.ch,pw-2,1,0xff236092);
     }
+}
+
+/* Each menu item already has its own hit rectangle. Centre the text
+   inside that rectangle and highlight the shortcut on the bottom bar. */
+static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
+    const NcCell *p=f->cells+i;
+    int span=1,used=0;
+    while (i%f->cols+span<f->cols && !p[span].start && p[span].role==1) span++;
+    for (int j=0;j<span;j++) if (p[j].len) used=j+p[j].width;
+    nc_fill(x,y,span*ui.cw,ui.ch,0xff0e405c);
+    x+=(span-used)*ui.cw/2;
+    int number=y!=0;
+    for (int j=0;j<span;j++) {
+        if (!p[j].len) continue;
+        const char *s=f->text+p[j].off;
+        if (*s<'0' || *s>'9') number=0;
+        nc_draw(x+j*ui.cw,y,p[j].width*ui.cw,s,p[j].len,number?0xffffe26c:0xff86ffff);
+    }
+    return span;
 }
 void nc_present(const NcFrame *f) {
     ui.frame=f;
@@ -373,6 +404,11 @@ void nc_present(const NcFrame *f) {
         const NcCell *p=f->cells+i;
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
+        if (nc_window_chrome && !f->light && p->role==1 && p->start && !ui.select &&
+            (i<f->cols || i/f->cols>=f->rows-1-ui.stacked)) {
+            i+=nc_menu_item(f,i,x,y)-1;
+            continue;
+        }
         if (p->role==91) {
             int span=1;
             while (i%f->cols+span<f->cols && p[span].role==91) ++span;
@@ -410,11 +446,11 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
-    nc_workspace_outline(f);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();
     if (f->keypad && ui.keyboard) nc_draw_keys(f->light);
+    nc_workspace_outline(f);
     nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
@@ -484,7 +520,8 @@ int nc_key_miss(int pending,const char *next,int dead,char *out) {
     return nc_queue(pair,out);
 }
 static int nc_zoom(int height) {
-    return nc_typeface(height) && nc_size()?1201:0;
+    ui.requested=SDL_clamp(height,8,48);
+    return NC_GUI_FONT;
 }
 extern int nc_table_active, nc_panel_zoom;
 extern int nc_table_clipboard(const char *);

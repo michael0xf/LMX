@@ -7,7 +7,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 kit="$work/LMX Commander"
 mkdir -p "$kit/licenses" "$kit/terminal"
-app="$kit/terminal/lmx_commander"
+app="$kit/terminal/lmx"
 cat > "$app" <<'CHECK'
 #!/bin/sh
 set -eu

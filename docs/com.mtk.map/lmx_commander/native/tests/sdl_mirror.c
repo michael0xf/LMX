@@ -14,6 +14,9 @@ void nc_compare_pixels(const NcFrame *f) {
         require_sdl(SDL_SetHint(SDL_HINT_VIDEO_DRIVER,"dummy"));
         require_sdl(SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS,"1"));
         require_sdl(nc_gui_open(12));
+        int w=0,h=0;
+        void *face=nc_font_open("monospace",nc_gui_pixels(0),&w,&h);
+        require_sdl(face && nc_gui_use_font(face,w,h));
         atexit(nc_gui_close);
     }
     if (f->cols!=ui.cols || f->rows!=ui.rows) {

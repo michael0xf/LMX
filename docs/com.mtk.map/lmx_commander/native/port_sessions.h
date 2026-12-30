@@ -17,6 +17,10 @@ static char *nc_session_executable(void) {
     if (_NSGetExecutablePath(name, &size)) return NULL;
     return realpath(name, absolute);
 }
+#elif defined(LMX_BUNDLED_MUSL)
+#define nc_environ environ
+/* Defined by gui/launch.c before including the generated program. */
+static char *nc_session_executable(void);
 #else
 #define nc_environ environ
 #define nc_session_executable() "/proc/self/exe"

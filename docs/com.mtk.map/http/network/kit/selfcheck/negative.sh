@@ -21,4 +21,4 @@ if [ "$(uname -s)" = Linux ]; then
     needed=$(readelf -Wd "$kit/client/lmx")
     case "$needed" in *"[libatomic.so.1]"*) export CHECK_ATOMIC=1 ;; esac
 fi
-CHECK_MIX="$work/Kit with spaces/mix" "$work/driver/product/lmx"
+CHECK_MIX="$work/Kit with spaces/lmx" "$work/driver/product/lmx"

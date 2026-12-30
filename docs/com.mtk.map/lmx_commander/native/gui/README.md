@@ -47,6 +47,35 @@ CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 Для проверки на машине без дисплея соберите SDL3 с `NC_SDL_HEADLESS=1`,
 затем запустите проверку из последнего раздела.
 
+### Библиотеки для выпуска Linux x86-64 с musl
+
+Для полной сборки с [сценарием выпуска](../../../http/network/kit/release.sh)
+подготовьте `SDL_RUNTIME` из корня репозитория. Нужны GCC с `musl-gcc`,
+загрузчик musl, Python 3.9 или новее, curl, binutils и системный моноширинный
+шрифт для проверки. В Debian 13 загрузчик и обёртку GCC дают пакеты `musl`
+и `musl-tools`.
+
+```sh
+export SDL_RUNTIME="$PWD/build/sdl-musl"
+export LMX_MUSL_CACHE="$HOME/.cache/lmx/musl-x86_64"
+sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME"
+```
+
+Укажите новый или пустой каталог. Если инструменты установлены отдельно,
+задайте `MUSL_CC` и `MUSL_LOADER` до вызова сценария. По умолчанию используются
+`musl-gcc` и `/lib/ld-musl-x86_64.so.1`. Для повторения сборки оставьте те же
+версии компилятора и загрузчика. Комплект проверен с musl 1.2.5.
+
+[Список архивов](musl-runtime.tsv) фиксирует версии пакетов Alpine и SHA-256
+каждого пакета и исходного архива. Сценарий сверяет хеши и при чтении из
+кеша. Он собирает `libncfont.so` и `libnc_image.so`, проверяет зависимости,
+вывод текста и преобразование изображений. Сведения об исходниках и лицензии
+попадают в `$SDL_RUNTIME/licenses`. Переменную `SDL_RUNTIME` оставьте
+экспортированной при запуске сценария выпуска.
+
+Окно рассчитано на X11 или XWayland. Fontconfig подбирает системный
+`monospace`, FreeType и HarfBuzz выводят текст. Шрифт в комплект не входит.
+
 ## Сборка на macOS
 
 Нужны Xcode Command Line Tools и CMake. Выполните команды для своей

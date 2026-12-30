@@ -138,6 +138,15 @@ static void nc_test_drive(void) {
         nc_test_assert(nc_pixel(nc_ink(1,0).bg)==0xff00aaaa && nc_pixel(nc_ink(2,0).bg)==0xff0000aa,"ANSI colours");
         nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff0e405c,"original top bar pixels");
         {
+            const NcFrame *f=ui.frame;
+            unsigned *pixels=ui.canvas->pixels;
+            nc_test_assert(f->paneCount==2,"both pane outlines on first paint");
+            for (int i=0;i<2;i++) {
+                const NcPaneRect *p=&f->panes[i];
+                int corner=p->y*ui.ch*(ui.canvas->pitch/4)+p->x*ui.cw;
+                nc_test_assert(p->active==(i==0) && pixels[corner]==(i?0xff2674a6:0xff60ffff),
+                    "active and inactive pane colours");
+            }
             NcCell cells[3]={{0}};
             NcFrame sample={.cells=cells,.cols=1,.rows=3};
             cells[0].role=1;

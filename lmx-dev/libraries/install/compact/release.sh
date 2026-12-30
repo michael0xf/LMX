@@ -57,7 +57,16 @@ case "$host:$TARGET:$(uname -m)" in
     *) echo 'Unsupported target. Build on Linux, macOS or Win64 with a native compiler or target Win64 from x86-64 Linux.' >&2; exit 2 ;;
 esac
 . "$kit/release-gcc.sh"
-if [ "$product" != embedded ]; then require_release_gcc "$compiler" || exit 2; fi
+native_target=$TARGET
+if [ "$TARGET" = linux ]; then native_target=host; fi
+loader_compiler=$compiler
+loader_target=$native_target
+if [ "$system" = linux-x86_64 ] && { [ "$product" = loader ] || [ "$product" = all ]; }; then
+    loader_compiler=${MUSL_CC:-musl-gcc}
+    loader_target=static
+fi
+if [ "$product" = loader ] || [ "$product" = all ]; then require_release_gcc "$loader_compiler" || exit 2; fi
+if [ "$product" = tool ] || [ "$product" = all ]; then require_release_gcc "$compiler" || exit 2; fi
 if [ "$product" = embedded ] || [ "$product" = all ]; then require_release_gcc "$sdk_compiler" || exit 2; fi
 for cmd in zip unzip; do
     command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 2; }
@@ -80,19 +89,21 @@ if [ "$product" != tool ]; then
     fi
 fi
 cd "$root"
-export TARGET LMX_KIT_TARGET=$TARGET CC="$kit/release-cc.sh"
+export TARGET LMX_KIT_TARGET=$native_target CC="$kit/release-cc.sh"
 select_cc() {
     unset LMX_KIT_NO_ATOMIC
-    if [ "$TARGET" = linux ] && "$1" -std=c99 "$kit/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
+    export LMX_KIT_CC="$1"
+    set --
+    if [ "$LMX_KIT_TARGET" = static ]; then set -- -static; fi
+    if [ "$TARGET" = linux ] && "$LMX_KIT_CC" "$@" -std=c99 "$kit/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
         export LMX_KIT_NO_ATOMIC=1
     fi
-    export LMX_KIT_CC="$1"
 }
 notices() {
     mkdir "$1/licenses"
     if [ "$TARGET" = win ]; then cp "$stage/source/licenses/winpthreads.txt" "$1/licenses/"; fi
-    for item in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
-        cp "$stage/source/licenses/$item.txt" "$1/licenses/"
+    for notice in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
+        cp "$stage/source/licenses/$notice.txt" "$1/licenses/"
     done
     if [ "${LMX_TEST_RELEASE:-0}" = 1 ]; then
         echo 'Test catalogue and public key. Do not publish this archive.' >"$1/TEST-ONLY.txt"
@@ -103,12 +114,22 @@ archive() {
     shift
     if [ "$TARGET" = linux ]; then
         strip --strip-unneeded "$@"
-        sh "$kit/glibc.sh" "$@"
+        if [ "$LMX_KIT_TARGET" = static ]; then
+            readelf -W -l -d -V "$@" >"$stage/elf"
+            if grep -Eq 'INTERP|NEEDED|GLIBC_' "$stage/elf"; then
+                echo 'Expected a static musl executable.' >&2
+                exit 2
+            fi
+        else
+            sh "$kit/glibc.sh" "$@"
+        fi
     fi
     find "$pkg" -type d -exec chmod 755 {} +
     find "$pkg" -type f -exec chmod 644 {} +
     chmod 755 "$@"
-    name="$(basename "$pkg")-$version-$system.zip"
+    label=$(basename "$pkg")
+    if [ "$label" = LMX ]; then label=LMX-Compact; fi
+    name="$label-$version-$system.zip"
     (
         cd "$stage"
         label=$(basename "$pkg")
@@ -124,20 +145,27 @@ archive() {
     )
 }
 mkdir "$stage/source"
-sh "$kit/licenses.sh" "$stage/source" "$TARGET"
+LMX_KIT_TARGET="$loader_target" sh "$kit/licenses.sh" "$stage/source" "$TARGET"
 
 for item in $products; do
     case $item in
         loader)
-            loader=$stage/LMX-Loader
+            loader=$stage/LMX
             mkdir "$loader"
-            select_cc "$compiler"
+            export LMX_KIT_TARGET=$loader_target
+            select_cc "$loader_compiler"
             sh "$here/../build.sh" "$tool" "$stage/loader" loader
-            cp "$stage/loader/product/lmx-loader$suffix" "$loader/"
+            cp "$stage/loader/product/lmx$suffix" "$loader/"
             notices "$loader"
+            if [ "$loader_target" = static ]; then cp "$stage/source/licenses/musl.txt" "$loader/licenses/"; fi
+            cp "$root/third_party/sljit/LICENSE" "$loader/licenses/sljit.txt"
+            if [ -n "${INSTALL_CA_FILE:-}" ] && [ -n "${INSTALL_CA_NOTICE:-}" ]; then
+                cp "$INSTALL_CA_NOTICE" "$loader/licenses/ca-roots.txt"
+            fi
             cp "$here/LOADER.md" "$loader/README.md"
-            archive "$loader" "$loader/lmx-loader$suffix"
-            exe=$loader/lmx-loader$suffix
+            archive "$loader" "$loader/lmx$suffix"
+            export LMX_KIT_TARGET=$native_target
+            exe=$loader/lmx$suffix
             check=$exe ;;
         tool)
             sdktool=$stage/LMX-Tool

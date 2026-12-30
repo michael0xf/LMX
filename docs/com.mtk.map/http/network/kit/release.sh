@@ -34,10 +34,10 @@ case "$(uname -s):$(uname -m)" in
         case $targets in arm64-gnu|arm64) ;; *) usage ;; esac ;;
     Linux:x86_64)
         targets=${RELEASE_TARGET:-linux}
-        MUSL_CC=${MUSL_CC:-musl-gcc}
+        export MUSL_CC=${MUSL_CC:-musl-gcc}
         ARM64_CC=${ARM64_CC:-aarch64-linux-musl-gcc}
         WINDOWS_CC=${WINDOWS_CC:-x86_64-w64-mingw32-gcc}
-        case $targets in linux|win|static|arm64) ;; *) usage ;; esac
+        case $targets in linux|win|arm64) ;; *) usage ;; esac
         if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
             export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
         fi ;;
@@ -60,7 +60,10 @@ case "$LMX_DB_CLIENTS" in
             win)
                 export LMX_DB_CC=${LMX_DB_CC:-$WINDOWS_CC}
                 require_windows_gcc "$LMX_DB_CC" || exit 2 ;;
-            arm64|static)
+            linux)
+                export LMX_DB_CC=${LMX_DB_CC:-$MUSL_CC}
+                require_release_gcc "$LMX_DB_CC" || exit 2 ;;
+            arm64)
                 echo "Server clients are unavailable for $targets. Choose LMX_DB_CLIENTS=0 explicitly for a SQLite-only $targets kit." >&2
                 exit 2 ;;
             *)
@@ -70,6 +73,21 @@ case "$LMX_DB_CLIENTS" in
     0) ;;
     *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
 esac
+case "$targets" in
+    linux|win)
+        if [ "$targets" = win ]; then
+            require_windows_gcc "$WINDOWS_CC" || exit 2
+        else
+            require_release_gcc "$MUSL_CC" || exit 2
+            "$MUSL_CC" -std=c99 -E -x c - >/dev/null <<'CHECK_MUSL'
+#include <features.h>
+#if !defined(__linux__) || !defined(__x86_64__) || defined(__GLIBC__)
+#error Linux x86-64 requires musl-gcc for the complete kit
+#endif
+CHECK_MUSL
+        fi
+        LMX_KIT_WINDOW=${LMX_KIT_WINDOW:-1} ;;
+esac
 case ${LMX_KIT_WINDOW:-0} in
     0) ;;
     1)
@@ -77,7 +95,12 @@ case ${LMX_KIT_WINDOW:-0} in
             LMX_KIT_WINDOW=0
         else
             case $targets in
-                linux|arm64-gnu|mac)
+                linux)
+                    [ -n "${SDL_RUNTIME:-}" ] && [ -x "$SDL_RUNTIME/ld-musl-x86_64.so.1" ] || {
+                        echo 'Set SDL_RUNTIME to the musl desktop runtime with ld-musl-x86_64.so.1.' >&2
+                        exit 2
+                    } ;;
+                arm64-gnu|mac)
                     # These builders each have their own compiler override.
                     export SDL_CC=${SDL_CC:-$hostcc} FONT_CC=${FONT_CC:-$hostcc} PLATFORM_CC=${PLATFORM_CC:-$hostcc}
                     for compiler in "$SDL_CC" "$FONT_CC" "$PLATFORM_CC"; do
@@ -90,15 +113,13 @@ case ${LMX_KIT_WINDOW:-0} in
     *) echo 'LMX_KIT_WINDOW must be 0 or 1.' >&2; exit 2 ;;
 esac
 case "$targets" in
-    linux|arm64-gnu|static|arm64) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
+    linux|arm64-gnu|arm64) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
     win) command -v objdump >/dev/null || { echo 'Install objdump (binutils).' >&2; exit 2; } ;;
 esac
 for required in zip unzip; do
     command -v "$required" >/dev/null || { echo "Missing build command: $required" >&2; exit 2; }
 done
 case "$targets" in
-    win) require_windows_gcc "$WINDOWS_CC" || exit 2 ;;
-    static) require_release_gcc "$MUSL_CC" || exit 2 ;;
     arm64) require_release_gcc "$ARM64_CC" || exit 2 ;;
 esac
 . "$here/digest.sh"
@@ -112,13 +133,15 @@ mkdir "$stage/out"
 if [ "$targets" = win ] && [ "$LMX_DB_CLIENTS" = 1 ]; then
     # Keep cross-built SDKs separate from the native database cache.
     export LMX_DB_BUILD=${LMX_DB_BUILD:-"$stage/db-win"}
+elif [ "$targets" = linux ] && [ "$LMX_DB_CLIENTS" = 1 ]; then
+    export LMX_DB_BUILD=${LMX_DB_BUILD:-"$stage/db-musl"}
 fi
 check_windows_clients() {
     for label in 'MySQL (Trilogy)' 'PostgreSQL (libpq)' 'MongoDB C Driver' 'libbson (including jsonsl)' 'OpenSSL 3'; do
         grep -Fxq "$label" "$1/licenses/DB-NOTICES.txt" || {
             echo "Missing Windows database license notice: $label" >&2; return 1; }
     done
-    set -- "$1/terminal/lmx_commander.exe" "$1/window/lmx_commander.exe"
+    set -- "$1/terminal/lmx.exe" "$1/window/lmx.exe"
     if [ "${LMX_KIT_WINDOW:-0}" != 1 ]; then set -- "$1"; fi
     for app do
         for marker in 'Trilogy ' 'libpq %d.%d' 'libmongoc' 'MySQL %s, PostgreSQL %s, MongoDB %s'; do
@@ -126,24 +149,23 @@ check_windows_clients() {
                 echo "Missing Windows database marker in $app: $marker" >&2; return 1; }
         done
     done
-    printf '%s\n' 'Static Windows database checks passed. Run terminal\lmx_commander.exe --db-clients separately on Windows.' >&2
+    printf '%s\n' 'Static Windows database checks passed. Run terminal\lmx.exe --db-clients separately on Windows.' >&2
 }
 sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do
     platform=$target
     policy=$target
     case "$target" in
-        arm64-gnu) system=linux-arm64-gnu; cc=$hostcc; suffix=; platform=linux; policy=linux ;;
+        arm64-gnu) system=linux-arm64-gnu; cc=$hostcc; suffix=; platform=linux ;;
         arm64) system=linux-arm64; cc=$ARM64_CC; suffix=; platform=linux; policy=static ;;
-        static) system=linux-musl-x86_64; cc=$MUSL_CC; suffix=; platform=linux ;;
-        linux) system=linux-x86_64; cc=$hostcc; suffix= ;;
+        linux) system=linux-x86_64; cc=$MUSL_CC; suffix= ;;
         win) system=windows-x64; cc=$WINDOWS_CC; suffix=.exe ;;
         mac) system=macos-$(uname -m); cc=$hostcc; suffix= ;;
     esac
     unset LMX_KIT_NO_ATOMIC
     if [ "$platform" = linux ]; then
         set --
-        if [ "$policy" = static ]; then set -- -static; fi
+        if [ "$policy" = static ] || [ "$target" = linux ]; then set -- -static; fi
         probe=atomics
         if [ "$target" = arm64 ]; then probe=arm64; fi
         if [ "$target" = arm64-gnu ]; then
@@ -156,7 +178,7 @@ CHECK_ARM64
         fi
         if "$cc" "$@" -std=c99 "$here/portability/$probe.c" -o "$stage/link" 2>"$stage/link.log"; then
             export LMX_KIT_NO_ATOMIC=1
-        elif [ "$policy" = static ]; then
+        elif [ "$policy" = static ] || [ "$target" = linux ]; then
             cat "$stage/link.log" >&2
             echo "The static compiler must provide the atomic operations." >&2
             exit 2
@@ -164,15 +186,13 @@ CHECK_ARM64
             echo "Using libatomic for $cc" >&2
         fi
     fi
-    edition=LMX-Commander
-    if [ "${LMX_KIT_WINDOW:-0}" = 1 ]; then edition=LMX-Commander-Window; fi
-    name="$edition-$LMX_KIT_VERSION-$system.zip"
+    name="LMX-$LMX_KIT_VERSION-$system.zip"
     echo "Building $name"
     mkdir "$stage/$target"
-    dir=$stage/$target/LMX-Commander
+    dir=$stage/$target/LMX
     set -- "$tool" "$dir"
     if [ "${LMX_KIT_WINDOW:-0}" = 1 ]; then
-        if [ "$target" = win ]; then
+        if [ "$target" = win ] || [ "$target" = linux ]; then
             set -- "$@" "$SDL_RUNTIME"
         else
             TOOL="$tool" CC="$hostcc" sh "$here/window.sh" --runtime "$stage/runtime"
@@ -181,9 +201,7 @@ CHECK_ARM64
     fi
     LMX_KIT_CC="$cc" LMX_KIT_TARGET="$policy" TARGET="$platform" CC="$here/release-cc.sh" \
         sh "$here/build.sh" -- "$@"
-    inspect=$policy
-    if [ "$target" = arm64-gnu ]; then inspect=arm64-gnu; fi
-    sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$inspect" "$dir"
+    sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$policy" "$dir"
     if [ "$LMX_DB_CLIENTS" = 1 ]; then
         if [ "$target" = win ]; then check_windows_clients "$dir"
         else sh "$here/check-db.sh" "$dir"
@@ -192,10 +210,10 @@ CHECK_ARM64
     if [ "$target" != win ] && [ "$target" != arm64 ]; then sh "$here/check-scripts.sh" "$dir"; fi
     (
         cd "$stage/$target"
-        find LMX-Commander -type d -exec chmod 755 {} +
-        find LMX-Commander -type f -exec chmod 644 {} +
-        set -- "$dir/mix$suffix" "$dir/terminal/lmx_commander$suffix" "$dir/tree/lmx$suffix" \
-            "$dir/client/lmx$suffix" "$dir/pair/mix-pair$suffix" "$dir/check/lmx$suffix"
+        find LMX -type d -exec chmod 755 {} +
+        find LMX -type f -exec chmod 644 {} +
+        set -- "$dir/lmx$suffix" "$dir/terminal/lmx$suffix" "$dir/tree/lmx$suffix" \
+            "$dir/client/lmx$suffix" "$dir/pair/lmx-pair$suffix" "$dir/check/lmx$suffix"
         if [ "$target" = arm64 ] || [ "$target" = arm64-gnu ]; then
             for file do
                 readelf -h "$file" | grep -Eq 'Machine:[[:space:]]+AArch64$' ||
@@ -203,16 +221,18 @@ CHECK_ARM64
             done
         fi
         if [ -d "$dir/window" ]; then
-            set -- "$@" "$dir/window/lmx_commander$suffix"
-            if [ "$platform" = linux ]; then
+            set -- "$@" "$dir/window/lmx$suffix"
+            if [ "$target" = linux ]; then
+                set -- "$@" "$dir/window/lmx-gui" "$dir/window/ld-musl-x86_64.so.1"
+            elif [ "$platform" = linux ]; then
                 set -- "$@" "$dir/window/libSDL3.so.0" "$dir/window/libncfont.so" "$dir/window/libnc_image.so"
             fi
         fi
         chmod 755 "$@"
-        if [ "$policy" = linux ]; then sh "$here/glibc.sh" "$@"; fi
-        find LMX-Commander -exec touch -t 200001010000.00 {} +
+        if [ "$policy" = arm64-gnu ]; then sh "$here/glibc.sh" "$@"; fi
+        find LMX -exec touch -t 200001010000.00 {} +
         # ZIP has no uid/gid in its standard header. -X drops Unix extra fields.
-        find LMX-Commander -type f -print > "$stage/paths"
+        find LMX -type f -print > "$stage/paths"
         sort "$stage/paths" > "$stage/ordered"
         zip -q -X -9 "$stage/out/$name" -@ < "$stage/ordered"
         zip -Tq "$stage/out/$name"

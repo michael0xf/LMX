@@ -180,6 +180,15 @@ static NcInk nc_face_ink(int role,int light) {
    disappear. For longer labels, rasterize at the normal cell size first
    and average the covered pixels when fitting them into the disk. */
 static void nc_face_label(const NcFace *b,int r,unsigned bg,unsigned fg) {
+    /* A Japanese font can map U+005C to a yen sign. Keep a literal
+       backslash recognizable without changing the input code or U+00A5. */
+    if (!strcmp(b->label,"\\") && r>=4) {
+        int half=SDL_max(2,SDL_min(r*2/3,ui.ch*2/5));
+        int stroke=SDL_max(1,half/4);
+        for (int y=-half;y<=half;y++)
+            nc_fill(b->x+y/2-stroke/2,b->y+y,stroke,1,fg);
+        return;
+    }
     /* U+232B is often supplied by a wide fallback glyph and gets clipped
        in a single cell. Paint the conventional Backspace icon instead. */
     if (!strcmp(b->label,"⌫") && r>=4) {

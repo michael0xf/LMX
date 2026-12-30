@@ -30,7 +30,7 @@ static const char denied[] =
     "message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"\"\n";
 
 static void stop(const char *message) {
-    fprintf(stderr,"Mix: %s\n",message);
+    fprintf(stderr,"LMX: %s\n",message);
     exit(2);
 }
 static void setting_failed(void) { stop("Cannot prepare the process environment."); }
@@ -69,7 +69,7 @@ static int absolute(const char *p) {
 static void binary(char *out) {
     WCHAR path[MAX_PATH];
     DWORD n=GetModuleFileNameW(NULL,path,MAX_PATH);
-    if (!n || n>=MAX_PATH) stop("Cannot locate mix.exe.");
+    if (!n || n>=MAX_PATH) stop("Cannot locate lmx.exe.");
     utf8(path,out);
 }
 /* Canonicalize through a real local handle, including parent junctions.
@@ -156,10 +156,10 @@ static void set(const char *name,const char *value) {
 static void binary(char *out) {
 #ifdef __APPLE__
     uint32_t len=CAP;
-    if (_NSGetExecutablePath(out,&len)) stop("Cannot locate mix.");
+    if (_NSGetExecutablePath(out,&len)) stop("Cannot locate lmx.");
 #else
     ssize_t n=readlink("/proc/self/exe",out,CAP);
-    if (n<=0 || n>=CAP) stop("Cannot locate mix.");
+    if (n<=0 || n>=CAP) stop("Cannot locate lmx.");
     out[n]=0;
 #endif
 }
@@ -265,7 +265,7 @@ static void owner_paths(const char *folder,const char *home,const char *app) {
 /* Keep the local private material in the usual pairing tool. */
 static void local_identity(const char *app,char *keys) {
     char exe[CAP];
-    join(exe,app,"pair" SEP "mix-pair" EXE);
+    join(exe,app,"pair" SEP "lmx-pair" EXE);
     char *cmd[]={exe,"local",keys,NULL};
 #ifdef _WIN32
     if (launch(cmd)) stop("Cannot prepare the owner's identity.");
@@ -317,62 +317,88 @@ static void location(char *app) {
 #ifdef LMX_DISTRIBUTION
 #include "check_files.h"
 #endif
+static int run_local(const char *app,const char *action) {
+    char path[CAP];
+    int window=action && !strcmp(action,"window");
+    if (!action) {
+#ifdef KIT_WINDOW
+        window=1;
+#elif !defined(LMX_DISTRIBUTION)
+        /* The developer kit may acquire its GUI later through window.sh. */
+        window=provisioned(app,"window" SEP "lmx" EXE);
+#endif
+    }
+#ifndef _WIN32
+    /* Alt+N uses the same launcher and profile as an explicit panel. */
+    char launcher[CAP];
+    join(launcher,app,"lmx");
+    set("LMX_COMMANDER_MIX",launcher);
+#endif
+    join(path,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
+    char *args[]={path,NULL};
+    return launch(args);
+}
 static int usage(void) {
     fputs("LMX Commander\n"
-          "    mix about\n"
-          "    mix --run FILE.lmx\n"
-          "    mix service > generated.lm2    Read service.lmx and create program.lm2\n"
-          "    mix install --help             mix install list\n"
+          "    lmx about                      lmx --db-clients\n"
+          "    lmx FILE.lmx                   lmx --run FILE.lmx\n"
+          "    lmx service > generated.lm2    Read service.lmx and create program.lm2\n"
+          "    lmx install --help             lmx install list\n"
 #ifdef LMX_DISTRIBUTION
-          "    mix                            mix check\n"
-          "    mix --version                  See README.en.md or README.ru.md.\n"
+          "    lmx                            lmx check\n"
+          "    lmx --version                  See README.en.md or README.ru.md.\n"
 #endif
-          "    mix init                      mix documents IP [PORT]\n"
-          "    mix host-panel IP [PORT]       mix panel IP [PORT]\n"
-#ifdef KIT_WINDOW
-          "    mix window                    mix terminal\n"
-#endif
+          "    lmx init                       lmx documents IP [PORT]\n"
+          "    lmx host-panel IP [PORT]       lmx panel IP [PORT]\n"
 #if !defined(LMX_DISTRIBUTION) || defined(KIT_WINDOW)
-          "    mix host-window IP [PORT]      mix window IP [PORT]\n"
+          "    lmx window                     lmx terminal\n"
+          "    lmx host-window IP [PORT]      lmx window IP [PORT]\n"
 #endif
-          "    mix offer-agent IP [PAIR_PORT] mix join-agent IP [PAIR_PORT]\n"
-          "    mix offer-agent2 IP [PAIR_PORT] mix join-agent2 IP [PAIR_PORT]\n"
-          "    mix offer IP [PAIR_PORT]       mix join IP [PAIR_PORT]\n"
-          "    mix node IP DIRECTORY [PORT]  (default policy denies all)\n"
+          "    lmx offer-agent IP [PAIR_PORT] lmx join-agent IP [PAIR_PORT]\n"
+          "    lmx offer-agent2 IP [PAIR_PORT] lmx join-agent2 IP [PAIR_PORT]\n"
+          "    lmx offer IP [PAIR_PORT]       lmx join IP [PAIR_PORT]\n"
+          "    lmx node IP DIRECTORY [PORT]  (default policy denies all)\n"
           "Defaults: 4480 for pairing, 4481 for Mix.\n",stderr);
     return 2;
 }
 static int run(int argc,char **argv) {
-    if ((argc==2 && !strcmp(argv[1],"about")) ||
+    size_t len=argc==2?strlen(argv[1]):0;
+    if ((argc==2 && (!strcmp(argv[1],"about") || !strcmp(argv[1],"--db-clients") ||
+                     (len>=4 && !strcmp(argv[1]+len-4,".lmx")))) ||
         (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run") || !strcmp(argv[1],"service")))) {
         char app[CAP],exe[CAP];
         location(app);
-        join(exe,app,"terminal" SEP "lmx_commander" EXE);
+        join(exe,app,"terminal" SEP "lmx" EXE);
         argv[0]=exe;
         return launch(argv);
     }
-#ifdef LMX_DISTRIBUTION
-    if (argc==1 || (argc==2 && !strcmp(argv[1],"check"))
-#ifdef KIT_WINDOW
-        || (argc==2 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"terminal")))
+    if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
+    if (argc==1 || (argc==2 && !strcmp(argv[1],"terminal"))
+#if !defined(LMX_DISTRIBUTION) || defined(KIT_WINDOW)
+        || (argc==2 && !strcmp(argv[1],"window"))
 #endif
     ) {
         char app[CAP];
         location(app);
         return run_local(app,argc==1?NULL:argv[1]);
     }
+#ifdef LMX_DISTRIBUTION
+    if (argc==2 && !strcmp(argv[1],"check")) {
+        char app[CAP];
+        location(app);
+        return check_local(app);
+    }
     if (argc==2 && !strcmp(argv[1],"--version")) {
-        puts("LMX Commander " KIT_VERSION);
+        puts("LMX " KIT_VERSION);
         return 0;
     }
-    if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
 #ifndef KIT_WINDOW
     if (argc>1 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"host-window")))
         stop("Terminal edition. Use panel or host-panel.");
 #endif
 #else
     if (argc==2 && !strcmp(argv[1],"check"))
-        stop("This build has no check directory. Use the release kit to run mix check.");
+        stop("This build has no check directory. Use the release kit to run lmx check.");
 #endif
     if (argc<2 || argc>5) return usage();
     const char *action=argv[1];
@@ -398,7 +424,7 @@ static int run(int argc,char **argv) {
     profile(home);
     join(keys,home,init || docs || host || node || offer?"owner":second?"agent2":agent?"agent":"guest");
     if (invite) {
-        join(exe,app,"pair" SEP "mix-pair" EXE);
+        join(exe,app,"pair" SEP "lmx-pair" EXE);
         char *cmd[]={exe,offer?"offer":"join",keys,argv[2],port,offer && agent?(second?"4":"3"):NULL,NULL};
         return launch(cmd);
     }
@@ -458,7 +484,7 @@ static int run(int argc,char **argv) {
         join(client,app,"client" SEP "lmx");
 #endif
         set("LMX_TREE_CLIENT",client);
-        join(exe,app,window?"window" SEP "lmx_commander" EXE:"terminal" SEP "lmx_commander" EXE);
+        join(exe,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
     }
     char *cmd[]={exe,NULL};
     return launch(cmd);

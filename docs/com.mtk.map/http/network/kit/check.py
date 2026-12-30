@@ -30,7 +30,7 @@ def invite(app, home, *args):
 @contextmanager
 def serve(app, work, root, env, port=0):
     args = [app, 'documents', IP, str(port)] if root is None else [app, 'node', IP, root, '0']
-    # mix.exe starts the owner with its console, not our Python pipe.
+    # lmx.exe starts the owner with its console, not our Python pipe.
     with Console(args, cwd=work, env=env, launcher=True) as console:
         yield int(WindowsScreen(console).expect(rb'(?m)^(\d{1,5})$').group(1))
 
@@ -69,7 +69,7 @@ def pair_profiles(app, a, b, suffix=''):
 
 
 def verify(folder, work):
-    app = folder / 'mix.exe'
+    app = folder / 'lmx.exe'
     tree = folder / 'tree' / 'lmx.exe'
     a, b, public = work/'owner profile', work/'guest profile', work/'Shared files'
     pair_profiles(app, a, b)

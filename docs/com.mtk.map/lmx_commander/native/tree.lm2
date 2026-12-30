@@ -77,7 +77,7 @@ NcTree:
             if: local
                 exe := c.getenv("LMX_COMMANDER_MIX")
             if: exe = 0 || exe[0] != '/'
-                State\result := "Run mix host-panel IP or mix panel IP (LMX_TREE_CLIENT)"
+                State\result := "Run lmx host-panel IP or lmx panel IP (LMX_TREE_CLIENT)"
                 return: 1
             NcShared\State\request := (cast: (@char) c.malloc(32768U))
             NcShared\State\response := (cast: (@char) c.malloc(163841U))
@@ -94,7 +94,7 @@ NcTree:
                 State\mode := 4
                 return: 1
             return: query\send(1)
-    # Profiles are resolved by mix. Keep a separate address for reconnects,
+    # Profiles are resolved by lmx. Keep a separate address for reconnects,
     # independent of the edit buffers used by the document tree.
     connection:
         return: int
@@ -311,7 +311,7 @@ NcTree:
                 view\clear()
             State\result := "No reply   R Retry"
             if: NcShared\State\remote != 0 && State\cursor = 0
-                State\result := "Check pairing and mix documents IP   R Retry   Esc Close"
+                State\result := "Check pairing and lmx documents IP   R Retry   Esc Close"
             return: 1
         refresh:
             if: NcShared\State\retry
@@ -571,8 +571,8 @@ NcTree:
                     role := "Guest   Owner IP[:port]   default port 4481"
                 NcConsole\line\put(2 0 width 6 role)
                 NcConsole\line\put(3 0 width 3 State\input)
-                NcConsole\line\put(5 0 width 3 "Owner   mix init (once), then mix documents IP")
-                NcConsole\line\put(6 0 width 3 "Pair    mix offer IP  /  Guest   mix join IP")
+                NcConsole\line\put(5 0 width 3 "Owner   lmx init (once), then lmx documents IP")
+                NcConsole\line\put(6 0 width 3 "Pair    lmx offer IP  /  Guest   lmx join IP")
                 if: State\result != 0
                     NcConsole\line\put(height - 2 0 width 5 State\result)
                 NcConsole\line\put(height - 1 0 width 46 "Tab Owner/Guest   Enter Connect   Esc Close")

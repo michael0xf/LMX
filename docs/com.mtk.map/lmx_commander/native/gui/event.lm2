@@ -10,6 +10,10 @@
                 editing := 2
             c.nc_gui_modes(editing panels)
             k :int c.nc_gui_event(wait keys @(Screen\mouseX) @(Screen\mouseY))
+            if: k = c.NC_GUI_FONT
+                if: NcConsole\device\typeface() = 0
+                    return: 0
+                k := 1201
             if: k = 1201
                 NcConsole\device\geometry()
             return: k

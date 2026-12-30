@@ -61,7 +61,7 @@ NcNav:
             return: 0
         paint:
             if: State\raised
-                c.nc_nav_lift(p\x p\y p\w State\raised)
+                c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)))
                 return: bar\draw(p p\x p\y p\w)
             return: 0
         docked:

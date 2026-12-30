@@ -27,11 +27,13 @@ reject_release() {
 }
 reject_release 'require GCC' HOSTCC="$work/frontend"
 reject_release 'require GCC' LMX_DB_CC="$work/frontend"
-reject_release 'require GCC' LMX_KIT_WINDOW=1 SDL_CC="$work/frontend"
+if [ "$(uname -m)" != x86_64 ]; then
+    reject_release 'require GCC' LMX_KIT_WINDOW=1 SDL_CC="$work/frontend"
+fi
 if [ "$(uname -m)" = x86_64 ]; then
-    for target in arm64 static; do
-        reject_release 'LMX_DB_CLIENTS=0 explicitly' RELEASE_TARGET="$target"
-    done
+    reject_release 'LMX_DB_CLIENTS=0 explicitly' RELEASE_TARGET=arm64
+    reject_release 'require GCC' RELEASE_TARGET=linux MUSL_CC="$work/frontend"
+    reject_release 'requires musl-gcc' RELEASE_TARGET=linux MUSL_CC="$HOSTCC"
     reject_release 'require GCC' RELEASE_TARGET=win WINDOWS_CC="$work/frontend"
     reject_release 'Expected MinGW-w64 x64 GCC' RELEASE_TARGET=win LMX_DB_CC="$HOSTCC"
     # Simulate just the target probe. Stop at the missing runtime before compiling.

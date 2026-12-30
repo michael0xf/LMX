@@ -683,11 +683,11 @@ loader:
             return: 1
     usage:
         show:
-            c.puts("mix install list [--online] [--from DIR] [--yes]")
-            c.puts("mix install add NAME VERSION [--online] [--from DIR] [--yes]")
+            c.puts("lmx install list [--online] [--from DIR] [--yes]")
+            c.puts("lmx install add NAME VERSION [--online] [--from DIR] [--yes]")
             c.puts("A matching lmx-tool and gcc form one install plan. Select lmx-tool VERSION if several match.")
-            c.puts("mix install run NAME VERSION [ARG ...]")
-            c.puts("mix install remove NAME VERSION [--yes]")
+            c.puts("lmx install run NAME VERSION [ARG ...]")
+            c.puts("lmx install remove NAME VERSION [--yes]")
             c.puts("Without --yes: print the plan. Only --online --yes permits HTTPS.")
             c.puts("Refresh the list separately before an online install. A local folder can contain modules.lmx.")
     session:

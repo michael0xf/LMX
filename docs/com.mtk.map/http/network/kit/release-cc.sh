@@ -33,6 +33,11 @@ if [ "$LMX_KIT_TARGET" = win ]; then
     set -- -Os -static -s "$@"
 fi
 if [ "$LMX_KIT_TARGET" = linux ]; then
+    # gui/link.sh supplies the flags for the bundled dynamic loader.
+    if [ "${LMX_BUNDLED_MUSL:-0}" != 1 ]; then set -- -static "$@"; fi
+    set -- -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s "$@"
+fi
+if [ "$LMX_KIT_TARGET" = host ] || [ "$LMX_KIT_TARGET" = arm64-gnu ]; then
     set -- -include "$here/linux-c99.h" "$@"
     # Object-only C99 probes do not need link flags or optimization.
     if [ "${LMX_C99_PROBE:-0}" != 1 ]; then

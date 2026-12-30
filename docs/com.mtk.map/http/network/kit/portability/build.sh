@@ -20,7 +20,7 @@ case $(uname -s) in
         elif [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
             export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
         fi
-        export LMX_KIT_CC="$cc" LMX_KIT_TARGET=linux
+        export LMX_KIT_CC="$cc" LMX_KIT_TARGET=host
         CC=$here/../release-cc.sh ;;
     *) echo 'Run the checker on Linux or macOS.' >&2; exit 2 ;;
 esac

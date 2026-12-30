@@ -10,7 +10,7 @@ trap 'exit 1' HUP INT TERM
 run() {
     status=0
     env -i LC_ALL=C HOME="$work" LMX_KIT_HOME="$work/profile" TERM=dumb PATH=/nonexistent \
-        "$kit/mix" --run "$work/my script.lmx" >"$work/actual" || status=$?
+        "$kit/lmx" --run "$work/my script.lmx" >"$work/actual" || status=$?
     if [ "$status" != "$1" ] || ! cmp "$work/expected" "$work/actual"; then
         printf 'Expected exit %s, got %s. Actual script output follows.\n' "$1" "$status" >&2
         cat "$work/actual" >&2
@@ -32,7 +32,7 @@ cp "$orders/service.lmx" "$work/service.lmx"
 (
     cd "$work"
     generate() {
-        env -i LC_ALL=C HOME="$work" TERM=dumb PATH=/nonexistent "$kit/mix" service </dev/null
+        env -i LC_ALL=C HOME="$work" TERM=dumb PATH=/nonexistent "$kit/lmx" service </dev/null
     }
     generate >generated.lm2
     grep -Fq 'CREATE TABLE IF NOT EXISTS orders' generated.lm2

@@ -13,14 +13,14 @@ unset UNZIP UNZIPOPT ZIPINFO ZIPINFOOPT
 mkdir "$stage/Test kit" "$stage/only" "$stage/home"
 cd "$stage/Test kit"
 . "$root/docs/com.mtk.map/http/network/kit/digest.sh"
-for kind in Loader Tool Embedded; do
+for kind in Compact Tool Embedded; do
     set -- "$zips"/LMX-"$kind"-*.zip
     [ "$#" = 1 ] && [ -f "$1" ] || exit 2
     sum=$(digest "$1")
     grep -Fx "$sum  $(basename "$1")" "$zips/SHA256SUMS" >/dev/null
     unzip -q "$1"
 done
-test -f LMX-Loader/TEST-ONLY.txt && test -f LMX-Embedded/TEST-ONLY.txt || exit 2
+test -f LMX/TEST-ONLY.txt && test -f LMX-Embedded/TEST-ONLY.txt || exit 2
 suffix=
 export HOME="$stage/home"
 sh "$here/check_sdk.sh" "$PWD/LMX-Embedded"
@@ -33,8 +33,19 @@ case $(uname -s) in
         root=$(cygpath -w "$root") ;;
     *) exit 2 ;;
 esac
-cp "LMX-Loader/lmx-loader$suffix" "$stage/only/renamed$suffix"
-(cd "$stage/only"; PATH='' "./renamed$suffix" check)
+if [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ]; then
+    test -s LMX/licenses/musl.txt
+    readelf -W -l -d -V LMX/lmx >"$stage/elf"
+    if grep -Eq 'INTERP|NEEDED|GLIBC_' "$stage/elf"; then
+        echo 'The Linux x86-64 loader must be statically linked with musl.' >&2
+        exit 1
+    fi
+fi
+cp "LMX/lmx$suffix" "$stage/only/renamed$suffix"
+(cd "$stage/only"; PATH='' "./renamed$suffix" check; PATH='' "./renamed$suffix" about >notice)
+tr -d '\r' <"$stage/only/notice" >"$stage/notice"
+tr -d '\r' <LMX/licenses/LMX.txt >"$stage/license"
+cmp "$stage/license" "$stage/notice"
 PATH='' "LMX-Tool/check$suffix"
 [ ! -e .lmx-tool-check ] && [ ! -e "$HOME/.lmx-modules" ] || exit 1
 mv LMX-Tool/lmx.lmx saved

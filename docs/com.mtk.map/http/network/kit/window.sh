@@ -36,7 +36,8 @@ else
         mode=copy
     fi
     kit=$(cd "$1" && pwd -P)
-    test -f "$kit/terminal/$exe" && test -d "$kit/licenses" || fail 'Expected the terminal kit for this OS.'
+    installed=lmx${exe#lmx_commander}
+    test -f "$kit/terminal/$installed" && test -d "$kit/licenses" || fail 'Expected the terminal kit for this OS.'
     dest=$kit/window
 fi
 [ ! -e "$dest" ] && [ ! -L "$dest" ] || fail "Already exists: $dest"
@@ -65,6 +66,10 @@ case $mode in
     build)
         NC_SDL=1 sh "$native/build.sh" -- "$3" "$stage/window" ;;
 esac
+if [ "$mode" != runtime ]; then
+    mv "$stage/window/$exe" "$stage/window/$installed"
+    mv "$stage/window/lmx_commander.lmx" "$stage/window/lmx.lmx"
+fi
 # A copy-only installation can be made without the LMX compiler.
 checker=${TOOL:-}
 if [ "$mode" = build ]; then checker=$3; fi

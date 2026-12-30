@@ -23,7 +23,7 @@ sh "$p/build.sh" "$tool" "$out/check" 'KitCheck.start\run()' \
 # The release carries the native self-check. Its test adapter lives in the repository.
 adapter=$kit/mcp/agent.py
 if [ -x "$kit/check/lmx" ]; then adapter=$here/../mcp/agent.py; fi
-export CHECK_PAIR="$kit/mix" CHECK_CLIENT="$kit/client/lmx" CHECK_ADAPTER="$adapter" CHECK_WINDOW="$kit/window"
+export CHECK_PAIR="$kit/lmx" CHECK_CLIENT="$kit/client/lmx" CHECK_ADAPTER="$adapter" CHECK_WINDOW="$kit/window"
 i=0
 for name in "$@"; do
     case "$name" in

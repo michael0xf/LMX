@@ -44,11 +44,16 @@ def open_window(sdl, desktop):
 def check(folder, runtime=False, show=False):
     if sys.platform not in PLATFORMS:
         raise OSError('Use native Python for Linux, Windows or macOS')
+    if (folder / 'ld-musl-x86_64.so.1').is_file():
+        raise OSError('For the bundled musl runtime use check_window.sh with MUSL_CC=musl-gcc.')
     lib, font, image, desktop = PLATFORMS[sys.platform]
     if not runtime:
-        exe = 'lmx_commander.exe' if sys.platform == 'win32' else 'lmx_commander'
-        if not (folder / 'lmx_commander.lmx').stat().st_size:
-            raise OSError('Empty lmx_commander.lmx')
+        # Standalone builds and older archives keep the original executable name.
+        suffix = '.exe' if sys.platform == 'win32' else ''
+        stem = 'lmx' if (folder / ('lmx' + suffix)).is_file() else 'lmx_commander'
+        exe = stem + suffix
+        if not (folder / (stem + '.lmx')).stat().st_size:
+            raise OSError(f'Empty {stem}.lmx')
         if b'SDL_CreateWindow' not in (folder / exe).read_bytes():
             raise OSError(f'{exe} is missing the SDL window entry point')
     for name, symbols in ((font, ('nc_font_open', 'nc_font_draw', 'nc_font_close')),

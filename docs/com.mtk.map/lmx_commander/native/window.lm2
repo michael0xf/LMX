@@ -2554,7 +2554,7 @@ NcWindow:
                 if: CommanderTools\backend\audio() = 0 && c.NC_EXTERNAL_PLAYER
                     exe :@char install.application\find("player")
                     if: exe = 0
-                        State\note := "Install player: mix install list / mix install add player VERSION"
+                        State\note := "Install player: lmx install list / lmx install add player VERSION"
                         return: 1
                     id :int NcSessions\application\start(NcDirectory\location\base(p\folder) exe (NcConsole\device\height() - 1) NcConsole\device\width())
                     c.free(exe)
@@ -4615,6 +4615,7 @@ NcWindow:
                 return: install.entry\run()
             a :@KernelArena Arena\chunk_size\create(4096U)
             if: a = 0 || Types\arena_to_int\start(a) != 0
+                c.fputs("LMX Commander: cannot initialize the document arena\n" c.stderr)
                 return: 1
             State\arena := a
             State\layoutDoc := assets\parse(NcConsole\asset\data(0))
@@ -4624,12 +4625,17 @@ NcWindow:
             State\bottom := data\payload(State\layoutDoc "keys")
             root :@KernelLmx data\payload(State\layoutDoc "root")
             if: State\top = 0 || State\bottom = 0 || State\menus = 0 || root = 0
+                c.fputs("LMX Commander: cannot load the layout or menus\n" c.stderr)
                 return: 2
             State\title := literal\read(State\layoutDoc "title")
             State\overlay := (merge(@Page ()))
             State\left := side\create(0)
+            if: State\left = 0
+                c.fprintf(c.stderr "LMX Commander: cannot open left directory: %s\n" NcDirectory\side\initial(0))
+                return: 3
             State\right := side\create(1)
-            if: State\left = 0 || State\right = 0
+            if: State\right = 0
+                c.fprintf(c.stderr "LMX Commander: cannot open right directory: %s\n" NcDirectory\side\initial(1))
                 return: 3
             status :int loop\serve()
             lines :@@char Pad\rows

@@ -22,7 +22,7 @@ elif [ "$TARGET" != "$host" ]; then CC=${CC:-x86_64-win32-tcc}; HOSTCC=${HOSTCC:
 else CC=${CC:-tcc}
 fi
 export CC TARGET
-unset NC_SDL NC_SDL_CHECK NC_MIRROR_RUNTIME LMX_COMPARE_FRAME LMX_TEST_AUDIO BUILD_NETWORK_TEST
+unset LMX_BUNDLED_MUSL NC_SDL NC_SDL_CHECK NC_MIRROR_RUNTIME LMX_COMPARE_FRAME LMX_TEST_AUDIO BUILD_NETWORK_TEST
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
@@ -37,7 +37,14 @@ sh "$cmd/build.sh" "$tool" "$work/terminal"
 if [ "$#" = 3 ]; then
     mkdir "$work/window"
     sh "$here/runtime.sh" -- "$3" "$work/window"
-    NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+    if [ "${LMX_KIT_TARGET:-}" = linux ]; then
+        # Alpine DSOs refer to musl by this soname. At execution the
+        # loader supplies libc itself. The symlink is for GNU ld only.
+        ln -s ld-musl-x86_64.so.1 "$work/window/libc.musl-x86_64.so.1"
+        LMX_BUNDLED_MUSL=1 NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+    else
+        NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+    fi
 fi
 if [ -n "${LMX_KIT_VERSION:-}" ]; then
     sh "$here/selfcheck/build.sh" "$tool" "$work/check"

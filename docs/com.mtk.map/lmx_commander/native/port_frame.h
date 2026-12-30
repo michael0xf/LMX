@@ -13,8 +13,11 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
     unsigned fg,bg;
 #endif
 } NcCell;
+typedef struct { int x,y,w,h,active; } NcPaneRect;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
+    NcPaneRect panes[2];
+    int paneCount;
     int imageX,imageY,imageWidth,imageHeight,keypad;
 #endif
     NcCell *cells;
@@ -42,7 +45,7 @@ static void nc_frame_begin(int w,int h,int light) {
         f->capacity=n;
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
-    f->imageWidth=f->imageHeight=f->keypad=0;
+    f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
 #endif
     f->cols=w; f->rows=h; f->light=light;
     f->x=f->y=f->previous=-1;

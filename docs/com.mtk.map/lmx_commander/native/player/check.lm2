@@ -19,7 +19,7 @@ PlayerCheck:
                 check.screen\step("" "Left.txt")
                 check.screen\step("\033y" "Калькулятор")
                 if: c.strcmp(mode "missing") = 0
-                    check.screen\step("\033[B\033[B\r" "Install player: mix install list")
+                    check.screen\step("\033[B\033[B\r" "Install player: lmx install list")
                     check.screen\step("\033" "Left.txt")
                     return: check.terminal\close()
                 check.screen\step("\033[B\033[B\r" "LMX Player")

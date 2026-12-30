@@ -29,7 +29,12 @@ case $target in
             set -- "$@" "$dir/nc_image.def" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui
         fi ;;
     linux)
-        set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image '-Wl,-rpath=$ORIGIN' ;;
+        if [ "${LMX_BUNDLED_MUSL:-0}" = 1 ]; then
+            CFLAGS="$CFLAGS -DLMX_BUNDLED_MUSL"
+            set -- "$@" "-L$out" "-Wl,-rpath-link,$out" -l:libSDL3.so.0 -lncfont -lnc_image -Wl,--no-dynamic-linker
+        else
+            set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image '-Wl,-rpath=$ORIGIN'
+        fi ;;
     mac)
         if "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __clang__ '; then
             set -- "$@" -framework Carbon -framework CoreFoundation

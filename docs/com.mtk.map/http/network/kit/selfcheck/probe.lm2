@@ -13,7 +13,7 @@ KitProbe:
         what :@char
         verify:
             if: good = 0
-                c.fprintf(c.stderr "Mix check failed: %s.\n" what)
+                c.fprintf(c.stderr "LMX check failed: %s.\n" what)
                 if: c.sc_finish() = 0
                     c.fputs("Cannot clear the temporary check directory.\n" c.stderr)
                 c.exit(2)
@@ -25,7 +25,7 @@ KitProbe:
             original :@char "Left/first.txt"
             content :@char "Two panels\n"
             guard\verify((check.file\write(original content c.strlen(content)) && check.file\write("Right/second.txt" "" 0U)) "creating two temporary files")
-            guard\verify(c.sc_start(3 1 "terminal/lmx_commander" "Panel" 0 0 0 0) "starting Commander in a private terminal")
+            guard\verify(c.sc_start(3 1 "terminal/lmx" "Panel" 0 0 0 0) "starting Commander in a private terminal")
             guard\verify((c.sc_expect(3 "first.txt" 0) != 0 && c.sc_expect(3 "second.txt" 0) != 0) "drawing the left and right panels")
             terminal\plain()
             guard\verify((c.sc_send(3 "\033[B\033[15~") && c.sc_expect(3 "Y Confirm" 0) != 0) "opening the F5 copy dialog")
@@ -40,11 +40,11 @@ KitProbe:
             guard\verify(c.sc_stop(3 1) "closing Commander")
     pair:
         run:
-            guard\verify(c.sc_start(1 1 "mix" "Local" "offer" "127.0.0.1" "0" 0) "starting the first local profile")
+            guard\verify(c.sc_start(1 1 "lmx" "Local" "offer" "127.0.0.1" "0" 0) "starting the first local profile")
             address :@char c.sc_expect(1 "Listening " 1)
             port :[6]char
             guard\verify((address != 0 && c.sscanf(address "Listening 127.0.0.1 %5[0123456789]" @port[0]) = 1 && c.atoi(@port[0]) > 0) "listening on the loopback interface")
-            guard\verify(c.sc_start(2 1 "mix" "Guest" "join" "127.0.0.1" @port[0] 0) "starting the second local profile")
+            guard\verify(c.sc_start(2 1 "lmx" "Guest" "join" "127.0.0.1" @port[0] 0) "starting the second local profile")
             text :@char c.sc_expect(1 "Pair code " 1)
             code :[16]char
             guard\verify((text != 0 && c.sscanf(text "Pair code %12[0123456789abcdef]" @code[0]) = 1 && c.strlen(@code[0]) = 12U && c.sc_expect(2 "Enter the code" 0) != 0) "reading the local pairing prompt")
@@ -55,7 +55,7 @@ KitProbe:
     document:
         guest :int
         start:
-            guard\verify(c.sc_start(4 0 "mix" "Local" "documents" "127.0.0.1" "0" 0) "starting the document owner")
+            guard\verify(c.sc_start(4 0 "lmx" "Local" "documents" "127.0.0.1" "0" 0) "starting the document owner")
             line :@char c.sc_expect(4 "" 1)
             port :[6]char
             guard\verify((line != 0 && c.sscanf(line "%5[0123456789]" @port[0]) = 1 && c.atoi(@port[0]) > 0) "reading the local document port")
@@ -90,18 +90,20 @@ KitProbe:
         return: int
         run:
             guard\verify(c.sc_prepare() "creating a private check directory")
-            guard\verify(c.sc_start(6 0 "mix" "Install" "install" "--help" 0 0) "starting the module loader")
-            guard\verify((c.sc_expect(6 "mix install list" 0) != 0 && c.sc_stop(6 0)) "reading the module loader's help")
+            guard\verify(c.sc_start(6 0 "lmx" "Install" "install" "--help" 0 0) "starting the module loader")
+            guard\verify((c.sc_expect(6 "install list [--online]" 0) != 0 && c.sc_stop(6 0)) "reading the module loader's help")
             if: c.getenv("LMX_CHECK_WINDOW") != 0
-                guard\verify(c.sc_start(6 0 "window/lmx_commander" "Window" "install" "--help" 0 0) "starting the graphical Commander")
-                guard\verify((c.sc_expect(6 "mix install list" 0) != 0 && c.sc_stop(6 0)) "loading the graphical runtime without a display")
+                guard\verify(c.sc_start(6 0 "window/lmx" "Window" "install" "--help" 0 0) "starting the graphical Commander")
+                guard\verify((c.sc_expect(6 "install list [--online]" 0) != 0 && c.sc_stop(6 0)) "loading the graphical runtime without a display")
                 c.puts("OK: graphical Commander and its runtime libraries")
             script :@char "c.puts(\"LMX script executed\")\n"
             guard\verify(check.file\write("hello.lmx" script c.strlen(script)) "writing a local LMX script")
-            guard\verify(c.sc_start(6 0 "mix" "Script" "--run" "hello.lmx" 0 0) "running a script with the bundled Commander")
+            guard\verify(c.sc_start(6 0 "lmx" "Script" "--run" "hello.lmx" 0 0) "running a script with the bundled Commander")
             guard\verify((c.sc_expect(6 "LMX script executed" 1) != 0 && c.sc_stop(6 0)) "checking the script output and exit status")
+            guard\verify(c.sc_start(6 0 "lmx" "Script" "hello.lmx" 0 0 0) "running a script by file name")
+            guard\verify((c.sc_expect(6 "LMX script executed" 1) != 0 && c.sc_stop(6 0)) "checking direct script execution")
             terminal\show()
-            guard\verify((c.sc_start(4 0 "mix" "Local" "init" 0 0 0) && c.sc_stop(4 0)) "creating a local journal")
+            guard\verify((c.sc_start(4 0 "lmx" "Local" "init" 0 0 0) && c.sc_stop(4 0)) "creating a local journal")
             pair\run()
             document\start(0)
             sample\check(1)
@@ -116,7 +118,7 @@ KitProbe:
             document\start(0)
             sample\check(6)
             if: c.sc_finish() = 0
-                c.fputs("Mix check failed: cannot clear the temporary check directory.\n" c.stderr)
+                c.fputs("LMX check failed: cannot clear the temporary check directory.\n" c.stderr)
                 return: 2
             c.puts("OK: module loader help, LMX script, both panels, F5 copy, two local profiles, shared document, restart and edit.")
             c.puts("Not tested: another machine, graphical display or sound.")

@@ -7,7 +7,12 @@ dir=$(cd "$3" && pwd -P)
 suffix=
 case $2 in
     win) suffix=.exe ;;
-    linux|arm64-gnu|mac|static) ;;
+    linux)
+        # The command-line programs are static. Inspect the complete set of
+        # GUI DSOs separately, including plugins loaded through dlopen.
+        sh "$here/../check-musl.sh" "$dir"
+        set -- "$1" static "$dir" ;;
+    arm64-gnu|mac|static) ;;
     *) echo "Unknown kit type: $2" >&2; exit 2 ;;
 esac
 export LC_ALL=C C99_TARGET=$2 C99_RULES="$here/$2.json" C99_PE_READER="$here/pe.sh"
@@ -47,5 +52,13 @@ if [ "$2" = arm64-gnu ]; then
     ' "$here/arm64-gnu-extra.json" - >"$C99_RULES"
 fi
 for app in mix terminal/lmx_commander tree/lmx client/lmx pair/mix-pair check/lmx; do
-    printf '%s\t%s\n' "$app" "$dir/$app$suffix"
+    # Keep historical ABI policy labels stable across the executable rename.
+    case "$app" in
+        mix) path=lmx ;;
+        terminal/lmx_commander) path=terminal/lmx ;;
+        pair/mix-pair) path=pair/lmx-pair ;;
+        *) path=$app ;;
+    esac
+    if [ ! -f "$dir/lmx$suffix" ] && [ -f "$dir/mix$suffix" ]; then path=$app; fi
+    printf '%s\t%s\n' "$app" "$dir/$path$suffix"
 done | "$1"

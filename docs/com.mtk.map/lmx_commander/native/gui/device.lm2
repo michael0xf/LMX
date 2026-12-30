@@ -1,18 +1,14 @@
         enter:
             font :@KernelLmx MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "font" 0U)
-            i :int 0
-            while: i < 64
-                item :@KernelLmx NcWindow\rows\at(font i)
-                if: item = 0
-                    break
-                c.nc_gui_family(NcWindow\literal\read(item "caption"))
-                i += 1
             Screen\keys := (cast: (@char) c.calloc(8U 1U))
             if: Screen\keys = 0
                 return: 0
             if: c.nc_gui_open(c.atoi(NcWindow\literal\read(font "height"))) = 0
                 c.free(Screen\keys)
                 Screen\keys := 0
+                return: 0
+            if: NcConsole\device\typeface() = 0
+                closed :int NcConsole\device\leave()
                 return: 0
             NcConsole\device\geometry()
             return: 1
@@ -24,3 +20,46 @@
             return: 0
         geometry:
             return: c.nc_gui_geometry(@(Screen\cols) @(Screen\rows) @(Screen\px) @(Screen\py))
+        # Probe each family in document order. The platform rejects faces
+        # with unequal AiW.0 advances before returning their pixel metrics.
+        typeface:
+            font :@KernelLmx MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "font" 0U)
+            target :int c.nc_gui_pixels(0)
+            i :int 0
+            fallback :int 1
+            while: i <= 64
+                item :@KernelLmx NcWindow\rows\at(font i)
+                family :@char "monospace"
+                if: item = 0 || i = 64
+                    if: fallback = 0
+                        break
+                    i := 64
+                else:
+                    family := NcWindow\literal\read(item "caption")
+                    if: c.strcmp(family "monospace") = 0
+                        fallback := 0
+                best :@ 0
+                width :int 0
+                height :int 0
+                h :int 8
+                while: h <= 48
+                    w :int 0
+                    line :int 0
+                    face :@ c.nc_font_open(family c.nc_gui_pixels(h) @w @line)
+                    if: face != 0
+                        if: MixaFont\candidate\prefer(target w line height 1)
+                            if: best != 0
+                                c.nc_font_close(best)
+                            best := face
+                            width := w
+                            height := line
+                            if: height = target
+                                break
+                        else:
+                            c.nc_font_close(face)
+                    h += 1
+                if: best != 0
+                    return: c.nc_gui_use_font(best MixaFont\extent\even(width) MixaFont\extent\even(height))
+                i += 1
+            c.fputs("LMX Commander: no fixed-pitch system font\n" c.stderr)
+            return: 0

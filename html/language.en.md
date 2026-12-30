@@ -112,8 +112,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 The kit also includes headers, examples, the Python package, a verification program and licenses.
 
-- [LMX Commander 229-r3 for Linux x86-64](verify-downloads.en.md#commander) · ZIP 18.15 MB · 55.78 MB unpacked
-- [LMX Commander 229-r3 for Windows x64](verify-downloads.en.md#commander) · ZIP 16.53 MB · 50.10 MB unpacked
+[Download LMX Commander for your platform](https://michael0xf.github.io/LMX/?lang=en#downloads)
 
 The full Commander package includes graphical and terminal modes, built-in applications and database drivers. Compilers and Python are installed separately. On Linux, the window uses the system FreeType, HarfBuzz and Fontconfig libraries. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 
@@ -124,9 +123,3 @@ Use `nographics` to build a terminal-only version of LMX. It can run on a server
 LMX-Embedded includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
 
 [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Signatures and checksums](verify-downloads.en.md#abi1)
-
-### Loader from release 226-r2
-
-The archive includes a single library with the module loader API, a header, a verification example and licenses.
-
-[Linux x86-64 · ZIP 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) · 8.93 MB unpacked · [Signatures and checksums](verify-downloads.en.md)

@@ -112,8 +112,7 @@ LMX совмещает выразительность динамических �
 
 Кроме библиотеки, в комплект входят заголовочные файлы, примеры, пакет для Python, программа проверки и лицензии.
 
-- [LMX Commander 229-r3 для Linux x86-64](verify-downloads.ru.md#commander) · ZIP 18,15 МБ · 55,78 МБ после распаковки
-- [LMX Commander 229-r3 для Windows x64](verify-downloads.ru.md#commander) · ZIP 16,53 МБ · 50,10 МБ после распаковки
+[Скачать LMX Commander для своей системы](https://michael0xf.github.io/LMX/?lang=ru#downloads)
 
 В полную сборку Commander входят графический и терминальный режимы, встроенные приложения и драйверы баз данных. Компиляторы и Python устанавливаются отдельно. В Linux для отображения текста в окне используются системные библиотеки FreeType, HarfBuzz и Fontconfig. Для сборки программ [транслятор LMX и компилятор C можно установить вместе](verify-downloads.ru.md#compiler).
 
@@ -124,9 +123,3 @@ LMX совмещает выразительность динамических �
 В состав LMX-Embedded входят ядро LMX, установщик модулей и [libcurl](operators/net.ru.md). Через [API встраиваемой библиотеки](c-api.ru.md) можно отправлять сообщения акторам LMX, получать ответы и напрямую работать с документами и таблицами.
 
 [Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3,24 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
-
-### Загрузчик из выпуска 226-r2
-
-В архиве одна библиотека с интерфейсом загрузчика модулей, заголовочный файл, пример проверки и лицензии.
-
-[Linux x86-64 · ZIP 2,39 МБ](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) · 8,93 МБ после распаковки · [Подписи и контрольные суммы](verify-downloads.ru.md)

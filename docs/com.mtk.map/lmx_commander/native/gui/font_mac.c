@@ -135,9 +135,25 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
     CGContextClipToRect(ctx, CGRectMake(0, 0, width, height));
     CGContextSetRGBFillColor(ctx, ((foreground >> 16) & 255) / 255.0,
                               ((foreground >> 8) & 255) / 255.0, (foreground & 255) / 255.0, 1);
+    /* Menlo metrics fit the cell. Apple Color Emoji and other cascade
+       faces can be several cells wide; a centred clip of that outline
+       looks like a broken UTF-8 fragment. Scale the run to the cell,
+       matching the Linux HarfBuzz path. */
+    CGFloat ascent = 0, descent = 0;
+    CGFloat advance = CTLineGetTypographicBounds(line, &ascent, &descent, NULL);
+    CGFloat scale = 1;
+    if (isfinite(advance) && advance > width && advance > 0)
+        scale = (CGFloat)width / advance;
+    if (isfinite(ascent) && isfinite(descent)) {
+        CGFloat text_h = ascent + descent;
+        if (text_h > 0 && text_h * scale > height)
+            scale = (CGFloat)height / text_h;
+    }
+    if (!isfinite(scale) || scale <= 0 || scale > 1) scale = 1;
     CGContextSetTextMatrix(ctx, CGAffineTransformIdentity);
-    CGFloat advance = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
-    CGContextSetTextPosition(ctx, (width - advance) / 2, f->baseline);
+    CGContextTranslateCTM(ctx, (width - advance * scale) / 2, f->baseline);
+    CGContextScaleCTM(ctx, scale, scale);
+    CGContextSetTextPosition(ctx, 0, 0);
     CTLineDraw(line, ctx);
     CFRelease(line);
     CGContextRestoreGState(ctx);

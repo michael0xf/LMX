@@ -5,6 +5,8 @@ int nc_key_text(const char *value,char *out);
 void nc_key_grid(int engineering);
 /* Logical rows and columns are independent of pixels or terminal cells. */
 void nc_keyboard_active(int on);
+void nc_keyboard_whole(int on);
+int nc_key_touch(void);
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y);
 void nc_keycap(int row,int col,int role,const char *label);
 int nc_key_default(void);

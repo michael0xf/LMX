@@ -33,8 +33,8 @@ typedef struct {
     NcGrip tracks[NC_TRACKS];
     int held,savedShare;
     SDL_FingerID finger,finger2;
-    int fingers;
-    float scroll;
+    int fingers,touchUsed,touchMoved,touchScroll;
+    float scroll,touchX,touchY,touchStartX,touchStartY;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
     SDL_Rect clip;
     int clip_on,window_dirty,canvas_fresh;
@@ -108,6 +108,13 @@ static void nc_hide_keyboard(void) {
     }
 #ifndef SDL_PLATFORM_ANDROID
     SDL_ResetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD);
+#endif
+}
+int nc_key_touch(void) {
+#ifdef SDL_PLATFORM_ANDROID
+    return 1;
+#else
+    return ui.touchUsed;
 #endif
 }
 void nc_keyboard_active(int on) {
@@ -984,14 +991,20 @@ static int nc_touch_event(SDL_Event *e,int *x,int *y) {
         return 0;
     float nx=e->tfinger.x, ny=e->tfinger.y, dy=e->tfinger.dy;
     SDL_FingerID id=e->tfinger.fingerID;
+    float px=nc_touch_x(nx), py=nc_touch_y(ny);
+    float slop=ui.ch>8?(float)ui.ch:8.f;
+    ui.touchUsed=1;
     if (e->type==SDL_EVENT_FINGER_DOWN) {
         if (!ui.fingers) {
             ui.finger=id; ui.fingers=1; ui.scroll=0;
+            ui.touchMoved=ui.touchScroll=0;
+            ui.touchX=ui.touchStartX=px; ui.touchY=ui.touchStartY=py;
             nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_DOWN,nx,ny,1);
             return 0;
         }
         if (ui.fingers==1 && id!=ui.finger) {
             ui.finger2=id; ui.fingers=2; ui.scroll=0;
+            ui.touchMoved=ui.touchScroll=1;
             ui.press=ui.select=0;
         }
         return 0;
@@ -1009,6 +1022,25 @@ static int nc_touch_event(SDL_Event *e,int *x,int *y) {
             return 0;
         }
         if (ui.fingers==1 && id==ui.finger) {
+            float dx=px-ui.touchStartX, adx=dx<0?-dx:dx, ady=py-ui.touchStartY;
+            if (ady<0) ady=-ady;
+            ui.touchX=px; ui.touchY=py;
+            if (!ui.touchMoved && (adx>slop || ady>slop)) {
+                ui.touchMoved=1;
+                ui.press=ui.select=0;
+                ui.touchScroll=ady>=adx;
+            }
+            if (ui.touchScroll) {
+                ui.scroll+=dy*(float)ui.logicalH;
+                if (ui.scroll<=-(float)ui.ch || ui.scroll>=(float)ui.ch) {
+                    float steps=ui.scroll/(float)ui.ch;
+                    ui.scroll-=steps*(float)ui.ch;
+                    nc_touch_mouse(e,SDL_EVENT_MOUSE_WHEEL,nx,ny,0);
+                    e->wheel.y=steps>0?1.f:-1.f;
+                    if (nc_hit(e->wheel.mouse_x,e->wheel.mouse_y,x,y)) return steps>0?1203:1204;
+                }
+                return 0;
+            }
             nc_touch_mouse(e,SDL_EVENT_MOUSE_MOTION,nx,ny,1);
             return 0;
         }
@@ -1020,7 +1052,12 @@ static int nc_touch_event(SDL_Event *e,int *x,int *y) {
         return 0;
     }
     if (ui.fingers==1 && id==ui.finger) {
-        ui.fingers=0; ui.scroll=0;
+        int scrolled=ui.touchMoved && ui.touchScroll;
+        ui.fingers=0; ui.scroll=0; ui.touchMoved=ui.touchScroll=0;
+        if (scrolled) {
+            ui.press=ui.select=0;
+            return 0;
+        }
         nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_UP,nx,ny,0);
         return 0;
     }

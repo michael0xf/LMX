@@ -739,11 +739,31 @@ CommanderTools:
             if: error
                 return: -1
             return: 1
+        phone:
+            shelf :@Shelf
+            return: int
+            fill:
+                n :int c.nc_apps_android_refresh()
+                i :int 0
+                label :[256]char
+                pack :[256]char
+                info :c.CmdFsStat
+                if: n < 1
+                    n := c.nc_apps_android_count()
+                while: i < n
+                    if: c.nc_apps_android_label(i @label[0] 256) && c.nc_apps_android_pack(i @pack[0] 256)
+                        c.nc_apps_android_stamp(@info @pack[0])
+                        if: CommanderTools\collect\add(shelf @pack[0] @label[0] "" @pack[0] @info)
+                            return: 0
+                    i += 1
+                return: 1
         discover:
             if: folder != 0
                 return: folder[0] != 0 && applications\scan(shelf folder) = 1
             path :[8192]char
             i :int 0
+            if: c.nc_apps_android
+                return: applications\phone\fill(shelf)
             if: c.nc_apps_mac
                 home :@char c.getenv("HOME")
                 if: home != 0 && home[0] = '/' && c.strlen(home) < 8178U

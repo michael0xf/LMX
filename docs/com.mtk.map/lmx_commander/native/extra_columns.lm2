@@ -58,8 +58,6 @@ NcColumns:
         label :@char
         draw:
             NcConsole.line\put(y x w role label)
-            if: c.nc_app_graphics && NcConsole\Region\cols = 0 && NcConsole.measure\length(label) >= w
-                c.nc_caption(y x w 1 label 0)
     row:
         x :int
         y :int

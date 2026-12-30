@@ -87,6 +87,9 @@ NcKeyPanel:
         savedLayout :int 0
         savedPage :int 0
         savedManual :int 0
+        whole :int 0
+        auto :int 0
+        hold :int 0
     ---
     control:
         return: int
@@ -104,13 +107,53 @@ NcKeyPanel:
                 State\visible := 0
                 NcKeyboard\keys\reset()
                 c.nc_keyboard_active(0)
+                c.nc_keyboard_whole(0)
                 State\flipped := 0
+                State\whole := 0
+                State\auto := 0
+            if: control\typing()
+                State\hold := 1
+            return: 0
+        typing:
+            return: NcWindow\State\editable || NcWindow\State\inputMode || NcNav\State\editing != 0 || NcIde\State\prompt || NcDbEditor\State\prompt
+        beside:
+            if: control\available() = 0 || NcWindow\State\shown = 0 || NcWindow\State\popup != 0 || State\hold
+                return: 0
+            if: State\page != 0
+                return: 0
+            index :int NcWindow\State\side
+            if: NcWindow\State\full = 0
+                index := 1 - index
+            owner :@NcWindow.Page NcWindow\side\get(index)
+            if: owner\terminalId || owner\mode = 13 || owner\database != 0 || owner\tables != 0
+                owner := NcWindow\side\get(NcWindow\State\side)
+            State\page := owner
+            State\whole := 1
+            State\auto := 1
+            NcKeyboard\keys\reset()
+            c.nc_keyboard_whole(1)
+            c.nc_keyboard_active(1)
             return: 0
         update:
             State\visible := 0
-            if: State\page != 0
-                if: State\page != NcWindow\side\get(NcWindow\State\side) || NcWindow\State\shown = 0 || NcWindow\State\popup != 0
+            if: control\typing() = 0
+                State\hold := 0
+            if: c.nc_key_touch() && control\typing()
+                control\beside()
+            else:
+                if: State\auto
                     control\close()
+            if: State\page != 0
+                current :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+                other :@NcWindow.Page NcWindow\side\get(1 - NcWindow\State\side)
+                if: NcWindow\State\shown = 0 || NcWindow\State\popup != 0
+                    control\close()
+                else:
+                    if: State\whole = 0 && State\page != current
+                        control\close()
+                    else:
+                        if: State\whole && State\page != current && State\page != other
+                            control\close()
             return: 0
     calculator:
         p :@NcWindow.Page
@@ -406,6 +449,7 @@ NcKeyPanel:
             if: p\y = 2 && NcWindow\State\inputMode != 0
                 p\y += 1
                 p\h -= 1
+            c.nc_keyboard_whole(State\whole)
             if: c.nc_keyboard_begin(p\splitId @(p\x) @(p\y) @(p\w) @(p\h) State\flipped p\padY) = 0
                 return: control\close()
             selected :@char c.nc_key_title(NcKeyboard\State\layout)

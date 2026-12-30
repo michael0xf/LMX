@@ -43,6 +43,19 @@ static int nc_apps_folder(int index,char *out,int cap) {
 #define nc_apps_mac 0
 #endif
 
+#ifdef __ANDROID__
+#define nc_apps_android 1
+#include "port_android_apps.h"
+#else
+#define nc_apps_android 0
+#define nc_apps_android_refresh() 0
+#define nc_apps_android_count() 0
+#define nc_apps_android_label(index,out,cap) 0
+#define nc_apps_android_pack(index,out,cap) 0
+#define nc_apps_android_launch(pack) 0
+#define nc_apps_android_stamp(info,pack) ((void)0)
+#endif
+
 /* Launch the selected installed item through its system handler. Never
  * pass desktop-file contents to an interpreter, or look up a helper in PATH.
  * The test GUI and explicit fixture catalogues are display-only. */
@@ -75,10 +88,19 @@ static int nc_apps_start(const char *path) {
 #define NC_APP_HELPER "/usr/bin/gio"
 #endif
 static int nc_apps_can_start(void) {
+#ifdef __ANDROID__
+    return !getenv("LMX_APPLICATIONS");
+#else
     return !getenv("LMX_APPLICATIONS") && access(NC_APP_HELPER,X_OK)==0;
+#endif
 }
 static int nc_apps_start(const char *path) {
+#ifdef __ANDROID__
+    if (!nc_apps_can_start() || !path || !*path) return 0;
+    return nc_apps_android_launch(path);
+#else
     if (!nc_apps_can_start() || !path || path[0]!='/') return 0;
+#endif
     /* Only wait for the short-lived launcher. Its application is independent
      * of the UI, terminal and the lifetime of the Commander process. */
     pid_t pid=fork();

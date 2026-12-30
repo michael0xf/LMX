@@ -27,6 +27,8 @@ void nc_keyboard_active(int on) {
     memset(&nc_pad,0,sizeof nc_pad);
     if (on) nc_key_invalidate();
 }
+void nc_keyboard_whole(int on) { (void)on; }
+int nc_key_touch(void) { return 0; }
 static inline void nc_key_frame(void) {}
 void nc_key_grid(int engineering) { (void)engineering; }
 

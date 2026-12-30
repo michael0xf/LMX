@@ -26,6 +26,8 @@ static struct {
 
 /* Register the band on every frame, including cached key layouts.
    Flipping moves the keypad without changing either part's size. */
+static int nc_pad_whole;
+void nc_keyboard_whole(int on) { nc_pad_whole=!!on; }
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y) {
     static int view[4];
     pad.n=0;
@@ -34,6 +36,8 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_
         /* The calculator already placed its own band above this slot. */
         top=slot_y;
         height=*y+*h-slot_y;
+    } else if (nc_pad_whole) {
+        if (*w<13 || *h<6) return 0;
     } else {
         int stacked=*h>=6 && (*w*ui.cw*7<=*h*ui.ch*13 || *w<24);
         if (!stacked && (*w<24 || *h<3)) return 0;

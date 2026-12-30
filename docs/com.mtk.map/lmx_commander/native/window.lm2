@@ -3709,6 +3709,14 @@ NcWindow:
                                 NcKeyPanel.calculator\show(p)
                             if: NcKeyPanel\State\page = p || p\calcVarsTop || NcKeyPanel.control\available() = 0
                                 NcControls.keyArea\reserve(p)
+                        if: p = NcKeyPanel\State\page && NcKeyPanel\State\whole
+                            NcNav\pane\prepare(p)
+                            NcKeyPanel\panel\paint(p)
+                            NcNav\pane\paint(p)
+                            NcDesk.frame\paint(p)
+                            NcStudio.focus\bind(side\get(State\side))
+                            i += 1
+                            continue
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         NcNav\pane\prepare(p)

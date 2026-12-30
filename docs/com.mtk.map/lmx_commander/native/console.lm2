@@ -273,8 +273,6 @@ NcConsole:
                 c.nc_frame_glyph(" " 1U 1)
                 width -= 2
             n :int NcConsole\glyphs\cells(text width 1)
-            if: c.nc_app_graphics && Region\cols && NcConsole\measure\length(text) > width
-                c.nc_caption(row col width 1 text 0)
     poll:
         wait :int
         return: int

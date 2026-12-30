@@ -21,7 +21,7 @@ public final class GlyphRaster {
     private static int cachedWidth, cachedHeight;
 
     static {
-        PAINT.setTypeface(Typeface.DEFAULT);
+        PAINT.setTypeface(Typeface.MONOSPACE);
     }
 
     private GlyphRaster() {}

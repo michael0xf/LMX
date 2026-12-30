@@ -1,64 +1,54 @@
 # Проверка загрузок LMX
 
-Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](https://michael0xf.github.io/LMX/)
-
-Для [Commander 233-r1 с Клавой](read.html?doc=keyboard&lang=ru) доступны [контрольные суммы SHA-256](downloads/233-r1/SHA256SUMS). Эти два архива не подписаны. Совпадение суммы подтверждает целостность загрузки, но не удостоверяет издателя.
-
-Для каждого ZIP версии 229-r3 есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/229-r3/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
-
-```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r3-linux-x86_64.zip.sig
-```
-
-При успешной проверке OpenSSL выведет `Signature Verified Successfully`. При ошибке не запускайте программу. Размеры на сайте указаны для ZIP, 1 МБ равен 1 000 000 байт.
+Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](index.html?lang=ru)
 
 <a id="commander"></a>
-## LMX Commander
+## Проверить архив LMX 233-r2
 
-- [Linux x86-64 · 229-r3 · ZIP 18,15 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · после распаковки 55,78 МБ · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Подпись списка](downloads/229-r3/SHA256SUMS.sig)
-- [Windows x64 · 229-r3 · ZIP 16,53 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · после распаковки 50,10 МБ · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Подпись списка](downloads/229-r3/SHA256SUMS.sig)
+[Полная сборка](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Распакуйте архив и перейдите в каталог `LMX-Commander`.
+Сохраните ZIP и общий [список контрольных сумм SHA-256](downloads/233-r2/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
-| Система | Проверить комплект | Открыть окно | Запустить в терминале |
-| --- | --- | --- | --- |
-| Linux | `./mix check` | `./mix` | `./mix terminal` |
-| Windows (PowerShell) | `.\mix.exe check` | `.\mix.exe` | `.\mix.exe terminal` |
+**Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
-[Руководство по запуску](commander-download.ru.md).
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
 
-[Приложения полной сборки](read.html?doc=tools&lang=ru#applications)
+**Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
+
+```powershell
+Get-ChildItem -File .\LMX-*233-r2-windows-x64.zip | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+```
+
+Если суммы совпали, распакуйте папку `LMX` целиком. Если вы скачали обе сборки, распакуйте их в разные каталоги.
+
+[Запуск полной сборки](commander-download.ru.md) · [Запуск компактной сборки](read.html?doc=language&lang=ru#compact)
 
 <a id="abi1"></a>
-## Встраиваемая библиотека 229-abi1-preview1
+## Встраиваемая библиотека
 
-- [Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · после распаковки 10,47 МБ · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip.sig)
-- [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · после распаковки 10,44 МБ · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip.sig)
-- [macOS · Intel · ZIP 3,24 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · после распаковки 11,40 МБ · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip.sig)
-
-[Открытый ключ](downloads/229-abi1-preview1/LMX-Ed25519.pem) · [SHA-256](downloads/229-abi1-preview1/SHA256SUMS) · [Подпись списка](downloads/229-abi1-preview1/SHA256SUMS.sig)
-
-## Загрузчик из выпуска 226-r2
-
-[Контрольные суммы SHA-256](downloads/226-r2/SHA256SUMS) · [Подпись списка](downloads/226-r2/SHA256SUMS.sig)
-
-| Программа | Архив ZIP | После распаковки | Подпись |
-|---|---|---|---|
-| Встраиваемое ядро | [Linux x86-64 · 2,39 МБ](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | 8,93 МБ | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
-
-Команда `mix about` в Commander и `lmx about` в переводчике выводят полную лицензию MIT, имя автора и контакты.
+Для вызова LMX из C или Python соберите библиотеку по [инструкции к API](c-api.ru.md#availability).
 
 <a id="compiler"></a>
 ## Транслятор и GCC
 
-В Linux x86-64 можно установить транслятор вместе с GCC из Commander. Первая команда получает подписанный список модулей. Вторая показывает план установки. Третья подтверждает загрузку. Если подходящая версия GCC уже установлена через этот менеджер, он использует её повторно.
+GCC 15.2.0-1 распространяется отдельно по GPL-3.0-or-later. Размер загрузки GCC для Linux x86-64 составляет 172,16 МБ. Для запуска LMX компилятор не требуется.
 
-GCC 15.2.0-1 распространяется отдельно по GPL-3.0-or-later. Размер загрузки GCC для Linux x86-64 составляет 172,16 МБ. Для запуска Commander и встраиваемой библиотеки компилятор не требуется.
+Чтобы установить транслятор и GCC, в Linux x86-64 откройте терминал в папке `LMX` и запросите подписанный список модулей.
 
 ```sh
-./mix install list --online --yes
-./mix install add lmx-tool 226-r2 --online
-./mix install add lmx-tool 226-r2 --online --yes
+./lmx install list --online --yes
 ```
 
-[Архив 226 для Windows x64 и Linux](verify-downloads-226.ru.md)
+Вместо `VERSION` подставьте версию `lmx-tool` из списка. Проверьте план установки. Если подходящая версия GCC уже установлена через этот менеджер, он использует её повторно.
+
+```sh
+./lmx install add lmx-tool VERSION --online
+```
+
+Для подтверждения повторите команду с тем же номером версии и ключом `--yes`.
+
+```sh
+./lmx install add lmx-tool VERSION --online --yes
+```

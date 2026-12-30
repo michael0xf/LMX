@@ -4,12 +4,12 @@ A customer ordered two books. How many did the warehouse ship? Open the MySQL or
 
 [Connections](#connections) · [Run a query](#query) · [Rows and cells](#records) · [Orders and shipments](#order) · [Filters](#filter) · [Agent](#agent)
 
-[Download LMX Commander with the database navigator](verify-downloads.en.md#commander) · Linux x86-64 · Windows x64
+[Download the full LMX build](index.html?lang=en#downloads) · Linux x86-64 · Windows x64
 
 <a id="connections"></a>
 ## Connections
 
-In [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Databases**. If the cursor was on a SQLite file, press **Enter** on the SQLite row. For a different file or a server, press **F2** and enter its path or address. The full Commander package includes the [drivers](operators/db-client.en.md).
+In [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Databases**. If the cursor was on a SQLite file, press **Enter** on the SQLite row. For a different file or a server, press **F2** and enter its path or address. The full LMX build includes the [drivers](operators/db-client.en.md).
 
 | Database | What to select |
 | --- | --- |

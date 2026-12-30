@@ -98,28 +98,15 @@ LMX совмещает выразительность динамических �
 
 **Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
 
-[API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
+[API встраиваемой библиотеки](read.html?doc=c-api&lang=ru) · [Заголовочный файл и примеры на C и Python](https://github.com/michael0xf/LMX/tree/main/html/c-api)
 
-## Сколько места занимает LMX
+<a id="compact"></a>
+## Скачать LMX 233-r2 · компактная сборка
 
-**LMX-Embedded 229-abi1-preview1 · ABI 1**
+В компактную сборку входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander).
 
-| Система | Архив ZIP | После распаковки | В том числе библиотека |
-| --- | --- | --- | --- |
-| Linux x86-64 | 3,01 МБ | 10,47 МБ | `liblmx.so` · 10,36 МБ |
-| Windows x64 | 3,05 МБ | 10,44 МБ | `lmx.dll` · 10,30 МБ |
-| macOS · Intel | 3,24 МБ | 11,40 МБ | `liblmx.dylib` · 11,29 МБ |
+[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · Без подписи · [SHA-256](downloads/233-r2/SHA256SUMS)
 
-Кроме библиотеки, в комплект входят заголовочные файлы, примеры, пакет для Python, программа проверки и лицензии.
+Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или `.\lmx.exe install list` в Windows PowerShell.
 
-[Скачать LMX Commander для своей системы](https://michael0xf.github.io/LMX/?lang=ru#downloads)
-
-В полную сборку Commander входят графический и терминальный режимы, встроенные приложения и драйверы баз данных. Компиляторы и Python устанавливаются отдельно. В Linux для отображения текста в окне используются системные библиотеки FreeType, HarfBuzz и Fontconfig. Для сборки программ [транслятор LMX и компилятор C можно установить вместе](verify-downloads.ru.md#compiler).
-
-Ключ `nographics` собирает полностью терминальную версию LMX. Её можно запускать на сервере без графической оболочки.
-
-## Скачать компактное ядро LMX
-
-В состав LMX-Embedded входят ядро LMX, установщик модулей и [libcurl](operators/net.ru.md). Через [API встраиваемой библиотеки](c-api.ru.md) можно отправлять сообщения акторам LMX, получать ответы и напрямую работать с документами и таблицами.
-
-[Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3,24 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
+В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md). Для сборки собственных программ можно [установить транслятор LMX и компилятор C](verify-downloads.ru.md#compiler).

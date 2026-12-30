@@ -1,64 +1,54 @@
 # Verify LMX downloads
 
-Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
-
-[Commander 233-r1 with Klava](read.html?doc=keyboard&lang=en) has [SHA-256 checksums](downloads/233-r1/SHA256SUMS). Both archives are unsigned. Matching checksums verify download integrity but do not authenticate the publisher.
-
-Each 229-r3 ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/229-r3/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
-
-```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r3-linux-x86_64.zip.sig
-```
-
-Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
+Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](index.html?lang=en)
 
 <a id="commander"></a>
-## LMX Commander
+## Verify an LMX 233-r2 archive
 
-- [Linux x86-64 · 229-r3 · ZIP 18.15 MB](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · 55.78 MB unpacked · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Checksum file signature](downloads/229-r3/SHA256SUMS.sig)
-- [Windows x64 · 229-r3 · ZIP 16.53 MB](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · 50.10 MB unpacked · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Checksum file signature](downloads/229-r3/SHA256SUMS.sig)
+The [full build](index.html?lang=en#downloads) opens LMX Commander. The [compact build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-Extract the ZIP and open the `LMX-Commander` directory.
+Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r2/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
-| System | Check the installation | Open a window | Start in the terminal |
-| --- | --- | --- | --- |
-| Linux | `./mix check` | `./mix` | `./mix terminal` |
-| Windows (PowerShell) | `.\mix.exe check` | `.\mix.exe` | `.\mix.exe terminal` |
+**Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
-[Getting started](commander-download.en.md).
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
 
-[Applications in the full edition](read.html?doc=tools&lang=en#applications)
+**Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
+
+```powershell
+Get-ChildItem -File .\LMX-*233-r2-windows-x64.zip | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+```
+
+If the checksums match, extract the entire `LMX` folder. If you downloaded both builds, unpack them in separate directories.
+
+[Start the full build](commander-download.en.md) · [Start the compact build](read.html?doc=language&lang=en#compact)
 
 <a id="abi1"></a>
-## Embedded library 229-abi1-preview1
+## Embeddable library
 
-- [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10.47 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip.sig)
-- [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10.44 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip.sig)
-- [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · 11.40 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip.sig)
-
-[Public key](downloads/229-abi1-preview1/LMX-Ed25519.pem) · [SHA-256](downloads/229-abi1-preview1/SHA256SUMS) · [Checksum file signature](downloads/229-abi1-preview1/SHA256SUMS.sig)
-
-## Module loader from release 226-r2
-
-[SHA-256 checksums](downloads/226-r2/SHA256SUMS) · [Checksum file signature](downloads/226-r2/SHA256SUMS.sig)
-
-| Program | ZIP archive | Unpacked | Signature |
-|---|---|---|---|
-| Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | 8.93 MB | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
-
-Use `mix about` in Commander or `lmx about` in the translator for the full MIT license and author contact details.
+To use LMX from C or Python, [build the library for your application](c-api.en.md#availability).
 
 <a id="compiler"></a>
 ## Translator and GCC
 
-On Linux x86-64 you can install the translator with GCC from Commander. The first command fetches the signed catalogue. The second previews the installation plan. The third confirms the download. The installer reuses a matching version of GCC installed through this manager.
+GCC 15.2.0-1 is distributed separately under GPL-3.0-or-later. The GCC download for Linux x86-64 is 172.16 MB. LMX runs without it.
 
-GCC 15.2.0-1 is distributed separately under GPL-3.0-or-later. The GCC download for Linux x86-64 is 172.16 MB. Commander and the embeddable library run without it.
+To install the translator and GCC on Linux x86-64, open a terminal in the `LMX` folder and fetch the signed module list.
 
 ```sh
-./mix install list --online --yes
-./mix install add lmx-tool 226-r2 --online
-./mix install add lmx-tool 226-r2 --online --yes
+./lmx install list --online --yes
 ```
 
-[Release 226 archive for Windows x64 and Linux](verify-downloads-226.en.md)
+Replace `VERSION` with the version of `lmx-tool` from the list. Review the installation plan. The installer reuses a matching version of GCC installed through this manager.
+
+```sh
+./lmx install add lmx-tool VERSION --online
+```
+
+To confirm the installation, repeat the command with the same version number and add `--yes`.
+
+```sh
+./lmx install add lmx-tool VERSION --online --yes
+```

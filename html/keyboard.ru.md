@@ -91,9 +91,9 @@
 <a id="download"></a>
 ## Скачать и запустить
 
-**Commander 233-r1 с Клавой** · без подписи · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS)
+[Скачайте полную сборку LMX](index.html?lang=ru#downloads) и распакуйте папку `LMX` целиком. В этой папке запустите `./lmx` в Linux или откройте `lmx.exe` в Windows. В окне Commander нажмите **Alt+K**, чтобы показать Клаву.
 
-Распакуйте папку целиком. В Linux запустите `./window/lmx_commander`, в Windows откройте `window\lmx_commander.exe`. Для работы в терминале выберите программу из папки `terminal`. В этих архивах есть SQLite. Для внешних клиентов баз данных и сетевого комплекта `mix` скачайте [полную версию](verify-downloads.ru.md#commander).
+[Как запустить LMX](commander-download.ru.md)
 
 [Исходный код](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/keyboard.lm2)
 

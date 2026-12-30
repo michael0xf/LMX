@@ -20,14 +20,14 @@ While viewing or editing a file, press **Alt+A** and choose **F2 → Link to doc
 <a id="profile"></a>
 ## Settings
 
-Set the Chat Completions endpoint and model name before starting Commander. For example, if a local service is already running on port 8080 and provides a model named `local`, start Commander in a terminal.
+Set the Chat Completions endpoint and model name before starting Commander. For example, if a local service is already running on port 8080 and provides a model named `local`, open a terminal in the `LMX` folder of the [full build](index.html?lang=en#downloads) and start Commander.
 
 ```sh
 export LMX_CHAT_URL=http://127.0.0.1:8080/v1/chat/completions
 export LMX_CHAT_MODEL=local
 export LMX_CHAT_2_URL="$LMX_CHAT_URL"
 export LMX_CHAT_2_MODEL="$LMX_CHAT_MODEL"
-./lmx_commander
+./lmx terminal
 ```
 
 The first pair of variables applies to the left panel and the second to the right. You can choose a different model for each. When you swap the panels with **Ctrl+U**, the profile moves with its panel. Remote services require HTTPS. The chat client works with services that do not require an access key.

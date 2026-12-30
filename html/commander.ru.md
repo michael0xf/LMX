@@ -6,16 +6,20 @@ LMX Commander — двухпанельный файловый менеджер �
 
 [Скачать и запустить](commander-download.ru.md) · [API для агентов](agents.ru.md) · [Работа в терминале](#native) · [Корневые каталоги](#roots) · [LMX Tools](read.html?doc=tools&lang=ru) · [Общий документ Mix](#wwm) · [Другой компьютер](#remote) · [Пример HTTP-сервиса](#service)
 
+Из папки `LMX` [полной сборки](index.html?lang=ru#downloads) запустите `./lmx` в Linux или `lmx.exe` в Windows. В окне Commander откроются две панели.
+
+[![Окно LMX Commander с папками Left и Right. Курсор находится на левой панели.](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)
+
 <a id="native"></a>
 ## Работа в терминале Linux
 
-Запустите `lmx_commander` в терминале с кодировкой UTF-8. [При сборке](../docs/com.mtk.map/lmx_commander/native/README.md) создаются исполняемый файл и граф программы `lmx_commander.lmx`. Держите их в одном каталоге. Начальные пути можно указать при запуске.
+В терминале с кодировкой UTF-8 откройте папку `LMX` из [полной сборки](index.html?lang=ru#downloads). Команда `./lmx terminal` откроет панели в этом терминале. Чтобы задать начальные каталоги, укажите их при запуске.
 
 ```sh
-LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" ./lmx_commander
+LMX_LEFT="$PWD" LMX_RIGHT="$HOME" ./lmx terminal
 ```
 
-В примере ниже слева открыт каталог `Left`, справа — `Right`. Курсор стоит на файле `заказ.lmx`. После нажатия **F5** в середине [экрана](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/copy.txt) появится запрос.
+Для примера откройте слева каталог `Left`, справа — `Right`. Курсор стоит на файле `заказ.lmx`. После нажатия **F5** в середине [экрана](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/copy.txt) появится запрос.
 
 ```text
 Keyboard  COPY
@@ -73,7 +77,7 @@ Y Confirm   Esc Cancel
 
 [![В левой панели звёздочками отмечены три файла из каталога MIX.](../docs/com.mtk.map/lmx_commander/lmx-commander-marked.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-marked.png)
 
-Если при наличии отметок нажать **F3**, программа сначала покажет список выделений. В нашем случае в него вошли `layout.lmx`, `menus.lmx` и `playlist.lm2`. Выберите **Копировать в другую панель**, чтобы скопировать эти три файла, или **Продолжить · Просмотр**, чтобы открыть файл под курсором и сохранить отметки. **Esc** отменяет переход.
+Если при наличии отметок нажать **F3**, программа сначала покажет список выделений. В нашем случае в него вошли `layout.lmx`, `menus.lmx` и `playlist.lm2`. Выберите **F5 Копировать в другую панель**, чтобы скопировать эти три файла, или **Продолжить F3**, чтобы открыть файл под курсором и сохранить отметки. **Esc** отменяет переход.
 
 [![Список «Выделения» с тремя файлами и командами для всей группы.](../docs/com.mtk.map/lmx_commander/lmx-commander-selection.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-selection.png)
 
@@ -108,7 +112,9 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 В заголовке каждой панели записана [последовательность переходов](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), включая выбор пунктов меню. **Ctrl+B** возвращает на шаг назад. При подъёме по строке `..` оставленная ветвь видна в заголовке другим цветом. **Ctrl+F** ведёт по ней вперёд. Вход в другой каталог или документ заменяет продолжение пути.
 
-[![После возврата к каталогу имя reply.lmx осталось в заголовке панели.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
+Вернёмся к [примеру с тремя отмеченными файлами](#selection). Нажмите **F3**, чтобы открыть список выделений, а затем **Esc**, чтобы вернуться к каталогу. В заголовке слева за именем `MIX` осталось слово «Выделения». Нажмите **Ctrl+F**, чтобы снова открыть список.
+
+[![В заголовке левой панели за именем каталога MIX виден пункт «Выделения». На трёх файлах остались отметки.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
 
 ### Редактирование в терминале
 
@@ -133,17 +139,17 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 ### Как открыть общий документ
 
-В каталоге с программой `mix` из [комплекта Commander](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md) один раз выполните `./mix init`. Затем запустите `./mix documents 127.0.0.1`. Оставьте этот терминал открытым. В другом терминале из того же каталога наберите `./mix host-panel 127.0.0.1`. Для графического окна замените `host-panel` на `host-window`. В следующий раз начните с запуска службы.
+В папке `LMX` [полной сборки](index.html?lang=ru#downloads) один раз выполните `./lmx init`. Затем запустите `./lmx documents 127.0.0.1`. Оставьте этот терминал открытым. В другом терминале из того же каталога наберите `./lmx host-panel 127.0.0.1`. Для графического окна замените `host-panel` на `host-window`. В следующий раз начните с запуска службы.
 
 **Alt+N** открывает дерево документов. Чтобы завести новую афишу, нажмите **F7**, введите имя и нажмите **Enter**. **F4** открывает редактор. Наберите текст и сохраните его клавишей **F2**.
 
 Если афиша уже есть в файле, сначала откройте его каталог на панели, затем нажмите **Alt+N**, **F3** и выберите файл. Подойдёт текст в кодировке UTF-8. Нажав в редакторе **F2**, вы сохраните изменения в Mix. Исходный файл останется на месте.
 
-Для работы с другого компьютера [познакомьте машины](commander-download.ru.md#pair). Запустите службу на машине владельца, например `./mix documents 192.168.1.20`. Вместо адреса из примера укажите адрес этой машины в вашей сети.
+Для работы с другого компьютера [познакомьте машины](commander-download.ru.md#pair). Запустите службу на машине владельца, например `./lmx documents 192.168.1.20`. Вместо адреса из примера укажите адрес этой машины в вашей сети.
 
 В обычном окне Commander нажмите **Alt+N**. Владелец оставляет режим **Owner**, гость клавишей **Tab** выбирает **Guest**. Оба вводят адрес владельца и нажимают **Enter**. Если служба использует другой порт, укажите его после адреса, например `192.168.1.20:4482`.
 
-Открыть окно сразу с нужным подключением можно командами `./mix host-window 192.168.1.20` у владельца и `./mix window 192.168.1.20` у гостя. Для терминала используйте соответственно `host-panel` и `panel`.
+Открыть окно сразу с нужным подключением можно командами `./lmx host-window 192.168.1.20` у владельца и `./lmx window 192.168.1.20` у гостя. Для терминала используйте соответственно `host-panel` и `panel`.
 
 Выделите афишу в дереве, нажмите **F8**, **1** и выберите права гостя. **1** разрешает читать, **2** — предлагать поправки, **3** — править. Для работы вдвоём выберите **3**. По **F9** вы можете впоследствии изменить права или отозвать их.
 
@@ -216,13 +222,13 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 [![Терминал и Клава на вертикальном экране](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
 
-**В текстовой версии** под верхним меню видна строка [терминала](reading/terminal.ru.md#reading-content). Нажмите **Ctrl+O**, и обе панели исчезнут. Строка вместе с курсором займёт своё место в журнале команд. Ещё одно нажатие **Ctrl+O** вернёт панели.
-
-Наберите `echo LMX` и, не нажимая **Enter**, скройте панели. Теперь можно просмотреть вывод предыдущей команды, не потеряв набранный текст.
+В окне Commander перейдите на правую панель, наберите `ls` и нажмите **Enter**. Когда команда завершится, нажмите **Ctrl+O**, чтобы вернуться к файлам. Наберите `echo LMX` и, не нажимая **Enter**, снова нажмите **Ctrl+O**. Справа появится результат `ls`, а под меню останется набранная команда.
 
 [![Строка echo LMX под верхним меню.](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)
 
-[![Та же команда после нажатия Ctrl+O, под результатом ls.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)
+[![После нажатия Ctrl+O справа виден результат ls. Строка echo LMX осталась под меню.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)
+
+**В текстовой версии** под верхним меню видна строка [терминала](reading/terminal.ru.md#reading-content). Нажмите **Ctrl+O**, и обе панели исчезнут. Строка вместе с курсором займёт своё место в журнале команд. Ещё одно нажатие **Ctrl+O** вернёт панели.
 
 В режиме командной строки **Enter** передаёт текст от начала строки до курсора. Остаток строки можно редактировать дальше. Первая команда запускает программу. Пока она работает, следующие строки поступают на её стандартный ввод. Вывод программы и сообщения об ошибках попадают в общий журнал.
 
@@ -252,7 +258,7 @@ A17
 Для сортировки по имени выберите **Сортировка** в меню соответствующей панели. Первые две строки останутся на месте. Пункт **Исходный порядок** отменяет сортировку.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=calculator&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru).
+[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=calculator&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru).
 
 <a id="portrait"></a>
 ## Вертикальное расположение панелей

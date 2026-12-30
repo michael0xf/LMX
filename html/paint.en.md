@@ -57,7 +57,7 @@ Paint reads and writes the following formats.
 
 - **PNG, WebP, BMP, TGA, QOI and PAM** support colour images with transparency. Paint writes lossless WebP.
 - **JPEG** loses detail when recompressed. Paint copies an unchanged JPEG as is. When converting to JPEG, transparent areas appear on a white background.
-- **GIF** uses a palette of up to 256 colours. In 230-r1 Paint opens and saves [all GIF frames](#gif). WebP and GIF in 229-r3 are limited to the first frame.
+- **GIF** uses a palette of up to 256 colours. Paint opens and saves [all GIF frames](#gif). For WebP, only the first frame is available.
 - **ICO** opens at the largest available size. To save an icon, use a canvas of up to 256 × 256 pixels.
 - **PBM** stores black and white, **PGM** stores greyscale, and **PPM** and **PNM** output colour without transparency.
 - **PSD** opens and saves as a single flattened image. **HDR** uses the editor’s precision of eight bits per colour channel.
@@ -66,7 +66,7 @@ Paint reads and writes the following formats.
 <a id="gif"></a>
 ## Making a GIF animation
 
-In the **230-r1** window edition select a picture and press **F4**. To start with a blank canvas, choose **Alt+Y → LMX Paint** on a directory. Inside Paint, **F3** switches between drawing and frame controls. Each frame has its own delay, displayed in milliseconds next to the frame number.
+In the Commander window, select a picture and press **F4**. To start with a blank canvas, choose **Alt+Y → LMX Paint** on a directory. Inside Paint, **F3** switches between drawing and frame controls. Each frame has its own delay, displayed in milliseconds next to the frame number.
 
 1. Draw a dot. Press **F3**, then **Insert** to put a copy after the current frame.
 2. Press **F3** to draw a second dot. Both frames retain the first dot. **Ctrl+Z** undoes the last drawing operation until you switch frames.

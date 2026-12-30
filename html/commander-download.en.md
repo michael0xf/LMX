@@ -4,27 +4,20 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. Choose a ZIP for your platform from the [download list](https://michael0xf.github.io/LMX/?lang=en#downloads). The windowed edition also supports terminal mode.
-2. Extract the **entire** `LMX-Commander` folder to the location where you keep applications. Keep all files and subfolders together.
-3. In a terminal, change to the extracted folder. Run the check first, then start Commander.
+1. [Download the full LMX 233-r2 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
+2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
+3. Extract the entire `LMX` folder and open a terminal in it. Run the file check and choose how to start Commander.
 
-Use **F9 → Options → О программе / About** or the command `mix about` for the full MIT license, author, email and website.
-
-| System | Filename ending | Check | Start |
+| System | Check files | Open a window | Run in a terminal |
 | --- | --- | --- | --- |
-| Linux, 64-bit Intel or AMD | `linux-x86_64.zip` | `./mix check` | `./mix` |
-| Linux ARM64 | `linux-arm64.zip` | `./mix check` | `./mix` |
-| Windows x64, PowerShell | `windows-x64.zip` | `.\mix.exe check` | `.\mix.exe` |
-| Mac with Apple silicon | `macos-arm64.zip` | `./mix check` | `./mix` |
-| Mac with an Intel processor | `macos-x86_64.zip` | `./mix check` | `./mix` |
+| Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
+| Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
 
-**The terminal edition** works without a desktop, window fonts or a sound card. On a basic terminal (`TERM=dumb`), Commander prints panels line by line. On Intel or AMD Linux systems, `linux-x86_64.zip` requires glibc 2.35 or later. The terminal archives `linux-musl-x86_64.zip` and `linux-arm64.zip` include their own C runtime.
+On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
 
-**The window edition** comes in an archive named `LMX-Commander-Window-…`. It includes the terminal edition as well. Run `./mix` to open a window or `./mix terminal` to use the same panels in a terminal. On Windows, use `.\mix.exe` or `.\mix.exe terminal`. The self-check loads the graphical libraries without opening a window. To check the display, open the window on your desktop.
+In the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). Hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 
-**On a Mac** you need macOS 11.0 or later. The programs in the kit have no Apple Developer ID signature. If macOS cannot verify the developer on first launch, check the program name and the archive checksum against the release page. If you trust the source, go to System Settings → Privacy & Security and click [Open Anyway](https://support.apple.com/guide/mac-help/mh40616/mac) for that program. In [macOS 11 and 12](https://support.apple.com/guide/mac-help/mh40616/11.0/mac/11.0), look under System Preferences → Security & Privacy → General. Run `./mix check` again.
-
-If the check reports a missing or damaged file, extract the complete archive again into an empty folder. The check works offline and uses two temporary profiles on your computer. It leaves your own documents alone.
+Choose **F9 → Options → О программе / About** for the MIT license and author contact details.
 
 ## Ten keyboard shortcuts
 
@@ -69,22 +62,24 @@ Paint, Math, the on-screen keyboard and MP3 playback are available in the window
 <a id="pair"></a>
 ## Work with someone on another computer
 
-Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\mix.exe` wherever you see `./mix`.
+Run these shared Mix document commands from the `LMX` folder of the full build.
 
-1. The **owner** runs `./mix init` once, then `./mix offer 192.168.1.20`. On the second computer, the **guest** runs `./mix join 192.168.1.20`.
+Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\lmx.exe` wherever you see `./lmx`.
+
+1. The **owner** runs `./lmx init` once, then `./lmx offer 192.168.1.20`. On the second computer, the **guest** runs `./lmx join 192.168.1.20`.
 2. The owner reads the 12 characters to the guest over the phone. The guest types them and tells the owner when `Code matches` appears. The guest types `YES` first, then the owner does the same. Wait for `Both machines pinned`. This pairs the computers. The owner still chooses who may use each document.
-3. The owner starts `./mix documents 192.168.1.20` and leaves it running. Start Commander with `./mix` and press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to select **Guest**. Both enter `192.168.1.20` and press **Enter**. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
+3. The owner starts `./lmx documents 192.168.1.20` and leaves it running. Start Commander with `./lmx` and press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to select **Guest**. Both enter `192.168.1.20` and press **Enter**. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
 4. The owner presses **Alt+N**, then **F7**, types a name and presses **Enter**. Press **F4** to edit, **F2** to save and **Esc** to return.
 5. Select the document, press **F8**, then **1**, and choose a permission. Use **1** for reading, **2** for suggesting changes or **3** for editing. Give the guest the complete single-use code, including the digits before the hyphen. It expires in ten minutes. The guest presses **Alt+N**, **F8**, **2**, types the code and presses **Enter**. To remove access, the owner presses **F9**, selects the guest and presses **Enter**, then **0**.
 
-To connect at startup, the owner runs `./mix host-window 192.168.1.20` and the guest runs `./mix window 192.168.1.20`. For a terminal use `host-panel` and `panel` respectively.
+To connect at startup, the owner runs `./lmx host-window 192.168.1.20` and the guest runs `./lmx window 192.168.1.20`. For a terminal use `host-panel` and `panel` respectively.
 
 **Bulk editing.** Open a shared document with **F4** and save your draft. Press **Ctrl+F**, type the search text and press **Enter**. Press **Tab** and type the replacement. **F4** replaces one match and **F7** replaces all matches, skipping text another editor has already changed. Press **Esc** to close the search and **Ctrl+Z** to undo the entire replacement.
 
-Next time, repeat only step 3. To work alone, run `./mix init` once and use the owner's commands in step 3 with `127.0.0.1`.
+Next time, repeat only step 3. To work alone, run `./lmx init` once and use the owner's commands in step 3 with `127.0.0.1`.
 
-## Keys and updates
+## Keys and LMX updates
 
-Your profile lives in `$HOME/.lmx-machines` on Linux and Mac or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
+Your profile lives in `$HOME/.lmx-machines` on Linux or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
 
-Save your work, close the panels and stop the document service with **Ctrl+C**. Keep a private backup of your entire profile, including the journal. Extract the new archive over the application folder and replace the old files. Run `./mix check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.
+Save your work, close the panels and stop the document service with **Ctrl+C**. Keep a private backup of your entire profile, including the journal. Extract the new archive over the application folder and replace the old files. Run `./lmx check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.

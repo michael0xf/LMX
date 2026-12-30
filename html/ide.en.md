@@ -7,7 +7,7 @@ The editor shows `18`, but the program returned `17`. Which version did you run?
 <a id="open"></a>
 ## Open a program
 
-In the full build of [Commander](commander.en.md#tools), select a `.lmx` file and choose **Alt+Y → LMX IDE**. The full 229-r3 build already includes the IDE in both windowed and terminal editions. It requires the built-in [LMX interpreter](language.en.md#interpreter).
+In [Commander](commander.en.md#tools), select a `.lmx` file and choose **Alt+Y → LMX IDE**. The [full LMX build](index.html?lang=en#downloads) runs the IDE in a window or terminal. It uses the built-in [LMX interpreter](language.en.md#interpreter).
 
 Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Tab** moves to the other panel. **F2** saves the text after confirmation.
 

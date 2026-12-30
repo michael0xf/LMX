@@ -15,7 +15,7 @@ Commander opens the SSH connection and displays the remote screen using the bund
 
 On all three platforms, the remote host provides the shell and pseudoterminal. Commander does not contact `ssh-agent` or read `~/.ssh/config` or `~/.ssh/known_hosts`. When you first connect, enter the host address instead of an OpenSSH alias. Commander stores profiles and host key fingerprints in `.lmx-ssh.sqlite3` in your home directory.
 
-The [Commander 229-r3 downloads for Linux and Windows](verify-downloads.en.md#commander) include built-in SSH in both window and terminal modes.
+The [full LMX build](index.html?lang=en#downloads) for Linux and Windows includes SSH in both window and terminal modes.
 
 <a id="connect"></a>
 ## Connecting

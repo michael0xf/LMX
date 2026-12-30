@@ -3,7 +3,7 @@
 <a id="tools"></a>
 Open a directory in [LMX Commander](read.html?doc=commander&lang=en#tools). Press **Alt+Y** or click **Tools** on the top row. Choose an application and press **Enter**. If it occupies one panel, press **Tab** to move to the other and open another application there.
 
-In [Commander 233-r1](read.html?doc=keyboard&lang=en#download), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. These commands are directly on the **Tools** menu. Press **Ctrl+G** and type part of a name to search.
+In the [full LMX build](index.html?lang=en#downloads), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. These commands are directly on the **Tools** menu. Press **Ctrl+G** and type part of a name to search.
 
 [Applications](#applications) · [File manager](#commander) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes and terminals](#processes)
 
@@ -98,7 +98,7 @@ Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y
 <a id="service"></a>
 ### Microservice builder
 
-The full package includes the [microservice builder](read.html?doc=microservice&lang=en#service). In the directory containing `service.lmx`, run `mix service > generated.lm2` from the command line. The builder generates the service source code and writes its entry point to `program.lm2`.
+The full package includes the [microservice builder](read.html?doc=microservice&lang=en#service). Open a terminal in the directory containing your service description, `service.lmx`. If the `LMX` folder is next to this directory, run `../LMX/lmx service > generated.lm2`. The service source code goes into `generated.lm2` and the entry point into `program.lm2`.
 
 <a id="agents"></a>
 ### Local API

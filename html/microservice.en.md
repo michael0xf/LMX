@@ -140,10 +140,10 @@ sqlite3 -readonly "$D/orders/build.sqlite" < docs/com.mtk.map/http/orders/mappin
 <a id="service"></a>
 ## Building from service.lmx
 
-The [full LMX Commander package](index.html?lang=en#downloads) includes the microservice builder. Save the [order description](../docs/com.mtk.map/http/orders/service.lmx) as `service.lmx` in a new directory. From that directory run the builder using the path to your copy of Commander.
+The [full LMX build](index.html?lang=en#downloads) includes the microservice builder. Save the [order description](../docs/com.mtk.map/http/orders/service.lmx) as `service.lmx` in a new directory. From that directory run the builder using the path to your copy of LMX.
 
 ```sh
-../LMX-Commander/mix service > generated.lm2
+../LMX/lmx service > generated.lm2
 ```
 
 The builder writes the record definition, database queries and HTTP handlers to `generated.lm2` and the entry point to `program.lm2`. Generating source files requires no compiler. To [build the executable](#run), install the LMX toolchain and a C compiler.

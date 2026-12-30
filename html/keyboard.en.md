@@ -91,9 +91,9 @@ To use a separate agent, set both environment variables. Use `LMX_KEYBOARD_URL` 
 <a id="download"></a>
 ## Download and run
 
-**Commander 233-r1 with Klava** · unsigned · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS)
+[Download the full LMX build](index.html?lang=en#downloads) and extract the entire `LMX` folder. In that folder, run `./lmx` on Linux or open `lmx.exe` on Windows. In the Commander window, press **Alt+K** to show Klava.
 
-Extract the entire folder. On Linux run `./window/lmx_commander`. On Windows open `window\lmx_commander.exe`. For terminal mode run the program in `terminal`. These archives include SQLite. For external database clients and the `mix` networking kit, download the [full edition](verify-downloads.en.md#commander).
+[How to start LMX](commander-download.en.md)
 
 [Source code](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/keyboard.lm2)
 

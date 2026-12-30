@@ -98,28 +98,15 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 **Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
-[Embeddable library API](read.html?doc=c-api&lang=en)
+[Embeddable library API](read.html?doc=c-api&lang=en) · [Header file and C and Python examples](https://github.com/michael0xf/LMX/tree/main/html/c-api)
 
-## How much space does LMX take?
+<a id="compact"></a>
+## Download LMX 233-r2 · compact build
 
-**LMX-Embedded 229-abi1-preview1 · ABI 1**
+The compact build includes only the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander).
 
-| Platform | ZIP archive | Unpacked | Library alone |
-| --- | --- | --- | --- |
-| Linux x86-64 | 3.01 MB | 10.47 MB | `liblmx.so` · 10.36 MB |
-| Windows x64 | 3.05 MB | 10.44 MB | `lmx.dll` · 10.30 MB |
-| macOS · Intel | 3.24 MB | 11.40 MB | `liblmx.dylib` · 11.29 MB |
+[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-r2/SHA256SUMS)
 
-The kit also includes headers, examples, the Python package, a verification program and licenses.
+Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or `.\lmx.exe install list` in Windows PowerShell.
 
-[Download LMX Commander for your platform](https://michael0xf.github.io/LMX/?lang=en#downloads)
-
-The full Commander package includes graphical and terminal modes, built-in applications and database drivers. Compilers and Python are installed separately. On Linux, the window uses the system FreeType, HarfBuzz and Fontconfig libraries. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
-
-Use `nographics` to build a terminal-only version of LMX. It can run on a server without a graphical desktop.
-
-## Download the compact LMX kernel
-
-LMX-Embedded includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
-
-[Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Signatures and checksums](verify-downloads.en.md#abi1)
+The [full LMX build](index.html?lang=en#downloads) includes all LMX modules and opens [LMX Commander](commander.en.md) on startup. To build your own programs, [install the LMX translator and a C compiler](verify-downloads.en.md#compiler).

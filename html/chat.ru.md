@@ -20,14 +20,14 @@
 <a id="profile"></a>
 ## Настройка
 
-Укажите адрес службы Chat Completions и имя модели перед запуском Commander. Например, если местная служба уже работает на порту 8080 и в ней есть модель `local`, запустите Commander из терминала.
+Укажите адрес службы Chat Completions и имя модели перед запуском Commander. Например, если местная служба уже работает на порту 8080 и в ней есть модель `local`, откройте терминал в папке `LMX` [полной сборки](index.html?lang=ru#downloads) и запустите Commander.
 
 ```sh
 export LMX_CHAT_URL=http://127.0.0.1:8080/v1/chat/completions
 export LMX_CHAT_MODEL=local
 export LMX_CHAT_2_URL="$LMX_CHAT_URL"
 export LMX_CHAT_2_MODEL="$LMX_CHAT_MODEL"
-./lmx_commander
+./lmx terminal
 ```
 
 Первая пара переменных относится к левой панели, вторая — к правой. Можно задать им разные модели. При перестановке панелей по **Ctrl+U** профиль перемещается вместе со своей панелью. Для удалённой службы нужен адрес HTTPS. Клиент работает со службами без ключа доступа.

@@ -15,22 +15,14 @@ The LMX program determines which actions are available. In the [adapter example]
 <a id="availability"></a>
 ## Choosing a library
 
-**LMX-Embedded 229-abi1-preview1 · ABI 1** · [Signatures and checksums](verify-downloads.en.md#abi1)
-
-- [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10.47 MB unpacked
-- [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10.44 MB unpacked
-- [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · 11.40 MB unpacked
-
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-For document access, choose an [LMX-Embedded kit](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/SDK.md) that includes `lmx.h`. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the header and library from the same version for your application’s architecture. The older 226 and 226-r2 kits have `_loader` in the library name and provide only the [two loader functions](#loader-api).
-
-The `229-abi1-preview1` kit supports messages and data operations from both C and Python. If you have an earlier kit for working with documents, update both the header and the library to use `lmx_message`.
+Build the [embeddable library](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) from source for your application’s architecture. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the `lmx.h` header and the library from the same version. Sending messages from C or Python requires `lmx_message`.
 
 <a id="messages"></a>
 ## Sending a message to an actor
 
-First ask the program what it can do. The [C example](c-api/message.c) sends the request with `lmx_message(c, request, sizeof request - 1)`. To try it in Python, run this example in the unpacked kit directory.
+First ask the program what it can do. The [C example](c-api/message.c) sends the request with `lmx_message(c, request, sizeof request - 1)`. To try it in Python, run this example in the directory with the built library and the `lmx` package.
 
 ```python
 import lmx
@@ -157,7 +149,7 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Selecting rows and summing a column
 
-In `229-abi1-preview1` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
+The kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
 
 `lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total harvest, pass the column name `tons` in the options for `table.sum`.
 
@@ -622,7 +614,7 @@ The names below describe extensions for networking and module management. Each c
 - `module.apply` executes an approved installation plan. The loader verifies the signature on the list and checks the file size and checksum. It can retrieve files from GitHub, a GitLab mirror or a local directory. [Checksums](reading/checksums.en.md#reading-content).
 - `module.find` is intended to locate an installed version. Loading by absolute path and unloading are available through [`module.attach` and `module.detach`](#module-lifetime).
 
-The full build of LMX Commander bundles the LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+The [full LMX build](index.html?lang=en#downloads) includes all LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
 <a id="optional"></a>
 ## Optional functions
@@ -639,9 +631,7 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-The library itself, including the kernel graph and loader, takes up **10.36 MB** (Linux x86-64, `liblmx.so`), **10.30 MB** (Windows x64, `lmx.dll`) and **11.29 MB** (macOS · Intel, `liblmx.dylib`). What else you need to download depends on the job.
-
-The full release of [LMX Commander 229-r3](verify-downloads.en.md#commander) for Linux x86-64 takes up 18.15 MB zipped and 55.78 MB unpacked. [LMX Commander 229-r3](verify-downloads.en.md#commander) for Windows x64 takes up 16.53 MB zipped and 50.10 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The download size depends on the task. The [loader in the compact build](read.html?doc=language&lang=en#compact) shows which modules you need and how much space they take. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -674,7 +664,7 @@ message:
 
 For SQLite 3.54.1 the field `message.expression.result.json` contains the text `{"type":"int","result":3054001}`. Calling a method outside the list returns an explanation in `message.expression.failure.json`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/examples/bindings/example.py) requests the list, calls both methods and checks the refusal.
 
-The downloadable kit contains the [counter application](#messages). The adapter example uses the same `lmx_message`.
+The adapter example and the [counter application](#messages) both use `lmx_message`.
 
 <a id="module-lifetime"></a>
 ### Explicitly loading a native module

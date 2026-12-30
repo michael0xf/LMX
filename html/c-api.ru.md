@@ -15,22 +15,14 @@
 <a id="availability"></a>
 ## Какая библиотека нужна
 
-**LMX-Embedded 229-abi1-preview1 · ABI 1** · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
-
-- [Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10,47 МБ после распаковки
-- [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10,44 МБ после распаковки
-- [macOS · Intel · ZIP 3,24 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · 11,40 МБ после распаковки
-
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Для работы с документами выберите [комплект LMX-Embedded](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) с файлом `lmx.h`. В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Возьмите заголовок и библиотеку одной версии для архитектуры вашего приложения. В прежних комплектах 226 и 226-r2 у библиотеки есть суффикс `_loader`. Они предоставляют только [две функции загрузчика](#loader-api).
-
-В выпуске `229-abi1-preview1` можно отправлять сообщения и работать с данными из C и Python. Если вы пользуетесь прежним комплектом для работы с документами, обновите и заголовок, и библиотеку, чтобы вызвать `lmx_message`.
+Соберите [встраиваемую библиотеку](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) из исходников для архитектуры своего приложения. В Linux она называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Используйте заголовок `lmx.h` и библиотеку одной версии. Для отправки сообщений из C и Python нужна функция `lmx_message`.
 
 <a id="messages"></a>
 ## Как обратиться к актору
 
-Сначала спросим у программы, что она умеет. [Пример на C](c-api/message.c) передаёт текст запроса в `lmx_message(c, request, sizeof request - 1)`. В Python запустите следующий пример из каталога распакованного комплекта.
+Сначала спросим у программы, что она умеет. [Пример на C](c-api/message.c) передаёт текст запроса в `lmx_message(c, request, sizeof request - 1)`. В Python запустите следующий пример из каталога с собранной библиотекой и пакетом `lmx`.
 
 ```python
 import lmx
@@ -157,7 +149,7 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Выборка и расчёт по столбцу
 
-В `229-abi1-preview1` ядро выполняет все восемь [табличных операций](#table-calls). Программа на C вызывает их через `lmx_do`, а [программа на Python](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) обращается к той же библиотеке через объект `Table`.
+Ядро выполняет все восемь [табличных операций](#table-calls). Программа на C вызывает их через `lmx_do`, а [программа на Python](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) обращается к той же библиотеке через объект `Table`.
 
 Функция `lmx_do` принимает контекст, имя операции, входное значение и параметры. `table.open` проверяет структуру таблицы и сопоставляет имена столбцов с номерами без копирования строк. Для подсчёта общего урожая передадим в `table.sum` имя столбца `tons`.
 
@@ -622,7 +614,7 @@ seconds: 60
 - `module.apply` выполняет подтверждённый план установки. Загрузчик проверяет подпись списка, размер и контрольную сумму файла. Источником может быть GitHub, зеркало GitLab или локальный каталог. [Контрольные суммы](reading/checksums.ru.md#reading-content).
 - `module.find` предназначена для поиска установленной версии. Подключение по полному пути и отключение уже доступны через [`module.attach` и `module.detach`](#module-lifetime).
 
-В полной сборке LMX Commander модули LMX уже собраны вместе. Компиляторы и Python устанавливаются отдельно. [Устройство загрузчика](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. Компиляторы и Python устанавливаются отдельно. [Устройство загрузчика](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
 <a id="optional"></a>
 ## Подключаемые функции
@@ -639,9 +631,7 @@ seconds: 60
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Сама библиотека с графом ядра и загрузчиком занимает **10,36 МБ** (Linux x86-64, `liblmx.so`), **10,30 МБ** (Windows x64, `lmx.dll`) и **11,29 МБ** (macOS · Intel, `liblmx.dylib`). Сколько придётся получить сверх того, зависит от того, что вы собрались делать.
-
-Полная сборка [LMX Commander 229-r3](verify-downloads.ru.md#commander) для Linux x86-64 занимает 18,15 МБ в архиве и 55,78 МБ после распаковки. [LMX Commander 229-r3](verify-downloads.ru.md#commander) для Windows x64 занимает 16,53 МБ в архиве и 50,10 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
+Сколько придётся скачать, зависит от задачи. [Загрузчик компактной сборки](read.html?doc=language&lang=ru#compact) покажет, какие модули нужны и сколько места они займут. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -674,7 +664,7 @@ message:
 
 Для SQLite 3.54.1 в поле `message.expression.result.json` придёт текст `{"type":"int","result":3054001}`. Если запросить метод, которого нет в списке, объяснение придёт в `message.expression.failure.json`. [Клиент на Python](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/examples/bindings/example.py) запрашивает список, вызывает оба метода и проверяет отказ.
 
-В готовом архиве на сайте собрана [программа со счётчиками](#messages). Пример с адаптерами использует тот же `lmx_message`.
+Пример с адаптерами и [программа со счётчиками](#messages) используют одну и ту же функцию `lmx_message`.
 
 <a id="module-lifetime"></a>
 ### Явное подключение машинного модуля

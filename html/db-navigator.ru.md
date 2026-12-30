@@ -4,12 +4,12 @@
 
 [Подключения](#connections) · [Выполнить запрос](#query) · [Строки и ячейки](#records) · [Заказ и отгрузка](#order) · [Отбор](#filter) · [Агент](#agent)
 
-[Скачать LMX Commander с навигатором](verify-downloads.ru.md#commander) · Linux x86-64 · Windows x64
+[Скачать полную сборку LMX](index.html?lang=ru#downloads) · Linux x86-64 · Windows x64
 
 <a id="connections"></a>
 ## Список подключений
 
-В [LMX Commander](commander.ru.md#tools) нажмите **Alt+Y** и выберите **Базы данных**. Если курсор стоял на файле SQLite, достаточно нажать **Enter** на строке SQLite. Для другого файла или сервера нажмите **F2** и введите путь или адрес. [Драйверы](operators/db-client.ru.md) входят в полный комплект Commander.
+В [LMX Commander](commander.ru.md#tools) нажмите **Alt+Y** и выберите **Базы данных**. Если курсор стоял на файле SQLite, достаточно нажать **Enter** на строке SQLite. Для другого файла или сервера нажмите **F2** и введите путь или адрес. [Драйверы](operators/db-client.ru.md) входят в полную сборку LMX.
 
 | База | Что выбрать |
 | --- | --- |

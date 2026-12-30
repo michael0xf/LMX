@@ -8,7 +8,7 @@
 #include <time.h>
 #include <errno.h>
 #ifndef ETIMEDOUT
-#define ETIMEDOUT 110
+#define ETIMEDOUT 66
 #endif
 
 #define CLOCK_MONOTONIC 1
@@ -20,6 +20,7 @@ typedef struct lmx_carrier *pthread_t;
 typedef struct { void *base; size_t bytes; } pthread_attr_t;
 typedef unsigned pthread_key_t;
 typedef struct { pthread_t owner; } pthread_mutex_t;
+#define PTHREAD_MUTEX_INITIALIZER { NULL }
 typedef struct { unsigned waiting; } pthread_cond_t;
 typedef struct { int clock_id; } pthread_condattr_t;
 

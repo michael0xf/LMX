@@ -1,0 +1,44 @@
+#ifndef NC_DOS_CANVAS_H
+#define NC_DOS_CANVAS_H
+int nc_picture_active(void);
+int nc_picture_name(const char *path);
+void nc_picture_close(void);
+void nc_picture_load(int fd,long long size);
+void nc_picture_move(int key);
+char *nc_picture_status(void);
+int nc_picture_ready(void);
+int nc_picture_page(int step);
+void nc_picture_memory(void *data,int bytes);
+void nc_picture_rect(int x,int y,int w,int h);
+int nc_paint_active(void);
+int nc_paint_begin(int blank);
+int nc_paint_ready(void);
+int nc_paint_dirty(void);
+int nc_paint_frames(void);
+int nc_paint_frame(void);
+void nc_paint_strip(int on);
+int nc_paint_delay(int value);
+int nc_paint_seek(int to,int move);
+int nc_paint_duplicate(void);
+int nc_paint_remove(void);
+int nc_paint_play(int on);
+void nc_paint_end(void);
+void nc_paint_move(int dx,int dy);
+void nc_paint_zoom(int dir);
+void nc_paint_pick(void);
+void nc_paint_ink(int r,int g,int b,int a);
+int nc_paint_put(void);
+int nc_paint_undo(void);
+int nc_paint_resize(int w,int h,int image,int keep,int anchor);
+void nc_paint_name(char *line,const char *source);
+int nc_paint_format(char *line,int step);
+int nc_paint_encode(const char *line);
+char *nc_paint_data(void);
+void nc_paint_dispose(void);
+int nc_paint_saved(const char *path);
+char *nc_paint_info(int line);
+int nc_math_region(int x,int y,int w,int h,int refresh);
+void nc_math_dot(double x,double y,int size,int color);
+void nc_math_line(double x0,double y0,double x1,double y1,int color);
+void nc_math_close(void);
+#endif

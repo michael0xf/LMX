@@ -1,0 +1,32 @@
+    backend:
+        return: int
+        audio:
+            return: c.nc_sb_configured()
+    device:
+        shelf :@Shelf
+        name :@char
+        return: int
+        start:
+            fd :int launcher\open(c.dirfd(shelf\folder) name)
+            if: fd < 0
+                return: -1
+            sound :@ c.nc_sb_open(fd)
+            c.close(fd)
+            if: sound = 0
+                return: -1
+            shelf\audio := sound
+            return: 0
+    playback:
+        shelf :@Shelf
+        return: int
+        stop:
+            if: shelf\audio != 0
+                c.nc_sb_close(shelf\audio)
+                shelf\audio := 0
+            return: 0
+    clock:
+        sound :@
+        duration :int
+        return: int
+        milliseconds:
+            return: c.nc_sb_milliseconds(sound duration)

@@ -1,0 +1,179 @@
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 797b41331d47e7be12792ce7b5b81f1beaaad8ea..6cdb33834941278b79d02ad98e6d165bb4c2b13c 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -304,6 +304,9 @@ immutable:
+                 builder\system_end := arena\system_end
+                 builder\kernel_end := arena\kernel_end
+                 builder\door := arena\door
++                # a long text's records in one chunk (a short one keeps the small chunk an arena begins with); a failure only means more chunks
++                if: count >= 65536U
++                    Arena\arena_bytes_to_int\reserve(builder 16U * count + Arena\chunks\system)
+                 owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                 if: Names\arena_next_to_int\fronted(builder (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0 || Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                     Arena\arena\release(builder)
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index 9039bb0b75a43aa74ee91e2e6fbe184deb6d6bbe..a60d8ec070a9027114477d15355351de80d9d0c9 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -74,6 +74,10 @@ immutable:
+                 emit\to := to
+                 emit\behind := behind
+                 emit\first := first
++                tail :@KernelChunk from\last
++                if: tail != 0
++                    emit\own_start := (cast: (uintptr_t) tail\bytes)
++                    emit\own_room := tail\used
+                 emit\t_structure := Types\arena_to_ref_lmx\structure(from)
+                 emit\t_name := Types\arena_to_ref_lmx\name(from)
+                 emit\t_characters := Types\arena_to_ref_lmx\characters(from)
+@@ -140,7 +144,7 @@ immutable:
+             met:
+                 if: value = 0 || emit\failed != 0
+                     return: 0
+-                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                if: emit\behind != 0 && (cast: (uintptr_t) value) - emit\own_start >= emit\own_room && Arena\arena_address\held_value(emit\from value) = 0
+                     return: 0
+                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
+                     return: 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index b70d274a2b96f6c1e90c42d8a40e5174ab83a56e..d4677e6b5a3ae20dcd1d4961643b9c544481085a 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -10268,6 +10268,9 @@ immutable:
+                         if: unfit_walking != 0 && Walk\state_node_to_int_marked\within(unfit_walking within) != 0
+                             Interpreter\state_rule_to_int\refuse(state "a declaration with a Mix mark inside it is not interpreted yet: write the mark before the declaration or behind its whole value")
+                             return: 0
++                        if: unfit_walking != 0 && Walk\state_node_to_int_computed\written(unfit_walking within) != 0
++                            Interpreter\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
++                            return: 0
+                         Interpreter\state_rule_to_int\refuse(state "a named block of several expressions in an operation is not interpreted yet")
+                         return: 0
+                     if: Printer\arena_place\field(arena one) != Printer\field\group
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 9d30fb699bb36ed980dcaafb3702dcdc5a2cfa08..a05d7199045e421a3cd543d80733ca739e480c19 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -301,6 +301,9 @@ immutable:
+         # of its children begin; the table of the numbers by address; the numbers of the children; the spellings; the Structures open in the walk
+         KernelEmit:
+             from :@KernelArena, to :@KernelArena
++            # the used bytes of the builder's last chunk: a record in them is the builder's, asked of nobody
++            own_start :uintptr_t
++            own_room :size_t
+             met :@@
+             made :@@
+             names :@@
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 9ff1d6d560d0215ef67fc97942739c9f30daea54..eb98add4c59d3b329d7d2e0125bdfef9d9218abe 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -6623,6 +6623,50 @@ immutable:
+                     at := at + 1U
+                 return: 0
+         ---
++        state_slot_to_int_recorded:
++            state :@WalkState
++            slot :@@
++            return: int
++            # 1 where the path at slot ends at a computed declaration of the graph
++            computed:
++                arena :@KernelArena state\arena
++                if: state\flat = 0 || Walk\arena_slot_to_int\path(arena slot) = 0
++                    return: 0
++                cell :@WalkType Walk\state_to_ref_type\cell(state)
++                if: cell = 0
++                    return: 0
++                outcome :int Walk\state_slot_out_to_int\type(state slot cell)
++                # the record goes back to the stack: its answer is taken first
++                place :@@ cell\path_cell
++                state\top := state\top - 1U
++                if: outcome != 0 || place = 0 || Printer\arena_place\field(arena place) != Printer\field\declaration
++                    return: 0
++                return: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) place@))
++        ---
++        # 1 where the declaration `name :T value` of a system numeric TYPE holds an expression or a name for its value: a computed declaration
++        state_node_to_int_computed:
++            state :@WalkState
++            declared :@KernelLmx
++            return: int
++            written:
++                arena :@KernelArena state\arena
++                if: declared = 0 || Records\value\type_of((cast: (@byte) declared)) != Types\arena_to_ref_lmx\structure(arena) || length(declared) < 3U
++                    return: 0
++                cells :@@ (cast: (@@) declared\storage)
++                head :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
++                if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
++                    return: 0
++                type :@KernelLmx Types\arena_spelling\system(arena head)
++                if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
++                    return: 0
++                at :size_t 2U
++                while: at < length(declared)
++                    field :int Printer\arena_place\field(arena cells + at)
++                    if: field = Printer\field\atom || field = Printer\field\frame || field = Printer\field\group
++                        return: 1
++                    at := at + 1U
++                return: 0
++        ---
+         # the same asked of the declaration's Structure: its cells are the colon, the TYPE and what was written after it
+         state_node_to_ref_char_unfit:
+             state :@WalkState
+@@ -33056,6 +33100,12 @@ immutable:
+                             if: level_named = 0
+                                 state\found := 0
+                                 Walk\state_container_limit_into_to_int\scan(state out\container (cast: (size_t) -1) @met)
++                                # an input of a group of methods: a field with no value, beside a method. It has none before a call
++                                if: out\view != 0 && met\hits = 1 && met\cell != 0 && Walk\arena_place_to_int\unwritable(arena met\cell) != 0
++                                    viewed :@KernelLmx out\container
++                                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @viewed)) != 0
++                                        state\wanted := name
++                                        return: Walk\state_form_to_int\note(state "a place of a group of methods behind a pointer to its Structure" 0)
+                                 if: met\hits = 1 && out\view = 0 && met\block != 0
+                                     group_word :@KernelLmx Walk\state_container_name_to_ref_lmx\grouped(state out\container name)
+                                     if: group_word != 0 && group_word != passed_word
+@@ -39486,6 +39536,8 @@ immutable:
+                 addressed :@@ 0
+                 if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0
+                     addressed := operand
++                    if: Walk\state_slot_to_int_recorded\computed(state operand) != 0
++                        return: Walk\state_form_to_int\note(state "the address of the record of a computed declaration" 0)
+                     marked :int Walk\state_slot_text_to_int\marked_address(state operand text)
+                     if: marked >= 0
+                         return: marked
+@@ -40608,6 +40660,8 @@ immutable:
+                     marked_at :@@ met\cell
+                     if: Walk\state_node_to_int_marked\within(state (cast: (@KernelLmx) marked_at@)) != 0
+                         return: Walk\state_form_to_int\note(state "the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value" 0)
++                    if: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) marked_at@)) != 0
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                     return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
+                 met_cell :@@ met\cell
+                 if: Printer\arena_place\field(arena met_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena met_cell) ":=") != 0 && length((cast: (@KernelLmx) met_cell@)) = 2U
+@@ -40615,7 +40669,7 @@ immutable:
+                     of_line :@byte (cast: (@byte) ((cast: (@@) line_sides\storage))[1])
+                     if: of_line != 0 && Records\value\type_of(of_line) = Types\arena_to_ref_lmx\structure(arena)
+                         state\wanted := member
+-                        return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                 field_type :@KernelLmx Walk\state_shape_to_ref_lmx\placed(state met\type)
+                 # `message\graph` of a record that holds no running root is no read of it (state_read_to_int)
+                 if: Printer\arena_name_word\equals(arena member "graph") != 0 && Walk\state_read_to_int\holds_root(state model) = 0 && Walk\state_read_to_int\apart(state holder) != 0
+@@ -40796,7 +40850,7 @@ immutable:
+                     owner := (cast: (@KernelLmx) leaf@)
+                     leaf := (cast: (@@) owner\storage) + 1U
+                     if: leaf@ != 0 && Records\value\type_of((cast: (@byte) leaf@)) = Types\arena_to_ref_lmx\structure(arena)
+-                        return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                 # a field that the graph holds as its declaration (`j :int f()`, and every pointer to a Structure of the source, `link :@Model 0`, whose TYPE the graph's builder does not know) has no value of its
+                 # own: «An explicit path reads the selected field, including the record of a computed declaration, without executing it» (LMX_semantics :928); its read, store and address as a value are not written
+                 if: Printer\arena_place\field(arena leaf) = Printer\field\declaration
+@@ -40808,6 +40862,8 @@ immutable:
+                         return: Walk\state_rule_to_int\refuse(state refused_leaf)
+                     if: Walk\state_node_to_int_marked\within(state (cast: (@KernelLmx) leaf@)) != 0
+                         return: Walk\state_form_to_int\note(state "the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value" 0)
++                    if: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) leaf@)) != 0
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                     return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
+                 if: place_type = 0 && place_text = 0
+                     return: Walk\state_form_to_int\note(state "graph_place_none" "A place of the graph with no value and no TYPE is not written yet.")

@@ -44,7 +44,17 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 bb_mirror=$work/bb-lmx
 # The case guard (sync_case_guard.py next to this script).
-guard=$(cd "$(dirname "$0")" && pwd)/sync_case_guard.py
+# The public entry /Users/mtk0xf/nyahska_planet/git/sync_lmx_mirrors.sh is a symlink
+# to tools/sync_lmx_mirrors.sh. Resolve it so the guard is found next to the real script.
+script=$0
+while [ -L "$script" ]; do
+    target=$(readlink "$script")
+    case $target in
+        /*) script=$target ;;
+        *) script=$(dirname "$script")/$target ;;
+    esac
+done
+guard=$(cd "$(dirname "$script")" && pwd)/sync_case_guard.py
 result=0
 site_blocked=
 

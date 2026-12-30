@@ -6,7 +6,7 @@
 #include <string.h>
 #include <decNumber.h>
 #ifdef _WIN32
-#include <windows.h>
+#include <port_files.h>
 #else
 #include <unistd.h>
 #endif
@@ -104,8 +104,10 @@ static void nc_var_save(NcVars *v) {
     if (!v->used) {DeleteFileW(path);return;}
     wcscpy(temp,path);
     wcscat(temp,L".tmp");
-    FILE *f=_wfopen(temp,L"wbx");
-    if (!f) return;
+    int fd=_wopen(temp,_O_CREAT|_O_EXCL|_O_WRONLY|_O_BINARY|_O_NOINHERIT,_S_IREAD|_S_IWRITE);
+    if (fd<0) return;
+    FILE *f=_fdopen(fd,"wb");
+    if (!f) { _close(fd);DeleteFileW(temp);return; }
 #else
     char path[4096],temp[4128];
     if (!nc_var_path(v,path)) return;
@@ -131,9 +133,18 @@ static char *nc_var_group(NcVars *v,const char *path,int save) {
     if (!v || !n || n>8191) return "Проверьте имя файла";
     snprintf(file,sizeof file,"%s%s",path,n>=4 && !strcmp(path+n-4,".var")?"":".var");
 #ifdef _WIN32
-    WCHAR wide[8200];
-    if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,file,-1,wide,8200)) return "Проверьте имя файла";
-    FILE *f=_wfopen(wide,save?L"wbx":L"rb");
+    /* A panel uses /C:/... . Walk the parent as Commander does, then
+       open exactly one ordinary child. Never truncate an existing set. */
+    for (char *p=file;*p;++p) if (*p=='\\') *p='/';
+    char *leaf=strrchr(file,'/');
+    if (!leaf || leaf==file || !leaf[1]) return "Проверьте имя файла";
+    *leaf++=0;
+    int parent=nc_openat(AT_FDCWD,file,O_DIRECTORY|O_RDONLY);
+    if (parent<0) return "Не удалось открыть каталог";
+    int fd=nc_openat(parent,leaf,save?O_WRONLY|O_CREAT|O_EXCL:O_RDONLY);
+    nc_close(parent);
+    FILE *f=fd<0?NULL:_fdopen(fd,save?"wb":"rb");
+    if (!f && fd>=0) nc_close(fd);
 #else
     FILE *f=fopen(file,save?"wbx":"rb");
 #endif

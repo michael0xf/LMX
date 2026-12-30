@@ -5,9 +5,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 <a id="commander"></a>
 ## Verify an LMX archive
 
-The [full LMX 233-r6 build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX 233-r2 build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
+The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX 233-r2 build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r6/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r7/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -24,7 +24,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r6-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+$archives = 'LMX-233-r7-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
@@ -46,17 +46,17 @@ GCC 15.2.0-1 is distributed separately under GPL-3.0-or-later. The GCC download 
 To install the translator and GCC on Linux x86-64, open a terminal in the `LMX` folder and fetch the signed module list.
 
 ```sh
-./lmx install list --online --yes
+./lmx install: list online yes
 ```
 
 Replace `VERSION` with the version of `lmx-tool` from the list. Review the installation plan. The installer reuses a matching version of GCC installed through this manager.
 
 ```sh
-./lmx install add lmx-tool VERSION --online
+./lmx install: add "lmx-tool" "VERSION" online
 ```
 
-To confirm the installation, repeat the command with the same version number and add `--yes`.
+To confirm the installation, repeat the command with the same version number and add `yes`.
 
 ```sh
-./lmx install add lmx-tool VERSION --online --yes
+./lmx install: add "lmx-tool" "VERSION" online yes
 ```

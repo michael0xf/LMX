@@ -51,7 +51,7 @@ Run `pwd` and repeat `echo "$$  $ORDER"`. You are still in `/tmp`, in the same s
 
 The remote program receives **Tab**, **Esc**, **F3**, **Ctrl+C**, **Ctrl+Z** and **Alt+A**. Press **Ctrl+O** to give Commander control. The hint changes from **SSH input** to **SSH panel**.
 
-Now **Tab** switches sides, **F3** toggles full screen, and **PgUp** and **PgDn** scroll through up to 1024 lines per session. **Enter** resumes remote input. To send Ctrl+O itself, open the **F9** menu and press **F2**.
+Now **Ctrl+Tab** switches sides, **F3** toggles full screen, and **PgUp** and **PgDn** scroll through up to 1024 lines per session. **Enter** resumes remote input. To send Ctrl+O itself, open the **F9** menu and press **F2**.
 
 In the graphical edition, select text with the mouse and press **Ctrl+Insert** to copy. Paste with **Shift+Insert**. If the text contains line breaks, review the preview, then press **F2** to send or **Esc** to cancel.
 
@@ -60,7 +60,7 @@ In the graphical edition, select text with the mouse and press **Ctrl+Insert** t
 
 In panel mode press **F4** to hide the terminal. The previous directory returns while the program continues running. Press [**Alt+T**](commander.en.md#bookmarks) and select the numbered SSH session to see its latest output.
 
-To work on two machines at once, press **Ctrl+O**, then **Tab**, and open SSH in the other pane. Even two sessions using the same profile have independent working directories, variables and histories.
+To work on two machines at once, press **Ctrl+O**, then **Ctrl+Tab**, and open SSH in the other pane. Even two sessions using the same profile have independent working directories, variables and histories.
 
 Type `exit` at the shell prompt or press **F8** twice in panel mode to disconnect. After shell exit or connection loss the final screen remains available until **Enter**. Press **F5** to reconnect. The new session starts with an empty input queue.
 

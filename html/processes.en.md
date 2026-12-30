@@ -6,7 +6,7 @@ To try a separate terminal, choose **Alt+Y → Processes → Terminal · cat -n*
 
 [![The cat program numbers two lines in its own terminal.](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)
 
-At the [command line](read.html?doc=commander&lang=en#terminal), type `pty cat -n` to open the same terminal. Press **Ctrl+O** to return to the panels and **Alt+T** to select a session.
+At the [command line](read.html?doc=commander&lang=en#terminal), type `terminal: "cat -n"` to open the same terminal. Press **Ctrl+O** to return to the panels and **Alt+T** to select a session.
 
 Press **Alt+K** to type a command with the [on-screen keyboard](read.html?doc=keyboard&lang=en#terminal).
 

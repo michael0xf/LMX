@@ -9,7 +9,9 @@ The editor shows `18`, but the program returned `17`. Which version did you run?
 
 In [Commander](commander.en.md#tools), select a `.lmx` file and choose **Alt+Y → LMX IDE**. The [full LMX build](index.html?lang=en#downloads) runs the IDE in a window or terminal. It uses the built-in [LMX interpreter](language.en.md#interpreter).
 
-Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Tab** moves to the other panel. **F2** saves the text after confirmation.
+[![Price.lmx open in the LMX IDE panel with its own buttons and hints.](../docs/com.mtk.map/lmx_commander/lmx-commander-ide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-ide.png)
+
+Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Ctrl+Tab** moves to the other panel. **F2** saves the text after confirmation.
 
 <a id="values"></a>
 ## Run an unsaved draft

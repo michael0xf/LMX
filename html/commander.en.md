@@ -2,13 +2,19 @@
 
 LMX Commander is a two-panel file manager with a command line. To copy a file, open the source directory in one panel and the destination directory in the other. Move the cursor to the filename in the source directory and press **F5**. Both paths are already available to Commander. Check the destination and confirm the copy.
 
-The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
+The panel containing the list cursor is the *current panel*. **Ctrl+Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
 [Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Root directories](#roots) · [Applications](read.html?doc=tools&lang=en) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
 
-In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lmx` on Linux or `lmx.exe` on Windows. Commander opens a window with two panels.
+In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lmx` on Linux or `lmx.exe` on Windows. On first launch, the left panel opens the [applications directory](read.html?doc=tools&lang=en) and the right panel lists the [root directories](#roots).
 
-[![LMX Commander showing the Left and Right folders. The cursor is in the left panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)
+[![First launch of Commander with application shortcuts on the left and available roots on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-start.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-start.png)
+
+When you exit, Commander saves the session to `~/.lmx/lastState.lmx` (on Windows, `%USERPROFILE%\.lmx\lastState.lmx`). On the next launch it restores both panels, the selected files, navigation histories, bookmarks, notes and calculator input.
+
+To keep a separate workspace, copy the file under another name with the `.lmx` extension. Click the copy or select it and press **Enter**. Commander reads the document as data. It never runs commands from the file. If an editor or another application has unsaved work, finish that work and close the application first.
+
+The `workspace: "LMX Commander"` line identifies a session document. Each `panel` entry has its own directory. You can keep a single panel and add your own fields. Setting `LMX_LEFT` or `LMX_RIGHT` at launch opens the specified directories and leaves the last saved session untouched.
 
 <a id="native"></a>
 ## Using the Linux terminal
@@ -18,6 +24,8 @@ Open a UTF-8 terminal in the `LMX` folder of the [full build](index.html?lang=en
 ```sh
 LMX_LEFT="$PWD" LMX_RIGHT="$HOME" ./lmx terminal
 ```
+
+[![LMX Commander showing the Left and Right folders. The cursor is in the left panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-first.png)
 
 For this example, open `Left` in the left panel and `Right` in the right panel. The cursor is on `заказ.lmx`. Press **F5**. A prompt appears in the middle of the [screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/copy.txt).
 
@@ -43,13 +51,15 @@ The top line contains the menu. The current terminal line appears immediately be
 
 [![The MIX directory on the left and LMX on the right. The cursor is on layout.lmx.](../docs/com.mtk.map/lmx_commander/lmx-commander-files.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-files.png)
 
-The current panel highlights the row under the cursor in turquoise. On the left, the cursor is on `layout.lmx`. The counter `7 / 19` at the bottom gives its position in the list. The right panel remembers the position of `reply.lmx`. Press **Tab** to return to it.
+The current row is highlighted in turquoise. Each panel keeps its own cursor position. Press **Ctrl+Tab** to return to the file selected on the other side.
 
-A panel at least 40 characters wide displays files in two columns. Press **←** or **→** to move by one column’s height. Click a row to select it, then click the same row again to open the file or directory. You can also press **Enter** to open it.
+A wide panel lists files in two columns, top to bottom. Press **←** or **→** to move between columns. In a window, long names wrap and use a smaller font. The size and modification date appear below each filename. Click a text file to read it in the same panel. **F3** opens the regular viewer and **F4** opens the editor.
 
 The second-to-last row shows the file size or item type and the modification date. On Unix it also shows the owner and group when space permits. The bottom row gives the total size of the files in the current directory.
 
-**Left** and **Right** open the menu for the corresponding panel. To find a file by name in the right directory, choose **Right → Поиск имён** (Find names). **Files**, **Commands** and **Applications** open in the active panel. Press **Tab** or click the other panel to switch sides. **Options** and **F1** (Help) use both panels.
+In a window, **Tab** and **Shift+Tab** move focus forward and backward through the controls. **Enter** works like a click. Activate a highlighted menu again to close it. **Ctrl+Tab** switches directly to the other panel. In a text terminal, use **Tab** to switch panels.
+
+The panels share the workspace equally. Their boundary stays in the middle when you resize the window. Select **[+]** to expand a panel and its application to the full window. Select **[−]** to restore both halves. Each application has its own controls and hints.
 
 In a file panel, **F9** opens the top menu and **F2** opens the user menu. Choose **Applications** or press **Alt+Y** to see [built-in programs and shortcuts for installed applications](#tools).
 
@@ -103,6 +113,10 @@ tree > a > tree > Left > Выделения              /demo/Right
 <a id="view"></a>
 ## Viewing and searching
 
+Click a text file such as `Keys.txt`. Its contents replace the file list in two columns, leaving the other panel available. Press **Esc** to return to the file list.
+
+[![Keys.txt displayed in two columns inside a single Commander panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-reader.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-reader.png)
+
 Move the cursor to a filename and press **F3**. The file appears in the opposite panel. The cursor in the original list stays on the filename.
 
 For example, select `reply.lmx` on the right. In the left panel, click the search box, type `revision` and press **Enter**. The cursor moves to the start of the word on line 9. Press **Enter** again for the next match.
@@ -115,7 +129,20 @@ In the terminal, press **Ctrl+G**, type the text and press **Tab** to list match
 
 To find a filename, choose **Find names** in a panel menu. Press **Enter** to search the current directory or **Tab** to include both directories. Selecting a result moves the cursor to its name. Press **Enter** again to open it. You can also use **Ctrl+G** to find a menu entry by its caption.
 
-The header of each panel records the [navigation history](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), including menu choices. **Ctrl+B** goes back one step. When you go up a level with `..`, the branch you just left appears in a different colour in the header. Press **Ctrl+F** to follow it again. Opening another directory or document replaces the rest of the path.
+The header of each panel records the [navigation history](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), including menu choices. **Ctrl+B** goes back one step. When you go up a level with `..`, the branch you just left appears in a different colour in the header. When the command line is empty and the history has a next step, **Ctrl+F** moves forward. Otherwise **Ctrl+F** inserts the full path of the selected file into the command line. Opening another directory or document replaces the rest of the path.
+
+| Keys in a file panel | Action |
+|---|---|
+| **Ctrl+Enter** or **Ctrl+J** | Insert the selected filename |
+| **Ctrl+Shift+Enter** | Insert the filename from the other panel |
+| **Ctrl+Shift+F** | Insert the full path from the other panel |
+| **Ctrl+[** and **Ctrl+]** | Insert the directory path from the left or right panel |
+| **Ctrl+PgUp** and **Ctrl+PgDn** | Go to the parent directory or open the selected item |
+| **Ctrl+Insert** | Copy the filename to the clipboard when the command line is empty |
+| **Ctrl+C** | Copy the selected text or the full file path |
+| **Ctrl+V** or **Shift+Insert** | Paste text from the clipboard |
+
+Drag with the left mouse button to select text. Hold **Shift** while dragging over clickable controls. In a terminal, use **Ctrl+Shift+C** to copy and **Ctrl+Shift+V** to paste.
 
 Return to the [example with three marked files](#selection). Press **F3** to open the selection list, then **Esc** to return to the directory. The left panel header still shows **Выделения** (Selection) after `MIX`. Press **Ctrl+F** to reopen the list.
 
@@ -144,17 +171,17 @@ In Commander you can share a single notice. Open it in two windows. Everyone wor
 
 ### Opening a shared document
 
-In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lmx init` once. Start `./lmx documents 127.0.0.1` and leave the service running. In a second terminal, in the same directory, type `./lmx host-panel 127.0.0.1`. For a graphical window use `host-window` in place of `host-panel`. The next time you sit down to work, start with the service.
+In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lmx init` once. Start `./lmx documents: "127.0.0.1"` and leave the service running. In a second terminal, in the same directory, type `./lmx hostPanel: "127.0.0.1"`. For a graphical window use `hostWindow` in place of `hostPanel`. The next time you sit down to work, start with the service.
 
 **Alt+N** opens the document tree. Press **F7** to create a notice, type a name and press **Enter**. **F4** opens the editor. Type the text and save it with **F2**.
 
 If you already have the notice in a file, open its directory in a panel, press **Alt+N**, then **F3** and select the file. Use UTF-8 text. **F2** in the editor saves changes to Mix and leaves the original file untouched.
 
-To work from another computer, [pair the machines](commander-download.en.md#pair). Start the service on the owner’s computer with `./lmx documents 192.168.1.20`, substituting its local network address.
+To work from another computer, [pair the machines](commander-download.en.md#pair). Start the service on the owner’s computer with `./lmx documents: "192.168.1.20"`, substituting its local network address.
 
 In a regular Commander window press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to choose **Guest**. Both enter the owner’s address and press **Enter**. To use a different port, append it to the address, for example `192.168.1.20:4482`.
 
-To open a window with a connection already configured, the owner runs `./lmx host-window 192.168.1.20` and the guest runs `./lmx window 192.168.1.20`. For terminal mode use `host-panel` and `panel` respectively.
+To open a window with a connection already configured, the owner runs `./lmx hostWindow: "192.168.1.20"` and the guest runs `./lmx window: "192.168.1.20"`. For terminal mode use `hostPanel` and `panel` respectively.
 
 Select the notice in the tree and press **F8**, then **1**. Choose **1** for reading, **2** for suggesting changes or **3** for editing. For this example choose **3**. Use **F9** later to change or revoke access.
 
@@ -208,7 +235,7 @@ The print shop has [shared a directory](https://github.com/michael0xf/LMX/blob/m
 
 [![The directory on desk appears on the right. Its copy of the notice on the left says 18:00, Hall 3.](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)
 
-All is well. The concert starts at six. Press **Esc** to return to your local directory on the left. To keep a copy, press **F5** in the right panel. To copy in the other direction, press **Tab** to move to the left panel first. The new copy needs an unused name.
+All is well. The concert starts at six. Press **Esc** to return to your local directory on the left. To keep a copy, press **F5** in the right panel. To copy in the other direction, press **Ctrl+Tab** to move to the left panel first. The new copy needs an unused name.
 
 Mark several files and directories with **Insert**. If the connection drops, reconnect and press **R** in the same window. Commander resumes the interrupted file. While waiting for a reply, you can select the next group in the local panel without changing the destination of the transfer in progress.
 
@@ -221,7 +248,9 @@ If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blo
 
 **In graphical Commander**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
 
-Type `pty cat -n` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `pty cat` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=keyboard&lang=en).
+You can enter LMX commands on the Commander command line. For example, `application: "CALC"` opens the calculator, `menu: "FILES"` opens the file menu and `command: "F3"` shows the selected file. Use `run: "example.lmx"` to run an LMX program. Enter system commands such as `ls` or `dir` as usual.
+
+Type `terminal: "cat -n"` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `terminal: "cat"` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=keyboard&lang=en).
 
 [![Two terminals. Klava occupies the lower half of the right panel while cat -n runs on the left.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 
@@ -241,7 +270,7 @@ In the terminal, **Commands → Operation plans** lists the plans you confirmed.
 
 A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. **Ctrl+O** hides the session and leaves the program running.
 
-In the terminal type `pty cat -n` and press **Enter**. Type `A17` and press **Enter** again. The [process screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/pty.txt) shows your input followed by the numbered response.
+In the terminal type `terminal: "cat -n"` and press **Enter**. Type `A17` and press **Enter** again. The [process screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/pty.txt) shows your input followed by the numbered response.
 
 ```text
 cat -n
@@ -254,7 +283,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 <a id="bookmarks"></a>
 ## Bookmarks and switching programs
 
-**Alt+B** bookmarks the current directory or, while viewing a file, the file itself. Both panels share a bookmark list. To open the same directory on the right, bookmark it on the left, press **Tab**, then **Alt+T** and select the saved path. Directory bookmarks also appear in the [list of roots](#roots).
+**Alt+B** bookmarks the current directory or, while viewing a file, the file itself. Both panels share a bookmark list. To open the same directory on the right, bookmark it on the left, press **Ctrl+Tab**, then **Alt+T** and select the saved path. Directory bookmarks also appear in the [list of roots](#roots).
 
 **Alt+T** and **Commands → Терминалы и закладки** (Terminals and bookmarks) open the same list. The first two entries switch between panels. Running programs follow in launch order, then bookmarks in the order you added them. Selecting a program switches to its screen. Selecting a bookmark opens the directory or file in the panel from which you invoked the list. **Delete** removes the bookmark and leaves the file intact.
 
@@ -303,7 +332,7 @@ In the [Mix graphical demo](https://github.com/michael0xf/LMX/tree/main/docs/com
 
 The command line already contains `echo Микс`. The `echo` command prints the text that follows it, here the word `Микс` (Mix). The demo handles `echo` itself. Click that line and press **Ctrl+O**. Only the inner panes disappear. Press **Enter** to see the output, then **Ctrl+O** again to restore the panes.
 
-**Try two independent copies in LMX Commander.** Choose **F2 → Вложенный документ** (Nested document) on the left. Press **Tab**, open the same example on the right and press **Tab** again to return to the left. Press **Enter** to focus the inner workspace, then **Ctrl+O** and **Enter**. Press **Esc** to return control to the outer workspace. The log on the left now contains the output. On the right the command is still waiting to run. In the full build the system shell runs `echo Микс` (`/bin/sh` on Linux or `cmd.exe` on Windows). You can also see [the same example in the terminal](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/nested.txt).
+**Try two independent copies in LMX Commander.** Choose **F2 → Вложенный документ** (Nested document) on the left. Press **Ctrl+Tab**, open the same example on the right and press **Ctrl+Tab** again to return to the left. Press **Enter** to focus the inner workspace, then **Ctrl+O** and **Enter**. Press **Esc** to return control to the outer workspace. The log on the left now contains the output. On the right the command is still waiting to run. In the full build the system shell runs `echo Микс` (`/bin/sh` on Linux or `cmd.exe` on Windows). You can also see [the same example in the terminal](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/nested.txt).
 
 [![Two copies of the document in LMX Commander. The left terminal has printed Микс. The right copy still shows the pending command and both inner panes.](../docs/com.mtk.map/lmx_commander/lmx-commander-nested.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-nested.png)
 

@@ -4,7 +4,7 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Download the full LMX 233-r6 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
+1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
 2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
 3. Extract the entire `LMX` folder and open a terminal in it. Run the file check and choose how to start Commander.
 
@@ -22,13 +22,14 @@ In the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/
 
 Choose **F9 → Options → О программе / About** for the MIT license and author contact details.
 
-## Ten keyboard shortcuts
+## Commander shortcuts
 
 Open the destination folder in one panel. Select a file in the other, press **F5**, review both paths and press **Y** to copy. To run a command in the current folder, type it and press **Enter**.
 
 | Key | Action |
 | --- | --- |
-| Tab | Switch panels |
+| Tab, Shift+Tab | Move to the next or previous control in the window |
+| Ctrl+Tab | Switch panels in the window. In a text terminal, press Tab |
 | Enter | Open a folder or run the command you typed |
 | F3 | View a file |
 | F4 | Open the editor |
@@ -44,7 +45,9 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 <a id="applications"></a>
 ## Commander applications
 
-Choose a panel with the mouse or **Tab**, then press **Alt+Y**. Built-in applications open in the selected panel. Installed system applications follow them in the same list.
+In a window, click a panel or press **Ctrl+Tab** to select it. Press **Alt+Y** to open the shortcuts folder. Built-in applications open in the selected panel. Installed applications are grouped by the original location of their shortcuts.
+
+Select **[+]** to expand a panel and its application to the full window. Select **[−]** to restore both panels. Each application has its own controls and hints.
 
 | Menu entry | First steps |
 | --- | --- |
@@ -69,13 +72,13 @@ Run these shared Mix document commands from the `LMX` folder of the full build.
 
 Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\lmx.exe` wherever you see `./lmx`.
 
-1. The **owner** runs `./lmx init` once, then `./lmx offer 192.168.1.20`. On the second computer, the **guest** runs `./lmx join 192.168.1.20`.
+1. The **owner** runs `./lmx init` once, then `./lmx offer: "192.168.1.20"`. On the second computer, the **guest** runs `./lmx join: "192.168.1.20"`.
 2. The owner reads the 12 characters to the guest over the phone. The guest types them and tells the owner when `Code matches` appears. The guest types `YES` first, then the owner does the same. Wait for `Both machines pinned`. This pairs the computers. The owner still chooses who may use each document.
-3. The owner starts `./lmx documents 192.168.1.20` and leaves it running. Start Commander with `./lmx` and press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to select **Guest**. Both enter `192.168.1.20` and press **Enter**. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
+3. The owner starts `./lmx documents: "192.168.1.20"` and leaves it running. Start Commander with `./lmx` and press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to select **Guest**. Both enter `192.168.1.20` and press **Enter**. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
 4. The owner presses **Alt+N**, then **F7**, types a name and presses **Enter**. Press **F4** to edit, **F2** to save and **Esc** to return.
 5. Select the document, press **F8**, then **1**, and choose a permission. Use **1** for reading, **2** for suggesting changes or **3** for editing. Give the guest the complete single-use code, including the digits before the hyphen. It expires in ten minutes. The guest presses **Alt+N**, **F8**, **2**, types the code and presses **Enter**. To remove access, the owner presses **F9**, selects the guest and presses **Enter**, then **0**.
 
-To connect at startup, the owner runs `./lmx host-window 192.168.1.20` and the guest runs `./lmx window 192.168.1.20`. For a terminal use `host-panel` and `panel` respectively.
+To connect at startup, the owner runs `./lmx hostWindow: "192.168.1.20"` and the guest runs `./lmx window: "192.168.1.20"`. For a terminal use `hostPanel` and `panel` respectively.
 
 **Bulk editing.** Open a shared document with **F4** and save your draft. Press **Ctrl+F**, type the search text and press **Enter**. Press **Tab** and type the replacement. **F4** replaces one match and **F7** replaces all matches, skipping text another editor has already changed. Press **Esc** to close the search and **Ctrl+Z** to undo the entire replacement.
 

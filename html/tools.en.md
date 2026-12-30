@@ -1,7 +1,7 @@
 # LMX Commander applications
 
 <a id="tools"></a>
-In [LMX Commander](read.html?doc=commander&lang=en#tools), click a panel or use **Tab** to select it. Press **Alt+Y** or click **Applications** on the top row. Choose a program and press **Enter**. For example, to open Notepad on the right, select the right panel and choose **Alt+Y → Блокнот**.
+In [LMX Commander](read.html?doc=commander&lang=en#tools), click a panel or use **Ctrl+Tab** to select it. Press **Alt+Y** or click **Applications** on the top row. Choose a program and press **Enter**. For example, to open Notepad on the right, select the right panel and choose **Alt+Y → Блокнот**.
 
 In the [full LMX build](index.html?lang=en#downloads), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. Press **Ctrl+G** and type part of a name to search.
 
@@ -24,7 +24,9 @@ In the [full LMX build](index.html?lang=en#downloads), select a file and press *
 
 [![Applications list in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
-**Alt+Y**, **F9 → Applications** and **F2 → Приложения** open the same list. Built-in programs come first, followed by shortcuts for installed applications. The first item, **Файлы** (Files), takes you back to the directory.
+Press **Alt+Y** or choose **Applications** to open `~/.lmx/app` in the selected panel. On Windows the folder is `%USERPROFILE%\.lmx\app`. It contains shortcuts for built-in applications. Shortcuts for installed applications are grouped in subfolders by source directory.
+
+Shortcuts are regular `.link` files. Use **F5** to copy them and **F6** to move or rename them. Commander adds new programs and keeps your arrangement. Press **Esc** to return to the original directory.
 
 The windowed edition displays an application icon beside the name when available. The list includes Windows Start menu shortcuts, Linux `.desktop` files in user and system directories, and macOS apps from `~/Applications`, `/Applications` and `/System/Applications`.
 
@@ -120,7 +122,9 @@ The [LMX interpreter](read.html?doc=language&lang=en#interpreter) in the full bu
 <a id="commander-230"></a>
 ## Working with two panels
 
-Press **Alt+Y** in a directory and choose an application. The instructions below include the Russian menu labels displayed in Commander. **Tab** switches panels, **Ctrl+U** swaps them and **F3** expands or restores the active panel. **Esc** closes a menu or takes you back one screen.
+In a window, **Tab** and **Shift+Tab** move focus forward and backward through the controls. **Enter** works like a click. Activate a highlighted menu again to close it. **Ctrl+Tab** switches directly to the other panel. In a text terminal, use **Tab** to switch panels.
+
+Select **[+]** to expand a panel and its application to the full window. Select **[−]** to restore both panels. Each application has its own controls and hints.
 
 <a id="tables"></a>
 ### Tables
@@ -136,7 +140,7 @@ On a CSV, TSV or XLSX file, press **F3** to view it or **F4** to edit it. To cre
 
 Select an address in the regular text editor and press **Alt+Y**. Choose the selection, current line or entire text. The code in the other panel updates as you type. Press **F9** to change the source. On the code side, **F7** freezes a snapshot. Press it again to reconnect the code to the text.
 
-**Save a code.** Press **Tab** to move to the code panel. Press **F2** and enter a name such as `address.png`. **F4** reads the saved PNG and compares the decoded bytes with the source. On the editor side, **F2** saves the text itself.
+**Save a code.** Press **Ctrl+Tab** to move to the code panel. Press **F2** and enter a name such as `address.png`. **F4** reads the saved PNG and compares the decoded bytes with the source. On the editor side, **F2** saves the text itself.
 
 **Read a code.** Select a photo in a directory and choose **Alt+Y → QR-код** (QR code), or press **F6** in the code panel and enter the file name. If the photo contains several codes, choose one with the arrow keys and press **Enter**. **F2** saves the data to a file. **F5** inserts UTF-8 text into the editor or a new draft. Press **Ctrl+Z** to undo the insertion.
 
@@ -164,7 +168,7 @@ Press **F9** to select A4 and set margins. Press **F2**, enter a new PDF name an
 Position the cursor in each panel on a WAV or MP3 file, then choose **Alt+Y → Редактор звука** (Audio editor). Each panel shows a track. If the second track is empty, you can copy a clip into it from the first.
 
 1. Select a clip with **Shift+←** or **Shift+→**. For precise boundaries, press **F4** and enter `0.25s` for the start and `0.75s` for the end. This selects half a second. In the windowed edition, **Space** starts and stops playback.
-2. **F7** shows the spectrum and **F8** adjusts gain in decibels. To copy a clip, position the cursor in the second track, press **Tab** to return to the first and press **F5**. **F6** moves the clip and **Delete** removes it. **Ctrl+Z** undoes a move on both tracks at once.
+2. **F7** shows the spectrum and **F8** adjusts gain in decibels. To copy a clip, position the cursor in the second track, press **Ctrl+Tab** to return to the first and press **F5**. **F6** moves the clip and **Delete** removes it. **Ctrl+Z** undoes a move on both tracks at once.
 3. **F2** saves the active track as a new 16-bit PCM WAV file. To save just the clip, choose **F9 → Экспортировать выделенное** (Export selection). If the peak exceeds full scale, you can reduce the level on export.
 
 <a id="gps"></a>
@@ -190,7 +194,7 @@ Equal files share a group number. Move the cursor to see the full paths of the c
 
 Select a UTF-8 file of up to 4 MiB and choose **Alt+Y → Markdown**. The preview shows headings, lists, tables and code blocks alongside the source. Long lines wrap to fit the preview panel. In the source, **←** and **→** scroll horizontally.
 
-Find a chapter with **F7**, press **Tab** and scroll through the preview. The other panel follows the corresponding place in the source. **F6** goes back to the previous heading. Press **F5** to reload a file changed on disk. Link destinations appear as text. The viewer runs no embedded HTML and fetches no external resources.
+Find a chapter with **F7**, press **Ctrl+Tab** and scroll through the preview. The other panel follows the corresponding place in the source. **F6** goes back to the previous heading. Press **F5** to reload a file changed on disk. Link destinations appear as text. The viewer runs no embedded HTML and fetches no external resources.
 
 <a id="json"></a>
 ### JSON navigator
@@ -252,14 +256,14 @@ Select a file and choose **Alt+Y → Контрольные суммы**. Comman
 
 To verify a published value, select the algorithm with **↑** or **↓**. Press **F4**, type or paste the value without the filename and press **Enter**. Use 64 hexadecimal digits for SHA-256, 16 for XXH64 or 8 for CRC32. Letters can be uppercase or lowercase.
 
-**F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, Commander automatically clears its checksums and the comparison result. Press **F5** to reload the files.
+**F2** copies the selected value to the Commander clipboard. The graphical version also copies it to the system clipboard. **Ctrl+Tab** switches panes. **Esc** cancels input or stops a calculation. If a file changes, Commander automatically clears its checksums and the comparison result. Press **F5** to reload the files.
 
 <a id="json-lines"></a>
 ### JSON Lines
 
 Select a log and choose **Alt+Y → JSON Lines**. One pane lists the records and the other shows the selected value as a tree. Each line must contain exactly one JSON value. An exclamation mark beside the line number indicates an error. A broken record does not prevent you from reading the next one.
 
-**F7** finds the next error and **F6** the previous one. The status line shows the line number and byte position within the line, both starting at one. **Tab** switches panes. In the tree, **Space** or **F2** toggles a branch. Press **Enter** to see the source line at the selected value or error. Press **Enter** again to return to the list.
+**F7** finds the next error and **F6** the previous one. The status line shows the line number and byte position within the line, both starting at one. **Ctrl+Tab** switches panes. In the tree, **Space** or **F2** toggles a branch. Press **Enter** to see the source line at the selected value or error. Press **Enter** again to return to the list.
 
 **F5** reloads the log. The viewer accepts UTF-8 files up to 4 MiB. A blank line between records is an error. A final line ending adds no extra record. For a single document spanning multiple lines, use the [JSON navigator](#json).
 
@@ -290,7 +294,7 @@ Select a picture and choose **Alt+Y → Сведения об изображен
 
 The mean color is shown as three RGB values, one each for red, green and blue on a scale from 0 to 255. Partially transparent and opaque pixels contribute equally. Each channel is rounded to the nearest integer. Fully transparent pixels are excluded. A fully transparent picture has no mean color.
 
-**Tab** selects a panel, **Ctrl+U** swaps the panels and **F3** toggles the selected panel between full and split view. **Esc** cancels analysis and **F5** reloads the files. Commander leaves the originals unchanged and creates no copies. The limits are 64 MiB per file and 128 MiB per decoded frame.
+**Ctrl+Tab** selects a panel, **Ctrl+U** swaps the panels and **F3** toggles the selected panel between full and split view. **Esc** cancels analysis and **F5** reloads the files. Commander leaves the originals unchanged and creates no copies. The limits are 64 MiB per file and 128 MiB per decoded frame.
 
 <a id="base64"></a>
 ### Base64
@@ -299,7 +303,7 @@ Select a file up to 8 MiB and choose **Alt+Y → Base64**. The panels show the s
 
 **F2** saves a copy in the other panel’s directory. Commander appends `.b64` when encoding or `.bin` when decoding. It leaves existing files untouched. If the source changes, press **F5** and check the result before saving.
 
-**Tab** selects a panel and **Ctrl+U** swaps the panels. **F3** expands the selected panel. **Esc** restores the split view or closes the preview without saving.
+**Ctrl+Tab** selects a panel and **Ctrl+U** swaps the panels. **F3** expands the selected panel. **Esc** restores the split view or closes the preview without saving.
 
 <a id="json-format"></a>
 ### JSON formatter

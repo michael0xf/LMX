@@ -26,9 +26,9 @@ Tap **⌨** again or press **Alt+K** to close Klava. Switching panels also close
 <a id="terminal"></a>
 ## Typing commands while watching the output
 
-On Linux, press **Ctrl+O** to open a [terminal](read.html?doc=commander&lang=en#terminal) in the current panel. Press **Alt+K**, select **US**, type `pty cat -n` and tap **↵**. Type a line and tap **↵** again. The program prints the line with a number.
+On Linux, press **Ctrl+O** to open a [terminal](read.html?doc=commander&lang=en#terminal) in the current panel. Press **Alt+K**, select **US**, type `terminal: "cat -n"` and tap **↵**. Type a line and tap **↵** again. The program prints the line with a number.
 
-Press **Ctrl+Tab** to move to the other panel. Run `pty cat` there and press **Alt+K**. Your input now goes to the second terminal. The numbered lines remain visible in the first.
+Press **Ctrl+Tab** to move to the other panel. Run `terminal: "cat"` there and press **Alt+K**. Your input now goes to the second terminal. The numbered lines remain visible in the first.
 
 [![Numbered lines on the left and a new line of Russian text on the right](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 

@@ -204,14 +204,28 @@ def calculator():
     with window(source) as ui:
         ui.event('Ctrl+Tab')
         choose(ui, 'Калькулятор')
-        ui.wait('Enter Eval', 5)
+        ui.wait('Calculator.lmx', 5)
         ui.send('price := 120\rdelivery := 80\r(price + delivery) * 1.15\r')
         snapshot(ui, 'calculator', '230.00', 'delivery := 80', 'Round20')
         ui.event('Alt+K')
         press(ui, 'US')
-        snapshot(ui, 'calculator-keyboard', '230.00', 'delivery := 80', 'Alt+K Keypad')
-        press(ui, '⇄')
+        snapshot(ui, 'calculator-keyboard', '230.00', 'delivery := 80', 'Calculator.lmx')
+        press(ui, 'Скр')
         ui.wait('Round20', 5)
+
+
+def math_app():
+    with window() as ui:
+        choose(ui, 'LMX Math')
+        ui.wait('Math.lmx', 6)
+        tap(ui, 'Примеры')
+        tap(ui, 'Спираль квадратов')
+        snapshot(ui, 'math-half', 'Math.lmx', 'α :double 4.0', '96 квадратов')
+        ui.event('F3')
+        snapshot(ui, 'math', 'Math.lmx', 'q :double 0.969', '[−]', '96 квадратов')
+        ui.event('F11')
+        snapshot(ui, 'math-menu', 'Парабола', 'Гармониограф', 'Клиффорд', 'Фигуры Хладни')
+        keys(ui, 'Escape', 'F3', 'Escape')
 
 
 def player():
@@ -412,7 +426,7 @@ def ide():
         snapshot(ui, 'ide', 'F2 Save', 'F5 Check', 'Order:')
 
 
-SCENARIOS = (reader, ide, startup, desktop, files, nested, apps, calculator, player, keyboard, panes, terminal, remote, mix)
+SCENARIOS = (reader, ide, startup, desktop, files, nested, apps, calculator, math_app, player, keyboard, panes, terminal, remote, mix)
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('test_gui', type=lambda s: Path(s).resolve(strict=True))

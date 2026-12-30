@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 
-from keyboard_sdl import Sdl, tap
+from keyboard_sdl import Sdl, key, tap
 
 
 def clipboard(ui):
@@ -16,6 +16,7 @@ def check(program, path):
         (path / name).mkdir()
     (path / 'Left/Два слова.txt').write_text('Привет!\nмир\n' + 'Alpha\n'*35)
     (path / 'Right/Test.txt').write_text('other panel')
+    (path / 'Right/z.lmx').write_text('return: 67\n')
     ui = Sdl(str(program), path)
     try:
         ui.wait('Два слова.txt', 10)
@@ -62,38 +63,48 @@ def check(program, path):
         ui.event('Escape')
         ui.wait('Два слова.txt', 4)
         ui.send('application: "CALC"\r')
-        ui.wait('Enter Eval', 5)
-        ui.event('setclip a := 5\nb := 8')
+        ui.wait('Calculator.lmx', 5)
+        ui.event('setclip a := 5\nb := 8\na + b')
         ui.event('Ctrl+V')
-        ui.wait('b := 8', 5)
+        frame = ui.wait('a + b # → 13.00', 5)
+        assert frame.count('# →') == 1, frame
+        ui.event('Up')
+        ui.event('End')
         ui.event('Ctrl+C')
         assert clipboard(ui) == 'b := 8'
         # Moving the caret into a line and alternating layout, orientation
         # and panel size must not change the active line or insertion point.
         ui.event('Left')
         ui.event('Alt+K')
-        ui.wait('Alt+K Keypad', 5)
+        key(ui, 'US')
         # Drag across the calculator keypad without changing the active
         # input line or the insertion point. A double click restores halves.
         for point in ('40', '60', 'reset'):
             ui.event('divider ' + point)
-            frame = ui.wait('Alt+K Keypad', 5)
+            key(ui, 'US')
+            frame = ui.wait('Calculator.lmx', 5)
             assert 'b := 8' in frame and 'Test.txt' in frame, frame
         tap(ui, '[+]')
         assert 'Test.txt' not in ui.wait('[−]', 4)
         ui.event('portrait')
-        assert 'b := 8' in ui.wait('Alt+K Keypad', 5)
+        key(ui, 'US')
+        assert 'b := 8' in ui.wait('Calculator.lmx', 5)
         tap(ui, '[−]')
         ui.wait('Test.txt', 5)
         ui.event('resize 1280 800')
         ui.event('Alt+K')
         ui.wait('Round20', 5)
         ui.send('1')
-        ui.wait('b := 18', 5)
+        frame = ui.wait('a + b # → 23.00', 5)
+        assert 'b := 18' in frame and frame.count('# →') == 1, frame
         ui.event('Ctrl+Tab')
         ui.send('application: "IDE"\r')
-        frame = ui.wait('F9 Run', 5)
-        assert 'F1 Files' in frame and 'Enter Eval' in frame, frame
+        frame = ui.wait('IDE Files', 5)
+        assert 'Calculator.lmx' in frame and frame.count('F9 Run') == 1, frame
+        ui.event('Down')
+        ui.event('Return')
+        frame = ui.wait('return: 67', 5)
+        assert frame.count('F9 Run') == 2 and 'a + b # → 23.00' in frame, frame
         ui.event('Escape')
         ui.event('Escape')
         ui.wait('Test.txt', 5)

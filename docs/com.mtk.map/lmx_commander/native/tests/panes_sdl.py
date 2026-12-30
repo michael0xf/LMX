@@ -40,6 +40,11 @@ def bounds(ui):
     return (x, y, w, h), cols, rows, cw, ch
 
 
+def inner(ui):
+    ui.event('innerbounds')
+    return [tuple(map(int, row.split())) for row in (ui.tmp / 'sdl.inner').read_text().splitlines()]
+
+
 def geometry(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -61,25 +66,33 @@ def geometry(exe):
             ui.wait('[exit 0]', 6)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            height = (rows - 3) * ch
-            assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
+            half = (rows - 3)//2
+            assert box == (cols//2*cw, (rows - 1 - half)*ch, (cols//2 - 1)*cw, half*ch), box
             ui.event('resize 880 620')
             box, cols, rows, cw, ch = bounds(ui)
-            height = (rows - 3) * ch
-            assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
+            half = (rows - 3)//2
+            assert box == (cols//2*cw, (rows - 1 - half)*ch, (cols//2 - 1)*cw, half*ch), box
+            # The keyboard has a separate band in the right pane. Esc
+            # restores the previous share without reaching the terminal.
+            assert inner(ui) == [(1, 1, (rows-4)//2, rows-4, cols//2,
+                                  rows-2-half, cols//2-1, 1)]
+            ui.event('inner 1 hold 7')
+            assert bounds(ui)[0] == (cols//2*cw, 10*ch, (cols//2 - 1)*cw, (rows-11)*ch)
+            ui.event('Escape')
+            assert bounds(ui)[0] == box
             # Drag through the terminal and through its live keyboard.
             # The other panel remains available, and releasing over a key
             # must not type anything or close the keyboard.
             for cut in (cols//2-8, cols//2+8):
                 ui.event(f'divider {cut}')
                 moved = bounds(ui)[0]
-                assert moved == (cut*cw, 2*ch + height//2, (cols - cut - 1)*cw, height//2), moved
+                assert moved == (cut*cw, (rows - 1 - half)*ch, (cols - cut - 1)*cw, half*ch), moved
                 frame = ui.frame()
                 assert 'pane-log' in frame and 'Left.txt' in frame, frame
             ui.event('divider reset')
             assert bounds(ui)[0] == box
             ui.event('Ctrl+O')
-            assert not keycaps(ui) and 'Right.txt' in ui.frame()
+            assert not keycaps(ui) and not inner(ui) and 'Right.txt' in ui.frame()
 
             ui.event('Ctrl+Tab')
             ui.event('Ctrl+O')
@@ -91,32 +104,42 @@ def geometry(exe):
             ui.wait('[−]', 5)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
-            width, half = cols*cw, rows*ch//2
-            assert box == (0, half, width, half), box
+            width, half = cols*cw, rows//2*ch
+            assert box == (0, rows*ch-half, width, half), box
             assert 'Right.txt' not in ui.frame()
             press(ui, '⇄')
             assert bounds(ui)[0] == (0, 0, width, half)
+            ui.event('inner 1 12')
+            assert bounds(ui)[0] == (0, 0, width, 12*ch)
             press(ui, '⇄')
+            assert bounds(ui)[0] == (0, (rows-12)*ch, width, 12*ch)
+            ui.event('inner 1 reset')
+            assert bounds(ui)[0] == box
             tap(ui, '[Kbd]')
             assert not keycaps(ui) and 'Right.txt' not in ui.frame()
             ui.event('Alt+Return')
             ui.wait('Right.txt', 5)
             ui.event('Alt+K')
-            # The top pane is now shallow. The keys sit beside the log.
+            # The active terminal needs only one function row. Its reclaimed
+            # row joins the workspace before the keyboard is measured.
             ui.event('resize 620 640')
             short, cols, rows, cw, ch = bounds(ui)
             width = cols*cw
-            assert short == (width//2, 2*ch, width//2, (rows - 5)//2*ch), short
+            assert short == (width-cols//2*cw, 2*ch, cols//2*cw, (rows - 4)//2*ch), short
+            ui.event('inner 1 14')
+            assert bounds(ui)[0] == (15*cw, 2*ch, (cols-15)*cw, short[3])
+            ui.event('inner 1 reset')
+            assert bounds(ui)[0] == short
             # On a taller screen both outer panels remain equal. The
             # keyboard now occupies the lower half of the top panel.
             ui.event('resize 540 1280')
             box, cols, rows, cw, ch = bounds(ui)
-            half = (rows - 5)//2*ch//2
-            assert box == (0, 2*ch + half, cols*cw, half), box
+            height = (rows - 4)//2
+            assert box == (0, (2+height-height//2)*ch, cols*cw, height//2*ch), box
             for cut in (20, 36):
                 ui.event(f'divider {cut}')
                 moved = bounds(ui)[0]
-                assert moved == (0, 2*ch + cut*ch//2, cols*cw, cut*ch//2), moved
+                assert moved == (0, (2+cut-cut//2)*ch, cols*cw, cut//2*ch), moved
                 assert 'pane-log' in ui.frame()
             ui.event('divider reset')
             assert bounds(ui)[0] == box

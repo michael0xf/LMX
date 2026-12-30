@@ -368,9 +368,10 @@ def layouts(ui):
     tap(ui, '[−]')
     frame = ui.wait('F3 Expand', 5)
     assert keycaps(ui) == small and frame.count('⎗') == 2, frame
-    upper, lower = frame.splitlines()[-2:]
-    assert upper.index('F1 Help') < upper.index('F3 Expand') < upper.index('F5 Copy'), upper
-    assert lower.index('F6 RenMov') < lower.index('F8 Delete') < lower.index('F10 Quit'), lower
+    # Only actions handled by the focused editor belong on the outer bar.
+    lower = frame.splitlines()[-1]
+    assert lower.index('F3 Expand') < lower.index('F10 Quit'), lower
+    assert 'F5 Copy' not in frame and 'F8 Delete' not in frame, frame
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     assert bmp[:2] == b'BM'

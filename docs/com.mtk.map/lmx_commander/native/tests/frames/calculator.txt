@@ -1,48 +1,48 @@
 Left                      Files                     Commands                  Applications              Options                   Right
 >
-Left > Приложения > Калькулятор                                               /demo/Right
-                                                                                               Name                 │                 Name
-   0.1 + 0.2 = 0.30                                                           /..                                   │
- >                                                                             10.MP3                               │
-                                                                               2.mp3                                │
-                                                                               Right.txt                            │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-    1       2       3        ←       →        /            Backspace                                                │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-   4     5      6      -      +      °     sin    cos    tan      Round2                                            │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-   7     8      9      (      )     to°     pi     e      c       Round20                                           │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-  *     0     #     .     =     ^    √    Show variables    Clear variables                                         │
-                                                                                                                    │
-                                                                                                                    │
-                                                                                                                    │
-      Edit             Ans                Eval line            ␣       ↩                                            │
-                                                                               ..                                      agent agent  Folder  30-12-26 01:10
-Enter Eval   ↑ ↓ Line   ↩ New line   Esc Close                                                       1 / 4   47 840 bytes in 3 files
-1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit
+IDE Edit *  Calculator.lmx                                               [+] │/demo/Right                                                [+]
+    1 0.1 + 0.2 # → 0.30                                                     │                 Name                 │                 Name
+    2                                                                        │/..                                   │
+                                                                             │ 10.MP3                               │
+                                                                             │ 2.mp3                                │
+                                                                             │ Right.txt                            │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+2:1  F2 Save  F5 Check  F9 Run                                               │                                      │
+                                                                             ↔                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+   1     2     3     ←      /        Backspace                               │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+   4     5     6     -      +     °    sin   cos    tan        Round2        │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+   7     8     9     (      )    to°    pi    e      c         Round20       │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+   *     0     #     .      :=    **    √     Show variables                 │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+                                                                             │                                      │
+    Result          Eval               Space         ↩                       │                                      │
+                                                                             │ ..                                      agent agent  Folder  30-12-26 10:07
+                                                                             │                       1 / 4   47 840 bytes in 3 files
+F1 Files                  F2 Save                   F3 Size                   F5 Check                  F7 Errors                 F9 Run

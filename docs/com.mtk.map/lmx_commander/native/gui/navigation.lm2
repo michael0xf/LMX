@@ -29,7 +29,7 @@ NcNav:
             return: 0
         # Standalone views have no panel header. Reserve their last row.
         extra:
-            if: NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_paint_active() || NcMath\State\active
+            if: NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_paint_active()
                 return: 0
             return: NcWindow\State\shown = 0
         blocked:
@@ -52,7 +52,7 @@ NcNav:
         return: int
         prepare:
             State\launcher := 0
-            State\raised := NcChild.inset\special(p) = 0 && NcChild.pair\hosted(p) = 0 && p\w >= 18 && p\h >= 5 && State\header != 0 && (p\mode != 14 || p\terminalId != 0)
+            State\raised := NcChild.inset\special(p) = 0 && NcChild.pair\hosted(p) = 0 && p\w >= 18 && p\h >= 5 && State\header != 0 && (p\mode != 14 || p\terminalId != 0) && capabilities() != 0
             if: State\raised
                 if: p\h >= 11
                     State\raised := 2
@@ -225,6 +225,18 @@ NcNav:
             if: available - 2 * button - 3 * findWidth < 5
                 edge := 1
             mask :int pane\capabilities(p)
+            if: mask = 0
+                return: 0
+            if: (mask & 1) = 0
+                edge := 0
+            if: (mask & 2) = 0
+                button := 0
+            if: (mask & 4) = 0
+                findWidth := 0
+                edge := available / (2 + 2 * (button > 0))
+                if: button
+                    button := edge
+            query :int available - 2 * edge - 2 * button - findWidth * (2 + ((mask & 8) != 0))
             p\launcher := State\launcher > 0
             p\navMask := 0
             i :int 0
@@ -247,12 +259,15 @@ NcNav:
                         n := findWidth
                     if: action = 4
                         bit := 8
+                    if: (mask & bit) = 0 && action != 5
+                        continue
                     if: mask & bit
                         p\navMask := p\navMask | (1 << (action - 1))
                     if: action = 5
-                        n := width - 2 * button - 3 * findWidth - 2 * edge
-                        queryWidth :int n - State\launcher
-                        field\draw(p x y queryWidth mask caption)
+                        n := query + State\launcher
+                        queryWidth :int query
+                        if: mask & 4
+                            field\draw(p x y queryWidth mask caption)
                         if: State\launcher
                             keyRole :int c.NC_KEY_BUTTON
                             if: p = NcDesk.pane\current() && NcDesk\State\focus = 12
@@ -260,8 +275,6 @@ NcNav:
                             NcConsole\line\put(y (x + queryWidth) State\launcher keyRole "[Kbd]")
                     else:
                         role :int c.NC_NAV + action
-                        if: (mask & bit) = 0
-                            role := c.NC_NAV_OFF + action
                         if: p = NcDesk.pane\current() && NcDesk\State\focus = 12 + action
                             role := 4
                         NcConsole\line\put(y x n role caption)

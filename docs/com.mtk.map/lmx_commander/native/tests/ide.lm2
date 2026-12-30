@@ -1,6 +1,16 @@
 # A real Commander child consumes the unsaved bytes on F9. No external
 # compiler is present in the test directory, and F5 must not run any code.
 IdeCheck:
+    # PTY reads may split a repaint before the last line. The editor,
+    # snapshot and debugger all offer Files, even when Quit is hidden.
+    frame:
+        keys :@char
+        title :@char
+        step:
+            check.screen\step(keys title)
+            if: check.terminal\failed() = 0 && check.occurrences\count(0 "F1 Files") = 0
+                check.screen\step("" "F1 Files")
+                check.line\has(0 title)
     start:
         return: int
         run:
@@ -19,7 +29,7 @@ IdeCheck:
                 return: 1
             check.window\resize(180 26)
             PseudoTerminal.timed\wait("" "other.txt" 1 60000U)
-            Panels.frame\step("\033[Bapplication: \"IDE\"\r" "1:1  F2 Save")
+            frame\step("\033[Bapplication: \"IDE\"\r" "1:1  F2 Save")
             check.line\has(0 "IDE Edit")
             check.line\has(0 "other.txt")
             # CRLF, a two-byte letter and a closing parenthesis. The Reader
@@ -58,19 +68,19 @@ IdeCheck:
             check.screen\step("\t\033[D" "2:10  F2 Save")
             # Compare contents even for a same-size edit. The original
             # stays read-only and F4 returns to the edited version.
-            Panels.frame\step("\1778" "c.exit(18)")
+            frame\step("\1778" "c.exit(18)")
             check.line\has(0 "modified since run")
-            Panels.frame\step("\022" "c.exit(17)")
+            frame\step("\022" "c.exit(17)")
             check.line\has(0 "IDE Snapshot")
             check.line\lacks(0 "c.exit(18)")
             check.screen\step("X" "Read only. F4 returns to the editor")
             check.line\has(0 "c.exit(17)")
             check.screen\step("\033OS" "c.exit(18)")
             check.line\has(0 "IDE Edit *")
-            Panels.frame\step("\1777" "c.exit(17)")
+            frame\step("\1777" "c.exit(17)")
             check.line\lacks(0 "modified since run")
             # The debug child runs the same unsaved bytes and can call C.
-            Panels.frame\step("\004" "F9 Debug current editor text")
+            frame\step("\004" "F9 Debug current editor text")
             check.line\has(0 "IDE Debug")
             PseudoTerminal.timed\wait("\033[20~" "Paused #1" 1 60000U)
             check.line\has(0 "R0")
@@ -135,7 +145,7 @@ IdeCheck:
             check.screen\step("\033[H\033[Bapplication: \"IDE\"\r" "ж: 7")
             check.line\has(0 "other file")
             check.screen\step("\033[17~" "loop-ready")
-            Panels.frame\step("\022" "while: 1 = 1")
+            frame\step("\022" "while: 1 = 1")
             check.line\has(0 "IDE Snapshot")
             check.screen\step("\033OS" "ж: 7")
             # An invalid F9 must leave the previous run and its output intact.

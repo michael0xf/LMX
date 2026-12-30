@@ -15,8 +15,10 @@ def buttons(ui, side=0):
         cells = cell_row(row)
         while '⎗' in cells:
             start = cells.index('⎗')
-            names = [cells.index(label, start) for label in labels]
-            assert names == sorted(names), row
+            end = cells.index('⎘', start) + 1
+            names = [cells.find(label, start, end) for label in labels]
+            active = [x for x in names if x >= 0]
+            assert active == sorted(active), row
             hits.append((y, names))
             cells = cells[:start] + ' ' + cells[start+1:]
     return hits[side]
@@ -24,9 +26,11 @@ def buttons(ui, side=0):
 
 def click(ui, side, name, upper=False):
     y, (prev, up, backward, all_, forward, down, next_) = buttons(ui, side)
-    b = (up - prev)
-    x = {'prev': prev, 'up': up, 'back': backward, 'all': all_, 'find': all_ + b,
+    b = up - prev if up >= 0 else backward - prev
+    find = all_ if all_ >= 0 else backward
+    x = {'prev': prev, 'up': up, 'back': backward, 'all': all_, 'find': find + b,
          'forward': forward, 'down': down, 'next': next_}[name]
+    assert x >= 0, (side, name, ui.frame())
     ui.event(f'tap {x + b//2} {y - int(upper)}')
 
 
@@ -224,9 +228,9 @@ def find_tool(ui):
     ui.send('кальк\t\r')
     menu = ui.wait('Калькулятор.link', 5)
     assert '.lmx/app' in menu and 'Калькулятор.link' in menu, menu
-    assert 'Enter Eval' not in menu and 'Left-00.txt' in menu, menu
+    assert 'Calculator.lmx' not in menu and 'Left-00.txt' in menu, menu
     ui.event('Return')
-    ui.wait('Enter Eval', 5)
+    ui.wait('Calculator.lmx', 5)
     ui.event('Escape')
     ui.wait('Right-00.txt', 5)
     ui.event('Ctrl+Tab')

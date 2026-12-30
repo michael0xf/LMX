@@ -277,9 +277,10 @@ NcQrEditor:
         k :int
         return: int
         press:
-            if: CmdText\State\window = 0 || (CmdText\State\source = 0 && draft\active() = 0)
+            sheet :int NcStudio\State\bound != 0 && NcIde\State\view = 0
+            if: CmdText\State\window = 0 || (CmdText\State\source = 0 && draft\active() = 0 && sheet = 0)
                 return: 0
-            if: k = 1002 && draft\active()
+            if: k = 1002 && (draft\active() || (sheet && CmdText\State\source = 0))
                 NcWindow\State\inputMode := 4
                 return: 1
             if: k = 26

@@ -39,13 +39,18 @@ NcChild:
             q\w := p\w
             q\h := p\h
             if: p\w >= 72 || p\h < 14
-                p\w := State\w / 2
-                q\x += p\w
-                q\w -= p\w
+                first :int NcControls.split\place(p 5 p\x p\y p\w p\h 0 12 12)
+                gap :int (first > 0)
+                if: first = 0
+                    first := State\w / 2
+                p\w := first
+                q\x += first + gap
+                q\w -= first + gap
             else:
-                p\h := State\h / 2
-                q\y += p\h
-                q\h -= p\h
+                upper :int NcControls.split\place(p 5 p\x p\y p\w p\h 1 5 5)
+                p\h := upper
+                q\y += upper + 1
+                q\h -= upper + 1
             return: 1
         leave:
             q :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)

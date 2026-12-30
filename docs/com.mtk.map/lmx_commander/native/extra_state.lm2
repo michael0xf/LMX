@@ -169,7 +169,7 @@ NcState:
         busy:
             if: p\mode = 6 && NcEmbed\owner\active(p\sample)
                 return: 1
-            return: p\terminalId != 0 || p\database != 0 || p\tables != 0 || p\chat || p\mode = 13 || p\mode = 12 || p\mode = 14
+            return: p\terminalId != 0 || p\database != 0 || p\tables != 0 || p\chat || p\mode = 13 || p\mode = 12 || p\mode = 14 || p\mode = 16
     history:
         panel :@KernelLmx
         side :int

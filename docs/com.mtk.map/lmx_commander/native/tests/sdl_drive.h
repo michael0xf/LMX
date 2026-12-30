@@ -38,11 +38,7 @@ static void nc_test_grip_button(Uint32 type,int clicks,float x,float y) {
     e.button.x=x; e.button.y=y;
     nc_test_assert(SDL_PushEvent(&e),"divider button");
 }
-static void nc_test_divider(int cut,int mode) {
-    nc_test_assert(ui.grip && ui.px>0 && ui.py>0,"visible divider");
-    const float sx=(float)ui.cw*ui.logicalW/ui.px, sy=(float)ui.ch*ui.logicalH/ui.py;
-    const float x=(ui.stacked ? ui.cols/2+0.5f : ui.divider-0.5f)*sx;
-    const float y=(ui.stacked ? ui.divider+2.5f : ui.rows/2+0.5f)*sy;
+static void nc_test_band(float x,float y,float u,float v,int mode) {
     if (mode==NC_GRIP_RESET) {
         for (int click=1;click<=2;click++) {
             nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_DOWN,click,x,y);
@@ -50,8 +46,6 @@ static void nc_test_divider(int cut,int mode) {
         }
         return;
     }
-    const float u=ui.stacked ? x : (cut-0.5f)*sx;
-    const float v=ui.stacked ? (cut+2.5f)*sy : y;
     if (mode!=NC_GRIP_RELEASE) {
         nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_DOWN,1,x,y);
         SDL_Event move={0};
@@ -62,6 +56,25 @@ static void nc_test_divider(int cut,int mode) {
         nc_test_assert(SDL_PushEvent(&move),"drag divider");
     }
     if (mode!=NC_GRIP_HOLD) nc_test_grip_button(SDL_EVENT_MOUSE_BUTTON_UP,1,u,v);
+}
+static void nc_test_divider(int cut,int mode) {
+    nc_test_assert(ui.grip && ui.px>0 && ui.py>0,"visible divider");
+    const float sx=(float)ui.cw*ui.logicalW/ui.px, sy=(float)ui.ch*ui.logicalH/ui.py;
+    const float x=(ui.stacked ? ui.cols/2+0.5f : ui.divider-0.5f)*sx;
+    const float y=(ui.stacked ? ui.divider+2.5f : ui.rows/2+0.5f)*sy;
+    nc_test_band(x,y,ui.stacked?x:(cut-0.5f)*sx,ui.stacked?(cut+2.5f)*sy:y,mode);
+}
+static void nc_test_inner(int kind,int cut,int mode) {
+    for (int i=NC_OUTER+kind;i<NC_TRACKS;i+=NC_SPLITS) {
+        const NcGrip *g=&ui.tracks[i];
+        if (!g->visible) continue;
+        const float sx=(float)ui.logicalW/ui.px, sy=(float)ui.logicalH/ui.py;
+        const float x=(g->box.x+g->box.w*0.5f)*sx, y=(g->box.y+g->box.h*0.5f)*sy;
+        const float edge=g->origin+cut+0.5f;
+        nc_test_band(x,y,g->stacked?x:edge*ui.cw*sx,g->stacked?edge*ui.ch*sy:y,mode);
+        return;
+    }
+    nc_test_assert(0,"visible internal divider");
 }
 static int nc_test_photos(void) {
     static int phase=0,index=0;

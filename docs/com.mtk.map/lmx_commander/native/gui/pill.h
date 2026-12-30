@@ -39,14 +39,7 @@ static void nc_pill_fill(NcPillBox b,unsigned pixel) {
 static void nc_pill_draw(const NcFrame *f,unsigned id) {
     const NcPill *p=f->pills+id-1;
     NcPillBox b=nc_pill_box(p);
-    NcInk ink=nc_ink(p->role,f->light);
-    if (p->focus) {
-        int thickness=SDL_min(b.h,b.w)/14+1;
-        nc_pill_fill(b,nc_pixel(NC_YELLOW));
-        b.x+=thickness; b.w-=2*thickness;
-        b.y+=thickness; b.h-=2*thickness;
-        ink=(NcInk){NC_WHITE,NC_RED};
-    }
+    NcInk ink=nc_button_ink(p->focus?4:p->role,f->light);
     nc_pill_fill(b,nc_pixel(ink.bg));
     /* Fit cramped buttons with the selected face at a smaller pixel size.
        No glyph, including a multiline caption, is ever rescaled. */

@@ -16,22 +16,20 @@ NcDesk:
         peerY :int 0
         peerW :int 0
         peerH :int 0
-        firstPad :int 0
-        secondPad :int 0
-        fullPad :int 0
         split :int 5000
         edge :int 0
         span :int 0
         limit :int 0
         dragging :int 0
         savedSplit :int 5000
+        reclaimed :int 0
     # The divider uses one cell of its own, outside both child rectangles.
     # The preferred ratio survives temporary minimums on a small screen.
     gridSize:
         return: int
         apply:
             w :int State\cols
-            h :int State\rows
+            h :int State\rows + State\reclaimed
             stacked :int NcWindow\State\stacked
             span :int w
             limit :int 13
@@ -68,11 +66,24 @@ NcDesk:
                 State\peerH := remaining
                 State\peerX := 0
                 State\peerY := 3 + edge
-            State\firstPad := (State\paneH + (State\paneH < 8 || State\paneW < 12)) / 2
-            State\secondPad := (State\peerH + (State\peerH < 8 || State\peerW < 12)) / 2
-            State\fullPad := h / 2
-            c.nc_panel_grid(stacked edge)
+            c.nc_panel_grid(stacked edge State\reclaimed)
             return: 1
+        bars:
+            space :int 0
+            if: NcWindow\State\shown && NcWindow\State\full = 0
+                count :int 0
+                i :int 0
+                while: i < 10
+                    count += bar\allows(1 i)
+                    i += 1
+                if: count = 0
+                    space := 1
+                if: count < 10 && NcWindow\State\stacked
+                    space += 1
+            if: State\reclaimed = space
+                return: 0
+            State\reclaimed := space
+            return: apply()
         refresh:
             w :int NcConsole.device\width()
             h :int NcConsole.device\height()
@@ -120,16 +131,16 @@ NcDesk:
             c.nc_panel_grip(shown (State\focus = 27) State\dragging)
             if: c.nc_app_graphics || shown = 0 || c.nc_plain
                 return: 0
-            ink :int 4
-            if: State\dragging
-                ink := 1
+            ink :int 1
+            if: State\dragging || State\focus = 27
+                ink := 4
             if: NcWindow\State\stacked
                 NcConsole.line\put(State\edge + 2 0 State\cols 1 "")
                 NcConsole.line\put(State\edge + 2 (State\cols / 2 - 3) 7 ink " · ↕ · ")
             else:
                 row :int 2
                 while: row < State\rows - 1
-                    NcConsole.line\put(row (State\edge - 1) 1 3 "│")
+                    NcConsole.line\put(row (State\edge - 1) 1 0 "│")
                     row += 1
                 NcConsole.line\put(State\rows / 2 (State\edge - 1) 1 ink "↔")
             return: 1
@@ -139,6 +150,8 @@ NcDesk:
         k :int
         return: int
         handle:
+            if: k = 1219
+                return: 1
             if: divider\visible() = 0
                 return: 0
             stacked :int NcWindow\State\stacked
@@ -279,15 +292,29 @@ NcDesk:
         i :int
         return: int
         key:
+            if: i < 0 || i >= p\toolCount
+                return: 0
+            return: p\toolKeys[i]
+        candidate:
             if: p = NcWindow\State\overlay && NcWindow\State\popup = 2
                 return: 27
-            if: p = NcWindow\State\reader && NcIde\State\owner != 0
-                return: 1001 + i
+            if: p = NcIde\State\owner
+                if: p\mode = 14 && p\calcVarsTop
+                    return: 0
+                if: i = 9
+                    return: 27
+                if: NcIde.action\available(i)
+                    return: 1001 + i
+                return: 0
             if: i = p\toolCount - 1
                 return: 27
             if: p = NcWindow\State\reader
                 if: i = 0
                     return: 7
+                if: i = 1 && NcDbEditor\State\memory
+                    return: 0
+                if: i = 1 && c.nm_viewing() && NcMachine.focus\editable() = 0
+                    return: 0
                 if: i = 1
                     return: 1004 - 2 * NcWindow\State\editable
                 return: 1009
@@ -296,6 +323,10 @@ NcDesk:
                     return: 1103 + i
                 return: 1001 + i
             if: p\mode = 4
+                if: p\count = 0
+                    return: 0
+                if: CommanderTools.rows\current(p\provider) < 0 && i != 2 && i != 6 && i != 7
+                    return: 0
                 if: i = 0
                     return: 1112
                 if: i = 1
@@ -321,9 +352,9 @@ NcDesk:
         i :int
         return: @char
         text:
-            if: p = NcWindow\State\reader && NcIde\State\owner != 0
-                return: NcIde.button\labelAt(i)
             k :int tool\key(p i)
+            if: p = NcIde\State\owner && k >= 1001 && k <= 1010
+                return: NcIde.button\labelAt(k - 1001)
             if: p\mode = 4
                 track :@CommanderTools.Shelf (cast: (@CommanderTools.Shelf) p\provider)
                 if: k = 1112
@@ -429,8 +460,25 @@ NcDesk:
                 p\toolCount := 3 + NcWindow\State\editable
                 if: NcIde\State\owner != 0
                     p\toolCount := 10
-            if: c.nc_app_graphics = 0
+            if: c.nc_app_graphics = 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results || NcIde\State\prompt || NcDbEditor\State\prompt
                 p\toolCount := 0
+            if: p\toolCount && p\toolKeys = 0
+                p\toolKeys := (cast: (@int) c.calloc(10U sizeof(int)))
+                if: p\toolKeys = 0
+                    p\toolCount := 0
+            # Compact first. Painting, pointer hits and Tab use this same
+            # vector even when the other panel has since taken focus.
+            i :int 0
+            n :int 0
+            while: i < p\toolCount
+                k :int tool\candidate(p i)
+                if: k != 0
+                    p\toolKeys[n] := k
+                    n += 1
+                i += 1
+            p\toolCount := n
+            if: p = pane\current() && State\focus > n && State\focus <= 10
+                State\focus := 0
             if: p\toolCount
                 cols :int p\w / 9
                 p\toolRows := (p\toolCount + cols - 1) / cols
@@ -462,6 +510,27 @@ NcDesk:
         bottom :int
         i :int
         return: int
+        allows:
+            if: bottom = 0
+                return: 1
+            if: c.nc_app_graphics = 0
+                if: NcIde\State\owner != 0 && NcIde\State\owner = pane\current()
+                    return: NcIde.action\available(i)
+                return: 1
+            if: NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results || NcWindow\State\popup || NcIde\State\prompt || NcDbEditor\State\prompt
+                return: 0
+            p :@NcWindow.Page pane\current()
+            if: p = NcIde\State\owner || p\mode = 14 || p\mode = 16 || NcChild.pair\hosted(p) || p = NcChild\State\graphic || p\tables != 0 || p\database != 0
+                return: 0
+            if: p = NcWindow\State\reader || p\terminalId != 0 || p\mode = 13 || p\chat
+                return: i = 2 || i = 9
+            if: p\mode = 4 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10
+                return: i < 2 || i > 7
+            if: i = 4 || i = 5
+                other :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+                if: other\mode = 14 || other\mode = 16 || other\terminalId != 0 || other\database != 0 || other\tables != 0
+                    return: 0
+            return: 1
         selected:
             p :@NcWindow.Page pane\current()
             if: bottom = 0 && i = 3
@@ -527,7 +596,7 @@ NcDesk:
                 return: 0
             if: id = 27
                 return: divider\visible()
-            return: id <= 26 || (id >= 30 && id <= 39) || (id = 50 && NcWindow\State\popup = 0)
+            return: id <= 26 || (id >= 30 && id <= 39 && bar\allows(1 (id - 30))) || (id = 50 && NcWindow\State\popup = 0)
         activate:
             if: id >= 51
                 pos :@int p\actionPositions

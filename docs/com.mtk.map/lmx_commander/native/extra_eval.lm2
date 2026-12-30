@@ -24,8 +24,12 @@ NcEval:
             v :@c.NcVars storage\get(p)
             if: v != 0
                 c.nc_var_clear(v)
+            c.free(p\calcSheet)
+            p\calcSheet := 0
             return: 0
         close:
+            c.free(p\calcSheet)
+            p\calcSheet := 0
             c.free(p\calcVars)
             p\calcVars := 0
             return: 0
@@ -58,14 +62,35 @@ NcEval:
                         c.snprintf(name 128U "%.*s" (cast: (int) length(ask\name)) (cast: (@char) ask\name\storage))
             Document\document\close(doc)
             return: declaration
+    assignment:
+        vars :@c.NcVars
+        text :@char
+        bind:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return
+            if: Types\arena_to_int\start(arena) = 0
+                name :[128]char
+                name[0] := 0
+                kind :int target\read(arena text @name[0])
+                if: kind > 0
+                    c.nc_eval_bind(vars @name[0] text kind)
+            Arena\arena\release(arena)
     line:
-        p :@NcWindow.Page
+        v :@c.NcVars
         text :@char
         out :@char
         return: int
-        run:
-            c.strcpy(out "Недостаточно памяти")
-            v :@c.NcVars storage\get(p)
+        eval:
+            return: number\calculate(v text out 2)
+    number:
+        v :@c.NcVars
+        text :@char
+        out :@char
+        places :int
+        return: int
+        calculate:
+            c.strcpy(out "недостаточно памяти")
             if: v = 0
                 return: 1
             arena :@KernelArena Arena\chunk_size\create(4096U)
@@ -82,13 +107,14 @@ NcEval:
                 if: source = 0
                     c.strcpy(out "Нельзя сохранить переменную")
                 else:
-                    status := expression\eval(arena source out v @name[0] p\calcRound)
+                    status := expression\eval(arena source text out v @name[0] places)
                     c.free(source)
             Arena\arena\release(arena)
             return: status
     expression:
         arena :@KernelArena
         source :@char
+        text :@char
         out :@char
         vars :@c.NcVars
         key :@char
@@ -98,9 +124,8 @@ NcEval:
             refusal :@P0Document 0
             root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source c.strlen(source) @refusal)
             if: root = 0
-                c.strcpy(out "Ошибка выражения LMX")
+                c.strcpy(out "выражение не распознано")
                 if: refusal != 0
-                    c.snprintf(out 4096U "%s" refusal\message)
                     Document\document\close(refusal)
                 return: 1
             result :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
@@ -108,14 +133,15 @@ NcEval:
                 return: 1
             Memory\destination_value_count\fill(result 0 sizeof(StaticValue))
             rule :@char 0
+            c.nc_eval_begin()
             flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena root root 0 result @rule)
             if: flow != Interpreter\flows\returned
                 if: rule = 0
-                    rule := "Error"
-                c.snprintf(out 4096U "%s" rule)
+                    rule := ""
+                c.strcpy(out c.nc_eval_reason(text rule))
                 Memory\address\free(result\rule)
                 return: 1
             if: c.nc_eval_print(vars key places out result\floating result\negative result\magnitude result\exponent result\floated) != 0
-                c.strcpy(out "Нет конечного результата")
+                c.strcpy(out c.nc_eval_reason(text 0))
                 return: 1
             return: 0

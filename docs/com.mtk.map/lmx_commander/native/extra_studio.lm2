@@ -1,0 +1,419 @@
+include: "<stdlib.h>"
+include: "<port_eval.h>"
+include: "<string.h>"
+
+# Calculator and Math are IDE workspaces. Like the tabs of one IDE, they
+# lend CmdText their live buffers only while they own the keyboard or paint.
+# The runner and debugger are shared, so F8 can stop a run from either pane.
+NcStudio:
+    import: @layout
+    Local:
+        buffer :@ 0
+        sheet :@ 0
+        reader :@ 0
+        filename :@char 0
+        ink :@char 0
+        inkSize :int 0
+        detached :int 0
+        editable :int 0
+        diagnostic :int 0
+        problemLine :int 0
+        problemColumn :int 0
+        owner :@ 0
+        files :@ 0
+        newName :@char 0
+        newSuffix :int 0
+        view :int 0
+        different :int 0
+        choice :int 0
+        first :int 0
+        count :int 0
+        items :@int 0
+        prompt :int 0
+        generation :size_t 0U
+        due :uint64_t 0U
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+    State:
+        bound :@ 0
+        empty :@ 0
+    ---
+    scope:
+        v :@Local
+        swap:
+            NcIde.buffer\swap((cast: (@CmdText.State) v\buffer))
+            (CmdText\State\generation v\generation) := (v\generation CmdText\State\generation)
+            (NcWindow\State\reader v\reader) := (v\reader NcWindow\State\reader)
+            (NcWindow\State\filename v\filename) := (v\filename NcWindow\State\filename)
+            (NcWindow\State\ink v\ink) := (v\ink NcWindow\State\ink)
+            (NcWindow\State\inkSize v\inkSize) := (v\inkSize NcWindow\State\inkSize)
+            (NcWindow\State\detached v\detached) := (v\detached NcWindow\State\detached)
+            (NcWindow\State\editable v\editable) := (v\editable NcWindow\State\editable)
+            (NcWindow\State\diagnostic v\diagnostic) := (v\diagnostic NcWindow\State\diagnostic)
+            (NcWindow\State\problemLine v\problemLine) := (v\problemLine NcWindow\State\problemLine)
+            (NcWindow\State\problemColumn v\problemColumn) := (v\problemColumn NcWindow\State\problemColumn)
+            (NcIde\State\owner v\owner) := (v\owner NcIde\State\owner)
+            (NcIde\State\files v\files) := (v\files NcIde\State\files)
+            (NcIde\State\newName v\newName) := (v\newName NcIde\State\newName)
+            (NcIde\State\newSuffix v\newSuffix) := (v\newSuffix NcIde\State\newSuffix)
+            (NcIde\State\view v\view) := (v\view NcIde\State\view)
+            (NcIde\State\different v\different) := (v\different NcIde\State\different)
+            (NcIde\State\choice v\choice) := (v\choice NcIde\State\choice)
+            (NcIde\State\first v\first) := (v\first NcIde\State\first)
+            (NcIde\State\count v\count) := (v\count NcIde\State\count)
+            (NcIde\State\items v\items) := (v\items NcIde\State\items)
+            (NcIde\State\prompt v\prompt) := (v\prompt NcIde\State\prompt)
+    focus:
+        p :@NcWindow.Page
+        return: int
+        bind:
+            if: p != 0 && (p\mode = 14 || p\mode = 16) && p\studio != 0
+                if: State\bound = p
+                    return: 1
+            else:
+                p := 0
+            old :@NcWindow.Page (cast: (@NcWindow.Page) State\bound)
+            if: old != 0
+                scope\swap((cast: (@Local) old\studio))
+            State\bound := p
+            if: p = 0
+                return: 0
+            scope\swap((cast: (@Local) p\studio))
+            return: 1
+    sheet:
+        p :@NcWindow.Page
+        return: int
+        pending:
+            v :@Local (cast: (@Local) p\studio)
+            return: v = 0 || v\sheet = 0
+        active:
+            v :@Local (cast: (@Local) p\studio)
+            return: v != 0 && State\bound = p && v\sheet != 0 && NcIde\State\files = v\sheet && NcIde\State\view = 0
+        prepare:
+            if: p\studio != 0
+                return: 1
+            v :@Local (merge(@Local ()))
+            if: v = 0
+                return: 0
+            v\buffer := (merge(State\empty ()))
+            v\filename := (cast: (@char) c.calloc(8192U 1U))
+            if: v\buffer = 0 || v\filename = 0
+                c.free(v\filename)
+                return: 0
+            # Keep selection generations disjoint from the normal reader.
+            v\generation := 1000000000U + 1000000000U * (cast: (size_t) (p = NcWindow\State\right))
+            p\studio := v
+            return: 1
+        close:
+            if: p\studio = 0
+                return: 0
+            v :@Local (cast: (@Local) p\studio)
+            if: p\mode = 16
+                math\close(p)
+            v\sheet := 0
+            v\due := 0U
+            return: 1
+        release:
+            if: p\studio != 0
+                v :@Local (cast: (@Local) p\studio)
+                if: focus\bind(p)
+                    while: NcIde\State\owner = p
+                        NcIde.editor\close(p)
+                    focus\bind(0)
+                c.free(v\filename)
+                p\studio := 0
+            return: 1
+    # The other panel may be an inactive editor, even when the current
+    # panel has no reader. Inspect both bindings before leaving the loop.
+    exit:
+        return: int
+        guard:
+            current :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            i :int 0
+            while: i < 2
+                p :@NcWindow.Page NcWindow.side\get(i)
+                focus\bind(p)
+                if: p = NcWindow\State\reader && (p != current || State\bound != 0)
+                    tab :@NcIde.Tab NcIde.tabs\current()
+                    changes :int CmdText.view\dirty()
+                    if: tab != 0 && tab\next != 0
+                        changes := 1
+                    if: tab != 0 && NcIde\State\view = 5
+                        draft :@CmdText.State (cast: (@CmdText.State) tab\buffer)
+                        if: draft\dirty
+                            changes := 1
+                    # A scratch calculation lives in the workspace. A file
+                    # opened from that workspace still needs a save decision.
+                    if: p\mode = 14 && tab != 0 && tab\next = 0 && CmdText\State\source = 0 && NcIde\State\view != 5 && CmdText.progress\size() <= 65535
+                        changes := 0
+                    if: changes
+                        NcWindow\State\shown := 1
+                        NcWindow\State\side := i
+                        NcWindow\State\full := 0
+                        NcWindow\State\popup := 0
+                        NcDesk\State\focus := 0
+                        NcWindow\State\note := "F2 Save   Esc Close"
+                        return: 1
+                i += 1
+            focus\bind(current)
+            return: 0
+    document:
+        p :@NcWindow.Page
+        name :@char
+        text :@char
+        return: int
+        open:
+            if: sheet\prepare(p) = 0
+                return: 0
+            if: p\mode != 14
+                NcWindow.listing\close(p)
+                p\saved := p\focus
+                p\oldTop := p\top
+                p\top := 0
+                p\mode := 16
+            focus\bind(p)
+            v :@Local (cast: (@Local) p\studio)
+            tab :@NcIde.Tab NcIde.tabs\take()
+            if: tab = 0
+                return: 0
+            tab\name := (cast: (@char) c.malloc(8192U))
+            tab\message := (cast: (@char) c.malloc(512U))
+            path :@char NcDirectory.child\join(p\folder name)
+            if: tab\name = 0 || tab\message = 0 || path = 0 || c.strlen(path) >= 8192U || CmdText.memory\open(text) != 0
+                NcIde.slot\release(tab)
+                NcWindow.listing\close(p)
+                focus\bind(0)
+                return: 0
+            c.strcpy(tab\name path)
+            NcIde.slot\reset(tab)
+            NcIde\State\owner := p
+            NcWindow\State\reader := p
+            v\sheet := tab
+            if: p\mode = 14
+                v\due := 1U
+                caret\place(text p\calcSuffix)
+            return: NcIde.pane\show(tab)
+    caret:
+        text :@char
+        suffix :int
+        return: int
+        place:
+            end :int (cast: (int) c.strlen(text)) - suffix
+            row :int 0
+            i :int 0
+            while: i < end
+                if: text[i] = 10
+                    row += 1
+                i += 1
+            return: CmdText.caret\place(row 2147483647 end)
+    source:
+        p :@NcWindow.Page
+        text :@char
+        return: int
+        replace:
+            if: sheet\active(p) = 0 || text = 0 || c.strlen(text) > 65535U || CmdText\State\saving
+                return: 0
+            size :longlong CmdText.progress\size()
+            if: CmdText\State\source = 0
+                # Rebase in-memory sheets so automatic answers do not grow
+                # an append-only log of the entire document on every pass.
+                CmdText.memory\reset(text)
+                CmdText\State\dirty := 1
+            else:
+                CmdText.caret\place(0 0 0)
+                if: CmdText.edit\insert(text) < 0
+                    return: 0
+                start :longlong CmdText\State\offset
+                if: CmdText.change\erase(start start + size) < 0
+                    return: 0
+                CmdText.caret\place(0 0 0)
+            NcWindow\State\detached := 0
+            NcIde.slot\reset(NcIde.tabs\current())
+            NcIde.revision\compare()
+            NcWindow.coloring\load()
+            return: 1
+    math:
+        p :@NcWindow.Page
+        return: int
+        draw:
+            return: 0
+        close:
+            return: 0
+    mathKey:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            return: 0
+    editor:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        w :int
+        h :int
+        return: int
+        draw:
+            v :@Local (cast: (@Local) p\studio)
+            v\x := x
+            v\y := y
+            v\w := w
+            v\h := h
+            (p\x p\y p\w p\h x y w h) := (x y w h p\x p\y p\w p\h)
+            result :int NcWindow.reader\paint(p (p = NcWindow.side\get(NcWindow\State\side)))
+            (p\x p\y p\w p\h x y w h) := (x y w h p\x p\y p\w p\h)
+            return: result
+    panel:
+        p :@NcWindow.Page
+        return: int
+        draw:
+            if: p\mode = 16
+                return: math\draw(p)
+            h :int p\h
+            if: p\padY > p\y
+                h := p\padY - p\y - 1
+            editor\draw(p p\x p\y p\w h)
+            if: p\padY > p\y && NcKeyPanel\State\page != p && sheet\active(p)
+                return: NcCalculator.panel\draw(p)
+            p\calcCount := 0
+            p\calcButton := 0
+            return: 1
+        tick:
+            if: p\mode != 14 || p\studio = 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results
+                return: 0
+            v :@Local (cast: (@Local) p\studio)
+            if: v\due = 0U || sys.platform\uint64_t\read() < v\due
+                return: 0
+            old :@NcWindow.Page (cast: (@NcWindow.Page) State\bound)
+            focus\bind(p)
+            changed :int 0
+            if: sheet\active(p) && NcQrEditor.mark\active() = 0
+                v\due := 0U
+                if: store() && NcCalculator.sheet\refresh(p) > 0
+                    changed := apply()
+            focus\bind(old)
+            return: changed
+        store:
+            if: CmdText.progress\size() > 65535
+                return: 0
+            text :@char CmdText.snapshot\read(1)
+            if: text = 0
+                return: 0
+            c.strcpy(p\calcLine text)
+            c.free(text)
+            p\calcSuffix := (cast: (int) (CmdText.progress\size() - CmdText\State\offset))
+            return: 1
+        apply:
+            if: source\replace(p p\calcLine) = 0
+                return: 0
+            caret\place(p\calcLine p\calcSuffix)
+            return: 1
+        limit:
+            if: NcQrEditor.mark\active()
+                return: 0
+            pos :int (cast: (int) CmdText\State\offset)
+            a :int pos
+            b :int pos
+            line :@char p\calcLine
+            while: a > 0 && line[a - 1] != 10
+                a -= 1
+            while: line[b] != 0 && line[b] != 10
+                b += 1
+            saved :char line[b]
+            line[b] := 0
+            end :int a + c.nc_eval_prefix(line + a)
+            line[b] := saved
+            if: pos > end && end < b
+                CmdText.caret\place(CmdText\State\row 2147483647 end)
+                p\calcSuffix += pos - end
+            return: end < b && pos >= end
+    key:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            v :@Local (cast: (@Local) p\studio)
+            if: NcIde\State\prompt
+                return: NcIde.key\press(p k)
+            if: p\mode = 16 && mathKey\press(p k)
+                return: 1
+            calc :int p\mode = 14 && sheet\active(p)
+            if: calc && panel\store(p)
+                taken :int 0
+                if: k = 1202
+                    p\calcButton := 0
+                    if: p\padY > 0 && NcConsole\Screen\mouseY >= p\padY && NcKeyPanel\State\page != p
+                        taken := NcCalculator.mouse\click(p NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
+                else:
+                    taken := NcCalculator.pad\press(p k)
+                if: taken = 0 && NcQrEditor.mark\active() = 0
+                    at :int (cast: (int) CmdText\State\offset)
+                    if: (k = 8 || k = 1107) && at > 0 && p\calcLine[at - 1] = 10
+                        taken := NcCalculator.move\edit(p k)
+                    if: (k = 1108 || k = 1110) && p\calcLine[at] = ' '
+                        after :int c.nc_eval_next(p\calcLine at)
+                        if: after < 0
+                            return: 1
+                        if: after > at
+                            if: k = 1110
+                                c.memmove(p\calcLine + at p\calcLine + after c.strlen(p\calcLine + after) + 1U)
+                            p\calcSuffix -= after - at
+                            taken := 1
+                if: taken
+                    current :@char CmdText.snapshot\read(1)
+                    if: current != 0
+                        if: c.strcmp(current p\calcLine) != 0
+                            panel\apply(p)
+                            v\due := sys.platform\uint64_t\read() + 300U
+                        else:
+                            caret\place(p\calcLine p\calcSuffix)
+                        c.free(current)
+                    return: 1
+                if: k = 13 && panel\limit(p)
+                    CmdText.control\key(6)
+            if: k = 1202 && NcIde\State\view = 0
+                return: cursor\click(p NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
+            if: sheet\active(p) && NcQrEditor.mark\active() = 0
+                tab :@NcIde.Tab NcIde.tabs\current()
+                if: k = 27 && NcWindow\State\full = 0
+                    if: tab\next != 0
+                        return: NcIde.key\press(p 20)
+                    if: calc && CmdText\State\source = 0 && CmdText.progress\size() <= 65535
+                        return: NcIde.editor\close(p)
+                if: k = 1010 && calc && tab\next = 0 && CmdText\State\source = 0 && NcIde.runner\alive() = 0
+                    NcWindow\State\quit := 1
+                    return: 1
+            old :longlong CmdText\Changes\version
+            (p\x p\y p\w p\h v\x v\y v\w v\h) := (v\x v\y v\w v\h p\x p\y p\w p\h)
+            result :int NcIde.key\press(p k)
+            (p\x p\y p\w p\h v\x v\y v\w v\h) := (v\x v\y v\w v\h p\x p\y p\w p\h)
+            if: p\mode = 14 && sheet\active(p) && panel\store(p)
+                # SDL sends pasted text one character at a time. An incomplete
+                # result like " # → 7" may still grow into " # → 7.00".
+                # Keep inserting until navigation or the next sheet pass.
+                if: k != 2000
+                    panel\limit(p)
+                if: old != CmdText\Changes\version
+                    v\due := sys.platform\uint64_t\read() + 300U
+            return: result
+    cursor:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        return: int
+        click:
+            v :@Local (cast: (@Local) p\studio)
+            if: y <= v\y || y >= v\y + v\h - 1 || x < v\x || x >= v\x + v\w
+                return: 1
+            row :int p\top + y - v\y - 1
+            buf :[16384]char
+            if: CmdText.row\read(row @buf[0] 16384) = 1
+                col :int x - v\x - 6
+                if: col < 0
+                    col := 0
+                CmdText.caret\place(row col CmdText.progress\size())
+                NcQrEditor\State\anchor := -1
+                if: p\mode = 14 && panel\store(p)
+                    panel\limit(p)
+            return: 1

@@ -25,38 +25,37 @@ static struct {
     NcFace face[81];
 } pad;
 
-/* Split the owner's original rectangle just once. Keep a whole number
-   of text cells on the content side and centre the keys in exactly
-   half the pixels. An odd spare half-cell stays at the inner seam. */
-int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped,int slot_y) {
-    /* Editing and changing alphabets only replace the labels. */
-    static int view[9], content[4];
-    int request[]={*x,*y,*w,*h,flipped,slot_y,ui.cw,ui.ch,1};
+/* Register the band on every frame, including cached key layouts.
+   Flipping moves the keypad without changing either part's size. */
+int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y) {
+    static int view[4];
     pad.n=0;
-    if (!memcmp(view,request,sizeof view)) {
-        *x=content[0]; *y=content[1]; *w=content[2]; *h=content[3];
-        return 1;
-    }
-    view[8]=0;
-    pad.x=*x*ui.cw; pad.w=*w*ui.cw;
-    pad.y=*y*ui.ch; pad.h=*h*ui.ch;
-    /* Fit the 13 by 7 key grid below the content, or beside it for a
-       wide, short pane. Do not move the outer divider. */
+    int left=*x,top=*y,width=*w,height=*h;
     if (slot_y>*y && slot_y<*y+*h) {
-        /* Replace an application's keypad without splitting its editor again. */
-        pad.y=slot_y*ui.ch;
-        pad.h=(*y+*h-slot_y)*ui.ch;
-    } else if (*h>=6 && (pad.w*7<=pad.h*13 || *w<24)) {
-        pad.h/=2;
-        if (flipped) *y+=*h-*h/2;
-        else pad.y+=*h*ui.ch-pad.h;
-        *h/=2;
-    } else if (*w>=24 && *h>=3) {
-        pad.w/=2;
-        if (flipped) *x+=*w-*w/2;
-        else pad.x+=*w*ui.cw-pad.w;
-        *w/=2;
-    } else return 0;
+        /* The calculator already placed its own band above this slot. */
+        top=slot_y;
+        height=*y+*h-slot_y;
+    } else {
+        int stacked=*h>=6 && (*w*ui.cw*7<=*h*ui.ch*13 || *w<24);
+        if (!stacked && (*w<24 || *h<3)) return 0;
+        int first=nc_panel_split(page,1,*x,*y,*w,*h,stacked,stacked?3:12,stacked?2:10,flipped);
+        if (!first) return 0;
+        if (stacked) {
+            height=*h-first-1;
+            if (flipped) *y+=height+1;
+            else top+=first+1;
+            *h=first;
+        } else {
+            width=*w-first-1;
+            if (flipped) *x+=width+1;
+            else left+=first+1;
+            *w=first;
+        }
+    }
+    pad.x=left*ui.cw; pad.w=width*ui.cw;
+    pad.y=top*ui.ch; pad.h=height*ui.ch;
+    int request[]={pad.x,pad.y,pad.w,pad.h};
+    if (!memcmp(view,request,sizeof view)) return 1;
     /* Allow one gap per eleven pixels of key diameter. Try the extra
        three columns at the original key size, then grow into the row
        they free up. Keep sizing independent of gap distribution. */
@@ -101,7 +100,6 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped,int slot_y) {
         pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
     }
     memcpy(view,request,sizeof view);
-    content[0]=*x; content[1]=*y; content[2]=*w; content[3]=*h;
     return 1;
 }
 
@@ -164,18 +162,6 @@ static int nc_key_hit(float x,float y) {
     }
     return -1; /* Inside pane but outside every key. Consume without input. */
 }
-static NcInk nc_face_ink(int role,int light) {
-    if (!light) {
-        if (role==1) return (NcInk){NC_BLACK,NC_CYAN};
-        if (role==4) return (NcInk){NC_BLACK,NC_YELLOW};
-        if (role==6) return (NcInk){NC_BLACK,NC_GRAY};
-        return (NcInk){NC_WHITE,NC_BRIGHT_BLUE};
-    }
-    if (role==1) return (NcInk){0xc9f8ff,0x125170};
-    if (role==4) return (NcInk){0x042039,0x6ce5d2};
-    if (role==6) return (NcInk){0xe7eaff,0x364d86};
-    return (NcInk){0x122c56,0xc4e0fa};
-}
 /* Draw long labels at their final pixel size. Cache by caption length
    and key radius so a repaint never needs to resample a bitmap. */
 typedef struct { void *font; int r,cw,ch; } NcLabelFont;
@@ -232,7 +218,7 @@ static void nc_draw_keys(int light) {
         const NcFace *b=&pad.face[i];
         if (b->x-r<pad.x || b->x+r>=pad.x+pad.w || b->y-r<pad.y || b->y+r>=pad.y+pad.h ||
             b->x-r<0 || b->x+r>=ui.px || b->y-r<0 || b->y+r>=ui.py) continue;
-        NcInk ink=nc_face_ink(b->role,light);
+        NcInk ink=nc_button_ink(b->role,light);
         unsigned bg=nc_pixel(ink.bg);
         /* Exactly the same disk as the hit test, including the outer pixels. */
         for (int y=-r;y<=r;++y) {

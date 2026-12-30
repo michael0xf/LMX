@@ -3,73 +3,33 @@ include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<string.h>"
 
-# The values and all eight experiments belong to the application. The SDL
-# port draws lines and dots and caches the result between changes.
+include: "<port_eval.h>"
+
+# Math owns the graph and explanation. The source, tabs, selection, search,
+# debugger and all text input belong to the very same IDE as a regular file.
 NcMath:
-    State:
-        active :int 0
+    import: @layout
+    Info:
         demo :int 0
-        running :int 0
-        row :int 0
+        menu :int 0
+        choice :int 0
+        pending :int 0
+        changed :int 0
         dirty :int 1
+        version :longlong -1
         a :double 0.0
         b :double 0.0
         oldA :double 0.0
         oldB :double 0.0
         history :int 0
         overlay :int 0
-        editing :int 0
-        input :@char 0
-        error :int 0
+        problem :int 0
+        left :int 0
+        top :int 0
+        width :int 0
+        height :int 0
+        graph :int 0
     ---
-    app:
-        return: int
-        open:
-            State\input := (cast: (@char) c.calloc(32U 1U))
-            if: State\input = 0
-                return: 1
-            NcChild\State\graphic := NcWindow.side\get(NcWindow\State\side)
-            State\active := 1
-            State\running := 0
-            return: app\reset()
-        close:
-            c.nc_math_close()
-            c.free(State\input)
-            State\input := 0
-            NcChild\State\graphic := 0
-            State\active := 0
-            return: 1
-        reset:
-            State\history := 0
-            State\overlay := 0
-            State\editing := 0
-            State\error := 0
-            State\row := 0
-            State\dirty := 1
-            State\a := 0.0
-            State\b := 0.0
-            if: State\demo = 1
-                State\a := 2.01
-                State\b := 0.004
-            if: State\demo = 2
-                State\a := 28.0
-                State\b := 10.0
-            if: State\demo = 3
-                State\a := 137.50776
-                State\b := 1200.0
-            if: State\demo = 4
-                State\a := -1.4
-                State\b := 1.6
-            if: State\demo = 5
-                State\a := 2.8
-                State\b := 4.0
-            if: State\demo = 6
-                State\a := 4.0
-                State\b := 0.969
-            if: State\demo = 7
-                State\a := 5.0
-                State\b := 8.0
-            return: 1
     label:
         i :int
         return: @char
@@ -121,22 +81,46 @@ NcMath:
             if: i = 6
                 return: "q"
             return: "n"
-        formula:
+        # Each program computes a sample of the displayed experiment.
+        # The first two bindings also drive the native high-density plot.
+        source:
             if: i = 0
-                return: "y = (x - h)² + k"
+                return: "h :double 0.0\nk :double 0.0\nx :double 2.0\ny :double (x - h) * (x - h) + k\n"
             if: i = 1
-                return: "x = exp(-γt) sin(3t)    y = exp(-γt) sin(ωt)"
+                return: "ω :double 2.01\nγ :double 0.004\nt :double 1.0\nr :double 0.94 * c.exp(-γ * t)\nx :double r * c.sin(3.0 * t)\ny :double r * c.sin(ω * t)\n"
             if: i = 2
-                return: "dx = σ(y - x)   dy = x(ρ - z) - y   dz = xy - 8z/3"
+                return: "ρ :double 28.0\nσ :double 10.0\nx :double 1.0\ny :double 1.0\nz :double 1.0\ndx :double σ * (y - x)\ndy :double x * (ρ - z) - y\ndz :double x * y - 8.0 * z / 3.0\ny := y + dy * 0.005\n"
             if: i = 3
-                return: "r = √n    φ = n × α"
+                return: "α :double 137.50776\nseeds :double 1200.0\nn :double 8.0\nr :double 0.95 * c.sqrt(n / seeds)\nφ :double n * α * 3.141592653589793 / 180.0\nx :double r * c.cos(φ)\ny :double r * c.sin(φ)\n"
             if: i = 4
-                return: "x' = sin(αy) + cos(αx)    y' = sin(βx) + 0.7 cos(βy)"
+                return: "α :double -1.4\nβ :double 1.6\nx :double 1.0\ny :double 0.7\nnx :double c.sin(α * y) + c.cos(α * x)\ny := c.sin(β * x) + 0.7 * c.cos(β * y)\nx := nx\n"
             if: i = 5
-                return: "x' = r × x × (1 - x)    left ≤ r ≤ right"
+                return: "left :double 2.8\nright :double 4.0\nr :double (left + right) / 2.0\ny :double 0.32\ni :int 0\nwhile: i < 480\n    y := r * y * (1.0 - y)\n    i += 1\n"
             if: i = 6
-                return: "Q = R [*] P    α (°), q"
-            return: "H = u [*: ()] v    z = H[i][j] - H[j][i]"
+                return: "α :double 4.0\nq :double 0.969\nt :double α * 3.141592653589793 / 180.0\na :double q * c.cos(t)\nb :double q * c.sin(t)\nx :double 0.66 * (a - b)\ny :double 0.66 * (a + b)\n"
+            return: "m :double 5.0\nn :double 8.0\nu :double 1.0\nv :double 2.0\na :double c.cos(m * u) * c.cos(n * v)\nb :double c.cos(m * v) * c.cos(n * u)\ny :double a - b\n"
+        explain:
+            if: i = 0
+                return: "Вершина параболы находится в точке (h, k). Задайте h от −5 до 5 и k от −3 до 9. Как провести кривую через точку (2, 0)?"
+            if: i = 1
+                return: "Перо движут два маятника. Меняйте частоту ω от 0 до 12 и затухание γ от 0 до 1. Сравните 2 и 2.01 без затухания."
+            if: i = 2
+                return: "Траектория начинается в точке (1, 1, 1). Измените ρ с 28 на 12. Допустимы ρ от 0 до 60 и положительное σ до 30."
+            if: i = 3
+                return: "Угол α между семенами задаётся в градусах от −360 до 360. Попробуйте 135°. Число семян seeds от 1 до 10 000."
+            if: i = 4
+                return: "Каждая точка задаёт следующую. Оба параметра от −10 до 10. Измените α на 0.01 и проследите за светлыми складками."
+            if: i = 5
+                return: "Задайте границы от 0 до 4. При left 3.82 и right 3.86 видны три ветви. В какой точке они раздваиваются?"
+            if: i = 6
+                return: "96 квадратов. Угол α от −180° до 180°, масштаб q от 0.5 до 1. Что изменится при смене знака угла?"
+            return: "Числа полуволн m и n должны быть разными целыми от 1 до 16. Когда светятся обе диагонали пластины?"
+    program:
+        demo :int
+        buffer :@char
+        return: int
+        write:
+            return: c.snprintf(buffer 1024U "%sout :[80]char\nc.snprintf(@out[0] 80U \"%%.9g\" y)\nc.puts(@out[0])\n" label\source(demo))
     plot:
         a :double
         b :double
@@ -181,9 +165,13 @@ NcMath:
             i :int 1
             while: i <= 20000
                 t :double (cast: (double) i) * 0.01
-                length :double 0.94 * c.exp(0.0 - γ * t)
-                nx :double length * c.sin(3.0 * t)
-                ny :double length * c.sin(ω * t)
+                # Keep the unary calls typed like the editable programs.
+                # The IDE interpreter shares the native signatures used here.
+                fade :double c.exp(0.0 - γ * t)
+                nx :double c.sin(3.0 * t)
+                ny :double c.sin(ω * t)
+                nx := nx * (0.94 * fade)
+                ny := ny * (0.94 * fade)
                 c.nc_math_line(x y nx ny 0x68E5CE)
                 x := nx
                 y := ny
@@ -220,7 +208,8 @@ NcMath:
             size :int (cast: (int) (340.0 / c.sqrt(b)))
             while: i <= count
                 n :double (cast: (double) i)
-                radius :double 0.95 * c.sqrt(n / b)
+                radius :double c.sqrt(n / b)
+                radius := radius * 0.95
                 φ :double n * α
                 ink :int 0xFFC852
                 if: radius < 0.62
@@ -318,226 +307,379 @@ NcMath:
                     c.nc_math_dot((0.006 * i - 0.96) (0.006 * j - 0.96) 3 ink)
                     j += 1
                 i += 1
+    picture:
+        demo :int
+        a :double
+        b :double
+        old :int
         draw:
-            if: State\demo = 0
+            if: demo = 0
                 plot\curve(a b old)
-            if: State\demo = 1
+            if: demo = 1
                 plot\harmonograph(a b old)
-            if: State\demo = 2
+            if: demo = 2
                 plot\lorenz(a b old)
-            if: State\demo = 3
+            if: demo = 3
                 plot\sunflower(a b old)
-            if: State\demo = 4
+            if: demo = 4
                 plot\clifford(a b old)
-            if: State\demo = 5
+            if: demo = 5
                 plot\bifurcation(a b old)
-            if: State\demo = 6
+            if: demo = 6
                 plot\spiral(a b old)
-            if: State\demo = 7
+            if: demo = 7
                 plot\chladni(a b old)
     parameter:
+        demo :int
         a :double
         b :double
         return: int
         valid:
-            if: State\demo = 0
+            if: demo = 0
                 return: a >= -5.0 && a <= 5.0 && b >= -3.0 && b <= 9.0
-            if: State\demo = 1
+            if: demo = 1
                 return: a >= 0.0 && a <= 12.0 && b >= 0.0 && b <= 1.0
-            if: State\demo = 2
+            if: demo = 2
                 return: a >= 0.0 && a <= 60.0 && b > 0.0 && b <= 30.0
-            if: State\demo = 3
+            if: demo = 3
                 return: a >= -360.0 && a <= 360.0 && b >= 1.0 && b <= 10000.0 && c.floor(b) = b
-            if: State\demo = 4
+            if: demo = 4
                 return: a >= -10.0 && a <= 10.0 && b >= -10.0 && b <= 10.0
-            if: State\demo = 5
+            if: demo = 5
                 return: a >= 0.0 && a < b && b <= 4.0
-            if: State\demo = 6
+            if: demo = 6
                 return: a >= -180.0 && a <= 180.0 && b >= 0.5 && b <= 1.0
             return: a >= 1.0 && a <= 16.0 && b >= 1.0 && b <= 16.0 && c.floor(a) = a && c.floor(b) = b && a != b
-        set:
-            if: parameter\valid(a b) = 0
-                State\error := 1
-                return: 1
-            if: State\a != a || State\b != b
-                State\history := 1
-                State\oldA := State\a
-                State\oldB := State\b
-                State\a := a
-                State\b := b
-                State\dirty := 1
-            State\editing := 0
-            State\error := 0
-            return: 1
-    adjust:
-        direction :double
-        return: int
-        move:
-            step :double 1.0
-            if: State\demo = 1 || State\demo = 4 || State\demo = 5
-                step := 0.01
-            if: (State\demo = 1 || State\demo = 6) && State\row
-                step := 0.001
-            if: State\demo = 3 && State\row = 0
-                step := 0.1
-            if: State\demo = 7 && c.fabs(State\a - State\b) = 1.0
-                if: (State\row && State\b + direction = State\a) || (State\row = 0 && State\a + direction = State\b)
-                    step := 2.0
-            if: State\row
-                return: parameter\set(State\a (c.round((State\b + step * direction) * 1000000.0) / 1000000.0))
-            return: parameter\set((c.round((State\a + step * direction) * 1000000.0) / 1000000.0) State\b)
-    input:
-        k :int
+    # Only the two numeric bindings are live. Running the complete sample
+    # (including output or user-added statements) is an explicit IDE action.
+    bindings:
+        info :@Info
+        text :@char
+        vars :@c.NcVars
         return: int
         read:
-            text :@char State\input
-            n :size_t c.strlen(text)
-            if: k = 27
-                State\editing := 0
-            if: k = 8 && n > 0U
-                text[n - 1U] := 0
-            if: k = 21
-                text[0] := 0
-            if: k = 2000 && n < 14U
-                key :@char NcConsole\text\key()
-                ch :char key[0]
-                if: ch = ','
-                    ch := '.'
-                if: (ch >= '0' && ch <= '9') || ch = '.' || ch = '-'
-                    text[n] := ch
-                    text[n + 1U] := 0
-            if: k = 13
-                end :@char 0
-                value :double c.strtod(text @end)
-                if: end = text || end[0] != 0
-                    State\error := 1
-                    return: 1
-                if: State\row
-                    return: parameter\set(State\a value)
-                return: parameter\set(value State\b)
+            out :[4096]char
+            count :int 0
+            while: text != 0 && count < 2
+                next :@char c.strchr(text 10)
+                if: next != 0
+                    next[0] := 0
+                    next += 1
+                end :@char c.strchr(text 13)
+                if: end != 0
+                    end[0] := 0
+                if: text[0] != 0 && text[0] != '#'
+                    if: c.nc_eval_candidate(text) = 0 || NcEval.line\eval(vars text @out[0])
+                        return: 1
+                    count += 1
+                text := next
+            # Identify the model from the two names, including after Undo.
+            demo :int 0
+            while: demo < 8
+                first :@char c.nc_var_value(vars label\first(demo))
+                second :@char c.nc_var_value(vars label\second(demo))
+                if: first != 0 && second != 0
+                    a :double c.strtod(first 0)
+                    b :double c.strtod(second 0)
+                    if: parameter\valid(demo a b) = 0
+                        return: 2
+                    if: demo != info\demo
+                        info\overlay := 0
+                        info\history := 0
+                        info\demo := demo
+                        info\dirty := 1
+                    else:
+                        if: info\a != a || info\b != b
+                            info\history := info\version >= 0
+                            info\oldA := info\a
+                            info\oldB := info\b
+                            info\dirty := 1
+                    info\a := a
+                    info\b := b
+                    return: 0
+                demo += 1
+            return: 1
+    model:
+        info :@Info
+        return: int
+        update:
+            if: info\version = CmdText\Changes\version
+                return: 0
+            info\problem := 1
+            info\changed := 1
+            if: CmdText\progress\size() <= 65536
+                text :@char CmdText\snapshot\read(0)
+                if: text != 0
+                    vars :@c.NcVars c.nc_var_scratch()
+                    if: vars != 0
+                        original :[1024]char
+                        copy :@char c.strdup(text)
+                        if: copy != 0
+                            info\problem := bindings\read(info copy vars)
+                            c.free(copy)
+                        program\write(info\demo @original[0])
+                        info\changed := c.strcmp(text @original[0]) != 0
+                        c.free(vars)
+                    c.free(text)
+            info\version := CmdText\Changes\version
+            return: 1
+    app:
+        p :@NcWindow.Page
+        return: int
+        open:
+            info :@Info (merge(@Info ()))
+            text :[1024]char
+            program\write(0 @text[0])
+            if: info != 0 && NcStudio.document\open(p "Math.lmx" @text[0])
+                p\mathSheet := info
+            return: 1
+        close:
+            if: p\mathSheet != 0
+                p\mathSheet := 0
+                c.nc_math_close()
+            return: 1
+    example:
+        p :@NcWindow.Page
+        info :@Info
+        demo :int
+        return: int
+        load:
+            if: info\menu && CmdText.view\dirty() && info\changed
+                info\pending := demo + 1
+                info\menu := 0
+                return: 1
+            text :[1024]char
+            program\write(demo @text[0])
+            if: NcStudio.source\replace(p @text[0])
+                # A built-in sample is the baseline for a new scratch tab.
+                # If the tab already has a file, keep the normal save prompt.
+                if: CmdText\State\source = 0
+                    CmdText\State\dirty := 0
+                info\version := -1
+                info\demo := demo
+                info\history := 0
+                info\overlay := 0
+                info\dirty := 1
+                info\menu := 0
+            return: 1
+    graph:
+        info :@Info
+        x :int
+        y :int
+        w :int
+        h :int
+        draw:
+            NcConsole.line\put(y x w 6 label\name(info\demo))
+            redraw :int c.nc_math_region(x (y + 1) w (h - 1) info\dirty)
+            if: redraw < 0
+                NcConsole.line\put(y + 1 x w 5 "Нет памяти для графика")
+            if: redraw > 0
+                picture\draw(info\demo info\a info\b 0)
+                if: info\demo = 0 && info\overlay && info\history
+                    plot\curve(info\oldA info\oldB 1)
+                info\dirty := 0
+    button:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        w :int
+        text :@char
+        selected :int
+        mx :int
+        my :int
+        return: int
+        place:
+            ink :int 34
+            if: mx < 0
+                NcConsole\Region\page := p
+                if: NcChild.button\register(x y w ink text) = 4 || selected
+                    ink := 134
+                NcConsole\Region\page := 0
+            return: NcControls.pill\place(x y w 1 ink text mx my)
+    # Draw and hit-test the same controls. Shrinking the explanation pane
+    # scrolls the menu to keep the keyboard selection in view.
+    bottom:
+        p :@NcWindow.Page
+        info :@Info
+        mx :int
+        my :int
+        return: int
+        place:
+            x :int info\left
+            y :int info\top
+            w :int info\width
+            h :int info\height
+            if: h < 1
+                return: 0
+            editing :int NcStudio.sheet\active(p) && NcIde\State\prompt = 0
+            if: editing && info\pending
+                if: mx < 0
+                    NcConsole.line\put(y x w 3 "Заменить несохранённый текст?")
+                    NcConsole.line\put(y + 1 x w 0 label\name(info\pending - 1))
+                if: button\place(p x (y + 2) (w / 2) "Заменить" 0 mx my)
+                    return: 13
+                if: button\place(p (x + w / 2) (y + 2) (w - w / 2) "Esc Отмена" 0 mx my)
+                    return: 27
+                return: 0
+            compare :int info\graph && info\demo = 0 && info\history && info\menu = 0
+            reset :int info\changed && info\menu = 0
+            n :int 1 + compare + reset
+            text :@char "F11 Примеры"
+            if: w / n < 12
+                text := "Примеры"
+            if: editing
+                if: button\place(p x y (w / n) text info\menu mx my)
+                    return: 1011
+            else:
+                info\menu := 0
+                y -= 1
+                h += 1
+            if: editing && reset
+                text := "F12 Сначала"
+                if: w / n < 12
+                    text := "Сначала"
+                if: button\place(p (x + w / n) y (2 * w / n - w / n) text 0 mx my)
+                    return: 1012
+            if: editing && compare
+                text := "Сравнить"
+                if: info\overlay
+                    text := "Скрыть"
+                if: button\place(p (x + w * (n - 1) / n) y (w - w * (n - 1) / n) text info\overlay mx my)
+                    return: 1013
+            if: info\menu
+                cols :int 1
+                if: w >= 44
+                    cols := 2
+                rows :int 8 / cols
+                first :int 0
+                if: h - 1 < rows
+                    first := info\choice % rows - h + 2
+                    if: first < 0
+                        first := 0
+                i :int 0
+                while: i < 8
+                    row :int i % rows - first
+                    if: row >= 0 && row < h - 1
+                        at :int x + (i / rows) * (w / cols)
+                        if: button\place(p at (y + 1 + row) (w / cols) label\name(i) (i = info\choice) mx my)
+                            return: i + 1
+                    i += 1
+                return: 0
+            if: mx >= 0 || h < 2
+                return: 0
+            demo :int info\demo
+            line :[256]char
+            c.snprintf(@line[0] 256U "%s   %s := %.10g   %s := %.10g" label\name(demo) label\first(demo) info\a label\second(demo) info\b)
+            NcConsole.line\put(y + 1 x w 6 @line[0])
+            if: h >= 3
+                if: info\problem = 1
+                    c.snprintf(@line[0] 256U "Проверьте первые строки с %s и %s" label\first(demo) label\second(demo))
+                    NcConsole.line\put(y + 2 x w 5 @line[0])
+                else:
+                    if: info\problem = 2
+                        NcConsole.line\put(y + 2 x w 5 "Значения вне диапазона")
+                    else:
+                        if: demo = 0
+                            value :double (2.0 - info\a) * (2.0 - info\a) + info\b
+                            c.snprintf(@line[0] 80U "y(2)  # %.9g" value)
+                            NcConsole.line\put(y + 2 x w 3 @line[0])
+                        else:
+                            NcConsole.line\put(y + 2 x w 3 "F9  Вычислить пример")
+            if: h >= 4
+                lines :int NcControls.paragraph\draw(label\explain(demo) x (y + 3) w (h - 3) 3)
+                if: lines < h - 3
+                    NcControls.paragraph\draw("Меняйте параметры в первых двух строках IDE." x (y + 3 + lines) w (h - 3 - lines) 0)
+            return: 0
+    sheet:
+        p :@NcWindow.Page
+        return: int
+        draw:
+            info :@Info (cast: (@Info) p\mathSheet)
+            studio :@NcStudio.Local (cast: (@NcStudio.Local) p\studio)
+            if: info = 0 || studio = 0 || studio\sheet != NcIde\State\files
+                return: NcStudio.editor\draw(p p\x p\y p\w p\h)
+            if: NcStudio.sheet\active(p)
+                model\update(info)
+            w :int p\w
+            info\graph := 0
+            if: NcWindow\State\full
+                left :int NcControls.split\place(p 4 p\x p\y w p\h 0 24 12)
+                if: left > 0
+                    graph\draw(info (p\x + left + 1) p\y (w - left - 1) p\h)
+                    info\graph := 1
+                    w := left
+            if: info\graph = 0
+                c.nc_math_close()
+            h :int NcControls.split\place(p 3 p\x p\y w p\h 1 4 3)
+            info\height := 0
+            if: h = 0
+                return: NcStudio.editor\draw(p p\x p\y w p\h)
+            info\left := p\x
+            info\top := p\y + h + 1
+            info\width := w
+            info\height := p\h - h - 1
+            NcStudio.editor\draw(p p\x p\y w h)
+            bottom\place(p info -1 -1)
             return: 1
     key:
+        p :@NcWindow.Page
         k :int
         return: int
         press:
-            State\error := 0
-            if: k = 1010
-                return: app\close()
-            if: State\editing
-                return: input\read(k)
-            if: k = 27
-                if: State\running = 0
-                    return: app\close()
-                State\running := 0
-                return: 1
-            if: State\running = 0
-                if: k = 1101 || k = 1203
-                    State\demo := (State\demo + 7) % 8
-                    return: app\reset()
-                if: k = 1102 || k = 1204
-                    State\demo := (State\demo + 1) % 8
-                    return: app\reset()
-                if: k = 2000
-                    s :@char NcConsole\text\key()
-                    if: s[0] >= '1' && s[0] <= '8'
-                        State\demo := s[0] - '1'
-                        app\reset()
-                        k := 13
-                if: k = 1202 && NcConsole\device\mouseX() < 23
-                    row :int NcConsole\device\mouseY() - 1
-                    if: row >= 0 && row < 8
-                        State\demo := row
-                        app\reset()
-                        k := 13
-                if: k = 13
-                    State\running := 1
-                return: 1
-            if: k >= 1202 && k <= 1204 && NcConsole\device\mouseX() < 23
-                hit :int NcConsole\device\mouseY() - 3
-                if: hit >= 0 && hit < 2
-                    State\row := hit
+            info :@Info (cast: (@Info) p\mathSheet)
+            if: info = 0 || NcStudio.sheet\active(p) = 0 || NcIde\State\prompt
+                return: 0
+            if: k >= 1202 && k <= 1204
+                x :int NcConsole\Screen\mouseX
+                y :int NcConsole\Screen\mouseY
+                if: x < info\left || x >= info\left + info\width || y < info\top || y >= info\top + info\height
                     if: k = 1202
-                        k := 13
-                if: hit = 3 && k = 1202
-                    k := 1002
-                if: hit = 4 && k = 1202
-                    k := 1003
-            if: k = 1002
-                return: app\reset()
-            if: k = 1003 && State\demo = 0
-                State\overlay := 1 - State\overlay
-                State\dirty := 1
-            if: k = 26 && State\history
-                return: parameter\set(State\oldA State\oldB)
-            if: k = 1101 || k = 1102 || k = 9 || k = 1111
-                State\row := 1 - State\row
-            if: k = 1107 || k = 1204
-                return: adjust\move(-1.0)
-            if: k = 1108 || k = 1203
-                return: adjust\move(1.0)
-            if: k = 13
-                State\editing := 1
-                text :@char State\input
-                text[0] := 0
-            return: 1
-    field:
-        i :int
-        name :@char
-        value :double
-        draw:
-            line :[128]char
-            selected :int State\row = i
-            c.snprintf(@line[0] 128U " %s := %.10g" name value)
-            if: selected && State\editing
-                c.snprintf(@line[0] 128U " %s := %s_" name State\input)
-            selected := NcChild.button\register(NcConsole\Region\x (NcConsole\Region\y + 3 + i) 23 selected @line[0])
-            NcConsole\line\put(3 + i 0 23 selected @line[0])
-    screen:
-        w :int
-        h :int
-        return: int
-        draw:
-            if: w < 40 || h < 11
-                c.nc_math_close()
-                NcConsole\line\put(0 0 w 5 "LMX Math   Увеличьте окно   Esc")
-                NcConsole\cursor\finish(-1 0)
+                        info\menu := 0
+                        info\pending := 0
+                    return: 0
+                if: k = 1202
+                    k := bottom\place(p info x y)
+                    if: k >= 1 && k <= 8
+                        return: example\load(p info (k - 1))
+                    if: k = 0
+                        return: 1
+                if: (k = 1203 || k = 1204) && info\menu = 0
+                    return: 1
+            if: info\pending
+                exampleId :int info\pending - 1
+                info\pending := 0
+                if: k = 13
+                    return: example\load(p info exampleId)
+                if: k = 27
+                    return: 1
+            if: k = 1011 && info\height > 0
+                info\menu := 1 - info\menu
+                info\choice := info\demo
                 return: 1
-            demo :int State\demo
-            NcConsole\line\put(0 0 w 6 " LMX Math    Демонстрации")
-            hint :@char " ↑ ↓ Выбрать   Enter Открыть   Esc Закрыть"
-            if: State\running = 0
-                i :int 0
-                while: i < 8
-                    role :int NcChild.button\register(NcConsole\Region\x (NcConsole\Region\y + i + 1) 23 (i = demo) label\name(i))
-                    NcConsole\line\put(i + 1 0 23 role label\name(i))
-                    i += 1
-            else:
-                NcConsole\line\put(1 0 23 6 label\name(demo))
-                field\draw(0 label\first(demo) State\a)
-                field\draw(1 label\second(demo) State\b)
-                NcConsole\line\put(6 0 23 4 " F2 Сначала")
-                if: demo = 0
-                    NcConsole\line\put(7 0 23 4 " F3 Показать прежний")
-                    if: State\overlay
-                        NcConsole\line\put(7 0 23 4 " F3 Скрыть прежний")
-                    line :[80]char
-                    y :double (2.0 - State\a) * (2.0 - State\a) + State\b
-                    c.snprintf(@line[0] 80U " y(2) # %.8g" y)
-                    NcConsole\line\put(8 0 23 3 @line[0])
-                hint := " ↑ ↓ Выбрать   ← → Изменить   Enter Ввести   Ctrl+Z Отмена   Esc Назад"
-                if: State\editing
-                    hint := " Enter Применить   Esc Отмена"
-            NcConsole\line\put(h - 2 0 w 6 label\formula(demo))
-            if: State\error
-                hint := " Проверьте число и его диапазон. Esc — отмена"
-            NcConsole\line\put(h - 1 0 w 4 hint)
-            redraw :int c.nc_math_begin(NcConsole\Region\x NcConsole\Region\y w h 23 State\dirty)
-            if: redraw < 0
-                NcConsole\line\put(2 24 (w - 24) 5 "Нет памяти для графика")
-            if: redraw > 0
-                plot\draw(State\a State\b 0)
-                if: State\demo = 0 && State\overlay && State\history
-                    plot\curve(State\oldA State\oldB 1)
-                State\dirty := 0
-            NcConsole\cursor\finish(-1 0)
-            return: 1
+            if: info\menu && info\height > 0
+                if: k >= 1001 && k <= 1010
+                    info\menu := 0
+                    return: 0
+                if: k = 27
+                    info\menu := 0
+                    return: 1
+                if: k = 13
+                    return: example\load(p info info\choice)
+                if: k = 1101 || k = 1203 || k = 1111
+                    info\choice := (info\choice + 7) % 8
+                if: k = 1102 || k = 1204 || k = 9
+                    info\choice := (info\choice + 1) % 8
+                if: k = 1107 || k = 1108
+                    info\choice := (info\choice + 4) % 8
+                if: k = 2000
+                    key :@char NcConsole.text\key()
+                    if: key[0] >= '1' && key[0] <= '8'
+                        return: example\load(p info (key[0] - '1'))
+                return: 1
+            if: k = 1012 && info\changed
+                return: example\load(p info info\demo)
+            if: k = 1013 && info\demo = 0 && info\history
+                info\overlay := 1 - info\overlay
+                info\dirty := 1
+                return: 1
+            return: 0

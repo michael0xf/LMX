@@ -223,22 +223,16 @@ enum {
     NC_GRAY=0xaaaaaa, NC_BRIGHT_BLUE=0x5555ff, NC_BRIGHT_CYAN=0x55ffff,
     NC_YELLOW=0xffff55, NC_WHITE=0xffffff
 };
+/* All action surfaces use the Commander palette. The role retains a
+   button's function, including emphasis and keyboard focus. */
+static inline NcInk nc_button_ink(int role,int light) {
+    if (role==4 || role==39) return (NcInk){NC_BLACK,NC_YELLOW};
+    if (light) return (NcInk){0x122c56,0xc4e0fa};
+    return (NcInk){NC_BLACK,role==30 || role==31 || role==38 ? NC_BRIGHT_CYAN : NC_CYAN};
+}
 static NcInk nc_ink(int role,int light) {
-    /* ClearShell.java ShellButton pairs, also used by mixa_buttons.
-       An opaque cell has no wallpaper. Keep the original RGB channels. */
-    static const NcInk control[]={
-        {0x001000,0x80ff80}, /* 30 green */
-        {0x001010,0x40ffc0}, /* 31 alternate green */
-        {0x001000,0xffffc0}, /* 32 arrows */
-        {0x301800,0xffc000}, /* 33 editing */
-        {0x000060,0x40ffff}, /* 34 functions */
-        {0x200000,0xff8080}, /* 35 clear */
-        {0x000000,0x808080}, /* 36 disabled */
-        {0xffffff,0x000000}, /* 37 EditText */
-        {0x101000,0xffc080}, /* 38 constants */
-        {0xffff40,0x000060}  /* 39 selection */
-    };
-    if (role>=30 && role<40) return control[role-30];
+    if (role==37) return (NcInk){NC_WHITE,NC_BLUE};
+    if (role>=30 && role<40) return nc_button_ink(role,light);
     /* Source roles are assigned by NcWindow.palette in window.lm2.
        Keep these in sync with the .lmx-token-* rules in html/viewer.css. */
     static const unsigned source[]={
@@ -282,7 +276,8 @@ static NcInk nc_ink(int role,int light) {
 #include "gui/port_vterm.h"
 #include "gui/port_sdl.h"
 #else
-#define nc_panel_grid(stacked,edge) ((void)0)
+#define nc_panel_grid(stacked,edge,reclaimed) ((void)0)
+#define nc_panel_split(page,kind,x,y,w,h,stacked,first,second,flipped) 0
 #define nc_panel_grip(shown,focused,dragging) ((void)0)
 #include <time.h>
 static inline int nc_panel_press(int x,int y) {

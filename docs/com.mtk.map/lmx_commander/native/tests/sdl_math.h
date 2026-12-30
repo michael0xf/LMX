@@ -10,97 +10,89 @@ static unsigned nc_test_math_plot(void) {
     }
     return sum;
 }
+static int nc_test_math_divider(int kind) {
+    for (int i=NC_OUTER+kind;i<NC_TRACKS;i+=NC_SPLITS)
+        if (ui.tracks[i].visible) return ui.tracks[i].first;
+    return 0;
+}
 static void nc_test_math(void) {
     static int phase;
     static unsigned preview[8];
-    SDL_Event e={0};
+    static const char *const sample[]={
+        "h :double 0.0","ω :double 2.01","ρ :double 28.0","α :double 137.50776",
+        "α :double -1.4","left :double 2.8","α :double 4.0","m :double 5.0"
+    };
     switch (phase) {
     case 0:
-        e.type=SDL_EVENT_KEY_DOWN; e.key.scancode=SDL_SCANCODE_Y; e.key.mod=SDL_KMOD_ALT;
-        nc_test_assert(SDL_PushEvent(&e),"Math Alt+Y");
+        nc_test_text("application: \"MATH\"");
         nc_test_key(SDLK_RETURN,0);
         break;
     case 1:
-        nc_test_assert(nc_test_has("LMX Math"),"Apps Math");
-        for (int i=0;i<5;i++) nc_test_key(SDLK_DOWN,0);
-        nc_test_key(SDLK_RETURN,0);
-        break;
-    case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
-        nc_test_assert(nc_test_has("Демонстрации"),"Math menu");
-        preview[phase-2]=nc_test_math_plot();
-        for (int i=0;i<phase-2;i++)
-            nc_test_assert(preview[i]!=preview[phase-2],"eight distinct previews");
-        nc_test_key(SDLK_DOWN,0);
-        break;
-    case 10:
-        nc_test_key(SDLK_RETURN,0);
-        nc_test_key(SDLK_RIGHT,0);
+        if (!nc_test_has("Math.lmx")) return;
+        nc_test_assert(!nc_plot && nc_test_has("Примеры") && nc_test_has(sample[0]) &&
+                       nc_test_math_divider(3)>0 && !nc_test_math_divider(4),
+                       "Half-size Math contains the editor and notes only");
         nc_test_key(SDLK_F3,0);
         break;
+    case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: {
+        int i=phase-2;
+        nc_test_assert(nc_test_has(sample[i]) && !nc_test_has("Проверьте") &&
+                       !nc_test_has("вне диапазона"),"Math IDE source and parameters");
+        preview[i]=nc_test_math_plot();
+        for (int j=0;j<i;j++)
+            nc_test_assert(preview[i]!=preview[j],"Eight distinct Math plots");
+        nc_test_key(SDLK_F11,0);
+        static const char *const next[]={"2","3","4","5","6","7","8","1"};
+        nc_test_text(next[i]);
+        break;
+    }
+    case 10:
+        nc_test_assert(nc_test_math_plot()==preview[0] && nc_test_has("y(2)  # 4"),
+                       "Menu selection restores the parabola");
+        nc_test_key(SDLK_END,0);
+        nc_test_key(SDLK_BACKSPACE,0);
+        nc_test_key(SDLK_BACKSPACE,0);
+        nc_test_key(SDLK_BACKSPACE,0);
+        nc_test_text("1");
+        break;
     case 11:
-        nc_test_assert(nc_test_has("y(2) = 1") && nc_test_has("Скрыть прежний") &&
-                       nc_test_math_plot()!=preview[0],"Math parabola and previous curve");
-        nc_test_key(SDLK_RIGHT,0);
+        nc_test_assert(nc_test_has("y(2)  # 1") && nc_test_has("Сравнить") &&
+                       nc_test_math_plot()!=preview[0],"Edit in IDE updates the plot");
+        nc_test_key(SDLK_F12,0);
         break;
     case 12:
-        nc_test_assert(nc_test_has("y(2) = 0") && nc_test_has("h = 2"),"Math tangent");
-        e.type=SDL_EVENT_KEY_DOWN; e.key.scancode=SDL_SCANCODE_Z; e.key.mod=SDL_KMOD_CTRL;
-        nc_test_assert(SDL_PushEvent(&e),"Math undo");
-        nc_test_key(SDLK_DOWN,0);
-        nc_test_key(SDLK_LEFT,0);
+        nc_test_assert(nc_test_math_plot()==preview[0] && !nc_test_has("Сравнить") &&
+                       !nc_test_has("Сначала"),"Only active Math actions remain");
+        nc_test_inner(3,8,NC_GRIP_DRAG);
         break;
     case 13:
-        nc_test_assert(nc_test_has("y(2) = 0") && nc_test_has("k = -1") &&
-                       nc_test_has("h = 1"),"Math second parabola");
-        nc_test_key(SDLK_ESCAPE,0);
-        nc_test_text("4");
-        nc_test_key(SDLK_RETURN,0);
-        nc_test_text("135,1");
-        nc_test_key(SDLK_RETURN,0);
+        nc_test_assert(nc_test_math_divider(3)==8 && nc_test_has("Примеры") &&
+                       nc_test_math_plot()==preview[0],
+                       "Moving notes divider does not resize plot");
+        nc_test_inner(4,30,NC_GRIP_DRAG);
         break;
     case 14:
-        nc_test_assert(nc_test_has("α = 135.1") && nc_test_math_plot()!=preview[3],
-                       "Math sunflower numeric input");
-        nc_test_key(SDLK_F2,0);
+        nc_test_assert(nc_test_math_divider(4)==30 && nc_plot_dst.x>=31*ui.cw &&
+                       nc_test_has(sample[0]),"Resize Math graph");
+        nc_test_key(SDLK_F5,0);
         break;
     case 15:
-        nc_test_assert(nc_test_has("α = 137.50776") && nc_test_math_plot()==preview[3],
-                       "Math restore sunflower");
-        nc_test_key(SDLK_ESCAPE,0);
-        nc_test_text("7");
-        nc_test_key(SDLK_RETURN,0);
-        nc_test_text("0");
-        nc_test_key(SDLK_RETURN,0);
+        nc_test_assert(nc_test_has("Syntax OK") && nc_test_has("Парабола") &&
+                       !nc_test_has("Примеры") && nc_plot,"IDE syntax check keeps the graph");
+        nc_test_key(SDLK_F4,0);
         break;
     case 16:
-        nc_test_assert(nc_test_has("α = 0") && nc_test_has("q = 0.969") &&
-                       nc_test_math_plot()!=preview[6],"Math nested squares");
-        nc_test_key(SDLK_F2,0);
+        nc_test_key(SDLK_F3,0);
         break;
     case 17:
-        nc_test_assert(nc_test_math_plot()==preview[6],"Math restore spiral");
+        nc_test_assert(!nc_plot && nc_test_has("Примеры") && nc_test_has(sample[0]) &&
+                       nc_test_math_divider(3)>0 && !nc_test_math_divider(4),
+                       "Collapse hides the plot only");
         nc_test_key(SDLK_ESCAPE,0);
-        nc_test_text("8");
-        nc_test_key(SDLK_RIGHT,0);
         break;
     case 18:
-        nc_test_assert(nc_test_has("m = 6") && nc_test_has("n = 8") &&
-                       nc_test_math_plot()!=preview[7],"Math Chladni modes");
-        nc_test_key(SDLK_RIGHT,0);
-        nc_test_key(SDLK_RIGHT,0);
-        break;
-    case 19:
-        nc_test_assert(nc_test_has("m = 9"),"Math skip equal modes");
-        nc_test_key(SDLK_F2,0);
-        break;
-    case 20:
-        nc_test_assert(nc_test_math_plot()==preview[7],"Math restore plate");
-        nc_test_key(SDLK_ESCAPE,0);
-        nc_test_key(SDLK_ESCAPE,0);
-        break;
-    case 21:
-        nc_test_assert(!nc_plot && !nc_test_has("Демонстрации"),"Math close");
-        puts("PASS Math eight previews, parameters, previous curve, undo, input, reset and close");
+        nc_test_assert(!nc_plot && !nc_test_has("Math.lmx"),"Math close");
+        puts("PASS Math IDE, eight plots, live parameters, reset, dividers and collapse");
         nc_test_key(SDLK_F10,0);
         break;
     default: nc_test_assert(0,"Math did not quit");

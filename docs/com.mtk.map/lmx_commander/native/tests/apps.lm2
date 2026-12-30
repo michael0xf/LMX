@@ -65,8 +65,8 @@ AppsCheck:
             check.screen\step("\033" "Пример.link")
             Panels.expect\that((c.access("ran" c.F_OK) != 0) "Opening a launcher executed it" side)
             check.screen\step("\033" side)
-            check.screen\step("application: \"CALC\"\r" "Eval")
-            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 # 0.30")
+            check.screen\step("application: \"CALC\"\r" "Calculator.lmx")
+            check.screen\step("0.1 + 0.2\r" "0.1 + 0.2 # → 0.30")
             if: save
                 PseudoTerminal.picture\save("calculator.txt")
             check.line\has(0 other)

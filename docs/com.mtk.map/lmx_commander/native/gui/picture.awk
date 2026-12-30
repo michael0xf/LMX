@@ -1,9 +1,17 @@
 # Attach the optional viewer at the existing document lifecycle boundaries.
 # Refuse a partial assembly when a shared method is renamed.
 $0 ~ /^    [a-zA-Z]+:$/ { section=$1 }
+studio && (section=="math:" || section=="mathKey:") && $0 ~ /^        (draw|press|close):$/ { method=$1 }
+studio && (section=="math:" || section=="mathKey:") && $0=="            return: 0" {
+    if (method=="draw:")   { print "            return: NcMath.sheet\\draw(p)"; drawMath++ }
+    if (method=="close:")  { print "            return: NcMath.app\\close(p)"; closeMath++ }
+    if (method=="press:")  { print "            return: NcMath.key\\press(p k)"; pressMath++ }
+    next
+}
+studio { print; next }
 section=="history:" && $1=="remember:" {
     print
-    print "            if: c.nc_picture_active()"
+    print "            if: c.nc_picture_active() && NcStudio\\State\\bound = 0"
     print "                c.nc_picture_close()"
     print "                return: 1"
     closed++
@@ -19,13 +27,13 @@ section=="history:" && $1=="restore:" {
 }
 section=="reader:" && $1=="paint:" {
     print
-    print "            if: c.nc_picture_active()"
+    print "            if: c.nc_picture_active() && NcStudio\\State\\bound = 0"
     print "                return: photograph\\paint(p)"
     painted++
     next
 }
 section=="editing:" && $0=="            if: k = 1004 && State\\editable = 0" {
-    print "            if: c.nc_picture_active()"
+    print "            if: c.nc_picture_active() && NcStudio\\State\\bound = 0"
     print "                return: photoKey\\press(p k)"
     pressed++
 }
@@ -49,8 +57,7 @@ section=="tool:" && $1=="choose:" {
     print "            if: c.strcmp(key \"PAINT\") = 0"
     print "                return: NcPaint.menu\\open(p)"
     print "            if: c.strcmp(key \"MATH\") = 0"
-    print "                listing\\close(p)"
-    print "                return: NcMath.app\\open()"
+    print "                return: NcMath.app\\open(p)"
     choosePaint++
     next
 }
@@ -58,10 +65,7 @@ section=="panel:" && $1=="paint:" {
     print
     print "            if: p = NcChild\\State\\graphic"
     print "                NcChild.inset\\enter(p)"
-    print "                if: c.nc_paint_active()"
-    print "                    NcPaint.screen\\draw(p\\w p\\h)"
-    print "                else:"
-    print "                    NcMath.screen\\draw(p\\w p\\h)"
+    print "                NcPaint.screen\\draw(p\\w p\\h)"
     print "                return: NcChild.inset\\leave(p)"
     drawPaint++
     next
@@ -70,14 +74,12 @@ section=="event:" && $3=="NcKeyPanel\\route\\input(k)" {
     print "            if: NcChild\\State\\graphic = side\\get(State\\side) && State\\popup = 0 && k > 0 && k != 1201 && k != 1521"
     print "                view :@Page side\\get(State\\side)"
     print "                NcChild.inset\\enter(view)"
-    print "                if: c.nc_paint_active()"
-    print "                    NcPaint.key\\press(k)"
-    print "                else:"
-    print "                    NcMath.key\\press(k)"
+    print "                NcPaint.key\\press(k)"
     print "                NcChild.inset\\leave(view)"
     print "                return: 1"
     keyPaint++
 }
-END {if (editImage!=1 || enterPaint!=1 || choosePaint!=1 || drawPaint!=1 || keyPaint!=1) exit 2}
+END {if (studio && (drawMath!=1 || closeMath!=1 || pressMath!=1)) exit 2}
+END {if (!studio && (editImage!=1 || enterPaint!=1 || choosePaint!=1 || drawPaint!=1 || keyPaint!=1)) exit 2}
 { print }
-END { if (opened!=1 || closed!=1 || pressed!=1 || painted!=1) exit 2 }
+END { if (!studio && (opened!=1 || closed!=1 || pressed!=1 || painted!=1)) exit 2 }

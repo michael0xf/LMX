@@ -2,7 +2,7 @@
 #define NC_PORT_KEYBOARD_H
 /* Only the window target builds the keyboard and correction modules. */
 void nc_keyboard_active(int on);
-int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped,int slot_y);
+int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y);
 void nc_keycap(int row,int col,int role,const char *label);
 int nc_key_default(void);
 int nc_key_nav(int layout,int index,int shift,int altgr,char *label);

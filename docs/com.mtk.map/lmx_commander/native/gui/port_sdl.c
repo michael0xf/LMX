@@ -9,6 +9,15 @@
 #include "../port_keyboard.h"
 #include "font.h"
 
+/* Slots 0 and 1 mean no target and the workspace. Each page, including
+   an overlay, may then place its own keyboard, calculator, two Math
+   dividers and a pair of file views. Only visible slots accept input. */
+enum { NC_OUTER=1, NC_SPLITS=5, NC_TRACKS=2+3*NC_SPLITS };
+typedef struct {
+    SDL_Rect box;
+    int visible,stacked,flipped,origin,span,first,low,high,share;
+} NcGrip;
+
 typedef struct {
     SDL_Window *window;
     SDL_Surface *canvas;
@@ -20,7 +29,9 @@ typedef struct {
     int keyboard,restoreKeyboard;
     int select,anchor,extent,editor,press;
     int firstCol,lastCol,firstRow,lastRow;
-    int divider,stacked,panels,grip,focused,drag,hot;
+    int divider,reclaimed,stacked,panels,grip,focused,drag,hot;
+    NcGrip tracks[NC_TRACKS];
+    int held,savedShare;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
 } NcGui;
 static NcGui ui;
@@ -343,8 +354,8 @@ static void nc_caret(const NcFrame *f) {
 #include "key_faces.h"
 static void nc_repaint(void);
 #include "divider.h"
-#include "nav_faces.h"
 #include "pill.h"
+#include "nav_faces.h"
 /* Linear selections span whole intervening rows. Two NC_VT rectangles
    can now share a row or column, so also clip to the anchor's pane. */
 static int nc_same_terminal(const NcFrame *f,int anchor,int i) {
@@ -508,7 +519,8 @@ static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
     int span=1,used=0;
     while (i%f->cols+span<f->cols && !p[span].start && p[span].role==p->role) span++;
     for (int j=0;j<span;j++) if (p[j].len) used=j+p[j].width;
-    nc_fill(x,y,span*ui.cw,ui.ch,nc_pixel(p->role==4?NC_YELLOW:NC_CYAN));
+    NcInk ink=nc_button_ink(p->role,f->light);
+    nc_fill(x,y,span*ui.cw,ui.ch,nc_pixel(ink.bg));
     x+=(span-used)*ui.cw/2;
     int number=y!=0;
     for (int j=0;j<span;j++) {
@@ -517,7 +529,7 @@ static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
         if ((*s<'0' || *s>'9') && !(j==0 && *s=='F')) number=0;
         int left=x+j*ui.cw,width=p[j].width*ui.cw;
         if (number) nc_fill(left,y,width,ui.ch,nc_pixel(NC_BLUE));
-        nc_draw(left,y,width,s,p[j].len,nc_pixel(number?NC_YELLOW:NC_BLACK));
+        nc_draw(left,y,width,s,p[j].len,nc_pixel(number?NC_YELLOW:ink.fg));
     }
     return span;
 }
@@ -738,7 +750,6 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     if (ui.select==2) ui.select=0;
     if ((ctrl && (ui.editor!=2 || shift) && event->scancode==SDL_SCANCODE_V) ||
         (shift && k==SDLK_INSERT) || (meta && event->scancode==SDL_SCANCODE_V)) {
-        if (ui.editor==3) return 22;
         char *text=SDL_GetClipboardText();
         int code=nc_table_clipboard(text);
         if (!code) code=nc_ssh_clipboard(text);
@@ -796,8 +807,8 @@ static int nc_hit(float x,float y,int *col,int *row) {
 void nc_gui_modes(int editor,int panels) {
     ui.editor=editor; ui.panels=panels;
 }
-void nc_panel_grid(int stacked,int edge) {
-    ui.divider=edge; ui.stacked=stacked;
+void nc_panel_grid(int stacked,int edge,int reclaimed) {
+    ui.divider=edge; ui.stacked=stacked; ui.reclaimed=reclaimed;
 }
 static SDL_Cursor *nc_hover_cursor(int x,int y) {
     const NcFrame *f=ui.frame;
@@ -854,6 +865,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_FOCUS_LOST:
         ui.hot=0;
         if (ui.drag) return 1214;
+        if (ui.held) { nc_grip_release(1); return 1219; }
         brush.stroke=brush.pan=0;
         free(ui.editing); ui.editing=NULL;
         ui.press=ui.select=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint();

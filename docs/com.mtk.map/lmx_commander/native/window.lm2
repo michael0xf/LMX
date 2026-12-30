@@ -2,7 +2,6 @@ include: "<port_batch.h>"
 include: "<port_linux.h>"
 include: "<port_directory.h>"
 include: "<lmx_about.h>"
-
 NcWindow:
     import: @layout
     Page:
@@ -58,7 +57,9 @@ NcWindow:
         outerH :int 0
         toolRows :int 0
         padY :int 0
+        splitId :int 2
         toolCount :int 0
+        toolKeys :@int 0
         navMask :int 0
         actionCount :int 0
         actionPositions :@int 0
@@ -71,14 +72,15 @@ NcWindow:
         appCard :int 0
         slot :int 0
         elapsed :int 0
+        studio :@ 0
+        calcSheet :@ 0
+        mathSheet :@ 0
         calcLine :@char 0
         calcVars :@char 0
-        calcResults :@@char 0
         calcRound :int 2
         calcButton :int 0
         calcWalk :int 0
         calcCount :int 0
-        calcClear :int 0
         answer :@char 0
         calcVarsTop :int 0
         calcFile :@char 0
@@ -86,7 +88,7 @@ NcWindow:
         calcFileSuffix :int 0
         calcMessage :@char 0
         calcSuffix :int 0
-        calcError :@char 0
+        calcList :@char 0
         pending :@char 0
         lastRead :@char 0
         lastRow :int 0
@@ -339,6 +341,8 @@ NcWindow:
                 c.free(keys[p\trailCount])
             c.free(keys)
             c.free(p\trailPositions)
+            c.free(p\toolKeys)
+            p\toolKeys := 0
             c.free(p\actionPositions)
             p\actionPositions := 0
             p\trailKeys := 0
@@ -629,6 +633,7 @@ NcWindow:
         create:
             p :@Page (merge(@Page ()))
             p\chatId := index
+            p\splitId := index
             ok :int directory\change(p NcDirectory\side\initial(index))
             if: ok = 0
                 return: 0
@@ -1702,7 +1707,8 @@ NcWindow:
                 if: row >= p\top + visible
                     p\top := row - visible + 1
             i :int 0
-            State\caretY := -1
+            if: selected
+                State\caretY := -1
             while: i < visible
                 n :int p\top + i
                 if: State\editable = 0 && CmdText\line\start(n) >= CmdText\progress\size()
@@ -3366,8 +3372,8 @@ NcWindow:
                 return: NcDatabase.view\paint(p selected)
             if: p\chat
                 return: chat\paint(p)
-            if: p\mode = 14
-                return: NcCalculator.panel\draw(p)
+            if: p\mode = 14 || p\mode = 16
+                return: NcStudio.panel\draw(p)
             if: p\mode = 13
                 NcRemoteTerm.view\paint(p\x p\y p\w p\h (p = side\get(State\side)))
                 return: 1
@@ -3496,21 +3502,27 @@ NcWindow:
         return: int
         draw:
             amount :int 0
-            while: amount < 256 && rows\at(bar amount) != 0
-                amount += 1
+            entries :[256]int
+            index :int 0
+            while: index < 256 && rows\at(bar index) != 0
+                if: NcDesk.bar\allows(bottom index)
+                    entries[amount] := index
+                    amount += 1
+                index += 1
             if: amount = 0
                 return: 0
             line :int 0
             if: bottom
-                line := NcConsole\device\height() - 1 - State\stacked
+                line := NcConsole\device\height() - 1 - State\stacked + NcDesk\State\reclaimed
             cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
             lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
             units :int 2 * cols + lead
             if: bottom && hitX < 0
-                barFill\paint(NcConsole\device\width() (NcConsole\device\height() - 1) State\stacked)
+                barFill\paint(NcConsole\device\width() (NcConsole\device\height() - 1) (cols < amount))
             i :int 0
             buf :[256]char
             while: i < amount
+                item :int entries[i]
                 j :int i % cols
                 y :int line + i / cols
                 width :int NcConsole\device\width()
@@ -3518,24 +3530,26 @@ NcWindow:
                 endX :int barEdge\at(width units lead (i / cols) (j + 1))
                 if: hitX >= 0
                     if: y = hitY && hitX >= x && hitX < endX
-                        return: i + 1
+                        return: item + 1
                 else:
-                    row :@KernelLmx rows\at(bar i)
+                    row :@KernelLmx rows\at(bar item)
                     value :@char label\text(row)
                     if: bottom
                         if: c.nc_app_graphics
-                            c.snprintf(@buf[0] 256U "F%d %s" (i + 1) value)
+                            c.snprintf(@buf[0] 256U "F%d %s" (item + 1) value)
                         else:
                             c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
                         value := @buf[0]
-                        if: i = 2 && State\popup = 0 && State\inputMode = 0 && State\phase = 0 && State\results = 0
+                        if: item = 2 && State\popup = 0 && State\inputMode = 0 && State\phase = 0 && State\results = 0
                             focused :@Page side\get(State\side)
                             if: focused\terminalId != 0 || focused\mode = 13 || focused = State\reader || (focused\chat && focused\chatChoice < 0)
                                 value := sizeKey\label()
                                 if: NcConsole\measure\length(value) > endX - x
                                     value := sizeKey\label() + 3
+                    if: bottom && c.nc_app_graphics = 0 && NcIde\State\owner != 0 && NcIde\State\owner = side\get(State\side)
+                        value := NcIde.button\labelAt(item)
                     role :int 1
-                    if: NcDesk.bar\active(bottom i)
+                    if: NcDesk.bar\active(bottom item)
                         role := 4
                     NcConsole\line\put(y x endX - x role value)
                 i += 1
@@ -3550,6 +3564,7 @@ NcWindow:
             NcQrEditor.focus\update()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
+            NcDesk.gridSize\bars()
             NcDesk.divider\paint()
             if: w < 24 || h < 10
                 if: State\phase = 1
@@ -3606,8 +3621,11 @@ NcWindow:
                     p\outerY := p\y
                     p\outerH := p\h
                     if: (State\popup = 0 || i != State\side) && (State\full = 0 || i = State\side)
+                        if: p\mode = 14 && NcStudio.sheet\pending(p)
+                            NcStudio.document\open(p "Calculator.lmx" p\calcLine)
+                        NcStudio.focus\bind(p)
                         NcDesk.frame\prepare(p)
-                        if: p\mode = 14
+                        if: p\mode = 14 && NcStudio.sheet\active(p)
                             NcControls.keyArea\reserve(p)
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
@@ -3615,6 +3633,7 @@ NcWindow:
                         if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
                         NcDesk.frame\paint(p)
+                        NcStudio.focus\bind(side\get(State\side))
                     i += 1
                 if: State\popup
                     q :@Page (cast: (@Page) State\overlay)
@@ -3682,7 +3701,7 @@ NcWindow:
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
                 return: 1
-            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 6 && focused\mode != 13)
+            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 16 && focused\mode != 6 && focused\mode != 13)
                 NcConsole\cursor\finish(-1 0)
                 return: 1
             if: State\popup = 0 && State\shown && State\inputMode = 0 && focused\mode = 14
@@ -4161,8 +4180,6 @@ NcWindow:
                         return: NcDatabase.mouse\select(p x y)
                     if: p = State\reader || p\chat || p\mode = 13
                         return: 1
-                    if: p\mode = 14
-                        return: NcCalculator.mouse\click(p x y)
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
                         return: 1
@@ -4203,6 +4220,7 @@ NcWindow:
             if: k >= 1215 && k <= 1218
                 k := k - 114 + 4 * (k >= 1217)
             k := NcDesk.route\input(k)
+            NcStudio.focus\bind(side\get(State\side))
             if: k = 0
                 return: 1
             k := NcKeyPanel\route\input(k)
@@ -4314,9 +4332,6 @@ NcWindow:
                     return: chatKey\press(current k)
                 if: k = 1397 && current\mode != 13 && peer\mode != 13 && peer\terminalId = 0
                     return: chatPanel\show(peer current)
-                if: current\mode = 14
-                    if: NcCalculator.key\handle(current k)
-                        return: 1
             if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11 && current\mode <= 13
                 if: NcMachine.keys\press(current k)
                     return: 1
@@ -4400,6 +4415,8 @@ NcWindow:
                 if: NcIde\State\owner = 0
                     return: editing\press(k)
                 if: current = State\reader
+                    if: current\mode = 14 || current\mode = 16
+                        return: NcStudio.key\press(current k)
                     return: NcIde\key\press(current k)
                 if: k = 1010
                     State\side := 1 - State\side
@@ -4595,6 +4612,8 @@ NcWindow:
             NcTree\Scratch\id := @requestId[0]
             NcTree\Scratch\label := @label[0]
             NcTree\Scratch\peers := @peers[0]
+            NcStudio\State\empty := (merge(@(CmdText\State) ()))
+            NcIde\State\empty := (merge(NcStudio\State\empty ()))
             firstPath :@char c.getenv("LMX_LEFT")
             secondPath :@char c.getenv("LMX_RIGHT")
             resume :int (firstPath = 0 || firstPath[0] = 0) && (secondPath = 0 || secondPath[0] = 0)
@@ -4609,6 +4628,7 @@ NcWindow:
                 State\note := "Cannot open local API"
             dirty :int 1
             while: State\quit = 0
+                NcStudio.focus\bind(side\get(State\side))
                 if: dirty
                     painted :int NcMachine.wait\draw()
                     dirty := 0
@@ -4664,7 +4684,7 @@ NcWindow:
                     dirty := event\press(k)
                     # Keyboard, mouse, reader and confirmation dialogs may
                     # all request exit. Check both sheets at one boundary.
-                    if: State\quit && NcTable.exit\guard(k)
+                    if: State\quit && (NcStudio.exit\guard() || NcTable.exit\guard(k))
                         State\quit := 0
                         dirty := 1
                     if: NcSessions\job\remote(State\active) = 0 && State\inputMode != 14
@@ -4733,6 +4753,8 @@ NcWindow:
                     dirty := 1
                 if: NcCorrection\drive\tick()
                     dirty := 1
+                if: NcStudio.panel\tick(left) || NcStudio.panel\tick(right)
+                    dirty := 1
                 if: NcIde\runner\pump()
                     dirty := 1
                 if: playback\tick()
@@ -4766,6 +4788,9 @@ NcWindow:
             c.nc_ssh_discard()
             NcPair.session\close()
             NcKeyPanel\control\close()
+            NcStudio.focus\bind(0)
+            NcStudio.sheet\release(side\get(0))
+            NcStudio.sheet\release(side\get(1))
             while: NcIde\State\owner != 0
                 NcIde\editor\close((cast: (@Page) NcIde\State\owner))
             NcIde\runner\release()

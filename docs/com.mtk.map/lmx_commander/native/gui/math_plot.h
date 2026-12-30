@@ -5,19 +5,21 @@
    LMX demonstrations supply normalized coordinates with positive Y up. */
 static SDL_Surface *nc_plot;
 static SDL_Rect nc_plot_dst;
+static unsigned long long nc_plot_serial;
 
 void nc_math_close(void) {
     if (nc_plot) SDL_DestroySurface(nc_plot);
     nc_plot=NULL;
 }
-int nc_math_begin(int x,int y,int w,int h,int left,int refresh) {
-    int width=(w-left)*ui.cw, height=(h-3)*ui.ch;
+int nc_math_begin(int x,int y,int w,int h,unsigned long long serial,int refresh) {
+    nc_plot_serial=serial;
+    int width=w*ui.cw, height=h*ui.ch;
     int side=width<height?width:height;
     if (side<2 || !ui.canvas) {
         nc_math_close();
         return -1;
     }
-    SDL_Rect dst={(x+left)*ui.cw+(width-side)/2,(y+1)*ui.ch+(height-side)/2,side,side};
+    SDL_Rect dst={x*ui.cw+(width-side)/2,y*ui.ch+(height-side)/2,side,side};
     nc_plot_dst=dst;
     if (!nc_plot || nc_plot->w!=side) {
         nc_math_close();
@@ -30,7 +32,7 @@ int nc_math_begin(int x,int y,int w,int h,int left,int refresh) {
     return 1;
 }
 static void nc_math_blit(void) {
-    if (nc_plot) SDL_BlitSurface(nc_plot,NULL,ui.canvas,&nc_plot_dst);
+    if (nc_plot && ui.frame->serial==nc_plot_serial) SDL_BlitSurface(nc_plot,NULL,ui.canvas,&nc_plot_dst);
 }
 static inline int nc_math_coord(double x) {
     return (int)((x+1.0)*0.5*(nc_plot->w-1)+0.5);

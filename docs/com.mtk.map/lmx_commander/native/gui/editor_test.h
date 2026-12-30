@@ -81,15 +81,31 @@ static void nc_test_shared(void) {
         e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
         nc_test_assert(SDL_PushEvent(&e),"selection release");
     }
-    else if (!strncmp(command,"divider ",8)) {
+    else if (!strcmp(command,"innerbounds")) {
+        FILE *out=fopen("sdl.inner","wb");
+        nc_test_assert(out!=NULL,"divider rectangles");
+        for (int i=NC_OUTER+1;i<NC_TRACKS;i++) {
+            const NcGrip *g=&ui.tracks[i];
+            if (g->visible)
+                fprintf(out,"%d %d %d %d %d %d %d %d\n",(i-NC_OUTER-1)%NC_SPLITS+1,g->stacked,
+                    g->first,g->span,g->box.x/ui.cw,g->box.y/ui.ch,g->box.w/ui.cw,g->box.h/ui.ch);
+        }
+        nc_test_assert(fclose(out)==0,"close divider rectangles");
+    }
+    else if (!strncmp(command,"divider ",8) || !strncmp(command,"inner ",6)) {
         const char *arg=command+8;
-        int to=0,mode=NC_GRIP_DRAG;
+        int to=0,mode=NC_GRIP_DRAG,kind=0;
+        if (*command=='i') {
+            kind=command[6]-'0';
+            nc_test_assert(kind>0 && kind<=NC_SPLITS && command[7]==' ',"divider kind");
+        }
         if (!strcmp(arg,"reset")) mode=NC_GRIP_RESET;
         else if (!strncmp(arg,"hold ",5)) { mode=NC_GRIP_HOLD; arg+=5; }
         else if (!strncmp(arg,"release ",8)) { mode=NC_GRIP_RELEASE; arg+=8; }
         nc_test_assert(mode==NC_GRIP_RESET || (sscanf(arg,"%d",&to)==1 && to>0 &&
-                       to<(ui.stacked ? ui.rows-5 : ui.cols)),"divider target");
-        nc_test_divider(to,mode);
+                       (kind || to<(ui.stacked ? ui.rows-5 : ui.cols))),"divider target");
+        if (kind) nc_test_inner(kind,to,mode);
+        else nc_test_divider(to,mode);
     }
     else if (!strcmp(command,"keylabels")) {
         FILE *keys=fopen("sdl.keys","wb");

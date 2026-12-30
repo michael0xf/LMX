@@ -1,6 +1,7 @@
 #ifndef NC_LINE_EVAL_H
 #define NC_LINE_EVAL_H
 #include <math.h>
+#include <fenv.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -111,7 +112,21 @@ static NcVars *nc_var_load(int side) {
     fclose(f);
     return v;
 }
+/* Scratch contexts are local to a single document pass, including Math.
+   Only commit a changed complete set of values to a user's profile. */
+static NcVars *nc_var_scratch(void) {
+    NcVars *v=calloc(1,sizeof *v);
+    if (v) v->side=-1;
+    return v;
+}
+static char *nc_var_value(NcVars *v,const char *name) {
+    if (!v || !name) return NULL;
+    int i=nc_var_find(v,name);
+    return i<v->used?v->value[i]:NULL;
+}
+static int nc_var_used(NcVars *v) { return v && v->used; }
 static void nc_var_save(NcVars *v) {
+    if (v->side<0) return;
 #ifdef _WIN32
     WCHAR path[4096],temp[4128];
     if (!nc_var_path(v,path)) return;
@@ -141,6 +156,21 @@ static void nc_var_save(NcVars *v) {
     if (bad || rename(temp,path)) remove(temp);
 #endif
 }
+static NcVars *nc_var_pass(const NcVars *initial) {
+    NcVars *v=nc_var_scratch();
+    if (v) { *v=*initial; v->side=-1; }
+    return v;
+}
+static void nc_var_commit(NcVars *v,NcVars *work) {
+    int changed=v->used!=work->used;
+    for (int i=0;i<v->used && !changed;i++)
+        changed=strcmp(v->name[i],work->name[i]) || strcmp(v->value[i],work->value[i]);
+    if (changed) {
+        work->side=v->side;
+        *v=*work;
+        nc_var_save(v);
+    }
+}
 static char *nc_var_group(NcVars *v,const char *path,int save) {
     char file[8200];
     size_t n=strlen(path);
@@ -167,12 +197,12 @@ static char *nc_var_group(NcVars *v,const char *path,int save) {
         fprintf(f,"%s\n",nc_var_constants);
         for (int i=0;i<v->used;i++) fprintf(f,"%s := %s\n",v->name[i],v->value[i]);
         int bad=ferror(f);
-        if (fclose(f) || bad) return "Ошибка записи файла";
+        if (fclose(f) || bad) return "Не удалось записать файл";
     } else {
         NcVars *next=calloc(1,sizeof *next);
         int ok=next && nc_var_read(next,f,1);
         fclose(f);
-        if (!ok) { free(next);return "Ошибка в файле переменных"; }
+        if (!ok) { free(next);return "Неверный формат файла переменных"; }
         next->side=v->side;
         *v=*next;
         free(next);
@@ -210,6 +240,171 @@ static char *nc_eval_source(NcVars *v,const char *library,const char *line,
         sprintf(s,"return: %s\n",line);
     }
     return code;
+}
+
+/* The editor can hold an arbitrary LMX document. Only top-level numeric
+   expressions go through automatic evaluation. Pass source to LMX intact.
+   Leave indented blocks, statements, literals and native calls to the IDE. */
+static int nc_eval_candidate(const char *source) {
+    if (!source || !*source || *source==' ' || *source=='\t' || *source=='#') return 0;
+    for (const char *p=source;*p && *p!='#';p++) {
+        if (strchr("\"\x27\\@;\r\n",*p)) return 0;
+        if (*p==':' && (!p[1] || p[1]==' ' || p[1]=='\t')) return 0;
+        if (*p=='.' && !(p[1]>='0' && p[1]<='9') &&
+            !(p>source && p[-1]>='0' && p[-1]<='9')) return 0;
+    }
+    return 1;
+}
+/* This is only the calculator's auto-run gate. The IDE can still run
+   any program with F9. Skip signs belonging to a literal or its exponent,
+   and recognize mathematical functions from the calculator's LMX library. */
+static int nc_eval_arithmetic(const char *s,const char *library) {
+    int operand=0;
+    while (*s && *s!='#') {
+        if (*s==' ' || *s=='\t') { ++s; continue; }
+        if (strchr("*/%",*s)) return 1;
+        if (*s=='+' || *s=='-') {
+            if (operand || !(s[1]>='0' && s[1]<='9')) return 1;
+            ++s;
+        }
+        if (*s>='0' && *s<='9') {
+            s+=strspn(s,"0123456789");
+            if (*s=='.') { ++s; s+=strspn(s,"0123456789"); }
+            if (*s=='e' || *s=='E') {
+                ++s;
+                if (*s=='-' || *s=='+') ++s;
+                s+=strspn(s,"0123456789");
+            }
+            operand=1;
+        } else if (*s==':' && s[1]!='=') {
+            ++s;
+            s+=strcspn(s," \t#");
+            operand=0;
+        } else if (strchr("():=,",*s)) {
+            operand=*s==')';
+            ++s;
+        } else {
+            size_t n=strcspn(s," \t#()+-*/%:=,");
+            if (n && n<128 && s[n]=='(') {
+                char method[144];
+                snprintf(method,sizeof method,"\n    %.*s:\n",(int)n,s);
+                if (strstr(library,method)) return 1;
+            }
+            /* A numeric declaration may precede a signed initializer. */
+            operand=1;
+            s+=n;
+        }
+    }
+    return 0;
+}
+/* A simple assignment only introduces a numeric place for following
+   expressions. The reader has already identified its target. There is no
+   interpreter invocation, decimal rounding or answer for this line. */
+static void nc_eval_bind(NcVars *v,const char *key,const char *line,int kind) {
+    if (!v || !nc_var_name(key)) return;
+    const char *s=strchr(line,':');
+    if (!s) return;
+    if (kind==2 && s[1]=='=') s+=2;
+    else if (kind==1) {
+        ++s;
+        size_t n=strcspn(s," \t#");
+        if (!n || (s[n]!=' ' && s[n]!='\t')) return;
+        s+=n;
+    } else return;
+    s+=strspn(s," \t");
+    size_t n=strcspn(s," \t#");
+    const char *tail=s+n;
+    tail+=strspn(tail," \t");
+    if (!n || n>=128 || (*tail && *tail!='#')) return;
+    char atom[128],*end;
+    memcpy(atom,s,n);
+    atom[n]=0;
+    const char *value=nc_var_value(v,atom);
+    if (!value) {
+        if (!strcmp(atom,"pi")) value="3.141592653589793";
+        else if (!strcmp(atom,"e")) value="2.718281828459045";
+        else if (!strcmp(atom,"c")) value="299792458";
+        else {
+            if (n>=sizeof v->value[0] || atom[strspn(atom,"0123456789.eE+-")] ||
+                !isfinite(strtod(atom,&end)) || *end) return;
+            value=atom;
+        }
+    }
+    int i=nc_var_find(v,key);
+    if (i>=128 || value==v->value[i]) return;
+    strcpy(v->name[i],key);
+    strcpy(v->value[i],value);
+    if (i==v->used) ++v->used;
+}
+/* This terminal marker is reserved for live answers. An ordinary # comment
+   before it belongs to the user. Do not treat an arrow in a string, prose,
+   or a comment written by hand as the beginning of a disposable tail. */
+static int nc_eval_prefix(const char *line) {
+    static const char mark[]=" # → ";
+    static const char *const reasons[]={
+        "деление на ноль","имя не найдено","ожидается число","ожидается целое число",
+        "результат не найден","корень из отрицательного числа","логарифм неположительного числа",
+        "нет конечного результата","выражение не распознано","Нельзя сохранить переменную",
+        "недостаточно памяти","строка длиннее 4095 байт"
+    };
+    const char *last=NULL;
+    for (const char *s=line;(s=strstr(s,mark))!=NULL;s+=sizeof mark-1) last=s;
+    if (last) {
+        const char *value=last+sizeof mark-1;
+        char *end;
+        strtod(value,&end);
+        if (*value && !*end && strspn(value,"-0123456789.E+") == strlen(value)) return (int)(last-line);
+        for (size_t i=0;i<sizeof reasons/sizeof reasons[0];i++)
+            if (!strcmp(value,reasons[i])) return (int)(last-line);
+    }
+    return (int)strlen(line);
+}
+/* Returns -1 at the last editable byte, 0 for an ordinary character,
+   otherwise the byte just beyond the next newline or final result. */
+static int nc_eval_next(char *text,int at) {
+    char *line=text+at;
+    if (!*line) return -1;
+    if (*line=='\n') return at+1;
+    if (*line!=' ') return 0;
+    char *stop=line+strcspn(line,"\n");
+    char saved=*stop;
+    *stop=0;
+    int comment=nc_eval_prefix(line)==0;
+    *stop=saved;
+    if (!comment) return 0;
+    return saved?(int)(stop-text)+1:-1;
+}
+static int nc_eval_prev(char *text,int at) {
+    int start=at-1;
+    while (start>0 && text[start-1]!='\n') --start;
+    text[at-1]=0;
+    int end=start+nc_eval_prefix(text+start);
+    text[at-1]='\n';
+    return end;
+}
+static void nc_eval_begin(void) {
+#ifdef FE_DIVBYZERO
+    feclearexcept(FE_DIVBYZERO);
+#endif
+}
+static const char *nc_eval_reason(const char *text,const char *rule) {
+    size_t len=strcspn(text,"#");
+    int divide=memchr(text,'/',len)!=NULL || memchr(text,'%',len)!=NULL;
+    if (rule) {
+        if (divide && strstr(rule,"an operation with no value")) return "деление на ноль";
+        if (strstr(rule,"a name that no place") || strstr(rule,"not one method"))
+            return "имя не найдено";
+        if (strstr(rule,"no number")) return "ожидается число";
+        if (strstr(rule,"no integer")) return "ожидается целое число";
+        return "результат не найден";
+    }
+#ifdef FE_DIVBYZERO
+    if (divide && fetestexcept(FE_DIVBYZERO)) return "деление на ноль";
+#endif
+    if (strstr(text,"sqrt(")) return "корень из отрицательного числа";
+    if (strstr(text,"log(") || strstr(text,"log10(")) return "логарифм неположительного числа";
+    if (divide) return "деление на ноль";
+    return "нет конечного результата";
 }
 
 /* Decimal display is separate from the stored value. */

@@ -20,6 +20,8 @@ NcIde:
     State:
         owner :@ 0
         files :@ 0
+        newName :@char 0
+        newSuffix :int 0
         spare :@ 0
         empty :@ 0
         # 0 editor, 1 messages, 2 output, 3 files, 4 new, 5 snapshot, 6 debugger
@@ -88,6 +90,10 @@ NcIde:
             b :@CmdText.State (cast: (@CmdText.State) tab\buffer)
             # The generation identifies a live editor binding, never a path.
             CmdText\State\generation += 1U
+            buffer\swap(b)
+    buffer:
+        b :@CmdText.State
+        swap:
             (CmdText\State\source b\source) := (b\source CmdText\State\source)
             (CmdText\State\alternate b\alternate) := (b\alternate CmdText\State\alternate)
             (CmdText\State\pending b\pending) := (b\pending CmdText\State\pending)
@@ -126,7 +132,11 @@ NcIde:
             prev :@Tab 0
             tab :@Tab active
             while: tab != 0
-                if: c.strcmp(name tab\name) = 0
+                saved :@CmdText.State (cast: (@CmdText.State) tab\buffer)
+                file :@ saved\source
+                if: tab = active
+                    file := CmdText\State\source
+                if: file != 0 && c.strcmp(name tab\name) = 0
                     if: tab != active
                         slot\swap(active)
                         prev\next := tab\next
@@ -282,6 +292,10 @@ NcIde:
                 if: tab != 0
                     slot\swap(tab)
                     return: pane\show(tab)
+            if: p\mode = 14 || p\mode = 16
+                NcStudio.sheet\close(p)
+            c.free(State\newName)
+            State\newName := 0
             c.free(State\items)
             State\items := 0
             State\owner := 0
@@ -315,15 +329,19 @@ NcIde:
             return: 1
         choose:
             if: State\choice = 0
+                if: State\newName = 0
+                    State\newName := (cast: (@char) c.malloc(4096U))
+                    if: State\newName = 0
+                        return: 1
                 State\view := 4
-                c.strcpy(NcWindow\State\line "")
-                NcWindow\State\suffix := 0
+                c.strcpy(State\newName "")
+                State\newSuffix := 0
                 return: 1
             table :@int State\items
             name :@char NcDirectory\row\name(p\folder table[State\choice])
             return: document\open(NcDirectory\child\join(p\folder name))
         create:
-            name :@char NcWindow\State\line
+            name :@char State\newName
             if: NcWindow\script\matches(p name) = 0 || c.strpbrk(name "/\\") != 0 || c.strlen(name) > 255U
                 NcWindow\State\note := "Enter a local name ending in .lmx"
                 return: 1
@@ -755,7 +773,9 @@ NcIde:
             hint :@char "Enter Open   Esc Back"
             if: State\view = 1
                 title := "IDE Messages"
-                hint := "Enter Go to error   F4 Edit"
+                hint := "F4 Edit"
+                if: tab\line != 0U
+                    hint := "Enter Go to line   F4 Edit"
                 NcConsole\line\put(p\y + 1 p\x p\w 4 tab\message)
             if: State\view = 2
                 title := "IDE Output"
@@ -799,7 +819,7 @@ NcIde:
             if: State\view = 4
                 title := "IDE New file"
                 hint := "Enter Create   Esc Cancel"
-                c.snprintf(buf 8704U "Name: %s" NcWindow\State\line)
+                c.snprintf(buf 8704U "Name: %s" State\newName)
                 NcConsole\line\put(p\y + 1 p\x p\w 4 buf)
             if: State\view = 5
                 title := "IDE Snapshot"
@@ -824,7 +844,15 @@ NcIde:
                     title := "IDE Edit - other file"
                     if: CmdText\view\dirty()
                         title := "IDE Edit * other file"
-                c.snprintf(buf 8704U "%d:%d  F2 Save  ^R Snapshot  ^D Debug  ^T Next  Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1))
+                next :@char ""
+                snapshot :@char ""
+                if: tab != 0 && tab\next != 0
+                    next := "  ^T Next"
+                if: State\source != 0
+                    snapshot := "  ^R Snapshot"
+                c.snprintf(buf 8704U "%d:%d  ^D Debug%s%s  Tab  Ctrl+Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1) snapshot next)
+                if: c.nc_app_graphics = 0
+                    c.snprintf(buf 8704U "%d:%d  F2 Save  F5 Check  F9 Run%s%s" (CmdText\view\line() + 1) (CmdText\view\column() + 1) snapshot next)
                 hint := buf
             else:
                 if: selected
@@ -845,6 +873,39 @@ NcIde:
             c.snprintf(buf 8704U "%s  %s" title name)
             NcConsole\line\put(p\y p\x p\w selected buf)
             return: 1
+    action:
+        i :int
+        return: int
+        available:
+            if: State\prompt || State\view = 4
+                return: 0
+            if: i = 0
+                return: State\view != 3
+            if: i = 7
+                return: runner\alive()
+            if: i = 5
+                return: State\view != 2 && State\console != 0
+            if: State\files = 0
+                return: 0
+            if: i = 3
+                return: State\view != 0
+            if: State\view = 3
+                return: 0
+            if: State\view = 6
+                if: i = 8
+                    return: 1
+                if: State\busy || State\debugging = 0
+                    return: 0
+                if: i = 1
+                    return: State\stopped = 0
+                return: State\stopped && (i = 2 || i = 4 || i = 6)
+            if: i = 2
+                return: 1
+            if: i = 6
+                return: State\view != 1
+            if: State\view = 5
+                return: 0
+            return: i = 1 || i = 4 || i = 8
     button:
         i :int
         return: @char
@@ -906,12 +967,12 @@ NcIde:
                 return: 1
             if: State\view = 4
                 if: k = 27
-                    c.strcpy(NcWindow\State\line "")
                     State\view := 3
                     return: 1
                 if: k = 13
                     return: files\create(p)
-                return: NcWindow\commandLine\edit(k)
+                State\newSuffix := NcWindow.inputLine\edit(State\newName State\newSuffix k)
+                return: 1
             if: k = 1202
                 x :int NcConsole\Screen\mouseX
                 y :int NcConsole\Screen\mouseY

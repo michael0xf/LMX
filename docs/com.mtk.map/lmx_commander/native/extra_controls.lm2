@@ -5,18 +5,49 @@ include: "<string.h>"
 # layout / hit contract of mixa_buttons.lm2. All positions are absolute.
 # Pass a negative pointer column to paint, otherwise only test the hit.
 NcControls:
-    # A panel with its own keypad reserves the same lower half for every
-    # layout. Both rendering and hit testing use the same whole-cell edge.
+    # A movable band occupies exactly one cell outside both parts. A zero
+    # result means the main view needs the whole rectangle. Shares follow
+    # the page across a panel swap and survive temporary minimum sizes.
+    split:
+        p :@NcWindow.Page
+        kind :int
+        x :int
+        y :int
+        w :int
+        h :int
+        stacked :int
+        minFirst :int
+        minSecond :int
+        return: int
+        place:
+            if: c.nc_app_graphics
+                return: c.nc_panel_split(p\splitId kind x y w h stacked minFirst minSecond 0)
+            span :int w - 1
+            if: stacked
+                span := h - 1
+            if: span < minFirst + minSecond
+                return: 0
+            if: span / 2 < minFirst
+                return: minFirst
+            if: span - span / 2 < minSecond
+                return: span - minSecond
+            return: span / 2
+    # The calculator keypad and the replacement keyboard share one slot.
     keyArea:
         p :@NcWindow.Page
         return: int
         reserve:
-            if: c.nc_app_graphics && p\h >= 6
-                p\padY := p\y + NcDesk\State\firstPad
-                if: p = NcWindow\State\right
-                    p\padY := p\y + NcDesk\State\secondPad
-                if: NcWindow\State\full
-                    p\padY := NcDesk\State\fullPad
+            p\padY := 0
+            if: p\h >= 6
+                top :int 3
+                keys :int 2
+                if: p\h >= 9
+                    keys := 5
+                if: p\h >= 12
+                    top := 6
+                first :int split\place(p 2 p\x p\y p\w p\h 1 top keys)
+                if: first > 0
+                    p\padY := p\y + first + 1
             return: p\padY
     tile:
         x :int
@@ -44,7 +75,7 @@ NcControls:
                 i += 1
             return: 0
     # Keep a single hit target for any number of newline-separated rows.
-    # The high hundred is focus (a TTY highlight or a visible SDL ring).
+    # The high hundred marks keyboard focus in either front end.
     pill:
         x :int
         y :int

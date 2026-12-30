@@ -1,18 +1,11 @@
 #ifndef NC_NAV_FACES_H
 #define NC_NAV_FACES_H
 static unsigned nc_nav_button(int x,int y,int w,int h,int light,int enabled) {
-    unsigned edge=light?0xff8ccada:nc_pixel(NC_CYAN);
-    unsigned face=light?0xffb8ecf3:nc_pixel(NC_BLUE);
-    unsigned ink=light?0xff063059:nc_pixel(NC_BRIGHT_CYAN);
-    if (!enabled) ink=light?0xff65869b:nc_pixel(NC_GRAY);
+    NcInk ink=nc_button_ink(34,light);
     nc_fill(x,y,w,h,light?0xffdcf8ff:nc_pixel(NC_BLUE));
-    if (w>=7 && h>=9) {
-        nc_fill(x+2,y+1,w-4,h-2,edge);
-        nc_fill(x+1,y+3,w-2,h-6,edge);
-        nc_fill(x+3,y+2,w-6,h-4,face);
-        nc_fill(x+2,y+4,w-4,h-8,face);
-    }
-    return ink;
+    if (enabled && w>2 && h>2)
+        nc_pill_fill((NcPillBox){x+1,y+1,w-2,h-2},nc_pixel(ink.bg));
+    return nc_pixel(ink.fg);
 }
 /* layout.lmx supplies the actual UTF-8 captions. Keep a cluster together
    so the ordinary text renderer can select the system fallback face. */

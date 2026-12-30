@@ -109,7 +109,8 @@ int nc_gui_use_font(void *face,int w,int h);
 int nc_gui_open(int height);
 void nc_gui_close(void);
 void nc_gui_modes(int editor,int panels);
-void nc_panel_grid(int stacked,int edge);
+void nc_panel_grid(int stacked,int edge,int reclaimed);
+int nc_panel_split(int page,int kind,int x,int y,int w,int h,int stacked,int min_first,int min_second,int flipped);
 void nc_panel_grip(int shown,int focused,int dragging);
 #define nc_panel_press(x,y) 1210
 int nc_gui_geometry(int *w,int *h,int *px,int *py);
@@ -153,7 +154,10 @@ char *nc_paint_data(void);
 void nc_paint_dispose(void);
 int nc_paint_saved(const char *path);
 char *nc_paint_info(int line);
-int nc_math_begin(int x,int y,int w,int h,int left,int refresh);
+int nc_math_begin(int x,int y,int w,int h,unsigned long long serial,int refresh);
+static inline int nc_math_region(int x,int y,int w,int h,int refresh) {
+    return nc_math_begin(x,y,w,h,nc_frame.serial,refresh);
+}
 void nc_math_dot(double x,double y,int size,int color);
 void nc_math_line(double x0,double y0,double x1,double y1,int color);
 void nc_math_close(void);

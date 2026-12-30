@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-The full build is 233-r12 on Linux, Windows, macOS and Android. The compact build is 233-r3 on Linux, Windows and macOS, and 233-r12 on Android. The checksum file covers all nine downloads.
+The full build is 233-r13 on Linux and Windows and 233-r12 on macOS and Android. The compact build is 233-r3 on Linux, Windows and macOS, and 233-r12 on Android. The checksum file covers all nine downloads.
 
-Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r12/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r13/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -26,7 +26,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r12-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
+$archives = 'LMX-233-r13-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```

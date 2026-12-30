@@ -42,7 +42,7 @@ Press **Enter** on an installed application to see its name and path. If **Enter
 <a id="calculator"></a>
 ### Calculator
 
-The [calculator](read.html?doc=calculator&lang=en) adds **# →** and the result to arithmetic expressions in the IDE. Simple assignments stay unannotated.
+The [calculator](read.html?doc=calculator&lang=en) opens an IDE sheet. In the windowed edition the **ƒx** engineering layout appears automatically. Enter `sqrt(9)`. After a brief pause `# → 3.00` appears on the same line. **Enter** starts a new line, **Ans** inserts the last answer and **Eval** recalculates the sheet. Press **Alt+K** or tap **Скр** (Hide) to give the editor more room.
 
 <a id="player"></a>
 ### MP3 player
@@ -77,7 +77,7 @@ The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both edit
 <a id="math"></a>
 ### LMX Math
 
-Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → LMX Math**. Open **F11 Примеры** and edit the first two lines of the IDE. **F3** shows the plot on the right and **F12** restores the original example.
+Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → LMX Math**. Choose an example with **F11** and expand the panel with **F3**. Edit formulas, colors or loop bounds in the IDE. The plot on the right updates automatically. **F12** restores the original example.
 
 <a id="ide"></a>
 ### LMX IDE
@@ -97,7 +97,7 @@ Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y
 <a id="keyboard"></a>
 ### Klava
 
-[Klava](read.html?doc=keyboard&lang=en) opens with **Alt+K** in the windowed edition. It takes up half the active panel. The document or terminal stays in the other half.
+In the windowed edition **Alt+K** opens [Klava](read.html?doc=keyboard&lang=en) in the active panel. The top row switches between **US**, Greek **αΩ**, system layouts, **ƒx** for engineering functions and **#+=** for symbols. System layouts share one key. Tap it again to switch to the next layout.
 
 <a id="service"></a>
 ### Microservice builder

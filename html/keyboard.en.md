@@ -4,7 +4,7 @@ Klava is the on-screen keyboard in the graphical version of [LMX Commander](read
 
 At the right end of the top row, **⌫** (Backspace) removes the character before the cursor. The rightmost key, **Del**, removes the character under it.
 
-[Size and position](#panel) · [Terminal input](#terminal) · [Layouts](#layouts) · [Symbols](#symbols) · [Shortcuts](#shortcuts) · [Typos](#typos)
+[Size and position](#panel) · [Terminal input](#terminal) · [Layouts](#layouts) · [Engineering layout](#engineering) · [Symbols](#symbols) · [Shortcuts](#shortcuts) · [Typos](#typos)
 
 <a id="panel"></a>
 ## Making room for text
@@ -15,7 +15,7 @@ In a portrait window, press **F3** to expand the editor, then open Klava. The do
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
-The numbers always stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
+In alphabetic layouts the numbers stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
 
 Drag the cyan divider between the text and keys. Klava keeps its size when you swap it with the text. Double-click the divider to return to equal halves.
 
@@ -23,7 +23,7 @@ If your hands cover the last line, tap **⇄** to move the keys above the docume
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
 
-Tap **⌨** again or press **Alt+K** to close Klava. Switching panels also closes the keyboard. Use the same shortcut in the other panel to open it there.
+Tap **⌨** again or press **Alt+K** to close Klava. If the top row shows **Скр** (Hide), you can use that key too. Switching panels also closes the keyboard. Use the same shortcut in the other panel to open it there.
 
 <a id="terminal"></a>
 ## Typing commands while watching the output
@@ -51,18 +51,42 @@ To finish the example, press **Ctrl+D** on an empty line in each terminal to sto
 <a id="layouts"></a>
 ## Typing α and São Paulo
 
-Switch between **US** English and **EL** Greek to type an expression such as `sin(α)`. Both layouts are always available. Klava adds up to two more from your system settings.
+Type `sin(` in the **US** layout. Tap **αΩ** to switch to Greek, type `α` and close the parenthesis. You now have `sin(α)`. The **US**, **αΩ**, **ƒx** and **#+=** keys are always available.
 
-[![US English layout](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-us.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-us.png) [![Greek layout](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-el.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-el.png)
+If the system provides additional layouts, one key between **αΩ** and **ƒx** cycles through up to two of them. For example, with Russian and Portuguese available, start in **US** and tap **RU** for Russian. Tap **RU** again for Portuguese. The same key now reads **PT**. Tap **PT** to return to Russian.
+
+[![US English layout](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-us.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-us.png) [![Greek layout αΩ](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-el.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-el.png)
 
 In the Brazilian Portuguese **PT** layout, tap **~** followed by **a** to type the **ã** in *São Paulo*. For the **ó** in *Florianópolis*, tap **´** followed by **o**. To enter a tilde on its own, follow it with a space.
 
 [![Tilde selected before typing ã](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-pt.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-pt.png) [![Acute accent selected before typing ó](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-accent.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-accent.png)
 
+<a id="engineering"></a>
+## Engineering layout ƒx
+
+Tap **ƒx** in an editor or terminal to enter LMX formulas. **√** inserts `sqrt(`, **π** types `pi` and **x²** appends `** 2`. To enter `sin(toRadians(30))`, tap **sin**, **rad**, **3**, **0** and **)** twice.
+
+Tap **2nd** or **⇧** to select an alternate function for your next entry.
+
+| Keys | With **2nd** |
+| --- | --- |
+| **sin**, **cos**, **tan** | **asin**, **acos**, **atan** |
+| **ln**, **lg**, **exp** | **sinh**, **cosh**, **tanh** |
+| **rad**, **deg** | **ln1p** inserts `log1p(` and **eˣ-1** inserts `expm1(` |
+| **√**, **x²**, **xʸ** | **∛**, **x³**, **1/x** |
+| **abs**, **flr**, **ceil** | **sgn**, **rnd**, **rint** |
+| **x**, **y**, **E**, **:=** | **z**, **t**, **E-**, **#** |
+
+Tap **±** before the digits to type a negative number. Use **-** for subtraction. **E** and **E-** help you type numbers in scientific notation such as `1.5e-3`.
+
+The [calculator](read.html?doc=calculator&lang=en) opens directly in **ƒx**. Only its sheet offers the **Vars**, **Ans**, **ClrV**, **AC**, **R2**, **R20** and **Eval** commands. Tap **Скр** or press **Alt+K** to give the entire panel to the editor.
+
 <a id="symbols"></a>
 ## Symbols and numbers
 
-Tap **#+=** to type an expression such as `[0, 1]` without using Shift. Tap **…** to browse the symbol pages.
+Tap **#+=**. Symbols replace only the 26 Latin letters. Digits, `-`, `=`, square brackets and the other punctuation keys keep their **US** positions. For example, **⇧** followed by **[** still gives `{`.
+
+The row directly below **1** through **0** always reads `!@#$%^&*()`. All ASCII punctuation is available on the first page without **⇧**. Tap **…** to change the 16 symbols in the two lower letter rows. They include signs from system layouts, even those without a dedicated language key.
 
 [![Brackets and punctuation](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-symbols.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-symbols.png) [![The next page of symbols](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-symbols-more.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-symbols-more.png)
 

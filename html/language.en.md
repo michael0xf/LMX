@@ -108,9 +108,9 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 <a id="embedded"></a>
 ## Download LMX Embedded 233-abi1-r2
 
-Both archives include the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build 233-r2](#compact) for the selected system.
+Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build 233-r2](#compact) for the selected system.
 
-[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
+[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · [macOS arm64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
 
 Extract `LMX-Embedded`. The root contains `lmx.h` and the Python package `lmx`. The other adapters and their examples are in `bindings/`. [Embeddable library API](read.html?doc=c-api&lang=en)
 

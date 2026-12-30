@@ -152,9 +152,9 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Для Linux x86-64 и Windows x64 [скачайте LMX Embedded](read.html?doc=language&lang=ru#embedded). В комплект входят библиотека, заголовки, компактная сборка и [адаптеры с примерами для 19 языков](read.html?doc=language&lang=ru#adapters). Для другой архитектуры [соберите библиотеку из исходников](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
+Для Linux x86-64, Windows x64 и macOS arm64 [скачайте LMX Embedded](read.html?doc=language&lang=ru#embedded). В комплект входят библиотека, заголовки, компактная сборка и [адаптеры с примерами для 19 языков](read.html?doc=language&lang=ru#adapters). Для другой архитектуры [соберите библиотеку из исходников](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
 
-В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux соберите и запустите пример из папки `LMX-Embedded`.
+В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
 
 ```sh
 cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example

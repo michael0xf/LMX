@@ -108,9 +108,9 @@ LMX совмещает выразительность динамических �
 <a id="embedded"></a>
 ## Скачать LMX Embedded 233-abi1-r2
 
-Оба архива содержат библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка 233-r2](#compact) для выбранной системы.
+Каждый архив содержит библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка 233-r2](#compact) для выбранной системы.
 
-[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
+[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · [macOS arm64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
 
 Распакуйте `LMX-Embedded`. В корне находятся `lmx.h` и пакет `lmx` для Python. Остальные адаптеры и примеры лежат в `bindings/`. [API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
 

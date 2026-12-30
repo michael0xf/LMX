@@ -1,5 +1,140 @@
 # Embeddable library API
 
+[Optional functions](#optional) · [Calling a method](#methods) · [Microservice](#service) · [Using the library](#usage) · [Library](#availability) · [Messages](#messages) · [Direct kernel access](#direct)
+
+[C function reference](#abi) · [Value kinds](#kind-codes) · [Error codes](#status-codes) · [Loader](#loader) · [Mix documents](#mix) · [Document operations](#recipes) · [Networking](#network) · [Library catalog](#catalog) · [Calling Python](#python)
+
+<a id="optional"></a>
+## Optional functions
+
+### How much does a comma weigh?
+
+I’m scratching my head. I need to read a report, find the departments that sent fewer than five letters and print a barcode label for each of them. I ask an agent for help. The agent thinks for a moment and suggests downloading a gigabyte.
+
+“What’s in it?”
+
+“Everything we need.”
+
+“How much of that do we already have?”
+
+For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
+
+The download size depends on the task. The [loader in the compact build](read.html?doc=language&lang=en#compact) shows which modules you need and how much space they take. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+
+<a id="sqlite"></a>
+<a id="bindings-example"></a>
+### Making adapter methods available through messages
+
+The [kernel functions](#tables) handle LMX tables directly. The kit also includes SQLite for the built-in MCP action catalogue. Let’s ask SQLite for its version number and keyword count.
+
+This [separate LMX example](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) selects two methods from the [SQLite adapter](../docs/core_catalog/bindings/db.lm2).
+
+```lmx
+AgentAccess:
+    methods:
+        "SQLite.info.libversion_number"
+        "SQLite.info.keyword_count"
+```
+
+At build time the standard MCP generator reads the method descriptions and prepares calls in LMX. The application uses the same descriptions to answer `tools/list`. Add another suitable method to the list and rebuild the example to make it available through the same API. This example uses methods that take no arguments and return an integer.
+
+Follow the [build instructions](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) and send this request to the resulting library.
+
+```lmx
+message:
+    id: "version-1"
+    expression:
+        invoke:
+            method: "tools/call"
+            params:
+                name: "SQLite.info.libversion_number"
+```
+
+For SQLite 3.54.1 the field `message.expression.result.json` contains the text `{"type":"int","result":3054001}`. Calling a method outside the list returns an explanation in `message.expression.failure.json`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/examples/bindings/example.py) requests the list, calls both methods and checks the refusal.
+
+The adapter example and the [counter application](#messages) both use `lmx_message`.
+
+<a id="module-lifetime"></a>
+### Explicitly loading a native module
+
+Only load modules you trust. Their code runs with the privileges of your application. In C, call `lmx_do(c, "module.attach", path, options)`. Use `lmx_text` to create `path` from the absolute path of the library. The `options` structure must contain a `consent` field set to the value of `lmx_bool(c, 1)`. Missing consent gives `LMX_DENIED`. A relative path gives `LMX_ARGUMENT`. Success returns an `owner` handle of kind `LMX_RESOURCE`.
+
+While a method handle is live, `lmx_do(c, "module.detach", owner, NULL)` returns `NULL` with `LMX_BUSY`. Release the methods and try again. After unloading, release both the returned `LMX_NULL` handle and `owner`. You can also release all handles. The last reference keeps the module loaded until you release it.
+
+### Finding a function in the catalog
+
+The catalog search contract defines separate `catalog.*` operations. The following query shows how to find an orbit calculator in a build that supports this search.
+
+```c
+query = lmx_text(c, "orbit", 5);
+if (!query) goto error;
+offers = lmx_do(c, "catalog.find", query, NULL);
+if (!offers) goto error;
+```
+
+`catalog.find` returns a table of operations with method names, libraries and availability. `catalog.describe` describes the arguments and result. Use `catalog.available` to determine whether you can call a method immediately, need to attach an installed module or need to download it first. Searching and planning leave the installation unchanged.
+
+<a id="methods"></a>
+### Calling a method
+
+If you have a handle to a loaded module, look up a method with `lmx_bind`. Pass the resulting handle to `lmx_invoke` as often as needed. In Python, use `method = owner.bind(name)` followed by `method()`.
+
+The [operator reference](operators.html?lang=en) describes library calls from LMX. The [adapter example](#sqlite) shows how to expose them to C or Python through messages.
+
+The following example illustrates the contract for calling a method from an LMX source module. In the [toy example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), `decimal\half\of` halves an integer. This requires support for executing LMX source modules.
+
+```c
+half = lmx_bind(toy, "decimal\\half\\of");
+if (!half) goto error;
+ten = lmx_long(c, 10);
+if (!ten) goto error;
+five = lmx_invoke(half, 1, &ten, NULL);
+if (!five) goto error;
+```
+
+This call has one positional argument and no named arguments. The expected result for the integer `10` is `5`. Reusing the same method handle with `12` gives `6`.
+
+[Methods and arguments](operators/call.en.md#base-call-forms) · [Message passing](operators/message.en.md#base-message-operations) · [Events and waiting](reading/events-async.en.md#reading-content).
+
+<a id="lmx_bind"></a>
+#### `lmx_bind` · Look up a method on an owner
+
+`lmx_val *lmx_bind(lmx_val *owner, const char *name)`
+
+Supply the attached module handle `owner` and a method name `name`. Use the full name, standard alias or registry ID. Lookup does not run the method. The resulting `LMX_METHOD` handle keeps the module loaded. A missing method returns `NULL` with `LMX_UNAVAILABLE`. Multiple matches give `LMX_AMBIGUOUS`.
+
+<a id="lmx_invoke"></a>
+#### `lmx_invoke` · Call a bound method
+
+`lmx_val *lmx_invoke(lmx_val *method, size_t argc, lmx_val *const *argv, lmx_val *named)`
+
+Pass `method` from `lmx_bind`, a positional argument count `argc` and an array of handles `argv`. The `int` profile takes integer arguments. For a method without arguments, use `lmx_invoke(method, 0, NULL, NULL)`. Always pass `NULL` for `named` in this profile. That parameter is reserved for named arguments in other profiles.
+
+Success returns an integer handle. Failure returns `NULL`. A wrong argument count or any named arguments give `LMX_ARGUMENT`. An unsuitable value kind gives `LMX_TYPE`. An integer outside the range of `int` gives `LMX_RANGE`.
+
+[Back to the function list](#abi)
+
+<a id="service"></a>
+### Launching an LMX microservice
+
+Your application controls startup. Under the [method contract](#methods), it attaches the service module, looks up the module’s startup method with `lmx_bind` and calls it with `lmx_invoke`. The module defines the method name and parameters. This requires a build that can attach modules and call their methods. Reading the service description with `lmx_read` only returns data.
+
+The [order service example](read.html?doc=microservice&lang=en#run) shows how to build and run the service as a standalone program, place an order and check the response.
+
+### Examples of optional operations
+
+- **Data exchange.** After you attach the [JSON module](operators/document-json.en.md), `json.read` converts input bytes to LMX values. `json.write` performs the reverse conversion for values that JSON can represent. [JSON format](reading/json.en.md#reading-content).
+- **Collaborative editing.** In [WorldWideMix](operators/basic.en.md#wwm-api), `wwm.open` starts a session with its own cursor. `wwm.edit` sends an edit with the revision number. If a conflict occurs, the application rereads the affected range. [Collaboration in Commander](read.html?doc=commander&lang=en#wwm).
+- **Archives.** `archive.list` returns a table of file names and sizes. `archive.read` extracts the selected file. [Operators](operators/archive.en.md) · [Data compression](reading/compression.en.md#reading-content).
+- **Labels.** `db.query` retrieves a sample record, `barcode.encode` encodes the sample ID and `pdf.page` places the barcode on a page. [SQL queries](reading/sql.en.md#reading-content) · [Barcodes](reading/barcodes.en.md#reading-content) · [Printing](reading/pdf-print.en.md#reading-content).
+- **Images.** `image.info` returns image dimensions, `image.resize` scales the image and `image.canvas` changes the canvas size. [LMX Paint](read.html?doc=paint&lang=en#canvas) · [Pixels](reading/pixels.en.md#reading-content).
+- **Audio.** `audio.decode` decodes a recording, and `signal.spectrum` computes its frequency spectrum. [Fourier transform](reading/fourier.en.md#reading-content).
+- **Coordinates.** `geo.distance` calculates the distance between consecutive points along a route. `table.sum` adds the segment lengths. [Geodesy](reading/geodesy.en.md#reading-content).
+- **Telemetry.** `sensor.read` takes a reading, and `series.window` selects the last ten values. When a specified condition holds, the application sends a message via `mqtt.publish`. [MQTT](reading/mqtt.en.md#reading-content).
+
+<a id="usage"></a>
+## Using the library
+
 You can use all LMX capabilities in your application. In particular, you can [launch an LMX microservice](read.html?doc=microservice&lang=en) directly from the embeddable library, store data in LMX format, and more.
 
 To call an LMX program from C, send a [message](#messages) with [`lmx_message`](#lmx_message). The reply is an LMX document. In Python, pass the same message to `context.message`. The request format comes from the LMX text interface for MCP.
@@ -7,10 +142,6 @@ To call an LMX program from C, send a [message](#messages) with [`lmx_message`](
 Each context gives you an actor of its own. The actor runs on the thread that made the call and returns control to the caller when it finishes. Its graph and mailbox persist between calls. The actor can start children, which can in turn start children of their own.
 
 The LMX program determines which actions are available. In the [adapter example](#bindings-example), listing method names lets clients discover and call them through the same messages.
-
-[Messages](#messages) · [Library](#availability) · [Direct kernel access](#direct) · [C function reference](#abi) · [Value kinds](#kind-codes) · [Error codes](#status-codes) · [Loader](#loader)
-
-[Mix documents](#mix) · [Document operations](#recipes) · [Networking](#network) · [Optional functions](#optional) · [Calling a method](#methods) · [Microservice](#service) · [Library catalog](#catalog) · [Calling Python](#python)
 
 <a id="availability"></a>
 ## Choosing a library
@@ -616,136 +747,8 @@ The names below describe extensions for networking and module management. Each c
 
 The [full LMX build](index.html?lang=en#downloads) includes all LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
-<a id="optional"></a>
-## Optional functions
-
-### How much does a comma weigh?
-
-I’m scratching my head. I need to read a report, find the departments that sent fewer than five letters and print a barcode label for each of them. I ask an agent for help. The agent thinks for a moment and suggests downloading a gigabyte.
-
-“What’s in it?”
-
-“Everything we need.”
-
-“How much of that do we already have?”
-
-For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
-
-The download size depends on the task. The [loader in the compact build](read.html?doc=language&lang=en#compact) shows which modules you need and how much space they take. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
-
-<a id="sqlite"></a>
-<a id="bindings-example"></a>
-### Making adapter methods available through messages
-
-The [kernel functions](#tables) handle LMX tables directly. The kit also includes SQLite for the built-in MCP action catalogue. Let’s ask SQLite for its version number and keyword count.
-
-This [separate LMX example](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) selects two methods from the [SQLite adapter](../docs/core_catalog/bindings/db.lm2).
-
-```lmx
-AgentAccess:
-    methods:
-        "SQLite.info.libversion_number"
-        "SQLite.info.keyword_count"
-```
-
-At build time the standard MCP generator reads the method descriptions and prepares calls in LMX. The application uses the same descriptions to answer `tools/list`. Add another suitable method to the list and rebuild the example to make it available through the same API. This example uses methods that take no arguments and return an integer.
-
-Follow the [build instructions](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) and send this request to the resulting library.
-
-```lmx
-message:
-    id: "version-1"
-    expression:
-        invoke:
-            method: "tools/call"
-            params:
-                name: "SQLite.info.libversion_number"
-```
-
-For SQLite 3.54.1 the field `message.expression.result.json` contains the text `{"type":"int","result":3054001}`. Calling a method outside the list returns an explanation in `message.expression.failure.json`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/examples/bindings/example.py) requests the list, calls both methods and checks the refusal.
-
-The adapter example and the [counter application](#messages) both use `lmx_message`.
-
-<a id="module-lifetime"></a>
-### Explicitly loading a native module
-
-Only load modules you trust. Their code runs with the privileges of your application. In C, call `lmx_do(c, "module.attach", path, options)`. Use `lmx_text` to create `path` from the absolute path of the library. The `options` structure must contain a `consent` field set to the value of `lmx_bool(c, 1)`. Missing consent gives `LMX_DENIED`. A relative path gives `LMX_ARGUMENT`. Success returns an `owner` handle of kind `LMX_RESOURCE`.
-
-While a method handle is live, `lmx_do(c, "module.detach", owner, NULL)` returns `NULL` with `LMX_BUSY`. Release the methods and try again. After unloading, release both the returned `LMX_NULL` handle and `owner`. You can also release all handles. The last reference keeps the module loaded until you release it.
-
-### Finding a function in the catalog
-
-The catalog search contract defines separate `catalog.*` operations. The following query shows how to find an orbit calculator in a build that supports this search.
-
-```c
-query = lmx_text(c, "orbit", 5);
-if (!query) goto error;
-offers = lmx_do(c, "catalog.find", query, NULL);
-if (!offers) goto error;
-```
-
-`catalog.find` returns a table of operations with method names, libraries and availability. `catalog.describe` describes the arguments and result. Use `catalog.available` to determine whether you can call a method immediately, need to attach an installed module or need to download it first. Searching and planning leave the installation unchanged.
-
-<a id="methods"></a>
-### Calling a method
-
-If you have a handle to a loaded module, look up a method with `lmx_bind`. Pass the resulting handle to `lmx_invoke` as often as needed. In Python, use `method = owner.bind(name)` followed by `method()`.
-
-The [operator reference](operators.html?lang=en) describes library calls from LMX. The [adapter example](#sqlite) shows how to expose them to C or Python through messages.
-
-The following example illustrates the contract for calling a method from an LMX source module. In the [toy example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), `decimal\half\of` halves an integer. This requires support for executing LMX source modules.
-
-```c
-half = lmx_bind(toy, "decimal\\half\\of");
-if (!half) goto error;
-ten = lmx_long(c, 10);
-if (!ten) goto error;
-five = lmx_invoke(half, 1, &ten, NULL);
-if (!five) goto error;
-```
-
-This call has one positional argument and no named arguments. The expected result for the integer `10` is `5`. Reusing the same method handle with `12` gives `6`.
-
-[Methods and arguments](operators/call.en.md#base-call-forms) · [Message passing](operators/message.en.md#base-message-operations) · [Events and waiting](reading/events-async.en.md#reading-content).
-
-<a id="lmx_bind"></a>
-#### `lmx_bind` · Look up a method on an owner
-
-`lmx_val *lmx_bind(lmx_val *owner, const char *name)`
-
-Supply the attached module handle `owner` and a method name `name`. Use the full name, standard alias or registry ID. Lookup does not run the method. The resulting `LMX_METHOD` handle keeps the module loaded. A missing method returns `NULL` with `LMX_UNAVAILABLE`. Multiple matches give `LMX_AMBIGUOUS`.
-
-<a id="lmx_invoke"></a>
-#### `lmx_invoke` · Call a bound method
-
-`lmx_val *lmx_invoke(lmx_val *method, size_t argc, lmx_val *const *argv, lmx_val *named)`
-
-Pass `method` from `lmx_bind`, a positional argument count `argc` and an array of handles `argv`. The `int` profile takes integer arguments. For a method without arguments, use `lmx_invoke(method, 0, NULL, NULL)`. Always pass `NULL` for `named` in this profile. That parameter is reserved for named arguments in other profiles.
-
-Success returns an integer handle. Failure returns `NULL`. A wrong argument count or any named arguments give `LMX_ARGUMENT`. An unsuitable value kind gives `LMX_TYPE`. An integer outside the range of `int` gives `LMX_RANGE`.
-
-[Back to the function list](#abi)
-
-<a id="service"></a>
-### Launching an LMX microservice
-
-Your application controls startup. Under the [method contract](#methods), it attaches the service module, looks up the module’s startup method with `lmx_bind` and calls it with `lmx_invoke`. The module defines the method name and parameters. This requires a build that can attach modules and call their methods. Reading the service description with `lmx_read` only returns data.
-
-The [order service example](read.html?doc=microservice&lang=en#run) shows how to build and run the service as a standalone program, place an order and check the response.
-
-### Examples of optional operations
-
-- **Data exchange.** After you attach the [JSON module](operators/document-json.en.md), `json.read` converts input bytes to LMX values. `json.write` performs the reverse conversion for values that JSON can represent. [JSON format](reading/json.en.md#reading-content).
-- **Collaborative editing.** In [WorldWideMix](operators/basic.en.md#wwm-api), `wwm.open` starts a session with its own cursor. `wwm.edit` sends an edit with the revision number. If a conflict occurs, the application rereads the affected range. [Collaboration in Commander](read.html?doc=commander&lang=en#wwm).
-- **Archives.** `archive.list` returns a table of file names and sizes. `archive.read` extracts the selected file. [Operators](operators/archive.en.md) · [Data compression](reading/compression.en.md#reading-content).
-- **Labels.** `db.query` retrieves a sample record, `barcode.encode` encodes the sample ID and `pdf.page` places the barcode on a page. [SQL queries](reading/sql.en.md#reading-content) · [Barcodes](reading/barcodes.en.md#reading-content) · [Printing](reading/pdf-print.en.md#reading-content).
-- **Images.** `image.info` returns image dimensions, `image.resize` scales the image and `image.canvas` changes the canvas size. [LMX Paint](read.html?doc=paint&lang=en#canvas) · [Pixels](reading/pixels.en.md#reading-content).
-- **Audio.** `audio.decode` decodes a recording, and `signal.spectrum` computes its frequency spectrum. [Fourier transform](reading/fourier.en.md#reading-content).
-- **Coordinates.** `geo.distance` calculates the distance between consecutive points along a route. `table.sum` adds the segment lengths. [Geodesy](reading/geodesy.en.md#reading-content).
-- **Telemetry.** `sensor.read` takes a reading, and `series.window` selects the last ten values. When a specified condition holds, the application sends a message via `mqtt.publish`. [MQTT](reading/mqtt.en.md#reading-content).
-
 <a id="catalog"></a>
-### Library catalog
+## Library catalog
 
 Each task links to the relevant [language operators](operators.html?lang=en). Each library name links to a sample call. The final link in each row opens an article in [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en). The catalog also lists built-in libraries.
 

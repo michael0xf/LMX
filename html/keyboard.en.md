@@ -15,7 +15,11 @@ In a portrait window, press **F3** to expand the editor, then open Klava. The do
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
-In alphabetic layouts the numbers stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
+In a narrow panel, **F1** through **F9**, **Fα**, **Fβ**, **Fγ** and **⇪** (Caps Lock) sit above the numbers. In a wide panel, the function keys move to the right in four rows of three. **F1** through **F3** line up with **Esc**, with **F3** in the top right corner. The second and fourth rows shift half a key spacing to the left. **⇪** sits in the fifth row, centred below the gap between **Fβ** and **Fγ**.
+
+In both layouts, **Esc** is followed by **⇄**, **AI**, the layout keys and **Á**. **⌫** and **Del** end the top row of the main keyboard.
+
+**Fα**, **Fβ** and **Fγ** are the 10th, 11th and 12th function keys on a physical keyboard. All Klava implementations should try to forward these key presses using the mapping **Fα → F10**, **Fβ → F11**, **Fγ → F12**.
 
 Drag the cyan divider between the text and keys. Klava keeps its size when you swap it with the text. Double-click the divider to return to equal halves.
 
@@ -30,7 +34,9 @@ Tap **⌨** again or press **Alt+K** to close Klava. If the top row shows **Ск
 
 On Linux, press **Ctrl+O** to open a [terminal](read.html?doc=commander&lang=en#terminal) in the current panel. Press **Alt+K**, select **US**, type `terminal: "cat -n"` and tap **↵**. Type a line and tap **↵** again. The program prints the line with a number.
 
-Press **Ctrl+Tab** to move to the other panel. Run `terminal: "cat"` there and press **Alt+K**. Your input now goes to the second terminal. The numbered lines remain visible in the first.
+Press **Tab** to move to the other panel. Run `terminal: "cat"` there and press **Alt+K**. Your input now goes to the second terminal. The numbered lines remain visible in the first.
+
+Use **Ctrl+Tab** to move to the next control and **Ctrl+Shift+Tab** to move back. With just one panel visible, **Tab** and **Shift+Tab** do the same.
 
 [![Numbered lines on the left and a new line of Russian text on the right](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 

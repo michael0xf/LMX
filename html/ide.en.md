@@ -11,7 +11,7 @@ In [Commander](commander.en.md#tools), select a `.lmx` file and choose **Alt+Y â
 
 [![Price.lmx open in the LMX IDE panel with its own buttons and hints.](../docs/com.mtk.map/lmx_commander/lmx-commander-ide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-ide.png)
 
-Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Ctrl+Tab** moves to the other panel. **F2** saves the text after confirmation.
+Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Tab** moves to the other panel. **F2** saves the text after confirmation.
 
 The [calculator](read.html?doc=calculator&lang=en) and [Math](read.html?doc=math&lang=en) use the same editor. **F2** asks for a new filename, **F5** checks syntax and **F9** runs the current text. After a run, press **F4** to return to the source.
 

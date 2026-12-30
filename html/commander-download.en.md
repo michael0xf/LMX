@@ -28,8 +28,10 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 
 | Key | Action |
 | --- | --- |
-| Tab, Shift+Tab | Move to the next or previous control in the window |
-| Ctrl+Tab | Switch panels in the window. In a text terminal, press Tab |
+| Tab, Shift+Tab | Switch between two visible panels. With one panel, move to the next or previous control |
+| Ctrl+Tab, Ctrl+Shift+Tab | Move to the next or previous control in the window |
+| Alt+T | Open Processes. Select a program and press Enter |
+| Shift+Fα, … | Show actions for the selected row |
 | Enter | Open a folder or run the command you typed |
 | F3 | View a file |
 | F4 | Open the editor |
@@ -38,21 +40,21 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 | Alt+N | Open shared Mix documents |
 | Ctrl+O | Switch between the terminal and the panels |
 | Esc | Cancel or leave the viewer |
-| F10 | Exit Commander |
+| Fα | Exit Commander |
 
 **LMX Paint in window mode.** Open an image with **F4**, press **F2** and choose a format with **Tab** or type the extension. For a multipage PDF or TIFF, first press **F3**, select a page with **PgUp** and **PgDn**, then press **F4**. Paint extracts a single embedded image from a PDF page or SVG at its original resolution. You can place a JPEG photo in a PDF and extract it again without recompression. No additional libraries are required.
 
 <a id="applications"></a>
 ## Commander applications
 
-In a window, click a panel or press **Ctrl+Tab** to select it. Press **Alt+Y** to open the shortcuts folder. Built-in applications open in the selected panel. Installed applications are grouped by the original location of their shortcuts.
+In a window, click a panel or press **Tab** to select it. Press **Alt+Y** to open the shortcuts folder. Built-in applications open in the selected panel. Installed applications are grouped by the original location of their shortcuts.
 
 Select **[+]** to expand a panel and its application to the full window. Select **[−]** to restore both panels. Each application has its own controls and hints.
 
 | Menu entry | First steps |
 | --- | --- |
 | Таблицы (Tables) | Press **F4** on a CSV, TSV or XLSX file. Choose **Alt+Y → Таблицы** for a second view. Saving as XLSX creates a copy of the selected sheet. |
-| QR-код (QR code) | Open a text file or photo. In the editor, select text and press **Alt+Y**. Press **F2** on the code side to save a PNG. |
+| QR-код (QR code) | Open a text file or photo. In the editor, select text and press **Alt+Q**. Press **F2** on the code side to save a PNG. |
 | Переименование (Batch rename) | Mark files with **Insert**. Use **F4** for one name, **F6** to number a group, **F5** to check the plan and **F2** to review it before confirming. |
 | Собрать PDF (Assemble PDF) | Mark PDFs and images. Enter a page order such as `3,1,2`. **F2** saves the document. You can preview images and inspect PDF page properties. |
 | Редактор звука (Audio editor) | Open a WAV or MP3 file. Set boundaries with **F4**, view the spectrum with **F7** and save a WAV file with **F2**. Playback requires the windowed edition. |

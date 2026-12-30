@@ -5,9 +5,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 <a id="commander"></a>
 ## Проверить архив LMX
 
-[Полная сборка LMX 233-r10](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX 233-r2](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
+[Полная сборка LMX](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Сохраните ZIP и общий [список контрольных сумм SHA-256](downloads/233-r10/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
+Для Linux и Windows доступна полная сборка 233-r11, для macOS и Android — 233-r10. Компактная версия для компьютеров — 233-r2, для Android — 233-r10. Список контрольных сумм охватывает все восемь файлов.
+
+Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r11/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
 **Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
@@ -24,12 +26,12 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell
-$archives = 'LMX-233-r10-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+$archives = 'LMX-233-r11-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Если суммы совпали, распакуйте папку `LMX` целиком. Если вы скачали обе сборки, распакуйте их в разные каталоги.
+После проверки APK перенесите его на устройство Android. Если вы скачали ZIP, распакуйте папку `LMX` целиком. Если вы скачали обе сборки, распакуйте их в разные каталоги.
 
 [Запуск полной сборки](commander-download.ru.md) · [Запуск компактной сборки](read.html?doc=language&lang=ru#compact)
 

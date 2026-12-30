@@ -8,7 +8,7 @@ Open a directory of recordings and choose **Alt+Y → MP3 player**. The list sho
 
 [![MP3 playback on the right. A single line shows the filename, slider and time 0:12 / 0:30.](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)
 
-Press **Space** to pause or resume. Click the timeline to jump to a position or press **←** or **→** to move one second at a time. Press **Ctrl+Tab** to switch to the other panel.
+Press **Space** to pause or resume. Click the timeline to jump to a position or press **←** or **→** to move one second at a time. Press **Tab** to switch to the other panel.
 
 Press **Esc** to hide the player. Playback continues even if you change directories in both panels. Choose **Alt+Y → MP3 player** again to return to the current track. If you paused playback, the player reopens at the same position and waits for you to press **Space**. Press **Ctrl+X** to stop playback.
 

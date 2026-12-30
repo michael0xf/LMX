@@ -5,9 +5,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 <a id="commander"></a>
 ## Verify an LMX archive
 
-The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX 233-r2 build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
+The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r10/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+The full build is 233-r11 on Linux and Windows and 233-r10 on macOS and Android. The compact build is 233-r2 on desktop systems and 233-r10 on Android. The checksum file covers all eight downloads.
+
+Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r11/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -24,12 +26,12 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r10-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+$archives = 'LMX-233-r11-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip', 'LMX-233-r10-android.apk', 'LMX-Compact-233-r10-android.apk'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-If the checksums match, extract the entire `LMX` folder. If you downloaded both builds, unpack them in separate directories.
+After checking an APK, transfer it to the Android device. For a ZIP archive, extract the entire `LMX` folder. If you downloaded both builds, unpack them in separate directories.
 
 [Start the full build](commander-download.en.md) · [Start the compact build](read.html?doc=language&lang=en#compact)
 

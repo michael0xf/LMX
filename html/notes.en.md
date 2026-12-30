@@ -14,7 +14,7 @@ Choose **Alt+Y → Notepad** and press **Insert**. Type “Check filenames” an
 
 [![A checklist next to the project files](../docs/com.mtk.map/lmx_commander/lmx-commander-notes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-notes.png)
 
-Press **Ctrl+Tab** and open Notepad in the other panel. Both panels share the notes, but each keeps its own cursor position. Press **Enter** to edit the selected note.
+Press **Tab** and open Notepad in the other panel. Both panels share the notes, but each keeps its own cursor position. Press **Enter** to edit the selected note.
 
 Closing Commander discards these notes.
 

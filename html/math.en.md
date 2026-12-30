@@ -1,6 +1,6 @@
 # LMX Math
 
-Can you draw a spiral using only the straight sides of 96 squares? In the graphical version of [LMX Commander](commander.en.md#tools), choose **Alt+Y → LMX Math**, open **F11 Примеры** and press **7**. Use **[+]** or **F3** to expand the pane.
+Can you draw a spiral using only the straight sides of 96 squares? In the graphical version of [LMX Commander](commander.en.md#tools), choose **Alt+Y → LMX Math**, open **Fβ Примеры** and press **7**. Use **[+]** or **F3** to expand the pane.
 
 [![Spiral source and notes on the left, plot on the right](../docs/com.mtk.map/lmx_commander/lmx-commander-math.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-math.png)
 
@@ -42,7 +42,7 @@ Set `α :double 45.0`. Why do the sides become parallel to the sides of the firs
 
 Sprinkle sand on a thin vibrating plate. The grains move away from places that shake the most and collect along lines that stay still. The resulting patterns are called Chladni figures.
 
-Press **F11**, then **8**. In the [Chladni program](../docs/com.mtk.map/lmx_commander/native/gui/math/chladni.lmx), keep `n :double 8.0` and change `m`. Values of 5, 6 and 7 produce different patterns. Why does one bright diagonal always stay in place?
+Press **Fβ**, then **8**. In the [Chladni program](../docs/com.mtk.map/lmx_commander/native/gui/math/chladni.lmx), keep `n :double 8.0` and change `m`. Values of 5, 6 and 7 produce different patterns. Why does one bright diagonal always stay in place?
 
 [![Nodal lines for m = 5, 6 and 7 with n fixed at 8](math-chladni.png)](math-chladni.png)
 
@@ -67,11 +67,11 @@ Along the diagonal, `u` and `v` coincide. The two products are equal, so the dif
 <a id="demos"></a>
 ## Demonstrations
 
-Press **F11 Примеры** and choose a program with the mouse, a number key from **1** to **8**, or the arrow keys and **Enter**. **Esc** closes the menu. The `Math.lmx` tab opens the full source of the example. Math asks before replacing unsaved edits when you switch examples. Press **F2** to save your work.
+Press **Fβ Примеры** and choose a program with the mouse, a number key from **1** to **8**, or the arrow keys and **Enter**. **Esc** closes the menu. The `Math.lmx` tab opens the full source of the example. Math asks before replacing unsaved edits when you switch examples. Press **F2** to save your work.
 
 [![Eight Math examples in the menu below the editor](../docs/com.mtk.map/lmx_commander/lmx-commander-math-menu.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-math-menu.png)
 
-Edit numbers, formulas, loop bounds and colours in the [IDE](ide.en.md#open). In the expanded pane the plot on the right updates as you type. The last successful plot stays visible while an edit is incomplete or the program cannot draw a new plot. **F12 Сначала** restores the original source.
+Edit numbers, formulas, loop bounds and colours in the [IDE](ide.en.md#open). In the expanded pane the plot on the right updates as you type. The last successful plot stays visible while an edit is incomplete or the program cannot draw a new plot. **Fγ Сначала** restores the original source.
 
 Drag the cyan dividers to resize the panes. In half-screen mode you see the editor and the notes below it. **F3** expands the pane and brings back the plot. [How the program runs](#program).
 
@@ -97,16 +97,16 @@ Choose **Vogel’s sunflower**. Each new seed lies a little further from the cen
 
 Set the angle to `α :double 135.0`. Eight rays appear. Eight turns of 135° add up to 1,080°, exactly three revolutions. The ninth seed lies on the same ray as the first.
 
-Change the angle to `135.1`. After eight turns the difference is already 0.8°. Further from the centre the bend in each ray is more pronounced. Press **F12 Сначала** to return the seeds to their original positions.
+Change the angle to `135.1`. After eight turns the difference is already 0.8°. Further from the centre the bend in each ray is more pronounced. Press **Fγ Сначала** to return the seeds to their original positions.
 
 <a id="parabola"></a>
 ## Two parabolas through one point
 
-Press **F11**, then **1**. The yellow marker stays at (2, 4). Set `h :double 1.0`. The vertex moves to the right and `y(2)` drops from four to one. In the expanded pane click **Сравнить** to see the previous curve, then **Скрыть** to hide it.
+Press **Fβ**, then **1**. The yellow marker stays at (2, 4). Set `h :double 1.0`. The vertex moves to the right and `y(2)` drops from four to one. In the expanded pane click **Сравнить** to see the previous curve, then **Скрыть** to hide it.
 
 How can we make the parabola pass through (2, 0)? With `h :double 2.0`, the parabola touches the axis at that point. Set `h :double 1.0` and `k :double -1.0`. The parabola now passes through the same point and crosses the axis again elsewhere.
 
-Press **F12** and change one line in the loop.
+Press **Fγ** and change one line in the loop.
 
 ```lmx
 y :double 2.0 * (x - h) * (x - h) + k

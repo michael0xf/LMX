@@ -44,10 +44,22 @@ case "$(uname -s):$(uname -m)" in
     Darwin:arm64|Darwin:x86_64)
         export MACOSX_DEPLOYMENT_TARGET=11.0
         targets=${RELEASE_TARGET:-mac}
-        [ "$targets" = mac ] || usage ;;
+        case $targets in
+            mac) ;;
+            mac-x86_64)
+                hostcc=${X86_64_CC:-$hostcc} ;;
+            *) usage ;;
+        esac ;;
     *) echo 'Build on x86-64 or ARM64 Linux or macOS.' >&2; exit 2 ;;
 esac
 require_release_gcc "$hostcc" || exit 2
+if [ "$targets" = mac-x86_64 ]; then
+    case "$("$hostcc" -dumpmachine)" in
+        x86_64-apple-darwin*) ;;
+        *) echo "Expected x86_64-apple-darwin GCC: $hostcc" >&2; exit 2 ;;
+    esac
+    export CMAKE_OSX_ARCHITECTURES=x86_64
+fi
 require_windows_gcc() {
     require_release_gcc "$1" || return 2
     [ "$("$1" -dumpmachine)" = x86_64-w64-mingw32 ] || {
@@ -105,7 +117,7 @@ case ${LMX_KIT_WINDOW:-0} in
                     for compiler in "$SDL_CC" "$FONT_CC" "$PLATFORM_CC"; do
                         require_release_gcc "$compiler" || exit 2
                     done ;;
-                mac)
+                mac|mac-x86_64)
                     # SDL Metal needs Apple clang (-fobjc-arc). GNU GCC has no ARC.
                     export SDL_CC=${SDL_CC:-cc} FONT_CC=${FONT_CC:-clang} PLATFORM_CC=${PLATFORM_CC:-cc} ;;
                 win) [ -n "${SDL_RUNTIME:-}" ] || { echo 'Set SDL_RUNTIME to the Windows runtime.' >&2; exit 2; } ;;
@@ -163,6 +175,7 @@ for target in $targets; do
         linux) system=linux-x86_64; cc=$MUSL_CC; suffix= ;;
         win) system=windows-x64; cc=$WINDOWS_CC; suffix=.exe ;;
         mac) system=macos-$(uname -m); cc=$hostcc; suffix= ;;
+        mac-x86_64) system=macos-x86_64; cc=$hostcc; suffix=; platform=mac; policy=mac ;;
     esac
     unset LMX_KIT_NO_ATOMIC
     if [ "$platform" = linux ]; then
@@ -198,7 +211,7 @@ CHECK_ARM64
             set -- "$@" "$SDL_RUNTIME"
         else
             window_cc=$hostcc
-            if [ "$target" = mac ]; then window_cc=${SDL_CC:-cc}; fi
+            if [ "$platform" = mac ]; then window_cc=${SDL_CC:-cc}; fi
             TOOL="$tool" CC="$window_cc" sh "$here/window.sh" --runtime "$stage/runtime"
             set -- "$@" "$stage/runtime"
         fi
@@ -224,6 +237,12 @@ CHECK_ARM64
                     { echo "Expected AArch64 ELF: $file" >&2; exit 2; }
             done
         fi
+        if [ "$target" = mac-x86_64 ]; then
+            for file do
+                file -b "$file" | grep -Fq x86_64 ||
+                    { echo "Expected x86_64 Mach-O: $file" >&2; exit 2; }
+            done
+        fi
         if [ -d "$dir/window" ]; then
             set -- "$@" "$dir/window/lmx$suffix"
             if [ "$target" = linux ]; then
@@ -234,7 +253,7 @@ CHECK_ARM64
         fi
         chmod 755 "$@"
         if [ "$policy" = arm64-gnu ]; then sh "$here/glibc.sh" "$@"; fi
-        if [ "$target" = mac ]; then
+        if [ "$platform" = mac ]; then
             LMX_VERSION=$LMX_KIT_VERSION sh "$here/macos_launch.sh" "$dir"
             payload="LMX Commander.app"
             find "$payload" lmx -type d -exec chmod 755 {} +

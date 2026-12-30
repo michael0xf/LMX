@@ -49,6 +49,12 @@ case "$host:$TARGET:$(uname -m)" in
         system=macos-$(uname -m)
         compiler=${CC:-gcc}
         sdk_compiler=$compiler ;;
+    mac:mac-x86_64:arm64)
+        export MACOSX_DEPLOYMENT_TARGET=11.0
+        system=macos-x86_64
+        compiler=${X86_64_CC:-${CC:-gcc}}
+        sdk_compiler=$compiler
+        TARGET=mac ;;
     linux:win:x86_64|win:win:x86_64)
         system=windows-x64
         suffix=.exe
@@ -68,6 +74,12 @@ fi
 if [ "$product" = loader ] || [ "$product" = all ]; then require_release_gcc "$loader_compiler" || exit 2; fi
 if [ "$product" = tool ] || [ "$product" = all ]; then require_release_gcc "$compiler" || exit 2; fi
 if [ "$product" = embedded ] || [ "$product" = all ]; then require_release_gcc "$sdk_compiler" || exit 2; fi
+if [ "$system" = macos-x86_64 ]; then
+    case "$("$compiler" -dumpmachine)" in
+        x86_64-apple-darwin*) ;;
+        *) echo "Expected x86_64-apple-darwin GCC: $compiler" >&2; exit 2 ;;
+    esac
+fi
 for cmd in zip unzip; do
     command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 2; }
 done
@@ -156,6 +168,12 @@ for item in $products; do
             select_cc "$loader_compiler"
             sh "$here/../build.sh" "$tool" "$stage/loader" loader
             cp "$stage/loader/product/lmx$suffix" "$loader/"
+            if [ "$system" = macos-x86_64 ]; then
+                file -b "$loader/lmx$suffix" | grep -Fq x86_64 || {
+                    echo "Expected x86_64 Mach-O: $loader/lmx$suffix" >&2
+                    exit 2
+                }
+            fi
             notices "$loader"
             if [ "$loader_target" = static ]; then cp "$stage/source/licenses/musl.txt" "$loader/licenses/"; fi
             cp "$root/third_party/sljit/LICENSE" "$loader/licenses/sljit.txt"

@@ -39,7 +39,10 @@ case $(uname -s) in
         alias_name=libSDL3.dylib
         # The temporary CMake directory is deleted before linking Commander.
         set -- "$@" -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON -DCMAKE_INSTALL_NAME_DIR=@loader_path \
-            -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF -DSDL_METAL=ON -DSDL_RENDER_METAL=ON ;;
+            -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF -DSDL_METAL=ON -DSDL_RENDER_METAL=ON
+        if [ -n "${CMAKE_OSX_ARCHITECTURES:-}" ]; then
+            set -- "$@" -DCMAKE_OSX_ARCHITECTURES="$CMAKE_OSX_ARCHITECTURES"
+        fi ;;
     MINGW*|MSYS*|CYGWIN*)
         runtime=SDL3.dll
         set -- "$@" -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF -DSDL_RENDER_D3D=OFF \

@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 [Полная сборка LMX](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Для Linux и Windows доступна полная сборка 233-r12, для macOS — 233-r11, для Android — 233-r10. Компактная версия для Linux и Windows — 233-r3, для macOS — 233-r2, для Android — 233-r10. Список контрольных сумм охватывает все восемь файлов.
+Для Linux, Windows и macOS доступна полная сборка 233-r12, для Android — 233-r10. Компактная версия для Linux, Windows и macOS — 233-r3, для Android — 233-r10. Список контрольных сумм охватывает все восемь файлов.
 
 Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r12/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 

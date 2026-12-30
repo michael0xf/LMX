@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-The full build is 233-r12 on Linux and Windows, 233-r11 on macOS and 233-r10 on Android. The compact build is 233-r3 on Linux and Windows, 233-r2 on macOS and 233-r10 on Android. The checksum file covers all eight downloads.
+The full build is 233-r12 on Linux, Windows and macOS, and 233-r10 on Android. The compact build is 233-r3 on Linux, Windows and macOS, and 233-r10 on Android. The checksum file covers all eight downloads.
 
 Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r12/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 

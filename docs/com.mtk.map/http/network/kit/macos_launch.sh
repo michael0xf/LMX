@@ -87,7 +87,15 @@ cat > "$parent/lmx" <<'CLI'
 #!/bin/sh
 set -e
 root=$(cd "$(dirname "$0")" && pwd)
-exec "$root/LMX Commander.app/Contents/Resources/lmx" "$@"
+kit="$root/LMX Commander.app/Contents/Resources/lmx"
+# Far and Terminal wait for this script. The Cocoa window has no useful
+# stdout, so the default GUI start returns at once. check, terminal and
+# other commands stay attached. Windows kits do not use this wrapper.
+if [ $# -eq 0 ] || { [ $# -eq 1 ] && [ "$1" = window ]; }; then
+    nohup "$kit" "$@" </dev/null >/dev/null 2>&1 &
+    exit 0
+fi
+exec "$kit" "$@"
 CLI
 chmod 755 "$parent/lmx" "$app/Contents/MacOS/LMX Commander"
 if command -v codesign >/dev/null 2>&1; then

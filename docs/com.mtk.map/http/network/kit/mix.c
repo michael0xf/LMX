@@ -187,6 +187,28 @@ static int launch(char **args) {
     stop("Cannot start application. Check the kit and execute permissions.");
     return 2;
 }
+#ifdef __APPLE__
+/* Far and Terminal wait for the kit process. The Cocoa window has no
+   useful stdout, so from a tty the GUI child leaves the session. Tests
+   and LMX_KIT_FOREGROUND keep the old attached exec. Windows CreateProcess
+   is unchanged. */
+static int launch_gui(char **args) {
+    if (isatty(STDIN_FILENO) && isatty(STDOUT_FILENO) && !getenv("LMX_KIT_FOREGROUND")) {
+        if (access(args[0],X_OK))
+            stop("Cannot start application. Check the kit and execute permissions.");
+        pid_t pid=fork();
+        if (pid<0) stop("Cannot start application.");
+        if (pid>0) return 0;
+        if (setsid()<0) _exit(127);
+        int fd=open("/dev/null",O_RDWR);
+        if (fd>=0) {
+            if (dup2(fd,0)<0 || dup2(fd,1)<0 || dup2(fd,2)<0) _exit(127);
+            if (fd>2) close(fd);
+        }
+    }
+    return launch(args);
+}
+#endif
 #endif
 
 static void profile(char *out) {
@@ -336,6 +358,9 @@ static int run_local(const char *app,const char *action) {
 #endif
     join(path,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
     char *args[]={path,NULL};
+#ifdef __APPLE__
+    if (window) return launch_gui(args);
+#endif
     return launch(args);
 }
 static int help(FILE *out) {
@@ -579,6 +604,9 @@ static int run(int argc,char **argv) {
         join(exe,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
     }
     char *cmd[]={exe,NULL};
+#ifdef __APPLE__
+    if (window) return launch_gui(cmd);
+#endif
     return launch(cmd);
 }
 #ifdef _WIN32

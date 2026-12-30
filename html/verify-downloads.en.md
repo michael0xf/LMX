@@ -49,7 +49,7 @@ Extract the archive. In `LMX-Embedded`, run `./check` on Linux or macOS, or `.\c
 <a id="installer"></a>
 ## How LMX installs compilers and Python for you
 
-Both the full and compact builds include an **automatic installer**. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `.lmx-modules` in your home directory and prints the path to the program. Your system `PATH` stays unchanged.
+The [compact LMX build](read.html?doc=language&lang=en#compact) is the **automatic installer**. The same installer also runs in the full build. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `.lmx-modules` in your home directory and prints the path to the program. Your system `PATH` stays unchanged.
 
 On Windows x64 and macOS arm64 you can choose Python, TinyCC or Clang. Windows x64 also offers GCC. To see the list for your system, open a terminal in the `LMX` folder and run `.\lmx.exe install list` in Windows PowerShell or `./lmx install list` on macOS.
 

@@ -13,11 +13,11 @@
     - [Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Без подписи · [SHA-256](downloads/233-r11/SHA256SUMS)
 11. [LMX Embedded и адаптеры для 19 языков](#embedded)
 
-В компактную сборку входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
+Компактная сборка LMX — это [автоматический установщик](verify-downloads.ru.md#installer). В неё входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
 
 В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md).
 
-В обеих сборках есть [автоматический установщик](verify-downloads.ru.md#installer). Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. Для [транслятора LMX](verify-downloads.ru.md#compiler) он сам подберёт подходящую версию GCC.
+Тот же установщик работает и в полной сборке. Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. Для [транслятора LMX](verify-downloads.ru.md#compiler) он сам подберёт подходящую версию GCC.
 
 **Lingvamyxa (LMX)** — самоприменимый (написанный на самом себе) гомоиконный акторный язык парадигмы Live Programming с персистентным рантаймом.
 

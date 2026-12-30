@@ -13,11 +13,11 @@
     - [Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Unsigned · [SHA-256](downloads/233-r11/SHA256SUMS)
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
-The compact build includes only the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
+The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
 
 The [full LMX build](index.html?lang=en#downloads) includes all LMX modules and opens [LMX Commander](commander.en.md) on startup.
 
-Both builds include an [automatic installer](verify-downloads.en.md#installer). It lists the C compilers and Python versions available for your system and installs your choice after you confirm. For the [LMX translator](verify-downloads.en.md#compiler), it selects a compatible version of GCC for you.
+The same installer runs in the full build. It lists the C compilers and Python versions available for your system and installs your choice after you confirm. For the [LMX translator](verify-downloads.en.md#compiler), it selects a compatible version of GCC for you.
 
 **Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime.
 

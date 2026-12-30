@@ -13,7 +13,7 @@ SourcePtyCheck:
             check.line\lacks(0 "Reader ")
             ScreenRows.content\both(0 "Глава:" "    ёж :int 42 # comment")
             line :[32769]char
-            PseudoTerminal.rowText\build(6 @line[0] 1)
+            PseudoTerminal.rowText\build(7 @line[0] 1)
             Panels.expect\that(c.strstr(@line[0] "    note: \"😀 \" # text") != 0 "Missing second cell of a wide glyph" title)
             if: c.strstr(title ".txt") = 0
                 ScreenRows.color\verify(css ".lmx-token-head" blue "Глава")

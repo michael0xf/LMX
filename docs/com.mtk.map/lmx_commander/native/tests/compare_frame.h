@@ -38,7 +38,7 @@ static void nc_compare_end(const NcFrame *f) {
         const NcCell *p=&f->cells[i];
         pos.row=i/f->cols; pos.col=i%f->cols;
         if (!vterm_screen_get_cell(nc_surface,pos,&got)) abort();
-        NcInk ink=nc_ink(p->role,f->light);
+        NcInk ink=nc_ink(nc_nav_ink(p),f->light);
         if (p->width==0) {
             if (got.chars[0]!=(uint32_t)-1) goto mismatch;
             continue;
@@ -66,7 +66,16 @@ mismatch:
     }
 #ifdef NC_MIRROR
     extern void nc_compare_pixels(const NcFrame *frame);
-    nc_compare_pixels(f);
+    /* The mirror renders terminal colours and glyph positions, not SDL
+       navigation shapes. Preserve the original action IDs for the next tap. */
+    NcFrame mirror=*f;
+    size_t size=(size_t)f->cols*f->rows*sizeof *f->cells;
+    mirror.cells=malloc(size);
+    if (!mirror.cells) abort();
+    memcpy(mirror.cells,f->cells,size);
+    for (int i=0;i<f->cols*f->rows;i++) mirror.cells[i].role=nc_nav_ink(f->cells+i);
+    nc_compare_pixels(&mirror);
+    free(mirror.cells);
 #endif
     vterm_free(nc_vt);
 }

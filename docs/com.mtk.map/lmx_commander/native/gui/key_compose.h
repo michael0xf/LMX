@@ -66,10 +66,10 @@ static const struct {
 int nc_key_compose(int dead,char *text) {
     if (dead<=0 || !text || !*text) return 0;
     const char *p=text;
-    uint32_t base=SDL_StepUTF8(&p,NULL),mark=(uint32_t)dead;
+    uint32_t base=nc_map_step(&p),mark=(uint32_t)dead;
     if (*p) return 0;
     if (base==' ' || base==mark) {
-        *SDL_UCS4ToUTF8(mark,text)=0;
+        *nc_map_write(mark,text)=0;
         return 1;
     }
     /* A spacing glyph is a modifier only on a declared dead key.
@@ -85,10 +85,10 @@ int nc_key_compose(int dead,char *text) {
         if (mark!=nc_accents[i].spacing && mark!=nc_accents[i].combining) continue;
         p=nc_accents[i].pairs;
         while (*p) {
-            uint32_t from=SDL_StepUTF8(&p,NULL);
-            uint32_t to=SDL_StepUTF8(&p,NULL);
+            uint32_t from=nc_map_step(&p);
+            uint32_t to=nc_map_step(&p);
             if (base==from) {
-                *SDL_UCS4ToUTF8(to,text)=0;
+                *nc_map_write(to,text)=0;
                 return 1;
             }
         }

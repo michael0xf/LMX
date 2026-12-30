@@ -11,16 +11,19 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 | System | Check files | Open a window | Run in a terminal |
 | --- | --- | --- | --- |
 | Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
+| Linux Terminal x86-64 | `./lmx check` | — | `./lmx` |
 | Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
 | macOS arm64 | `./lmx check` | `LMX Commander.app` or `./lmx` | `./lmx terminal` |
 
 On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 
+The separate **Linux Terminal** build for x86-64 opens Commander in the current terminal. It includes the same loader, SQLite and clients for MySQL, PostgreSQL and MongoDB. All six programs are statically linked with musl and run without a display server or system glibc. The target is Linux 3.15 or later.
+
 On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
 
 On **macOS**, the archive is for Apple silicon (arm64) and targets macOS 11 or later. The window uses Cocoa. The archive contains the `LMX Commander.app` application, not a folder of loose programs, so Finder can offer to allow it like other applications. The archives have no Apple Developer ID signature. If the system still asks, choose Open, or allow the program in System Settings → Privacy & Security. The same `./lmx` commands remain next to the application for a terminal.
 
-In the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). Hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
+In a Linux or Windows terminal, click **[Kbd]** in the search bar. In either the terminal or the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). In the window, hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 
 Choose **F9 → Options → О программе / About** for the MIT license and author contact details.
 

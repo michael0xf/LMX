@@ -84,17 +84,19 @@ TerminalChecks:
                 if: gate != 0
                     c.fprintf(c.stderr "Typo policy test %d failed\n" gate)
                     return: 1
-                # Terminal panels must stay accessible when the graphical
-                # on-screen keyboard is unavailable.
+                # The keyboard is local to its pane. Physical input still
+                # reaches the prompt, with both directories visible.
                 if: Panels.test\prepare() = 0 || Panels.file\put("Left/left.txt" "") = 0 || Panels.file\put("Right/right.txt" "") = 0 || Panels.test\open() = 0
                     return: 1
                 Panels.frame\step("" "left.txt")
-                check.line\lacks(0 "[Kbd]")
+                check.line\has(0 "[Kbd]")
+                check.line\lacks(0 "αΩ")
                 check.screen\step("\033ktyped" "typed")
                 check.line\has(0 "left.txt")
                 check.line\has(0 "right.txt")
-                check.line\lacks(0 "[Kbd]")
-                check.screen\step("\033" "left.txt")
+                check.line\has(0 "αΩ")
+                check.screen\step("\033k\033" "left.txt")
+                check.line\lacks(0 "αΩ")
                 return: check.terminal\close()
             if: c.strcmp(name "ide") = 0
                 return: IdeCheck.start\run()

@@ -436,7 +436,7 @@ DbPanels:
                 return: 1
             check.screen\step("\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "source")
-            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("\033[20~" "Edit  1:1  Query")
             check.screen\step("SELECT label\rFROM source WHERE id=1" "id=1")
             check.line\lacks(0 "green")
             check.screen\step("\033[20~" "green")
@@ -454,7 +454,7 @@ DbPanels:
             check.line\has(0 "id=2")
             check.screen\step("\033" "Discard query?")
             check.screen\step("y" "right.db")
-            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("\033[20~" "Edit  1:1  Query")
             check.screen\step("UPDATE source SET qty=77 WHERE id=1\033[<0;4;26M" "Run command?")
             record\expect("Left/left.db" "SELECT qty=0 FROM source WHERE id=1")
             # The toolbar behind the dialog cannot submit or cancel the query.
@@ -467,7 +467,7 @@ DbPanels:
             # A confirmed document with multiple statements still fails as a whole.
             check.screen\step("\033" "Discard query?")
             check.screen\step("y" "right.db")
-            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("\033[20~" "Edit  1:1  Query")
             check.screen\step("UPDATE source SET qty=0;\rDELETE FROM source\033[20~" "Run command?")
             check.screen\step("y" "Run one statement at a time")
             check.screen\step("\033[21~" "Discard query and quit?")

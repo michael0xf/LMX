@@ -2,6 +2,7 @@
    does not validate untrusted input. Never read a font from a document. */
 #define NC_FONT_BUILD
 #include "font.h"
+#include "fallback_glyphs.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -87,6 +88,7 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
     }
     int glyph = stbtt_FindGlyphIndex(&font->face, base);
     if (!glyph) {
+        if (nc_fallback_draw(utf8, bytes, pixels, pitch, width, height, foreground)) return 1;
         glyph = stbtt_FindGlyphIndex(&font->face, 0xfffd);
         if (!glyph) glyph = stbtt_FindGlyphIndex(&font->face, '?');
         mark = 0;

@@ -51,6 +51,7 @@ fi
 cat "$here/audio/$sound.lm2" >> "$dir/src/modules/tools_ui.lm2"
 cat "$here/ssh.lm2" >> "$dir/src/modules/sessions.lm2"
 cat "$here/ssh_ui.lm2" >> "$dir/src/modules/window.lm2"
+if [ "${NC_SDL:-0}" != 1 ]; then sh "$here/terminal_nav.sh" "$dir/src/modules"; fi
 if [ "${NC_SDL:-0}" = 1 ]; then
     sh "$here/gui/assemble.sh" "$dir/src/modules"
 fi

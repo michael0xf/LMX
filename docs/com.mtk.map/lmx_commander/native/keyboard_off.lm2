@@ -1,4 +1,4 @@
-# The non-graphical target owns no screen keyboard, map or agent.
+# Android translation without the window omits keyboard and correction.
 NcKeyPanel:
     import: @layout
     State:
@@ -30,6 +30,10 @@ NcKeyPanel:
         input:
             return: k
 NcCorrection:
+    control:
+        return: int
+        reset:
+            return: 0
     key:
         k :int
         return: int

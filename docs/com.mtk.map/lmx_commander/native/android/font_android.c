@@ -2,6 +2,7 @@
    for symbols and emoji that DejaVu Sans Mono does not contain. */
 #define NC_FONT_BUILD
 #include "font.h"
+#include "fallback_glyphs.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -338,12 +339,12 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
         if (!mark && c >= 0x300 && c <= 0x36f) mark = c;
     }
     face = choose_face(font, base, &glyph);
-    if (!glyph) return android_draw(utf8, bytes, pixels, pitch, width, height, foreground);
     scale = face->scale;
-    mask = stbtt_GetGlyphBitmap(&face->face, scale, scale, glyph, &w, &h, &x0, &y0);
+    mask = glyph ? stbtt_GetGlyphBitmap(&face->face, scale, scale, glyph, &w, &h, &x0, &y0) : NULL;
     if (!mask_ink(mask, w, h)) {
         if (mask) stbtt_FreeBitmap(mask, NULL);
-        return android_draw(utf8, bytes, pixels, pitch, width, height, foreground);
+        return android_draw(utf8, bytes, pixels, pitch, width, height, foreground) ||
+               nc_fallback_draw(utf8, bytes, pixels, pitch, width, height, foreground);
     }
     if (mask && (w > width || h > height)) {
         float fit = 1.0f;

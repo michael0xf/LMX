@@ -1,6 +1,8 @@
 # Klava
 
-Klava is the on-screen keyboard in the graphical version of [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
+Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
+
+In Linux and Windows terminals, press **Alt+K** or click **[Kbd]** next to the search field. Clicking keys requires a terminal that reports mouse coordinates. The terminal font draws the labels. With `TERM=dumb`, use the physical keyboard.
 
 At the right end of the top row, **⌫** (Backspace) removes the character before the cursor. The rightmost key, **Del**, removes the character under it.
 

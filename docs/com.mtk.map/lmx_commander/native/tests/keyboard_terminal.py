@@ -1,0 +1,148 @@
+"""Run the real terminal Commander, including its SGR input, without a desktop."""
+import fcntl
+import os
+from pathlib import Path
+import pty
+import re
+import select
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import termios
+import time
+
+# Each nc_present redraw starts at the home cursor and ends with a flush.
+CLEAR = b'\x1b[H\x1b[2J'
+RUN = re.compile(r'\x1b\[(\d+);(\d+)H(?:\x1b\[[;0-9]*m)?([^\x1b]+)')
+
+
+class Terminal:
+    def __init__(self, exe, folder):
+        for side in ('Left', 'Right'):
+            (folder / side).mkdir()
+            (folder / side / (side + '.txt')).touch()
+        env = dict(HOME=str(folder), LMX_APP_DIR=str(folder), TERM='xterm-256color',
+                   LANG='C.UTF-8', PATH='', XKB_DEFAULT_LAYOUT='us,ru,de',
+                   LMX_LEFT='Left', LMX_RIGHT='Right')
+        self.master, slave = pty.openpty()
+        self.width = 160
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 36, self.width, 0, 0))
+        self.child = subprocess.Popen([exe], stdin=slave, stdout=slave, stderr=slave,
+                                      cwd=folder, env=env, start_new_session=True)
+        os.close(slave)
+        self.cells = []
+        self.raw = b''
+
+    def close(self):
+        try:
+            os.killpg(self.child.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        os.close(self.master)
+        self.child.wait(timeout=10)
+
+    def screen(self):
+        return '\n'.join(f'{y} {x} {text!r}' for y, x, text in self.cells if text.strip())
+
+    def send(self, value='', expect=None, timeout=10):
+        if value:
+            os.write(self.master, value.encode())
+        data = b''
+        stop = time.monotonic() + timeout
+        while time.monotonic() < stop:
+            if select.select([self.master], [], [], 0.1)[0]:
+                try:
+                    block = os.read(self.master, 65536)
+                except OSError:
+                    break
+                if not block:
+                    break
+                data += block
+                if len(data) > 1048576:
+                    data = data[-524288:]
+                continue
+            if CLEAR not in data:
+                continue
+            self.raw = data.rsplit(CLEAR, 1)[1]
+            self.cells = [(int(y), int(x), text)
+                          for y, x, text in RUN.findall(self.raw.decode('utf-8', 'replace'))]
+            if self.cells and (expect is None or expect in ''.join(c[2] for c in self.cells)):
+                return
+        raise AssertionError((value, expect, self.child.poll(), self.screen(), data[-240:]))
+
+    def key(self, label):
+        for y, x, text in self.cells:
+            if (y >= 6 or label == '[Kbd]') and text.strip() == label:
+                return x + len(text) // 2, y
+        raise AssertionError((label, self.screen()))
+
+    def tap(self, *labels):
+        for label in labels:
+            x, y = self.key(label)
+            self.send(f'\x1b[<0;{x};{y}M\x1b[<0;{x};{y}m')
+
+    def contains(self, text):
+        return text in ''.join(c[2] for c in self.cells)
+
+
+def exercise(ui):
+    ui.send(expect='Left.txt', timeout=45)
+    ui.send('\x1bk', 'αΩ')
+    for label in ('Esc', '⇄', 'AI', 'US', 'αΩ', 'RU', 'ƒx', '#+=', 'Á', '⌫', 'Del',
+                  '⇪', 'Tab', 'Ins', '⇧', 'Ctrl', 'Alt', 'Fn', '␣', '↵',
+                  'Fα', 'Fβ', 'Fγ', *(f'F{i}' for i in range(1, 10))):
+        ui.key(label)
+    ui.tap('Fn')
+    for key in ('Hom', 'End', 'PgU', 'PgD'):
+        ui.key(key)
+    ui.tap('Fn', 'αΩ', 'α', '΄', 'α', 'RU', 'ф')
+    assert ui.contains('αάф'), ui.screen()
+    ui.tap('RU')
+    ui.key('DE')
+    ui.tap('US', '⇪', 'A', '⇪', 'a')
+    assert ui.contains('αάфAa'), ui.screen()
+    ui.tap('#+=', '!')
+    assert ui.contains('αάфAa!'), ui.screen()
+    ui.tap('US', 'Ctrl', 'u')
+    assert ui.key('Ctrl')[0] > ui.width // 2, ui.screen()
+    ui.tap('Ctrl', 'u')
+    assert ui.key('Ctrl')[0] < ui.width // 2, ui.screen()
+    ui.send('\x7f' * 6)
+    assert not ui.contains('αάфAa!'), ui.screen()
+    ui.tap('AI')
+    assert ui.contains('LMX_KEYBOARD_URL'), ui.screen()
+    ui.tap('Alt', 'k')
+    assert not ui.contains('αΩ'), ui.screen()
+    ui.tap('[Kbd]')
+    ui.key('αΩ')
+    ui.send('\x1bk')
+    assert not ui.contains('αΩ'), ui.screen()
+    ui.send('application: "CALC"\r', 'sin')
+    ui.key('ƒx')
+    ui.key('R20')
+    ui.tap('2nd')
+    ui.key('asin')
+    # A 23-cell panel must preserve whole UTF-8 captions across wrapped rows.
+    fcntl.ioctl(ui.master, termios.TIOCSWINSZ, struct.pack('HHHH', 24, 48, 0, 0))
+    ui.send(expect='asin')
+    for key in ('Fα', 'Fβ', 'Fγ', 'asin', 'acos', 'atan'):
+        ui.key(key)
+    ui.tap('2ⁿ' if ui.contains('2ⁿ') else '2nd', 'sin')
+    assert ui.contains('sin('), ui.screen()
+    ui.send('\x1bk')
+    assert not ui.contains('αΩ'), ui.screen()
+    print('PASS terminal keyboard: Alt+K, SGR clicks, function keys, layouts, '
+          'composition, modifiers, AI configuration and automatic calculator pad.')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        raise SystemExit('usage: python3 keyboard_terminal.py /path/to/terminal/lmx')
+    with tempfile.TemporaryDirectory() as temp:
+        ui = Terminal(Path(sys.argv[1]).resolve(), Path(temp))
+        try:
+            exercise(ui)
+        finally:
+            ui.close()

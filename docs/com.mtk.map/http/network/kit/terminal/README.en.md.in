@@ -1,0 +1,53 @@
+# LMX Commander @VERSION@ for the Linux x86-64 terminal
+
+Extract the entire ZIP into a separate writable directory. Open a terminal in the `LMX` folder, check the files and start Commander.
+
+```sh
+./lmx check
+./lmx
+```
+
+With no arguments, `./lmx` starts both panels in your current terminal. The equivalent command is `./lmx terminal`. For plain text output, use `TERM=dumb ./lmx`.
+
+The kit includes the module loader, LMX runtime, Commander, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB. All executables link statically against musl. A Linux x86-64 terminal is sufficient. You can run the kit without a desktop, X11, Wayland or system glibc. For a separate graphical window, use the [windowed build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads).
+
+## First steps
+
+**Alt+K** toggles the on-screen keyboard in the active panel. In a mouse-enabled terminal, click **[Kbd]** to choose a layout and press keys. The calculator starts with **ƒx** selected. In `TERM=dumb` use the physical keyboard.
+
+The keyboard uses built-in layout tables. Run `XKB_DEFAULT_LAYOUT=us,ru,de ./lmx` to choose Russian and German alongside US and αΩ. Press **RU** a second time to switch to **DE**.
+
+Press **Tab** to switch panels. Open the destination folder on one side and select a file on the other. Press **F5**, check both paths and press **Y** to confirm.
+
+| Key | Action |
+| --- | --- |
+| Enter | Open a folder or run the command you typed |
+| F3 | View a file |
+| F4, then F2 | Edit a file, then save it |
+| Alt+Y | Open the applications list |
+| Ctrl+O | Hide or show the panels |
+| Esc | Cancel or leave the viewer |
+| Fα (F10) | Exit Commander |
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `./lmx help` | List launcher commands |
+| `./lmx version` | Show the kit version |
+| `./lmx dbClients` | Show versions of the bundled database clients |
+| `./lmx install: list` | List available modules offline |
+| `./lmx run: "My file.lmx"` | Run an LMX file |
+| `./lmx service` | Generate service code from `service.lmx` in the current directory |
+
+`./lmx check` verifies the kit files, runs an LMX example, copies a file between panels and exchanges a document between two temporary local profiles. The check uses the local loopback interface and works without internet access.
+
+Press **Alt+N** to [work on shared documents](https://michael0xf.github.io/LMX/html/read.html?doc=html/commander-download.en.md&lang=en#pair). To connect at startup, use the terminal commands `hostPanel:` and `panel:`.
+
+## Data and updates
+
+Commander creates `data` beside the main `lmx` launcher. This directory holds application state, local databases, installed modules under `data/modules` and the sharing profile under `data/machines`. If you set `LMX_KIT_HOME`, the sharing profile stays in that location. Keep your journal and profile keys private.
+
+Close Commander and stop the document service before updating. Back up `data` and any separate profile. Extract the new kit in a separate directory, copy `data` there with its permissions intact, then run `./lmx check`.
+
+[Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander) · [LMX license](licenses/LMX.txt) · [Third-party notices](licenses/)

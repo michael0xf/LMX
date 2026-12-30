@@ -45,6 +45,16 @@ NcControls:
                     keys := 5
                 if: p\h >= 12
                     top := 6
+                # One terminal row per keyboard row, plus the separator.
+                if: c.nc_app_graphics = 0 && NcKeyPanel\State\page = p
+                    keys := 7
+                    if: p\h < 14
+                        top := 3
+                    if: p\h = 10
+                        top := 2
+                    if: p\h = 9 && p\w >= 32
+                        top := 2
+                        keys := 6
                 first :int split\place(p 2 p\x p\y p\w p\h 1 top keys)
                 if: first > 0
                     p\padY := p\y + first + 1

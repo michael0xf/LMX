@@ -15,6 +15,9 @@ kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
+if [ -d "$kit/window" ]; then
+    cp "$root/docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt" "$dest/GLYPHS-LICENSE.txt"
+fi
 if [ "$target" = win ]; then
     cp "$root/docs/com.mtk.map/http/network/kit/portability/winpthreads-COPYING.txt" "$dest/winpthreads.txt"
 fi

@@ -39,9 +39,9 @@ RootsCheck:
             check.screen\step("\177" "/demo/Documents")
             ScreenRows.line\starts(39 " 1 / ")
             check.screen\step("\033[B\r" "at-home.txt")
-            # The folder view has a header above the names. Places has none.
-            Panels.expect\that(ScreenRows.portion\has(4 89 "Name") "Expected a file header" "Name")
-            entry\choose("/Left" 5)
+            # Below the navigation strip the folder view has a Name row. Places has none.
+            Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a file header" "Name")
+            entry\choose("/Left" 6)
             check.screen\step("\r" "in-left.txt")
             check.screen\step("\177" "at-home.txt")
             check.line\lacks(3 "Places")
@@ -75,13 +75,13 @@ RootsCheck:
             earliest :size_t Clock\size_t\now() + 50000U
             check.screen\step("\033[1;3P" "/demo/Documents")
             ScreenRows.content\both(3 "Places" "Roots")
-            ScreenRows.line\starts(4 "  1 Local /")
-            ScreenRows.line\starts(5 "  2 /demo ")
+            ScreenRows.line\starts(5 "  1 Local /")
+            ScreenRows.line\starts(6 "  2 /demo ")
             ScreenRows.content\both(0 "/demo/Left" "in-right.txt")
             if: timer = 0
                 navigation\visit()
             # Inserting Desktop moves Documents down. Enter must follow the same path.
-            entry\choose("/demo/Documents" 4)
+            entry\choose("/demo/Documents" 5)
             check.line\lacks(0 "/demo/Desktop")
             if: c.mkdir("Desktop" 448) != 0
                 PseudoTerminal.failure\report("Cannot create directory" "Desktop")

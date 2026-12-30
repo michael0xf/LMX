@@ -19,6 +19,8 @@ The `workspace: "LMX Commander"` line identifies a session document. Each `panel
 <a id="native"></a>
 ## Using the Linux terminal
 
+For a terminal-only installation, download [Linux Terminal x86-64](index.html?lang=en#downloads). Extract the archive and run `./lmx`. Click the search field above the files to search the panel. **Alt+K** opens and closes [Klava](read.html?doc=keyboard&lang=en).
+
 Open a UTF-8 terminal in the `LMX` folder of the [full build](index.html?lang=en#downloads). Run `./lmx terminal` to open both panels in that terminal. To choose the starting directories, specify them at launch.
 
 ```sh

@@ -29,6 +29,13 @@ static struct {
 #ifdef NC_SDL_TEST
 static char nc_test_layouts[512];
 #endif
+/* Every layout and composition table is shared by both rendering ports. */
+#ifdef NC_TERM_KEYBOARD
+#include "../port_keyboard_utf.h"
+#else
+#define nc_map_step(p) SDL_StepUTF8((p),NULL)
+#define nc_map_write(ch,out) SDL_UCS4ToUTF8((ch),(out))
+#endif
 #include "key_compose.h"
 #include "key_presets.h"
 static NcKeyMap *nc_add_layout(const char *tag) {
@@ -59,11 +66,11 @@ static NcKeyMap *nc_add_layout(const char *tag) {
 
 #if defined(SDL_PLATFORM_ANDROID)
 #include "key_android.h"
-#elif defined(SDL_PLATFORM_WIN32)
+#elif defined(SDL_PLATFORM_WIN32) || (defined(NC_TERM_KEYBOARD) && defined(_WIN32))
 #include "key_win.h"
 #elif defined(SDL_PLATFORM_MACOS)
 #include "key_mac.h"
-#elif defined(SDL_PLATFORM_LINUX)
+#elif defined(SDL_PLATFORM_LINUX) || (defined(NC_TERM_KEYBOARD) && defined(__linux__))
 #include "key_linux.h"
 #endif
 
@@ -73,6 +80,27 @@ static int nc_printable(uint32_t ch) {
         !(ch>=0xd800 && ch<=0xdfff) && !(ch>=0x2000 && ch<=0x200f) &&
         !(ch>=0x2028 && ch<=0x202f) && !(ch>=0x2060 && ch<=0x206f);
 }
+static const char nc_positions[]="`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
+static const int nc_plain_nav[]={1107,1108,1101,1102,8};
+#ifdef NC_TERM_KEYBOARD
+/* Terminal hosts do not have an SDL display to query. Prefer the native
+   list, then the locale of the session (including a remote UTF-8 locale). */
+static void nc_key_locales(void) {
+    const char *names[]={"LC_ALL","LC_CTYPE","LANG",NULL};
+    for (int i=0;names[i];i++) {
+        const char *v=getenv(names[i]);
+        if (!v || !*v) continue;
+        size_t n=strcspn(v,".@");
+        if (n>=2 && n<12 && strspn(v,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-")>=n) {
+            char tag[12];
+            memcpy(tag,v,n);
+            tag[n]=0;
+            nc_add_layout(tag);
+        }
+        break;
+    }
+}
+#else
 static void nc_key_locales(void) {
     SDL_Locale **locales=SDL_GetPreferredLocales(NULL);
     for (int i=0;locales && locales[i];i++) {
@@ -84,7 +112,6 @@ static void nc_key_locales(void) {
     }
     SDL_free(locales);
 }
-static const char nc_positions[]="`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
 static int nc_motion(SDL_Keycode key) {
     switch (key) {
     case SDLK_UP: return 1101;
@@ -100,7 +127,6 @@ static int nc_motion(SDL_Keycode key) {
 }
 /* SDL may return the plain key for any missing level. Keep only explicit
    changes, so an unmodified arrow cannot mask a native XKB assignment. */
-static const int nc_plain_nav[]={1107,1108,1101,1102,8};
 static void nc_device_keys(void) {
     static const SDL_Scancode scan[]={SDL_SCANCODE_LEFT,SDL_SCANCODE_RIGHT,
         SDL_SCANCODE_UP,SDL_SCANCODE_DOWN,SDL_SCANCODE_BACKSPACE};
@@ -153,6 +179,7 @@ static int nc_key_active(void) {
     }
     return best;
 }
+#endif
 /* Punctuation, currency, arrows and mathematical signs only. In particular
    never use a non-ASCII letter, a combining mark or an invisible character
    as a spare symbol just because it is outside the current alphabet. */
@@ -172,7 +199,7 @@ static void nc_sign(uint32_t c) {
     keymaps.symbols[keymaps.length++]=c;
 }
 static void nc_signs(const char *s) {
-    while (*s) nc_sign(SDL_StepUTF8(&s,NULL));
+    while (*s) nc_sign(nc_map_step(&s));
 }
 static void nc_key_prepare(void) {
     if (keymaps.ready) return;
@@ -201,15 +228,19 @@ static void nc_key_prepare(void) {
     {
 #if defined(SDL_PLATFORM_ANDROID)
         nc_import_android();
-#elif defined(SDL_PLATFORM_WIN32)
+#elif defined(SDL_PLATFORM_WIN32) || (defined(NC_TERM_KEYBOARD) && defined(_WIN32))
         nc_import_win();
 #elif defined(SDL_PLATFORM_MACOS)
         nc_import_mac();
-#elif defined(SDL_PLATFORM_LINUX)
+#elif defined(SDL_PLATFORM_LINUX) || (defined(NC_TERM_KEYBOARD) && defined(__linux__))
         nc_import_linux();
 #endif
+#ifdef NC_TERM_KEYBOARD
+        nc_key_locales();
+#else
         if (!keymaps.count) nc_key_locales();
         active=nc_key_active();
+#endif
     }
     int slots=2;
     for (int english=0;english<=1 && slots<4;english++) {
@@ -251,7 +282,7 @@ static void nc_key_prepare(void) {
     /* Complete only the last page, after all imported signs. */
     const char *p="№€£°±×÷—«»¥©®™§…≠≈≤≥∞√∑∏∫∆∇∂∈∉∅∩∪⊂⊃⊆⊇";
     while ((keymaps.length-NC_SYMBOL_FIXED)%NC_SYMBOL_PAGE && *p)
-        nc_sign(SDL_StepUTF8(&p,NULL));
+        nc_sign(nc_map_step(&p));
 }
 int nc_key_default(void) {
     nc_key_prepare();
@@ -263,7 +294,7 @@ char *nc_key_title(int layout) {
 }
 static int nc_key_utf(uint32_t ch,char *out) {
     if (!nc_printable(ch)) { *out=0; return 0; }
-    *SDL_UCS4ToUTF8(ch,out)=0;
+    *nc_map_write(ch,out)=0;
     return 1;
 }
 static int nc_key_level(const NcKeyMap *m,int ascii,int shift,int altgr) {

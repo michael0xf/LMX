@@ -149,35 +149,13 @@ static SDL_Surface *nc_theme_icon(const char *name,const char *group) {
 }
 #endif
 
-/* Internal tools use ordinary icons from the desktop theme when present.
-   The fallback is a real UTF-8 glyph rendered at the current system size. */
-static const struct { const char *id,*theme,*glyph; } nc_builtin_icons[]={
-    {"BROWSE","system-file-manager","▤"},{"CALC","accessories-calculator","±"},
-    {"PLAYER","multimedia-player","♫"},{"NOTES","accessories-text-editor","✎"},
-    {"ARCHIVE","utilities-file-archiver","▦"},{"JOBS","utilities-system-monitor","⌛"},
-    {"PAINT","applications-graphics","✎"},{"SSH","utilities-terminal","↔"},
-    {"MATH","accessories-calculator","Σ"},{"BASE64",NULL,"64"},
-    {"JSON_FORMAT",NULL,"{}"},{"LINE_ENDINGS",NULL,"↵"},{"URL_CODEC",NULL,"%"},
-    {"HEX_DUMP",NULL,"0x"},{"IMAGE_STATS",NULL,"▧"},{"HISTOGRAM",NULL,"▥"},
-    {"ZIP_CHECK",NULL,"✓"},{"JSON_LINES",NULL,"≡"},{"CHECKSUMS",NULL,"#"},
-    {"TEXT_STATS",NULL,"¶"},{"XML_TREE",NULL,"<>"},{"BYTE_DIFF",NULL,"≠"},
-    {"PHOTO_BATCH","camera-photo","▣"},{"MARKDOWN",NULL,"M"},
-    {"JSON_TREE",NULL,"⇳"},{"DUPLICATES",NULL,"≡"},{"TRACK_GPS",NULL,"⌖"},
-    {"EDIT_AUDIO",NULL,"♪"},{"MAKE_PDF",NULL,"P"},{"RENAME_GROUP",NULL,"→"},
-    {"QR",NULL,"▩"},{"IDE","utilities-terminal",">_"},{"TABLES","x-office-spreadsheet","▦"},
-    {"DATABASES",NULL,"⊕"},{"PERMISSIONS","preferences-desktop-security","⚿"},{"CHAT","internet-chat","@"}
-};
-static size_t nc_builtin_index(const char *key) {
-    size_t i=0;
-    while (i<SDL_arraysize(nc_builtin_icons) && strcmp(key,nc_builtin_icons[i].id)) ++i;
-    return i;
-}
+#include "../port_builtin_icons.h"
 void nc_gui_builtin_icon(NcFrame *f,int y,int x,const char *key) {
     if (photo.worker) return;
     NcCachedIcon *slot=nc_icon_slot(f,y,x,2,NC_BUILTIN_ICON,key);
 #if !defined(_WIN32) && !defined(NC_MAC_APPS)
     size_t i=nc_builtin_index(key);
-    if (slot && i<SDL_arraysize(nc_builtin_icons) && nc_builtin_icons[i].theme)
+    if (slot && i<NC_BUILTIN_ICON_COUNT && nc_builtin_icons[i].theme)
         slot->surface=nc_theme_icon(nc_builtin_icons[i].theme,"apps");
 #else
     (void)slot;
@@ -238,19 +216,6 @@ static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
     /* The left edge of a file column can be the panel's double frame.
        Leave its two strokes, the gap, and one pixel of breathing room. */
     int width=2*ui.cw;
-    if (icon->kind==NC_BUILTIN_ICON && !icon->surface) {
-        size_t i=nc_builtin_index(icon->key);
-        const char *s=i<SDL_arraysize(nc_builtin_icons)?nc_builtin_icons[i].glyph:"•";
-        int bytes=(int)strlen(s),stride=ui.canvas->pitch/4;
-        if (x<0 || y<0 || x+width>ui.px || y+ui.ch>ui.py) return;
-        unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
-        if (bytes==2 && (unsigned char)s[0]<128) {
-            nc_font_draw(ui.font,s,1,dst,stride,ui.cw,ui.ch,ink);
-            nc_font_draw(ui.font,s+1,1,dst+ui.cw,stride,ui.cw,ui.ch,ink);
-        } else if (!nc_font_draw(ui.font,s,bytes,dst,stride,width,ui.ch,ink))
-            nc_font_draw(ui.font,icon->key,1,dst,stride,width,ui.ch,ink);
-        return;
-    }
     if (icon->kind!=NC_APP_ICON && icon->kind!=NC_BUILTIN_ICON) {
         int margin=SDL_min(width/3,4*nc_gui_pixels(1));
         x+=margin;
@@ -265,21 +230,17 @@ static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
         SDL_BlitSurfaceScaled(s,NULL,ui.canvas,&dst,SDL_SCALEMODE_NEAREST);
         return;
     }
-    /* A local fallback for hosts with no installed icon theme. */
-    int u=SDL_max(1,side/10);
-    if (side<8) return;
-    x+=width/2-4*u; y+=ui.ch/2-4*u;
-    if (icon->kind==NC_FOLDER_ICON) {
-        nc_fill(x,y+u,4*u,2*u,ink);
-        nc_fill(x,y+2*u,8*u,5*u,ink);
-    } else {
-        int app=icon->kind==NC_APP_ICON;
-        nc_fill(x+u,y,6*u,u,ink);
-        nc_fill(x+u,y+7*u,6*u,u,ink);
-        nc_fill(x+u,y,u,8*u,ink);
-        nc_fill(x+6*u,y,u,8*u,ink);
-        nc_fill(x+2*u,y+2*u,4*u,u,ink);
-        nc_fill(x+3*u,y+4*u,2*u,app?2*u:u,ink);
-    }
+    /* Let the host draw each caption first, including its font cascade.
+       A missing theme icon and a missing font glyph are different cases. */
+    const char *s=icon->kind==NC_BUILTIN_ICON?nc_builtin_glyph(icon->key):
+                  icon->kind==NC_FOLDER_ICON?"📁":icon->kind==NC_FILE_ICON?"📄":"🖥";
+    if (x<0 || y<0 || x+width>ui.px || y+ui.ch>ui.py) return;
+    int bytes=(int)strlen(s),stride=ui.canvas->pitch/4;
+    unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
+    if (bytes==2 && (unsigned char)s[0]<128) {
+        nc_font_draw(ui.font,s,1,dst,stride,ui.cw,ui.ch,ink);
+        nc_font_draw(ui.font,s+1,1,dst+ui.cw,stride,ui.cw,ui.ch,ink);
+    } else if (!nc_font_draw(ui.font,s,bytes,dst,stride,width,ui.ch,ink))
+        nc_font_draw(ui.font,"?",1,dst,stride,width,ui.ch,ink);
 }
 #endif

@@ -102,7 +102,7 @@ static int nc_preset(NcKeyMap *m,const char *id) {
             const char *row=layouts[i].row[level];
             const char *keys=layouts[0].row[0];
             while (row && *row && *keys) {
-                uint32_t cp=SDL_StepUTF8(&row,NULL);
+                uint32_t cp=nc_map_step(&row);
                 const char *dead=layouts[i].dead[level];
                 if (cp!=' ') nc_key_set(m,level,(unsigned char)*keys,cp,dead && strchr(dead,*keys));
                 ++keys;

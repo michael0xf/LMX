@@ -92,7 +92,7 @@ NcKeyPanel:
     control:
         return: int
         available:
-            return: 1
+            return: c.nc_key_available()
         close:
             if: State\page != 0
                 NcCorrection\control\reset()
@@ -124,6 +124,8 @@ NcKeyPanel:
         index :int
         return: int
         open:
+            if: control\available() = 0
+                return: 0
             owner :@NcWindow.Page NcWindow\side\get(index)
             if: State\page = owner
                 return: control\close()
@@ -422,8 +424,11 @@ NcKeyPanel:
                     key\show(row col 0)
                     col += 1
                 row += 1
+            c.nc_key_commit(NcConsole\Screen\table NcConsole\Screen\textKeys)
             return: 1
         toggle:
+            if: control\available() = 0
+                return: 0
             if: (p\w >= 16 || (p = State\page && p\w >= 5)) && NcWindow\State\phase = 0
                 p\launcher := 1
                 if: NcNav\State\raised
@@ -442,7 +447,11 @@ NcKeyPanel:
                 return: k
             if: k >= 1600 && k < 1712
                 if: State\page != 0 && State\visible && NcWindow\State\phase = 0
-                    return: key\show((k - 1600) / 16 (k - 1600) % 16 1)
+                    sent :int key\show((k - 1600) / 16 (k - 1600) % 16 1)
+                    # A software chord bypasses the second hardware routing pass.
+                    if: c.nc_app_graphics = 0 && sent = 1407
+                        return: control\close()
+                    return: sent
                 return: 0
             if: k > 0 && k != 1201
                 NcKeyboard\State\dead := 0

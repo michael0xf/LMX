@@ -484,7 +484,31 @@ NcWindow:
             # The SDL file panel uses one cell at each edge for its frame.
             inset :int c.nc_app_graphics && p\mode = 0 && p\menu = 0 && p\w >= 18
             room :int p\w - 2 * inset
+            if: c.nc_app_graphics = 0 && p\w >= 12
+                room -= 4
+                if: p\y = p\outerY && p\w >= 16 && State\phase = 0 && State\reader = 0 && NcKeyPanel\control\available()
+                    room -= c.NC_KEY_BUTTON_WIDTH
             width :int NcConsole\measure\length(title)
+            # A long common path prefix would hide both the working folder
+            # and its history. Keep the suffix and one reachable neighbour.
+            compact :[4128]char
+            if: c.nc_app_graphics = 0 && c.nc_plain = 0 && room >= 12 && p\mode = 0 && p\menu = 0 && width > 0 && title[0] = '/'
+                limit :int room
+                neighbour :int p\trailAt + 1
+                if: neighbour >= p\trailCount
+                    neighbour := p\trailAt - 1
+                if: neighbour >= 0
+                    cost :int NcConsole\measure\length(trailTitle\text(p neighbour)) + 3
+                    if: cost + 8 <= room
+                        limit -= cost
+                if: width > limit
+                    tail :@char title
+                    skip :int width - limit + 1
+                    if: NcConsole\span\cells(@tail title skip 0) < skip
+                        NcConsole\span\cells(@tail title (skip + 1) 0)
+                    c.snprintf(@compact[0] 4128U "…%s" tail)
+                    title := @compact[0]
+                    width := NcConsole\measure\length(title)
             if: width > room
                 width := room
             sideIndex :int p = State\right
@@ -3614,6 +3638,7 @@ NcWindow:
             NcQrEditor.focus\update()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
+            NcNav\screen\begin()
             NcDesk.gridSize\bars()
             NcDesk.divider\paint()
             if: w < 24 || h < 10
@@ -3686,9 +3711,11 @@ NcWindow:
                                 NcControls.keyArea\reserve(p)
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
+                        NcNav\pane\prepare(p)
                         result :int panel\paint(p (i = State\side))
                         if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
+                        NcNav\pane\paint(p)
                         NcDesk.frame\paint(p)
                         NcStudio.focus\bind(side\get(State\side))
                     i += 1
@@ -3702,6 +3729,7 @@ NcWindow:
                     q\outerH := owner\outerH
                     q\h := owner\outerH
                     NcDesk.frame\prepare(q)
+                    NcNav\pane\prepare(q)
                     if: State\popup >= 3
                         NcChild.inset\shared(q)
                     else:
@@ -3709,6 +3737,7 @@ NcWindow:
                             appearance\paint(q)
                         else:
                             shown :int panel\paint(q 1)
+                            NcNav\pane\paint(q)
                     NcDesk.frame\paint(q)
             else:
                 if: console\paint()
@@ -4281,6 +4310,8 @@ NcWindow:
         return: int
         press:
             # Soft keys must use the same focus, menus and modal routing as hardware keys.
+            if: k = 1202 && c.nc_app_graphics = 0 && State\popup = 0 && State\phase = 0 && State\shown
+                k := c.nc_terminal_key_hit(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
             soft :int k >= 1600 && k < 1712
             if: soft
                 k := NcKeyPanel.route\input(k)
@@ -4301,6 +4332,7 @@ NcWindow:
                 return: 1
             if: soft = 0
                 k := NcKeyPanel\route\input(k)
+            k := NcNav\event\route(k)
             if: sshKey\press(k)
                 return: 1
             k := NcClip.event\press(NcDesk.pane\current() k)

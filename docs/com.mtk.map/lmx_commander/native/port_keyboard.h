@@ -3,7 +3,7 @@
 #include "port_engineering.h"
 int nc_key_text(const char *value,char *out);
 void nc_key_grid(int engineering);
-/* Only the window target builds the keyboard and correction modules. */
+/* Logical rows and columns are independent of pixels or terminal cells. */
 void nc_keyboard_active(int on);
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y);
 void nc_keycap(int row,int col,int role,const char *label);
@@ -19,4 +19,10 @@ int nc_key_compose(int dead,char *text);
 int nc_key_miss(int pending,const char *next,int dead,char *out);
 int nc_key_symbol(int position,int page,char *out);
 int nc_key_pages(void);
+#ifdef NC_TERM_KEYBOARD
+#include "port_keyboard_terminal.h"
+#else
+static inline int nc_key_available(void) { return 1; }
+static inline void nc_key_commit(int table,int editing) { (void)table; (void)editing; }
+#endif
 #endif

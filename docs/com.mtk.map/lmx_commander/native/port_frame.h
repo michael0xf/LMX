@@ -8,8 +8,8 @@
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
 typedef struct { unsigned off; unsigned short len; unsigned char width, role, start;
-#if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned char attrs;
+#if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned short appIcon;
     unsigned pill,caption;
     unsigned fg,bg;
@@ -38,6 +38,12 @@ typedef struct {
 } NcFrame;
 static NcFrame nc_frame;
 static int nc_plain;
+
+/* Standalone console clients and the GUI have no terminal key queue. */
+#ifndef NC_TERM_KEYBOARD
+static inline int nc_key_pending(char *out) { (void)out; return 0; }
+static inline int nc_terminal_key_hit(int x,int y) { (void)x; (void)y; return 1202; }
+#endif
 
 static void nc_frame_close(void) {
 #if defined(NC_GUI) || defined(NC_MIRROR)
@@ -286,6 +292,7 @@ static NcInk nc_ink(int role,int light) {
 #include "gui/port_vterm.h"
 #include "gui/port_sdl.h"
 #else
+#include "port_navigation.h"
 #define nc_panel_grid(stacked,edge,reclaimed) ((void)0)
 #define nc_panel_split(page,kind,x,y,w,h,stacked,first,second,flipped) 0
 #define nc_panel_grip(shown,focused,dragging) ((void)0)
@@ -362,7 +369,7 @@ static void nc_present(const NcFrame *f) {
         const NcCell *row=p,*end=row+f->cols;
         while (p<end) {
             if (p->role==40 && !p->len) { ++p; continue; }
-            int role=p->role;
+            int role=nc_nav_ink(p);
             int len=snprintf(seq,sizeof seq,"\033[%d;%dH",y+1,(int)(p-row)+1);
             nc_emit(seq,len);
             nc_sgr(role,f->light);
@@ -370,7 +377,7 @@ static void nc_present(const NcFrame *f) {
                 if (p->len) nc_emit(f->text+p->off,p->len);
                 else nc_emit(" ",1);
                 p+=p->width;
-            } while (p<end && !p->start && p->role==role);
+            } while (p<end && !p->start && nc_nav_ink(p)==role);
         }
     }
     if (f->y>=0) {

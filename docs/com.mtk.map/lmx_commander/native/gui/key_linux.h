@@ -49,6 +49,7 @@ static void nc_xkb_file(NcXkbNames *names, const char *path, int kde) {
     }
 }
 
+#ifndef NC_TERM_KEYBOARD
 #define NC_KSYM(lib,name,ret,args) ret (*name) args=lib?(ret (*) args)SDL_LoadFunction(lib,#name):NULL
 
 /* GNOME stores an ordered array of (type, id) pairs, for example
@@ -179,6 +180,7 @@ static void nc_xkb_x11(NcXkbNames *names) {
     if (x) SDL_UnloadObject(x);
 }
 
+#endif
 static void nc_xkb_names(NcXkbNames *names) {
     nc_xkb_copy(names->layout,sizeof names->layout,getenv("XKB_DEFAULT_LAYOUT"));
     if (names->layout[0]) {
@@ -187,12 +189,14 @@ static void nc_xkb_names(NcXkbNames *names) {
         nc_xkb_copy(names->model,sizeof names->model,getenv("XKB_DEFAULT_MODEL"));
         return;
     }
+#ifndef NC_TERM_KEYBOARD
     nc_xkb_x11(names);
     if (names->layout[0]) return;
     const char *desktop=getenv("XDG_CURRENT_DESKTOP");
     int kde=desktop && strstr(desktop,"KDE");
     if (!kde) nc_xkb_gnome(names);
     if (names->layout[0]) return;
+#endif
     const char *home=getenv("XDG_CONFIG_HOME"),*suffix="/kxkbrc";
     if (!home || !*home) { home=getenv("HOME"); suffix="/.config/kxkbrc"; }
     char path[4096];
@@ -218,6 +222,7 @@ static void nc_import_linux(void) {
     NcXkbNames names={0};
     nc_xkb_names(&names);
     if (!*names.layout) return;
+#ifndef NC_TERM_KEYBOARD
     SDL_SharedObject *lib=SDL_LoadObject("libxkbcommon.so.0");
     NC_KSYM(lib,xkb_context_new,void *,(int));
     NC_KSYM(lib,xkb_context_unref,void,(void *));
@@ -230,6 +235,7 @@ static void nc_import_linux(void) {
     if (xkb_context_new && xkb_context_unref && xkb_keymap_new_from_names && xkb_keymap_unref &&
         xkb_keymap_key_by_name && xkb_keymap_key_get_syms_by_level && xkb_keysym_to_utf32)
         ctx=xkb_context_new(0);
+#endif
     char *layouts=names.layout,*variants=names.variant;
     for (int i=0;layouts && i<32;i++) {
         char *id=nc_xkb_next(&layouts),*variant=nc_xkb_next(&variants);
@@ -237,6 +243,10 @@ static void nc_import_linux(void) {
         if (!*id || strspn(id,token)!=strlen(id) || (variant && strspn(variant,token)!=strlen(variant))) continue;
         /* XKB uses country codes for pt and br. */
         const char *tag=!strcmp(id,"pt")?"pt-PT":!strcmp(id,"br")?"pt-BR":id;
+#ifdef NC_TERM_KEYBOARD
+        /* Static musl kits use the same presets without loading desktop DSOs. */
+        nc_add_layout(tag);
+#else
         if (!ctx) { nc_add_layout(tag); continue; }
         NcXkbRuleNames rules={NULL,names.model,id,variant?variant:"",names.options};
         void *keymap=xkb_keymap_new_from_names(ctx,&rules,0);
@@ -288,9 +298,12 @@ static void nc_import_linux(void) {
             }
         }
         xkb_keymap_unref(keymap);
+#endif
     }
+#ifndef NC_TERM_KEYBOARD
     if (ctx) xkb_context_unref(ctx);
     if (lib) SDL_UnloadObject(lib);
+#endif
 }
 #undef NC_KSYM
 #endif

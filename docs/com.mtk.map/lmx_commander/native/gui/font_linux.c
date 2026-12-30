@@ -1,5 +1,6 @@
 // System fonts for the SDL window. No font or display dependency in the TTY.
 #include "font.h"
+#include "fallback_glyphs.h"
 #include <fontconfig/fontconfig.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -199,6 +200,7 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
         if (text[i].codepoint>0x10ffff) return 0;
     Face *item = choose(font);
     if (!item) {
+        if (nc_fallback_draw(utf8,bytes,pixels,pitch,width,height,foreground)) return 1;
         item = &font->primary;
         hb_buffer_reset(buffer);
         hb_buffer_add_utf8(buffer,"\xef\xbf\xbd",3,0,3);

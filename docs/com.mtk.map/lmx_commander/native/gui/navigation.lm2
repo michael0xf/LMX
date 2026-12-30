@@ -27,7 +27,7 @@ NcNav:
             return: 0
         # Standalone views have no panel header. Reserve their last row.
         extra:
-            if: NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_paint_active()
+            if: c.nc_app_graphics = 0 || NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_nav_paint()
                 return: 0
             return: NcWindow\State\shown = 0
         blocked:
@@ -46,16 +46,22 @@ NcNav:
                 State\editing := 0
             # The first frame must already have the current menu style.
             panels :int NcWindow\State\shown && NcWindow\State\full = 0 && NcWindow\State\popup = 0 && NcWindow\State\phase = 0
-            c.nc_gui_panels(panels)
+            c.nc_nav_panels(panels)
             c.nc_frame_finish(row col)
     pane:
         p :@NcWindow.Page
         return: int
         prepare:
             State\launcher := 0
+            # A text terminal needs one row. On tiny screens keep the body,
+            # and on a dumb terminal retain the existing plain text output.
+            if: c.nc_app_graphics = 0 && (c.nc_plain || NcConsole\Screen\rows < 12 || p\w < 25 || p\h < 6)
+                State\raised := 0
+                p\navMask := 0
+                return: 0
             State\raised := NcChild.inset\special(p) = 0 && NcChild.pair\hosted(p) = 0 && p\w >= 18 && p\h >= 5 && State\header != 0 && (p\mode != 14 || p\terminalId != 0) && capabilities() != 0
             if: State\raised
-                if: p\h >= 11
+                if: c.nc_app_graphics && p\h >= 11
                     State\raised := 2
                 p\y += State\raised
                 p\h -= State\raised
@@ -114,7 +120,7 @@ NcNav:
                 return: 23
             if: docked() || p\mode = 13
                 return: 21
-            if: p = NcWindow\State\reader && c.nc_picture_active()
+            if: p = NcWindow\State\reader && c.nc_nav_picture()
                 return: 1
             if: NcWindow\State\results
                 return: 3 * (p = NcWindow\State\reader)
@@ -225,6 +231,11 @@ NcNav:
             edge :int button
             if: available - 2 * button - 3 * findWidth < 5
                 edge := 1
+            allWidth :int findWidth
+            if: c.nc_app_graphics = 0 && available < 22
+                # Single-cell terminal lenses leave five cells for "Поиск".
+                findWidth := 2
+                edge := 1
             mask :int pane\capabilities(p)
             if: mask = 0
                 return: 0
@@ -237,7 +248,7 @@ NcNav:
                 edge := available / (2 + 2 * (button > 0))
                 if: button
                     button := edge
-            query :int available - 2 * edge - 2 * button - findWidth * (2 + ((mask & 8) != 0))
+            query :int available - 2 * edge - 2 * button - 2 * findWidth - allWidth * ((mask & 8) != 0)
             p\launcher := State\launcher > 0
             p\navMask := 0
             i :int 0
@@ -256,9 +267,10 @@ NcNav:
                         bit := 1
                     if: action = 2 || action = 7
                         bit := 2
-                    if: action = 3 || action = 4 || action = 6
+                    if: action = 3 || action = 6
                         n := findWidth
                     if: action = 4
+                        n := allWidth
                         bit := 8
                     if: (mask & bit) = 0 && action != 5
                         continue
@@ -274,7 +286,7 @@ NcNav:
                             if: p = NcDesk.pane\current() && NcDesk\State\focus = 12
                                 c.nc_nav_select((x + queryWidth) y State\launcher)
                     else:
-                        NcConsole\line\put(y x n (c.NC_NAV + action) caption)
+                        NcConsole\line\put(y x n (c.NC_NAV + action) c.nc_nav_caption(action caption))
                         if: p = NcDesk.pane\current() && NcDesk\State\focus = 12 + action
                             c.nc_nav_select(x y n)
                     x += n
@@ -506,6 +518,8 @@ NcNav:
         route:
             if: k = 0 || k = 1201 || k < 0
                 return: k
+            if: c.nc_app_graphics = 0 && k = 1202
+                k := c.nc_nav_hit(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
             if: NcDesk\State\focus
                 State\editing := 0
             if: k > c.NC_NAV_TAP && k <= c.NC_NAV_TAP + 8

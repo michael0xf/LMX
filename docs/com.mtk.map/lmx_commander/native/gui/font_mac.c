@@ -2,6 +2,7 @@
    Keep its bitmap private; a subrectangle of the SDL buffer may end on the
    last row of the window and has no writable padding after the last pixel. */
 #include "font.h"
+#include "fallback_glyphs.h"
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <CoreText/CoreText.h>
@@ -112,11 +113,38 @@ fail:
     return NULL;
 }
 
+/* Core Text can return a visible LastResort box instead of glyph zero.
+   Inspect the resolved runs, not the primary face, to keep its cascade. */
+static int missing_symbol(CTLineRef line) {
+    CFArrayRef runs = CTLineGetGlyphRuns(line);
+    for (CFIndex i = 0; i < CFArrayGetCount(runs); ++i) {
+        CTRunRef run = CFArrayGetValueAtIndex(runs, i);
+        if (!CTRunGetGlyphCount(run)) continue;
+        CGGlyph glyph;
+        CTRunGetGlyphs(run, CFRangeMake(0, 1), &glyph);
+        if (!glyph) return 1;
+        CTFontRef font = CFDictionaryGetValue(CTRunGetAttributes(run), kCTFontAttributeName);
+        CFStringRef name = font ? CTFontCopyPostScriptName(font) : NULL;
+        if (name) {
+            int missing = CFStringHasSuffix(name, CFSTR("LastResort"));
+            CFRelease(name);
+            if (missing) return 1;
+        }
+    }
+    return !CTLineGetGlyphCount(line);
+}
+
 int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
                  int pitch, int width, int height, unsigned foreground) {
     MacFont *f = handle;
     if (!f || !utf8 || bytes < 1 || bytes > 65535 || !pixels || width < 1 ||
-        width > 2 * f->w || height != f->h || pitch < width) return 0;
+        width > 1024 || height != f->h || pitch < width) return 0;
+    /* A single page symbol can occupy a wide navigation button. The
+       private bitmap only holds a two-cell cluster; centre it in the slot. */
+    if (width > 2 * f->w) {
+        pixels += (width - 2 * f->w) / 2;
+        width = 2 * f->w;
+    }
     CFStringRef text = CFStringCreateWithBytes(NULL, (const UInt8 *)utf8, bytes, kCFStringEncodingUTF8, false);
     if (!text) return 0;
     CFAttributedStringRef attributed = CFAttributedStringCreate(NULL, text, f->attributes);
@@ -125,6 +153,10 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
     CTLineRef line = CTLineCreateWithAttributedString(attributed);
     CFRelease(attributed);
     if (!line) return 0;
+    if (nc_fallback_find(utf8, bytes) && missing_symbol(line)) {
+        CFRelease(line);
+        return nc_fallback_draw(utf8, bytes, pixels, pitch, width, height, foreground);
+    }
 
     CGContextRef ctx = f->canvas;
     unsigned *dst = CGBitmapContextGetData(ctx);

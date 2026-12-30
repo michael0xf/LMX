@@ -50,11 +50,7 @@ cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$here/panels/spectrum.lm2
 for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2 "$here"/gps_*.lm2 "$here"/extra_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
-if [ "${NC_SDL:-0}" = 1 ]; then
-    for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/"; done
-else
-    cp "$here/keyboard_off.lm2" "$dir/src/modules/keyboard.lm2"
-fi
+for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/"; done
 # Select the playback port before translating. The terminal includes
 # offline audio editing without a device or sound driver lookup.
 sound=disabled
@@ -81,6 +77,7 @@ case $target in
 esac
 cat "$here/ssh.lm2" >> "$dir/src/modules/sessions.lm2"
 cat "$here/ssh_ui.lm2" >> "$dir/src/modules/window.lm2"
+if [ "${NC_SDL:-0}" != 1 ]; then sh "$here/terminal_nav.sh" "$dir/src/modules"; fi
 if [ "${NC_SDL:-0}" = 1 ]; then
     sh "$here/gui/assemble.sh" "$dir/src/modules"
 elif [ "${LMX_NO_AUDIO:-0}" = 1 ]; then
@@ -156,6 +153,7 @@ if [ "$target" = win ] && [ "$host" != win ]; then
     row=$dir/cross.build
 fi
 lmx_target "$row" "${ATOMIC:-}"
+if [ "${NC_SDL:-0}" != 1 ]; then CFLAGS="$CFLAGS -DNC_TERM_KEYBOARD"; fi
 case $target in
     mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE -I$here/mac" ;;
     linux) if [ "$sound" = enabled ]; then LIBS="-ldl $LIBS"; fi ;;

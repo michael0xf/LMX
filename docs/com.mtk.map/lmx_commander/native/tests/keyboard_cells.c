@@ -1,0 +1,69 @@
+/* Terminal geometry test. Run as part of terminal-linux.sh or compile with
+   cc -std=c99 -I. tests/keyboard_cells.c -o /tmp/keyboard-cells in native/. */
+#define _GNU_SOURCE
+#define NC_TERM_KEYBOARD 1
+#include <assert.h>
+#include <locale.h>
+#include "port_keyboard.h"
+
+static void exercise(int width,int height,int flipped) {
+    static const int count[]={11,13,12,13,12,13,9};
+    static const char *const top[]={"Esc","⇄","AI+","US","αΩ","RU","ƒx","#+=","2nd","⌫","Del"};
+    static const char *const fn[]={"F1","F2","F3","F4","F5","F6","F7","F8","F9","Fα","Fβ","Fγ","⇪"};
+    static const char *const bottom[]={"Ctrl","Alt","←","→","␣","Fn","↑","↓","↵"};
+    int x=1,y=2,w=width,h=height;
+    nc_frame_begin(w+4,h+5,0);
+    nc_keyboard_active(1);
+    if (!nc_keyboard_begin(0,&x,&y,&w,&h,flipped,0)) {
+        assert(height==9 && width<32);
+        return;
+    }
+    assert(h>=2 && nc_pad.h+h+1==height);
+    assert(flipped?nc_pad.y+nc_pad.h<y:y+h<nc_pad.y);
+    for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
+        const char *label=nc_eng_label(r,c,1);
+        if (r==0) label=top[c];
+        else if (r==1) label=fn[c];
+        else if (r==6) label=bottom[c];
+        else if (!*label) label=r==3?"Tab":r==4?"Ins":c?"`":"⇧";
+        nc_keycap(r,c,c%3?4:48,label);
+    }
+    nc_key_commit(0,0);
+    assert(!nc_frame.failed);
+    for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
+        NcTermKey *k=&nc_pad.keys[r][c];
+        assert(k->w>=1 && k->x>=1 && k->x+k->w<=width+1);
+        assert(k->y>=2 && k->y<height+2);
+        char text[32]={0};
+        size_t len=0;
+        for (int j=0;j<k->w;j++) {
+            assert(nc_terminal_key_hit(k->x+j,k->y)==1600+r*16+c);
+            NcCell *cell=&nc_frame.cells[k->y*nc_frame.cols+k->x+j];
+            if (!cell->len) continue;
+            assert(len+cell->len<sizeof text);
+            memcpy(text+len,nc_frame.text+cell->off,cell->len);
+            len+=cell->len;
+        }
+        assert(len && text[strspn(text," ")]!=0);
+        if (r==1 && c>=9 && c<12 && width>=16) assert(strstr(text,fn[c]));
+        const char *p=text;
+        while (*p) assert(nc_map_step(&p)!=0xfffd);
+    }
+    nc_keyboard_active(0);
+    assert(nc_terminal_key_hit(1,2)==1202);
+}
+
+int main(void) {
+    setlocale(LC_CTYPE,"C.UTF-8");
+    nc_plain=1;
+    assert(!nc_key_available());
+    nc_plain=0;
+    assert(nc_key_available());
+    for (int width=13;width<=92;width++)
+        for (int height=9;height<=24;height++)
+            for (int flipped=0;flipped<2;flipped++)
+                exercise(width,height,flipped);
+    nc_frame_close();
+    puts("PASS 2560 terminal keyboard geometries, UTF-8 labels and matching hit regions.");
+    return 0;
+}

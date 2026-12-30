@@ -31,7 +31,7 @@ public final class GlyphRaster {
             return null;
         }
         String text = new String(utf8, StandardCharsets.UTF_8);
-        if (text.isEmpty()) {
+        if (text.isEmpty() || !PAINT.hasGlyph(text)) {
             return null;
         }
         if (bitmap == null || cachedWidth != width || cachedHeight != height) {

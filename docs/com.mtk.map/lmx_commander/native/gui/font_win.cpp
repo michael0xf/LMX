@@ -8,6 +8,7 @@
 #define _WIN32_WINNT 0x0A00
 #endif
 #include "font.h"
+#include "fallback_glyphs.h"
 #include <windows.h>
 #include <dwrite.h>
 #include <math.h>
@@ -29,6 +30,8 @@ struct Cell {
     unsigned *bits;
     int pitch, width, height;
     unsigned color;
+    const char *text;
+    int bytes;
 };
 
 // DirectWrite shapes the whole cluster and dispatches each fallback run
@@ -84,6 +87,12 @@ struct Font final : IDWriteTextRenderer {
     HRESULT STDMETHODCALLTYPE DrawGlyphRun(void *ctx, FLOAT x, FLOAT y, DWRITE_MEASURING_MODE mode,
             const DWRITE_GLYPH_RUN *run, const DWRITE_GLYPH_RUN_DESCRIPTION *, IUnknown *) override {
         Cell &cell = *static_cast<Cell *>(ctx);
+        /* DirectWrite has already tried the system cascade. Index zero
+           is .notdef; preserve ordinary missing text outside the UI set. */
+        for (UINT32 i = 0; i < run->glyphCount; ++i)
+            if (!run->glyphIndices[i] &&
+                nc_fallback_draw(cell.text, cell.bytes, cell.bits, cell.pitch, cell.width,
+                                 cell.height, cell.color)) return S_OK;
         Local<IDWriteGlyphRunAnalysis> analysis;
         HRESULT hr = factory.p->CreateGlyphRunAnalysis(run, 1, nullptr,
             DWRITE_RENDERING_MODE_ALIASED, mode, floorf(x + 0.5f), floorf(y + 0.5f), &analysis.p);
@@ -197,7 +206,7 @@ int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
     UINT32 count;
     if (FAILED(layout.p->GetMetrics(&m)) ||
         FAILED(layout.p->GetLineMetrics(&line, 1, &count)) || count != 1) return 0;
-    Cell cell = {pixels, pitch, width, height, foreground};
+    Cell cell = {pixels, pitch, width, height, foreground, utf8, bytes};
     float x = (width - m.widthIncludingTrailingWhitespace) * 0.5f;
     return SUCCEEDED(layout.p->Draw(&cell, &font, x, font.baseline - line.baseline));
 }

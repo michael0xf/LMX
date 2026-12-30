@@ -47,6 +47,7 @@ static void nc_strip_select(int index,int edited) {
     brush.index=index;
     brush.image.data=brush.cells[index].pixels;
     brush.stroke=brush.pan=brush.changed=0;
+    ++brush.stamp;
     if(edited) brush.animated=brush.image.dirty=1;
 }
 void nc_paint_strip(int on) {

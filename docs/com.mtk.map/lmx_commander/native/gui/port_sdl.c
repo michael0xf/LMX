@@ -36,8 +36,26 @@ typedef struct {
     int fingers;
     float scroll;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
+    SDL_Rect clip;
+    int clip_on,window_dirty,canvas_fresh;
 } NcGui;
 static NcGui ui;
+static int nc_visible(int x,int y,int w,int h) {
+    if (!ui.clip_on) return 1;
+    if (w<=0 || h<=0) return 0;
+    return x<ui.clip.x+ui.clip.w && ui.clip.x<x+w &&
+           y<ui.clip.y+ui.clip.h && ui.clip.y<y+h;
+}
+static void nc_clip_span(int *x,int *y,int *w,int *h) {
+    int x1,y1;
+    if (!ui.clip_on) return;
+    x1=*x+*w; y1=*y+*h;
+    if (*x<ui.clip.x) *x=ui.clip.x;
+    if (*y<ui.clip.y) *y=ui.clip.y;
+    if (x1>ui.clip.x+ui.clip.w) x1=ui.clip.x+ui.clip.w;
+    if (y1>ui.clip.y+ui.clip.h) y1=ui.clip.y+ui.clip.h;
+    *w=x1-*x; *h=y1-*y;
+}
 #include "picture.h"
 
 /* The panel names positions on a US keyboard, not characters to search
@@ -130,6 +148,7 @@ static int nc_size(void) {
         if (!next) return 0;
         if (ui.canvas) SDL_DestroySurface(ui.canvas);
         ui.canvas=next; ui.px=w; ui.py=h;
+        ui.canvas_fresh=ui.window_dirty=1;
     }
     ui.cols=w/ui.cw; ui.rows=h/ui.ch;
     if (!ui.cols) ui.cols=1;
@@ -152,6 +171,7 @@ int nc_gui_use_font(void *face,int w,int h) {
     nc_close_small_faces();
     if (ui.font) nc_font_close(ui.font);
     ui.font=face; ui.height=ui.requested;
+    ui.canvas_fresh=ui.window_dirty=1;
     return 1;
 }
 int nc_gui_geometry(int *w,int *h,int *px,int *py) {
@@ -160,11 +180,13 @@ int nc_gui_geometry(int *w,int *h,int *px,int *py) {
 }
 void nc_math_close(void);
 static void nc_icons_close(void);
+static void nc_damage_close(void);
 void nc_gui_close(void) {
     nc_math_close();
     nc_paint_end();
     nc_collect_picture(1);
     nc_icons_close();
+    nc_damage_close();
     if (ui.window) SDL_StopTextInput(ui.window);
     nc_close_labels();
     nc_close_small_faces();
@@ -303,6 +325,7 @@ static void nc_fill(int x,int y,int width,int height,unsigned pixel) {
 #include "math_plot.h"
 static void nc_draw(int x,int y,int w,const char *s,int len,unsigned fg) {
     if (x<0 || y<0 || x+w>ui.px || y+ui.ch>ui.py || !len || (len==1 && *s==' ')) return;
+    if (!nc_visible(x,y,w,ui.ch)) return;
     int stride=ui.canvas->pitch/4;
     unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
     if (!nc_font_draw(ui.font,s,len,dst,stride,w,ui.ch,fg))
@@ -359,9 +382,11 @@ static void nc_caret(const NcFrame *f) {
         }
         x=nc_preedit(x,y,right*ui.cw);
     }
-    if (f->y==1 && !ui.editing && !f->cells[at].len)
-        nc_fill(x,y,ui.cw,ui.ch,nc_pixel(NC_YELLOW));
-    else nc_fill(x,y+ui.ch-2,ui.cw,2,nc_pixel(NC_YELLOW));
+    if (nc_visible(x,y,ui.cw,ui.ch) || (ui.editing && *ui.editing)) {
+        if (f->y==1 && !ui.editing && !f->cells[at].len)
+            nc_fill(x,y,ui.cw,ui.ch,nc_pixel(NC_YELLOW));
+        else nc_fill(x,y+ui.ch-2,ui.cw,2,nc_pixel(NC_YELLOW));
+    }
     SDL_Rect r={x*ui.logicalW/ui.px,y*ui.logicalH/ui.py,
         ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
     SDL_SetTextInputArea(ui.window,&r,0);
@@ -427,10 +452,14 @@ static void nc_qr_span(int x,int y,int cells) {
         col<0 || row<0 || row>=qrLayer.h || col+cells>qrLayer.w ||
         (x+cells)*ui.cw>ui.px || (y+1)*ui.ch>ui.py) return;
     int stride=qrLayer.w*ui.cw;
-    const unsigned *source=qrLayer.pixels+row*ui.ch*stride+col*ui.cw;
-    unsigned *dest=(unsigned *)ui.canvas->pixels+y*ui.ch*(ui.canvas->pitch/4)+x*ui.cw;
-    for (int j=0;j<ui.ch;j++)
-        memcpy(dest+j*(ui.canvas->pitch/4),source+j*stride,(size_t)cells*ui.cw*4);
+    int dx=x*ui.cw,dy=y*ui.ch,dw=cells*ui.cw,dh=ui.ch,sx=0,sy=0;
+    nc_clip_span(&dx,&dy,&dw,&dh);
+    if (dw<=0 || dh<=0) return;
+    sx=dx-x*ui.cw; sy=dy-y*ui.ch;
+    const unsigned *source=qrLayer.pixels+(row*ui.ch+sy)*stride+col*ui.cw+sx;
+    unsigned *dest=(unsigned *)ui.canvas->pixels+dy*(ui.canvas->pitch/4)+dx;
+    for (int j=0;j<dh;j++)
+        memcpy(dest+j*(ui.canvas->pitch/4),source+j*stride,(size_t)dw*4);
 }
 
 /* Clipboard requests can arrive after QR has closed or the source changed.
@@ -554,12 +583,14 @@ static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
    after the text grid. Composite the modal part of that same grid last. */
 static void nc_present_dialog(const NcFrame *f) {
     const NcPaneRect *d=&f->dialog;
+    if (!nc_visible(d->x*ui.cw,d->y*ui.ch,d->w*ui.cw,d->h*ui.ch)) return;
     nc_fill(d->x*ui.cw,d->y*ui.ch,d->w*ui.cw,d->h*ui.ch,nc_pixel(nc_ink(40,f->light).bg));
     for (int row=d->y;row<d->y+d->h;row++) {
         for (int col=d->x;col<d->x+d->w;col++) {
             const NcCell *p=f->cells+row*f->cols+col;
             if (!p->width || p->pill) continue;
             int x=col*ui.cw,y=row*ui.ch,w=p->width*ui.cw;
+            if (!nc_visible(x,y,w,ui.ch)) continue;
             NcInk ink=nc_ink(p->role,f->light);
             nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
             if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
@@ -568,11 +599,10 @@ static void nc_present_dialog(const NcFrame *f) {
     if (!ui.select) nc_draw_captions(f,1);
     for (unsigned id=f->dialogPills+1;id<=f->pillCount;id++) nc_pill_draw(f,id);
 }
-void nc_present(const NcFrame *f) {
-    ui.frame=f;
+#include "damage.h"
+static void nc_paint_scene(const NcFrame *f) {
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
-    nc_fill(0,0,ui.px,ui.py,nc_pixel(nc_ink(40,f->light).bg));
     unsigned pills=f->dialog.w?f->dialogPills:f->pillCount;
     for (unsigned id=1;id<=pills;id++) nc_pill_draw(f,id);
     for (int i=0;i<f->cols*f->rows;++i) {
@@ -581,19 +611,23 @@ void nc_present(const NcFrame *f) {
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
         if (nc_window_chrome && ui.panels && !f->light && (p->role==1 || p->role==4) && p->start && !ui.select &&
             (i<f->cols || i/f->cols>=f->rows-1-ui.stacked)) {
+            int span=1;
+            while (i%f->cols+span<f->cols && !p[span].start && p[span].role==p->role) span++;
+            if (!nc_visible(x,y,span*ui.cw,ui.ch)) { i+=span-1; continue; }
             i+=nc_menu_item(f,i,x,y)-1;
             continue;
         }
         if (p->role==91) {
             int span=1;
             while (i%f->cols+span<f->cols && p[span].role==91) ++span;
-            nc_qr_span(i%f->cols,i/f->cols,span);
+            if (nc_visible(x,y,span*ui.cw,ui.ch)) nc_qr_span(i%f->cols,i/f->cols,span);
             i+=span-1;
             continue;
         }
         if (p->role==NC_KEY_BUTTON && nc_launcher_at(f,i%f->cols,i/f->cols)) {
             int extra=nc_nav_extra(f,i);
             int width=NC_KEY_BUTTON_WIDTH*ui.cw;
+            if (!nc_visible(x,y-extra,width,ui.ch+extra)) { i+=NC_KEY_BUTTON_WIDTH-1; continue; }
             unsigned ink=nc_nav_button(x,y-extra,width,ui.ch+extra,f->light,1);
             nc_draw(x,y-extra/2,width,"⌨",3,ink);
             i+=NC_KEY_BUTTON_WIDTH-1;
@@ -603,9 +637,18 @@ void nc_present(const NcFrame *f) {
             int span=1;
             while (i%f->cols+span<f->cols && p[span].role==p->role && !p[span].start) span++;
             int extra=nc_nav_extra(f,i);
+            if (!nc_visible(x,y-extra,span*ui.cw,ui.ch+extra)) { i+=span-1; continue; }
             nc_draw_nav(f,i,span,x,y-extra,ui.ch+extra);
             i+=span-1;
             continue;
+        }
+        {
+            int extra=nc_nav_field(p->role)?nc_nav_extra(f,i):0;
+            int wide=p->appIcon && i%f->cols+1<f->cols && p[1].appIcon==p->appIcon?2*ui.cw:w;
+            if (!nc_visible(x,y-extra,wide,ui.ch+extra)) {
+                if (wide>w) ++i;
+                continue;
+            }
         }
         NcInk ink=nc_window_ink(f,i);
         int extra=0;
@@ -651,8 +694,50 @@ void nc_present(const NcFrame *f) {
     nc_grip_draw();
     if (f->dialog.w) nc_present_dialog(f);
     else nc_caret(f);
-    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
-    if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
+}
+static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count) {
+    int i;
+    if (!dest) return;
+    if (!rects || count<1) {
+        if (SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
+        return;
+    }
+    for (i=0;i<count;i++) {
+        SDL_Rect r=rects[i];
+        SDL_BlitSurface(ui.canvas,&r,dest,&r);
+    }
+    SDL_UpdateWindowSurfaceRects(ui.window,rects,count);
+}
+void nc_present(const NcFrame *f) {
+    SDL_Surface *dest;
+    unsigned bg;
+    int i;
+    ui.frame=f;
+    dest=SDL_GetWindowSurface(ui.window);
+    if (!dest || !ui.canvas) return;
+    nc_damage_collect(f);
+    if (!nc_damage_n && nc_seen.valid && !ui.canvas_fresh) {
+        if (ui.window_dirty) nc_blit_window(dest,NULL,0);
+        ui.window_dirty=0;
+        nc_damage_save(f);
+        return;
+    }
+    if (!nc_damage_n) nc_damage_all_screen();
+    bg=nc_pixel(nc_ink(40,f->light).bg);
+    for (i=0;i<nc_damage_n;i++) {
+        ui.clip=nc_damage[i];
+        ui.clip_on=1;
+        SDL_SetSurfaceClipRect(ui.canvas,&ui.clip);
+        nc_fill(ui.clip.x,ui.clip.y,ui.clip.w,ui.clip.h,bg);
+        nc_paint_scene(f);
+    }
+    ui.clip_on=0;
+    SDL_SetSurfaceClipRect(ui.canvas,NULL);
+    ui.canvas_fresh=0;
+    if (ui.window_dirty || nc_damage_all) nc_blit_window(dest,NULL,0);
+    else nc_blit_window(dest,nc_damage,nc_damage_n);
+    ui.window_dirty=0;
+    nc_damage_save(f);
 }
 
 /* Copy plain UTF-8 from the frame. Ctrl+Insert copies the cursor line if
@@ -988,7 +1073,10 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         return nc_zoom(ui.height);
     case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         return nc_size()?1201:0;
-    case SDL_EVENT_WINDOW_EXPOSED: nc_repaint(); break;
+    case SDL_EVENT_WINDOW_EXPOSED:
+        ui.window_dirty=1;
+        nc_repaint();
+        break;
     case SDL_EVENT_WINDOW_MOUSE_LEAVE:
         if (ui.hot) { ui.hot=0; nc_repaint(); }
         break;

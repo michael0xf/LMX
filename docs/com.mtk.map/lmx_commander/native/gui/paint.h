@@ -21,6 +21,7 @@ static struct {
     unsigned char *encoded;
     char info[256];
     int strip,playing,index,count,capacity,animated;
+    int stamp;
     Uint64 deadline;
     struct NcPaintCell *cells;
 } brush;
@@ -38,6 +39,7 @@ void nc_paint_end(void) {
     nc_strip_free();
     free(brush.undo.data);
     memset(&brush,0,sizeof brush);
+    brush.stamp=1;
 }
 static void nc_paint_center(void) {
     brush.cx=brush.x=brush.image.w/2;
@@ -72,6 +74,7 @@ int nc_paint_begin(int blank) {
     brush.active=1;
     brush.zoom=8;
     brush.ink=0xff126bd6;
+    ++brush.stamp;
     ui.press=ui.select=0;
     return 1;
 }
@@ -111,6 +114,7 @@ int nc_paint_undo(void) {
     brush.image=brush.undo;
     brush.undo=(NcBitmap){0};
     brush.stroke=0;
+    ++brush.stamp;
     if (resize) nc_paint_center();
     return 1;
 }
@@ -136,6 +140,7 @@ static int nc_paint_stroke(int x,int y,int first) {
             }
             b->data[i]=brush.ink;
             b->dirty=1;
+            ++brush.stamp;
         }
         if (x==brush.x && y==brush.y) return 1;
         int twice=2*error;
@@ -173,6 +178,7 @@ int nc_paint_resize(int w,int h,int image,int keep,int anchor) {
     free(brush.undo.data);
     brush.undo=b;
     brush.image=(NcBitmap){out,cw,ch,1};
+    ++brush.stamp;
     nc_paint_center();
     return 1;
 }
@@ -267,6 +273,9 @@ static void nc_paint_view(int lens,int x,int y,int w,int h) {
     int x1=v->left+b.w*z, y1=v->top+b.h*z;
     if (x1>x+w) x1=x+w;
     if (y1>y+h) y1=y+h;
+    int vx=x0,vy=y0,vw=x1-x0,vh=y1-y0;
+    nc_clip_span(&vx,&vy,&vw,&vh);
+    x0=vx; y0=vy; x1=vx+vw; y1=vy+vh;
     for (int j=y0;j<y1;++j) {
         unsigned *dst=(unsigned *)ui.canvas->pixels+j*(ui.canvas->pitch/4);
         unsigned *row=b.data+((j-v->top)/z)*b.w;
@@ -280,7 +289,17 @@ static void nc_paint_view(int lens,int x,int y,int w,int h) {
     /* Outline the selected pixel without replacing its centre at 1:1. */
     int d=lens?0:2;
     int ax=v->left+brush.x*z-d,ay=v->top+brush.y*z-d,size=z+2*d;
-    SDL_Rect clip={x,y,w,h};
+    SDL_Rect clip={x,y,w,h}, saved={0};
+    int clipped=SDL_GetSurfaceClipRect(ui.canvas,&saved);
+    if (ui.clip_on) {
+        int x2=clip.x+clip.w, y2=clip.y+clip.h;
+        if (clip.x<ui.clip.x) clip.x=ui.clip.x;
+        if (clip.y<ui.clip.y) clip.y=ui.clip.y;
+        if (x2>ui.clip.x+ui.clip.w) x2=ui.clip.x+ui.clip.w;
+        if (y2>ui.clip.y+ui.clip.h) y2=ui.clip.y+ui.clip.h;
+        clip.w=x2-clip.x; clip.h=y2-clip.y;
+        if (clip.w<=0 || clip.h<=0) return;
+    }
     SDL_SetSurfaceClipRect(ui.canvas,&clip);
     for (int border=0;border<=1;++border) {
         unsigned color=border?0xff161616:0xffffde57;
@@ -288,7 +307,7 @@ static void nc_paint_view(int lens,int x,int y,int w,int h) {
         nc_fill(l,t,n,1,color); nc_fill(l,t+n-1,n,1,color);
         nc_fill(l,t,1,n,color); nc_fill(l+n-1,t,1,n,color);
     }
-    SDL_SetSurfaceClipRect(ui.canvas,NULL);
+    SDL_SetSurfaceClipRect(ui.canvas,clipped?&saved:NULL);
 }
 static void nc_blit_paint(const NcFrame *f) {
     if (!brush.image.data || !f->imageHeight || f->rows!=ui.rows || f->cols!=ui.cols) return;

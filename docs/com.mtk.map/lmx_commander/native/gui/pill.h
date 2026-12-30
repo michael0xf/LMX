@@ -37,8 +37,12 @@ static void nc_pill_fill(NcPillBox b,unsigned pixel) {
     }
 }
 static void nc_pill_draw(const NcFrame *f,unsigned id) {
-    const NcPill *p=f->pills+id-1;
-    NcPillBox b=nc_pill_box(p);
+    const NcPill *p;
+    NcPillBox b;
+    if (!f || !f->pills || id<1 || id>f->pillCount) return;
+    p=f->pills+id-1;
+    b=nc_pill_box(p);
+    if (!nc_visible(b.x,b.y,b.w,b.h)) return;
     NcInk ink=nc_button_ink(p->focus?4:p->role,f->light);
     nc_pill_fill(b,nc_pixel(ink.bg));
     /* Fit cramped buttons with the selected face at a smaller pixel size.

@@ -69,6 +69,7 @@ static int nc_item_label(const char *s,int x,int y,int width,int height,int limi
 /* Modal content is composited after the image, keyboard and pane outlines.
    Paint each fitted label once, on the same layer as its original cells. */
 static void nc_draw_captions(const NcFrame *f,int modal) {
+    if (!f || !f->captions) return;
     for (unsigned id=1;id<=f->captionCount;id++) {
         const NcCaption *b=f->captions+id-1;
         const NcPaneRect *d=&f->dialog;
@@ -86,6 +87,7 @@ static void nc_draw_captions(const NcFrame *f,int modal) {
         int w=SDL_min(b->w*ui.cw,ui.px-x)-nc_gui_pixels(1)*2;
         int h=SDL_min(b->h*ui.ch,ui.py-y);
         if (w<4 || h<4) continue;
+        if (!nc_visible(x,y,w+nc_gui_pixels(1)*2,h)) continue;
         NcInk ink=nc_window_ink(f,b->pos);
         const char *title=f->text+b->text;
         const char *meta=b->detail?f->text+b->detail:NULL;

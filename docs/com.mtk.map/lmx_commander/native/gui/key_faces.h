@@ -206,18 +206,25 @@ static void nc_face_label(const NcFace *b,int r,unsigned fg) {
 }
 static void nc_draw_keys(int light) {
     int r=pad.r, stride=ui.canvas->pitch/4;
+    if (!nc_visible(pad.x,pad.y,pad.w,pad.h)) return;
     nc_fill(pad.x,pad.y,pad.w,pad.h,nc_pixel(nc_ink(40,light).bg));
     for (int i=0;i<pad.n;++i) {
         const NcFace *b=&pad.face[i];
         if (b->x-r<pad.x || b->x+r>=pad.x+pad.w || b->y-r<pad.y || b->y+r>=pad.y+pad.h ||
             b->x-r<0 || b->x+r>=ui.px || b->y-r<0 || b->y+r>=ui.py) continue;
+        if (!nc_visible(b->x-r,b->y-r,2*r+1,2*r+1)) continue;
         NcInk ink=nc_button_ink(b->role,light);
         unsigned bg=nc_pixel(ink.bg);
         /* Exactly the same disk as the hit test, including the outer pixels. */
         for (int y=-r;y<=r;++y) {
-            unsigned *p=(unsigned *)ui.canvas->pixels+(b->y+y)*stride+b->x;
-            for (int x=-r;x<=r;++x)
+            int py=b->y+y;
+            if (ui.clip_on && (py<ui.clip.y || py>=ui.clip.y+ui.clip.h)) continue;
+            unsigned *p=(unsigned *)ui.canvas->pixels+py*stride+b->x;
+            for (int x=-r;x<=r;++x) {
+                int px=b->x+x;
+                if (ui.clip_on && (px<ui.clip.x || px>=ui.clip.x+ui.clip.w)) continue;
                 if (x*x+y*y<=r*r) p[x]=bg;
+            }
         }
         nc_face_label(b,r,nc_pixel(ink.fg));
     }

@@ -235,13 +235,18 @@ static void nc_blit_picture(const NcFrame *f) {
     photo.dx=nc_pan(photo.dx,r->w,dw);
     photo.dy=nc_pan(photo.dy,r->h,dh);
     x+=(w-dw)/2; y+=(h-dh)/2;
-    for (int j=0;j<dh;++j) {
-        int sy=photo.actual?photo.dy+j:(int)((int64_t)j*r->h/dh);
+    int x0=x,y0=y,cw=dw,ch=dh;
+    nc_clip_span(&x0,&y0,&cw,&ch);
+    if (cw<=0 || ch<=0) return;
+    for (int j=0;j<ch;++j) {
+        int py=y0+j, local=py-y;
+        int sy=photo.actual?photo.dy+local:(int)((int64_t)local*r->h/dh);
         const unsigned *src=r->pixels+sy*r->w;
-        unsigned *dst=(unsigned *)ui.canvas->pixels+(y+j)*(ui.canvas->pitch/4)+x;
-        for (int i=0;i<dw;++i) {
-            int sx=photo.actual?photo.dx+i:(int)((int64_t)i*r->w/dw);
-            dst[i]=nc_picture_colour(src[sx],i,j);
+        unsigned *dst=(unsigned *)ui.canvas->pixels+py*(ui.canvas->pitch/4);
+        for (int i=0;i<cw;++i) {
+            int px=x0+i, localx=px-x;
+            int sx=photo.actual?photo.dx+localx:(int)((int64_t)localx*r->w/dw);
+            dst[px]=nc_picture_colour(src[sx],localx,local);
         }
     }
 }

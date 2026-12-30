@@ -6,6 +6,7 @@
 static SDL_Surface *nc_plot;
 static SDL_Rect nc_plot_dst;
 static unsigned long long nc_plot_serial;
+static unsigned nc_plot_stamp;
 
 void nc_math_close(void) {
     if (nc_plot) SDL_DestroySurface(nc_plot);
@@ -28,11 +29,14 @@ int nc_math_begin(int x,int y,int w,int h,unsigned long long serial,int refresh)
         refresh=1;
     }
     if (!refresh) return 0;
+    ++nc_plot_stamp;
     SDL_FillSurfaceRect(nc_plot,NULL,0xff08162a);
     return 1;
 }
 static void nc_math_blit(void) {
-    if (nc_plot && ui.frame->serial==nc_plot_serial) SDL_BlitSurface(nc_plot,NULL,ui.canvas,&nc_plot_dst);
+    if (nc_plot && ui.frame->serial==nc_plot_serial &&
+        nc_visible(nc_plot_dst.x,nc_plot_dst.y,nc_plot_dst.w,nc_plot_dst.h))
+        SDL_BlitSurface(nc_plot,NULL,ui.canvas,&nc_plot_dst);
 }
 static inline int nc_math_coord(double x) {
     return (int)((x+1.0)*0.5*(nc_plot->w-1)+0.5);

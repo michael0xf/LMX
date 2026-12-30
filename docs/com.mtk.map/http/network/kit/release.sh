@@ -234,9 +234,18 @@ CHECK_ARM64
         fi
         chmod 755 "$@"
         if [ "$policy" = arm64-gnu ]; then sh "$here/glibc.sh" "$@"; fi
-        find LMX -exec touch -t 200001010000.00 {} +
+        if [ "$target" = mac ]; then
+            LMX_VERSION=$LMX_KIT_VERSION sh "$here/macos_launch.sh" "$dir"
+            payload="LMX Commander.app"
+            find "$payload" lmx -type d -exec chmod 755 {} +
+            chmod 755 lmx "$payload/Contents/MacOS/LMX Commander"
+            find "$payload" lmx -exec touch -t 200001010000.00 {} +
+            find "$payload" lmx -type f -print > "$stage/paths"
+        else
+            find LMX -exec touch -t 200001010000.00 {} +
+            find LMX -type f -print > "$stage/paths"
+        fi
         # ZIP has no uid/gid in its standard header. -X drops Unix extra fields.
-        find LMX -type f -print > "$stage/paths"
         sort "$stage/paths" > "$stage/ordered"
         zip -q -X -9 "$stage/out/$name" -@ < "$stage/ordered"
         zip -Tq "$stage/out/$name"

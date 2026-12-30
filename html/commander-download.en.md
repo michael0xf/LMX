@@ -6,17 +6,17 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
 2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
-3. Extract the entire `LMX` folder and open a terminal in it. Run the file check and choose how to start Commander.
+3. Extract the entire archive. On **macOS**, open `LMX Commander.app` — it is an application, and you can move it to Applications. On Linux and Windows, open a terminal in the `LMX` folder, run the file check and choose how to start Commander.
 
 | System | Check files | Open a window | Run in a terminal |
 | --- | --- | --- | --- |
 | Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
 | Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
-| macOS arm64 | `./lmx check` | `./lmx` | `./lmx terminal` |
+| macOS arm64 | `./lmx check` | `LMX Commander.app` or `./lmx` | `./lmx terminal` |
 
 On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
 
-On **macOS**, the archive is for Apple silicon (arm64) and targets macOS 11 or later. The window uses Cocoa. The archives are unsigned. If the system refuses to open the program after a browser download, allow it in System Settings → Privacy & Security, or remove the quarantine from the unpacked folder: `xattr -dr com.apple.quarantine LMX`.
+On **macOS**, the archive is for Apple silicon (arm64) and targets macOS 11 or later. The window uses Cocoa. The archive contains the `LMX Commander.app` application, not a folder of loose programs, so Finder can offer to allow it like other applications. The archives have no Apple Developer ID signature. If the system still asks, choose Open, or allow the program in System Settings → Privacy & Security. The same `./lmx` commands remain next to the application for a terminal.
 
 In the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). Hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 

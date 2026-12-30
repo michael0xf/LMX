@@ -220,13 +220,19 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) != 0 || fields\family = Types\arena_to_ref_lmx\pointer(arena)))
         ---
-        # the platforms of `os:` that have a profile, a bit for each. `standard` is the row `default`: Linux, on x86 and on ARM. The two differ in the sign of `char`, which no decision of the walk
-        # asks today; on the day one does, `standard` is two profiles
+        # The original unnamed recipe selects the three desktop profiles. The x86
+        # profiles are opt-in targets. These are data models, independent of
+        # which OS doors in the emitted C are shared with another target.
         platforms:
             standard :int 1
             win :int 2
             mac :int 4
             every :int 7
+            nt32 :int 8
+            dos :int 16
+            i386 :int 32
+            ilp32 :int 56
+            past :int 64
         arena_to_platform:
             arena :@KernelArena
             return: int
@@ -237,6 +243,12 @@ immutable:
                     return: platforms\standard
                 if: (arena\platforms & platforms\mac) != 0
                     return: platforms\mac
+                if: (arena\platforms & platforms\win) != 0
+                    return: platforms\win
+                if: (arena\platforms & platforms\nt32) != 0
+                    return: platforms\nt32
+                if: (arena\platforms & platforms\dos) != 0
+                    return: platforms\dos
                 return: arena\platforms
         ---
         arena_type_platform_to_size_t:
@@ -244,22 +256,29 @@ immutable:
             type :@KernelLmx
             platform :int
             return: size_t
-            # the bytes of a system TYPE on a platform, measured on each (dev/k3-work/mac-haiku/profile): four TYPEs differ, every other has the bytes it has here
+            # C99 widths of the product, even when the translator has another ABI.
             bytes:
                 if: platform = 0
                     return: Types\item\bytes(type)
-                # the TYPEs that most operations meet are none of the four: told by the address of the descriptor, before any of the four is spelled and searched for
-                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\size(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena)
+                if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena) || type = Types\arena_to_ref_lmx\character(arena)
                     return: Types\item\bytes(type)
+                x86 :int (platform & platforms\ilp32)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: type = Types\arena_to_ref_lmx\size(arena) || fields\family = Types\arena_to_ref_lmx\pointer(arena) || type = Literal\arena_spelled\system(arena "ptrdiff_t") || type = Literal\arena_spelled\system(arena "intptr_t") || type = Literal\arena_spelled\system(arena "uintptr_t")
+                    if: x86 != 0
+                        return: 4U
+                    return: 8U
                 if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
-                    if: platform = platforms\win
+                    if: platform = platforms\win || x86 != 0
                         return: 4U
                     return: 8U
                 if: type = Literal\arena_spelled\system(arena "wchar_t")
-                    if: platform = platforms\win
+                    if: platform = platforms\win || platform = platforms\nt32 || platform = platforms\dos
                         return: 2U
                     return: 4U
                 if: type = Literal\arena_spelled\system(arena "ldouble")
+                    if: x86 != 0
+                        return: 12U
                     if: platform = platforms\standard
                         return: 16U
                     return: 8U
@@ -274,7 +293,7 @@ immutable:
                 if: arena\platforms = 0
                     return: (cast: (int) (Types\item\bytes(type) = Types\item\bytes(other)))
                 platform :int 1
-                while: platform < platforms\every
+                while: platform < platforms\past
                     if: (arena\platforms & platform) != 0 && arena_type_platform_to_size_t\bytes(arena type platform) != arena_type_platform_to_size_t\bytes(arena other platform)
                         return: 0
                     platform := platform * 2
@@ -285,7 +304,7 @@ immutable:
                     return: 0
                 first :@KernelLmx 0
                 platform :int 1
-                while: platform < platforms\every
+                while: platform < platforms\past
                     if: (arena\platforms & platform) != 0
                         made :@KernelLmx Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena type other platform)
                         if: made = 0
@@ -304,7 +323,7 @@ immutable:
             return: int
             # whether a written integer that is a long or a ulong here is a longlong or a ulonglong on another platform of the product, by its size (C99 6.4.4.1)
             parted:
-                if: (arena\platforms & platforms\win) = 0 || arena\platforms = platforms\win
+                if: (arena\platforms & (platforms\win | platforms\ilp32)) = 0 || (arena\platforms & (platforms\standard | platforms\mac)) = 0
                     return: 0
                 if: type = Literal\arena_spelled\system(arena "long")
                     return: (cast: (int) (magnitude > 2147483647ULL))

@@ -10,7 +10,13 @@ ThreadStackCheck:
         down:
             if: Platform\stack_left\read() <= floor
                 return: 0
-            return: ThreadStackCheck\deeper\down(floor)
+            # Check the frame again on the way back. A tail call here can be
+            # compiled into a loop that never uses another byte of stack.
+            if: ThreadStackCheck\deeper\down(floor) != 0
+                return: 1
+            if: Platform\stack_left\read() <= floor
+                return: 1
+            return: 0
         ---
     ---
     reach:

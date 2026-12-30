@@ -496,7 +496,8 @@ PhysicalCheck:
             if: folded = 0
                 return: 108
             rounded_up :@byte word_record_negate\admitted("float" folded 0)
-            if: rounded_up = 0 || (cast: (@float) rounded_up)@ != 1.00000012f || (cast: (@float) rounded_up)@ = 1.0f
+            # The exact binary32 successor of 1 also compares equal in x87 extended precision.
+            if: rounded_up = 0 || (cast: (@float) rounded_up)@ != 1.00000011920928955078125f || (cast: (@float) rounded_up)@ = 1.0f
                 return: 109
             kept_whole :@byte word_record_negate\admitted("ldouble" folded 0)
             if: kept_whole = 0 || (cast: (@ldouble) kept_whole)@ != near

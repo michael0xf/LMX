@@ -463,7 +463,7 @@ immutable:
                     return: 1
                 same :int 1
                 platform :int 1
-                while: same != 0 && platform < Static\platforms\every
+                while: same != 0 && platform < Static\platforms\past
                     if: (arena\platforms & platform) != 0
                         left\type := left_type
                         if: right != 0

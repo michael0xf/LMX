@@ -105,7 +105,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 The compact build includes only the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander).
 
-[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-r2/SHA256SUMS)
+[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-r3/SHA256SUMS)
 
 Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or `.\lmx.exe install list` in Windows PowerShell.
 

@@ -3,11 +3,11 @@
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](index.html?lang=en)
 
 <a id="commander"></a>
-## Verify an LMX 233-r2 archive
+## Verify an LMX archive
 
-The [full build](index.html?lang=en#downloads) opens LMX Commander. The [compact build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
+The [full LMX 233-r3 build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX 233-r2 build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r2/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r3/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -18,7 +18,9 @@ sha256sum --check --ignore-missing SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-Get-ChildItem -File .\LMX-*233-r2-windows-x64.zip | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+$archives = 'LMX-233-r3-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
+    Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
 If the checksums match, extract the entire `LMX` folder. If you downloaded both builds, unpack them in separate directories.

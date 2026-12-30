@@ -4,7 +4,7 @@
 
 ## Скачать и запустить
 
-1. [Скачайте полную сборку LMX 233-r2](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. В неё входят все модули LMX, в том числе загрузчик, сетевые службы и драйверы баз данных.
+1. [Скачайте полную сборку LMX 233-r3](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. В неё входят все модули LMX, в том числе загрузчик, сетевые службы и драйверы баз данных.
 2. [Проверьте контрольную сумму ZIP](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.ru.md&lang=ru#commander). Архивы выпущены без подписи.
 3. Распакуйте папку `LMX` целиком и откройте её в терминале. Выполните команду проверки и выберите, где открыть Commander.
 

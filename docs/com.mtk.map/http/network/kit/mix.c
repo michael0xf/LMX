@@ -2,6 +2,8 @@
    in this process. Start the same Tool-built applications from any cwd. */
 #define _GNU_SOURCE
 #include <port_wwm_addr.h>
+#define LMX_KIT_LAUNCHER 1
+#include "../../../../../lmx-dev/libraries/install/lmx_app_root.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -115,7 +117,7 @@ static void initialize(const char *path,const char *data) {
     if (h==INVALID_HANDLE_VALUE || !WriteFile(h,data,(DWORD)len,&n,NULL) ||
         n!=len || !FlushFileBuffers(h) || !CloseHandle(h)) stop("Cannot initialize private settings.");
 }
-static int launch(char **args) {
+static int launch_process(char **args,int detached) {
     WCHAR command[32768],exe[MAX_PATH],arg[MAX_PATH];
     STARTUPINFOW startup={0};
     PROCESS_INFORMATION proc={0};
@@ -134,14 +136,21 @@ static int launch(char **args) {
         wcscat(command,L"\""); wcscat(command,arg);
         wcscat(command,arg+n-tail); wcscat(command,L"\"");
     }
-    if (!CreateProcessW(exe,command,NULL,NULL,FALSE,0,NULL,NULL,&startup,&proc))
+    /* The window must not share Far's console or keep its pipes open. */
+    DWORD flags=detached?DETACHED_PROCESS:0;
+    if (!CreateProcessW(exe,command,NULL,NULL,FALSE,flags,NULL,NULL,&startup,&proc))
         stop("Cannot start application. Check the kit and window DLLs.");
     CloseHandle(proc.hThread);
+    if (detached) { CloseHandle(proc.hProcess); return 0; }
     DWORD result=1;
     WaitForSingleObject(proc.hProcess,INFINITE);
     GetExitCodeProcess(proc.hProcess,&result);
     CloseHandle(proc.hProcess);
     return (int)result;
+}
+static int launch(char **args) { return launch_process(args,0); }
+static int launch_gui(char **args) {
+    return launch_process(args,getenv("LMX_KIT_FOREGROUND")==NULL);
 }
 #else
 static int absolute(const char *p) { return *p=='/'; }
@@ -187,42 +196,61 @@ static int launch(char **args) {
     stop("Cannot start application. Check the kit and execute permissions.");
     return 2;
 }
-#ifdef __APPLE__
-/* Far and Terminal wait for the kit process. The Cocoa window has no
-   useful stdout, so from a tty the GUI child leaves the session. Tests
-   and LMX_KIT_FOREGROUND keep the old attached exec. Windows CreateProcess
-   is unchanged. */
+/* Wait only for exec, not for the window to close. A pipe with a
+   close-on-exec writer lets the parent report startup failures and works
+   even when Far or another caller redirects the standard streams. */
 static int launch_gui(char **args) {
-    if (isatty(STDIN_FILENO) && isatty(STDOUT_FILENO) && !getenv("LMX_KIT_FOREGROUND")) {
-        if (access(args[0],X_OK))
-            stop("Cannot start application. Check the kit and execute permissions.");
-        pid_t pid=fork();
-        if (pid<0) stop("Cannot start application.");
-        if (pid>0) return 0;
-        if (setsid()<0) _exit(127);
-        int fd=open("/dev/null",O_RDWR);
-        if (fd>=0) {
-            if (dup2(fd,0)<0 || dup2(fd,1)<0 || dup2(fd,2)<0) _exit(127);
-            if (fd>2) close(fd);
+    if (getenv("LMX_KIT_FOREGROUND")) return launch(args);
+#ifdef __APPLE__
+    /* The Finder wrapper and the CLI trampoline already detach. */
+    if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO)) return launch(args);
+#endif
+    int channel[2];
+    if (pipe(channel)) stop("Cannot prepare the window launcher.");
+    int notify=fcntl(channel[1],F_DUPFD_CLOEXEC,3);
+    close(channel[1]);
+    if (notify<0) stop("Cannot prepare the window launcher.");
+    pid_t pid=fork();
+    if (pid<0) stop("Cannot start application.");
+    if (!pid) {
+        close(channel[0]);
+        int sink=open("/dev/null",O_RDWR);
+        if (sink>=0 && setsid()>=0 &&
+            dup2(sink,0)>=0 && dup2(sink,1)>=0 && dup2(sink,2)>=0) {
+            if (sink>2) close(sink);
+            execv(args[0],args);
         }
+        while (write(notify,"!",1)<0 && errno==EINTR) {}
+        _exit(127);
     }
-    return launch(args);
+    close(notify);
+    char error;
+    ssize_t n;
+    do { n=read(channel[0],&error,1); } while (n<0 && errno==EINTR);
+    close(channel[0]);
+    if (n) stop("Cannot start application. Check the kit and execute permissions.");
+    return 0;
 }
 #endif
-#endif
 
+static void kit_data(char *out) {
+    char app[CAP],dir[CAP];
+    if (!lmx_app_root(app,sizeof app)) stop("Cannot locate the LMX data directory.");
+    join(dir,app,"data");
+    ensure_directory(dir);
+    resolve(dir,out,1);
+#ifndef _WIN32
+    struct stat info;
+    if (stat(out,&info) || info.st_uid!=geteuid() || (info.st_mode&0022))
+        stop("Use a private data directory beside lmx.");
+#endif
+}
 static void profile(char *out) {
     char tmp[CAP],base[CAP];
     read_setting("LMX_KIT_HOME",tmp);
     if (!*tmp) {
-#ifdef _WIN32
-        read_setting("LOCALAPPDATA",base);
-        join(tmp,base,"LMX-Machines");
-#else
-        read_setting("HOME",base);
-        join(tmp,base,".lmx-machines");
-#endif
-        if (!absolute(base)) stop("Set LMX_KIT_HOME to a private absolute directory.");
+        kit_data(base);
+        join(tmp,base,"machines");
     }
     if (!absolute(tmp)) stop("LMX_KIT_HOME must be an absolute path.");
     ensure_directory(tmp);
@@ -358,9 +386,7 @@ static int run_local(const char *app,const char *action) {
 #endif
     join(path,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
     char *args[]={path,NULL};
-#ifdef __APPLE__
     if (window) return launch_gui(args);
-#endif
     return launch(args);
 }
 static int help(FILE *out) {
@@ -604,9 +630,7 @@ static int run(int argc,char **argv) {
         join(exe,app,window?"window" SEP "lmx" EXE:"terminal" SEP "lmx" EXE);
     }
     char *cmd[]={exe,NULL};
-#ifdef __APPLE__
     if (window) return launch_gui(cmd);
-#endif
     return launch(cmd);
 }
 #ifdef _WIN32

@@ -6,6 +6,7 @@
 #include <libssh2.h>
 #include <sqlite3.h>
 #include <vterm.h>
+#include <port_data.h>
 #include <time.h>
 #include <errno.h>
 #include <sys/stat.h>
@@ -86,20 +87,17 @@ static int nc_ssh_store_op(int op,int row,NcProfile *p,NcSsh *s,int approved) {
     int create=op==2 || op==6;
     int change=create || op==3 || op==7;
     if (op<0 || op>8 || change!=approved) return -1;
+    char file[4096];
+    if (!nc_data_file(file,sizeof file,"ssh.sqlite3")) return -1;
+    const char *path=file;
 #ifdef _WIN32
-    WCHAR full[4096];
-    char path[4096];
-    DWORD n=GetEnvironmentVariableW(L"USERPROFILE",full,4096);
-    if (!n || n+sizeof(L"\\.lmx-ssh.sqlite3")/sizeof(WCHAR)>4096 || full[1]!=':') return -1;
-    wcscpy(full+n,L"\\.lmx-ssh.sqlite3");
-    if (!change && GetFileAttributesW(full)==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND) return 0;
-    if (!WideCharToMultiByte(CP_UTF8,0,full,-1,path,sizeof path,NULL,NULL)) return -1;
+    WCHAR *full=nc_win_path(file);
+    if (!full) return -1;
+    int missing=GetFileAttributesW(full)==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND;
+    free(full);
+    if (!change && missing) return 0;
+    path++; /* SQLite accepts C:/..., Commander uses /C:/... */
 #else
-    const char *home=getenv("HOME");
-    char path[4096];
-    if (!home || home[0]!='/') return -1;
-    int n=snprintf(path,sizeof path,"%s/.lmx-ssh.sqlite3",home);
-    if (n<1 || n>=(int)sizeof path) return -1;
     struct stat info;
     if (!change && lstat(path,&info)<0 && errno==ENOENT) return 0;
 #endif

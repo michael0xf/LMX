@@ -3,26 +3,8 @@
 #define _GNU_SOURCE
 #endif
 #include <jni.h>
-#include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-
-static char nc_android_program[PATH_MAX];
-static char nc_android_home[PATH_MAX];
-
-ssize_t nc_android_readlink(const char *path, char *buffer, size_t size) {
-    if (path && !strcmp(path, "/proc/self/exe") && nc_android_program[0]) {
-        size_t n = strlen(nc_android_program);
-        if (n > size) n = size;
-        memcpy(buffer, nc_android_program, n);
-        return (ssize_t)n;
-    }
-    return readlink(path, buffer, size);
-}
+#include "app_data.h"
 
 int lmx_loader_main(int argc, char **argv);
 
@@ -31,18 +13,19 @@ Java_com_mtk_lmx_compact_LmxCompactActivity_nativeHome(JNIEnv *env, jobject self
     (void)self;
     const char *path = (*env)->GetStringUTFChars(env, home, NULL);
     if (!path) return;
-    snprintf(nc_android_home, sizeof nc_android_home, "%s", path);
-    snprintf(nc_android_program, sizeof nc_android_program, "%s/lmx", path);
+    nc_android_prepare(path);
     (*env)->ReleaseStringUTFChars(env, home, path);
 }
 
 JNIEXPORT jstring JNICALL
 Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jobject self, jobjectArray args) {
     (void)self;
+    if (!nc_android_program[0])
+        return (*env)->NewStringUTF(env, "LMX Compact: the Android data directory is not available.\n");
     int argc = args ? (*env)->GetArrayLength(env, args) : 0;
     char **argv = calloc((size_t)argc + 2, sizeof(char *));
     if (!argv) return (*env)->NewStringUTF(env, "LMX Compact: out of memory.\n");
-    argv[0] = nc_android_program[0] ? nc_android_program : "lmx";
+    argv[0] = nc_android_program;
     for (int i = 0; i < argc; ++i) {
         jstring item = (jstring)(*env)->GetObjectArrayElement(env, args, i);
         const char *text = item ? (*env)->GetStringUTFChars(env, item, NULL) : NULL;
@@ -52,15 +35,8 @@ Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jobject self,
     }
     argv[argc + 1] = NULL;
 
-    if (nc_android_home[0]) {
-        setenv("HOME", nc_android_home, 1);
-        setenv("TMPDIR", nc_android_home, 1);
-        chdir(nc_android_home);
-    }
-
-    char templ[PATH_MAX];
-    snprintf(templ, sizeof templ, "%s/lmx-compact-XXXXXX",
-             nc_android_home[0] ? nc_android_home : "/data/local/tmp");
+    char templ[PATH_MAX + sizeof "/lmx-compact-XXXXXX"];
+    snprintf(templ, sizeof templ, "%s/lmx-compact-XXXXXX", nc_android_data);
     int fd = mkstemp(templ);
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stderr, NULL, _IONBF, 0);

@@ -5,6 +5,7 @@
  * Only a complete file can be published. Keep the viewer's private copy
  * alive across a second transfer that saves the edited text. */
 #include "port_local.h"
+#include <port_data.h>
 
 enum { NM_BLOCK=16384, NM_PATH=4096 };
 typedef struct {
@@ -179,27 +180,14 @@ static char *nm_scratch(const char *extension) {
         extension="";
     snprintf(v->leaf,sizeof v->leaf,"view%s%.16s",*extension?".":"",extension);
     char base[NM_PATH];
-#ifdef _WIN32
-    WCHAR temp[MAX_PATH];
-    DWORD n=GetTempPathW(MAX_PATH,temp);
-    if (!n || n>=MAX_PATH) return NULL;
-    base[0]='/';
-    if (!WideCharToMultiByte(CP_UTF8,0x80,temp,-1,base+1,sizeof base-1,NULL,NULL)) return NULL;
-    for (char *p=base;*p;++p) if (*p=='\\') *p='/';
-#else
-    const char *env=getenv("TMPDIR");
-    char *tmp=realpath(env && *env?env:"/tmp",NULL);
-    if (!tmp || strlen(tmp)>=sizeof base) { free(tmp); return NULL; }
-    strcpy(base,tmp);
-    free(tmp);
-#endif
-    size_t len=strlen(base);
-    while (len>1 && base[len-1]=='/') base[--len]=0;
     if (!nm_name(v->name)) return NULL;
+    v->parent=nc_data_open(base,sizeof base,1);
+    if (v->parent<0) return NULL;
     int count=snprintf(v->path,sizeof v->path,"%s/%s/%s",base,v->name,v->leaf);
-    if (count<0 || (size_t)count>=sizeof v->path) return NULL;
-    v->parent=nm_directory(base);
-    if (v->parent<0 || mkdirat(v->parent,v->name,0700)) { nm_release(); return NULL; }
+    if (count<0 || (size_t)count>=sizeof v->path || mkdirat(v->parent,v->name,0700)) {
+        nm_release();
+        return NULL;
+    }
     v->dir=openat(v->parent,v->name,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if (v->dir<0 || !nm_target(v->path) || !nm_named(v->parent,v->name,nm_file.dir)) {
         nm_release();

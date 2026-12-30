@@ -53,6 +53,8 @@ static void verify_files(const char *dir) {
 static int check_local(const char *app) {
     char path[CAP];
     verify_files(app);
+    kit_data(path);
+    set("LMX_CHECK_DATA",path);
     set("LMX_CHECK_KIT",app);
 #ifdef KIT_WINDOW
     set("LMX_CHECK_WINDOW","1");

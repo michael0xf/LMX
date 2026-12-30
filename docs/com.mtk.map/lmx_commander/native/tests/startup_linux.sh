@@ -6,7 +6,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 cd "$scratch"
 mkdir Left Right
-export HOME="$scratch" LMX_LEFT=Left LMX_RIGHT=Right LC_ALL=C.UTF-8
+export LMX_APP_DIR="$scratch" HOME="$scratch" LMX_LEFT=Left LMX_RIGHT=Right LC_ALL=C.UTF-8
 unset LMX_COMMANDER_API LMX_COMMANDER_PIPE LMX_COMMANDER_SOCKET DISPLAY WAYLAND_DISPLAY
 fail() { printf '%s\n' "$1" >&2; cat err >&2; exit 1; }
 expect_failure() {

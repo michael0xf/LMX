@@ -122,7 +122,7 @@ NcState:
                 mode := "calculator"
             if: p\mode = 15
                 mode := "text"
-            if: NcFileList.links\here(p)
+            if: NcDesk.apps\opened(p)
                 mode := "applications"
             if: p\menu != 0 && p\trailAt >= 0
                 mode := "menu"
@@ -142,6 +142,8 @@ NcState:
             number\put(panel "current" p\trailAt)
             if: p\appOrigin >= 0
                 number\put(panel "origin" (p\appOrigin + 1))
+                if: p\appRoots
+                    number\put(panel "originRoot" p\appRoots)
             if: p\lastRead != 0
                 field\put(panel "reading" p\lastRead)
                 number\put(panel "line" p\lastRow)
@@ -197,6 +199,7 @@ NcState:
             if: p\trailAt < 0
                 NcWindow\trail\visit(p NcDirectory\location\base(p\folder))
             p\appOrigin := index\get(panel "origin") - 1
+            p\appRoots := index\get(panel "originRoot")
             if: p\appOrigin >= p\trailCount
                 p\appOrigin := -1
     page:

@@ -1,6 +1,7 @@
 #!/bin/sh
 # From the project root. Python and OpenSSL create the fixtures only.
 set -eu
+unset LMX_APP_DIR
 [ "$#" = 1 ] || { echo "Usage: sh $0 TOOL" >&2; exit 2; }
 tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
 lib=$PWD/lmx-dev/libraries
@@ -32,3 +33,5 @@ case $(uname -s) in
         ;;
 esac
 PATH='' "$work/check/product/lmx"
+test -d "$work/loader/product/data/modules"
+test ! -e "$work/test home/.lmx-modules"

@@ -309,6 +309,20 @@ loader:
                     return: rev >= 603
                 return: rev >= 1000
             return: 0
+    # Read-only lookups never create data directories. Both the command
+    # line and embedded applications use the same portable module layout.
+    directory:
+        root :@char
+        create :int
+        return: int
+        resolve:
+            app :[4096]char
+            data :[4096]char
+            if: c.lmx_app_root(@app[0] 4096U) = 0 || c.li_join(@data[0] @app[0] "data") = 0 || c.li_data(@data[0] create) = 0
+                return: 0
+            if: c.li_join(root @data[0] "modules") = 0 || (create = 0 && c.li_folder(root) = 0)
+                return: 0
+            return: c.li_private(root)
     # Resolve from the accepted list, in publisher order. The last installed
     # compatible row wins unless a caller requested an exact version.
     installed:
@@ -318,10 +332,9 @@ loader:
         path:
             if: word\valid(moduleName) = 0 || (revision != 0 && word\valid(revision) = 0) || crypto.sodium\start\init() < 0
                 return: 0
-            home :[4096]char
             root :[4096]char
             cache :[4096]char
-            if: c.li_home(@home[0]) = 0 || c.li_join(@root[0] @home[0] ".lmx-modules") = 0 || c.li_folder(@root[0]) = 0 || c.li_private(@root[0]) = 0 || c.li_join(@cache[0] @root[0] "modules.lmx") = 0
+            if: directory\resolve(@root[0] 0) = 0 || c.li_join(@cache[0] @root[0] "modules.lmx") = 0
                 return: 0
             book :@Index accepted\read(@cache[0])
             if: book = 0
@@ -694,7 +707,6 @@ loader:
         req :@Request
         return: int
         doWork:
-            home :[4096]char
             root :[4096]char
             temp :[4096]char
             cache :[4096]char
@@ -703,8 +715,8 @@ loader:
             req\temp := @temp[0]
             req\cache := @cache[0]
             req\dest := @dest[0]
-            if: c.li_home(@home[0]) = 0 || c.li_join(req\root @home[0] ".lmx-modules") = 0 || c.li_private(req\root) = 0
-                c.fputs("A private, writable home directory is required.\n" c.stderr)
+            if: directory\resolve(req\root 1) = 0
+                c.fputs("Cannot open the private data/modules directory in this installation.\n" c.stderr)
                 return: 0
             if: c.li_join(req\temp req\root ".busy") = 0 || c.li_join(req\cache req\root "modules.lmx") = 0 || c.li_mkdir(req\temp) = 0
                 c.fputs("Another installation is in progress or the working folder is unavailable.\n" c.stderr)
@@ -834,12 +846,11 @@ location:
     find:
         if: loader\word\valid(moduleName) = 0 || loader\word\valid(version) = 0
             return: 0
-        home :[4096]char
         root :[4096]char
         path :[4096]char
         tag :[200]char
         c.snprintf(@tag[0] 200U "%s@%s" moduleName version)
-        if: c.li_home(@home[0]) = 0 || c.li_join(@root[0] @home[0] ".lmx-modules") = 0 || c.li_folder(@root[0]) = 0
+        if: loader\directory\resolve(@root[0] 0) = 0
             return: 0
         if: c.li_join(@path[0] @root[0] @tag[0]) = 0 || loader\owned\check(@path[0]) = 0
             return: 0

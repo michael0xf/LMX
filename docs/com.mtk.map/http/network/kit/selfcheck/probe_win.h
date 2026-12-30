@@ -2,7 +2,7 @@
    Fixed ASCII file names in check.file are relative to the private cwd. */
 #include <windows.h>
 #include <wchar.h>
-static WCHAR sc_root[MAX_PATH], sc_tmp[MAX_PATH], sc_env[12*MAX_PATH];
+static WCHAR sc_root[MAX_PATH], sc_tmp[MAX_PATH], sc_env[14*MAX_PATH];
 static WCHAR *sc_environment(void) {
     WCHAR *env=malloc(sizeof sc_env);
     if (env) memcpy(env,sc_env,sizeof sc_env);
@@ -17,12 +17,12 @@ static int sc_prepare(void) {
     DWORD n=GetEnvironmentVariableW(L"LMX_CHECK_KIT",sc_root,MAX_PATH);
     WCHAR base[MAX_PATH];
     if (!n || n>=MAX_PATH-32 || sc_root[1]!=':') return 0;
-    n=GetTempPathW(MAX_PATH,base);
+    n=GetEnvironmentVariableW(L"LMX_CHECK_DATA",base,MAX_PATH);
     if (!n || n>=MAX_PATH-100) return 0;
     unsigned char random[16];
     if (!nc_win_random16(random)) return 0;
     wcscpy(sc_tmp,base);
-    wcscat(sc_tmp,L"mix-check-");
+    wcscat(sc_tmp,L"\\mix-check-");
     n=(DWORD)wcslen(sc_tmp);
     for (int i=0;i<16;i++) {
         sc_tmp[n++]=L"0123456789abcdef"[random[i]>>4];
@@ -98,6 +98,7 @@ static int sc_spawn(int slot,int tty,const char *rel,const char *home,
     wcscpy(profile,sc_tmp); wcscat(profile,L"\\");
     sc_ascii(profile+wcslen(profile),home);
     WCHAR *p=sc_setting(sc_env,L"HOME=",sc_tmp,NULL);
+    p=sc_setting(p,L"LMX_APP_DIR=",sc_tmp,NULL);
     p=sc_setting(p,L"LMX_KIT_HOME=",profile,NULL);
     p=sc_setting(p,L"LMX_LEFT=",NULL,"Left");
     p=sc_setting(p,L"LMX_RIGHT=",NULL,"Right");

@@ -31,12 +31,14 @@ _KEYS['\033[21;2~'] = 'Shift+Fα'
 
 
 class Sdl:
-    def __init__(self, exe, tmp, *, startup=False, **env):
+    def __init__(self, exe, tmp, *, startup=False, installed=False, **env):
         self.tmp = Path(tmp).resolve()
         self.old = ''
         config = dict(env, LMX_SDL_EDITOR='1', SDL_VIDEO_DRIVER='dummy',
                       HOME=str(self.tmp), TMPDIR=str(self.tmp), PATH='/usr/bin:/bin',
                       LC_ALL='C.UTF-8')
+        if not installed:
+            config.setdefault('LMX_APP_DIR', str(self.tmp))
         config.setdefault('LMX_LEFT', 'Left')
         config.setdefault('LMX_RIGHT', 'Right')
         if os.name == 'nt':

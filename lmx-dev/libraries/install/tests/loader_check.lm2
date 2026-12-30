@@ -87,8 +87,8 @@ LoaderCheck:
     start:
         return: int
         run:
-            one :@char "test home/.lmx-modules/toy@1/toy.lm2"
-            two :@char "test home/.lmx-modules/toy@2/toy.lm2"
+            one :@char "loader/product/data/modules/toy@1/toy.lm2"
+            two :@char "loader/product/data/modules/toy@2/toy.lm2"
             original :@char "local files/lmx-dev/libraries/toy/toy.lm2"
             updated :@char "local files/toy2.lm2"
             if: call\expect("list" 0 0 0 0 0 0 "embedded" "toy 1") = 0

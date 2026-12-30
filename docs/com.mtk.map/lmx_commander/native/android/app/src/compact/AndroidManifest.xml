@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="LMX Compact"
         android:allowBackup="false"
-        android:theme="@android:style/Theme.DeviceDefault"
-        tools:replace="android:label,android:theme">
+        android:theme="@android:style/Theme.DeviceDefault">
         <activity
             android:name="com.mtk.lmx.compact.LmxCompactActivity"
             android:exported="true">

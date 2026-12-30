@@ -131,12 +131,12 @@ def history(exe):
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
             ui.event('Alt+Y')
-            frame = ui.wait('.lmx/app', 5)
+            frame = ui.wait('data/app', 5)
             assert ' > Шаг > Два' not in frame, frame
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
             follow(ui, 'app')
-            ui.wait('.lmx/app', 5)
+            ui.wait('data/app', 5)
             ui.event('Escape')
             ui.wait('home.txt', 5)
             # A second click in the field positions the UTF-8 caret.
@@ -237,12 +237,12 @@ def find_tool(ui):
     # A search result positions the cursor. Only the next Return opens it.
     ui.event('Tab')
     ui.event('Alt+Y')
-    ui.wait('.lmx/app', 5)
+    ui.wait('data/app', 5)
     ui.event('Ctrl+G')
     ui.wait('Find rows', 5)
     ui.send('кальк\t\r')
     menu = ui.wait('Калькулятор.link', 5)
-    assert '.lmx/app' in menu and 'Калькулятор.link' in menu, menu
+    assert 'data/app' in menu and 'Калькулятор.link' in menu, menu
     assert 'Calculator.lmx' not in menu and 'Left-00.txt' in menu, menu
     ui.event('Return')
     ui.wait('Calculator.lmx', 5)

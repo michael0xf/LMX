@@ -29,7 +29,7 @@
 
 Чтобы вернуться завтра, повторите шаги 2 и 3. Для штатного завершения дождитесь
 сохранения, выйдите из Commander по **Fα** и остановите службу клавишами **Ctrl+C**.
-Профиль хранится в `$HOME/.lmx-machines` или `%LOCALAPPDATA%\LMX-Machines`.
+Профиль по умолчанию хранится в `data/machines` рядом с программой.
 При переносе данных сохраните весь личный профиль владельца, включая каталог
 ключей журнала. Никому не передавайте этот профиль.
 
@@ -78,11 +78,11 @@
   "mcpServers": {
     "lmx": {
       "command": "python3",
-      "args": ["-I", "-B", "/opt/lmx/mcp/agent.py", "/opt/lmx/client/lmx"],
+      "args": ["-I", "-B", "/home/anna/LMX/mcp/agent.py", "/home/anna/LMX/client/lmx"],
       "env": {
         "LMX_TREE_IP": "127.0.0.1",
         "LMX_TREE_PORT": "4481",
-        "LMX_TREE_AGENT_CHANNEL": "/home/anna/.lmx-machines/agent"
+        "LMX_TREE_AGENT_CHANNEL": "/home/anna/LMX/data/machines/agent"
       }
     }
   }
@@ -91,7 +91,7 @@
 
 В Windows подставьте `"command": "py"` и аргументы
 `["-3", "-I", "-B", "C:/lmx/mcp/agent.py", "C:/lmx/client/lmx.exe"]`.
-Пример каталога ключей — `C:/Users/Anna/AppData/Local/LMX-Machines/agent`.
+Пример каталога ключей — `C:/lmx/data/machines/agent`.
 
 Попросите агента найти документ через `documents`, прочитать первые восемь байт
 через `fragment` и предложить через `propose` замену 1 на 5. В редакторе **F7**

@@ -20,7 +20,7 @@ def processes(ui):
 
 
 def choose(ui, name):
-    folder = ui.tmp / '.lmx/app'
+    folder = ui.tmp / 'data/app'
     names = sorted(p.name for p in folder.iterdir() if p.is_dir())
     names += sorted(p.name for p in folder.iterdir() if p.is_file())
     events(ui, 'Home', *['Down'] * (names.index(name + '.link') + 1), 'Return')

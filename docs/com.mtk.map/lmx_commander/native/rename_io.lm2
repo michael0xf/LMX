@@ -165,7 +165,7 @@ NcRenameIO:
             run\close()
             s :@c.NcRnIO c.nc_rn_load()
             if: s = 0
-                State\fault := "Не удалось открыть журнал .lmx-rename.pending"
+                State\fault := "Не удалось открыть журнал data/.lmx-rename.pending"
                 return: 0
             State\owner := s
             State\phase := 3

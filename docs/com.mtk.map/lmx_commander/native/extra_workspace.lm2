@@ -571,7 +571,7 @@ NcDesk:
         selected:
             p :@NcWindow.Page pane\current()
             if: bottom = 0 && i = 3
-                return: NcFileList.links\here(p) && NcOpen.page\active(p) = 0
+                return: apps\opened(p)
             if: bottom = 0 && i = 4
                 return: p\mode = 1
             if: bottom || p\menu = 0 || NcWindow\State\popup > 1
@@ -822,11 +822,21 @@ NcDesk:
     apps:
         p :@NcWindow.Page
         return: int
+        opened:
+            return: p\appOrigin >= 0 && NcFileList.links\here(p) && NcOpen.page\active(p) = 0
         back:
             if: p\returnId
                 return: NcOpen.page\back(p)
+            roots :int p\appRoots
+            leave()
+            if: roots && NcMachine.places\show(p)
+                p\focus := roots - 1
+                NcWindow.shift\move(p 9)
+            return: 1
+        leave:
+            p\appRoots := 0
             pos :int p\appOrigin
             p\appOrigin := -1
             if: pos >= 0 && pos < p\trailAt
                 return: NcWindow.browse\move(p pos - p\trailAt)
-            return: NcWindow.parent\up(p)
+            return: 1

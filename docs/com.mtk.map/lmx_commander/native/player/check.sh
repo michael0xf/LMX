@@ -74,9 +74,11 @@ LMX_DB_CLIENTS=0 INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/public.he
     sh "$native/build.sh" nographics "$tool" "$stage/commander"
 exe=$stage/commander/lmx_commander
 player_screen "$exe" missing
-test ! -e "$home/.lmx-modules/player@1"
-HOME="$home" PATH='' "$exe" install add player 1 --from "$stage" --yes
+test ! -e "$home/data/modules/player@1"
+LMX_APP_DIR="$home" HOME="$home" PATH='' "$exe" install add player 1 --from "$stage" --yes
+test -d "$home/data/modules/player@1"
 player_screen "$exe" installed
-HOME="$home" PATH='' "$exe" install remove player 1 --yes
+LMX_APP_DIR="$home" HOME="$home" PATH='' "$exe" install remove player 1 --yes
+test ! -e "$home/data/modules/player@1"
 player_screen "$exe" missing
 echo 'PASS standalone player, local install, Commander playback and removal'

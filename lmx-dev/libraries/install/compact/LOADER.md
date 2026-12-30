@@ -6,6 +6,10 @@
 `.\lmx.exe` вместо `./lmx`. В исполняемый файл встроены полный граф ядра,
 загрузчик, libcurl для HTTPS, подписанный список модулей и открытый ключ.
 
+Установленные модули, принятый список и временные файлы установки
+находятся в `data/modules` рядом с `lmx`. Каталог должен быть доступен
+для записи. При переносе сборки скопируйте также `data`.
+
 - `./lmx check` проверяет подпись и содержимое встроенного списка без сети.
 - `./lmx about` печатает лицензию LMX и контакты автора.
 - `./lmx install list` показывает модули для вашей платформы.
@@ -25,6 +29,10 @@
 Unzip the archive and open a terminal in the `LMX` directory. On Windows,
 use `.\lmx.exe` in place of `./lmx`. The executable includes the full kernel
 graph, module loader, libcurl for HTTPS, a signed catalogue and its public key.
+
+The loader keeps installed modules, its accepted catalogue and working
+files in `data/modules` beside `lmx`. Use a writable installation directory.
+To move an installation, include its `data` folder.
 
 - `./lmx check` verifies the built-in catalogue and its signature offline.
 - `./lmx about` prints the LMX license and author contact details.

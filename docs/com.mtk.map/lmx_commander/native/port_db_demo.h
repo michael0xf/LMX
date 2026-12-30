@@ -81,15 +81,11 @@ static int nc_db_selected(const char *dir,const char *file) {
     sqlite3_close(db);
     return result;
 }
-/* Use the same home as the SSH port, without opening its store for
- * creation just to populate the list of existing databases. */
+/* Listing connections must not create the store. */
 static char *nc_db_ssh_path(void) {
-    char home[8192];
+    char dir[4096];
     static char path[4096];
-    if (!nc_link_path(home)) return NULL;
-    home[strlen(home)-sizeof("/.lmx/app")+1]=0;
-    if (!*home) strcpy(home,"/");
-    int n=snprintf(path,sizeof path,"%s%s.lmx-ssh.sqlite3",home,home[strlen(home)-1]=='/'?"":"/");
-    return n>0 && n<(int)sizeof path && nc_db_selected(home,".lmx-ssh.sqlite3") ? path : NULL;
+    if (!nc_data_dir(dir,sizeof dir) || !nc_db_selected(dir,"ssh.sqlite3")) return NULL;
+    return nc_data_file(path,sizeof path,"ssh.sqlite3")?path:NULL;
 }
 #endif

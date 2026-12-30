@@ -14,6 +14,12 @@ package and all language adapters, their dependencies and tests. To
 build a C client, include `lmx.h` and link the shared library as in
 the commands below. Python imports `lmx` directly from this directory.
 
+The embedded loader stores modules, its accepted catalogue and working
+files in `data/modules` beside the shared library. A host can specify an
+absolute installation directory in `LMX_APP_DIR`. The loader then uses
+`data/modules` under that directory. Installation requires write access.
+The built-in self-check and document operations need no storage directory.
+
 ## Sending a message
 
 Use `lmx_message(context, bytes, length)` from C or `context.message(source)`

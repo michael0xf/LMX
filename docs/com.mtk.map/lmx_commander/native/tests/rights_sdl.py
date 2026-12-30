@@ -13,7 +13,7 @@ def exercise(exe, home):
         (home / side).mkdir()
     (home / 'Left/base.txt').write_text('left\n')
     (home / 'Right/other.txt').write_text('right\n')
-    registry = home / '.lmx/rights.sqlite3'
+    registry = home / 'data/rights.sqlite3'
     before, after = 'original_TEST_пароль', 'replacement_TEST_пароль'
 
     def rows():
@@ -61,7 +61,7 @@ def exercise(exe, home):
         secret(before)
         secret('mismatch_TEST')
         ui.wait('Новые пароли не совпадают', 5)
-        assert not (home / '.lmx/root.argon2id').exists()
+        assert not (home / 'data/root.argon2id').exists()
         secret(before)
         secret(before)
         ui.wait('Пароль root сохранён', 10)
@@ -117,7 +117,7 @@ def exercise(exe, home):
         assert 'активно' in frame and 'reader' in frame and '✓ Читать' in frame
         ui.event('Escape')
         assert rows() == expected
-        for path in (registry, home / '.lmx/root.argon2id'):
+        for path in (registry, home / 'data/root.argon2id'):
             data = path.read_bytes()
             assert before.encode() not in data and after.encode() not in data
     finally:

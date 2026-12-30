@@ -119,7 +119,7 @@ def window(setup=project, **env):
 def choose(ui, caption):
     ui.event('Alt+Y')
     ui.wait(caption, 6)
-    select(ui, ui.tmp / '.lmx/app', caption + '.link')
+    select(ui, ui.tmp / 'data/app', caption + '.link')
     ui.event('Return')
 
 
@@ -199,7 +199,7 @@ def apps():
     with window(source) as ui:
         ui.event('Alt+Y')
         snapshot(ui, 'tools', 'Калькулятор')
-        folder = ui.tmp / '.lmx/app'
+        folder = ui.tmp / 'data/app'
         largest = max((d for d in folder.iterdir() if d.is_dir()), key=lambda d: len(list(d.iterdir())))
         select(ui, folder, largest.name)
         ui.event('Return')

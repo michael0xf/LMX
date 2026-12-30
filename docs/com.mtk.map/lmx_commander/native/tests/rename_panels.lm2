@@ -33,7 +33,7 @@ RenamePanels:
             check.screen\step("\033OQ" "Применить план")
         accept:
             check.screen\step("\r" "Имена изменены")
-            path\missing(".lmx-rename.pending")
+            path\missing("data/.lmx-rename.pending")
         reverse:
             plan\review()
             plan\accept()
@@ -173,7 +173,7 @@ RenamePanels:
             path\missing("Left/D.jpg")
             check.screen\step("\033" "Отказаться от правок плана")
             check.screen\step("\r" "peer.txt")
-            path\missing(".lmx-rename.pending")
+            path\missing("data/.lmx-rename.pending")
             return: check.terminal\close()
         stale:
             if: fixture\open("stale" 2) = 0
@@ -189,7 +189,7 @@ RenamePanels:
             path\missing("Left/Y.jpg")
             check.screen\step("\033" "Отказаться от правок плана")
             check.screen\step("\r" "peer.txt")
-            path\missing(".lmx-rename.pending")
+            path\missing("data/.lmx-rename.pending")
             return: check.terminal\close()
     single:
         return: int

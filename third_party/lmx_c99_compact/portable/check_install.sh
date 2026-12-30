@@ -1,6 +1,7 @@
 #!/bin/sh
 # From repository root. Drive the real LMX installer in an isolated profile.
 set -eu
+unset LMX_APP_DIR
 [ "$#" = 2 ] || { echo "Usage: sh $0 TOOL PACKAGES" >&2; exit 2; }
 tool=$1
 packages=$(cd "$2" && pwd -P)
@@ -30,7 +31,7 @@ run_loader list
 awk -F '\t' 'NR>1 {print $1, $2, $8}' "$packages/sizes.tsv" >"$work/rows"
 test -s "$work/rows"
 while read -r name version entry; do
-    path="$work/home/.lmx-modules/$name@$version"
+    path="$work/loader/product/data/modules/$name@$version"
     arc=c99/$name-$version.tar.gz
     # The wrong archive must be rejected even at the declared length.
     cp "$packages/$arc" "$work/bad/$arc"
@@ -48,6 +49,6 @@ done <"$work/rows"
 awk '{ row[NR]=$0 } END { for(i=NR;i;i--)print row[i] }' "$work/rows" >"$work/reverse"
 while read -r name version entry; do
     run_loader remove "$name" "$version" --yes
-    test ! -e "$work/home/.lmx-modules/$name@$version"
+    test ! -e "$work/loader/product/data/modules/$name@$version"
 done <"$work/reverse"
 echo "C99 source installation, damaged archives and removal passed."

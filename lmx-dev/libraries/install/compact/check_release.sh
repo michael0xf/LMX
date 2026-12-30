@@ -2,6 +2,7 @@
 # Exercise a freshly built native test release, including a separate C
 # host calling the shared library repeatedly with the original toy fixture.
 set -eu
+unset LMX_APP_DIR
 [ "$#" = 1 ] || exit 2
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../.." && pwd -P)
@@ -46,6 +47,22 @@ cp "LMX/lmx$suffix" "$stage/only/renamed$suffix"
 tr -d '\r' <"$stage/only/notice" >"$stage/notice"
 tr -d '\r' <LMX/licenses/LMX.txt >"$stage/license"
 cmp "$stage/license" "$stage/notice"
+# Running from another directory must not redirect data to the host profile
+# or CWD. A directory named window has no special meaning for Compact.
+mkdir "$stage/only/window"
+bin="$stage/only/window/renamed$suffix"
+mv "$stage/only/renamed$suffix" "$bin"
+PATH='' "$bin" install list >/dev/null
+test -s "$stage/only/window/data/modules/modules.lmx"
+test ! -e "$stage/only/data"
+test ! -e data
+test ! -e "$HOME/data"
+if LMX_APP_DIR=relative PATH='' "$bin" install list; then exit 1; fi
+if [ -z "$suffix" ]; then
+    ln -s "$HOME" "$stage/only/data"
+    if LMX_APP_DIR="$stage/only" PATH='' "$bin" install list; then exit 1; fi
+    test ! -e "$HOME/modules"
+fi
 PATH='' "LMX-Tool/check$suffix"
 [ ! -e .lmx-tool-check ] && [ ! -e "$HOME/.lmx-modules" ] || exit 1
 mv LMX-Tool/lmx.lmx saved
@@ -58,5 +75,5 @@ cd LMX-Embedded
 cp "$here/api_example.c" .
 "${SDK_CC:-${CC:-gcc}}" -std=c99 api_example.c "$@" -o "loader-example$suffix"
 PATH='' "./loader-example$suffix" "$root"
-[ ! -e "$HOME/.lmx-modules/toy@1" ]
+[ -d data/modules ] && [ ! -e data/modules/toy@1 ] && [ ! -e "$HOME/.lmx-modules" ] || exit 1
 echo 'PASS: standalone loader, Tool translation and refusals, repeated SDK calls.'

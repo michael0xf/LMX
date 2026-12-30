@@ -215,7 +215,7 @@ NcFileList:
                     return: 0
                 p\returnId := 0
                 if: links\here(p) && p\appOrigin >= 0
-                    NcDesk.apps\back(p)
+                    NcDesk.apps\leave(p)
                 return: NcWindow\action\choose(p id)
             if: c.strcmp(kind "desktop") != 0
                 return: 0

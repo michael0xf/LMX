@@ -22,7 +22,7 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
-mkdir "$work/only the loader" "$work/from disk" "$work/network"
+mkdir "$work/unused home" "$work/only the loader" "$work/from disk" "$work/network"
 # Simulate a subsequent update by adding one inert file to a private copy.
 update=$version.1
 second="LMX-Player-$update-$platform"
@@ -64,20 +64,24 @@ INSTALL_LIST="$work/modules.lmx" INSTALL_PUB="$work/test.pub" \
     sh "$pkg/build.sh" "$tool" "$work/build" loader
 sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" 'ReleaseCheck.start\run()' "$pkg/tests/release_check.lm2"
 cp "$work/build/product/lmx" "$work/only the loader/lmx"
+export HOME="$work/unused home"
+unset LMX_APP_DIR
 export CHECK_LOADER="$work/only the loader/lmx" CHECK_VERSION="$version" CHECK_UPDATE="$update"
 cd "$work/only the loader"
 PATH='' "$CHECK_LOADER" check
 # Deliberately keep the accepted list with its monotonic serial on removal.
 verify_clean() {
-    cmp "$work/modules.lmx" "$1/.lmx-modules/modules.lmx"
-    [ "$(find "$1/.lmx-modules" -mindepth 1 | wc -l)" -eq 1 ]
+    test ! -e "$HOME/.lmx-modules"
+    test ! -e "$work/only the loader/data"
+    cmp "$work/modules.lmx" "$1/data/modules/modules.lmx"
+    [ "$(find "$1/data/modules" -mindepth 1 | wc -l)" -eq 1 ]
 }
-CHECK_FOLDER="$work/media" HOME="$work/from disk" PATH='' "$work/driver/product/lmx"
+CHECK_FOLDER="$work/media" LMX_APP_DIR="$work/from disk" PATH='' "$work/driver/product/lmx"
 verify_clean "$work/from disk"
 if [ -n "$server" ]; then
     [ ! -s "$work/requests.log" ]
     unset CHECK_FOLDER
-    HOME="$work/network" CURL_CA_BUNDLE="$work/ca.pem" NO_PROXY='*' no_proxy='*' PATH='' "$work/driver/product/lmx"
+    LMX_APP_DIR="$work/network" CURL_CA_BUNDLE="$work/ca.pem" NO_PROXY='*' no_proxy='*' PATH='' "$work/driver/product/lmx"
     verify_clean "$work/network"
     printf '%s\n' /primary/commander.zip /primary/player.zip /mirror/player.zip /primary/update.zip \
         >"$work/expected"

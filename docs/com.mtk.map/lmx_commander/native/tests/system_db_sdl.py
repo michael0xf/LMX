@@ -11,7 +11,7 @@ def exercise(exe, root):
     for directory in ('Left', 'Right'):
         (root / directory).mkdir()
     source = root / 'Left' / 'build.sqlite'
-    verifier = root / '.lmx' / 'root.argon2id'
+    verifier = root / 'data' / 'root.argon2id'
     password = 'local_TEST_42'
     with sqlite3.connect(source) as db:
         db.execute('CREATE TABLE items(id INTEGER PRIMARY KEY, code TEXT, qty INTEGER)')

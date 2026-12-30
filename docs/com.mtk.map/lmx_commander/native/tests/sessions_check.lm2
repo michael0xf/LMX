@@ -129,7 +129,7 @@ SessionCheck:
             if: link = 0 || link\port != 2222 || c.strcmp(link\host "[::1]") || c.strcmp(link\user "guest")
                 return: 55
             c.strcpy(link\fingerprint "SHA256:first")
-            if: c.nc_ssh_store(8 0 0 link) != 0 || c.nc_ssh_store(6 0 0 link) != -1 || c.access(".lmx-ssh.sqlite3" c.F_OK) = 0
+            if: c.nc_ssh_store(8 0 0 link) != 0 || c.nc_ssh_store(6 0 0 link) != -1 || c.access("data/ssh.sqlite3" c.F_OK) = 0
                 return: 57
             if: c.nc_ssh_store_root(6 0 link) != 0 || c.nc_ssh_store(8 0 0 link) != 1
                 return: 57

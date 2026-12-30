@@ -5,7 +5,7 @@
 #include <sodium/utils.h>
 #include <sqlite3.h>
 
-/* One private OS profile owns this registry. It contains unencrypted
+/* The portable data directory owns this registry. It contains unencrypted
  * grants, never the root verifier. No remembered "unlocked" session. */
 #define NC_ROOT_FILE "root.argon2id"
 static char *nc_rights_problem;

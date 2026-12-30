@@ -2,6 +2,7 @@
 #define NC_RENAME_H
 
 #include "port_local.h"
+#include <port_data.h>
 #include <stdint.h>
 #ifndef _WIN32
 #include <strings.h>
@@ -54,20 +55,12 @@ static void nc_rn_release(NcRnIO *s) {
     for(int i=0;i<s->count;i++) free(s->rows[i].names);
     free(s->rows); free(s->keys); free(s);
 }
-static int nc_rn_home(void) {
-#ifdef _WIN32
+static int nc_rn_directory(void) {
     char path[8192];
-    const char *home=getenv("USERPROFILE");
-    if(!home || !*home || home[1]!=':' || strlen(home)>sizeof path-2) return -1;
-    path[0]='/'; strcpy(path+1,home);
-    for(char *p=path;*p;p++) if(*p=='\\') *p='/';
-    return nm_directory(path);
-#else
-    return nm_directory(getenv("HOME"));
-#endif
+    return nc_data_open(path,sizeof path,1);
 }
 static int nc_rn_pending(void) {
-    int dir=nc_rn_home();
+    int dir=nc_rn_directory();
     if(dir<0) return 0;
     CmdFsStat st;
     int ok=!fstatat(dir,nc_rn_leaf,&st,AT_SYMLINK_NOFOLLOW);
@@ -138,11 +131,11 @@ static int nc_rn_stat(int dir,const char *name,NcRnVersion *v,int capture,int af
 static int nc_rn_source(NcRnRow *r,const char *dir,const char *src,const char *dst,int capture) {
     if(!nc_rn_valid(src) || strlen(dir)>=8192) return 0;
     if(!capture && !strcmp(dst,nc_rn_leaf)) {
-        int home=nc_rn_home();
+        int data=nc_rn_directory();
         CmdFsStat st;
-        int reserved=home>=0 && !fstat(home,&st) &&
+        int reserved=data>=0 && !fstat(data,&st) &&
             r->file.volume==(uint64_t)st.st_dev && r->file.folder==(uint64_t)st.st_ino;
-        if(home>=0) close(home);
+        if(data>=0) close(data);
         if(reserved) return -1;
     }
     int fd=nc_rn_dir(r,dir,capture);
@@ -288,7 +281,7 @@ static int nc_rn_alive(uint32_t pid) {
 static int nc_rn_start(NcRnIO *s,int n) {
     char part[48];
     s->detail[0]=0;
-    s->parent=nc_rn_home();
+    s->parent=nc_rn_directory();
     if(s->parent<0 || !nm_name(part)) return 0;
     s->log=openat(s->parent,part,O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC|O_NOFOLLOW,0600);
     if(s->log<0) return 0;
@@ -397,9 +390,9 @@ static int nc_rn_locate(NcRnRow *r) {
     return hits==1;
 }
 static NcRnIO *nc_rn_load(void) {
-    int home=nc_rn_home();
-    if(home<0) return NULL;
-    int fd=openat(home,nc_rn_leaf,O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK);
+    int data=nc_rn_directory();
+    if(data<0) return NULL;
+    int fd=openat(data,nc_rn_leaf,O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK);
     CmdFsStat st;
     uint32_t head[3];
     int ok=fd>=0 && !fstat(fd,&st) && S_ISREG(st.st_mode);
@@ -409,16 +402,16 @@ static NcRnIO *nc_rn_load(void) {
     if(!ok || !nc_rn_get(fd,head,sizeof head) || head[0]!=0x314d4e52U ||
        nc_rn_alive(head[2]) || head[1]==0 || head[1]>1000000 || (uint64_t)st.st_size<(uint64_t)head[1]*132) {
         if(fd>=0) close(fd);
-        close(home);
+        close(data);
         return NULL;
     }
     NcRnIO *s=nc_rn_new((int)head[1]);
-    if(!s) {close(fd);close(home);return NULL;}
-    s->parent=home;
+    if(!s) {close(fd);close(data);return NULL;}
+    s->parent=data;
     for(int i=0;i<s->count && ok;i++) ok=nc_rn_load_row(fd,s->rows+i);
     if(ok) {
-        s->log=openat(home,nc_rn_leaf,O_WRONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
-        ok=s->log>=0 && nm_named(home,nc_rn_leaf,fd) && nm_named(home,nc_rn_leaf,s->log) &&
+        s->log=openat(data,nc_rn_leaf,O_WRONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+        ok=s->log>=0 && nm_named(data,nc_rn_leaf,fd) && nm_named(data,nc_rn_leaf,s->log) &&
            lseek(s->log,0,SEEK_END)>=0;
     }
     close(fd);

@@ -7,6 +7,7 @@
 #include <errno.h>
 #include <sys/stat.h>
 #include <sodium.h>
+#include "lmx_app_root.h"
 /* All paths delivered by LMX are UTF-8. Never descend through links while
    discarding an unpacked generation. A "busy" directory excludes writers. */
 #define LI_CAP 4096
@@ -37,12 +38,6 @@ static int li_join(char *out, const char *base, const char *name) {
 #define LI_PLATFORM "windows-" LI_CPU
 static int li_wide(const char *p,WCHAR *w) {
     return MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,p,-1,w,LI_CAP)>0;
-}
-static int li_home(char *p) {
-    WCHAR w[LI_CAP];
-    DWORD n=GetEnvironmentVariableW(L"USERPROFILE",w,LI_CAP);
-    return n>2 && n<LI_CAP && w[1]==':' && (w[2]=='\\'||w[2]=='/') &&
-        WideCharToMultiByte(CP_UTF8,0,w,-1,p,LI_CAP,NULL,NULL)>0;
 }
 static FILE *li_open(const char *p,const char *m) {
     WCHAR w[LI_CAP];
@@ -113,12 +108,6 @@ static int li_remove(const char *p) {
 #else
 #define LI_PLATFORM "unknown"
 #endif
-static int li_home(char *p) {
-    const char *h=getenv("HOME");
-    if (!h || h[0]!='/' || !h[1] || strlen(h)>=LI_CAP) return 0;
-    strcpy(p,h);
-    return 1;
-}
 static FILE *li_open(const char *p,const char *m) { return fopen(p,m); }
 static int li_mkdir(const char *p) { return mkdir(p,0700)==0; }
 static int li_kind(const char *p) {
@@ -166,6 +155,17 @@ static int li_private(const char *p) {
 #else
     struct stat st;
     return !lstat(p,&st) && S_ISDIR(st.st_mode) && st.st_uid==geteuid() && !(st.st_mode&0077);
+#endif
+}
+/* Existing data/ can be readable by others, but only this user may write.
+   The modules directory itself remains private and neither may be a link. */
+static int li_data(const char *p,int create) {
+    if (create && li_mkdir(p)) return 1;
+#ifdef _WIN32
+    return li_folder(p);
+#else
+    struct stat st;
+    return !lstat(p,&st) && S_ISDIR(st.st_mode) && st.st_uid==geteuid() && !(st.st_mode&0022);
 #endif
 }
 /* Facts about the host for the signed platform row. */

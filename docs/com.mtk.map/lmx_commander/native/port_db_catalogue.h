@@ -32,11 +32,7 @@ static int nc_db_regular(const char *path) {
     return ok;
 }
 static int nc_db_profile_file(char *out,const char *name) {
-    if (!nc_link_path(out)) return 0;
-    char *tail=strrchr(out,'/');
-    if (!tail || (size_t)(tail-out)+strlen(name)+2>4096) return 0;
-    strcpy(tail+1,name);
-    return 1;
+    return nc_data_file(out,4096,name);
 }
 static char *nc_db_install_catalogue(const char *source,int slot,char *out) {
     char name[96],tmp[96],home[8192];

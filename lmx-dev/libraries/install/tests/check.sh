@@ -2,6 +2,7 @@
 # From the repository root. Only loopback, a new test key, a private HOME
 # and temporary compiler inputs. Never use or update a publisher's key.
 set -eu
+unset LMX_APP_DIR
 [ "$#" = 1 ] || { echo "Usage: sh $0 TOOL" >&2; exit 2; }
 umask 077
 tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
@@ -148,3 +149,5 @@ fi
 cd "$work"
 HOME="$profile" USERPROFILE="$profile" CHECK_LOADER="$loader" CURL_CA_BUNDLE="$roots" \
 NO_PROXY='*' no_proxy='*' PATH='' "$work/driver/product/lmx$suffix"
+test -d "$work/loader/product/data/modules"
+test ! -e "$work/test home/.lmx-modules"

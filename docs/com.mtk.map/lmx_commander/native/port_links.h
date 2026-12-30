@@ -15,21 +15,9 @@
 #endif
 
 typedef struct { int app,known; char path[8192]; } NcLinks;
+#include <port_data.h>
 static int nc_link_path(char *out) {
-#ifdef _WIN32
-    WCHAR profile[8192];
-    char home[8192];
-    DWORD n=GetEnvironmentVariableW(L"USERPROFILE",profile,8192);
-    if (!n || n>=8192 || !WideCharToMultiByte(CP_UTF8,0,profile,-1,home,sizeof home,NULL,NULL)) return 0;
-#else
-    const char *home=getenv("HOME");
-    if (!home || *home!='/') return 0;
-#endif
-    char *base=realpath(home,NULL);
-    if (!base) return 0;
-    int len=snprintf(out,8192,"%s%s.lmx/app",base,base[strlen(base)-1]=='/'?"":"/");
-    free(base);
-    return len>0 && len<8192;
+    return nc_data_file(out,8192,"app");
 }
 static int nc_link_here(const char *base) {
     char path[8192];
@@ -42,15 +30,11 @@ static int nc_link_child(int parent,const char *name) {
     return openat(parent,name,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
 }
 static int nc_profile_open(char *path,int create) {
-    if (!nc_link_path(path)) return -1;
-    char *end=path+strlen(path)-sizeof(".lmx/app")+1;
-    *end=0;
-    int home=open(path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
-    *end='.';
-    if (home<0) return -1;
-    int root=create?nc_link_child(home,".lmx"):openat(home,".lmx",O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
-    close(home);
-    return root;
+    int fd=nc_data_open(path,8192,create);
+    if (fd<0) return -1;
+    if (strlen(path)+sizeof "/app">8192) { close(fd); return -1; }
+    strcat(path,"/app");
+    return fd;
 }
 static int nc_link_directory(NcLinks *links) {
     int root=nc_profile_open(links->path,1);

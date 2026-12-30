@@ -32,5 +32,5 @@ ${CC:-tcc} $CFLAGS -std=c99 -DLIBSSH2_STATIC -I"$here" -I"$vt/include" -I"$https
 # All SSH checks run before the first TCP tick with an isolated database.
 cd "$tmp/home"
 printf '%s\n' 'include: fixture' > example.txt
-export HOME=$PWD LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} LESS= LESSHISTFILE=- LESSSECURE=1
+export LMX_APP_DIR=$PWD HOME=$PWD LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} LESS= LESSHISTFILE=- LESSSECURE=1
 python3 -B -c 'import subprocess, sys; sys.exit(subprocess.run(["../product/lmx"], timeout=90).returncode)'

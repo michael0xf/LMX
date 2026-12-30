@@ -73,7 +73,7 @@ def run(exe, root):
             else:
                 ui.event('Alt+Y')
             frame = ui.wait('Base64.link', 5)
-            directory = root / '.lmx/app'
+            directory = root / 'data/app'
             calculator = directory / 'Калькулятор.link'
             if side:
                 assert not calculator.exists(), "Moved shortcut was re-created"

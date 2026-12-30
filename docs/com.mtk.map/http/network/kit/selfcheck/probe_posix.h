@@ -28,10 +28,10 @@ static unsigned sc_tick(void) {
 
 static int sc_prepare(void) {
     const char *root=getenv("LMX_CHECK_KIT");
-    const char *base=getenv("TMPDIR");
+    const char *base=getenv("LMX_CHECK_DATA");
     char dir[4096];
     if (!root || root[0]!='/' || !realpath(root, sc_root)) return 0;
-    if (!base || base[0]!='/') base="/tmp";
+    if (!base || base[0]!='/') return 0;
     umask(077);
     signal(SIGPIPE,SIG_IGN);
     if (snprintf(dir,sizeof dir,"%s/mix-check-XXXXXXXX",base)>=(int)sizeof dir ||
@@ -64,20 +64,21 @@ static int sc_remove(void) {
    Pass an explicit environment, even for the first launcher process. */
 static int sc_spawn(int slot,int tty,const char *rel,const char *home,
                     const char *verb,const char *ip,const char *port,const char *key) {
-    char exe[8192],profile[8192],folder[8192],channel[8192],endpoint[64];
+    char exe[8192],profile[8192],folder[8192],location[8192],channel[8192],endpoint[64];
     char *env[]={"PATH=","TERM=xterm-256color",SC_LANG,"LMX_LEFT=Left",
-        "LMX_RIGHT=Right",folder,profile,NULL,NULL,NULL,NULL,NULL};
+        "LMX_RIGHT=Right",folder,profile,location,NULL,NULL,NULL,NULL,NULL};
     int in[2],out[2],pt=-1;
     struct winsize size={32,110,0,0};
     pid_t pid;
     snprintf(exe,sizeof exe,"%s/%s",sc_root,rel);
     snprintf(folder,sizeof folder,"HOME=%s",sc_tmp);
+    snprintf(location,sizeof location,"LMX_APP_DIR=%s",sc_tmp);
     snprintf(profile,sizeof profile,"LMX_KIT_HOME=%s/%s",sc_tmp,home);
     if (key) {
         snprintf(channel,sizeof channel,"LMX_TREE_CHANNEL=%s/%s/%s",sc_tmp,home,key);
         snprintf(endpoint,sizeof endpoint,"LMX_TREE_PORT=%s",port);
-        env[7]=channel; env[8]=endpoint;
-        env[9]="LMX_TREE_IP=127.0.0.1"; env[10]="LMX_TREE_MODE=panel";
+        env[8]=channel; env[9]=endpoint;
+        env[10]="LMX_TREE_IP=127.0.0.1"; env[11]="LMX_TREE_MODE=panel";
     }
     /* Only Commander's panel is attached to the plain terminal. */
     if (slot==3) env[1]="TERM=dumb";

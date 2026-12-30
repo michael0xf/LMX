@@ -36,8 +36,8 @@ def databases(ui, root):
     frame = ui.wait('Ins Создать соединение', 5)
     assert 'SQLite Demo' in frame and 'F4 Изменить' in frame, frame
     assert 'PostgreSQL' not in frame and 'MongoDB' not in frame, frame
-    assert not (root / '.lmx-ssh.sqlite3').exists()
-    demo = root / '.lmx' / 'demo.sqlite3'
+    assert not (root / 'data/ssh.sqlite3').exists()
+    demo = root / 'data' / 'demo.sqlite3'
     assert demo.is_file()
     with sqlite3.connect(demo) as db:
         assert db.execute('SELECT count(*) FROM Books').fetchone() == (4,)
@@ -119,7 +119,7 @@ def ssh(ui, root):
     ui.send('application: "SSH"\r')
     frame = ui.wait('SSH   Connections', 5)
     assert 'Ins Создать соединение' in frame and 'Del Забыть' not in frame, frame
-    store = root / '.lmx-ssh.sqlite3'
+    store = root / 'data/ssh.sqlite3'
     assert not store.exists()
     for name in ('Alpha', 'Beta'):
         tap(ui, 'Ins Создать соединение')
@@ -196,7 +196,7 @@ def exercise(exe):
         finally:
             ui.close()
         # Editing the demo or deleting its rows must survive a clean start.
-        demo = root / '.lmx' / 'demo.sqlite3'
+        demo = root / 'data' / 'demo.sqlite3'
         with sqlite3.connect(demo) as db:
             db.execute("UPDATE Books SET title='User edit' WHERE id=1")
             db.execute('DELETE FROM Sales')

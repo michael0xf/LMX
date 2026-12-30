@@ -61,6 +61,7 @@ NcWindow:
         readerHere :int 0
         book :@ 0
         appOrigin :int -1
+        appRoots :int 0
         outerY :int 0
         outerH :int 0
         toolRows :int 0
@@ -596,6 +597,11 @@ NcWindow:
                 if: leaf != 0
                     child := NcDirectory\rowByName\find(d leaf + 1)
             p\rootPath := c.nr_keep(p\rootPath NcDirectory\location\base(d))
+            # History replays the visit. Refresh and icon subfolders keep
+            # the shortcut's return point. Ordinary entry never sets one.
+            if: p\appOrigin >= 0 && State\restoring = 0
+                if: p\folder = 0 || c.nc_link_here(NcDirectory.location\base(p\folder)) = 0 || c.nc_link_here(NcDirectory.location\base(d)) = 0
+                    p\appOrigin := -1
             NcDirectory\handle\close(p\folder)
             p\folder := d
             p\menu := 0
@@ -2199,13 +2205,19 @@ NcWindow:
                 p := NcOpen.host\vacate(p)
                 if: p = 0
                     return: 1
+            roots :int 0
             if: p\mode = 11
+                roots := p\focus + 1
                 listing\close(p)
-            if: NcFileList.links\here(p) = 1 && p\returnId = 0
+            if: NcDesk.apps\opened(p) && p\returnId = 0
                 return: NcDesk.apps\back(p)
             listing\close(p)
-            p\appOrigin := p\trailAt
-            return: NcFileList.links\browse(p)
+            origin :int p\trailAt
+            if: NcFileList.links\browse(p) = 0
+                return: 0
+            p\appOrigin := origin
+            p\appRoots := roots
+            return: 1
         player:
             if: CommanderTools\backend\audio() = 0
                 State\note := "Audio playback requires the window edition"
@@ -3679,6 +3691,8 @@ NcWindow:
                     ink := 4
                 NcConsole\line\put(prompt 0 2 ink "> ")
                 NcConsole\line\put(prompt 2 w - 2 3 State\line)
+                if: State\shown && State\full = 0 && State\inputMode = 0 && State\line[0] = 0 && State\phase = 0 && State\results = 0 && State\popup = 0 && NcIde\State\prompt = 0 && NcDbEditor\State\prompt = 0
+                    NcConsole\line\put(prompt (w - 18) 17 6 "Ctrl+Tab Controls")
             if: State\inputMode > 0
                 NcConsole\line\put(prompt 0 2 4 "? ")
                 NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
@@ -4019,7 +4033,9 @@ NcWindow:
                     return: 1
                 if: (p\mode >= 11 && p\mode <= 13) || (peerPage\mode >= 11 && peerPage\mode <= 13 && (key[1] = '5' || key[1] = '6'))
                     return: NcMachine.action\start(p (key[1] - '0'))
-            if: p\mode = 11 && (c.strcmp(key "APPS") = 0 || c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0)
+            if: p\mode = 11 && c.strcmp(key "APPS") = 0
+                return: provider\applications(p)
+            if: p\mode = 11 && (c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0)
                 listing\close(p)
             if: p\mode >= 11 && p\mode <= 13
                 State\note := "Esc returns to local files"
@@ -4536,7 +4552,7 @@ NcWindow:
                     return: terminals\show(p)
                 if: p\mode = 1
                     return: NcOpen.page\back(p)
-                if: NcFileList.links\here(p)
+                if: NcDesk.apps\opened(p)
                     return: NcDesk.apps\back(p)
                 return: listing\close(p)
             if: k = 13
@@ -4661,7 +4677,13 @@ NcWindow:
             resume :int (firstPath = 0 || firstPath[0] = 0) && (secondPath = 0 || secondPath[0] = 0)
             if: resume = 0 || NcState.session\load() = 0
                 if: firstPath = 0 || firstPath[0] = 0
-                    provider\applications(side\get(0))
+                    # Start in the links directory without opening a menu
+                    # or recording the launcher's working directory as a visit.
+                    initial :@Page side\get(0)
+                    if: NcFileList.links\browse(initial)
+                        trailPage\release(initial)
+                        initial\appOrigin := -1
+                        trail\visit(initial NcDirectory.location\base(initial\folder))
                 if: secondPath = 0 || secondPath[0] = 0
                     NcMachine.places\show(side\get(1))
             listening :int NcApi\tick\open()

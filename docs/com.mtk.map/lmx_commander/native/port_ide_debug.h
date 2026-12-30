@@ -12,6 +12,8 @@ static int nc_win_random16(void *bytes);
 #else
 #include <time.h>
 #include <port_api.h>
+#include <port_data.h>
+enum { NC_DBG_DIR_SIZE = 8192 };
 #endif
 
 static int nc_dbg_token(const char *s) {
@@ -29,9 +31,11 @@ static int nc_dbg_token(const char *s) {
 }
 
 typedef struct {
-    char token[64], path[80];
-#ifndef _WIN32
-    char dir[48];
+    char token[64];
+#ifdef _WIN32
+    char path[80];
+#else
+    char dir[NC_DBG_DIR_SIZE], path[NC_DBG_DIR_SIZE + sizeof("/api") - 1];
     int pipes;
 #endif
 } NcDbgRun;
@@ -53,6 +57,14 @@ static void nc_dbg_drop(void) {
 }
 #else
 static int nc_dbg_fd = -1, nc_dbg_reader = -1, nc_dbg_connecting;
+/* Both processes derive the same absolute name. Only the six-character
+   mkdtemp suffix crosses exec, even when the edited file lives elsewhere. */
+static int nc_dbg_directory(char *path, const char *suffix) {
+    if (!nc_data_dir(path, NC_DBG_DIR_SIZE)) return 0;
+    size_t used = strlen(path), room = NC_DBG_DIR_SIZE - used;
+    int n = snprintf(path + used, room, "/lmx-ide-%s", suffix);
+    return n > 0 && (size_t)n < room;
+}
 static uint32_t nc_dbg_clock(void) {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
@@ -126,16 +138,17 @@ static char *nc_dbg_prepare(size_t n) {
         nc_dbg_reason = "Cannot create debugger socket";
         return NULL;
     }
-    strcpy(run->dir, "/tmp/lmx-ide-XXXXXX");
-    if (!mkdtemp(run->dir)) {
+    if (!nc_dbg_directory(run->dir, "XXXXXX") || !mkdtemp(run->dir)) {
         run->dir[0] = 0;
         nc_dbg_reason = "Cannot create a private debugger directory";
         return NULL;
     }
+    snprintf(run->path, sizeof(run->path), "%s/api", run->dir);
+    /* AF_UNIX limits the name by byte count. FIFO paths may be longer. */
+    if (strlen(run->path) >= sizeof(((NcApiAddress *)0)->sun_path)) run->pipes = 1;
     label[0] = run->pipes ? 'p' : 's';
     strcpy(label + 1, run->dir + strlen(run->dir) - 6);
     id = label;
-    snprintf(run->path, sizeof(run->path), "%s/api", run->dir);
 #endif
     snprintf(run->token, sizeof(run->token), "-d%llu:%s", (unsigned long long)n, id);
     return run->token;
@@ -143,16 +156,17 @@ static char *nc_dbg_prepare(size_t n) {
 
 /* Called only after exec, before the owner opens NcApi. */
 static int nc_dbg_child(const char *token) {
-    char path[80];
     const char *id;
     if (!nc_dbg_token(token)) return 0;
     id = strchr(token, ':') + 1;
 #ifdef _WIN32
+    char path[80];
     snprintf(path, sizeof(path), "LMX_COMMANDER_PIPE=ide-%s", id);
     return !_putenv("LMX_COMMANDER_SOCKET=") && !_putenv(path);
 #else
     struct stat st;
-    snprintf(path, sizeof(path), "/tmp/lmx-ide-%s", id + 1);
+    char path[sizeof nc_dbg_pending.path];
+    if (!nc_dbg_directory(path, id + 1)) return 0;
     if (lstat(path, &st) || !S_ISDIR(st.st_mode) || st.st_uid != geteuid() ||
         (st.st_mode & 0777) != 0700) return 0;
     strcat(path, "/api");
@@ -216,7 +230,9 @@ static int nc_dbg_connect(void) {
         NcApiAddress addr;
         memset(&addr, 0, sizeof(addr));
         addr.sun_family = AF_UNIX;
-        strcpy(addr.sun_path, nc_dbg_active.path);
+        size_t length = strlen(nc_dbg_active.path);
+        if (length >= sizeof addr.sun_path) return -1;
+        memcpy(addr.sun_path, nc_dbg_active.path, length + 1);
         nc_dbg_fd = nc_api_listener();
         if (nc_dbg_fd < 0) return -1;
 #ifdef __APPLE__

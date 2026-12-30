@@ -391,8 +391,8 @@ DbPanels:
             check.screen\step("\033[H\r" "Онегин")
             check.screen\step("\177" "sqlite_sequence")
             check.screen\step("\177" "SQLite Demo")
-            record\expect(".lmx/demo.sqlite3" "SELECT count(*)=4 AND sum(remaining)=26 FROM Stock")
-            record\expect(".lmx/demo.sqlite3" "SELECT count(*)=5 AND sum(quantity)=9 FROM Sales")
+            record\expect("data/demo.sqlite3" "SELECT count(*)=4 AND sum(remaining)=26 FROM Stock")
+            record\expect("data/demo.sqlite3" "SELECT count(*)=5 AND sum(quantity)=9 FROM Sales")
             return: check.terminal\close()
     navigation:
         return: int

@@ -102,7 +102,7 @@ if [ "$mode" = sdk ]; then
     printf 'include\t%s\nsource\t%s\n' "$LMX_LIBRARIES/cjson" "$out/cJSON.c" >>"$out/rows"
 fi
 packages_apply "$out/rows"
-vf=
+vf=-DLMX_INSTALL_STANDALONE
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 if [ "$static_loader" = 1 ]; then
     vf="$vf -static -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s"

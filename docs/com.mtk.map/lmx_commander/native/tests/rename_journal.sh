@@ -9,7 +9,7 @@ cd "$n/../../../.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 trap 'exit 1' INT HUP TERM
-mkdir -p "$out/src/modules" "$out/product" "$out/home"
+mkdir -p "$out/src/modules" "$out/product" "$out/home" "$out/application"
 cp "$n/tables/sheet.lm2" "$n/rename_io.lm2" "$n/tests/rename_journal.lm2" "$out/src/modules/"
 printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' > "$out/src/recipe.lm2"
 printf '%s\n' 'RenameJournalCheck.start\run()' > "$out/src/program.lm2"
@@ -18,7 +18,8 @@ printf '%s\n' 'RenameJournalCheck.start\run()' > "$out/src/program.lm2"
 lmx_target seed/linux/lmx.build ""
 ${CC:-gcc} $CFLAGS -std=c99 -I"$n" "$out/product/lmx.c" -o "$out/product/lmx" $LIBS
 cd "$out/home"
-export HOME="$PWD"
+export HOME="$PWD" LMX_APP_DIR="$out/application"
+journal="$LMX_APP_DIR/data/.lmx-rename.pending"
 unset INTERRUPT_AT CANCEL_AT OCCUPY_AT REOPEN_LOG
 expect_result() {
     wanted=$1
@@ -34,7 +35,7 @@ originals() {
     test "$(cat A)" = alpha
     test "$(cat B)" = bravo
     test "$(cat C)" = charlie
-    test ! -e .lmx-rename.pending
+    test ! -e "$journal"
     test "$(find . -maxdepth 1 -type f | wc -l)" -eq 3
 }
 printf alpha > A
@@ -46,6 +47,8 @@ export RENAME_PLAN
 # and after each publication including the final uncommitted step.
 for i in 0 1 2 3 4 5 6 7; do
     expect_result 9 INTERRUPT_AT="$i"
+    test -f "$journal"
+    test ! -e "$HOME/.lmx-rename.pending"
     expect_result 0 REOPEN_LOG=1
     originals
     expect_result 13 CANCEL_AT="$i"
@@ -56,7 +59,7 @@ expect_result 9 INTERRUPT_AT=1
 printf foreign > A
 expect_result 22 REOPEN_LOG=1
 test "$(cat A)" = foreign
-test -f .lmx-rename.pending
+test -f "$journal"
 rm A
 expect_result 0 REOPEN_LOG=1
 originals

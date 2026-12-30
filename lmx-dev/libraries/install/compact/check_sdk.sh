@@ -2,6 +2,7 @@
 # Acceptance test for an unpacked native SDK. C++ and Python are used only
 # here, never to build, link or run the library or its bundled self-check.
 set -eu
+unset LMX_APP_DIR
 [ "$#" = 1 ] || { echo 'usage: sh check_sdk.sh SDK_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 api=$(cd "$here/../../../../html/c-api" && pwd -P)
@@ -56,6 +57,7 @@ done
 for host in c90 c17 cpp; do cmp "$host.out" python.out; done
 "$python" -I -S -B - "$PWD/$dll" <<'PY'
 import ctypes as C
+import os
 from pathlib import Path
 import runpy
 import sys
@@ -83,8 +85,18 @@ finally:
 
 sys.path.insert(0, str(Path.cwd()))
 import lmx
-if hasattr(lmx, 'Loader'):
-    assert lmx.Loader().check() == 0
+loader = lmx.Loader()
+sdk = Path.cwd()
+os.chdir(sdk.parent)
+assert loader.check() == 0
+assert not (sdk / 'data').exists()
+assert loader.apply('list') == 0
+assert (sdk / 'data/modules/modules.lmx').is_file()
+assert not (sdk / 'data/modules/.busy').exists()
+assert not Path('data').exists()
+assert not (Path.home() / '.lmx-modules').exists()
+assert not (Path.home() / 'data').exists()
+os.chdir(sdk)
 with lmx.Context() as c, c.read(b'count: 0\n') as document:
     document['count'] += 1
     assert document.dump_bytes() == data

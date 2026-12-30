@@ -177,7 +177,7 @@
                     if: count > 0
                         tip := "Del Forget key   Esc Back"
                 if: count < 0
-                    tip := "Cannot open .lmx-ssh.sqlite3   Esc Back"
+                    tip := "Cannot open data/ssh.sqlite3   Esc Back"
                     count := 0
                 if: Ssh\row >= count
                     Ssh\row := 0

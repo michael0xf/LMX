@@ -32,19 +32,23 @@ static int nc_var_find(NcVars *v,const char *key) {
     return v->used;
 }
 
+#include <port_data.h>
+static int nc_var_file(NcVars *v,char *path) {
+    return nc_data_file(path,4096,v->side?"calculator-right.vars":"calculator-left.vars");
+}
 #ifdef _WIN32
 static int nc_var_path(NcVars *v,WCHAR *path) {
-    DWORD n=GetEnvironmentVariableW(L"USERPROFILE",path,4096);
-    if (!n || n>=4000) return 0;
-    wcscat(path,v->side ? L"\\.lmx-calculator-right.vars" : L"\\.lmx-calculator-left.vars");
-    return 1;
+    char file[4096];
+    if (!nc_var_file(v,file)) return 0;
+    WCHAR *wide=nc_win_path(file);
+    if (!wide) return 0;
+    int ok=wcslen(wide)<4096;
+    if (ok) wcscpy(path,wide);
+    free(wide);
+    return ok;
 }
 #else
-static int nc_var_path(NcVars *v,char *path) {
-    const char *home=getenv("HOME");
-    return home && *home=='/' && snprintf(path,4096,"%s/.lmx-calculator-%s.vars",home,
-                                         v->side?"right":"left")<4096;
-}
+#define nc_var_path nc_var_file
 #endif
 /* Use calculator.lmx declarations for the built-ins everywhere. */
 static const char nc_var_constants[] =

@@ -9,7 +9,7 @@ ArchiveCheck:
         return: int
         check:
             path :[256]char
-            c.snprintf(@path[0] 256U "test home/.lmx-modules/%s@1/runtime/bin/cc" name)
+            c.snprintf(@path[0] 256U "loader/product/data/modules/%s@1/runtime/bin/cc" name)
             code :int 2
             if: valid
                 code := 0
@@ -21,21 +21,21 @@ ArchiveCheck:
                     return: 0
                 if: LoaderCheck.call\expect("remove" name "1" 0 1 0 0 0 0) = 0
                     return: 0
-            if: LoaderCheck.disk\check(@path[0] 0) = 0 || LoaderCheck.disk\check("test home/.lmx-modules/outside" 0) = 0
+            if: LoaderCheck.disk\check(@path[0] 0) = 0 || LoaderCheck.disk\check("loader/product/data/modules/outside" 0) = 0
                 c.fprintf(c.stderr "Unexpected files left by %s\n" name)
                 return: 0
             return: 1
     reverse:
         return: int
         check:
-            gccFile :@char "test home/.lmx-modules/gcc@1/runtime/bin/gcc.exe"
-            toolFile :@char "test home/.lmx-modules/lmx-tool@1/runtime/bin/lmx.exe"
+            gccFile :@char "loader/product/data/modules/gcc@1/runtime/bin/gcc.exe"
+            toolFile :@char "loader/product/data/modules/lmx-tool@1/runtime/bin/lmx.exe"
             source :@char "archive files"
             # A standalone compiler stays standalone. Ambiguous versions
             # require an explicit choice and must leave the profile alone.
             if: LoaderCheck.call\expect("add" "gcc" "3" 0 1 source 0 "Installed gcc 3" 0) = 0 || LoaderCheck.call\expect("remove" "gcc" "3" 0 1 0 0 0 0) = 0
                 return: 0
-            if: LoaderCheck.call\expect("add" "gcc" "4" 0 1 source 2 0 0) = 0 || LoaderCheck.disk\check("test home/.lmx-modules/gcc@4/.lmx-installed" 0) = 0
+            if: LoaderCheck.call\expect("add" "gcc" "4" 0 1 source 2 0 0) = 0 || LoaderCheck.disk\check("loader/product/data/modules/gcc@4/.lmx-installed" 0) = 0
                 return: 0
             if: LoaderCheck.call\expect("add" "gcc" "1" 0 0 source 0 "Install lmx-tool 1" "Install gcc 1") = 0 || LoaderCheck.disk\check(toolFile 0) = 0 || LoaderCheck.disk\check(gccFile 0) = 0
                 return: 0
@@ -61,8 +61,8 @@ ArchiveCheck:
     pair:
         return: int
         check:
-            gccFile :@char "test home/.lmx-modules/gcc@1/runtime/bin/gcc.exe"
-            toolFile :@char "test home/.lmx-modules/lmx-tool@1/runtime/bin/lmx.exe"
+            gccFile :@char "loader/product/data/modules/gcc@1/runtime/bin/gcc.exe"
+            toolFile :@char "loader/product/data/modules/lmx-tool@1/runtime/bin/lmx.exe"
             source :@char "archive files"
             # A dry run previews both signed rows even without network access.
             if: LoaderCheck.call\expect("add" "lmx-tool" "1" 1 0 0 0 "Install lmx-tool 1" "Install gcc 1") = 0
@@ -122,17 +122,17 @@ ArchiveCheck:
                 return: 12
             if: LoaderCheck.call\expect("add" "ringpack" "1" 0 1 "archive files" 0 0 0) = 0
                 return: 13
-            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/left.lm2" "archive files/left.lm2") = 0
+            if: LoaderCheck.disk\check("loader/product/data/modules/ringpack@1/ringpack/left.lm2" "archive files/left.lm2") = 0
                 return: 14
-            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/right.lm2" "archive files/right.lm2") = 0
+            if: LoaderCheck.disk\check("loader/product/data/modules/ringpack@1/ringpack/right.lm2" "archive files/right.lm2") = 0
                 return: 15
-            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/ringpack.lm2" "archive files/ringpack.lm2") = 0
+            if: LoaderCheck.disk\check("loader/product/data/modules/ringpack@1/ringpack/ringpack.lm2" "archive files/ringpack.lm2") = 0
                 return: 16
-            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/LICENSE" "archive files/LICENSE") = 0
+            if: LoaderCheck.disk\check("loader/product/data/modules/ringpack@1/ringpack/LICENSE" "archive files/LICENSE") = 0
                 return: 17
             if: LoaderCheck.call\expect("remove" "ringpack" "1" 0 1 0 0 0 0) = 0
                 return: 18
-            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/ringpack.lm2" 0) = 0
+            if: LoaderCheck.disk\check("loader/product/data/modules/ringpack@1/ringpack/ringpack.lm2" 0) = 0
                 return: 19
             if: ArchiveCheck.reverse\check() = 0
                 return: 21

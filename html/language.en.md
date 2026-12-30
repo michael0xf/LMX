@@ -10,7 +10,7 @@
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
 10. <a id="compact"></a>**Download LMX 233-r3 · compact build**
-    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Unsigned · [SHA-256](downloads/233-r12/SHA256SUMS)
+    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Unsigned · [SHA-256](downloads/233-r12/SHA256SUMS)
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
 The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.

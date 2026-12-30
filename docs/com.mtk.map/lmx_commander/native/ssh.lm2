@@ -38,7 +38,7 @@
                 return
             s :@c.NcSsh record\ssh
             if: save
-                if: c.nc_ssh_store(6 0 0 s) < 0 || c.nc_ssh_store(8 0 0 s) != 1
+                if: c.nc_ssh_store_root(6 0 s) < 0 || c.nc_ssh_store(8 0 0 s) != 1
                     NcSessions\wire\advance(record 10 "Cannot pin server key")
                     return
             NcSessions\wire\advance(record 4 "Login")

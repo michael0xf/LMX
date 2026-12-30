@@ -946,11 +946,13 @@ class Manager:
             kind, value = next(iter(command.items()))
             if not isinstance(value, str):
                 raise ValueError('Ожидается строка')
+            if kind == 'command':
+                value = doc.canonical_key(value)
             if kind == 'terminal':
                 self.launch('cat' if value == 'cat -n' else value)
             elif ((kind == 'application' and value in self.modules)
                   or (kind == 'menu' and value in self.menus and value != 'CALC_RESULT')
-                  or (kind == 'command' and re.fullmatch(r'F(?:[1-9]|10)', value))):
+                  or (kind == 'command' and value in doc.FUNCTION_KEYS)):
                 self.shown = 1
                 self.press(value)
             elif kind == 'go' and value.isdecimal() and 1 <= int(value) <= len(self.page.items):
@@ -981,11 +983,12 @@ class Manager:
         elif op == 'cd' and len(args) == 1:
             self.change(p.folder / args[0])
         else:
-            c.log.append('pwd   ls   cd   echo   clear   go: "3"   command: "F10"')
+            c.log.append('pwd   ls   cd   echo   clear   go: "3"   command: "Fα"')
             if self.transcript:
                 c.log.append('uname   date   wc   terminal: "cat -n"   terminal: "less"   Alt+T')
 
     def press(self, key, reviewed=False):
+        key = doc.canonical_key(key)
         route, = self.engine.run(23, self.active_child is not None, self.shown, key == 'TERMINALS')
         if route == 0:
             self.switcher()
@@ -1038,9 +1041,9 @@ class Manager:
                 self.menu(key)
                 return
             if self.full == 1 and key not in self.independent_keys and key not in MOVE and key not in (
-                    'ENTER', 'ESC', 'BACK', 'FORWARD', 'BACKSPACE', 'LEFT', 'RIGHT', 'TOGGLE', 'F10'):
+                    'ENTER', 'ESC', 'BACK', 'FORWARD', 'BACKSPACE', 'LEFT', 'RIGHT', 'TOGGLE', 'Fα'):
                 return
-            unrelated = key in ('F4', 'F7', 'F10', 'CALC', 'NOTES', 'PLAYER', 'SAMPLE',
+            unrelated = key in ('F4', 'F7', 'Fα', 'CALC', 'NOTES', 'PLAYER', 'SAMPLE',
                                 'ARCHIVE', 'CONTACTS', 'NOTIFY', 'JOBS', 'CAMERA', 'LOCATION', 'ADDRESS', 'RUN',
                                 'PTYCAT', 'PTYLESS')
             if unrelated and self.engine.run(18, bool(self.marks[0]), 1, reviewed)[0]:
@@ -1055,7 +1058,7 @@ class Manager:
             self.pages.reverse()
             self.trails.reverse()
             return
-        if key == 'F10':
+        if key == 'Fα':
             self.quit()
         elif action == 1 and p.editor and p.focus == 0 and (key in EDIT or len(key) == 1):
             self.edit_field(key)
@@ -1132,9 +1135,9 @@ Enter открывает строку или исполняет набранну
 F3 открывает файл напротив. «Расширить» разворачивает просмотр. Esc сворачивает его.\nF4 правит строку в памяти.
 F5 копирует в другую панель в каталоге примера. F6–F8 готовят план.
 Для F7 имя вводится прямо в списке. Ctrl+R обновляет каталог.
-Команды   pwd   ls   cd <путь>   echo   clear   go: "3"   command: "F10"
+Команды   pwd   ls   cd <путь>   echo   clear   go: "3"   command: "Fα"
 Стрелки ← → сдвигают длинный текст, при наборе перемещают каретку.
-Ctrl+B / Ctrl+F назад и вперёд. Ctrl+G поиск.\nF10 завершает просмотр."""
+Ctrl+B / Ctrl+F назад и вперёд. Ctrl+G поиск.\nFα завершает просмотр."""
 
 # Host-only ports are explicit, never implicit desktop permissions.
 INFO = {

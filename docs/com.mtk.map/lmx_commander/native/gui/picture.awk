@@ -77,7 +77,7 @@ section=="panel:" && $1=="paint:" {
     drawPaint++
     next
 }
-section=="event:" && $3=="NcKeyPanel\\route\\input(k)" {
+section=="event:" && $0=="            if: soft = 0" {
     print "            if: NcChild\\State\\graphic = side\\get(State\\side) && State\\popup = 0 && k > 0 && k != 1201 && k != 1521"
     print "                view :@Page side\\get(State\\side)"
     print "                NcChild.inset\\enter(view)"

@@ -129,7 +129,7 @@ def exercise(ui):
     standby(open_player(ui))
     print('PASS the last track ends in the background without looping', flush=True)
 
-    # Sdl.close sends F10 and requires a zero exit within ten seconds.
+    # Sdl.close sends Fα and requires a zero exit within ten seconds.
     read_clock(controls(ui, 'Home', 'Down', 'Return'), '10.mp3')
     hide(ui)
 
@@ -149,7 +149,7 @@ def main(exe):
             exercise(ui)
         finally:
             ui.close()
-    print('PASS F10 exits cleanly with background playback')
+    print('PASS Fα exits cleanly with background playback')
 
 
 if __name__ == '__main__':

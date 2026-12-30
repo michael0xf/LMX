@@ -351,8 +351,8 @@ NcGpsUi:
                         return: NcGpsUi\field\apply()
                     if: k = 4
                         return: prompt\open(m)
-                    if: m = 2 && k >= 1101 && k <= 1106
-                        NcGpsUi\State\top := NcCells.motion\row(NcGpsUi\State\top NcGpsFile\State\tracks (p\h - 3) k)
+                    if: m = 2 && ((k >= 1101 && k <= 1106) || (k >= 1202 && k <= 1204))
+                        NcGpsUi\State\top := NcColumns.list\move(p (p\h - 2) NcGpsFile\State\tracks NcGpsUi\State\top k)
                         return: 1
                     if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) < 4090U
                         c.strcpy(NcGpsUi\State\line c.nc_table_paste)
@@ -368,9 +368,9 @@ NcGpsUi:
                     count :int 13
                     if: m = 9
                         count := 2
-                    NcGpsUi\State\choice := NcCells.motion\row(NcGpsUi\State\choice count (p\h - 2) k)
+                    NcGpsUi\State\choice := NcColumns.pick\move(p\w (p\h - 1) count NcGpsUi\State\choice k)
                     if: k = 1202
-                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(NcGpsUi\State\choice 0 (p\h - 1))
+                        pos :int NcColumns.menu\select(p count NcGpsUi\State\choice)
                         if: pos >= 0 && pos < count
                             NcGpsUi\State\choice := pos
                             k := 13
@@ -536,16 +536,16 @@ NcGpsUi:
                 count :int 13
                 if: m = 9
                     count := 2
-                first :int NcCells.track\follow(NcGpsUi\State\choice 0 (h - 1))
+                first :int NcColumns.menu\start(p count NcGpsUi\State\choice)
                 NcConsole.line\put(y x w selected "GPS · Действия")
                 i := first
-                while: i < count && i - first < h - 1
+                while: i < count && i - first < NcColumns.layout\capacity(p\w (p\h - 1) count)
                     label :@char item\label(i)
                     if: m = 9
                         label := "Соединить соседей"
                         if: i
                             label := "Оставить разрыв"
-                    NcConsole.line\put(y + 1 + i - first x w (40 + (i = NcGpsUi\State\choice)) label)
+                    NcColumns.choice\draw(p count NcGpsUi\State\choice i label)
                     i += 1
                 return: 1
             if: m = 18 || (m >= 1 && m <= 4)
@@ -574,10 +574,12 @@ NcGpsUi:
                             NcConsole.line\put(y + 2 + i x w 0 value)
                         i += 1
                 if: m = 2
-                    i := NcGpsUi\State\top
-                    while: i < NcGpsFile\State\tracks && i - NcGpsUi\State\top < h - 2
+                    NcColumns.box\rule(x (y + 1) w (h - 2))
+                    offset :int NcColumns.page\first(w (h - 2) NcGpsFile\State\tracks NcGpsUi\State\top)
+                    i := offset
+                    while: i < NcGpsFile\State\tracks && i - offset < NcColumns.layout\capacity(w (h - 2) NcGpsFile\State\tracks)
                         c.snprintf(@line[0] 1024U "%d  %s" (i + 1) NcGpsFile.preview\line(i))
-                        NcConsole.line\put(y + 1 + i - NcGpsUi\State\top x w 0 @line[0])
+                        NcColumns.row\draw(x (y + 1) w (h - 2) NcGpsFile\State\tracks (i - offset) (40 + (i = NcGpsUi\State\top)) @line[0])
                         i += 1
                 return: 1
             if: main = 0

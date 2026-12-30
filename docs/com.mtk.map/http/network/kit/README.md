@@ -336,6 +336,27 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
 заменять программы и библиотеки вместе. Личные ключи и настройки хранятся
 отдельно. Для запуска достаточно `lmx` или `lmx.exe` в корне папки.
 
+## Каталог ядра в LMX DB
+
+У каждой сборки Commander свой каталог для LMX DB. Терминал использует
+`terminal/lmx.sqlite`, окно — `window/lmx.sqlite`. [Сборщик каталога](catalogue.sh) запускает
+[штатный импорт](../../../../../lmx-dev/libraries/catalogue/README.md) и
+добавляет в отдельную копию вызовы ядра из `product/lmx.rows`. Для просмотра
+связей соедините `kernel_call.caller` с `method.number`. Путь вызываемого
+метода ядра записан в `kernel_call.path`.
+
+Если сохранились `src` и `product` исходной сборки, каталог можно создать
+повторно без компиляции Commander. Команду выполняют из `docs/com.mtk.map/http/network`.
+
+```sh
+sh kit/catalogue.sh "$TOOL" "$BUILD/product" "$OUT/lmx.sqlite"
+```
+
+В `$BUILD/build.sqlite` останется обычный каталог MCP. Переменная
+`LMX_CATALOGUE_SOURCE=1` добавляет исходные строки только в каталог MCP.
+В архив комплекта входит только `lmx.sqlite`. При повторной упаковке
+[pack.sh](pack.sh) проверяет метку `LMXD` в заголовке этой базы.
+
 ## Документы и журнал
 
 Для запуска следуйте [START.md](START.md). Команда `init` подготавливает

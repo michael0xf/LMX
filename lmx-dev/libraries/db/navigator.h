@@ -10,10 +10,20 @@ int lmnav_busy(void *handle);
 int lmnav_tick(void *handle);
 void lmnav_cancel(void *handle);
 int lmnav_command(void *handle, const char *text);
+/* The UI supplies approval for one already reviewed command or plan.
+ * There is no connection-wide privileged mode. */
+int lmnav_system(void *handle);
+int lmnav_command_system(void *handle,const char *text);
+int lmnav_write_system(void *handle,void *peer,int action);
+int lmnav_command_root(void *handle,const char *text);
+int lmnav_confirm_root(void *handle);
 int lmnav_readonly(void *handle, const char *text);
 char *lmdb_dup(const char *text);
 void lmdb_erase(char *text);
 int lmnav_open(void *handle, const char *address);
+int lmnav_local(void *handle);
+int lmnav_sqlite(void *handle);
+int lmnav_schema(void *handle, int row);
 int lmnav_enter(void *handle, int row);
 void lmnav_up(void *handle);
 void lmnav_page(void *handle, int direction);

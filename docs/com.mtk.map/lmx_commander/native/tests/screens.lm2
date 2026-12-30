@@ -6,15 +6,15 @@ ScreensCheck:
             check.window\resize(width height)
             Panels.frame\step("" "Right.txt")
             if: 2 * height > width
-                ScreenRows.line\words(1 "Top Files Cmd Apps Opts Bottom")
+                ScreenRows.line\words(1 "Top Files Cmd Apps Proc Opts Bottom")
                 ScreenRows.line\starts(height - 1 " ")
                 ScreenRows.content\both(height - 1 "1 Help" "5 Copy")
                 ScreenRows.line\starts(height "6 Ren")
-                check.line\has(height "10 Quit")
+                check.line\has(height "α Quit")
                 check.line\lacks(3 "/demo/Right")
             else:
                 ScreenRows.content\both(1 "Left" "Right")
-                ScreenRows.content\both(height "1 Help" "10 Qui")
+                ScreenRows.content\both(height "1 Help" "α Qui")
                 check.line\has(3 "/demo/Right")
     side:
         name :@char
@@ -22,7 +22,7 @@ ScreensCheck:
             Panels.frame\step("\033[20~\033[B\033[B\033[B\r" "Калькулятор")
             ScreenRows.content\only(0 "MP3" name)
             saved :@char ScreenRows.page\copy(22)
-            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\r" "О программе / About")
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\033[B\r" "О программе / About")
             check.line\has(0 "Настройки")
             check.line\lacks(0 "Калькулятор")
             check.line\lacks(0 name)
@@ -37,22 +37,22 @@ ScreensCheck:
             check.screen\step("\033" "Left.txt")
     header:
         portrait:
-            # In a 60-column stacked window each of the six menu targets
-            # occupies ten cells. Check the edges and both adjacent panels.
-            ScreenRows.line\words(1 "Top Files Cmd Apps Opts Bottom")
+            # In a 60-column stacked window the seven equal shares round
+            # down to cell boundaries. Exercise both edges of Cmd / Apps.
+            ScreenRows.line\words(1 "Top Files Cmd Apps Proc Opts Bottom")
             check.screen\step("\033[<0;60;1M" "Сортировка закладок")
             ScreenRows.content\only(0 "Left.txt" "Right.txt")
             check.screen\step("\033" "Right.txt")
-            check.screen\step("\033[<0;11;1M" "Копировать   F5")
+            check.screen\step("\033[<0;9;1M" "Копировать   F5")
             ScreenRows.content\only(0 "Left.txt" "Right.txt")
             check.screen\step("\033" "Right.txt")
-            check.screen\step("\033[<0;30;1M" "Планы операций")
+            check.screen\step("\033[<0;25;1M" "Планы операций")
             ScreenRows.content\only(0 "Left.txt" "Right.txt")
             check.screen\step("\033" "Right.txt")
-            check.screen\step("\033[<0;31;1M" "Калькулятор")
+            check.screen\step("\033[<0;26;1M" "Калькулятор")
             ScreenRows.content\only(0 "Left.txt" "Right.txt")
             check.screen\step("\033" "Right.txt")
-            check.screen\step("\033[<0;41;1M" "О программе / About")
+            check.screen\step("\033[<0;43;1M" "О программе / About")
             check.line\has(0 "Left.txt")
             check.line\lacks(0 "Right.txt")
             check.screen\step("\033" "Right.txt")

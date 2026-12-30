@@ -43,7 +43,10 @@ ArchiveCheck:
                 return: 1
             check.screen\step("" "a.zip")
             check.screen\step("\033[Bapplication: \"ARCHIVE\"\r" "ZIP   4 entries")
-            ScreenRows.order\check(20 "touch ran" "inside/" "inside/Микс.txt")
+            # Entries fill the left column first. The entry number, not
+            # the row in the combined frame, describes the ZIP order.
+            ScreenRows.content\both(4 "1  touch ran" "3  inside/Микс.txt")
+            ScreenRows.content\both(5 "2  inside/" "4  ../untouched")
             ScreenRows.content\only(0 "b.ZIP" "body is private")
             check.screen\step("\r" "ZIP list only")
             check.screen\step("\033[19~" "ZIP list only")

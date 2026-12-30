@@ -316,7 +316,7 @@ NcPdfUi:
                     NcPdfUi\State\mode := 0
                     move\cursor(NcPdfUi\State\index 0)
                 else:
-                    NcPdfUi\State\index := NcCells.motion\row(NcPdfUi\State\index n (p\h - 3) k)
+                    NcPdfUi\State\index := NcColumns.list\move(p (p\h - 2) n NcPdfUi\State\index k)
                 return: 1
             if: m != 0
                 if: k = 27
@@ -336,11 +336,11 @@ NcPdfUi:
                         return: prompt\open(3)
                     return: 1
                 if: m = 9
-                    NcPdfUi\State\choice := NcCells.motion\row(NcPdfUi\State\choice 10 (p\h - 2) k)
+                    NcPdfUi\State\choice := NcColumns.pick\move(p\w (p\h - 1) 10 NcPdfUi\State\choice k)
                     if: k = 13
                         return: menu\apply(NcPdfUi\State\choice)
                     if: k = 1202
-                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(NcPdfUi\State\choice 0 (p\h - 1))
+                        pos :int NcColumns.menu\select(p 10 NcPdfUi\State\choice)
                         if: pos >= 0 && pos < 10
                             return: menu\apply(pos)
                     return: 1
@@ -362,7 +362,7 @@ NcPdfUi:
                         if: CmdMarks.item\toggle(NcWindow\State\side full) < 0
                             return: say\show("Не удалось отметить файл")
                         k := 1102
-                    q\focus := NcCells.motion\row(q\focus q\count (p\h - 2) k)
+                    q\focus := NcColumns.list\move(p (p\h - 2) q\count q\focus k)
                     return: 1
                 if: k = 13
                     return: field\accept()
@@ -386,7 +386,7 @@ NcPdfUi:
                 if: y = NcConsole.device\height() - 1
                     return: NcPair.event\press(1002 + NcConsole.device\mouseX() * 8 / NcConsole.device\width())
                 if: p = NcPair.page\main() && y > p\y && y < p\y + p\h - 1
-                    move\cursor((y - p\y - 1 + NcPdfUi\State\top) 0)
+                    move\cursor(NcColumns.list\move(p (p\h - 2) n i k) 0)
                 return: 1
             if: k = 1005
                 if: NcPair\State\chat != 0
@@ -441,7 +441,7 @@ NcPdfUi:
                 if: k = 1107 || k = 1108
                     k -= 6
             if: (k >= 1101 && k <= 1106) || k = 1203 || k = 1204
-                move\cursor(NcCells.motion\row(i n (p\h - 2) k) shiftKey)
+                move\cursor(NcColumns.list\move(p (p\h - 2) n i k) shiftKey)
             return: 1
     surface:
         p :@NcWindow.Page
@@ -465,19 +465,20 @@ NcPdfUi:
             main :int p = NcPair.page\main()
             if: m = 9 && selected
                 NcConsole.line\put(y x w 1 "Оформление и порядок")
-                first :int NcCells.track\follow(NcPdfUi\State\choice 0 (h - 1))
+                first :int NcColumns.menu\start(p 10 NcPdfUi\State\choice)
                 i := first
-                while: i < 10 && i - first < h - 1
-                    NcConsole.line\put(y + 1 + i - first x w (40 + (i = NcPdfUi\State\choice)) command\title(i))
+                while: i < 10 && i - first < NcColumns.layout\capacity(p\w (p\h - 1) 10)
+                    NcColumns.choice\draw(p 10 NcPdfUi\State\choice i command\title(i))
                     i += 1
                 return: 1
             if: m = 12
                 at := NcPdfUi\State\index
             if: main
                 NcConsole.line\put(y x w selected "Сборка PDF")
-                NcPdfUi\State\top := NcCells.track\follow(at NcPdfUi\State\top (h - 2))
+                NcColumns.box\rule(x (y + 1) w (h - 2))
+                NcPdfUi\State\top := NcColumns.page\first(w (h - 2) n at)
                 i := NcPdfUi\State\top
-                while: i < n && i - NcPdfUi\State\top < h - 2
+                while: i < n && i - NcPdfUi\State\top < NcColumns.layout\capacity(w (h - 2) n)
                     sw :int 0
                     sh :int 0
                     NcPdfView.shape\read(i @sw @sh)
@@ -492,7 +493,7 @@ NcPdfUi:
                     if: i = at && NcPdfView\State\lastId = row\id(i) && NcPdfView\State\status = -2
                         status := "изменён"
                     c.snprintf(@line[0] 1024U "%d  %s  №%d  %d°  %d×%d  %s" (i + 1) name\leaf(i) num deg sw sh status)
-                    NcCells.cell\draw((y + 1 + i - NcPdfUi\State\top) x w (40 + (i = at)) row\marked(i) @line[0])
+                    NcColumns.marked\draw(p n (i - NcPdfUi\State\top) (i = at) row\marked(i) @line[0])
                     i += 1
                 c.snprintf(@line[0] 1024U "Страниц %d · отмечено %d · поля %d pt · #%06X" n NcPdfPlan\State\marked NcPdfPlan\State\margin NcPdfPlan\State\background)
                 NcConsole.line\put(y + h - 1 x w 6 @line[0])
@@ -500,12 +501,13 @@ NcPdfUi:
             if: m = 8
                 q :@NcWindow.Page picker\page()
                 NcConsole.line\put(y x w selected NcDirectory.location\base(q\folder))
-                q\top := NcCells.track\follow(q\focus q\top (h - 2))
+                NcColumns.box\rule(x (y + 1) w (h - 2))
+                q\top := NcColumns.page\first(w (h - 2) q\count q\focus)
                 i := q\top
-                while: i < q\count && i - q\top < h - 2
+                while: i < q\count && i - q\top < NcColumns.layout\capacity(w (h - 2) q\count)
                     leaf :@char NcDirectory.row\name(q\folder i)
                     mark :int CmdMarks.item\marked(NcWindow\State\side NcDirectory.child\join(q\folder leaf))
-                    NcCells.cell\draw((y + 1 + i - q\top) x w (40 + (i = q\focus)) mark leaf)
+                    NcColumns.marked\draw(p q\count (i - q\top) (i = q\focus) mark leaf)
                     i += 1
                 return: 1
             NcConsole.line\put(y x w selected "Просмотр")

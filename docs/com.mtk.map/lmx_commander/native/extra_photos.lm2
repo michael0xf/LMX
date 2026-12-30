@@ -232,11 +232,7 @@ NcPhotos:
                 y :int NcConsole.device\mouseY()
                 if: y = NcConsole.device\height() - 1
                     return: NcPair.event\press(1002 + NcConsole.device\mouseX() * 5 / NcConsole.device\width())
-                index :int y - p\y - 1 + State\top
-                if: index >= 0 && index < State\count
-                    State\cursor := index
-                return: 1
-            State\cursor := NcCells.motion\row(State\cursor State\count (p\h - 2) k)
+            State\cursor := NcColumns.list\move(p (p\h - 2) State\count State\cursor k)
             return: 1
     status:
         n :int
@@ -272,15 +268,16 @@ NcPhotos:
                 return: 1
             d :@NcSheet.Book NcRenamePlan.data\book()
             line :[8448]char
-            State\top := NcCells.track\follow(State\cursor State\top (p\h - 2))
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
+            State\top := NcColumns.page\first(p\w (p\h - 2) State\count State\cursor)
             i :int State\top
-            while: i < State\count && i - State\top < p\h - 2
+            while: i < State\count && i - State\top < NcColumns.layout\capacity(p\w (p\h - 2) State\count)
                 r :@c.NcPhotoRow c.nc_ph_row(State\rows i)
                 name :@char NcSheet.value\read(d i 1)
                 c.snprintf(@line[0] sizeof(line) "%s" name)
                 if: main = 0
                     c.snprintf(@line[0] sizeof(line) "%s · %s.lmx-%d%s" status\label(r\status) name State\edge extension\name())
-                NcConsole.line\put(p\y + 1 + i - State\top p\x p\w (40 + (i = State\cursor)) @line[0])
+                NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) State\count (i - State\top) (40 + (i = State\cursor)) @line[0])
                 i += 1
             cur :@c.NcPhotoRow c.nc_ph_row(State\rows State\cursor)
             c.snprintf(@line[0] sizeof(line) "%s" NcSheet.value\read(d State\cursor 0))

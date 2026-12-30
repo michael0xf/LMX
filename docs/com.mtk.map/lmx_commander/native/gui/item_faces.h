@@ -66,9 +66,15 @@ static int nc_item_label(const char *s,int x,int y,int width,int height,int limi
     }
     return 1;
 }
-static void nc_draw_captions(const NcFrame *f) {
+/* Modal content is composited after the image, keyboard and pane outlines.
+   Paint each fitted label once, on the same layer as its original cells. */
+static void nc_draw_captions(const NcFrame *f,int modal) {
     for (unsigned id=1;id<=f->captionCount;id++) {
         const NcCaption *b=f->captions+id-1;
+        const NcPaneRect *d=&f->dialog;
+        int col=b->pos%f->cols,row=b->pos/f->cols;
+        int inside=d->w && col>=d->x && row>=d->y && col+b->w<=d->x+d->w && row+b->h<=d->y+d->h;
+        if (inside!=modal) continue;
         const NcCell *cells=f->cells+b->pos;
         int clear=1;
         for (int i=0;clear && i<b->h;i++) for (int j=0;j<b->w;j++) {
@@ -76,7 +82,7 @@ static void nc_draw_captions(const NcFrame *f) {
             if (cell->caption!=id || (cell->attrs&NC_NAV_MATCH) || cell->pill) { clear=0; break; }
         }
         if (!clear) continue;
-        int x=b->pos%f->cols*ui.cw,y=b->pos/f->cols*ui.ch;
+        int x=col*ui.cw,y=row*ui.ch;
         int w=SDL_min(b->w*ui.cw,ui.px-x)-nc_gui_pixels(1)*2;
         int h=SDL_min(b->h*ui.ch,ui.py-y);
         if (w<4 || h<4) continue;

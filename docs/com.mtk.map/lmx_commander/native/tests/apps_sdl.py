@@ -68,7 +68,7 @@ def run(exe, root):
         ui.wait('Left.txt', 10)
         for side in (0, 1):
             if side:
-                ui.event('Ctrl+Tab')
+                ui.event('Tab')
                 tap(ui, 'Applications')
             else:
                 ui.event('Alt+Y')

@@ -167,15 +167,13 @@ NcZipCheck:
                     index :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
                     return: NcPair.event\press(1003 + index + (index > 0))
                 if: NcPair.page\current() = p
-                    row :int NcConsole.device\mouseY() - p\y - 1
-                    if: row >= 0 && State\top + row < State\count
-                        State\cursor := State\top + row
+                    State\cursor := NcColumns.list\move(p (p\h - 1) State\count State\cursor k)
                 return: 1
             if: State\count = 0
                 return: 1
             if: k = 1006 || k = 1007
                 return: find\problem(2 * (k - 1006) - 1)
-            State\cursor := NcCells.motion\row(State\cursor State\count (p\h - 1) k)
+            State\cursor := NcColumns.list\move(p (p\h - 1) State\count State\cursor k)
             return: 1
     surface:
         p :@NcWindow.Page
@@ -197,9 +195,10 @@ NcZipCheck:
                 return: 1
             if: main = 0
                 return: surface\details(p selected)
-            State\top := NcCells.track\follow(State\cursor State\top (p\h - 1))
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 1))
+            State\top := NcColumns.page\first(p\w (p\h - 1) State\count State\cursor)
             i :int State\top
-            while: i < State\count && i - State\top < p\h - 1
+            while: i < State\count && i - State\top < NcColumns.layout\capacity(p\w (p\h - 1) State\count)
                 line :[1200]char
                 c.snprintf(@line[0] 1200U "%5d  %s  %s" (i + 1) entry\status(i) State\names[i])
                 style :int 0
@@ -207,7 +206,7 @@ NcZipCheck:
                     style := 4
                 if: i = State\cursor
                     style := 1
-                NcConsole.line\put(p\y + 1 + i - State\top p\x p\w style @line[0])
+                NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 1) State\count (i - State\top) style @line[0])
                 i += 1
             return: 1
         details:

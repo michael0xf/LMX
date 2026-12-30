@@ -176,7 +176,10 @@ static void nc_test_shared(void) {
         if (!strncmp(name,"Ctrl+",5)) { e.key.mod|=SDL_KMOD_LCTRL; name+=5; }
         if (!strncmp(name,"Shift+",6)) { e.key.mod|=SDL_KMOD_LSHIFT; name+=6; }
         if (!strncmp(name,"Alt+",4)) { e.key.mod=SDL_KMOD_LALT; name+=4; }
-        e.key.scancode=SDL_GetScancodeFromName(name);
+        if (!strcmp(name,"Fα")) e.key.scancode=SDL_SCANCODE_F10;
+        else if (!strcmp(name,"Fβ")) e.key.scancode=SDL_SCANCODE_F11;
+        else if (!strcmp(name,"Fγ")) e.key.scancode=SDL_SCANCODE_F12;
+        else e.key.scancode=SDL_GetScancodeFromName(name);
         e.key.key=SDL_GetKeyFromScancode(e.key.scancode,SDL_KMOD_NONE,false);
         nc_test_assert(e.key.scancode && e.key.key && SDL_PushEvent(&e),"Mix key");
     }

@@ -1,4 +1,8 @@
+# SQLite amalgamation must provide its version object before sqlite3.h.
+include: "<lmx_sqlite3.c>"
 include: "<navigator.h>"
+include: "<port_db_catalogue.h>"
+include: "<port_db_demo.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
@@ -7,12 +11,46 @@ include: "<string.h>"
 NcDatabase:
     import: @NcWindow
     Book:
+        loaded :int 0
+        sshLoaded :int 0
+        rightsLoaded :int 0
         count :int 0
         names :@@char 0
         addresses :@@char 0
         copied :@char 0
     ---
+    builtin:
+        label :@char
+        path :@char
+        return: int
+        add:
+            if: path = 0 || path[0] = 0 || c.strlen(path) >= 4096U
+                return: 0
+            i :int 0
+            while: i < Book\count
+                if: c.strcmp(path Book\addresses[i]) = 0
+                    return: 1
+                i += 1
+            name :@char c.lmdb_dup(label)
+            if: store\save(-1 name path)
+                return: 1
+            c.free(name)
+            return: 0
     profiles:
+        load:
+            if: Book\loaded = 0
+                Book\loaded := 1
+                if: NcDbDemo.database\register() = 0
+                    State\note := "Не удалось открыть SQLite Demo"
+                builtin\add("Ядро LMX · окно" c.nc_db_catalogue(0))
+                builtin\add("Ядро LMX · терминал" c.nc_db_catalogue(1))
+                builtin\add("Ядро LMX · сборка" c.nc_db_catalogue(2))
+            # The SSH and permissions apps can create their own databases
+            # later. Discover each once, preserving deliberate F8 removals.
+            if: Book\sshLoaded = 0
+                Book\sshLoaded := builtin\add("SSH" c.nc_db_ssh_path())
+            if: Book\rightsLoaded = 0
+                Book\rightsLoaded := builtin\add("Права LMX" c.nc_db_catalogue(3))
         release:
             while: Book\count > 0
                 Book\count -= 1
@@ -23,6 +61,20 @@ NcDatabase:
             c.free(Book\addresses)
             c.free(Book\names)
             c.free(Book\copied)
+    # Adjust before the next frame computes the active toolbar. Each
+    # panel may also have a different local file before the shared list.
+    afterRemoval:
+        p :@Page
+        index :int
+        adjust:
+            if: p != 0 && p\database != 0
+                if: c.lmnav_level(p\database) = 0
+                    row :int p\dbRow - c.lmnav_local(p\database)
+                    if: p\dbRow > 0 && (row > index || row >= Book\count)
+                        p\dbRow -= 1
+                else:
+                    if: p\dbProfile > index || p\dbProfile >= Book\count
+                        p\dbProfile -= 1
     profile:
         index :int
         return: int
@@ -33,6 +85,8 @@ NcDatabase:
             c.lmdb_erase(Book\addresses[index])
             c.free(Book\addresses[index])
             Book\count -= 1
+            afterRemoval\adjust(NcWindow.side\get(0) index)
+            afterRemoval\adjust(NcWindow.side\get(1) index)
             while: index < Book\count
                 Book\names[index] := Book\names[index + 1]
                 Book\addresses[index] := Book\addresses[index + 1]
@@ -44,7 +98,7 @@ NcDatabase:
         url :@char
         return: int
         save:
-            if: label = 0 || label[0] = 0 || url[0] = 0
+            if: index >= Book\count || label = 0 || label[0] = 0 || url[0] = 0
                 return: 0
             i :int 0
             while: i < Book\count
@@ -80,9 +134,12 @@ NcDatabase:
         open:
             if: p\database != 0
                 return: 1
+            profiles\load()
             name :@char ""
-            if: p\focus >= 0 && NcDirectory\info\folder(p\folder p\focus) = 0
-                name := NcDirectory\row\name(p\folder p\focus)
+            if: p\focus >= 0 && p\focus < p\count && NcDirectory\info\folder(p\folder p\focus) = 0
+                file :@char NcDirectory\row\name(p\folder p\focus)
+                if: c.nc_db_selected(NcDirectory\location\base(p\folder) file)
+                    name := file
             p\database := c.lmnav_create(NcDirectory\location\base(p\folder) name)
             if: p\database = 0
                 State\note := "Cannot open Databases"
@@ -117,7 +174,7 @@ NcDatabase:
             return: done != 0
         rows:
             if: c.lmnav_level(p\database) = 0
-                return: 4 + Book\count
+                return: Book\count + c.lmnav_local(p\database)
             return: c.lmnav_count(p\database)
         width:
             if: c.lmnav_level(p\database) != 2
@@ -128,12 +185,270 @@ NcDatabase:
             if: count > c.lmnav_cols(p\database)
                 count := c.lmnav_cols(p\database)
             return: (p\w - 2) / count
+    # A selected SQLite file is local to its panel. The remaining profiles
+    # are shared across panels, so only an actual profile is editable here.
+    source:
+        p :@Page
+        row :int
+        return: @char
+        text:
+            db :@ p\database
+            if: c.lmnav_level(db) != 0 || row < c.lmnav_local(db)
+                return: c.lmnav_text(db row 0)
+            return: Book\names[row - c.lmnav_local(db)]
+    toolbar:
+        p :@Page
+        return: int
+        active:
+            return: p\database != 0 && p\dbMode = 0 && c.lmnav_busy(p\database) = 0
+        index:
+            return: p\dbRow - c.lmnav_local(p\database)
+        saved:
+            return: index() >= 0 && index() < Book\count
+    tool:
+        p :@Page
+        i :int
+        return: int
+        key:
+            db :@ p\database
+            level :int c.lmnav_level(db)
+            rows :int NcDatabase\panel\rows(p)
+            if: level > 0
+                if: i = 0 && (level = 2 || NcDbEditor.bound\active(p) = 0)
+                    return: 8
+                if: i = 1 && rows
+                    return: 13
+                if: i = 2
+                    return: 1009
+                if: level = 1
+                    if: i = 3 && c.lmnav_sqlite(db)
+                        return: 1007
+                    if: i = 4
+                        return: 18
+                    if: i = 5 && NcDbEditor.bound\active(p) = 0
+                        return: 27
+                    return: 0
+                if: i = 9 && NcDbEditor.bound\active(p) = 0
+                    return: 27
+                if: rows
+                    if: i = 3
+                        return: 1004
+                    if: i = 4
+                        return: 1109
+                    if: i = 5
+                        return: 6
+                    if: i = 6
+                        return: 1008
+                    peer :@Page NcWindow.side\get(p = State\left)
+                    if: (i = 7 || i = 8) && peer != 0 && c.lmnav_level(peer\database) = 2
+                        return: 1005 + (i = 8)
+                return: 0
+            if: i = 0
+                return: 1109
+            if: i = 1 && rows
+                return: 13
+            if: i = 2
+                return: 1002
+            if: i = 3 && toolbar\saved(p)
+                return: 1004
+            if: i = 4 && toolbar\saved(p)
+                return: 1008
+            if: i = 5
+                return: 27
+            return: 0
+    caption:
+        p :@Page
+        i :int
+        return: @char
+        text:
+            if: p\database != 0 && c.lmnav_level(p\database) > 0
+                if: i = 8
+                    if: c.lmnav_level(p\database) = 1
+                        return: "⌫ Соединения"
+                    return: "⌫ Таблицы"
+                if: i = 1007
+                    return: "F7 Схема"
+                if: i = 1009
+                    return: "F9 Запрос"
+                if: i = 18
+                    return: "Ctrl+R Обновить"
+                if: i = 13 && c.lmnav_level(p\database) = 2
+                    return: "Enter Ячейка"
+                if: i = 1109
+                    return: "Ins Отметить"
+                if: i = 6
+                    return: "Ctrl+F Фильтр"
+                if: i = 1005
+                    return: "F5 Копировать"
+                if: i = 1006
+                    return: "F6 Перенести"
+                if: i = 1008
+                    return: "F8 Удалить"
+                if: i = 27
+                    return: "Esc Закрыть"
+            if: i = 1109
+                if: p\w < 24
+                    return: "Ins Создать"
+                return: "Ins Создать соединение"
+            if: i = 13
+                return: "Enter Открыть"
+            if: i = 1002
+                return: "F2 Путь / URI"
+            if: i = 1004
+                return: "F4 Изменить"
+            if: i = 1008
+                return: "F8 Забыть"
+            return: "Esc Назад"
+    # Context commands target the selected profile. Address strings never
+    # become captions, and forgetting a trusted SSH key still needs consent.
+    more:
+        p :@Page
+        return: int
+        active:
+            if: NcWindow.sshToolbar\active(p)
+                return: NcWindow\Ssh\dialog != 2 && NcWindow\Ssh\count > 0
+            return: toolbar\active(p) && c.lmnav_level(p\database) < 2 && NcDatabase\panel\rows(p) > 0
+        count:
+            if: NcDatabase\more\active(p) = 0
+                return: 0
+            if: NcWindow.sshToolbar\active(p)
+                if: NcWindow\Ssh\dialog = 3
+                    return: 1
+                return: 3
+            if: c.lmnav_level(p\database) = 1
+                return: 3 + c.lmnav_sqlite(p\database)
+            if: toolbar\saved(p) = 0
+                return: 1
+            return: 3
+    moreAction:
+        p :@Page
+        i :int
+        return: int
+        key:
+            if: i < 0 || i >= NcDatabase\more\count(p)
+                return: 0
+            if: NcWindow.sshToolbar\active(p) && NcWindow\Ssh\dialog = 3
+                return: 1110
+            if: i = 0
+                return: 13
+            if: NcWindow.sshToolbar\active(p) = 0 && c.lmnav_level(p\database) = 1
+                if: i = 1
+                    return: 1009
+                if: i = 2
+                    return: 18
+                return: 1007
+            if: i = 1
+                return: 1004
+            if: NcWindow.sshToolbar\active(p)
+                return: 1110
+            return: 1008
+        run:
+            k :int key()
+            if: k = 0
+                return: 1
+            if: NcWindow.sshToolbar\active(p)
+                NcDesk\State\focus := 0
+                return: NcWindow.sshForm\press(k)
+            return: NcDatabase\keys\press(p NcWindow.side\get(p = State\left) k)
+    moreLabel:
+        p :@Page
+        i :int
+        return: @char
+        text:
+            k :int moreAction\key(p i)
+            if: k = 1110
+                return: "Del Забыть"
+            if: k = 13 && (NcWindow.sshToolbar\active(p) || c.lmnav_level(p\database) = 0)
+                return: "Enter Подключить"
+            return: NcDatabase\caption\text(p k)
+    profileCell:
+        p :@Page
+        y :int
+        height :int
+        count :int
+        pos :int
+        ink :int
+        label :@char
+        draw:
+            width :int NcColumns.layout\width(p\w height count)
+            n :int NcColumns.layout\rows(p\w height count)
+            x :int p\x + (pos / n) * (width + 1)
+            y += pos % n
+            if: width >= 6
+                NcColumns.dots\draw((x + width - 2) y 1 ink)
+                width -= 2
+            NcColumns.item\draw(x y width ink label)
+    profileHit:
+        p :@Page
+        height :int
+        count :int
+        x :int
+        return: int
+        more:
+            width :int NcColumns.layout\width(p\w height count)
+            return: width >= 6 && (x - p\x) % (width + 1) >= width - 2
+    # A two-column list of names is still a single ordered sequence.
+    # A query result, even with just one field, remains a data grid.
+    listing:
+        p :@Page
+        selected :int
+        return: int
+        paint:
+            db :@ p\database
+            count :int NcDatabase\panel\rows(p)
+            h :int p\h - 3
+            span :int NcColumns.layout\capacity(p\w h count)
+            width :int NcColumns.layout\width(p\w h count)
+            if: p\dbTop + span > count
+                p\dbTop := count - span
+                if: p\dbTop < 0
+                    p\dbTop := 0
+            p\dbTop := NcCells.track\follow(p\dbRow p\dbTop span)
+            NcColumns.box\rule(p\x (p\y + 1) p\w (h + 1))
+            i :int 0
+            while: i < NcColumns.layout\columns(p\w h count)
+                NcConsole\line\put(p\y + 1 p\x + i * (width + 1) width 46 c.lmnav_header(db 0))
+                i += 1
+            i := 0
+            while: i < span && p\dbTop + i < count
+                row :int p\dbTop + i
+                label :@char NcDatabase.source\text(p row)
+                ink :int 40 + (selected && p\dbRow = row)
+                if: toolbar\active(p)
+                    profileCell\draw(p (p\y + 2) h count i ink label)
+                else:
+                    NcColumns.row\draw(p\x (p\y + 2) p\w h count i ink label)
+                i += 1
+            if: count = 0
+                empty :@char "(empty)"
+                if: c.lmnav_level(db) = 0
+                    empty := "Нет соединений"
+                NcColumns.item\draw(p\x (p\y + 2) width 40 empty)
+            status :@char c.lmnav_status(db)
+            if: c.lmnav_level(db) = 0 && c.lmnav_busy(db) = 0
+                notice :@char c.lmnav_notice(db)
+                if: notice[0] = 0
+                    status := "Соединения текущего сеанса"
+                    if: count > 0
+                        status := NcDatabase.source\text(p p\dbRow)
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 status)
+            return: 1
     mouse:
         p :@Page
         x :int
         y :int
         return: int
         select:
+            if: c.lmnav_level(p\database) < 2
+                count :int NcDatabase\panel\rows(p)
+                at :int NcColumns.hit\index(p\w (p\h - 3) count (x - p\x) (y - p\y - 2))
+                if: at >= 0 && p\dbTop + at < count
+                    p\dbRow := p\dbTop + at
+                    if: toolbar\active(p)
+                        if: profileHit\more(p (p\h - 3) count x)
+                            return: NcMore.row\open(p)
+                        return: NcDatabase\keys\press(p NcWindow.side\get(p = State\left) 13)
+                return: 1
             row :int y - p\y - 2 + p\dbTop
             if: row >= p\dbTop && row < NcDatabase\panel\rows(p) && y < p\y + p\h - 1
                 p\dbRow := row
@@ -160,6 +475,8 @@ NcDatabase:
             if: p\dbRow < 0
                 p\dbRow := 0
             c.lmnav_position(db p\dbRow)
+            if: c.lmnav_level(db) < 2
+                return: NcDatabase\listing\paint(p selected)
             p\dbTop := NcCells.track\follow(p\dbRow p\dbTop h)
             if: p\dbMode = 4
                 color := 46
@@ -212,8 +529,6 @@ NcDatabase:
                         NcConsole\line\put(y p\x 2 5 "*")
                     marked :int c.lmnav_mark_cell(db row col 0)
                     text :@char c.lmnav_text(db row col)
-                    if: marked = 0 && c.lmnav_level(db) = 0 && row >= 4
-                        text := Book\names[row - 4]
                     NcCells.cell\draw(y x (size - 1) color marked text)
                     row += 1
                 col += 1
@@ -231,9 +546,18 @@ NcDatabase:
             mode :int p\dbMode
             hint :@char "Enter Open   F2 Connect   F9 Query   Ctrl+R Refresh   Esc Close"
             if: c.lmnav_level(db) = 0
-                hint := "Enter Open   F2 Path / URL   Ins Add profile   F4 Edit   F8 Forget"
+                hint := "Ins Создать соединение   F2 Путь / URI   Esc Назад"
+                if: toolbar\saved(p)
+                    hint := "Ins Создать соединение   Enter Открыть   F2 Путь / URI   F4 Изменить   F8 Забыть"
+                else:
+                    if: c.lmnav_local(db)
+                        hint := "Ins Создать соединение   Enter SQLite   F2 Путь / URI   Esc Назад"
+            if: c.lmnav_level(db) = 1
+                hint := "Backspace Соединения   Enter Открыть   F9 Запрос   Ctrl+R Обновить   Esc Закрыть"
+                if: c.lmnav_sqlite(db)
+                    hint := "Backspace Соединения   Enter Открыть   F7 Схема   F9 Запрос   Ctrl+R Обновить"
             if: c.lmnav_level(db) = 2
-                hint := "Ins Mark   Enter Cell   F4 Edit   F5 Copy rows   F6 Move rows   F8 Delete rows   F9 Query   ^F Filter   ^S Sort   ^L Clear"
+                hint := "Backspace Таблицы   Ins Mark   Enter Cell   F4 Edit   F5 Copy rows   F6 Move rows   F8 Delete rows   F9 Query   ^F Filter   ^S Sort   ^L Clear"
                 if: mode = 4
                     hint := "Ins Mark cell   F5 Copy cell   F6 Move cell   Ctrl+C Copy text   Up/Down View   Esc Back"
                     if: c.lmnav_marked(db)
@@ -285,6 +609,8 @@ NcDatabase:
                     if: mode = 8
                         hint := "Enter Save connection   Esc Cancel"
                     str :@char c.lmnav_input(db)
+                    if: (mode = 1 || mode = 8) && str[0] = 0
+                        hint := "F3 PostgreSQL   F4 MySQL   F5 MongoDB   Esc Cancel"
                     if: (mode = 1 || mode = 8) && c.strstr(str "://") != 0
                         str := "[server address hidden]"
                     if: p\dbNull
@@ -315,6 +641,41 @@ NcDatabase:
             if: mode != 2
                 c.lmnav_clear(p\database)
             return: 1
+    # Resolve the exact plan that was reviewed. The navigator owns both
+    # pages through the confirmation and validates its target again.
+    dbReview:
+        p :@Page
+        accepted :int
+        privileged :int
+        return: int
+        finish:
+            db :@ p\database
+            result :int 0
+            if: accepted && privileged
+                result := c.lmnav_confirm_root(db)
+            else:
+                result := c.lmnav_confirm(db accepted)
+            if: result = 3
+                p\dbMode := 9
+                return: 1
+            p\dbMode := 0
+            if: c.lmnav_retry_cell(db)
+                p\dbMode := 4
+            p\dbNull := 0
+            return: 1
+    root:
+        p :@Page
+        accepted :int
+        return: int
+        confirmed:
+            if: NcDbEditor\State\pending != 0
+                if: accepted
+                    return: NcDbEditor.commandText\submit(p 1)
+                NcDbEditor.control\cancel()
+                return: 1
+            if: p = 0 || p\database = 0
+                return: 1
+            return: dbReview\finish(p accepted 1)
     form:
         p :@Page
         k :int
@@ -335,16 +696,14 @@ NcDatabase:
                     if: choice[0] = 'n' || choice[0] = 'N'
                         k := 27
                 if: yes || k = 27
-                    if: mode = 7
-                        if: yes
-                            profile\remove(p\dbProfile)
-                    else:
-                        if: c.lmnav_confirm(db yes) = 3
-                            p\dbMode := 9
-                            return: 1
+                    if: mode = 3
+                        if: yes && c.lmnav_write_system(db 0 0)
+                            p\dbMode := 0
+                            return: NcRights.guard\request(p)
+                        return: dbReview\finish(p yes 0)
+                    if: yes
+                        profile\remove(p\dbProfile)
                     p\dbMode := 0
-                    if: mode = 3 && c.lmnav_retry_cell(db)
-                        p\dbMode := 4
                     p\dbNull := 0
                 return: 1
             if: k = 27
@@ -354,6 +713,13 @@ NcDatabase:
                 p\dbMode := 0
                 p\dbNull := 0
                 return: 1
+            if: (mode = 1 || mode = 8) && str[0] = 0
+                if: k = 1003
+                    c.strcpy(str "postgresql://")
+                if: k = 1004
+                    c.strcpy(str "mysql://")
+                if: k = 1005
+                    c.strcpy(str "mongodb://")
             if: k = 13
                 if: mode = 6
                     if: str[0] = 0
@@ -370,9 +736,14 @@ NcDatabase:
                         State\note := "Enter a unique name and a nonempty address"
                         c.free(p\dbName)
                     else:
+                        p\dbRow := p\dbProfile
+                        if: p\dbRow < 0
+                            p\dbRow := Book\count - 1
+                        p\dbRow += c.lmnav_local(db)
                         State\note := "Connection saved"
                     p\dbName := 0
                 if: mode = 1
+                    p\dbProfile := toolbar\index(p)
                     c.lmnav_open(db str)
                 if: mode = 5
                     c.lmnav_filter(db p\dbRow p\dbColumn str)
@@ -487,9 +858,19 @@ NcDatabase:
                 return: NcDatabase\entry\begin(p 1)
             if: k = 8
                 c.lmnav_up(db)
+                if: level && c.lmnav_level(db) = 0
+                    profiles\load()
+                    p\dbRow := p\dbProfile + c.lmnav_local(db)
+                    p\dbTop := 0
                 p\dbColumn := 0
                 return: 1
+            if: k = 1007 && level = 1 && c.lmnav_sqlite(db)
+                c.lmnav_schema(db p\dbRow)
+                return: 1
             if: k = 18
+                if: level = 0
+                    profiles\load()
+                    return: 1
                 c.lmnav_refresh(db p\dbRow)
                 return: 1
             if: k = 13
@@ -499,26 +880,21 @@ NcDatabase:
                         p\dbDetail := 0
                     return: 1
                 if: level = 0
-                    if: p\dbRow >= 4 && p\dbRow - 4 < Book\count
-                        c.lmnav_open(db Book\addresses[p\dbRow - 4])
+                    p\dbProfile := toolbar\index(p)
+                    if: toolbar\saved(p)
+                        c.lmnav_open(db Book\addresses[p\dbProfile])
                         return: 1
-                    if: p\dbRow > 0 || NcDirectory\info\folder(p\folder p\focus)
-                        NcDatabase\entry\begin(p 1)
-                        if: p\dbRow = 1
-                            c.strcpy(c.lmnav_input(db) "postgresql://")
-                        if: p\dbRow = 2
-                            c.strcpy(c.lmnav_input(db) "mysql://")
-                        if: p\dbRow = 3
-                            c.strcpy(c.lmnav_input(db) "mongodb://")
-                        return: 1
+                    if: c.lmnav_local(db) = 0
+                        p\dbProfile := -1
+                        return: NcDatabase\entry\begin(p 6)
                 c.lmnav_enter(db p\dbRow)
                 return: 1
             if: level = 0
                 if: k = 1109
                     p\dbProfile := -1
                     return: NcDatabase\entry\begin(p 6)
-                if: p\dbRow >= 4 && p\dbRow - 4 < Book\count
-                    p\dbProfile := p\dbRow - 4
+                if: toolbar\saved(p)
+                    p\dbProfile := toolbar\index(p)
                     if: k = 1004
                         NcDatabase\entry\begin(p 6)
                         c.strcpy(c.lmnav_input(db) Book\names[p\dbProfile])
@@ -554,5 +930,8 @@ NcDatabase:
             if: (k = 1102 || k = 1204 || k = 1104) && p\dbRow + 1 >= rows && level > 0
                 c.lmnav_page(db 1)
                 return: 1
-            p\dbRow := NcCells.motion\row(p\dbRow rows (p\h - 3) k)
+            if: level < 2
+                p\dbRow := NcColumns.pick\move(p\w (p\h - 3) rows p\dbRow k)
+            else:
+                p\dbRow := NcCells.motion\row(p\dbRow rows (p\h - 3) k)
             return: 1

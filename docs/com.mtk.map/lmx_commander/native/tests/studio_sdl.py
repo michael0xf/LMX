@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from keyboard_sdl import Sdl
+from keyboard_sdl import Sdl, press
 
 
 def keys(ui, *events):
@@ -19,7 +19,7 @@ def math_documents(ui):
 
     # Cancel and accept the same choice. Only acceptance may replace a draft.
     for key in ('Escape', 'Return'):
-        keys(ui, 'F11', 'text 2')
+        keys(ui, 'Fβ', 'text 2')
         frame = ui.wait('Заменить несохранённый текст?', 5)
         assert '# Draft' in frame, frame
         ui.event(key)
@@ -42,18 +42,18 @@ def math_documents(ui):
     # A pending filename must not share the command line on the other side.
     keys(ui, 'F1', 'Return', 'text new.lmx')
     ui.wait('Name: new.lmx', 5)
-    keys(ui, 'Ctrl+Tab', 'text other')
+    keys(ui, 'Tab', 'text other')
     frame = ui.wait('> other', 5)
     assert 'Name: new.lmx' in frame and 'new.lmxother' not in frame, frame
-    keys(ui, 'Escape', 'Ctrl+Tab', 'Escape', 'Escape')
+    keys(ui, 'Escape', 'Tab', 'Escape', 'Escape')
     ui.wait('ω :double 2.01', 5)
 
     # Neither restoring a saved session nor exiting from the file panel can
     # silently discard a changed Math document on the other side.
-    keys(ui, 'text # Unsaved ', 'Ctrl+Tab', 'Down', 'Return')
+    keys(ui, 'text # Unsaved ', 'Tab', 'Down', 'Return')
     frame = ui.wait('Сначала закройте открытые приложения', 5)
     assert '# Unsaved' in frame, frame
-    ui.event('F10')
+    ui.event('Fα')
     frame = ui.wait('F2 Save   Esc Close', 5)
     assert '# Unsaved' in frame, frame
     ui.event('Escape')
@@ -66,10 +66,10 @@ def peer_editor(ui):
     # Exiting from a scratch calculator must respect an ordinary F4 draft.
     keys(ui, 'Home', 'Down', 'F4')
     ui.wait('# Math on disk', 5)
-    keys(ui, 'text # Edit ', 'Ctrl+Tab')
+    keys(ui, 'text # Edit ', 'Tab')
     ui.send('application: "CALC"\r')
     ui.wait('Calculator.lmx', 5)
-    ui.event('F10')
+    ui.event('Fα')
     frame = ui.wait('F2 Save   Esc Close', 5)
     assert '# Edit' in frame and 'Calculator.lmx' in frame, frame
     ui.event('Escape')
@@ -78,6 +78,29 @@ def peer_editor(ui):
     # F4 displayed the file in the right pane. Its original folder returns.
     frame = ui.wait('session.lmx', 5)
     assert '# Edit' not in frame and 'Calculator.lmx' in frame, frame
+
+
+def function_keys(program, root):
+    # Exercise the actual keycaps through Math, including exit after reset.
+    (root / 'Left').mkdir()
+    (root / 'Right').mkdir()
+    ui = Sdl(str(program), root, XKB_DEFAULT_LAYOUT='us')
+    try:
+        ui.wait('Left', 20)
+        ui.send('application: "MATH"\r')
+        ui.wait('import: @Plot', 20)
+        ui.event('Alt+K')
+        press(ui, 'Fβ')
+        ui.wait('Парабола', 10)
+        keys(ui, 'Escape', 'text # keyboard ')
+        ui.wait('# keyboard', 8)
+        press(ui, 'Fγ')
+        assert '# keyboard' not in ui.wait('import: @Plot', 8)
+        press(ui, 'Fα')
+        assert ui.app.wait(timeout=12) == 0
+    finally:
+        ui.close()
+    print('PASS Klava to Math: Fβ, Fγ and Fα')
 
 
 def check(program, root):
@@ -104,3 +127,5 @@ def check(program, root):
 if __name__ == '__main__':
     with TemporaryDirectory() as tmp:
         check(Path(sys.argv[1]).resolve(), Path(tmp))
+    with TemporaryDirectory() as tmp:
+        function_keys(Path(sys.argv[1]).resolve(), Path(tmp))

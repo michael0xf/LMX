@@ -17,4 +17,4 @@ Left > Приложения > Выделения                   /demo/Right
                                                                        │
                                                  other        agent agent  5 B  30-12-26 01:11
 3 selected   Ins Toggle   Esc Back                   1 selected  Alt+M   5 bytes in 1 file
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  α Quit

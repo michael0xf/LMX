@@ -5,6 +5,14 @@ include: "<lmx_about.h>"
 NcWindow:
     import: @layout
     Page:
+        olderWindow :@ 0
+        windowId :int 0
+        returnId :int 0
+        localReader :int 0
+        pairKind :int 0
+        pairSide :int -1
+        pairFull :int 0
+        openedTitle :@char 0
         folder :@ 0
         sample :@ 0
         tables :@ 0
@@ -892,15 +900,18 @@ NcWindow:
                 p\revision := NcPins\Store\revision
             return: shift\move(p 9)
         show:
+            p := NcOpen.host\vacate(p)
+            if: p = 0
+                return: 1
             State\shown := 1
             State\active := 0
-            p\terminalId := 0
+            NcPins.tasks\refresh()
             if: p\mode != 1
                 exitCode :int listing\close(p)
                 p\saved := p\focus
                 p\oldTop := p\top
                 p\mode := 1
-                p\caption := "Terminals   Alt+B Bookmark   Del Remove"
+                p\caption := "Processes   F5 Refresh   …"
                 p\focus := 0
                 p\top := 0
                 if: p\backToTerms = 0
@@ -914,7 +925,7 @@ NcWindow:
                 path := State\filename
             if: NcPins\bookmark\add(path)
                 NcMachine.scan\start()
-                State\note := "Bookmark saved   Alt+T Terminals"
+                State\note := "Bookmark saved   Alt+T Processes"
             else:
                 State\note := "Cannot save bookmark"
             return: 1
@@ -925,7 +936,14 @@ NcWindow:
                 return: terminals\sync(p)
             return: 1
         select:
-            key :int p\choice
+            key :int NcPins.key\at(p\focus)
+            p\choice := key
+            if: key <= -1100000000
+                return: NcTask.row\focus(p (-1100000000 - key))
+            if: key < -600000000
+                return: NcOpen.window\resume(key)
+            if: key = -600000000
+                return: NcTask.channel\open(p 0)
             kind :int 2
             if: key = 0 || key = -1
                 kind := 0 - key
@@ -966,6 +984,9 @@ NcWindow:
         i :int
         out :@char
         paint:
+            if: i < 2 && NcOpen.page\active(side\get(i))
+                c.snprintf(out 512U "%3d  %s" (i + 1) NcOpen.title\name(side\get(i)))
+                return
             if: i = 0
                 c.strcpy(out "  1  Left")
                 if: State\stacked
@@ -977,6 +998,12 @@ NcWindow:
                     c.strcpy(out "  2  Bottom")
                 return
             key :int NcPins\key\at(i)
+            if: key <= -1100000000
+                c.snprintf(out 512U "PID %d  %s" c.nc_task_pid(-1100000000 - key) NcPins.label\name(key))
+                return
+            if: key <= -600000000
+                c.snprintf(out 512U "%3d  LMX · %s" (i + 1) NcPins.label\name(key))
+                return
             if: key > 0
                 if: NcSessions\job\remote(key)
                     c.snprintf(out 512U "%3d  %s" (i + 1) NcPins\label\name(key))
@@ -1296,8 +1323,8 @@ NcWindow:
         return: int
         open:
             if: State\reader != 0
-                State\note := "Close the open document with Esc first"
-                return: 1
+                if: NcOpen.page\isolate(side\get(1 - State\side)) = 0 || State\reader != 0
+                    return: 1
             closed :int listing\close(p)
             if: c.strlen(State\line) != 0U
                 State\note := "Clear the command line first"
@@ -1318,7 +1345,7 @@ NcWindow:
             # Keep a neighbouring database or terminal visible. A keyboard
             # follows its owner when opening a file in place.
             opposite :@Page side\get(1 - State\side)
-            if: NcPair\State\kind = 0 && opposite\tables = 0 && opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
+            if: (NcOpen.page\active(opposite) = 0 || opposite\mode = 7) && NcPair\State\kind = 0 && opposite\tables = 0 && opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
             # The keyboard and peer session may close before Save As or Esc.
@@ -1626,7 +1653,11 @@ NcWindow:
         return: int
         paint:
             q :@Page (cast: (@Page) State\overlay)
+            q\x := p\x
+            q\y := p\y
+            q\w := p\w
             q\h := p\h
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             q\count := NcFind\State\used
             shift\move(q 9)
             buf :[8192]char
@@ -1634,7 +1665,7 @@ NcWindow:
             c.snprintf(s 8192U "All documents   %s" State\query)
             NcConsole\line\put(p\y p\x p\w 1 s)
             i :int q\top
-            while: i < q\count && i - q\top < p\h - 2
+            while: i < q\count && i - q\top < NcDesk.grid\capacity(q)
                 item :@NcFind.Hit NcFind\row\get(i)
                 doc :@NcFind.Document (cast: (@NcFind.Document) item\document)
                 leaf :@char c.strrchr(doc\path '/')
@@ -1643,7 +1674,7 @@ NcWindow:
                 else:
                     leaf := leaf + 1
                 c.snprintf(s 8192U "%3d  %d.%s:%d  %s" (i + 1) (1 + (doc\owner = State\right)) leaf (item\index + 1) item\label)
-                NcConsole\line\put(p\y + 1 + i - q\top p\x p\w (i = q\focus) s)
+                NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) q\count (i - q\top) (40 + (i = q\focus)) s)
                 i += 1
             c.snprintf(s 8192U "%d matches   Enter Go to line   Esc Back" q\count)
             if: NcFind\State\partial
@@ -1665,6 +1696,15 @@ NcWindow:
                 return: editing\press(key)
             if: key = 27
                 return: findAll\stop()
+            if: key = 1202
+                pos :int NcDesk.hit\index(q NcConsole.device\mouseX() NcConsole.device\mouseY())
+                if: pos < 0
+                    return: 1
+                q\focus := pos
+                key := 13
+            if: key = 1107 || key = 1108
+                q\focus := NcColumns.pick\move(q\w (q\h - 2) q\count q\focus key)
+                return: shift\move(q 9)
             if: key = 13
                 return: findAll\select()
             if: key >= 1101 && key <= 1106
@@ -1754,12 +1794,6 @@ NcWindow:
                 c.snprintf(s 16384U "%d:%d  F2 Save  F9 Run query  ^G Find  %s  Esc Close" (row + 1) (col + 1) sizeKey\label())
                 if: NcDbEditor\State\memory
                     c.snprintf(s 16384U "%d:%d  F9 Run query  Tab Database  Esc Close  %s  ^G Find" (row + 1) (col + 1) sizeKey\label())
-                if: NcDbEditor\State\prompt = 1
-                    c.strcpy(s "Run command? Y Confirm  N Cancel")
-                if: NcDbEditor\State\prompt = 2
-                    c.strcpy(s "Discard query? Y Discard  N Keep")
-                if: NcDbEditor\State\prompt = 3
-                    c.strcpy(s "Discard query and quit? Y/N")
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
@@ -1774,6 +1808,7 @@ NcWindow:
             State\full := 0
             State\editable := 0
             if: p\backToTerms
+                listing\close(p)
                 return: terminals\show(p)
             ok :int listing\close(p)
             if: p\resumeMachine
@@ -1942,8 +1977,9 @@ NcWindow:
                 State\sourceSeen := 0
                 State\targetSeen := 0
                 State\pathPan := 0
-            State\sourceSeen := NcConsole\path\show(y w State\source State\pathPan State\sourceSeen)
-            State\targetSeen := NcConsole\path\show(y + 1 w State\target State\pathPan State\targetSeen)
+            x :int (NcConsole.device\width() - w) / 2
+            State\sourceSeen := NcConsole.pathAt\show(y x w State\source State\pathPan State\sourceSeen)
+            State\targetSeen := NcConsole.pathAt\show(y + 1 x w State\target State\pathPan State\targetSeen)
     reviewHint:
         return: @char
         pending:
@@ -1951,6 +1987,8 @@ NcWindow:
                 return: 0
             w :int NcConsole\device\width()
             h :int NcConsole\device\height()
+            if: w >= 24 && h >= 10
+                w := NcDialog.geometry\paths()
             if: h < 4 || w < 6 || w != State\pathWidth || h != State\pathHeight
                 return: "Resize  Esc Cancel"
             remaining :int NcConsole\measure\length(State\target) > State\targetSeen
@@ -1963,71 +2001,6 @@ NcWindow:
             return: 0
     operation:
         return: int
-        paint:
-            w :int NcConsole\device\width()
-            y :int NcConsole\device\height() / 2 - 2
-            label :@char planTitle\name()
-            if: c.nb_active()
-                label := c.nb_title(label)
-            origin :@char "Keyboard"
-            if: State\agent
-                origin := "Agent"
-            buf :[512]char
-            if: State\group
-                origin := "Group"
-            c.snprintf(@buf[0] 512U "%s  %s" origin label)
-            NcConsole\line\put(y 0 w 5 @buf[0])
-            reviewPaths\paint(y + 1 w NcConsole\device\height())
-            if: State\phase = 1
-                NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
-                if: State\group
-                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel   Up/Down Inspect")
-                if: NcConsole\measure\length(State\source) > w || NcConsole\measure\length(State\target) > w
-                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm  Esc Cancel  Left/Right Scroll")
-                hint :@char reviewHint\pending()
-                if: hint != 0
-                    NcConsole\line\put(y + 3 0 w 4 hint)
-                if: NcKeyPanel\State\page != 0 && State\agent = 0 && (State\op = 4 || State\op = 9)
-                    NcConsole\line\put(y + 3 0 w 4 "")
-                    NcConsole\line\put(y + 3 0 9 1 "Y Confirm")
-                    NcConsole\line\put(y + 3 11 10 3 "Esc Cancel")
-            if: State\machineJob
-                job :@c.NmPlan c.nm_job()
-                if: State\phase = 3
-                    NcConsole\line\put(y 0 w 5 job\message)
-                    NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
-                NcConsole\cursor\finish(-1 0)
-                return: 1
-            if: State\phase = 2
-                c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
-                if: State\group
-                    c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdMarks\progress\files() CmdMarks\progress\bytes())
-                if: State\op = 4
-                    c.snprintf(@buf[0] 512U "%lld of %lld bytes   Esc Cancel" CmdText\progress\bytes() CmdText\progress\size())
-                NcConsole\line\put(y + 3 0 w 1 @buf[0])
-            if: State\phase = 3 && State\group
-                NcConsole\line\put(y - 2 0 w 5 c.strerror(CmdMarks\drive\error()))
-                NcConsole\line\put(y - 1 0 w 3 CmdMarks\State\source)
-                NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
-                NcConsole\cursor\finish(-1 0)
-                return: 1
-            if: State\phase = 3
-                if: State\op = 4
-                    NcConsole\line\put(y + 3 0 w 4 "Conflict   R Retry   A Save As   Esc Cancel")
-                else:
-                    err :int CmdFiles\drive\error()
-                    NcConsole\line\put(y - 2 0 w 5 c.strerror(err))
-                    NcConsole\line\put(y - 1 0 w 3 CmdFiles\report\name(-1))
-                    NcConsole\line\put(y + 3 0 w 4 "R Retry   S Skip   Esc Cancel")
-                    if: State\op = 6 && err = c.EXDEV && CmdFiles\drive\kind() = 2
-                        NcConsole\line\put(y + 3 0 w 4 "C Review copy only   Esc Cancel")
-            if: State\phase = 4
-                c.snprintf(@buf[0] 512U "Skipped %d   First 32 names   Up/Down   Esc Close" CmdFiles\drive\skipped())
-                NcConsole\line\put(y 0 w 4 @buf[0])
-                NcConsole\line\put(y + 1 0 w 3 CmdFiles\report\name(State\skipIndex))
-                NcConsole\line\put(y + 2 0 w 3 "")
-            NcConsole\cursor\finish(-1 0)
-            return: 1
         refresh:
             i :int 0
             while: i < 2
@@ -2069,6 +2042,8 @@ NcWindow:
                 return: NcMachine.waiting\press(k)
             if: k >= 1105 && k <= 1108
                 w :int NcConsole\device\width()
+                if: w >= 24 && NcConsole.device\height() >= 10
+                    w := NcDialog.geometry\paths()
                 longest :int NcConsole\measure\length(State\source)
                 other :int NcConsole\measure\length(State\target)
                 if: other > longest
@@ -2220,13 +2195,14 @@ NcWindow:
                 p\provider := 0
             return: 1
         applications:
+            if: NcOpen.page\active(p) || p\terminalId
+                p := NcOpen.host\vacate(p)
+                if: p = 0
+                    return: 1
             if: p\mode = 11
                 listing\close(p)
-            if: NcFileList.links\here(p)
+            if: NcFileList.links\here(p) = 1 && p\returnId = 0
                 return: NcDesk.apps\back(p)
-            if: p = State\reader || p\tables != 0 || p\database != 0 || p\terminalId != 0 || p\chat || NcPair\State\kind
-                State\note := "Esc   Закройте приложение"
-                return: 1
             listing\close(p)
             p\appOrigin := p\trailAt
             return: NcFileList.links\browse(p)
@@ -2285,9 +2261,11 @@ NcWindow:
             start :size_t c.strspn(line " ")
             start := start + c.strspn(line + start "0123456789") + 1U
             offset :int (cast: (int) start)
-            if: offset + 2 > p\w
+            w :int NcDesk.grid\width(p)
+            rows :int NcDesk.grid\rows(p)
+            if: offset + 2 > w - NcColumns.more\space(p)
                 return
-            iconAt\draw(p (i - p\slot) (p\y + 1 + i - p\top) (p\x + offset))
+            iconAt\draw(p (i - p\slot) (p\y + 1 + (i - p\top) % rows) (p\x + offset + (i - p\top) / rows * (w + 1)))
     iconAt:
         p :@Page
         n :int
@@ -2633,7 +2611,10 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: c.strcmp(key "PERMISSIONS") = 0
+                return: NcRights.panel\open(p)
             if: c.strcmp(key "IDE") = 0
+                NcOpen.page\isolate(side\get(1 - State\side))
                 return: NcIde\editor\open(p)
             if: c.strcmp(key "SSH") = 0
                 listing\close(p)
@@ -2643,6 +2624,7 @@ NcWindow:
             if: row = 0
                 return: 0
             action :int MixaTools\item\action(State\arena row)
+            p\openedTitle := literal\read(row "caption")
             if: action = 2
                 return: NcCalculator\panel\open(p)
             if: action = 3
@@ -2694,6 +2676,7 @@ NcWindow:
             provider\close(p)
             p\pending := 0
             if: p\menu != 0 || p\mode != 0
+                p\localReader := 0
                 p\mode := 0
                 p\menu := 0
                 p\focus := p\saved
@@ -2742,6 +2725,8 @@ NcWindow:
             if: NcConsole\device\width() < 70
                 if: c.strcmp(key "COMMANDS") = 0
                     return: "Cmd"
+                if: c.strcmp(key "TERMINALS") = 0
+                    return: "Proc"
                 if: c.strcmp(key "APPS") = 0
                     return: "Apps"
                 if: c.strcmp(key "OPTIONS") = 0
@@ -2786,7 +2771,11 @@ NcWindow:
             return: 1
         paint:
             list :@Page (cast: (@Page) Names\list)
+            list\x := p\x
+            list\y := p\y
+            list\w := p\w
             list\h := p\h
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             shift\move(list 9)
             title :@char "Matching rows"
             if: Names\files
@@ -2794,13 +2783,13 @@ NcWindow:
             NcConsole\line\put(p\y p\x p\w 1 title)
             buf :[512]char
             i :int list\top
-            while: i < list\count && i - list\top < p\h - 2
+            while: i < list\count && i - list\top < NcDesk.grid\capacity(list)
                 h :@NcFind.Hit NcFind\row\get(i)
                 if: Names\files
                     c.snprintf(@buf[0] 512U "%3d  %d.%d  %s" (i + 1) (1 + (h\owner = State\right)) (h\index + 1) h\label)
                 else:
                     c.snprintf(@buf[0] 512U "%3d  %d  %s" (i + 1) (h\index + 1) h\label)
-                NcConsole\line\put(p\y + 1 + i - list\top p\x p\w (i = list\focus) @buf[0])
+                NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) list\count (i - list\top) (40 + (i = list\focus)) @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U "Matches %d" list\count)
             if: NcFind\State\partial
@@ -2858,6 +2847,15 @@ NcWindow:
                 return: nameSearch\close()
             list :@Page (cast: (@Page) Names\list)
             if: Names\shown
+                if: k = 1202
+                    pos :int NcDesk.hit\index(list NcConsole.device\mouseX() NcConsole.device\mouseY())
+                    if: pos < 0
+                        return: 1
+                    list\focus := pos
+                    k := 13
+                if: k = 1107 || k = 1108
+                    list\focus := NcColumns.pick\move(list\w (list\h - 2) list\count list\focus k)
+                    return: shift\move(list 9)
                 if: k = 13
                     return: nameSearch\select()
                 if: k >= 1101 && k <= 1106
@@ -2974,10 +2972,10 @@ NcWindow:
             return: 1
         menu:
             NcConsole\line\put(p\y p\x p\w 1 "Выбрать разговор")
-            height :int p\h - 2
-            top :int 0
-            if: p\chatChoice >= height
-                top := p\chatChoice - height + 1
+            count :int p\chatCount + 3
+            height :int NcColumns.layout\capacity(p\w (p\h - 2) count)
+            top :int NcColumns.page\first(p\w (p\h - 2) count p\chatChoice)
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             row :int 0
             dialog :@Conversation chatList\at(p top)
             label :[512]char
@@ -2986,15 +2984,15 @@ NcWindow:
                 if: top + row = p\chatChoice
                     color := 41
                 if: top + row = 0
-                    NcConsole\line\put(p\y + row + 1 p\x p\w color "Новый разговор")
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) count row color "Новый разговор")
                 if: top + row = 1
                     current :@Conversation (cast: (@Conversation) p\chatCurrent)
                     actionName :@char "Связать с документом"
                     if: current\document != 0U
                         actionName := "Снять привязку"
-                    NcConsole\line\put(p\y + row + 1 p\x p\w color actionName)
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) count row color actionName)
                 if: top + row = 2
-                    NcConsole\line\put(p\y + row + 1 p\x p\w color "Что видит агент")
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) count row color "Что видит агент")
                 if: top + row > 2
                     title :@char dialog\draft
                     if: dialog\count > 0
@@ -3008,7 +3006,7 @@ NcWindow:
                     if: dialog = p\chatPending
                         mark := "…"
                     c.snprintf(@label[0] 512U "%s #%d  %s" mark dialog\number title)
-                    NcConsole\line\put(p\y + row + 1 p\x p\w color @label[0])
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) count row color @label[0])
                     dialog := (cast: (@Conversation) dialog\older)
                 row += 1
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Enter Open   Esc Back")
@@ -3281,14 +3279,14 @@ NcWindow:
             if: k = 27 || k = 1002 || k = 1397
                 p\chatChoice := -1
                 return: 1
-            if: k = 1101 && p\chatChoice > 0
-                p\chatChoice -= 1
-            if: k = 1102 && p\chatChoice < p\chatCount + 2
-                p\chatChoice += 1
-            if: k = 1105
-                p\chatChoice := 0
-            if: k = 1106
-                p\chatChoice := p\chatCount + 2
+            count :int p\chatCount + 3
+            p\chatChoice := NcColumns.pick\move(p\w (p\h - 2) count p\chatChoice k)
+            if: k = 1202
+                pos :int NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h - 2) count p\chatChoice)
+                if: pos < 0
+                    return: 1
+                p\chatChoice := pos
+                k := 13
             if: k = 13
                 if: p\chatChoice = 0
                     if: conversation\create(p) = 0
@@ -3365,6 +3363,8 @@ NcWindow:
                 return: NcChild.pair\draw(p)
             if: NcPair\State\kind != 0 && p != State\overlay && c.nc_app_graphics = 0
                 return: NcPair.view\paint(p selected)
+            if: p\mode = 17
+                return: NcRights.surface\paint(p selected)
             if: sshPane\paint(p selected)
                 return: 1
             if: p\tables != 0 && p\chat = 0
@@ -3408,11 +3408,12 @@ NcWindow:
                 return: applicationCard\draw(p)
             if: NcFileList\view\enabled(p)
                 return: NcFileList\panel\draw(p selected)
-            if: NcDesk.grid\enabled(p)
+            if: p\menu != 0 || p\mode = 15 || p\mode = 5 || (p\mode >= 7 && p\mode <= 10)
                 return: NcDesk.grid\draw(p)
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             i :int p\top
             buf :[4128]char
-            while: i < p\count && i - p\top < p\h - 2
+            while: i < p\count && i - p\top < NcDesk.grid\capacity(p)
                 style :int 0
                 if: p\mode = 1 || (p\mode >= 11 && p\mode <= 13)
                     if: p\mode = 1
@@ -3424,7 +3425,7 @@ NcWindow:
                             buf[0] := '*'
                             style := 4
                 else:
-                    if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10
+                    if: p\mode = 2 || p\mode = 4
                         representation\paint(p i @buf[0])
                     else:
                         leaf :@char NcDirectory\row\name(p\folder i)
@@ -3438,7 +3439,7 @@ NcWindow:
                         c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
                 if: selected && i = p\focus
                     style := 1
-                NcConsole\line\put(p\y + 1 + i - p\top p\x p\w (40 + style) @buf[0])
+                NcColumns.entry\draw(p (i - p\top) (40 + style) @buf[0])
                 if: c.nc_app_graphics && p\mode = 2 && toolRow\menu(p i) < 0
                     applicationIcon\draw(p i @buf[0])
                 i += 1
@@ -3536,10 +3537,10 @@ NcWindow:
                     row :@KernelLmx rows\at(bar item)
                     value :@char label\text(row)
                     if: bottom
-                        if: c.nc_app_graphics
-                            c.snprintf(@buf[0] 256U "F%d %s" (item + 1) value)
-                        else:
-                            c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
+                        shortcut :@char literal\read(row "key")
+                        if: c.nc_app_graphics = 0 && shortcut[0] = 'F'
+                            shortcut := shortcut + 1
+                        c.snprintf(@buf[0] 256U "%s %s" shortcut value)
                         value := @buf[0]
                         if: item = 2 && State\popup = 0 && State\inputMode = 0 && State\phase = 0 && State\results = 0
                             focused :@Page side\get(State\side)
@@ -3568,6 +3569,7 @@ NcWindow:
             NcDesk.gridSize\bars()
             NcDesk.divider\paint()
             if: w < 24 || h < 10
+                NcDialog.screen\reset()
                 if: State\phase = 1
                     if: State\agent
                         NcConsole\line\put(0 0 w 5 "Agent")
@@ -3580,10 +3582,12 @@ NcWindow:
                     NcConsole\line\put(h - 1 0 w 4 hint)
                     NcConsole\cursor\finish(-1 0)
                     return: 1
-                NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")
+                NcConsole\line\put(0 0 w 5 "Resize   Fα Quit")
                 NcConsole\cursor\finish(-1 0)
                 return: 0
             if: c.nc_app_graphics = 0 && State\popup = 4
+                if: NcDialog.screen\paint()
+                    return: 1
                 return: NcTree\screen\draw(w h)
             if: c.nc_app_graphics = 0 && State\popup = 3
                 return: NcShared\screen\draw(w h)
@@ -3597,7 +3601,7 @@ NcWindow:
                     prompt := h - 1
                     if: State\inputMode != 0
                         prompt := h - 2
-                if: NcDbEditor\State\prompt || (c.nc_app_graphics = 0 && State\reader = side\get(State\side) && State\editable && NcIde\State\owner = 0)
+                if: c.nc_app_graphics = 0 && State\reader = side\get(State\side) && State\editable && NcIde\State\owner = 0 && NcDbEditor\State\prompt = 0
                     NcDbEditor.toolbar\draw(-1 0)
                 i :int 0
                 while: i < 2
@@ -3661,7 +3665,11 @@ NcWindow:
             else:
                 if: console\paint()
                     return: 0
+            if: NcMore.screen\paint()
+                return: 1
             if: State\inputMode = 14
+                if: NcDialog.screen\paint()
+                    return: 1
                 return: sshDialog\draw(w h)
             if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
@@ -3684,8 +3692,8 @@ NcWindow:
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())
                 NcConsole\cursor\finish(-1 0)
                 return: 1
-            if: State\phase > 0
-                return: operation\paint()
+            if: NcDialog.screen\paint()
+                return: 1
             if: State\note != 0
                 NcConsole\line\put(prompt 0 w 4 State\note)
             if: State\popup = 0 && State\inputMode = 0 && NcSessions\job\remote(State\active) != 0
@@ -3746,7 +3754,12 @@ NcWindow:
                         NcConsole\Screen\large := 1 - NcConsole\Screen\large
                     else:
                         if: c.strcmp(key "ABOUT") = 0
-                            count := 0
+                            page :@Page (cast: (@Page) State\overlay)
+                            page\top := 0
+                            State\popup := 0
+                            State\shown := 1
+                            NcDialog\State\about := 1
+                            return: 1
                         else:
                             if: c.strcmp(key "RESET") != 0
                                 return: 0
@@ -3765,8 +3778,7 @@ NcWindow:
             if: message = 0
                 c.snprintf(State\details 1024U "Команда %s недоступна в этом окне" key)
                 message := State\details
-            State\note := message
-            return: 1
+            return: NcDialog.message\open(message)
     support:
         key :@char
         return: @char
@@ -3845,7 +3857,6 @@ NcWindow:
         p :@Page
         return: int
         paint:
-            NcConsole\line\put(p\y p\x p\w 1 "LMX Commander · About")
             text :@char c.strdup(c.lmx_about)
             if: text = 0
                 NcConsole\line\put(p\y + 1 p\x p\w 5 "Out of memory    Esc")
@@ -3857,7 +3868,7 @@ NcWindow:
                 p\top := 0
             licenseRows\layout(p text 1)
             c.free(text)
-            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Esc Back   PgUp/PgDn   Home/End   ↑/↓ Scroll")
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "PgUp/PgDn   Home/End   ↑/↓ Scroll")
             return: 1
     aboutKey:
         p :@Page
@@ -3887,8 +3898,6 @@ NcWindow:
         p :@Page
         return: int
         paint:
-            if: c.strcmp(p\caption "ABOUT") = 0
-                return: about\paint(p)
             isFont :int c.strcmp(p\caption "FONT") = 0
             title :@char "Оформление"
             if: isFont
@@ -3970,8 +3979,6 @@ NcWindow:
             if: k = 27
                 State\popup := 0
                 return: 1
-            if: State\popup = 2 && c.strcmp(p\caption "ABOUT") = 0 && ((k >= 1101 && k <= 1106) || k = 1203 || k = 1204)
-                return: aboutKey\scroll(p k)
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
             if: k = 1203 || k = 1204
@@ -4112,7 +4119,7 @@ NcWindow:
                 return: directory\change(p "/")
             if: c.strcmp(key "REFRESH") = 0
                 return: listing\refresh(p)
-            if: c.strcmp(key "F10") = 0
+            if: c.strcmp(key "Fα") = 0
                 if: sshKey\press(1521)
                     return: 1
                 State\quit := 1
@@ -4183,6 +4190,8 @@ NcWindow:
                         return: NcTable.mouse\select(p x y)
                     if: p\database != 0
                         return: NcDatabase.mouse\select(p x y)
+                    if: p\mode = 17
+                        return: NcRights.key\press(p 1202)
                     if: p = State\reader || p\chat || p\mode = 13
                         return: 1
                     if: p\mode = 4 && y = p\y + p\h - 1
@@ -4196,6 +4205,8 @@ NcWindow:
                     if: n >= p\top && n < p\count && y < p\y + p\h - 1
                         same :int n = p\focus
                         p\focus := n
+                        if: NcColumns.action\hit(p x)
+                            return: NcMore.row\open(p)
                         if: p\mode = 15
                             return: 1
                         if: p\mode = 0 && p\menu = 0 && NcDirectory\info\folder(p\folder n) = 0
@@ -4217,6 +4228,14 @@ NcWindow:
         k :int
         return: int
         press:
+            # Soft keys must use the same focus, menus and modal routing as hardware keys.
+            soft :int k >= 1600 && k < 1712
+            if: soft
+                k := NcKeyPanel.route\input(k)
+                if: k = 0
+                    return: 1
+            if: NcDialog.event\press(k) || NcMore.event\press(k)
+                return: 1
             if: NcDesk.sizing\handle(k)
                 return: 1
             if: k >= 1210 && k <= 1214
@@ -4228,7 +4247,8 @@ NcWindow:
             NcStudio.focus\bind(side\get(State\side))
             if: k = 0
                 return: 1
-            k := NcKeyPanel\route\input(k)
+            if: soft = 0
+                k := NcKeyPanel\route\input(k)
             if: sshKey\press(k)
                 return: 1
             k := NcClip.event\press(NcDesk.pane\current() k)
@@ -4261,7 +4281,7 @@ NcWindow:
                     if: NcPair\State\kind = 10 && NcPdfUi.session\guard()
                         return: 1
                     NcPair.session\close()
-                if: k = 1421 && State\reader != 0 && State\reader = side\get(State\side) && NcIde\State\owner = 0 && NcDbEditor\State\memory = 0
+                if: k = 1413 && State\reader != 0 && State\reader = side\get(State\side) && NcIde\State\owner = 0 && NcDbEditor\State\memory = 0
                     return: NcPair.start\open(side\get(State\side) 8)
             if: k >= 0 && k != 1201 && NcDbEditor\State\prompt
                 return: editing\press(k)
@@ -4316,6 +4336,8 @@ NcWindow:
                     return: NcTable.keys\press(current peer k)
                 if: current\database != 0
                     return: NcDatabase.keys\press(current peer k)
+                if: current\mode = 17 && k != 1202 && State\line[0] = 0 && NcRights.key\press(current k)
+                    return: 1
                 if: (peer\database != 0 || peer\tables != 0) && current\chat = 0 && k = 1397
                     State\note := "Close the opposite panel first"
                     return: 1
@@ -4389,6 +4411,15 @@ NcWindow:
                             reviewed :int manuscript\review()
                             c.strcpy(State\target to)
                         c.strcpy(State\line "")
+                        return: 1
+                    if: typed = 15 || typed = 16
+                        if: State\line[0] = 0 || c.strchr(State\line '/') != 0 || c.strchr(State\line 92) != 0 || c.strcmp(State\line ".") = 0 || c.strcmp(State\line "..") = 0
+                            return: NcDialog.message\open("Введите имя без пути.")
+                        leaf :@char NcDirectory.row\name(owner\folder owner\focus)
+                        source :@char NcDirectory.child\join(owner\folder leaf)
+                        target :@char NcDirectory.child\join(owner\folder State\line)
+                        proposal\offer((6 - (typed = 16)) source target 0)
+                        State\line[0] := 0
                         return: 1
                     if: typed = 7
                         created :int proposal\offer(7 "" NcDirectory\child\join(owner\folder State\line) 0)
@@ -4465,6 +4496,8 @@ NcWindow:
                 return: child\forward(k)
             if: c.strlen(State\line) > 0U && (k = 1105 || k = 1106 || k = 1107 || k = 1108 || k = 1110)
                 return: commandLine\edit(k)
+            if: p\mode = 1 && State\shown && (k = 1005 || k = 18)
+                return: NcTask.list\refresh(p)
             if: p\mode = 1 && State\shown && k = 1110
                 return: terminals\remove(p)
             if: k = 4
@@ -4501,6 +4534,8 @@ NcWindow:
                     return: 1
                 if: p\backToTerms
                     return: terminals\show(p)
+                if: p\mode = 1
+                    return: NcOpen.page\back(p)
                 if: NcFileList.links\here(p)
                     return: NcDesk.apps\back(p)
                 return: listing\close(p)
@@ -4599,8 +4634,10 @@ NcWindow:
             Names\previous := @previous[0]
             src :[8192]char
             dst :[8192]char
-            filename :[8192]char
-            State\filename := @filename[0]
+            State\filename := (cast: (@char) c.calloc(8192U 1U))
+            if: State\filename = 0
+                NcConsole\device\leave()
+                return: 4
             details :[1024]char
             State\details := @details[0]
             State\source := @src[0]
@@ -4689,7 +4726,7 @@ NcWindow:
                     dirty := event\press(k)
                     # Keyboard, mouse, reader and confirmation dialogs may
                     # all request exit. Check both sheets at one boundary.
-                    if: State\quit && (NcStudio.exit\guard() || NcTable.exit\guard(k))
+                    if: State\quit && (NcStudio.exit\guard() || NcTable.exit\guard(k) || NcOpen.list\guard())
                         State\quit := 0
                         dirty := 1
                     if: NcSessions\job\remote(State\active) = 0 && State\inputMode != 14
@@ -4760,6 +4797,7 @@ NcWindow:
                     dirty := 1
                 if: NcStudio.panel\tick(left) || NcStudio.panel\tick(right)
                     dirty := 1
+                NcOpen.list\tick()
                 if: NcIde\runner\pump()
                     dirty := 1
                 if: playback\tick()
@@ -4794,6 +4832,9 @@ NcWindow:
             NcPair.session\close()
             NcKeyPanel\control\close()
             NcStudio.focus\bind(0)
+            NcMore.screen\close()
+            NcRights.secrets\close()
+            NcOpen.list\close()
             NcStudio.sheet\release(side\get(0))
             NcStudio.sheet\release(side\get(1))
             while: NcIde\State\owner != 0
@@ -4828,6 +4869,7 @@ NcWindow:
                     c.free(logRows[k])
                     k += 1
                 c.free(logRows)
+            c.free(State\filename)
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
             NcConsole\device\leave()

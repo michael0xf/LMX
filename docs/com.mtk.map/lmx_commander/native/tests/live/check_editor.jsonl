@@ -24,7 +24,7 @@
 ["root",{"op":"snapshot","path":"0.0"},{"ok":true,"revision":2,"cells":["a :int 18","b :int 29"]}]
 ["alice","F2","Draft kept"]
 ["alice","F5",["Overlapping","b :int 27"]]
-["alice","F10","Discard draft?   Y Quit"]
+["alice","Fα",["Discard draft?","Y Quit","Esc Cancel"]]
 ["alice","Escape",["Overlapping","b :int 27"]]
 ["alice","Escape","Discard draft?"]
 ["alice","=y","Draft closed"]

@@ -16,6 +16,10 @@ typedef struct {
     DWORD io_error;
 } NcWinProcess;
 static NcWinProcess nc_processes[19];
+static int nc_child_pid(int slot) {
+    if (slot < 1 || slot > 18 || !nc_processes[slot].process) return 0;
+    return (int)GetProcessId(nc_processes[slot].process);
+}
 
 typedef struct { STARTUPINFOW si; void *attributes; } NcWinStartup;
 typedef BOOL (WINAPI *NcAttrInit)(void *, DWORD, DWORD, SIZE_T *);

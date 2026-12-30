@@ -28,7 +28,7 @@ typedef struct {
     void (*work)(void *);
     void *job;
     LmxRow *rows;
-    int count, table, cols, readonly;
+    int count, table, cols, readonly, root;
     sqlite3_int64 changes, data_version;
     char *command;
     char **names;
@@ -52,4 +52,7 @@ void lmdb_destroy(LmxPage *p);
 int lmdb_parse(LmxCell *out, int storage, char *text);
 char *lmdb_dup(const char *s);
 void lmdb_erase(char *s);
+/* 0 ordinary write, 1 read, 2 system write. */
+int lmdb_statement_access(sqlite3 *db,const char *text);
+int lmdb_system_database(sqlite3 *db);
 #endif

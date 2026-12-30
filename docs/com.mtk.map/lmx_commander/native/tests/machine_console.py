@@ -25,6 +25,7 @@ def win_env(root, config):
 # KEY_EVENT_RECORD fields used by Commander. Text arrives as Unicode,
 # independently of the user's keyboard layout. Alt is LEFT_ALT_PRESSED.
 _KEYS = {
+    '\033[21;2~': (0x79, 16, 0),
     PLACES: (0x71, 2, 0), OWNER: (0x23, 0, 0), '\033[H': (0x24, 0, 0),
     '\033[1;5H': (0x24, 8, 0), '\033[1;5F': (0x23, 8, 0), '\x06': (0x46, 8, 6),
     '\033[B': (0x28, 0, 0), '\t': (9, 0, 9), ENTER: (13, 0, 13),
@@ -33,7 +34,7 @@ _KEYS = {
     '\032': (0x5A, 8, 26), '\031': (0x59, 8, 25),
     '\033[2~': (0x2D, 0, 0), '\025': (0x55, 8, 21),
 }
-for index, suffix in enumerate(('OQ', 'OR', 'OS', '[15~', '[17~', '[18~', '[19~', '[20~', '[21~')):
+for index, suffix in enumerate(('OQ', 'OR', 'OS', '[15~', '[17~', '[18~', '[19~', '[20~', '[21~', '[23~', '[24~')):
     _KEYS['\033' + suffix] = (0x71 + index, 0, 0)
 for letter in 'vdqpn':
     _KEYS['\033' + letter] = (ord(letter.upper()), 2, ord(letter))

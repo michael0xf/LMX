@@ -7,6 +7,11 @@
 #include <sqlite3.h>
 #include <vterm.h>
 #include <time.h>
+#include <errno.h>
+#include <sys/stat.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 /* Lifetime of all buffers passed to nonblocking library calls is the job's,
    never the event's. Database rows contain only public connection settings. */
@@ -66,7 +71,7 @@ static void nc_ssh_secret(NcSsh *s,int k,const char *text) {
 
 /* One SQLite statement per change. Never overwrite an existing pin,
    including when another window saves a different one during confirmation. */
-static int nc_ssh_store(int op,int row,NcProfile *p,NcSsh *s) {
+static int nc_ssh_store_op(int op,int row,NcProfile *p,NcSsh *s,int approved) {
     static const char *sql[]={
         "SELECT count(*) FROM profile",
         "SELECT name,address,keypath FROM profile ORDER BY name LIMIT 1 OFFSET ?1",
@@ -78,21 +83,34 @@ static int nc_ssh_store(int op,int row,NcProfile *p,NcSsh *s) {
         "DELETE FROM trusted WHERE endpoint=?1 AND hash=?2",
         "SELECT hash FROM trusted WHERE endpoint=?1"
     };
+    int create=op==2 || op==6;
+    int change=create || op==3 || op==7;
+    if (op<0 || op>8 || change!=approved) return -1;
 #ifdef _WIN32
-    const char *home=getenv("USERPROFILE");
-    if (!home || !*home || (home[1]!=':' && home[0]!='\\')) return -1;
+    WCHAR full[4096];
+    char path[4096];
+    DWORD n=GetEnvironmentVariableW(L"USERPROFILE",full,4096);
+    if (!n || n+sizeof(L"\\.lmx-ssh.sqlite3")/sizeof(WCHAR)>4096 || full[1]!=':') return -1;
+    wcscpy(full+n,L"\\.lmx-ssh.sqlite3");
+    if (!change && GetFileAttributesW(full)==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND) return 0;
+    if (!WideCharToMultiByte(CP_UTF8,0,full,-1,path,sizeof path,NULL,NULL)) return -1;
 #else
     const char *home=getenv("HOME");
-    if (!home || home[0]!='/') return -1;
-#endif
     char path[4096];
+    if (!home || home[0]!='/') return -1;
     int n=snprintf(path,sizeof path,"%s/.lmx-ssh.sqlite3",home);
-    if (n<1 || n>=(int)sizeof path || op<0 || op>8) return -1;
+    if (n<1 || n>=(int)sizeof path) return -1;
+    struct stat info;
+    if (!change && lstat(path,&info)<0 && errno==ENOENT) return 0;
+#endif
     sqlite3 *db=NULL;
     sqlite3_stmt *q=NULL;
     int result=-1;
-    if (sqlite3_open_v2(path,&db,SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE|SQLITE_OPEN_NOFOLLOW,NULL)!=SQLITE_OK) goto done;
-    if (sqlite3_exec(db,"PRAGMA trusted_schema=OFF;"
+    int flags=change?SQLITE_OPEN_READWRITE:SQLITE_OPEN_READONLY;
+    if (create) flags|=SQLITE_OPEN_CREATE;
+    if (sqlite3_open_v2(path,&db,flags|SQLITE_OPEN_NOFOLLOW,NULL)!=SQLITE_OK) goto done;
+    if (sqlite3_exec(db,"PRAGMA trusted_schema=OFF",NULL,NULL,NULL)!=SQLITE_OK) goto done;
+    if (create && sqlite3_exec(db,
         "CREATE TABLE IF NOT EXISTS profile(name TEXT PRIMARY KEY,address TEXT NOT NULL,keypath TEXT NOT NULL);"
         "CREATE TABLE IF NOT EXISTS trusted(endpoint TEXT PRIMARY KEY,hash TEXT NOT NULL);",NULL,NULL,NULL)!=SQLITE_OK) goto done;
     if (sqlite3_prepare_v2(db,sql[op],-1,&q,NULL)!=SQLITE_OK) goto done;
@@ -129,6 +147,15 @@ done:
     sqlite3_finalize(q);
     sqlite3_close(db);
     return result;
+}
+
+/* Reads never create files or tables. A write is dispatched only from
+ * a successful root confirmation for that individual profile or host. */
+static int nc_ssh_store(int op,int row,NcProfile *p,NcSsh *s) {
+    return nc_ssh_store_op(op,row,p,s,0);
+}
+static int nc_ssh_store_root(int op,NcProfile *p,NcSsh *s) {
+    return nc_ssh_store_op(op,0,p,s,1);
 }
 
 /* libvterm supplies cells before a normal screen scroll. Keep UTF-8 text

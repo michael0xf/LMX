@@ -126,13 +126,13 @@ NcDesk:
             shown :int visible()
             if: shown = 0
                 State\dragging := 0
-                if: State\focus = 27
+                if: State\focus = 28
                     State\focus := 0
-            c.nc_panel_grip(shown (State\focus = 27) State\dragging)
+            c.nc_panel_grip(shown (State\focus = 28) State\dragging)
             if: c.nc_app_graphics || shown = 0 || c.nc_plain
                 return: 0
             ink :int 1
-            if: State\dragging || State\focus = 27
+            if: State\dragging || State\focus = 28
                 ink := 4
             if: NcWindow\State\stacked
                 NcConsole.line\put(State\edge + 2 0 State\cols 1 "")
@@ -188,7 +188,7 @@ NcDesk:
                 if: State\focus = 0 && NcWindow\State\line[0] = 0 && NcWindow\State\popup = 0 && p\mode = 0 && p\menu = 0 && p\tables = 0 && p\database = 0 && p\terminalId = 0 && p\chat = 0 && p != NcWindow\State\reader && NcPair\State\kind = 0 && p != NcChild\State\graphic
                     proportion\move(State\edge + 1 - 2 * (k = 1215 || k = 1217))
                     return: 1
-            if: State\focus = 27
+            if: State\focus = 28
                 if: k = 13 || k = 1105
                     proportion\restore(5000)
                     return: 1
@@ -228,30 +228,30 @@ NcDesk:
         p :@NcWindow.Page
         return: int
         enabled:
-            return: p\h >= 3 && (p\menu != 0 || p\mode = 15 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10)
+            if: p\h < 3
+                return: 0
+            if: p = NcWindow\Names\list || (p = NcWindow\State\overlay && NcWindow\State\results)
+                return: 1
+            if: p\menu != 0 || p\mode = 15 || p\mode = 5 || (p\mode >= 7 && p\mode <= 12) || p\mode = 1 || p\mode = 2 || p\mode = 4
+                return: 1
+            return: p\mode = 0 && p\folder != 0 && p\database = 0 && p\tables = 0 && p\chat = 0 && p\terminalId = 0 && NcFileList.view\enabled(p) = 0
         columns:
-            return: 1 + (p\w >= 24)
+            return: NcColumns.layout\columns(p\w (p\h - 2) p\count)
         width:
-            w :int (p\w + 1) / columns() - 1
+            w :int NcColumns.layout\width(p\w (p\h - 2) p\count)
             if: w > 1024
                 w := 1024
             return: w
         rows:
-            if: p\menu != 0 && columns() = 2 && p\count > 1 && p\count <= capacity()
-                return: (p\count + 1) / 2
-            return: p\h - 2
+            return: NcColumns.layout\rows(p\w (p\h - 2) p\count)
         capacity:
-            return: (p\h - 2) * columns()
+            return: NcColumns.layout\capacity(p\w (p\h - 2) p\count)
         draw:
             lines :int rows()
             w :int width()
             buf :[4128]char
             i :int 0
-            if: columns() = 2
-                while: i < p\h - 2
-                    NcConsole\line\put(p\y + i + 1 p\x + w 1 40 "│")
-                    i += 1
-                i := 0
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
             while: i < lines * columns()
                 x :int p\x + (i / lines) * (w + 1)
                 y :int p\y + 1 + i % lines
@@ -263,7 +263,7 @@ NcDesk:
                         NcConsole\line\put(y x w role @buf[0])
                     else:
                         NcWindow\representation\paint(p at @buf[0])
-                        NcFileList.menu\draw(p at x y w role @buf[0])
+                        NcColumns.entry\draw(p i role @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d" (p\focus + (p\count > 0)) p\count)
             if: p\mode = 8
@@ -272,7 +272,11 @@ NcDesk:
                 c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" NcWindow\Pad\count)
             if: p\mode = 5
                 c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Esc Back" CmdMarks\list\count(p = NcWindow\State\right))
-            NcConsole\line\put(p\y + p\h - 1 p\x p\w 40 @buf[0])
+            # In text terminals long command names cannot use a smaller
+            # font. Give the current choice the full width of the footer.
+            if: p\menu != 0 && p\focus >= 0 && p\focus < p\count
+                NcWindow.representation\paint(p p\focus @buf[0])
+            NcColumns.item\draw(p\x (p\y + p\h - 1) p\w 40 @buf[0])
             return: 1
     hit:
         p :@NcWindow.Page
@@ -280,12 +284,10 @@ NcDesk:
         y :int
         return: int
         index:
-            col :int (x - p\x) / (grid\width(p) + 1)
-            if: x < p\x || col >= grid\columns(p) || (x - p\x) % (grid\width(p) + 1) = grid\width(p) || y <= p\y || y >= p\y + p\h - 1
+            pos :int NcColumns.hit\index(p\w (p\h - 2) p\count (x - p\x) (y - p\y - 1))
+            if: pos < 0 || p\top + pos >= p\count
                 return: -1
-            if: y > p\y + grid\rows(p)
-                return: -1
-            return: p\top + y - p\y - 1 + col * grid\rows(p)
+            return: p\top + pos
     # The action key is shared by drawing, keyboard activation and pointer hits.
     tool:
         p :@NcWindow.Page
@@ -296,6 +298,12 @@ NcDesk:
                 return: 0
             return: p\toolKeys[i]
         candidate:
+            if: p\mode = 17
+                return: NcRights.tool\key(p i)
+            if: NcWindow.sshToolbar\active(p)
+                return: NcWindow.sshAction\key(i)
+            if: NcDatabase.toolbar\active(p)
+                return: NcDatabase.tool\key(p i)
             if: p = NcWindow\State\overlay && NcWindow\State\popup = 2
                 return: 27
             if: p = NcIde\State\owner
@@ -353,6 +361,20 @@ NcDesk:
         return: @char
         text:
             k :int tool\key(p i)
+            if: p\mode = 17
+                return: NcRights.caption\text(k)
+            if: NcWindow.sshToolbar\active(p)
+                if: k = 1006
+                    return: "F6 Узлы"
+                if: k = 1110
+                    return: "Del Забыть"
+                if: k = 13
+                    return: "Enter Подключить"
+                if: k = 1002
+                    return: "F2 Сохранить"
+                return: NcDatabase.caption\text(p k)
+            if: NcDatabase.toolbar\active(p)
+                return: NcDatabase.caption\text(p k)
             if: p = NcIde\State\owner && k >= 1001 && k <= 1010
                 return: NcIde.button\labelAt(k - 1001)
             if: p\mode = 4
@@ -441,7 +463,11 @@ NcDesk:
             p\padY := 0
             if: p\h < 8 || p\w < 12 || (NcKeyPanel\State\page = p && p\mode != 14)
                 return: 0
-            if: NcChild.pair\hosted(p) || (p\chat = 0 && (p\database != 0 || p\tables != 0))
+            ssh :int NcWindow.sshToolbar\active(p)
+            connections :int ssh || NcDatabase.toolbar\active(p)
+            if: p\database != 0 && (p\dbMode = 3 || p\dbMode = 7) && p = pane\current()
+                return: 1
+            if: connections = 0 && (NcChild.pair\hosted(p) || (p\chat = 0 && (p\database != 0 || p\tables != 0)))
                 if: c.nc_app_graphics
                     p\toolRows := 2
                     p\h -= 2
@@ -460,7 +486,11 @@ NcDesk:
                 p\toolCount := 3 + NcWindow\State\editable
                 if: NcIde\State\owner != 0
                     p\toolCount := 10
-            if: c.nc_app_graphics = 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\results || NcIde\State\prompt || NcDbEditor\State\prompt
+            if: connections || p\mode = 17
+                p\toolCount := 6
+                if: connections && ssh = 0 && c.lmnav_level(p\database) = 2
+                    p\toolCount := 10
+            if: (c.nc_app_graphics = 0 && p\mode != 17) || NcWindow\State\phase || (NcWindow\State\inputMode && ssh = 0) || NcWindow\State\results || NcIde\State\prompt || NcDbEditor\State\prompt
                 p\toolCount := 0
             if: p\toolCount && p\toolKeys = 0
                 p\toolKeys := (cast: (@int) c.calloc(10U sizeof(int)))
@@ -481,6 +511,10 @@ NcDesk:
                 State\focus := 0
             if: p\toolCount
                 cols :int p\w / 9
+                if: connections || p\mode = 17
+                    cols := p\w / 24
+                    if: cols < 1
+                        cols := 1
                 p\toolRows := (p\toolCount + cols - 1) / cols
                 if: p\toolRows > p\h - 7
                     p\toolRows := p\h - 7
@@ -513,6 +547,9 @@ NcDesk:
         allows:
             if: bottom = 0
                 return: 1
+            owner :@NcWindow.Page pane\current()
+            if: owner != 0 && owner\mode = 17
+                return: i = 9
             if: c.nc_app_graphics = 0
                 if: NcIde\State\owner != 0 && NcIde\State\owner = pane\current()
                     return: NcIde.action\available(i)
@@ -534,13 +571,15 @@ NcDesk:
         selected:
             p :@NcWindow.Page pane\current()
             if: bottom = 0 && i = 3
-                return: NcFileList.links\here(p)
+                return: NcFileList.links\here(p) && NcOpen.page\active(p) = 0
+            if: bottom = 0 && i = 4
+                return: p\mode = 1
             if: bottom || p\menu = 0 || NcWindow\State\popup > 1
                 return: 0
             item :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
             key :@char NcWindow.literal\read(item "key")
-            if: i = 0 || i = 5
-                if: NcWindow\State\side != (i = 5)
+            if: i = 0 || i = 6
+                if: NcWindow\State\side != (i = 6)
                     return: 0
                 key := "SIDE"
             return: p\menu = NcWindow.data\payload(NcWindow\State\menus key)
@@ -559,19 +598,25 @@ NcDesk:
                     if: i = 3
                         apps\back(pane\current())
                     else:
-                        NcWindow.listing\close(pane\current())
+                        if: i = 4
+                            NcOpen.page\back(pane\current())
+                        else:
+                            NcWindow.listing\close(pane\current())
             if: same
                 return: 0
             row :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
             key :@char NcWindow.literal\read(row "key")
-            if: i = 0 || i = 5
-                NcWindow\State\side := i = 5
+            if: i = 0 || i = 6
+                NcWindow\State\side := i = 6
             p :@NcWindow.Page pane\current()
+            if: i = 4
+                NcWindow.terminals\show(p)
+                return: 0
             if: i = 3
                 NcWindow.provider\applications(p)
                 return: 0
             if: p = NcWindow\State\reader || p\mode >= 3 || p\tables != 0 || p\database != 0 || p\chat || p\terminalId != 0
-                if: i = 0 || i = 5
+                if: i = 0 || i = 6
                     key := "SIDE"
                 NcWindow.shared\open(key)
                 return: 0
@@ -594,9 +639,9 @@ NcDesk:
                 return: (p\navMask & (1 << (id - 13))) != 0
             if: NcWindow\State\full || NcWindow\State\popup >= 3
                 return: 0
-            if: id = 27
+            if: id = 28
                 return: divider\visible()
-            return: id <= 26 || (id >= 30 && id <= 39 && bar\allows(1 (id - 30))) || (id = 50 && NcWindow\State\popup = 0)
+            return: id <= 27 || (id >= 30 && id <= 39 && bar\allows(1 (id - 30))) || (id = 50 && NcWindow\State\popup = 0)
         activate:
             if: id >= 51
                 pos :@int p\actionPositions
@@ -614,7 +659,7 @@ NcDesk:
                 NcConsole\Screen\mouseX := p\x + p\w / 2
                 NcConsole\Screen\mouseY := p\y
                 return: 1540 + id - 12
-            if: id <= 26
+            if: id <= 27
                 return: bar\activate(0 id - 21)
             if: id <= 39
                 return: bar\activate(1 id - 30)
@@ -647,9 +692,6 @@ NcDesk:
                         id := 1
                 else:
                     if: (direction > 0 && id = 50) || (direction < 0 && id = 0)
-                        if: NcWindow\State\full = 0 && NcWindow\State\popup = 0
-                            focus\select(1 - NcWindow\State\side)
-                            p := pane\current()
                         id := 50 * (direction < 0)
                     else:
                         id += direction
@@ -736,14 +778,17 @@ NcDesk:
                     return: 0
             if: k = 1533 || k = 1534
                 return: 13
-            if: k = 1511
-                NcWindow\State\popup := 0
-                NcWindow\State\full := 0
-                if: NcPair\State\kind && c.nc_app_graphics = 0
-                    return: 9
-                return: focus\select(1 - NcWindow\State\side)
-            if: c.nc_app_graphics && (k = 9 || k = 1111)
-                return: tab\step(p 1 - 2 * (k = 1111))
+            if: k = 1511 || k = 1512 || k = 9 || k = 1111
+                if: (k = 9 || k = 1111) && NcWindow\State\popup = 0
+                    if: p\mode = 6 && NcEmbed.owner\active(p\sample)
+                        return: k
+                    if: NcPair\State\kind && (c.nc_app_graphics = 0 || (NcWindow\State\full && NcChild.pair\hosted(p)))
+                        return: 9
+                    if: NcWindow\State\full = 0
+                        if: p\tables != 0 && p\chat = 0
+                            return: 9
+                        return: focus\select(1 - NcWindow\State\side)
+                return: tab\step(p 1 - 2 * (k = 1111 || k = 1512))
             if: State\focus = 50
                 if: k = 2000 || k = 8 || k = 1107 || k = 1108 || k = 1105 || k = 1106 || k = 1110
                     NcWindow.commandLine\edit(k)
@@ -756,13 +801,17 @@ NcDesk:
             State\focus := 0
             if: id > 0 && id != 50 && k = 13 && target\exists(p id)
                 result :int target\activate(p id)
-                if: id >= 21 && id <= 26 && bar\selected(0 (id - 21))
+                if: id >= 21 && id <= 27 && bar\selected(0 (id - 21))
                     State\focus := id
                 return: result
-            if: k = 1421 && NcWindow\State\popup = 0 && p != NcWindow\State\reader
+            if: k = 1416 && NcWindow\State\popup = 0
+                return: bar\activate(0 4)
+            if: k = 1421 && NcWindow\State\popup = 0
                 return: bar\activate(0 3)
             if: (k = 1107 || k = 1108) && grid\enabled(p) && grid\columns(p) = 2 && NcWindow\State\line[0] = 0
-                p\focus += grid\rows(p) * (1 - 2 * (k = 1107))
+                if: p\mode = 4 && CommanderTools.rows\current(p\provider) >= 0
+                    return: k
+                p\focus := NcColumns.pick\move(p\w (p\h - 2) p\count p\focus k)
                 NcWindow.shift\move(p 9)
                 return: 0
             if: p\mode = 15 && (k = 13 || k = 1109) && NcWindow\State\line[0] = 0
@@ -774,6 +823,8 @@ NcDesk:
         p :@NcWindow.Page
         return: int
         back:
+            if: p\returnId
+                return: NcOpen.page\back(p)
             pos :int p\appOrigin
             p\appOrigin := -1
             if: pos >= 0 && pos < p\trailAt

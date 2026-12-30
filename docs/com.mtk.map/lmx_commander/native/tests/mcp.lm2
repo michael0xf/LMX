@@ -77,7 +77,7 @@ CommanderMcp:
                 return: 1
             ok :int scenario\run(@root[0] port readKey writeKey sdl)
             if: ok && sdl
-                ok := CheckSdl.event\send("F10")
+                ok := CheckSdl.event\send("Fα")
             if: ok = 0
                 PseudoTerminal.failure\report("Commander MCP failed" "HTTP, local channel or keyboard")
             return: check.terminal\close()

@@ -187,7 +187,7 @@ static char *selection(LmxPage *p)
     int rc, order = 0, keys = 0, index;
     if (!q->depth)
         return sqlite3_mprintf("SELECT name AS Object FROM main.sqlite_schema "
-            "WHERE type IN ('table','view') AND name NOT GLOB 'sqlite_*' ORDER BY name");
+            "WHERE type IN ('table','view') ORDER BY name");
     p->table = 1;
     rc = sqlite3_prepare_v2(db, "SELECT name,pk FROM pragma_table_xinfo(?1,'main') "
                             "WHERE hidden<>1 ORDER BY cid", -1, &meta, NULL);
@@ -309,21 +309,76 @@ static int cancelled(void *request) { return exchange(request, 0) < 0; }
 
 /* Prepare exactly one editor statement. Deny transaction/session controls
  * even at prepare time; they belong to the connection, not the draft. */
+/* Resolve the actual SQLite connection. A second profile name, an alias
+ * or a new path must not turn the same catalogue into a user database. */
+int lmdb_system_database(sqlite3 *db)
+{
+    if (!db) return 0;
+    const char *path=sqlite3_db_filename(db,"main");
+    if (!path) return 1;
+    const char *name=path;
+    for (const char *p=path;*p;p++) if (*p=='/' || *p=='\\') name=p+1;
+    if (!sqlite3_stricmp(name,".lmx-ssh.sqlite3") || !sqlite3_stricmp(name,"rights.sqlite3") ||
+        !sqlite3_stricmp(name,"lmx_commander.sqlite") || !sqlite3_stricmp(name,"build.sqlite") ||
+        !sqlite3_stricmp(name,"lmx.sqlite") || !sqlite3_strnicmp(name,"kernel-window-",14) ||
+        !sqlite3_strnicmp(name,"kernel-terminal-",16)) return 1;
+    sqlite3_stmt *meta=NULL;
+    int system=1;
+    if (sqlite3_prepare_v2(db,
+        "SELECT (SELECT application_id FROM pragma_application_id)=0x4c4d5844 OR "
+        "count(*) FILTER (WHERE name='lmx_rights')>0 OR "
+        "count(*) FILTER (WHERE name IN ('kernel_call','walk_recipe'))=2 OR "
+        "count(*) FILTER (WHERE name IN ('profile','trusted'))=2 FROM main.sqlite_schema WHERE type='table'",
+        -1,&meta,NULL)==SQLITE_OK && sqlite3_step(meta)==SQLITE_ROW)
+        system=sqlite3_column_int(meta,0)!=0;
+    sqlite3_finalize(meta);
+    return system;
+}
+typedef struct { int readonly, system, approved; } LmxStatementAccess;
 static int allow_statement(void *raw, int code, const char *arg, const char *other,
                            const char *schema, const char *cause)
 {
-    int readonly = *(int *)raw;
-    (void)arg; (void)other; (void)schema; (void)cause;
+    LmxStatementAccess *access=raw;
+    (void)schema; (void)cause;
     switch (code) {
     case SQLITE_SELECT: case SQLITE_READ: case SQLITE_FUNCTION: case SQLITE_RECURSIVE:
         return SQLITE_OK;
+    case SQLITE_PRAGMA:
+        if (arg && (!sqlite3_stricmp(arg,"table_info") || !sqlite3_stricmp(arg,"table_xinfo") ||
+            !sqlite3_stricmp(arg,"table_list") || !sqlite3_stricmp(arg,"index_list") ||
+            !sqlite3_stricmp(arg,"index_info") || !sqlite3_stricmp(arg,"foreign_key_list") ||
+            (!other && (!sqlite3_stricmp(arg,"database_list") || !sqlite3_stricmp(arg,"user_version") ||
+                        !sqlite3_stricmp(arg,"application_id"))))) return SQLITE_OK;
+        return SQLITE_DENY;
     case SQLITE_UPDATE: case SQLITE_INSERT: case SQLITE_DELETE:
     case SQLITE_CREATE_TABLE: case SQLITE_CREATE_INDEX: case SQLITE_CREATE_VIEW:
     case SQLITE_DROP_TABLE: case SQLITE_DROP_INDEX: case SQLITE_DROP_VIEW:
     case SQLITE_ALTER_TABLE:
-        return readonly ? SQLITE_DENY : SQLITE_OK;
+        /* Normal DDL maintains sqlite_master internally. Direct edits of
+         * the schema are already blocked (writable_schema is forbidden).
+         * Explicit writes to sqlite_sequence, sqlite_stat1, etc. need root. */
+        if (arg && !sqlite3_strnicmp(arg,"sqlite_",7) &&
+            sqlite3_stricmp(arg,"sqlite_master") && sqlite3_stricmp(arg,"sqlite_temp_master"))
+            access->system=1;
+        return access->readonly || (access->system && !access->approved) ? SQLITE_DENY : SQLITE_OK;
     default: return SQLITE_DENY;
     }
+}
+
+/* Use SQLite's own classification, including comments and CTEs. Apply
+ * the same authorizer before preparing, including for PRAGMA statements. */
+int lmdb_statement_access(sqlite3 *db,const char *text)
+{
+    if (!db || !text) return 0;
+    LmxStatementAccess access={0,lmdb_system_database(db),1};
+    sqlite3_stmt *st=NULL;
+    int read=0;
+    if (sqlite3_set_authorizer(db,allow_statement,&access)!=SQLITE_OK) return 2;
+    if (sqlite3_prepare_v2(db,text,-1,&st,NULL)==SQLITE_OK && st)
+        read=sqlite3_stmt_readonly(st) || sqlite3_stmt_isexplain(st);
+    sqlite3_finalize(st);
+    sqlite3_set_authorizer(db,NULL,NULL);
+    return read?1:access.system?2:0;
 }
 
 static int editor_query(LmxPage *p)
@@ -338,7 +393,8 @@ static int editor_query(LmxPage *p)
             return fail(p, sqlite3_errmsg(db));
         transaction = 1;
     }
-    sqlite3_set_authorizer(db, allow_statement, &p->readonly);
+    LmxStatementAccess access={p->readonly,lmdb_system_database(db),p->root};
+    if (sqlite3_set_authorizer(db,allow_statement,&access)!=SQLITE_OK) goto failed;
     rc = sqlite3_prepare_v2(db, tail, -1, &st, &tail);
     if (rc != SQLITE_OK) goto failed;
     if (!st || sqlite3_bind_parameter_count(st) || (p->readonly && !sqlite3_stmt_readonly(st))) {

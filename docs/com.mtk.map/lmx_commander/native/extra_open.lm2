@@ -1,0 +1,240 @@
+include: "<port_batch.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Park the page itself, with its history, documents and pending work. The
+# existing terminal switcher exposes each parked page by a stable key.
+NcOpen:
+    import: @layout
+    State:
+        head :@ 0
+        serial :int 0
+        count :int 0
+    ---
+    page:
+        p :@NcWindow.Page
+        return: int
+        active:
+            if: p = 0
+                return: 0
+            if: p = NcPair\State\home || p = NcChild\State\graphic || p = NcWindow\State\reader || p\localReader || p\tables != 0 || p\database != 0 || p\chat
+                return: 1
+            return: p\mode = 3 || p\mode = 4 || p\mode = 6 || p\mode = 7 || p\mode = 8 || p\mode >= 13
+        isolate:
+            if: p\mode = 3 && p = NcWindow\State\reader && p\localReader = 0
+                if: NcStudio.sheet\prepare(p) = 0
+                    return: 0
+                NcStudio.scope\swap((cast: (@NcStudio.Local) p\studio))
+                p\localReader := 1
+            return: 1
+        back:
+            key :int p\returnId
+            p\returnId := 0
+            if: key && item\get(key) != 0
+                return: window\resume(key)
+            return: NcWindow.listing\close(p)
+        install:
+            if: NcWindow\State\side
+                NcWindow\State\right := p
+            else:
+                NcWindow\State\left := p
+            NcWindow\State\active := 0
+            NcWindow\State\shown := 1
+            NcWindow\State\popup := 0
+            NcDesk\State\focus := 0
+            NcPins\Store\children := -1
+            return: 1
+        park:
+            NcStudio.focus\bind(0)
+            if: isolate() = 0
+                return: 0
+            if: p = NcPair\State\home
+                p\pairKind := NcPair\State\kind
+                p\pairFull := NcPair\State\full
+                p\pairSide := NcChild\State\inputSide
+                NcPair\State\kind := 0
+                NcPair\State\home := 0
+                NcChild\State\inputSide := -1
+                c.nc_panel_zoom := 0
+                NcConsole\Screen\tool := 0
+            if: p\windowId = 0
+                State\serial += 1
+                p\windowId := -600000000 - State\serial
+            p\olderWindow := State\head
+            State\head := p
+            State\count += 1
+            return: 1
+        wake:
+            if: p\pairKind
+                NcPair\State\home := p
+                NcPair\State\kind := p\pairKind
+                NcPair\State\full := p\pairFull
+                NcChild\State\inputSide := p\pairSide
+                if: p\pairKind >= 10
+                    NcConsole\Screen\tool := p\pairKind
+                    c.nc_panel_zoom := p\pairKind
+                p\pairKind := 0
+            NcStudio.focus\bind(p)
+            if: p\mode = 14
+                NcKeyPanel.calculator\show(p)
+            return: 1
+        release:
+            NcStudio.sheet\release(p)
+            NcEmbed.owner\close(p\sample)
+            NcWindow.provider\close(p)
+            NcCalculator.panel\close(p)
+            c.free(p\lastRead)
+            NcTable.life\close(p)
+            NcDatabase.panel\close(p)
+            NcWindow.chat\release(p)
+            NcWindow.trailPage\release(p)
+            NcDirectory.handle\close(p\folder)
+            c.free(p\rootPath)
+            c.nm_drop((cast: (@c.NmDir) p\machine))
+            return: 1
+    host:
+        p :@NcWindow.Page
+        return: @NcWindow.Page
+        vacate:
+            p\terminalId := 0
+            NcWindow\State\active := 0
+            if: page\active(p) = 0
+                return: p
+            q :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow.scratchPage\make())
+            if: q = 0
+                return: 0
+            q\splitId := p\splitId
+            q\chatId := p\chatId
+            q\w := p\w
+            q\h := p\h
+            if: NcWindow.directory\change(q NcDirectory.location\base(p\folder)) = 0
+                if: NcWindow.directory\change(q NcDirectory.side\initial(NcWindow\State\side)) = 0
+                    return: 0
+            q\focus := p\saved
+            q\top := p\oldTop
+            NcWindow.shift\move(q 9)
+            if: page\park(p) = 0
+                page\release(q)
+                return: 0
+            q\returnId := p\windowId
+            page\install(q)
+            return: q
+    item:
+        id :int
+        return: @NcWindow.Page
+        get:
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\head)
+            while: p != 0
+                if: p\windowId = id
+                    return: p
+                p := (cast: (@NcWindow.Page) p\olderWindow)
+            return: 0
+    title:
+        p :@NcWindow.Page
+        return: @char
+        name:
+            if: p = 0
+                return: ""
+            if: p\pairKind || p = NcPair\State\home
+                if: p\openedTitle != 0
+                    return: p\openedTitle
+                return: "LMX"
+            if: p = NcChild\State\graphic
+                return: "Paint"
+            if: p\mode = 14
+                return: "Калькулятор"
+            if: p\mode = 16
+                return: "LMX Math"
+            if: p\mode = 3
+                if: p\localReader && NcStudio\State\bound != p
+                    s :@NcStudio.Local (cast: (@NcStudio.Local) p\studio)
+                    if: s\owner = p
+                        return: "LMX IDE"
+                    if: s\filename[0]
+                        return: s\filename
+                if: NcIde\State\owner = p
+                    return: "LMX IDE"
+                return: "Редактор"
+            if: p\tables != 0
+                return: "Таблицы"
+            if: p\database != 0
+                return: "Базы данных"
+            if: p\chat
+                return: "Чат"
+            if: p\mode = 15
+                return: NcDirectory.row\name(p\folder p\saved)
+            if: p\caption != 0
+                return: p\caption
+            return: "LMX Commander"
+    window:
+        id :int
+        return: int
+        resume:
+            p :@NcWindow.Page item\get(id)
+            if: p = 0
+                return: 1
+            if: p\pairKind && NcPair\State\home != 0
+                NcWindow\State\side := (NcPair\State\home = NcWindow\State\right)
+            old :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            NcStudio.focus\bind(0)
+            if: page\active(old)
+                if: page\park(old) = 0
+                    return: 1
+            else:
+                page\release(old)
+            if: State\head = p
+                State\head := p\olderWindow
+            else:
+                prev :@NcWindow.Page (cast: (@NcWindow.Page) State\head)
+                while: prev\olderWindow != p
+                    prev := (cast: (@NcWindow.Page) prev\olderWindow)
+                prev\olderWindow := p\olderWindow
+            p\olderWindow := 0
+            State\count -= 1
+            page\install(p)
+            return: page\wake(p)
+    list:
+        return: int
+        tick:
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\head)
+            while: p != 0
+                if: p\tables != 0
+                    NcTable.work\tick(p)
+                if: p\database != 0
+                    NcDatabase.panel\tick(p)
+                if: p\chatPending != 0
+                    NcWindow.chat\tick(p)
+                if: p\sample != 0
+                    NcEmbed.owner\pump(p\sample)
+                p := (cast: (@NcWindow.Page) p\olderWindow)
+            return: 1
+        guard:
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\head)
+            while: p != 0
+                dirty :int 0
+                if: p\studio != 0 && NcStudio.focus\bind(p)
+                    tab :@NcIde.Tab NcIde.tabs\current()
+                    dirty := CmdText.view\dirty() || (tab != 0 && tab\next != 0)
+                    if: p\mode = 14 && tab != 0 && tab\next = 0 && CmdText\State\source = 0 && NcIde\State\view != 5 && CmdText.progress\size() <= 65535
+                        dirty := 0
+                    NcStudio.focus\bind(0)
+                if: p\tables != 0
+                    s :@NcTable.Panel NcTable.page\get(p)
+                    if: s != 0 && (s\mode = 9 || s\mode = 19 || NcTable.book\dirty(NcTable.links\file(s)))
+                        dirty := 1
+                if: dirty || p\pairKind = 9 || p\pairKind = 10 || p\pairKind = 11 || p\pairKind = 12 || p = NcChild\State\graphic
+                    window\resume(p\windowId)
+                    NcWindow\State\note := "F2 Save   Esc Close"
+                    return: 1
+                p := (cast: (@NcWindow.Page) p\olderWindow)
+            return: 0
+        close:
+            while: State\head != 0
+                p :@NcWindow.Page (cast: (@NcWindow.Page) State\head)
+                State\head := p\olderWindow
+                if: p\pairKind
+                    page\wake(p)
+                    NcPair.session\close()
+                page\release(p)
+            State\count := 0
+            return: 1

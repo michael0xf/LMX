@@ -298,6 +298,10 @@ PseudoTerminal:
             col :int 0
             pad :int 0
             mid :int (Device\columns / 2)
+            # A centered dialog spans both panes. Padding at the panel
+            # boundary would insert spaces in the middle of a filename.
+            if: c.strstr(@raw[0] "║") != 0 || c.strstr(@raw[0] "╔") != 0 || c.strstr(@raw[0] "╚") != 0
+                mid := -1
             while: at < n
                 if: col = mid && Device\columns >= Device\rows * 2
                     while: pad > 0
@@ -469,13 +473,13 @@ PseudoTerminal:
                     if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid
                         Device\pid := -1
                         if: status != 0
-                            failure\report("Application failed after F10" "exit status")
+                            failure\report("Application failed after Fα" "exit status")
                         if: finish\restored() = 0
                             failure\report("Application changed terminal settings" "termios")
                         break
                     read\poll(20)
             if: Device\pid > 0
-                failure\report("Application did not quit" "F10")
+                failure\report("Application did not quit" "Fα")
                 c.kill(Device\pid c.SIGKILL)
                 while: c.waitpid(Device\pid 0 0) < 0 && c.errno = c.EINTR
                     continue

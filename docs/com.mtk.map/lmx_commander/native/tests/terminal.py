@@ -66,7 +66,9 @@ class Terminal:
         def normalize(row):
             line = ''.join(row).rstrip()
             # Normalize each title independently without shifting the other pane.
-            if self.w >= self.h * 2 and str(self.tmp) in line[:self.w // 2] and len(line) > self.w // 2:
+            # A single path in a centered dialog can cross the panel boundary.
+            if (not any(c in line for c in '║╔╚') and self.w >= self.h * 2
+                    and str(self.tmp) in line[:self.w // 2] and len(line) > self.w // 2):
                 start = self.w // 2
                 left = line[:start].replace(str(self.tmp), '/demo')
                 line = left.ljust(start) + line[start:]

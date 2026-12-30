@@ -480,11 +480,11 @@ NcAudioUi:
                     NcAudioUi\State\suffix := NcCells.input\edit(NcAudioUi\State\line NcAudioUi\State\suffix k)
                     return: 1
                 if: m = 6
-                    NcAudioUi\State\choice := NcCells.motion\row(NcAudioUi\State\choice 9 (p\h - 2) k)
+                    NcAudioUi\State\choice := NcColumns.pick\move(p\w (p\h - 1) 9 NcAudioUi\State\choice k)
                     if: k = 13
                         return: menu\apply(i NcAudioUi\State\choice)
                     if: k = 1202
-                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(NcAudioUi\State\choice 0 (p\h - 1))
+                        pos :int NcColumns.menu\select(p 9 NcAudioUi\State\choice)
                         if: pos >= 0 && pos < 9
                             return: menu\apply(i pos)
                     return: 1
@@ -608,10 +608,10 @@ NcAudioUi:
             NcAudioPlot.surface\paint(p i selected)
             if: NcAudioUi\State\mode = 6 && selected
                 NcConsole.line\put(p\y p\x p\w 1 "Монтаж")
-                j :int NcCells.track\follow(NcAudioUi\State\choice 0 (p\h - 1))
+                j :int NcColumns.menu\start(p 9 NcAudioUi\State\choice)
                 first :int j
-                while: j < 9 && j - first < p\h - 1
-                    NcConsole.line\put(p\y + 1 + j - first p\x p\w (40 + (j = NcAudioUi\State\choice)) label\item(j))
+                while: j < 9 && j - first < NcColumns.layout\capacity(p\w (p\h - 1) 9)
+                    NcColumns.choice\draw(p 9 NcAudioUi\State\choice j label\item(j))
                     j += 1
             return: 1
     bar:

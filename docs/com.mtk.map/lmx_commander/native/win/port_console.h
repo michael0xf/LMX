@@ -99,7 +99,7 @@ static int nc_geometry(int *width, int *height) {
     return 1;
 }
 static int nc_key(WORD key, int alt) {
-    if (key >= VK_F1 && key <= VK_F10)
+    if (key >= VK_F1 && key <= VK_F12)
         return (alt && key <= VK_F2 ? 1501 : 1001) + key-VK_F1;
     switch (key) {
     case VK_UP: return 1101;
@@ -143,6 +143,9 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
     if (!k->bKeyDown) return 0;
     alt = (k->dwControlKeyState & (LEFT_ALT_PRESSED|RIGHT_ALT_PRESSED))
           && !(k->dwControlKeyState & (LEFT_CTRL_PRESSED|RIGHT_CTRL_PRESSED));
+    if (k->wVirtualKeyCode == VK_TAB && (k->dwControlKeyState & (LEFT_CTRL_PRESSED|RIGHT_CTRL_PRESSED)))
+        return (k->dwControlKeyState & SHIFT_PRESSED) ? 1512 : 1511;
+    if (k->wVirtualKeyCode == VK_APPS || (k->wVirtualKeyCode == VK_F10 && (k->dwControlKeyState & SHIFT_PRESSED))) return 1513;
     if (k->wVirtualKeyCode == VK_TAB && (k->dwControlKeyState & SHIFT_PRESSED)) return 1111;
     if (k->dwControlKeyState & (LEFT_CTRL_PRESSED | RIGHT_CTRL_PRESSED)) {
         if (k->wVirtualKeyCode == VK_UP || k->wVirtualKeyCode == VK_DOWN)

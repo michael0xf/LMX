@@ -8,7 +8,7 @@ import sys
 import tempfile
 from engine import Engine, ROOT
 from manager import Manager, paragraphs, cells
-from document import DRAFT, decode
+from document import DRAFT, canonical_key, decode
 
 def choose_font(engine, samples, faces, target):
     best = None
@@ -187,8 +187,8 @@ class Session:
                         if event.get('open'):
                             app.activate(app.page.current)
                 elif 'key' in event:
-                    key = event['key']
-                    if key == 'F10' and path != '0':
+                    key = canonical_key(event['key'])
+                    if key == 'Fα' and path != '0':
                         self.focus = path.rsplit('/', 1)[0]
                     else:
                         app.press(key)

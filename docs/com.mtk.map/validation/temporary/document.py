@@ -8,6 +8,16 @@ from pathlib import Path
 DRAFT = Path(__file__).resolve().parents[2] / "lmx_commander"
 
 
+FUNCTION_KEYS = tuple('F' + suffix for suffix in '123456789αβγ')
+# Numeric names come from physical keys and older documents.
+_KEY_NAMES = {f'F{i}': name for i, name in enumerate(FUNCTION_KEYS, 1)}
+_KEY_NAMES.update({name.upper(): name for name in FUNCTION_KEYS})
+
+
+def canonical_key(key):
+    return _KEY_NAMES.get(key.upper(), key)
+
+
 def literal(text):
     # The plain-text provider must not insert active Mix markup. Escape only
     # the two reserved characters of this spelling profile, in this order.
@@ -109,7 +119,7 @@ def external(engine, raw):
 
 
 def buttons(row):
-    return [(i['key'], i['caption']) for i in row['payload']['item']]
+    return [(canonical_key(i['key']), i['caption']) for i in row['payload']['item']]
 
 
 def from_data(engine, data, mount=None):

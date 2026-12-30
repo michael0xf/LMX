@@ -24,7 +24,7 @@ NcFileList:
                 return: 1
             # Leave room for the date. Long UTF-8 names can use more than
             # one line. All items in the directory share the same pitch.
-            width :int p\w / columns() - 5
+            width :int NcColumns.layout\width(p\w (p\h - 4) p\count) - 3 - NcColumns.more\space(p)
             card :@c.NcFileCard snapshot\get(p)
             if: card = 0 || width < 1
                 return: 2
@@ -33,11 +33,11 @@ NcFileList:
                 return: p\h - 4
             return: step
         rows:
-            return: (p\h - 4) / stride()
+            return: NcColumns.layout\rows(p\w ((p\h - 4) / stride()) p\count)
         columns:
-            return: 1 + (p\w >= 40)
+            return: NcColumns.layout\columns(p\w (p\h - 4) p\count)
         capacity:
-            return: rows() * columns()
+            return: NcColumns.layout\capacity(p\w ((p\h - 4) / stride()) p\count)
     hit:
         p :@NcWindow.Page
         x :int
@@ -47,16 +47,11 @@ NcFileList:
             row :int y - p\y - 2
             if: row < 0
                 return: -1
-            row := row / view\stride(p)
-            if: row >= view\rows(p)
+            step :int view\stride(p)
+            pos :int NcColumns.hit\index(p\w ((p\h - 4) / step) p\count (x - p\x) (row / step))
+            if: pos < 0 || p\top + pos >= p\count
                 return: -1
-            if: view\columns(p) = 2
-                middle :int p\x + p\w / 2
-                if: x = middle
-                    return: -1
-                if: x > middle
-                    row += view\rows(p)
-            return: p\top + row
+            return: p\top + pos
     # Resolve each desktop link against a known catalogue before requesting
     # a native icon. Share the scan on cache misses in the current frame.
     icon:
@@ -124,6 +119,8 @@ NcFileList:
                     c.snprintf(@text[0] 4128U "  %s%s" prefix name)
             else:
                 c.snprintf(@text[0] 4128U "%s%s" prefix name)
+            w -= NcColumns.more\space(p)
+            NcColumns.dots\draw((x + w) y view\stride(p) role)
             NcConsole\line\put(y x w role @text[0])
             if: c.nc_app_graphics
                 icon\draw(p name path folder x y catalogue)
@@ -186,20 +183,11 @@ NcFileList:
             catalogue :@ 0
             h :int view\rows(p)
             cols :int view\columns(p)
-            if: cols = 2
-                j :int 0
-                while: j <= p\h - 4
-                    NcConsole\line\put((p\y + j + 1) (p\x + p\w / 2) 1 40 "│")
-                    j += 1
+            NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 3))
             col :int 0
+            w :int NcColumns.layout\width(p\w h p\count)
             while: col < cols
-                x :int p\x
-                w :int p\w
-                if: cols = 2
-                    w := p\w / 2
-                    if: col
-                        x += w + 1
-                        w := p\w - w - 1
+                x :int p\x + col * (w + 1)
                 NcConsole\line\put((p\y + 1) (x + (w - 4) / 2) 4 44 "Name")
                 row :int 0
                 while: row < h
@@ -225,6 +213,7 @@ NcFileList:
                 items :@KernelLmx MixaTools\tools\entries(NcWindow\State\arena NcWindow\State\menus)
                 if: c.strcmp(id "DESKTOP") = 0 || NcWindow\data\item(items id) = 0
                     return: 0
+                p\returnId := 0
                 if: links\here(p) && p\appOrigin >= 0
                     NcDesk.apps\back(p)
                 return: NcWindow\action\choose(p id)
@@ -285,17 +274,3 @@ NcFileList:
             if: shortcut\run(p @kind[0] @id[0]) = 0
                 NcWindow\State\note := "Приложение недоступно"
             return: 1
-    menu:
-        p :@NcWindow.Page
-        i :int
-        x :int
-        y :int
-        w :int
-        style :int
-        line :@char
-        draw:
-            NcConsole\line\put(y x w style line)
-            if: c.nc_app_graphics = 0
-                return
-            if: NcConsole\measure\length(line) >= w
-                c.nc_caption(y x w 1 line 0)

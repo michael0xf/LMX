@@ -69,7 +69,7 @@ NcStudio:
         p :@NcWindow.Page
         return: int
         bind:
-            if: p != 0 && (p\mode = 14 || p\mode = 16) && p\studio != 0
+            if: p != 0 && (p\mode = 14 || p\mode = 16 || p\localReader) && p\studio != 0
                 if: State\bound = p
                     return: 1
             else:
@@ -121,6 +121,10 @@ NcStudio:
             if: p\studio != 0
                 v :@Local (cast: (@Local) p\studio)
                 if: focus\bind(p)
+                    if: p\localReader && NcIde\State\owner = 0
+                        NcWindow.coloring\clear()
+                        CmdText.view\close()
+                        NcWindow\State\reader := 0
                     while: NcIde\State\owner = p
                         NcIde.editor\close(p)
                     focus\bind(0)

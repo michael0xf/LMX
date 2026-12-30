@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+import re
 import sys
 
 from PIL import Image
@@ -130,6 +131,7 @@ def select(ui, folder, name):
 
 def startup():
     with window(startup=True) as ui:
+        ui.event('resize 1440 780')
         snapshot(ui, 'start', 'Калькулятор', 'app', 'Documents', '/media/USB')
 
 
@@ -141,7 +143,7 @@ def desktop():
         choose(ui, 'Архивы ZIP')
         snapshot(ui, 'archives', 'Project/reply.lmx')
     with window() as ui:
-        keys(ui, 'Ctrl+Tab')
+        keys(ui, 'Tab')
         select(ui, ui.tmp / 'Right', 'reply.lmx')
         ui.event('F3')
         ui.wait('revision', 3)
@@ -155,6 +157,9 @@ def files():
         left = ui.tmp / 'MIX'
         select(ui, left, 'layout.lmx')
         snapshot(ui, 'files', 'layout.lmx', 'reply.lmx')
+        ui.event('Shift+Fα')
+        snapshot(ui, 'actions', 'Действия', 'Копировать путь')
+        ui.event('Escape')
         for name in ('layout.lmx', 'menus.lmx', 'playlist.lm2'):
             select(ui, left, name)
             ui.event('Insert')
@@ -175,7 +180,7 @@ def nested():
         for side in range(2):
             keys(ui, 'F2', 'Home', 'Down', 'Return')
             ui.wait('Вложенная рабочая область', 4, occurrences=side + 1)
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
         keys(ui, 'Down', 'Down', 'Return', 'Ctrl+O', 'Return')
         ui.wait('[exit 0]', 6)
         ui.event('Escape')
@@ -186,6 +191,7 @@ def nested():
 
 def apps():
     with window() as ui:
+        ui.event('resize 1440 780')
         choose(ui, 'Блокнот')
         keys(ui, 'Return', 'text Сверить имена файлов', 'Return', 'Down',
              'Return', 'text Собрать Project.zip', 'Return')
@@ -202,7 +208,7 @@ def apps():
 
 def calculator():
     with window(source) as ui:
-        ui.event('Ctrl+Tab')
+        ui.event('Tab')
         choose(ui, 'Калькулятор')
         ui.wait('Calculator.lmx', 5)
         ui.send('price := 120\rdelivery := 80\r(price + delivery) * 1.15\r')
@@ -223,7 +229,7 @@ def math_app():
         snapshot(ui, 'math-half', 'Math.lmx', 'α :double 4.0', '96 квадратов')
         ui.event('F3')
         snapshot(ui, 'math', 'Math.lmx', 'q :double 0.969', '[−]', '96 квадратов')
-        ui.event('F11')
+        ui.event('Fβ')
         snapshot(ui, 'math-menu', 'Парабола', 'Гармониограф', 'Клиффорд', 'Фигуры Хладни')
         keys(ui, 'Escape', 'F3', 'Escape')
 
@@ -236,7 +242,7 @@ def player():
             (right / f'{hz} Гц.mp3').write_bytes(silent)
     with window(tracks) as ui:
         ui.event('Alt+Y')
-        ui.event('Ctrl+Tab')
+        ui.event('Tab')
         choose(ui, 'MP3-плеер')
         ui.wait('Enter Play', 4)
         ui.event('Return')
@@ -275,7 +281,7 @@ def panes():
         start(ui, 'cat -n')
         ui.send('São Paulo\rFlorianópolis\rAçores\r')
         ui.wait('Açores', 5, occurrences=2)
-        ui.event('Ctrl+Tab')
+        ui.event('Tab')
         start(ui, 'cat')
         ui.send('Москва\rАфины\rСанкт-Петербург')
         ui.wait('Санкт-Петербург', 5)
@@ -314,9 +320,52 @@ def panes():
         snapshot(ui, 'keyboard-side-flip', 'echo LMX', 'reply.lmx')
 
 
+def processes():
+    with window() as ui:
+        ui.event('resize 1440 760')
+        select(ui, ui.tmp / 'Left', 'Notes.txt')
+        ui.event('F4')
+        ui.wait('Санкт-Петербург', 5)
+        choose(ui, 'Калькулятор')
+        ui.wait('Calculator.lmx', 5)
+        ui.send('25 * 4')
+        ui.wait('100.00', 6)
+        ui.event('Alt+T')
+        snapshot(ui, 'processes', 'Калькулятор', 'Notes.txt', 'PID ', 'F5 Refresh')
+
+
+def connections():
+    with window() as ui:
+        ui.event('resize 1600 760')
+        ui.send('application: "DATABASES"\r')
+        frame = ui.wait('SQLite Demo', 8)
+        snapshot(ui, 'connections', 'SQLite Demo', 'Ins Создать соединение')
+        tap(ui, 'SQLite Demo')
+        snapshot(ui, 'tables', 'Books', 'Sales', 'Stock', 'sqlite_sequence')
+        tap(ui, 'Books')
+        snapshot(ui, 'books', 'Евгений Онегин', 'Дон Кихот')
+        # The kit supplies both catalogues. A standalone test build may
+        # have just the compiler's database or no catalogue at all.
+        if 'Ядро LMX' in frame:
+            tap(ui, '⌫ Таблицы')
+            tap(ui, '⌫ Соединения')
+            tap(ui, 'Ядро LMX')
+            snapshot(ui, 'catalogue', 'kernel_call', 'walk_recipe')
+    with window() as ui:
+        ui.event('resize 1440 760')
+        choose(ui, 'Права')
+        ui.wait('F7 Назначить роль', 6)
+        ui.event('F7')
+        ui.wait('Предел роли', 6)
+        ui.send('window\tkernel_call\talice\treader')
+        snapshot(ui, 'roles', 'alice', 'kernel_call', 'Предел роли')
+        ui.event('Escape')
+        ui.wait('F7 Назначить роль', 6)
+
+
 def terminal():
     with window(source) as ui:
-        keys(ui, 'Ctrl+Tab')
+        keys(ui, 'Tab')
         ui.send('ls\r')
         ui.wait('[exit 0]', 6)
         ui.event('Ctrl+O')
@@ -325,10 +374,10 @@ def terminal():
         ui.event('Ctrl+O')
         snapshot(ui, 'terminal', '[exit 0]', 'echo LMX')
     with window(source) as ui:
-        keys(ui, 'Alt+B', 'Ctrl+Tab', 'Alt+B')
+        keys(ui, 'Alt+B', 'Tab', 'Alt+B')
         start(ui, 'cat')
         ui.event('Alt+T')
-        snapshot(ui, 'bookmarks', 'cat', 'Bookmark')
+        snapshot(ui, 'bookmarks', 'cat', '★', 'PID ')
     with window() as ui:
         start(ui, 'cat -n')
         ui.event('Alt+Return')
@@ -347,9 +396,8 @@ def remote():
             keys(ui, 'Alt+F2', 'End', 'Return')
             ui.wait('desk:/', 6)
             frame = ui.wait('afisha.txt', 5).splitlines()
-            start = next(i for i, row in enumerate(frame) if '/..' in row)
-            end = next(i for i, row in enumerate(frame) if 'afisha.txt' in row)
-            keys(ui, 'Home', *['Down'] * (end-start), 'F3')
+            index = int(re.search(r'(\d+)\s+afisha\.txt', '\n'.join(frame)).group(1))
+            keys(ui, 'Home', *['Down'] * (index - 1), 'F3')
             snapshot(ui, 'remote', 'ВЕЧЕР ДЖАЗА', 'desk:/', 'Зал 3')
 
 
@@ -399,17 +447,17 @@ def reader():
         (left / 'Keys.txt').write_text(
             'LMX Commander\n\nФайлы\n\nF3   Просмотр\nF4   Редактор\nF5   Копировать\n'
             'F6   Переместить\nF7   Новая папка\nF8   Удалить\n\n'
-            'Панели\n\nCtrl+Tab   Переход\nCtrl+U   Обмен\nCtrl+O   Терминал\n'
+            'Панели\n\nTab   Переход\nCtrl+U   Обмен\nCtrl+O   Терминал\n'
             'Ctrl+R   Обновить\n\nМеню\n\nF1   Справка\nF2   Пользователь\nF9   Верхнее меню\n'
-            'Alt+Y   Приложения\nAlt+T   Терминалы\nAlt+B   В закладки\nAlt+M   Выделения\n'
+            'Alt+Y   Приложения\nAlt+T   Процессы\nAlt+B   В закладки\nAlt+M   Выделения\n'
             'Alt+K   Клава\n\nНавигация\n\n↑ ↓   Перемещение\nHome   В начало\nEnd   В конец\n'
-            'PgUp   Назад\nPgDn   Вперёд\n\nРабочая область\n\nTab   Далее\nShift+Tab   Назад\n'
+            'PgUp   Назад\nPgDn   Вперёд\n\nРабочая область\n\nCtrl+Tab   Далее\nCtrl+Shift+Tab   Назад\n'
             'Enter   Выбрать\nEsc   Закрыть\n\nДокументы\n\nCtrl+G   Поиск\n'
             'Alt+N   Документы\nCtrl+Z   Отменить\nCtrl+Y   Повторить\n')
         project(right, left)
     with window(prepare) as ui:
         tap(ui, 'Keys.txt')
-        snapshot(ui, 'reader', 'LMX Commander', 'Навигация', 'Tab   Далее')
+        snapshot(ui, 'reader', 'LMX Commander', 'Навигация', 'Ctrl+Tab   Далее')
 
 
 def ide():
@@ -426,7 +474,7 @@ def ide():
         snapshot(ui, 'ide', 'F2 Save', 'F5 Check', 'Order:')
 
 
-SCENARIOS = (reader, ide, startup, desktop, files, nested, apps, calculator, math_app, player, keyboard, panes, terminal, remote, mix)
+SCENARIOS = (reader, ide, startup, desktop, files, nested, apps, calculator, math_app, player, keyboard, panes, processes, connections, terminal, remote, mix)
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('test_gui', type=lambda s: Path(s).resolve(strict=True))

@@ -85,7 +85,7 @@ static void nc_test_machine(void) {
         nc_test_key(SDLK_F10,0);
         break;
     default:
-        nc_test_assert(0,"remote F10");
+        nc_test_assert(0,"remote Fα");
     }
     ++stage;
     deadline=0;

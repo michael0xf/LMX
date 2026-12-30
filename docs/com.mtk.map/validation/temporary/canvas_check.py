@@ -15,7 +15,7 @@ def window_check(e, root):
     app, child = session.app, session.targets['0/0.2']
     assert app.page.items[0].payload['book']['chapter'] == '11'
     assert app.page.items[1].kind == 'buttons' and len(state['rows'][2]['buttons']) == 10
-    assert len(state['rows'][0]['buttons']) == 6
+    assert len(state['rows'][0]['buttons']) == 7
     assert [x['height'] for x in state['styles'].values()] == ['20', '16', '18']
     duplicate = doc.external(e, (doc.DRAFT / 'layout.lmx').read_bytes())
     assert duplicate.items[1].kind == 'workspace'
@@ -33,6 +33,9 @@ def window_check(e, root):
     assert {f['ch'] for f in session.fonts.values()} == {16, 18, 20}
     session.update({'path': '0/0.2', 'key': 'TAB'})
     assert child.side == 1 and app.side == 0
+    for key in ('Fα', 'F10'):
+        assert session.update({'path': '0/0.2', 'key': key})['focus'] == '0'
+        assert app.running and child.running
     session.update({'path': '0/0.2', 'key': 'TOGGLE'})
     assert child.shown == 0 and app.shown == 1
     child.press('ENTER')
@@ -202,6 +205,14 @@ def commands(e, root):
     assert command('menu: "FILES"').title == 'Файлы'
     assert command('application: "CALC"').title == 'Калькулятор'
     assert command('command: "F9"').title == 'Меню'
+    from terminals import CODES
+    for number, name in enumerate(('Fα', 'Fβ', 'Fγ'), 10):
+        assert CODES[name] == 256 + number
+        for key in (name, name.upper(), f'F{number}'):
+            assert doc.canonical_key(key) == name
+            app.running = True
+            command(f'command: "{key}"')
+            assert app.running == (number != 10)
     assert e.legacy(8, 'a :int 12', 0) == '12.00'
     assert e.legacy(8, 'a :int 40', 1) == '40.00'
     assert e.legacy(8, 'a + 2', 0) == '14.00'
@@ -225,7 +236,8 @@ def screens(e, root):
     for w,h in [(900,500), (500,900), (500,500)]:
         rows = state(w,h)
         ws = rows[1]['child']
-        assert len(rows[0]['buttons']) == 6 and len(rows[2]['buttons']) == 10
+        assert len(rows[0]['buttons']) == 7 and len(rows[2]['buttons']) == 10
+        assert [k for k, _ in rows[2]['buttons']] == list(doc.FUNCTION_KEYS[:10])
         assert rows[2]['leading'] == int(h > w) and rows[0]['leading'] == 0
         assert rows[2]['columns'] == (5 if h > w else 10)
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]

@@ -165,7 +165,7 @@ static const struct { const char *id,*theme,*glyph; } nc_builtin_icons[]={
     {"JSON_TREE",NULL,"⇳"},{"DUPLICATES",NULL,"≡"},{"TRACK_GPS",NULL,"⌖"},
     {"EDIT_AUDIO",NULL,"♪"},{"MAKE_PDF",NULL,"P"},{"RENAME_GROUP",NULL,"→"},
     {"QR",NULL,"▩"},{"IDE","utilities-terminal",">_"},{"TABLES","x-office-spreadsheet","▦"},
-    {"DATABASES",NULL,"⊕"},{"CHAT","internet-chat","@"}
+    {"DATABASES",NULL,"⊕"},{"PERMISSIONS","preferences-desktop-security","⚿"},{"CHAT","internet-chat","@"}
 };
 static size_t nc_builtin_index(const char *key) {
     size_t i=0;

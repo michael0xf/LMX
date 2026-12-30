@@ -296,6 +296,6 @@ static void nc_test_drive(void) {
         nc_test_assert(ui.stacked && ui.divider==(ui.rows-5)/2,"double click restores halves");
         puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, drag and reset");
         nc_test_key(SDLK_F10,0); break;
-    default: nc_test_assert(0,"F10");
+    default: nc_test_assert(0,"Fα");
     }
 }

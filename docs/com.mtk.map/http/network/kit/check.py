@@ -50,7 +50,7 @@ def panel(app, work, guest, port):
             screen.expect(expected)
         console.keys(events('\033[21~'))
         screen.exited(0)
-    print('PASS launcher, Alt+F2 paired owner, F3 contents and F10')
+    print('PASS launcher, Alt+F2 paired owner, F3 contents and Fα')
 
 
 def pair_profiles(app, a, b, suffix=''):

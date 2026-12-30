@@ -1,0 +1,35 @@
+include: "<port_db_demo.h>"
+
+# A small shared bookshop database. Edit copies or record another sale,
+# then open Stock to see the new balance. The original rows are inserted
+# once, into an unpublished in-memory database.
+NcDbDemo:
+    sample:
+        db :@c.sqlite3
+        return: int
+        seed:
+            if: c.sqlite3_exec(db "CREATE TABLE Books (id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL, copies INTEGER NOT NULL CHECK(copies >= 0))" 0 0 0) != c.SQLITE_OK
+                return: 0
+            if: c.sqlite3_exec(db "CREATE TABLE Sales (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id INTEGER NOT NULL REFERENCES Books(id), sold_on TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity > 0))" 0 0 0) != c.SQLITE_OK
+                return: 0
+            if: c.sqlite3_exec(db "INSERT INTO Books VALUES (1,'Евгений Онегин','Александр Пушкин',12),(2,'Дон Кихот','Мигель де Сервантес',8),(3,'Путешествия Гулливера','Джонатан Свифт',5),(4,'Алиса в Стране чудес','Льюис Кэрролл',10)" 0 0 0) != c.SQLITE_OK
+                return: 0
+            if: c.sqlite3_exec(db "INSERT INTO Sales(book_id,sold_on,quantity) VALUES (1,'2026-12-01',2),(2,'2026-12-02',1),(1,'2026-12-03',3),(4,'2026-12-03',2),(2,'2026-12-04',1)" 0 0 0) != c.SQLITE_OK
+                return: 0
+            return: c.sqlite3_exec(db "CREATE VIEW Stock AS SELECT b.title, b.copies - coalesce(sum(s.quantity),0) AS remaining FROM Books AS b LEFT JOIN Sales AS s ON s.book_id=b.id GROUP BY b.id" 0 0 0) = c.SQLITE_OK
+    database:
+        return: int
+        register:
+            path :[8192]char
+            found :int c.nc_db_demo_path(@path[0])
+            if: found < 0
+                return: 0
+            if: found = 0
+                db :@c.sqlite3 0
+                ok :int c.sqlite3_open(":memory:" @db) = c.SQLITE_OK
+                if: ok
+                    ok := sample\seed(db) && c.nc_db_demo_publish(db)
+                c.sqlite3_close(db)
+                if: ok = 0
+                    return: 0
+            return: NcDatabase.builtin\add("SQLite Demo" @path[0])

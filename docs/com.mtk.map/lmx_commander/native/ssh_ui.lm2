@@ -3,23 +3,89 @@
     # 9 edit a context fragment, 10 review a proposal, 11 edit its copy.
     Ssh:
         dialog :int 0
+        count :int 0
         row :int 0
         field :int 0
         back :int 0
         target :int 0
+        pin :int 0
         hint :@char 0
         x :int 0
         y :int -1
+    # Only the explicit save action writes a pin. A dismissed password
+    # dialog keeps the host untrusted and the connection at the review step.
+    sshRoot:
+        p :@Page
+        accepted :int
+        return: int
+        confirmed:
+            if: Ssh\pin
+                id :int Ssh\pin
+                Ssh\pin := 0
+                if: accepted && p = side\get(State\side) && id = State\active
+                    NcSessions\trust\accept(id 1)
+                return: 1
+            if: State\inputMode != 14 || p != side\get(State\side)
+                return: 1
+            draft :@c.NcProfile c.nc_ssh_profile(0)
+            if: Ssh\dialog = 2 && accepted
+                if: c.nc_ssh_store_root(2 draft 0) < 0
+                    Ssh\hint := "Cannot save connection"
+                    return: 1
+                return: sshMenu\open()
+            if: Ssh\dialog = 4
+                if: accepted && c.nc_ssh_store_root(3 + 4 * (Ssh\back = 3) draft 0) < 0
+                    Ssh\hint := "Cannot remove entry"
+                Ssh\dialog := Ssh\back
+                Ssh\row := 0
+            return: 1
+    # This dialog uses the owning panel's normal button strip. Connection
+    # names and trusted hosts are the only entries in the respective lists.
+    sshToolbar:
+        p :@Page
+        return: int
+        active:
+            return: State\inputMode = 14 && Ssh\dialog >= 1 && Ssh\dialog <= 3 && p = side\get(State\side)
+    sshAction:
+        i :int
+        return: int
+        key:
+            if: Ssh\dialog = 2
+                if: i = 0
+                    return: 1002
+                if: i = 1
+                    return: 13
+                if: i = 2
+                    return: 27
+                return: 0
+            if: i = 0
+                Ssh\count := c.nc_ssh_store(4 * (Ssh\dialog = 3) 0 0 0)
+                if: Ssh\dialog = 1
+                    return: 1109
+            if: Ssh\dialog = 1
+                if: i = 1 && Ssh\count > 0
+                    return: 13
+                if: i = 2 && Ssh\count > 0
+                    return: 1004
+                if: i = 3
+                    return: 1006
+            if: i = 4 && Ssh\count > 0
+                return: 1110
+            if: i = 5
+                return: 27
+            return: 0
     sshMenu:
         return: int
         open:
             State\inputMode := 14
+            NcDesk\State\focus := 0
             Ssh\dialog := 1
             Ssh\row := 0
             Ssh\hint := 0
             return: 1
         close:
             Ssh\dialog := 0
+            NcDesk\State\focus := 0
             State\inputMode := 0
             c.nc_ssh_discard()
             return: 1
@@ -64,6 +130,13 @@
             State\active := id
             State\shown := 0
             return: sshMenu\close()
+    sshEntry:
+        return: @char
+        name:
+            if: Ssh\dialog = 5
+                return: NcSessions\text\name(Ssh\target)
+            draft :@c.NcProfile c.nc_ssh_profile(0)
+            return: draft\name
     sshDialog:
         w :int
         h :int
@@ -91,31 +164,38 @@
             buf :[1059]char
             if: m = 1 || m = 3
                 trusted :int m = 3
-                count :int c.nc_ssh_store(4 * trusted 0 0 0)
+                if: p\toolCount = 0
+                    Ssh\count := c.nc_ssh_store(4 * trusted 0 0 0)
+                count :int Ssh\count
                 NcConsole\line\put(y x width 41 "SSH   Connections")
-                tip := "Enter Connect   F4 Edit   Del Remove   F6 Trusted hosts   Esc"
+                tip := "Ins Создать соединение   F6 Trusted hosts   Esc"
+                if: count > 0
+                    tip := "Ins Создать соединение   Enter Connect   F4 Edit   Del Remove   F6 Trusted hosts   Esc"
                 if: trusted
                     NcConsole\line\put(y x width 41 "SSH   Trusted hosts")
-                    tip := "Del Forget key   Esc Back"
+                    tip := "Esc Back"
+                    if: count > 0
+                        tip := "Del Forget key   Esc Back"
                 if: count < 0
                     tip := "Cannot open .lmx-ssh.sqlite3   Esc Back"
                     count := 0
-                i := Ssh\row - rows + 3
-                if: i < 0
-                    i := 0
-                at :int 1
-                while: i <= count && at < rows - 1
-                    if: i = 0
-                        c.strcpy(@buf[0] "+ New connection")
-                        if: trusted
-                            c.strcpy(@buf[0] "Back to connections")
-                    else:
-                        if: c.nc_ssh_store(1 + 4 * trusted (i - 1) item 0) != 1
-                            break
-                        c.snprintf(@buf[0] 1059U "%s  %s" item\name item\address)
-                    NcConsole\line\put(y + at x width (40 + (i = Ssh\row)) @buf[0])
+                if: Ssh\row >= count
+                    Ssh\row := 0
+                height :int rows - 2
+                first :int NcColumns.page\first(width height count Ssh\row)
+                span :int NcColumns.layout\capacity(width height count)
+                NcColumns.box\rule(x (y + 1) width height)
+                if: count = 0
+                    NcColumns.row\draw(x (y + 1) width height count 0 40 "(empty)")
+                i := first
+                while: i < count && i < first + span
+                    if: c.nc_ssh_store(1 + 4 * trusted i item 0) != 1
+                        break
+                    c.snprintf(@buf[0] 1059U "%s  %s" item\name item\address)
+                    NcDatabase.profileCell\draw(p (y + 1) height count (i - first) (40 + (i = Ssh\row)) @buf[0])
+                    if: i = Ssh\row
+                        NcConsole\line\put(y + rows - 1 x width 46 @buf[0])
                     i += 1
-                    at += 1
             if: m = 2
                 NcConsole\line\put(y x width 41 "SSH   user@host[:port]   Default 22")
                 NcConsole\line\put(y + 1 x 9 40 "Address")
@@ -147,7 +227,7 @@
                             NcConsole\line\put(y + j - Ssh\row x width 40 NcSessions\text\name(id))
                         j += 1
                     i += 1
-                tip := "Up/Down Scroll   F10 Quit   Esc Cancel"
+                tip := "Up/Down Scroll   Fα Quit   Esc Cancel"
             if: m = 7
                 NcConsole\line\put(y x width 5 "Review paste   Each line break sends Enter")
                 view :@Page (cast: (@Page) State\overlay)
@@ -181,7 +261,11 @@
                 Ssh\row := chatBody\draw(viewPage (y + 1) (y + rows) remote\editing Ssh\row)
             if: Ssh\hint != 0
                 tip := Ssh\hint
-            NcConsole\line\put(h - 1 0 w 4 tip)
+            if: m <= 3 && p\toolCount
+                if: Ssh\hint != 0 || (m != 2 && Ssh\count < 0)
+                    NcConsole\line\put(y + rows - 1 x width 5 tip)
+            else:
+                NcConsole\line\put(h - 1 0 w 4 tip)
             NcConsole\cursor\finish(-1 0)
             return: 1
     sshForm:
@@ -189,37 +273,61 @@
         return: int
         press:
             m :int Ssh\dialog
+            if: m <= 3 && (k = 1511 || k = 1512)
+                k := 9 + (k = 1512) * (1111 - 9)
             draft :@c.NcProfile c.nc_ssh_profile(0)
             Ssh\hint := 0
+            p :@Page side\get(State\side)
+            if: m >= 1 && m <= 3 && k = 1202
+                hit :int NcDesk.strip\place(p NcConsole.device\mouseX() NcConsole.device\mouseY())
+                if: hit > 0
+                    k := NcDesk.tool\key(p hit - 1)
+                else:
+                    if: m = 2
+                        field :int NcConsole.device\mouseY() - p\y - 1
+                        if: field >= 0 && field < 3 && NcConsole.device\mouseX() >= p\x && NcConsole.device\mouseX() < p\x + p\w
+                            Ssh\field := field
+                    else:
+                        at :int NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h - 2) Ssh\count Ssh\row)
+                        if: at >= 0
+                            Ssh\row := at
+                            if: NcDatabase.profileHit\more(p (p\h - 2) Ssh\count NcConsole.device\mouseX())
+                                NcDesk\State\focus := 0
+                                return: NcMore.row\open(p)
+                    NcDesk\State\focus := 0
+                    return: 1
             if: m = 1 || m = 3
                 trusted :int m = 3
-                if: k = 1101 && Ssh\row > 0
-                    Ssh\row -= 1
-                if: k = 1102 && Ssh\row < c.nc_ssh_store(4 * trusted 0 0 0)
-                    Ssh\row += 1
-                if: k = 1006 || (trusted && (k = 27 || (k = 13 && Ssh\row = 0)))
+                if: (k = 9 || k = 1111) && p\toolCount
+                    NcDesk\State\focus := (NcDesk\State\focus + 1 + (p\toolCount - 1) * (k = 1111)) % (p\toolCount + 1)
+                    return: 1
+                if: k = 13 && NcDesk\State\focus
+                    k := NcDesk.tool\key(p NcDesk\State\focus - 1)
+                NcDesk\State\focus := 0
+                if: k = 1006 || (trusted && k = 27)
                     Ssh\dialog := 3 - 2 * trusted
                     Ssh\row := 0
                     return: 1
                 if: k = 27
                     return: sshMenu\close()
-                if: k != 13 && k != 1004 && k != 1110
-                    return: 1
-                if: Ssh\row > 0
-                    if: c.nc_ssh_store(1 + 4 * trusted (Ssh\row - 1) draft 0) != 1
-                        return: 1
-                    if: k = 1110
-                        Ssh\back := m
-                        Ssh\dialog := 4
-                        return: 1
-                    if: trusted
-                        return: 1
-                    if: k = 13
-                        return: sshMenu\connect()
-                else:
-                    if: trusted || k = 1110
-                        return: 1
+                if: trusted = 0 && (k = 1109 || (k = 13 && Ssh\count = 0))
                     c.nc_ssh_copy(draft 0)
+                    Ssh\field := 0
+                    Ssh\dialog := 2
+                    return: 1
+                if: k != 13 && k != 1004 && k != 1110
+                    Ssh\row := NcColumns.pick\move(p\w (p\h - 2) Ssh\count Ssh\row k)
+                    return: 1
+                if: Ssh\count <= 0 || c.nc_ssh_store(1 + 4 * trusted Ssh\row draft 0) != 1
+                    return: 1
+                if: k = 1110
+                    Ssh\back := m
+                    Ssh\dialog := 4
+                    return: 1
+                if: trusted
+                    return: 1
+                if: k = 13
+                    return: sshMenu\connect()
                 Ssh\field := 0
                 Ssh\dialog := 2
                 return: 1
@@ -236,18 +344,14 @@
                     if: c.strlen(draft\name) = 0U || NcSessions\destination\valid(draft\address) = 0 || c.strchr(draft\address '@') = 0
                         Ssh\hint := "Enter user@host[:port] and profile name"
                         return: 1
-                    if: c.nc_ssh_store(2 0 draft 0) < 0
-                        Ssh\hint := "Cannot save connection"
-                        return: 1
-                    return: sshMenu\open()
+                    return: NcRights.guard\ssh(p)
                 c.nc_ssh_field(draft Ssh\field k NcConsole\text\key())
                 return: 1
             if: m = 4
-                if: k = 1008 || k = 27
-                    if: k = 1008 && c.nc_ssh_store(3 + 4 * (Ssh\back = 3) 0 draft 0) < 0
-                        Ssh\hint := "Cannot remove entry"
-                    Ssh\dialog := Ssh\back
-                    Ssh\row := 0
+                if: k = 1008
+                    return: NcRights.guard\ssh(p)
+                if: k = 27
+                    return: sshRoot\confirmed(p 0)
                 return: 1
             if: k = 27
                 return: sshMenu\close()
@@ -438,7 +542,10 @@
                     NcSessions\job\stop(id)
                     return: sshMenu\hide()
                 if: s\stage = 3 && (k = 1002 || k = 1004)
-                    NcSessions\trust\accept(id (k = 1004))
+                    if: k = 1004
+                        Ssh\pin := id
+                        return: NcRights.guard\ssh(p)
+                    NcSessions\trust\accept(id 0)
                     return: 1
                 if: s\stage = 4
                     if: k = 13

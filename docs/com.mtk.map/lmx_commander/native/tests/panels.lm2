@@ -93,8 +93,8 @@ Panels:
         title :@char
         step:
             check.screen\step(keys title)
-            if: check.terminal\failed() = 0 && check.occurrences\count(0 "10 Quit") = 0
-                check.screen\step("" "10 Quit")
+            if: check.terminal\failed() = 0 && check.occurrences\count(0 "α Quit") = 0
+                check.screen\step("" "α Quit")
                 check.line\has(0 title)
     expect:
         ok :int

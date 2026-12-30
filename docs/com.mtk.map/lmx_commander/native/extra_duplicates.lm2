@@ -14,7 +14,6 @@ NcDuplicates:
         groups :int 0
         rows :int 0
         cursor :int 0
-        top :int 0
     ---
     session:
         return: int
@@ -36,7 +35,6 @@ NcDuplicates:
             State\groups := 0
             State\rows := 0
             State\cursor := 0
-            State\top := 0
             return: 1
         busy:
             return: State\phase > 0
@@ -147,12 +145,10 @@ NcDuplicates:
                     if: NcConsole\device\mouseX() < 43
                         return: NcPair.event\press(9)
                     return: key\press(27)
-                at :int State\top + y - p\y - 1
-                if: p = NcPair.page\main() && at >= 0 && at < State\rows
-                    State\cursor := at
-                return: 1
+                if: p != NcPair.page\main()
+                    return: 1
             if: State\rows
-                State\cursor := NcCells.motion\row(State\cursor State\rows (p\h - 2) k)
+                State\cursor := NcColumns.list\move(NcPair.page\main() (p\h - 2) State\rows State\cursor k)
             return: 1
     surface:
         p :@NcWindow.Page
@@ -185,17 +181,25 @@ NcDuplicates:
                 NcConsole\line\put(p\y + 1 p\x p\w 6 "Совпадений нет")
             else:
                 cur :@c.NcDxRow c.nc_dx_row(d State\cursor)
-                State\top := NcCells.track\follow(State\cursor State\top (p\h - 2))
-                i := State\top
+                count :int State\rows
+                space :int NcColumns.layout\capacity(p\w (p\h - 2) count)
+                start :int NcColumns.page\first(p\w (p\h - 2) count State\cursor)
                 if: main = 0
-                    i := State\cursor
-                    while: i > 0 && State\cursor - i < p\h - 3
-                        prior :@c.NcDxRow c.nc_dx_row(d (i - 1))
+                    start := State\cursor
+                    while: start > 0 && State\cursor - start < space - 1
+                        prior :@c.NcDxRow c.nc_dx_row(d (start - 1))
                         if: prior\group != cur\group
                             break
-                        i -= 1
-                y :int 1
-                while: i < State\rows && y < p\h - 1
+                        start -= 1
+                    count := State\cursor - start + 1
+                    while: start + count < State\rows && count < space
+                        after :@c.NcDxRow c.nc_dx_row(d (start + count))
+                        if: after\group != cur\group
+                            break
+                        count += 1
+                NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
+                i := start
+                while: i < State\rows && i - start < space
                     r :@c.NcDxRow c.nc_dx_row(d i)
                     name :@char c.strrchr(r\path 47)
                     c.snprintf(@line[0] sizeof(line) "#%d  %s" (State\groups - r\group + 1) (name + 1))
@@ -203,9 +207,8 @@ NcDuplicates:
                         if: r\group != cur\group
                             break
                         c.snprintf(@line[0] sizeof(line) "%s" r\path)
-                    NcConsole\line\put(p\y + y p\x p\w (40 + (i = State\cursor)) @line[0])
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) count (i - start) (40 + (i = State\cursor)) @line[0])
                     i += 1
-                    y += 1
             c.snprintf(@line[0] sizeof(line) "Групп %d · файлов %d · пропущено %d" State\groups State\rows State\errors)
             if: main = 0 && State\rows
                 chosen :@c.NcDxRow c.nc_dx_row(d State\cursor)

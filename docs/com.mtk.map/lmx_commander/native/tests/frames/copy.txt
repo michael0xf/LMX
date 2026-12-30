@@ -17,4 +17,4 @@ Y Confirm   Esc Cancel
                        │                                               │
  заказ.lmx   agent agent  21 B  30-12-26 01:12   ..        agent agent  Folder  30-12-26 01:12
           2 / 2   21 bytes in 1 file                      1 / 1   0 bytes in 0 files
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  α Quit

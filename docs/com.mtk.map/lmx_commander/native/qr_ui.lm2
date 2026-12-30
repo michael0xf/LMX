@@ -305,9 +305,9 @@ NcQrUi:
                     State\menu := 0
                     return: 1
                 if: State\menu = 1
-                    State\pick := NcCells.motion\row(State\pick 10 (p\h - 3) k)
+                    State\pick := NcColumns.pick\move(p\w (p\h - 1) 10 State\pick k)
                     if: k = 1202
-                        idx :int NcConsole\device\mouseY() - p\y - 1 + NcCells.track\follow(State\pick 0 (p\h - 1))
+                        idx :int NcColumns.menu\select(p 10 State\pick)
                         if: idx >= 0 && idx < 10
                             return: action\run(idx)
                     if: k = 13
@@ -382,18 +382,19 @@ NcQrUi:
                     State\scroll += 1
                 return: 1
             choice :int NcQrPhoto\State\index
-            if: k = 1101 || k = 1107 || k = 1203
-                choice -= 1
-            if: k = 1102 || k = 1108 || k = 1204
-                choice += 1
+            if: main = 0 && State\expanded = 0
+                choice := NcColumns.pick\move(p\w (p\h / 2) NcQrPhoto\State\count choice k)
+            else:
+                if: k = 1101 || k = 1107 || k = 1203
+                    choice -= 1
+                if: k = 1102 || k = 1108 || k = 1204
+                    choice += 1
             if: k = 1202
                 if: main
                     choice := NcQrPhoto.cell\hit(NcConsole\device\mouseX() NcConsole\device\mouseY())
                 else:
                     if: State\expanded = 0
-                        choice := NcConsole\device\mouseY() - p\y - 1
-                        if: NcQrPhoto\State\index >= p\h / 2
-                            choice += NcQrPhoto\State\index - p\h / 2 + 1
+                        choice := NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h / 2) NcQrPhoto\State\count choice)
             if: choice >= 0 && choice < NcQrPhoto\State\count
                 NcQrPhoto.item\select(choice)
                 State\scroll := 0
@@ -412,15 +413,16 @@ NcQrUi:
             line :[16384]char
             y :int 1
             if: State\expanded = 0 && count > 1
-                first :int 0
-                if: at >= p\h / 2
-                    first := at - p\h / 2 + 1
+                height :int p\h / 2
+                first :int NcColumns.page\first(p\w height count at)
                 idx :int first
-                while: idx < count && y <= p\h / 2
+                rows :int NcColumns.layout\rows(p\w height count)
+                NcColumns.box\rule(p\x (p\y + 1) p\w rows)
+                while: idx < count && idx - first < NcColumns.layout\capacity(p\w height count)
                     c.snprintf(@line[0] 16384U "QR %d" (idx + 1))
-                    NcConsole\line\put(p\y + y p\x p\w (40 + (idx = at)) @line[0])
+                    NcColumns.row\draw(p\x (p\y + 1) p\w height count (idx - first) (40 + (idx = at)) @line[0])
                     idx += 1
-                    y += 1
+                y += rows
             label :@char "Код повреждён"
             if: kind = 1
                 label := "UTF-8"
@@ -507,10 +509,10 @@ NcQrUi:
             c.snprintf(@line[0] 512U "QR · %s [%d, %d) · %d байт" title r\first r\stop (r\stop - r\first))
             NcConsole\line\put(p\y p\x p\w selected @line[0])
             if: State\menu = 1
-                first :int NcCells.track\follow(State\pick 0 (p\h - 1))
+                first :int NcColumns.menu\start(p 10 State\pick)
                 i := first
-                while: i < 10 && i - first < p\h - 1
-                    NcConsole\line\put(p\y + 1 + i - first p\x p\w (40 + (i = State\pick)) commands\label(i))
+                while: i < 10 && i - first < NcColumns.layout\capacity(p\w (p\h - 1) 10)
+                    NcColumns.choice\draw(p 10 State\pick i commands\label(i))
                     i += 1
                 return: 1
             if: side <= 0

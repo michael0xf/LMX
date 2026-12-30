@@ -56,7 +56,7 @@ NcKeyboard:
             State\chord := 0
             if: pending && (code = 8 || code = 27)
                 return: 0
-            if: chord || (shifted && (code = 9 || code = 1109 || code = 13 || (code >= 1101 && code <= 1108)))
+            if: chord || (shifted && (code = 1010 || code = 9 || code = 1109 || code = 13 || (code >= 1101 && code <= 1108)))
                 return: c.nc_key_shortcut(code ascii shifted chord out)
             if: code != 2000
                 return: code
@@ -151,7 +151,7 @@ NcKeyPanel:
         show:
             label :@char ""
             role :int 6
-            if: row = 0 && col = 1
+            if: row = 0 && col = 2
                 if: hit
                     return: NcCorrection\control\toggle()
                 label := "AI"
@@ -187,7 +187,7 @@ NcKeyPanel:
                     return: NcKeyboard\keys\reset()
                 if: index = NcKeyboard\State\layout
                     role := 4
-            if: row = 1 && col = 10
+            if: row = 0 && col = 8
                 label := "Á"
                 if: NcKeyboard\State\layout = 5
                     label := "2nd"
@@ -210,7 +210,7 @@ NcKeyPanel:
                     return: 0
                 if: NcKeyboard\State\altgr
                     role := 4
-            if: row = 1 && col = 11
+            if: row = 1 && col = 12
                 label := "⇪"
                 if: hit
                     if: NcKeyboard\State\shift = 2
@@ -220,7 +220,7 @@ NcKeyPanel:
                     return: 0
                 if: NcKeyboard\State\shift = 2
                     role := 4
-            if: row = 0 && col = 2
+            if: row = 0 && col = 1
                 label := "⇄"
                 owner :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
                 if: owner != 0 && owner\padY
@@ -276,7 +276,7 @@ NcKeyPanel:
         hit :int
         return: int
         show:
-            if: (row = 0 && col >= 1 && col <= 7) || (row = 1 && col >= 10)
+            if: (row = 0 && col >= 1 && col <= 8) || (row = 1 && col = 12)
                 return: controls\show(row col hit)
             value :[12]char
             text :@char @value[0]
@@ -297,15 +297,24 @@ NcKeyPanel:
                 if: col = 0
                     text := "Esc"
                     code := 27
-                if: col = 8
+                if: col = 9
                     text := "⌫"
                     code := 8
-                if: col = 9
+                if: col = 10
                     text := "Del"
                     code := 1110
             if: row = 1
-                c.snprintf(text 12U "F%d" (col + 1))
                 code := 1001 + col
+                # Every keyboard port should forward Fα, Fβ, Fγ as the
+                # physical F10, F11, F12. Only the displayed names change.
+                if: code < 1010
+                    c.snprintf(text 12U "F%d" (code - 1000))
+                if: code = 1010
+                    text := "Fα"
+                if: code = 1011
+                    text := "Fβ"
+                if: code = 1012
+                    text := "Fγ"
             if: row = 2
                 positions :@char "1234567890-="
                 ascii := positions[col]
@@ -406,9 +415,7 @@ NcKeyPanel:
                 col :int 0
                 count :int 12 + row % 2
                 if: row = 0
-                    count := 10
-                if: row = 1
-                    count := 12
+                    count := 11
                 if: row = 6
                     count := 9
                 while: col < count
@@ -460,15 +467,4 @@ NcKeyPanel:
                         return: pane\open(i)
                     i += 1
                 return: 0
-            if: State\page != 0
-                if: NcWindow\State\phase != 0
-                    # Only the two visible buttons of a local editor review.
-                    if: NcWindow\State\phase = 1 && NcWindow\State\agent = 0 && (NcWindow\State\op = 4 || NcWindow\State\op = 9)
-                        if: NcConsole\device\width() >= 24 && NcConsole\device\height() >= 10 && y = NcConsole\device\height() / 2 + 1
-                            if: x >= 11 && x < 21
-                                return: 27
-                            if: x >= 0 && x < 9
-                                c.strcpy(NcConsole\Screen\keys "y")
-                                return: 2000
-                    return: k
             return: k

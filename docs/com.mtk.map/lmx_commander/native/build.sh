@@ -274,7 +274,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
     -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$entry" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
-lmx_catalogue "$root" "$tool" "$dir/product"
+sh "$root/docs/com.mtk.map/http/network/kit/catalogue.sh" "$tool" "$dir/product" "$out/lmx.sqlite"
 mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
 mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"
 mv -f "$dir/lmx_commander$suffix" "$out/lmx_commander$suffix"

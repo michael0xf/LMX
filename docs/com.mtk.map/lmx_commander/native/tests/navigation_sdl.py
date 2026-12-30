@@ -1,5 +1,6 @@
 """Use mouse presses on both headers of an NC_SDL_CHECK build."""
 import os
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -60,7 +61,17 @@ def folder_actions(exe):
             ui.wait('aa.txt', 8)
             ui.event('Down')
             tap(ui, 'Files')
-            ui.wait('По размеру', 5)
+            menu = ui.wait('По размеру', 5)
+            y, row = next((i, row) for i, row in enumerate(menu.splitlines())
+                          if 'Просмотр' in row and 'Архивы ZIP' in row)
+            sep = row.index('│')
+            assert row.index('Просмотр') < sep < row.index('Архивы ZIP'), menu
+            ui.event(f'tap {sep} {y}')
+            assert 'По размеру' in ui.frame()
+            ui.event('Right')
+            ui.wait('Архивы ZIP', 5, occurrences=2)
+            ui.event('Left')
+            ui.wait('Просмотр', 5, occurrences=2)
             tap(ui, 'Files')
             assert 'По размеру' not in ui.frame()
             for caption, first in [('По размеру', 'bb.txt'), ('По дате', 'cc.txt'),
@@ -68,7 +79,11 @@ def folder_actions(exe):
                 tap(ui, 'Files')
                 tap(ui, caption)
                 frame = ui.wait('aa.txt', 4)
-                assert frame.index(first) == min(frame.index(s) for s in ('aa.txt', 'bb.txt', 'cc.txt')), frame
+                # Read down the first column, then down the second. The
+                # first item on the right shares its screen row with '..'.
+                rows = [row.split('│', 1) for row in frame.splitlines() if '│' in row]
+                files = [re.findall(r'[abc]{2}\.txt', '\n'.join(col)) for col in zip(*rows)]
+                assert len(files) == 2 and files[0] == [first] and len(files[1]) == 2, frame
             tap(ui, 'Files')
             tap(ui, 'Скопировать путь')
             ui.event('clipboard')
@@ -95,10 +110,10 @@ def history(exe):
         ui = Sdl(str(exe), root, LMX_SDL_HIDPI='1')
         try:
             ui.wait('home.txt', 8)
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.send('\033[B\r\033[B\r')
             ui.wait('two.txt', 5)
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             # Skip an intermediate level while the opposite pane owns
             # focus. The retained forward branch must still be clickable.
             follow(ui, 'Right')
@@ -220,7 +235,7 @@ def terminal(ui):
 
 def find_tool(ui):
     # A search result positions the cursor. Only the next Return opens it.
-    ui.event('Ctrl+Tab')
+    ui.event('Tab')
     ui.event('Alt+Y')
     ui.wait('.lmx/app', 5)
     ui.event('Ctrl+G')
@@ -233,7 +248,7 @@ def find_tool(ui):
     ui.wait('Calculator.lmx', 5)
     ui.event('Escape')
     ui.wait('Right-00.txt', 5)
-    ui.event('Ctrl+Tab')
+    ui.event('Tab')
 
 
 def exercise(exe):

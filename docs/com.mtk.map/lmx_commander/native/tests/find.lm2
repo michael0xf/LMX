@@ -48,6 +48,8 @@ FindCheck:
             check.screen\step("\033" "/demo/Right")
             check.screen\step("\t\033[B\033OR" "метка тест")
             blank\verify(1 "4")
+            # Both columns need room for the row number, path and excerpt.
+            check.window\resize(128 20)
             check.screen\step("\007TeSt\t" "3 matches")
             Panels.expect\that(check.occurrences\count(0 "2.a.txt:1  TEST test") = 2 "Expected two matches on one line" a)
             check.line\has(0 "1.b.txt:3")
@@ -85,6 +87,7 @@ FindCheck:
             c.free(bytes)
             if: ready = 0 || Panels.file\put("Left/other.txt" "other") = 0 || Panels.test\open() = 0
                 return: 1
+            check.window\resize(128 20)
             check.screen\step("" "large.txt")
             check.screen\step("\033[B\033OR" "View  ")
             check.screen\step("\033" "/demo/Right")

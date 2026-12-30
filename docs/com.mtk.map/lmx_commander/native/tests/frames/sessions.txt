@@ -17,4 +17,4 @@ Left > Terminals   Alt+B Bookmark   Del Remove  /demo/Right
                                                                        │
                                                  ..        agent agent  Folder  30-12-26 01:12
  1 / 3  LMX Commander                                     1 / 3   42 bytes in 2 files
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  α Quit

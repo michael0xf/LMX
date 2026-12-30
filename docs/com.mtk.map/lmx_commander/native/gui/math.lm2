@@ -295,7 +295,7 @@ NcMath:
             job :@NcSessions.Job (cast: (@NcSessions.Job) info\job)
             running :int job\pid > 0 && info\menu = 0
             n :int 1 + compare + reset + running
-            text :@char "F11 Примеры"
+            text :@char "Fβ Примеры"
             if: w / n < 12
                 text := "Примеры"
             if: editing
@@ -306,7 +306,7 @@ NcMath:
                 y -= 1
                 h += 1
             if: editing && reset
-                text := "F12 Сначала"
+                text := "Fγ Сначала"
                 if: w / n < 12
                     text := "Сначала"
                 if: button\place(p (x + w / n) y (2 * w / n - w / n) text 0 mx my)
@@ -322,9 +322,7 @@ NcMath:
                 if: button\place(p (x + w * (n - 1) / n) y (w - w * (n - 1) / n) text info\overlay mx my)
                     return: 1013
             if: info\menu
-                cols :int 1
-                if: w >= 44
-                    cols := 2
+                cols :int NcColumns.layout\columns(w (h - 1) 8)
                 rows :int 8 / cols
                 first :int 0
                 if: h - 1 < rows

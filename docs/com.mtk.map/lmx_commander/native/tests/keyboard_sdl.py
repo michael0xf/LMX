@@ -68,16 +68,16 @@ def tap(ui, label):
 
 def check_grid(ui, extra, side_block=False):
     caps = keycaps(ui)
-    assert len(caps) == 79 + extra
+    assert len(caps) == 81 + extra
     rows = [[k for k in caps if k.row == i] for i in range(7)]
-    assert [k.index for k in rows[0]] == [0, 1, 2, 3, 4, *range(7 - extra, 7), 7, 8, 9]
-    for row, count in enumerate((12, 12, 13, 12, 13, 9), 1):
+    assert [k.index for k in rows[0]] == [0, 1, 2, 3, 4, *range(7 - extra, 7), 7, 8, 9, 10]
+    for row, count in enumerate((13, 12, 13, 12, 13, 9), 1):
         assert [k.index for k in rows[row]] == list(range(count)), (row, caps)
     languages = ['US', 'αΩ'] + (['RU'] if extra == 2 else [])
     assert [k.label for k in rows[0]] == [
-        'Esc', 'AI', '⇄', *languages, 'ƒx', '#+=', '⌫', 'Del']
+        'Esc', '⇄', 'AI', *languages, 'ƒx', '#+=', 'Á', '⌫', 'Del']
     assert rows[0][-2].x < rows[0][-1].x  # Backspace left of Del, not just logical key order
-    assert [k.label for k in rows[1]] == [*(f'F{i}' for i in range(1, 11)), 'Á', '⇪']
+    assert [k.label for k in rows[1]] == [*(f'F{i}' for i in '123456789αβγ'), '⇪']
     assert ''.join(k.label for k in rows[2]) == '1234567890-='
     assert rows[4][-1].label == 'Ins'
     assert [k.label for k in rows[6]] == ['Ctrl', 'Alt', '←', '→', '␣', 'Fn', '↑', '↓', '↵']
@@ -89,8 +89,8 @@ def check_grid(ui, extra, side_block=False):
                y+r <= k.y < y+height-r for k in caps)
     main = [row for i, row in enumerate(rows) if not side_block or i != 1]
     header = main[0]
-    columns = 16 if side_block else 13
-    gap = (width - columns*d) / (17 if side_block else 13)
+    columns = 16.5 if side_block else 13
+    gap = (width - columns*d) / (17.5 if side_block else 13)
     step = d + gap
     assert abs(main[1][1].x - main[1][0].x - step) <= 1.01
     assert abs(rows[3][0].x - r - x - gap/2) <= 0.51
@@ -99,9 +99,7 @@ def check_grid(ui, extra, side_block=False):
     assert header[0].x == rows[3][0].x  # Esc and Tab
     assert rows[4][-1].x == rows[2][-1].x
     if not side_block:
-        assert [k.x for k in rows[1][:9]] == [k.x for k in rows[3][:9]]
-        assert [k.x for k in rows[1][9:]] == [k.x for k in rows[3][-3:]]
-        assert abs(rows[1][9].x - rows[1][8].x - 2*step) <= 1.01
+        assert [k.x for k in rows[1]] == [k.x for k in rows[3]]
         assert header[-1].x == rows[1][-1].x  # Delete above Caps Lock
     for row in main:
         assert all(k.y == row[0].y for k in row)
@@ -109,11 +107,10 @@ def check_grid(ui, extra, side_block=False):
         assert all(abs(k.x - center - h*step/2) <= 1.01 for k, h in zip(row, halves))
         steps = [b - a for a, b in zip(halves, halves[1:])]
         if row is header:
-            first = 2 if side_block else (3 if extra else 4)
-            last = (6, 6, 4)[extra] if side_block else (6, 5, 3)[extra]
-            assert steps == [first, 2, 4] + [2]*(2+extra) + [4, last], halves
+            assert steps[2:-2] == [2] * (len(header) - 5), halves
+            assert steps[-1] == 2 and min(steps) >= 2, halves
         elif row is rows[1]:
-            assert steps == [2]*8 + [4, 2, 2], halves
+            assert steps == [2]*12, halves
         else:
             assert all(delta in (2, 3) for delta in steps), halves
     # Stagger the number and letter rows.
@@ -144,19 +141,19 @@ def check_grid(ui, extra, side_block=False):
     if side_block:
         block = sorted(rows[1], key=lambda k: (k.y, k.x))
         assert block == rows[1]
-        assert abs(block[0].x - right - d - 2*gap) <= 1.01
-        # F1 through Caps Lock keep their original centres even when the
-        # gap below the number row changes on the main keyboard.
-        centres = [k.y - y for k in block[::3]]
-        if height == 330 and d == 47:
-            assert centres == [38, 115, 193, 270], centres
-        pitch = (centres[-1] - centres[0]) / 3
-        assert pitch > d
+        *block, lock = block
+        assert block[2].x == max(k.x for k in caps)  # F3 on the outer edge
+        assert all(k.y == header[0].y for k in block[:3])
+        assert abs(block[3].x - right - d - 2*gap) <= 1.01
+        assert min(k.x for k in rows[1]) - max(k.x for row in main for k in row) >= d
+        pitch = d + unit
         for i, k in enumerate(block):
-            assert k.y == y + centres[i//3]
-            assert abs(k.y - block[0].y - (i//3)*pitch) <= 1
-            assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
-        right = block[-1].x
+            line, col = divmod(i, 3)
+            assert abs(k.y - block[0].y - line*pitch) <= 1.01
+            assert abs(k.x - block[0].x - (col - 0.5*(line % 2))*step) <= 1.01
+        assert abs(2*lock.x - block[-2].x - block[-1].x) <= 1
+        assert abs(lock.y - block[-1].y - pitch) <= 1.01
+        right = block[2].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51
     return caps
 
@@ -168,7 +165,7 @@ def check_circles(ui):
     a, s = key(ui, 'a'), key(ui, 's')
     assert a.radius > 3 and all(cap.radius == a.radius for cap in caps)
     assert s.y == a.y and s.x > a.x
-    assert key(ui, 'Á').row == 1
+    assert key(ui, 'Á').row == 0
     space = key(ui, '␣')
     gap = ((a.x + s.x) // 2, a.y)
     corner = (a.x + a.radius - 1, a.y + a.radius - 1)
@@ -241,7 +238,7 @@ def panels(ui):
     ui.wait('Bookmark saved', 5)
     ui.event('Alt+K')
     ui.wait('demo.txt', 5)
-    ui.event('Ctrl+Tab')
+    ui.event('Tab')
 
 
 def symbols(ui):
@@ -397,7 +394,7 @@ def layouts(ui):
     assert keycaps(ui) == small and frame.count('⎗') == 2, frame
     # Only actions handled by the focused editor belong on the outer bar.
     lower = frame.splitlines()[-1]
-    assert lower.index('F3 Expand') < lower.index('F10 Quit'), lower
+    assert lower.index('F3 Expand') < lower.index('Fα Quit'), lower
     assert 'F5 Copy' not in frame and 'F8 Delete' not in frame, frame
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()

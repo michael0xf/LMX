@@ -1,0 +1,464 @@
+include: "<port_batch.h>"
+include: "<navigator.h>"
+include: "<port_frame.h>"
+include: "<errno.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The dialog is a document in layout.lmx. Its item keys are the same
+# answers as on a physical keyboard. Commands remain with their owners.
+NcDialog:
+    import: @layout
+    State:
+        about :int 0
+        notice :@char 0
+        document :@ 0
+        buttons :@ 0
+        count :int 0
+        focus :int 0
+        x :int 0
+        y :int 0
+        w :int 0
+        stacked :int 0
+    ---
+    message:
+        text :@char
+        return: int
+        open:
+            State\notice := text
+            return: 1
+    profile:
+        return: @char
+        name:
+            if: NcRights\State\form
+                return: NcRights.document\name()
+            phase :int NcWindow\State\phase
+            if: phase = 1
+                return: "review"
+            if: phase = 2
+                return: "waiting"
+            if: phase = 3
+                if: NcWindow\State\machineJob || NcWindow\State\group
+                    return: "retry"
+                if: NcWindow\State\op = 4
+                    return: "conflict"
+                if: NcWindow\State\op = 6 && CmdFiles.drive\error() = c.EXDEV && CmdFiles.drive\kind() = 2
+                    return: "crossVolume"
+                return: "failure"
+            if: phase = 4
+                return: "skipped"
+            if: State\notice != 0
+                return: "information"
+            if: State\about
+                return: "about"
+            if: NcWindow\State\inputMode = 14
+                if: NcWindow\Ssh\dialog = 4
+                    return: "sshForget"
+                if: NcWindow\Ssh\dialog = 5
+                    return: "sshDisconnect"
+            db :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            if: db != 0 && db\database != 0 && NcWindow\State\inputMode = 0 && NcWindow\State\popup = 0
+                if: db\dbMode = 7
+                    return: "dbForget"
+                if: db\dbMode = 3
+                    return: "dbWrite"
+            if: NcDbEditor\State\prompt = 1
+                return: "runQuery"
+            if: NcDbEditor\State\prompt = 2
+                return: "discardQuery"
+            if: NcDbEditor\State\prompt = 3
+                return: "quitQuery"
+            if: NcIde\State\prompt = 2
+                return: "stop"
+            if: NcIde\State\prompt
+                return: "restart"
+            if: NcWindow\State\popup = 4
+                if: NcTreeDraft\State\discard = 2
+                    return: "quitDraft"
+                if: NcTreeDraft\State\discard
+                    return: "discardDraft"
+                if: NcTree\State\receiptTarget
+                    return: "receipts"
+            if: NcWindow\State\popup || NcPair\State\chat != 0 || NcWindow\State\shown = 0
+                return: 0
+            kind :int NcPair\State\kind
+            if: kind = 8 && NcQrUi\State\menu = 4
+                return: "replace"
+            if: kind = 9 && NcRenameUi\State\mode = 5
+                return: "rename"
+            if: kind = 10 && NcPdfUi\State\mode = 4
+                return: "replace"
+            if: kind = 11 && NcAudioUi\State\mode = 8
+                return: "replace"
+            if: kind = 12 && NcGpsUi\State\mode = 13
+                return: "replace"
+            if: kind = 12 && NcGpsUi\State\mode = 11
+                return: "track"
+            if: (kind = 10 && NcPdfUi\State\mode = 5) || (kind = 12 && NcGpsUi\State\mode = 15)
+                return: "saveChanges"
+            if: kind = 11 && NcAudioUi\State\mode = 14
+                return: "leave"
+            if: kind = 16 && NcPhotos\State\mode = 2
+                return: "photos"
+            return: 0
+    # On small terminals use the whole line for a long path. The same
+    # width controls scrolling, contiguous review and the resize guard.
+    geometry:
+        return: int
+        width:
+            w :int NcConsole.device\width() - 4
+            limit :int 60
+            db :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            if: db != 0 && db\database != 0 && db\dbMode = 3
+                limit := 120
+            if: State\about
+                limit := 104
+            if: w > limit
+                w := limit
+            if: NcWindow\State\phase
+                n :int NcConsole.measure\length(NcWindow\State\source)
+                other :int NcConsole.measure\length(NcWindow\State\target)
+                if: other > n
+                    n := other
+                if: n + 4 > w
+                    w := n + 4
+                if: w > NcConsole.device\width()
+                    w := NcConsole.device\width()
+            return: w
+        paths:
+            span :int width() - 4
+            if: NcConsole.device\width() < 32 && NcWindow\State\agent
+                return: NcConsole.device\width()
+            return: span
+    item:
+        index :int
+        return: @KernelLmx
+        at:
+            return: MixaData.lookup\get(NcWindow\State\arena State\buttons "item" (cast: (size_t) index))
+    row:
+        index :int
+        return: @char
+        key:
+            return: NcWindow.literal\read(item\at(index) "key")
+        caption:
+            return: NcWindow.literal\read(item\at(index) "caption")
+    actions:
+        root :@KernelLmx
+        name :@char
+        return: int
+        prepare:
+            sets :@KernelLmx MixaData.lookup\get(NcWindow\State\arena root "buttons" 0U)
+            buttons :@KernelLmx MixaData.lookup\get(NcWindow\State\arena sets name 0U)
+            if: buttons = 0
+                return: 0
+            if: buttons != State\buttons
+                State\buttons := buttons
+                State\count := 0
+                while: item\at(State\count) != 0
+                    State\count += 1
+                # Existing Enter actions keep their shortcut. A question
+                # requiring explicit Y starts on the safe answer instead.
+                State\focus := State\count - 1
+                if: State\count && c.strcmp(row\key(0) "enter") = 0
+                    State\focus := 0
+            State\stacked := 0
+            i :int 0
+            while: i < State\count
+                if: NcConsole.measure\length(row\caption(i)) + 2 > State\w / State\count
+                    State\stacked := 1
+                i += 1
+            return: State\count
+    controls:
+        mx :int
+        my :int
+        return: int
+        place:
+            i :int 0
+            while: i < State\count
+                label :@char row\caption(i)
+                span :int State\w
+                x :int State\x
+                y :int State\y + i
+                if: State\stacked = 0
+                    span := State\w / State\count
+                    x += i * span
+                    y := State\y
+                size :int NcConsole.measure\length(label) + 4
+                if: size > span - 1
+                    size := span - 1
+                x += (span - size) / 2
+                ink :int 34 + 100 * (i = State\focus)
+                if: NcControls.pill\place(x y size 1 ink label mx my)
+                    return: i
+                i += 1
+            return: -1
+    frame:
+        x :int
+        y :int
+        w :int
+        h :int
+        title :@char
+        paint:
+            c.nc_frame_dialog(x y w h)
+            i :int 0
+            while: i < h
+                NcConsole.line\put(y + i x w 40 "")
+                NcConsole.line\put(y + i x 1 40 "║")
+                NcConsole.line\put(y + i x + w - 1 1 40 "║")
+                i += 1
+            i := 1
+            while: i < w - 1
+                NcConsole.line\put(y x + i 1 40 "═")
+                NcConsole.line\put(y + h - 1 x + i 1 40 "═")
+                i += 1
+            NcConsole.line\put(y x 1 40 "╔")
+            NcConsole.line\put(y x + w - 1 1 40 "╗")
+            NcConsole.line\put(y + h - 1 x 1 40 "╚")
+            NcConsole.line\put(y + h - 1 x + w - 1 1 40 "╝")
+            size :int NcConsole.measure\length(title)
+            if: size > w - 2
+                size := w - 2
+            NcConsole.line\put(y x + (w - size) / 2 size 1 title)
+    # Paragraph boundaries in a message are explicit, e.g. a SQL
+    # confirmation and the rows affected. Reuse the normal word wrapper
+    # within each paragraph. The document's bytes remain read-only.
+    paragraph:
+        body :@char
+        x :int
+        y :int
+        limit :int
+        return: int
+        draw:
+            if: body = 0
+                return: 0
+            if: c.strchr(body 10) = 0
+                return: NcControls.paragraph\draw(body x y State\w limit 3)
+            copy :@char c.strdup(body)
+            if: copy = 0
+                return: 0
+            at :@char copy
+            used :int 0
+            while: at != 0 && used < limit
+                next :@char c.strchr(at 10)
+                if: next != 0
+                    next[0] := 0
+                    next += 1
+                if: at[0] = 0
+                    used += 1
+                else:
+                    used += NcControls.paragraph\draw(at x (y + used) State\w (limit - used) 3)
+                at := next
+            c.free(copy)
+            return: used
+    screen:
+        return: int
+        reset:
+            State\document := 0
+            State\buttons := 0
+            return: 0
+        paint:
+            name :@char profile\name()
+            if: name = 0
+                return: reset()
+            root :@KernelLmx MixaData.lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "dialogs" 0U)
+            doc :@KernelLmx MixaData.lookup\get(NcWindow\State\arena root name 0U)
+            if: doc = 0
+                return: reset()
+            if: State\document != doc
+                reset()
+                State\document := doc
+            phase :int NcWindow\State\phase
+            w :int geometry\width()
+            left :int (NcConsole.device\width() - w) / 2
+            height :int NcConsole.device\height()
+            State\x := left + 2
+            State\w := w - 4
+            if: actions\prepare(root NcWindow.literal\read(doc "actions")) = 0
+                return: reset()
+            title :@char NcWindow.literal\read(doc "title")
+            if: NcRights\State\form
+                return: NcRights.dialog\paint(left w height title)
+            body :@char NcWindow.literal\read(doc "message")
+            titleBuffer :[512]char
+            status :[512]char
+            details :[1280]char
+            paths :int 0
+            if: phase
+                label :@char NcWindow.planTitle\name()
+                if: c.nb_active()
+                    label := c.nb_title(label)
+                origin :@char "Keyboard"
+                if: NcWindow\State\agent
+                    origin := "Agent"
+                if: NcWindow\State\group
+                    origin := "Group"
+                c.snprintf(@titleBuffer[0] 512U "%s  %s" origin label)
+                title := @titleBuffer[0]
+                paths := 2
+                if: phase = 1
+                    if: NcWindow\State\group
+                        body := "Up/Down Inspect"
+                    if: NcConsole.measure\length(NcWindow\State\source) > geometry\paths() || NcConsole.measure\length(NcWindow\State\target) > geometry\paths()
+                        body := "Left/Right Scroll"
+                if: phase = 2
+                    c.snprintf(@status[0] 512U "%lld files   %lld bytes" CmdFiles.progress\files() CmdFiles.progress\bytes())
+                    if: NcWindow\State\group
+                        c.snprintf(@status[0] 512U "%lld files   %lld bytes" CmdMarks.progress\files() CmdMarks.progress\bytes())
+                    if: NcWindow\State\op = 4
+                        c.snprintf(@status[0] 512U "%lld of %lld bytes" CmdText.progress\bytes() CmdText.progress\size())
+                    body := @status[0]
+                if: phase = 3
+                    if: NcWindow\State\machineJob
+                        job :@c.NmPlan c.nm_job()
+                        body := job\message
+                    else:
+                        if: NcWindow\State\group
+                            c.snprintf(@status[0] 512U "%s   %s" c.strerror(CmdMarks.drive\error()) CmdMarks\State\source)
+                            body := @status[0]
+                        else:
+                            if: NcWindow\State\op != 4
+                                c.snprintf(@status[0] 512U "%s   %s" c.strerror(CmdFiles.drive\error()) CmdFiles.report\name(-1))
+                                body := @status[0]
+                if: phase = 4
+                    c.snprintf(@titleBuffer[0] 512U "Skipped %d   First 32 names   Up/Down" CmdFiles.drive\skipped())
+                    body := CmdFiles.report\name(NcWindow\State\skipIndex)
+                    paths := 0
+            else:
+                if: State\notice != 0
+                    body := State\notice
+                if: c.strcmp(name "dbWrite") = 0
+                    db :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+                    c.snprintf(@details[0] 1280U "%s\n%s" c.lmnav_question(db\database) c.lmnav_decision(db\database))
+                    body := @details[0]
+                if: c.strcmp(name "dbForget") = 0
+                    owner :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+                    names :@@char NcDatabase\Book\names
+                    if: owner\dbProfile >= 0 && owner\dbProfile < NcDatabase\Book\count
+                        c.snprintf(@details[0] 1280U "%s\n%s" body names[owner\dbProfile])
+                        body := @details[0]
+                if: c.strcmp(name "sshForget") = 0 || c.strcmp(name "sshDisconnect") = 0
+                    c.snprintf(@details[0] 1280U "%s\n%s" body NcWindow.sshEntry\name())
+                    body := @details[0]
+                if: c.strcmp(name "replace") = 0
+                    if: NcPair\State\kind = 8
+                        body := NcQrUi\State\target
+                    if: NcPair\State\kind = 10
+                        body := NcPdfUi\State\output
+                    if: NcPair\State\kind = 11
+                        body := NcAudioUi\State\path
+                    if: NcPair\State\kind = 12
+                        body := NcGpsUi\State\line
+                        if: body[0] = 0
+                            body := "track.gpx"
+            if: phase = 0 && State\about && State\notice = 0
+                page :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow\State\overlay)
+                high :int height - 2
+                if: high > 34
+                    high := 34
+                y :int (height - high) / 2
+                frame\paint(left y w high title)
+                page\x := State\x
+                page\y := y
+                page\w := State\w
+                page\h := high - 2
+                NcWindow.about\paint(page)
+                State\y := y + high - 2
+                controls\place(-1 -1)
+                NcConsole.cursor\finish(-1 0)
+                return: 1
+            rows :int 1 + State\stacked * (State\count - 1)
+            lines :int paragraph\draw(body -1 0 (height - 3 - paths - rows))
+            if: lines < 1 && (paths = 0 || NcWindow\State\agent)
+                lines := 1
+            h :int paths + lines + rows + 3
+            top :int (height - h) / 2
+            frame\paint(left top w h title)
+            if: paths
+                NcWindow.reviewPaths\paint(top + 1 geometry\paths() height)
+                if: phase = 1
+                    pending :@char NcWindow.reviewHint\pending()
+                    if: pending != 0
+                        body := pending
+                        actions\prepare(root "cancel")
+            if: paths = 0 && lines = 1 && NcConsole.measure\length(body) <= State\w
+                NcControls.tile\place(State\x top + 1 State\w 1 3 body -1 -1)
+            else:
+                paragraph\draw(body State\x top + 1 + paths lines)
+            State\y := top + h - 1 - (1 + State\stacked * (State\count - 1))
+            controls\place(-1 -1)
+            NcConsole.cursor\finish(-1 0)
+            return: 1
+    event:
+        k :int
+        return: int
+        press:
+            if: NcRights\State\form && k != 1201
+                return: NcRights.event\press(k)
+            if: k <= 0 || k = 1201 || State\document = 0 || profile\name() = 0
+                return: 0
+            if: k = 9 || k = 1111
+                State\focus := (State\focus + State\count + 1 - 2 * (k = 1111)) % State\count
+                return: 1
+            if: k = 1202
+                hit :int controls\place(NcConsole.device\mouseX() NcConsole.device\mouseY())
+                if: hit < 0
+                    return: 1
+                State\focus := hit
+                k := 13
+            text :@char NcConsole.text\key()
+            if: k = 13 || (k = 2000 && text[0] = ' ')
+                key :@char row\key(State\focus)
+                if: c.strcmp(key "esc") = 0
+                    k := 27
+                else:
+                    if: c.strcmp(key "f2") = 0
+                        k := 1002
+                    else:
+                        if: c.strcmp(key "enter") = 0
+                            k := 13
+                        else:
+                            if: key[0] = 0 || key[1] != 0
+                                return: 1
+                            text[0] := key[0]
+                            text[1] := 0
+                            k := 2000
+            if: NcWindow\State\phase
+                if: k = 2000 && (text[0] = 'n' || text[0] = 'N')
+                    k := 27
+                return: NcWindow.consent\press(k)
+            if: State\notice != 0
+                if: k = 27 || k = 13
+                    State\notice := 0
+                return: 1
+            if: State\about
+                if: k = 27
+                    State\about := 0
+                    return: 1
+                return: NcWindow.aboutKey\scroll((cast: (@NcWindow.Page) NcWindow\State\overlay) k)
+            if: NcWindow\State\inputMode = 14 && (NcWindow\Ssh\dialog = 4 || NcWindow\Ssh\dialog = 5)
+                if: k = 2000 && (text[0] = 'n' || text[0] = 'N')
+                    k := 27
+                if: k = 2000 && (text[0] = 'y' || text[0] = 'Y')
+                    k := 1008
+                if: k = 27 || k = 1008
+                    return: NcWindow.sshForm\press(k)
+                return: 1
+            db :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            if: db != 0 && db\database != 0 && (db\dbMode = 7 || db\dbMode = 3) && NcWindow\State\popup = 0
+                return: NcDatabase.form\press(db k)
+            if: NcDbEditor\State\prompt
+                return: NcDbEditor.command\press(k)
+            if: NcIde\State\prompt
+                return: NcIde.key\press(NcWindow.side\get(NcWindow\State\side) k)
+            if: NcWindow\State\popup = 4
+                if: k = 27 || k = 2000
+                    if: NcTreeDraft\State\discard = 2
+                        if: k = 2000 && (text[0] = 'y' || text[0] = 'Y')
+                            NcWindow\State\quit := 1
+                        NcTreeDraft\State\discard := 0
+                    else:
+                        NcTree.keyboard\press(k)
+                return: 1
+            if: k = 27 || k = 13 || k = 1002
+                return: NcChild.key\press((cast: (@NcWindow.Page) NcPair\State\home) k)
+            return: 1

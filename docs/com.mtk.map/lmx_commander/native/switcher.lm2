@@ -1,3 +1,4 @@
+include: "<port_tasks.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<strings.h>"
@@ -14,6 +15,8 @@ NcPins:
         children :int -1
         serial :int 0
         named :int 0
+        processes :int 0
+        capacity :int 0
         revision :int 0
     ---
     bookmark:
@@ -33,10 +36,6 @@ NcPins:
                 if: count > 536870000
                     return: 0
                 room :int 2 * count + 16
-                keys :@int (cast: (@int) c.realloc(Store\order (cast: (size_t) (room + 16)) * sizeof(int)))
-                if: keys = 0
-                    return: 0
-                Store\order := keys
                 paths := (cast: (@@char) c.realloc(paths (cast: (size_t) room) * sizeof(@)))
                 if: paths = 0
                     return: 0
@@ -49,7 +48,14 @@ NcPins:
             Store\children := -1
             return: 1
     # 0 and -1 are pinned panel rows. Positive values are stable PTY
-    # identifiers. Other negative values index the invocation-neutral paths.
+    # identifiers. Bookmark keys start at -2; -600000000 is the pipe log,
+    # followed by parked pages. OS snapshots follow the sortable rows.
+    tasks:
+        return: int
+        refresh:
+            Store\processes := c.nc_tasks_refresh()
+            Store\children := -1
+            return: Store\processes
     key:
         index :int
         return: int
@@ -57,12 +63,15 @@ NcPins:
             if: index < 2
                 return: 0 - index
             if: index >= 2 + Store\children + Store\count
+                pos :int index - 2 - Store\children - Store\count
+                if: pos < Store\processes
+                    return: -1100000000 - pos
                 return: 0
             keys :@int Store\order
             return: keys[index - 2]
         find:
             i :int 0
-            while: i < 2 + Store\children + Store\count
+            while: i < 2 + Store\children + Store\count + Store\processes
                 if: NcPins\key\at(i) = index
                     return: i
                 i += 1
@@ -89,6 +98,12 @@ NcPins:
         key :int
         return: @char
         name:
+            if: key <= -1100000000
+                return: c.nc_task_name(-1100000000 - key)
+            if: key = -600000000
+                return: NcSessions.text\name(0)
+            if: key < -600000000
+                return: NcOpen.title\name(NcOpen.item\get(key))
             if: key > 0
                 return: NcSessions\text\name(key)
             if: key > -2 || 0 - key - 2 >= Store\count
@@ -100,20 +115,31 @@ NcPins:
         update:
             jobs :int NcSessions\tick\count()
             serial :int NcSessions\Book\serial
-            total :int jobs + Store\count
-            if: jobs = Store\children && serial = Store\serial
-                return: 2 + total
+            pipe :int NcSessions.job\alive(0)
+            children :int jobs + pipe + NcOpen\State\count
+            total :int children + Store\count
+            if: children = Store\children && serial = Store\serial
+                return: 2 + total + Store\processes
             keys :@int Store\order
-            if: keys = 0
-                keys := (cast: (@int) c.calloc(16U sizeof(int)))
+            if: total > Store\capacity
+                keys := (cast: (@int) c.realloc(keys (cast: (size_t) (total + 16)) * sizeof(int)))
                 if: keys = 0
                     return: 2
                 Store\order := keys
+                Store\capacity := total + 16
+            p :@NcWindow.Page (cast: (@NcWindow.Page) NcOpen\State\head)
             i :int 0
             while: i < total
-                key :int jobs - i - 2
+                key :int children - i - 2
                 if: i < jobs
                     key := NcSessions\index\id(i)
+                else:
+                    if: i < jobs + pipe
+                        key := -600000000
+                    else:
+                        if: p != 0
+                            key := p\windowId
+                            p := (cast: (@NcWindow.Page) p\olderWindow)
                 j :int i
                 if: Store\named
                     label :@char NcPins\label\name(key)
@@ -122,11 +148,14 @@ NcPins:
                         j -= 1
                 keys[j] := key
                 i += 1
-            Store\children := jobs
+            Store\children := children
             Store\serial := serial
             Store\revision += 1
-            return: 2 + total
+            return: 2 + total + Store\processes
         close:
+            c.nc_tasks_clear()
+            Store\capacity := 0
+            Store\processes := 0
             paths :@@char Store\paths
             i :int 0
             while: i < Store\count
@@ -141,3 +170,54 @@ NcPins:
             Store\children := -1
             Store\named := 0
             return: 0
+
+# A local channel owns its terminal, even when no desktop window exists.
+# For all other PIDs use the window manager. This path never launches a job.
+NcTask:
+    import: @layout
+    channel:
+        p :@NcWindow.Page
+        id :int
+        return: int
+        open:
+            if: NcSessions.job\alive(id)
+                NcWindow.listing\close(p)
+                NcWindow\State\active := id
+                NcWindow\State\shown := 0
+            return: 1
+    row:
+        p :@NcWindow.Page
+        i :int
+        return: int
+        focus:
+            pid :int c.nc_task_pid(i)
+            slot :int 0
+            while: slot < NcSessions\Book\count
+                job :@NcSessions.Job NcSessions.slots\at(slot)
+                if: job\pid > 0 && job\exitCode < 0 && c.nc_child_pid(job\pid) = pid
+                    return: channel\open(p job\id)
+                slot += 1
+            result :int c.nc_task_focus(i)
+            if: result = -2
+                return: NcDialog.message\open("Процесс завершился. Нажмите F5, чтобы обновить список.")
+            if: result < 0
+                return: NcDialog.message\open("Система не разрешила переключение или окно недоступно.")
+            if: result = 0
+                return: NcDialog.message\open("У процесса нет доступного окна.")
+            return: 1
+    list:
+        p :@NcWindow.Page
+        return: int
+        refresh:
+            key :int NcPins.key\at(p\focus)
+            pid :int 0
+            if: key <= -1100000000
+                pid := c.nc_task_pid(-1100000000 - key)
+            count :int NcPins.tasks\refresh()
+            if: pid
+                i :int 0
+                while: i + 1 < count && c.nc_task_pid(i) < pid
+                    i += 1
+                key := -1100000000 - i
+            p\choice := key
+            return: NcWindow.terminals\sync(p)

@@ -41,3 +41,14 @@ SDL_Surface *nc_mac_icon(const char *path) {
         return s;
     }
 }
+
+/* Only activate the instance already running. A PID without a GUI
+ * application must never fall through to launching the executable. */
+int nc_mac_focus_pid(int pid) {
+    @autoreleasepool {
+        NSRunningApplication *app=[NSRunningApplication runningApplicationWithProcessIdentifier:pid];
+        if (!app || app.activationPolicy==NSApplicationActivationPolicyProhibited) return 0;
+        if (app.terminated) return -2;
+        return [app activateWithOptions:0] ? 1 : -1;
+    }
+}

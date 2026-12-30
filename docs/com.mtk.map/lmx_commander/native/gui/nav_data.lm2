@@ -87,9 +87,8 @@ NcDataNav:
                 if: action != 4 || col = 0
                     row := MixaViewer\search\advance(rows row direction)
                 label :@char 0
-                if: c.lmnav_level(db) = 0 && row >= 4
-                    names :@@char NcDatabase\Book\names
-                    label := names[row - 4]
+                if: c.lmnav_level(db) = 0
+                    label := NcDatabase.source\text(p row)
                 else:
                     label := c.lmnav_text(db row col)
                 if: NcFind\caption\contains(label query)

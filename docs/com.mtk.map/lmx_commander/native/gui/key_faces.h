@@ -21,8 +21,7 @@ typedef struct {
 static struct {
     int x,y,w,h,r,n,side_block,rows,engineering;
     double gap_x,gap_y,group_gap;
-    double function_top,function_step;
-    NcFace face[81];
+    NcFace face[83];
 } pad;
 
 /* Register the band on every frame, including cached key layouts.
@@ -56,23 +55,25 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_
     pad.y=top*ui.ch; pad.h=height*ui.ch;
     int request[]={pad.x,pad.y,pad.w,pad.h};
     if (!memcmp(view,request,sizeof view)) return 1;
-    /* Allow one gap per eleven pixels of key diameter. Try the extra
-       three columns at the original key size, then grow into the row
-       they free up. Keep sizing independent of gap distribution. */
+    /* Allow one gap per eleven pixels of key diameter. The staggered
+       side block needs 3.5 columns. Include the gap between blocks
+       when checking whether it fits at the original key size. */
     int diameter=SDL_min(pad.w*11/(13*12),pad.h*22/(7*22+23));
     diameter=SDL_min(diameter,513);
     if (diameter<3) return 0;
     if (!(diameter&1)) --diameter;
-    pad.side_block=pad.w*11>=diameter*(16*11+17);
+    /* 16.5 diameters and 17.5 gaps, counted in half units. */
+    int wide_diameter=pad.w*22/(33*11+35);
+    pad.side_block=wide_diameter>=diameter;
     if (pad.side_block) {
-        diameter=SDL_min(pad.w*11/(16*11+17),pad.h*22/(6*22+21));
+        diameter=SDL_min(wide_diameter,pad.h*22/(6*22+21));
         diameter=SDL_min(diameter,513);
         if (!(diameter&1)) --diameter;
     }
     pad.r=diameter/2;
-    int columns=pad.side_block?16:13;
+    double columns=pad.side_block?16.5:13;
     pad.rows=7-pad.side_block;
-    pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.side_block);
+    pad.gap_x=(pad.w-columns*diameter)/(columns+pad.side_block);
     const int expanded=4-pad.side_block;
     int gaps=pad.rows+1, free_y=pad.h-pad.rows*diameter;
     /* Count each gap once and each expanded gap once more. Round the
@@ -80,18 +81,6 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_
     if (pad.side_block) {
         pad.gap_y=free_y/(double)(gaps+expanded);
         pad.group_gap=2*pad.gap_y;
-
-        /* Keep F1 through Caps Lock on the original five-row span.
-           Its four large steps and two letter steps are independent
-           of the spacing between the number and letter rows now. */
-        const double ratio=59.0/(143.0/3);
-        int margin=(free_y+5)/11;
-        double step=(pad.h-margin)/(2+4*ratio);
-        int gap=(int)(ratio*step+0.5)-diameter;
-        gap=SDL_min(gap,(free_y-margin)/4);
-        double half_gap=(free_y-margin-4*gap)/4.0;
-        pad.function_top=margin+gap-half_gap;
-        pad.function_step=4.0*(diameter+gap)/3;
     } else {
         /* Retain the compact layout's equal whole-pixel group gaps. */
         int unit=free_y/(gaps+expanded);
@@ -114,14 +103,14 @@ void nc_key_grid(int engineering) { pad.engineering=engineering; }
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
-        /* Align compact Delete with Caps Lock at the right edge. */
-        int extra=1+(*nc_key_title(2)!=0);
-        double start=pad.side_block?0:(extra?0.5:1);
-        if (col<3) return start+col;
-        if (col==9) return pad.side_block && !extra?11:12;
-        return start+col+1+(col==8)-(col>=6?2-extra:0);
+        if (col==1) return pad.side_block?1:1.5; /* Flip */
+        if (col>=9) return col+2; /* Backspace, Delete */
+        /* AI, layouts and AltGr form
+           one uninterrupted group even without a local layout. */
+        int missing=!*nc_key_title(2);
+        return col+1-0.5*pad.side_block+0.5*missing-(col>=6?missing:0);
     }
-    if (row==1) return col+(col>=9); /* F1 at the left edge, one empty slot before F10. */
+    if (row==1) return col; /* F1 through Fγ and the compact Caps Lock */
     if (row==6) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
@@ -139,8 +128,11 @@ void nc_keycap(int row,int col,int role,const char *label) {
     int side=pad.side_block && row==1;
     double slot,y;
     if (side) {
-        slot=13+col%3;
-        y=pad.function_top+(col/3)*pad.function_step;
+        /* F3 at the top right, alternate rows half a step left.
+           The fifth row has only Caps Lock, between Fβ and Fγ. */
+        int line=col/3;
+        slot=col==12 ? 14.5 : 13.5+col%3-0.5*(line&1);
+        y=nc_row_top(0)+line*(d+pad.gap_y);
     } else {
         int line=row-(pad.side_block && row>1);
         slot=nc_main_slot(row,col);

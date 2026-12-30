@@ -52,7 +52,7 @@ TerminalEdgesCheck:
             d :[16]char
             if: c.sscanf(@row[0] "%*s%*s%15s%15s%15s" @a[0] @b[0] @d[0]) != 3
                 return: 0
-            return: c.strcmp(@a[0] "Commands") = 0 && c.strcmp(@b[0] "Applications") = 0 && c.strcmp(@d[0] "Options") = 0
+            return: c.strcmp(@a[0] "Commands") = 0 && c.strcmp(@b[0] "Applications") = 0 && c.strcmp(@d[0] "Processes") = 0
     switcher:
         return: int
         run:
@@ -66,7 +66,7 @@ TerminalEdgesCheck:
                 width := 160
             check.window\resize(width 24)
             check.screen\step("" "Left.txt")
-            Panels.expect\that(menu\ordered() "Expected menu entries 3 to 5" "Commands Applications Options")
+            Panels.expect\that(menu\ordered() "Expected menu entries 3 to 5" "Commands Applications Processes")
             check.screen\step("\033[20~" "Меню")
             check.line\lacks(0 "BOOKMARK")
             check.line\lacks(0 "Закладка")

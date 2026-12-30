@@ -34,7 +34,7 @@ def check(program, path):
         ui.event('Ctrl+V')
         ui.wait('> Привет!', 4)
         ui.event('Escape')
-        ui.event('Tab')
+        ui.event('Ctrl+Tab')
         ui.event('Return')
         assert 'Test.txt' not in ui.wait('[−]', 4)
         tap(ui, '[−]')
@@ -99,7 +99,7 @@ def check(program, path):
         ui.send('1')
         frame = ui.wait('a + b # → 23.00', 5)
         assert 'b := 18' in frame and frame.count('# →') == 1, frame
-        ui.event('Ctrl+Tab')
+        ui.event('Tab')
         ui.send('application: "IDE"\r')
         frame = ui.wait('IDE Files', 5)
         assert 'Calculator.lmx' in frame and frame.count('F9 Run') == 1, frame

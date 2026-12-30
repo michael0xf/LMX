@@ -17,4 +17,4 @@ Left            Files           Commands        Applications    Options         
                        │
  order.lmx   agent agent  45 B  30-12-26 01:11
           2 / 2   45 bytes in 1 file            1:1  ^G Find  F3 Expand  Esc Close
-1 Help   2 Menu    3 Expand 4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+1 Help   2 Menu    3 Expand 4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  α Quit

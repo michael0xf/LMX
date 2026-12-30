@@ -60,6 +60,9 @@ document:
                 key: "APPS"
                 caption: "Applications"
             item:
+                key: "TERMINALS"
+                caption: "Processes"
+            item:
                 key: "OPTIONS"
                 caption: "Options"
             item:
@@ -110,5 +113,276 @@ document:
                 key: "F9"
                 caption: "PullDn"
             item:
-                key: "F10"
+                key: "Fα"
                 caption: "Quit"
+    dialogs:
+        rootPassword:
+            title: "Пароль root"
+            actions: "rightsSave"
+        rightsGrant:
+            title: "Назначить роль"
+            actions: "rightsNext"
+        rightsDetails:
+            title: "Права"
+            actions: "close"
+        rightsRevoke:
+            title: "Отозвать права?"
+            actions: "rightsNext"
+        about:
+            title: "LMX Commander · About"
+            actions: "close"
+        information:
+            title: "Информация"
+            actions: "ok"
+        review:
+            actions: "confirm"
+        waiting:
+            actions: "cancel"
+        retry:
+            actions: "retryCancel"
+        conflict:
+            message: "Conflict"
+            actions: "saveAs"
+        failure:
+            actions: "retrySkip"
+        crossVolume:
+            actions: "copyOnly"
+        skipped:
+            actions: "close"
+        restart:
+            title: "IDE"
+            message: "Stop and restart?"
+            actions: "yesNo"
+        stop:
+            title: "IDE"
+            message: "Stop program?"
+            actions: "yesNo"
+        dbWrite:
+            title: "База данных"
+            actions: "run"
+        dbForget:
+            title: "Базы данных"
+            message: "Забыть подключение? Файл базы останется на месте."
+            actions: "run"
+        sshForget:
+            title: "SSH"
+            message: "Забыть запись?"
+            actions: "run"
+        sshDisconnect:
+            title: "SSH"
+            message: "Отключить сеанс?"
+            actions: "run"
+        runQuery:
+            title: "SQL"
+            message: "Run command?"
+            actions: "run"
+        discardQuery:
+            title: "SQL"
+            message: "Discard query?"
+            actions: "discard"
+        quitQuery:
+            title: "SQL"
+            message: "Discard query and quit?"
+            actions: "discard"
+        discardDraft:
+            title: "LMX"
+            message: "Discard draft?"
+            actions: "yesNo"
+        quitDraft:
+            title: "LMX"
+            message: "Discard draft?"
+            actions: "quit"
+        receipts:
+            title: "LMX"
+            message: "Add 4096 receipt slots (+32 MiB limit)?"
+            actions: "yesNo"
+        replace:
+            title: "Заменить существующий файл?"
+            actions: "replaceFile"
+        saveChanges:
+            title: "Закрыть без сохранения?"
+            actions: "saveChanges"
+        leave:
+            title: "Закрыть без сохранения?"
+            actions: "leave"
+        rename:
+            title: "Переименование"
+            message: "Отказаться от правок плана?"
+            actions: "leave"
+        photos:
+            title: "Фотографии"
+            message: "Создать копии рядом с оригиналами?"
+            actions: "create"
+        track:
+            title: "Что записать?"
+            actions: "track"
+        buttons:
+            rightsNext:
+                item:
+                    key: "enter"
+                    caption: "F2 Далее"
+                item:
+                    key: "esc"
+                    caption: "Esc Отмена"
+            rightsSave:
+                item:
+                    key: "enter"
+                    caption: "Enter OK"
+                item:
+                    key: "esc"
+                    caption: "Esc Отмена"
+            ok:
+                item:
+                    key: "enter"
+                    caption: "Enter OK"
+            close:
+                item:
+                    key: "esc"
+                    caption: "Esc Close"
+            confirm:
+                item:
+                    key: "y"
+                    caption: "Y Confirm"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            cancel:
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            retryCancel:
+                item:
+                    key: "r"
+                    caption: "R Retry"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            saveAs:
+                item:
+                    key: "r"
+                    caption: "R Retry"
+                item:
+                    key: "a"
+                    caption: "A Save As"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            retrySkip:
+                item:
+                    key: "r"
+                    caption: "R Retry"
+                item:
+                    key: "s"
+                    caption: "S Skip"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            copyOnly:
+                item:
+                    key: "c"
+                    caption: "C Review copy only"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            yesNo:
+                item:
+                    key: "y"
+                    caption: "Y Yes"
+                item:
+                    key: "n"
+                    caption: "N No"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            run:
+                item:
+                    key: "y"
+                    caption: "Y Confirm"
+                item:
+                    key: "n"
+                    caption: "N Cancel"
+            discard:
+                item:
+                    key: "y"
+                    caption: "Y Discard"
+                item:
+                    key: "n"
+                    caption: "N Keep"
+            quit:
+                item:
+                    key: "y"
+                    caption: "Y Quit"
+                item:
+                    key: "esc"
+                    caption: "Esc Cancel"
+            replaceFile:
+                item:
+                    key: "enter"
+                    caption: "Enter Заменить"
+                item:
+                    key: "esc"
+                    caption: "Esc Отмена"
+            create:
+                item:
+                    key: "enter"
+                    caption: "Enter Да"
+                item:
+                    key: "esc"
+                    caption: "Esc Отмена"
+            leave:
+                item:
+                    key: "enter"
+                    caption: "Enter Закрыть"
+                item:
+                    key: "esc"
+                    caption: "Esc Продолжить"
+            saveChanges:
+                item:
+                    key: "enter"
+                    caption: "Enter Закрыть"
+                item:
+                    key: "f2"
+                    caption: "F2 Сохранить"
+                item:
+                    key: "esc"
+                    caption: "Esc Продолжить"
+            track:
+                item:
+                    key: "enter"
+                    caption: "Enter Отмеченные участки"
+                item:
+                    key: "f2"
+                    caption: "F2 Весь трек"
+                item:
+                    key: "esc"
+                    caption: "Esc Отмена"
+    rowActions:
+        title: "Действия"
+        open: "Открыть   Enter"
+        activate: "К окну   Enter"
+        play: "Воспроизвести   Enter"
+        launch: "Открыть приложение"
+        configure: "Настроить ярлык   F4"
+        target: "К папке приложения"
+        details: "Сведения"
+        copyPid: "Копировать PID"
+        copyTitle: "Копировать название"
+        copyName: "Копировать имя"
+        copyPath: "Копировать путь"
+        insert: "Вставить в строку   Ctrl+Enter"
+        view: "Просмотр   F3"
+        edit: "Редактор   F4"
+        copy: "Копировать   F5"
+        move: "Переместить   F6"
+        rename: "Переименовать"
+        remove: "Удалить   F8"
+        mark: "Выделить / снять   Ins"
+        bookmark: "В закладки"
+        forget: "Удалить закладку   Del"
+        refresh: "Обновить   F5"
+        create: "Создать папку   F7"
+        notes: "Изменить   Enter"
+        newNote: "Новая строка   Ins"
+        pause: "Пауза / продолжить"
+        copyText: "Копировать текст"
+        command: "Вставить в строку"

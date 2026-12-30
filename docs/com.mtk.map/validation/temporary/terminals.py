@@ -7,11 +7,11 @@ import struct
 import subprocess
 import termios
 from engine import Engine
-from document import DRAFT
+from document import DRAFT, FUNCTION_KEYS, canonical_key
 
 KEYS = 'ENTER TAB BACKSPACE ESC UP DOWN LEFT RIGHT INS DELETE HOME END PGUP PGDN'.split()
 CODES = {name: i for i, name in enumerate(KEYS, 1)}
-CODES.update({f'F{i}': 256 + i for i in range(1, 13)})
+CODES.update({key: 256 + i for i, key in enumerate(FUNCTION_KEYS, 1)})
 PLAIN = {'date': ['/bin/date'], 'uname': ['/bin/uname'], 'wc': ['/usr/bin/wc', '-l']}
 INTERACTIVE = {'cat': ['/bin/cat', '-n'],
                'less': ['/usr/bin/less', str(DRAFT.parent / 'http/address.lm2')]}
@@ -125,6 +125,7 @@ class Hosted:
         self.flush()
 
     def send(self, key):
+        key = canonical_key(key)
         if key in CODES:
             self.transfer(CODES[key])
         elif len(key) == 1 and key.isprintable():

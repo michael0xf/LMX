@@ -26,6 +26,11 @@ application() {
     if [ ! -f "$1/$source$suffix" ]; then source=$4; fi
     cp "$1/$source$suffix" "$tmp/$3/$4$suffix"
     cp "$1/$source.lmx" "$tmp/$3/$4.lmx"
+    # A prebuilt older Commander may lack the local database. Never
+    # substitute the developer's lmx_commander.sqlite (the MCP export).
+    case "$3" in
+        terminal|window) sh "$here/catalogue.sh" --copy "$1/lmx.sqlite" "$tmp/$3" ;;
+    esac
 }
 application "$src/pair" mix-pair pair lmx-pair
 application "$src/net/tree/product" lmx tree lmx

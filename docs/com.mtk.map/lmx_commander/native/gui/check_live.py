@@ -24,9 +24,10 @@ _KEYS = {
     '\033[H': 'Home', '\033[F': 'End', '\033[3~': 'Delete', '\x7f': 'Backspace',
     '\033[5~': 'PageUp', '\033[6~': 'PageDown', '\r': 'Return', '\033': 'Escape',
 }
-for number, code in enumerate(('OP', 'OQ', 'OR', 'OS', '[15~', '[17~', '[18~',
-                               '[19~', '[20~', '[21~'), 1):
-    _KEYS['\033' + code] = 'F' + str(number)
+for label, code in zip('123456789αβγ', ('OP', 'OQ', 'OR', 'OS', '[15~', '[17~',
+                                        '[18~', '[19~', '[20~', '[21~', '[23~', '[24~')):
+    _KEYS['\033' + code] = 'F' + label
+_KEYS['\033[21;2~'] = 'Shift+Fα'
 
 
 class Sdl:
@@ -54,7 +55,7 @@ class Sdl:
         deadline = time.monotonic() + 60
         while ready.exists():
             if self.app.poll() is not None or time.monotonic() > deadline:
-                if not ready.exists():  # F10 can close the process before this poll.
+                if not ready.exists():  # Fα can close the process before this poll.
                     break
                 raise AssertionError(('SDL event not consumed', command, self.app.poll(), self.old))
             time.sleep(.01)
@@ -102,7 +103,7 @@ class Sdl:
             # original error and always reap the process before deleting its files.
             if sys.exc_info()[0] is None:
                 if self.app.poll() is None:
-                    self.event('F10')
+                    self.event('Fα')
                 code = self.app.wait(timeout=10)
                 assert code == 0, code
         finally:

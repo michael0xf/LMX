@@ -51,7 +51,7 @@ DbPanels:
             return: 1
     panels:
         pair:
-            # Tools, End, Up opens Databases just above Chat.
+            # A selected SQLite file precedes all shared profiles in that panel.
             check.screen\step("\033[Bapplication: \"DATABASES\"\r" "Databases")
             check.screen\step("\r" "source")
             check.screen\step("\r" "green")
@@ -373,6 +373,27 @@ DbPanels:
             check.screen\step("\023" "grouping DESC")
             check.line\has(0 "record001")
             return: check.terminal\close()
+    demo:
+        return: int
+        run:
+            if: fixture\start("demo-database") = 0
+                return: 1
+            # No file under the cursor: the shipped example is first.
+            check.screen\step("application: \"DATABASES\"\r" "SQLite Demo")
+            check.screen\step("\r" "sqlite_sequence")
+            check.line\has(0 "Books")
+            check.line\has(0 "Sales")
+            check.line\has(0 "Stock")
+            check.screen\step("\033[C\r" "remaining")
+            check.screen\step("\177" "sqlite_sequence")
+            check.screen\step("\033[18~" "sqlite_schema")
+            check.screen\step("\177" "sqlite_sequence")
+            check.screen\step("\033[H\r" "Онегин")
+            check.screen\step("\177" "sqlite_sequence")
+            check.screen\step("\177" "SQLite Demo")
+            record\expect(".lmx/demo.sqlite3" "SELECT count(*)=4 AND sum(remaining)=26 FROM Stock")
+            record\expect(".lmx/demo.sqlite3" "SELECT count(*)=5 AND sum(quantity)=9 FROM Sales")
+            return: check.terminal\close()
     navigation:
         return: int
         run:
@@ -436,8 +457,9 @@ DbPanels:
             check.screen\step("\033[20~" "Edit  Query")
             check.screen\step("UPDATE source SET qty=77 WHERE id=1\033[<0;4;26M" "Run command?")
             record\expect("Left/left.db" "SELECT qty=0 FROM source WHERE id=1")
-            # The same mouse position now cancels instead of confirming.
-            check.screen\step("\033[<0;4;26M" "F9 Run query")
+            # The toolbar behind the dialog cannot submit or cancel the query.
+            check.screen\step("\033[<0;4;26M" "Run command?")
+            check.screen\step("\t\033[Z\r" "F9 Run query")
             record\expect("Left/left.db" "SELECT qty=0 FROM source WHERE id=1")
             check.screen\step("\033[20~" "Run command?")
             check.screen\step("y" "Command completed")
@@ -508,6 +530,6 @@ DbPanels:
                 return: 1
             if: sourceCells\run() || sourceRefusal\run()
                 return: 1
-            if: navigation\run() || query\scratch()
+            if: demo\run() || navigation\run() || query\scratch()
                 return: 1
             return: query\file()

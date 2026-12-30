@@ -21,4 +21,4 @@ echo Микс
 >
 Продолжение того же документа.                                    Продолжение того же документа.
 Enter Focus   Esc Back                                            Enter Focus   Esc Back
-1 Help       2 Menu       3 View       4 Edit       5 Copy        6 RenMov     7 MkDir      8 Delete     9 PullDn     10 Quit
+1 Help       2 Menu       3 View       4 Edit       5 Copy        6 RenMov     7 MkDir      8 Delete     9 PullDn     α Quit

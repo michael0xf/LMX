@@ -7,7 +7,6 @@ NcNav:
     import: @layout
     State:
         header :@ 0
-        first :@ 0
         editing :@ 0
         suffix :int 0
         raised :int 0
@@ -25,7 +24,6 @@ NcNav:
             State\launcher := 0
             if: State\header = 0
                 State\header := MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "header" 0U)
-                State\first := NcWindow\State\left
             return: 0
         # Standalone views have no panel header. Reserve their last row.
         extra:
@@ -83,7 +81,7 @@ NcNav:
         slot:
             if: p = NcWindow\State\overlay
                 return: 2
-            return: p != State\first
+            return: p\splitId != 0
         # Page, short step, find, all and local visible-text search.
         # 21 and 23 limit search to rendered rows, e.g. a terminal.
         capabilities:

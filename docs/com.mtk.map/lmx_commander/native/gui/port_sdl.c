@@ -542,19 +542,39 @@ static int nc_menu_item(const NcFrame *f,int i,int x,int y) {
     for (int j=0;j<span;j++) {
         if (!p[j].len) continue;
         const char *s=f->text+p[j].off;
-        if ((*s<'0' || *s>'9') && !(j==0 && *s=='F')) number=0;
+        int greek=p[j].len==2 && (!memcmp(s,"α",2) || !memcmp(s,"β",2) || !memcmp(s,"γ",2));
+        if ((*s<'0' || *s>'9') && !(j==0 && *s=='F') && !(j==1 && greek)) number=0;
         int left=x+j*ui.cw,width=p[j].width*ui.cw;
         if (number) nc_fill(left,y,width,ui.ch,nc_pixel(NC_BLUE));
         nc_draw(left,y,width,s,p[j].len,nc_pixel(number?NC_YELLOW:ink.fg));
     }
     return span;
 }
+/* Pixel layers (images, keycaps, pane borders and grips) are painted
+   after the text grid. Composite the modal part of that same grid last. */
+static void nc_present_dialog(const NcFrame *f) {
+    const NcPaneRect *d=&f->dialog;
+    nc_fill(d->x*ui.cw,d->y*ui.ch,d->w*ui.cw,d->h*ui.ch,nc_pixel(nc_ink(40,f->light).bg));
+    for (int row=d->y;row<d->y+d->h;row++) {
+        for (int col=d->x;col<d->x+d->w;col++) {
+            const NcCell *p=f->cells+row*f->cols+col;
+            if (!p->width || p->pill) continue;
+            int x=col*ui.cw,y=row*ui.ch,w=p->width*ui.cw;
+            NcInk ink=nc_ink(p->role,f->light);
+            nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
+            if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
+        }
+    }
+    if (!ui.select) nc_draw_captions(f,1);
+    for (unsigned id=f->dialogPills+1;id<=f->pillCount;id++) nc_pill_draw(f,id);
+}
 void nc_present(const NcFrame *f) {
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
     nc_fill(0,0,ui.px,ui.py,nc_pixel(nc_ink(40,f->light).bg));
-    for (unsigned id=1;id<=f->pillCount;id++) nc_pill_draw(f,id);
+    unsigned pills=f->dialog.w?f->dialogPills:f->pillCount;
+    for (unsigned id=1;id<=pills;id++) nc_pill_draw(f,id);
     for (int i=0;i<f->cols*f->rows;++i) {
         const NcCell *p=f->cells+i;
         if (!p->width || p->pill) continue;
@@ -622,14 +642,15 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
-    if (!ui.select) nc_draw_captions(f);
+    if (!ui.select) nc_draw_captions(f,0);
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();
     if (f->keypad && ui.keyboard) nc_draw_keys(f->light);
     nc_workspace_outline(f);
     nc_grip_draw();
-    nc_caret(f);
+    if (f->dialog.w) nc_present_dialog(f);
+    else nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
 }
@@ -744,7 +765,8 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
         if (nav>=1101 && nav<=1108) return nav+700;
     }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
-    if (ctrl && k==SDLK_TAB) return 1511;
+    if (ctrl && k==SDLK_TAB) return (m&SDL_KMOD_SHIFT)?1512:1511;
+    if (k==SDLK_APPLICATION || (k==SDLK_F10 && (m&SDL_KMOD_SHIFT))) return 1513;
     if (ctrl && !(m&SDL_KMOD_SHIFT) && !ui.editor && !nc_table_active) {
         if (k==SDLK_UP || k==SDLK_DOWN) return 1215+(k==SDLK_DOWN);
         if (k==SDLK_LEFT || k==SDLK_RIGHT) return 1217+(k==SDLK_RIGHT);
@@ -808,7 +830,7 @@ int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
         key.key=ascii;
         break;
     default:
-        if (code<1001 || code>1010) return code;
+        if (code<1001 || code>1012) return code;
         key.key=SDLK_F1+code-1001;
     }
     return nc_key_event(&key,out);
@@ -926,6 +948,27 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
     int touch=nc_touch_event(&e,x,y);
     if (touch) return touch;
+    /* A dialog owns pointer input, even if a calculator key or a
+       draggable splitter lies under it. Outside clicks are inert. */
+    const NcFrame *modal=ui.frame;
+    if (modal && !modal->failed && modal->dialog.w) {
+        if (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_BUTTON_UP ||
+            e.type==SDL_EVENT_MOUSE_WHEEL || e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
+            ui.select=ui.press=0;
+            if (e.type==SDL_EVENT_MOUSE_WHEEL && e.wheel.y) {
+                float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
+                return dy>0?1203:1204;
+            }
+            if (e.type!=SDL_EVENT_MOUSE_BUTTON_DOWN || e.button.button!=SDL_BUTTON_LEFT ||
+                !nc_hit(e.button.x,e.button.y,x,y) || *x>=modal->cols || *y>=modal->rows) return 0;
+            if (modal->dialogList) return 1202;
+            unsigned id=modal->cells[*y*modal->cols+*x].pill;
+            if (id<=modal->dialogPills || id>modal->pillCount) return 0;
+            int px=(int)(e.button.x*ui.px/ui.logicalW);
+            int py=(int)(e.button.y*ui.py/ui.logicalH);
+            return nc_pill_inside(nc_pill_box(modal->pills+id-1),px,py)?1202:0;
+        }
+    }
     int grip=nc_grip_event(&e,x,y);
     if (grip>=0) return grip;
     if (brush.active && ui.select!=1 && !(SDL_GetModState()&SDL_KMOD_SHIFT) && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||

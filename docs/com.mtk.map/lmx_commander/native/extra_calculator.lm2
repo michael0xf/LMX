@@ -203,10 +203,8 @@ NcCalculator:
             if: p\calcVarsTop
                 if: group\handle(p k)
                     return: 1
-                if: k = 1101 && p\calcVarsTop > 1
-                    p\calcVarsTop -= 1
-                if: k = 1102
-                    p\calcVarsTop += 1
+                height :int p\y + p\h - p\padY - 2
+                p\calcVarsTop := 1 + NcColumns.pick\move((p\w - 2) height variableList\count(p) (p\calcVarsTop - 1) k)
                 if: k = 27 || k = 13
                     return: panel\reset(p)
                 return: 1
@@ -605,8 +603,12 @@ NcCalculator:
                     else:
                         NcConsole.line\put(bottom p\x p\w 46 "Variables   ↑ ↓ Scroll   Esc Back")
                     return: variables\draw(p top (bottom - top))
-                if: y >= top && y <= bottom
+                if: y = bottom
                     return: panel\reset(p)
+                if: y >= top && y < bottom
+                    at :int NcColumns.pointer\select((p\x + 1) top (p\w - 2) (bottom - top) variableList\count(p) (p\calcVarsTop - 1))
+                    if: at >= 0
+                        p\calcVarsTop := at + 1
                 return: 1
             if: p\w < 38 || room < 5
                 if: p\w >= 20
@@ -626,6 +628,18 @@ NcCalculator:
                     return: 1
                 row += 1
             return: 1
+    variableList:
+        p :@NcWindow.Page
+        return: int
+        count:
+            text :@char p\calcList
+            n :int 0
+            while: text != 0 && text[0] != 0
+                n += 1
+                text := c.strchr(text 10)
+                if: text != 0
+                    text += 1
+            return: n
     variables:
         p :@NcWindow.Page
         top :int
@@ -634,20 +648,22 @@ NcCalculator:
         draw:
             message :@char p\calcList
             NcControls.tile\place(p\x + 1 top p\w - 2 rows 3 "" -1 -1)
-            skip :int 1
-            while: skip < p\calcVarsTop
+            count :int variableList\count(p)
+            first :int NcColumns.page\first((p\w - 2) rows count (p\calcVarsTop - 1))
+            NcColumns.box\rule((p\x + 1) top (p\w - 2) rows)
+            skip :int 0
+            while: skip < first
                 after :@char c.strchr(message 10)
                 if: after = 0 || after[1] = 0
                     break
                 message := after + 1
                 skip += 1
-            p\calcVarsTop := skip
             idx :int 0
-            while: idx < rows && message != 0
+            while: idx < NcColumns.layout\capacity((p\w - 2) rows count) && message != 0
                 next :@char c.strchr(message 10)
                 if: next != 0
                     next[0] := 0
-                NcConsole.line\put(top + idx (p\x + 1) (p\w - 2) 3 message)
+                NcColumns.row\draw((p\x + 1) top (p\w - 2) rows count idx (40 + (first + idx + 1 = p\calcVarsTop)) message)
                 if: next != 0
                     next[0] := 10
                     next += 1

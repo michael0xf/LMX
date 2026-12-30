@@ -206,9 +206,19 @@ NcConsole:
         seen :int
         return: int
         show:
+            return: pathAt\show(y 0 w text pan seen)
+    pathAt:
+        y :int
+        x :int
+        w :int
+        text :@char
+        pan :int
+        seen :int
+        return: int
+        show:
             length :int measure\length(text)
             if: length <= w || w < 4
-                line\put(y 0 w 3 text)
+                line\put(y x w 3 text)
                 if: length <= w
                     return: length
                 return: seen
@@ -219,15 +229,15 @@ NcConsole:
             skipped :int span\cells(@tail text pan 0)
             if: skipped < pan
                 skipped := span\cells(@tail text (pan + 1) 0)
-            line\put(y 0 w 3 "")
+            line\put(y x w 3 "")
             if: skipped > 0
-                line\put(y 0 1 4 "<")
-            line\put(y 1 (w - 2) 3 tail)
+                line\put(y x 1 4 "<")
+            line\put(y (x + 1) (w - 2) 3 tail)
             # Count only contiguous, actually displayed cells. End may
             # have jumped past unseen text, and a wide glyph may not fit.
             edge :int skipped + glyphs\cells(tail (w - 2) 0)
             if: edge < length
-                line\put(y (w - 1) 1 4 ">")
+                line\put(y (x + w - 1) 1 4 ">")
             if: skipped <= seen && edge > seen
                 return: edge
             return: seen
@@ -255,7 +265,10 @@ NcConsole:
             width := c.nc_frame_line(row col width color)
             if: width <= 0
                 return
-            if: Screen\large && color = 41 && width >= 2
+            # Only a labelled cell can own the large selection marker.
+            # The two-cell menu affordance and the empty rows behind an
+            # application icon must keep the same colour without a marker.
+            if: Screen\large && color = 41 && width > 2 && text != 0 && text[0] != 0
                 c.nc_frame_glyph("▶" 3U 1)
                 c.nc_frame_glyph(" " 1U 1)
                 width -= 2
@@ -334,6 +347,12 @@ NcConsole:
                 return: 1534
             if: c.strcmp(@seq[0] "[2;5~") = 0
                 return: 1531
+            if: c.strcmp(@seq[0] "[9;5u") = 0 || c.strcmp(@seq[0] "[1;5I") = 0
+                return: 1511
+            if: c.strcmp(@seq[0] "[9;6u") = 0 || c.strcmp(@seq[0] "[1;6I") = 0
+                return: 1512
+            if: c.strcmp(@seq[0] "[21;2~") = 0
+                return: 1513
             if: c.strcmp(@seq[0] "[5;5~") = 0
                 return: 1538
             if: c.strcmp(@seq[0] "[6;5~") = 0

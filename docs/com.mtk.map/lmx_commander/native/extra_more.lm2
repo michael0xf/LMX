@@ -1,0 +1,294 @@
+include: "<port_item.h>"
+include: "<port_tasks.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The row owns the action. Keep only command keys here; labels come from
+# the layout document and operations reuse the normal Commander handlers.
+NcMore:
+    import: @layout
+    State:
+        owner :@ 0
+        doc :@ 0
+        actions :@@char 0
+        count :int 0
+        focus :int 0
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+        key :int 0
+        profile :int 0
+        target :@char 0
+        info :@char 0
+    ---
+    command:
+        key :@char
+        add:
+            State\actions[State\count] := key
+            State\count += 1
+    row:
+        p :@NcWindow.Page
+        return: int
+        open:
+            State\profile := NcDatabase.more\active(p)
+            if: State\profile = 0
+                if: p\focus < 0 || p\focus >= p\count || NcColumns.more\space(p) = 0 || p\database != 0 || p\tables != 0 || p\chat || p\terminalId || NcChild.pair\hosted(p) || p = NcChild\State\graphic
+                    return: 1
+            if: State\doc = 0
+                State\doc := MixaData.lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "rowActions" 0U)
+            if: State\actions = 0
+                State\actions := (cast: (@@char) c.calloc(32U sizeof(@)))
+            if: State\info = 0
+                State\info := (cast: (@char) c.calloc(16384U 1U))
+            if: State\target = 0
+                State\target := (cast: (@char) c.calloc(8192U 1U))
+            if: State\doc = 0 || State\actions = 0 || State\info = 0 || State\target = 0
+                return: 1
+            State\target[0] := 0
+            State\owner := p
+            State\focus := 0
+            State\count := 0
+            if: State\profile
+                State\count := NcDatabase.more\count(p)
+                return: 1
+            if: p\mode = 1
+                key :int NcPins.key\at(p\focus)
+                State\key := key
+                p\choice := key
+                if: key <= -1100000000
+                    i :int -1100000000 - key
+                    command\add("activate")
+                    command\add("details")
+                    command\add("copyPid")
+                    command\add("copyTitle")
+                    path :@char c.nc_task_path(i)
+                    if: path[0] = '/' && c.strlen(path) < 8192U
+                        c.strcpy(State\target path)
+                        command\add("copyPath")
+                        command\add("target")
+                else:
+                    command\add("open")
+                    if: key <= -2 && key > -600000000
+                        command\add("copyPath")
+                        command\add("forget")
+                    if: key > 0 || key <= -600000000
+                        command\add("copyTitle")
+                command\add("refresh")
+                return: 1
+            if: p\mode = 0
+                leaf :@char NcDirectory.row\name(p\folder p\focus)
+                folder :int NcDirectory.info\folder(p\folder p\focus)
+                kind :[16]char
+                link :int folder = 0 && c.nc_link_read(NcDirectory.location\base(p\folder) leaf @kind[0] State\target)
+                if: link
+                    command\add("launch")
+                    command\add("configure")
+                    if: c.strcmp(@kind[0] "desktop") = 0
+                        command\add("target")
+                else:
+                    command\add("open")
+                    if: folder = 0
+                        command\add("edit")
+                if: folder = 0
+                    command\add("view")
+                command\add("details")
+                command\add("copyName")
+                command\add("copyPath")
+                command\add("insert")
+                if: c.strcmp(leaf "..") != 0
+                    command\add("bookmark")
+                    command\add("mark")
+                    peer :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)
+                    if: NcOpen.page\active(peer) = 0 && peer\terminalId = 0 && peer\mode != 11
+                        command\add("copy")
+                        command\add("move")
+                    command\add("rename")
+                    command\add("remove")
+                command\add("create")
+                return: 1
+            if: p\mode = 7
+                command\add("notes")
+                if: p\focus < NcWindow\Pad\count
+                    command\add("newNote")
+                    command\add("copyText")
+                return: 1
+            if: p\mode = 4
+                command\add("play")
+                if: CommanderTools.rows\current(p\provider) >= 0
+                    command\add("pause")
+            else:
+                if: p\mode = 9
+                    command\add("command")
+                if: p\mode != 8 && p\mode != 9 && p\mode != 10
+                    command\add("open")
+            command\add("copyText")
+            return: 1
+        invoke:
+            if: State\profile
+                return: NcDatabase.moreAction\run(p State\focus)
+            action :@char State\actions[State\focus]
+            if: p\mode = 1
+                if: c.strcmp(action "refresh") = 0
+                    return: NcTask.list\refresh(p)
+                key :int State\key
+                if: key != NcPins.key\at(p\focus)
+                    return: NcWindow.terminals\sync(p)
+                if: c.strcmp(action "copyTitle") = 0
+                    return: NcClip.text\copy(NcPins.label\name(key))
+                if: c.strcmp(action "forget") = 0
+                    return: NcWindow.terminals\remove(p)
+                if: key <= -1100000000
+                    i :int -1100000000 - key
+                    if: c.strcmp(action "details") = 0
+                        c.snprintf(State\info 16384U "%s\nPID %d\n%s" c.nc_task_name(i) c.nc_task_pid(i) State\target)
+                        return: NcDialog.message\open(State\info)
+                    if: c.strcmp(action "copyPid") = 0
+                        c.snprintf(State\info 16384U "%d" c.nc_task_pid(i))
+                        return: NcClip.text\copy(State\info)
+                    if: c.strcmp(action "copyPath") = 0
+                        return: NcClip.text\copy(State\target)
+                else:
+                    if: c.strcmp(action "copyPath") = 0
+                        return: NcClip.text\copy(NcPins.label\name(key))
+            if: c.strcmp(action "target") = 0
+                slash :@char c.strrchr(State\target '/')
+                if: slash != 0 && State\target[0] = '/'
+                    leaf :@char slash + 1
+                    path :@char State\target
+                    if: slash = path
+                        path := "/"
+                    else:
+                        slash[0] := 0
+                    if: NcWindow.directory\change(p path)
+                        p\focus := NcDirectory.rowByName\find(p\folder leaf)
+                        return: NcWindow.shift\move(p 9)
+                return: NcDialog.message\open("Папка программы недоступна.")
+            if: c.strcmp(action "open") = 0 || c.strcmp(action "activate") = 0 || c.strcmp(action "launch") = 0 || c.strcmp(action "play") = 0 || c.strcmp(action "notes") = 0
+                return: NcWindow.entry\open(p)
+            if: c.strcmp(action "pause") = 0
+                return: NcWindow.music\press(p 32)
+            if: c.strcmp(action "newNote") = 0
+                p\focus := NcWindow\Pad\count
+                return: NcWindow.notebook\edit(p)
+            if: c.strcmp(action "command") = 0
+                records :@@char NcWindow\Journal\rows
+                c.snprintf(NcWindow\State\line 4096U "%s" records[p\focus])
+                NcWindow\State\suffix := 0
+                return: NcWindow.listing\close(p)
+            if: c.strcmp(action "copyText") = 0
+                if: p\mode = 11 || p\mode = 12 || p\mode = 7
+                    return: NcClip.event\press(p 1531)
+                return: NcClip.text\copy(NcWindow.caption\text(p p\focus))
+            if: c.strcmp(action "insert") = 0
+                return: NcClip.path\insert(p 1533)
+            if: c.strcmp(action "edit") = 0 || c.strcmp(action "configure") = 0
+                return: NcWindow.action\choose(p "F4")
+            if: c.strcmp(action "view") = 0
+                return: NcWindow.action\choose(p "F3")
+            if: c.strcmp(action "mark") = 0
+                return: NcWindow.collection\toggle(p)
+            if: c.strcmp(action "create") = 0
+                return: NcWindow.action\choose(p "F7")
+            leaf :@char NcDirectory.row\name(p\folder p\focus)
+            path :@char NcDirectory.child\join(p\folder leaf)
+            if: c.strcmp(action "details") = 0
+                c.snprintf(State\info 16384U "%s\n%s\n%s" path c.nc_item_metadata(NcFileList.snapshot\get(p) p\focus) State\target)
+                return: NcDialog.message\open(State\info)
+            if: c.strcmp(action "copyPath") = 0
+                return: NcClip.text\copy(path)
+            if: c.strcmp(action "copyName") = 0
+                return: NcClip.text\copy(leaf)
+            if: c.strcmp(action "bookmark") = 0
+                if: NcPins.bookmark\add(path)
+                    NcMachine.scan\start()
+                    NcWindow\State\note := "Закладка добавлена"
+                return: 1
+            if: c.strcmp(action "rename") = 0
+                NcWindow\State\inputMode := 15
+                NcWindow\State\line[0] := 0
+                NcWindow\State\suffix := 0
+                return: 1
+            if: c.strcmp(action "remove") = 0
+                return: NcWindow.proposal\offer(8 path "" 0)
+            # A row command applies only to this item, even with other marks.
+            dest :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+            to :@char NcDirectory.child\join(dest\folder leaf)
+            op :int 5 + (c.strcmp(action "move") = 0)
+            if: c.strcmp(to path) = 0
+                NcWindow\State\inputMode := 15 + (op = 5)
+                NcWindow\State\line[0] := 0
+                NcWindow\State\suffix := 0
+                return: 1
+            return: NcWindow.proposal\offer(op path to 0)
+    screen:
+        return: int
+        paint:
+            if: State\owner = 0
+                return: 0
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
+            w :int NcConsole.device\width() - 6
+            if: w > 68
+                w := 68
+            h :int (State\count + 1) / 2
+            if: h > NcConsole.device\height() - 4
+                h := NcConsole.device\height() - 4
+            x :int (NcConsole.device\width() - w) / 2
+            y :int (NcConsole.device\height() - h) / 2
+            State\x := x
+            State\y := y
+            State\w := w
+            State\h := h
+            NcDialog.frame\paint(x - 2 y - 1 w + 4 h + 2 NcWindow.literal\read(State\doc "title"))
+            c.nc_dialog_list()
+            NcColumns.box\rule(x y w h)
+            first :int NcColumns.page\first(w h State\count State\focus)
+            i :int first
+            while: i < State\count && i - first < NcColumns.layout\capacity(w h State\count)
+                text :@char ""
+                if: State\profile
+                    text := NcDatabase.moreLabel\text(p i)
+                else:
+                    text := NcWindow.literal\read(State\doc State\actions[i])
+                NcColumns.row\draw(x y w h State\count (i - first) (40 + 4 * (i = State\focus)) text)
+                i += 1
+            NcConsole.cursor\finish(-1 0)
+            return: 1
+        close:
+            c.free(State\actions)
+            c.free(State\info)
+            c.free(State\target)
+            return: 1
+    event:
+        k :int
+        return: int
+        press:
+            if: k <= 0 || k = 1201
+                return: 0
+            if: State\owner = 0
+                if: k = 1513 && NcWindow\State\shown && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\results = 0
+                    p :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+                    if: NcWindow\State\inputMode = 0 || NcDatabase.more\active(p)
+                        return: row\open(p)
+                return: 0
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
+            if: k = 27 || k = 1513
+                State\owner := 0
+                return: 1
+            if: k = 1202
+                next :int NcColumns.pointer\select(State\x State\y State\w State\h State\count State\focus)
+                if: next < 0
+                    State\owner := 0
+                    return: 1
+                State\focus := next
+                k := 13
+            if: k = 13
+                State\owner := 0
+                row\invoke(p)
+                return: 1
+            if: k = 9 || k = 1111 || k = 1511 || k = 1512
+                State\focus := (State\focus + State\count + 1 - 2 * (k = 1111 || k = 1512)) % State\count
+                return: 1
+            State\focus := NcColumns.pick\move(State\w State\h State\count State\focus k)
+            return: 1

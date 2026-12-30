@@ -804,17 +804,15 @@ NcIde:
                         row += 1
                     NcEmbed\scope\swap(v)
             if: State\view = 3
-                if: State\choice < State\first
-                    State\first := State\choice
-                if: State\choice >= State\first + p\h - 2
-                    State\first := State\choice - p\h + 3
+                NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 2))
+                State\first := NcColumns.page\first(p\w (p\h - 2) State\count State\choice)
                 i :int State\first
-                while: i < State\count && i < State\first + p\h - 2
+                while: i < State\count && i - State\first < NcColumns.layout\capacity(p\w (p\h - 2) State\count)
                     rowName :@char "New file..."
                     if: i > 0
                         table :@int State\items
                         rowName := NcDirectory\row\name(p\folder table[i])
-                    NcConsole\line\put(p\y + 1 + i - State\first p\x p\w (i = State\choice) rowName)
+                    NcColumns.row\draw(p\x (p\y + 1) p\w (p\h - 2) State\count (i - State\first) (40 + (i = State\choice)) rowName)
                     i += 1
             if: State\view = 4
                 title := "IDE New file"
@@ -850,17 +848,13 @@ NcIde:
                     next := "  ^T Next"
                 if: State\source != 0
                     snapshot := "  ^R Snapshot"
-                c.snprintf(buf 8704U "%d:%d  ^D Debug%s%s  Tab  Ctrl+Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1) snapshot next)
+                c.snprintf(buf 8704U "%d:%d  ^D Debug%s%s  Tab Panel  Ctrl+Tab Controls" (CmdText\view\line() + 1) (CmdText\view\column() + 1) snapshot next)
                 if: c.nc_app_graphics = 0
                     c.snprintf(buf 8704U "%d:%d  F2 Save  F5 Check  F9 Run%s%s" (CmdText\view\line() + 1) (CmdText\view\column() + 1) snapshot next)
                 hint := buf
             else:
                 if: selected
                     NcWindow\State\caretY := -1
-            if: State\prompt = 1 || State\prompt = 3
-                hint := "Stop and restart? Y/N"
-            if: State\prompt = 2
-                hint := "Stop program? Y/N"
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 hint)
             name :@char ""
             if: tab != 0
@@ -928,7 +922,7 @@ NcIde:
             if: i = 8
                 label := "F9 Run"
             if: i = 9
-                label := "F10 Quit"
+                label := "Fα Quit"
             if: State\view = 6
                 if: i = 1
                     label := "F2 Pause"
@@ -981,8 +975,8 @@ NcIde:
                     if: State\view = 6
                         return: debugKey\press(p 1202)
                     if: State\view = 3 && x >= p\x && x < p\x + p\w && y > p\y && y < p\y + p\h - 1
-                        at :int State\first + y - p\y - 1
-                        if: at < State\count
+                        at :int NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h - 2) State\count State\choice)
+                        if: at >= 0
                             if: at = State\choice
                                 return: files\choose(p)
                             State\choice := at
@@ -1037,14 +1031,7 @@ NcIde:
                         return: files\list(p)
                     return: 1
             if: State\view = 3 && k != 27 && k != 1004 && k != 1010
-                if: k = 1105
-                    State\choice := 0
-                if: k = 1106
-                    State\choice := State\count - 1
-                if: k = 1101 && State\choice > 0
-                    State\choice -= 1
-                if: k = 1102 && State\choice + 1 < State\count
-                    State\choice += 1
+                State\choice := NcColumns.pick\move(p\w (p\h - 2) State\count State\choice k)
                 if: k = 13
                     return: files\choose(p)
                 return: 1

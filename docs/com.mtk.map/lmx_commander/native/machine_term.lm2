@@ -375,7 +375,7 @@ NcRemoteTerm:
                     code := k - 1094
                 if: k >= 1107
                     code := k - 1100
-            if: k >= 1001 && k <= 1009
+            if: k >= 1001 && k <= 1012
                 code := 256 + k - 1000
             if: code != 0
                 MixaVTerm.keyboard\send((cast: (@c.VTerm) State\vt) code 0 flags)

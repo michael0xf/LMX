@@ -41,7 +41,7 @@ TerminalsCheck:
                 return: 1
             right :@char "★ /demo/Right"
             file :@char "★ /demo/Left/demo.txt"
-            check.window\resize(160 24)
+            check.window\resize(224 24)
             check.screen\step("" "demo.txt")
             check.screen\step("\t\033b\033b" "Bookmark saved")
             check.screen\step("\t\033[B\033OR" "include:")
@@ -59,7 +59,7 @@ TerminalsCheck:
             check.screen\step("\033[B\r" "★")
             order\verify(right file)
             check.screen\step("\025" "★")
-            order\verify("/demo/Right" "Terminals   Alt+B")
+            order\verify("/demo/Right" "Processes   F5 Refresh")
             check.screen\step("\033" "demo.txt")
             check.screen\step("\033t\033[B\033[B\033[B\r" "include:")
             check.screen\step("\033" "★")
@@ -70,7 +70,7 @@ TerminalsCheck:
             check.screen\step("\033t" "  2  Bottom")
             check.line\has(0 "  1  Top")
             check.screen\step("\033" "demo.txt")
-            check.window\resize(160 24)
+            check.window\resize(224 24)
             check.screen\step("" "demo.txt")
             check.screen\step("\t\033t\033[B\033[B\r" "/demo/Right")
             Panels.expect\that((check.occurrences\count(0 "/demo/Right") = 2) "Expected the same directory on both sides" right)

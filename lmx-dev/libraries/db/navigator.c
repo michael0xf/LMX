@@ -143,27 +143,47 @@ static int submit(Nav *n, LmxPage *p, int focus, int preserve, int reuse)
 
 /* A read-only request is constrained again by the SQLite authorizer on
  * the worker. Server commands and all other statements require review. */
-int lmnav_readonly(void *handle, const char *text)
+static int access_for(Nav *n,const char *text)
 {
-    Nav *n = handle;
-    if (!n || !n->page || !n->page->session.base || !text) return 0;
-    text += strspn(text, " \r\n\t");
-    return sqlite3_strnicmp(text, "SELECT", 6) == 0 || sqlite3_strnicmp(text, "VALUES", 6) == 0;
+    return n && n->page ? lmdb_statement_access(n->page->session.base,text) : 0;
 }
-
-int lmnav_command(void *handle, const char *text)
+int lmnav_readonly(void *n,const char *text) { return access_for(n,text)==1; }
+int lmnav_command_system(void *n,const char *text) { return access_for(n,text)==2; }
+int lmnav_system(void *handle)
 {
-    Nav *n = handle;
+    Nav *n=handle;
+    if (!n || !n->page || !n->page->session.base) return 0;
+    LmxQuery *q=&n->page->q;
+    return (q->depth && q->path[0] && !sqlite3_strnicmp(q->path[0],"sqlite_",7)) ||
+        lmdb_system_database(n->page->session.base);
+}
+int lmnav_write_system(void *handle,void *peer,int action)
+{
+    Nav *n=handle;
+    if (!n) return 0;
+    if (!action && n->plan) { action=n->plan->action; peer=n->target; }
+    if (action==LMX_ROWS_COPY || action==LMX_CELL_COPY) return lmnav_system(peer);
+    if (action==LMX_ROWS_MOVE || action==LMX_CELL_MOVE) return lmnav_system(n) || lmnav_system(peer);
+    return lmnav_system(n);
+}
+static int command(Nav *n,const char *text,int approved)
+{
     LmxPage *p;
     if (!n || !n->page || n->next || n->plan || !text || !*text) return 0;
+    int access=access_for(n,text);
+    if (access==2 && !approved) return error(n,"Root confirmation required");
     p = lmdb_request(NULL, n->page->q.address);
     if (!p) return error(n, "Out of memory");
     p->command = lmdb_dup(text);
     if (!p->command) { lmdb_destroy(p); return error(n, "Out of memory"); }
-    p->readonly = lmnav_readonly(n, text);
+    p->readonly = access==1;
+    p->root = approved;
     p->table = 1;
     return submit(n, p, 0, 0, 1);
 }
+
+int lmnav_command(void *n,const char *text) { return command(n,text,0); }
+int lmnav_command_root(void *n,const char *text) { return command(n,text,1); }
 
 int lmnav_tick(void *handle)
 {
@@ -244,32 +264,60 @@ int lmnav_open(void *handle, const char *address)
 {
     Nav *n = handle;
     if (!address) address = n->local;
+#ifdef _WIN32
+    /* The Commander file port uses /C:/... for a drive path. */
+    if (address && address[0]=='/' && address[1] && address[2]==':') address++;
+#endif
     if (!address || !*address) return error(n, "F2: enter an existing SQLite path or server URL");
     if (!strcmp(address, ":memory:") || !strncmp(address, "file:", 5))
         return error(n, "Choose an existing SQLite file");
     return submit(n, lmdb_request(NULL, address), 0, 0, 0);
 }
 
-int lmnav_enter(void *handle, int row)
+int lmnav_local(void *handle)
 {
     Nav *n = handle;
-    LmxPage *p, *old = n->page;
-    LmxCell *c;
+    return n && n->local != NULL;
+}
+
+int lmnav_sqlite(void *handle)
+{
+    Nav *n = handle;
+    return n && n->page && n->page->session.base != NULL;
+}
+
+static int enter_object(Nav *n, int row, const char *name)
+{
+    LmxPage *p = lmdb_request(n->page, NULL);
     int depth;
-    if (!old) return lmnav_open(n, NULL);
-    if (old->table || row < 0 || row >= lmnav_count(n) || old->q.depth >= 2) return 0;
-    c = old->rows[row].cells;
-    if (!c || c->type != SQLITE_TEXT || !c->data || memchr(c->data, 0, c->bytes))
-        return error(n, "Invalid object name");
-    p = lmdb_request(old, NULL);
     if (!p) return error(n, "Out of memory");
     depth = p->q.depth++;
     n->back[depth] = row;
     n->origin[depth] = p->q.offset;
     p->q.offset = 0;
-    p->q.path[depth] = lmdb_dup(c->data);
+    p->q.path[depth] = lmdb_dup(name);
     if (!p->q.path[depth]) { lmdb_destroy(p); return error(n, "Out of memory"); }
     return submit(n, p, 0, 0, 1);
+}
+
+int lmnav_schema(void *handle, int row)
+{
+    Nav *n = handle;
+    if (!lmnav_sqlite(n) || lmnav_level(n) != 1 || n->page->q.depth != 0) return 0;
+    return enter_object(n, row, "sqlite_schema");
+}
+
+int lmnav_enter(void *handle, int row)
+{
+    Nav *n = handle;
+    LmxPage *old = n->page;
+    LmxCell *c;
+    if (!old) return lmnav_open(n, NULL);
+    if (old->table || row < 0 || row >= lmnav_count(n) || old->q.depth >= 2) return 0;
+    c = old->rows[row].cells;
+    if (!c || c->type != SQLITE_TEXT || !c->data || memchr(c->data, 0, c->bytes))
+        return error(n, "Invalid object name");
+    return enter_object(n, row, c->data);
 }
 
 void lmnav_up(void *handle)
@@ -848,13 +896,18 @@ char *lmnav_decision(void *handle)
     return "Y Confirm    N / Esc Cancel";
 }
 
-static int decide(Nav *n, int accept, int async)
+static int decide(Nav *n, int accept, int async, int approved)
 {
     if (!n->plan || n->next) return 0;
     if (!accept) { drop_write(n); return error(n, "Cancelled"); }
+    if (!approved && lmnav_write_system(n,NULL,0)) {
+        drop_write(n);
+        return error(n,"Root confirmation required");
+    }
     n->plan->apply = 1;
     return run_write(n, async);
 }
 
-int lmnav_confirm(void *n, int accept) { return decide(n, accept, 1); }
-int lmnav_apply(void *n, int accept) { return decide(n, accept, 0); }
+int lmnav_confirm(void *n, int accept) { return decide(n, accept, 1, 0); }
+int lmnav_apply(void *n, int accept) { return decide(n, accept, 0, 0); }
+int lmnav_confirm_root(void *n) { return decide(n,1,1,1); }

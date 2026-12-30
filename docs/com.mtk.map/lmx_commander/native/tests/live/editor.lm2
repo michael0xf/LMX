@@ -122,10 +122,10 @@ Editor:
                     return: 0
                 c.strcat(bytes (name + 1))
                 return: 1
-            names :[]@char ["F2" "F3" "F4" "F5" "F6" "F7" "F8" "F9" "F10" "Alt+N" "Escape" "Return" "Up" "Down" "Left" "Right" "Home" "End" "Backspace" "Ctrl+Z" "Ctrl+Y" "Ctrl+U" "Tab"]
-            codes :[]@char ["\033OQ" "\033OR" "\033OS" "\033[15~" "\033[17~" "\033[18~" "\033[19~" "\033[20~" "\033[21~" "\033n" "\033" "\r" "\033[A" "\033[B" "\033[D" "\033[C" "\033[H" "\033[F" "\177" "\032" "\031" "\025" "\t"]
+            names :[]@char ["F2" "F3" "F4" "F5" "F6" "F7" "F8" "F9" "Fα" "Fβ" "Fγ" "Shift+Fα" "Alt+N" "Escape" "Return" "Up" "Down" "Left" "Right" "Home" "End" "Backspace" "Ctrl+Z" "Ctrl+Y" "Ctrl+U" "Tab"]
+            codes :[]@char ["\033OQ" "\033OR" "\033OS" "\033[15~" "\033[17~" "\033[18~" "\033[19~" "\033[20~" "\033[21~" "\033[23~" "\033[24~" "\033[21;2~" "\033n" "\033" "\r" "\033[A" "\033[B" "\033[D" "\033[C" "\033[H" "\033[F" "\177" "\032" "\031" "\025" "\t"]
             i :int 0
-            while: i < 23
+            while: i < 26
                 if: c.strcmp(name names[i]) = 0 && c.strlen(bytes) + c.strlen(codes[i]) < 4096U
                     c.strcat(bytes codes[i])
                     return: 1
@@ -191,7 +191,7 @@ Editor:
             if: actor\select(index) = 0
                 return: 0
             State\started[index] := 0
-            if: State\window && check.terminal\failed() = 0 && CheckSdl.event\send("F10") = 0
+            if: State\window && check.terminal\failed() = 0 && CheckSdl.event\send("Fα") = 0
                 PseudoTerminal.failure\report("SDL did not quit" person\name(index))
             return: check.terminal\close() = 0
     # A model can poll both editors on every turn without blocking one

@@ -53,6 +53,22 @@ def opposite(ui, prefix):
     y, line, first, second = next(pair for pair in pairs[2:] if frame.count(pair[3].group()) == 1)
     sep = line.index('│', first.end(), second.start())
     x = second.start() + 2
+    # Row actions belong to the pointed card, even when another card or
+    # the opposite panel had focus. The text itself must still open it.
+    more = line.index('…', second.end())
+    ui.event(f'tap {more} {y}')
+    actions = ui.wait('Копировать имя', 5)
+    assert any('Открыть' in row and '│' in row and 'В закладки' in row
+               for row in actions.splitlines()), actions
+    tap(ui, 'Копировать имя')
+    ui.event('clipboard')
+    copied = (ui.tmp / 'sdl.clipboard').read_text()
+    assert copied == second.group(), (copied, second.group(), ui.frame())
+    selected(ui, second.group())
+    ui.event('Shift+Fα')
+    ui.wait('Копировать имя', 5)
+    ui.event('Escape')
+    selected(ui, second.group())
     ui.event(f'tap {x} {y}')
     ui.wait('contents ' + second.group(), 5)
     ui.event('Escape')
@@ -128,13 +144,13 @@ def divider(ui, density):
     check(55)
     # Back-tab past the command line and ten function keys to the grip.
     for _ in range(12):
-        ui.event('Shift+Tab')
+        ui.event('Ctrl+Shift+Tab')
     ui.event('Right')
     check(56)
     ui.event('Return')
     check(55)
     ui.event('Escape')
-    ui.event('Ctrl+Tab')
+    ui.event('Tab')
     ui.event('resize 1024 720')
 
 
@@ -160,10 +176,10 @@ def exercise(exe, density):
             assert 'L000.txt' not in ui.frame()
             click(ui, 0, 'prev')
             ui.wait('L000.txt', 5)
-            # Narrow the whole window. Both halves switch to one column.
+            # Narrow the whole window. Both halves keep two columns.
             ui.event('resize 640 580')
             frame = ui.frame()
-            assert frame.count('Name') == 2, frame
+            assert frame.count('Name') == 4, frame
             assert frame.count('↑🔍') == frame.count('🔎↓') == frame.count('all') == 2, frame
             click(ui, 0, 'find', upper=True)
             ui.send('L071\r')

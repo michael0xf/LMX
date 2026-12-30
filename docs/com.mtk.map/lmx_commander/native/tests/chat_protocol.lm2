@@ -169,6 +169,9 @@ ChatBindingCheck:
             check.screen\step("\033[B\r" "Связан · Left.txt")
             check.screen\step("\025\033OR" "Связан · Left.txt")
             check.line\lacks(0 "private-body")
+            # Tab stays inside a full-screen application. Restore the split
+            # before switching to the document and entering edit mode.
+            check.screen\step("\033OR" "private-body")
             check.screen\step("\t\033OS" "Edit  ")
             check.line\has(0 "Связан · Left.txt")
             Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Binding sent a request" "chat")

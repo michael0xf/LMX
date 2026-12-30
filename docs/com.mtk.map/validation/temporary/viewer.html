@@ -14,7 +14,7 @@ button:hover,button:focus-visible{background:#74f9ff;color:#010180}
 .bar{display:flex;flex-wrap:wrap;background:#00aaaa;justify-content:space-around;gap:1px}
 .bar button{flex:1 1 auto;padding:3px 6px;color:#000000}
 .bar.grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
-.bar.grid button{min-width:0;white-space:nowrap;padding-inline:1px;font-size:clamp(9px,2.2vw,1em)}
+.bar.grid button{min-width:0;white-space:nowrap;padding-inline:1px;font-size:clamp(9px,1.7vw,1em)}
 .bar.grid.functions button{font-size:clamp(9px,1.26vw,1em)}
 .bar.grid.stagger{grid-template-columns:repeat(var(--halves),minmax(0,1fr))}
 .bar.grid.stagger button{grid-column:span 2;text-align:left;padding-inline:0;font-size:clamp(9px,2vw,1em)}
@@ -178,6 +178,10 @@ function resize(){
 }
 addEventListener('resize',resize);
 new ResizeObserver(resize).observe(main);
+function functionKey(key){
+  if(/^F1[012]$/.test(key)) return 'F'+'αβγ'[key[2]];
+  return /^F[1-9αβγ]$/.test(key)?key:null;
+}
 function row(r,where){
   if(r.child) return workspace(r.child);
   if(r.buttons){
@@ -193,7 +197,7 @@ function row(r,where){
     }
     for(const [key,label] of r.buttons){
       const b=button('',()=>send({...where,key}));
-      if(/^F\d+$/.test(key)) b.append(node('b','',key.slice(1)+' '));
+      if(functionKey(key)) b.append(node('b','',key.slice(1)+' '));
       b.append(label);
       if(key==='TERMINALS')b.title=r.switchKey;
       if(key==='APPS')b.title=r.toolsKey;
@@ -414,7 +418,7 @@ function workspace(a){
   el.dataset.path=a.path;
   font(el,a.font);
   if(current.focus===a.path)active=a;
-  if(!a.running){el.textContent='LMX Commander · F10';return el}
+  if(!a.running){el.textContent='LMX Commander · Fα';return el}
   if(a.shown){
     const pair=node('div','pair');
     if(a.full)pair.classList.add('single');
@@ -463,7 +467,7 @@ addEventListener('keydown',e=>{
   let key=e.ctrlKey?binding:
     ({ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Tab:'TAB',Escape:'ESC',Enter:'ENTER',
       Backspace:'BACKSPACE',Delete:'DELETE',Home:'HOME',End:'END',PageUp:'PGUP',PageDown:'PGDN',Insert:'INS'})[e.key]||
-      (/^F([1-9]|10)$/.test(e.key)||Array.from(e.key).length===1?e.key:null);
+      functionKey(e.key)||(Array.from(e.key).length===1?e.key:null);
   if(!key)return;
   e.preventDefault();
   const p=active.panels.find(p=>p.side===active.active);

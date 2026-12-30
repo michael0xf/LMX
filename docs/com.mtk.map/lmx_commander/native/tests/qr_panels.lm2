@@ -71,7 +71,7 @@ QrPanels:
                 return: 1
             check.screen\step("\033[B\033OS" "Edit  ")
             check.screen\step("\001" "Rua das Flores")
-            check.screen\step("\033y" "Выделение")
+            check.screen\step("\033q" "Выделение")
             check.screen\step("\r" "Выделение [0, 48)")
             # Expand the QR side via the F3 button, then restore the editor.
             check.screen\step("\033[<0;30;42M" "Выделение [0, 48)")

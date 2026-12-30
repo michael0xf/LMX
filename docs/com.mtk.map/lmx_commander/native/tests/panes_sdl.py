@@ -57,7 +57,7 @@ def geometry(exe):
             tap(ui, 'Right')
             ui.event('End')
             frame = ui.wait('Обновить   Ctrl+R', 5)
-            assert '13 / 13' in frame and 'Right > Панель' in frame, frame
+            assert '13  Обновить' in frame and 'Right > Панель' in frame, frame
             # Refresh now ends the menu. Select the terminal by its label.
             tap(ui, 'Терминал   Ctrl+O')
             frame = ui.wait('Terminal   Ctrl+O', 5)
@@ -94,7 +94,7 @@ def geometry(exe):
             ui.event('Ctrl+O')
             assert not keycaps(ui) and not inner(ui) and 'Right.txt' in ui.frame()
 
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.event('Ctrl+O')
             frame = ui.wait('pane-log', 5)
             assert 'Right.txt' in frame and 'Left.txt' not in frame
@@ -168,12 +168,12 @@ def exercise(exe):
             ui.wait('alpha', 5, occurrences=2)
 
             # Opening a document on the file side must leave the PTY alone.
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.event('Down')
             ui.event('F4')
             frame = ui.wait('Right document', 5)
             assert frame.count('alpha') == 2, frame
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.send('shell')
             ui.wait('shell', 5)
             ui.event('Ctrl+Insert')
@@ -182,7 +182,7 @@ def exercise(exe):
             ui.event('Return')
             frame = ui.wait('shell', 5, occurrences=2)
             assert 'Right document' in frame and 'Edit *' not in frame, frame
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.event('Escape')
             ui.wait('Right.txt', 5)
             start(ui)
@@ -228,13 +228,13 @@ def exercise(exe):
             ui.event('Ctrl+D')
             frame = ui.wait('Left.txt', 5)
             assert frame.count('one') == 2, frame
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.send('last\r')
             ui.wait('last', 5, occurrences=2)
 
             # Selecting the live session from its neighbour must transfer
             # the PTY, never draw the same process on both sides.
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             resume_first(ui, 2)
             frame = ui.wait('Right.txt', 5)
             assert frame.count('last') == 2 and 'Left.txt' not in frame, frame

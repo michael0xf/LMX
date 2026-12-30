@@ -121,7 +121,7 @@ NcChild:
                 NcShared.screen\draw(p\w p\h)
             return: leave()
         hints:
-            if: p\chat || p\toolRows = 0
+            if: p\chat || p\toolRows = 0 || NcDatabase.toolbar\active(p)
                 return: 0
             if: p\database = 0 && p\tables = 0
                 return: 0

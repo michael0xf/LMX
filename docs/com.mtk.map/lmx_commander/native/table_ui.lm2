@@ -1640,7 +1640,8 @@ NcTable:
                     s\closeAfter := 0
                 return: 1
             if: mode = 1 || mode = 5 || mode = 7 || mode = 16 || mode = 15 || mode = 17
-                s\pick := NcCells.motion\row(s\pick choices\count(s) (p\h - 3) k)
+                lines :int p\h - 1 - (mode = 16 || mode = 17)
+                s\pick := NcColumns.pick\move(p\w lines choices\count(s) s\pick k)
                 if: k = 13
                     return: commands\select(p other s\pick)
                 if: k = 1002 && mode = 16
@@ -1981,8 +1982,11 @@ NcTable:
                 if: mode = 17
                     NcConsole\line\put(y p\x p\w 5 "Часть выделения скрыта")
                     y += 1
-                start :int NcCells.track\follow(s\pick 0 (stop - y))
-                while: y < stop && start < choices\count(s)
+                count :int choices\count(s)
+                first :int NcColumns.page\first(p\w (stop - y) count s\pick)
+                start :int first
+                NcColumns.box\rule(p\x y p\w (stop - y))
+                while: start - first < NcColumns.layout\capacity(p\w (stop - y) count) && start < count
                     color :int 40
                     if: start = s\pick
                         color := 41
@@ -1997,9 +2001,8 @@ NcTable:
                         if: peer != 0 && peer\doc != 0
                             c.snprintf(text 1024U "Ещё один вид · %s" label\leaf(links\file(peer)))
                             title := text
-                    NcConsole\line\put(y p\x p\w color title)
+                    NcColumns.row\draw(p\x y p\w (stop - y) count (start - first) color title)
                     start += 1
-                    y += 1
                 return: 1
             if: mode = 2
                 sep :@char ";"
@@ -2411,9 +2414,12 @@ NcTable:
                 if: s\mode = 16 || s\mode = 17
                     top := 2
                     row -= 1
-                i :int row + NcCells.track\follow(s\pick 0 (p\h - top))
-                if: row >= 0 && i >= 0 && i < choices\count(s)
-                    if: s\pick = i
-                        return: commands\select(p NcWindow.side\get(1 - NcWindow\State\side) i)
+                count :int choices\count(s)
+                i :int NcColumns.hit\index(p\w (p\h - top) count (x - p\x) row)
+                if: i < 0
+                    return: 1
+                i += NcColumns.page\first(p\w (p\h - top) count s\pick)
+                if: i < count
                     s\pick := i
+                    return: commands\select(p NcWindow.side\get(1 - NcWindow\State\side) i)
             return: 1

@@ -293,18 +293,18 @@ NcRenameUi:
                     NcRenameUi\State\mode := 0
                     if: d = 0 || d\rows = 0
                         return: NcPair.session\close()
-                NcRenameUi\State\scroll := NcCells.motion\row(NcRenameUi\State\scroll NcRenamePlan\State\excluded (p\h - 2) k)
+                NcRenameUi\State\scroll := NcColumns.list\move(p (p\h - 1) NcRenamePlan\State\excluded NcRenameUi\State\scroll k)
                 return: 1
             if: m != 0
                 if: k = 27
                     NcRenameUi\State\mode := 0
                     return: 1
                 if: m = 3
-                    NcRenameUi\State\picked := NcCells.motion\row(NcRenameUi\State\picked 10 (p\h - 2) k)
+                    NcRenameUi\State\picked := NcColumns.pick\move(p\w (p\h - 1) 10 NcRenameUi\State\picked k)
                     if: k = 13
                         return: menu\apply(NcRenameUi\State\picked)
                     if: k = 1202
-                        pos :int NcConsole\device\mouseY() - p\y - 1 + NcCells.track\follow(NcRenameUi\State\picked 0 (p\h - 1))
+                        pos :int NcColumns.menu\select(p 10 NcRenameUi\State\picked)
                         if: pos >= 0 && pos < 10
                             return: menu\apply(pos)
                     return: 1
@@ -439,18 +439,19 @@ NcRenameUi:
                 NcConsole\line\put(y + 1 x w 4 NcRenameIO.info\detail())
                 return: 1
             if: m = 18
-                i := NcRenameUi\State\scroll
+                first :int NcColumns.menu\start(p NcRenamePlan\State\excluded NcRenameUi\State\scroll)
+                i := first
                 if: NcRenamePlan\State\excluded = 0
                     NcConsole\line\put(y + 1 x w 0 "Нет исключённых объектов")
-                while: i < NcRenamePlan\State\excluded && i - NcRenameUi\State\scroll < h - 1
-                    NcConsole\line\put(y + 1 + i - NcRenameUi\State\scroll x w 0 excluded\text(i))
+                while: i < NcRenamePlan\State\excluded && i - first < NcColumns.layout\capacity(w (h - 1) NcRenamePlan\State\excluded)
+                    NcColumns.choice\draw(p NcRenamePlan\State\excluded NcRenameUi\State\scroll i excluded\text(i))
                     i += 1
                 return: 1
             if: m = 3 && selected
-                start :int NcCells.track\follow(NcRenameUi\State\picked 0 (h - 1))
+                start :int NcColumns.menu\start(p 10 NcRenameUi\State\picked)
                 i := start
-                while: i < 10 && i - start < h - 1
-                    NcConsole\line\put(y + 1 + i - start x w (40 + (i = NcRenameUi\State\picked)) label\menu(i))
+                while: i < 10 && i - start < NcColumns.layout\capacity(p\w (p\h - 1) 10)
+                    NcColumns.choice\draw(p 10 NcRenameUi\State\picked i label\menu(i))
                     i += 1
                 return: 1
             d :@NcSheet.Book data\book()

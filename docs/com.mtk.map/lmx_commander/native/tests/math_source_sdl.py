@@ -135,7 +135,7 @@ note\show(count)'''
     replace(ui, marks.replace('0xE163BF', '0x2973B5') + '\nnote\\show(1.0 / 0.0)')
     ui.wait('Нет конечного результата', 35)
     assert pixels(ui, 0xE163BF) == six and not pixels(ui, 0x2973B5)
-    ui.event('F12')
+    ui.event('Fγ')
     ui.wait('note  # 4', 35)
     assert pixels(ui, curve) == original and not pixels(ui, 0xE163BF)
 

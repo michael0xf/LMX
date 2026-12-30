@@ -6,7 +6,7 @@ document:
     bookmarkKey: "Alt+B"
     terminalsKey: "Alt+T"
     toolsKey: "Alt+Y"
-    terminalsTitle: "Терминалы и закладки"
+    terminalsTitle: "Процессы и закладки"
     full: "F9 OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS SHARED COLORS POINTER RESET"
     item:
         key: "SIDE"
@@ -20,7 +20,7 @@ document:
                 caption: "Том и папки"
             item:
                 key: "TERMINALS"
-                caption: "Терминалы и закладки   Alt+T"
+                caption: "Процессы и закладки   Alt+T"
             item:
                 key: "TERMPANE"
                 caption: "Терминал   Ctrl+O"
@@ -137,7 +137,7 @@ document:
                 caption: "Команды терминала"
             item:
                 key: "TERMINALS"
-                caption: "Терминалы и закладки   Alt+T"
+                caption: "Процессы и закладки   Alt+T"
             item:
                 key: "JOBS"
                 caption: "Процессы"
@@ -323,6 +323,9 @@ document:
                 action: "databases"
                 caption: "Базы данных"
             item:
+                key: "PERMISSIONS"
+                caption: "Права"
+            item:
                 key: "CHAT"
                 action: "chat"
                 caption: "Чат"
@@ -418,7 +421,7 @@ document:
                 caption: "Терминал · less"
             item:
                 key: "TERMINALS"
-                caption: "Терминалы и закладки"
+                caption: "Процессы и закладки"
             item:
                 key: "HISTORY"
                 caption: "История команд"
@@ -485,6 +488,9 @@ document:
             item:
                 key: "APPS"
                 caption: "Applications"
+            item:
+                key: "TERMINALS"
+                caption: "Processes"
             item:
                 key: "OPTIONS"
                 caption: "Options"

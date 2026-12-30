@@ -112,11 +112,13 @@ TablePanels:
             check.screen\step("\r" "A1")
             check.screen\step("\033OR" "A1")
             check.line\lacks(0 "order.tsv")
-            check.screen\step("\t" "order.tsv")
+            # In full view Tab walks the controls. Restore both panels
+            # before asking Tab to move to the other file list.
+            check.screen\step("\033OR\t" "order.tsv")
             check.line\has(0 "A1")
             check.screen\step("\t\033OR" "A1")
             check.line\lacks(0 "order.tsv")
-            check.screen\step("demo\t" "order.tsv")
+            check.screen\step("\033ORdemo\t" "order.tsv")
             check.line\has(3 "A1")
             check.screen\step("\t\033[B" "A2")
             check.screen\step("\033OQdemo.tsv\r" "Сохранено и проверено")
@@ -171,7 +173,7 @@ TablePanels:
             ScreenRows.content\both(8 "key" "12")
             check.screen\step("\032\033OQ" "Сохранено и проверено")
             disk\expect("Left/price.csv" text)
-            # F10 from the other pane's text viewer must keep our draft.
+            # Fα from the other pane's text viewer must keep our draft.
             check.screen\step("7\033[21~" "Завершите ввод")
             check.screen\step("\r" "C3")
             check.screen\step("\t\033[Bapplication: \"TABLES\"\r" "Как текст")

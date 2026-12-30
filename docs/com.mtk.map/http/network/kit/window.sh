@@ -62,9 +62,13 @@ fi
 sh "$here/runtime.sh" -- "$runtime" "$stage/window"
 case $mode in
     copy)
-        cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/window/" ;;
+        cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/window/"
+        sh "$here/catalogue.sh" --copy "$2/lmx.sqlite" "$stage/window" ;;
     build)
-        NC_SDL=1 sh "$native/build.sh" -- "$3" "$stage/window" ;;
+        NC_SDL=1 sh "$native/build.sh" -- "$3" "$stage/window"
+        # The user-facing catalogue is lmx.sqlite. Keep the optional MCP
+        # source export out of this new window distribution.
+        rm -f "$stage/window/lmx_commander.sqlite" ;;
 esac
 if [ "$mode" != runtime ]; then
     mv "$stage/window/$exe" "$stage/window/$installed"

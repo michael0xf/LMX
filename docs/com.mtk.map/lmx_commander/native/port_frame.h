@@ -21,7 +21,8 @@ typedef struct { int x,y,w,h,first,lines,widest,role,focus; } NcPill;
 typedef struct { int pos,w,h; unsigned text,detail; } NcCaption;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
-    NcPaneRect panes[2];
+    NcPaneRect panes[2],dialog;
+    unsigned dialogPills,dialogList;
     int paneCount;
     NcPill *pills;
     unsigned pillCount,pillRoom;
@@ -60,7 +61,7 @@ static void nc_frame_begin(int w,int h,int light) {
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
     f->imageWidth=f->imageHeight=f->keypad=f->paneCount=0;
-    f->pillCount=f->captionCount=0;
+    f->pillCount=f->captionCount=f->dialog.w=f->dialogList=0;
     ++f->serial;
 #endif
     f->cols=w; f->rows=h; f->light=light;
@@ -72,6 +73,13 @@ static void nc_frame_begin(int w,int h,int light) {
 /* Each glyph stays in the ordinary text frame for copying, TTY output
    and accessibility. A later overlay clears the covered cells' IDs. */
 #ifdef NC_GUI
+static inline void nc_frame_dialog(int x,int y,int w,int h) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
+    f->dialog=(NcPaneRect){x,y,w,h};
+    f->dialogPills=f->pillCount;
+}
+static inline void nc_dialog_list(void) { nc_frame.dialogList=1; }
 static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int widest,int ink) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || y<0 || w<=0 || h<=0 || w>f->cols-x || h>f->rows-y) return;
@@ -88,6 +96,8 @@ static inline void nc_frame_pill(int x,int y,int w,int h,int first,int lines,int
         for (int j=0;j<w;j++) f->cells[(y+i)*f->cols+x+j].pill=f->pillCount;
 }
 #else
+#define nc_dialog_list() ((void)0)
+#define nc_frame_dialog(x,y,w,h) ((void)0)
 #define nc_frame_pill(x,y,w,h,first,lines,widest,ink) ((void)0)
 #endif
 static inline void nc_frame_ink(int role) { nc_frame.role=role; }

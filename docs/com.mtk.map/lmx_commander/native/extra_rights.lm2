@@ -1,0 +1,597 @@
+include: "<lmx_sqlite3.c>"
+include: "<port_db_rights.h>"
+include: "<port_frame.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# A page owns just a cursor in the owner's public registry. No credentials,
+# tickets or ambient root session belong to a page or a saved workspace.
+NcRights:
+    import: @layout
+    State:
+        owner :@ 0
+        # 1 password administration, 2 direct grant, 3 revoke, 4 DB write, 5 SSH change.
+        action :int 0
+        # 1 masked prompt, 2 new, 3 details, 4 review revocation.
+        form :int 0
+        fields :@char 0
+        ceiling :int 1
+        mask :int 1
+        setup :int 0
+        first :int 0
+        count :int 0
+        focus :int 0
+        suffix :int 0
+        overflow :int 0
+        top :int 0
+        visible :int 0
+        y :int 0
+        labelWidth :int 0
+        caretX :int 0
+        caretY :int -1
+        warning :@char 0
+    ---
+    panel:
+        p :@NcWindow.Page
+        return: int
+        open:
+            NcWindow.listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 17
+            p\caption := "Права"
+            p\focus := 0
+            p\top := 0
+            return: refresh()
+        refresh:
+            p\count := c.nc_rights_count()
+            if: p\count < 0
+                p\count := 0
+                NcWindow\State\note := c.nc_rights_error()
+            if: p\focus >= p\count
+                p\focus := p\count - 1
+            if: p\focus < 0
+                p\focus := 0
+            return: 1
+        active:
+            if: p\focus < 0 || p\focus >= p\count
+                return: 0
+            status :@char c.nc_rights_field(p\focus 7)
+            return: status != 0 && c.strcmp(status "активно") = 0
+    tool:
+        p :@NcWindow.Page
+        i :int
+        return: int
+        key:
+            if: i = 0
+                return: 1007
+            if: i = 1
+                return: 1002
+            if: i = 2
+                return: 13 * (p\count > 0)
+            if: i = 3
+                return: 1008 * panel\active(p)
+            if: i = 4
+                return: 1005
+            return: 27
+    caption:
+        k :int
+        return: @char
+        text:
+            if: k = 1007
+                return: "F7 Назначить роль"
+            if: k = 1002
+                return: "F2 Пароль root"
+            if: k = 13
+                return: "Enter Подробнее"
+            if: k = 1008
+                return: "F8 Отозвать"
+            if: k = 1005
+                return: "F5 Обновить"
+            return: "Esc Назад"
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            i :int 0
+            while: i < p\h
+                NcConsole.line\put(p\y + i p\x p\w 0 "")
+                i += 1
+            if: p\h < 3
+                return: 1
+            line :[1536]char
+            c.snprintf(@line[0] sizeof(line) "Права · Permissions   %d" p\count)
+            NcConsole.line\put(p\y p\x p\w selected @line[0])
+            h :int p\h - 2
+            if: p\count = 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Нет назначенных ролей")
+                if: h > 2
+                    NcControls.paragraph\draw("F7 Назначить роль для одного объекта и одного субъекта." p\x (p\y + 3) p\w (h - 2) 3)
+                if: c.nc_rights_ready() = 0
+                    NcConsole.line\put(p\y + p\h - 1 p\x p\w 4 "F2 Задать пароль root")
+                return: 1
+            p\top := NcColumns.page\first(p\w h p\count p\focus)
+            space :int NcColumns.layout\capacity(p\w h p\count)
+            NcColumns.box\rule(p\x (p\y + 1) p\w h)
+            i := p\top
+            while: i < p\count && i < p\top + space
+                c.snprintf(@line[0] sizeof(line) "%s · %s   %s / %s" c.nc_rights_field(i 3) c.nc_rights_field(i 4) c.nc_rights_field(i 1) c.nc_rights_field(i 2))
+                role :int 40 + (i = p\focus && selected)
+                NcColumns.row\draw(p\x (p\y + 1) p\w h p\count (i - p\top) role @line[0])
+                i += 1
+            i := p\focus
+            c.snprintf(@line[0] sizeof(line) "%s   %s / %s / %s" c.nc_rights_field(i 7) c.nc_rights_field(i 0) c.nc_rights_field(i 1) c.nc_rights_field(i 2))
+            NcColumns.item\draw(p\x (p\y + p\h - 1) p\w 6 @line[0])
+            return: 1
+    # Public fields 0..4 match the exact owner record. 5 holds the stable
+    # grant id. 6..8 are private to this single synchronous request.
+    field:
+        i :int
+        return: @char
+        at:
+            return: State\fields + 256 * i
+        label:
+            if: i = 0
+                return: "Область"
+            if: i = 1
+                return: "Документ"
+            if: i = 2
+                return: "Объект"
+            if: i = 3
+                return: "Субъект"
+            if: i = 4
+                return: "Роль"
+            if: i = 6
+                if: State\action = 1
+                    return: "Текущий"
+                return: "Пароль root"
+            if: i = 7
+                return: "Новый"
+            return: "Повтор"
+    guard:
+        p :@NcWindow.Page
+        return: int
+        request:
+            if: begin\open(p 4) = 0
+                return: NcDatabase.root\confirmed(p 0)
+            return: prompt\password()
+        ssh:
+            if: begin\open(p 5) = 0
+                return: NcWindow.sshRoot\confirmed(p 0)
+            return: prompt\password()
+    secrets:
+        close:
+            if: State\fields != 0
+                c.nc_rights_wipe(State\fields 2304)
+                c.free(State\fields)
+            State\fields := 0
+            State\owner := 0
+            State\form := 0
+            State\action := 0
+            State\overflow := 0
+            State\warning := 0
+    begin:
+        p :@NcWindow.Page
+        action :int
+        return: int
+        open:
+            if: State\fields != 0
+                return: 0
+            State\fields := (cast: (@char) c.calloc(9U 256U))
+            if: State\fields = 0
+                return: 0
+            State\owner := p
+            State\action := action
+            State\ceiling := 1
+            State\mask := 1
+            return: 1
+    finish:
+        accepted :int
+        return: int
+        close:
+            owner :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
+            action :int State\action
+            secrets\close()
+            if: action = 4
+                return: NcDatabase.root\confirmed(owner accepted)
+            if: action = 5
+                return: NcWindow.sshRoot\confirmed(owner accepted)
+            if: accepted
+                panel\refresh(owner)
+                NcWindow\State\note := "Пароль root сохранён"
+                if: action = 2
+                    NcWindow\State\note := "Роль назначена"
+                if: action = 3
+                    NcWindow\State\note := "Права отозваны"
+            return: 1
+    cursor:
+        index :int
+        return: int
+        set:
+            State\focus := index
+            State\suffix := 0
+            return: 1
+    document:
+        return: @char
+        name:
+            if: State\form = 1
+                return: "rootPassword"
+            if: State\form = 2
+                return: "rightsGrant"
+            if: State\form = 3
+                return: "rightsDetails"
+            return: "rightsRevoke"
+    prompt:
+        return: int
+        password:
+            ready :int c.nc_rights_ready()
+            if: ready < 0
+                NcWindow\State\note := c.nc_rights_error()
+                return: finish\close(0)
+            State\setup := ready = 0
+            State\form := 1
+            State\first := 6 + State\setup
+            State\count := 1
+            if: State\setup || State\action = 1
+                State\count := 3 - State\setup
+            State\warning := 0
+            State\top := 0
+            return: cursor\set(0)
+        submit:
+            if: State\overflow
+                bad :int 0
+                while: (State\overflow & (1 << bad)) = 0
+                    bad += 1
+                State\warning := "Максимум 255 байтов · Ctrl+U Очистить"
+                return: cursor\set(bad)
+            if: State\form = 3
+                return: finish\close(0)
+            if: State\form = 4
+                return: password()
+            if: State\form = 2
+                i :int 0
+                while: i < 5
+                    value :@char field\at(i)
+                    if: value[0] = 0
+                        State\warning := "Заполните все поля"
+                        return: cursor\set(i)
+                    i += 1
+                if: State\mask = 0
+                    State\warning := "Выберите хотя бы одно право"
+                    return: cursor\set(8)
+                return: password()
+            current :@char field\at(6)
+            fresh :@char field\at(7)
+            repeated :@char field\at(8)
+            if: State\setup = 0 && current[0] = 0
+                State\warning := "Введите пароль root"
+                return: cursor\set(0)
+            ok :int 1
+            if: State\setup || State\action = 1
+                if: fresh[0] = 0 || c.strcmp(fresh repeated) != 0
+                    State\warning := "Новые пароли не совпадают"
+                    if: fresh[0] = 0
+                        State\warning := "Введите новый пароль root"
+                    c.nc_rights_wipe(fresh 512)
+                    return: cursor\set(1 - State\setup)
+                ok := c.nc_rights_password(current fresh)
+                if: ok
+                    current := fresh
+            if: ok
+                if: State\action = 2
+                    ok := c.nc_rights_set(field\at(0) field\at(1) field\at(2) field\at(3) field\at(4) State\ceiling State\mask current)
+                if: State\action = 3
+                    ok := c.nc_rights_revoke(field\at(5) current)
+                if: State\action = 4 || State\action = 5
+                    ok := c.nc_rights_verify(current)
+            if: ok
+                return: finish\close(1)
+            c.nc_rights_wipe(field\at(6) 768)
+            result :int password()
+            if: State\form
+                State\warning := c.nc_rights_error()
+            return: result
+    key:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                return: NcOpen.page\back(p)
+            if: k = 1005 || k = 18
+                return: panel\refresh(p)
+            if: k = 1002
+                if: begin\open(p 1)
+                    return: prompt\password()
+                return: 1
+            if: k = 1007
+                if: begin\open(p 2)
+                    c.strcpy(field\at(0) "local")
+                    State\form := 2
+                    State\first := 0
+                    State\count := 11
+                    State\top := 0
+                    cursor\set(1)
+                return: 1
+            if: k = 1202
+                n :int NcColumns.pointer\select(p\x (p\y + 1) p\w (p\h - 2) p\count p\focus)
+                if: n < 0
+                    return: 1
+                if: p\focus != n
+                    p\focus := n
+                    return: 1
+                k := 13
+            if: k = 13 || k = 1008
+                if: p\count = 0 || (k = 1008 && panel\active(p) = 0)
+                    return: 1
+                if: begin\open(p 3) = 0
+                    return: 1
+                row :int p\focus
+                j :int 0
+                while: j < 5
+                    c.snprintf(field\at(j) 256U "%s" c.nc_rights_field(row j))
+                    j += 1
+                c.snprintf(field\at(5) 256U "%s" c.nc_rights_field(row 8))
+                State\ceiling := c.atoi(c.nc_rights_field(row 5))
+                State\mask := c.atoi(c.nc_rights_field(row 6))
+                State\first := 0
+                State\form := 3 + (k = 1008)
+                State\count := 0
+                State\top := 0
+                State\warning := c.nc_rights_field(row 7)
+                return: cursor\set(0)
+            if: (k >= 1101 && k <= 1108) || k = 1203 || k = 1204
+                if: p\count
+                    p\focus := NcColumns.pick\move(p\w (p\h - 2) p\count p\focus k)
+                return: 1
+            return: k >= 1003 && k <= 1008
+    # The content area shares its frame, button geometry and hit testing
+    # with the other Commander dialogs. Secret bytes never enter a caption.
+    hint:
+        return: @char
+        text:
+            if: State\warning != 0
+                return: State\warning
+            if: State\form = 2
+                if: State\focus >= 5
+                    return: "Пробел Выбрать   Tab Далее   F2 Подтвердить"
+                if: State\focus = 1
+                    return: "Документ или БД, например window"
+                if: State\focus = 2
+                    return: "Точное имя таблицы или ID объекта"
+                if: State\focus = 3
+                    return: "Кому назначить права"
+                return: "Tab Следующее поле   Shift+Tab Назад"
+            if: State\setup
+                return: "Задайте пароль root и повторите его"
+            if: State\action = 4
+                return: "Запись в системную таблицу"
+            if: State\action = 5
+                return: "Изменение настроек SSH"
+            if: State\action = 1
+                return: "Смена пароля root"
+            if: State\action = 2
+                return: "Подтвердите назначение роли"
+            return: "Подтвердите отзыв прав"
+    choice:
+        row :int
+        item :int
+        x :int
+        y :int
+        width :int
+        draw:
+            value :int State\ceiling
+            if: row = 6
+                value := State\mask
+            label :@char "Читать"
+            if: item = 1
+                label := "Писать"
+            if: item = 2
+                label := "Передать"
+            if: width < 13
+                label := "Чт."
+                if: item = 1
+                    label := "Зап."
+                if: item = 2
+                    label := "Дел."
+            if: width < 7
+                label := "Ч"
+                if: item = 1
+                    label := "З"
+                if: item = 2
+                    label := "Д"
+            marker :@char "·"
+            if: value & (1 << item)
+                marker := "✓"
+            buf :[64]char
+            c.snprintf(@buf[0] sizeof(buf) "%s %s" marker label)
+            role :int 40
+            if: State\form = 2 && State\focus = 5 + (row - 5) * 3 + item
+                role := 41
+            NcColumns.item\draw(x y width role @buf[0])
+    toggle:
+        index :int
+        return: int
+        apply:
+            State\warning := 0
+            bit :int 1 << ((index - 5) % 3)
+            if: index < 8
+                State\ceiling := State\ceiling ^ bit
+                State\mask := State\mask & State\ceiling
+            else:
+                if: (State\ceiling & bit) = 0
+                    State\warning := "Сначала разрешите это действие для роли"
+                    return: 1
+                State\mask := State\mask ^ bit
+            return: 1
+    line:
+        index :int
+        y :int
+        draw:
+            x :int NcDialog\State\x
+            width :int NcDialog\State\w - State\labelWidth
+            if: State\form != 1 && index >= 5
+                title :@char "Предел роли"
+                if: index = 6
+                    title := "Выдано"
+                NcColumns.item\draw(x y (State\labelWidth - 1) 3 title)
+                i :int 0
+                while: i < 3
+                    left :int i * width / 3
+                    choice\draw(index i (x + State\labelWidth + left) y (((i + 1) * width / 3) - left))
+                    i += 1
+                return
+            slot :int index + State\first
+            selected :int index = State\focus && index < State\count
+            NcColumns.item\draw(x y (State\labelWidth - 1) 3 field\label(slot))
+            x += State\labelWidth
+            value :@char field\at(slot)
+            mask :[256]char
+            suffix :int State\suffix * selected
+            if: State\form = 1
+                pos :int 0
+                used :int 0
+                end :int (cast: (int) c.strlen(value)) - suffix
+                suffix := 0
+                while: value[pos] != 0
+                    if: (value[pos] & 192) != 128
+                        mask[used] := '*'
+                        used += 1
+                        if: pos >= end
+                            suffix += 1
+                    pos += 1
+                mask[used] := 0
+                value := @mask[0]
+            if: selected
+                State\caretY := y
+                State\caretX := NcControls.field\place(value suffix x y width 41 -1)
+            else:
+                NcColumns.item\draw(x y width 40 value)
+    dialog:
+        left :int
+        w :int
+        height :int
+        title :@char
+        return: int
+        paint:
+            lines :int 7
+            if: State\form = 1
+                lines := State\count
+            buttons :int 1 + NcDialog\State\stacked * (NcDialog\State\count - 1)
+            h :int lines + 4 + buttons
+            if: h > height
+                h := height
+            top :int (height - h) / 2
+            State\y := top + 1
+            State\visible := h - 4 - buttons
+            State\labelWidth := 14
+            if: NcDialog\State\w < 34
+                State\labelWidth := NcDialog\State\w / 3
+            if: State\top + State\visible > lines
+                State\top := lines - State\visible
+            if: State\count && State\focus < State\count
+                row :int State\focus
+                if: row >= 5
+                    row := 5 + (row - 5) / 3
+                if: row < State\top
+                    State\top := row
+                if: row >= State\top + State\visible
+                    State\top := row - State\visible + 1
+            NcDialog.frame\paint(left top w h title)
+            c.nc_dialog_list()
+            NcDialog\State\y := top + h - 1 - buttons
+            NcDialog\State\focus := State\focus - State\count
+            NcDialog.controls\place(-1 -1)
+            State\caretY := -1
+            i :int 0
+            while: i < State\visible
+                line\draw((State\top + i) (State\y + i))
+                i += 1
+            NcColumns.item\draw(NcDialog\State\x (NcDialog\State\y - 1) NcDialog\State\w (4 + (State\warning != 0)) hint\text())
+            NcConsole.cursor\finish(State\caretY State\caretX)
+            return: 1
+    event:
+        k :int
+        return: int
+        press:
+            if: k < 0
+                finish\close(0)
+                return: 0
+            if: k = 27 || k = 1010 || k = 1521
+                return: finish\close(0)
+            if: NcConsole.device\width() < 24 || NcConsole.device\height() < 10
+                if: k = 2000
+                    c.nc_rights_wipe(NcConsole.text\key() 8)
+                return: 1
+            if: k = 1202
+                x :int NcConsole.device\mouseX()
+                y :int NcConsole.device\mouseY()
+                hit :int NcDialog.controls\place(x y)
+                if: hit = 0
+                    return: prompt\submit()
+                if: hit = 1
+                    return: finish\close(0)
+                x -= NcDialog\State\x
+                y -= State\y
+                if: y < 0 || y >= State\visible || x < 0 || x >= NcDialog\State\w || State\count = 0
+                    return: 1
+                y += State\top
+                if: y < 5
+                    return: cursor\set(y)
+                x -= State\labelWidth
+                if: x >= 0
+                    index :int 5 + (y - 5) * 3 + ((x + 1) * 3 - 1) / (NcDialog\State\w - State\labelWidth)
+                    cursor\set(index)
+                    return: toggle\apply(index)
+                return: 1
+            if: k = 1002
+                return: prompt\submit()
+            pos :int State\focus
+            total :int State\count + NcDialog\State\count
+            if: k = 9 || k = 1111 || k = 1101 || k = 1102
+                if: State\count = 0 && (k = 1101 || k = 1102)
+                    if: k = 1101 && State\top
+                        State\top -= 1
+                    if: k = 1102 && State\top + State\visible < 7
+                        State\top += 1
+                    return: 1
+                return: cursor\set((pos + total + 1 - 2 * (k = 1111 || k = 1101)) % total)
+            if: pos >= State\count || (State\form = 2 && pos >= 5)
+                if: k = 1107 || k = 1108
+                    return: cursor\set((pos + total + 1 - 2 * (k = 1107)) % total)
+                text :@char NcConsole.text\key()
+                if: k = 13 || (k = 2000 && text[0] = ' ')
+                    if: pos < State\count
+                        return: toggle\apply(pos)
+                    if: pos = State\count
+                        return: prompt\submit()
+                    return: finish\close(0)
+                return: 1
+            if: k = 13
+                if: pos + 1 < State\count
+                    return: cursor\set(pos + 1)
+                return: prompt\submit()
+            value :@char field\at(State\first + pos)
+            if: k = 21
+                c.nc_rights_wipe(value 256)
+                State\overflow := State\overflow & ~(1 << pos)
+                State\warning := 0
+                return: cursor\set(pos)
+            if: k = 8 || k = 1110 || k = 2000 || (k >= 1105 && k <= 1108)
+                State\warning := 0
+                if: k = 2000 && c.strlen(value) + c.strlen(NcConsole.text\key()) > 255U
+                    State\overflow := State\overflow | (1 << pos)
+                    State\warning := "Максимум 255 байтов · Ctrl+U Очистить"
+                else:
+                    before :size_t c.strlen(value)
+                    State\suffix := NcWindow.inputLine\edit(value State\suffix k)
+                    if: c.strlen(value) < before
+                        State\overflow := State\overflow & ~(1 << pos)
+                if: k = 2000
+                    c.nc_rights_wipe(NcConsole.text\key() 8)
+            return: 1

@@ -204,14 +204,14 @@ def exercise(exe):
             press(ui, '√', '9', ')', '+', 'cos', '0', ')')
             ui.wait('sqrt(9) + cos(0) # → 4.00', 6)
             # Both panels host a real, independent editor.
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             open_panel(ui)
             ui.send('9 + 2')
             frame = ui.wait('9 + 2 # → 11.00', 6)
             assert 'sqrt(9) + cos(0) # → 4.00' in frame, frame
             ui.event('Escape')
             ui.wait('Right.txt', 6)
-            ui.event('Ctrl+Tab')
+            ui.event('Tab')
             ui.event('Escape')
             ui.wait('Left.txt', 6)
             assert 'sqrt(9) + cos(0) # → 4.00' in open_panel(ui)
@@ -227,11 +227,11 @@ def exercise(exe):
             assert 'Right.txt' not in ui.frame()
             tap(ui, '[−]')
             press(ui, 'Vars')
-            ui.event('Tab')
+            ui.event('Ctrl+Tab')
             ui.event('Return')
             ui.wait('Enter OK', 3)
             ui.send('data')
-            ui.event('Tab')
+            ui.event('Ctrl+Tab')
             ui.event('Return')
             ui.wait('Сохранено', 5)
             exported = root / 'Left' / 'data.var'
@@ -259,7 +259,8 @@ def exercise(exe):
             replace(ui, '0.1 + 0.2')
             press(ui, 'Eval')
             frame = ui.wait('0.1 + 0.2 # → 0.30', 6)
-            assert 'Right.txt' in frame, frame
+            # Two columns and the row menu fit next to the calculator.
+            assert 'Right.tx' in frame and frame.count('Name') == 2, frame
             ui.event('Escape')
             ui.wait('Left.txt', 6)
         finally:
@@ -287,7 +288,7 @@ def restart(exe):
                     ui.send('\rround(-1.5) + log10(100.0)')
                     ui.wait('round(-1.5) + log10(100.0) # → 1.00', 6)
                 ui.event('Escape')
-                ui.event('Ctrl+Tab')
+                ui.event('Tab')
                 open_panel(ui)
                 if first:
                     ui.send('x := 90')

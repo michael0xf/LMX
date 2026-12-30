@@ -32,8 +32,8 @@ int main(void) {
     p=nc_frame.cells+14+10;
     assert(p[2].len && p[3].width==1 && !p[3].len && p[4].role==40);
     nc_vt_row(vt,2,0,0,14);
-    assert(p[2].bg==0x06245c);
-    assert(nc_frame.cells[0].fg==0xd2fbff && nc_frame.cells[0].bg==0x06245c);
+    assert(p[2].bg==0x0000aa);
+    assert(nc_frame.cells[0].fg==0x55ffff && nc_frame.cells[0].bg==0x0000aa);
     assert(nc_frame.cells[0].role==NC_VT && nc_frame.cells[11].role==NC_VT);
     assert(nc_frame.cells[12].role==3 && nc_frame.cells[13].role==3);
     vterm_free(vt);

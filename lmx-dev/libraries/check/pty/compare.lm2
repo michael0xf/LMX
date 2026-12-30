@@ -134,7 +134,7 @@ ScreenRows:
             if: a = 0 || b = 0 || a >= b || (third != 0 && (c3 = 0 || b >= c3))
                 PseudoTerminal.failure\report("Missing or unordered screen entries near" second)
             c.free(body)
-    # CSS foreground, ANSI background and exact bytes of the token.
+    # CSS foreground, RGB background and exact bytes of the token.
     color:
         css :@char
         role :@char
@@ -159,7 +159,7 @@ ScreenRows:
                 PseudoTerminal.failure\report("No hexadecimal CSS colour for selector" role)
                 return
             bytes :[192]char
-            c.snprintf(@bytes[0] 192U "\033[38;2;%d;%d;%d;%dm%s" (rgb >> 16) ((rgb >> 8) & 255) (rgb & 255) background text)
+            c.snprintf(@bytes[0] 192U "\033[48;2;%d;%d;%d;38;2;%d;%d;%dm%s" (background >> 16) ((background >> 8) & 255) (background & 255) (rgb >> 16) ((rgb >> 8) & 255) (rgb & 255) text)
             PseudoTerminal.style\has(@bytes[0])
     # Verify each of the following lines, without heading or earlier rows.
     following:

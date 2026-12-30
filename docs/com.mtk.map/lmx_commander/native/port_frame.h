@@ -105,22 +105,52 @@ static void nc_frame_caret(int y,int x,int role) {
 #define NC_KEY_BUTTON_WIDTH 5
 #define NC_INDEX 0x1000000u
 typedef struct { unsigned fg,bg; } NcInk;
+/* Use exact DOS RGB values in both front ends. An ANSI index alone can
+   select a different colour in each terminal emulator's local theme. */
+enum {
+    NC_BLACK=0x000000, NC_BLUE=0x0000aa, NC_RED=0xaa0000, NC_CYAN=0x00aaaa,
+    NC_GRAY=0xaaaaaa, NC_BRIGHT_BLUE=0x5555ff, NC_BRIGHT_CYAN=0x55ffff,
+    NC_YELLOW=0xffff55, NC_WHITE=0xffffff
+};
 static NcInk nc_ink(int role,int light) {
-    static const unsigned char fg[]={14,0,11,15,0,15,8,10,15,13};
-    static const unsigned char bg[]={4,6,4,0,3,1,4,4,6,4};
-    if (role>=40) {
-        unsigned back=light?0xdcf8ff:0x06245c, front=light?0x081d47:0xd2fbff;
-        if (role==41) return (NcInk){0x02143b,light?0x92dfeb:0x47d1dd};
-        if (role==48) back=light?0x92dfeb:0x164886;
-        if (role==44) front=light?0x753300:0xffe26c;
-        if (role==46) front=light?0x0a4161:0x76dbfa;
-        return (NcInk){front,back};
+    /* Source roles are assigned by NcWindow.palette in window.lm2.
+       Keep these in sync with the .lmx-token-* rules in html/viewer.css. */
+    static const unsigned source[]={
+        [10]=0x55ffff, /* name */
+        [12]=0xffff55, /* call */
+        [13]=0xffffff, /* punctuation */
+        [15]=0xff5555, /* operator */
+        [16]=0xaaaaaa, /* comment */
+        [17]=0x55ff55, /* head, signature */
+        [19]=0xff55ff, /* number */
+        [22]=0xffaa00, /* string */
+        [29]=0xaa55ff  /* foreign name */
+    };
+    if (role>=10 && role<=29 && source[role])
+        return (NcInk){source[role],NC_BLUE};
+    if (light) {
+        static const unsigned char fg[]={14,0,11,15,0,15,8,10,15,13};
+        static const unsigned char bg[]={4,6,4,0,3,1,4,4,6,4};
+        if (role>=40) {
+            if (role==41) return (NcInk){0x02143b,0x92dfeb};
+            unsigned front=role==44?0x753300:role==46?0x0a4161:0x081d47;
+            return (NcInk){front,role==48?0x92dfeb:0xdcf8ff};
+        }
+        if (role<0 || role>=10) role=0;
+        return (NcInk){NC_INDEX+fg[role],NC_INDEX+bg[role]};
     }
-    static const unsigned rgb[]={0x55ffff,0,0xffff55,0xffffff,0,0xff5555,
-        0xaaaaaa,0x55ff55,0,0xff55ff,0,0,0xffaa00,0,0,0,0,0,0,0xaa55ff};
-    if (role>=10 && role<=29 && rgb[role-10]) return (NcInk){rgb[role-10],NC_INDEX+4};
-    if (role<0 || role>=10) role=0;
-    return (NcInk){NC_INDEX+fg[role],NC_INDEX+bg[role]};
+    switch (role) {
+        case 1: case 41: return (NcInk){NC_BLACK,NC_CYAN};  /* focus */
+        case 2: case 44: return (NcInk){NC_YELLOW,NC_BLUE}; /* marked */
+        case 3: case 42: return (NcInk){NC_WHITE,NC_BLUE};
+        case 4: return (NcInk){NC_BLACK,NC_YELLOW};
+        case 5: return (NcInk){NC_WHITE,NC_RED};
+        case 6: return (NcInk){NC_GRAY,NC_BLUE};
+        case 7: return (NcInk){0x55ff55,NC_BLUE};
+        case 8: case 48: return (NcInk){NC_WHITE,NC_CYAN};
+        case 9: return (NcInk){0xff55ff,NC_BLUE};
+        default: return (NcInk){NC_BRIGHT_CYAN,NC_BLUE};
+    }
 }
 #ifdef NC_GUI
 #include "gui/port_vterm.h"

@@ -135,8 +135,10 @@ static void nc_test_drive(void) {
     SDL_Event e={0};
     switch (++step) {
     case 1:
-        nc_test_assert(nc_pixel(nc_ink(1,0).bg)==0xff00aaaa && nc_pixel(nc_ink(2,0).bg)==0xff0000aa,"ANSI colours");
-        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff0e405c,"original top bar pixels");
+        nc_test_assert(nc_ink(40,0).fg==0x55ffff && nc_ink(40,0).bg==0x0000aa &&
+            nc_ink(41,0).fg==0 && nc_ink(41,0).bg==0x00aaaa &&
+            nc_ink(42,0).fg==0xffffff && nc_ink(44,0).fg==0xffff55,"DOS file pane colours");
+        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff00aaaa,"Commander menu pixels");
         {
             const NcFrame *f=ui.frame;
             unsigned *pixels=ui.canvas->pixels;
@@ -144,18 +146,28 @@ static void nc_test_drive(void) {
             for (int i=0;i<2;i++) {
                 const NcPaneRect *p=&f->panes[i];
                 int corner=p->y*ui.ch*(ui.canvas->pitch/4)+p->x*ui.cw;
-                nc_test_assert(p->active==(i==0) && pixels[corner]==(i?0xff2674a6:0xff60ffff),
+                nc_test_assert(p->active==(i==0) && pixels[corner]==(i?0xff00aaaa:0xff55ffff),
                     "active and inactive pane colours");
             }
             NcCell cells[3]={{0}};
             NcFrame sample={.cells=cells,.cols=1,.rows=3};
+            /* The generic panel painter must not replace syntax colours. */
+            static const struct { int role; unsigned rgb; } source[]={
+                {10,0x55ffff},{12,0xffff55},{13,0xffffff},{15,0xff5555},{16,0xaaaaaa},
+                {17,0x55ff55},{19,0xff55ff},{22,0xffaa00},{29,0xaa55ff}
+            };
+            for (int i=0;i<(int)SDL_arraysize(source);i++) {
+                cells[1].role=source[i].role;
+                NcInk ink=nc_window_ink(&sample,1);
+                nc_test_assert(ink.fg==source[i].rgb && ink.bg==0x0000aa,"LMX source colours on DOS blue");
+            }
             cells[0].role=1;
             cells[1].role=3;
             cells[2].role=NC_VT; cells[2].fg=0x123456; cells[2].bg=0x654321;
-            nc_test_assert(nc_window_ink(&sample,0).bg==0x0e405c &&
-                nc_window_ink(&sample,1).bg==0x02091d &&
+            nc_test_assert(nc_window_ink(&sample,0).bg==0x00aaaa &&
+                nc_window_ink(&sample,1).bg==0x0000aa &&
                 nc_window_ink(&sample,2).fg==0x123456 &&
-                nc_window_ink(&sample,2).bg==0x654321,"original chrome and independent child terminal colours");
+                nc_window_ink(&sample,2).bg==0x654321,"Commander palette and independent child terminal colours");
         }
         nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Tools"),"landscape");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");

@@ -151,10 +151,16 @@ static int nc_key_hit(float x,float y) {
     return -1; /* Inside pane but outside every key. Consume without input. */
 }
 static NcInk nc_face_ink(int role,int light) {
+    if (!light) {
+        if (role==1) return (NcInk){NC_BLACK,NC_CYAN};
+        if (role==4) return (NcInk){NC_BLACK,NC_YELLOW};
+        if (role==6) return (NcInk){NC_BLACK,NC_GRAY};
+        return (NcInk){NC_WHITE,NC_BRIGHT_BLUE};
+    }
     if (role==1) return (NcInk){0xc9f8ff,0x125170};
     if (role==4) return (NcInk){0x042039,0x6ce5d2};
     if (role==6) return (NcInk){0xe7eaff,0x364d86};
-    return light ? (NcInk){0x122c56,0xc4e0fa} : (NcInk){0xe8f6ff,0x1e467d};
+    return (NcInk){0x122c56,0xc4e0fa};
 }
 /* Shrinking the font renderer's destination makes narrow vertical strokes
    disappear. For longer labels, rasterize at the normal cell size first

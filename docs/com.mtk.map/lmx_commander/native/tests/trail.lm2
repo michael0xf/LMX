@@ -37,7 +37,7 @@ TrailCheck:
                 return: 1
             check.screen\step("\177" "24 / 26")
             check.line\has(3 " > dir21")
-            PseudoTerminal.style\has("\033[90;44mdir21")
+            PseudoTerminal.style\has("\033[48;2;0;0;170;38;2;170;170;170mdir21")
             check.screen\step("\r" "old.txt")
             if: c.rmdir("Left/before") != 0
                 return: 1
@@ -51,7 +51,7 @@ TrailCheck:
             ScreenRows.prefix\read(4 24 @after[0])
             if: c.strcmp(@before[0] @after[0]) != 0
                 PseudoTerminal.failure\report("The restored row differs" @before[0])
-            PseudoTerminal.style\has("\033[90;44mdir21")
+            PseudoTerminal.style\has("\033[48;2;0;0;170;38;2;170;170;170mdir21")
             check.screen\step("\006" "old.txt")
             check.screen\step("\002\r" "old.txt")
             check.screen\step("\002\033[B\r" "/demo/Left/dir22")
@@ -70,7 +70,7 @@ TrailCheck:
             check.line\has(3 "Панель > Файлы")
             check.screen\step("\002" "Сортировка")
             check.line\has(3 "Панель > Файлы")
-            PseudoTerminal.style\has("\033[90;44mФайлы")
+            PseudoTerminal.style\has("\033[48;2;0;0;170;38;2;170;170;170mФайлы")
             PseudoTerminal.picture\save("trail.txt")
             check.screen\step("\006" "Копировать сюда")
             check.screen\step("\002\033[B\033[B\r" "Исходный порядок")

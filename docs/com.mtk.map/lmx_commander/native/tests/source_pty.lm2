@@ -3,6 +3,7 @@ include: "<string.h>"
 include: "<stdlib.h>"
 
 SourcePtyCheck:
+    blue :int 170   # RGB 0, 0, 170
     document:
         css :@char
         title :@char
@@ -15,14 +16,14 @@ SourcePtyCheck:
             PseudoTerminal.rowText\build(6 @line[0] 1)
             Panels.expect\that(c.strstr(@line[0] "    note: \"😀 \" # text") != 0 "Missing second cell of a wide glyph" title)
             if: c.strstr(title ".txt") = 0
-                ScreenRows.color\verify(css ".lmx-token-head" 44 "Глава")
-                ScreenRows.color\verify(css ".lmx-token-punctuation" 44 ":")
-                ScreenRows.color\verify(css ".lmx-token-name" 44 "ёж")
-                ScreenRows.color\verify(css ".lmx-token-number" 44 "42")
-                ScreenRows.color\verify(css ".lmx-token-string" 44 "\"😀\"")
-                ScreenRows.color\verify(css ".lmx-token-comment" 44 "# comment")
+                ScreenRows.color\verify(css ".lmx-token-head" blue "Глава")
+                ScreenRows.color\verify(css ".lmx-token-punctuation" blue ":")
+                ScreenRows.color\verify(css ".lmx-token-name" blue "ёж")
+                ScreenRows.color\verify(css ".lmx-token-number" blue "42")
+                ScreenRows.color\verify(css ".lmx-token-string" blue "\"😀\"")
+                ScreenRows.color\verify(css ".lmx-token-comment" blue "# comment")
             else:
-                PseudoTerminal.style\lacks("\033[38;2;")
+                PseudoTerminal.style\lacks("\033[48;2;0;0;170;38;2;255;85;255m42")
             if: c.strstr(title ".lm2") != 0
                 PseudoTerminal.picture\save("source.txt")
             check.screen\step("\033" "/demo/Right")
@@ -61,19 +62,19 @@ SourcePtyCheck:
             document\verify(@css[0] "View  /demo/Left/view.txt")
             check.screen\step("\033[B\033OR" "Reader ")
             check.line\has(0 "call(42")
-            ScreenRows.color\verify(@css[0] ".lmx-token-call" 44 "call")
+            ScreenRows.color\verify(@css[0] ".lmx-token-call" blue "call")
             check.screen\step("\033" "/demo/Right")
             check.screen\step("\033[B\033OR" "c.sqrt(4)")
-            ScreenRows.color\verify(@css[0] ".lmx-token-signature" 44 "a")
-            ScreenRows.color\verify(@css[0] ".lmx-token-operator" 44 "::")
-            ScreenRows.color\verify(@css[0] ".lmx-token-door" 44 "c.sqrt")
+            ScreenRows.color\verify(@css[0] ".lmx-token-signature" blue "a")
+            ScreenRows.color\verify(@css[0] ".lmx-token-operator" blue "::")
+            ScreenRows.color\verify(@css[0] ".lmx-token-door" blue "c.sqrt")
             check.screen\step("\033OR" "c.sqrt(4)")
             check.line\lacks(0 "/demo/Right")
-            ScreenRows.color\verify(@css[0] ".lmx-token-door" 44 "c.sqrt")
+            ScreenRows.color\verify(@css[0] ".lmx-token-door" blue "c.sqrt")
             check.screen\step("\033" "/demo/Left")
             check.screen\step("\033" "/demo/Right")
             check.screen\step("\033[B\033OR" "head: 17")
             check.line\lacks(0 "Reader ")
-            PseudoTerminal.style\lacks("\033[38;2;")
+            PseudoTerminal.style\lacks("\033[48;2;0;0;170;38;2;255;85;255m17")
             check.screen\step("\033" "/demo/Right")
             return: check.terminal\close()

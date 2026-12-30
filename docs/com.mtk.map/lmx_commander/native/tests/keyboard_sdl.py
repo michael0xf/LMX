@@ -370,7 +370,7 @@ def layouts(ui):
     assert bmp[:2] == b'BM'
     width = int.from_bytes(bmp[18:22], 'little')
     assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
-    # Both staggered rows must have an uninterrupted dark blue background,
+    # Both staggered rows must have an uninterrupted cyan background,
     # including the blank areas beyond the first and last buttons.
     ui.event('keybounds')
     cell = int((ui.tmp / 'sdl.bounds').read_text().split()[-1])
@@ -379,7 +379,7 @@ def layouts(ui):
     stride = (width * pixel + 3) & ~3
     for row in (1, 2):
         start = offset + (row * cell - 1) * stride
-        assert all(bmp[i:i+3] == bytes((0x5c, 0x40, 0x0e))
+        assert all(bmp[i:i+3] == bytes((0xaa, 0xaa, 0x00))
                    for i in range(start, start + width * pixel, pixel)), row
     press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)

@@ -5,9 +5,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 <a id="commander"></a>
 ## Проверить архив LMX
 
-[Полная сборка LMX для Linux и Windows 233-r7, для macOS 233-r6](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX 233-r2](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
+[Полная сборка LMX для Linux и Windows 233-r8, для macOS 233-r6](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX 233-r2](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Сохраните ZIP и общий [список контрольных сумм SHA-256](downloads/233-r7/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
+Сохраните ZIP и общий [список контрольных сумм SHA-256](downloads/233-r8/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
 **Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
@@ -24,7 +24,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell
-$archives = 'LMX-233-r7-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+$archives = 'LMX-233-r8-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```

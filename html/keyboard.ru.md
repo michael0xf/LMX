@@ -40,7 +40,7 @@
 
 [![Клава между двумя сеансами терминала](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
 
-В широкой и низкой панели Клава открывается справа. Кнопка **⇄** переносит её влево. Размер соседней панели сохраняется. **Ctrl+U** меняет местами целые панели. При этом Клава переезжает вместе со своим терминалом.
+Потяните жёлтую ручку **↕** вверх, чтобы уменьшить высоту верхней панели. Когда панель станет широкой и низкой, Клава переместится вправо от текста. Кнопка **⇄** переносит её влево. Размер соседней панели сохраняется. **Ctrl+U** меняет местами целые панели. При этом Клава переезжает вместе со своим терминалом.
 
 [![Клавиши справа от журнала команд](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png) [![Клавиши слева от журнала команд](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
 

@@ -40,7 +40,7 @@ When the terminals are stacked, open Klava in the lower one and tap **⇄**. The
 
 [![Klava between two terminal sessions](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
 
-In a wide, shallow panel, Klava opens on the right. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
+Drag the yellow **↕** handle up to make the top panel shallower. Once the panel is wide enough relative to its height, Klava moves to the right of the text. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
 
 [![Keys to the right of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png) [![Keys to the left of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
 

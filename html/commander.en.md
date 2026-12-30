@@ -59,7 +59,11 @@ The second-to-last row shows the file size or item type and the modification dat
 
 In a window, **Tab** and **Shift+Tab** move focus forward and backward through the controls. **Enter** works like a click. Activate a highlighted menu again to close it. **Ctrl+Tab** switches directly to the other panel. In a text terminal, use **Tab** to switch panels.
 
-The panels share the workspace equally. Their boundary stays in the middle when you resize the window. Select **[+]** to expand a panel and its application to the full window. Select **[−]** to restore both halves. Each application has its own controls and hints.
+To give a panel more room, drag the yellow **↔** handle between the panels. In a tall window, drag **↕** up or down. You can grab anywhere along the divider, even beside a menu, terminal or Klava. The two percentages show how space is shared. Press **Esc** to cancel the drag or double-click the divider to restore equal panels.
+
+In a file panel with an empty command line, move the divider with **Ctrl+←** and **Ctrl+→** or, in a tall window, **Ctrl+↑** and **Ctrl+↓**. In the graphical window, you can also press **Tab** to focus the handle, move it with the arrow keys and press **Enter** to restore equal panels.
+
+Select **[+]** to expand the application to the full window. Select **[−]** to restore both panels in their previous proportions. Commander saves the split in the session document. Each application has its own controls and hints.
 
 In a file panel, **F9** opens the top menu and **F2** opens the user menu. Choose **Applications** or press **Alt+Y** to see [built-in programs and shortcuts for installed applications](#tools).
 

@@ -9,6 +9,13 @@
 7. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
+10. <a id="compact"></a>**Скачать LMX 233-r2 · компактная сборка**
+    - [Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Без подписи · [SHA-256](downloads/233-r11/SHA256SUMS)
+11. [LMX Embedded и адаптеры для 19 языков](#embedded)
+
+В компактную сборку входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
+
+В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md). Для сборки собственных программ можно [установить транслятор LMX и компилятор C](verify-downloads.ru.md#compiler).
 
 **Lingvamyxa (LMX)** — самоприменимый (написанный на самом себе) гомоиконный акторный язык парадигмы Live Programming с персистентным рантаймом.
 
@@ -98,15 +105,34 @@ LMX совмещает выразительность динамических �
 
 **Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
 
-[API встраиваемой библиотеки](read.html?doc=c-api&lang=ru) · [Заголовочный файл и примеры на C и Python](https://github.com/michael0xf/LMX/tree/main/html/c-api)
+<a id="embedded"></a>
+## Скачать LMX Embedded 233-abi1-r2
 
-<a id="compact"></a>
-## Скачать LMX 233-r2 · компактная сборка
+Оба архива содержат библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка 233-r2](#compact) для выбранной системы.
 
-В компактную сборку входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander).
+[Linux x86-64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-windows-x64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r2/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
 
-[Linux x86-64](downloads/233-r2/LMX-Compact-233-r2-linux-x86_64.zip) · [Windows x64](downloads/233-r2/LMX-Compact-233-r2-windows-x64.zip) · [macOS arm64](downloads/233-r2/LMX-Compact-233-r2-macos-arm64.zip) · [Android · 233-r10](downloads/233-r10/LMX-Compact-233-r10-android.apk) · Без подписи · [SHA-256](downloads/233-r11/SHA256SUMS)
+Распакуйте `LMX-Embedded`. В корне находятся `lmx.h` и пакет `lmx` для Python. Остальные адаптеры и примеры лежат в `bindings/`. [API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
 
-Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
+<a id="adapters"></a>
+### Как подключить LMX к своему приложению
 
-В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md). Для сборки собственных программ можно [установить транслятор LMX и компилятор C](verify-downloads.ru.md#compiler).
+- **C** · [lmx.h](c-api/lmx.h) · [Подключение](read.html?doc=c-api&lang=ru#availability) · [Пример](c-api/message.c)
+- **C++** · [lmx.hpp](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/lmx.hpp) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/cpp/check.cpp)
+- **Python** · [пакет lmx](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/lmx/_api.py) · [Подключение](read.html?doc=c-api&lang=ru#python-client) · [Пример](read.html?doc=c-api&lang=ru#messages)
+- **C#** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/CSharp/Program.cs)
+- **JavaScript · Node.js** · [index.js](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.js) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.js)
+- **TypeScript · Node.js** · [index.d.ts](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/index.d.ts) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/node/test.ts)
+- **Java** · [Lmx.java](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/src/lmx/Lmx.java) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/Example.java)
+- **PowerShell** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Example.ps1)
+- **Go** · [lmx.go](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/go/lmx.go) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/go/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/go/lmx_test.go)
+- **PHP** · [Lmx.php](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/php/Lmx.php) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/php/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/php/test.php)
+- **Rust** · [lib.rs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/rust/src/lib.rs) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/rust/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/rust/src/lib.rs#L323)
+- **Kotlin · JVM** · [Lmx.java](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/src/lmx/Lmx.java) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/jvm/Example.kt)
+- **LuaJIT** · [lmx.lua](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/luajit/lmx.lua) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/luajit/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/luajit/test.lua)
+- **Swift** · [LMX.swift](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/swift/LMX.swift) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/swift/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/swift/main.swift)
+- **Ruby** · [lmx.rb](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/ruby/lmx.rb) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/ruby/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/ruby/test.rb)
+- **Dart · Flutter Native** · [lmx.dart](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dart/lib/lmx.dart) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dart/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dart/example/check.dart)
+- **Visual Basic .NET** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/VisualBasic/Program.vb)
+- **Zig** · [lmx.zig](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/lmx.zig) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/check.zig)
+- **Julia** · [LMX.jl](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/LMX.jl) · [Подключение](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/README.md) · [Пример](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/test.jl)

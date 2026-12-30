@@ -20,7 +20,8 @@
     "lmx", "lm2", "lm3", "lm1", "c", "h", "inc", "inl", "cc", "cpp", "c++", "cxx", "hh", "hpp", "h++", "hxx",
     "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json",
     "jl", "lisp", "cl", "lsp", "pl", "pm", "py", "py3", "rs", "scala", "sc",
-    "sh", "bash", "zsh", "sql", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
+    "sh", "bash", "zsh", "sql", "ts", "mts", "cts", "tsx", "ebnf", "bnf",
+    "dart", "kt", "lua", "php", "ps1", "rb", "swift", "vb", "zig"
   ]);
   let patternDocuments = new Set();
   const address = new URL(location.href);
@@ -96,7 +97,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v68</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v69</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -664,7 +665,7 @@
   let sourceLinks, sourceLinksRequest;
   function loadSourceLinks() {
     if (!sourceLinksRequest) {
-      sourceLinksRequest = import(new URL("source-links.mjs?v=52", htmlDir).href)
+      sourceLinksRequest = import(new URL("source-links.mjs?v=53", htmlDir).href)
         .then(module => (sourceLinks = module))
         .catch(error => {
           console.warn("Source links could not be loaded", error);

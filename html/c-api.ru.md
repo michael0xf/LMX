@@ -148,9 +148,14 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Соберите [встраиваемую библиотеку](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) из исходников для архитектуры своего приложения. В Linux она называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Используйте заголовок `lmx.h` и библиотеку одной версии. Для отправки сообщений из C и Python нужна функция `lmx_message`.
+Для Linux x86-64 и Windows x64 [скачайте LMX Embedded](read.html?doc=language&lang=ru#embedded). В комплект входят библиотека, заголовки, компактная сборка и [адаптеры с примерами для 19 языков](read.html?doc=language&lang=ru#adapters). Для другой архитектуры [соберите библиотеку из исходников](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
 
-[В комплекте Embedded](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/bindings) есть адаптеры для C++, Python, C#, JavaScript и TypeScript в Node.js, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Swift, Ruby, Dart с Flutter Native, Visual Basic .NET, Zig и Julia. В каждом каталоге есть пример вызова. Для C подключите заголовок `#include "lmx.h"` и укажите библиотеку при компоновке. В Linux из каталога SDK достаточно выполнить `cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example`.
+В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux соберите и запустите пример из папки `LMX-Embedded`.
+
+```sh
+cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
+./example
+```
 
 <a id="messages"></a>
 ## Как обратиться к актору

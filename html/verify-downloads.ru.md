@@ -38,7 +38,13 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 <a id="abi1"></a>
 ## Встраиваемая библиотека
 
-Для вызова LMX из C или Python соберите библиотеку по [инструкции к API](c-api.ru.md#availability).
+На странице [«Язык LMX»](read.html?doc=language&lang=ru#embedded) скачайте архив LMX Embedded для своей системы и [контрольные суммы Embedded](downloads/233-abi1-r2/SHA256SUMS). Этот список относится к двум архивам с библиотекой. Оба архива без подписи.
+
+В Linux выполните `sha256sum --check --ignore-missing SHA256SUMS`. В Windows PowerShell выполните `Get-FileHash .\LMX-Embedded-233-abi1-r2-windows-x64.zip -Algorithm SHA256` и сравните результат со строкой для этого файла в `SHA256SUMS`.
+
+Распакуйте архив. В папке `LMX-Embedded` запустите `./check` в Linux или `.\check.exe` в Windows. Чтобы проверить загрузчик, выполните `./compact/lmx check` или `.\compact\lmx.exe check` соответственно.
+
+[Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)
 
 <a id="compiler"></a>
 ## Транслятор и GCC

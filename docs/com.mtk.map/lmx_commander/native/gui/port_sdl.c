@@ -628,7 +628,7 @@ static void nc_paint_scene(const NcFrame *f) {
             int extra=nc_nav_extra(f,i);
             int width=NC_KEY_BUTTON_WIDTH*ui.cw;
             if (!nc_visible(x,y-extra,width,ui.ch+extra)) { i+=NC_KEY_BUTTON_WIDTH-1; continue; }
-            unsigned ink=nc_nav_button(x,y-extra,width,ui.ch+extra,f->light,1);
+            unsigned ink=nc_nav_button(x,y-extra,width,ui.ch+extra,f->light,1,p->attrs&NC_NAV_SELECTED);
             nc_draw(x,y-extra/2,width,"⌨",3,ink);
             i+=NC_KEY_BUTTON_WIDTH-1;
             continue;
@@ -930,9 +930,8 @@ static int nc_hit(float x,float y,int *col,int *row) {
         f->cells[*row*f->cols+*col].width==0) --*col;
     return 1;
 }
-void nc_gui_modes(int editor,int panels) {
-    ui.editor=editor; ui.panels=panels;
-}
+void nc_gui_editor(int editor) { ui.editor=editor; }
+void nc_gui_panels(int panels) { ui.panels=panels; }
 void nc_panel_grid(int stacked,int edge,int reclaimed) {
     ui.divider=edge; ui.stacked=stacked; ui.reclaimed=reclaimed;
 }

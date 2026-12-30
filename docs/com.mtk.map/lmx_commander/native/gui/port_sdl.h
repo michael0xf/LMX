@@ -10,6 +10,7 @@ static inline void nc_key_frame(void) { nc_frame.keypad=1; }
 #define NC_NAV_HINT 86
 #define NC_NAV_MISS 87
 #define NC_NAV_MATCH 4
+#define NC_NAV_SELECTED 8
 #define NC_NAV_TOP 90
 #define NC_NAV_TAP 1540
 static inline int nc_nav_field(int role) {
@@ -84,6 +85,15 @@ static inline int nc_nav_bind(int slot,int context) {
     *nc_nav_query(slot)=0;
     return 1;
 }
+/* Keep the action for hit testing. Mark the full span so partial
+   repaints cover both the old and new focus, including the top row. */
+static inline void nc_nav_select(int x,int y,int width) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return;
+    if (width>f->cols-x) width=f->cols-x;
+    NcCell *p=f->cells+y*f->cols+x;
+    for (int i=0;i<width;i++) p[i].attrs|=NC_NAV_SELECTED;
+}
 static inline void nc_nav_double(int x,int y,int w) {
     nc_frame_line(y-1,x,w,NC_NAV_TOP);
 }
@@ -108,7 +118,8 @@ int nc_gui_pixels(int height);
 int nc_gui_use_font(void *face,int w,int h);
 int nc_gui_open(int height);
 void nc_gui_close(void);
-void nc_gui_modes(int editor,int panels);
+void nc_gui_editor(int editor);
+void nc_gui_panels(int panels);
 void nc_panel_grid(int stacked,int edge,int reclaimed);
 int nc_panel_split(int page,int kind,int x,int y,int w,int h,int stacked,int min_first,int min_second,int flipped);
 void nc_panel_grip(int shown,int focused,int dragging);

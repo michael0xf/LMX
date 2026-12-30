@@ -44,6 +44,9 @@ NcNav:
                 col := State\caretX
             else:
                 State\editing := 0
+            # The first frame must already have the current menu style.
+            panels :int NcWindow\State\shown && NcWindow\State\full = 0 && NcWindow\State\popup = 0 && NcWindow\State\phase = 0
+            c.nc_gui_panels(panels)
             c.nc_frame_finish(row col)
     pane:
         p :@NcWindow.Page
@@ -267,15 +270,13 @@ NcNav:
                         if: mask & 4
                             field\draw(p x y queryWidth mask caption)
                         if: State\launcher
-                            keyRole :int c.NC_KEY_BUTTON
+                            NcConsole\line\put(y (x + queryWidth) State\launcher c.NC_KEY_BUTTON "[Kbd]")
                             if: p = NcDesk.pane\current() && NcDesk\State\focus = 12
-                                keyRole := 4
-                            NcConsole\line\put(y (x + queryWidth) State\launcher keyRole "[Kbd]")
+                                c.nc_nav_select((x + queryWidth) y State\launcher)
                     else:
-                        role :int c.NC_NAV + action
+                        NcConsole\line\put(y x n (c.NC_NAV + action) caption)
                         if: p = NcDesk.pane\current() && NcDesk\State\focus = 12 + action
-                            role := 4
-                        NcConsole\line\put(y x n role caption)
+                            c.nc_nav_select(x y n)
                     x += n
             if: screen\extra() = 0 && State\raised = 2
                 c.nc_nav_double(x - width y width)

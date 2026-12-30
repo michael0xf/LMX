@@ -170,6 +170,14 @@ static void nc_damage_collect(const NcFrame *f) {
     }
     n=f->cols*f->rows;
     if (!nc_seen.cells || !f->cells) { nc_damage_all_screen(); return; }
+    /* The same cells can be drawn as text or centred menu items.
+       Changing mode also changes the shortcut colours on the bottom bar. */
+    if (ui.panels!=nc_seen.panels || ui.stacked!=nc_seen.stacked ||
+        (ui.panels && ui.select!=nc_seen.select)) {
+        int rows=1+(ui.stacked || nc_seen.stacked);
+        nc_damage_add(0,0,ui.px,ui.ch);
+        nc_damage_add(0,(f->rows-rows)*ui.ch,ui.px,rows*ui.ch);
+    }
     for (i=0;i<n;i++) {
         int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
         int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;

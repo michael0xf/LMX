@@ -161,7 +161,7 @@ MixExercise:
                             panel :@NcWindow.Page left
                             if: selection = @second
                                 panel := right
-                            status :int NcEval\line\run(panel b a)
+                            status :int NcEval\number\calculate(NcEval\storage\get(panel) b a panel\calcRound)
                             if: status = 0
                                 c.printf("0 %s\n" a)
                             else:

@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from navigation_sdl import Sdl, buttons, click, tap
 
 
-def frames(ui, density):
+def frames(ui, density, focused=None):
     # Read actual screen pixels, with no dependency on an image library.
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
@@ -23,12 +23,49 @@ def frames(ui, density):
         offset = start + (h-1-y if h > 0 else y)*stride + x*(bits//8)
         return int.from_bytes(bmp[offset:offset+3], 'little')
 
+    # The first frame already uses the highlighted shortcuts. This also
+    # catches stale plain text when nothing else has changed on the bar.
+    assert any(pixel(x, y) == 0xffff55 for y in range((len(rows)-1)*ch, len(rows)*ch)
+               for x in range(10*cw)), 'F1 shortcut missing on the bottom bar'
+
     for side, edge in ((0, 0x55ffff), (1, 0x00aaaa)):
         y, positions = buttons(ui, side)
         x = (positions[0] - 1) * cw
         v = (y - 1) * ch
         assert [pixel(x+i, v) for i in range(3*density)] == (
             [edge]*density + [0x010180]*density + [edge]*density)
+
+        # A focused action keeps the original two-row outline and glyph
+        # position. Sample away from the caption on both halves.
+        if focused is not None:
+            for index in (0, 1, 2, 5, 6):
+                left = positions[index] * cw
+                expected = 0xffff55 if side == 0 and index == focused else 0x010180
+                right = left + (positions[1] - positions[0]) * cw
+                for x in (left + 5, right - 6):
+                    assert pixel(x, v + 1) == 0x00aaaa
+                    assert pixel(x, v + 5) == expected
+                    assert pixel(x, v + 2*ch - 6) == expected
+                    assert pixel(x, v + 2*ch - 2) == 0x00aaaa
+
+
+def header_focus(ui, density):
+    # Expand, keyboard, previous page, half-page up.
+    for _ in range(4):
+        ui.event('Ctrl+Tab')
+    frames(ui, density, 1)
+    ui.event('Ctrl+Shift+Tab')
+    frames(ui, density, 0)
+    # Last action, next page. A click in either half must still work
+    # while it has keyboard focus.
+    for _ in range(7):
+        ui.event('Ctrl+Tab')
+    frames(ui, density, 6)
+    click(ui, 0, 'next', upper=density == 2)
+    assert 'L000.txt' not in ui.frame()
+    ui.event('Home')
+    ui.wait('L000.txt', 5)
+    ui.event('Escape')
 
 
 def selected(ui, name):
@@ -168,6 +205,7 @@ def exercise(exe, density):
             frame = ui.wait('1 360 bytes in 80 files', 8, occurrences=2)
             assert frame.count('Name') == 4, frame
             frames(ui, density)
+            header_focus(ui, density)
             divider(ui, density)
             opposite(ui, 'R')
             opposite(ui, 'L')

@@ -1503,9 +1503,17 @@ def stage_site(target, docs, search_inputs):
         shutil.copy2(ROOT / name, dest)
     for name in ("index.html", "404.html", "robots.txt"):
         shutil.copy2(ROOT / name, target / name)
-    # Omit the committed full-repo search-index; rebuild a site-scoped one below.
+    # linked_documents already staged the downloads referenced by the manuals.
+    # Leave historical, unlinked binaries in Git. Copying every release again
+    # would grow the Pages artifact by a full set of archives on each update.
+    def skip_generated(directory, names):
+        ignored = {".DS_Store", "search-index"}
+        if Path(directory) == ROOT / "html":
+            ignored.add(DOWNLOADS_ROOT.name)
+        return ignored
+
     shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".DS_Store", "search-index"))
+                    ignore=skip_generated)
     refresh_c_api_catalog(ROOT, destination=target)
     search_report = rebuild_staged_search_index(target)
     # Actions Pages deploys the artifact as static files; keep Jekyll off.

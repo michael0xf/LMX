@@ -42,7 +42,7 @@ Press **Enter** on an installed application to see its name and path. If **Enter
 <a id="calculator"></a>
 ### Calculator
 
-The [calculator](read.html?doc=calculator&lang=en) accepts LMX expressions.
+The [calculator](read.html?doc=calculator&lang=en) adds **# →** and the result to arithmetic expressions in the IDE. Simple assignments stay unannotated.
 
 <a id="player"></a>
 ### MP3 player
@@ -77,7 +77,7 @@ The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both edit
 <a id="math"></a>
 ### LMX Math
 
-Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
+Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → LMX Math**. Open **F11 Примеры** and edit the first two lines of the IDE. **F3** shows the plot on the right and **F12** restores the original example.
 
 <a id="ide"></a>
 ### LMX IDE

@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX 233-r2 build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r8/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP and the shared [SHA-256 checksum file](downloads/233-r9/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -24,7 +24,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r8-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
+$archives = 'LMX-233-r9-windows-x64.zip', 'LMX-Compact-233-r2-windows-x64.zip'
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```

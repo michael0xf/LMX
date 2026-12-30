@@ -1,6 +1,6 @@
 # Klava
 
-Klava is the on-screen keyboard in the graphical version of [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the yellow **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
+Klava is the on-screen keyboard in the graphical version of [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
 
 At the right end of the top row, **⌫** (Backspace) removes the character before the cursor. The rightmost key, **Del**, removes the character under it.
 
@@ -16,6 +16,8 @@ In a portrait window, press **F3** to expand the editor, then open Klava. The do
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
 The numbers always stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
+
+Drag the cyan divider between the text and keys. Klava keeps its size when you swap it with the text. Double-click the divider to return to equal halves.
 
 If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
 
@@ -40,7 +42,7 @@ When the terminals are stacked, open Klava in the lower one and tap **⇄**. The
 
 [![Klava between two terminal sessions](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
 
-Drag the yellow **↕** handle up to make the top panel shallower. Once the panel is wide enough relative to its height, Klava moves to the right of the text. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
+Drag the cyan **↕** handle up to make the top panel shallower. Once the panel is wide enough relative to its height, Klava moves to the right of the text. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
 
 [![Keys to the right of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png) [![Keys to the left of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
 

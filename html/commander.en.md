@@ -59,7 +59,9 @@ The second-to-last row shows the file size or item type and the modification dat
 
 In a window, **Tab** and **Shift+Tab** move focus forward and backward through the controls. **Enter** works like a click. Activate a highlighted menu again to close it. **Ctrl+Tab** switches directly to the other panel. In a text terminal, use **Tab** to switch panels.
 
-To give a panel more room, drag the yellow **↔** handle between the panels. In a tall window, drag **↕** up or down. You can grab anywhere along the divider, even beside a menu, terminal or Klava. The two percentages show how space is shared. Press **Esc** to cancel the drag or double-click the divider to restore equal panels.
+To give a panel more room, drag the cyan **↔** handle between the panels. In a tall window, drag **↕** up or down. You can grab anywhere along the divider, even beside a menu, terminal or Klava. The two percentages show how space is shared. Press **Esc** to cancel the drag or double-click the divider to restore equal panels.
+
+Inside an application, drag the same cyan bar between text and Klava, between the calculator editor and its keys, or between code, notes and the plot in Math. Press **Esc** to cancel a drag or double-click to restore equal halves. Each divider moves independently.
 
 In a file panel with an empty command line, move the divider with **Ctrl+←** and **Ctrl+→** or, in a tall window, **Ctrl+↑** and **Ctrl+↓**. In the graphical window, you can also press **Tab** to focus the handle, move it with the arrow keys and press **Enter** to restore equal panels.
 

@@ -133,7 +133,7 @@ SqrtExampleClient:
 
   **Реализация C:** [struve.c:217 (struve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-217)
 
-  Источник: [lmx_cephes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6aa6da07e327a33).
 
@@ -423,7 +423,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:188 (isfinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-188)
 
-  Источник: [lmx_cephes.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_df723c3806466f09).
 
@@ -441,7 +441,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-119)
 
-  Источник: [lmx_cephes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fb1d2f31c3d08586).
 
@@ -459,7 +459,7 @@ SqrtExampleClient:
 
   **Реализация C:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-78)
 
-  Источник: [lmx_cephes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [LMX adapter: math.lm2:469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-469) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_48b8519ef3f82eda).
 
@@ -810,7 +810,7 @@ SqrtExampleClient:
 
   **Реализация C:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=ru#line-32)
 
-  Источник: [lmx_cephes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2603c5b1ed9f2fc2).
 
@@ -828,7 +828,7 @@ SqrtExampleClient:
 
   **Реализация C:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=ru#line-90)
 
-  Источник: [lmx_cephes.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [LMX adapter: math.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-49) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [LMX adapter: math.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-49) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_be93f7badc87f7dd).
 
@@ -846,7 +846,7 @@ SqrtExampleClient:
 
   **Реализация C:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=ru#line-62)
 
-  Источник: [lmx_cephes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [LMX adapter: math.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-60) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [LMX adapter: math.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-60) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_58112c544d8114ce).
 
@@ -1838,7 +1838,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-109)
 
-  Источник: [lmx_cephes.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_33f193c05b17ea37).
 
@@ -1856,7 +1856,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-166)
 
-  Источник: [lmx_cephes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4865d2fab3cdfd57).
 
@@ -1874,7 +1874,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-252)
 
-  Источник: [lmx_cephes.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [LMX adapter: math.lm2:675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-675) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [LMX adapter: math.lm2:675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-675) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0fe0ddce9b8a55e6).
 
@@ -1908,7 +1908,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [floor.c:359 (ldexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-359)
 
-  Источник: [lmx_cephes.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [LMX adapter: math.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-602) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [LMX adapter: math.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-602) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_5a478906bb005183).
 
@@ -1926,7 +1926,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=ru#line-42)
 
-  Источник: [lmx_cephes.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3290dcc3350c1ec6).
 
@@ -2658,7 +2658,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-306)
 
-  Источник: [lmx_cephes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d0f76abc823ccaa5).
 
@@ -2676,7 +2676,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_35a9f3429093c77c).
 
@@ -2694,7 +2694,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-255)
 
-  Источник: [lmx_cephes.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_23f162730a07fe23).
 
@@ -2712,7 +2712,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=ru#line-123)
 
-  Источник: [lmx_cephes.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [LMX adapter: math.lm2:488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-488) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [LMX adapter: math.lm2:488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-488) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4145cc15c4127cb7).
 
@@ -2730,7 +2730,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-191)
 
-  Источник: [lmx_cephes.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a40fe436376db8ab).
 
@@ -2748,7 +2748,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-250)
 
-  Источник: [lmx_cephes.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [LMX adapter: math.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-531) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [LMX adapter: math.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-531) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24adec162d878b0d).
 
@@ -2766,7 +2766,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=ru#line-125)
 
-  Источник: [lmx_cephes.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978f960de1e59f21).
 
@@ -2784,7 +2784,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-297)
 
-  Источник: [lmx_cephes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_103ea02e017b27e8).
 
@@ -2817,7 +2817,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sindg.c:251 (cosdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-251)
 
-  Источник: [lmx_cephes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3b1a44b875dcf302).
 
@@ -2835,7 +2835,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=ru#line-58)
 
-  Источник: [lmx_cephes.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_762e6f1f1531a4a1).
 
@@ -2853,7 +2853,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-128)
 
-  Источник: [lmx_cephes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_800edf20ab65f556).
 
@@ -2871,7 +2871,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-219)
 
-  Источник: [lmx_cephes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20613088699937fa).
 
@@ -2889,7 +2889,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-171)
 
-  Источник: [lmx_cephes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac1e6f999e920703).
 
@@ -2923,7 +2923,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cmplx.c:453 (hypot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-453)
 
-  Источник: [lmx_cephes.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20a89ab2d387434d).
 
@@ -2959,7 +2959,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:382 (radian)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-382)
 
-  Источник: [lmx_cephes.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [LMX adapter: math.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-178) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [LMX adapter: math.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-178) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b34f901217b6203d).
 
@@ -2977,7 +2977,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-217)
 
-  Источник: [lmx_cephes.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_094c01a96c8b3ba0).
 
@@ -3010,7 +3010,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sindg.c:186 (sindg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-186)
 
-  Источник: [lmx_cephes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e5fb67267e74e3fb).
 
@@ -3028,7 +3028,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=ru#line-111)
 
-  Источник: [lmx_cephes.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e158425d03ad201f).
 
@@ -3046,7 +3046,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-199)
 
-  Источник: [lmx_cephes.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3ae68267f3453f3f).
 
@@ -3079,7 +3079,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tandg.c:163 (tandg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-163)
 
-  Источник: [lmx_cephes.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7997c922227d0171).
 
@@ -3097,7 +3097,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=ru#line-107)
 
-  Источник: [lmx_cephes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3f7b99dcac384602).
 
@@ -3733,7 +3733,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=ru#line-838)
 
-  Источник: [lmx_cephes.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [LMX adapter: math.lm2:660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-660) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [LMX adapter: math.lm2:660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-660) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4471672649e43562).
 
@@ -3767,7 +3767,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [beta.c:80 (beta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-80)
 
-  Источник: [lmx_cephes.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3d4cb6851988156f).
 
@@ -3800,7 +3800,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [cbrt.c:61 (cbrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcbrt.c&lang=ru#line-61)
 
-  Источник: [lmx_cephes.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_86d2aa733a3ead84).
 
@@ -3826,7 +3826,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513)
 
-  Источник: [lmx_cephes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24f08cafb8396540).
 
@@ -3844,7 +3844,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-435)
 
-  Источник: [lmx_cephes.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2244a9b566f386bc).
 
@@ -3862,7 +3862,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=ru#line-154)
 
-  Источник: [lmx_cephes.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3a27dd670e4aa6a9).
 
@@ -3895,7 +3895,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp10.c:173 (exp10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp10.c&lang=ru#line-173)
 
-  Источник: [lmx_cephes.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97202826a3bde671).
 
@@ -3928,7 +3928,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [exp2.c:137 (exp2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp2.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c88e9af4ff5e26f6).
 
@@ -3946,7 +3946,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-89)
 
-  Источник: [lmx_cephes.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_967acf6696dc27a8).
 
@@ -3964,7 +3964,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=ru#line-61)
 
-  Источник: [lmx_cephes.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [LMX adapter: math.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-614) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [LMX adapter: math.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-614) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0bbde0c5eb7d50c6).
 
@@ -3997,7 +3997,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [gamma.c:324 (gamma)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-324)
 
-  Источник: [lmx_cephes.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_6bf54a6c5d8fab87).
 
@@ -4040,7 +4040,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-288)
 
-  Источник: [lmx_cephes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [LMX adapter: math.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-572) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [LMX adapter: math.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-572) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c15fae9fbbe95bd2).
 
@@ -4058,7 +4058,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=ru#line-111)
 
-  Источник: [lmx_cephes.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [LMX adapter: math.lm2:87](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-87) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [LMX adapter: math.lm2:87](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-87) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_50287f84c7eb321c).
 
@@ -4076,7 +4076,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-87)
 
-  Источник: [lmx_cephes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2ab82dd99bb7d232).
 
@@ -4094,7 +4094,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-362)
 
-  Источник: [lmx_cephes.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7b69cf027ab912fc).
 
@@ -4112,7 +4112,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-382)
 
-  Источник: [lmx_cephes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_59ef14d2fa826279).
 
@@ -4130,7 +4130,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-362)
 
-  Источник: [lmx_cephes.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b394033154b56874).
 
@@ -4148,7 +4148,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-384)
 
-  Источник: [lmx_cephes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f40f329e00ddff66).
 
@@ -4166,7 +4166,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-176)
 
-  Источник: [lmx_cephes.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ed9f71827176b4eb).
 
@@ -4184,7 +4184,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-101)
 
-  Источник: [lmx_cephes.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [LMX adapter: math.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ff5664c65ac90418).
 
@@ -4202,7 +4202,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=ru#line-66)
 
-  Источник: [lmx_cephes.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [LMX adapter: math.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [LMX adapter: math.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_30214e8682b4a6d1).
 
@@ -4220,7 +4220,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=ru#line-68)
 
-  Источник: [lmx_cephes.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4c2d3f6dc47dd96f).
 
@@ -4238,7 +4238,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-475)
 
-  Источник: [lmx_cephes.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_616cc384f435c862).
 
@@ -4281,7 +4281,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-461)
 
-  Источник: [lmx_cephes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fde57f70be327a65).
 
@@ -4299,7 +4299,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=ru#line-58)
 
-  Источник: [lmx_cephes.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_017328047092df67).
 
@@ -4317,7 +4317,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=ru#line-92)
 
-  Источник: [lmx_cephes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [LMX adapter: math.lm2:189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-189) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [LMX adapter: math.lm2:189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-189) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fbe34eb57b8fec77).
 
@@ -4335,7 +4335,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-288)
 
-  Источник: [lmx_cephes.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8a8f219dc59e0f23).
 
@@ -4353,7 +4353,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-313)
 
-  Источник: [lmx_cephes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7783b2f99901ada6).
 
@@ -4371,7 +4371,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-291)
 
-  Источник: [lmx_cephes.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_082329147ff27dab).
 
@@ -4389,7 +4389,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-316)
 
-  Источник: [lmx_cephes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fe3606bfbf803200).
 
@@ -4407,7 +4407,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=ru#line-94)
 
-  Источник: [lmx_cephes.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [LMX adapter: math.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-749) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [LMX adapter: math.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-749) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1f8627eb51453e62).
 
@@ -4425,7 +4425,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-140)
 
-  Источник: [lmx_cephes.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [LMX adapter: math.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c9fb036b4deff8fa).
 
@@ -4443,7 +4443,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-577)
 
-  Источник: [lmx_cephes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_80a79e8e9c782b07).
 
@@ -4461,7 +4461,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=ru#line-209)
 
-  Источник: [lmx_cephes.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b3a357fa97b30a34).
 
@@ -4494,7 +4494,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log10.c:157 (log10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog10.c&lang=ru#line-157)
 
-  Источник: [lmx_cephes.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_edf5bff2e4c2e8d0).
 
@@ -4512,7 +4512,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-56)
 
-  Источник: [lmx_cephes.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac06760dd65e0edb).
 
@@ -4571,7 +4571,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [log2.c:218 (log2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog2.c&lang=ru#line-218)
 
-  Источник: [lmx_cephes.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8e816e1b7f7cfe00).
 
@@ -4589,7 +4589,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-60)
 
-  Источник: [lmx_cephes.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3887f01ee3306290).
 
@@ -4607,7 +4607,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=ru#line-366)
 
-  Источник: [lmx_cephes.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [LMX adapter: math.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-497) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6847b79377ea5d9).
 
@@ -4641,7 +4641,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [powi.c:57 (powi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpowi.c&lang=ru#line-57)
 
-  Источник: [lmx_cephes.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [LMX adapter: math.lm2:591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-591) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [LMX adapter: math.lm2:591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-591) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3e15da4c096424a9).
 
@@ -4659,7 +4659,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=ru#line-122)
 
-  Источник: [lmx_cephes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9c1524978f2145f9).
 
@@ -4692,7 +4692,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [sqrt.c:57 (sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsqrt.c&lang=ru#line-57)
 
-  Источник: [lmx_cephes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea061486af6a4996).
 
@@ -4710,7 +4710,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-129)
 
-  Источник: [lmx_cephes.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [LMX adapter: math.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-542) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b682b2a0c3c3a97c).
 
@@ -4728,7 +4728,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-518)
 
-  Источник: [lmx_cephes.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_85e7ada6e657044e).
 
@@ -4746,7 +4746,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-490)
 
-  Источник: [lmx_cephes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [LMX adapter: math.lm2:230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-230) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978dd0d6fe5fa5f7).
 
@@ -4764,7 +4764,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=ru#line-65)
 
-  Источник: [lmx_cephes.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [LMX adapter: math.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-771) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a8eb03180ce9191b).
 
@@ -4782,7 +4782,7 @@ DistanceFromOrigin:
 
   **Реализация C:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-280)
 
-  Источник: [lmx_cephes.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [LMX adapter: math.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-208) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8c7bbe4f67ddc74f).
 
@@ -4873,7 +4873,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:276 (cabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-276)
 
-  Источник: [lmx_cephes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [LMX adapter: math.lm2:954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-954) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [LMX adapter: math.lm2:954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-954) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c97bb84f7b8a882e).
 
@@ -4891,7 +4891,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-642)
 
-  Источник: [lmx_cephes.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b1dc55e36f737b4).
 
@@ -4909,7 +4909,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-887)
 
-  Источник: [lmx_cephes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_039f19eaace562ba).
 
@@ -4927,7 +4927,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-109)
 
-  Источник: [lmx_cephes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1891ff982e551417).
 
@@ -4945,7 +4945,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-524)
 
-  Источник: [lmx_cephes.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a4023a9b571e4acf).
 
@@ -4963,7 +4963,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-805)
 
-  Источник: [lmx_cephes.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8db993ade65f90c8).
 
@@ -4981,7 +4981,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-697)
 
-  Источник: [lmx_cephes.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_780145de0f7f77a2).
 
@@ -4999,7 +4999,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-971)
 
-  Источник: [lmx_cephes.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9d6ff6c332ef7299).
 
@@ -5017,7 +5017,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-255)
 
-  Источник: [lmx_cephes.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9f23fa66d705619d).
 
@@ -5035,7 +5035,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-847)
 
-  Источник: [lmx_cephes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f4edcf6aa4e1abbb).
 
@@ -5053,7 +5053,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-365)
 
-  Источник: [lmx_cephes.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_21d837b2e725e75e).
 
@@ -5071,7 +5071,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-147)
 
-  Источник: [lmx_cephes.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_849cbfc54ee1a1ad).
 
@@ -5089,7 +5089,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-142)
 
-  Источник: [lmx_cephes.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_64ce623adcbb719c).
 
@@ -5107,7 +5107,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-86)
 
-  Источник: [lmx_cephes.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1bd2a7b9cb6cd14d).
 
@@ -5125,7 +5125,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-177)
 
-  Источник: [lmx_cephes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [LMX adapter: math.lm2:885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-885) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [LMX adapter: math.lm2:885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-885) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b0d7f99d1ecf9620).
 
@@ -5143,7 +5143,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-132)
 
-  Источник: [lmx_cephes.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4a7215282768c204).
 
@@ -5161,7 +5161,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-192)
 
-  Источник: [lmx_cephes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [LMX adapter: math.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-905) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [LMX adapter: math.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-905) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_38193f032414c977).
 
@@ -5179,7 +5179,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-1018)
 
-  Источник: [lmx_cephes.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [LMX adapter: math.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-944) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [LMX adapter: math.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-944) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2cdb10261f5d1854).
 
@@ -5197,7 +5197,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_27e9f2e9c2935760).
 
@@ -5215,7 +5215,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-765)
 
-  Источник: [lmx_cephes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_87b33880182eb270).
 
@@ -5233,7 +5233,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-390)
 
-  Источник: [lmx_cephes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fa5883bd46bf232c).
 
@@ -5251,7 +5251,7 @@ NormalMidpoint:
 
   **Реализация C:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
 
-  Источник: [lmx_cephes.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [LMX adapter: math.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-913) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_476aee6ffab92ca6).
 
@@ -5269,7 +5269,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-304)
 
-  Источник: [lmx_cephes.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a0e696bf7526bb41).
 
@@ -5287,7 +5287,7 @@ NormalMidpoint:
 
   **Реализация C:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-929)
 
-  Источник: [lmx_cephes.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [LMX adapter: math.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-963) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d851703cf6a9eb23).
 
@@ -5316,7 +5316,7 @@ NormalMidpoint:
 
   **Реализация C:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=ru#line-60)
 
-  Источник: [lmx_cephes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [LMX adapter: math.lm2:626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-626) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [LMX adapter: math.lm2:626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-626) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_66074631b0733a60).
 
@@ -5347,7 +5347,7 @@ NormalMidpoint:
 
   **Реализация C:** [polevl.c:79 (p1evl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-79)
 
-  Источник: [lmx_cephes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a055bd6490b30c33).
 
@@ -5365,7 +5365,7 @@ NormalMidpoint:
 
   **Реализация C:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-53)
 
-  Источник: [lmx_cephes.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [LMX adapter: math.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-639) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_36c7d9582c3b9667).
 
@@ -5415,7 +5415,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-198)
 
-  Источник: [lmx_cephes.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_944098d887a1b712).
 
@@ -5458,7 +5458,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-160)
 
-  Источник: [lmx_cephes.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_cade60fb8ada0294).
 
@@ -5476,7 +5476,7 @@ NormalMidpoint:
 
   **Реализация C:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-230)
 
-  Источник: [lmx_cephes.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [LMX adapter: math.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [LMX adapter: math.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b89a6ce7ab3a785c).
 
@@ -5494,7 +5494,7 @@ NormalMidpoint:
 
   **Реализация C:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=ru#line-59)
 
-  Источник: [lmx_cephes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97ca91320d4524d0).
 
@@ -5512,7 +5512,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-173)
 
-  Источник: [lmx_cephes.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b624741c193ecc4).
 
@@ -5530,7 +5530,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-159)
 
-  Источник: [lmx_cephes.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [LMX adapter: math.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-152) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7bd4717bd33137aa).
 
@@ -5548,7 +5548,7 @@ NormalMidpoint:
 
   **Реализация C:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [LMX adapter: math.lm2:168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-168) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [LMX adapter: math.lm2:168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-168) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_604d86165337f9ca).
 
@@ -5566,7 +5566,7 @@ NormalMidpoint:
 
   **Реализация C:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=ru#line-106)
 
-  Источник: [lmx_cephes.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [LMX adapter: math.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-895) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [LMX adapter: math.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-895) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_abc34594e0e81356).
 
@@ -5584,7 +5584,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-190)
 
-  Источник: [lmx_cephes.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c453e31f54c0feda).
 
@@ -5602,7 +5602,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-171)
 
-  Источник: [lmx_cephes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [LMX adapter: math.lm2:789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-789) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_996fbef5919c8956).
 
@@ -5620,7 +5620,7 @@ NormalMidpoint:
 
   **Реализация C:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-209)
 
-  Источник: [lmx_cephes.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [LMX adapter: math.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-808) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [LMX adapter: math.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-808) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_dcae7805832092b5).
 
@@ -5638,7 +5638,7 @@ NormalMidpoint:
 
   **Реализация C:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-106)
 
-  Источник: [lmx_cephes.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_41ebe945bc9f9968).
 
@@ -5656,7 +5656,7 @@ NormalMidpoint:
 
   **Реализация C:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-120)
 
-  Источник: [lmx_cephes.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [LMX adapter: math.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_566a23eb87d7595d).
 
@@ -5674,7 +5674,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-160)
 
-  Источник: [lmx_cephes.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [LMX adapter: math.lm2:199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-199) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [LMX adapter: math.lm2:199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-199) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8d0c572c6f8a0a5f).
 
@@ -5692,7 +5692,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-93)
 
-  Источник: [lmx_cephes.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [LMX adapter: math.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-513) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [LMX adapter: math.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-513) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_352d21b2df962a7b).
 
@@ -5710,7 +5710,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-147)
 
-  Источник: [lmx_cephes.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea507ad91d925964).
 
@@ -5728,7 +5728,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-125)
 
-  Источник: [lmx_cephes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7807d590b7e6205e).
 
@@ -5746,7 +5746,7 @@ NormalMidpoint:
 
   **Реализация C:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-168)
 
-  Источник: [lmx_cephes.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [LMX adapter: math.lm2:820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-820) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b073c73baa3ee385).
 
@@ -5779,7 +5779,7 @@ NormalMidpoint:
 
   **Реализация C:** [ndtr.c:404 (ndtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-404)
 
-  Источник: [lmx_cephes.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [LMX adapter: math.lm2:25](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b6c2d7ef91645c69).
 
@@ -5836,7 +5836,7 @@ NormalMidpoint:
 
   **Реализация C:** [ndtri.c:372 (ndtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtri.c&lang=ru#line-372)
 
-  Источник: [lmx_cephes.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [LMX adapter: math.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-522) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [LMX adapter: math.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-522) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f95e398fdfa64a9a).
 
@@ -5879,7 +5879,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-154)
 
-  Источник: [lmx_cephes.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_16fdb4ea79d2f459).
 
@@ -5897,7 +5897,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-137)
 
-  Источник: [lmx_cephes.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [LMX adapter: math.lm2:688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-688) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_091c70c14424b659).
 
@@ -5940,7 +5940,7 @@ NormalMidpoint:
 
   **Реализация C:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-170)
 
-  Источник: [lmx_cephes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [LMX adapter: math.lm2:727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-727) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [LMX adapter: math.lm2:727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-727) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a5ad1332305dd793).
 
@@ -5958,7 +5958,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-41)
 
-  Источник: [lmx_cephes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [LMX adapter: math.lm2:738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-738) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [LMX adapter: math.lm2:738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-738) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a81ee6f87fe5c0a3).
 
@@ -5976,7 +5976,7 @@ NormalMidpoint:
 
   **Реализация C:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-118)
 
-  Источник: [lmx_cephes.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [LMX adapter: math.lm2:760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-760) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [LMX adapter: math.lm2:760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-760) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_63f7fc0bed4fb38b).
 
@@ -5994,7 +5994,7 @@ NormalMidpoint:
 
   **Реализация C:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-100)
 
-  Источник: [lmx_cephes.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [LMX adapter: math.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-716) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [LMX adapter: math.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-716) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_bf6f05ddc57f5e64).
 
@@ -6012,7 +6012,7 @@ NormalMidpoint:
 
   **Реализация C:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-187)
 
-  Источник: [lmx_cephes.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [LMX adapter: math.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-705) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [LMX adapter: math.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-705) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e26c6f443f5d18d0).
 
@@ -6196,7 +6196,7 @@ NormalMidpoint:
 
   **Реализация C:** [mtherr.c:77 (mtherr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fmtherr.c&lang=ru#line-77)
 
-  Источник: [lmx_cephes.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [LMX adapter: math.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-873) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/b3779d61374cc577839b953c13140cbf3e52ae86/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+  Источник: [lmx_cephes.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [LMX adapter: math.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-873) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2a187df77e099022).
 

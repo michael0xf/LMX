@@ -30,8 +30,8 @@ For example, in a folder of drawings it helps to see the price of each part alon
 10. [Agent chat](read.html?doc=chat&lang=en). Ask the agent to compare two panes, locate a file and [propose a copy](read.html?doc=chat&lang=en#proposals). You confirm the operation.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. <a id="downloads"></a>**Download LMX 233-r4 · full build** · [Verify the download](verify-downloads.en.md#commander)
-    - [Linux x86-64](downloads/233-r4/LMX-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r4/LMX-233-r4-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-r4/SHA256SUMS) · [How to run](commander-download.en.md)
+13. <a id="downloads"></a>**Download LMX 233-r5 · full build** · [Verify the download](verify-downloads.en.md#commander)
+    - [Linux x86-64](downloads/233-r5/LMX-233-r5-linux-x86_64.zip) · [Windows x64](downloads/233-r5/LMX-233-r5-windows-x64.zip) · Unsigned · [SHA-256](downloads/233-r5/SHA256SUMS) · [How to run](commander-download.en.md)
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Klava](read.html?doc=keyboard&lang=en)

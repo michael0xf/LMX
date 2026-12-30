@@ -165,6 +165,7 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .c-token-constant, .prism-token-constant { color: #AAAAFF; }
 .doc-page img { max-width: 100%; height: auto; }
 .doc-page img.commander-figure {
+  image-rendering: crisp-edges; image-rendering: pixelated;
   display: block; margin: .4em auto; width: auto; max-height: 78vh; cursor: zoom-in;
 }
 /* A pair of screenshots shares a row only when both fit. */

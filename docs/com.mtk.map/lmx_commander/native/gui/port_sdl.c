@@ -20,7 +20,7 @@ typedef struct {
 
 typedef struct {
     SDL_Window *window;
-    SDL_Surface *canvas;
+    SDL_Surface *canvas,*window_surface;
     void *font;
     int requested,initial,height,cw,ch,px,py,cols,rows,logicalW,logicalH;
     const NcFrame *frame;
@@ -715,6 +715,13 @@ void nc_present(const NcFrame *f) {
     ui.frame=f;
     dest=SDL_GetWindowSurface(ui.window);
     if (!dest || !ui.canvas) return;
+    /* Android recreates the window surface after another app covers us.
+       The new surface starts empty, so the next present must paint and blit
+       the whole canvas even when the frame itself did not change. */
+    if (dest!=ui.window_surface) {
+        ui.window_surface=dest;
+        ui.canvas_fresh=ui.window_dirty=1;
+    }
     nc_damage_collect(f);
     if (!nc_damage_n && nc_seen.valid && !ui.canvas_fresh) {
         if (ui.window_dirty) nc_blit_window(dest,NULL,0);
@@ -1064,7 +1071,13 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_KEYBOARD_ADDED: case SDL_EVENT_KEYBOARD_REMOVED:
     case SDL_EVENT_WINDOW_FOCUS_GAINED:
         nc_key_invalidate();
+        ui.canvas_fresh=ui.window_dirty=1;
+        nc_repaint();
         return ui.keyboard?1201:0;
+    case SDL_EVENT_WINDOW_SHOWN: case SDL_EVENT_WINDOW_RESTORED:
+        ui.canvas_fresh=ui.window_dirty=1;
+        nc_repaint();
+        break;
     case SDL_EVENT_SCREEN_KEYBOARD_SHOWN:
         /* The Android IME must stay closed: Commander types through Klava. */
         nc_hide_keyboard(); break;
@@ -1073,7 +1086,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         return nc_size()?1201:0;
     case SDL_EVENT_WINDOW_EXPOSED:
-        ui.window_dirty=1;
+        ui.canvas_fresh=ui.window_dirty=1;
         nc_repaint();
         break;
     case SDL_EVENT_WINDOW_MOUSE_LEAVE:

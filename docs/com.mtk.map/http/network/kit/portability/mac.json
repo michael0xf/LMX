@@ -313,7 +313,7 @@
   "nm:_strncpy": ["terminal/lmx_commander"],
   "nm:_strndup": ["tree/lmx", "client/lmx"],
   "nm:_strnlen": ["terminal/lmx_commander", "tree/lmx"],
-  "nm:_strpbrk": ["terminal/lmx_commander", "tree/lmx"],
+  "nm:_strpbrk": ["terminal/lmx_commander", "tree/lmx", "mix"],
   "nm:_strrchr": ["mix", "terminal/lmx_commander", "tree/lmx"],
   "nm:_strspn": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair"],
   "nm:_strstr": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "check/lmx"],

@@ -19,7 +19,11 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-The download size depends on the task. The [loader in the compact build](read.html?doc=language&lang=en#compact) shows which modules you need and how much space they take. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+Let’s start with the [compact LMX build](read.html?doc=language&lang=en#compact). On Linux x86-64, that’s just **2.92 MB** for the ZIP archive and **10.58 MB** unpacked. What else you need to download depends on the job. The loader shows which modules you need and how much space they take.
+
+So how much does “everything we need” weigh? For the same system, the [full LMX build](index.html?lang=en#downloads) comes to **28.66 MB** for the ZIP archive and **86.34 MB** unpacked. That same archive holds [Commander](commander-download.en.md#applications), a spreadsheet editor, a QR code generator and an audio editor.
+
+The [LMX library catalog](#catalog) even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

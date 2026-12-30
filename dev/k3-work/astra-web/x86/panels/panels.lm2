@@ -1,0 +1,98 @@
+include: "<panel_device.h>"
+# The NT and DOS devices own file names, I/O and display. Commander owns both
+# cursors, scrolling, the active panel and the meaning of a key or click.
+Panels:
+    import: @layout
+    Page:
+        count :int 0
+        focus :int -1
+        top :int 0
+    ---
+    shift:
+        p :@Page
+        key :int
+        apply:
+            rows :int c.panel_rows()
+            MixaList\View\count := p\count
+            MixaList\View\height := rows * 2
+            MixaList\View\focus := p\focus
+            MixaList\View\top := p\top
+            motion :int key
+            if: key = 13 || key = 14
+                if: key = 13
+                    MixaList\View\focus -= rows
+                else:
+                    MixaList\View\focus += rows
+                motion := 9
+            if: key = 3
+                MixaList\View\top -= MixaList\View\height
+            if: key = 4
+                MixaList\View\top += MixaList\View\height
+            MixaList\move\apply(@(MixaList\View) motion)
+            p\top := MixaList\View\top
+            p\focus := MixaList\View\focus
+    load:
+        p :@Page
+        side :int
+        index :int
+        change:
+            count :int c.panel_list(side index)
+            if: count >= 0
+                p\count := count
+                if: index = -1
+                    shift\apply(p 9)
+                else:
+                    shift\apply(p 10)
+    app:
+        return: int
+        run:
+            if: c.panel_open() = 0
+                return: 1
+            left :@Page (merge(@Page ()))
+            right :@Page (merge(@Page ()))
+            load\change(left 0 -1)
+            load\change(right 1 -3)
+            side :int 0
+            while: 1
+                c.panel_begin(side)
+                c.panel_draw(0 left\top left\focus)
+                c.panel_draw(1 right\top right\focus)
+                c.panel_end()
+                chosen :int -1
+                index :int -1
+                key :int c.panel_event(@chosen @index)
+                if: key = 18
+                    break
+                if: chosen >= 0 && chosen <= 1
+                    side := chosen
+                if: key = 9
+                    MixaShell\screen\Screen\side := side
+                    MixaShell\screen\route(key)
+                    side := MixaShell\screen\Screen\side
+                p :@Page left
+                if: side = 1
+                    p := right
+                if: key = 0
+                    shift\apply(left 9)
+                    shift\apply(right 9)
+                if: (key >= 1 && key <= 8) || key = 13 || key = 14
+                    shift\apply(p key)
+                if: (key = 15 || key = 16) && index >= 0 && index < p\count
+                    p\focus := index
+                    shift\apply(p 9)
+                    if: key = 16
+                        key := 10
+                if: key = 10 && p\focus >= 0
+                    load\change(p side p\focus)
+                if: key = 11
+                    load\change(p side -2)
+                if: key = 17
+                    load\change(p side -3)
+                if: key >= 19 && key <= 21 && p\focus >= 0
+                    if: c.panel_action(key side p\focus) != 0
+                        key := 12
+                if: key = 12
+                    load\change(left 0 -1)
+                    load\change(right 1 -1)
+            c.panel_close()
+            return: 0

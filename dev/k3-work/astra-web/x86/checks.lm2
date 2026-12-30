@@ -1,0 +1,23 @@
+if: DraftChecks.run() != 0
+    return: 1
+if: PhysicalCheck.run() != 0
+    return: 2
+if: MemoryCheck.run() != 0
+    return: 3
+if: ThreadCheck.run() != 0
+    return: 4
+if: MailCheck.run() != 0
+    return: 5
+if: ChildCheck.run() != 0
+    return: 6
+if: RunningMessageCheck.run() != 0
+    return: 7
+if: ParserParallel.run() != 0
+    return: 8
+if: PlatformsSame.run() != 0
+    return: 9
+if: PlatformsOperation.run() != 0
+    return: 10
+if: ThreadStackCheck.run() != 0
+    return: 11
+return: 0

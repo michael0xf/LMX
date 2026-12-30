@@ -1,0 +1,10 @@
+    targets:
+        nt32:
+            switches: "-march=i686"
+            libraries: ""
+        dos:
+            switches: "-march=i386"
+            libraries: ""
+        i386:
+            switches: "-m32 -march=i386"
+            libraries: "atomic m"

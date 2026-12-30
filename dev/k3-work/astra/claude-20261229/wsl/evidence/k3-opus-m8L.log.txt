@@ -1,0 +1,5 @@
+mkdir: cannot create directory ‘/tmp/k3-opus-m8L’: File exists
+text exit 0 in 12 s: PASS Mix text: live cursors, mark order, nested and string slots, UTF-8, CRLF, shared Item
+forms exit 0 in 25 s: PASS Mix independent integer records, optional access, compaction, capacity and link prefixes
+storage exit 0 in 99 s: PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback
+pages exit 0 in 10 s: PASS 16 seeded documents, 256 random and 132 fixed edits vs full parse, stable neighbouring marks, stale and invalid edits refused

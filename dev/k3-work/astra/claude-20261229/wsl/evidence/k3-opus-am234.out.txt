@@ -1,0 +1,10 @@
+warning: There are too many unreachable loose objects; run 'git prune' to remove them.
+
+clone 7cac7e4b2
+immutable: the readers ask the table of marks
+the checked write through a pointer, step 2
+mail boundary: 107 L2 files PASS
+660 / 738 converted
+Tree and table ready in /tmp/k3-opus-am234-work
+rows 3842
+queued

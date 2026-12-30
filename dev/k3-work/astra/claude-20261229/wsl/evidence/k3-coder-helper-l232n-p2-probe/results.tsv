@@ -1,0 +1,2 @@
+# prepare: program bc4665a48a7e1a3e (prepare program bc4665a48a7e1a3e kept (key dc37fea8bd9b3f30, built by the given tool); table 1 s)
+merge_model	TCC /tmp/k3-coder-helper-l232n-p2-probe/merge_model/product/lmx.c:16436: error: implicit declaration of function 'quarantine_munmap_'

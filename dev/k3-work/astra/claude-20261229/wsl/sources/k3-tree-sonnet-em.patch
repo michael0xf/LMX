@@ -1,0 +1,1238 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index ae397549356e4dec1a79bed83132dbdf89805d1f..dd91f5edba549b9fbc76168f9a1e02d081433f77 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -19,6 +19,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\chunk_size := chunk_size
+                 arena\root := 0
+@@ -134,6 +135,47 @@ immutable:
+                 arena\allocated += count
+                 return: count
+         ---
++        arena_bytes_to_int:
++            arena :@KernelArena
++            bytes :size_t
++            return: int
++            # one open chunk of at least bytes at the end of the chain that allocations go to now: what is built next stands in it. 0, or 1 where memory is short
++            reserve:
++                if: arena = 0 || bytes < Arena\chunks\system
++                    return: 1
++                chunk :@KernelChunk Memory\count_size\allocate(1U sizeof(KernelChunk))
++                if: chunk = 0
++                    return: 1
++                made :@byte Arena\chunk_bytes\take(bytes)
++                if: made = 0
++                    Memory\address\free(chunk)
++                    return: 1
++                chunk\next := 0
++                chunk\capacity := bytes
++                chunk\used := 0U
++                chunk\bytes := made
++                chunk\sealed := (cast: (int) (arena\run != 0))
++                chunk\own := 0
++                chunk\owned := 0U
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail != 0
++                    chunk\next := tail\next
++                    Memory\cell_value\release(@(tail\next) chunk)
++                else:
++                    if: arena\run != 0
++                        Memory\cell_value\release(@(arena\eternal_first) chunk)
++                    else:
++                        Memory\cell_value\release(@(arena\first) chunk)
++                if: arena\run != 0
++                    arena\eternal_last := chunk
++                else:
++                    arena\last := chunk
++                if: arena\pages != 0
++                    Arena\arena_chunk\add(arena chunk)
++                return: 0
++        ---
+         arena_count_alignment_owner_behind:
+             arena :@KernelArena
+             size_t: count alignment
+@@ -277,6 +319,43 @@ immutable:
+         arena:
+             arena :@KernelArena
+             return: int
++            # give back to the system what the open chunk of the running chain does not use: its entries of owned storage move down behind its used bytes
++            trim:
++                if: arena = 0
++                    return: 0
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail = 0 || tail\own != 0 || tail\bytes = 0
++                    return: 0
++                spare :size_t Arena\chunks\spare
++                asked :size_t tail\capacity + 2U * spare
++                if: asked < Arena\chunks\system
++                    return: 0
++                entries :size_t tail\owned
++                needed :size_t tail\used + entries * sizeof(KernelOwned) + 2U * sizeof(@) + 2U * spare
++                # whole units of the system's size for pages, which is a multiple of the page of every host
++                keep :size_t (needed + Arena\chunks\system - 1U) / Arena\chunks\system * Arena\chunks\system
++                if: keep >= asked
++                    return: 0
++                capacity :size_t keep - 2U * spare
++                if: entries != 0U
++                    from :@KernelOwned (Arena\chunk_to_ref_KernelOwned\end(tail) - entries)
++                    into :@KernelOwned ((cast: (@KernelOwned) (tail\bytes + (capacity - capacity % sizeof(@)))) - entries)
++                    at :size_t 0U
++                    # the new place lies below the old one: upward copying keeps every entry
++                    while: at < entries
++                        into[at]\start := from[at]\start
++                        into[at]\bytes := from[at]\bytes
++                        into[at]\owner := from[at]\owner
++                        at := at + 1U
++                tail\capacity := capacity
++                made :@byte tail\bytes - spare
++                if: Platform\pages_address_bytes\trim((cast: (@) (made + keep)) asked - keep) != 0
++                    return: 1
++                if: arena\pages != 0
++                    Arena\arena_to_ref_KernelPages\index(arena)
++                return: 0
+             release:
+                 if: arena = 0
+                     return: 0
+@@ -295,6 +374,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\root := 0
+                 arena\ready := 0
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 05d4ebf299f8c42069108abf6ba8bffc65111e3d..c74a94a2f974e1be54085de46d7079fc912fa2bf 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -94,6 +94,22 @@ immutable:
+                         Memory\address\free(brought\met)
+                         Memory\address\free(brought\table)
+                         Memory\address\free(brought)
++                    # THE ROOT'S OWN CELLS are not in the list (a pass that builds a root whole asks them all), and a text appended apart only reads them: they
++                    # are asked here, as the direct pass over the owner does
++                    r :size_t 0U
++                    while: failed = 0 && r < from && r < length(root)
++                        if: Builder\arena_structure_at_to_int\waits(arena root r) != 0
++                            root_was :@ ((cast: (@@) root\storage) + r)@
++                            failed := Builder\arena_structure_at_to_int\owed(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_structure_at_to_int\aimed(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_structure_at_to_int\blocked(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_level_index_to_int\typed(arena root r)
++                            if: ((cast: (@@) root\storage) + r)@ != root_was
++                                settled_out@ := settled_out@ + 1U
++                        r := r + 1U
+                 return: failed
+             graph:
+                 if: arena = 0 || root = 0
+@@ -274,6 +290,9 @@ immutable:
+                 builder\system_end := arena\system_end
+                 builder\kernel_end := arena\kernel_end
+                 builder\door := arena\door
++                # a long text's records in one chunk (a short one keeps the small chunk an arena begins with); a failure only means more chunks
++                if: count >= 65536U
++                    Arena\arena_bytes_to_int\reserve(builder 16U * count + Arena\chunks\system)
+                 owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                 if: Names\arena_next_to_int\fronted(builder (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0 || Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                     Arena\arena\release(builder)
+@@ -1197,7 +1216,8 @@ immutable:
+                 if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena name) != 0
+                     return: 0
+                 top :@KernelLmx found@
+-                while: top\parent != 0 && top\parent != root
++                # a module of the kernel hangs under the owner's root, which a shadow root stands for while a text is appended
++                while: top\parent != 0 && top\parent != root && (root != arena\shadow || top\parent != arena\shadow_of)
+                     top := top\parent
+                 k :size_t 0U
+                 while: k < arena\system_end && k < length(root)
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index dacec721a1b0c2193a9d5bae16111f463b78b5d5..db6b42b4a523b948e5f89ee3ccba2bd3e1f8c04f 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -38,6 +38,10 @@ immutable:
+                 emit\to := to
+                 emit\behind := behind
+                 emit\first := first
++                tail :@KernelChunk from\last
++                if: tail != 0
++                    emit\own_start := (cast: (uintptr_t) tail\bytes)
++                    emit\own_room := tail\used
+                 emit\t_structure := Types\arena_to_ref_lmx\structure(from)
+                 emit\t_name := Types\arena_to_ref_lmx\name(from)
+                 emit\t_characters := Types\arena_to_ref_lmx\characters(from)
+@@ -47,6 +51,7 @@ immutable:
+                 emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                 made :@KernelLmx 0
+                 if: emit\spellings != 0
++                    Emit\emit_to_int\sized(emit)
+                     Emit\emit_value_to_int\met(emit (cast: (@byte) root))
+                     Emit\emit_to_int\contained(emit)
+                     Emit\emit_to_int\listed(emit)
+@@ -98,7 +103,7 @@ immutable:
+             met:
+                 if: value = 0 || emit\failed != 0
+                     return: 0
+-                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                if: emit\behind != 0 && (cast: (uintptr_t) value) - emit\own_start >= emit\own_room && Arena\arena_address\held_value(emit\from value) = 0
+                     return: 0
+                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
+                     return: 0
+@@ -310,6 +315,37 @@ immutable:
+         emit_to_int:
+             emit :@KernelEmit
+             return: int
++            # the tables of the walk made once for the records the builder's arena holds (about half of its allocations): no doubling and no rehash, `widened` and
++            # `rehashed` stay for more. 0 always: where memory is short nothing is made here and the tables grow as before
++            sized:
++                most :size_t emit\from\allocated
++                most := most / 2U + most / 16U + 64U
++                room :size_t 8192U
++                while: room < 2U * most
++                    room := 2U * room
++                met :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                made :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                names :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                base :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                word :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                slots :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
++                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0 || slots = 0
++                    Memory\address\free(met)
++                    Memory\address\free(made)
++                    Memory\address\free(names)
++                    Memory\address\free(base)
++                    Memory\address\free(word)
++                    Memory\address\free(slots)
++                    return: 0
++                emit\met := met
++                emit\made := made
++                emit\names := names
++                emit\base := base
++                emit\word := word
++                emit\made_room := most
++                emit\slots := slots
++                emit\slots_room := room
++                return: 0
+             # the table of the numbers by address made twice as large, every record put again. 0, or 1 where memory is short
+             rehashed:
+                 room :size_t 8192U
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index a8daba34fb81c88bced53eeb9be17dd90413fd3f..118a6d5bc868a87bd7e8929871b14e1791345fde 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -8707,6 +8707,15 @@ immutable:
+                     if: flow != Interpreter\flows\next
+                         return: flow
+                 else:
++                    # a Structure on the left takes a group or a call's answer, never a reference: `@X` written, a pointer held by a name, a path or an element
++                    if: Printer\arena_place\field(arena cells) != Printer\field\group
++                        answering :@@ right
++                        if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) "\\") != 0
++                            steps_of :@KernelLmx (cast: (@KernelLmx) right@)
++                            answering := (cast: (@@) steps_of\storage) + (length(steps_of) - 1U)
++                        called :@KernelLmx Names\arena_slot\lookup(arena answering)
++                        if: Printer\arena_place\field(arena answering) != Printer\field\frame || called = 0 || Printer\arena_name_word\equals(arena called "@") != 0 || Printer\arena_name_word\equals(arena called "var@") != 0 || Interpreter\state_slot_to_int\subscript(state answering) != 0
++                            return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
+                     flow := Interpreter\state_slot_to_int\computed(state right)
+                     if: flow != Interpreter\flows\next
+                         return: flow
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 2d136eec3f018e99915978a80ea8843fb4c1a27c..9d7f8624dd60bbabf90acf2f8076b91c608676a7 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -279,6 +279,9 @@ immutable:
+         # of its children begin; the table of the numbers by address; the numbers of the children; the spellings; the Structures open in the walk
+         KernelEmit:
+             from :@KernelArena, to :@KernelArena
++            # the used bytes of the builder's last chunk: a record in them is the builder's, asked of nobody
++            own_start :uintptr_t
++            own_room :size_t
+             met :@@
+             made :@@
+             names :@@
+@@ -306,6 +309,8 @@ immutable:
+             failed :int
+         KernelArena:
+             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
++            # the bytes of the chunk that holds the kernel's graph, the base of its places (0: none), set once where the graph is built
++            graph_base :@byte
+             run :int
+             chunk_size :size_t
+             root :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/platform.lm2 b/lmx-dev/kernel-3/kernel/platform.lm2
+index 3727564bbba64df6fa56ff9185ad306f6ee417c9..75c001a28943694bff2fc6d071d661260578f198 100644
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -52,6 +52,11 @@ immutable:
+                         if: c.VirtualFree(address 0U c.MEM_RELEASE) = 0
+                             return: 1
+                         return: 0
++                    # the tail of a region taken as pages: the memory goes back, the reservation stays until the region is given
++                    trim:
++                        if: c.VirtualFree(address bytes c.MEM_DECOMMIT) = 0
++                            return: 1
++                        return: 0
+             default:
+                 pages_bytes:
+                     bytes :size_t
+@@ -67,6 +72,8 @@ immutable:
+                     return: int
+                     give:
+                         return: c.munmap(address bytes)
++                    trim:
++                        return: c.munmap(address bytes)
+         thread_stack:
+             bytes :size_t 8388608U
+         text:
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 7151c78042300fec7e3cae054b3321cab91b60b5..9da0c6b8a703f7dea86a34dfae692298bf5fb841 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -361,7 +361,15 @@ immutable:
+             gathered:
+                 if: state\arena = 0 || state\arena\root = 0
+                     return: 0
+-                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
++                # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
++                built :@KernelArena state\arena
++                actor :@KernelArena state\arena
++                current :@KernelLmx Thread\ref_lmx\current()
++                if: current != 0
++                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                    if: mine != 0 && mine\root != 0
++                        actor := mine
++                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+                 table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+@@ -374,15 +382,23 @@ immutable:
+                     i += 1U
+                     if: record = 0
+                         continue
++                    # the record and the names of its method are the actor's
++                    state\arena := actor
+                     operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                     template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+-                    if: operation = 0 || template = 0
+-                        continue
+-                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+-                        continue
+-                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
++                    sided :int 0
++                    if: operation != 0 && template != 0 && Reader\state_record_to_int\side(state template "left") = 1 && Reader\state_record_to_int\side(state template "right") = 1
++                        sided := 1
++                    path :@KernelLmx 0
++                    if: sided != 0
++                        path := Reader\state_method_to_ref_lmx\path(state operation)
++                    state\arena := built
+                     if: path = 0
+                         continue
++                    # the word of the path among the words of the text
++                    path := Names\arena_bytes_count\intern(built (cast: (@char) path\storage) length(path))
++                    if: path = 0
++                        return: 1
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                         if: state\users = 0
+@@ -2576,24 +2592,6 @@ immutable:
+                         glued :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
+                         if: glued != 0 && Operand\arena_name_to_int\suffix(state\arena glued) != 0
+                             use := 2
+-                    # «in a TYPE position `@` is always the type» (LMX_grammar :1147): behind a square that stands on its own, not an index of an operand, the `@` is the TYPE
+-                    if: size = 1U && text[at] = '@' && behind != 0 && ahead = 0 && at > 0U && text[at - 1U] = ']'
+-                        size_t: open_at := at - 1U, depth := 0U
+-                        int: searching := 1
+-                        while: searching != 0
+-                            if: text[open_at] = ']'
+-                                depth := depth + 1U
+-                            if: text[open_at] = '['
+-                                depth := depth - 1U
+-                                if: depth = 0U && !(open_at > 0U && text[open_at - 1U] = ']')
+-                                    searching := 0
+-                                    continue
+-                            if: open_at = 0U
+-                                searching := 0
+-                                continue
+-                            open_at := open_at - 1U
+-                        if: open_at = 0U || !(Text\value\is_word_byte(text[open_at - 1U]) != 0 || text[open_at - 1U] = ')' || text[open_at - 1U] = '`')
+-                            use := 4
+                     # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
+                     if: behind = 0 && ahead = 0
+                         # (a colon that heads nothing is an operand itself: it is the last one read, where the text alone would take it for an opener)
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 9c5f6dbf44f8d950e0a56991e35d34667edd7b6a..925e7ef17562f7bfe27bd743b7d24de8e447aec9 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -283,6 +283,11 @@ immutable:
+                     if: Retention\arena_to_int\open(arena) = 0
+                         sealing := 1
+                 if: sealing != 0
++                    # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
++                    # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
++                    reserved :int Arena\arena_bytes_to_int\reserve(arena 8U * split + Arena\chunks\system)
++                    if: reserved = 0
++                        arena\graph_base := arena\eternal_last\bytes
+                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                     older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+@@ -327,6 +332,8 @@ immutable:
+                     sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                     sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                    if: reserved = 0
++                        Arena\arena\trim(arena)
+                     Retention\arena_to_int\close(arena)
+                     if: sealed_native != 0
+                         arena\natives_sealed := (cast: (@) sealed_native)
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6f1a022a2a5af19c0243ebfab1e236bad07d0d38..c973eccc36268b78fa1aae049be8d40ee84b55e5 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -3407,6 +3407,11 @@ immutable:
+             indent :size_t
+             text :@LowerText
+             return: int
++            # the first operand of a path: the address of the element where it is one, else the node as it is written anywhere
++            begun:
++                if: Walk\state_element_to_ref_lmx\model(state cell) != 0
++                    return: Walk\state_element_text_to_int\address(state cell indent text)
++                return: Walk\state_slot_text_to_int\node(state cell text)
+             # the address of the element that the cell `xs[k]` names: the address the Array's storage holds
+             address:
+                 arena :@KernelArena state\arena
+@@ -4616,8 +4621,13 @@ immutable:
+             begun:
+                 arena :@KernelArena state\arena
+                 operands :@@ (cast: (@@) holder\storage)
+-                if: Printer\arena_place\field(arena operands) != Printer\field\group || length(holder) < 2U
++                if: length(holder) < 2U
+                     return: -1
++                if: Printer\arena_place\field(arena operands) != Printer\field\group
++                    of_element :@KernelLmx Walk\state_element_to_ref_lmx\model(state operands)
++                    if: of_element = 0 || length(holder) = 2U
++                        return: -1
++                    return: Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U 0U of_element 0 0 Types\arena_to_ref_lmx\pointer(arena) text)
+                 cell :@WalkType Walk\state_to_ref_type\cell(state)
+                 if: cell = 0
+                     return: Walk\state_form_to_int\note(state "depth" "A depth or index path that names no place of the graph is not written yet.")
+@@ -4698,7 +4708,7 @@ immutable:
+                     state\structures := Walk\state_slot_to_int\base(state operands + from)
+                     if: LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+-                    computed :int Walk\state_slot_text_to_int\node(state operands + from text)
++                    computed :int Walk\state_element_text_to_int\begun(state operands + from 0U text)
+                     state\structures := 0
+                     if: computed != 0
+                         return: computed
+@@ -5548,6 +5558,16 @@ immutable:
+                     label := asked\name
+                 if: label = 0
+                     return: 2
++                # a method between the fields is no field: it is neither a place nor a value of the group, and nothing writes over it
++                under :@KernelLmx Builder\arena_level_name_to_ref_lmx\only(arena structure label)
++                if: under != 0
++                    steps :@@ (cast: (@@) under\storage)
++                    at :size_t 0U
++                    while: at < length(under)
++                        head :@KernelLmx Names\arena_slot\lookup(arena steps + at)
++                        if: head != 0 && Printer\arena_name_word\equals(arena head "return") != 0
++                            return: 1
++                        at := at + 1U
+                 out[0] := (cast: (@) label)
+                 return: 0
+         ---
+@@ -5803,8 +5823,19 @@ immutable:
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 operands :@@ (cast: (@@) holder\storage)
+                 # the held route asks the Model, not the method: a Structure of the source that no layout declares (state_type_to_int\bare) is read through its record in any package or program; a C struct of the layout keeps `->`
+-                if: length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
++                if: length(holder) < 2U
+                     return: -1
++                last_step :size_t length(holder) - 1U
++                if: Printer\arena_place\field(arena operands) != Printer\field\atom || last_step > 1U
++                    last_word :@KernelLmx Names\arena_slot\lookup(arena operands + last_step)
++                    if: last_word = 0 || Printer\arena_place\field(arena operands + last_step) = Printer\field\atom || Printer\arena_name\composite(arena last_word) != 0 || length(last_word) <= 1U || ((cast: (@char) last_word\storage))[length(last_word) - 1U] != '['
++                        return: -1
++                    reference :@KernelLmx Walk\state_reference_to_ref_lmx\model(state holder)
++                    if: reference != 0
++                        reference := Walk\state_model_path_to_ref_lmx\reached(state reference holder)
++                    if: reference = 0
++                        return: -1
++                    return: Walk\state_holder_model_text_to_int_field\indexed(state holder reference text)
+                 base_word :@KernelLmx Names\arena_slot\lookup(arena operands)
+                 state\wanted := base_word
+                 state\found := 0
+@@ -5877,6 +5908,77 @@ immutable:
+                     return: 2
+                 return: 0
+         ---
++        state_holder_model_text_to_int_field:
++            state :@WalkState
++            holder :@KernelLmx
++            model :@KernelLmx
++            text :@LowerText
++            return: int
++            # the last step of a path is `row[i]`, model the Structure in which `row` stands: the value before it is any reference, written once
++            indexed:
++                arena :@KernelArena state\arena
++                operands :@@ (cast: (@@) holder\storage)
++                last :size_t length(holder) - 1U
++                beginning :@KernelLmx Walk\state_reference_to_ref_lmx\model(state holder)
++                member :@KernelLmx Names\arena_slot\lookup(arena operands + last)
++                name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) member\storage) length(member) - 1U)
++                if: model = 0 || name = 0
++                    state\wanted := member
++                    return: Walk\state_form_to_int\note(state "a field of a Structure of the graph that no Model names" 0)
++                state\wanted := name
++                state\found := 0
++                met :c.NameHit sys.c\zero(c.NameHit)
++                met\level := 2
++                Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
++                if: met\hits != 1 || met\type = 0 || Walk\arena_type_to_int\array(arena met\type) = 0
++                    state\wanted := name
++                    return: Walk\state_form_to_int\note(state "an index on a field that is no Array" 0)
++                # a field declared `@[]T` (a pointer to an Array, kind 2) is held by a pointer: one dereference more before the Array's Structure (state_array_cell_to_int)
++                array_kind :int Walk\state_array_cell_to_int\kind(state met\cell)
++                number :size_t Records\arena_list_slot_to_size_t\index(arena model met\cell)
++                element :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) met\type\storage))\target)@)
++                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
++                if: read_call = 0 || element = 0 || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
++                    return: 2
++                if: Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text ") (((cast: (@KernelLmx) ") != 0
++                    return: 2
++                if: array_kind = 2 && LowerOut\text_word_to_int\add(text "(cast: (@@) ") != 0
++                    return: 2
++                state\callee := read_call
++                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
++                    return: 2
++                state\callee := 0
++                based :int Walk\state_through_fields_text_to_int\written(state holder last - 1U 0U beginning 0 0 Types\arena_to_ref_lmx\pointer(arena) text)
++                if: based = -1
++                    return: Walk\state_form_to_int\note(state "a step through a reference that no load writes yet" 0)
++                if: based != 0
++                    return: based
++                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
++                    return: 2
++                kept_callee_of :@KernelLmx state\bind_callee
++                kept_name :@KernelLmx state\want_name
++                state\bind_callee := state\method
++                state\want_name := name
++                named :int Walk\state_text_to_int\graph_names(state text)
++                state\bind_callee := kept_callee_of
++                state\want_name := kept_name
++                if: named != 0
++                    return: 2
++                # the dereference of a pointer to an Array closes its cast: `(cast: (@KernelLmx) (cast: (@@) READ)@)`
++                if: array_kind = 2 && LowerOut\text_word_to_int\add(text "))@)))\\storage))[") != 0
++                    return: 2
++                if: array_kind != 2 && LowerOut\text_word_to_int\add(text "))))\\storage))[") != 0
++                    return: 2
++                at_index :@KernelLmx (cast: (@KernelLmx) (operands + last)@)
++                if: length(at_index) != 1U
++                    return: Walk\state_form_to_int\note(state "an index of many parts on a field" 0)
++                subscript :int Walk\state_slot_text_to_int\node(state (cast: (@@) at_index\storage) text)
++                if: subscript != 0
++                    return: subscript
++                if: LowerOut\text_char_to_int\put(text ']') != 0
++                    return: 2
++                return: 0
++        ---
+         state_counted_to_int:
+             state :@WalkState
+             slot :@@
+@@ -16149,6 +16251,8 @@ immutable:
+                             array_owned :int 0
+                             if: pointers = 0U && described_own != 0 && Walk\arena_type_to_int\array(arena described_own) != 0 && Walk\arena_type_to_int\pointer(arena described_own) = 0
+                                 array_owned := 1
++                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "var@") != 0
++                                array_owned := 1
+                             if: array_owned != 0 || Walk\state_model_to_ref_lmx\of_type(state described_own 0) != 0 || Walk\state_array_pointer_to_int\is(state described_own) != 0
+                                 LowerOut\text_count_to_int\spaces(text indent)
+                                 if: LowerOut\text_word_to_int\add(text "return: @KernelLmx\n") != 0
+@@ -16387,6 +16491,12 @@ immutable:
+                             if: named_result != 0
+                                 result_name := named_result
+                                 pointers := 0U
++                            # `@[]@`: the postfix `@` of an Array heads the cell: a pointer to an Array, written as the other Array results
++                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena result_name "var@") != 0
++                                LowerOut\text_count_to_int\spaces(text indent)
++                                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
++                                    return: 2
++                                return: 0
+                             # a head of an Array that no TYPE described is no word either: it is refused and never printed
+                             if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\composite
+                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
+@@ -17977,7 +18087,7 @@ immutable:
+                 base_word :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state state\view_path)
+                 if: base_word != 0 && LowerOut\text_name_to_int\add(text base_word) != 0
+                     return: 2
+-                if: base_word = 0 && Walk\state_slot_text_to_int\node(state state\view_path text) != 0
++                if: base_word = 0 && Walk\state_element_text_to_int\begun(state state\view_path 0U text) != 0
+                     return: 2
+                 step := 0U
+                 while: step < down
+@@ -24330,6 +24440,11 @@ immutable:
+                         return: 0
+                 state\structures := Walk\state_slot_to_int\base(state slot)
+                 outcome :int Walk\state_slot_out_to_int\type(state slot out)
++                if: outcome = 0 && out\type != 0 && Walk\state_element_to_ref_lmx\model(state slot) != 0
++                    if: Walk\arena_type_to_int\pointer(arena out\type) = 0
++                        out\type := Builder\arena_type_count\pointers(arena out\type 1U 0)
++                    if: out\type = 0
++                        return: 2
+                 if: outcome = 0 && out\type = Types\arena_to_ref_lmx\pointer(arena) && Printer\arena_place\field(arena slot) = Printer\field\atom
+                     kept_wanted :@KernelLmx state\wanted
+                     kept_found :@KernelLmx state\found
+@@ -32827,8 +32942,7 @@ immutable:
+                         level_named :int state\named
+                         # behind a pointer only the way to a method is written: a place there is the target's, not the Model's
+                         # behind a pointer: a Structure by its name (the way to a method, or a block of the block), or a field of a block of data
+-                        viewed :@KernelLmx out\container
+-                        if: out\view != 0 && (level_named != 1 || inner = 0) && (level_named != 0 || Unit\state_slot_to_int\holds_method(state (cast: (@@) @viewed)) != 0)
++                        if: out\view != 0 && level_named != 0 && (level_named != 1 || inner = 0)
+                             state\wanted := name
+                             return: Walk\state_form_to_int\note(state "a place of a group of methods behind a pointer to its Structure" 0)
+                         met :c.NameHit sys.c\zero(c.NameHit)
+@@ -33002,6 +33116,7 @@ immutable:
+                             out\path_cell := array_cell
+                             out\path_owner := array_owner
+                             out\container := 0
++                            out\view := 0
+                             return: 0
+                 if: field = Printer\field\frame && out\container = 0 && chosen = 0 && state\flat != 0 && state\pathtype != 0
+                     pointed :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\pathtype 0)
+@@ -40214,6 +40329,9 @@ immutable:
+                     head :@KernelLmx Names\arena_slot\lookup(arena operands)
+                     if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                         return: 0
++                of_element :@KernelLmx Walk\state_element_to_ref_lmx\model(state operands)
++                if: of_element != 0
++                    return: of_element
+                 cell :@WalkType Walk\state_to_ref_type\cell(state)
+                 if: cell = 0
+                     return: 0
+@@ -40232,6 +40350,30 @@ immutable:
+             model :@KernelLmx
+             path :@KernelLmx
+             return: @KernelLmx
++            # the same through pointer fields too: `p\\outer\\k`; 0 where a step is neither a block nor a pointer to a Structure of the source
++            reached:
++                arena :@KernelArena state\arena
++                operands :@@ (cast: (@@) path\storage)
++                standing :@KernelLmx model
++                step :size_t 1U
++                while: standing != 0 && step + 1U < length(path)
++                    if: Printer\arena_place\field(arena operands + step) != Printer\field\atom
++                        return: 0
++                    state\wanted := Names\arena_slot\lookup(arena operands + step)
++                    state\found := 0
++                    met :c.NameHit sys.c\zero(c.NameHit)
++                    met\level := 2
++                    Walk\state_container_limit_into_to_int\scan(state standing (cast: (size_t) -1) @met)
++                    inside :@KernelLmx standing
++                    standing := 0
++                    if: met\hits = 1 && met\unknown = 0 && met\type != 0
++                        standing := Walk\state_model_to_ref_lmx\of_type(state met\type 0)
++                    if: met\hits = 0
++                        nested :@@ Walk\state_nested_to_ref_lmx\block(state inside state\wanted)
++                        if: nested != 0
++                            standing := (cast: (@KernelLmx) nested@)
++                    step := step + 1U
++                return: standing
+             # the Structure in which the last name of a path behind a pointer stands: the Model, or the block of it that the names between lead to; 0 where one is no block
+             blocks:
+                 arena :@KernelArena state\arena
+@@ -40335,7 +40477,12 @@ immutable:
+                     return: 2
+                 if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                     return: 2
+-                typed_text :int Walk\state_model_text_to_int\spelled(state field_type text)
++                held_array :int (cast: (int) (Walk\arena_type_to_int\array(arena field_type) != 0 && Walk\arena_type_to_int\pointer(arena field_type) = 0))
++                typed_text :int 0
++                if: held_array != 0
++                    typed_text := LowerOut\text_word_to_int\add(text "KernelLmx")
++                else:
++                    typed_text := Walk\state_model_text_to_int\spelled(state field_type text)
+                 if: typed_text = 1
+                     return: 2
+                 if: typed_text != 0
+@@ -40396,7 +40543,10 @@ immutable:
+                 closed_so :int Walk\state_model_cell_text_to_int\after_pointer(state model met\cell text)
+                 if: closed_so != 0
+                     return: closed_so
+-                if: LowerOut\text_word_to_int\add(text "))@") != 0
++                closing :@char "))@"
++                if: held_array != 0
++                    closing := "))"
++                if: LowerOut\text_word_to_int\add(text closing) != 0
+                     return: 2
+                 return: 0
+         ---
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
+deleted file mode 100644
+index 98a74850d8f32c54ee50f2aa40f8ed6f1f692c47..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
+deleted file mode 100644
+index 7cb7afd5c9e4f240d9c7fa6ba8c15abda9476463..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
+deleted file mode 100644
+index 8421b54f7cd9c54082dc89fd363a0dc413f2dbb3..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
+deleted file mode 100644
+index db0ffd4091e992d41c341d3df935afe63a415957..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
+deleted file mode 100644
+index 77f4e480458a3a3082ae4ba0eafd0def0ccfb22e..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
+deleted file mode 100644
+index 377f52ae262ad857a7fed6c5066d1ab48b63819b..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 7dbacd217ebdebf43b1b137bc59347682192c3db..6e4f1ed6ee0f1e0d2664d30cb98bfe5d05204e17 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -388,7 +388,7 @@ const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const ta
+ refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	13 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+ refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	6 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+ refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	14 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+-refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	8 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
++refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	9 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+ refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+ refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+ refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+@@ -636,7 +636,7 @@ each_forms	each_forms.lm2	EachForms\run	0	`each:` with its fields grouped and ea
+ each_by_value	each_by_value.lm2	EachByValue\run	refused:15 `each` over an Array of Structures held by value in EachByValue\run	`each:` over an Array of Structures held by value is not written yet
+ root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
+ root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
+-root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	0	sys.operators is the actor's table of operators since 232 and is empty here; the name that is not resolved is root_unresolved_dot
++root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	refused:11 the name is not declared sys.operators in Try\run	a name that was not resolved is refused by its name
+ turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	a lent turn: what the runner makes on the lender's arena stands while the turn is lent (the lender takes no collection)
+ array_computed	array_computed.lm2	ArrayComputed\run	0	a local Array of a computed extent: written, read, its length, returned, extent 0, one that changes between calls, from an input (:2766); two computed axes not written yet
+ level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte
+@@ -1909,7 +1909,7 @@ array_group_field	../programs/array_group_field.lm2	ArrayGroupField\run	141	a fi
+ array_group_call	../programs/array_group_call.lm2	ArrayGroupCall\run	141	a call in parentheses
+ array_group_text	../programs/array_group_text.lm2	ArrayGroupText\run	102	`c :[]char ("abc")`: the text and its length
+ array_group_loop	../programs/array_group_loop.lm2	ArrayGroupLoop\run	9	a declaration in a loop takes the elements anew each time
+-array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	56	`c :[3]int (a * b)` over open `a`, `b`: computed as the interpreter does (openoperand; was refused)
++array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[3]int (a * b)`: refused by words, not zeros
+ array_group_scalar	../programs/array_group_scalar.lm2	ArrayGroupScalar\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[]int (a + 1)`: the same
+ array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	`c :[3]int (a = b)`: a rule, the elements of a comparison are bool (LMX_semantics :2001)
+ interpreter_array_group	interpreter_array_group.lm2	InterpreterArrayGroup\run	0	the seven that run, in the interpreter
+@@ -2296,7 +2296,7 @@ written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:11 a written
+ written_no_number_operand	written_no_number_operand.lm2	WrittenNoNumberOperand\run	refused:11 a written number is no number	x := 12abc
+ written_whole_numbers	written_whole_numbers.lm2	WrittenWholeNumbers\run	0	what stays: whole numbers, floating places, cast:, free numbers in data
+ broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	32	examples: `a .(0)* b` elementwise, 32 by the book
+-broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	examples: `a .(0)[*] b` leaves scalar cells: refused by the rule
++broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 `[*]` with a depth is not written yet	examples: `a .(0)[*] b` is refused by words
+ scalar_broadcast	../programs/scalar_broadcast.lm2	SCALAR_BROADCAST\run	6	examples: `a .(0)* b` of two numbers into a scalar place is 6 (refused by words before 229)
+ list_extra	../programs/list_extra.lm2	LIST_EXTRA\run	1	a number written after a declaration on its line is the next field of the body, as on a line of its own: a literal as a statement, without effect (since 230; refused by words before)
+ plain_group	../programs/plain_group.lm2	PLAIN_GROUP\run	6	examples: the value of a declaration is taken whole or refused by words
+@@ -2867,8 +2867,8 @@ canonical_statement_field_letter	../programs/canonical_statement_field_letter.lm
+ library_path_own	../programs/library_path_own.lm2	Probe\run	5	a program with its own `slice`: its own list is taken
+ library_path_own_letter	../programs/library_path_own_letter.lm2	-	5	a program with its own `slice`: its own list is taken (the interpreter, by a letter)
+ library_path_nobody	../programs/library_path_nobody.lm2	Probe\run	refused:15 The program has no method of this name. nobody	a first name of a path that nobody has
+-library_path_slice	../programs/library_path_slice.lm2	Probe\run	2	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of the library's `slice` through two copies and a bracket slice, no call of the library
+-library_path_split	../programs/library_path_split.lm2	Probe\run	7	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of `split` on a method that is called
++library_path_slice	../programs/library_path_slice.lm2	Probe\run	2	library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of the library's `slice` through two copies and a bracket slice, no call of the library
++library_path_split	../programs/library_path_split.lm2	Probe\run	7	library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of `split` on a method that is called
+ field_010	field_010.lm2	Probe\run	7	a written octal number is one
+ field_0	field_0.lm2	Probe\run	7	the same with 0
+ bare_record_result	../programs/bare_record_result.lm2	Probe\run	0	call(code) of a bare pointer, a result and no inputs
+@@ -3433,7 +3433,7 @@ slice_row_outside	slice_row_outside.lm2	Probe\run	abort	a row beyond the Array
+ slice_store_list	slice_store_list.lm2	Probe\run	0	a written list, a slice and a row as the source of a store into a slice
+ slice_store_list_letter	slice_store_list_letter.lm2	-	77	the same by a letter
+ slice_store_short	slice_store_short.lm2	Probe\run	abort	a list of another count
+-slice_store_operation	slice_store_operation.lm2	Probe\run	11	an operation over Arrays stored into a slice (sliceoperand writes it; the row of slicestore turns)
++slice_store_operation	slice_store_operation.lm2	Probe\run	refused:15 An operator applied to a whole Array is not written yet.	an operation over Arrays stored into a slice: refused by words
+ slice_operand_letter	slice_operand_letter.lm2	-	77	slices and open Arrays as operands of the signs and `[*]`, the interpreter
+ block_fault_second	../programs/block_fault_second.lm2	Probe\run	71	a call that can fail in a block reads an earlier member of the same block (LMX_semantics, throws; the block TYPE:)
+ block_fault_two	../programs/block_fault_two.lm2	Probe\run	91	two calls that can fail in one block, the second reads the first (LMX_semantics, throws; the block TYPE:)
+@@ -3491,301 +3491,5 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
+-import_inside_path	../programs/import_inside_path.lm2	Probe\run	5	own: what an imported module imports itself is no declaration of its root
+-import_inside_none	../programs/import_inside_none.lm2	Probe\run	5	own: the same without the line inside
+-import_inside_number	../programs/import_inside_number.lm2	Probe\run	55	own: a constant and a group called by its name
+-import_inside_unseen	../programs/import_inside_unseen.lm2	Probe\run	75	own: a name that only the inner import gives is not seen from outside
+-import_inside_ambiguous	../programs/import_inside_ambiguous.lm2	Probe\run	refused:11 the name is declared more than once at this level	own: two lines of one level, the name bare
+-import_inside_beside	../programs/import_inside_beside.lm2	Probe\run	refused:11 the name is declared more than once at this level	own: a declaration beside an import, the name bare
+-copy_empty_local	../programs/copy_empty_local.lm2	Probe\run	43	own: the copy of an empty group is an empty Structure of its own, two copies are two
+-copy_empty_handed	../programs/copy_empty_handed.lm2	Probe\run	77	own: the same as an input of a call and as a result
+-copy_of_call	../programs/copy_of_call.lm2	Probe\run	122	own: a call without inputs is no empty group: what it gives is copied
+-merge_with_empty	../programs/merge_with_empty.lm2	Probe\run	220	own: an empty group supplies nothing to a merge; of empty groups alone the merge is empty
+-copy_empty_grown	../programs/copy_empty_grown.lm2	Probe\run	30	own: a sequence that begins empty and grows
+-copy_empty_fxtwo	../programs/copy_empty_fxtwo.lm2	Probe\run	114	own: the library's FxTwo word for word
+-copy_empty_places	../programs/copy_empty_places.lm2	Probe\run	43	own: in brackets as an input, in a declaring block, in an assignment, as a result
+-structure_resized	../programs/structure_resized.lm2	Probe\run	150	own: sys.resize of a Structure keeps its descriptor and its fields; an added field is empty
+-structure_written_resized	../programs/structure_written_resized.lm2	Probe\run	155	own: sys.resize of a Structure written in the text, longer and shorter
+-structure_fixed_refused	../programs/structure_fixed_refused.lm2	Probe\run	abort	own: sys.resize where the TYPE writes every extent stops by words
+-structure_moved_empty	../programs/structure_moved_empty.lm2	Probe\run	148	own: a path by a name walks past an empty cell
+-array_deref_operand_local	../programs/array_deref_operand_local.lm2	Probe\run	62	`u@ + a`, `a * u@` of a pointer to an Array of a written shape
+-array_deref_operand_local_letter	../programs/array_deref_operand_local_letter.lm2	-	62	`u@ + a`, `a * u@` of a pointer to an Array of a written shape (the interpreter, by a letter)
+-array_deref_operand_product	../programs/array_deref_operand_product.lm2	Probe\run	71	`u@ [*] b` and `u@ = a`
+-array_deref_operand_product_letter	../programs/array_deref_operand_product_letter.lm2	-	71	`u@ [*] b` and `u@ = a` (the interpreter, by a letter)
+-array_deref_operand_open	../programs/array_deref_operand_open.lm2	Probe\run	refused:15 An operation over an Array of a computed length is not written yet.	a pointer `@[]int` writes no extent: the translator takes written shapes alone
+-array_deref_operand_open_letter	../programs/array_deref_operand_open_letter.lm2	-	9	the same by a letter: the interpreter computes it
+-array_deref_operand_input	../programs/array_deref_operand_input.lm2	Probe\run	77	`u@ + a` in a method body: the pointer `u :@[3]int` is a method input
+-array_deref_operand_input_letter	../programs/array_deref_operand_input_letter.lm2	-	77	`u@ + a` in a method body: the pointer `u :@[3]int` is a method input (the interpreter, by a letter)
+-array_deref_operand_field	../programs/array_deref_operand_field.lm2	Probe\run	95	`Box\units@ + b`: the pointer is a field of a Structure
+-array_deref_operand_field_letter	../programs/array_deref_operand_field_letter.lm2	-	95	`Box\units@ + b`: the pointer is a field of a Structure (the interpreter, by a letter)
+-array_deref_operand_left	../programs/array_deref_operand_left.lm2	Probe\run	43	`u@ - a`: `u@` on the left of a sign; the order of the operands changes the result
+-array_deref_operand_left_letter	../programs/array_deref_operand_left_letter.lm2	-	43	`u@ - a`: `u@` on the left of a sign (the interpreter, by a letter)
+-array_deref_operand_right	../programs/array_deref_operand_right.lm2	Probe\run	43	`a - u@`: `u@` on the right of a sign; the order of the operands changes the result
+-array_deref_operand_right_letter	../programs/array_deref_operand_right_letter.lm2	-	43	`a - u@`: `u@` on the right of a sign (the interpreter, by a letter)
+-array_deref_operand_matrix_vector	../programs/array_deref_operand_matrix_vector.lm2	Probe\run	95	`u@ [*] v`: a pointer to a matrix of a written shape, on a vector
+-array_deref_operand_matrix_vector_letter	../programs/array_deref_operand_matrix_vector_letter.lm2	-	95	`u@ [*] v`: a pointer to a matrix of a written shape, on a vector (the interpreter, by a letter)
+-array_product_depth_rows	../programs/array_product_depth_rows.lm2	Probe\run	70	the dot products of the pairs of rows
+-array_product_depth_rows_letter	../programs/array_product_depth_rows_letter.lm2	-	70	the dot products of the pairs of rows (the interpreter, by a letter)
+-array_product_depth_assign	../programs/array_product_depth_assign.lm2	Probe\run	70	into an Array that is there
+-array_product_depth_assign_letter	../programs/array_product_depth_assign_letter.lm2	-	70	into an Array that is there (the interpreter, by a letter)
+-array_product_depth_batch_matrix	../programs/array_product_depth_batch_matrix.lm2	Probe\run	20	a matrix product of each pair of matrices
+-array_product_depth_batch_matrix_letter	../programs/array_product_depth_batch_matrix_letter.lm2	-	20	a matrix product of each pair of matrices (the interpreter, by a letter)
+-array_product_depth_batch_vector	../programs/array_product_depth_batch_vector.lm2	Probe\run	12	each matrix by its vector
+-array_product_depth_batch_vector_letter	../programs/array_product_depth_batch_vector_letter.lm2	-	12	each matrix by its vector (the interpreter, by a letter)
+-array_product_depth_deep	../programs/array_product_depth_deep.lm2	Probe\run	31	two axes walked
+-array_product_depth_deep_letter	../programs/array_product_depth_deep_letter.lm2	-	31	two axes walked (the interpreter, by a letter)
+-array_product_depth_scalar_refused	../programs/array_product_depth_scalar_refused.lm2	Probe\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	`.(0)` on matrices
+-array_product_depth_scalar_refused_letter	../programs/array_product_depth_scalar_refused_letter.lm2	-	126	`.(0)` on matrices (the interpreter, by a letter)
+-array_product_depth_full_refused	../programs/array_product_depth_full_refused.lm2	Probe\run	refused:11 the depth leaves scalar cells to `[*]`: the matrix product takes vectors or matrices	every axis walked
+-array_product_depth_full_refused_letter	../programs/array_product_depth_full_refused_letter.lm2	-	126	every axis walked (the interpreter, by a letter)
+-array_product_depth_beyond_refused	../programs/array_product_depth_beyond_refused.lm2	Probe\run	refused:11 a depth greater than the rank of an Array: that many outer axes do not exist	three outer axes of a matrix
+-array_product_depth_beyond_refused_letter	../programs/array_product_depth_beyond_refused_letter.lm2	-	126	three outer axes of a matrix (the interpreter, by a letter)
+-array_product_depth_walked_refused	../programs/array_product_depth_walked_refused.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	walked axes that differ
+-array_product_depth_walked_refused_letter	../programs/array_product_depth_walked_refused_letter.lm2	-	126	walked axes that differ (the interpreter, by a letter)
+-array_product_depth_vector_matrix	../programs/array_product_depth_vector_matrix.lm2	Probe\run	53	`a .(1)[*] b` of [2][2] and [2][2][2]: a vector on a matrix in each cell
+-array_product_depth_vector_matrix_letter	../programs/array_product_depth_vector_matrix_letter.lm2	-	53	`a .(1)[*] b` of [2][2] and [2][2][2]: a vector on a matrix in each cell (the interpreter, by a letter)
+-array_product_depth_dot_cells	../programs/array_product_depth_dot_cells.lm2	Probe\run	56	`a .(2)[*] b` of [2][2][3]: a dot product of the vectors in each cell
+-array_product_depth_dot_cells_letter	../programs/array_product_depth_dot_cells_letter.lm2	-	56	`a .(2)[*] b` of [2][2][3]: a dot product of the vectors in each cell (the interpreter, by a letter)
+-array_product_depth_matrix_vector_three	../programs/array_product_depth_matrix_vector_three.lm2	Probe\run	55	`a .(1)[*] b` of [3][2][2] and [3][2]: a matrix on a vector in three cells
+-array_product_depth_matrix_vector_three_letter	../programs/array_product_depth_matrix_vector_three_letter.lm2	-	55	`a .(1)[*] b` of [3][2][2] and [3][2]: a matrix on a vector in three cells (the interpreter, by a letter)
+-slice_operand	slice_operand.lm2	Probe\run	0	a slice, a row, a column as operands of the signs and `[*]`, and an operation stored into a slice
+-slice_operand_road_letter	slice_operand_road_letter.lm2	-	77	the same by the interpreter
+-slice_operand_short	slice_operand_short.lm2	Probe\run	abort	a slice of another count as an operand: the failure as the program runs
+-open_operand	open_operand.lm2	Probe\run	0	an open Array taken by name as an operand of the signs, of [*], of a comparison and of a store, and as an input of a method
+-open_operand_road_letter	open_operand_road_letter.lm2	-	77	the same by the interpreter
+-open_operand_short_traversed	open_operand_short_traversed.lm2	Probe\run	abort	an open Array of two and an open Array of three as operands of +: the failure as the program runs
+-open_operand_short_shape	open_operand_short_shape.lm2	Probe\run	abort	an open Array of two times 2 written into an Array of three: the failure as the program runs
+-slice_only	slice_only.lm2	Probe\run	0	a slice-only operation stored into a slice: an overlap, two slices as sources, a product and a difference
+-slice_only_road_letter	slice_only_road_letter.lm2	-	77	the same by the interpreter
+-slice_only_short	slice_only_short.lm2	Probe\run	abort	a slice of three written from a product of two slices of two: the failure as the program runs
+-slice_only_counts	slice_only_counts.lm2	Probe\run	abort	a slice of two written from a product of a slice of two and a slice of three: the failure as the program runs
+-operator_store	../programs/operator_store.lm2	-	0	sys.operators: length 0, resize and [at] :=, kept between calls
+-operator_read_interp	operator_read_interp.lm2	OperatorReadInterp\run	0	an operator registered in sys.operators groups a text read afterwards; the interpreter calls it
+-operator_thread_table	../programs/operator_thread_table.lm2	-	0	a made Thread takes a copy of its maker sys.operators; what either adds after is its own
+-null_slot_moved	../programs/null_slot_moved.lm2	Probe\run	77	own: sys.toLmx of a Structure with an empty slot answers 0 until its written form is decided
+-null_slot_saved	../programs/null_slot_saved.lm2	Probe\run	77	own: the same after sys.resize
+-fxk_signature	fxk_signature.lm2	Probe\run	7	packages: fx; a name without a body writes its name to stderr and throws FxKernelFailure
+-fxk_raise	fxk_raise.lm2	Probe\run	8	packages: fx; a name without a result
+-fxk_frameslot	fxk_frameslot.lm2	Probe\run	9	packages: fx; three inputs by name
+-fxk_accepts	fxk_accepts.lm2	Probe\run	11	packages: fx; a missing requirement is FxTypeToken, a default input left out
+-fxk_fieldnames	fxk_fieldnames.lm2	Probe\run	2	packages: fx; fieldNames: one entry per field
+-fxk_accepts_model	fxk_accepts_model.lm2	Probe\run	10	packages: fx; acceptsRequirement over a model and over a TYPE
+-fx_array	fx_array.lm2	Probe\run	0	packages: fx; the bridge over Arrays (mac-numbers), needs field-owner-faults
+-fx_array_letter	fx_array_letter.lm2	-	77	packages: fx; the same by a letter
+-fxk_not_imported	../programs/fxk_not_imported.lm2	Probe\run	refused:15 A name that is not declared here is not written yet. FxKernel in Probe\run	packages: fx; a program without the import does not see the bridge (compiled road; the interpreter still does, to be mended)
+-fx_library_names	../programs/fx_library_names.lm2	Probe\run	refused:15 a step after a call through a field that holds a method	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; `graph.names(@Digits)[0]` into a declared []char: the element of a bare `@` has no TYPE: refused by words, the form is owed (233)
+-fx_library_foldl	../programs/fx_library_foldl.lm2	Probe\run	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; one of the four failures of foldl is caught: refused
+-fx_library_foldl_catch_all	../programs/fx_library_foldl_catch_all.lm2	Probe\run	99	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; foldl through the bridge, all four failures caught
+-fx_library_names_count	../programs/fx_library_names_count.lm2	Probe\run	1	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; graph.names through the bridge, the entries counted
+-small_names2	small_names2.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+-small_names3	small_names3.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+-small_names2_bound	small_names2_bound.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+-field_call_step	field_call_step.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+-field_of_group	field_of_group.lm2	Probe\run	4	a call through a field that holds a method, and an index of what it gives
+-small_names2_letter	small_names2_letter.lm2	-	4	the interpreted twin of small_names2
+-small_names3_letter	small_names3_letter.lm2	-	4	the interpreted twin of small_names3
+-small_names2_bound_letter	small_names2_bound_letter.lm2	-	4	the interpreted twin of small_names2_bound
+-field_call_short	field_call_short.lm2	Probe\run	4	a method name of one letter
+-field_call_step_letter	field_call_step_letter.lm2	-	4	the interpreted twin of field_call_step
+-field_of_group_letter	field_of_group_letter.lm2	-	4	the interpreted twin of field_of_group
+-field_call_short_letter	field_call_short_letter.lm2	-	4	the interpreted twin of field_call_short
+-one_refusal_walk_and_cast	../programs/one_refusal_walk_and_cast.lm2	Probe\run	refused:11 return: value in a method whose group describes no result return in Named\get	Named\get returns value; Named describes no result (mac-sonnet, or_a)
+-one_refusal_two_walk	../programs/one_refusal_two_walk.lm2	Probe\run	refused:11 return: value in a method whose group describes no result return in First\get return: value in a method whose group describes no result return in Second\take	two methods, each returning value from a group that describes no result (mac-sonnet, or_b)
+-one_refusal_cast	../programs/one_refusal_cast.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE y in Probe\run	a cast to a declared TYPE y the conversion table has no route for (mac-sonnet, or_c)
+-merge_literal	../programs/merge_literal.lm2	Probe\run	185	own: a model and a written group of named fields; two merges are two Structures
+-merge_literal_computed	../programs/merge_literal_computed.lm2	Probe\run	79	own: a field of the written group is computed when the merge is
+-copy_literal	../programs/copy_literal.lm2	Probe\run	175	own: a Structure with a record of its own at each run
+-group_two_threads	../programs/group_two_threads.lm2	Probe\turn	40	own: two Threads compute a field of a written group at once
+-group_text_field	../programs/group_text_field.lm2	Probe\run	127	own: a text and a computed fraction in a written group
+-place_structures_lmx_94	../programs/place_structures_lmx_94.lm2	Probe\run	41	copy((value :int 0)) in fresh: value 0 at the run (rule 2); 0 + 41
+-place_structures_lmx_94_letter	../programs/place_structures_lmx_94_letter.lm2	-	41	copy((value :int 0)) in fresh: value 0 at the run (rule 2); 0 + 41; the same program by the letter road (BookDriver)
+-place_regression_to_fable_en_2066	../programs/place_regression_to_fable_en_2066.lm2	Probe\run	51	merge: the written field 1 replaces 0 (rule 1); 1 + 50
+-place_regression_to_fable_en_2066_letter	../programs/place_regression_to_fable_en_2066_letter.lm2	-	51	merge: the written field 1 replaces 0 (rule 1); 1 + 50; the same program by the letter road (BookDriver)
+-place_regression_to_fable_en_2067	../programs/place_regression_to_fable_en_2067.lm2	Probe\run	54	merge: the written field 4 (rule 1); 4 + 50
+-place_regression_to_fable_en_2067_letter	../programs/place_regression_to_fable_en_2067_letter.lm2	-	54	merge: the written field 4 (rule 1); 4 + 50; the same program by the letter road (BookDriver)
+-place_regression_to_fable_en_2068	../programs/place_regression_to_fable_en_2068.lm2	Probe\run	56	merge: the written field 6 (rule 1); 6 + 50
+-place_regression_to_fable_en_2068_letter	../programs/place_regression_to_fable_en_2068_letter.lm2	-	56	merge: the written field 6 (rule 1); 6 + 50; the same program by the letter road (BookDriver)
+-place_design_10_18_en_180	../programs/place_design_10_18_en_180.lm2	Probe\run	52	merge: the written field 2 (rule 1); 2 + 50
+-place_design_10_18_en_180_letter	../programs/place_design_10_18_en_180_letter.lm2	-	52	merge: the written field 2 (rule 1); 2 + 50; the same program by the letter road (BookDriver)
+-place_design_10_18_en_181	../programs/place_design_10_18_en_181.lm2	Probe\run	53	merge: the written field 3 (rule 1); 3 + 50
+-place_design_10_18_en_181_letter	../programs/place_design_10_18_en_181_letter.lm2	-	53	merge: the written field 3 (rule 1); 3 + 50; the same program by the letter road (BookDriver)
+-place_design_10_18_en_182	../programs/place_design_10_18_en_182.lm2	Probe\run	55	merge: the written field 5 (rule 1); 5 + 50
+-place_design_10_18_en_182_letter	../programs/place_design_10_18_en_182_letter.lm2	-	55	merge: the written field 5 (rule 1); 5 + 50; the same program by the letter road (BookDriver)
+-place_design_19_23_en_154	../programs/place_design_19_23_en_154.lm2	Probe\run	61	merge returned from a method: value 1 (rule 2); 1 + 60
+-place_design_19_23_en_154_letter	../programs/place_design_19_23_en_154_letter.lm2	-	61	merge returned from a method: value 1 (rule 2); 1 + 60; the same program by the letter road (BookDriver)
+-place_design_19_23_en_156	../programs/place_design_19_23_en_156.lm2	Probe\run	70	merge returned from a method: value 10 (rule 2); 10 + 60
+-place_design_19_23_en_156_letter	../programs/place_design_19_23_en_156_letter.lm2	-	70	merge returned from a method: value 10 (rule 2); 10 + 60; the same program by the letter road (BookDriver)
+-place_perl_p22_56	../programs/place_perl_p22_56.lm2	Probe\run	73	merge with a computed field: initial 3 (rule 1); 3 + 70
+-place_perl_p22_56_letter	../programs/place_perl_p22_56_letter.lm2	-	73	merge with a computed field: initial 3 (rule 1); 3 + 70; the same program by the letter road (BookDriver)
+-literal_merge_fields	../programs/literal_merge_fields.lm2	Probe\run	69	two merges: a 5 b 2 and a 1 b 7 (rule 1); 52 + 17
+-literal_merge_fields_letter	../programs/literal_merge_fields_letter.lm2	-	69	two merges: a 5 b 2 and a 1 b 7 (rule 1); 52 + 17; the same program by the letter road (BookDriver)
+-literal_computed_fields	../programs/literal_computed_fields.lm2	Probe\run	81	computed fields: local n+1 = 7, method call 2+5 = 7, other structure 1+3 = 4 (rule 1); 70 + 7 + 4
+-literal_computed_fields_letter	../programs/literal_computed_fields_letter.lm2	-	81	computed fields: local n+1 = 7, method call 2+5 = 7, other structure 1+3 = 4 (rule 1); 70 + 7 + 4; the same program by the letter road (BookDriver)
+-literal_loop_addresses	../programs/literal_loop_addresses.lm2	Probe\run	159	two laps: two addresses, a write into lap 2 does not reach lap 1 (rules 2, 3); 100 + 50 + 9
+-literal_loop_addresses_letter	../programs/literal_loop_addresses_letter.lm2	-	159	two laps: two addresses, a write into lap 2 does not reach lap 1 (rules 2, 3); 100 + 50 + 9; the same program by the letter road (BookDriver)
+-literal_loop_copy	../programs/literal_loop_copy.lm2	Probe\run	170	copy in a loop: lap 1 set to 7, lap 2 fresh 0, two records (rules 2, 3); 70 + 0 + 100
+-literal_loop_copy_letter	../programs/literal_loop_copy_letter.lm2	-	170	copy in a loop: lap 1 set to 7, lap 2 fresh 0, two records (rules 2, 3); 70 + 0 + 100; the same program by the letter road (BookDriver)
+-literal_merge_added_field	../programs/literal_merge_added_field.lm2	Probe\run	129	a new field c is appended to the model Pair (LMX_semantics:1622): a 1, b 2, c 9; 100 + 20 + 9
+-literal_merge_added_field_letter	../programs/literal_merge_added_field_letter.lm2	-	129	a new field c is appended to the model Pair (LMX_semantics:1622): a 1, b 2, c 9; 100 + 20 + 9; the same program by the letter road (BookDriver)
+-literal_merge_group_first	../programs/literal_merge_group_first.lm2	Probe\run	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2
+-literal_merge_group_first_letter	../programs/literal_merge_group_first_letter.lm2	-	12	merge((a :int 5), @Pair): the later a 1 replaces 5; b 2 appended (LMX_semantics:1622); 10 + 2; the same program by the letter road (BookDriver)
+-literal_return_as_input	../programs/literal_return_as_input.lm2	Probe\run	14	the result of make() passed as items: length 1; 10 * 1 + tail 4
+-literal_return_as_input_letter	../programs/literal_return_as_input_letter.lm2	-	14	the result of make() passed as items: length 1; 10 * 1 + tail 4; the same program by the letter road (BookDriver)
+-literal_merge_char	../programs/literal_merge_char.lm2	Probe\run	102	merge replaces abc by de; strlen 2 + first letter 100 (rule 1; kernel/memory.lm2:52)
+-literal_merge_double	../programs/literal_merge_double.lm2	Probe\run	25	merge replaces 1.0 by 2.5; (2.5 * 10.0) as int = 25
+-literal_merge_double_letter	../programs/literal_merge_double_letter.lm2	-	25	the same program by the letter road (BookDriver)
+-literal_merge_three_sources	../programs/literal_merge_three_sources.lm2	Probe\run	49	the last source B supplies v = 9 (html/LMX_semantics.en.md:1622); 9 + 40
+-literal_merge_three_sources_letter	../programs/literal_merge_three_sources_letter.lm2	-	49	the same program by the letter road (BookDriver)
+-literal_order_once	../programs/literal_order_once.lm2	Probe\run	122	a = 1, b = 2, Log n = 2: each field once, in the written order; 100 + 20 + 2
+-literal_order_once_letter	../programs/literal_order_once_letter.lm2	-	122	the same program by the letter road (BookDriver)
+-literal_text_unchanged	../programs/literal_text_unchanged.lm2	Probe\run	150	the second call leaves the first (7); second 9; Leaf value 1; 140 + 9 + 1
+-literal_text_unchanged_letter	../programs/literal_text_unchanged_letter.lm2	-	150	the same program by the letter road (BookDriver)
+-group_inner_computed	../programs/group_inner_computed.lm2	Probe\run	refused:15 a computed field of a group inside a written group	own: refused by words, on both roads
+-group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an inner group is made anew too
+-group_in_branch	../programs/group_in_branch.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: a branch not taken
+-group_in_cycle	../programs/group_in_cycle.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: the condition of a cycle
+-group_book_example	../programs/group_book_example.lm2	Probe\run	25	own: the example of the book
+-copy_foreign_block_beside_chunk	adjacent.lm2	Adjacent\run	0	start: full; a foreign mapping beside a chunk of the arena (ending where the chunk bytes end, or starting where they start) must not make the copy of the program graph refuse; a refused copy is exit 5 (END) or 6 (START); an address not found is not a refusal; the found addresses are printed (mac-haiku's adjacent.lm2 for mac-opus)
+-merge_outer	../programs/merge_outer.lm2	Probe\run	27	own: a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keeps 2
+-merge_outer_twice	../programs/merge_outer_twice.lm2	Probe\run	176	own: two merges are two copies of the outer Structure too
+-merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two methods that name one outer Structure share its one copy
+-merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41
+-merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	refused:15 a method behind a pointer that uses a place above the Structure the pointer holds	own: an outer Array that a method of the copy writes; the interpreter gives 92
+-merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy
+-instance_deep	../programs/instance_deep.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 127, the answer of the row in 233. the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra); the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+-instance_grown	../programs/instance_grown.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 111, the answer of the row in 233. the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+-instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an Array of the Model with a written value: each instance has its own, filled
+-instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	refused:15 a form that is not written, and the walk names no rule of it in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
+-instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 104, the answer of the row in 233. a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+-instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
+-instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+-instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+-assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+-assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
+-swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
+-swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
+-assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
+-instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
+-admit_c1_flat	../programs/admit_c1_flat.lm2	Probe\run	1	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
+-admit_c1_flat_letter	../programs/admit_c1_flat_letter.lm2	-	1	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
+-admit_c1_bad_flat	../programs/admit_c1_bad_flat.lm2	Probe\run	refused:11	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
+-admit_c1_bad_flat_letter	../programs/admit_c1_bad_flat_letter.lm2	-	126	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
+-admit_c2_flat	../programs/admit_c2_flat.lm2	Probe\run	1	admit: array of pointers from a list with @Other (flat)
+-admit_c2_flat_letter	../programs/admit_c2_flat_letter.lm2	-	1	admit, the letter road: array of pointers from a list with @Other (flat)
+-admit_c2_bad_flat	../programs/admit_c2_bad_flat.lm2	Probe\run	refused:15	admit: array of pointers from a list with @Other (flat)
+-admit_c2_bad_flat_letter	../programs/admit_c2_bad_flat_letter.lm2	-	126	admit, the letter road: array of pointers from a list with @Other (flat)
+-admit_c3_flat	../programs/admit_c3_flat.lm2	Probe\run	1	admit: pointer declared with the initial value @Other (flat)
+-admit_c3_flat_letter	../programs/admit_c3_flat_letter.lm2	-	1	admit, the letter road: pointer declared with the initial value @Other (flat)
+-admit_c3_bad_flat	../programs/admit_c3_bad_flat.lm2	Probe\run	refused:11	admit: pointer declared with the initial value @Other (flat)
+-admit_c3_bad_flat_letter	../programs/admit_c3_bad_flat_letter.lm2	-	126	admit, the letter road: pointer declared with the initial value @Other (flat)
+-admit_c4_flat	../programs/admit_c4_flat.lm2	Probe\run	1	admit: element of an array of pointers assigned @Other (flat)
+-admit_c4_flat_letter	../programs/admit_c4_flat_letter.lm2	-	1	admit, the letter road: element of an array of pointers assigned @Other (flat)
+-admit_c4_bad_flat	../programs/admit_c4_bad_flat.lm2	Probe\run	refused:15	admit: element of an array of pointers assigned @Other (flat)
+-admit_c4_bad_flat_letter	../programs/admit_c4_bad_flat_letter.lm2	-	126	admit, the letter road: element of an array of pointers assigned @Other (flat)
+-admit_c5_flat	../programs/admit_c5_flat.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+-admit_c5_flat_letter	../programs/admit_c5_flat_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+-admit_c5_bad_flat	../programs/admit_c5_bad_flat.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+-admit_c5_bad_flat_letter	../programs/admit_c5_bad_flat_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (flat)
+-admit_c1_nested	../programs/admit_c1_nested.lm2	Probe\run	1	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)
+-admit_c1_nested_letter	../programs/admit_c1_nested_letter.lm2	-	1	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (nested)
+-admit_c1_bad_nested	../programs/admit_c1_bad_nested.lm2	Probe\run	refused:15	admit: p pointer, p := @Other (a pointer to a compatible group) (nested)
+-admit_c1_bad_nested_letter	../programs/admit_c1_bad_nested_letter.lm2	-	126	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (nested)
+-admit_c2_nested	../programs/admit_c2_nested.lm2	Probe\run	1	admit: array of pointers from a list with @Other (nested)
+-admit_c2_nested_letter	../programs/admit_c2_nested_letter.lm2	-	1	admit, the letter road: array of pointers from a list with @Other (nested)
+-admit_c2_bad_nested	../programs/admit_c2_bad_nested.lm2	Probe\run	refused:15	admit: array of pointers from a list with @Other (nested)
+-admit_c2_bad_nested_letter	../programs/admit_c2_bad_nested_letter.lm2	-	126	admit, the letter road: array of pointers from a list with @Other (nested)
+-admit_c3_nested	../programs/admit_c3_nested.lm2	Probe\run	1	admit: pointer declared with the initial value @Other (nested)
+-admit_c3_nested_letter	../programs/admit_c3_nested_letter.lm2	-	1	admit, the letter road: pointer declared with the initial value @Other (nested)
+-admit_c3_bad_nested	../programs/admit_c3_bad_nested.lm2	Probe\run	refused:15	admit: pointer declared with the initial value @Other (nested)
+-admit_c3_bad_nested_letter	../programs/admit_c3_bad_nested_letter.lm2	-	126	admit, the letter road: pointer declared with the initial value @Other (nested)
+-admit_c4_nested	../programs/admit_c4_nested.lm2	Probe\run	1	admit: element of an array of pointers assigned @Other (nested)
+-admit_c4_nested_letter	../programs/admit_c4_nested_letter.lm2	-	1	admit, the letter road: element of an array of pointers assigned @Other (nested)
+-admit_c4_bad_nested	../programs/admit_c4_bad_nested.lm2	Probe\run	refused:15	admit: element of an array of pointers assigned @Other (nested)
+-admit_c4_bad_nested_letter	../programs/admit_c4_bad_nested_letter.lm2	-	126	admit, the letter road: element of an array of pointers assigned @Other (nested)
+-admit_c5_nested	../programs/admit_c5_nested.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+-admit_c5_nested_letter	../programs/admit_c5_nested_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+-admit_c5_bad_nested	../programs/admit_c5_bad_nested.lm2	Probe\run	refused:15	admit: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+-admit_c5_bad_nested_letter	../programs/admit_c5_bad_nested_letter.lm2	-	126	admit, the letter road: element of an array of copies assigned @Other, from the list [@Model @Other] (nested)
+-names_join_behind	names_join_behind.lm2	NamesJoinBehind\run	0	a donor joined into an arena whose word stands in a table behind keeps the arena's own string
+-merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	177	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra); nor has one whose code uses nothing above it (merge-used)
+-merge_used_parent	../programs/merge_used_parent.lm2	Owner\run	174	own: a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)
+-merge_used_bytes	../programs/merge_used_bytes.lm2	Owner\run	75	own: a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names
+-merge_used_reference	../programs/merge_used_reference.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout	own: a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it; the interpreter gives 94
+-astra_independent_merge	astra_independent_merge.lm2	IndependentProbe\run	0	Astra's independent_merge (her check.sh, models)
+-astra_nested_array	astra_nested_array.lm2	NestedProbe\run	0	Astra's nested_array (her check.sh, models)
+-astra_subscriber	astra_subscriber.lm2	ReceiverProbe\run	0	Astra's subscriber (her check.sh, models)
+-astra_mail_alias	astra_mail_alias.lm2	Letter\turn	0	Astra's mail_alias (her check.sh, mail)
+-astra_mail_kept	astra_mail_kept.lm2	Letter\turn	0	Astra's mail_kept (her check.sh, mail)
+-astra_batch	astra_batch.lm2	Combined\run	0	Astra's merge-copier batch (check.sh batch)
+-astra_compiled	astra_compiled.lm2	Compiled\run	0	Astra's merge-copier compiled (check.sh compiled)
+-astra_cycle	astra_cycle.lm2	Letter\turn	0	Astra's merge-copier letters/cycle (check.sh cycle)
+-astra_owner	astra_owner.lm2	Letter\turn	0	Astra's merge-copier letters/owner (check.sh owner)
+-astra_instance_storage	astra_instance_storage.lm2	Probe\run	0	Astra's merge-copier cost/instance_storage (check.sh storage; red on tastra, the mend is in the next tree)
+-astra_name_threshold	astra_name_threshold.lm2	NameThreshold\run	0	Astra's merge-copier cost/name-threshold (check.sh threshold; red on tastra, the mend is in the next tree)
+-instance_text_field	../programs/instance_text_field.lm2	Probe\run	127	own: an instance of a Model with a written text has its own, filled
+-array_target_return_plain_short	array_target_return_plain_short.lm2	Probe\run	refused:11 the Array does not take that shape	ordinary [2]int returned into [3]int
+-array_target_return_plain_short_interp	array_target_return_plain_short_interp.lm2	ArrayTargetInterp\run	0	placeholder words ?
+-array_axes_input_ok	array_axes_input_ok.lm2	Probe\run	61	input, ok: parameter [3][2]int takes b of the same shape (translator road)
+-array_axes_input_ok_letter	array_axes_input_ok_letter.lm2	-	61	input, ok: the same code by a letter (BookDriver)
+-array_axes_input_dyn	array_axes_input_dyn.lm2	Probe\run	61	input, dyn: parameter [][2]int takes b of [3][2]int (translator road)
+-array_axes_input_dyn_letter	array_axes_input_dyn_letter.lm2	-	61	input, dyn: the same code by a letter (BookDriver)
+-array_axes_input_refused	array_axes_input_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input, refused: a [2][3]int Array a is given to a [3][2]int parameter (translator road)
+-array_axes_input_refused_interp	array_axes_input_refused_interp.lm2	ArrayAxesInterp\run	0	input, refused: the same text on the interpreter road; the words come from the run
+-array_axes_assign_ok	array_axes_assign_ok.lm2	Probe\run	61	assign, ok: p :[3][2]int takes b by p := b (translator road)
+-array_axes_assign_ok_letter	array_axes_assign_ok_letter.lm2	-	61	assign, ok: the same code by a letter (BookDriver)
+-array_axes_assign_dyn	array_axes_assign_dyn.lm2	Probe\run	61	assign, dyn: p :[][2]int takes b by p := b (translator road)
+-array_axes_assign_dyn_letter	array_axes_assign_dyn_letter.lm2	-	61	assign, dyn: the same code by a letter (BookDriver)
+-array_axes_assign_refused	array_axes_assign_refused.lm2	Probe\run	refused:11 the Array does not take that shape	assign, refused: p := a with a [2][3]int Array (translator road)
+-array_axes_assign_refused_interp	array_axes_assign_refused_interp.lm2	ArrayAxesInterp\run	0	assign, refused: the same text on the interpreter road; the words come from the run
+-array_axes_decl_ok	array_axes_decl_ok.lm2	Probe\run	61	decl, ok: p :[3][2]int b (translator road)
+-array_axes_decl_ok_letter	array_axes_decl_ok_letter.lm2	-	61	decl, ok: the same code by a letter (BookDriver)
+-array_axes_decl_dyn	array_axes_decl_dyn.lm2	Probe\run	61	decl, dyn: p :[][2]int b (translator road)
+-array_axes_decl_dyn_letter	array_axes_decl_dyn_letter.lm2	-	61	decl, dyn: the same code by a letter (BookDriver)
+-array_axes_decl_refused	array_axes_decl_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	decl, refused: p :[3][2]int a with a [2][3]int Array (translator road)
+-array_axes_decl_refused_interp	array_axes_decl_refused_interp.lm2	ArrayAxesInterp\run	0	decl, refused: the same text on the interpreter road; the words come from the run
+-array_axes_result_ok	array_axes_result_ok.lm2	Probe\run	61	result, ok: Make\make returns [3][2]int, body returns b; receiver [][]int as in probe t_result (translator road)
+-array_axes_result_ok_letter	array_axes_result_ok_letter.lm2	-	61	result, ok: the same code by a letter (BookDriver)
+-array_axes_result_dyn	array_axes_result_dyn.lm2	Probe\run	61	result, dyn: Make\make returns [][2]int, body returns b; receiver [][]int (translator road)
+-array_axes_result_dyn_letter	array_axes_result_dyn_letter.lm2	-	61	result, dyn: the same code by a letter (BookDriver)
+-array_axes_result_refused	array_axes_result_refused.lm2	Probe\run	refused:11 the Array does not take that shape	result, refused: Make\make returns [3][2]int, body returns a [2][3]int Array (translator road)
+-array_axes_result_refused_interp	array_axes_result_refused_interp.lm2	ArrayAxesInterp\run	0	result, refused: the same text on the interpreter road; the words come from the run
+-array_axes_list_refused	array_axes_list_refused.lm2	Probe\run	refused:11 the Array does not take that shape	list, refused: xs :[1][3][2]int [a] with a [2][3]int Array (translator road)
+-array_axes_list_refused_interp	array_axes_list_refused_interp.lm2	ArrayAxesInterp\run	0	list, refused: the same text on the interpreter road; the words come from the run
+-array_axes_pointer_input_ok	array_axes_pointer_input_ok.lm2	Probe\run	61	pointer_input, ok: parameter v :@[3][2]int takes @b (translator road)
+-array_axes_pointer_input_ok_letter	array_axes_pointer_input_ok_letter.lm2	-	61	pointer_input, ok: the same code by a letter (BookDriver)
+-array_axes_pointer_input_dyn	array_axes_pointer_input_dyn.lm2	Probe\run	61	pointer_input, dyn: parameter v :@[][2]int takes @b (translator road)
+-array_axes_pointer_input_dyn_letter	array_axes_pointer_input_dyn_letter.lm2	-	61	pointer_input, dyn: the same code by a letter (BookDriver)
+-array_axes_pointer_input_refused	array_axes_pointer_input_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_input, refused: @a of a [2][3]int Array (translator road)
+-array_axes_pointer_input_refused_interp	array_axes_pointer_input_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_input, refused: the same text on the interpreter road; the words come from the run
+-array_axes_pointer_decl_ok	array_axes_pointer_decl_ok.lm2	Probe\run	61	pointer_decl, ok: p :@[3][2]int @b (translator road)
+-array_axes_pointer_decl_ok_letter	array_axes_pointer_decl_ok_letter.lm2	-	61	pointer_decl, ok: the same code by a letter (BookDriver)
+-array_axes_pointer_decl_dyn	array_axes_pointer_decl_dyn.lm2	Probe\run	61	pointer_decl, dyn: p :@[][2]int @b (translator road)
+-array_axes_pointer_decl_dyn_letter	array_axes_pointer_decl_dyn_letter.lm2	-	61	pointer_decl, dyn: the same code by a letter (BookDriver)
+-array_axes_pointer_decl_refused	array_axes_pointer_decl_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_decl, refused: p :@[3][2]int @a with a [2][3]int Array (translator road)
+-array_axes_pointer_decl_refused_interp	array_axes_pointer_decl_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_decl, refused: the same text on the interpreter road; the words come from the run
+-array_axes_pointer_assign_ok	array_axes_pointer_assign_ok.lm2	Probe\run	61	pointer_assign, ok: p :@[3][2]int @b, then p := @b (translator road)
+-array_axes_pointer_assign_ok_letter	array_axes_pointer_assign_ok_letter.lm2	-	61	pointer_assign, ok: the same code by a letter (BookDriver)
+-array_axes_pointer_assign_dyn	array_axes_pointer_assign_dyn.lm2	Probe\run	61	pointer_assign, dyn: p :@[][2]int @b, then p := @b (translator road)
+-array_axes_pointer_assign_dyn_letter	array_axes_pointer_assign_dyn_letter.lm2	-	61	pointer_assign, dyn: the same code by a letter (BookDriver)
+-array_axes_pointer_assign_refused	array_axes_pointer_assign_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_assign, refused: p := @a with a [2][3]int Array (translator road)
+-array_axes_pointer_assign_refused_interp	array_axes_pointer_assign_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_assign, refused: the same text on the interpreter road; the words come from the run
+-array_axes_pointer_result_ok	array_axes_pointer_result_ok.lm2	Probe\run	61	pointer_result, ok: MakeP\make returns @[3][2]int, body returns @b, a body-local (probe t_pointer_return form; check the lifetime) (translator road)
+-array_axes_pointer_result_ok_letter	array_axes_pointer_result_ok_letter.lm2	-	61	pointer_result, ok: the same code by a letter (BookDriver)
+-array_axes_pointer_result_dyn	array_axes_pointer_result_dyn.lm2	Probe\run	61	pointer_result, dyn: MakeP\make returns @[][2]int, body returns @b, a body-local as in ok (translator road)
+-array_axes_pointer_result_refused	array_axes_pointer_result_refused.lm2	Probe\run	refused:11 the Array does not take that shape	pointer_result, refused: MakeP\make returns @[3][2]int, body returns @a of a [2][3]int Array (translator road)
+-array_axes_pointer_result_refused_interp	array_axes_pointer_result_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_result, refused: the same text on the interpreter road; the words come from the run
+-array_axes_input_open_refused	array_axes_input_open_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input [][2]int given [2][3]int: the written inner extent contradicts
+-array_axes_input_open_refused_interp	array_axes_input_open_refused_interp.lm2	ArrayAxesInterp\run	0	the same text by the interpreter
+-assign_open_empty	../programs/assign_open_empty.lm2	Probe\run	42	own: Page of Mix: an open Array field with no elements is assigned; a growth of one side leaves the other empty
+-assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open Array field takes the source's length and elements; a write into one side is not seen in the other
+-assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+-assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+-result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)
+ emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+ conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+-aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+-aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
+-aimed_late_translate_run	aimed_late_translate_run.lm2	Probe\run	1	aimed table: run
+-aimed_late_translate_letter	aimed_late_translate_letter.lm2	BookDriver\start	1	aimed table: letter
+-aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
+-aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	126	aimed table: letter

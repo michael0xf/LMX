@@ -1,0 +1,7 @@
+# gdb on the sanitized tool with the mend: who calls the donor join, and where the mend skips a string
+D=/tmp/k3-fifth-asan-after; T=/tmp/k3-fifth-pnt; S=$T/lmx-dev/kernel-3; cd $D
+J=$(grep -o "l_Names_arena_donor_to_int_joined_[0-9a-f]\{16\}" lmx.c | head -1)
+printf 'set breakpoint pending on\nbreak %s\ncommands\nsilent\nbt 4\ncontinue\nend\nrun\n' "$J" > j.cmd
+ulimit -s 524288; export ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1; mkdir -p out2
+timeout 1500 gdb -batch -x j.cmd --args ./lmx $S/recipe.lm2 $S $S/tool-program.lm2 $D/out2 2>&1 | grep -a "^#" | sed "s/_[0-9a-f]\{16\}//g; s/ (.*//" | sort | uniq -c | sort -rn | head -12
+grep -a -c . j.cmd

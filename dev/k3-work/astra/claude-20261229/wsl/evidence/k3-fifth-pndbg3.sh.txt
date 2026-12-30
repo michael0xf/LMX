@@ -1,0 +1,8 @@
+cd /tmp/k3-fifth-pndbg
+L=$(grep -o "l_Names_arena_slot_lookup_[0-9a-f]\{16\}" lmx.c | head -1)
+{ echo 'break lmx.c:43190'; echo run; echo 'frame 0'; echo 'print label'; echo 'print (char*)label->storage'; echo 'print label->length'
+  echo 'set $a = ((KernelArena*)0)'; echo 'frame 1'; echo 'set $a = arena'
+  echo 'print group->length'
+  for i in 0 1 2 3 4; do echo "set \$c = ((void**)group->storage) + $i"; echo "print ((void**)group->storage)[$i]"; echo "set \$n = $L(\$a, \$c)"; echo 'print $n'; echo 'print $n ? (char*)$n->storage : "-"'; done
+} > g3.cmd
+ulimit -s 524288; timeout 600 gdb -batch -x g3.cmd --args ./lmx 2>&1 | grep -a "^\$\|Cannot\|No \|error" | cut -c1-200 | head -30

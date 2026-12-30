@@ -1,0 +1,16 @@
+# PAGE-72-1 point 3, a trial on 233D: the patched tool writes every piece it gives the builder (apply_parts.py)
+set -e
+R=/mnt/c/Nyasha_Planet/LMX
+T=/tmp/k3-fifth-parts; rm -rf $T; mkdir -p $T/one $T/two
+cp -a /tmp/k3-fifth-v233 $T/tree
+python3 -I $R/dev/k3-work/fifth/static/apply_parts.py $T/tree | tail -1
+S=$T/tree/lmx-dev/kernel-3
+( cd $T/one && timeout 900 /tmp/k3-fifth-v233g/b/3/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $T/one > run.out 2> run.err )
+echo "translated $(date +%H:%M) $(wc -c < $T/one/lmx.c)"
+. $T/tree/tools/lmx_dev/target_row.sh
+lmx_target $T/one/lmx.build /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+cd $T/one && timeout 900 gcc -O1 $(printf '%s' "$CFLAGS" | sed 's/ -Werror//g') -o lmx lmx.c $LIBS > cc.out 2>&1
+echo "compiled $(date +%H:%M)"
+( cd $T/two && LMX_PARTS=$T/parts.txt timeout 900 $T/one/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $T/two > run.out 2> run.err )
+echo "parts written $(date +%H:%M): $(grep -a -c '^### part ' $T/parts.txt) pieces, $(wc -c < $T/parts.txt) bytes; text $(wc -c < $T/two/lmx.lmx) bytes"
+grep -a '^### part ' $T/parts.txt | awk '{print $4}' | sort | uniq -c | tr '\n' ' '; echo

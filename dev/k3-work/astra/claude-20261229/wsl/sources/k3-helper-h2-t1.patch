@@ -1,0 +1,248 @@
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index 41dfc6c0ea1c88fd9ed25fadf289db51e6ab6d20..1b68ce22ed3cf7e4ec10bff713c3c6a0eb5ac06e 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -145,9 +145,12 @@ immutable:
+                 return: 0
+             # what a pointer holds is met: a record, or the Array whose storage holds the place
+             pointed:
+-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                if: value = 0
+                     return: 0
++                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
+                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
+                 if: region != 0 && region\owner != 0
+                     return: Emit\emit_value_to_int\met(emit (cast: (@byte) region\owner))
+                 return: met()
+@@ -212,14 +215,17 @@ immutable:
+                 k :int Emit\emit_value_to_int\indexed(emit value)
+                 if: k != 0 && emit\made[k - 1] != 0
+                     return: (cast: (@byte) emit\made[k - 1])
+-                if: k != 0 || Arena\arena_address\held_value(emit\from value) != 0
++                if: k != 0 || Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 0U) != 0
+                     Emit\emit_text_to_int\fail(emit "a record that the walk did not reach")
+                 return: value
+             # what a pointer of the builder's holds, in `to`: a record, or the same place inside the storage of the copy of its Array
+             pointed:
+-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                if: value = 0
+                     return: value
++                # Array storage can begin at byte 1 of a fresh chunk, before a record prefix fits.
+                 region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region = 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: value
+                 if: region = 0 || region\owner = 0
+                     return: mapped()
+                 held :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) region\owner)))
+@@ -611,7 +617,7 @@ immutable:
+                 while: i < more && emit\failed = 0
+                     number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])
+                     if: number = 0U
+-                        if: brought[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) brought[i])) != 0
++                        if: brought[i] != 0 && Arena\arena_address_count_to_ref_KernelChunk\probe(from (cast: (@byte) brought[i]) 0U) != 0
+                             return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                         cells[old + i] := brought[i]
+                     else:
+@@ -801,7 +807,7 @@ immutable:
+                     while: i < length(held)
+                         number := (cast: (size_t) places[i])
+                         if: number = 0U
+-                            if: cells[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) cells[i])) != 0
++                            if: cells[i] != 0 && Arena\arena_address_count_to_ref_KernelChunk\probe(from (cast: (@byte) cells[i]) 0U) != 0
+                                 return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                             into[i] := cells[i]
+                         else:
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 6a1a8be24e5dbe0bce453c69aab15824ddcdaa54..22fe3270cb1b410d4c12b79c8cccdd9291094c35 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1564,16 +1564,6 @@ immutable:
+                     at := at + 1U
+                 return: 0
+         ---
+-        arena_root_word_to_int:
+-            arena :@KernelArena
+-            root :@KernelLmx
+-            word :@char
+-            return: int
+-            judged:
+-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                c.printf("T1JUDGE %s root=%lu names=%lu spellings=%lu allocations=%lu\n" word (cast: (ulong) length(root)) (cast: (ulong) RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\names)@))) (cast: (ulong) RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\spellings_index)@))) (cast: (ulong) arena\allocated))
+-                return: 0
+-        ---
+         arena_root_count_to_ref_KernelArena:
+             arena :@KernelArena
+             root :@KernelLmx
+@@ -1898,8 +1888,6 @@ immutable:
+                 home :@KernelArena arena
+                 onto :@KernelLmx 0
+                 program_arena :@KernelArena 0
+-                judged_arena :@KernelArena 0
+-                judged_root :@KernelLmx 0
+                 size_t: items := 0U, settled := 0U, unchanged := 0U, before := 0U
+                 if: result = 0 && components = 0
+                     thread :@KernelLmx Thread\ref_lmx\current()
+@@ -1907,21 +1895,14 @@ immutable:
+                     onto := Thread\item_to_ref_lmx\graph(thread)
+                     if: home != 0 && onto != 0
+                         items := Splice\arena_to_size_t\own_items(home)
+-                    if: home != 0 && onto != 0
+-                        judged_arena := home
+-                        judged_root := onto
+-                        Tool\arena_root_word_to_int\judged(judged_arena judged_root "before")
+                     if: items = 0U || items > length(onto)
+                         Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                         result := 10
+                     else:
+-                        if: c.getenv("LMX_NOAPART") != 0
+-                            onto\length := items
+-                        else:
+-                            program_arena := Tool\arena_root_count_to_ref_KernelArena\apart(home onto items)
+-                        if: program_arena = 0 && c.getenv("LMX_NOAPART") = 0
++                        program_arena := Tool\arena_root_count_to_ref_KernelArena\apart(home onto items)
++                        if: program_arena = 0
+                             result := 3
+-                        if: program_arena != 0
++                        else:
+                             onto := (cast: (@KernelLmx) program_arena\program_graph)
+                             home := program_arena
+                 # the layout of the sources (their CRC-32 and lengths, which the rows of the catalogue read) is made only where the recipe asks
+@@ -2167,10 +2148,6 @@ immutable:
+                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
+                 if: result != 0
+                     Platform\text_code\line("tool: exit", result)
+-                if: judged_arena != 0
+-                    Tool\arena_root_word_to_int\judged(judged_arena judged_root "after")
+-                if: program_arena != 0
+-                    Tool\arena_root_word_to_int\judged(program_arena (cast: (@KernelLmx) program_arena\program_graph) "program")
+                 # the program's arena goes with its graph
+                 if: program_arena != 0
+                     Arena\arena\release(program_arena)
+diff --git a/lmx-dev/kernel-3/programs/instance_text_field.lm2 b/lmx-dev/kernel-3/programs/instance_text_field.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a37b0129fdc9174ab35e253e463c457bb606fb4f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_text_field.lm2
+@@ -0,0 +1,13 @@
++# an instance of a Model with a written text: its own text, filled, and the other instance's and the Model's as they were
++Model:
++    size :int 3
++    name :[]char "abc"
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\name[1] := 'x'
++        return: (cast: (int) (a\name[1] = 'x')) * 100 + (cast: (int) (b\name[1] = 'b')) * 20 + (cast: (int) (Model\name[1] = 'b')) * 5 + (cast: (int) (a\name[2] = 'c')) * 2
++end: Probe
+diff --git a/lmx-dev/kernel-3/tests/emit_storage.lm2 b/lmx-dev/kernel-3/tests/emit_storage.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..751b3b35e8008c1c177b205fbc6822923add8d8d
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/emit_storage.lm2
+@@ -0,0 +1,42 @@
++# A character Array larger than the arena chunk has storage in its own chunk.
++# The only paths to the Array are pointers to bytes 0 and 1 and just past its end.
++include: "<stdio.h>"
++EmitStorage:
++    import: @layout
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        from :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 4096U)
++        if: from = 0
++            return: 1
++        model :@KernelLmx Graph\arena_parent_count\create(from 0 3U)
++        size :size_t from\chunk_size + 32U
++        text :@KernelLmx Records\arena_description_parent_count\create(from Types\arena_to_ref_lmx\characters(from) 0 size)
++        if: text = 0 || model = 0
++            return: 2
++        start :@byte (cast: (@byte) text\storage)
++        second :@byte start + 1U
++        end :@byte start + size
++        start[0] := 65
++        start[1] := 66
++        cells :@@ (cast: (@@) model\storage)
++        cells[0] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @start)
++        cells[1] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @second)
++        cells[2] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @end)
++        copy :@KernelLmx Emit\from_to_root_to_ref_lmx\graph(from arena model)
++        if: copy = 0
++            return: 3
++        slots :@@ (cast: (@@) copy\storage)
++        a :@@ (cast: (@@) slots[0])
++        b :@@ (cast: (@@) slots[1])
++        z :@@ (cast: (@@) slots[2])
++        data :@byte (cast: (@byte) a@)
++        if: data = start || Arena\arena_address\in_array(arena data) = 0
++            return: 4
++        if: b@ != (cast: (@) (data + 1U)) || z@ != (cast: (@) (data + size))
++            return: 5
++        Arena\arena\release(from)
++        if: data[0] != 65 || data[1] != 66
++            return: 6
++        c.puts("Emit preserves the first two bytes and the end of Array storage")
++        return: 0
+diff --git a/lmx-dev/kernel-3/tests/interpreter_check.lm2 b/lmx-dev/kernel-3/tests/interpreter_check.lm2
+index b8b72f0afbdb5d0ee15d2fd68b845a13e5a95b10..d9801f50a5379cddc54315754d4cbcc02c51bb60 100644
+--- a/lmx-dev/kernel-3/tests/interpreter_check.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_check.lm2
+@@ -704,8 +704,10 @@ InterpreterCheck:
+         rule :@char
+         return: int
+         program:
+-            own :@KernelArena Arena\chunk_size\create(4096U)
+-            if: own = 0 || Types\arena_to_int\start(own) != 0
++            # beside the canonical arena of the Thread, as the arena of a program is: the values of a canonical one are shared, and merge copies none of them
++            home :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
++            if: own = 0
+                 return: 1
+             document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+             if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+diff --git a/lmx-dev/kernel-3/tests/interpreter_records.lm2 b/lmx-dev/kernel-3/tests/interpreter_records.lm2
+index 1ce7214e5c4b9996d1021c9d435321a9c1680115..100f8307a1c4e87d7cf2f8edbec9f2136a3c3bd8 100644
+--- a/lmx-dev/kernel-3/tests/interpreter_records.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_records.lm2
+@@ -72,8 +72,12 @@ InterpreterRecords:
+         # the last fields of a long record, and a path through a pointer that stands in it
+         if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\chunk_size\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\chunk_size)) = 0
+             return: 4
+-        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\first\\capacity\n" (cast: (@) arena) 0 (cast: (ulonglong) arena\first\capacity)) = 0
++        steady :@KernelArena Arena\chunk_size\create(4096U)
++        if: steady = 0 || Arena\arena_count_alignment\allocate(steady 8U 8U) = 0
+             return: 5
++        if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: size_t\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: a\\first\\capacity\n" (cast: (@) steady) 0 (cast: (ulonglong) steady\first\capacity)) = 0
++            return: 5
++        Arena\arena\release(steady)
+         if: InterpreterRecords\text_first_second_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        a :@KernelArena (cast: (@KernelArena) %lluULL)\n        return: (cast: (int) ((cast: (ulonglong) (cast: (uintptr_t) @(a\\door))) - (cast: (ulonglong) (cast: (uintptr_t) a))))\n" (cast: (@) arena) 0 (cast: (ulonglong) ((cast: (uintptr_t) @(arena\door)) - (cast: (uintptr_t) arena)))) = 0
+             return: 6
+         # a header of a Structure is a record of the registry too, for one who points to it so
+diff --git a/lmx-dev/kernel-3/tests/refused_rows_d.lm2 b/lmx-dev/kernel-3/tests/refused_rows_d.lm2
+index d34324fa19718c56d6029ff9d0a4bbfef1ec0c21..ed83c74bd2929af19c75fdc887f1f2a351ec3d79 100644
+--- a/lmx-dev/kernel-3/tests/refused_rows_d.lm2
++++ b/lmx-dev/kernel-3/tests/refused_rows_d.lm2
+@@ -55,10 +55,6 @@ RefusedRowsD:
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: control_calls_c09", 0)
+             bad := bad + 1
+-        if: RefusedRowsD\first\ask("include: \"<stddef.h>\"\n\n# the instances of an Array of Structures held by value are copies of the Model's records; a char Array field with a written text would come out empty: refused until the copy fills it\nRefusedArrayFieldText:\n    import: @layout\n    Model:\n        name :[]char \"xyz\"\n    ---\n    return: int\n    run:\n        xs :[2]Model\n        return: 0\nRefusedArrayFieldText\\run()\n", 15, "an Array field with a written value in a Structure held by value is not filled yet name") != 1
+-            if: bad = 0
+-                Platform\text_code\line("the first row that differs: refused_array_field_text", 0)
+-            bad := bad + 1
+         if: RefusedRowsD\first\ask("include: \"<stddef.h>\"\n\n# a name that nothing declares is refused by its name before any C: a foreign name is written behind a door (`c.strlen`)\nRefusedUnresolvedLength:\n    import: @layout\n    return: int\n    run:\n        return: (cast: (int) length(nosuch))\nRefusedUnresolvedLength\\run()\n", 11, "the name is not declared nosuch") != 1
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_unresolved_length", 0)
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 84583ec5d84857c3d26fd523350a119102a3081b..4e8a59fa127b13a8841675f7a21b6460eacd85c0 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3491,3 +3491,4 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk

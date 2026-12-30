@@ -1,0 +1,11 @@
+=== prepare: program dc29d85169008a2a (prepare program dc29d85169008a2a kept (key 79c83e8cecac6187, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-fifth-cfxg/b/3/lmx (687589b4d2d8c9cc…); the sources: /tmp/k3-fifth-jb/lmx-dev/kernel-3 (104 files of the kernel); 1 cases; 1 at once
+names_join_behind          | FAIL exit 9, expected 0
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (0 s)
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 0.2 s
+=== 0 of 1 PASS; 1 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+=== starts of the rows: 0 whole, 1 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

@@ -1,0 +1,18 @@
+ok
+=== the generations of /tmp/k3-speed-callee-tree
+=== GENERATIONS EQUAL
+=== prepare: program bc4665a48a7e1a3e (prepare program bc4665a48a7e1a3e kept (key dc37fea8bd9b3f30, built by the given tool); table 0 s)
+=== prepare: program 4a3fb443a4e257a7 (prepare program 4a3fb443a4e257a7 built by the given tool (tool d493e4970c4fe2a5) in 44 s (key bb1d52f98bc4762f); table 44 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-speed-callee/generations/b/3/lmx (d493e4970c4fe2a5…); the sources: /tmp/k3-speed-callee-tree/lmx-dev/kernel-3 (104 files of the kernel); 10 cases; 4 at once
+fx_library_foldl_catch_all | TCC /tmp/k3-coder-speed-judge-callee/fx_library_foldl_catch_all/product/lmx.c:192825: error: assignment from incompatible pointer type
+fx_library_names_count     | TCC /tmp/k3-coder-speed-judge-callee/fx_library_names_count/product/lmx.c:192651: error: assignment from incompatible pointer type
+root_owner_array           | PASS
+root_owner_nested          | PASS
+root_owner_pointer         | PASS
+root_owner_read            | PASS
+root_owner_shadow          | PASS
+root_owner_write           | PASS
+=== prepare (program): 4 rows with packages 3.1 s; 6 other rows 2.4 s
+=== 6 of 10 PASS; 0 ran with another exit; 4 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 4 start whole, 6 start compact (10 products)
+=== starts of the rows: 4 whole, 6 compact (OUT/starts.tsv)

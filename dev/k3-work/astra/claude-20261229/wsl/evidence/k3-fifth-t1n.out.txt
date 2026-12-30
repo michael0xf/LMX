@@ -1,0 +1,20 @@
+applied S1
+applied: every text is built apart, one at a time
+applied T1 form: behind_root, the pair, twelve climbs, the program's arena (trial switch LMX_NOAPART)
+generations: status 0 GENERATIONS EQUAL
+small new translation exit 0
+small new T1JUDGE before root=765 names=24 spellings=10 allocations=963532
+small new T1JUDGE after root=765 names=24 spellings=10 allocations=963552
+small old translation exit 0
+small old T1JUDGE before root=765 names=24 spellings=10 allocations=963532
+small old T1JUDGE after root=756 names=18925 spellings=1497 allocations=1006599
+small: C and text the same
+post new translation exit 0
+post new T1JUDGE before root=765 names=24 spellings=10 allocations=963532
+post new T1JUDGE after root=765 names=24 spellings=10 allocations=963542
+post old translation exit 0
+post old T1JUDGE before root=765 names=24 spellings=10 allocations=963532
+post old T1JUDGE after root=761 names=20717 spellings=1693 allocations=1011458
+post: C and text the same
+programs: 116
+same: 116, differs: 0

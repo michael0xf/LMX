@@ -1,0 +1,1170 @@
+diff --git a/lmx-dev/kernel-3/kernel/arrays.lm2 b/lmx-dev/kernel-3/kernel/arrays.lm2
+index c7707d9f9af0c87872cf250fa2ec8961f144e6aa..a8bcb47d2181436e714eb0e9a91bfab507177510 100644
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2
+@@ -1159,12 +1159,15 @@ immutable:
+                 if: Arrays\arena_field_to_int\code(arena value 0) != 0
+                     return: 3
+                 return: 1
+-            # what no assignment of a Structure writes yet, a nested Structure, stops the program by words, before its header would be copied and its storage shared
++            # what no assignment of a Structure writes yet stops the program by words, before its header would be copied and its storage shared
+             unwritten:
+                 kind :int Arrays\arena_field_to_int\nested(arena value slot)
+-                if: kind = 1
++                if: kind = 1 || kind = 2
+                     name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                    c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
++                    if: kind = 1
++                        c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
++                    else:
++                        c.fputs("lmx: an Array in an assignment of a Structure is not written yet" c.stderr)
+                     if: name != 0 && Printer\arena_name\composite(arena name) = 0
+                         c.fprintf(c.stderr ": %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
+                     Platform\text\abort("\n")
+@@ -1204,20 +1207,7 @@ immutable:
+                 while: index < length(destination) && index < length(source)
+                     target :@byte (cast: (@byte) into[index])
+                     held :@byte (cast: (@byte) from[index])
+-                    field :int 3
+-                    if: target != 0 && held != 0 && target != held
+-                        field := Arrays\arena_field_to_int\unwritten(arena target @into[index])
+-                    if: field = 2
+-                        # an Array takes an Array of the same elements, as `u := b` does; a length that the written extents do not admit ends there by its own words
+-                        taking :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(target)\storage)
+-                        giving :@KernelTypeFields 0
+-                        if: Arrays\arena_field_to_int\nested(arena held 0) = 2
+-                            giving := (cast: (@KernelTypeFields) Records\value\type_of(held)\storage)
+-                        if: giving = 0 || (taking\target)@ != (giving\target)@
+-                            Platform\text\abort("lmx: an Array field of a Structure is assigned a value of another TYPE\n")
+-                        if: Arrays\elements_destination_source_to_int\copy((cast: (@KernelLmx) target), (cast: (@KernelLmx) held), 0) != 0
+-                            Platform\no_local_memory\end()
+-                    if: field = 0
++                    if: target != 0 && held != 0 && target != held && Arrays\arena_field_to_int\unwritten(arena target @into[index]) = 0
+                         kind :@KernelLmx Records\value\type_of(target)
+                         if: Records\value\type_of(held) = kind
+                             bytes :size_t Types\item\bytes(kind)
+@@ -1706,32 +1696,6 @@ immutable:
+                     return: 0U
+                 return: (cast: (size_t) size)
+         ---
+-        # an Array of its own with the elements of the source; where the Array owns its instances (`[]Model`), each is a duplicate of the one that stands there. 0 where memory is short
+-        duplicate_array_owner_to_ref_lmx:
+-            source :@KernelLmx
+-            owner :@KernelLmx
+-            return: @KernelLmx
+-            made:
+-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-                if: arena = 0 || source = 0
+-                    return: 0
+-                description :@KernelLmx Records\value\type_of((cast: (@byte) source))
+-                if: Arrays\arena_description_to_int\owns(arena description) = 0
+-                    return: Arrays\arena_description_parent_count_source\create(arena description owner length(source) source\storage)
+-                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description owner length(source) 0)
+-                if: made = 0
+-                    return: 0
+-                into :@@ (cast: (@@) made\storage)
+-                from :@@ (cast: (@@) source\storage)
+-                at :size_t 0U
+-                while: at < length(source)
+-                    one :@KernelLmx (cast: (@KernelLmx) from[at])
+-                    into[at] := Arrays\duplicate_fields_owner_to_ref_lmx\made(one, one)
+-                    if: into[at] = 0
+-                        return: 0
+-                    at := at + 1U
+-                return: made
+-        ---
+         duplicate_fields_owner_to_ref_lmx:
+             source :@KernelLmx
+             owner :@KernelLmx
+@@ -1750,14 +1714,7 @@ immutable:
+                 while: index < length(source)
+                     child :@byte (cast: (@byte) from[index])
+                     into[index] := from[index]
+-                    field :int 3
+-                    if: child != 0
+-                        field := Arrays\arena_field_to_int\unwritten(arena child @from[index])
+-                    if: field = 2
+-                        into[index] := Arrays\duplicate_array_owner_to_ref_lmx\made((cast: (@KernelLmx) child), instance)
+-                        if: into[index] = 0
+-                            return: 0
+-                    if: child != 0 && field = 0
++                    if: child != 0 && Arrays\arena_field_to_int\unwritten(arena child @from[index]) = 0
+                         kind :@KernelLmx Records\value\type_of(child)
+                         if: Types\item\bytes(kind) != 0U
+                             into[index] := Records\arena_description_source\write(arena kind child)
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 2dd397148df3e965ef7399a42edab499294ff1b7..6f18346f7a87a118a77c5e96f5b34810c5e1dc74 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -15725,8 +15725,6 @@ immutable:
+                             array_owned :int 0
+                             if: pointers = 0U && described_own != 0 && Walk\arena_type_to_int\array(arena described_own) != 0 && Walk\arena_type_to_int\pointer(arena described_own) = 0
+                                 array_owned := 1
+-                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "var@") != 0
+-                                array_owned := 1
+                             if: array_owned != 0 || Walk\state_model_to_ref_lmx\of_type(state described_own 0) != 0 || Walk\state_array_pointer_to_int\is(state described_own) != 0
+                                 LowerOut\text_count_to_int\spaces(text indent)
+                                 if: LowerOut\text_word_to_int\add(text "return: @KernelLmx\n") != 0
+@@ -15965,12 +15963,6 @@ immutable:
+                             if: named_result != 0
+                                 result_name := named_result
+                                 pointers := 0U
+-                            # `@[]@`: the postfix `@` of an Array heads the cell: a pointer to an Array, written as the other Array results
+-                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena result_name "var@") != 0
+-                                LowerOut\text_count_to_int\spaces(text indent)
+-                                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
+-                                    return: 2
+-                                return: 0
+                             # a head of an Array that no TYPE described is no word either: it is refused and never printed
+                             if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\composite
+                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
+diff --git a/lmx-dev/kernel-3/programs/assign_array_words.lm2 b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+index 8488011acaf87c19f32e619167d169954e20e63d..f4fb5706f7366e5ab11843ea8f6004490033b164 100644
+--- a/lmx-dev/kernel-3/programs/assign_array_words.lm2
++++ b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+@@ -1,4 +1,4 @@
+-# a Structure with an Array field is assigned: the field takes the elements (up to 232K the program stopped here by words)
++# the same of a Model with an Array field
+ Model:
+     flat :int 3
+     row :[2]int [4 5]
+diff --git a/lmx-dev/kernel-3/programs/assign_fixed.lm2 b/lmx-dev/kernel-3/programs/assign_fixed.lm2
+deleted file mode 100644
+index 69c29bbc5158fae31875782702f994fadc1a13e3..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/assign_fixed.lm2
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# a fixed Array field: its elements are copied into its own storage
+-Model:
+-    flat :int 3
+-    row :[3]int [4 5 6]
+-Probe:
+-    return: int
+-    run:
+-        xs :[2]Model
+-        p :@Model @xs[0]
+-        q :@Model @xs[1]
+-        p\row[1] := 9
+-        xs[1] := xs[0]
+-        p\row[1] := 1
+-        return: q\row[1] * 10 + p\row[1] + q\row[2] + Model\row[1]
+-end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_instances_field.lm2 b/lmx-dev/kernel-3/programs/assign_instances_field.lm2
+deleted file mode 100644
+index dbb3df89f0d17360201c04a534c1e21c5ec007dd..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/assign_instances_field.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# a field that is an Array of Structures: the elements take the fields, the instances stay apart
+-Item:
+-    n :int 7
+-Two:
+-    A:
+-        flat :int 3
+-        list :[2]Item
+-    B:
+-        flat :int 4
+-        list :[2]Item
+-Probe:
+-    return: int
+-    run:
+-        Two\A\list[1]\n := 9
+-        Two\B := Two\A
+-        Two\A\list[1]\n := 1
+-        return: Two\B\list[1]\n * 10 + Two\A\list[1]\n + Two\B\flat
+-end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_open_empty.lm2 b/lmx-dev/kernel-3/programs/assign_open_empty.lm2
+deleted file mode 100644
+index 65f548dfbde479537d0cdc53f6137df69a368178..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/assign_open_empty.lm2
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# an open Array field with no elements, as Page of Mix has: the assignment, and a growth of one side afterwards
+-Two:
+-    A:
+-        used :int 4
+-        slots :@@ 0
+-        anchors :[]@ []
+-    B:
+-        used :int 1
+-        slots :@@ 0
+-        anchors :[]@ []
+-Probe:
+-    return: int
+-    run:
+-        Two\B := Two\A
+-        n :int 5
+-        sys.resize(Two\B\anchors 2)
+-        Two\B\anchors[1] := @n
+-        return: Two\B\used * 10 + (cast: (int) length(Two\B\anchors)) + (cast: (int) length(Two\A\anchors)) * 100
+-end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_open_filled.lm2 b/lmx-dev/kernel-3/programs/assign_open_filled.lm2
+deleted file mode 100644
+index dbae951779ba890a704ceb3eac58dd7c8659d76f..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/assign_open_filled.lm2
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# an open Array field takes the length and the elements of the source; a write into one side is not seen in the other
+-Pair:
+-    First:
+-        used :int 1
+-        row :[]int [4 5]
+-    Second:
+-        used :int 2
+-        row :[]int [6 7 8]
+-Probe:
+-    return: int
+-    run:
+-        Pair\First := Pair\Second
+-        Pair\First\row[2] := 9
+-        return: (cast: (int) length(Pair\First\row)) * 50 + Pair\First\row[2] + Pair\Second\row[2] + Pair\First\row[0] + Pair\First\used
+-end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_swap_field.lm2 b/lmx-dev/kernel-3/programs/assign_swap_field.lm2
+deleted file mode 100644
+index 97267d6baac9ab05492bf4224c5fc349025044f1..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/assign_swap_field.lm2
++++ /dev/null
+@@ -1,14 +0,0 @@
+-# two Structures with an Array field change places: the right side is held before the first store
+-Model:
+-    flat :int 3
+-    row :[2]int [4 5]
+-Probe:
+-    return: int
+-    run:
+-        xs :[2]Model
+-        p :@Model @xs[0]
+-        q :@Model @xs[1]
+-        p\row[1] := 9
+-        (xs[0] xs[1]) := (xs[1] xs[0])
+-        return: q\row[1] * 10 + p\row[1]
+-end: Probe
+diff --git a/lmx-dev/kernel-3/programs/result_array_pointer.lm2 b/lmx-dev/kernel-3/programs/result_array_pointer.lm2
+deleted file mode 100644
+index ebd0f412bd337ad717e8e3788419105afead9390..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/result_array_pointer.lm2
++++ /dev/null
+@@ -1,11 +0,0 @@
+-# a method whose result is a pointer to an Array of pointers, its address taken: its prototype and its thunk are C (found by the library Mix on 232K)
+-Vec:
+-    return: @[]@
+-    create:
+-        return: (copy(()))
+----
+-Probe:
+-    return: int
+-    run:
+-        f :@ @(Vec\create)
+-        return: 7
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_bad_root.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_bad_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d01c7c5297ad3b20225310633030f0526a7df38a
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_bad_root.lm2
+@@ -0,0 +1,16 @@
++# the root twin of s1a_elem_bad_run: the interpreter refuses at the access by name; the exit of that refusal is not known here: abort
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Bad:
++    m :int 2
++xs :[2]@Model [@Model @Bad]
++S1aPickEB:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPickEB\of(xs[1]\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_bad_run.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_bad_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b2177da0157f01b8dc1a7d9df1ba02b9b849035
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_bad_run.lm2
+@@ -0,0 +1,14 @@
++# s1a element (helper, coder's addendum a): xs :[2]@Model [@Model @Bad], Bad has no n: xs[1]\n is refused at this access, naming the field n: 11 (the page: a missing field is refused at the access that asks for it, by its name).
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_root.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..781d49db75584aaf38574d23ef2b244e01691a00
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_root.lm2
+@@ -0,0 +1,16 @@
++# the root twin of s1a_elem_run: the same array at root; expected 95
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++xs :[2]@Model [@Model @S1aScrambled]
++first :int xs[1]\n
++xs[1]\n := 5
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(first * 10 + S1aScrambled\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_run.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e7eb2d4dee8fc9505d0fccffd3ec973f71068119
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_run.lm2
+@@ -0,0 +1,15 @@
++# s1a element (helper, coder's addendum b: another order of fields gives the right value): xs[1] holds @S1aScrambled (declared with its own Structure in the list);
++# xs[1]\n reads 9, writes 5 into S1aScrambled, S1aScrambled\n gives 5: exit 95.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @S1aScrambled]
++        first :int xs[1]\n
++        xs[1]\n := 5
++        return: first * 10 + S1aScrambled\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_swap_root.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_swap_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c403ed0821dd4941dbf0ae2d01c5148be9b1a937
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_swap_root.lm2
+@@ -0,0 +1,19 @@
++# the root twin of s1a_elem_swap_run: the same element at root; expected 92
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Other:
++    k :int 6
++    n :int 2
++xs :[2]@Model [@Model @S1aScrambled]
++first :int xs[1]\n
++xs[1] := @Other
++S1aPickES:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPickES\of(first * 10 + xs[1]\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/elem_swap_run.lm2 b/lmx-dev/kernel-3/tests/s1a/elem_swap_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..78c27c086dd9c4926c61b04763ce3c73eac203db
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/elem_swap_run.lm2
+@@ -0,0 +1,17 @@
++# s1a element (helper, coder's addendum c): xs[1] holds @S1aScrambled, read 9; then xs[1] := @Other (another order, n = 2); the second read finds n again: 2. Exit 9 * 10 + 2 = 92.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Other:
++    k :int 6
++    n :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @S1aScrambled]
++        first :int xs[1]\n
++        xs[1] := @Other
++        return: first * 10 + xs[1]\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/g1_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g1_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b2ca22c7bab45b705850b301be0d056b097cf5b
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g1_root.lm2
+@@ -0,0 +1,23 @@
++# the root twin of s1a_g1_run: the interpreter gives the value by name; 4797 mod 256 = 189
++CoordinateModel:
++    x :int
++    y :int
++S1aScrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++Consume:
++    view :@CoordinateModel
++    return: int
++    touch:
++        before :int (view\x * 10 + view\y)
++        view\x := 9
++        return: before * 100 + view\x * 10 + view\y
++view :@CoordinateModel 0
++view := @S1aScrambled
++S1aPickG1:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPickG1\of(Consume\touch(view))
+diff --git a/lmx-dev/kernel-3/tests/s1a/g1_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g1_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..00853039c93808ab8fa6d56f8dbea84556d08c37
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g1_run.lm2
+@@ -0,0 +1,21 @@
++# s1a Rows for G, T01 with the view handed to a method (helper): the bound local view (tier 2 at its declaration) is HANDED to Consume\touch, which reads and
++# writes x and y. A bound local handed to a method is refused by words in slice 1a: 15. After G (the page): 189 (4797 mod 256), and the second call 69 (9797 mod 256).
++CoordinateModel:
++    x :int
++    y :int
++S1aScrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++Consume:
++    view :@CoordinateModel
++    return: int
++    touch:
++        before :int (view\x * 10 + view\y)
++        view\x := 9
++        return: before * 100 + view\x * 10 + view\y
++CoordinateProbe:
++    return: int
++    run:
++        view :@CoordinateModel @S1aScrambled
++        return: Consume\touch(view)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g2_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g2_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..52adb1f006a9ccec1d3dc4fce29a9c250cd5b2b7
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g2_root.lm2
+@@ -0,0 +1,26 @@
++# the root twin of s1a_g2_run: the interpreter by name; 12 + 34 = 46
++CoordinateModel:
++    x :int
++    y :int
++Own:
++    x :int 1
++    y :int 2
++Longer:
++    x :int 3
++    y :int 4
++    extra :int 5
++Consume:
++    view :@CoordinateModel
++    return: int
++    touch:
++        return: view\x * 10 + view\y
++a :@CoordinateModel 0
++a := @Own
++b :@CoordinateModel 0
++b := @Longer
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(Consume\touch(a) + Consume\touch(b))
+diff --git a/lmx-dev/kernel-3/tests/s1a/g2_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g2_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d81eed2d6a9f2f46040eef976ab2090abaa69dbc
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g2_run.lm2
+@@ -0,0 +1,23 @@
++# s1a Rows for G (helper): one method Consume\touch given two bound locals: a = @Own (the Model's own layout: tier 0) and b = @Longer (the same fields and one more
++# after them: tier 1, slice 1b). Both are bound locals handed to a method: 15 in slice 1a. After G: 12 + 34 = 46.
++CoordinateModel:
++    x :int
++    y :int
++Own:
++    x :int 1
++    y :int 2
++Longer:
++    x :int 3
++    y :int 4
++    extra :int 5
++Consume:
++    view :@CoordinateModel
++    return: int
++    touch:
++        return: view\x * 10 + view\y
++Probe:
++    return: int
++    run:
++        a :@CoordinateModel @Own
++        b :@CoordinateModel @Longer
++        return: Consume\touch(a) + Consume\touch(b)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g3_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g3_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8dc29470d6f8a88cdff44c53ac3838e092705530
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g3_root.lm2
+@@ -0,0 +1,25 @@
++# the root twin of s1a_g3_run: the interpreter by name; 9
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++S1aInner:
++    view :@Model
++    return: int
++    read:
++        return: view\n
++S1aOuter:
++    view :@Model
++    return: int
++    pass:
++        return: S1aInner\read(view)
++view :@Model 0
++view := @S1aScrambled
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(S1aOuter\pass(view))
+diff --git a/lmx-dev/kernel-3/tests/s1a/g3_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g3_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..bbe4f2e2ffbed4d6c40eaaec3586fcee618c9efe
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g3_run.lm2
+@@ -0,0 +1,23 @@
++# s1a Rows for G (helper): the view handed on twice: Probe hands view to S1aOuter\pass, which hands it to S1aInner\read (reads n). A bound local handed to a method: 15.
++# After G: 9.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++S1aInner:
++    view :@Model
++    return: int
++    read:
++        return: view\n
++S1aOuter:
++    view :@Model
++    return: int
++    pass:
++        return: S1aInner\read(view)
++Probe:
++    return: int
++    run:
++        view :@Model @S1aScrambled
++        return: S1aOuter\pass(view)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g4_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g4_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..359208d15072a4bd2c723f8c85f208f0edb0ddc7
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g4_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_g4_run: the interpreter stores by name; 9
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++kept :@Model 0
++p :@Model 0
++p := @S1aScrambled
++kept := p
++S1aPick\of(kept\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g4_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g4_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..45c67ef8516d2cf9d9fa1a51e816eacf5cd3bbd9
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g4_run.lm2
+@@ -0,0 +1,19 @@
++# s1a Rows for G (helper): a handed pointer stored into a graph field: Keeper\keep receives p (a bound local handed to a method: 15) before the store kept := p.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Keeper:
++    kept :@Model 0
++    p :@Model
++    return: int
++    keep:
++        kept := p
++        return: kept\n
++Probe:
++    return: int
++    run:
++        s :@Model @S1aScrambled
++        return: Keeper\keep(s)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g5_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g5_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a8a1ff4d0c0ba5cc8a8948a28ba6eea84520b819
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g5_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_g5_run: the interpreter by name; 9
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++s :@Model 0
++s := @S1aScrambled
++m :@Model 0
++m := s
++S1aPick\of(m\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g5_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g5_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..db0d89b22a533cb05b5a6e4978228990079a026d
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g5_run.lm2
+@@ -0,0 +1,18 @@
++# s1a Rows for G (helper): Chooser\pick takes p (a bound local handed to a method: 15) and returns it as @Model (a result of it: by name later).
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Chooser:
++    p :@Model
++    return: @Model
++    pick:
++        return: p
++Probe:
++    return: int
++    run:
++        s :@Model @S1aScrambled
++        m :@Model Chooser\pick(s)
++        return: m\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/g6_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g6_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5498f66c96619b7dceb4a0db34e063bc1ef3580
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g6_root.lm2
+@@ -0,0 +1,15 @@
++# the root twin of s1a_g6_run: the access view\y at root is refused by its name: 11 (a field the Model has and the candidate lacks)
++CoordinateModel:
++    x :int
++    y :int
++Lacks:
++    z :int 1
++    x :int 4
++view :@CoordinateModel 0
++view := @Lacks
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(view\y)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g6_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g6_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1e6fe4e8dbfbe5b8c91ccd084dd12b23319a34ce
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g6_run.lm2
+@@ -0,0 +1,17 @@
++# s1a Rows for G (helper): a candidate without y (Lacks has z and x) handed to Consume\read, which reads y: a bound local handed to a method: 15.
++CoordinateModel:
++    x :int
++    y :int
++Lacks:
++    z :int 1
++    x :int 4
++Consume:
++    view :@CoordinateModel
++    return: int
++    read:
++        return: view\y
++Probe:
++    return: int
++    run:
++        view :@CoordinateModel @Lacks
++        return: Consume\read(view)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g7_root.lm2 b/lmx-dev/kernel-3/tests/s1a/g7_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..51640192b61adac562334b85e3d4828b4d079091
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g7_root.lm2
+@@ -0,0 +1,15 @@
++# the root twin of s1a_g7_run: 94
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++p :@Model 0
++p := @S1aScrambled
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(p\n * 10 + S1aScrambled\k)
+diff --git a/lmx-dev/kernel-3/tests/s1a/g7_run.lm2 b/lmx-dev/kernel-3/tests/s1a/g7_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e05736a5f73d198fc7d51345e43d28cec60997b1
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/g7_run.lm2
+@@ -0,0 +1,13 @@
++# s1a Rows for G, the last row (helper): a program with no such admission (no method takes the pointer, nothing is stored elsewhere): p\n * 10 + S1aScrambled\k = 94.
++# Its C must be byte-equal to the kernel's ready C (a translation check, not run here).
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        p :@Model @S1aScrambled
++        return: p\n * 10 + S1aScrambled\k
+diff --git a/lmx-dev/kernel-3/tests/s1a/graph_root.lm2 b/lmx-dev/kernel-3/tests/s1a/graph_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a896e95d145b5c9439eb66db6d80a73d9e0a93e1
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/graph_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_graph_run: the interpreter stores by name into the root graph place ref; reads 9, writes 5: expected 95
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++ref :@Model 0
++ref := @S1aScrambled
++first :int ref\n
++ref\n := 5
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(first * 10 + S1aScrambled\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/graph_run.lm2 b/lmx-dev/kernel-3/tests/s1a/graph_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..43e39f319780cb63ad69e82353878b39afe90c53
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/graph_run.lm2
+@@ -0,0 +1,20 @@
++# s1a graph field (helper, coder's addendum b/c: a place with no candidate is a step by name, not a refusal): S1aH\fill stores @S1aScrambled into the graph field ref :@Model;
++# the first read gives 9, the write S1aH\ref\n := 5 lands in S1aScrambled, S1aScrambled\n gives 5: exit 95.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++S1aH:
++    ref :@Model 0
++    return: int
++    fill:
++        S1aH\ref := @S1aScrambled
++        first :int S1aH\ref\n
++        S1aH\ref\n := 5
++        return: first * 10 + S1aScrambled\n
++Probe:
++    return: int
++    run:
++        return: S1aH\fill()
+diff --git a/lmx-dev/kernel-3/tests/s1a/param_root.lm2 b/lmx-dev/kernel-3/tests/s1a/param_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6843557792ba43d115f88ac32906bdd96df3700d
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/param_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_param_run: the same statements at root (interpreter by name); expected 95
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++p :@Model 0
++p := @S1aScrambled
++first :int p\n
++p\n := 5
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(first * 10 + S1aScrambled\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/param_run.lm2 b/lmx-dev/kernel-3/tests/s1a/param_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..268985cc12247192631d85d690f606e6f72008e7
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/param_run.lm2
+@@ -0,0 +1,19 @@
++# s1a parameter (helper, 29 December 2026): a formal p :@Model receives @S1aScrambled; p\n reads 9, p\n := 5 writes S1aScrambled, the reread gives 5: exit 95.
++# Page: a formal is tier 3 (the general step is not written): refused at the call, 15 by words. Expected 15.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Writer:
++    p :@Model
++    return: int
++    put:
++        first :int p\n
++        p\n := 5
++        return: first * 10 + S1aScrambled\n
++Probe:
++    return: int
++    run:
++        return: Writer\put(@S1aScrambled)
+diff --git a/lmx-dev/kernel-3/tests/s1a/reassign_root.lm2 b/lmx-dev/kernel-3/tests/s1a/reassign_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..3bc5b2ef03b6577012727636aee6182176b8c337
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/reassign_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_reassign_run: the interpreter assigns by name; expected 95
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++p :@Model 0
++p := @S1aScrambled
++first :int p\n
++p\n := 5
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(first * 10 + S1aScrambled\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/reassign_run.lm2 b/lmx-dev/kernel-3/tests/s1a/reassign_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..614ba2545935fdce58fb3efd33997d77cf63284c
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/reassign_run.lm2
+@@ -0,0 +1,15 @@
++# s1a reassignment (helper): a bound local p :@Model @Model is assigned @S1aScrambled (a bound local assigned another Structure: 15 by words). Expected 15.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @S1aScrambled
++        first :int p\n
++        p\n := 5
++        return: first * 10 + S1aScrambled\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/result_pass_root.lm2 b/lmx-dev/kernel-3/tests/s1a/result_pass_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd04d485057d0749f4fef0ebfd8196593a6a36d3
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/result_pass_root.lm2
+@@ -0,0 +1,22 @@
++# the root twin of s1a_result_pass_run: the same expression at root (the interpreter finds the field by name); expected 9
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Maker:
++    return: @Model
++    make:
++        return: @S1aScrambled
++Reader:
++    p :@Model
++    return: int
++    get:
++        return: p\n
++S1aPickRP:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPickRP\of(Reader\get(Maker\make()))
+diff --git a/lmx-dev/kernel-3/tests/s1a/result_pass_run.lm2 b/lmx-dev/kernel-3/tests/s1a/result_pass_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb2515904e4bbca262c5c1e2f78b29a863a90985
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/result_pass_run.lm2
+@@ -0,0 +1,20 @@
++# s1a result passed on (helper, coder's addendum d): the result of Maker\make (@S1aScrambled) is handed straight on to Reader\get, which reads p\n: 9 (the field is found by name).
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Maker:
++    return: @Model
++    make:
++        return: @S1aScrambled
++Reader:
++    p :@Model
++    return: int
++    get:
++        return: p\n
++Probe:
++    return: int
++    run:
++        return: Reader\get(Maker\make())
+diff --git a/lmx-dev/kernel-3/tests/s1a/result_root.lm2 b/lmx-dev/kernel-3/tests/s1a/result_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7711853134036af6ee3aab7bc404732e8c530a25
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/result_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of s1a_result_run: the local m takes @S1aScrambled at root (interpreter by name); expected 95
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++m :@Model 0
++m := @S1aScrambled
++first :int m\n
++m\n := 5
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(first * 10 + S1aScrambled\n)
+diff --git a/lmx-dev/kernel-3/tests/s1a/result_run.lm2 b/lmx-dev/kernel-3/tests/s1a/result_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..886f1d2dca88cc15d7fe1b99ef14a1e8d2ef5a36
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/result_run.lm2
+@@ -0,0 +1,19 @@
++# s1a result (helper, coder's addendum b/c: a result with no candidate is a step by name): m :@Model Maker\make() takes the result (@S1aScrambled as return: @Model); the
++# reads and the write go through m: first 9, write 5 into S1aScrambled, S1aScrambled\n gives 5: exit 95.
++Model:
++    n :int 7
++    k :int 3
++S1aScrambled:
++    k :int 4
++    n :int 9
++Maker:
++    return: @Model
++    make:
++        return: @S1aScrambled
++Probe:
++    return: int
++    run:
++        m :@Model Maker\make()
++        first :int m\n
++        m\n := 5
++        return: first * 10 + S1aScrambled\n
+diff --git a/lmx-dev/kernel-3/tests/s1a/t01_root.lm2 b/lmx-dev/kernel-3/tests/s1a/t01_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e1e835a5b52dbd989aff76529ea67fd60d4e5e3e
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/t01_root.lm2
+@@ -0,0 +1,18 @@
++# the root twin of s1a_t01_run: the interpreter by name; 189
++CoordinateModel:
++    x :int
++    y :int
++Scrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++view :@CoordinateModel 0
++view := @Scrambled
++before :int (view\x * 10 + view\y)
++view\x := 9
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(before * 100 + view\x * 10 + view\y)
+diff --git a/lmx-dev/kernel-3/tests/s1a/t01_run.lm2 b/lmx-dev/kernel-3/tests/s1a/t01_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e900ac78ddc70456f14b0ad45fcdc68d1a8d32e5
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/t01_run.lm2
+@@ -0,0 +1,15 @@
++# T01 of the book (9.1.2, Example T01), exact; the exit code is the value mod 256: 4797 mod 256 = 189. view is a bound local used by its own run: tier 2, accepted.
++CoordinateModel:
++    x :int
++    y :int
++Scrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++CoordinateProbe:
++    return: int
++    run:
++        view :@CoordinateModel @Scrambled
++        before :int (view\x * 10 + view\y)
++        view\x := 9
++        return: before * 100 + view\x * 10 + view\y
+diff --git a/lmx-dev/kernel-3/tests/s1a/t01_second_root.lm2 b/lmx-dev/kernel-3/tests/s1a/t01_second_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b5d4bf555d8a01b671173f60308c6096c0655ac
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/t01_second_root.lm2
+@@ -0,0 +1,19 @@
++# the root twin of s1a_t01_second_run: the second computation at root after the first; 9797 mod 256 = 69
++CoordinateModel:
++    x :int
++    y :int
++Scrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++view :@CoordinateModel 0
++view := @Scrambled
++before :int (view\x * 10 + view\y)
++view\x := 9
++before2 :int (view\x * 10 + view\y)
++S1aPick:
++    x :int
++    return: int
++    of:
++        return: x
++S1aPick\of(before2 * 100 + view\x * 10 + view\y)
+diff --git a/lmx-dev/kernel-3/tests/s1a/t01_second_run.lm2 b/lmx-dev/kernel-3/tests/s1a/t01_second_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b91b84b550608b941fba360a57af398fbda8ed07
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/s1a/t01_second_run.lm2
+@@ -0,0 +1,20 @@
++# T01 again: the second call of CoordinateProbe on the same Scrambled (x = 9 after the first): 9797 mod 256 = 69.
++CoordinateModel:
++    x :int
++    y :int
++Scrambled:
++    y :int 7
++    extra :int 91
++    x :int 4
++CoordinateProbe:
++    return: int
++    run:
++        view :@CoordinateModel @Scrambled
++        before :int (view\x * 10 + view\y)
++        view\x := 9
++        return: before * 100 + view\x * 10 + view\y
++Again:
++    return: int
++    run:
++        first :int CoordinateProbe\run()
++        return: CoordinateProbe\run()
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+deleted file mode 100755
+index 7ea36ed6224118e92c4430ec10ed9fe0aa88e2fb..0000000000000000000000000000000000000000
+--- a/tools/layout_src.sh
++++ /dev/null
+@@ -1,56 +0,0 @@
+-#!/bin/sh
+-# The kernel laid out by component (dev/k3-actors/fable/FILE-TO-COMPONENT-20261221.md, with the lead's decisions: memory in arena,
+-# platform in cdoor, clock in thread, sys in translator, graph_put and graph_tool in graph): from the flat folder, never a moved
+-# tree. The files still change every hour; the move itself is one commit of the lead at the end.
+-#   sh layout_src.sh <the flat lmx-dev/kernel-3> <the out folder, not there yet>
+-# The out folder: kernel/<component>/*.lm2, tool/ (recipe.lm2 and tool-program.lm2), tests/ (a copy). The code of the tool and the reader
+-# of the recipe's fields are the last folder of the kernel, kernel/tool/, as they lie among the kernel's files in the flat folder; tool/
+-# holds the recipe and the program, whose root is one line. (Till 24 December their files were joined into the program file; a program
+-# names the kernel by the dot only since 13b95c3a3, and they are kernel code.) The build is: <tool> <out>/tool/recipe.lm2 <out>/kernel <out>/tool/tool-program.lm2 <product>.
+-# Exit: 0 laid out; 1 the flat folder and the table do not agree (a file unlisted or a listed file missing: each said); 2 a wrong call.
+-set -u
+-FLAT=${1:-}
+-OUT=${2:-}
+-[ -d "$FLAT/kernel" ] && [ -f "$FLAT/tool-program.lm2" ] && [ -n "$OUT" ] || { echo "usage: sh layout_src.sh <the flat kernel-3> <the out folder>" >&2; exit 2; }
+-[ -e "$OUT" ] && { echo "the out folder is there already: $OUT" >&2; exit 2; }
+-
+-# the components in the order of the recipe line, each with its files
+-COMPONENTS="arena types records names parser graph expression binding translator interpreter l1 cdoor thread tool"
+-files_of() {
+-    case "$1" in
+-        arena) echo "arena checkpoint ownership tables memory" ;;
+-        types) echo "types common_table conversion_index conversion_table" ;;
+-        records) echo "records runtime_records arrays row_table" ;;
+-        names) echo "names" ;;
+-        parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+-        expression) echo "operations operand static" ;;
+-        binding) echo "modifiers" ;;
+-        interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;
+-        translator) echo "walk walk_text translator native_thunks unit unit_check unit_declarations unit_text calls lower_text target sys catalogue" ;;
+-        l1) echo "l1_cname l1_emit_decl l1_emit_expr l1_emit_fn l1_emit_header l1_emit_stmt l1_headers l1_path l1_platform l1_state l1_text l1_unit splice" ;;
+-        cdoor) echo "cdoor cdoor_records atomic_doors l1_receivers layout thread_tls callback platform" ;;
+-        thread) echo "message thread thread_mail control post deliver exchange schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;
+-        tool) echo "recipe tool" ;;
+-    esac
+-}
+-
+-# the table against the folder: every file listed once, every listed file there
+-listed=$( for c in $COMPONENTS; do files_of "$c"; done | tr ' ' '\n' | grep . | LC_ALL=C sort )
+-there=$(ls "$FLAT/kernel" | grep '\.lm2$' | sed 's/\.lm2$//' | LC_ALL=C sort)
+-bad=0
+-for f in $(printf '%s\n' "$listed" | uniq -d); do echo "listed twice: $f"; bad=1; done
+-for f in $there; do printf '%s\n' "$listed" | grep -qx "$f" || { echo "in the folder, in no component: $f.lm2"; bad=1; }; done
+-for f in $(printf '%s\n' "$listed" | uniq); do printf '%s\n' "$there" | grep -qx "$f" || { echo "listed, not in the folder: $f.lm2"; bad=1; }; done
+-[ "$bad" = 0 ] || exit 1
+-
+-mkdir -p "$OUT/kernel" "$OUT/tool" || exit 2
+-for c in $COMPONENTS; do
+-    mkdir "$OUT/kernel/$c" || exit 2
+-    for f in $(files_of "$c"); do cp "$FLAT/kernel/$f.lm2" "$OUT/kernel/$c/" || exit 2; done
+-done
+-cp "$FLAT/tool-program.lm2" "$OUT/tool/tool-program.lm2" || exit 2
+-sed "s/^\([[:space:]]*components:\).*/\1 $COMPONENTS/" "$FLAT/recipe.lm2" > "$OUT/tool/recipe.lm2" || exit 2
+-grep -q "components: $COMPONENTS" "$OUT/tool/recipe.lm2" || { echo "the recipe has no components line" >&2; exit 2; }
+-[ -d "$FLAT/tests" ] && { cp -r "$FLAT/tests" "$OUT/tests" || exit 2; }
+-echo "laid out: $(ls "$OUT"/kernel/*/*.lm2 | wc -l) files of the kernel in $(echo $COMPONENTS | wc -w) components, the tool in tool/; recipe: components: $COMPONENTS"
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 4b5034bcb5eed04fccee144bbd13d87028bdeeed..64d7f359da94774f4e7c48a11721aecb0328d868 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3661,7 +3661,7 @@ instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model
+ instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+ instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+ assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+-assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
++assign_array_words	../programs/assign_array_words.lm2	Probe\run	abort	own: the same of a Model with an Array field
+ swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
+ swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
+ assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
+@@ -3776,8 +3776,3 @@ array_axes_pointer_result_refused	array_axes_pointer_result_refused.lm2	Probe\ru
+ array_axes_pointer_result_refused_interp	array_axes_pointer_result_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_result, refused: the same text on the interpreter road; the words come from the run
+ array_axes_input_open_refused	array_axes_input_open_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input [][2]int given [2][3]int: the written inner extent contradicts
+ array_axes_input_open_refused_interp	array_axes_input_open_refused_interp.lm2	ArrayAxesInterp\run	0	the same text by the interpreter
+-assign_open_empty	../programs/assign_open_empty.lm2	Probe\run	42	own: Page of Mix: an open Array field with no elements is assigned; a growth of one side leaves the other empty
+-assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open Array field takes the source's length and elements; a write into one side is not seen in the other
+-assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+-assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+-result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)

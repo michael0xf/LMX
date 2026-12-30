@@ -1,0 +1,5 @@
+for w in new old; do
+  D=/tmp/k3-fifth-carry-$w; rm -rf $D; mkdir -p $D; P=/tmp/k3-coder-fifth-pnt-$w/post_named/product; cp $P/lmx.c $P/lmx.lmx $D/
+  cd $D && python3 -I /mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/855982031723/scratchpad/nt/carry.py && gcc -g -O0 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -w -o lmx lmx.c -latomic -lm || exit 2
+  echo "== $w"; ulimit -s 524288; ./lmx 2>&1 | grep -a "extra\|names an input" | head -12
+done

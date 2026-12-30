@@ -1,0 +1,4 @@
+=== GENERATIONS EQUAL
+=== 2 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+12660348260,,instructions:u,6981228569,100.00,,
+ 17:10:29 up 5 days, 19:56,  0 users,  load average: 20.83, 20.04, 18.95

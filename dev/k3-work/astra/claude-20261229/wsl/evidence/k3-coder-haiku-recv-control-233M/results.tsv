@@ -1,0 +1,3 @@
+# prepare: program 57b4921f5fb36650 (prepare program 57b4921f5fb36650 kept (key ba1dd7a880cc1f3f, built by the given tool); table 0 s)
+receiver_control_letter	PASS
+receiver_control_run	FAIL exit 70, expected 30

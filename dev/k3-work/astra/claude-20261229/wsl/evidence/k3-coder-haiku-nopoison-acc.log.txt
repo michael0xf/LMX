@@ -1,0 +1,19 @@
+=== prepare: program b45122041af0f8bd (prepare program b45122041af0f8bd built by the given tool (tool 7b68cb8ed51dcd45) in 64 s (key 117e95b8e2cf60c3); table 64 s)
+=== the acceptance by the tool: /tmp/k3-haiku-nopoison/gen-new/b/3/lmx (7b68cb8ed51dcd45…); the sources: /tmp/k3-haiku-nopoison/new/lmx-dev/kernel-3 (105 files of the kernel); 10 cases; 2 at once
+arrays_growth_int_m07      | PASS
+arrays_growth_pointer_m14  | PASS
+arrays_growth_structure_m20 | PASS
+collect_current            | PASS
+collect_waits              | PASS
+memory                     | PASS
+memory_many_comments       | PASS
+memory_returned            | PASS
+ownership                  | PASS
+types_arenas               | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 10 other rows 3.7 s
+=== 10 of 10 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 6 start whole, 4 start compact (10 products)
+refusals told by the number alone: 0

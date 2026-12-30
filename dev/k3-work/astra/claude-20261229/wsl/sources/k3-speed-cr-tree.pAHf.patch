@@ -1,0 +1,38 @@
+diff --git a/lmx-dev/kernel-3/kernel/records.lm2 b/lmx-dev/kernel-3/kernel/records.lm2
+index 65f3e12f48b012673c29e06c3bf48f4e3f1dbe25..bed66f4802fff84979f82cfcbe314d0c9012300e 100644
+--- a/lmx-dev/kernel-3/kernel/records.lm2
++++ b/lmx-dev/kernel-3/kernel/records.lm2
+@@ -130,7 +130,8 @@ immutable:
+                     return: 0
+                 fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                 size_t: element_size := sizeof(@), element_alignment := sys.alignof(@)
+-                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
++                characters_type :@KernelLmx Types\arena_to_ref_lmx\characters(arena)
++                if: fields\family = characters_type
+                     # []Model stores pointers, as in reserve and transfer.
+                     target :@KernelLmx Arrays\arena_description\stored(arena description)
+                     if: target = 0
+@@ -150,9 +151,20 @@ immutable:
+                     if: element_size = 0U || count > (cast: (size_t) -1) / element_size
+                         return: 0
+                     ---
+-                result :@KernelLmx (cast: (@KernelLmx) arena_description_source\write(arena description 0))
+-                if: result = 0
+-                    return: 0
++                result :@KernelLmx 0
++                # the header of a Structure: its TYPE was checked above (size and alignment of KernelLmx), its prefix is one pointer
++                if: arena\ready != 0 && fields\family != characters_type && sys.alignof(KernelLmx) <= sys.alignof(@)
++                    header :@byte Arena\arena_count_alignment\allocate(arena, sizeof(@) + sizeof(KernelLmx), sys.alignof(@))
++                    if: header = 0
++                        return: 0
++                    Memory\destination_value_count\fill(header 0 sizeof(@) + sizeof(KernelLmx))
++                    prefix :@@ (cast: (@@) header)
++                    prefix@ := description
++                    result := (cast: (@KernelLmx) (header + sizeof(@)))
++                else:
++                    result := (cast: (@KernelLmx) arena_description_source\write(arena description 0))
++                    if: result = 0
++                        return: 0
+                 if: count != 0U
+                     # the storage of an Array is entered as its own, so that a pointer into it finds the Array
+                     owner :@KernelLmx 0

@@ -1,0 +1,49 @@
+START runs=7 cpu_min=2.70 s wall_min=2.70 s resident=114388 KiB
+puts traced
+patched l_Builder_arena_root_from_graph_da0d642ffe7aed65 release calls 0
+MEMORY VmRSS:	   79948 kB
+TABLE names capacity=1024 count=25
+TABLE names capacity=2097152 count=885753
+DEADSTRUCT length=0 parent_in_graph=1 name: ( : @ ) | cells: | parent: put
+DEADSTRUCT length=2 parent_in_graph=-1 name: \ | cells: Names arena_bytes_count | parent:
+DEADSTRUCT length=2 parent_in_graph=1 name: \ | cells: Types item | parent: *
+BESIDE types=82 type_bytes=9464 waiting=25855 waiting_bytes=827360 aimed=0 owner_entry_bytes=854352
+OWNER chunks=552 used=68537863 owner_entries=35598 made_bytes=69392215
+REACH records=818551 typeref=6548408 structures=396809 slots=815105 atoms=329685 strings=18458 values_and_headers=18542520 bytes=25090928
+NAMES rows=885778 reached=745708 dead=140070 (structure=72302 string=0 value=19652 atom=48116)
+TABLES rows_bytes=33841152 spellings=13532 spellings_bytes=736960
+DEADNAME 1135 \ (other, 24 bytes)
+DEADNAME 484 : (other, 0 bytes)
+DEADNAME 214 1U (pointer, 8 bytes)
+DEADNAME 160 :size_t (other, 24 bytes)
+DEADNAME 153 0U (pointer, 8 bytes)
+DEADNAME 99 :int (other, 24 bytes)
+DEADNAME 75 :@@ (other, 24 bytes)
+DEADNAME 56 arena (other, 0 bytes)
+BUILDER released=0 held_bytes=0
+REST made - reached - tables - spellings = 9723175
+MEMORY VmHWM:	  115740 kB
+MEMORY VmRSS:	  106040 kB
+TABLE names capacity=1024 count=25
+TABLE names capacity=2097152 count=885753
+BESIDE types=82 type_bytes=9464 waiting=25855 waiting_bytes=827360 aimed=0 owner_entry_bytes=854424
+OWNER chunks=552 used=68539975 owner_entries=35601 made_bytes=69394399
+REACH records=818551 typeref=6548408 structures=396809 slots=815105 atoms=329685 strings=18458 values_and_headers=18542520 bytes=25090928
+NAMES rows=885778 reached=745708 dead=140070 (structure=72302 string=0 value=19652 atom=48116)
+TABLES rows_bytes=33841152 spellings=13532 spellings_bytes=736960
+DEADNAME 1135 \ (other, 24 bytes)
+DEADNAME 484 : (other, 0 bytes)
+DEADNAME 214 1U (pointer, 8 bytes)
+DEADNAME 160 :size_t (other, 24 bytes)
+DEADNAME 153 0U (pointer, 8 bytes)
+DEADNAME 99 :int (other, 24 bytes)
+DEADNAME 75 :@@ (other, 24 bytes)
+DEADNAME 56 arena (other, 0 bytes)
+BUILDER released=0 held_bytes=0
+REST made - reached - tables - spellings = 9725359
+-- mmap threshold fixed at 128 KiB
+MEMORY VmHWM:	  115696 kB
+MEMORY VmRSS:	   79972 kB
+MEMORY VmHWM:	  115696 kB
+MEMORY VmRSS:	   96184 kB
+START with the fixed threshold cpu_min=3.14 s

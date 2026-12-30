@@ -1,0 +1,70 @@
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index a8daba34fb81c88bced53eeb9be17dd90413fd3f..118a6d5bc868a87bd7e8929871b14e1791345fde 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -8707,6 +8707,15 @@ immutable:
+                     if: flow != Interpreter\flows\next
+                         return: flow
+                 else:
++                    # a Structure on the left takes a group or a call's answer, never a reference: `@X` written, a pointer held by a name, a path or an element
++                    if: Printer\arena_place\field(arena cells) != Printer\field\group
++                        answering :@@ right
++                        if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) "\\") != 0
++                            steps_of :@KernelLmx (cast: (@KernelLmx) right@)
++                            answering := (cast: (@@) steps_of\storage) + (length(steps_of) - 1U)
++                        called :@KernelLmx Names\arena_slot\lookup(arena answering)
++                        if: Printer\arena_place\field(arena answering) != Printer\field\frame || called = 0 || Printer\arena_name_word\equals(arena called "@") != 0 || Printer\arena_name_word\equals(arena called "var@") != 0 || Interpreter\state_slot_to_int\subscript(state answering) != 0
++                            return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
+                     flow := Interpreter\state_slot_to_int\computed(state right)
+                     if: flow != Interpreter\flows\next
+                         return: flow
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index eb028dc62da00ebb34527b50249d0fdacb3be2a2..9da0c6b8a703f7dea86a34dfae692298bf5fb841 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -361,7 +361,15 @@ immutable:
+             gathered:
+                 if: state\arena = 0 || state\arena\root = 0
+                     return: 0
+-                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
++                # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
++                built :@KernelArena state\arena
++                actor :@KernelArena state\arena
++                current :@KernelLmx Thread\ref_lmx\current()
++                if: current != 0
++                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                    if: mine != 0 && mine\root != 0
++                        actor := mine
++                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+                 table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+@@ -374,15 +382,23 @@ immutable:
+                     i += 1U
+                     if: record = 0
+                         continue
++                    # the record and the names of its method are the actor's
++                    state\arena := actor
+                     operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                     template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+-                    if: operation = 0 || template = 0
+-                        continue
+-                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+-                        continue
+-                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
++                    sided :int 0
++                    if: operation != 0 && template != 0 && Reader\state_record_to_int\side(state template "left") = 1 && Reader\state_record_to_int\side(state template "right") = 1
++                        sided := 1
++                    path :@KernelLmx 0
++                    if: sided != 0
++                        path := Reader\state_method_to_ref_lmx\path(state operation)
++                    state\arena := built
+                     if: path = 0
+                         continue
++                    # the word of the path among the words of the text
++                    path := Names\arena_bytes_count\intern(built (cast: (@char) path\storage) length(path))
++                    if: path = 0
++                        return: 1
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                         if: state\users = 0

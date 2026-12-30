@@ -1,0 +1,49 @@
+START runs=7 cpu_min=3.18 s wall_min=3.18 s resident=114388 KiB
+puts traced
+patched l_Builder_arena_root_from_graph_da0d642ffe7aed65 release calls 0
+GAP_OTHER len=544: 68 8f c4 5d 70 75 00 00 98 28 a6 60 70 75 00 00 01 00 00 00 00 00 00 00
+GAP_OTHER len=288: 68 cc c4 5d 70 75 00 00 c8 2a a6 60 70 75 00 00 01 00 00 00 00 00 00 00
+GAP_OTHER len=68: 00 00 00 00 18 df c4 5d 70 75 00 00 08 2c a6 60 70 75 00 00 01 00 00 00
+GAP_OTHER len=64: e0 e6 c4 5d 70 75 00 00 a8 2c a6 60 70 75 00 00 00 00 00 00 00 00 00 00
+GAP_OTHER len=32: d8 45 a9 60 70 75 00 00 f0 40 a8 60 70 75 00 00 00 00 00 00 00 00 00 00
+GAP_OTHER len=1547: 00 00 00 30 00 00 00 00 00 00 00 c8 40 a8 60 70 75 00 00 01 00 00 00 0a
+GAP_OTHER len=67: 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 91 00 00 00 00 00 00 00 91
+GAP_OTHER len=40: 00 00 00 00 00 00 00 00 68 15 b6 1b 00 00 00 00 28 6d a8 60 70 75 00 00
+GAP_OTHER len=496: 10 67 a8 60 70 75 00 00 10 67 a8 60 70 75 00 00 10 67 a8 60 70 75 00 00
+GAP_OTHER len=56: 38 67 a8 60 70 75 00 00 38 67 a8 60 70 75 00 00 68 15 b6 1b 00 00 00 00
+GAP_OTHER len=24: 58 85 a8 60 70 75 00 00 f8 94 a9 60 70 75 00 00 00 04 00 00 00 00 00 00
+GAP_OTHER len=56: c8 98 a8 60 70 75 00 00 c8 98 a8 60 70 75 00 00 68 15 b6 1b 00 00 00 00
+GAP_OTHER len=144: 00 00 00 00 00 00 00 00 60 4b a9 60 70 75 00 00 60 4b a9 60 70 75 00 00
+GAP_OTHER len=16: 00 00 00 00 00 00 00 00 60 4b a9 60 70 75 00 00
+GAP_OTHER len=104: 00 00 00 00 00 00 00 00 60 4b a9 60 70 75 00 00 60 4b a9 60 70 75 00 00
+GAP_OTHER len=48: 10 bb a8 60 70 75 00 00 68 15 b6 1b 00 00 00 00 00 00 00 00 00 00 00 00
+GAP_OTHER len=48: a0 cd a8 60 70 75 00 00 68 15 b6 1b 00 00 00 00 00 00 00 00 00 00 00 00
+GAP_OTHER len=56: 28 da a8 60 70 75 00 00 28 da a8 60 70 75 00 00 68 15 b6 1b 00 00 00 00
+GAP_OTHER len=88: f0 ef a8 60 70 75 00 00 f0 ef a8 60 70 75 00 00 f0 ef a8 60 70 75 00 00
+GAP_OTHER len=80: c8 05 a9 60 70 75 00 00 c8 05 a9 60 70 75 00 00 c8 05 a9 60 70 75 00 00
+GAP_OTHER len=48: d0 16 a9 60 70 75 00 00 68 15 b6 1b 00 00 00 00 00 00 00 00 00 00 00 00
+GAP_OTHER len=72: f8 16 a9 60 70 75 00 00 f8 16 a9 60 70 75 00 00 f8 16 a9 60 70 75 00 00
+GAPS used=68539967 marked=59421805 padding=322996(102656) zero=21184(2648) unreached_records=7258464(165820) other=1456422(15098)
+GAPS former_cell_storages=59096(2773)
+GAPS unreached by kind: structures=4549384(82327) strings=191002(3310) values=1084022(62271) atoms=1434056(17912)
+BESIDE types=82 type_bytes=9464 waiting=25855 waiting_bytes=827360 aimed=0 owner_entry_bytes=854424
+OWNER chunks=552 used=68539967 owner_entries=35601 made_bytes=69394391
+REACH records=818551 typeref=6548408 structures=396809 slots=815105 atoms=329685 strings=18458 values_and_headers=18542520 bytes=25090928
+NAMES rows=885778 reached=745708 dead=140070 (structure=72302 string=0 value=19652 atom=48116)
+TABLES rows_bytes=33841152 spellings=13532 spellings_bytes=736960
+DEADNAME 1161 \ (other, 24 bytes)
+DEADNAME 480 : (other, 0 bytes)
+DEADNAME 230 1U (pointer, 8 bytes)
+DEADNAME 160 0U (pointer, 8 bytes)
+DEADNAME 148 :size_t (other, 24 bytes)
+DEADNAME 111 :int (other, 24 bytes)
+DEADNAME 92 :@@ (other, 24 bytes)
+DEADNAME 54 arena (other, 0 bytes)
+BUILDER released=0 held_bytes=0
+REST made - reached - tables - spellings = 9725351
+-- mmap threshold fixed at 128 KiB
+MEMORY VmHWM:	  115584 kB
+MEMORY VmRSS:	   80044 kB
+MEMORY VmHWM:	  170664 kB
+MEMORY VmRSS:	   96264 kB
+START with the fixed threshold cpu_min=3.60 s

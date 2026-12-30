@@ -1,0 +1,21 @@
+# a product 1 under AddressSanitizer with the arena chunks taken by calloc and given back by free: mmap'ed chunks are blind to the sanitizer
+# usage: asanm.sh NAME TOOLFOLDER TREE
+W=$1; G=$2; T=$3; D=/tmp/k3-fifth-asanm-$W; rm -rf $D; mkdir -p $D/out
+cp $G/lmx.c $G/lmx.lmx $D/; cp $(dirname $G)/a/2/lmx.build $D/ 2>/dev/null || cp $G/lmx.build $D/ 2>/dev/null
+python3 -I - $D/lmx.c <<'PY' || exit 2
+import sys, re
+p = sys.argv[1]; s = open(p).read()
+a = 'return munmap(address, bytes);'
+assert s.count(a) == 1
+s = s.replace(a, '(void)bytes; free(address); return 0;')
+a = 'void * made = mmap(0, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);\n    if (made == MAP_FAILED) {'
+assert s.count(a) == 1
+s = s.replace(a, 'void * made = calloc(1, bytes);\n    if (made == 0) {')
+open(p, 'w').write('#include <stdlib.h>\n' + s)
+print('patched')
+PY
+cd $T; . tools/lmx_dev/target_row.sh; [ -f $D/lmx.build ] && lmx_target "$D/lmx.build" /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 || { CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1"; LIBS="-latomic -lm"; LMX_CSOURCES=; }
+cd $D; timeout 1800 gcc -std=gnu11 -O1 -g -fsanitize=address -fno-omit-frame-pointer $CFLAGS -w -o lmx lmx.c $LMX_CSOURCES $LIBS > compile.out 2>&1 || { head -5 compile.out; exit 2; }
+S=$T/lmx-dev/kernel-3; ulimit -s 524288; export ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:quarantine_size_mb=1024:malloc_context_size=30
+cd $D/out; timeout 3000 $D/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $D/out > run.out 2> run.err; echo "asanm $W exit $?"
+grep -m1 -A60 "ERROR: AddressSanitizer" run.err | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-200

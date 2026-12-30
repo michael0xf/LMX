@@ -1,0 +1,7 @@
+# the two slow rows of the T1 run, each by the tool with T1 and by the tool without, timed, one at a time
+T=/tmp/k3-fifth-t1s; cd $T
+for t in T1:/tmp/k3-fifth-t1sg/b/3/lmx base:/tmp/k3-fifth-wbaseg/b/3/lmx; do
+  k=${t%%:*}; O=/tmp/k3-coder-fifth-slow$k; rm -rf $O
+  s=$(date +%s); LMX_KEEP=0 LMX_CASE_WAY=short timeout 2000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T ${t#*:} $O --jobs 2 root_group_named root_order_chain > $O.log 2>&1
+  echo "$k: $(( $(date +%s) - s )) s; $(cat $O/*/result.tsv | cut -c1-90 | tr '\n' ' ')"
+done

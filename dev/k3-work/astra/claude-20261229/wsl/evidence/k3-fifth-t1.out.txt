@@ -1,0 +1,20 @@
+applied S1
+applied: every text is built apart, one at a time
+applied T1 probe: the program in an arena of its own (tool.lm2)
+generations: status 2 03:13 
+=== the generations of /tmp/k3-fifth-t1
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 741d87759ece15f8a59d482e2ee77cf999020bb174f1b07c28da56c63fd173f7), the kernel of main c2409cf9d; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 417316 KiB, 92.83 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 7062602 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17532 KiB, 0.37 s
+--- product 2, by product 1: exit 0, the greatest resident set 340580 KiB, 179.85 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 7062598 written
+--- product 2 built by TinyCC (0 warnings): exit 1, the greatest resident set 16132 KiB, 0.32 s
+/tmp/k3-fifth-t1g/b/3/lmx.c:181082: error: assignment makes pointer from integer without a cast
+the C of product 2 is not built
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written

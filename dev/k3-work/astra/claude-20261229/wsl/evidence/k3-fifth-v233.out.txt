@@ -1,0 +1,17 @@
+applied emit storage: an address inside Array storage asks its owner first (emit.lm2 held it already)
+generations: status 0 11:07 GENERATIONS EQUAL
+tool: /tmp/k3-fifth-v233g/b/3 tree: /tmp/k3-fifth-v233
+C of product 3 (b/3/lmx.c): sha256 0256718ff0aa491061d1277462ba452683cea7d0308b125fb0890a7c3b867e41; without its two header lines b506d7804dc92d690eca26b6c74f7ef5d4416ffc2bdad2a91f08abc34f289520; bytes 8271869
+text (b/3/lmx.lmx): sha256 3443b630f84e15535470e69bcbf2aa54e06cddb143f430c7a203d3f6e59eb676
+rows: 1058
+status 1
+aimed_computed_address_letter	FAIL exit 0, expected 126
+aimed_late_translate_letter	FAIL exit 126, expected 1
+aimed_late_translate_run	REFUSED the tool's exit 15: a local that points to a Structure of the source a
+assign_fixed	FAIL exit 134, expected 102
+assign_method_between	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. a
+assign_nested_words	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. flat
+assign_swap_field	FAIL exit 134, expected 95
+interpreter_whole	FAIL exit 2, expected 0
+result_array_pointer	REFUSED the tool's exit 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+=== 1049 of 1058 PASS; 5 ran with another exit; 0 not built by TinyCC; 4 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

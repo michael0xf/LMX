@@ -1,0 +1,20 @@
+=== prepare: program da16b1b3cb33309c (prepare program da16b1b3cb33309c kept (key 994cc623dc4610ae, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-t232s/generations/tool-gcc/lmx (4f8f55c5bfd5e2dd…); the sources: /tmp/k3-haiku-order2-tree/lmx-dev/kernel-3 (104 files of the kernel); 5 cases; 2 at once
+order_e_run                | REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+order_f_run                | REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place H\ref
+order_g_run                | REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place p
+order_i1_run               | REFUSED the tool's exit 15: a field behind a returned pointer n
+order_i2_run               | REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one Scrambled
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+      1 the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one Scrambled
+      1 the tool's exit 15: a field behind a returned pointer n
+      1 the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place p
+      1 the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place H\ref
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (5 s)
+=== prepare (program): 0 rows with packages 0.0 s; 5 other rows 3.4 s
+=== 0 of 5 PASS; 0 ran with another exit; 0 not built by TinyCC; 5 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 0 start compact (0 products)
+=== starts of the rows: 0 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

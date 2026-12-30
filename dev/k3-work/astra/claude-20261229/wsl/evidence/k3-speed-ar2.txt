@@ -1,0 +1,13 @@
+ok
+=== GENERATIONS EQUAL
+=== 2 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+exit 0
+tool: text: 7072126 bytes taken as stored, 110 written
+check_forms exit 0
+PASS Mix snapshot identities and Var pairing, 1183 cuts through intervals and points
+PASS whole fields of saved marks, independent copies, root const, bounded group swap and empty vector
+PASS Mix independent integer records, optional access, compaction, capacity and link prefixes
+check_storage exit 0
+tool: text: 7072126 bytes taken as stored, 249889 written
+PASS Mix cut rows in a fresh arena: header, scope, tag, paired anchors, no sender sentinel
+PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback

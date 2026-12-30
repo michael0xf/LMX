@@ -1,0 +1,3 @@
+applied step 1 of 72.1: the start and the tool read the system's text by one method, in the same pieces
+applied selfown: a build from components reads the product's graph into a fresh arena
+so2 generations: status 0 15:07 GENERATIONS EQUAL

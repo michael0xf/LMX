@@ -1,0 +1,24 @@
+# the slice's share in the start time of S1, over refs/opus/232t3 + apply_s1: A without the slice; B the slice looking at the waiting cells after every piece (--per-piece);
+# C the slice looking once, after the last piece. Three tools, their start timed by turns, two rounds
+R=/mnt/c/Nyasha_Planet/LMX
+for w in A B C; do
+  T=/tmp/k3-fifth-sl-$w; G=/tmp/k3-fifth-sl-${w}g; rm -rf $T $G $G.log; mkdir -p $T
+  cd $R && git archive refs/opus/232t3 lmx-dev tools third_party docs | tar -x -C $T
+  V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+  python3 -I $R/dev/k3-work/sonnet/emit/apply_s1.py $T | tail -1 || exit 3
+  if [ $w = B ]; then python3 -I $R/dev/k3-work/fifth/texts/apply_texts.py $T --per-piece | tail -1 || exit 3; fi
+  if [ $w = C ]; then python3 -I $R/dev/k3-work/fifth/texts/apply_texts.py $T | tail -1 || exit 3; fi
+  cd $T; LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=/home/mtk/k3-tool/lmx timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1
+  echo "$w generations: status $? $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+  [ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -8 | cut -c1-240; exit 2; }
+done
+for round in 1 2; do for w in A B C; do echo "$w round $round: $(bash $R/dev/k3-work/sonnet/judge/meas.sh /tmp/k3-fifth-sl-${w}g/b/3 fifth-sl-$w$round /tmp/k3-fifth-sl-$w 2>&1 | grep -a '^START' | head -1)"; done; done
+# T1: time and peak of a translation of a program without components, the program in its own arena (new) and on the tool's root (old); the tool of the T1 judge
+G=/tmp/k3-fifth-t1jg/b/3; W=/tmp/k3-fifth-t1jw; ulimit -s 524288
+for p in small post; do for way in new old; do
+  if [ $way = old ]; then export LMX_NOAPART=1; else unset LMX_NOAPART; fi
+  O=/tmp/k3-fifth-t1t/$p-$way; rm -rf $O; mkdir -p $O
+  for i in 1 2 3 4 5; do ( cd $O && /usr/bin/time -a -o times -f "%U %S %e %M" $G/lmx $W/$p/recipe.lm2 $W/$p $W/$p/program.lm2 . > run.txt 2>&1 ); done
+  echo "T1 $p $way: $(awk '/^[0-9]/ {c=$1+$2; if (!n++ || c<m) m=c; if (n==1 || $3<w) w=$3; if ($4>r) r=$4} END {printf "runs=%d cpu_min=%.2f s wall_min=%.2f s peak=%d KiB", n, m, w, r}' $O/times)"
+done; done
+unset LMX_NOAPART

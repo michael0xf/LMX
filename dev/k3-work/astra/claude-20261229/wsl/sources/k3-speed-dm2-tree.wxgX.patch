@@ -1,0 +1,112 @@
+diff --git a/lmx-dev/kernel-3/kernel/records.lm2 b/lmx-dev/kernel-3/kernel/records.lm2
+index 65f3e12f48b012673c29e06c3bf48f4e3f1dbe25..bed66f4802fff84979f82cfcbe314d0c9012300e 100644
+--- a/lmx-dev/kernel-3/kernel/records.lm2
++++ b/lmx-dev/kernel-3/kernel/records.lm2
+@@ -130,7 +130,8 @@ immutable:
+                     return: 0
+                 fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                 size_t: element_size := sizeof(@), element_alignment := sys.alignof(@)
+-                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
++                characters_type :@KernelLmx Types\arena_to_ref_lmx\characters(arena)
++                if: fields\family = characters_type
+                     # []Model stores pointers, as in reserve and transfer.
+                     target :@KernelLmx Arrays\arena_description\stored(arena description)
+                     if: target = 0
+@@ -150,9 +151,20 @@ immutable:
+                     if: element_size = 0U || count > (cast: (size_t) -1) / element_size
+                         return: 0
+                     ---
+-                result :@KernelLmx (cast: (@KernelLmx) arena_description_source\write(arena description 0))
+-                if: result = 0
+-                    return: 0
++                result :@KernelLmx 0
++                # the header of a Structure: its TYPE was checked above (size and alignment of KernelLmx), its prefix is one pointer
++                if: arena\ready != 0 && fields\family != characters_type && sys.alignof(KernelLmx) <= sys.alignof(@)
++                    header :@byte Arena\arena_count_alignment\allocate(arena, sizeof(@) + sizeof(KernelLmx), sys.alignof(@))
++                    if: header = 0
++                        return: 0
++                    Memory\destination_value_count\fill(header 0 sizeof(@) + sizeof(KernelLmx))
++                    prefix :@@ (cast: (@@) header)
++                    prefix@ := description
++                    result := (cast: (@KernelLmx) (header + sizeof(@)))
++                else:
++                    result := (cast: (@KernelLmx) arena_description_source\write(arena description 0))
++                    if: result = 0
++                        return: 0
+                 if: count != 0U
+                     # the storage of an Array is entered as its own, so that a pointer into it finds the Array
+                     owner :@KernelLmx 0
+diff --git a/lmx-dev/kernel-3/kernel/unit.lm2 b/lmx-dev/kernel-3/kernel/unit.lm2
+index b93de4ac5441cad17b14c78c9b056d4d2471f711..954affcb58c99ff9bb5693541ce4cdbdea2fb9eb 100644
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -1512,7 +1512,10 @@ immutable:
+             # 1 where the methods left and right declare one signature: the DATA of their groups (the formals and the `return:` of the
+             # result), as the Printer writes it. A method's own `return:` is its action
+             signature:
+-                return: Unit\left_right_to_int\written(Unit\state_holder_to_ref_lmx\printed(state left\parent) Unit\state_holder_to_ref_lmx\printed(state right\parent))
++                # the left text, then the right one: each is allocated in the arena, and C does not order the two arguments of a call
++                left_text :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state left\parent)
++                right_text :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state right\parent)
++                return: Unit\left_right_to_int\written(left_text right_text)
+         ---
+         left_right_to_int:
+             left :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6069ef4743852af047d204bd06667ea997d1c4eb..e873ba719e31532eb86bb10337cf1797cf322859 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -5154,7 +5154,10 @@ immutable:
+                     return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
+                 if: places = 0U
+                     return: 0
+-                if: Walk\state_many_slot_to_size_t\shaped(state cell) != Walk\state_many_slot_to_size_t\shaped(state cell + 1U)
++                # the left shape, then the right one: each sets `state\wanted`, and C does not order the two sides of `!=`
++                left_shape :size_t Walk\state_many_slot_to_size_t\shaped(state cell)
++                right_shape :size_t Walk\state_many_slot_to_size_t\shaped(state cell + 1U)
++                if: left_shape != right_shape
+                     return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different shapes (html #group-assign: shape is checked before the first store)")
+                 # the places, the values, and the numbers of the locals of the fields found by name
+                 slots :@@ (cast: (@@) Memory\count_size\allocate(places * 3U sizeof(@)))
+diff --git a/lmx-dev/kernel-3/programs/group_order.lm2 b/lmx-dev/kernel-3/programs/group_order.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..57d7f0950218583aab6aa0c5387d5b318623f7da
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_order.lm2
+@@ -0,0 +1,14 @@
++Points:
++    Point:
++        x :int 1
++        y :int 2
++        z :int 3
++
++Order:
++    import: @Points
++    return: int
++    run:
++        a :@Point (cast: (@Point) @(Points\Point))
++        b :@Point (cast: (@Point) @(Points\Point))
++        ((a\x a\y) a\z) := (b\x b\y b\z)
++        return: 0
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 947af64802f558b03c963bb835e883d6c599b66c..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table emit" ;;
++        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 1401f5a517d603201da8d611877389c0422e2177..f062180c0dd2c79b7f73a24c9625e0dbcf026178 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3879,3 +3879,4 @@ sc_import_no_source_t	sc_import_no_source_t.lm2	Probe\run	refused:11	234: copy o
+ sc_import_no_source_l	sc_import_no_source_l.lm2	-	126	234: copy one source, merge two or more, import one or more (LMX_semantics :1220, :2532)
+ os_c_pointer_translator	os_c_pointer_translator.lm2	Probe\run	5	234: @(\name) on the interpreter road
+ os_c_pointer_letter	os_c_pointer_letter.lm2	-	5	234: @(\name) on the interpreter road
++group_order	../programs/group_order.lm2	Order\run	refused:11 b in Order\run	the two shapes of a group assignment are asked left, then right (Astra)

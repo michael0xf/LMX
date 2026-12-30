@@ -1,0 +1,12 @@
+Main:
+    return: int
+    run:
+        n1 :int 1
+        n2 :int 2
+        n3 :int 3
+        n4 :int 4
+        n5 :int 5
+        n6 :int 6
+        n7 :int 7
+        return: 0
+Mainun()

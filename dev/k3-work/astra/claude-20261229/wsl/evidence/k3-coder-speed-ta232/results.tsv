@@ -1,0 +1,17 @@
+# prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+typeat_decl_arr_letter	REFUSED the tool's exit 13: every method is walked, for:
+typeat_decl_arr_run	REFUSED the tool's exit 13: every method is walked, for:
+typeat_input_arr_letter	PASS
+typeat_input_arr_run	PASS
+typeat_post_index_letter	PASS
+typeat_post_index_run	PASS
+typeat_post_var_letter	PASS
+typeat_post_var_run	PASS
+typeat_post_xs_letter	PASS
+typeat_post_xs_run	PASS
+typeat_prefix_plus_letter	FAIL exit 126, expected 15
+typeat_prefix_plus_run	REFUSED the tool's exit 15: This operator sign in an expression is not written yet. [+]
+typeat_ret_arr3_letter	PASS
+typeat_ret_arr3_run	PASS
+typeat_ret_arr_letter	PASS
+typeat_ret_arr_run	PASS

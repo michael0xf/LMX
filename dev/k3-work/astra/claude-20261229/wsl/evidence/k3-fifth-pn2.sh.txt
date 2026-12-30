@@ -1,0 +1,7 @@
+T=/tmp/k3-fifth-pnt; G=/tmp/k3-fifth-pntg/b/3/lmx; cd $T
+for way in LMX_DIRECT LMX_WHOLE; do
+  O=/tmp/k3-coder-fifth-pnt-$way; rm -rf $O
+  unset LMX_DIRECT LMX_WHOLE; export $way=1
+  LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G $O --jobs 1 post_named > $O.log 2>&1
+  echo "== only $way $(cat $O/*/result.tsv | cut -c1-100)"
+done

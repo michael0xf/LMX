@@ -1,0 +1,15 @@
+ok
+=== GENERATIONS EQUAL
+=== 2 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+exit 11
+a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+at the name lm_out
+tool: exit 11
+check_forms exit 11
+a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+at the name lm_out
+tool: exit 11
+check_storage exit 11
+a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+at the name lm_out
+tool: exit 11

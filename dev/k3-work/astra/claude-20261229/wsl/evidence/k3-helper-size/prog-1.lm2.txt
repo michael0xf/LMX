@@ -1,0 +1,6 @@
+Main:
+    return: int
+    run:
+        n1 :int 1
+        return: 0
+Mainun()

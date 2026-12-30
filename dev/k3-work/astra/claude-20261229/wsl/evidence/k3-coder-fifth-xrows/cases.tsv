@@ -1,0 +1,347 @@
+builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
+parser_stream	parser_stream.lm2	ParserStreamCheck\run	0	
+parser_set	parser_set.lm2	ParserSetCheck\run	0	
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+parser_parallel	parser_parallel.lm2	ParserParallel\run	0	
+parser_random	parser_random.lm2	ParserRandomCheck\run	0	
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	the cap of its refused-allocations check is 4096 bytes: the first TYPE an actor's arena makes lays a table of about 216 bytes where a row of 24 stood
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+collect_current	collect_current.lm2	CollectCurrentCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
+interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control
+layout_scalar	layout_scalar.lm2	LayoutScalar\run	0	only: default mac; a foreign scalar stated rightly compiles
+layout_scalar_wrong	layout_scalar_wrong.lm2	LayoutScalarWrong\run	cc:refused	a foreign scalar stated wrongly is refused by the C compiler
+layout_alias	layout_alias.lm2	LayoutAlias\run	0	an alias among the items of a registry of C is its function TYPE
+join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+builder_continue	builder_continue.lm2	BuilderContinueCheck\run	0	a root continued with a text is cell for cell the graph of the two texts read as one
+root_turns_three	root_turns_three.lm2	RootTurnsThree\run	3	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)
+root_read	../programs/root_read.lm2	RootRead\run	0	a method reads a declaration of the root
+root_write	../programs/root_write.lm2	RootWrite\run	0	a method writes a root place; the next method reads it
+root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
+root_once	../programs/root_once.lm2	RootOnce\run	0	a write through an address of a root place is seen by the next method
+root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` writes the cell; a bare `k` keeps the root place
+include_inside	include_inside.lm2	Words\run	0	an include: inside a module is written where the module is in the product
+include_unreached	include_unreached.lm2	Words\run	0	the include: of a module that is not reached is not written into the product
+root_service	../programs/root_service.lm2	RootService\run	8	a Structure Service at the root of a program beside the kernel's: the program's own (LMX_grammar :1089)
+root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
+root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block
+root_call	../programs/root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15 the field is a declaration that is not one record	a write to a pointer of the root is not written yet
+root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: the value of the program is what the call returns
+root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
+root_book_e072	../programs/root_book_e072.lm2	E072\run	0	book e072: a path through a pointer field of a Structure of the root
+root_through	../programs/root_through.lm2	RootThrough\run	0	a path through a pointer field: read, written, its address in brackets, two pointers in a row
+memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter takes is given back: 8000 walks and 1000 waits do not make the program grow; POSIX
+root_through_own	../programs/root_through_own.lm2	RootThroughOwn\run	0	a method of the Structure itself reads and writes the path from its own name
+root_lines	../programs/root_lines.lm2	-	57	the first assignment, if/else, while, += of a root
+root_loops	../programs/root_loops.lm2	-	53	while with break, ++, a block with no name, in a root
+root_locals	../programs/root_locals.lm2	-	56	the locals of a root, ++, +=, a pointer given its address later, a write through it
+root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read and written
+root_return	../programs/root_return.lm2	-	0	a bare return ends the program
+root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
+root_for	../programs/root_for.lm2	-	7	for: in a root
+root_until	../programs/root_until.lm2	-	7	until: in a root takes the block before it
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+layout_import	../programs/layout_import.lm2	LayoutImport\run	0	import: @layout and the dot
+root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
+root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
+root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
+root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
+root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
+root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until
+collect_waits	collect_waits.lm2	CollectWaits\run	0	a post that waits keeps its handlers through a collection
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: number; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: number; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
+interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
+interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
+root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
+root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11 a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx	a Structure declares no variables of its TYPE
+root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	a Structure declares no variables of its TYPE
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
+interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
+root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
+root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
+root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
+interpreter_bare	interpreter_bare.lm2	InterpreterBare\run	0	the address of a method where its TYPE is lost, in the interpreter: its machine code, or a refusal by name; the address of a Structure as it stands
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+interpreter_reach	interpreter_reach.lm2	InterpreterReach\run	0	a Structure of an arena that the program opened itself, in the interpreter: its own text goes there, the text of an agent does not
+interpreter_zero	interpreter_zero.lm2	InterpreterZero\run	0	a record of the registry of C as a local place, sys.c\zero(c.T), in the interpreter; a refused declaration names its TYPE
+root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
+root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
+root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	0	sys.operators is the actor's table of operators since 232 and is empty here; the name that is not resolved is root_unresolved_dot
+interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
+interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
+interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	the sizeof of an expression: computed for its TYPE where nothing changes, refused in words where it calls, a path, assigns, steps, or divides by what is not a written number other than zero
+interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter
+interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes the graph between two calls of one interpreted method, whose outer names the interpreter keeps
+root_e099	root_e099.lm2	E099\run	refused:15 throws expression (a call that can fail inside a larger expression)	a returned group behind a call that throws, not written yet
+root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11 the two sides of a group assignment have different numbers of places	a group returned by a call, assigned to a group
+root_group_next	root_group_next.lm2	GroupReturnE\run	0	one method called twice: the first result held keeps its elements
+root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
+root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	0	the second element of a group result, through its slot
+interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled
+root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
+interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
+interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0
+interpreter_alias	interpreter_alias.lm2	InterpreterAlias\run	0	a TYPE named by a path or by an alias of a path, and a pointer of one signature given into a place of another, in the interpreter
+interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live graph with two actuals, by its machine code: its answer has no word of a TYPE before it (seen under guarded memory)
+interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
+interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
+interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: number; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
+include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	REPLACES the row of include_file: the include of a source is written, and math.lm2 is not there
+interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
+interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it
+interpreter_lent	interpreter_lent.lm2	InterpreterLent\run	0	the address of a place that holds nothing may be taken, in the interpreter, and what is written by it is read
+interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	examples: forms the interpreter gained (automatic TYPE block, pointer to a written group, \d\v, a composed Array head), asked of the interpreter itself
+interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
+interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	sys.translate(S) written with the Structure alone, in the interpreter: the arena of the current Thread is handed over
+interpreter_copy	interpreter_copy.lm2	InterpreterCopy\run	0	in the interpreter a method of a Structure written copy or merge has the sources' fields: copy the records themselves, merge a copy per activation; a second activation sees no write of the first and the graph is kept; ambiguity refused
+interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a method runs the interpreter over a text of its own: what the inner run reads is no system, its method reaches the names of the kernel
+interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
+interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes
+interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method; a computed step `S\(took\one())\n` beside it (with computed-step)
+interpreter_computed_step	interpreter_computed_step.lm2	InterpreterComputedStep\run	0	the computed step of a path in the interpreter: read, written, its call runs once, and four refusals
+interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interpreter A := B of declared Structures copies the fields; a different count or layout is refused before the first write, in the words of the compiled program
+interpreter_fill	interpreter_fill.lm2	InterpreterFill\run	0	in the interpreter a group assignment fills an Array at its place with the value, every right value taken before the first store (the case group_fill)
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
+interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	packages: number; ++ and -- of a decimal and a bigint in the interpreter
+interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	in the interpreter `(n)m(…)` calls the occurrence of that number and refuses one that is not there; `@X\a` as a value is the address
+interpreter_no_value	interpreter_no_value.lm2	InterpreterNoValue\run	0	a method that ends without return: or leaves by a bare return gives no value: the call goes, a use of the value is refused
+interpreter_context_type	interpreter_context_type.lm2	InterpreterContextType\run	0	context: x :T in the interpreter: T is the TYPE of the argument or of the place of the caller, and return: T has it (LMX_semantics 17.3.5)
+interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced
+interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE
+interpreter_handed	interpreter_handed.lm2	InterpreterHanded\run	0	the method handed to the interpreter is interpreted though the program holds it compiled; what it calls goes to machine code
+interpreter_element_type	interpreter_element_type.lm2	InterpreterElementType\run	0	a step of a path chosen by the TYPE of an element of an Array or of what a pointer points to
+interpreter_sign_type	interpreter_sign_type.lm2	InterpreterSignType\run	0	the TYPE of a conditional whose other branch is an operation of any sign, told without computing it
+interpreter_suffix_type	interpreter_suffix_type.lm2	InterpreterSuffixType\run	0	a number written with a suffix that stands alone has the TYPE of its suffix
+interpreter_control_words	interpreter_control_words.lm2	InterpreterControlWords\run	0	for:, required:, until: after a named block, choose(T), a TYPE as a value, type(x) of a place with no value
+interpreter_wide_operands	interpreter_wide_operands.lm2	InterpreterWideOperands\run	0	a wchar_t operand is promoted to int, in the interpreter
+interpreter_called_pointer	interpreter_called_pointer.lm2	InterpreterCalledPointer\run	0	a call by a place that holds the address of a method reads that place
+interpreter_named_blocks	interpreter_named_blocks.lm2	InterpreterNamedBlocks\run	0	the same in the interpreter, with places, calls and paths
+interpreter_loops_in_row	interpreter_loops_in_row.lm2	InterpreterLoopsInRow\run	0	loops one after another: the first with no pass, with one, left by break, one name declared by both
+interpreter_named_blocks_read	interpreter_named_blocks_read.lm2	InterpreterNamedBlocksRead\run	0	the same question in the interpreter
+interpreter_power	../programs/interpreter_power.lm2	-	0	packages: number; ** and **= of a decimal and a bigint in the interpreter
+package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	a package is written with the dot, so no input, field or local of its name can hide it (the author, 25 December)
+interpreter_owner_entered	interpreter_owner_entered.lm2	InterpreterOwnerEntered\run	0	the same six, by the interpreter
+interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	InterpreterAmbiguousInput\run	0	examples: the interpreter refuses a name that two inputs bear (it gave 8 silently)
+root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
+root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
+interpreter_slot_replaced	interpreter_slot_replaced.lm2	InterpreterSlotReplaced\run	0	a slot of a DATA Structure is replaced by a machine-code method; the interpreter reads the path through the slot in the same turn, the machine code made before keeps its 1 (speed, 25 December 2026)
+interpreter_method_replaced	interpreter_method_replaced.lm2	InterpreterMethodReplaced\run	0	a method replaced under its name by machine code is called again by the interpreter in the same turn, and the new one runs (speed, 25 December 2026)
+interpreter_cell_next_turn	interpreter_cell_next_turn.lm2	InterpreterCellNext\run	0	a cell inside a method's code is changed by machine code; the call of the next turn shows it; nothing is asserted about the same turn (speed, 25 December 2026)
+interpreter_context_next_turn	interpreter_context_next_turn.lm2	InterpreterCtxNext\run	0	a name renamed by machine code, deep in a method, to a word that an outer level declares under context:; nothing is asserted in the same turn; the next turn reads the caller's place for that word (21), not the lexical one (5)
+package_file_root	package_file_root.lm2	PackageFileRoot\run	0	packages: parts; the fields of a package file by the dot
+package_file_bare	package_file_bare.lm2	PackageFileBare\run	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	packages: parts; the bare name of a package field
+package_rows	package_rows.lm2	PackageRows\run	0	packages: db door; the rows of a package file begin with its name
+package_file_text	package_file_text.lm2	PackageFileText\run	0	packages: parts; a fenced text with an empty line in a package file
+root_running	root_running.lm2	RootRunning\run	0	whole: the program takes its graph itself by Calls\method_to_ref_lmx\running
+interpreter_repeated_names	interpreter_repeated_names.lm2	InterpreterRepeatedNames\run	0	examples: the same six texts asked of the interpreter
+interpreter_repeated_inputs	interpreter_repeated_inputs.lm2	InterpreterRepeatedInputs\run	0	examples: the same texts asked of the interpreter
+interpreter_repeated_default	interpreter_repeated_default.lm2	InterpreterRepeatedDefault\run	0	examples: the same texts asked of the interpreter
+interpreter_repeated_owner	interpreter_repeated_owner.lm2	InterpreterRepeatedOwner\run	0	examples: the same texts asked of the interpreter
+interpreter_sys_name	interpreter_sys_name.lm2	InterpreterSysName\run	0	examples: the same texts asked of the interpreter
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+import_at_sys	import_at_sys.lm2	ImportAtSys\run	0	import: @sys.platform opens the members of sys\platform
+import_at_db	import_at_db.lm2	ImportAtDb\run	0	packages: db; import: @db.sqlite
+import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	import: @K\G, an address two steps deep
+import_at_nearer	import_at_nearer.lm2	ImportAtNearer\run	0	a nearer source is imported before the one at the root
+import_at_root	import_at_root.lm2	ImportAtRoot\run	0	the source at the root where no nearer one is
+import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above on the same level supplies the source
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 the source of this import is nowhere	an import written below has not acted: its names do not supply a source above it
+import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 the source of this import is nowhere	the two sources of one line are read before the import acts
+interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
+interpreter_twice_bracketed	interpreter_twice_bracketed.lm2	TwiceBracketed\run	0	mac: a path from an expression in two or three pairs of brackets
+import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	an outer level's import supplies the source of an inner one
+import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name
+interpreter_declaration_actual	interpreter_declaration_actual.lm2	InterpreterDeclarationActual\run	0	examples: the same texts asked of the interpreter
+interpreter_store_table	interpreter_store_table.lm2	InterpreterStoreTable\run	0	a store into a place asks the conversion table, as the translator does
+interpreter_required	interpreter_required.lm2	InterpreterRequired\run	0	a required input that no actual supplies is refused at the call, before the body
+import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	a group of the module's own below the import line is not its source
+import_at_child_above	import_at_child_above.lm2	ImportAtChildAbove\run	0	the same group above the line is the source: it is nearer
+interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	both, by the interpreter
+interpreter_label	interpreter_label.lm2	InterpreterLabel\run	0	examples: the same texts asked of the interpreter
+include_dot	include_dot.lm2	IncludeDot\run	0	a root variable, a const place and a method of an included file by the dot
+include_input	include_input.lm2	IncludeInput\run	0	an input named as the included file hides nothing
+include_import	include_import.lm2	IncludeImport\run	0	import: @parts.Parser and import: parts.*
+include_bare	include_bare.lm2	IncludeBare\run	refused:15 A name that is not declared here is not written yet. parts	without the dot an included file is not found
+include_third	include_third.lm2	IncludeThird\run	0	two files include one third: laid once
+include_ring	include_ring.lm2	IncludeRing\run	0	two files that include each other
+include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	what a file includes is not seen by its includer
+include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused
+include_package	include_package.lm2	IncludePackage\run	0	packages: ringpack; a package of several files, a ring among them and back to its main file
+include_package_unseen	include_package_unseen.lm2	IncludePackageUnseen\run	refused:15 A name that is not declared here is not written yet. right.Right	packages: ringpack; a file of a package is not reached by the dot from outside
+include_package_own	include_package_own.lm2	IncludePackageOwn\run	0	packages: tinypack; a file of a package by its own name
+include_package_folder	include_package_folder.lm2	IncludePackageFolder\run	refused:11 the package has no such member: tinypack.Tiny	packages: tinypack; a folder is no Structure of its files
+interpreter_books	interpreter_books.lm2	InterpreterBooks\run	0	the silent faults of the check of the books, parts B and C, in the interpreter
+interpreter_deferred	interpreter_deferred.lm2	InterpreterDeferred\run	0	examples: 7.7 form 3 asked of the interpreter
+interpreter_const	interpreter_const.lm2	InterpreterConst\run	0	const protects a binding in the interpreter as in the translator
+interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	five of the programs interpreted; merge of a Structure with `:@ @X` fields is not (a raw graph holds no record there)
+interpreter_bare_store	interpreter_bare_store.lm2	InterpreterBareStore\run	0	bare_at_store interpreted from its text
+interpreter_field_call	interpreter_field_call.lm2	InterpreterFieldCall\run	0	the same calls in the interpreter: positional, named, and after another method is stored, whose machine code the program does not have
+interpreter_field_signed	interpreter_field_signed.lm2	InterpreterFieldSigned\run	0	the same in the interpreter, the labels of the signature unlike the names of the methods
+interpreter_const_body	interpreter_const_body.lm2	InterpreterConstBody\run	0	a const: block in a method body runs in the interpreter, and its names are const
+interpreter_throws	interpreter_throws.lm2	InterpreterThrows\run	0	a failure of a called method is caught or declared, in the interpreter as in the translator
+root_bare_data	root_bare_data.lm2	RootBareData\run	0	a bare `@` record in the root of a file is admitted
+root_bare_path	root_bare_path.lm2	RootBarePath\run	0	a bare `@` record in the root of a file is admitted
+interpreter_field_unwritten	interpreter_field_unwritten.lm2	InterpreterFieldUnwritten\run	0	the interpreter calls through the field of a compiled program a method that has no machine code, and the one beside it
+interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
+interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
+interpreter_elem_model_grow	interpreter_elem_model_grow.lm2	InterpreterElemModelGrow\run	0	sys.resize of []Model makes new instances, interpreted
+interpreter_elem_model_assign	interpreter_elem_model_assign.lm2	InterpreterElemModelAssign\run	0	growth of []Model by assignment, interpreted
+interpreter_elem_pointer_grow	interpreter_elem_pointer_grow.lm2	InterpreterElemPointerGrow\run	1	a read through an empty cell of []@Model stops by words
+interpreter_type_pointer	interpreter_type_pointer.lm2	InterpreterTypePointer\run	0	the same in the interpreter
+interpreter_one_line	interpreter_one_line.lm2	InterpreterOneLine\run	0	a statement on the line of if: or while: runs as a statement in the interpreter
+interpreter_view_call	interpreter_view_call.lm2	InterpreterViewCall\run	0	nine calls and reads behind a pointer in the interpreter, with the answers of the compiled road
+interpreter_return_type_word	interpreter_return_type_word.lm2	InterpreterReturnTypeWord\run	0	the same in the interpreter
+package_deep_row	package_deep_row.lm2	PackageDeepRow\turn	0	packages: deeppack; a method two groups deep in a package is bound
+interpreter_block_values	interpreter_block_values.lm2	InterpreterBlockValues\run	0	twelve programs of the same, in the interpreter, four of them with the block in the data of the method's own group
+include_alias	include_alias.lm2	IncludeAlias\run	0	the typedef of an alias of an included file
+include_package_system	include_package_system.lm2	IncludePackageSystem\run	0	packages: seenpack; what a package includes sees the kernel names
+interpreter_admit_more_after	interpreter_admit_more_after.lm2	InterpreterAdmitMoreAfter\run	0	a field more after is admitted, interpreted
+interpreter_admit_order	interpreter_admit_order.lm2	InterpreterAdmitOrder\run	1	another order is refused, interpreted
+interpreter_admit_type	interpreter_admit_type.lm2	InterpreterAdmitType\run	1	another TYPE is refused, interpreted
+interpreter_admit_nested_order	interpreter_admit_nested_order.lm2	InterpreterAdmitNestedOrder\run	1	another order is refused where the Model is nested, interpreted
+root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the root and one level down, target above and below
+root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
+interpreter_root_bare	interpreter_root_bare.lm2	InterpreterRootBare\run	0	the same declarations read by the interpreter from the text
+interpreter_front_observer	interpreter_front_observer.lm2	InterpreterFrontObserver\run	0	five programs of the same, in the interpreter
+interpreter_signature_field	interpreter_signature_field.lm2	InterpreterSignatureField\run	0	three programs of the same, in the interpreter
+interpreter_array_places	interpreter_array_places.lm2	InterpreterArrayPlaces\run	0	twelve programs with an Array that is a field, in the interpreter: methods that take it, places by a path, behind a pointer, stores by a leading backslash
+interpreter_pointer_field	interpreter_pointer_field.lm2	InterpreterPointerField\run	0	the same five programs, in the interpreter
+interpreter_array_length	interpreter_array_length.lm2	InterpreterArrayLength\run	0	the first five of them, in the interpreter
+interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter
+root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	`:@ @X` at the root read by a method of a program, the target above and below
+interpreter_lit_address	interpreter_lit_address.lm2	InterpreterLitAddress\run	0	interpreted from the text
+interpreter_array_pointers	interpreter_array_pointers.lm2	InterpreterArrayPointers\run	0	those that run, in the interpreter
+thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	a Thread of a branch of a graph read from a text while running, and a post to it
+interpreter_entered_input	interpreter_entered_input.lm2	InterpreterEnteredInput\run	0	the same four, in the interpreter
+interpreter_array_forms	interpreter_array_forms.lm2	InterpreterArrayForms\run	0	the eleven that run, in the interpreter
+interpreter_group_assign_unset	interpreter_group_assign_unset.lm2	InterpreterGroupAssignUnset\run	0	the same in the interpreter; a right side that reads no value is refused
+interpreter_group_assign_copy	interpreter_group_assign_copy.lm2	InterpreterGroupAssignCopy\run	0	(with copy.py) the same in the interpreter
+interpreter_record_begin	interpreter_record_begin.lm2	InterpreterRecordBegin\run	0	the same in the interpreter
+interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements
+interpreter_empty_value	interpreter_empty_value.lm2	InterpreterEmptyValue\run	0	the same in the interpreter
+interpreter_array_of_array_pointers	interpreter_array_of_array_pointers.lm2	InterpreterArrayOfArrayPointers\run	0	the empty and counted ones in the interpreter
+interpreter_array_group	interpreter_array_group.lm2	InterpreterArrayGroup\run	0	the seven that run, in the interpreter
+thread_bare	../programs/thread_bare.lm2	Made\one	0	Thread and sys.thread without import: the names of the language
+root_bare	../programs/root_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the methods the walk refused	two root methods of one name, bare call: refused by words (the root counts as any level)
+root_shadow	../programs/root_shadow.lm2	Probe\run	9	a group method shadows the root method of the same name: 9
+interpreter_field_slot	interpreter_field_slot.lm2	InterpreterFieldSlot\run	0	the same in the interpreter: the field is found no more and it says so; the new name is read
+root_caught	../programs/root_caught.lm2	-	5	examples: a call of the root catches its failures or is rejected
+root_passed	../programs/root_passed.lm2	-	7	examples: a call of the root catches its failures or is rejected
+root_uncaught	../programs/root_uncaught.lm2	-	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	examples: a call of the root catches its failures or is rejected
+interpreter_length_under_address	interpreter_length_under_address.lm2	InterpreterLengthUnderAddress\run	0	the same in the interpreter
+root_owner_read	../programs/root_owner_read.lm2	Probe\run	0	a method sees a root place assigned after start
+root_owner_write	../programs/root_owner_write.lm2	Probe\run	0	a method writes a root place and the root sees it
+root_owner_nested	../programs/root_owner_nested.lm2	Probe\run	0	a method calls a method that writes a root place
+root_owner_shadow	../programs/root_owner_shadow.lm2	Probe\run	0	a local of the same name is not the root place
+root_owner_pointer	../programs/root_owner_pointer.lm2	Probe\run	0	a method writes through a root pointer
+interpreter_root_owner	interpreter_root_owner.lm2	InterpreterRootOwner\run	0	interpreted from the text
+root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array
+root_owner_computed	../programs/root_owner_computed.lm2	Probe\run	0	a value computed at a root declaration
+root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5
+root_letter_read	../programs/root_letter_read.lm2	Probe\run	0	a letter finds no frame of the root
+root_letter_write	../programs/root_letter_write.lm2	Probe\run	0	the write stays in the letter
+root_worker_read	../programs/root_worker_read.lm2	Probe\run	0	a worker reads a root place from the graph
+root_worker_write	../programs/root_worker_write.lm2	Probe\run	0	the write stays in the letter of a worker
+root_worker_array	../programs/root_worker_array.lm2	Probe\run	0	a worker reads a root Array
+root_worker_independent	../programs/root_worker_independent.lm2	Probe\run	0	independent cuts the name in a worker
+imported_signature	imported_signature.lm2	Probe\run	0	the name of a signature of an imported source is a TYPE (:2970)
+imported_model	imported_model.lm2	Probe\run	0	a model, its signature and an implementation imported together (:2995)
+root_own_local	../programs/root_own_local.lm2	RootOwnLocal\run	9	a method with a local, a loop's local, an input and a field of its owner that bear the name of a place of the root: none reads the root (226)
+root_need_directives	../programs/root_need_directives.lm2	RootNeedDirectives\run	0	the heads include: and os: read no place of the root
+root_need_data	../programs/root_need_data.lm2	RootNeedData\run	0	a path into data at the root reads that data, not its neighbours
+root_order_chain	../programs/root_order_chain.lm2	RootOrderChain\run	0	a statement of the root comes after the places it needs
+root_order_translate	root_order_translate.lm2	RootOrderTranslate\run	0	the order of need by sys.translate: a ring refused by words, a chain written
+root_order_interp	root_order_interp.lm2	RootOrderInterp\run	0	the same by the interpreter
+import_nowhere	../programs/import_nowhere.lm2	ImportNowhere\run	refused:15 the source of this import is nowhere	an import of a name that is nowhere
+import_bare_word	../programs/import_bare_word.lm2	ImportBare\run	refused:15 an import takes an address	a word without @ after import: the two writings are named
+import_named_method	../programs/import_named_method.lm2	ImportNamed\run	refused:15 A call of a callable reached by a step is not written yet in this position	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)
+import_named_method_interpreted	../programs/import_named_method_interpreted.lm2	-	5	the same on the interpreter
+root_group_field	../programs/root_group_field.lm2	Rs1\run	10	a method reads a field of the unnamed Structure given to a declaration of the root
+root_group_store	../programs/root_group_store.lm2	Rs5\run	50	a method stores into its field and reads both
+root_group_occurrence	../programs/root_group_occurrence.lm2	Ow_h_path_read_book\run	20	the example of the book, 13.1.1: an occurrence chosen by a number known at run
+root_group_named	../programs/root_group_named.lm2	Rs2\run	10	a named Structure given to it: as before
+root_call_procedure	../programs/root_call_procedure.lm2	Probe\run	0	a root group called by its bare name runs as a procedure (LMX_semantics 17.3.9)
+root_call_translate	root_call_translate.lm2	RootCallTranslate\run	0	the same under sys.translate; a result taken from a root method is refused with its reason
+root_call_interp	root_call_interp.lm2	RootCallInterp\run	0	the same by the interpreter
+root_call_control	root_call_control.lm2	-	7	control: a call that is a statement of the root gives its value
+root_cfile	root_cfile.lm2	-	0	item 3: a C TYPE place at the root with C calls; compiled writes x.txt; the interpreter dumps at the root (LM3), no row until it refuses by words
+package_alias_root	../programs/package_alias_root.lm2	Probe\run	7	a signature alias with a bare `@` result, used as a field TYPE
+package_alias_root_letter	../programs/package_alias_root_letter.lm2	-	7	a signature alias with a bare `@` result, used as a field TYPE (the interpreter, by a letter)
+root_cond_stmt	root_cond_stmt.lm2	-	2	item 2: a conditional as a root statement is an expression; the chosen branch gives 2 (opus, 27 December); the interpreter refused it by words before
+interpreter_method_node	../tests/interpreter_method_node.lm2	InterpreterMethodNode\run	0	a method with no machine code keeps its node; words where compiled code would get it
+root_shadow_input	../programs/root_shadow_input.lm2	Probe\run	0	a method of the root takes the working place of the root's name, not the caller's own of that name
+root_shadow_local	../programs/root_shadow_local.lm2	Probe\run	0	the same where the caller's own is a local
+root_shadow_interp	root_shadow_interp.lm2	RootShadowInterp\run	0	both by the interpreter
+root_shadow_chain	../programs/root_shadow_chain.lm2	Probe\run	0	the same through a method of the root that calls another
+interpreter_slice	../tests/interpreter_slice.lm2	InterpreterSlice\run	0	the bracket slice on the interpreter: read, store, the step of zero
+import_slot_replaced	../programs/import_slot_replaced.lm2	-	20	an import cell replaced under a pointer, interpreted
+root_array_call	../programs/root_array_call.lm2	-	7	an Array of the root, then a call: the value of the call; translated in seconds
+root_rows_interp2	root_rows_interp2.lm2	RootRowsInterp2\run	0	the interpreter runs a root text as a program of its own (14 rows, both roads named in the README): the last statement of a root block or of an if: body gives its value; a loop at the end of the root (each:, until:) gives none; finally: at the end keeps the retained result (LMX_semantics 17.1 and 10.2 :1806); a return: in the root gives its value; a method keeps the refusal of a bare expression (words checked)
+import_code_method	../programs/import_code_method.lm2	Probe\run	7	a method of the source called by its bare name, `import:` in the method
+import_code_group	../programs/import_code_group.lm2	Probe\run	7	the same, `import:` in the group of the method
+import_code_inner	../programs/import_code_inner.lm2	Probe\run	3	a Structure that the import exposes begins a path; the input by its name
+import_code_input	../programs/import_code_input.lm2	Probe\run	3	the called method takes an actual
+import_code_const	../programs/import_code_const.lm2	Probe\run	9	a constant of the source by its bare name
+import_code_once	../programs/import_code_once.lm2	Probe\run	17	book s0377/01a: the default is computed once, the import computes nothing
+import_code_two_users	../programs/import_code_two_users.lm2	Probe\run	9	book s2933/01a: two groups import one source
+import_code_two_sources	../programs/import_code_two_sources.lm2	Probe\run	15	book s2933/02a: two sources in one `import:`
+import_code_given	../programs/import_code_given.lm2	Probe\run	2	book s0377/01b: a given input computes no default
+root_seven_last	../programs/root_seven_last.lm2	-	7	the literal 7 last in the root is the exit value
+root_seven_then_call	../programs/root_seven_then_call.lm2	-	5	7 followed by a call that gives 5: the call is the exit
+root_text_last	../programs/root_text_last.lm2	-	0	a text last in the root has no route to int: exit 0
+root_declaration_then_number	../programs/root_declaration_then_number.lm2	-	2	the same pair at the end of a root: the number is the last statement and gives the file's value (LMX_semantics 5.5, 17.1)
+root_finally_value	root_finally_value.lm2	-	85	`finally:` in the root of a file: the value is kept before the action
+root_finally_call	root_finally_call.lm2	-	85	`finally:` in the root of a file: the action does not take the place of the value of a call
+root_finally_return	root_finally_return.lm2	-	7	`finally:` in the root of a file: `return:` past it
+root_finally_statements	root_finally_statements.lm2	-	10	`finally:` in the root of a file: the statements behind it run before the action
+root_finally_block	root_finally_block.lm2	-	12	`finally:` in the root of a file: the value of an `if:` block is kept before the action
+import_call	import_call.lm2	Root\run	5	a method of the source called by its bare name, `import:` in the method block
+import_const	import_const.lm2	Root\run	7	a constant of the source by its bare name, `import:` in the method block
+import_numbered	import_numbered.lm2	Root\run	9	in a block: `(1)read()` and `(1)k` are those of the second source that gives the name
+import_nested	import_nested.lm2	Root\run	4	a name imported in the method block is visible in a nested `if:` block
+import_outside	import_outside.lm2	Root\run	refused:15 A name that is not declared here is not written yet. x	a name imported inside a nested block is not visible after the block
+import_inner_wins	import_inner_wins.lm2	Root\run	3	an inner `import:` shadows an outer one of the same name: 3 wins over 8
+parser_twice	parser_twice.lm2	ParserTwiceCheck\run	0	two parsers of one context
+thread_copied_throws	thread_copied_throws.lm2	CopiedThrows\turn	0	a made Thread holds the failure list its method names; a post catch takes it, copied list or name, compiled and read
+thread_copied_throws_program	../programs/thread_copied_throws_program.lm2	-	0	a made Thread holds the failure list its method names (copied or written): a post catch takes the failure; compiled
+memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	4000 ordinary comments and no fence: the memory of before (674 MB), no growth per comment
+import_own_group_own_bare	../programs/import_own_group_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	own in the DATA of the group, `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_own_0	../programs/import_own_group_own_0.lm2	Probe\run	1	own in the DATA of the group, `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_group_own_1	../programs/import_own_group_own_1.lm2	Probe\run	6	own in the DATA of the group, `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_bare	../programs/import_own_method_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_0	../programs/import_own_method_own_0.lm2	Probe\run	6	`import:` and then an own one, both in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_1	../programs/import_own_method_own_1.lm2	Probe\run	2	`import:` and then an own one, both in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_called_bare	../programs/import_own_called_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name read in Probe\run	a method of the group and one of an `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_called_0	../programs/import_own_called_0.lm2	Probe\run	3	a method of the group and one of an `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_called_1	../programs/import_own_called_1.lm2	Probe\run	8	a method of the group and one of an `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_bare	../programs/import_own_group_both_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the DATA of the group: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_0	../programs/import_own_group_both_0.lm2	Probe\run	6	`import:` and then an own one, both in the DATA of the group: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_1	../programs/import_own_group_both_1.lm2	Probe\run	1	`import:` and then an own one, both in the DATA of the group: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_inner_own	../programs/import_own_inner_own.lm2	Probe\run	2	an own name of a nested block hides the imported one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_inner_import	../programs/import_own_inner_import.lm2	Probe\run	6	the imported name of a nested block hides the own one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_outer	../programs/import_own_outer.lm2	Outer\Probe\run	6	the imported name of the method hides the own one of an outer group (LMX_semantics 5.4.1, 7.1)
+import_own_same_twice	../programs/import_own_same_twice.lm2	Probe\run	6	one source named by two lines gives one name (LMX_semantics 5.4.1, 7.1)
+import_own_path_method	../programs/import_own_path_method.lm2	Probe\run	3	a path reads what is written in the Structure: its own method, though an `import:` of the caller gives the name too (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_path_group	../programs/import_own_path_group.lm2	Probe\run	5	a step of a path takes the group written in the Structure; what its `import:` line gives is of a frame (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_group_bare	../programs/import_own_group_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name tool in Own\asked\run	the first name of a path is looked up from within: a group of the level and one of its `import:` line (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_group_inside	../programs/import_own_group_inside.lm2	Probe\run	5	the same by its full path, as the Commander writes it (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_path_value	../programs/import_own_path_value.lm2	Probe\run	2	a path to a value reads what is written in the Structure, though its `import:` line gives the name too (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_inside_path	../programs/import_inside_path.lm2	Probe\run	5	own: what an imported module imports itself is no declaration of its root
+import_inside_none	../programs/import_inside_none.lm2	Probe\run	5	own: the same without the line inside
+import_inside_number	../programs/import_inside_number.lm2	Probe\run	55	own: a constant and a group called by its name
+import_inside_unseen	../programs/import_inside_unseen.lm2	Probe\run	75	own: a name that only the inner import gives is not seen from outside
+import_inside_ambiguous	../programs/import_inside_ambiguous.lm2	Probe\run	refused:11 the name is declared more than once at this level	own: two lines of one level, the name bare
+import_inside_beside	../programs/import_inside_beside.lm2	Probe\run	refused:11 the name is declared more than once at this level	own: a declaration beside an import, the name bare
+root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
+root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides

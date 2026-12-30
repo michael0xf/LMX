@@ -1,0 +1,459 @@
+diff --git a/lmx-dev/kernel-3/tests/book_118_letter.lm2 b/lmx-dev/kernel-3/tests/book_118_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd80b7e15d9d972b5766aaae8df875a7639ddd61
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_118_letter.lm2
+@@ -0,0 +1,45 @@
++# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
++Other:
++    mark :int 61
++    cells :[3]int
++Branch:
++    weight :int 83
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: Leaf\count
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        return: Leaf\count + Branch\weight
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_118_t2000_letter.lm2 b/lmx-dev/kernel-3/tests/book_118_t2000_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f9c89efde511d0dfcc1c9be58f1e04e746f51c9
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_118_t2000_letter.lm2
+@@ -0,0 +1,45 @@
++# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
++Other:
++    mark :int 61
++    cells :[3]int
++Branch:
++    weight :int 83
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: Leaf\count
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        return: Leaf\count + Branch\weight
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 2000 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_119_letter.lm2 b/lmx-dev/kernel-3/tests/book_119_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc05b1d06449295b093bf1b38243840b23944e4f
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_119_letter.lm2
+@@ -0,0 +1,46 @@
++# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
++Other:
++    mark :int 61
++    cells :[5]int
++Branch:
++    weight :int 83
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: \weight
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        Branch\weight := 88
++        return: Leaf\peek() + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_119_t2000_letter.lm2 b/lmx-dev/kernel-3/tests/book_119_t2000_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ab6da19e557c096b434ce9bc9bad4b0460edf98
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_119_t2000_letter.lm2
+@@ -0,0 +1,46 @@
++# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
++Other:
++    mark :int 61
++    cells :[5]int
++Branch:
++    weight :int 83
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: \weight
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        Branch\weight := 88
++        return: Leaf\peek() + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 2000 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_121_letter.lm2 b/lmx-dev/kernel-3/tests/book_121_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..33207f41c602a8ba5d645f18cc54eff83acfe8e5
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_121_letter.lm2
+@@ -0,0 +1,48 @@
++# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
++Other:
++    mark :int 61
++    cells :[7]int
++Branch:
++    weight :int 83
++Second:
++    weight :int 59
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: \weight
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        sys.changeParent(@Leaf, @Second)
++        return: Leaf\peek() + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_121_t2000_letter.lm2 b/lmx-dev/kernel-3/tests/book_121_t2000_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..196b4ccea17f4a7342d982c68803636de6b9217b
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_121_t2000_letter.lm2
+@@ -0,0 +1,48 @@
++# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
++Other:
++    mark :int 61
++    cells :[7]int
++Branch:
++    weight :int 83
++Second:
++    weight :int 59
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: \weight
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        sys.changeParent(@Leaf, @Branch)
++        sys.changeParent(@Leaf, @Second)
++        return: Leaf\peek() + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 2000 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_126_letter.lm2 b/lmx-dev/kernel-3/tests/book_126_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..391a8e8a2bb00e06dbb9fa76d520db823f6e4886
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_126_letter.lm2
+@@ -0,0 +1,42 @@
++# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
++Other:
++    mark :int 61
++    cells :[3]int
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: Leaf\count
++Probe:
++    ---
++    return: int
++    run:
++        ptr :@Other @Other
++        return: ptr@\mark + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_126_t2000_letter.lm2 b/lmx-dev/kernel-3/tests/book_126_t2000_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..df74a74024cbb204b66702cc928a882bc33e532d
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/book_126_t2000_letter.lm2
+@@ -0,0 +1,42 @@
++# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
++Other:
++    mark :int 61
++    cells :[3]int
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: Leaf\count
++Probe:
++    ---
++    return: int
++    run:
++        ptr :@Other @Other
++        return: ptr@\mark + Leaf\count
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 2000 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/control_const_letter.lm2 b/lmx-dev/kernel-3/tests/control_const_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5adab48c82487e06495d3a5c848a558cf062b09
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/control_const_letter.lm2
+@@ -0,0 +1,43 @@
++Other:
++    mark :int 61
++    cells :[3]int
++Branch:
++    weight :int 83
++Leaf:
++    count :int 47
++    inner:
++        deep :int 29
++    link :@Other @Other
++    ---
++    return: int
++    peek:
++        return: Leaf\count
++Probe:
++    ---
++    return: int
++    run:
++        outside :@Other @Other
++        return: 7
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()

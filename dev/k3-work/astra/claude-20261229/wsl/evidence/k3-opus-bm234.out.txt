@@ -1,0 +1,10 @@
+and remove .git/gc.log
+Automatic cleanup will not be performed until the file is removed.
+clone 231fc89f1
+660 / 738 converted
+Tree and table ready in /tmp/k3-opus-bm234-work
+mail boundary: 107 L2 files PASS
+an input of a group behind a pointer is no place to read
+a path to a computed declaration: the words of the refusal
+interpreter_books.lm2: 0 places of 'the place is immutable: nothing writes it (LMX_semantics :1548)'
+RED tests_234

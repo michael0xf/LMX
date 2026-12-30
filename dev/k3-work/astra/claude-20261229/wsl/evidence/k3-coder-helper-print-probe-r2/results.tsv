@@ -1,0 +1,7 @@
+# prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+pr_print_call_path_root	PASS
+pr_print_call_path_run	PASS
+pr_print_number_root	PASS
+pr_print_number_run	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. print
+pr_print_values_root	PASS
+pr_print_values_run	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. print

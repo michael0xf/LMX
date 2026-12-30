@@ -1,0 +1,16 @@
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/merge_outer.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_grown.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/assign_array_words.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/merge_outer_array.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_deep.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_inner_pointer.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_listed_bare.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_method_outer.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/assign_method_between.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/assign_nested_words.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/swap_arrays_words.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/merge_outer_levels.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_method.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/instance_method_own.lm2': File exists
+cp: cannot create regular file '/tmp/k3-tree-opus-t232t/lmx-dev/kernel-3/./programs/swap_nested_words.lm2': File exists
+started: /tmp/k3-coder-fast-t232t/log

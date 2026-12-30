@@ -1,0 +1,6 @@
+applied S1
+applied: every text is built apart, one at a time
+applied emit storage: an address inside Array storage asks its owner first (emit.lm2 held it already)
+applied native rows
+applied steady: the path through a pointer is read in an arena of its own
+apply_all.py: applied sonnet/emit/apply_s1.py, fifth/texts/apply_texts.py, fifth/emit-storage/apply_emit_storage.py, sonnet/apply_native_rows.py, fifth/steady-chunk/apply_steady.py

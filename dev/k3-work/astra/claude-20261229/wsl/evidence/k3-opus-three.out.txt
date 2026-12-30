@@ -1,0 +1,4 @@
+instance_deep	PASS
+instance_grown	PASS
+instance_listed_bare	PASS
+THREE

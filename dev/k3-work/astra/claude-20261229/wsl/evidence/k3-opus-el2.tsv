@@ -1,0 +1,2 @@
+doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md through the Reader
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	the same in a TYPE

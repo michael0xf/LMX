@@ -1,0 +1,8 @@
+# does a product 1 corrupt a literal again? the same tool translates the same tree twice more; the string arrays and the text are compared
+# usage: rep.sh NAME TOOLFOLDER TREE REFERENCE_C
+W=$1; G=$2; T=$3; D=/tmp/k3-fifth-rep-$W; rm -rf $D; mkdir -p $D/1 $D/2
+S=$T/lmx-dev/kernel-3; ulimit -s 524288
+for n in 1 2; do
+  ( cd $D/$n && timeout 1500 setarch -R $G/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $D/$n > run.out 2> run.err; echo "$W run $n exit $?" )
+  [ -f $D/$n/lmx.c ] && echo "$W run $n against reference: $(diff <(tail -n +3 $D/$n/lmx.c) <(tail -n +3 $4) | grep -c '^[<>]') lines differ" && diff <(tail -n +3 $D/$n/lmx.c) <(tail -n +3 $4) | grep '^<' | head -3 | cut -c1-120
+done

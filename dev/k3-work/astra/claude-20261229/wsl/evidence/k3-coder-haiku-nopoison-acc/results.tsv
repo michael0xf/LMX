@@ -1,0 +1,11 @@
+# prepare: program b45122041af0f8bd (prepare program b45122041af0f8bd built by the given tool (tool 7b68cb8ed51dcd45) in 64 s (key 117e95b8e2cf60c3); table 64 s)
+arrays_growth_int_m07	PASS
+arrays_growth_pointer_m14	PASS
+arrays_growth_structure_m20	PASS
+collect_current	PASS
+collect_waits	PASS
+memory	PASS
+memory_many_comments	PASS
+memory_returned	PASS
+ownership	PASS
+types_arenas	PASS

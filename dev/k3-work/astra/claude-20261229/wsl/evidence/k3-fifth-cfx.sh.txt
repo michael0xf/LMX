@@ -1,0 +1,13 @@
+# refs/opus/232g + apply_cachefix alone: three generations, then the rows of names, memory, ownership, joins, threads, collection, checkpoints, root owner
+T=/tmp/k3-fifth-cfx; G=/tmp/k3-fifth-cfxg; O=/tmp/k3-coder-fifth-cfxrows; rm -rf $T $G $G.log $O; mkdir -p $T
+R=/mnt/c/Nyasha_Planet/LMX
+cd $R && git archive refs/opus/232g lmx-dev tools third_party docs | tar -x -C $T
+V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+python3 -I $R/dev/k3-work/fifth/name-table/apply_cachefix.py $T/lmx-dev/kernel-3/kernel || exit 3
+cd $T; LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=/home/mtk/k3-tool/lmx timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1
+echo "generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+[ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -20 | cut -c1-240; exit 2; }
+NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "^(memory|ownership|name|join|collect|repair|thread|arrays|root_owner|translator|sys_from)" | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 3000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/b/3/lmx $O --jobs 6 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-250

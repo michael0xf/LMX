@@ -1,0 +1,11 @@
+applied places: the tool and a product write the places of t
+generations: status 0 18:04 GENERATIONS EQUAL
+own translation: status 0 217 s
+own start with the dump: 8618 ms
+start without: 8196 ms
+records: translation 862418, start 862418
+OWN: all places agree
+added a method in the midst of the kernel
+changed translation: status 0
+records: translation 862424, start 862424
+CHANGED KERNEL: all places agree

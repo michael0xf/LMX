@@ -1,0 +1,9 @@
+# mktree.sh NAME: the tree of jk232 copied and the changed files of the release laid over it
+N=$1; T=/tmp/k3-tree-opus-$N; W=/mnt/c/Nyasha_Planet/worktrees/join232; S=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/b79b4933-abc1-4eae-98f7-6361633964ee/scratchpad
+[ -e $T ] && { echo "$T is there"; exit 1; }
+cp -a /tmp/k3-tree-opus-jk232 $T && cd $T && rm -f executor-mail-*.bin purchases.db two_threads.db x.txt platform_file_check.txt
+for d in kernel programs tests; do cp $W/lmx-dev/kernel-3/$d/*.lm2 lmx-dev/kernel-3/$d/ ; done
+cp -r $W/lmx-dev/libraries/. lmx-dev/libraries/
+cp $S/tsv232 tools/lmx_dev/acceptance_cases.tsv
+find lmx-dev/kernel-3 lmx-dev/libraries tools -type f \( -name '*.lm2' -o -name '*.sh' -o -name '*.tsv' \) -exec sed -i 's/\r$//' {} +
+diff -rq /tmp/k3-tree-opus-jk232/lmx-dev/kernel-3 lmx-dev/kernel-3 | cut -c1-150; diff -rq /tmp/k3-tree-opus-jk232/lmx-dev/libraries lmx-dev/libraries | cut -c1-150; wc -l < tools/lmx_dev/acceptance_cases.tsv; echo TREE-DONE

@@ -1,0 +1,6 @@
+# prepare: program 57b4921f5fb36650 (prepare program 57b4921f5fb36650 kept (key ba1dd7a880cc1f3f, built by the given tool); table 0 s)
+conversion_receiver	PASS
+receiver_refused_letter	FAIL exit 0, expected 126
+receiver_refused_run	FAIL the tool's exit 0, expected a refusal 11
+receiver_removed_letter	PASS
+receiver_removed_run	PASS

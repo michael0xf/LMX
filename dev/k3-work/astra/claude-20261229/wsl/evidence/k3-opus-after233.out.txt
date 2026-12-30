@@ -1,0 +1,11 @@
+baa1547d42620250
+LAID
+k 2628264 Dec 29 15:57 /home/mtk/k3-tool/lmx
+k 3219112 Dec 29 15:57 /home/mtk/k3-tool/lmx-tcc
+FIXED POINT at 3
+that product's tool on the sources: exit 0, 215.92 s, peak 354400 KiB
+the C of /tmp/k3-coder-opus-seed/clone/build/seed/3 is the seed's, byte for byte
+the text of /tmp/k3-coder-opus-seed/clone/build/seed/3 is the seed's, byte for byte
+SEED REPRODUCES ITSELF
+LAID
+AFTER-DONE

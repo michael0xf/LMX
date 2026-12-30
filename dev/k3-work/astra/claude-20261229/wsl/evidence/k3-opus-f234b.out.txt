@@ -1,0 +1,5 @@
+services: ok
+rows laid: 3881 kept or replaced, 0 new
+rows laid: 3881 kept or replaced, 83 new
+table 3959
+queued with 218 rows

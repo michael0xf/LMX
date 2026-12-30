@@ -1,0 +1,5 @@
+applied parts trial: 9 appending calls write their text where LMX_PARTS says
+translated 11:24 8275595
+compiled 11:25
+parts written 11:27: 3 pieces, 1214 bytes; text 7184202 bytes
+      3 root 

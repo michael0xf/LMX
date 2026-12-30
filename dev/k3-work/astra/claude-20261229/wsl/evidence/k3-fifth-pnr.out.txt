@@ -1,0 +1,5 @@
+applied S1
+applied: every text is built apart, one at a time (trial switches LMX_DIRECT, LMX_WHOLE)
+generations: status 0 02:40 GENERATIONS EQUAL
+== new post_named	PASS
+== old post_named	PASS

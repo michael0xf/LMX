@@ -1,0 +1,8 @@
+# the judge of step 1 alone (its generations are in /tmp/k3-fifth-s1g)
+R=/mnt/c/Nyasha_Planet/LMX; B=/tmp/k3-fifth-v233g/b/4
+# judge of step 1: the tool that reads in pieces translates the tree WITHOUT the step and writes what 233D's tool writes
+J=/tmp/k3-fifth-s1j; rm -rf $J; mkdir -p $J; S=/tmp/k3-fifth-v233/lmx-dev/kernel-3
+( cd $J && timeout 900 /tmp/k3-fifth-s1g/b/3/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $J > run.out 2> run.err ); echo "judge translation: status $?"
+for f in lmx.c lmx.lmx; do if cmp -s <(tail -n +3 $J/$f) <(tail -n +3 $B/$f); then echo "$f: the same as 233D's"; else echo "$f: DIFFERS from 233D's ($(diff <(tail -n +3 $B/$f) <(tail -n +3 $J/$f) | grep -c '^[<>]') lines)"; fi; done
+# the start's peak and time, both tools on the unchanged tree's product
+for g in /tmp/k3-fifth-v233g /tmp/k3-fifth-s1g; do d=$(mktemp -d); cp $g/b/3/lmx $g/b/3/lmx.lmx $d/; ( cd $d && /usr/bin/time -f "start of $g: %M KiB %es" ./lmx > /dev/null 2> t.err ); tail -1 $d/t.err; done

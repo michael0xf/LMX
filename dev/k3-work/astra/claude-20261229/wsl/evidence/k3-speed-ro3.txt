@@ -1,0 +1,18 @@
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 0.3 s
+=== 1 of 1 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+refusals told by the number alone: 0
+sources /tmp/k3-coder-speed-ro-378837/root_owner_write/sources
+kernel
+program.lm2
+recipe.lm2
+test
+native 143.83s 142.50s 279828KiB
+calls 1005305700 Printer_arena_place_field
+calls 540129088 Graph_cell_asked_fill
+calls 2079494 Walk_state_node_size_size_to_int_reach_c
+calls 2022700 Walk_state_node_ref_size_size_to_int_pat
+calls 581474 Walk_state_node_size_size_to_int_reach_w
+calls 516872 Walk_state_node_size_size_to_int_reach_a
+top 102618 l_Walk_state_node_kind_mark_to_int_active__303123f22027e867
+ 02:00:17 up 5 days,  4:46,  0 users,  load average: 14.34, 16.25, 14.88

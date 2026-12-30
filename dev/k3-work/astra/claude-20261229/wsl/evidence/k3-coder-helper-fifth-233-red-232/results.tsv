@@ -1,0 +1,10 @@
+# prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+aimed_computed_address_letter	FAIL exit 0, expected 126
+aimed_late_translate_letter	FAIL exit 126, expected 1
+aimed_late_translate_run	REFUSED the tool's exit 15: a local that points to a Structure of the source a
+assign_fixed	PASS
+assign_method_between	PASS
+assign_nested_words	PASS
+assign_swap_field	PASS
+interpreter_whole	PASS
+result_array_pointer	PASS

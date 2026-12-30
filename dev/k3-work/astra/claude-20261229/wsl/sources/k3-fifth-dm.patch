@@ -1,0 +1,111 @@
+diff --git a/lmx-dev/kernel-3/kernel/splice.lm2 b/lmx-dev/kernel-3/kernel/splice.lm2
+index 4b4082cf9a0e808b8166d5f1a39574f0ea71cbf3..e2ed795ff5f65ba40d177d084f7f1d9e4c5c7889 100644
+--- a/lmx-dev/kernel-3/kernel/splice.lm2
++++ b/lmx-dev/kernel-3/kernel/splice.lm2
+@@ -380,6 +380,65 @@ immutable:
+                         at := at + 1U
+                 return: root
+         ---
++        # THE PLACES OF THE KERNEL'S GRAPH, to compare the translation's with the start's (work_plan.md, item 72.1): the first count items of root, each record in the
++        # order of its cells, an owned Structure walked down. A line `depth index offset structure`, the offset from the beginning of the graph's chunk, `out` where the
++        # record does not lie in it. 0, or 1 where it cannot be written
++        arena_root_count_path_to_int:
++            arena :@KernelArena
++            root :@KernelLmx
++            count :size_t
++            const: path :@char
++            return: int
++            places:
++                if: arena = 0 || root = 0 || arena\graph_base = 0 || path = 0
++                    return: 1
++                chunk :@KernelChunk arena\eternal_first
++                while: chunk != 0 && chunk\bytes != arena\graph_base
++                    chunk := chunk\next
++                if: chunk = 0
++                    return: 1
++                stream :@ Platform\path_mode\open((cast: (@char) path) "w")
++                if: stream = 0
++                    return: 1
++                nodes :@@ (cast: (@@) Memory\count_size\allocate(65536U sizeof(@)))
++                ats :@size_t (cast: (@size_t) Memory\count_size\allocate(65536U sizeof(size_t)))
++                if: nodes = 0 || ats = 0
++                    return: 1
++                nodes[0] := (cast: (@) root)
++                ats[0] := 0U
++                depth :size_t 1U
++                while: depth != 0U
++                    node :@KernelLmx (cast: (@KernelLmx) nodes[depth - 1U])
++                    at :size_t ats[depth - 1U]
++                    limit :size_t length(node)
++                    if: depth = 1U && count < limit
++                        limit := count
++                    if: at >= limit
++                        depth := depth - 1U
++                        continue
++                    ats[depth - 1U] := at + 1U
++                    cells :@@ (cast: (@@) node\storage)
++                    held :@ cells[at]
++                    if: held = 0
++                        c.fprintf(stream "%lu %lu none\n" (cast: (ulong) depth) (cast: (ulong) at))
++                        continue
++                    value :@byte (cast: (@byte) held)
++                    structured :int (cast: (int) (Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)))
++                    if: value >= chunk\bytes && value < chunk\bytes + chunk\capacity
++                        c.fprintf(stream "%lu %lu %lu %d\n" (cast: (ulong) depth) (cast: (ulong) at) (cast: (ulong) (value - chunk\bytes)) structured)
++                    else:
++                        c.fprintf(stream "%lu %lu out %d\n" (cast: (ulong) depth) (cast: (ulong) at) structured)
++                    if: structured != 0 && depth < 65536U
++                        child :@KernelLmx (cast: (@KernelLmx) held)
++                        if: child\parent = node
++                            nodes[depth] := held
++                            ats[depth] := 0U
++                            depth := depth + 1U
++                c.fclose(stream)
++                Memory\address\free(nodes)
++                Memory\address\free(ats)
++                return: 0
++        ---
+         text_count_to_size_t:
+             text :@char
+             count :size_t
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index bfe15424b2b193cb89a7f753ee12b88aaaa290c6..65d5fe3c3efb9a3ac1b3d3a2a6841c7ca90fd835 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -345,6 +345,9 @@ immutable:
+                     # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
+                     # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
+                     root := Splice\arena_text_split_bound_refusal_to_ref_lmx\sealed(arena text split 1 @refusal)
++                    places_start :@char c.getenv("LMX_PLACES_START")
++                    if: places_start != 0 && root != 0
++                        Splice\arena_root_count_path_to_int\places(arena root arena\kernel_end places_start)
+                     if: root != 0
+                         settled :size_t 0U
+                         if: Builder\arena_root_bytes_count_refusal\continued(arena root text + split count - split @refusal @settled) != 0
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index d147f8f3a974aa5ad9d666a9437d84f58927d50d..b0080c5457025eb403d20f4b4002cf2877d596d8 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1941,6 +1941,9 @@ immutable:
+                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
+                 made_read :@ 0
+                 if: result = 0
++                    places_to :@char c.getenv("LMX_PLACES")
++                    if: places_to != 0 && root != 0
++                        Splice\arena_root_count_path_to_int\places(home root home\kernel_end places_to)
+                     result := Tool\arena_root_made\compile(home root unchanged @made_read 1)
+                 # THE LIBRARY BY NAME: a call found no method, and the sources hold the library (`lmx_library`, a package of the preparation): it is read
+                 # into the same root and the walk runs once more; what it does not find then is refused in the same words
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 947af64802f558b03c963bb835e883d6c599b66c..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table emit" ;;
++        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;

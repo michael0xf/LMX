@@ -1,0 +1,24 @@
+conversion_rule	FAIL exit 6, expected 0
+conversions	FAIL exit 139, expected 0
+refused_test_in_code	PASS
+refused_test_no_input	PASS
+refused_test_of_requirement	PASS
+refused_test_override	PASS
+refused_test_requirement_minus	PASS
+refused_test_requirement_two	PASS
+refused_test_returns_minus	PASS
+refused_test_returns_two	PASS
+refused_test_second	PASS
+refused_test_throws	PASS
+refused_test_two_calls	PASS
+refused_test_zero	PASS
+test_data_group	PASS
+test_expression	PASS
+test_in_code	PASS
+test_in_data	PASS
+test_of_requirement	PASS
+test_override_rev	PASS
+test_uncalled	PASS
+test_unknown_candidate	PASS
+test_unreadable	PASS
+RT

@@ -1,0 +1,108 @@
+diff --git a/lmx-dev/kernel-3/tests/collect_c_merge_10000_run.lm2 b/lmx-dev/kernel-3/tests/collect_c_merge_10000_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..193ef91351a9fd3b2e0e445a15f032e1e7f241e9
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/collect_c_merge_10000_run.lm2
+@@ -0,0 +1,21 @@
++# collect-every-turn (haiku, 30 December 2026): compiled road, the merge stands in start itself, 10000 turns; merge(@S ()) as in array_view_merged.lm2; the entry is BookDriver\start
++S:
++    a :int 1
++    b :int 2
++    inner:
++        c :int 3
++    ---
++    return: int
++    get:
++        return: a
++BookDriver:
++    turns :int 0
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        m :@ merge(@S ())
++        if: BookDriver\turns < 10000
++            sys.endturn()
++        return: 0
++end: BookDriver
+diff --git a/lmx-dev/kernel-3/tests/collect_c_merge_1000_run.lm2 b/lmx-dev/kernel-3/tests/collect_c_merge_1000_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d71b6454f134ead34cd6a23cac67236006fe78a7
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/collect_c_merge_1000_run.lm2
+@@ -0,0 +1,21 @@
++# collect-every-turn (haiku, 30 December 2026): compiled road, the merge stands in start itself, 1000 turns; merge(@S ()) as in array_view_merged.lm2; the entry is BookDriver\start
++S:
++    a :int 1
++    b :int 2
++    inner:
++        c :int 3
++    ---
++    return: int
++    get:
++        return: a
++BookDriver:
++    turns :int 0
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        m :@ merge(@S ())
++        if: BookDriver\turns < 1000
++            sys.endturn()
++        return: 0
++end: BookDriver
+diff --git a/lmx-dev/kernel-3/tests/collect_c_merge_100_run.lm2 b/lmx-dev/kernel-3/tests/collect_c_merge_100_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee2b0a00720d99c3ca0e65ed6c5cdd9c85507520
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/collect_c_merge_100_run.lm2
+@@ -0,0 +1,21 @@
++# collect-every-turn (haiku, 30 December 2026): compiled road, the merge stands in start itself, 100 turns; merge(@S ()) as in array_view_merged.lm2; the entry is BookDriver\start
++S:
++    a :int 1
++    b :int 2
++    inner:
++        c :int 3
++    ---
++    return: int
++    get:
++        return: a
++BookDriver:
++    turns :int 0
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        m :@ merge(@S ())
++        if: BookDriver\turns < 100
++            sys.endturn()
++        return: 0
++end: BookDriver
+diff --git a/lmx-dev/kernel-3/tests/collect_control_100_letter.lm2 b/lmx-dev/kernel-3/tests/collect_control_100_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe2ffac4f82ee20a8effe542b614060953a29f4a
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/collect_control_100_letter.lm2
+@@ -0,0 +1,21 @@
++# collect-every-turn (haiku, 30 December 2026): no merge (control) each turn, 100 turns, the letter road; S nested in the driver as in array_view_merged.lm2
++BookDriver:
++    import: @layout
++    turns :int 0
++    S:
++        a :int 1
++        b :int 2
++        inner:
++            c :int 3
++        ---
++        return: int
++        get:
++            return: a
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns < 100
++            sys.endturn()
++        return: 0
++BookDriver\start()

@@ -1,0 +1,16 @@
+   layout: in the folder, in no component: emit.lm2
+RESULT: NOT clean
+ck generations: status 0 12:28 GENERATIONS EQUAL
+C lines 233D 197499, moved 197499; lines only in one, names put aside: 57 and 57
+  - 1 static const lm_native_row lm_native_rows[3557] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, "Stub\\open\\run", 0, 0}, {l_Records_owner_index_to_ref_read_
+  - 1     l_Door_item_to_int_turned_79f8f735dce92340(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Records_owner_index_to
+  - 1     if (l_Door_item_to_int_turned_79f8f735dce92340(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Records_owner_inde
+  - 1     outcome = l_InterpreterPost_arena_item_to_int_turned_380cfbc19d81deba(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx
+  - 1     return l_Thread_arena_lexical_result_letters_03e5794ef3d1297e(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Rec
+  - 1     if ((*((((int *)(((((void **)((((KernelLmx *)(((((void **)((((KernelLmx *)(((((void **)(l_Records_owner_to_ref_lmx_present_72ce8825dc72ee55(l_Reco
+  + 1 static const lm_native_row lm_native_rows[3557] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, "Stub\\open\\run", 0, 0}, {l_Records_owner_index_to_ref_read_
+  + 1     l_Door_item_to_int_turned_79f8f735dce92340(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Records_owner_index_to
+  + 1     if (l_Door_item_to_int_turned_79f8f735dce92340(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Records_owner_inde
+  + 1     outcome = l_InterpreterPost_arena_item_to_int_turned_380cfbc19d81deba(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx
+  + 1     return l_Thread_arena_lexical_result_letters_03e5794ef3d1297e(((KernelLmx *)l_Records_owner_index_to_ref_read_be5a8a55494ed327(((KernelLmx *)l_Rec
+  + 1     if ((*((((int *)(((((void **)((((KernelLmx *)(((((void **)((((KernelLmx *)(((((void **)(l_Records_owner_to_ref_lmx_present_72ce8825dc72ee55(l_Reco

@@ -1,0 +1,684 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index 79883fca71b05fa57045694b095836fb35a75639..259f23210f06e02a79242187ab8333001d20c11b 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -49,6 +49,7 @@ immutable:
+                 arena\packages_found := 0
+                 arena\waiting_cells := 0
+                 arena\waiting_lost := 0
++                arena\waiting_arena := 0
+                 arena\collections := 0U
+                 arena\aimed_left := 0
+                 arena\aimed_again := 0
+@@ -60,6 +61,7 @@ immutable:
+                 arena\journal := 0
+                 arena\shadow := 0
+                 arena\shadow_of := 0
++                arena\behind_root := 0
+                 arena\names_slots := 0
+                 arena\names_mask := 0U
+                 arena\names_behind := 0
+@@ -247,6 +249,9 @@ immutable:
+                     return: 1
+                 if: release_attached() != 0
+                     return: 1
++                if: arena\waiting_arena != 0
++                    Arena\arena\release(arena\waiting_arena)
++                    arena\waiting_arena := 0
+                 @KernelChunk: chunk sealed
+                 chunk := Memory\cell\acquire(@(arena\first))
+                 sealed := Memory\cell\acquire(@(arena\eternal_first))
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 0c50f59af85e5689d0a5f468c4c692905fe69db2..c941bf719aee73c0b3073566647b7a3cf3df6882 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -186,7 +186,7 @@ immutable:
+                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
+                             settled_out@ := settled_out@ + 1U
+                         if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && at != root && Builder\arena_structure_at_to_int\waits(arena at declared_at) != 0
+-                            waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 4U * sizeof(@) sys.alignof(@)))
++                            waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(arena) 4U * sizeof(@) sys.alignof(@)))
+                             if: waiting = 0
+                                 failed := 1
+                             else:
+@@ -328,7 +328,7 @@ immutable:
+                 return: 0
+             continued:
+                 # after a collection the owner's list of waiting cells is gone, and the old cells are walked: the text is read into the owner's arena, as before
+-                if: arena != 0 && (arena\waiting_lost != 0 || c.getenv("LMX_DIRECT") != 0)
++                if: arena != 0 && arena\waiting_lost != 0
+                     return: direct()
+                 return: apart()
+         ---
+diff --git a/lmx-dev/kernel-3/kernel/collection.lm2 b/lmx-dev/kernel-3/kernel/collection.lm2
+index 0fa6e19ef48214002fe22c15c6df2041ea2ca549..2045877e9b663bddad7ceb1f7722b523b85f60b8 100644
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -244,6 +244,9 @@ immutable:
+                     (roots\type_index)@ := 0
+                     # the list of waiting cells goes too: nothing holds its nodes, and it may name Structures that leave
+                     arena\waiting_cells := 0
++                    if: arena\waiting_arena != 0
++                        Arena\arena\release(arena\waiting_arena)
++                        arena\waiting_arena := 0
+                     arena\waiting_lost := 1
+                     arena\collections := arena\collections + 1U
+                     if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index c2599e8bc4b5eedef6cc67ad2d9c19915e56d784..41dfc6c0ea1c88fd9ed25fadf289db51e6ab6d20 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -86,7 +86,7 @@ immutable:
+                 mask :size_t emit\slots_room - 1U
+                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
+                 while: emit\slots[at] != 0U
+-                    k :size_t emit\slots[at] - 1U
++                    k :size_t (cast: (size_t) emit\slots[at]) - 1U
+                     if: emit\met[k] = (cast: (@) value)
+                         return: (cast: (int) k) + 1
+                     at := (at + 1U) & mask
+@@ -98,19 +98,15 @@ immutable:
+             met:
+                 if: value = 0 || emit\failed != 0
+                     return: 0
+-                if: emit\behind != 0 && ((cast: (uintptr_t) value) < emit\low || (cast: (uintptr_t) value) >= emit\high)
+-                    chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 1U)
+-                    if: chunk = 0
+-                        return: 0
+-                    emit\low := (cast: (uintptr_t) chunk\bytes)
+-                    emit\high := emit\low + chunk\capacity
++                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
+                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
+                     return: 0
+                 mask :size_t emit\slots_room - 1U
+                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
+                 k :size_t 0U
+                 while: emit\slots[at] != 0U
+-                    k := emit\slots[at] - 1U
++                    k := (cast: (size_t) emit\slots[at]) - 1U
+                     if: emit\met[k] = (cast: (@) value)
+                         return: (cast: (int) k) + 1
+                     at := (at + 1U) & mask
+@@ -121,9 +117,8 @@ immutable:
+                 if: type = 0
+                     Emit\emit_text_to_int\fail(emit "a record with no TYPE")
+                     return: 0
+-                emit\slots[at] := k + 1U
++                emit\slots[at] := (cast: (uint) k) + 1U
+                 emit\met[k] := (cast: (@) value)
+-                emit\types[k] := (cast: (@) type)
+                 emit\names[k] := (cast: (@) Names\arena_address\lookup(emit\from (cast: (@) value)))
+                 emit\count := k + 1U
+                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+@@ -138,14 +133,14 @@ immutable:
+                     return: 0
+                 if: emit\kids_count + length(old) > emit\kids_room && Emit\emit_more_to_int\lengthened(emit length(old)) != 0
+                     return: 0
+-                emit\base[k] := emit\kids_count
++                emit\base[k] := (cast: (uint) emit\kids_count)
+                 emit\kids_count := emit\kids_count + length(old)
+                 emit\open[emit\open_count] := (cast: (@) value)
+                 emit\next[emit\open_count] := 0U
+                 # the root of an appended text: its own cells begin at `first`
+                 if: emit\behind != 0 && k = 0U
+                     emit\next[emit\open_count] := emit\first
+-                emit\opened_base[emit\open_count] := emit\base[k]
++                emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])
+                 emit\open_count := emit\open_count + 1U
+                 return: 0
+             # what a pointer holds is met: a record, or the Array whose storage holds the place
+@@ -158,7 +153,7 @@ immutable:
+                 return: met()
+             # what the record number `current` refers to apart from its cells is met: its parent, its TYPE, what it points at
+             referred:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -233,7 +228,7 @@ immutable:
+                 return: (cast: (@byte) held\storage) + (value - region\start)
+             # the record of the value number `current`, its cells empty; 0 for a TYPE value, which is made with the TYPEs
+             record:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -243,7 +238,7 @@ immutable:
+                 if: Types\item\bytes(type) = 0U
+                     if: type != emit\t_name
+                         return: Records\arena_description\fresh(to type)
+-                    w :size_t emit\word[emit\current]
++                    w :size_t (cast: (size_t) emit\word[emit\current])
+                     if: w = 0U
+                         return: Records\arena_description\fresh(to emit\t_atom)
+                     if: emit\atoms[w - 1U] = 0
+@@ -259,7 +254,7 @@ immutable:
+                     return: Records\arena_description_source\write(to type value)
+                 text :@KernelLmx (cast: (@KernelLmx) value)
+                 if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U
+-                    return: (cast: (@byte) emit\texts[emit\word[emit\current] - 1U])
++                    return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
+                 element :@KernelLmx Arrays\arena_description\stored(from type)
+                 if: element = 0
+                     element := (cast: (@KernelLmx) (fields\target)@)
+@@ -314,7 +309,7 @@ immutable:
+                 room :size_t 8192U
+                 if: emit\slots_room != 0U
+                     room := 2U * emit\slots_room
+-                made :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
++                made :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
+                 if: made = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 mask :size_t room - 1U
+@@ -324,7 +319,7 @@ immutable:
+                     at := (((cast: (size_t) (cast: (uintptr_t) emit\met[i])) >> 3U) * 2654435761U) & mask
+                     while: made[at] != 0U
+                         at := (at + 1U) & mask
+-                    made[at] := i + 1U
++                    made[at] := (cast: (uint) i) + 1U
+                     i += 1U
+                 Memory\address\free(emit\slots)
+                 emit\slots := made
+@@ -336,29 +331,25 @@ immutable:
+                 met :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                 made :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                 names :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+-                types :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+-                base :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+-                word :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+-                if: met = 0 || made = 0 || names = 0 || types = 0 || base = 0 || word = 0
++                base :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
++                word :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
++                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 if: emit\count != 0U
+                     Memory\destination_source_count\copy(met emit\met emit\count * sizeof(@))
+                     Memory\destination_source_count\copy(made emit\made emit\count * sizeof(@))
+                     Memory\destination_source_count\copy(names emit\names emit\count * sizeof(@))
+-                    Memory\destination_source_count\copy(types emit\types emit\count * sizeof(@))
+-                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(size_t))
+-                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(size_t))
++                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(uint))
++                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(uint))
+                 Memory\address\free(emit\met)
+                 Memory\address\free(emit\made)
+                 Memory\address\free(emit\names)
+-                Memory\address\free(emit\types)
+                 Memory\address\free(emit\base)
+                 Memory\address\free(emit\word)
+                 emit\word := word
+                 emit\met := met
+                 emit\made := made
+                 emit\names := names
+-                emit\types := types
+                 emit\base := base
+                 emit\made_room := wider
+                 return: 0
+@@ -401,7 +392,7 @@ immutable:
+                     place := emit\opened_base[top] + i
+                     cells := (cast: (@@) old\storage)
+                     number := Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))
+-                    emit\kids[place] := (cast: (size_t) number)
++                    emit\kids[place] := (cast: (uint) number)
+                 return: 0
+             # what stands beside the graph in the builder's arena and goes with it: the native rows (their key and descriptor), the Methods aimed, the cells that wait
+             listed:
+@@ -465,10 +456,10 @@ immutable:
+                     if: name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
+                         found := AddressTable\table_address\find(emit\spellings (cast: (@) name))
+                         if: found >= 0
+-                            emit\word[at] := (cast: (size_t) found) + 1U
++                            emit\word[at] := (cast: (uint) found) + 1U
+                     if: found < 0 && name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
+                         k := emit\spellings\met_count
+-                        emit\word[at] := k + 1U
++                        emit\word[at] := (cast: (uint) k) + 1U
+                         if: k = emit\spellings_room
+                             wider :size_t 2U * emit\spellings_room + 1024U
+                             texts :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+@@ -486,8 +477,9 @@ immutable:
+                         emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))
+                         if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0
+                             return: Emit\emit_text_to_int\fail(emit "a spelling that is not interned")
++                        # a text appended: the arena's own table of spellings is told of every word of the graph, which a direct read leaves there (fifth)
+                         if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0
+-                            return: Emit\emit_text_to_int\fail(emit "a spelling that is not noted")
++                            return: Emit\emit_text_to_int\fail(emit "no memory for the table of spellings")
+                     at += 1U
+                 return: 0
+             # the records, one after another in the order of the walk
+@@ -500,7 +492,7 @@ immutable:
+                 while: at < emit\count && emit\failed = 0
+                     emit\current := at
+                     made := Emit\emit_value_to_ref_byte\record(emit (cast: (@byte) emit\met[at]))
+-                    if: made = 0 && (cast: (@KernelLmx) emit\types[at]) != emit\t_meta
++                    if: made = 0 && (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@) != emit\t_meta
+                         return: Emit\emit_text_to_int\fail(emit "a record that is not made")
+                     emit\made[at] := (cast: (@) made)
+                     at += 1U
+@@ -512,7 +504,7 @@ immutable:
+                 if: emit\behind != 0
+                     at := 1U
+                 while: at < emit\count && emit\failed = 0
+-                    type := (cast: (@KernelLmx) emit\types[at])
++                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
+                     if: type = emit\t_meta
+                         emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) emit\met[at])))
+                     else:
+@@ -529,7 +521,7 @@ immutable:
+                 at :size_t 0U
+                 type :@KernelLmx 0
+                 while: at < emit\count && emit\failed = 0
+-                    type := (cast: (@KernelLmx) emit\types[at])
++                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
+                     if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)
+                         named += 1U
+                     at += 1U
+@@ -617,13 +609,15 @@ immutable:
+                 child :@KernelLmx 0
+                 family :@KernelLmx 0
+                 while: i < more && emit\failed = 0
+-                    number := emit\kids[emit\base[0] + first + i]
++                    number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])
+                     if: number = 0U
++                        if: brought[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) brought[i])) != 0
++                            return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                         cells[old + i] := brought[i]
+                     else:
+                         cells[old + i] := emit\made[number - 1U]
+                         child := (cast: (@KernelLmx) emit\made[number - 1U])
+-                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) emit\types[number - 1U])\storage)\family
++                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@)\storage)\family
+                         if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]
+                             child\parent := target
+                     i += 1U
+@@ -683,7 +677,7 @@ immutable:
+                 made :@@ 0
+                 node :@@ (cast: (@@) from\waiting_cells)
+                 while: node != 0
+-                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 4U * sizeof(@) sys.alignof(@)))
++                    made := (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(to) 4U * sizeof(@) sys.alignof(@)))
+                     if: made = 0
+                         return: 1
+                     made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
+@@ -709,7 +703,6 @@ immutable:
+                 Memory\address\free(emit\met)
+                 Memory\address\free(emit\made)
+                 Memory\address\free(emit\names)
+-                Memory\address\free(emit\types)
+                 Memory\address\free(emit\base)
+                 Memory\address\free(emit\word)
+                 Memory\address\free(emit\slots)
+@@ -733,16 +726,26 @@ immutable:
+             return: int
+             lengthened:
+                 wider :size_t 2U * emit\kids_room + more + 8192U
+-                kids :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
++                kids :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
+                 if: kids = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 if: emit\kids_count != 0U
+-                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(size_t))
++                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(uint))
+                 Memory\address\free(emit\kids)
+                 emit\kids := kids
+                 emit\kids_room := wider
+                 return: 0
+         ---
++        arena_to_ref_KernelArena:
++            arena :@KernelArena
++            return: @KernelArena
++            # the arena of the builder's own that keeps, from one text to the next, what waits for a name: nothing of it stands in the graph's arena. Made when
++            # the first cell waits; it goes with `arena`, and at a collection, which drops the list. 0 where memory is short
++            waiting:
++                if: arena\waiting_arena = 0
++                    arena\waiting_arena := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                return: arena\waiting_arena
++        ---
+         emit_value_made_to_int:
+             emit :@KernelEmit
+             value :@byte
+@@ -750,7 +753,7 @@ immutable:
+             return: int
+             # the record made for the value number `current` takes its name, its parent, its cells, what it points at
+             filled:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -759,7 +762,7 @@ immutable:
+                 if: name != 0 && (name != (cast: (@KernelLmx) value) || type != emit\t_characters)
+                     carried :@KernelLmx 0
+                     if: name != (cast: (@KernelLmx) value) && emit\word[emit\current] != 0U
+-                        carried := (cast: (@KernelLmx) emit\texts[emit\word[emit\current] - 1U])
++                        carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
+                     else:
+                         carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
+                     if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0
+@@ -792,17 +795,19 @@ immutable:
+                 into :@@ (cast: (@@) copy\storage)
+                 i :size_t 0U
+                 if: fields\family = emit\t_structure
+-                    places :@size_t emit\kids + emit\base[emit\current]
++                    places :@uint emit\kids + emit\base[emit\current]
+                     number :size_t 0U
+                     child :@KernelLmx 0
+                     while: i < length(held)
+-                        number := places[i]
++                        number := (cast: (size_t) places[i])
+                         if: number = 0U
++                            if: cells[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) cells[i])) != 0
++                                return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                             into[i] := cells[i]
+                         else:
+                             into[i] := emit\made[number - 1U]
+                             # a literal's parent is its place in the graph (a spelling is one for all and has none)
+-                            if: (cast: (@KernelLmx) emit\types[number - 1U]) = emit\t_characters && emit\names[number - 1U] != cells[i]
++                            if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]
+                                 child := (cast: (@KernelLmx) emit\made[number - 1U])
+                                 child\parent := copy
+                         i += 1U
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 4740217ed6bfcfede8243456092a7eb8267bcc55..2f06499ee203e5cd2cf5d28dddcfb5b77b6d4176 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -275,14 +275,12 @@ immutable:
+             met :@@
+             made :@@
+             names :@@
+-            types :@@
+-            base :@size_t
+-            word :@size_t
+-            low :uintptr_t, high :uintptr_t
++            base :@uint
++            word :@uint
+             count :size_t, made_room :size_t
+-            slots :@size_t
++            slots :@uint
+             slots_room :size_t
+-            kids :@size_t
++            kids :@uint
+             kids_count :size_t, kids_room :size_t
+             spellings :@AddressTableFields
+             texts :@@, atoms :@@
+@@ -340,6 +338,8 @@ immutable:
+             # Structure (kernel/builder.lm2 continued); 0 elsewhere
+             shadow :@KernelLmx
+             shadow_of :@KernelLmx
++            # the root of the level behind this arena's own root (the tool's root behind a program's), 0 where there is none (kernel/walk.lm2 arena_cell_to_ref_lmx)
++            behind_root :@KernelLmx
+             # the storage and the mask of the table of names (the root's `names`) and of the sealed one behind it, so that a look goes to the entries at once (kernel/names.lm2
+             # arena_names_to_int cached); 0 where there is none
+             names_slots :@@
+@@ -348,6 +348,8 @@ immutable:
+             names_behind :@KernelLmx
+             # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
+             waiting_lost :int
++            # the arena that holds the nodes of `waiting_cells` (kernel/emit.lm2); 0 where no cell has waited
++            waiting_arena :@KernelArena
+             # the collections of this arena so far: a memo keyed by addresses of its nodes is good only while this stands
+             collections :size_t
+             # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
+diff --git a/lmx-dev/kernel-3/kernel/names.lm2 b/lmx-dev/kernel-3/kernel/names.lm2
+index d66e08b1c5e82d3c98d71630bce5edbc3df24459..b67fb3f8a0a627eb39a8cab1bbeb95f1f32643bc 100644
+--- a/lmx-dev/kernel-3/kernel/names.lm2
++++ b/lmx-dev/kernel-3/kernel/names.lm2
+@@ -365,8 +365,10 @@ immutable:
+                     while: cell_at < cells_all
+                         cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(strings 1U cell_at 0U)
+                         cell_at := cell_at + 1U
+-                        if: cell@ != 0 && Names\arena_spelled_to_int\noted(arena (cast: (@KernelLmx) cell@)) != 0
+-                            return: 1
++                        if: cell@ != 0
++                            said :@KernelLmx (cast: (@KernelLmx) cell@)
++                            if: Names\arena_bytes_count\find(arena (cast: (@char) said\storage) length(said)) = 0 && Names\arena_spelled_to_int\noted(arena said) != 0
++                                return: 1
+                 if: donor = 0
+                     return: 0
+                 size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(donor 2U)
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 57f48b3967617bc6d7aa423bd388ac4475feb2cf..6b257b58998f7852918a8784f51404fcc96560cd 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -294,8 +294,6 @@ immutable:
+                     Names\arena_donor_to_int\joined(arena older_names older_strings)
+                     # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+                     size_t: taken := 0U, piece := 0U, least := 262144U
+-                    if: c.getenv("LMX_WHOLE") != 0
+-                        least := split
+                     while: taken < split && taken < least
+                         taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 7b91bc782cf35ba242962bbe3dd9ff223ad30c22..a9682939ec8e0ab1fdcb44d86106cb0f64930a68 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1564,6 +1564,46 @@ immutable:
+                     at := at + 1U
+                 return: 0
+         ---
++        arena_root_count_to_ref_KernelArena:
++            arena :@KernelArena
++            root :@KernelLmx
++            count :size_t
++            return: @KernelArena
++            # the program's arena: the tool's tables behind its own, the tool's kernel cells first in its root, the tool's root behind it; nothing of the tool's changes
++            apart:
++                program :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                if: program = 0
++                    return: 0
++                program\system_end := arena\system_end
++                program\kernel_end := arena\kernel_end
++                program\natives_sealed := arena\natives_sealed
++                program\door := arena\door
++                program\platforms := arena\platforms
++                program\import_met := arena\import_met
++                program\behind_root := root
++                owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                own :@KernelRootFields (cast: (@KernelRootFields) program\root\storage)
++                own\decimal_written := owner\decimal_written
++                own\real_written := owner\real_written
++                own\bigint_written := owner\bigint_written
++                if: Names\arena_next_to_int\fronted(program (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0
++                    Arena\arena\release(program)
++                    return: 0
++                older_native :@KernelLmx (cast: (@KernelLmx) (owner\native)@)
++                if: older_native != 0
++                    (own\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(program Types\arena_to_ref_lmx\pointer_array(program) program\root older_native 2U 64U))
++                older_reserves :@KernelLmx (cast: (@KernelLmx) (owner\reserves)@)
++                if: older_reserves != 0
++                    (own\reserves)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(program Types\arena_to_ref_lmx\pointer_array(program) program\root older_reserves 2U 16U))
++                top :@KernelLmx Graph\arena_parent_count\create(program 0 count)
++                if: top = 0
++                    Arena\arena\release(program)
++                    return: 0
++                if: count != 0U
++                    Memory\destination_source_count\copy(top\storage root\storage count * sizeof(@))
++                program\program_graph := top
++                return: program
++        ---
+         arena_components_folder_path_whole_index_root:
+             arena :@KernelArena
+             listed :@KernelArena
+@@ -1867,6 +1907,7 @@ immutable:
+                 root_read :@ 0
+                 home :@KernelArena arena
+                 onto :@KernelLmx 0
++                program_arena :@KernelArena 0
+                 size_t: items := 0U, settled := 0U, unchanged := 0U, before := 0U
+                 if: result = 0 && components = 0
+                     thread :@KernelLmx Thread\ref_lmx\current()
+@@ -1878,7 +1919,15 @@ immutable:
+                         Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                         result := 10
+                     else:
+-                        onto\length := items
++                        if: c.getenv("LMX_NOAPART") != 0
++                            onto\length := items
++                        else:
++                            program_arena := Tool\arena_root_count_to_ref_KernelArena\apart(home onto items)
++                        if: program_arena = 0 && c.getenv("LMX_NOAPART") = 0
++                            result := 3
++                        if: program_arena != 0
++                            onto := (cast: (@KernelLmx) program_arena\program_graph)
++                            home := program_arena
+                 # the layout of the sources (their CRC-32 and lengths, which the rows of the catalogue read) is made only where the recipe asks
+                 # for the rows: a plain translation passes no layout and computes no CRC
+                 laid :@LowerText 0
+@@ -2122,6 +2171,9 @@ immutable:
+                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
+                 if: result != 0
+                     Platform\text_code\line("tool: exit", result)
++                # the program's arena goes with its graph
++                if: program_arena != 0
++                    Arena\arena\release(program_arena)
+                 # what was taken is given back; the graphs stay in the arena, which the stub releases
+                 Memory\address\free(recipe_text)
+                 if: whole != 0
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index febe7148d73a3352a91624eff6531ec21acda53e..887686e65fcf48aba7974a310bb98420b6ecebd7 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -9,6 +9,31 @@ include: "<stdint.h>"
+ immutable:
+     Walk:
+         import: @layout
++        # THE ROOT OF A CELL AS THE UNIT SEES IT: the top its `parent` chain ends at; where that top is the root behind the unit's (a tool's kernel cells behind a program's
++        # root), the unit's root. No place compares with a root by itself
++        arena_cell_to_ref_lmx:
++            arena :@KernelArena
++            cell :@KernelLmx
++            return: @KernelLmx
++            unit_root:
++                top :@KernelLmx cell
++                while: top != 0 && top\parent != 0
++                    top := top\parent
++                if: top != 0 && arena\behind_root != 0 && top = arena\behind_root
++                    return: arena\program_graph
++                return: top
++        ---
++        # 1 where the cell is of the top level: its `parent` is a root (the unit's or one behind it)
++        arena_cell_to_int:
++            arena :@KernelArena
++            cell :@KernelLmx
++            return: int
++            top_level:
++                if: cell = 0 || cell\parent = 0
++                    return: 0
++                over :@KernelLmx cell\parent
++                return: (cast: (int) (over\parent = 0))
++        ---
+         method_group_to_ref_lmx:
+             state :@WalkState
+             method :@KernelLmx
+@@ -120,7 +145,7 @@ immutable:
+                     top := top\parent
+                 if: state\system_top = top && state\system_end_at = state\arena\system_end && state\system_at = state\arena\collections
+                     return: state\system_is
+-                root :@KernelLmx top\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena top\parent)
+                 cells :@@ (cast: (@@) root\storage)
+                 answer :int 0
+                 at :size_t 0U
+@@ -143,7 +168,7 @@ immutable:
+                     return: 0
+                 while: top\parent\parent != 0
+                     top := top\parent
+-                root :@KernelLmx top\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena top\parent)
+                 cells :@@ (cast: (@@) root\storage)
+                 at :size_t 0U
+                 while: at < state\arena\kernel_end && at < length(root)
+@@ -9975,9 +10000,7 @@ immutable:
+                 return: answer
+             # looked_for of the program's graph, by the table of one walk; asked only where code_root is not a source of its own (declared_anywhere)
+             gathered:
+-                top :@KernelLmx state\method
+-                while: top != 0 && top\parent != 0
+-                    top := top\parent
++                top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                 if: top = 0
+                     return: 1
+                 if: state\declared_top != top || state\declared_at_binds != state\arena\collections
+@@ -9993,9 +10016,7 @@ immutable:
+                 return: (cast: (int) ((bits & asked) != 0U))
+             # declared_else from the root of state form_group, by the table of one walk
+             elsewhere:
+-                top :@KernelLmx state\form_group
+-                while: top\parent != 0
+-                    top := top\parent
++                top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\form_group)
+                 if: state\level_top != top || state\level_at_binds != state\arena\collections
+                     state\level_top := top
+                     state\level_at_binds := state\arena\collections
+@@ -10018,9 +10039,7 @@ immutable:
+                 found :int 0
+                 pass :int 0
+                 while: found = 0 && pass < 2
+-                    top :@KernelLmx state\method
+-                    while: top != 0 && top\parent != 0
+-                        top := top\parent
++                    top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                     if: pass = 1
+                         top := state\code_root
+                         if: top = 0 || top\parent = 0
+diff --git a/lmx-dev/kernel-3/tests/names_join_behind.lm2 b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2a33e826857c08c97a97c64c11a65a7395486f88
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+@@ -0,0 +1,41 @@
++include: "<stddef.h>"
++
++# A donor arena joined into one whose word stands in a table BEHIND its own (the kernel's table behind a program's): the donor's string is not noted over it, so the
++# word is still the receiver's own string and a name that the donor brought becomes that string. Red where `joined` notes every donor string that is not in the
++# receiver's OWN table: the word found is then the donor's and hides the one behind (post_named, 29 December)
++NamesJoinBehind:
++    import: @layout
++    return: int
++    run:
++        canonical :@KernelArena Arena\chunk_size\create(4096U)
++        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
++            return: 2
++        behind :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        receiver :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: behind = 0 || receiver = 0 || donor = 0
++            return: 3
++        word :@KernelLmx Names\arena_bytes_count\intern(behind "kernelword" 10U)
++        if: word = 0
++            return: 4
++        under :@KernelRootFields (cast: (@KernelRootFields) behind\root\storage)
++        if: Names\arena_next_to_int\fronted(receiver (cast: (@KernelLmx) (under\names)@) (cast: (@KernelLmx) (under\spellings_index)@)) != 0
++            return: 5
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 6
++        said :@KernelLmx Names\arena_bytes_count\intern(donor "kernelword" 10U)
++        record :@ Arena\arena_count_alignment\allocate(donor 8U 8U)
++        if: said = 0 || record = 0 || Names\arena_address_record\bind(donor record said) != 0
++            return: 7
++        from :@KernelRootFields (cast: (@KernelRootFields) donor\root\storage)
++        if: Names\arena_donor_to_int\joined(receiver (cast: (@KernelLmx) (from\names)@) (cast: (@KernelLmx) (from\spellings_index)@)) != 0
++            return: 8
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 9
++        if: Names\arena_address\lookup(receiver record) != word
++            return: 10
++        Ownership\arena\release(donor)
++        Ownership\arena\release(receiver)
++        Ownership\arena\release(behind)
++        Arena\arena\release(canonical)
++        return: 0
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 84583ec5d84857c3d26fd523350a119102a3081b..a7dadd37a07f312796fa7e28f2a068082ccc17a9 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3491,3 +3491,4 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++names_join_behind	names_join_behind.lm2	NamesJoinBehind\run	0	a donor joined into an arena whose word stands in a table behind keeps the arena's own string

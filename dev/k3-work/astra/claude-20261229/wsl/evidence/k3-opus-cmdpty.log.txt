@@ -1,0 +1,16 @@
+/tmp/k3-opus-cmdg231/kept/normal/lmx_commander
+/tmp/k3-opus-cmdg231/kept/silent/lmx_commander
+BUILT 363 s
+two exit 1 443 s: PTY apps (LMX)|PTY step 17: Expected text is missing from the screen [[]|
+one exit 1 444 s: PTY names (LMX)|PTY step 26: Timed out waiting for [2 / 19]|
+three exit 1 485 s: PTY chat (LMX)|PTY step 2: Timed out waiting for [Чат]|
+ide exit 0 PASS IDE local API, file Thread, reply and refusal
+L2 paths exit 0 PASS: paths, sparse bunches, longest binding, duplicate rejection, HTTP route and owner decisions
+L2 window exit 0 PASS: layout, nested workspace, find controls, fonts 20/16/18, metrics, command line and navigation
+L2 source exit 0 PASS: Reader diagnostics, CRLF, UTF-8 byte ranges and ten source roles
+L2 operations exit 0 PASS: file operations, directory merge, publication conflict, retry, skip report, cancellation, symlinks, FIFO, forced EINVAL and changed id
+L2 marks exit 0 PASS: two panels, grouping, nested exclusions, retry, relative paths, partial move and delete
+L2 text exit 0 PASS: text, UTF-8, CRLF, search, edit, save, cancel, conflict, Save As and 5 GiB sparse input
+L2 sessions exit 0 SSH address, no early input, resize and cancellation OK
+L2 tools exit 0 MP3 streaming, pause, seek, automatic advance and stop OK
+PTYDONE

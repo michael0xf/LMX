@@ -1,0 +1,5 @@
+# prepare: program bc4665a48a7e1a3e (prepare program bc4665a48a7e1a3e kept (key dc37fea8bd9b3f30, built by the given tool); table 1 s)
+im_read	REFUSED the tool's exit 11: the place is immutable: no address of it is taken (LMX_semantics :1548) n
+im_read_letter	PASS
+im_write	REFUSED the tool's exit 11: the place is immutable: no address of it is taken (LMX_semantics :1548) n
+im_write_letter	FAIL exit 9, expected 7

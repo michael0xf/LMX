@@ -1,0 +1,23 @@
+=== the generations of /tmp/k3-fifth-vbl
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 741d87759ece15f8a59d482e2ee77cf999020bb174f1b07c28da56c63fd173f7), the kernel of main c2409cf9d; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 417652 KiB, 110.34 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 7126082 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17448 KiB, 0.60 s
+--- product 2, by product 1: exit 0, the greatest resident set 345080 KiB, 199.06 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 7126082 written
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 17564 KiB, 0.34 s
+--- product 3, by product 2: exit 0, the greatest resident set 353144 KiB, 222.67 s
+every method is walked, for:
+the program is the tool itself
+tool: text: 0 bytes taken as stored, 7126082 written
+a/2: C 02c39a1b628264f43bc6f934a5c05c5dd9e885983a53eeaddb9fdad26a35614a (8213336 bytes), text 24c7c9653ab46f55f401acb779bd1f8cce2589882c05c1b904c6fb11b33bd238 (7126082 bytes)
+b/3: C 2dfe9ddc837ad80777398bd34cd5f48380aede8f72adcd963f0731f100ff1963 (8213336 bytes), text 24c7c9653ab46f55f401acb779bd1f8cce2589882c05c1b904c6fb11b33bd238 (7126082 bytes)
+b/4: C 2dfe9ddc837ad80777398bd34cd5f48380aede8f72adcd963f0731f100ff1963 (8213336 bytes), text 24c7c9653ab46f55f401acb779bd1f8cce2589882c05c1b904c6fb11b33bd238 (7126082 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL
+kernel methods that take the graph: 48 (the tool that stands: 48)

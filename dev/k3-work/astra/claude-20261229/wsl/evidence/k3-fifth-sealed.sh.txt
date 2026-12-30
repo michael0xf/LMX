@@ -1,0 +1,15 @@
+# 72.1 over refs/opus/234A: one sealed read for the start and the tool (apply_selfown.py + apply_sealed.py): generations of both; the judge of the same output
+R=/mnt/c/Nyasha_Planet/LMX; F=/home/mtk/k3-tool/lmx
+for w in base sealed; do
+  T=/tmp/k3-fifth-x$w; G=/tmp/k3-fifth-x${w}g; rm -rf $T $G $G.log; mkdir -p $T
+  ( cd $R && git archive refs/opus/234A lmx-dev tools third_party docs | tar -x -C $T )
+  V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+  if [ $w = sealed ]; then python3 -I $R/dev/k3-work/fifth/static/apply_selfown.py $T | tail -1 && python3 -I $R/dev/k3-work/fifth/static/apply_sealed.py $T | tail -1 || exit 3; fi
+  ( cd $T && LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=$F timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1 )
+  echo "$w generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+  [ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -12 | cut -c1-240; exit 2; }
+done
+J=/tmp/k3-fifth-xj; rm -rf $J; mkdir -p $J; S=/tmp/k3-fifth-xbase/lmx-dev/kernel-3
+( cd $J && timeout 900 /tmp/k3-fifth-xsealedg/b/3/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $J > run.out 2> run.err ); echo "judge translation: status $?"
+for f in lmx.c lmx.lmx; do if cmp -s <(tail -n +3 $J/$f) <(tail -n +3 /tmp/k3-fifth-xbaseg/b/4/$f); then echo "$f: the same as 234A's"; else echo "$f: DIFFERS from 234A's ($(diff <(tail -n +3 /tmp/k3-fifth-xbaseg/b/4/$f) <(tail -n +3 $J/$f) | grep -c '^[<>]') lines)"; fi; done
+for g in xbaseg xsealedg; do d=$(mktemp -d); cp /tmp/k3-fifth-$g/b/3/lmx /tmp/k3-fifth-$g/b/3/lmx.lmx $d/; ( cd $d && /usr/bin/time -f "start $g: %M KiB %es" ./lmx > /dev/null 2> t.err ); tail -1 $d/t.err; done

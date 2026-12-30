@@ -1,0 +1,13 @@
+=== prepare: program 6df99918f870920d (prepare program 6df99918f870920d kept (key 5ff8a06739b814f3, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-t232H/generations/tool-gcc/lmx (4cfa735be0b8b785…); the sources: /tmp/k3-tree-opus-t232H/lmx-dev/kernel-3 (104 files of the kernel); 2 cases; 2 at once
+bd_rows                    | REFUSED the tool's exit 11: an Array of a written shape takes exactly the count of its extents xs
+be_flat                    | PASS
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 11: an Array of a written shape takes exactly the count of its extents xs
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (2 s)
+=== prepare (program): 0 rows with packages 0.0 s; 2 other rows 2.7 s
+=== 1 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+=== starts of the rows: 0 whole, 1 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

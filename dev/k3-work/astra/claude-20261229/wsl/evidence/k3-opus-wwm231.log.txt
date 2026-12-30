@@ -1,0 +1,10 @@
+a231 exit 0 
+b230 exit 0 
+a230 exit 0 
+lmx lmx.c lmx.lmx lmx lmx.c lmx.lmx lmx lmx.c lmx.lmx 
+b4cb3e0656eb
+d2ae8be62e33
+BUILT
+check exit 0 WWM: independent IPv4 endpoints, empty working directories and no temporary files OK
+check stress exit 0 WWM: independent IPv4 endpoints, empty working directories and no temporary files OK
+DONE

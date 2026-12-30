@@ -1,0 +1,9 @@
+# ab.sh: the start of two tools, run in turns under the same load; user, system, wall, minor faults, peak
+ulimit -s 524288
+A=/tmp/k3-coder-fast-jw232/generations/b/3; B=/tmp/k3-coder-fast-sonnets232r/generations/b/3; rm -f /tmp/k3-sonnet-ab.A /tmp/k3-sonnet-ab.B
+for i in $(seq 1 9); do
+  (cd $A && /usr/bin/time -a -o /tmp/k3-sonnet-ab.A -f "%U %S %e %R %M" ./lmx > /dev/null 2>&1)
+  (cd $B && /usr/bin/time -a -o /tmp/k3-sonnet-ab.B -f "%U %S %e %R %M" ./lmx > /dev/null 2>&1)
+done
+for n in A B; do awk '/^[0-9]/ {c=$1+$2; k++; if (k==1||c<m) {m=c; u=$1; s=$2; w=$3; f=$4; p=$5}} END {printf "%s cpu=%.2f user=%.2f sys=%.2f wall=%.2f minor_faults=%d peak=%d KiB\n", "'$n'", m, u, s, w, f, p}' /tmp/k3-sonnet-ab.$n; done
+rm -f /tmp/k3-sonnet-ab.A /tmp/k3-sonnet-ab.B; uptime

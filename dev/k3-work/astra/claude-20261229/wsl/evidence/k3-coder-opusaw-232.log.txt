@@ -1,0 +1,16 @@
+=== prepare: program da16b1b3cb33309c (prepare program da16b1b3cb33309c kept (key 994cc623dc4610ae, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-t232s/generations/tool-gcc/lmx (4f8f55c5bfd5e2dd…); the sources: /tmp/k3-tree-opus-t232s/lmx-dev/kernel-3 (104 files of the kernel); 4 cases; 4 at once
+aw_indep                   | REFUSED the tool's exit 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name c
+aw_indep_letter            | FAIL exit 126, expected 65
+aw_plain                   | REFUSED the tool's exit 15: a local that points to a Structure of the source m
+aw_plain_letter            | FAIL exit 126, expected 65
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: a local that points to a Structure of the source m
+      1 the tool's exit 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name c
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 4 other rows 3.2 s
+=== 0 of 4 PASS; 2 ran with another exit; 0 not built by TinyCC; 2 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 2 start whole, 0 start compact (2 products)
+=== starts of the rows: 2 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

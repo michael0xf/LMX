@@ -1,0 +1,215 @@
+diff --git a/lmx-dev/kernel-3/kernel/arrays.lm2 b/lmx-dev/kernel-3/kernel/arrays.lm2
+index a8bcb47d2181436e714eb0e9a91bfab507177510..c7707d9f9af0c87872cf250fa2ec8961f144e6aa 100644
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2
+@@ -1159,15 +1159,12 @@ immutable:
+                 if: Arrays\arena_field_to_int\code(arena value 0) != 0
+                     return: 3
+                 return: 1
+-            # what no assignment of a Structure writes yet stops the program by words, before its header would be copied and its storage shared
++            # what no assignment of a Structure writes yet, a nested Structure, stops the program by words, before its header would be copied and its storage shared
+             unwritten:
+                 kind :int Arrays\arena_field_to_int\nested(arena value slot)
+-                if: kind = 1 || kind = 2
++                if: kind = 1
+                     name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                    if: kind = 1
+-                        c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
+-                    else:
+-                        c.fputs("lmx: an Array in an assignment of a Structure is not written yet" c.stderr)
++                    c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
+                     if: name != 0 && Printer\arena_name\composite(arena name) = 0
+                         c.fprintf(c.stderr ": %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
+                     Platform\text\abort("\n")
+@@ -1207,7 +1204,20 @@ immutable:
+                 while: index < length(destination) && index < length(source)
+                     target :@byte (cast: (@byte) into[index])
+                     held :@byte (cast: (@byte) from[index])
+-                    if: target != 0 && held != 0 && target != held && Arrays\arena_field_to_int\unwritten(arena target @into[index]) = 0
++                    field :int 3
++                    if: target != 0 && held != 0 && target != held
++                        field := Arrays\arena_field_to_int\unwritten(arena target @into[index])
++                    if: field = 2
++                        # an Array takes an Array of the same elements, as `u := b` does; a length that the written extents do not admit ends there by its own words
++                        taking :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(target)\storage)
++                        giving :@KernelTypeFields 0
++                        if: Arrays\arena_field_to_int\nested(arena held 0) = 2
++                            giving := (cast: (@KernelTypeFields) Records\value\type_of(held)\storage)
++                        if: giving = 0 || (taking\target)@ != (giving\target)@
++                            Platform\text\abort("lmx: an Array field of a Structure is assigned a value of another TYPE\n")
++                        if: Arrays\elements_destination_source_to_int\copy((cast: (@KernelLmx) target), (cast: (@KernelLmx) held), 0) != 0
++                            Platform\no_local_memory\end()
++                    if: field = 0
+                         kind :@KernelLmx Records\value\type_of(target)
+                         if: Records\value\type_of(held) = kind
+                             bytes :size_t Types\item\bytes(kind)
+@@ -1696,6 +1706,32 @@ immutable:
+                     return: 0U
+                 return: (cast: (size_t) size)
+         ---
++        # an Array of its own with the elements of the source; where the Array owns its instances (`[]Model`), each is a duplicate of the one that stands there. 0 where memory is short
++        duplicate_array_owner_to_ref_lmx:
++            source :@KernelLmx
++            owner :@KernelLmx
++            return: @KernelLmx
++            made:
++                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                if: arena = 0 || source = 0
++                    return: 0
++                description :@KernelLmx Records\value\type_of((cast: (@byte) source))
++                if: Arrays\arena_description_to_int\owns(arena description) = 0
++                    return: Arrays\arena_description_parent_count_source\create(arena description owner length(source) source\storage)
++                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description owner length(source) 0)
++                if: made = 0
++                    return: 0
++                into :@@ (cast: (@@) made\storage)
++                from :@@ (cast: (@@) source\storage)
++                at :size_t 0U
++                while: at < length(source)
++                    one :@KernelLmx (cast: (@KernelLmx) from[at])
++                    into[at] := Arrays\duplicate_fields_owner_to_ref_lmx\made(one, one)
++                    if: into[at] = 0
++                        return: 0
++                    at := at + 1U
++                return: made
++        ---
+         duplicate_fields_owner_to_ref_lmx:
+             source :@KernelLmx
+             owner :@KernelLmx
+@@ -1714,7 +1750,14 @@ immutable:
+                 while: index < length(source)
+                     child :@byte (cast: (@byte) from[index])
+                     into[index] := from[index]
+-                    if: child != 0 && Arrays\arena_field_to_int\unwritten(arena child @from[index]) = 0
++                    field :int 3
++                    if: child != 0
++                        field := Arrays\arena_field_to_int\unwritten(arena child @from[index])
++                    if: field = 2
++                        into[index] := Arrays\duplicate_array_owner_to_ref_lmx\made((cast: (@KernelLmx) child), instance)
++                        if: into[index] = 0
++                            return: 0
++                    if: child != 0 && field = 0
+                         kind :@KernelLmx Records\value\type_of(child)
+                         if: Types\item\bytes(kind) != 0U
+                             into[index] := Records\arena_description_source\write(arena kind child)
+diff --git a/lmx-dev/kernel-3/programs/assign_array_words.lm2 b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+index f4fb5706f7366e5ab11843ea8f6004490033b164..8488011acaf87c19f32e619167d169954e20e63d 100644
+--- a/lmx-dev/kernel-3/programs/assign_array_words.lm2
++++ b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+@@ -1,4 +1,4 @@
+-# the same of a Model with an Array field
++# a Structure with an Array field is assigned: the field takes the elements (up to 232K the program stopped here by words)
+ Model:
+     flat :int 3
+     row :[2]int [4 5]
+diff --git a/lmx-dev/kernel-3/programs/assign_fixed.lm2 b/lmx-dev/kernel-3/programs/assign_fixed.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..69c29bbc5158fae31875782702f994fadc1a13e3
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_fixed.lm2
+@@ -0,0 +1,15 @@
++# a fixed Array field: its elements are copied into its own storage
++Model:
++    flat :int 3
++    row :[3]int [4 5 6]
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        p :@Model @xs[0]
++        q :@Model @xs[1]
++        p\row[1] := 9
++        xs[1] := xs[0]
++        p\row[1] := 1
++        return: q\row[1] * 10 + p\row[1] + q\row[2] + Model\row[1]
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_instances_field.lm2 b/lmx-dev/kernel-3/programs/assign_instances_field.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbb3df89f0d17360201c04a534c1e21c5ec007dd
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_instances_field.lm2
+@@ -0,0 +1,18 @@
++# a field that is an Array of Structures: the elements take the fields, the instances stay apart
++Item:
++    n :int 7
++Two:
++    A:
++        flat :int 3
++        list :[2]Item
++    B:
++        flat :int 4
++        list :[2]Item
++Probe:
++    return: int
++    run:
++        Two\A\list[1]\n := 9
++        Two\B := Two\A
++        Two\A\list[1]\n := 1
++        return: Two\B\list[1]\n * 10 + Two\A\list[1]\n + Two\B\flat
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_open_empty.lm2 b/lmx-dev/kernel-3/programs/assign_open_empty.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..65f548dfbde479537d0cdc53f6137df69a368178
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_open_empty.lm2
+@@ -0,0 +1,19 @@
++# an open Array field with no elements, as Page of Mix has: the assignment, and a growth of one side afterwards
++Two:
++    A:
++        used :int 4
++        slots :@@ 0
++        anchors :[]@ []
++    B:
++        used :int 1
++        slots :@@ 0
++        anchors :[]@ []
++Probe:
++    return: int
++    run:
++        Two\B := Two\A
++        n :int 5
++        sys.resize(Two\B\anchors 2)
++        Two\B\anchors[1] := @n
++        return: Two\B\used * 10 + (cast: (int) length(Two\B\anchors)) + (cast: (int) length(Two\A\anchors)) * 100
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_open_filled.lm2 b/lmx-dev/kernel-3/programs/assign_open_filled.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbae951779ba890a704ceb3eac58dd7c8659d76f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_open_filled.lm2
+@@ -0,0 +1,15 @@
++# an open Array field takes the length and the elements of the source; a write into one side is not seen in the other
++Pair:
++    First:
++        used :int 1
++        row :[]int [4 5]
++    Second:
++        used :int 2
++        row :[]int [6 7 8]
++Probe:
++    return: int
++    run:
++        Pair\First := Pair\Second
++        Pair\First\row[2] := 9
++        return: (cast: (int) length(Pair\First\row)) * 50 + Pair\First\row[2] + Pair\Second\row[2] + Pair\First\row[0] + Pair\First\used
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_swap_field.lm2 b/lmx-dev/kernel-3/programs/assign_swap_field.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..97267d6baac9ab05492bf4224c5fc349025044f1
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_swap_field.lm2
+@@ -0,0 +1,14 @@
++# two Structures with an Array field change places: the right side is held before the first store
++Model:
++    flat :int 3
++    row :[2]int [4 5]
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        p :@Model @xs[0]
++        q :@Model @xs[1]
++        p\row[1] := 9
++        (xs[0] xs[1]) := (xs[1] xs[0])
++        return: q\row[1] * 10 + p\row[1]
++end: Probe

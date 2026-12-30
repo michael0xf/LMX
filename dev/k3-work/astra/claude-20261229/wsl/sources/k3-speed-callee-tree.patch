@@ -1,0 +1,1486 @@
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 2dc2d73fcae893e35f976ef66fb86e39082e060b..ac7ba5392be7bf0ecde46e67f360010bc03d7afa 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -1499,8 +1499,6 @@ immutable:
+             kept_items :size_t
+             # the direct calls of a group and the closure of an owner, each gathered once (walk.lm2 state_node_kind_to_size_t_active): a table of act_room places, a power of two, and the groups
+             act_key :@size_t, act_from :@size_t, act_to :@size_t, act_used :size_t, act_room :size_t, act_stamp :size_t
+-            # the answers of `hidden taken` already given: (owner, group, place) in threes, the answer beside; open addressing, taken_room places
+-            taken_key :@@, taken_answer :@size_t, taken_used :size_t, taken_room :size_t
+             act_cells :@@, act_cells_count :size_t, act_cells_room :size_t
+             ctx_groups :@@
+             ctx_count :size_t
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 8f0d6e43c0768379b92423869b4f30987889aef0..22e1cc50a3509f9d6a782ae8afca552f08a83fde 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -193,8 +193,6 @@ immutable:
+                 Memory\address\free(state\ctx_info_from)
+                 Memory\address\free(state\ctx_info_to)
+                 Memory\address\free(state\ctx_info_slots)
+-                Memory\address\free(state\taken_key)
+-                Memory\address\free(state\taken_answer)
+                 Memory\address\free(state\act_key)
+                 Memory\address\free(state\act_from)
+                 Memory\address\free(state\act_to)
+@@ -30091,73 +30089,14 @@ immutable:
+                     above := above\parent
+                 return: (cast: (int) (above != 0))
+         ---
+-        address_address_address_to_size_t:
+-            first :@
+-            second :@
+-            third :@
+-            return: size_t
+-            mixed:
+-                word :size_t (cast: (size_t) (cast: (uintptr_t) first)) * 0x9E3779B97F4A7C15U + (cast: (size_t) (cast: (uintptr_t) second)) * 0xC2B2AE3D27D4EB4FU + (cast: (size_t) (cast: (uintptr_t) third))
+-                word := (word ^ (word >> 29)) * 0xBF58476D1CE4E5B9U
+-                return: word ^ (word >> 31)
+-        ---
+         state_owner_to_int_hidden:
+             state :@WalkState
+             owner :@KernelLmx
+             group :@KernelLmx
+             place :@KernelLmx
+             return: int
+-            # 1 where the group takes the place of the owner as a hidden formal: it needs it and declares no such name, or declares it and calls, by whatever number of such groups, one that takes it.
+-            # Which places a method takes is one fact of the program: the first answer is kept, and every writer (header, call, field call, entry) reads it
++            # 1 where the group takes the place of the owner as a hidden formal: it needs it and declares no such name, or declares it and calls, by whatever number of such groups, one that takes it
+             taken:
+-                if: state\flat = 0 || owner = 0 || group = 0 || place = 0
+-                    return: Walk\state_owner_to_int_hidden\decided(state owner group place)
+-                if: (state\taken_used + 1U) * 2U > state\taken_room
+-                    room :size_t state\taken_room * 2U
+-                    if: room = 0U
+-                        room := 1024U
+-                    keys :@@ (cast: (@@) Memory\count_size\allocate(room * 3U sizeof(@)))
+-                    answers :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+-                    if: keys = 0 || answers = 0
+-                        Memory\address\free(keys)
+-                        Memory\address\free(answers)
+-                        return: Walk\state_owner_to_int_hidden\decided(state owner group place)
+-                    Memory\destination_value_count\fill(keys 0 room * 3U * sizeof(@))
+-                    laid :size_t 0U
+-                    while: laid < state\taken_room
+-                        if: state\taken_key[laid * 3U] != 0
+-                            put :size_t Walk\address_address_address_to_size_t\mixed(state\taken_key[laid * 3U] state\taken_key[laid * 3U + 1U] state\taken_key[laid * 3U + 2U]) & (room - 1U)
+-                            while: keys[put * 3U] != 0
+-                                put := (put + 1U) & (room - 1U)
+-                            keys[put * 3U] := state\taken_key[laid * 3U]
+-                            keys[put * 3U + 1U] := state\taken_key[laid * 3U + 1U]
+-                            keys[put * 3U + 2U] := state\taken_key[laid * 3U + 2U]
+-                            answers[put] := state\taken_answer[laid]
+-                        laid := laid + 1U
+-                    Memory\address\free(state\taken_key)
+-                    Memory\address\free(state\taken_answer)
+-                    state\taken_key := keys
+-                    state\taken_answer := answers
+-                    state\taken_room := room
+-                at :size_t Walk\address_address_address_to_size_t\mixed((cast: (@) owner) (cast: (@) group) (cast: (@) place)) & (state\taken_room - 1U)
+-                while: state\taken_key[at * 3U] != 0
+-                    if: state\taken_key[at * 3U] = (cast: (@) owner) && state\taken_key[at * 3U + 1U] = (cast: (@) group) && state\taken_key[at * 3U + 2U] = (cast: (@) place)
+-                        return: (cast: (int) state\taken_answer[at])
+-                    at := (at + 1U) & (state\taken_room - 1U)
+-                answer :int Walk\state_owner_to_int_hidden\decided(state owner group place)
+-                # the table may have grown while the answer was sought: its place is sought again
+-                at := Walk\address_address_address_to_size_t\mixed((cast: (@) owner) (cast: (@) group) (cast: (@) place)) & (state\taken_room - 1U)
+-                while: state\taken_key[at * 3U] != 0
+-                    if: state\taken_key[at * 3U] = (cast: (@) owner) && state\taken_key[at * 3U + 1U] = (cast: (@) group) && state\taken_key[at * 3U + 2U] = (cast: (@) place)
+-                        return: (cast: (int) state\taken_answer[at])
+-                    at := (at + 1U) & (state\taken_room - 1U)
+-                state\taken_key[at * 3U] := (cast: (@) owner)
+-                state\taken_key[at * 3U + 1U] := (cast: (@) group)
+-                state\taken_key[at * 3U + 2U] := (cast: (@) place)
+-                state\taken_answer[at] := (cast: (size_t) answer)
+-                state\taken_used := state\taken_used + 1U
+-                return: answer
+-            decided:
+                 if: Walk\state_owner_to_int\needed(state owner group place) = 0
+                     # a group of the owner that does not take the place itself holds it and hands it on, where a stranger may call back for it
+                     if: group = owner || Walk\state_owner_to_int_doubtful\inside(state owner group) = 0
+@@ -37495,7 +37434,7 @@ immutable:
+                 called :@KernelLmx state\callee
+                 above :@KernelLmx Walk\method_group_to_ref_lmx\of(state called)\parent
+                 # the module is an owner too: its places are the formals of its methods, and a method of a group inside the module writes through them (`refusal\refuse` writes the refused_rule of L1Path); only the root of the tree is none
+-                while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
++                while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state called) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
+                     # an owner that holds no place of its own (a group of groups) hands nothing down: it is passed over, and a caller that stands outside it is no refusal
+                     state\want_name := 0
+                     state\want_on := 1
+diff --git a/lmx-dev/kernel-3/programs/as_bare.lm2 b/lmx-dev/kernel-3/programs/as_bare.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..783be55dbcfa18923a13d182975a9567f3822591
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_bare.lm2
+@@ -0,0 +1,10 @@
++Model:
++    n :int 7
++Probe:
++    return: int
++    run:
++        xs :[2]Model [Model Model]
++        xs[0]\n := 9
++        b :int xs[1]\n
++        c :int Model\n
++        return: b * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/as_bare_letter.lm2 b/lmx-dev/kernel-3/programs/as_bare_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..84159c305caaedf2be46846f37bce9be9ad25657
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_bare_letter.lm2
+@@ -0,0 +1,32 @@
++Model:
++    n :int 7
++Probe:
++    return: int
++    run:
++        xs :[2]Model [Model Model]
++        xs[0]\n := 9
++        b :int xs[1]\n
++        c :int Model\n
++        return: b * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/as_ptr.lm2 b/lmx-dev/kernel-3/programs/as_ptr.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..506a828aaf8fc88d944ff71dae89a0ca5c0b5633
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_ptr.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int xs[0]\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/as_ptr_letter.lm2 b/lmx-dev/kernel-3/programs/as_ptr_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf3c58bb1b138cab43c044433574298289b3ddc6
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_ptr_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int xs[0]\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/as_ptr_store.lm2 b/lmx-dev/kernel-3/programs/as_ptr_store.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e690c9e48930dc37863c6f5e53356663a45a6d21
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_ptr_store.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model
++        xs[1] := @Other
++        xs[1]\detail\n := 5
++        c :int Other\detail\n
++        return: c
+diff --git a/lmx-dev/kernel-3/programs/as_ptr_store_letter.lm2 b/lmx-dev/kernel-3/programs/as_ptr_store_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..bab3442eb18e42c304d14fe8581cc12c9c511fc7
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_ptr_store_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model
++        xs[1] := @Other
++        xs[1]\detail\n := 5
++        c :int Other\detail\n
++        return: c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/as_same.lm2 b/lmx-dev/kernel-3/programs/as_same.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a3d85fc474207c071ec66f429c7bd70b193bc392
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_same.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Model]
++        xs[0]\detail\n := 9
++        b :int xs[1]\detail\n
++        c :int Model\detail\n
++        return: b * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/as_same_letter.lm2 b/lmx-dev/kernel-3/programs/as_same_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5d73f0db633741bf5ff4c07baad39fa844b3498
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_same_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Model]
++        xs[0]\detail\n := 9
++        b :int xs[1]\detail\n
++        c :int Model\detail\n
++        return: b * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/as_two.lm2 b/lmx-dev/kernel-3/programs/as_two.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a5cb44804a122c5b90dd651882ce2db8fdc336fe
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_two.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int xs[0]\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/as_two_letter.lm2 b/lmx-dev/kernel-3/programs/as_two_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c426f8ce1f58d4f7a5f57bdee2a5e7e8eb0d43bc
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/as_two_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int xs[0]\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_flat.lm2 b/lmx-dev/kernel-3/programs/at_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0288c1a116b180c574c46d6b4e539b4da85b09de
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_flat.lm2
+@@ -0,0 +1,12 @@
++Model:
++    n :int 7
++Other:
++    n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        xs[1]\n := 5
++        a :int xs[0]\n
++        c :int Other\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/at_flat_letter.lm2 b/lmx-dev/kernel-3/programs/at_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8627dce0bd5e954882fd17a55a36a70bc09f942e
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_flat_letter.lm2
+@@ -0,0 +1,34 @@
++Model:
++    n :int 7
++Other:
++    n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        xs[1]\n := 5
++        a :int xs[0]\n
++        c :int Other\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_flat_read.lm2 b/lmx-dev/kernel-3/programs/at_flat_read.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..53a79dfa1361fd4dea90a6b44cb7b9f04acee3f0
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_flat_read.lm2
+@@ -0,0 +1,10 @@
++Model:
++    n :int 7
++Other:
++    n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        a :int xs[1]\n
++        return: a
+diff --git a/lmx-dev/kernel-3/programs/at_flat_read_letter.lm2 b/lmx-dev/kernel-3/programs/at_flat_read_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..94759fbabc008693cc356a4a84c5f378d6a13f83
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_flat_read_letter.lm2
+@@ -0,0 +1,32 @@
++Model:
++    n :int 7
++Other:
++    n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        a :int xs[1]\n
++        return: a
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_nest_read.lm2 b/lmx-dev/kernel-3/programs/at_nest_read.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9961a7d93248790d83701d81a5835a7345615350
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_nest_read.lm2
+@@ -0,0 +1,12 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        a :int xs[1]\detail\n
++        return: a
+diff --git a/lmx-dev/kernel-3/programs/at_nest_read_letter.lm2 b/lmx-dev/kernel-3/programs/at_nest_read_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b30fc02b3425b7db75d948e502dadf7753a9274
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_nest_read_letter.lm2
+@@ -0,0 +1,34 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        a :int xs[1]\detail\n
++        return: a
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_one.lm2 b/lmx-dev/kernel-3/programs/at_one.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b37633a6e650bc344739f8405830671c2ff6c89e
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_one.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/at_one_letter.lm2 b/lmx-dev/kernel-3/programs/at_one_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dfa78fa62f35a2b5f316b9816994d4f6b90066d1
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_one_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_one_read.lm2 b/lmx-dev/kernel-3/programs/at_one_read.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..dc5db3bd09739f30dfa9fbfeda69179669b7dcb5
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_one_read.lm2
+@@ -0,0 +1,12 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        a :int p\detail\n
++        return: a
+diff --git a/lmx-dev/kernel-3/programs/at_one_read_letter.lm2 b/lmx-dev/kernel-3/programs/at_one_read_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..444229eadd7546d0ba16a03b434e041bc9b7d206
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_one_read_letter.lm2
+@@ -0,0 +1,34 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        a :int p\detail\n
++        return: a
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_open.lm2 b/lmx-dev/kernel-3/programs/at_open.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a00b1a7f0378a83a1a2bdb3ec483c245ed67c8d3
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_open.lm2
+@@ -0,0 +1,14 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[]@Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/at_open_letter.lm2 b/lmx-dev/kernel-3/programs/at_open_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b71c315034b0ec480024a6d24254e5e64c59d9c4
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_open_letter.lm2
+@@ -0,0 +1,36 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[]@Model [@Model @Other]
++        xs[1]\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_step.lm2 b/lmx-dev/kernel-3/programs/at_step.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5da228e2001d5793e9a202c3b76ec35c0e475d80
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_step.lm2
+@@ -0,0 +1,15 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        p :@Model xs[1]
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/at_step_letter.lm2 b/lmx-dev/kernel-3/programs/at_step_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..458ec6e21415a04ebdf1770e714e1af4d34b3a86
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_step_letter.lm2
+@@ -0,0 +1,37 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        p :@Model xs[1]
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/at_turn.lm2 b/lmx-dev/kernel-3/programs/at_turn.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1e2cf7c267a2bff6dc7e96cd4d2ea49fc87ff4b8
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_turn.lm2
+@@ -0,0 +1,15 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/at_turn_letter.lm2 b/lmx-dev/kernel-3/programs/at_turn_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b71a67b506758aa21a2ed1a64abd9a16fb4ab04
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/at_turn_letter.lm2
+@@ -0,0 +1,37 @@
++Model:
++    detail:
++        n :int 7
++Other:
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        p\detail\n := 5
++        a :int Model\detail\n
++        c :int Other\detail\n
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/av_copy.lm2 b/lmx-dev/kernel-3/programs/av_copy.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..801bb33c1f568f5995d5ebfcd22a6d6b695814a8
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/av_copy.lm2
+@@ -0,0 +1,17 @@
++First:
++    flat :int 3
++    detail:
++        n :int 7
++Second:
++    flat :int 4
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        First := Second
++        First\flat := 20
++        First\detail\n := 30
++        a :int Second\flat
++        b :int Second\detail\n
++        return: a * 10 + b
+diff --git a/lmx-dev/kernel-3/programs/av_copy_letter.lm2 b/lmx-dev/kernel-3/programs/av_copy_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b64201f97d794d9138b93e470af4a0c1f646119b
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/av_copy_letter.lm2
+@@ -0,0 +1,39 @@
++First:
++    flat :int 3
++    detail:
++        n :int 7
++Second:
++    flat :int 4
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        First := Second
++        First\flat := 20
++        First\detail\n := 30
++        a :int Second\flat
++        b :int Second\detail\n
++        return: a * 10 + b
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/av_value.lm2 b/lmx-dev/kernel-3/programs/av_value.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..74a5d8c6c656fbe8c8e48a624b119867c53636e9
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/av_value.lm2
+@@ -0,0 +1,15 @@
++First:
++    flat :int 3
++    detail:
++        n :int 7
++Second:
++    flat :int 4
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        First := Second
++        a :int First\flat
++        b :int First\detail\n
++        return: a * 10 + b
+diff --git a/lmx-dev/kernel-3/programs/av_value_letter.lm2 b/lmx-dev/kernel-3/programs/av_value_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..4f3308e79f220bf4c7f9e78f393984b85ed199b9
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/av_value_letter.lm2
+@@ -0,0 +1,37 @@
++First:
++    flat :int 3
++    detail:
++        n :int 7
++Second:
++    flat :int 4
++    detail:
++        n :int 1
++Probe:
++    return: int
++    run:
++        First := Second
++        a :int First\flat
++        b :int First\detail\n
++        return: a * 10 + b
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/aw_indep.lm2 b/lmx-dev/kernel-3/programs/aw_indep.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..171ee294318b99fae39275f0e362030b4b8af8cc
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/aw_indep.lm2
+@@ -0,0 +1,17 @@
++Outer:
++    count :int 5
++    independent:
++        Model:
++            n :int 7
++            return: int
++            go:
++                count := count + 1
++                return: count
++Probe:
++    return: int
++    run:
++        m :@Outer\Model
++        m := (merge(@Outer\Model, ()))
++        a :int m\go()
++        c :int Outer\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/aw_indep_letter.lm2 b/lmx-dev/kernel-3/programs/aw_indep_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9e71d4d9f5fe1484f5ef9fc0474d871510183e4c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/aw_indep_letter.lm2
+@@ -0,0 +1,39 @@
++Outer:
++    count :int 5
++    independent:
++        Model:
++            n :int 7
++            return: int
++            go:
++                count := count + 1
++                return: count
++Probe:
++    return: int
++    run:
++        m :@Outer\Model
++        m := (merge(@Outer\Model, ()))
++        a :int m\go()
++        c :int Outer\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/aw_plain.lm2 b/lmx-dev/kernel-3/programs/aw_plain.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..35d6ca5d87f843dcd587226026614c1835f31aad
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/aw_plain.lm2
+@@ -0,0 +1,16 @@
++Outer:
++    count :int 5
++    Model:
++        n :int 7
++        return: int
++        go:
++            count := count + 1
++            return: count
++Probe:
++    return: int
++    run:
++        m :@Outer\Model
++        m := (merge(@Outer\Model, ()))
++        a :int m\go()
++        c :int Outer\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/aw_plain_letter.lm2 b/lmx-dev/kernel-3/programs/aw_plain_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac08b6624f4dbe999e226e40ec13e5bdbfa6740e
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/aw_plain_letter.lm2
+@@ -0,0 +1,38 @@
++Outer:
++    count :int 5
++    Model:
++        n :int 7
++        return: int
++        go:
++            count := count + 1
++            return: count
++Probe:
++    return: int
++    run:
++        m :@Outer\Model
++        m := (merge(@Outer\Model, ()))
++        a :int m\go()
++        c :int Outer\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/ax_owner.lm2 b/lmx-dev/kernel-3/programs/ax_owner.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..330204a93e3c66e5b14cc2cb0bf7eb88108d2d0a
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_owner.lm2
+@@ -0,0 +1,15 @@
++Counter:
++    count :int 5
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Counter\Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/ax_owner_letter.lm2 b/lmx-dev/kernel-3/programs/ax_owner_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..17038b0c70d837987b0e7f193d2c854aa4e0db44
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_owner_letter.lm2
+@@ -0,0 +1,37 @@
++Counter:
++    count :int 5
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Counter\Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/ax_side.lm2 b/lmx-dev/kernel-3/programs/ax_side.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..55db891c75144c1af099fb24fd3b28e0e15aed68
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_side.lm2
+@@ -0,0 +1,15 @@
++Counter:
++    count :int 5
++Model:
++    n :int 7
++    return: int
++    go:
++        Counter\count := Counter\count + 1
++        return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/ax_side_indep.lm2 b/lmx-dev/kernel-3/programs/ax_side_indep.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b90d5a6b5ad5a9ea996742ca0948ee65f809212
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_side_indep.lm2
+@@ -0,0 +1,16 @@
++Counter:
++    count :int 5
++independent:
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/ax_side_indep_letter.lm2 b/lmx-dev/kernel-3/programs/ax_side_indep_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..3a8fb7dd25b192c59faffea73f392d4ca0f9e518
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_side_indep_letter.lm2
+@@ -0,0 +1,38 @@
++Counter:
++    count :int 5
++independent:
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/ax_side_letter.lm2 b/lmx-dev/kernel-3/programs/ax_side_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..12a2ac4ab74ed37b7608225c118d19266c615f79
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ax_side_letter.lm2
+@@ -0,0 +1,37 @@
++Counter:
++    count :int 5
++Model:
++    n :int 7
++    return: int
++    go:
++        Counter\count := Counter\count + 1
++        return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/ay_side.lm2 b/lmx-dev/kernel-3/programs/ay_side.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8a2ecac53db7786a5b0793bec584aa51c0d0079
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ay_side.lm2
+@@ -0,0 +1,16 @@
++Counter:
++    count :int 5
++Model:
++    n :int 7
++    return: int
++    go:
++        Counter\count := Counter\count + 1
++        return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@Model
++        m := (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/ay_side_indep.lm2 b/lmx-dev/kernel-3/programs/ay_side_indep.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7c9bcaafb25e6309017284b1fa845ade7ab84430
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ay_side_indep.lm2
+@@ -0,0 +1,17 @@
++Counter:
++    count :int 5
++independent:
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@Model
++        m := (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
+diff --git a/lmx-dev/kernel-3/programs/ay_side_indep_letter.lm2 b/lmx-dev/kernel-3/programs/ay_side_indep_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5407d7180c59e4eee5a95d435706a82b0beb20
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ay_side_indep_letter.lm2
+@@ -0,0 +1,39 @@
++Counter:
++    count :int 5
++independent:
++    Model:
++        n :int 7
++        return: int
++        go:
++            Counter\count := Counter\count + 1
++            return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@Model
++        m := (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/ay_side_letter.lm2 b/lmx-dev/kernel-3/programs/ay_side_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bc0a9f84fa8519bef783e8934d633da5acccd91
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/ay_side_letter.lm2
+@@ -0,0 +1,38 @@
++Counter:
++    count :int 5
++Model:
++    n :int 7
++    return: int
++    go:
++        Counter\count := Counter\count + 1
++        return: Counter\count
++Probe:
++    return: int
++    run:
++        m :@Model
++        m := (merge(@Model, ()))
++        a :int m\go()
++        c :int Counter\count
++        return: a * 10 + c
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()

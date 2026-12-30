@@ -1,0 +1,5 @@
+# prepare: program 82de2f8f482add66 (prepare program 82de2f8f482add66 kept (key dbc816af44a3950d, built by the given tool); table 0 s)
+aimed_late_translate_letter	FAIL exit 126, expected 1
+aimed_late_translate_letter_b	FAIL exit 126, expected 1
+aimed_late_translate_run	REFUSED the tool's exit 11: the native rows and thunks of the unit are not written
+aimed_late_translate_run_b	REFUSED the tool's exit 11: the native rows and thunks of the unit are not written

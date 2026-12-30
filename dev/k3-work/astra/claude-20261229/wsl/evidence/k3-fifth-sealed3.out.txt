@@ -1,0 +1,8 @@
+applied selfown: a build from components reads the product's graph into a fresh arena
+applied sealed: the start and the tool read the kernel's items into the sealed chain by one method
+sealed generations: status 0 16:50 GENERATIONS EQUAL
+judge translation: status 0
+lmx.c: the same as 234A's
+lmx.lmx: the same as 234A's
+start xbaseg: 99912 KiB 7.44s
+start ysealedg: 99284 KiB 7.12s

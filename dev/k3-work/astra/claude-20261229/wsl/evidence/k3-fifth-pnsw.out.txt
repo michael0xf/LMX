@@ -1,0 +1,6 @@
+applied S1
+applied: every text is built apart, one at a time (trial switches LMX_DIRECT, LMX_WHOLE)
+ok the look goes down the chain of tables, each Array read a
+generations: status 1 02:06 GENERATIONS DIFFER
+== new post_named	PASS
+== old post_named	PASS

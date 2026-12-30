@@ -1,0 +1,13 @@
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 947af64802f558b03c963bb835e883d6c599b66c..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table emit" ;;
++        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;

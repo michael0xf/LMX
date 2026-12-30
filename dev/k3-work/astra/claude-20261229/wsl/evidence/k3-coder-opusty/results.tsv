@@ -1,0 +1,7 @@
+# prepare: program b66b9d13dcfe1228 (prepare program b66b9d13dcfe1228 kept (key bd90166506fa5880, built by the given tool); table 0 s)
+ty_name	REFUSED the tool's exit 15: call_result named T
+ty_name_letter	PASS
+ty_omit	PASS
+ty_omit_letter	PASS
+ty_pos	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ty_pos_letter	FAIL exit 126, expected 42

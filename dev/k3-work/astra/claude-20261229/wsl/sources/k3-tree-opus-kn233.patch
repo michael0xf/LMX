@@ -1,0 +1,461 @@
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index 118a6d5bc868a87bd7e8929871b14e1791345fde..a8daba34fb81c88bced53eeb9be17dd90413fd3f 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -8707,15 +8707,6 @@ immutable:
+                     if: flow != Interpreter\flows\next
+                         return: flow
+                 else:
+-                    # a Structure on the left takes a group or a call's answer, never a reference: `@X` written, a pointer held by a name, a path or an element
+-                    if: Printer\arena_place\field(arena cells) != Printer\field\group
+-                        answering :@@ right
+-                        if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) "\\") != 0
+-                            steps_of :@KernelLmx (cast: (@KernelLmx) right@)
+-                            answering := (cast: (@@) steps_of\storage) + (length(steps_of) - 1U)
+-                        called :@KernelLmx Names\arena_slot\lookup(arena answering)
+-                        if: Printer\arena_place\field(arena answering) != Printer\field\frame || called = 0 || Printer\arena_name_word\equals(arena called "@") != 0 || Printer\arena_name_word\equals(arena called "var@") != 0 || Interpreter\state_slot_to_int\subscript(state answering) != 0
+-                            return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
+                     flow := Interpreter\state_slot_to_int\computed(state right)
+                     if: flow != Interpreter\flows\next
+                         return: flow
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 9da0c6b8a703f7dea86a34dfae692298bf5fb841..eb028dc62da00ebb34527b50249d0fdacb3be2a2 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -361,15 +361,7 @@ immutable:
+             gathered:
+                 if: state\arena = 0 || state\arena\root = 0
+                     return: 0
+-                # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
+-                built :@KernelArena state\arena
+-                actor :@KernelArena state\arena
+-                current :@KernelLmx Thread\ref_lmx\current()
+-                if: current != 0
+-                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+-                    if: mine != 0 && mine\root != 0
+-                        actor := mine
+-                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
++                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+                 table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+@@ -382,23 +374,15 @@ immutable:
+                     i += 1U
+                     if: record = 0
+                         continue
+-                    # the record and the names of its method are the actor's
+-                    state\arena := actor
+                     operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                     template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+-                    sided :int 0
+-                    if: operation != 0 && template != 0 && Reader\state_record_to_int\side(state template "left") = 1 && Reader\state_record_to_int\side(state template "right") = 1
+-                        sided := 1
+-                    path :@KernelLmx 0
+-                    if: sided != 0
+-                        path := Reader\state_method_to_ref_lmx\path(state operation)
+-                    state\arena := built
+-                    if: path = 0
++                    if: operation = 0 || template = 0
++                        continue
++                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+                         continue
+-                    # the word of the path among the words of the text
+-                    path := Names\arena_bytes_count\intern(built (cast: (@char) path\storage) length(path))
++                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
+                     if: path = 0
+-                        return: 1
++                        continue
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                         if: state\users = 0
+diff --git a/lmx-dev/kernel-3/tests/book_118_letter.lm2 b/lmx-dev/kernel-3/tests/book_118_letter.lm2
+deleted file mode 100644
+index dd80b7e15d9d972b5766aaae8df875a7639ddd61..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_118_letter.lm2
++++ /dev/null
+@@ -1,45 +0,0 @@
+-# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
+-Other:
+-    mark :int 61
+-    cells :[3]int
+-Branch:
+-    weight :int 83
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: Leaf\count
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        return: Leaf\count + Branch\weight
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_118_run.lm2 b/lmx-dev/kernel-3/tests/book_118_run.lm2
+deleted file mode 100644
+index 2162a7b95c8d78656a2f21cc4c47dcf4d3236cec..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_118_run.lm2
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count plus weight is returned.
+-Other:
+-    mark :int 61
+-    cells :[3]int
+-Branch:
+-    weight :int 83
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: Leaf\count
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        return: Leaf\count + Branch\weight
+-end: Probe
+diff --git a/lmx-dev/kernel-3/tests/book_119_letter.lm2 b/lmx-dev/kernel-3/tests/book_119_letter.lm2
+deleted file mode 100644
+index fc05b1d06449295b093bf1b38243840b23944e4f..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_119_letter.lm2
++++ /dev/null
+@@ -1,46 +0,0 @@
+-# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
+-Other:
+-    mark :int 61
+-    cells :[5]int
+-Branch:
+-    weight :int 83
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: \weight
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        Branch\weight := 88
+-        return: Leaf\peek() + Leaf\count
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_119_run.lm2 b/lmx-dev/kernel-3/tests/book_119_run.lm2
+deleted file mode 100644
+index d51d5d5f4dd2cf0b19cc03cbf08d1567f17e530a..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_119_run.lm2
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
+-Other:
+-    mark :int 61
+-    cells :[5]int
+-Branch:
+-    weight :int 83
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: \weight
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        Branch\weight := 88
+-        return: Leaf\peek() + Leaf\count
+-end: Probe
+diff --git a/lmx-dev/kernel-3/tests/book_121_letter.lm2 b/lmx-dev/kernel-3/tests/book_121_letter.lm2
+deleted file mode 100644
+index 33207f41c602a8ba5d645f18cc54eff83acfe8e5..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_121_letter.lm2
++++ /dev/null
+@@ -1,48 +0,0 @@
+-# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
+-Other:
+-    mark :int 61
+-    cells :[7]int
+-Branch:
+-    weight :int 83
+-Second:
+-    weight :int 59
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: \weight
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        sys.changeParent(@Leaf, @Second)
+-        return: Leaf\peek() + Leaf\count
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_121_run.lm2 b/lmx-dev/kernel-3/tests/book_121_run.lm2
+deleted file mode 100644
+index a8d92686672c273d6dcc0c540b3071e32d06b944..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_121_run.lm2
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
+-Other:
+-    mark :int 61
+-    cells :[7]int
+-Branch:
+-    weight :int 83
+-Second:
+-    weight :int 59
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: \weight
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        outside :@Other @Other
+-        sys.changeParent(@Leaf, @Branch)
+-        sys.changeParent(@Leaf, @Second)
+-        return: Leaf\peek() + Leaf\count
+-end: Probe
+diff --git a/lmx-dev/kernel-3/tests/book_126_letter.lm2 b/lmx-dev/kernel-3/tests/book_126_letter.lm2
+deleted file mode 100644
+index 391a8e8a2bb00e06dbb9fa76d520db823f6e4886..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_126_letter.lm2
++++ /dev/null
+@@ -1,42 +0,0 @@
+-# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
+-Other:
+-    mark :int 61
+-    cells :[3]int
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: Leaf\count
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        ptr :@Other @Other
+-        return: ptr@\mark + Leaf\count
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/book_126_run.lm2 b/lmx-dev/kernel-3/tests/book_126_run.lm2
+deleted file mode 100644
+index 1e7db0aa7946402af8408aceb9a95fde076e7476..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/book_126_run.lm2
++++ /dev/null
+@@ -1,20 +0,0 @@
+-# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
+-Other:
+-    mark :int 61
+-    cells :[3]int
+-Leaf:
+-    count :int 47
+-    inner:
+-        deep :int 29
+-    link :@Other @Other
+-    ---
+-    return: int
+-    peek:
+-        return: Leaf\count
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        ptr :@Other @Other
+-        return: ptr@\mark + Leaf\count
+-end: Probe
+diff --git a/lmx-dev/kernel-3/tests/interpreter_whole.lm2 b/lmx-dev/kernel-3/tests/interpreter_whole.lm2
+index 97e6ea89268050f334260e2297fd1771c5c8e3fa..b0183c80cdddd7a1f13308c7801ab21bd2523b16 100644
+--- a/lmx-dev/kernel-3/tests/interpreter_whole.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_whole.lm2
+@@ -41,6 +41,6 @@ InterpreterWhole:
+             return: 1
+         if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)") = 0
+             return: 2
+-        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the conversion table has no route from double to int (LMX_semantics 2.6: a loss is written, cast:)") = 0
++        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+             return: 3
+         return: 0
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 947af64802f558b03c963bb835e883d6c599b66c..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table emit" ;;
++        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 44c10bf5b73890c1733eac8738ad4339067b3ad4..62ffdd46528f38067ed9b3a86223861a96e6898a 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3652,11 +3652,11 @@ merge_outer_shared	../programs/merge_outer_shared.lm2	Probe\run	32	own: two meth
+ merge_outer_levels	../programs/merge_outer_levels.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet	own: an outer name two levels above the Model, and one beside it; the interpreter gives 41
+ merge_outer_array	../programs/merge_outer_array.lm2	Probe\run	refused:15 a method behind a pointer that uses a place above the Structure the pointer holds	own: an outer Array that a method of the copy writes; the interpreter gives 92
+ merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy
+-instance_deep	../programs/instance_deep.lm2	Probe\run	127	own: both roads (the translator since 233): the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra); the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+-instance_grown	../programs/instance_grown.lm2	Probe\run	111	own: both roads (the translator since 233): the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
++instance_deep	../programs/instance_deep.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 127, the answer of the row in 233. the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra); the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
++instance_grown	../programs/instance_grown.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 111, the answer of the row in 233. the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+ instance_array_field	../programs/instance_array_field.lm2	Probe\run	103	own: an Array of the Model with a written value: each instance has its own, filled
+ instance_inner_pointer	../programs/instance_inner_pointer.lm2	Probe\run	refused:15 a form that is not written, and the walk names no rule of it in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 108, the answer of the row in 233. a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
+-instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: both roads (the translator since 233): a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
++instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a place of a group of methods behind a pointer to its Structure n in Probe\run	own: until 233 the translator refuses the step by words; the interpreter gives 104, the answer of the row in 233. a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then
+ instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
+ instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+ instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+@@ -3790,9 +3790,9 @@ conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
+ conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
+ common_types_run	common_types_run.lm2	Probe\run	1	run road
+ common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
+-book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
+-book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
+-book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
++book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
++book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
++book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.
+ emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+ conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+ aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+@@ -3825,11 +3825,3 @@ typeat_post_var_run	post_var_run.lm2	Probe\run	9	type-at rows
+ typeat_post_var_letter	post_var_letter.lm2	BookDriver\start	9	type-at rows
+ typeat_post_xs_run	post_xs_run.lm2	Probe\run	5	type-at rows
+ typeat_post_xs_letter	post_xs_letter.lm2	BookDriver\start	5	type-at rows
+-book_118_letter	book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header. | PASS on 232, 233K, 233G (30 December 2026)
+-book_118_run	book_118_run.lm2	Probe\run	130	compiled twin (run form) of book_118_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)
+-book_119_letter	book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy. | PASS on 232, 233K, 233G (30 December 2026)
+-book_119_run	book_119_run.lm2	Probe\run	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге
+-book_121_letter	book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change. | PASS on 232, 233K, 233G (30 December 2026)
+-book_121_run	book_121_run.lm2	Probe\run	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге
+-book_126_letter	book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor. | PASS on 232, 233K, 233G (30 December 2026)
+-book_126_run	book_126_run.lm2	Probe\run	108	compiled twin (run form) of book_126_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)

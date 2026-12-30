@@ -1,0 +1,14 @@
+=== prepare: program 8f18ea41a91cf30c (prepare program 8f18ea41a91cf30c kept (key 899aa999bc8a9b5a, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-ex233b/generations/tool-gcc/lmx (f3aab42f07cbf445…); the sources: /tmp/k3-fifth-cp/lmx-dev/kernel-3 (105 files of the kernel); 4 cases; 4 at once
+book_118_letter            | PASS
+book_119_letter            | PASS
+book_121_letter            | PASS
+book_126_letter            | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (2 s)
+=== prepare (program): 0 rows with packages 0.0 s; 4 other rows 2.5 s
+=== 4 of 4 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 4 start whole, 0 start compact (4 products)
+=== starts of the rows: 4 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

@@ -1,0 +1,10 @@
+tools: A lmx.c 73117ebe616d, B lmx.c 4428bd932a73
+230 run 1 exit 0 90.88 G wall,user s,KiB 55.12 53.55 490760
+231 run 1 exit 0 71.83 G wall,user s,KiB 33.36 32.19 307708
+230 run 2 exit 0 90.94 G wall,user s,KiB 61.34 59.83 490852
+231 run 2 exit 0 71.81 G wall,user s,KiB 44.58 41.38 307772
+230 run 3 exit 0 91.05 G wall,user s,KiB 52.53 50.49 490424
+231 run 3 exit 0 71.87 G wall,user s,KiB 37.09 34.99 307784
+/dev/fd/63 /dev/fd/62 differ: byte 21, line 2
+lmx.c differs by 26423 lines
+ 00:42:19 up 5 days,  3:28,  0 users,  load average: 14.06, 13.63, 13.44

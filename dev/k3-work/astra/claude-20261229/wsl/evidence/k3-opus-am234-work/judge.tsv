@@ -1,0 +1,3 @@
+each_over_turn	each_over_turn.lm2	EachOverTurn\run	0	Collect turns
+leap_over_run	leap_over_run.lm2	LeapOverRun\run	0	Collect turns
+idle_l11	idle_l11.lm2	IdleLarge\run	0	Collect turns

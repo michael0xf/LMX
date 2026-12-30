@@ -1,0 +1,13 @@
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 7ea36ed6224118e92c4430ec10ed9fe0aa88e2fb..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -19,7 +19,7 @@ COMPONENTS="arena types records names parser graph expression binding translator
+ files_of() {
+     case "$1" in
+         arena) echo "arena checkpoint ownership tables memory" ;;
+-        types) echo "types common_table conversion_index conversion_table" ;;
++        types) echo "types common_table conversion_table" ;;
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;

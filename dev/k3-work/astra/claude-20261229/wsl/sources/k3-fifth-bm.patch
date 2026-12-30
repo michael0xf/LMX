@@ -1,0 +1,300 @@
+diff --git a/lmx-dev/kernel-3/kernel/splice.lm2 b/lmx-dev/kernel-3/kernel/splice.lm2
+index f6b209466af756fae550785be5d3bcc83567d570..46b8ec95b4dc04ddbb5dabce91925df403f2d6d7 100644
+--- a/lmx-dev/kernel-3/kernel/splice.lm2
++++ b/lmx-dev/kernel-3/kernel/splice.lm2
+@@ -279,6 +279,165 @@ immutable:
+                     at := Splice\text_count_start_to_size_t\line(text count at)
+                 return: at
+         ---
++        # WHERE A PIECE OF THE KERNEL'S TEXT ENDS: before the item of the root that begins with `immutable:`, the heads-th after start. The same place in the sources
++        # and in the printed text of one graph, whatever their lines and lengths, since it is a module's head
++        text_count_start_heads_to_size_t:
++            text :@char
++            size_t: count start heads
++            return: size_t
++            piece:
++                at :size_t start
++                met :size_t 0U
++                while: at < count
++                    at := Splice\text_count_start_to_size_t_item\item(text count at)
++                    if: at < count && count - at >= 10U && Memory\left_right_count\compare(text + at "immutable:" 10U) = 0
++                        met := met + 1U
++                        if: met >= heads
++                            return: at
++                return: count
++        ---
++        # THE KERNEL'S ITEMS, READ INTO THE SEALED CHAIN, one way for the start of a product and for the tool that translates it (work_plan.md, item 72.1). The run
++        # is open. The chain is reserved first, so that the graph lies in one chunk; the kernel's tables of names are made inside the run; the text is loaded in
++        # pieces that end before a module's head, three modules each; the cells that wait are settled once; the root is made again in the mutable chain. bound: the native rows of the running
++        # program are written into the records (the start alone). 0 where the reader refuses (refusal) or memory is short
++        arena_text_split_bound_refusal_to_ref_lmx:
++            arena :@KernelArena
++            const: text :@char
++            split :size_t
++            bound :int
++            refusal :@@P0Document
++            return: @KernelLmx
++            sealed:
++                root :@KernelLmx 0
++                reserved :int Arena\arena_bytes_to_int\reserve(arena 8U * split + Arena\chunks\system)
++                if: reserved = 0
++                    arena\graph_base := arena\eternal_last\bytes
++                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
++                older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
++                older_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                older_marks :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
++                (roots\marked)@ := 0
++                ModifierMarks\arena_donor_to_int\joined(arena older_marks)
++                kernel_rows :size_t ((cast: (@size_t) c.lm_native_row_count))@
++                (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 2U kernel_rows))
++                Tables\arena_donor_to_int\joined(arena older_native)
++                (roots\names)@ := 0
++                (roots\spellings_index)@ := 0
++                Names\arena_donor_to_int\joined(arena older_names older_strings)
++                size_t: taken := 0U, piece := 0U
++                taken := Splice\text_count_start_heads_to_size_t\piece((cast: (@char) text) split 0U 3U)
++                loaded :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken refusal)
++                first_cells :size_t 0U
++                if: loaded != 0
++                    first_cells := length(loaded)
++                if: loaded != 0 && taken < split
++                    arena\owing_held := 1
++                while: loaded != 0 && taken < split
++                    piece := Splice\text_count_start_heads_to_size_t\piece((cast: (@char) text) split taken 3U)
++                    more_settled :size_t 0U
++                    if: Builder\arena_root_bytes_count_refusal\continued(arena loaded text + taken piece - taken refusal @more_settled) != 0
++                        loaded := 0
++                    taken := piece
++                if: arena\owing_held != 0
++                    arena\owing_held := 0
++                    if: loaded != 0 && arena\waiting_lost = 0
++                        late :size_t 0U
++                        arena\owing_from := first_cells
++                        if: Builder\arena_root_from\owing(arena loaded length(loaded) @late) != 0
++                            loaded := 0
++                        arena\owing_from := 0U
++                if: loaded != 0 && bound != 0
++                    NativeRows\arena_root_from_to_to_int\bound(arena loaded 0U length(loaded) arena\system_end)
++                sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
++                sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
++                sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                if: reserved = 0
++                    Arena\arena\trim(arena)
++                Retention\arena_to_int\close(arena)
++                arena\marks_behind := (roots\marked)@
++                (roots\marked)@ := 0
++                if: sealed_native != 0
++                    arena\natives_sealed := (cast: (@) sealed_native)
++                    (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root sealed_native 2U 16U))
++                    if: (roots\native)@ = 0
++                        loaded := 0
++                if: Names\arena_next_to_int\fronted(arena sealed_names sealed_spellings) != 0
++                    loaded := 0
++                if: loaded != 0
++                    root := Graph\arena_parent_count\create(arena 0 length(loaded))
++                if: root != 0
++                    Memory\destination_source_count\copy(root\storage loaded\storage length(loaded) * sizeof(@))
++                    cells :@@ (cast: (@@) root\storage)
++                    at :size_t 0U
++                    while: at < length(root)
++                        held :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
++                        if: held = Types\arena_to_ref_lmx\structure(arena) || held = Types\arena_to_ref_lmx\characters(arena)
++                            child :@KernelLmx (cast: (@KernelLmx) cells[at])
++                            if: child\parent = loaded
++                                child\parent := root
++                        at := at + 1U
++                return: root
++        ---
++        # THE PLACES OF THE KERNEL'S GRAPH, to compare the translation's with the start's (work_plan.md, item 72.1): the first count items of root, each record in the
++        # order of its cells, an owned Structure walked down. A line `depth index offset structure`, the offset from the beginning of the graph's chunk, `out` where the
++        # record does not lie in it. 0, or 1 where it cannot be written
++        arena_root_count_path_to_int:
++            arena :@KernelArena
++            root :@KernelLmx
++            count :size_t
++            const: path :@char
++            return: int
++            places:
++                if: arena = 0 || root = 0 || arena\graph_base = 0 || path = 0
++                    return: 1
++                chunk :@KernelChunk arena\eternal_first
++                while: chunk != 0 && chunk\bytes != arena\graph_base
++                    chunk := chunk\next
++                if: chunk = 0
++                    return: 1
++                stream :@ Platform\path_mode\open((cast: (@char) path) "w")
++                if: stream = 0
++                    return: 1
++                nodes :@@ (cast: (@@) Memory\count_size\allocate(65536U sizeof(@)))
++                ats :@size_t (cast: (@size_t) Memory\count_size\allocate(65536U sizeof(size_t)))
++                if: nodes = 0 || ats = 0
++                    return: 1
++                nodes[0] := (cast: (@) root)
++                ats[0] := 0U
++                depth :size_t 1U
++                while: depth != 0U
++                    node :@KernelLmx (cast: (@KernelLmx) nodes[depth - 1U])
++                    at :size_t ats[depth - 1U]
++                    limit :size_t length(node)
++                    if: depth = 1U && count < limit
++                        limit := count
++                    if: at >= limit
++                        depth := depth - 1U
++                        continue
++                    ats[depth - 1U] := at + 1U
++                    cells :@@ (cast: (@@) node\storage)
++                    held :@ cells[at]
++                    if: held = 0
++                        c.fprintf(stream "%lu %lu none\n" (cast: (ulong) depth) (cast: (ulong) at))
++                        continue
++                    value :@byte (cast: (@byte) held)
++                    structured :int (cast: (int) (Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)))
++                    if: value >= chunk\bytes && value < chunk\bytes + chunk\capacity
++                        c.fprintf(stream "%lu %lu %lu %d\n" (cast: (ulong) depth) (cast: (ulong) at) (cast: (ulong) (value - chunk\bytes)) structured)
++                    else:
++                        c.fprintf(stream "%lu %lu out %d\n" (cast: (ulong) depth) (cast: (ulong) at) structured)
++                    if: structured != 0 && depth < 65536U
++                        child :@KernelLmx (cast: (@KernelLmx) held)
++                        if: child\parent = node
++                            nodes[depth] := held
++                            ats[depth] := 0U
++                            depth := depth + 1U
++                c.fclose(stream)
++                Memory\address\free(nodes)
++                Memory\address\free(ats)
++                return: 0
++        ---
+         text_count_to_size_t:
+             text :@char
+             count :size_t
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index a65f71343fd334695e042275241dbe1dba5107ea..65d5fe3c3efb9a3ac1b3d3a2a6841c7ca90fd835 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -344,81 +344,11 @@ immutable:
+                 if: sealing != 0
+                     # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
+                     # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
+-                    reserved :int Arena\arena_bytes_to_int\reserve(arena 8U * split + Arena\chunks\system)
+-                    if: reserved = 0
+-                        arena\graph_base := arena\eternal_last\bytes
+-                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                    older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+-                    older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+-                    older_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+-                    older_marks :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
+-                    (roots\marked)@ := 0
+-                    ModifierMarks\arena_donor_to_int\joined(arena older_marks)
+-                    kernel_rows :size_t ((cast: (@size_t) c.lm_native_row_count))@
+-                    (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 2U kernel_rows))
+-                    Tables\arena_donor_to_int\joined(arena older_native)
+-                    # the kernel's tables of names are made inside the run, so that they lie in the sealed chunks; what was named before goes into them
+-                    (roots\names)@ := 0
+-                    (roots\spellings_index)@ := 0
+-                    Names\arena_donor_to_int\joined(arena older_names older_strings)
+-                    # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+-                    size_t: taken := 0U, piece := 0U, least := 262144U
+-                    while: taken < split && taken < least
+-                        taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+-                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
+-                    first_cells :size_t 0U
+-                    if: kernel != 0
+-                        first_cells := length(kernel)
+-                    if: kernel != 0 && taken < split
+-                        arena\owing_held := 1
+-                    while: kernel != 0 && taken < split
+-                        piece := taken
+-                        while: piece < split && piece - taken < least
+-                            piece := Splice\text_count_start_to_size_t_item\item(text split piece)
+-                        more_settled :size_t 0U
+-                        if: Builder\arena_root_bytes_count_refusal\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
+-                            kernel := 0
+-                        taken := piece
+-                    # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
+-                    if: arena\owing_held != 0
+-                        arena\owing_held := 0
+-                        if: kernel != 0 && arena\waiting_lost = 0
+-                            late :size_t 0U
+-                            arena\owing_from := first_cells
+-                            if: Builder\arena_root_from\owing(arena kernel length(kernel) @late) != 0
+-                                kernel := 0
+-                            arena\owing_from := 0U
+-                    # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+-                    if: kernel != 0
+-                        NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
+-                    sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+-                    sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+-                    sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+-                    if: reserved = 0
+-                        Arena\arena\trim(arena)
+-                    Retention\arena_to_int\close(arena)
+-                    arena\marks_behind := (roots\marked)@
+-                    (roots\marked)@ := 0
+-                    if: sealed_native != 0
+-                        arena\natives_sealed := (cast: (@) sealed_native)
+-                        (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root sealed_native 2U 16U))
+-                        if: (roots\native)@ = 0
+-                            kernel := 0
+-                    if: Names\arena_next_to_int\fronted(arena sealed_names sealed_spellings) != 0
+-                        kernel := 0
+-                    if: kernel != 0
+-                        root := Graph\arena_parent_count\create(arena 0 length(kernel))
++                    root := Splice\arena_text_split_bound_refusal_to_ref_lmx\sealed(arena text split 1 @refusal)
++                    places_start :@char c.getenv("LMX_PLACES_START")
++                    if: places_start != 0 && root != 0
++                        Splice\arena_root_count_path_to_int\places(arena root arena\kernel_end places_start)
+                     if: root != 0
+-                        Memory\destination_source_count\copy(root\storage kernel\storage length(kernel) * sizeof(@))
+-                        cells :@@ (cast: (@@) root\storage)
+-                        at :size_t 0U
+-                        while: at < length(root)
+-                            held :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
+-                            if: held = Types\arena_to_ref_lmx\structure(arena) || held = Types\arena_to_ref_lmx\characters(arena)
+-                                child :@KernelLmx (cast: (@KernelLmx) cells[at])
+-                                if: child\parent = kernel
+-                                    child\parent := root
+-                            at := at + 1U
+                         settled :size_t 0U
+                         if: Builder\arena_root_bytes_count_refusal\continued(arena root text + split count - split @refusal @settled) != 0
+                             root := 0
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 37777ce68f83d67a4903078d8b6dbd88e9420360..b0080c5457025eb403d20f4b4002cf2877d596d8 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1624,7 +1624,12 @@ immutable:
+                             return: gathered
+                         at := at + 1U
+                     if: root = 0
+-                        root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
++                        if: Retention\arena_to_int\open(arena) = 0
++                            root := Splice\arena_text_split_bound_refusal_to_ref_lmx\sealed(arena whole\bytes + started whole\used - started 0 @refusal)
++                        if: root = 0 && refusal != 0
++                            Document\document\close(refusal)
++                            refusal := 0
++                            root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                     else:
+                         settled_part :size_t 0U
+                         if: whole\used != started && Builder\arena_root_bytes_count_refusal\continued(arena root whole\bytes + started whole\used - started @refusal @settled_part) = 1
+@@ -1877,6 +1882,11 @@ immutable:
+                 laid :@LowerText 0
+                 if: result = 0 && Recipe\arena_root\catalogue(arena recipe) != 0
+                     laid := layout
++                # a build from components reads the product's graph into an arena of its own: nothing of the tool stands in it, so its places are those of the start
++                if: result = 0 && components != 0
++                    home := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                    if: home = 0
++                        result := 3
+                 # before the sources are read: the reader counts their constants
+                 if: result = 0
+                     home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
+@@ -1931,6 +1941,9 @@ immutable:
+                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
+                 made_read :@ 0
+                 if: result = 0
++                    places_to :@char c.getenv("LMX_PLACES")
++                    if: places_to != 0 && root != 0
++                        Splice\arena_root_count_path_to_int\places(home root home\kernel_end places_to)
+                     result := Tool\arena_root_made\compile(home root unchanged @made_read 1)
+                 # THE LIBRARY BY NAME: a call found no method, and the sources hold the library (`lmx_library`, a package of the preparation): it is read
+                 # into the same root and the walk runs once more; what it does not find then is refused in the same words

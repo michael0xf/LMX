@@ -1,0 +1,10 @@
+laid out: 105 files of the kernel in 14 components, the tool in tool/; recipe: components: arena types records names parser graph expression binding translator interpreter l1 cdoor thread tool
+1 ad14bab074dd 8286964
+2 a272d96968b2 8286964
+3 a272d96968b2 8286964
+FIXED POINT at 3
+that product's tool on the sources: exit 0, 215.92 s, peak 354400 KiB
+the C of /tmp/k3-coder-opus-seed/clone/build/seed/3 is the seed's, byte for byte
+the text of /tmp/k3-coder-opus-seed/clone/build/seed/3 is the seed's, byte for byte
+SEED REPRODUCES ITSELF
+LAID

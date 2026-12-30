@@ -1,0 +1,11 @@
+=== prepare: program 8a850fb3dd1d5235 (prepare program 8a850fb3dd1d5235 kept (key 23bc8465ee81ca6b, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-am234/generations/tool-gcc/lmx (408314cb4e622f5b…); the sources: /tmp/k3-haiku-tb/am234/lmx-dev/kernel-3 (107 files of the kernel); 1 cases; 1 at once
+translate_bodies           | TCC In file included from /tmp/k3-coder-haiku-tb-am234/translate_bodies/product/lmx.c:3745:
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: RED, of 1 programs these do not link or say something: tool (win32-*.log)
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 1.9 s
+=== 0 of 1 PASS; 0 ran with another exit; 1 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 1 start whole, 0 start compact (1 products)
+=== starts of the rows: 1 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

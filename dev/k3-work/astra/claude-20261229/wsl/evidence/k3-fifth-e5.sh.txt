@@ -1,0 +1,14 @@
+# is exit 5 of interpreter_records a changed arena\first during the interpreted run? the test returns 55 then
+T=/tmp/k3-fifth-t1f; G=/tmp/k3-fifth-t1fg/b/3; f=$T/lmx-dev/kernel-3/tests/interpreter_records.lm2; cp $f /tmp/k3-fifth-e5.keep
+python3 -I - $f <<'PY'
+import sys
+p = sys.argv[1]; L = open(p).read().split('\n')
+assert L[75].strip() == 'return: 5', L[75]
+L[75:76] = ['            if: before != (cast: (ulonglong) arena\\first\\capacity)', '                return: 55', '            return: 5']
+L[74:74] = ['        before :ulonglong (cast: (ulonglong) arena\\first\\capacity)']
+open(p, 'w').write('\n'.join(L))
+PY
+O=/tmp/k3-coder-fifth-e5; rm -rf $O
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 600 bash $T/tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/lmx $O --jobs 1 interpreter_records > $O.log 2>&1
+cut -c1-160 $O/*/result.tsv
+cp /tmp/k3-fifth-e5.keep $f

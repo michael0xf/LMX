@@ -1,0 +1,10 @@
+marks_sealed: the marks of the modifiers are sealed with the graph of the kernel
+shapewords:   written: /tmp/k3-opus-dm234-work/tree/lmx-dev/kernel-3/kernel/interpreter.lm2
+ptrwords: a pointer of another shape is refused in the translator's words
+listlinks: a written list is assigned to a whole Array of links
+sourcecount: copy, merge and import refuse a wrong count of sources on both roads
+onestep: the address of a path of one step is interpreted
+const-fold: const: a pair with a receiver is left to execution
+rows: rows laid: 3850 kept or replaced, 31 new
+table 3876
+queued with 279 rows

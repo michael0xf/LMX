@@ -1,0 +1,6 @@
+cd /tmp/k3-fifth-pndbg
+F=$(grep -o "l_Interpreter_state_group_label_to_int_pla_[0-9a-f]\{16\}" lmx.c | head -1)
+printf 'set breakpoint pending on\nbreak %s\ncommands\nsilent\nprintf "HIT %%.*s %%p arena %%p\\n", (int)label->length, (char*)label->storage, label, state->arena\ncontinue\nend\nrun\n' "$F" > c.cmd
+ulimit -s 524288
+echo "== new"; timeout 300 gdb -batch -x c.cmd --args ./lmx 2>&1 | grep -a "^HIT\|exited" | head -12
+echo "== direct"; LMX_DIRECT=1 timeout 300 gdb -batch -x c.cmd --args ./lmx 2>&1 | grep -a "^HIT\|exited" | head -12

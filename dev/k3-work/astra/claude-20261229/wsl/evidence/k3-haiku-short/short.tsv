@@ -1,0 +1,7 @@
+layout_alias	layout_alias.lm2	LayoutAlias\run	0	short way; main table
+root_bare_data	root_bare_data.lm2	RootBareData\run	0	short way; main table
+root_bare_path	root_bare_path.lm2	RootBarePath\run	0	short way; main table
+root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	short way; main table
+root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	short way; main table
+root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	0	short way; main table
+root_group_named	../programs/root_group_named.lm2	Rs2\run	10	short way; main table

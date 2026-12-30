@@ -1,0 +1,6 @@
+release win exit 0 655 s: fd6fd1bd67955a7dd0a4f9ddb4ac582cbe91803bb12679152f78dd0c99a612d0  LMX-Commander-231-windows-x64.zip
+drwxr-xr-x 2 mtk mtk    4096 Dec 29 02:33 .
+drwxr-xr-x 4 mtk mtk    4096 Dec 29 02:33 ..
+-rw-r--r-- 1 mtk mtk 8849287 Dec 29 02:33 LMX-Commander-231-windows-x64.zip
+-rw-r--r-- 1 mtk mtk     100 Dec 29 02:33 SHA256SUMS
+WIND

@@ -1,0 +1,10 @@
+T=/tmp/k3-fifth-cp; cd $T
+names="book_118_letter book_119_letter book_121_letter book_126_letter"
+for t in 233G:/tmp/k3-coder-fast-ex233b/generations/tool-gcc/lmx 233J:/tmp/k3-coder-fast-jm233/generations/tool-gcc/lmx 233K:/tmp/k3-coder-fast-kn233/generations/tool-gcc/lmx; do
+  for way in short full; do
+    k=${t%%:*}; O=/tmp/k3-coder-fifth-cp2$k$way; rm -rf $O
+    if [ $way = short ]; then LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T ${t#*:} $O --jobs 4 $names > $O.log 2>&1
+    else LMX_KEEP=1 timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T ${t#*:} $O --jobs 4 $names > $O.log 2>&1; fi
+    echo "== $k $way: $(for c in $names; do printf '%s=%s ' ${c#book_} "$(cut -f2 $O/$c/result.tsv | cut -c1-30 | tr ' ' '_')"; done)"
+  done
+done

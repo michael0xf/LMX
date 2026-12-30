@@ -1,0 +1,1008 @@
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 05d4ebf299f8c42069108abf6ba8bffc65111e3d..7633c7564b5ac34d49787d388c45fee0cc40a031 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -3095,72 +3095,6 @@ immutable:
+                     return: 0
+                 return: (cast: (int) (Names\arena_address\lookup(arena (cast: (@) record\storage)) != 0))
+         ---
+-        # WHAT A CELL OF CODE IS, told once for every walk of a method: the translator's and the interpreter's
+-        cells:
+-            value :int 0
+-            declaration :int 1
+-            block :int 2
+-            operation :int 3
+-            call :int 4
+-            word_return :int 5
+-            word_if :int 6
+-            word_else :int 7
+-            word_while :int 8
+-            word_other :int 9
+-            word_l2 :int 10
+-        ---
+-        arena_word_to_int:
+-            arena :@KernelArena
+-            name :@KernelLmx
+-            return: int
+-            # the word of a statement that a head is, 0 (Builder cells value) where it is none
+-            statement:
+-                if: name = 0 || length(name) = 0U
+-                    return: 0
+-                # the statements' words begin with one of these; any other name is none of them without a comparison
+-                first :char ((cast: (@char) name\storage))@
+-                if: first != 'r' && first != 'i' && first != 'e' && first != 'w' && first != 'u' && first != 'b' && first != 'c' && first != 'o' && first != 'd' && first != 'L'
+-                    return: 0
+-                if: Printer\arena_name_word\equals(arena name "return") != 0
+-                    return: Builder\cells\word_return
+-                if: Printer\arena_name_word\equals(arena name "if") != 0
+-                    return: Builder\cells\word_if
+-                if: Printer\arena_name_word\equals(arena name "else") != 0
+-                    return: Builder\cells\word_else
+-                if: Printer\arena_name_word\equals(arena name "while") != 0
+-                    return: Builder\cells\word_while
+-                if: Printer\arena_name_word\equals(arena name "until") != 0 || Printer\arena_name_word\equals(arena name "break") != 0 || Printer\arena_name_word\equals(arena name "continue") != 0 || Printer\arena_name_word\equals(arena name "os") != 0 || Printer\arena_name_word\equals(arena name "default") != 0
+-                    return: Builder\cells\word_other
+-                if: Printer\arena_name_word\equals(arena name "L2") != 0
+-                    return: Builder\cells\word_l2
+-                return: 0
+-        ---
+-        list_place_to_int:
+-            list :@OperationList
+-            place :@@
+-            return: int
+-            # what the cell at place is: a declaration (one cell, or a record that bears a declared name), a block, a Frame of a statement's word, of a sign or a call, else a value
+-            cell:
+-                arena :@KernelArena list\arena
+-                kind :int Printer\arena_place\field(arena place)
+-                if: kind = Printer\field\declaration
+-                    return: Builder\cells\declaration
+-                name :@KernelLmx Names\arena_slot\lookup(arena place)
+-                if: kind = Printer\field\record && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+-                    first :char ((cast: (@char) name\storage))@
+-                    if: first = '`' || Scan\character\is_word_start_byte(first) != 0
+-                        return: Builder\cells\declaration
+-                if: kind = Printer\field\group
+-                    return: Builder\cells\block
+-                if: kind != Printer\field\frame
+-                    return: Builder\cells\value
+-                word :int Builder\arena_word_to_int\statement(arena name)
+-                if: word != 0
+-                    return: word
+-                if: Operations\list_name_to_ref_sign\row(list name) != 0
+-                    return: Builder\cells\operation
+-                return: Builder\cells\call
+-        ---
+         arena_name_to_int:
+             arena :@KernelArena
+             name :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/cell_kinds.lm2 b/lmx-dev/kernel-3/kernel/cell_kinds.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b2f5403591cb00befb49adf47df07bab4a10fe8b
+--- /dev/null
++++ b/lmx-dev/kernel-3/kernel/cell_kinds.lm2
+@@ -0,0 +1,73 @@
++include: "<stddef.h>"
++
++# The kinds of the cells of code, moved out of Builder with their text unchanged: the cells (constants), the word of a
++# statement and the cell of a list place. The group is CellKinds; the names of its members are the same as before.
++immutable:
++    CellKinds:
++        import: @layout
++        ---
++        # WHAT A CELL OF CODE IS, told once for every walk of a method: the translator's and the interpreter's
++        cells:
++            value :int 0
++            declaration :int 1
++            block :int 2
++            operation :int 3
++            call :int 4
++            word_return :int 5
++            word_if :int 6
++            word_else :int 7
++            word_while :int 8
++            word_other :int 9
++            word_l2 :int 10
++        ---
++        arena_word_to_int:
++            arena :@KernelArena
++            name :@KernelLmx
++            return: int
++            # the word of a statement that a head is, 0 (Builder cells value) where it is none
++            statement:
++                if: name = 0 || length(name) = 0U
++                    return: 0
++                # the statements' words begin with one of these; any other name is none of them without a comparison
++                first :char ((cast: (@char) name\storage))@
++                if: first != 'r' && first != 'i' && first != 'e' && first != 'w' && first != 'u' && first != 'b' && first != 'c' && first != 'o' && first != 'd' && first != 'L'
++                    return: 0
++                if: Printer\arena_name_word\equals(arena name "return") != 0
++                    return: CellKinds\cells\word_return
++                if: Printer\arena_name_word\equals(arena name "if") != 0
++                    return: CellKinds\cells\word_if
++                if: Printer\arena_name_word\equals(arena name "else") != 0
++                    return: CellKinds\cells\word_else
++                if: Printer\arena_name_word\equals(arena name "while") != 0
++                    return: CellKinds\cells\word_while
++                if: Printer\arena_name_word\equals(arena name "until") != 0 || Printer\arena_name_word\equals(arena name "break") != 0 || Printer\arena_name_word\equals(arena name "continue") != 0 || Printer\arena_name_word\equals(arena name "os") != 0 || Printer\arena_name_word\equals(arena name "default") != 0
++                    return: CellKinds\cells\word_other
++                if: Printer\arena_name_word\equals(arena name "L2") != 0
++                    return: CellKinds\cells\word_l2
++                return: 0
++        ---
++        list_place_to_int:
++            list :@OperationList
++            place :@@
++            return: int
++            # what the cell at place is: a declaration (one cell, or a record that bears a declared name), a block, a Frame of a statement's word, of a sign or a call, else a value
++            cell:
++                arena :@KernelArena list\arena
++                kind :int Printer\arena_place\field(arena place)
++                if: kind = Printer\field\declaration
++                    return: CellKinds\cells\declaration
++                name :@KernelLmx Names\arena_slot\lookup(arena place)
++                if: kind = Printer\field\record && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
++                    first :char ((cast: (@char) name\storage))@
++                    if: first = '`' || Scan\character\is_word_start_byte(first) != 0
++                        return: CellKinds\cells\declaration
++                if: kind = Printer\field\group
++                    return: CellKinds\cells\block
++                if: kind != Printer\field\frame
++                    return: CellKinds\cells\value
++                word :int CellKinds\arena_word_to_int\statement(arena name)
++                if: word != 0
++                    return: word
++                if: Operations\list_name_to_ref_sign\row(list name) != 0
++                    return: CellKinds\cells\operation
++                return: CellKinds\cells\call
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index a8daba34fb81c88bced53eeb9be17dd90413fd3f..8943d3dd852aaeaf188d07f7f8b603ccee5dd109 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -3341,7 +3341,7 @@ immutable:
+                 lines :@@ (cast: (@@) described\storage)
+                 at :size_t 0U
+                 while: at < length(described)
+-                    if: Builder\list_place_to_int\cell(state\list lines + at) = Builder\cells\word_return
++                    if: CellKinds\list_place_to_int\cell(state\list lines + at) = CellKinds\cells\word_return
+                         answers :@KernelLmx (cast: (@KernelLmx) (lines + at)@)
+                         if: length(answers) != 1U
+                             return: 0
+@@ -5731,22 +5731,22 @@ immutable:
+             # whether the actual of an input under `@:` is code and no value: a declaration, a step or an assignment, a statement, or a group or a square that holds one
+             code_like:
+                 arena :@KernelArena state\arena
+-                what :int Builder\list_place_to_int\cell(state\list slot)
+-                if: what = Builder\cells\declaration
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
++                if: what = CellKinds\cells\declaration
+                     return: 1
+-                if: what = Builder\cells\word_return || what = Builder\cells\word_if || what = Builder\cells\word_while
++                if: what = CellKinds\cells\word_return || what = CellKinds\cells\word_if || what = CellKinds\cells\word_while
+                     return: 1
+                 sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 if: sign != 0 && (Printer\arena_name_word\equals(arena sign "throw") != 0 || Printer\arena_name_word\equals(arena sign "return") != 0 || Printer\arena_name_word\equals(arena sign "break") != 0 || Printer\arena_name_word\equals(arena sign "continue") != 0 || Printer\arena_name_word\equals(arena sign "for") != 0 || Printer\arena_name_word\equals(arena sign "each") != 0)
+                     return: 1
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     if: sign = 0 || length(sign) < 2U
+                         return: 0
+                     if: Printer\arena_name_word\equals(arena sign "var++") != 0 || Printer\arena_name_word\equals(arena sign "++var") != 0 || Printer\arena_name_word\equals(arena sign "var--") != 0 || Printer\arena_name_word\equals(arena sign "--var") != 0
+                         return: 1
+                     return: (cast: (int) (((cast: (@char) sign\storage))[length(sign) - 1U] = '=' && Printer\arena_name_word\equals(arena sign "!=") = 0 && Printer\arena_name_word\equals(arena sign "==") = 0 && Printer\arena_name_word\equals(arena sign "<=") = 0 && Printer\arena_name_word\equals(arena sign ">=") = 0))
+                 field :int Printer\arena_place\field(arena slot)
+-                if: what != Builder\cells\block && field != Printer\field\square
++                if: what != CellKinds\cells\block && field != Printer\field\square
+                     return: 0
+                 items :@KernelLmx (cast: (@KernelLmx) slot@)
+                 # a written list of literals is a value; a group of several statements is code
+@@ -5763,7 +5763,7 @@ immutable:
+                 arena :@KernelArena state\arena
+                 if: Interpreter\state_slot_to_int\calling(state slot) != 0
+                     return: 1
+-                if: Builder\list_place_to_int\cell(state\list slot) != Builder\cells\block && Printer\arena_place\field(arena slot) != Printer\field\group
++                if: CellKinds\list_place_to_int\cell(state\list slot) != CellKinds\cells\block && Printer\arena_place\field(arena slot) != Printer\field\group
+                     return: 0
+                 one :@KernelLmx (cast: (@KernelLmx) slot@)
+                 if: length(one) != 1U
+@@ -5773,9 +5773,9 @@ immutable:
+             # (`item :int next()`); any other piece has a block of its own for what it declares
+             performed:
+                 arena :@KernelArena state\arena
+-                what :int Builder\list_place_to_int\cell(state\list slot)
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
+                 field :int Printer\arena_place\field(arena slot)
+-                if: what = Builder\cells\declaration || (what != Builder\cells\block && field != Printer\field\square)
++                if: what = CellKinds\cells\declaration || (what != CellKinds\cells\block && field != Printer\field\square)
+                     return: Interpreter\state_slot_to_int\statement(state slot)
+                 items :@KernelLmx (cast: (@KernelLmx) slot@)
+                 cells :@@ (cast: (@@) items\storage)
+@@ -5786,7 +5786,7 @@ immutable:
+                 at :size_t 0U
+                 while: flow = Interpreter\flows\next && at < length(items)
+                     item :@@ cells + at
+-                    if: Builder\list_place_to_int\cell(state\list item) = Builder\cells\block || Printer\arena_place\field(arena item) = Printer\field\square
++                    if: CellKinds\list_place_to_int\cell(state\list item) = CellKinds\cells\block || Printer\arena_place\field(arena item) = Printer\field\square
+                         flow := Interpreter\state_slot_to_int\performed(state item)
+                     else:
+                         flow := Interpreter\state_slot_to_int\statement(state item)
+@@ -5798,7 +5798,7 @@ immutable:
+                 return: flow
+             # the body of `if:`, `while:`, `for:`: a block is walked with a level of its own; one statement written on the line is performed as a statement
+             bodied:
+-                if: Builder\list_place_to_int\cell(state\list slot) = Builder\cells\block
++                if: CellKinds\list_place_to_int\cell(state\list slot) = CellKinds\cells\block
+                     return: Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) slot@))
+                 return: Interpreter\state_slot_to_int\statement(state slot)
+             # whether the cell at slot is a call, `f(x)` or a path whose last step is one, `a\f(x)`
+@@ -5812,7 +5812,7 @@ immutable:
+                     over_both :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\storage)
+                     if: Printer\arena_place\field(arena over_both) = Printer\field\frame
+                         return: 0
+-                if: Builder\list_place_to_int\cell(state\list slot) = Builder\cells\call
++                if: CellKinds\list_place_to_int\cell(state\list slot) = CellKinds\cells\call
+                     return: 1
+                 named :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 if: named = 0 || Printer\arena_name_word\equals(arena named "\\") = 0
+@@ -6542,7 +6542,7 @@ immutable:
+                 if: state\frame != 0
+                     own_cells :@@ (cast: (@@) state\frame\group\storage)
+                     if: slot >= own_cells && slot < own_cells + length(state\frame\group)
+-                        if: Builder\list_place_to_int\cell(state\list slot) = Builder\cells\declaration || Interpreter\state_block_to_ref_lmx\body(state slot) != 0
++                        if: CellKinds\list_place_to_int\cell(state\list slot) = CellKinds\cells\declaration || Interpreter\state_block_to_ref_lmx\body(state slot) != 0
+                             return: Interpreter\flows\next
+                         if: Interpreter\state_block_to_ref_lmx\modified(state slot) != 0
+                             return: Interpreter\flows\next
+@@ -6681,15 +6681,15 @@ immutable:
+                     its_kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state word)
+                     if: its_kind != 0 && Interpreter\state_type_to_ref_lmx\element(state its_kind) != 0
+                         return: Interpreter\state_holder_type_to_int\arrays(state (cast: (@KernelLmx) slot@) its_kind)
+-                what :int Builder\list_place_to_int\cell(state\list slot)
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
+                 # a head of two signs and more over a block, `@@:` and `@@int:`
+                 if: cell_kind = Printer\field\frame && Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena slot)) > 1U
+                     return: blocked()
+-                if: what = Builder\cells\declaration
++                if: what = CellKinds\cells\declaration
+                     return: declared()
+                 if: word != 0 && cell_kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "yield") != 0 && Interpreter\state_name_to_ref_lmx\modeled(state word) = 0
+                     return: yielding()
+-                if: what = Builder\cells\word_if
++                if: what = CellKinds\cells\word_if
+                     return: branched()
+                 if: word != 0 && cell_kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "each") != 0
+                     return: eached()
+@@ -6703,29 +6703,29 @@ immutable:
+                 # `Name :: description` declares a signature (html/LMX_semantics.en.md :1028): nothing is done where the line is reached, as the translator writes nothing for it (kernel/walk.lm2)
+                 if: word != 0 && cell_kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "::") != 0 && length((cast: (@KernelLmx) slot@)) = 2U
+                     return: Interpreter\flows\next
+-                if: what = Builder\cells\word_while
++                if: what = CellKinds\cells\word_while
+                     return: looped()
+-                if: what = Builder\cells\word_return
++                if: what = CellKinds\cells\word_return
+                     return: answered()
+                 if: word != 0 && cell_kind = Printer\field\frame && (Printer\arena_name_word\equals(arena word "@") != 0 || Types\arena_spelling\system(arena word) != 0 || Interpreter\state_block_to_ref_lmx\viewing(state slot) != 0)
+                     return: blocked()
+                 # an increment that is the root's own statement gives its answer to the root's result, as a call does (helper, 28 December): the step leaves
+                 # the new value of ++var and --var, and the value before the step of var++ and var-- (LMX_semantics 17.1)
+-                if: what = Builder\cells\operation && (Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++var") != 0 || Printer\arena_name_word\equals(arena word "var--") != 0 || Printer\arena_name_word\equals(arena word "--var") != 0) && state\root_statement != 0 && slot = state\root_statement
++                if: what = CellKinds\cells\operation && (Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++var") != 0 || Printer\arena_name_word\equals(arena word "var--") != 0 || Printer\arena_name_word\equals(arena word "--var") != 0) && state\root_statement != 0 && slot = state\root_statement
+                     said_step :int stepped()
+                     if: said_step = Interpreter\flows\next && state\answer\state != Static\states\none
+                         Memory\destination_source_count\copy(state\result state\answer sizeof(StaticValue))
+                     return: said_step
+                 # the last evaluated expression of a root gives the file its exit value (html/LMX_semantics 17.1): a call written there keeps its answer as the root's result
+                 # a call that is the root's own statement keeps its answer as the root's result (helper, 27 December: the mark, not a walk of the cells)
+-                if: (what = Builder\cells\call || (what = Builder\cells\operation && Printer\arena_name_word\equals(arena word "\\") != 0)) && state\root_statement != 0 && slot = state\root_statement
++                if: (what = CellKinds\cells\call || (what = CellKinds\cells\operation && Printer\arena_name_word\equals(arena word "\\") != 0)) && state\root_statement != 0 && slot = state\root_statement
+                     said :int called()
+                     if: said = Interpreter\flows\next && state\answer\state != Static\states\none
+                         Memory\destination_source_count\copy(state\result state\answer sizeof(StaticValue))
+                     return: said
+-                if: what = Builder\cells\call
++                if: what = CellKinds\cells\call
+                     return: called()
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     if: Printer\arena_name_word\equals(arena word "\\") != 0
+                         return: called()
+                     if: Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++var") != 0 || Printer\arena_name_word\equals(arena word "var--") != 0 || Printer\arena_name_word\equals(arena word "--var") != 0
+@@ -6916,9 +6916,9 @@ immutable:
+                         if: numbered_flow = Interpreter\flows\next && state\answer\state = Static\states\none
+                             return: Interpreter\state_rule_to_int\refuse(state "a call that gives no value is used as a value")
+                         return: numbered_flow
+-                what :int Builder\list_place_to_int\cell(state\list slot)
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
+                 # a declaration executed inside an expression (LMX_semantics :1221): it declares in the activation as at a line of its own and yields what the place holds
+-                if: what = Builder\cells\declaration && Names\arena_slot\lookup(arena slot) != 0
++                if: what = CellKinds\cells\declaration && Names\arena_slot\lookup(arena slot) != 0
+                     made :int Interpreter\state_slot_to_int\statement(state slot)
+                     if: made != Interpreter\flows\next
+                         return: made
+@@ -6926,7 +6926,7 @@ immutable:
+                     if: held_place = 0
+                         return: Interpreter\state_rule_to_int\refuse(state "a declaration inside an expression whose place is not found is not interpreted yet")
+                     return: Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) held_place@) state\answer)
+-                if: what = Builder\cells\value
++                if: what = CellKinds\cells\value
+                     held :@byte (cast: (@byte) slot@)
+                     answer :@StaticValue state\answer
+                     if: Records\value\type_of(held) = Types\arena_to_ref_lmx\name(arena)
+@@ -7030,14 +7030,14 @@ immutable:
+                             return: Interpreter\state_rule_to_int\refuse(state "a written number is no number: a digit its base has not, or an unknown suffix (LMX_grammar 1.3)")
+                         return: Interpreter\state_rule_to_int\refuse(state "a value that is no number is not interpreted yet")
+                     return: Interpreter\flows\next
+-                if: what = Builder\cells\block
++                if: what = CellKinds\cells\block
+                     group :@KernelLmx (cast: (@KernelLmx) slot@)
+                     if: length(group) != 1U
+                         return: Interpreter\state_rule_to_int\refuse(state "a group of several expressions has no one value")
+                     return: Interpreter\state_slot_to_int\computed(state (cast: (@@) group\storage))
+-                if: what = Builder\cells\call
++                if: what = CellKinds\cells\call
+                     return: called_for_value()
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     return: operated()
+                 return: Interpreter\state_rule_to_int\refuse(state "an expression of this form is not interpreted yet")
+             # the operands are obtained and then the operation is made, in no order that the language promises; && and || do not read the right operand where the left one decides, as in C
+@@ -7657,7 +7657,7 @@ immutable:
+                             kept_into :@InterpreterFrame state\declare_into
+                             kept_joining :@InterpreterFrame state\joining
+                             state\joining := caller_frame
+-                            if: Builder\list_place_to_int\cell(state\list (cast: (@@) entry[0])) = Builder\cells\declaration
++                            if: CellKinds\list_place_to_int\cell(state\list (cast: (@@) entry[0])) = CellKinds\cells\declaration
+                                 state\declare_from := state\frame
+                                 state\declare_into := caller_frame
+                             ran :int Interpreter\state_slot_to_int\performed(state (cast: (@@) entry[0]))
+@@ -7934,15 +7934,15 @@ immutable:
+             # or a form the walk does not know, 2 an assignment or an increment, 3 a division or a remainder by what is not a written number other than zero
+             calls_free:
+                 arena :@KernelArena state\arena
+-                what :int Builder\list_place_to_int\cell(state\list slot)
+-                if: what = Builder\cells\value
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
++                if: what = CellKinds\cells\value
+                     return: 1
+-                if: what = Builder\cells\block
++                if: what = CellKinds\cells\block
+                     group :@KernelLmx (cast: (@KernelLmx) slot@)
+                     if: length(group) != 1U
+                         return: 0
+                     return: Interpreter\state_slot_to_int\calls_free(state (cast: (@@) group\storage))
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                     name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+                     if: name = 0
+@@ -7975,8 +7975,8 @@ immutable:
+             # Its value is computed here only, which changes nothing, since a literal has no effect; a name, a group or anything else is 0
+             written_divisor:
+                 arena :@KernelArena state\arena
+-                what :int Builder\list_place_to_int\cell(state\list slot)
+-                if: what != Builder\cells\value
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
++                if: what != CellKinds\cells\value
+                     return: 0
+                 held :@byte (cast: (@byte) slot@)
+                 if: Records\value\type_of(held) = Types\arena_to_ref_lmx\name(arena)
+@@ -8238,9 +8238,9 @@ immutable:
+                         written_value :@@ value_at
+                         while: Printer\arena_place\field(arena written_value) = Printer\field\group && length((cast: (@KernelLmx) written_value@)) = 1U
+                             written_value := (cast: (@@) ((cast: (@KernelLmx) written_value@))\storage)
+-                        if: Builder\list_place_to_int\cell(state\list written_value) = Builder\cells\declaration && (Printer\arena_name_word\equals(arena head "@") != 0 || Printer\arena_name_word\equals(arena head "lmx") != 0)
++                        if: CellKinds\list_place_to_int\cell(state\list written_value) = CellKinds\cells\declaration && (Printer\arena_name_word\equals(arena head "@") != 0 || Printer\arena_name_word\equals(arena head "lmx") != 0)
+                             return: Interpreter\state_rule_to_int\refuse(state "an expression of this form is not interpreted yet")
+-                        if: Builder\list_place_to_int\cell(state\list value_at) = Builder\cells\block && length((cast: (@KernelLmx) value_at@)) > 1U && Printer\arena_name_word\equals(arena head "@") != 0
++                        if: CellKinds\list_place_to_int\cell(state\list value_at) = CellKinds\cells\block && length((cast: (@KernelLmx) value_at@)) > 1U && Printer\arena_name_word\equals(arena head "@") != 0
+                             walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                             if: walking = 0
+                                 return: Interpreter\flows\memory
+@@ -9158,7 +9158,7 @@ immutable:
+                     element_at := (cast: (@@) ((cast: (@KernelLmx) element_at@))\storage)
+                 # the element's cell is a declaration, a record that bears its name
+                 named_item :@KernelLmx Names\arena_slot\lookup(arena element_at)
+-                if: named_item = 0 || Builder\list_place_to_int\cell(state\list element_at) != Builder\cells\declaration
++                if: named_item = 0 || CellKinds\list_place_to_int\cell(state\list element_at) != CellKinds\cells\declaration
+                     return: Interpreter\state_rule_to_int\refuse(state "an each: of this form is not interpreted yet")
+                 # on the way to the statement that a suspended activation goes on after, the source and the round are those kept among its places
+                 resumed :int (cast: (int) (state\seek_list != 0))
+@@ -9452,7 +9452,7 @@ immutable:
+                         return: Interpreter\flows\returned
+                 given_cells :@@ (cast: (@@) holder\storage)
+                 flow :int Interpreter\flows\next
+-                if: Builder\list_place_to_int\cell(state\list given_cells) = Builder\cells\block && length((cast: (@KernelLmx) given_cells@)) > 1U
++                if: CellKinds\list_place_to_int\cell(state\list given_cells) = CellKinds\cells\block && length((cast: (@KernelLmx) given_cells@)) > 1U
+                     flow := Interpreter\state_slot_to_int\collected(state given_cells)
+                 else:
+                     flow := Interpreter\state_type_slot_to_int_placed\computed(state type given_cells)
+@@ -9937,10 +9937,10 @@ immutable:
+                     return: 0
+                 cells :@@ (cast: (@@) block\storage)
+                 if: length(block) = 1U
+-                    what :int Builder\list_place_to_int\cell(state\list cells)
+-                    if: what = Builder\cells\value || Printer\arena_place\field(arena cells) = Printer\field\group
++                    what :int CellKinds\list_place_to_int\cell(state\list cells)
++                    if: what = CellKinds\cells\value || Printer\arena_place\field(arena cells) = Printer\field\group
+                         return: 0
+-                    if: what = Builder\cells\operation && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) "\\") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) ":=") = 0
++                    if: what = CellKinds\cells\operation && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) "\\") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells) ":=") = 0
+                         return: 0
+                 if: UnitDeclarations\arena_slot_to_int\is_method(arena (cast: (@@) @block)) = 0
+                     return: 0
+@@ -10046,10 +10046,10 @@ immutable:
+                     return: 1
+                 if: field != Printer\field\frame
+                     return: 0
+-                what :int Builder\list_place_to_int\cell(state\list slot)
+-                if: what = Builder\cells\declaration || what = Builder\cells\word_return
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
++                if: what = CellKinds\cells\declaration || what = CellKinds\cells\word_return
+                     return: 1
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     return: 0
+                 return: InterpreterPost\state_group_slot_to_int\declares(state block slot)
+         ---
+@@ -10352,7 +10352,7 @@ immutable:
+                             state\seek_list := 0
+                             return: Interpreter\state_rule_to_int\refuse(state "the statement that a suspended activation goes on after is not found")
+                         at := Records\arena_list_child_to_size_t\position(state\arena code leading)
+-                        if: at < length(code) && Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\word_else
++                        if: at < length(code) && CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\word_else
+                             taken := 0
+                 while: at < length(code)
+                     # between the operations of the program the interpreter reads for itself whether its Thread still runs (html/LMX_semantics 17.7)
+@@ -10435,12 +10435,12 @@ immutable:
+                         state\seek_at := at
+                         rest :int Interpreter\state_structure_to_int\statements(state code)
+                         return: Interpreter\state_action_flow_to_int\left_by(state (cast: (@KernelLmx) cells[at]) rest)
+-                    what :int Builder\list_place_to_int\cell(state\list cells + at)
++                    what :int CellKinds\list_place_to_int\cell(state\list cells + at)
+                     # every statement that runs in the frame of the root marks itself, in whatever block it stands: the exit value is the value of the last statement
+                     # the root executed (LMX_semantics 17.1); the actions of `finally:` run after the result is retained and do not take its place (LMX_semantics :1806).
+                     # Before the statement runs, the exit value is none, and its cell is the mark that the statement form asks before it copies an answer.
+                     # An `else:` that is passed over (its `if:` was taken) is not run, so it marks nothing
+-                    if: state\frame != 0 && state\frame\rooted != 0 && (what != Builder\cells\word_else || taken = 0)
++                    if: state\frame != 0 && state\frame\rooted != 0 && (what != CellKinds\cells\word_else || taken = 0)
+                         Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
+                         state\root_statement := cells + at
+                         # a parenthesized call or path at the root (a group of one frame whose name is a path or a word): its answer is the exit value, so the mark
+@@ -10452,20 +10452,20 @@ immutable:
+                             if: Printer\arena_place\field(state\arena paren_inner) = Printer\field\frame && paren_name != 0 && length(paren_name) > 0U && (((cast: (@char) paren_name\storage))[0] = '\\' || (((cast: (@char) paren_name\storage))[0] >= 'a' && ((cast: (@char) paren_name\storage))[0] <= 'z') || (((cast: (@char) paren_name\storage))[0] >= 'A' && ((cast: (@char) paren_name\storage))[0] <= 'Z'))
+                                 state\root_statement := paren_inner
+                     flow :int Interpreter\flows\next
+-                    if: what = Builder\cells\word_else
++                    if: what = CellKinds\cells\word_else
+                         if: taken < 0
+                             return: Interpreter\state_rule_to_int\refuse(state "an else: with no if: before it is not interpreted yet")
+                         if: taken = 0
+                             flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[at]))
+                         taken := -1
+                     else:
+-                        if: what = Builder\cells\word_l2
++                        if: what = CellKinds\cells\word_l2
+                             flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[at]))
+                             taken := -1
+                         else:
+                             flow := Interpreter\state_slot_to_int\statement(state cells + at)
+                             taken := -1
+-                            if: what = Builder\cells\word_if
++                            if: what = CellKinds\cells\word_if
+                                 taken := state\taken
+                     # a call of this block failed: the handler of that name among the catch containers of the block takes it, before the call or after it; its body runs in this frame, and what follows
+                     # the whole container runs next. The handler that fails with its own name hands it outward
+@@ -10508,11 +10508,11 @@ immutable:
+                     if: state\frame != 0 && state\frame\rooted != 0
+                         # what gives no value: a declaration, `while:`, `return:`, an `if:` that was not taken (one that was gives the value of its last statement run),
+                         # `for:` and `each:` (below), and an assignment (`:=`, `+=` and the rest; `x++` and `++x` give their value)
+-                        gives_none :int (cast: (int) (what = Builder\cells\declaration || what = Builder\cells\word_while || what = Builder\cells\word_return || (what = Builder\cells\word_if && taken = 0)))
++                        gives_none :int (cast: (int) (what = CellKinds\cells\declaration || what = CellKinds\cells\word_while || what = CellKinds\cells\word_return || (what = CellKinds\cells\word_if && taken = 0)))
+                         assign_word :@KernelLmx Names\arena_slot\lookup(state\arena cells + at)
+                         if: Printer\arena_place\field(state\arena cells + at) = Printer\field\frame && assign_word != 0 && (Printer\arena_name_word\equals(state\arena assign_word "for") != 0 || Printer\arena_name_word\equals(state\arena assign_word "each") != 0)
+                             gives_none := 1
+-                        if: what = Builder\cells\operation && assign_word != 0 && length(assign_word) > 1U && ((cast: (@char) assign_word\storage))[length(assign_word) - 1U] = '=' && Printer\arena_name_word\equals(state\arena assign_word "==") = 0 && Printer\arena_name_word\equals(state\arena assign_word "!=") = 0 && Printer\arena_name_word\equals(state\arena assign_word "<=") = 0 && Printer\arena_name_word\equals(state\arena assign_word ">=") = 0
++                        if: what = CellKinds\cells\operation && assign_word != 0 && length(assign_word) > 1U && ((cast: (@char) assign_word\storage))[length(assign_word) - 1U] = '=' && Printer\arena_name_word\equals(state\arena assign_word "==") = 0 && Printer\arena_name_word\equals(state\arena assign_word "!=") = 0 && Printer\arena_name_word\equals(state\arena assign_word "<=") = 0 && Printer\arena_name_word\equals(state\arena assign_word ">=") = 0
+                             gives_none := 1
+                         if: gives_none != 0
+                             Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
+@@ -10673,7 +10673,7 @@ immutable:
+                     if: modified != 0
+                         times := times + Interpreter\state_group_holder_label_times_to_size_t\counted(state group modified label)
+                     else:
+-                        if: Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
++                        if: CellKinds\list_place_to_int\cell(state\list places + over) = CellKinds\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
+                             if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0 && Names\arena_slot\lookup(arena places + over) = label
+                                 times := times + 1U
+                             ---
+@@ -10715,7 +10715,7 @@ immutable:
+                             return: 1
+                         ---
+                     else:
+-                        if: Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
++                        if: CellKinds\list_place_to_int\cell(state\list places + over) = CellKinds\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
+                             if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0
+                                 if: label != 0 && Names\arena_slot\lookup(arena places + over) = label
+                                     if: skip@ = 0U
+@@ -10910,7 +10910,7 @@ immutable:
+                 cells :@@ (cast: (@@) group\storage)
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\word_return
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\word_return
+                         answers :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                         if: length(answers) = 1U
+                             word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) answers\storage))
+@@ -10951,11 +10951,11 @@ immutable:
+                         if: inside != Interpreter\flows\next
+                             return: inside
+                         ---
+-                    what :int Builder\list_place_to_int\cell(state\list cells + at)
++                    what :int CellKinds\list_place_to_int\cell(state\list cells + at)
+                     marker :int 0
+-                    if: what = Builder\cells\declaration
++                    if: what = CellKinds\cells\declaration
+                         marker := Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at))
+-                    if: what = Builder\cells\declaration && marker != 0
++                    if: what = CellKinds\cells\declaration && marker != 0
+                         of_call :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                         joined :@KernelLmx Interpreter\state_group_label_from_count_present_to_ref_lmx\common(state group of_call from count present)
+                         if: joined != 0
+@@ -10968,7 +10968,7 @@ immutable:
+                                 ---
+                             ---
+                         ---
+-                    if: what = Builder\cells\declaration && marker = 0
++                    if: what = CellKinds\cells\declaration && marker = 0
+                         offered :size_t count
+                         if: present != 0 && taken@ < count
+                             if: present[taken@] = 0
+@@ -10979,10 +10979,10 @@ immutable:
+                             return: flow
+                         taken@ := taken@ + 1U
+                     body :@KernelLmx 0
+-                    if: what != Builder\cells\declaration
++                    if: what != CellKinds\cells\declaration
+                         body := Interpreter\state_block_to_ref_lmx\body(state cells + at)
+                     of_auto :int 0
+-                    if: body = 0 && what != Builder\cells\declaration && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) != 0
++                    if: body = 0 && what != CellKinds\cells\declaration && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) != 0
+                         body := (cast: (@KernelLmx) (cells + at)@)
+                         of_auto := 1
+                     if: body != 0
+@@ -11030,7 +11030,7 @@ immutable:
+                                 taken@ := taken@ + 1U
+                             in_it := in_it + 1U
+                         ---
+-                    if: what = Builder\cells\word_return
++                    if: what = CellKinds\cells\word_return
+                         described_result@ := 1
+                         answers :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                         if: length(answers) = 1U && Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena (cast: (@@) answers\storage))) = 0
+@@ -11060,7 +11060,7 @@ immutable:
+                 while: over < length(group)
+                     names_of :@KernelLmx 0
+                     alone :@KernelLmx 0
+-                    if: Builder\list_place_to_int\cell(state\list cells + over) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + over) = CellKinds\cells\declaration
+                         declared :@KernelLmx 0
+                         head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + over @declared)
+                         if: head = label
+@@ -11172,7 +11172,7 @@ immutable:
+                 counted :size_t 0U
+                 returned :size_t 0U
+                 while: counted < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + counted) = Builder\cells\word_return
++                    if: CellKinds\list_place_to_int\cell(state\list cells + counted) = CellKinds\cells\word_return
+                         returned := returned + 1U
+                     counted := counted + 1U
+                 return: (cast: (int) (returned >= 2U))
+@@ -11572,10 +11572,10 @@ immutable:
+                         cells :@@ (cast: (@@) method\storage)
+                         at :size_t 0U
+                         while: read = 0 && written = 0 && at < length(method)
+-                            what :int Builder\list_place_to_int\cell(state\list cells + at)
+-                            if: what = Builder\cells\word_if || what = Builder\cells\word_while || what = Builder\cells\word_else
++                            what :int CellKinds\list_place_to_int\cell(state\list cells + at)
++                            if: what = CellKinds\cells\word_if || what = CellKinds\cells\word_while || what = CellKinds\cells\word_else
+                                 straight := 0
+-                            if: straight != 0 && what = Builder\cells\operation
++                            if: straight != 0 && what = CellKinds\cells\operation
+                                 written := Interpreter\state_slot_name_seen_to_int\overwrites(state cells + at name seen)
+                             if: written = 0
+                                 read := Interpreter\state_slot_name_seen_to_int\reads(state cells + at name seen)
+@@ -11642,8 +11642,8 @@ immutable:
+                 field :int Printer\arena_place\field(arena slot)
+                 if: field = Printer\field\comment || field = Printer\field\skip || field = Printer\field\mark || field = Printer\field\string_mark
+                     return: 0
+-                what :int Builder\list_place_to_int\cell(state\list slot)
+-                if: what = Builder\cells\value
++                what :int CellKinds\list_place_to_int\cell(state\list slot)
++                if: what = CellKinds\cells\value
+                     held :@byte (cast: (@byte) slot@)
+                     if: Records\value\type_of(held) != Types\arena_to_ref_lmx\name(arena)
+                         return: 0
+@@ -11693,9 +11693,9 @@ immutable:
+                     ---
+                 callee :@KernelLmx 0
+                 # a call by the name of a place, which holds the address of a method, reads that place
+-                if: word = name && word != 0 && what = Builder\cells\call
++                if: word = name && word != 0 && what = CellKinds\cells\call
+                     return: 1
+-                if: word != 0 && what = Builder\cells\call
++                if: word != 0 && what = CellKinds\cells\call
+                     callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
+                 if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0 && length(holder) > 1U
+                     base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena cells))
+@@ -11747,7 +11747,7 @@ immutable:
+                 seen :size_t 0U
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\declaration
+                         if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+                             if: seen = position
+                                 declared :@KernelLmx 0
+@@ -11764,7 +11764,7 @@ immutable:
+                 seen :size_t 0U
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\declaration
+                         if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+                             if: seen = position
+                                 declared :@KernelLmx 0
+@@ -11802,7 +11802,7 @@ immutable:
+                 seen :size_t 0U
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\declaration
+                         if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+                             if: seen = position
+                                 declared :@KernelLmx 0
+@@ -11829,7 +11829,7 @@ immutable:
+                 seen :size_t 0U
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\declaration
+                         if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at)) = 0
+                             if: seen = position
+                                 declared :@KernelLmx 0
+@@ -11973,7 +11973,7 @@ immutable:
+                             return: inside
+                         ---
+                     else:
+-                        if: Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
++                        if: CellKinds\list_place_to_int\cell(state\list places + over) = CellKinds\cells\declaration && Interpreter\state_block_to_ref_lmx\body(state places + over) = 0
+                             if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0
+                                 if: seen@ = position
+                                     pointed_name :@KernelLmx 0
+@@ -12029,7 +12029,7 @@ immutable:
+                         inner :@@ (cast: (@@) block\storage)
+                         each :size_t 0U
+                         while: each < length(block)
+-                            if: Builder\list_place_to_int\cell(state\list inner + each) = Builder\cells\declaration
++                            if: CellKinds\list_place_to_int\cell(state\list inner + each) = CellKinds\cells\declaration
+                                 declared :@KernelLmx 0
+                                 if: Builder\arena_place_declared_to_ref_lmx\head(arena inner + each @declared) = label
+                                     return: 1
+@@ -12080,7 +12080,7 @@ immutable:
+                     headed_at := headed_at + 1U
+                 at :size_t 0U
+                 while: at < length(group)
+-                    if: Builder\list_place_to_int\cell(state\list cells + at) = Builder\cells\declaration
++                    if: CellKinds\list_place_to_int\cell(state\list cells + at) = CellKinds\cells\declaration
+                         declared :@KernelLmx 0
+                         head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared)
+                         if: head != 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter_post.lm2 b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+index ac8b81a878874c01ea3a19bccd4f437749d17dbc..806e52313685e8d4a644200d6336d69cadaec925 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter_post.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+@@ -154,7 +154,7 @@ immutable:
+                 valued :@@ (cast: (@@) actuals\storage)
+                 written :@KernelLmx (cast: (@KernelLmx) valued@)
+                 record :@byte 0
+-                if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
++                if: CellKinds\list_place_to_int\cell(state\list valued) = CellKinds\cells\value
+                     if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                         record := (cast: (@byte) written)
+                 if: record = 0
+@@ -413,7 +413,7 @@ immutable:
+                     if: asked != 3
+                         text_written :int 0
+                         written :@KernelLmx (cast: (@KernelLmx) valued@)
+-                        if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
++                        if: CellKinds\list_place_to_int\cell(state\list valued) = CellKinds\cells\value
+                             if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                                 text_written := 1
+                         if: text_written = 0
+@@ -466,7 +466,7 @@ immutable:
+                     written :@KernelLmx (cast: (@KernelLmx) valued@)
+                     # a text as written: an Array of characters in the cell itself, where a name would stand under the TYPE of names
+                     spelled :int 0
+-                    if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
++                    if: CellKinds\list_place_to_int\cell(state\list valued) = CellKinds\cells\value
+                         if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                             spelled := 1
+                     if: spelled != 0
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6f1a022a2a5af19c0243ebfab1e236bad07d0d38..d5f0b454dc5d7db044d7a3592951e7a5125ad04c 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -2651,8 +2651,8 @@ immutable:
+                 member_at :size_t 0U
+                 while: member_at < length(holder)
+                     if: Walk\state_cell_check_to_int\form(state member_cells + member_at) = 0 && UnitDeclarations\arena_slot_to_int\is_method(state\arena member_cells + member_at) != 0
+-                        what :int Builder\list_place_to_int\cell(state\ops member_cells + member_at)
+-                        if: what = Builder\cells\call || what = Builder\cells\block
++                        what :int CellKinds\list_place_to_int\cell(state\ops member_cells + member_at)
++                        if: what = CellKinds\cells\call || what = CellKinds\cells\block
+                             head :@KernelLmx Names\arena_slot\lookup(state\arena member_cells + member_at)
+                             through :int 0
+                             if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\characters(state\arena)
+@@ -2675,14 +2675,14 @@ immutable:
+                     kind :int Printer\arena_place\field(state\arena body + step)
+                     if: kind = Printer\field\frame || kind = Printer\field\group
+                         inner :@KernelLmx (cast: (@KernelLmx) body[step])
+-                        what :int Builder\list_place_to_int\cell(state\ops body + step)
+-                        if: what = Builder\cells\word_return
++                        what :int CellKinds\list_place_to_int\cell(state\ops body + step)
++                        if: what = CellKinds\cells\word_return
+                             if: inner != 0 && length(inner) = 1U
+                                 said :@@ (cast: (@@) inner\storage)
+                                 if: Printer\arena_place\field(state\arena said) != Printer\field\atom || Types\arena_spelling\system(state\arena Names\arena_slot\lookup(state\arena said)) = 0
+                                     return: 1
+                         else:
+-                            if: what != Builder\cells\call && inner != 0 && inner\parent = holder && Walk\state_holder_to_int\returns_value(state inner) != 0
++                            if: what != CellKinds\cells\call && inner != 0 && inner\parent = holder && Walk\state_holder_to_int\returns_value(state inner) != 0
+                                 return: 1
+                     step := step + 1U
+                 return: 0
+@@ -4973,7 +4973,7 @@ immutable:
+             return: @KernelLmx
+             declared:
+                 arena :@KernelArena state\arena
+-                if: Builder\list_place_to_int\cell(state\ops cell) != Builder\cells\declaration
++                if: CellKinds\list_place_to_int\cell(state\ops cell) != CellKinds\cells\declaration
+                     return: 0
+                 if: Printer\arena_place\field(arena cell) = Printer\field\record
+                     return: WalkText\arena_slot_to_lmx\recorded(arena cell)
+@@ -14393,7 +14393,7 @@ immutable:
+                     return: Walk\state_slot_indent_text_to_int\array_block(state slot indent text)
+                 # the code of the root (R0): a Frame of a word that the root itself declares (a module, an `include`) writes nothing: a bare name whose declaration at this level is this cell is the declaration, a path
+                 # head is a call
+-                said :int Builder\arena_word_to_int\statement(arena name)
++                said :int CellKinds\arena_word_to_int\statement(arena name)
+                 state\fault_callee := 0
+                 state\fault_guarded := 0
+                 state\fault_value := 0
+@@ -14459,7 +14459,7 @@ immutable:
+                     state\array_serial := state\array_serial + 1U
+                     state\piece_calls := 1
+                     return: Walk\state_name_indent_text_to_int_piece\called(state name indent text)
+-                if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != Builder\cells\word_return
++                if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name != 0 && said != CellKinds\cells\word_return
+                     if: Walk\lmx_text_to_int\among(word "include end import os") != 0
+                         return: 0
+                     # a registry of records (`layout:`, `tls:`, `prototype:` that holds no method) is a declaration of the file: a program may add its own beside the kernel's, and the unit writer takes each
+@@ -14483,7 +14483,7 @@ immutable:
+                         return: 0
+                     # a root `L2:` block (explicit, among the root fields) writes nothing here: its `include:` lines are the header's
+                     # (L1Headers\under descends into it); any other content is refused with words, not dropped
+-                    if: said = Builder\cells\word_l2
++                    if: said = CellKinds\cells\word_l2
+                         l2_at :size_t 0U
+                         while: l2_at < length(body)
+                             if: Printer\arena_place\field(arena inner + l2_at) != Printer\field\frame || Names\arena_slot\lookup(arena inner + l2_at) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + l2_at) "include") = 0
+@@ -14496,10 +14496,10 @@ immutable:
+                     if: Walk\state_name_body_to_int_registry\registry(state name body) != 0
+                         return: 0
+                 # `return: TYPE` in a Structure that holds methods is DATA: it describes their result and is no action (the author, 6 December: return in DATA describes, in CODE it acts)
+-                if: said = Builder\cells\word_return && Walk\arena_list_to_size_t\operands(arena body) = 1U && state\list = state\method && Printer\arena_place\field(arena inner) = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx decimal real bigint") != 0
++                if: said = CellKinds\cells\word_return && Walk\arena_list_to_size_t\operands(arena body) = 1U && state\list = state\method && Printer\arena_place\field(arena inner) = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx decimal real bigint") != 0
+                     if: Walk\state_holder_to_int\holds_member_method(state state\method) != 0
+                         return: 0
+-                if: said = Builder\cells\word_return
++                if: said = CellKinds\cells\word_return
+                     if: Walk\arena_list_to_size_t\operands(arena body) > 1U
+                         return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
+                     # a value given by `return: x` has nowhere to go where the group of the method declares no result: «`return: int` in DATA describes the requirement for an int result. Each activation
+@@ -14753,12 +14753,12 @@ immutable:
+                     return: Walk\state_slot_indent_text_to_int_restart\block(state slot indent text)
+                 if: name != 0 && Printer\arena_name_word\equals(arena name "yield") != 0
+                     return: Walk\state_slot_indent_text_to_int_yield\written(state slot indent text)
+-                if: said = Builder\cells\word_l2
++                if: said = CellKinds\cells\word_l2
+                     LowerOut\text_count_to_int\spaces(text indent)
+                     if: LowerOut\text_word_to_int\add(text "if: 1\n") != 0
+                         return: 2
+                     return: Walk\state_slot_indent_text_to_int\cells(state slot indent + 4U text)
+-                if: said = Builder\cells\word_else
++                if: said = CellKinds\cells\word_else
+                     LowerOut\text_count_to_int\spaces(text indent)
+                     if: LowerOut\text_word_to_int\add(text "else:\n") != 0
+                         return: 2
+@@ -14896,7 +14896,7 @@ immutable:
+                     if: nexted_until != 0
+                         return: nexted_until
+                     return: Walk\state_region_from_indent_text_to_int_label\left(state repeated 0U indent text)
+-                if: said = Builder\cells\word_if || said = Builder\cells\word_while
++                if: said = CellKinds\cells\word_if || said = CellKinds\cells\word_while
+                     if_block_here :int state\ret_block
+                     state\ret_block := 0
+                     if: length(body) = 0U
+@@ -14928,7 +14928,7 @@ immutable:
+                                 return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: real" 0)
+                             if: tested_outcome = 0 && tested_shown\type != 0 && Types\arena_type_to_int\bigint_cell(state\arena tested_shown\type) != 0
+                                 return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: bigint" 0)
+-                    if: said = Builder\cells\word_while
++                    if: said = CellKinds\cells\word_while
+                         still_opened :int Walk\state_slot_indent_text_to_int_still\opened(state slot indent text)
+                         if: still_opened != 0
+                             return: still_opened
+@@ -14939,7 +14939,7 @@ immutable:
+                     state\index := 0U
+                     # a `while:` whose condition holds a call that can fail: the calls and the test stand at the head of the body
+                     unsteady :int 0
+-                    if: said = Builder\cells\word_while
++                    if: said = CellKinds\cells\word_while
+                         unsteady := Walk\state_slot_to_int_fails\inside(state inner)
+                     condition :int 0
+                     if: unsteady = 0
+@@ -14966,7 +14966,7 @@ immutable:
+                         state\list := kept_list
+                         state\index := kept_at
+                     in_pieces :int 0
+-                    if: said = Builder\cells\word_while
++                    if: said = CellKinds\cells\word_while
+                         redone :int Walk\state_slot_region_from_indent_text_to_int_restart\headed(state 0 body 1U indent + 4U text)
+                         if: redone != 0
+                             return: redone
+@@ -14984,7 +14984,7 @@ immutable:
+                             if: polled != 0
+                                 return: polled
+                     deeper :size_t 4U
+-                    if: said = Builder\cells\word_while && in_pieces != 0
++                    if: said = CellKinds\cells\word_while && in_pieces != 0
+                         deeper := 8U
+                     at :size_t 1U
+                     while: at < length(body)
+@@ -14997,10 +14997,10 @@ immutable:
+                         if: outcome != 0
+                             return: outcome
+                         at := at + 1U
+-                    if: said = Builder\cells\word_while && in_pieces != 0
++                    if: said = CellKinds\cells\word_while && in_pieces != 0
+                         if: Walk\state_slot_indent_text_to_int_pieces\closed(state slot indent + 4U text) != 0
+                             return: 2
+-                    if: said = Builder\cells\word_while
++                    if: said = CellKinds\cells\word_while
+                         Walk\state_slot_indent_text_to_int_still\closed(state slot 0U 0)
+                         return: Walk\state_region_from_indent_text_to_int_label\ended(state body 1U indent + 4U text)
+                     return: 0
+@@ -21532,7 +21532,7 @@ immutable:
+                 # a block is written like a call, `name:`; a frame that is no sign, no `return:` and no path is lifted from where it calls a method of another node
+                 if: field = Printer\field\frame && (label = 0 || (Printer\arena_name_word\equals(arena label "return") = 0 && Printer\arena_name_word\equals(arena label "\\") = 0 && Operations\list_name_to_ref_sign\row(state\ops label) = 0))
+                     called :@KernelLmx 0
+-                    if: label != 0 && Builder\arena_word_to_int\statement(arena label) = 0
++                    if: label != 0 && CellKinds\arena_word_to_int\statement(arena label) = 0
+                         called := Walk\state_name_to_ref_lmx\structure(state label)
+                     if: called = 0 || (cast: (@) called) = slot@
+                         return: 0
+@@ -28756,18 +28756,18 @@ immutable:
+                     return: 1
+                 if: field != Printer\field\frame
+                     return: 0
+-                what :int Builder\list_place_to_int\cell(state\ops slot)
+-                if: what = Builder\cells\declaration || what = Builder\cells\word_return
++                what :int CellKinds\list_place_to_int\cell(state\ops slot)
++                if: what = CellKinds\cells\declaration || what = CellKinds\cells\word_return
+                     return: 1
+-                if: what = Builder\cells\operation
++                if: what = CellKinds\cells\operation
+                     return: 0
+                 return: Walk\state_holder_name_body_to_int\declares(state block Names\arena_slot\lookup(arena slot) (cast: (@KernelLmx) slot@))
+             # 1 where every name of the expression means the same from the block and from the method that uses it: one place, or one Structure
+             alike:
+                 arena :@KernelArena state\arena
+                 field :int Printer\arena_place\field(arena slot)
+-                what :int Builder\list_place_to_int\cell(state\ops slot)
+-                if: what = Builder\cells\value || field = Printer\field\atom
++                what :int CellKinds\list_place_to_int\cell(state\ops slot)
++                if: what = CellKinds\cells\value || field = Printer\field\atom
+                     held :@byte (cast: (@byte) slot@)
+                     if: held = 0 || (field != Printer\field\atom && Records\value\type_of(held) != Types\arena_to_ref_lmx\name(arena))
+                         return: 1
+@@ -28824,7 +28824,7 @@ immutable:
+                     cells := (cast: (@@) given\storage)
+                     last := length(given)
+                 else:
+-                    if: field = Printer\field\frame && (sign = 0 || what != Builder\cells\operation || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:") = 0)
++                    if: field = Printer\field\frame && (sign = 0 || what != CellKinds\cells\operation || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:") = 0)
+                         return: 0
+                 while: at < last
+                     if: Walk\state_block_slot_to_int\alike(state block cells + at) = 0
+@@ -28833,15 +28833,15 @@ immutable:
+                 return: 1
+             # 1 where the cell is an operation by a sign of C: a block and no statement of a method
+             signed:
+-                if: Printer\arena_place\field(state\arena slot) != Printer\field\frame || Builder\list_place_to_int\cell(state\ops slot) != Builder\cells\operation
++                if: Printer\arena_place\field(state\arena slot) != Printer\field\frame || CellKinds\list_place_to_int\cell(state\ops slot) != CellKinds\cells\operation
+                     return: 0
+                 return: Walk\lmx_text_to_int\among(Names\arena_slot\lookup(state\arena slot) "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:")
+             # 1 where the expression is of written numbers, of names of Structures seen from the block, and of signs of C over them
+             plain:
+                 arena :@KernelArena state\arena
+                 field :int Printer\arena_place\field(arena slot)
+-                what :int Builder\list_place_to_int\cell(state\ops slot)
+-                if: what = Builder\cells\value || field = Printer\field\atom
++                what :int CellKinds\list_place_to_int\cell(state\ops slot)
++                if: what = CellKinds\cells\value || field = Printer\field\atom
+                     held :@byte (cast: (@byte) slot@)
+                     if: held = 0 || (field != Printer\field\atom && Records\value\type_of(held) != Types\arena_to_ref_lmx\name(arena))
+                         return: 1
+@@ -28863,7 +28863,7 @@ immutable:
+                     if: length(inside) != 1U
+                         return: 0
+                     return: Walk\state_block_slot_to_int\plain(state block (cast: (@@) inside\storage))
+-                if: field != Printer\field\frame || what != Builder\cells\operation
++                if: field != Printer\field\frame || what != CellKinds\cells\operation
+                     return: 0
+                 sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 if: sign = 0 || Walk\lmx_text_to_int\among(sign "+ - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:") = 0
+@@ -41570,7 +41570,7 @@ immutable:
+                                     return: typed
+                         else:
+                             callee :@KernelLmx 0
+-                            if: field = Printer\field\frame && label != 0 && Builder\arena_word_to_int\statement(arena label) = 0
++                            if: field = Printer\field\frame && label != 0 && CellKinds\arena_word_to_int\statement(arena label) = 0
+                                 if: Operations\list_name_to_ref_sign\row(state\ops label) = 0 || Printer\arena_name_word\equals(arena label "\\") != 0
+                                     Walk\state_slot_method_to_ref_lmx\asked(state cells + at @callee)
+                             if: callee != 0 && callee != state\method && Walk\state_holder_to_int_faults\declares(state callee) != 0
+@@ -42535,17 +42535,17 @@ immutable:
+                         return: 0
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells + 2U cells + 2U 0 indent text)
+                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                said :int Builder\arena_word_to_int\statement(arena name)
+-                if: said = Builder\cells\word_if && length(holder) != 0U
++                said :int CellKinds\arena_word_to_int\statement(arena name)
++                if: said = CellKinds\cells\word_if && length(holder) != 0U
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+-                if: said = Builder\cells\word_return && length(holder) = 1U
++                if: said = CellKinds\cells\word_return && length(holder) = 1U
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells cells 0 indent text)
+                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
+                     target :int Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+                     if: target != 0
+                         return: target
+                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells + 1U cells + 1U 0 indent text)
+-                if: said = Builder\cells\word_while && length(holder) != 0U && Walk\state_slot_to_int_fails\inside(state cells) != 0
++                if: said = CellKinds\cells\word_while && length(holder) != 0U && Walk\state_slot_to_int_fails\inside(state cells) != 0
+                     return: 0
+                 if: said != 0
+                     state\wanted := name
+@@ -43920,7 +43920,7 @@ immutable:
+                         if: Printer\arena_place\field(arena given) = Printer\field\atom && word != 0 && Types\arena_spelling\system(arena word) != 0
+                             i := i + 1U
+                             continue
+-                    if: field != Printer\field\frame || name = 0 || Builder\arena_word_to_int\statement(arena name) != 0 || Types\arena_spelling\system(arena name) != 0
++                    if: field != Printer\field\frame || name = 0 || CellKinds\arena_word_to_int\statement(arena name) != 0 || Types\arena_spelling\system(arena name) != 0
+                         state\wanted := name
+                         return: Walk\state_form_to_int\note(state "throws payload (a place of a catch for the values of a failure)" 0)
+                     body :@KernelLmx (cast: (@KernelLmx) (bodies + i)@)
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 6a6d0074c9cb424c84766022f3e02ee87bcd1628..923dbeb148ca44f6c87c45efce04b060f475ca8f 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
++        graph) echo "graph builder cell_kinds fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;

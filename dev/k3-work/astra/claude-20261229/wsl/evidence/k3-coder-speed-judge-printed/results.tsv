@@ -1,0 +1,11 @@
+# prepare: program 66ae35c537922a80 (prepare program 66ae35c537922a80 built by the given tool (tool 4b2119adbe63b0fc) in 58 s (key 5046728e71261a51); table 58 s)
+fx_library_foldl_catch_all	PASS
+fx_library_names_count	PASS
+library_path_slice	PASS
+library_path_split	PASS
+root_owner_array	PASS
+root_owner_nested	PASS
+root_owner_pointer	PASS
+root_owner_read	PASS
+root_owner_shadow	PASS
+root_owner_write	PASS

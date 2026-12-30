@@ -1,0 +1,6 @@
+T1 generations done 18:10:49: exit 0 FAST-DONE 
+T0 loop: no product (translation exit 11)
+T0 whole: Ir=6100184364 exit=0
+T1 loop: no product (translation exit 11)
+T1 whole: Ir=6103330645 exit=0
+== receiver cost done 18:16:03

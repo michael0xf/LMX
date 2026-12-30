@@ -1,0 +1,7 @@
+# prepare: program b66b9d13dcfe1228 (prepare program b66b9d13dcfe1228 kept (key bd90166506fa5880, built by the given tool); table 0 s)
+si_00	PASS
+si_01	PASS
+si_02	PASS
+si_03	PASS
+si_04	PASS
+si_05	REFUSED the tool's exit 11: an Array of a written shape takes exactly the count of its extents xs

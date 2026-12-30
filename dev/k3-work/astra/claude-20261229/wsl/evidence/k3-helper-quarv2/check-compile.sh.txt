@@ -1,0 +1,14 @@
+#!/bin/sh
+set -u
+cd /tmp/k3-tree-sonnet-s232s || exit 2
+HERE=$PWD/tools/lmx_dev
+CHECKOUT=$PWD
+TAB=$(printf "\t")
+ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+export HERE CHECKOUT TAB ATOMIC
+. tools/lmx_dev/target_row.sh
+lmx_target /tmp/k3-helper-quarv2/lmx.build "$ATOMIC" || { echo "lmx_target failed"; exit 2; }
+/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc -B/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc $CFLAGS -c -o /tmp/k3-helper-quarv2/lmx-q.o /tmp/k3-helper-quarv2/lmx-q.c > /tmp/k3-helper-quarv2/cc.out 2>&1
+echo "tcc -c exit $?"
+head -n 12 /tmp/k3-helper-quarv2/cc.out | cut -c1-200
+echo "(end)"

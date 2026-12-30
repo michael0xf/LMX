@@ -1,0 +1,162 @@
+diff --git a/lmx-dev/kernel-3/tests/sljit_emit.lm2 b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+index 82e8bea492d1e20f61df79487d4e5e46059210cf..73b166c4207056502d2f553b1f6c6e01c6b94b63 100644
+--- a/lmx-dev/kernel-3/tests/sljit_emit.lm2
++++ b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+@@ -641,7 +641,7 @@ SljitEmit:
+                     if: form != Printer\field\group
+                         return: 0
+                 @@: one := 0, spare := 0
+-                if: depth >= 32 || SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @one @spare) != 1U
++                if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @one @spare) != 1U
+                     return: 0
+                 slot := one
+                 depth := depth + 1
+@@ -1814,14 +1814,10 @@ SljitEmit:
+         write:
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             slot :@@ cell
+-            layers :int 0
+             while: Printer\arena_place\field(arena slot) = Printer\field\group
+                 @@: inside := 0, spare := 0
+-                if: layers >= 32
+-                    return: SljitRefusal\reason\told(s n "a name in 32 or more brackets")
+                 if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @inside @spare) != 1U
+                     return: 15
+-                layers += 1
+                 slot := inside
+             field :int Printer\arena_place\field(arena slot)
+             if: initial != 0 && (field = Printer\field\record || field = Printer\field\declaration)
+@@ -2672,7 +2668,7 @@ SljitBlocks:
+         depth :int
+         return: int
+         graph:
+-            if: node = 0 || depth >= 64
++            if: node = 0
+                 return: 0
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             cells :@@ (cast: (@@) node\storage)
+@@ -3020,7 +3016,7 @@ SljitStructures:
+         depth :int
+         return: int
+         data:
+-            if: model = 0 || depth >= 32
++            if: model = 0
+                 return: 0
+             cells :@@ (cast: (@@) model\storage)
+             i :size_t 0U
+@@ -3188,8 +3184,6 @@ SljitStructures:
+         address:
+             if: n[4] != 1U || chain = 0 || length(chain) < 2U
+                 return: 15
+-            if: length(chain) > 33U
+-                return: SljitRefusal\reason\told(s n "a path of more than 33 steps")
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             steps :@@ (cast: (@@) chain\storage)
+             under :@KernelLmx 0
+@@ -3260,7 +3254,7 @@ SljitValues:
+         budget :@int
+         return: int
+         matches:
+-            if: actual = 0 || model = 0 || depth >= 32
++            if: actual = 0 || model = 0
+                 return: 0
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             if: Records\value\type_of((cast: (@byte) actual)) != Types\arena_to_ref_lmx\structure(arena)
+@@ -3336,7 +3330,7 @@ SljitValues:
+         depth :int
+         return: int
+         matches:
+-            if: left = 0 || right = 0 || depth >= 32 || length(left) = 0U || length(left) != length(right)
++            if: left = 0 || right = 0 || length(left) = 0U || length(left) != length(right)
+                 return: 0
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             a :@@ (cast: (@@) left\storage)
+@@ -5817,6 +5811,70 @@ SljitRecords:
+     ---
+ end: SljitRecords
+ 
++# THE STATE OF THE EMITTER FOR A CALLER WITH A FRAME OF ITS OWN (docs/runtime_server/sljit): s and n with the sizes the emitter keeps, a place set and read,
++# both given back. Such a caller writes none of the tables itself. s holds its three tables by place (100 places) behind its own 476 cells; the list of the
++# breaks stands apart, for it is made anew when it grows. n: locals from 256 of the frame, 64 of them, 32 slots of waiting operands, 64 breaks at first
++SljitState:
++    import: @layout
++    to_cells:
++        return: @@
++        new:
++            s :@@ (cast: (@@) Memory\count_size\allocate(776U sizeof(@KernelLmx)))
++            breaks :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@KernelLmx)))
++            if: s = 0 || breaks = 0
++                Memory\address\free(s)
++                Memory\address\free(breaks)
++                return: 0
++            s[3U] := (cast: (@) (s + 476U))
++            s[135U] := (cast: (@) (s + 576U))
++            s[212U] := (cast: (@) (s + 676U))
++            s[71U] := (cast: (@) breaks)
++            return: s
++    ---
++    to_sizes:
++        return: @size_t
++        new:
++            n :@size_t (cast: (@size_t) Memory\count_size\allocate(20U sizeof(size_t)))
++            if: n = 0
++                return: 0
++            n[11] := 256U
++            n[12] := 64U
++            n[13] := 32U
++            n[16] := 64U
++            return: n
++    ---
++    cells_sizes:
++        s :@@
++        n :@size_t
++        return: int
++        closed:
++            if: s != 0
++                Memory\address\free((cast: (@@) s[71U]))
++                Memory\address\free(s)
++            Memory\address\free(n)
++            return: 0
++    ---
++    place:
++        s :@@
++        at :size_t
++        return: @KernelLmx
++        type:
++            return: (cast: (@KernelLmx) ((cast: (@@) s[135U]))[at])
++    ---
++    place_name_type:
++        s :@@
++        at :size_t
++        name :@KernelLmx
++        type :@KernelLmx
++        return: int
++        set:
++            ((cast: (@@) s[3U]))[at] := (cast: (@) name)
++            ((cast: (@@) s[135U]))[at] := (cast: (@) type)
++            ((cast: (@@) s[212U]))[at] := 0
++            return: 0
++    ---
++end: SljitState
++
+ # the list of the breaks that wait for the end of their loop: twice as long when it is full
+ SljitBreakList:
+     import: @layout
+@@ -5849,7 +5907,7 @@ SljitDeclared:
+         depth :int
+         return: size_t
+         counted:
+-            if: node = 0 || depth >= 64
++            if: node = 0
+                 return: 0U
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             cells :@@ (cast: (@@) node\storage)
+@@ -5876,7 +5934,7 @@ SljitEscapes:
+         depth :int
+         return: int
+         taken:
+-            if: node = 0 || depth >= 64
++            if: node = 0
+                 return: 0
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             cells :@@ (cast: (@@) node\storage)

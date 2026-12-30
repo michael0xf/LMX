@@ -1,0 +1,2 @@
+T=/tmp/k3-tree-opus-ex234a; grep "^refused_test_\|^conversions	\|^conversion_rule	\|^test_" $T/tools/lmx_dev/acceptance_cases.tsv > /tmp/k3-opus-rt.tsv; O=/tmp/k3-coder-opus-rt; rm -rf $O
+LMX_CASE_WAY=short timeout 100 bash $T/tools/lmx_dev/acceptance_by_tool_wsl.sh $T /tmp/k3-coder-fast-ex234a/generations/tool-gcc/lmx $O --jobs 3 --table /tmp/k3-opus-rt.tsv > $O.log 2>&1; cat $O/*/result.tsv | cut -c1-120; echo RT

@@ -1,0 +1,10 @@
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+callback	callback.lm2	CallbackCheck\check\run	0	
+executor	executor.lm2	ExecutorCheck\R0	0	
+executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
+conversion_rule	conversion_rule.lm2	ConversionRuleCheck\run	0	one rule by class, sign and rank gives the kind of every pair of arithmetic TYPEs; the 76 rows it replaced are the proof
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the place of every field of every record of the kernel, counted for a unit, is the one C gives it
+sljit_call_index	sljit_call_index.lm2	SljitTime\run	0	packages: sljit; SLJIT: an element of the Array that a call gives
+instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	104	own: both roads (the translator since 233): a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself; the interpreter gives it; the translator does not take the nested step behind `@xs[i]` yet (plan 233): `refused:15 a place of a group of methods behind a pointer to its Structure` until then

@@ -1,0 +1,2 @@
+# prepare: program 083d0d68050e4eaf (prepare program 083d0d68050e4eaf kept (key c5728346c1a10e5e, built by the given tool); table 0 s)
+fx_library_foldl_catch_all	TCC /tmp/k3-coder-opusfo/fx_library_foldl_catch_all/product/lmx.c:192825: error: assignment from incompatible pointer type

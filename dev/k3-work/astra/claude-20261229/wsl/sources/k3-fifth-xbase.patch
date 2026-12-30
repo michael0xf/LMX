@@ -1,0 +1,485 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index ae397549356e4dec1a79bed83132dbdf89805d1f..8b7106f3ae3810d6eb13e15c215f18e4df42c084 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -19,6 +19,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\chunk_size := chunk_size
+                 arena\root := 0
+@@ -48,6 +49,8 @@ immutable:
+                 arena\packages_found := 0
+                 arena\waiting_cells := 0
+                 arena\waiting_lost := 0
++                arena\missed_word := 0
++                arena\missed_deep := 0
+                 arena\waiting_arena := 0
+                 arena\collections := 0U
+                 arena\aimed_left := 0
+@@ -134,6 +137,47 @@ immutable:
+                 arena\allocated += count
+                 return: count
+         ---
++        arena_bytes_to_int:
++            arena :@KernelArena
++            bytes :size_t
++            return: int
++            # one open chunk of at least bytes at the end of the chain that allocations go to now: what is built next stands in it. 0, or 1 where memory is short
++            reserve:
++                if: arena = 0 || bytes < Arena\chunks\system
++                    return: 1
++                chunk :@KernelChunk Memory\count_size\allocate(1U sizeof(KernelChunk))
++                if: chunk = 0
++                    return: 1
++                made :@byte Arena\chunk_bytes\take(bytes)
++                if: made = 0
++                    Memory\address\free(chunk)
++                    return: 1
++                chunk\next := 0
++                chunk\capacity := bytes
++                chunk\used := 0U
++                chunk\bytes := made
++                chunk\sealed := (cast: (int) (arena\run != 0))
++                chunk\own := 0
++                chunk\owned := 0U
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail != 0
++                    chunk\next := tail\next
++                    Memory\cell_value\release(@(tail\next) chunk)
++                else:
++                    if: arena\run != 0
++                        Memory\cell_value\release(@(arena\eternal_first) chunk)
++                    else:
++                        Memory\cell_value\release(@(arena\first) chunk)
++                if: arena\run != 0
++                    arena\eternal_last := chunk
++                else:
++                    arena\last := chunk
++                if: arena\pages != 0
++                    Arena\arena_chunk\add(arena chunk)
++                return: 0
++        ---
+         arena_count_alignment_owner_behind:
+             arena :@KernelArena
+             size_t: count alignment
+@@ -277,6 +321,43 @@ immutable:
+         arena:
+             arena :@KernelArena
+             return: int
++            # give back to the system what the open chunk of the running chain does not use: its entries of owned storage move down behind its used bytes
++            trim:
++                if: arena = 0
++                    return: 0
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail = 0 || tail\own != 0 || tail\bytes = 0
++                    return: 0
++                spare :size_t Arena\chunks\spare
++                asked :size_t tail\capacity + 2U * spare
++                if: asked < Arena\chunks\system
++                    return: 0
++                entries :size_t tail\owned
++                needed :size_t tail\used + entries * sizeof(KernelOwned) + 2U * sizeof(@) + 2U * spare
++                # whole units of the system's size for pages, which is a multiple of the page of every host
++                keep :size_t (needed + Arena\chunks\system - 1U) / Arena\chunks\system * Arena\chunks\system
++                if: keep >= asked
++                    return: 0
++                capacity :size_t keep - 2U * spare
++                if: entries != 0U
++                    from :@KernelOwned (Arena\chunk_to_ref_KernelOwned\end(tail) - entries)
++                    into :@KernelOwned ((cast: (@KernelOwned) (tail\bytes + (capacity - capacity % sizeof(@)))) - entries)
++                    at :size_t 0U
++                    # the new place lies below the old one: upward copying keeps every entry
++                    while: at < entries
++                        into[at]\start := from[at]\start
++                        into[at]\bytes := from[at]\bytes
++                        into[at]\owner := from[at]\owner
++                        at := at + 1U
++                tail\capacity := capacity
++                made :@byte tail\bytes - spare
++                if: Platform\pages_address_bytes\trim((cast: (@) (made + keep)) asked - keep) != 0
++                    return: 1
++                if: arena\pages != 0
++                    Arena\arena_to_ref_KernelPages\index(arena)
++                return: 0
+             release:
+                 if: arena = 0
+                     return: 0
+@@ -295,6 +376,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\root := 0
+                 arena\ready := 0
+@@ -424,6 +506,28 @@ immutable:
+             end:
+                 return: (cast: (@KernelOwned) (chunk\bytes + (chunk\capacity - chunk\capacity % sizeof(@))))
+         ---
++        arena_address_position:
++            arena :@KernelArena
++            address :@byte
++            offset :@size_t
++            return: int
++            # the offset of address from the first byte of the graph's chunk (sonnet, one chunk: arena\graph_base): the same for the same text built by the same kernel.
++            # 0 written, 1 where there is no such chunk or address lies before it
++            find:
++                if: arena\graph_base = 0 || (cast: (uintptr_t) address) < (cast: (uintptr_t) arena\graph_base)
++                    return: 1
++                offset@ := (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) arena\graph_base)))
++                return: 0
++        ---
++        arena_size_t_to_ref_byte:
++            arena :@KernelArena
++            ordinal :size_t
++            return: @byte
++            # THE ONE PLACE that gives the base of a place of the built graph (72.2): the first byte of the graph's chunk, which the arena holds where the graph was built
++            # (sonnet, apply_one_chunk.py: arena\graph_base); 0 where the graph lies in no one chunk. The ordinal is not needed any more
++            base:
++                return: arena\graph_base
++        ---
+         address_start_bytes_storage:
+             uintptr_t: address start
+             bytes :size_t
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index b0a04c7ed29ee27d9a438039e7fe840d66f7a57d..1bdd6cad10428fd9c659fbd9df6e1d3e3cc5b33d 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -74,6 +74,8 @@ immutable:
+                         stands :int 0
+                         if: top != 0 && top\parent = root && AddressTable\table_address\find(olds (cast: (@) top)) >= 0
+                             stands := 1
++                        if: named != 0 && holder = root && index < from
++                            stands := 1
+                         if: stands != 0 && index < length(holder)
+                             was :@ ((cast: (@@) holder\storage) + index)@
+                             failed := Builder\arena_structure_at_to_int\owed(arena holder index)
+@@ -94,22 +96,6 @@ immutable:
+                         Memory\address\free(brought\met)
+                         Memory\address\free(brought\table)
+                         Memory\address\free(brought)
+-                    # THE ROOT'S OWN CELLS are not in the list (a pass that builds a root whole asks them all), and a text appended apart only reads them: they
+-                    # are asked here, as the direct pass over the owner does
+-                    r :size_t 0U
+-                    while: failed = 0 && r < from && r < length(root)
+-                        if: Builder\arena_structure_at_to_int\waits(arena root r) != 0
+-                            root_was :@ ((cast: (@@) root\storage) + r)@
+-                            failed := Builder\arena_structure_at_to_int\owed(arena root r)
+-                            if: failed = 0
+-                                failed := Builder\arena_structure_at_to_int\aimed(arena root r)
+-                            if: failed = 0
+-                                failed := Builder\arena_structure_at_to_int\blocked(arena root r)
+-                            if: failed = 0
+-                                failed := Builder\arena_level_index_to_int\typed(arena root r)
+-                            if: ((cast: (@@) root\storage) + r)@ != root_was
+-                                settled_out@ := settled_out@ + 1U
+-                        r := r + 1U
+                 return: failed
+             graph:
+                 if: arena = 0 || root = 0
+@@ -195,6 +181,8 @@ immutable:
+                             continue
+                         old :int (cast: (int) (step\declaring = 2 || (count = 0U && declared_at < from)))
+                         before :@ ((cast: (@@) at\storage) + declared_at)@
++                        arena\missed_word := 0
++                        arena\missed_deep := 0
+                         failed := Builder\arena_structure_at_to_int\owed(arena at declared_at)
+                         if: failed = 0
+                             failed := Builder\arena_structure_at_to_int\aimed(arena at declared_at)
+@@ -204,7 +192,7 @@ immutable:
+                             failed := Builder\arena_level_index_to_int\typed(arena at declared_at)
+                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
+                             settled_out@ := settled_out@ + 1U
+-                        if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && at != root && Builder\arena_structure_at_to_int\waits(arena at declared_at) != 0
++                        if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && (arena\missed_word != 0 || arena\missed_deep != 0) && Builder\arena_structure_at_to_int\waits(arena at declared_at) != 0
+                             waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(arena) 4U * sizeof(@) sys.alignof(@)))
+                             if: waiting = 0
+                                 failed := 1
+@@ -213,12 +201,8 @@ immutable:
+                                 waiting[1] := arena\waiting_cells
+                                 waiting[2] := (cast: (@) (cast: (uintptr_t) declared_at))
+                                 waiting[3] := 0
+-                                waited :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) at\storage) + declared_at)@)
+-                                waited_head :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) at\storage) + declared_at)
+-                                if: length(waited) = 3U && (waited_head = 0 || Printer\arena_name_word\equals(arena waited_head "@") = 0)
+-                                    if: Printer\arena_place\field(arena (cast: (@@) waited\storage) + 2U) != Printer\field\frame
+-                                        word_marks :size_t 0U
+-                                        waiting[3] := (cast: (@) Builder\arena_slot_depth_to_ref_lmx\pointed(arena (cast: (@@) waited\storage) + 1U @word_marks))
++                                if: arena\missed_deep = 0
++                                    waiting[3] := (cast: (@) arena\missed_word)
+                                 arena\waiting_cells := (cast: (@) waiting)
+                         declared_at := declared_at + 1U
+                 Memory\address\free(steps)
+@@ -294,7 +278,12 @@ immutable:
+                 if: Names\arena_next_to_int\fronted(builder (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0 || Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                     Arena\arena\release(builder)
+                     return: 1
+-                document :@P0Document Reader\arena_source_count\read(builder bytes count)
++                # the reading actor's operators and tables: in the builder's arena they are the canonical ones
++                actor :@KernelArena Reader\arena_to_ref_KernelArena\reading(arena)
++                if: ConversionTable\arena_child_to_int\inherited(actor builder) != 0
++                    Arena\arena\release(builder)
++                    return: 1
++                document :@P0Document Reader\arena_source_count_actor\read(builder bytes count actor)
+                 if: document = 0
+                     Arena\arena\release(builder)
+                     return: 1
+@@ -947,6 +936,8 @@ immutable:
+                         found := (cast: (@KernelLmx) held[seen])
+                         matches := matches + 1U
+                     seen := seen + 1U
++                if: matches = 0U
++                    arena\missed_deep := 1
+                 if: matches != 1U
+                     return: 0
+                 return: found
+@@ -2269,6 +2260,7 @@ immutable:
+                             else:
+                                 # nothing further up changes that answer
+                                 if: seen % 2 != 0 && Builder\arena_level_name_to_int\imported(arena here name) != 0
++                                    Builder\arena_name_to_int\missed(arena name)
+                                     told@ := 4
+                                     return: 0
+                     # at the root a name that heads a statement of its code (a sign, the one of a call by a path too; a word of the language) is no Structure
+@@ -2292,6 +2284,8 @@ immutable:
+                             told@ := reason
+                         return: 0
+                     here := here\parent
++                if: reason = 0
++                    Builder\arena_name_to_int\missed(arena name)
+                 told@ := reason
+                 return: 0
+         ---
+@@ -3182,6 +3176,14 @@ immutable:
+             arena :@KernelArena
+             name :@KernelLmx
+             return: int
++            # a name a look did not find: one is remembered; a second, or one with a dot (a package's member), makes the word useless for the filter
++            missed:
++                if: name = 0
++                    return: 0
++                if: (arena\missed_word != 0 && arena\missed_word != name) || Builder\name_to_int_dot\dotted(name) != 0
++                    arena\missed_deep := 1
++                arena\missed_word := name
++                return: 0
+             # 1 where the name is the name of a Frame the colon names: the colon takes the first word of its head, so `:int` is one word, `:@a[1]` the Structure of
+             # the parts [`:@a` `[1]`], and `:[2]int` the Structure of the parts [`:` `[2]` `int`], the colon alone where a square or a group follows it; never `::`
+             # or `:=`
+diff --git a/lmx-dev/kernel-3/kernel/l1_graph.lm2 b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+index 963c29dc3300a6de6fd51752e812b122ec177f23..6edb83210bbc2d0a4d0c9509715f25937b6167e0 100644
+--- a/lmx-dev/kernel-3/kernel/l1_graph.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+@@ -116,7 +116,11 @@ immutable:
+                 if: Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                     Arena\arena\release(builder)
+                     return: 0
+-                document :@P0Document Reader\arena_source_count\read(builder bytes count)
++                actor :@KernelArena Reader\arena_to_ref_KernelArena\reading(arena)
++                if: ConversionTable\arena_child_to_int\inherited(actor builder) != 0
++                    Arena\arena\release(builder)
++                    return: 0
++                document :@P0Document Reader\arena_source_count_actor\read(builder bytes count actor)
+                 if: document = 0
+                     Arena\arena\release(builder)
+                     return: 0
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 2d136eec3f018e99915978a80ea8843fb4c1a27c..6170913d5e8e326238a01646b815c88f1a880199 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -138,6 +138,8 @@ immutable:
+             text :@char, end :size_t
+             at :size_t, line :size_t
+             arena :@KernelArena, scratch :@KernelArena
++            # the arena of the actor that reads: its operators are those of the text (`arena` may be a builder's own)
++            actor :@KernelArena
+             open :@ReadList
+             # the rules of the operations: one OperationList that holds the table of the signs, the names and the absent TYPE, copied for each list that opens, and the one empty
+             # Structure that stands for a list in the list below until the list closes
+@@ -306,6 +308,8 @@ immutable:
+             failed :int
+         KernelArena:
+             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
++            # the bytes of the chunk that holds the kernel's graph, the base of its places (0: none), set once where the graph is built
++            graph_base :@byte
+             run :int
+             chunk_size :size_t
+             root :@KernelLmx
+@@ -426,6 +430,9 @@ immutable:
+             memo :@
+             # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
+             listed :@
++            # what the looks of one declaration did not find (kernel/builder.lm2): the name, and 1 where the name alone cannot tell when to look again
++            missed_word :@KernelLmx
++            missed_deep :int
+         # the pairs (list, value) of a walk's lists, by address: linear probing in 2 * room words, at least a quarter of the places empty
+         KernelSeen:
+             pairs :@@
+diff --git a/lmx-dev/kernel-3/kernel/platform.lm2 b/lmx-dev/kernel-3/kernel/platform.lm2
+index 3727564bbba64df6fa56ff9185ad306f6ee417c9..75c001a28943694bff2fc6d071d661260578f198 100644
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -52,6 +52,11 @@ immutable:
+                         if: c.VirtualFree(address 0U c.MEM_RELEASE) = 0
+                             return: 1
+                         return: 0
++                    # the tail of a region taken as pages: the memory goes back, the reservation stays until the region is given
++                    trim:
++                        if: c.VirtualFree(address bytes c.MEM_DECOMMIT) = 0
++                            return: 1
++                        return: 0
+             default:
+                 pages_bytes:
+                     bytes :size_t
+@@ -67,6 +72,8 @@ immutable:
+                     return: int
+                     give:
+                         return: c.munmap(address bytes)
++                    trim:
++                        return: c.munmap(address bytes)
+         thread_stack:
+             bytes :size_t 8388608U
+         text:
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 9da0c6b8a703f7dea86a34dfae692298bf5fb841..c13f43d6315ca77b00f9b166c2d313382bf74b31 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -33,13 +33,36 @@ immutable:
+             count :size_t
+             return: @P0Document
+             read:
+-                return: Reader\arena_source_count_list\read(arena source count 0)
++                return: Reader\arena_source_count_list_actor\read(arena source count 0 Reader\arena_to_ref_KernelArena\reading(arena))
+         ---
+-        arena_source_count_list:
++        arena_source_count_actor:
++            arena :@KernelArena
++            const: source :@char
++            count :size_t
++            actor :@KernelArena
++            return: @P0Document
++            # a text read into an arena that is not the reading actor's own, a builder's
++            read:
++                return: Reader\arena_source_count_list_actor\read(arena source count 0 actor)
++        ---
++        arena_to_ref_KernelArena:
++            arena :@KernelArena
++            return: @KernelArena
++            # the arena of the actor that reads: the running Thread's, else the one given
++            reading:
++                current :@KernelLmx Thread\ref_lmx\current()
++                if: current != 0
++                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                    if: mine != 0 && mine\root != 0
++                        return: mine
++                return: arena
++        ---
++        arena_source_count_list_actor:
+             arena :@KernelArena
+             const: source :@char
+             count :size_t
+             given :@OperationList
++            actor :@KernelArena
+             return: @P0Document
+             # given: the list of the signs of a read that stands open in this arena, which a read nested in it (a square, a path, a quoted part) takes as its own;
+             # 0: this read makes the table of the signs, and gives it back. The table is the language's, the same words in one arena
+@@ -79,6 +102,7 @@ immutable:
+                 state\end := count
+                 state\line := 1U
+                 state\arena := arena
++                state\actor := actor
+                 state\scratch := document\scratch
+                 state\columns := columns
+                 state\column_count := 1U
+@@ -363,12 +387,9 @@ immutable:
+                     return: 0
+                 # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
+                 built :@KernelArena state\arena
+-                actor :@KernelArena state\arena
+-                current :@KernelLmx Thread\ref_lmx\current()
+-                if: current != 0
+-                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+-                    if: mine != 0 && mine\root != 0
+-                        actor := mine
++                actor :@KernelArena state\actor
++                if: actor = 0 || actor\root = 0
++                    actor := state\arena
+                 roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+@@ -3944,7 +3965,7 @@ immutable:
+                         bracket[0] := '['
+                         Memory\destination_source_count\copy(bracket + 1U, text + at + 1U, inner)
+                         bracket[inner + 1U] := ']'
+-                        document :@P0Document Reader\arena_source_count_list\read(arena bracket inner + 2U state\template)
++                        document :@P0Document Reader\arena_source_count_list_actor\read(arena bracket inner + 2U state\template state\actor)
+                         if: document = 0
+                             Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                             return: 0
+@@ -3994,7 +4015,7 @@ immutable:
+             path:
+                 text :@char state\text
+                 arena :@KernelArena state\arena
+-                document :@P0Document Reader\arena_source_count_list\read(arena text + at past - at state\template)
++                document :@P0Document Reader\arena_source_count_list_actor\read(arena text + at past - at state\template state\actor)
+                 if: document = 0
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+@@ -4020,7 +4041,7 @@ immutable:
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+                 Memory\destination_source_count\copy(body, text + at + 1U, inner)
+-                document :@P0Document Reader\arena_source_count_list\read(arena body inner state\template)
++                document :@P0Document Reader\arena_source_count_list_actor\read(arena body inner state\template state\actor)
+                 if: document = 0
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+@@ -4074,7 +4095,7 @@ immutable:
+                 while: count != 0U && Text\value\is_horizontal_space(quoted_value[from]) != 0
+                     from := from + 1U
+                     count := count - 1U
+-                document :@P0Document Reader\arena_source_count_list\read(state\arena quoted_value + from count state\template)
++                document :@P0Document Reader\arena_source_count_list_actor\read(state\arena quoted_value + from count state\template state\actor)
+                 if: document = 0
+                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                 code :int document\code
+@@ -4177,7 +4198,7 @@ immutable:
+                     while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
+                         from := from + 1U
+                         count := count - 1U
+-                    document :@P0Document Reader\arena_source_count_list\read(state\arena text + from count state\template)
++                    document :@P0Document Reader\arena_source_count_list_actor\read(state\arena text + from count state\template state\actor)
+                     if: document = 0
+                         return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     code :int document\code
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 9c5f6dbf44f8d950e0a56991e35d34667edd7b6a..925e7ef17562f7bfe27bd743b7d24de8e447aec9 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -283,6 +283,11 @@ immutable:
+                     if: Retention\arena_to_int\open(arena) = 0
+                         sealing := 1
+                 if: sealing != 0
++                    # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
++                    # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
++                    reserved :int Arena\arena_bytes_to_int\reserve(arena 8U * split + Arena\chunks\system)
++                    if: reserved = 0
++                        arena\graph_base := arena\eternal_last\bytes
+                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                     older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+@@ -327,6 +332,8 @@ immutable:
+                     sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                     sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                    if: reserved = 0
++                        Arena\arena\trim(arena)
+                     Retention\arena_to_int\close(arena)
+                     if: sealed_native != 0
+                         arena\natives_sealed := (cast: (@) sealed_native)

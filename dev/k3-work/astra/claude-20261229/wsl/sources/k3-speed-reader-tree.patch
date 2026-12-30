@@ -1,0 +1,65 @@
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index a859bfa913a96ae6b66b76c19ec05ea1ec2d31cb..00f757688f616fe9a969121f016416160ac58929 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -1067,6 +1067,8 @@ immutable:
+             arena :@KernelArena
+             signs :@ExpressionSign
+             sign_count :size_t
++            # the answers of `list_name_to_ref_sign row` already given: (name, row) pairs, 256 of them, made with the list and shared by its fresh lists
++            seen_signs :@@
+             absent :@KernelLmx, structure :@KernelLmx, question :@KernelLmx, step :@KernelLmx
+             # the signs that have a head of their own for each unary use (increment, decrement, address) and those heads: `++var`, `var++`, `--var`, `var--`, `var@`
+             increment :@KernelLmx, decrement :@KernelLmx, address :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/operations.lm2 b/lmx-dev/kernel-3/kernel/operations.lm2
+index 4e69d852ccb97882ed9b5c8fb73ce4cba83c9cbb..b7a70ef3c4d9545c00fc459c1012f9499cf21aca 100644
+--- a/lmx-dev/kernel-3/kernel/operations.lm2
++++ b/lmx-dev/kernel-3/kernel/operations.lm2
+@@ -51,6 +51,9 @@ immutable:
+                 list\arena := arena
+                 list\signs := signs
+                 list\sign_count := count
++                list\seen_signs := (cast: (@@) Arena\arena_count_alignment\allocate(arena 512U * sizeof(@) sys.alignof(@)))
++                if: list\seen_signs != 0
++                    Memory\destination_value_count\fill(list\seen_signs 0 512U * sizeof(@))
+                 list\absent := Types\arena_to_ref_lmx\absent_pointer(arena)
+                 list\structure := Types\arena_to_ref_lmx\structure(arena)
+                 list\question := Names\arena_bytes_count\intern(arena "?:" 2U)
+@@ -724,12 +727,20 @@ immutable:
+             # the row of the table of signs that a head is the head of, 0 where it is none (a word that is no sign: a user operator, or a value)
+             row:
+                 base :@KernelLmx Operations\list_name_to_ref_lmx\sign(list name)
++                seen :@@ list\seen_signs
++                slot :size_t ((((cast: (size_t) (cast: (uintptr_t) base)) >> 4) ^ ((cast: (size_t) (cast: (uintptr_t) base)) >> 12)) & 255U) * 2U
++                if: seen != 0 && base != 0 && seen[slot] = (cast: (@) base)
++                    return: (cast: (@ExpressionSign) seen[slot + 1U])
++                found :@ExpressionSign 0
+                 at :size_t 0U
+-                while: at < list\sign_count
++                while: found = 0 && at < list\sign_count
+                     if: list\signs[at]\name = base
+-                        return: list\signs + at
++                        found := list\signs + at
+                     at += 1U
+-                return: 0
++                if: seen != 0 && base != 0
++                    seen[slot] := (cast: (@) base)
++                    seen[slot + 1U] := (cast: (@) found)
++                return: found
+         ---
+         list_name_to_ref_lmx:
+             list :@OperationList
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 82aa6bab9ff9835c14a52ac5d0aab63c3ebddba8..ff405a3ecb128780208736c6feb8a8e41ebe0eab 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -3370,6 +3370,9 @@ immutable:
+                     sign := ')'
+                 size_t: depth := 0U, j := at
+                 while: j < stop && Text\value\is_line_break(text[j]) = 0
++                    if: text[j] >= 'a' && text[j] <= 'z'
++                        j := j + 1U
++                        continue
+                     # a bracket inside a quoted text or an exact name closes nothing
+                     if: text[j] = '"' || text[j] = '\'' || text[j] = '`'
+                         quoted_past :size_t Reader\state_at_stop_to_size_t\quoted_end(state j stop)

@@ -1,0 +1,25 @@
+# the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe: return(int) run(
+    n :size_t 1U,
+    xs :[]Model,
+    sys.resize: xs n,
+    a :@Model @xs[0],
+    a\detail\n := 9,
+    sys.resize: xs 3,
+    b :@Model @xs[2],
+    b\detail\n := 8,
+    sys.resize: xs 1,
+    sys.resize: xs 3,
+    c :@Model @xs[1],
+    d :@Model @xs[2],
+    e :@Model @xs[0],
+    return: e\detail\n * 10 + c\detail\n + d\detail\n + Model\detail\n
+)
+end: Probe
+Probe\run()

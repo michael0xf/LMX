@@ -1,0 +1,9 @@
+built 49 s
+prepare program 57b4921f5fb36650 kept (key b3812ed9f87fd8e1, built by the given tool)
+kernel program.lm2 recipe.lm2 test tcc 18.46 s 213860 KiB
+baa1547d42620250
+gcc 8.81 s 213524 KiB
+baa1547d42620250
+LAID
+k 2628264 Dec 29 15:57 /home/mtk/k3-tool/lmx
+k 3219112 Dec 29 15:57 /home/mtk/k3-tool/lmx-tcc

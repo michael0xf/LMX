@@ -1,0 +1,8 @@
+=== the generations of /tmp/k3-fifth-pl
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 d5deabcdbfbb172129ce58df32109df36da78c5392bca96fcf500d45e6fe95a3), the kernel of main d17032612; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 351960 KiB, 138.46 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 7350792 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17788 KiB, 0.46 s

@@ -1,0 +1,5 @@
+forms exit 0: PASS Mix independent integer records, optional access, compaction, capacity and link prefixes
+text exit 0: PASS Mix text: live cursors, mark order, nested and string slots, UTF-8, CRLF, shared Item
+pages exit 0: PASS 16 seeded documents, 256 random and 132 fixed edits vs full parse, stable neighbouring marks, stale and invalid edits refused
+storage exit 0: PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback
+NEWMIX-DONE

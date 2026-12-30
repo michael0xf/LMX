@@ -1,0 +1,55 @@
+diff --git a/lmx-dev/kernel-3/tests/post_kernel_word.lm2 b/lmx-dev/kernel-3/tests/post_kernel_word.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a5dcdf794e35c282482aabad900b48f28f79f7e
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_kernel_word.lm2
+@@ -0,0 +1,40 @@
++# A NAMED ACTUAL BY A LETTER WHOSE NAME IS A WORD OF THE KERNEL (`arena`, `count`): the letter carries the names; joined into the receiver's arena it must keep the
++# receiver's own strings, or the method does not find its inputs ("the call names an input the method does not have") and the answer never comes
++KernelWordCounter:
++    make:
++        arena :int
++        count :int 2
++        return: int
++        up:
++            return: arena * count
++KernelWordShown:
++    sum :int 0
++    calls :int 0
++    take:
++        value :int
++        accept:
++            KernelWordShown\sum := KernelWordShown\sum + value
++            KernelWordShown\calls := KernelWordShown\calls + 1
++KernelWord:
++    import: @layout
++    turns :int 0
++    return: int
++    turn:
++        KernelWord\turns := KernelWord\turns + 1
++        if: KernelWord\turns > 20000
++            return: 9
++        if: KernelWord\turns = 1
++            worker :@KernelLmx sys.thread(@KernelWordCounter)
++            if: worker = 0
++                return: 1
++            post:
++                ask:
++                    worker\make\up(count := 3, arena := 7)
++                answer:
++                    KernelWordShown\take\accept
++        if: KernelWordShown\calls < 1
++            sys.endturn()
++        if: KernelWordShown\sum != 21
++            return: 2
++        return: 0
++end: KernelWord
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 84583ec5d84857c3d26fd523350a119102a3081b..79cc979cf3f6a52379a701385c87bdf3d93ba036 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3491,3 +3491,4 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++post_kernel_word	post_kernel_word.lm2	KernelWord\turn	0	a named actual by a letter whose name is a word of the kernel

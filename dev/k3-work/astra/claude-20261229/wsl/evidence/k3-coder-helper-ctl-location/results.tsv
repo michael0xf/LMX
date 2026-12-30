@@ -1,0 +1,4 @@
+# prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+ctl_programs_fx	REFUSED the tool's exit 15: A name that is not declared here is not written yet. FxKernel
+ctl_tests_fx	PASS
+ctl_tests_fxa	PASS

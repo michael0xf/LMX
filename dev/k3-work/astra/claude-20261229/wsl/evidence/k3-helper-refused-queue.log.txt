@@ -1,0 +1,23 @@
+lmx.c: In function ‘lm_gaps’:
+lmx.c:197812:80: error: missing terminating " character
+197812 |                         printf(" characters length=%zu parent_reached=%d text="", rec->length, rec->parent ? lm_has(seen, (uintptr_t) rec->parent) : -1);
+       |                                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+lmx.c:197812:80: error: expected ‘)’ before ‘for’
+197812 |                         printf(" characters length=%zu parent_reached=%d text="", rec->length, rec->parent ? lm_has(seen, (uintptr_t) rec->parent) : -1);
+       |                               ~                                                ^
+       |                                                                                )
+197813 |                         for (size_t q = 0; q < rec->length && q < 60; q++) { unsigned char ch = ((unsigned char *) rec->storage)[q]; putchar(ch >= 32 && ch < 127 ? ch : '.'); }
+       |                         ~~~                                                     
+lmx.c:197814:34: error: missing terminating " character
+197814 |                         printf(""");
+       |                                  ^~~
+lmx.c:197816:34: error: expected ‘;’ before ‘}’ token
+197816 |                     printf("\n");
+       |                                  ^
+       |                                  ;
+197817 |                 }
+       |                 ~                 
+lmx.c:197840:13: error: expected ‘}’ before ‘else’
+197840 |             else if (blank) { zero += len; zeros++; }
+       |             ^~~~
+build failed

@@ -1,0 +1,5 @@
+D=/tmp/k3-fifth-aimed; T=/tmp/k3-fifth-vbl; G=/tmp/k3-fifth-vblg/b/3; rm -rf $D; mkdir -p $D/out; cp /mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/855982031723/scratchpad/aimed/program.lm2 $D/
+printf 'recipe:\n    product: "lmx.c"\n    checks:\n' > $D/recipe.lm2
+ulimit -s 524288; cd $D/out && timeout 600 $G/lmx $D/recipe.lm2 $D $D/program.lm2 . > tool.out 2>&1; echo "translation exit $?"; grep -a -v "^tool: text" tool.out | head -5 | cut -c1-200
+[ -f lmx.c ] || exit 2
+( . $T/tools/lmx_dev/target_row.sh; cd $D/out && lmx_target lmx.build /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 2>/dev/null; cd $T && gcc -O0 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -w -o $D/out/a $D/out/lmx.c -latomic -lm ) && cp lmx.lmx a.lmx && { timeout 120 ./a > run.out 2>&1; echo "run exit $?"; head -40 run.out | cut -c1-200; grep -c . run.out; }

@@ -1,0 +1,60 @@
+applied S1
+applied: every text is built apart, one at a time
+applied joined: a donor's string is noted only where the arena has its text nowhere
+applied T1 form: behind_root, the pair, five climbs, the program's arena (trial switch LMX_NOAPART)
+generations: status 0 03:36 GENERATIONS EQUAL
+small new translation exit 0
+small new run exit 42
+small old translation exit 0
+small old run exit 42
+SAME small lmx.c
+SAME small lmx.lmx
+post new translation exit 0
+post new run exit 0
+post old translation exit 0
+post old run exit 0
+SAME post lmx.c
+SAME post lmx.lmx
+interpreter_records	FAIL exit 5, expected 0
+names_join_behind	PASS
+post_named	PASS
+== judge new
+== start
+START runs=7 cpu_min=4.12 s wall_min=4.12 s resident=111808 KiB
+NAMES rows=427990 reached=427990 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 946052
+NAMES rows=436490 reached=436490 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 962874
+NAMES rows=440004 reached=440004 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 979666
+NAMES rows=440004 reached=440004 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 981850
+START with the fixed threshold cpu_min=5.28 s
+== after a small translation
+translation exit 0
+APPEND from=48 length=134 nested=0;APPEND from=134 length=212 nested=0;APPEND from=212 length=228 nested=0;APPEND from=228 length=293 nested=0;APPEND from=293 length=367 nested=0;APPEND from=367 length=418 nested=0;APPEN
+APPEND end
+LITERALS in_cells=18570 parent_elsewhere=535 of_them_unreached=535 at_arena_root=0
+STRUCTURES parent_elsewhere=219 of_them_unreached=219 walked=513845
+NAMES rows=458439 reached=439994 dead=18445 (structure=5831 string=12 value=5565 atom=7037)
+REST made - reached - tables - spellings = -17275809
+== judge old
+== start
+START runs=7 cpu_min=4.11 s wall_min=4.12 s resident=111816 KiB
+NAMES rows=427990 reached=427990 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 946052
+NAMES rows=436490 reached=436490 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 962874
+NAMES rows=440004 reached=440004 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 979666
+NAMES rows=440004 reached=440004 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 981850
+START with the fixed threshold cpu_min=4.13 s
+== after a small translation
+translation exit 0
+APPEND from=48 length=134 nested=0;APPEND from=134 length=212 nested=0;APPEND from=212 length=228 nested=0;APPEND from=228 length=293 nested=0;APPEND from=293 length=367 nested=0;APPEND from=367 length=418 nested=0;APPEN
+APPEND end
+LITERALS in_cells=18570 parent_elsewhere=0 of_them_unreached=0 at_arena_root=0
+STRUCTURES parent_elsewhere=0 of_them_unreached=0 walked=513845
+NAMES rows=458439 reached=439994 dead=18445 (structure=5831 string=12 value=5565 atom=7037)
+REST made - reached - tables - spellings = 24117427

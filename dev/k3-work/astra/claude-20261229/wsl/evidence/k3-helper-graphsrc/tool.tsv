@@ -1,0 +1,26 @@
+R	structure	769	-	-
+R.758	characters	117	-	-
+R.759	characters	123	-	-
+R.760	characters	123	-	-
+R.761	characters	54	-	-
+R.762	characters	0	-	-
+R.763	characters	126	-	-
+R.764	characters	127	-	-
+R.765	characters	107	-	-
+R.766	characters	125	-	-
+R.767	characters	89	-	-
+R.768	structure	2	-	-
+R.768.0	name	140094816999448	none	-
+R.768.1	structure	2	-	-
+R.768.1.0	structure	2	-	-
+R.768.1.1	structure	2	-	-
+R.768.1.0.0	name	140094816999552	none	-
+R.768.1.0.1	structure	1	-	-
+R.768.1.1.0	name	140094816999736	none	-
+R.768.1.1.1	structure	1	-	-
+R.768.1.0.1.0	structure	2	-	-
+R.768.1.1.1.0	structure	2	-	-
+R.768.1.0.1.0.0	name	140094816999648	none	-
+R.768.1.0.1.0.1	structure	0	-	-
+R.768.1.1.1.0.1	structure	0	-	-
+# records 25, children outside the arena's chunks 0, root children skipped 758, chunks 379, root family structure, families named 57, system_end 758, kernel_end 758, text name/none=4

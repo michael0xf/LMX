@@ -1,0 +1,9 @@
+built 61 s
+prepare program 6f3f2c862a56a075 built by the shared tool /home/mtk/k3-tool/lmx (tool b7be53eca379fd67) in 94 s (key 1e43621dfafa8612)
+kernel program.lm2 recipe.lm2 test tcc 20.24 s 280104 KiB
+060cbd099a1e82c0
+gcc 13.46 s 278980 KiB
+060cbd099a1e82c0
+LAID
+k 2585976 Dec 29 10:59 /home/mtk/k3-tool/lmx
+k 3164728 Dec 29 10:59 /home/mtk/k3-tool/lmx-tcc

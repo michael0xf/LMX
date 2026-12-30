@@ -1,0 +1,23 @@
+# does a translation asked at run time still find a method a field holds (the start's `completed` empties the list of them)
+Probe:
+    import: @layout
+    return: int
+    two:
+        return: 2
+    Holder:
+        g :@ @(Probe\two)
+    run:
+        made :@KernelLmx sys.translate((cast: (@KernelLmx) @(Probe\Holder)))
+        if: made = 0
+            return: 1
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            sys.platform\text_count\line((cast: (@char) first\rule\storage) length(first\rule))
+            return: 2
+        if: answer\l1 = 0
+            return: 3
+        sys.platform\text_count\line((cast: (@char) answer\l1\storage) length(answer\l1))
+        return: 0
+Probe\run()

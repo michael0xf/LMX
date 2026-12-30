@@ -1,0 +1,128 @@
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 7b91bc782cf35ba242962bbe3dd9ff223ad30c22..853e50d89e0c1134b8ed52af8c5f3a439d670ae1 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -575,12 +575,26 @@ immutable:
+                 old :size_t length(root)
+                 refusal :@P0Document 0
+                 settled :size_t 0U
++                parts_0 :@char c.getenv("LMX_PARTS")
++                if: parts_0 != 0
++                    parts_0_out :@ Platform\path_mode\open(parts_0 "ab")
++                    if: parts_0_out != 0
++                        c.fprintf(parts_0_out "\n### part 0 root %lu\n" (cast: (ulong) (head\used)))
++                        c.fwrite(head\bytes 1U (cast: (size_t) (head\used)) parts_0_out)
++                        c.fclose(parts_0_out)
+                 if: Builder\arena_root_bytes_count_refusal\continued(arena root head\bytes head\used @refusal @settled) != 0 || length(root) != old + 1U
+                     return: 3
+                 LowerOut\text_to_int\release(head)
+                 cells :@@ (cast: (@@) root\storage)
+                 frame :@KernelLmx (cast: (@KernelLmx) cells[old])
+                 part :size_t 0U
++                parts_1 :@char c.getenv("LMX_PARTS")
++                if: parts_1 != 0
++                    parts_1_out :@ Platform\path_mode\open(parts_1 "ab")
++                    if: parts_1_out != 0
++                        c.fprintf(parts_1_out "\n### part 1 frame %lu\n" (cast: (ulong) (size)))
++                        c.fwrite(bytes 1U (cast: (size_t) (size)) parts_1_out)
++                        c.fclose(parts_1_out)
+                 code :int Builder\arena_root_bytes_count_refusal\continued(arena frame bytes size @refusal @part)
+                 Memory\address\free(bytes)
+                 if: code = 2
+@@ -860,12 +874,26 @@ immutable:
+                 old :size_t length(root)
+                 refusal :@P0Document 0
+                 settled :size_t 0U
++                parts_2 :@char c.getenv("LMX_PARTS")
++                if: parts_2 != 0
++                    parts_2_out :@ Platform\path_mode\open(parts_2 "ab")
++                    if: parts_2_out != 0
++                        c.fprintf(parts_2_out "\n### part 2 root %lu\n" (cast: (ulong) (line\used)))
++                        c.fwrite(line\bytes 1U (cast: (size_t) (line\used)) parts_2_out)
++                        c.fclose(parts_2_out)
+                 if: Builder\arena_root_bytes_count_refusal\continued(arena root line\bytes line\used @refusal @settled) != 0 || length(root) != old + 1U
+                     return: 3
+                 LowerOut\text_to_int\release(line)
+                 cells :@@ (cast: (@@) root\storage)
+                 frame :@KernelLmx (cast: (@KernelLmx) cells[old])
+                 part :size_t 0U
++                parts_3 :@char c.getenv("LMX_PARTS")
++                if: parts_3 != 0
++                    parts_3_out :@ Platform\path_mode\open(parts_3 "ab")
++                    if: parts_3_out != 0
++                        c.fprintf(parts_3_out "\n### part 3 frame %lu\n" (cast: (ulong) (size)))
++                        c.fwrite(bytes 1U (cast: (size_t) (size)) parts_3_out)
++                        c.fclose(parts_3_out)
+                 code :int Builder\arena_root_bytes_count_refusal\continued(arena frame bytes size @refusal @part)
+                 Memory\address\free(bytes)
+                 if: code = 2
+@@ -1456,6 +1484,13 @@ immutable:
+                 old :size_t length(root)
+                 refusal :@P0Document 0
+                 settled :size_t 0U
++                parts_4 :@char c.getenv("LMX_PARTS")
++                if: parts_4 != 0
++                    parts_4_out :@ Platform\path_mode\open(parts_4 "ab")
++                    if: parts_4_out != 0
++                        c.fprintf(parts_4_out "\n### part 4 root %lu\n" (cast: (ulong) (head_text\used)))
++                        c.fwrite(head_text\bytes 1U (cast: (size_t) (head_text\used)) parts_4_out)
++                        c.fclose(parts_4_out)
+                 if: Builder\arena_root_bytes_count_refusal\continued(arena root head_text\bytes head_text\used @refusal @settled) != 0 || length(root) != old + 1U
+                     return: 3
+                 cells :@@ (cast: (@@) root\storage)
+@@ -1464,6 +1499,13 @@ immutable:
+                 while: k < count
+                     if: needed[k] != 0
+                         part :size_t 0U
++                        parts_5 :@char c.getenv("LMX_PARTS")
++                        if: parts_5 != 0
++                            parts_5_out :@ Platform\path_mode\open(parts_5 "ab")
++                            if: parts_5_out != 0
++                                c.fprintf(parts_5_out "\n### part 5 frame %lu\n" (cast: (ulong) (sizes[k])))
++                                c.fwrite(texts[k] 1U (cast: (size_t) (sizes[k])) parts_5_out)
++                                c.fclose(parts_5_out)
+                         code :int Builder\arena_root_bytes_count_refusal\continued(arena frame texts[k] sizes[k] @refusal @part)
+                         if: code = 2
+                             Platform\path_line_text_detail\report(paths[k] refusal\line refusal\message "")
+@@ -1477,6 +1519,13 @@ immutable:
+                 if: face_text = 0 || LowerOut\text_word_to_int\add(face_text "fun:\n    const:\n") != 0 || LowerOut\text_bytes_count_to_int\add(face_text (cast: (@char) lines\bytes) lines\used) != 0
+                     return: 3
+                 face_part :size_t 0U
++                parts_6 :@char c.getenv("LMX_PARTS")
++                if: parts_6 != 0
++                    parts_6_out :@ Platform\path_mode\open(parts_6 "ab")
++                    if: parts_6_out != 0
++                        c.fprintf(parts_6_out "\n### part 6 frame %lu\n" (cast: (ulong) (face_text\used)))
++                        c.fwrite(face_text\bytes 1U (cast: (size_t) (face_text\used)) parts_6_out)
++                        c.fclose(parts_6_out)
+                 if: Builder\arena_root_bytes_count_refusal\continued(arena frame face_text\bytes face_text\used @refusal @face_part) != 0
+                     return: 3
+                 settled_out@ := settled_out@ + settled + face_part
+@@ -1634,6 +1683,13 @@ immutable:
+                         root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                     else:
+                         settled_part :size_t 0U
++                        parts_7 :@char c.getenv("LMX_PARTS")
++                        if: parts_7 != 0
++                            parts_7_out :@ Platform\path_mode\open(parts_7 "ab")
++                            if: parts_7_out != 0
++                                c.fprintf(parts_7_out "\n### part 7 root %lu\n" (cast: (ulong) (whole\used - started)))
++                                c.fwrite(whole\bytes + started 1U (cast: (size_t) (whole\used - started)) parts_7_out)
++                                c.fclose(parts_7_out)
+                         if: whole\used != started && Builder\arena_root_bytes_count_refusal\continued(arena root whole\bytes + started whole\used - started @refusal @settled_part) = 1
+                             return: 3
+                         settled_out@ := settled_out@ + settled_part
+@@ -1691,6 +1747,13 @@ immutable:
+                     return: 3
+                 Memory\address\free(program_text)
+                 settled :size_t 0U
++                parts_8 :@char c.getenv("LMX_PARTS")
++                if: parts_8 != 0
++                    parts_8_out :@ Platform\path_mode\open(parts_8 "ab")
++                    if: parts_8_out != 0
++                        c.fprintf(parts_8_out "\n### part 8 root %lu\n" (cast: (ulong) (own\used)))
++                        c.fwrite(own\bytes 1U (cast: (size_t) (own\used)) parts_8_out)
++                        c.fclose(parts_8_out)
+                 answered :int Builder\arena_root_bytes_count_refusal\continued(arena root own\bytes own\used @refusal @settled)
+                 LowerOut\text_to_int\release(own)
+                 if: answered = 1

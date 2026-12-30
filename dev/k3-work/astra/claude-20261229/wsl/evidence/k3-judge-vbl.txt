@@ -1,0 +1,51 @@
+START runs=7 cpu_min=4.72 s wall_min=4.73 s resident=104236 KiB
+puts traced
+meets traced
+allocations noted
+patched l_Builder_arena_root_from_owing_31c8f1a3d87e73b3 release calls 11
+MEMORY VmHWM:	  105680 kB
+MEMORY VmRSS:	   54828 kB
+TABLE names capacity=1048576 count=441008
+OTHER native_table=131160 reserves_table=0 root_record=480
+WAIT nodes=26557 noword=25815 stand=26557 stand_noword=25815
+BESIDE types=82 type_bytes=9464 waiting=26557 waiting_bytes=849824 aimed=0 owner_entry_bytes=690792
+OWNER chunks=381 used=40699379 owner_entries=28783 made_bytes=41390171
+REACH records=512107 typeref=4096856 structures=402526 slots=829795 atoms=19250 strings=18712 values_and_headers=18806672 bytes=22903528
+NAMES rows=441008 reached=441008 dead=0 (structure=0 string=0 value=0 atom=0)
+TABLES rows_bytes=17039360 spellings=9923 spellings_bytes=479392
+BUILDER released=14 held_bytes=81116702
+REST made - reached - tables - spellings = 967891
+MEMORY VmHWM:	  105680 kB
+MEMORY VmRSS:	   70288 kB
+TABLE names capacity=1024 count=24
+TABLE names capacity=1048576 count=444529
+OTHER native_table=608 reserves_table=0 root_record=480
+WAIT nodes=26557 noword=25815 stand=26557 stand_noword=25815
+BESIDE types=82 type_bytes=9464 waiting=26557 waiting_bytes=849824 aimed=0 owner_entry_bytes=694656
+OWNER chunks=388 used=40947060 owner_entries=28944 made_bytes=41641716
+REACH records=519173 typeref=4153384 structures=406057 slots=833341 atoms=19254 strings=18722 values_and_headers=18949216 bytes=23102600
+NAMES rows=444553 reached=444553 dead=0 (structure=0 string=0 value=0 atom=0)
+TABLES rows_bytes=17063936 spellings=10078 spellings_bytes=490496
+BUILDER released=15 held_bytes=81154062
+REST made - reached - tables - spellings = 984684
+MEMORY VmHWM:	  105680 kB
+MEMORY VmRSS:	   77736 kB
+TABLE names capacity=1024 count=24
+TABLE names capacity=1048576 count=444529
+OTHER native_table=608 reserves_table=0 root_record=480
+WAIT nodes=26557 noword=25815 stand=26557 stand_noword=25815
+BESIDE types=82 type_bytes=9464 waiting=26557 waiting_bytes=849824 aimed=0 owner_entry_bytes=694728
+OWNER chunks=389 used=40949164 owner_entries=28947 made_bytes=41643892
+REACH records=519173 typeref=4153384 structures=406057 slots=833341 atoms=19254 strings=18722 values_and_headers=18949216 bytes=23102600
+NAMES rows=444553 reached=444553 dead=0 (structure=0 string=0 value=0 atom=0)
+TABLES rows_bytes=17063936 spellings=10078 spellings_bytes=490496
+BUILDER released=15 held_bytes=81154062
+REST made - reached - tables - spellings = 986860
+-- mmap threshold fixed at 128 KiB
+MEMORY VmHWM:	   98600 kB
+MEMORY VmRSS:	   53792 kB
+MEMORY VmHWM:	   98600 kB
+MEMORY VmRSS:	   66392 kB
+MEMORY VmHWM:	   98600 kB
+MEMORY VmRSS:	   71760 kB
+START with the fixed threshold cpu_min=4.66 s

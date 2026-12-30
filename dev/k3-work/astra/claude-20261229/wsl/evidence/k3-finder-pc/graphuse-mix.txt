@@ -1,0 +1,8 @@
+methods receiving lm0_graph: 48
+  class 1 nothing                          5
+  class 2 only hands a graph to a callee   41
+  class 3 reads through it                 2
+  class 4 hands it as a value              0
+need it after the closure: 3 of 48
+class 3 (2): Tool_arena_launch_run, Tool_arena_recipe_sources_program_produc
+class 4 (0): 

@@ -1,0 +1,11 @@
+base generations: status 0 13:56 GENERATIONS EQUAL
+applied waits: a cell waits only for a name a look did not find; the root's cells are listed with the others
+waits generations: status 0 14:02 GENERATIONS EQUAL
+judge translation: status 0
+lmx.c: the same as 233M's
+lmx.lmx: the same as 233M's
+start wbaseg: 100108 KiB 5.33s
+start wwaitsg: 99084 KiB 5.40s
+rows: 277
+status 0 14:23
+=== 277 of 277 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

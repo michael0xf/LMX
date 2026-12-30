@@ -1,0 +1,14 @@
+applied T1 form: behind_root, the pair, twelve climbs, the program's arena
+apply_q1: 12 comparisons turned in 4 files (Q1 of the verdict)
+applied step 1 of 72.1: the start and the tool read the system's text by one method, in the same pieces
+t1s generations: status 0 14:37 GENERATIONS EQUAL
+rows: 196
+status 1 15:20
+layout_alias	REFUSED the tool's exit 11: the TYPE of the place names nothing Doubling
+root_bare_data	REFUSED the tool's exit 13: every method is walked, for:
+root_bare_path	REFUSED the tool's exit 13: every method is walked, for:
+root_bare_pointer	REFUSED the tool's exit 13: every method is walked, for:
+root_group_named	REFUSED the tool's exit 143: the tool said nothing and wrote no C
+root_method_bare	REFUSED the tool's exit 13: every method is walked, for:
+root_unresolved_dot_known	FAIL the tool's exit 0, expected a refusal 11
+=== 189 of 196 PASS; 1 ran with another exit; 0 not built by TinyCC; 6 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

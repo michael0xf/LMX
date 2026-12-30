@@ -1,0 +1,8 @@
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/arena.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/aren
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/builder.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/bu
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/l1_graph.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/l
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/layout.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/lay
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/platform.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/p
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/reader.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/rea
+Files /tmp/k3-tree-opus-nine/lmx-dev/kernel-3/kernel/stub.lm2 and /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3/kernel/stub.
+started ex234a

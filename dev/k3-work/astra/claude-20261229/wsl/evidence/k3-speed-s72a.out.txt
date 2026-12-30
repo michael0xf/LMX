@@ -1,0 +1,10 @@
+ok
+--- product 1, by generation 1: exit 0, the greatest resident set 347964 KiB, 178.85 s
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17660 KiB, 0.41 s
+--- product 2, by product 1: exit 0, the greatest resident set 348440 KiB, 164.79 s
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 17660 KiB, 0.45 s
+--- product 3, by product 2: exit 0, the greatest resident set 354996 KiB, 174.45 s
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL
+=== 2 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+ 13:55:16 up 5 days, 16:41,  0 users,  load average: 11.14, 12.25, 12.08

@@ -1,0 +1,7 @@
+# the steady check of interpreter_records by the S1 tool
+T=/tmp/k3-fifth-t1f; G=/tmp/k3-fifth-t1fg/b/3; O=/tmp/k3-coder-fifth-e8; rm -rf $O
+cp $T/lmx-dev/kernel-3/tests/interpreter_records.lm2 /tmp/k3-fifth-e8.keep
+python3 -I /mnt/c/Nyasha_Planet/LMX/dev/k3-work/fifth/steady-chunk/apply_steady.py $T || exit 2
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 600 bash $T/tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/lmx $O --jobs 1 interpreter_records > $O.log 2>&1
+cut -c1-160 $O/*/result.tsv
+cp /tmp/k3-fifth-e8.keep $T/lmx-dev/kernel-3/tests/interpreter_records.lm2

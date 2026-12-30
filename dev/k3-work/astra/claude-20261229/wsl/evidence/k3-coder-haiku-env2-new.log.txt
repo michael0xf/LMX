@@ -1,0 +1,33 @@
+=== prepare: program b45122041af0f8bd (prepare program b45122041af0f8bd kept (key 117e95b8e2cf60c3, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-haiku-nopoison/gen-new/b/3/lmx (7b68cb8ed51dcd45…); the sources: /tmp/k3-haiku-nopoison/new/lmx-dev/kernel-3 (105 files of the kernel); 23 cases; 2 at once
+atoms_in_graph             | PASS
+doc_examples               | PASS
+env_letter                 | REFUSED the tool's exit 11: the name is not declared Platform
+extents                    | PASS
+fold                       | PASS
+forms                      | PASS
+graph_copy_bytes           | PASS
+kernel_lines               | PASS
+l1_emit_header             | PASS
+l1_receivers               | PASS
+l1_two_routes              | PASS
+l1_unit                    | PASS
+lexer                      | PASS
+pair                       | PASS
+parser_set                 | PASS
+parser_stream              | PASS
+platform_file              | PASS
+printer                    | PASS
+reader_check               | PASS
+service_text               | PASS
+splice_check               | PASS
+walk_check                 | PASS
+writer_marks               | PASS
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 11: the name is not declared Platform
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 23 other rows 31.3 s
+=== 22 of 23 PASS; 0 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 17 start whole, 5 start compact (22 products)
+refusals told by the number alone: 0

@@ -1,0 +1,16 @@
+# refs/opus/232g (chunks, apply_cache in it) + S1 + every text built apart; the parser samples of graph6: three generations, the start, the wide rows
+T=/tmp/k3-fifth-232; G=/tmp/k3-fifth-232g; O=/tmp/k3-coder-fifth-232rows; rm -rf $T $G $G.log $O; mkdir -p $T
+R=/mnt/c/Nyasha_Planet/LMX
+cd $R && git archive refs/opus/232g lmx-dev tools third_party docs | tar -x -C $T && git archive refs/opus/graph6 tests/parser 2>/dev/null | tar -x -C $T
+[ -d $T/tests/parser ] || git archive refs/opus/graph6 lmx-dev/kernel-3/tests/parser | tar -x -C $T
+V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+python3 -I $R/dev/k3-work/fifth/s1-texts/apply_all.py $T 2>&1 | tail -2 || exit 3
+cd $T; LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=/home/mtk/k3-tool/lmx timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1
+echo "generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+[ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -20 | cut -c1-240; for f in $G/a/*/run.out; do [ -s "$f" ] && grep -a -m8 -i "error\|refus\|not " "$f" | cut -c1-260; done; exit 2; }
+ulimit -s 524288; for i in 1 2 3 4 5; do /usr/bin/time -a -o $T/start -f "%U %S %e %M" $G/b/3/lmx >/dev/null 2>&1; done; echo "start: $(grep -a . $T/start | tr '\n' ';')"
+P="(name|import|include|package|layout|join|memory|ownership|sys_|root_|repair|thread|collect|translat|catalogue|parser|interpreter|array_address)"
+NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "$P" | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 5000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/b/3/lmx $O --jobs 6 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-250

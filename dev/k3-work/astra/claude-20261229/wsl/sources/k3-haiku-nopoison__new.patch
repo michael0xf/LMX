@@ -1,0 +1,35 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index 5698ebce8b4586747750031095b89287138326f4..195e03916c551947a1e21dcd796188a4bd2edffb 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -352,16 +352,9 @@ immutable:
+         chunk:
+             chunk :@KernelChunk
+             release:
+-                # a chain of chunks goes back to the heap. The debug switch LMX_POISON_FREED (off by default) overwrites the bytes of each
+-                # released chunk with 0xAA before the free, so that a read or a write after a release shows in a run (the executor's close
+-                # touched a freed arena that way until the repair of 17 December)
+-                poison :int 0
+-                if: Platform\name\environment("LMX_POISON_FREED") != 0
+-                    poison := 1
++                # a chain of chunks goes back to the heap.
+                 while: chunk != 0
+                     next_chunk :@KernelChunk chunk\next
+-                    if: poison != 0
+-                        c.memset(chunk\bytes 170 chunk\capacity)
+                     Memory\address\free(chunk\bytes)
+                     Memory\address\free(chunk)
+                     chunk := next_chunk
+diff --git a/lmx-dev/kernel-3/tests/types_arenas.lm2 b/lmx-dev/kernel-3/tests/types_arenas.lm2
+index a3ccf5506f80b362d609ac4eb29cea6d312bc5c2..31912e4964230302722479a2ed48a309456e1451 100644
+--- a/lmx-dev/kernel-3/tests/types_arenas.lm2
++++ b/lmx-dev/kernel-3/tests/types_arenas.lm2
+@@ -2,7 +2,7 @@ include: "<stddef.h>"
+ 
+ # Where a TYPE description lives (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, cases 2 to 8; 9: a description kept through a collection; 10: every TypeRef of a graph read and of its
+ # copy lies in the prepared set or in its arena; 11: a Structure whose field points to its own TYPE; 13: a description that a sealed record names keeps its row). The exit code is the number of the
+-# case that fails; 100 where there is no memory. Run with LMX_POISON_FREED set, a description that is read after its arena is released reads as 0xAA.
++# case that fails; 100 where there is no memory.
+ TypesArenas:
+     import: @layout
+     return: int

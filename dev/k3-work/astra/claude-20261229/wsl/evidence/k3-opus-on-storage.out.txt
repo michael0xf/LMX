@@ -1,0 +1,3 @@
+tool: text: 7072126 bytes taken as stored, 249924 written
+PASS Mix cut rows in a fresh arena: header, scope, tag, paired anchors, no sender sentinel
+PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback

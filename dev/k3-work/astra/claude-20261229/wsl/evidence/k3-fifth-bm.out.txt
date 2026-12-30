@@ -1,0 +1,16 @@
+applied selfown: a build from components reads the product's
+applied sealed: the start and the tool read the kernel's ite
+applied places: the tool and a product write the places of t
+generations: status 0 17:38 GENERATIONS EQUAL
+own translation: status 0 213 s
+own start with the dump: 5319 ms
+start without: 4892 ms
+records: translation 856450, start 856450
+OWN: all places agree
+added a method in the midst of the kernel
+changed translation: status 0
+records: translation 856456, start 856456
+CHANGED KERNEL: all places agree
+rows: 231
+status 1 18:17
+=== 231 of 231 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

@@ -1,0 +1,7 @@
+# prepare: program b66b9d13dcfe1228 (prepare program b66b9d13dcfe1228 kept (key bd90166506fa5880, built by the given tool); table 0 s)
+se_mixed	REFUSED the tool's exit 11: the Array does not take that shape: its written extents and the source's differ xs
+se_mixed2	REFUSED the tool's exit 11: the Array does not take that shape: its written extents and the source's differ xs
+se_named	REFUSED the tool's exit 11: the Array does not take that shape: its written extents and the source's differ xs
+se_paren	PASS
+se_semi	PASS
+se_square	PASS

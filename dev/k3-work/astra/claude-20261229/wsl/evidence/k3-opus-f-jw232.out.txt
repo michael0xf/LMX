@@ -1,0 +1,3 @@
+a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+at the name lm_out
+tool: exit 11

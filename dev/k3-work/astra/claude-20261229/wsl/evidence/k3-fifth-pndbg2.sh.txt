@@ -1,0 +1,3 @@
+cd /tmp/k3-fifth-pndbg
+printf 'break lmx.c:43190\nbreak lmx.c:56456\nbreak lmx.c:108405\nbreak lmx.c:170707\nrun\nbt 3\ninfo locals\ncontinue\nbt 3\ninfo locals\n' > g.cmd
+ulimit -s 524288; timeout 600 gdb -batch -x g.cmd --args ./lmx 2>&1 | grep -a "^#\|Breakpoint [0-9],\|label\|target\|named\|inputs\|^next\|exited" | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-220 | head -40

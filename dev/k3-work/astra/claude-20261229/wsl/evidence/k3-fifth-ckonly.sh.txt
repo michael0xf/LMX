@@ -1,0 +1,26 @@
+# 72.1 step 1, and haiku's move of the cell classifier, each over refs/opus/233D: generations; then the judges
+R=/mnt/c/Nyasha_Planet/LMX; F=/home/mtk/k3-tool/lmx; B=/tmp/k3-fifth-v233g/b/4
+for w in ck; do
+  T=/tmp/k3-fifth-$w; G=/tmp/k3-fifth-${w}g; rm -rf $T $G $G.log; cp -a /tmp/k3-fifth-v233 $T
+  if [ $w = s1 ]; then python3 -I $R/dev/k3-work/fifth/static/apply_step1.py $T | tail -1 || exit 3
+  else python3 -I $R/dev/k3-work/haiku/cell-kinds/apply_cell_kinds.py $T | tail -2; fi
+  ( cd $T && LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=$F timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1 )
+  echo "$w generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+  [ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -10 | cut -c1-240; exit 2; }
+done
+# the judge of the move: the C differs by the names of the moved functions only
+python3 -I - <<'P'
+import re, difflib
+def load(p):
+    t = open(p, encoding='utf-8', errors='replace').read().split('\n')[2:]
+    t = [re.sub(r'\b(l|lm)_(Builder|CellKinds)_(cells|list_place_to_int|arena_word_to_int)\w*', 'MOVED', x) for x in t]
+    return t
+a, b = load('/tmp/k3-fifth-v233g/b/3/lmx.c'), load('/tmp/k3-fifth-ckg/b/3/lmx.c')
+ca, cb = sorted(a), sorted(b)
+import collections
+x, y = collections.Counter(a), collections.Counter(b)
+gone, new = x - y, y - x
+print('C lines 233D %d, moved %d; lines only in one, names put aside: %d and %d' % (len(a), len(b), sum(gone.values()), sum(new.values())))
+for l, n in list(gone.items())[:6]: print('  -', n, l[:150])
+for l, n in list(new.items())[:6]: print('  +', n, l[:150])
+P

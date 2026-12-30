@@ -1,0 +1,10 @@
+=== prepare: program b45122041af0f8bd (prepare program b45122041af0f8bd kept (key 117e95b8e2cf60c3, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-haiku-nopoison/gen-new/b/3/lmx (7b68cb8ed51dcd45…); the sources: /tmp/k3-haiku-nopoison/new/lmx-dev/kernel-3 (105 files of the kernel); 1 cases; 1 at once
+env_letter                 | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 0.5 s
+=== 1 of 1 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+refusals told by the number alone: 0

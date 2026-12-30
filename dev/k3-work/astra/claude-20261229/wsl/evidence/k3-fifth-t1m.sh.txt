@@ -1,0 +1,26 @@
+# the T1 judge of the tool's arena: 232r + S1 + slice + T1 form (trial switch); two programs without components, both ways; the lines T1JUDGE
+T=/tmp/k3-fifth-t1m; G=/tmp/k3-fifth-t1mg; W=/tmp/k3-fifth-t1mw; rm -rf $T $G $G.log $W; mkdir -p $T $W
+R=/mnt/c/Nyasha_Planet/LMX
+cd $R && git archive refs/opus/232y lmx-dev tools third_party docs | tar -x -C $T
+V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+python3 -I $R/dev/k3-work/sonnet/emit/apply_s1.py $T | tail -1 || exit 3
+python3 -I $R/dev/k3-work/fifth/texts/apply_texts.py $T | tail -1 || exit 3
+python3 -I $R/dev/k3-work/fifth/t1/apply_t1form.py $T --switch | tail -1 || exit 3
+cd $T; LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=/home/mtk/k3-tool/lmx timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1
+echo "generations: status $? $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+[ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -8 | cut -c1-240; exit 2; }
+ulimit -s 524288
+mkdir -p $W/small $W/post
+printf 'Main:\n    return: int\n    run:\n        # the answer\n        n :int 40\n        text :@char "two"\n        return: n + 2\nMain\\run()\n' > $W/small/program.lm2
+{ cat $T/lmx-dev/kernel-3/tests/post_named.lm2; printf 'PostNamed\\turn()\n'; } > $W/post/program.lm2
+for p in small post; do
+  printf 'recipe:\n    product: "lmx.c"\n    checks:\n' > $W/$p/recipe.lm2
+  for way in new old; do
+    O=$W/$p/$way; mkdir -p $O
+    if [ $way = old ]; then export LMX_NOAPART=1; else unset LMX_NOAPART; fi
+    ( cd $O && timeout 900 $G/b/3/lmx ../recipe.lm2 .. ../program.lm2 . > run.txt 2>&1; echo "$p $way translation exit $?" )
+    unset LMX_NOAPART
+    grep -a "^T1JUDGE" $O/run.txt | sed "s/^/$p $way /"
+  done
+  cmp -s $W/$p/new/lmx.c $W/$p/old/lmx.c && cmp -s $W/$p/new/lmx.lmx $W/$p/old/lmx.lmx && echo "$p: C and text the same" || echo "$p: DIFFERS"
+done

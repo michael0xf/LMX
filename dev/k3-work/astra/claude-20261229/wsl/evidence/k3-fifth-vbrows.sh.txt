@@ -1,0 +1,8 @@
+# the wide rows by the builder version without T1 (232L + apply_all), the table of 232: the same set as /tmp/k3-fifth-r232.sh
+T=/tmp/k3-fifth-vbl; G=/tmp/k3-fifth-vblg/b/3; O=/tmp/k3-coder-fifth-vbrows; rm -rf $O $O.log
+unset LMX_NOAPART; cd $T
+P="(name|import|include|package|layout|join|memory|ownership|sys_|root_|repair|thread|collect|translat|catalogue|parser|interpreter|array_address)"
+NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "$P" | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 5000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/lmx $O --jobs 6 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-250

@@ -1,0 +1,24 @@
+# prepare: program b45122041af0f8bd (prepare program b45122041af0f8bd kept (key 117e95b8e2cf60c3, built by the given tool); table 1 s)
+atoms_in_graph	PASS
+doc_examples	PASS
+env_letter	REFUSED the tool's exit 11: the name is not declared Platform
+extents	PASS
+fold	PASS
+forms	PASS
+graph_copy_bytes	PASS
+kernel_lines	PASS
+l1_emit_header	PASS
+l1_receivers	PASS
+l1_two_routes	PASS
+l1_unit	PASS
+lexer	PASS
+pair	PASS
+parser_set	PASS
+parser_stream	PASS
+platform_file	PASS
+printer	PASS
+reader_check	PASS
+service_text	PASS
+splice_check	PASS
+walk_check	PASS
+writer_marks	PASS

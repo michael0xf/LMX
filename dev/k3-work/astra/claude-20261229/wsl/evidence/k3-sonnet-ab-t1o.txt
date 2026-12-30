@@ -1,0 +1,16 @@
+puts traced
+meets traced
+allocations noted
+patched l_Builder_arena_root_from_owing_31c8f1a3d87e73b3 release calls 11
+translation exit 0
+4
+APPEND from=754 length=754 nested=0;APPEND from=754 length=765 nested=0;APPEND from=754 length=756 nested=0;APPEND end;
+APPEND end
+LITERALS in_cells=18704 parent_elsewhere=535 of_them_unreached=535 at_arena_root=0
+STRUCTURES parent_elsewhere=219 of_them_unreached=219 walked=519446
+BESIDE types=83 type_bytes=9576 waiting=1707 waiting_bytes=54624 aimed=0 owner_entry_bytes=21336
+OWNER chunks=30 used=23980817 owner_entries=889 made_bytes=24002153
+REACH records=519446 typeref=4155568 structures=406294 slots=833838 atoms=19277 strings=18719 values_and_headers=18958568 bytes=23114136
+NAMES rows=463712 reached=444801 dead=18911 (structure=5975 string=12 value=5719 atom=7205)
+TABLES rows_bytes=17620992 spellings=11575 spellings_bytes=558576
+REST made - reached - tables - spellings = -17291551

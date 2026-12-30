@@ -1,0 +1,57 @@
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 0.3 s
+=== 1 of 1 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+refusals told by the number alone: 0
+sources /tmp/k3-coder-speed-ro-4076494/root_owner_write/sources
+kernel
+program.lm2
+recipe.lm2
+test
+native 85.19s 84.63s 279952KiB
+tool: text: 0 bytes taken as stored, 6895159 written
+-- self (G)
+126.42 l_Names_arena_slot_lookup
+64.8 l_Printer_arena_place_field
+22.98 l_Builder_arena_place_named_declared_to_re
+17.72 l_Walk_state_node_size_size_to_int_reach_a
+7.84 l_Graph_cell_asked_fill
+7 l_Graph_cell_asked_kind
+4.18 l_Walk_state_node_ref_size_size_to_int_pat
+3.6 l_Printer_arena_name_word_equals
+2.96 l_Admission_arena_value_spelled
+2.52 _int_malloc
+2.48 l_Walk_state_container_to_ref_index_get
+2.08 l_RowTable_table_width_key_to_size_t_place
+-- with callees
+96.89% l_R0_R0_R0
+96.89% l_Tool_arena_launch_run
+96.89% l_Tool_arena_recipe_sources_program_produc
+95.21% l_Tool_arena_root_made_compile
+95.21% l_Translator_arena_entries_phase_to_ref_lm
+95.21% l_Translator_arena_entries_size_t_to_ref_l
+94.95% l_Unit_arena_entries_declarations_methods_
+94.92% l_Unit_arena_entries_methods_declarations_
+92.66% l_Unit_state_root_key_to_int_from
+92.66% l_Walk_state_slot_indent_text_to_int_cells
+92.64% l_Walk_state_slot_indent_text_to_int_piece
+92.64% l_Walk_state_slot_indent_text_to_int_state
+92.51% l_Walk_state_slot_indent_text_to_int_state
+92.51% l_Walk_state_slot_indent_text_to_int_state
+92.51% l_Walk_state_slot_indent_text_to_int_decla
+92.50% l_Walk_state_slot_binding_text_to_int_bind
+92.50% l_Walk_state_slot_indent_text_to_int_expre
+92.50% l_Walk_state_slot_text_to_int_call_text
+92.50% l_Walk_state_slot_text_to_int_called
+92.50% l_Walk_state_slot_text_to_int_emit
+92.50% l_Walk_state_slot_text_to_int_framed
+92.50% l_Walk_state_slot_text_to_int_hidden
+92.50% l_Walk_state_slot_text_to_int_node
+92.50% l_Walk_state_slot_text_to_int_path
+92.50% l_Walk_state_slot_text_to_int_written
+92.34% l_Walk_state_owner_to_int_doubtful_brought
+92.34% l_Walk_state_owner_to_int_doubtful_gathere
+92.34% l_Walk_state_owner_to_int_hidden_taken
+90.95% l_Walk_state_node_kind_mark_to_int_active_
+90.82% l_Walk_state_node_kind_mark_to_int_active_
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/speed/rootowner/run.sh: line 14: syntax error near unexpected token `;'
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/speed/rootowner/run.sh: line 14: `; rm -rf $W $OUT; uptime'

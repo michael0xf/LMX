@@ -1,0 +1,12 @@
+R	structure	1	-	-	-	-	1	1160
+R.0	structure	2	-	-	-	-	1	1200
+R.0.0	structure	1	-	-	-	-	1	1248
+R.0.1	structure	5	-	-	-	-	1	1296
+R.0.0.0	name	108154081274960	none	-	-	-	1	1288
+R.0.1.0	size	108154081224136	none	-	-	-	1	1368
+R.0.1.1	integer	108154081224104	none	-	-	-	1	1384
+R.0.1.2	character	108154081224136	-	-	-	-	1	1400
+R.0.1.3	integer	108154081224072	none	-	-	-	1	1416
+R.0.1.4	structure	1	-	-	-	-	1	1432
+R.0.1.4.0	name	108154081273768	none	-	-	-	1	1472
+# records 11, children outside the arena's chunks 0, root children skipped 0, sealed chunks 0, ordinary chunks 2, placed sealed 0, placed ordinary 11, not placed 0, root family structure, families named 57, system_end 758, kernel_end 758, text integer/none=2 name/none=2 size/none=1

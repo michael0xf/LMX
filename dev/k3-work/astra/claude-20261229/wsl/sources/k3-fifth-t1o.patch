@@ -1,0 +1,166 @@
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index 92b735b72d86cfc348899351bf4f9443f9e8c832..e0bdf93ad150644376eb49c8772d1955db542dbf 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -9106,7 +9106,7 @@ immutable:
+                         state\seek_list := 0
+                     else:
+                         leading :@KernelLmx state\seek_list
+-                        while: leading != 0 && leading\parent != holder
++                        while: leading != 0 && (leading\parent != holder && (Walk\arena_cell_to_int\top_level(state\arena leading) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena leading) != holder))
+                             leading := leading\parent
+                         if: leading = 0
+                             state\seek_list := 0
+@@ -10249,7 +10249,7 @@ immutable:
+                         state\seek_list := 0
+                     else:
+                         leading :@KernelLmx state\seek_list
+-                        while: leading != 0 && leading\parent != code
++                        while: leading != 0 && (leading\parent != code && (Walk\arena_cell_to_int\top_level(state\arena leading) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena leading) != code))
+                             leading := leading\parent
+                         if: leading = 0
+                             state\seek_list := 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter_post.lm2 b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+index ac8b81a878874c01ea3a19bccd4f437749d17dbc..54ac141620fcc105c3174ece51b0fb1e2cae0cbb 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter_post.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_post.lm2
+@@ -338,7 +338,7 @@ immutable:
+                     if: first != 0 && first = root
+                         from := 1U
+                     else:
+-                        if: first = 0 || first\parent != root
++                        if: first = 0 || (first\parent != root && (Walk\arena_cell_to_int\top_level(arena first) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(arena first) != root))
+                             return: Interpreter\state_rule_to_int\refuse(state "an answer of a post: by a path that does not begin at the root is not interpreted yet")
+                 control :int (cast: (int) (answer = 0 && count = from + 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + (count - 1U)) "sys.interpreter") != 0))
+                 if: count < from + 2U && control = 0
+diff --git a/lmx-dev/kernel-3/kernel/native_rows.lm2 b/lmx-dev/kernel-3/kernel/native_rows.lm2
+index a6143864210641b8a2452b41b92a3c09ca3d6c30..adee7ece2c5190503220ff088c4453c58fc4e388 100644
+--- a/lmx-dev/kernel-3/kernel/native_rows.lm2
++++ b/lmx-dev/kernel-3/kernel/native_rows.lm2
+@@ -32,7 +32,8 @@ immutable:
+                 cells :@@ (cast: (@@) base\storage)
+                 each :size_t from
+                 while: each < to && each < length(base)
+-                    if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
++                    said :@KernelLmx Names\arena_slot\lookup(arena cells + each)
++                    if: said = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                         under :@KernelLmx (cast: (@KernelLmx) cells[each])
+                         if: cut = count
+                             found@ := under
+@@ -43,12 +44,12 @@ immutable:
+                             if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
+                                 return: 1
+                     # a block of a modifier stands between a structure and the modules under it
+-                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
++                    if: cells[each] != 0 && said != 0 && Printer\arena_name_word\equals(arena said "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                         inside :@KernelLmx (cast: (@KernelLmx) cells[each])
+                         if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
+                             return: 1
+                     # the methods of an `os:` stand in its branches: the one of the platform this program is built for, or default's, by the name of this step
+-                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
++                    if: cells[each] != 0 && said != 0 && Printer\arena_name_word\equals(arena said "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                         platform :@char Target\target\name()
+                         standing :@KernelLmx Modifiers\arena_os_target_name_to_ref_lmx\branch(arena (cast: (@KernelLmx) cells[each]) Names\arena_bytes_count\intern(arena platform Memory\text\measure(platform)) word)
+                         if: standing != 0
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index cdc652411a10ed89a1c7c545836f9bf93ed5a2e1..6a1a8be24e5dbe0bce453c69aab15824ddcdaa54 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -2169,6 +2169,8 @@ immutable:
+                     Platform\text_code\line("tool: exit", result)
+                 if: judged_arena != 0
+                     Tool\arena_root_word_to_int\judged(judged_arena judged_root "after")
++                if: program_arena != 0
++                    Tool\arena_root_word_to_int\judged(program_arena (cast: (@KernelLmx) program_arena\program_graph) "program")
+                 # the program's arena goes with its graph
+                 if: program_arena != 0
+                     Arena\arena\release(program_arena)
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index c430f18a71f189cc0d1d78755970dceec0ec966b..331011b9865d8195bf07573e72d4b1def599d73b 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -522,7 +522,7 @@ immutable:
+                     held :@@ cells + at
+                     if: held@ != 0 && Records\value\type_of((cast: (@byte) held@)) = Types\arena_to_ref_lmx\structure(arena)
+                         inner :@KernelLmx (cast: (@KernelLmx) held@)
+-                        if: inner\parent = level && Walk\arena_level_name_to_int\declared_below(arena inner name) != 0
++                        if: (inner\parent = level || (Walk\arena_cell_to_int\top_level(arena inner) != 0 && Walk\arena_cell_to_ref_lmx\unit_root(arena inner) = level)) && Walk\arena_level_name_to_int\declared_below(arena inner name) != 0
+                             return: 1
+                     at := at + 1U
+                 return: 0
+@@ -543,7 +543,7 @@ immutable:
+                     held :@@ cells + at
+                     if: held@ != 0 && Records\value\type_of((cast: (@byte) held@)) = Types\arena_to_ref_lmx\structure(arena)
+                         inner :@KernelLmx (cast: (@KernelLmx) held@)
+-                        if: inner\parent = level && Walk\arena_level_name_slot_to_int\declared_else(arena inner name slot) != 0
++                        if: (inner\parent = level || (Walk\arena_cell_to_int\top_level(arena inner) != 0 && Walk\arena_cell_to_ref_lmx\unit_root(arena inner) = level)) && Walk\arena_level_name_slot_to_int\declared_else(arena inner name slot) != 0
+                             return: 1
+                     at := at + 1U
+                 return: 0
+@@ -5846,7 +5846,7 @@ immutable:
+                     plain :int (cast: (int) (looked_from = 0))
+                     if: plain != 0
+                         called := Walk\state_holder_name_to_ref_lmx\level(state state\group label)
+-                        if: called != 0 && (called\parent != state\group || Walk\state_holder_to_int\holds_code(state called) = 0)
++                        if: called != 0 && ((called\parent != state\group && (Walk\arena_cell_to_int\top_level(state\arena called) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena called) != state\group)) || Walk\state_holder_to_int\holds_code(state called) = 0)
+                             called := 0
+                     if: plain = 0 && path != 0
+                         called := Walk\state_node_ref_size_to_ref_lmx_path\method(state looked_from cells length(held))
+@@ -5925,7 +5925,7 @@ immutable:
+             return: int
+             # 1 where the call itself gives the place to a method of the group that holds it, by its label or by its position: the method reads the actual then
+             given:
+-                if: called\parent != state\reads_owner || length(call_node) = 0U
++                if: (called\parent != state\reads_owner && (Walk\arena_cell_to_int\top_level(state\arena called) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena called) != state\reads_owner)) || length(call_node) = 0U
+                     return: 0
+                 arena :@KernelArena state\arena
+                 kept_name :@KernelLmx state\want_name
+@@ -5971,7 +5971,7 @@ immutable:
+                     above := above\parent
+                 if: above = 0
+                     return: 0
+-                if: called\parent != state\reads_owner
++                if: (called\parent != state\reads_owner && (Walk\arena_cell_to_int\top_level(state\arena called) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena called) != state\reads_owner))
+                     kept_found :@KernelLmx state\found
+                     nearer :int Walk\state_shadow_to_int\between(state called\parent state\reads_owner name)
+                     state\found := kept_found
+@@ -9882,7 +9882,7 @@ immutable:
+                     held :@@ cells + at
+                     if: held@ != 0 && Records\value\type_of((cast: (@byte) held@)) = Types\arena_to_ref_lmx\structure(arena)
+                         inner :@KernelLmx (cast: (@KernelLmx) held@)
+-                        if: inner\parent = node
++                        if: (inner\parent = node || (Walk\arena_cell_to_int\top_level(arena inner) != 0 && Walk\arena_cell_to_ref_lmx\unit_root(arena inner) = node))
+                             Walk\state_level_to_int\owned(state inner)
+                     at := at + 1U
+                 return: 0
+@@ -30126,7 +30126,7 @@ immutable:
+                     if: reading = 0 || Records\value\type_of((cast: (@byte) reading)) != Types\arena_to_ref_lmx\structure(arena)
+                         continue
+                     # a node of a call stands among the groups too (it bears the name of what it calls): it holds no method, and what it calls is read in the body around it
+-                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @reading)) = 0 && (reading\parent != owner || (owner\parent != 0 && (owner != state\code_root || Names\arena_address\lookup(arena (cast: (@) owner)) != 0)))
++                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @reading)) = 0 && ((reading\parent != owner && (Walk\arena_cell_to_int\top_level(state\arena reading) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(state\arena reading) != owner)) || (owner\parent != 0 && (owner != state\code_root || Names\arena_address\lookup(arena (cast: (@) owner)) != 0)))
+                         continue
+                     if: (cast: (@byte) reading) != (cast: (@byte) group)
+                         inside :@KernelLmx reading\parent
+@@ -33354,7 +33354,7 @@ immutable:
+                     state\callee := 0
+                     # a declaration under a modifier's block is a cell of the block: the block is read from its holder first, the cell from the block
+                     holding :@KernelLmx met\owner
+-                    nested :int (cast: (int) (copied_place = 0 && holding != 0 && holding != owner && holding\parent = owner))
++                    nested :int (cast: (int) (copied_place = 0 && holding != 0 && holding != owner && (holding\parent = owner || (Walk\arena_cell_to_int\top_level(arena holding) != 0 && Walk\arena_cell_to_ref_lmx\unit_root(arena holding) = owner))))
+                     if: nested != 0
+                         if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
+                             return: 2
+diff --git a/lmx-dev/kernel-3/kernel/writer.lm2 b/lmx-dev/kernel-3/kernel/writer.lm2
+index 6a98be573b4291acd8f5d6ef7dc85e14cef44af6..af2c93a737d45ceb1ad38f1011150a0c282bf181 100644
+--- a/lmx-dev/kernel-3/kernel/writer.lm2
++++ b/lmx-dev/kernel-3/kernel/writer.lm2
+@@ -793,7 +793,7 @@ immutable:
+                 if: state\of_root != 0
+                     root := state\of_root
+                 word :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state root (cast: (@) child))
+-                if: word = 0 || child\parent != root
++                if: word = 0 || (child\parent != root && (Walk\arena_cell_to_int\top_level(arena child) = 0 || Walk\arena_cell_to_ref_lmx\unit_root(arena child) != root))
+                     return: 0
+                 answered :int 0
+                 found :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 word @answered)

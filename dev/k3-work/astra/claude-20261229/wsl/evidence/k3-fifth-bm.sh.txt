@@ -1,0 +1,36 @@
+# the check of places over cm234 + apply_places: (1) the tool translating its own tree against its own start; (2) the kernel changed in the midst: the tool that
+# compiles is another than the product that starts
+R=/mnt/c/Nyasha_Planet/LMX; F=/home/mtk/k3-tool/lmx; T=/tmp/k3-fifth-bm; G=/tmp/k3-fifth-bmg; rm -rf $T $G $G.log; cp -a /tmp/k3-tree-opus-bm234 $T; rm -rf $T/.k3-work
+for p in apply_selfown apply_sealed apply_places; do python3 -I $R/dev/k3-work/fifth/static/$p.py $T | tail -1 | cut -c1-60 || exit 3; done
+( cd $T && LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=$F timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1 )
+echo "generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+[ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -12 | cut -c1-240; exit 2; }
+J=/tmp/k3-fifth-bmj; rm -rf $J; mkdir -p $J/own $J/changed $J/start; S=$T/lmx-dev/kernel-3
+s=$(date +%s); ( cd $J/own && LMX_PLACES=$J/c1 timeout 900 $G/b/3/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $J/own > run.out 2> run.err ); echo "own translation: status $? $(( $(date +%s) - s )) s"
+cp $G/b/3/lmx $G/b/3/lmx.lmx $J/start/; s=$(date +%s%N); ( cd $J/start && LMX_PLACES_START=$J/s1 timeout 120 ./lmx > /dev/null 2>&1 ); echo "own start with the dump: $(( ($(date +%s%N) - s) / 1000000 )) ms"
+s=$(date +%s%N); ( cd $J/start && timeout 120 ./lmx > /dev/null 2>&1 ); echo "start without: $(( ($(date +%s%N) - s) / 1000000 )) ms"
+echo "records: translation $(wc -l < $J/c1), start $(wc -l < $J/s1)"; if cmp -s $J/c1 $J/s1; then echo "OWN: all places agree"; else echo "OWN DIFFERS: $(cmp $J/c1 $J/s1)"; n=$(cmp $J/c1 $J/s1 | awk '{print $NF}'); sed -n "$((n-2)),$((n+1))p" $J/c1 | tr '\n' '|'; echo; sed -n "$((n-2)),$((n+1))p" $J/s1 | tr '\n' '|'; echo; fi
+# (2) a method added in the midst of the kernel
+T2=/tmp/k3-fifth-bm2; rm -rf $T2; cp -a $T $T2
+python3 -I - $T2/lmx-dev/kernel-3/kernel/splice.lm2 <<'P'
+import io, sys
+p = sys.argv[1]
+s = io.open(p, encoding='utf-8', newline='').read()
+a = '        text_count_to_size_t:\n'
+assert s.count(a) == 1
+s = s.replace(a, '        added_probe:\n            return: int\n            nothing:\n                return: 0\n        ---\n' + a)
+io.open(p, 'w', encoding='utf-8', newline='').write(s)
+print('added a method in the midst of the kernel')
+P
+S2=$T2/lmx-dev/kernel-3
+( cd $J/changed && LMX_PLACES=$J/c2 timeout 900 $G/b/3/lmx $S2/recipe.lm2 $S2 $S2/tool-program.lm2 $J/changed > run.out 2> run.err ); echo "changed translation: status $?"
+. $T2/tools/lmx_dev/target_row.sh; lmx_target $J/changed/lmx.build /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+( cd $J/changed && timeout 900 gcc -O1 $(printf '%s' "$CFLAGS" | sed 's/ -Werror//g') -o lmx lmx.c $LIBS > cc.out 2>&1 ) || { head -5 $J/changed/cc.out; exit 4; }
+( cd $J/changed && LMX_PLACES_START=$J/s2 timeout 120 ./lmx > /dev/null 2>&1 )
+echo "records: translation $(wc -l < $J/c2), start $(wc -l < $J/s2)"; if cmp -s $J/c2 $J/s2; then echo "CHANGED KERNEL: all places agree"; else echo "CHANGED DIFFERS: $(cmp $J/c2 $J/s2)"; n=$(cmp $J/c2 $J/s2 | awk '{print $NF}'); sed -n "$((n-2)),$((n+1))p" $J/c2 | tr '\n' '|'; echo; sed -n "$((n-2)),$((n+1))p" $J/s2 | tr '\n' '|'; echo; fi
+# rows of modifiers, immutable, the ends of programs
+cd $T; O=/tmp/k3-coder-fifth-bm; rm -rf $O
+NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "immut|modif|mark|const|independ|^root_|^builder|^package|^memory|^ownership|^thread|endturn|^end|^collect" | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 3000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/b/3/lmx $O --jobs 4 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-240

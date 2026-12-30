@@ -1,0 +1,58 @@
+=== prepare: program dc29d85169008a2a (prepare program dc29d85169008a2a built by the given tool (tool 687589b4d2d8c9cc) in 63 s (key 79c83e8cecac6187); table 63 s)
+=== the acceptance by the tool: /tmp/k3-fifth-cfxg/b/3/lmx (687589b4d2d8c9cc…); the sources: /tmp/k3-fifth-cfx/lmx-dev/kernel-3 (104 files of the kernel); 48 cases; 6 at once
+arrays                     | PASS
+arrays_control             | PASS
+arrays_family              | PASS
+arrays_growth_int_m07      | PASS
+arrays_growth_pointer_m14  | PASS
+arrays_growth_structure_m20 | PASS
+collect_current            | PASS
+collect_waits              | PASS
+join_index                 | PASS
+memory                     | PASS
+memory_many_comments       | PASS
+memory_returned            | PASS
+name_identity              | PASS
+name_quoted_field          | PASS
+name_quoted_input          | PASS
+name_quoted_local_plain    | PASS
+name_quoted_local_quoted   | PASS
+name_quoted_method         | PASS
+named_blocks               | PASS
+named_blocks_read          | PASS
+named_graph                | PASS
+named_graph_struct         | PASS
+named_lookup               | PASS
+named_through              | PASS
+names                      | PASS
+names_checkpoint           | PASS
+names_index                | PASS
+names_plain                | PASS
+ownership                  | PASS
+repair_graph               | PASS
+root_owner_array           | PASS
+root_owner_computed        | PASS
+root_owner_graph           | PASS
+root_owner_nested          | PASS
+root_owner_pointer         | PASS
+root_owner_read            | PASS
+root_owner_shadow          | PASS
+root_owner_write           | PASS
+thread                     | PASS
+thread_bare                | PASS
+thread_copied_throws       | PASS
+thread_copied_throws_program | PASS
+thread_graph               | PASS
+thread_leave               | PASS
+thread_methods             | PASS
+thread_names               | PASS
+thread_of_read_graph       | PASS
+thread_stack               | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (2 s)
+=== prepare (program): 0 rows with packages 0.0 s; 48 other rows 26.2 s
+=== 48 of 48 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 16 start whole, 32 start compact (48 products)
+=== starts of the rows: 16 whole, 32 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

@@ -1,0 +1,4 @@
+secure exit 0 24 s: built /tmp/k3-opus-lin231c/secure/product/lmx
+kitlin exit 2 64 s: -- Configuring incomplete, errors occurred!
+ls: cannot access '/tmp/k3-opus-lin231c/LMX-linux': No such file or directory
+01:12

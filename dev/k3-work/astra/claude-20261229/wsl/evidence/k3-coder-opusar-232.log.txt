@@ -1,0 +1,19 @@
+=== prepare: program 083d0d68050e4eaf (prepare program 083d0d68050e4eaf kept (key c5728346c1a10e5e, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-t232o/generations/tool-gcc/lmx (6294d65c38028cb2…); the sources: /tmp/k3-tree-opus-t232o/lmx-dev/kernel-3 (104 files of the kernel); 8 cases; 4 at once
+ar_empty                   | FAIL exit 7, expected 77
+ar_empty_letter            | FAIL exit 7, expected 77
+ar_same                    | PASS
+ar_same_letter             | PASS
+ar_store                   | REFUSED the tool's exit 15: a copy into an element of an Array of Structures held by value takes a declared Structure or another element c
+ar_store_letter            | FAIL exit 126, expected 5
+ar_two                     | PASS
+ar_two_letter              | PASS
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: a copy into an element of an Array of Structures held by value takes a declared Structure or another element c
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 8 other rows 3.8 s
+=== 4 of 8 PASS; 3 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 4 start whole, 3 start compact (7 products)
+=== starts of the rows: 4 whole, 3 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

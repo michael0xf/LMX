@@ -1,0 +1,3 @@
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	the same in a TYPE
+element_row_deep	../programs/element_row_deep.lm2	Probe\run	90	own: an element of an Array field two steps away, through a block and through a pointer field
+element_row_pointer	../programs/element_row_pointer.lm2	Probe\run	64	own: the same steps from a pointer and from an address in brackets

@@ -1,0 +1,381 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index d6da3480ce967b6ea4f91a42ad2f0730241c938d..f088666f8ca973bbdf6ade712547a5224192daec 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -67,14 +67,23 @@ immutable:
+         # beyond its live data a process keeps one chunk an arena, and what is freed does not stay with it)
+         chunks:
+             system :size_t 65536U
++            # the room left empty before and after the bytes of a chunk, inside what the system gives: the address one past a chunk, and the one where its bytes
++            # begin, are no other block's (a value is asked by the word before its address, so without it the arena claims the block that lies right after the chunk)
++            spare :size_t 16U
+         ---
+         chunk_bytes:
+             capacity :size_t
+             return: @byte
+             take:
+-                if: capacity >= Arena\chunks\system
+-                    return: (cast: (@byte) Platform\pages_bytes\take(capacity))
+-                return: Memory\bytes\allocate(capacity)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                made :@byte 0
++                if: asked >= Arena\chunks\system
++                    made := (cast: (@byte) Platform\pages_bytes\take(asked))
++                else:
++                    made := Memory\bytes\allocate(asked)
++                if: made = 0
++                    return: 0
++                return: made + Arena\chunks\spare
+         ---
+         chunk_bytes_capacity:
+             bytes :@byte
+@@ -83,9 +92,11 @@ immutable:
+             give:
+                 if: bytes = 0
+                     return: 0
+-                if: capacity >= Arena\chunks\system
+-                    return: Platform\pages_address_bytes\give((cast: (@) bytes) capacity)
+-                Memory\address\free(bytes)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                taken :@byte bytes - Arena\chunks\spare
++                if: asked >= Arena\chunks\system
++                    return: Platform\pages_address_bytes\give((cast: (@) taken) asked)
++                Memory\address\free(taken)
+                 return: 0
+         ---
+         arena_count_alignment:
+@@ -143,8 +154,9 @@ immutable:
+                 if: large != 0
+                     capacity := count + extra
+                 else:
+-                    if: (arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system
+-                        capacity := Arena\chunks\system
++                    # the system is asked for a chunk of exactly its own size: the two spare rooms stand inside it
++                    if: capacity = Arena\chunks\system || ((arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system)
++                        capacity := Arena\chunks\system - 2U * Arena\chunks\spare
+                 if: capacity < count + extra
+                     capacity := count + extra
+                 chunk :@KernelChunk
+diff --git a/lmx-dev/kernel-3/kernel/collection.lm2 b/lmx-dev/kernel-3/kernel/collection.lm2
+index 0fa6e19ef48214002fe22c15c6df2041ea2ca549..feb0487092525e99777602284198a70063dfb446 100644
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -305,7 +305,7 @@ immutable:
+                 if: result = 0
+                     arena\collected := arena\allocated + 1U
+                 # what a collection took for itself beyond one small chunk goes back with it: beyond its live data an arena keeps no room
+-                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system)
++                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system - 2U * Arena\chunks\spare)
+                     Arena\pages\release(arena\scratch\pages)
+                     Arena\chunk\release(arena\scratch\first)
+                     Arena\chunk\release(arena\scratch\eternal_first)
+diff --git a/lmx-dev/kernel-3/programs/order_a_root.lm2 b/lmx-dev/kernel-3/programs/order_a_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1e4e367d33550766cb4e4176e623d883228626bb
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_a_root.lm2
+@@ -0,0 +1,16 @@
++# the root twin of order_a_run: expected 9
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++p :@Model 0
++p := @Scrambled
++v :int p\n
++Pick:
++    x :int
++    return: int
++    of:
++        return: x
++Pick\of(v)
+diff --git a/lmx-dev/kernel-3/programs/order_a_run.lm2 b/lmx-dev/kernel-3/programs/order_a_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c5cca56f00f17efe5aa902a000423b03495718a
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_a_run.lm2
+@@ -0,0 +1,12 @@
++# a) Scrambled has the same fields in another order: p :@Model @Scrambled, p\n holds Scrambled's n, which is 9 (not the layout of Model); expected 9
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        p :@Model @Scrambled
++        return: p\n
+diff --git a/lmx-dev/kernel-3/programs/order_b_root.lm2 b/lmx-dev/kernel-3/programs/order_b_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2da035bf9f148e74cb5837b7fc1be74f110bd4af
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_b_root.lm2
+@@ -0,0 +1,15 @@
++# the root twin of order_b_run: expected 9
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++xs :[2]@Model [@Model @Scrambled]
++v :int xs[1]\n
++Pick:
++    x :int
++    return: int
++    of:
++        return: x
++Pick\of(v)
+diff --git a/lmx-dev/kernel-3/programs/order_b_run.lm2 b/lmx-dev/kernel-3/programs/order_b_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..56e8c7cd52a6a2738a9e73a6027b882f807e0a0a
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_b_run.lm2
+@@ -0,0 +1,12 @@
++# b) the same through an Array of pointers: xs :[2]@Model [@Model @Scrambled], xs[1]\n holds Scrambled's n = 9; expected 9
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Scrambled]
++        return: xs[1]\n
+diff --git a/lmx-dev/kernel-3/programs/order_c_root.lm2 b/lmx-dev/kernel-3/programs/order_c_root.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..33019c4846d428101ab8c60ebd9a7dca3338ea9f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_c_root.lm2
+@@ -0,0 +1,17 @@
++# the root twin of order_c_run: expected 54
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++p :@Model 0
++p := @Scrambled
++p\n := 5
++v :int Scrambled\n * 10 + Scrambled\k
++Pick:
++    x :int
++    return: int
++    of:
++        return: x
++Pick\of(v)
+diff --git a/lmx-dev/kernel-3/programs/order_c_run.lm2 b/lmx-dev/kernel-3/programs/order_c_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c2ec84fa47763abeb9563e2946e95eb5341cc0a9
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_c_run.lm2
+@@ -0,0 +1,13 @@
++# c) a write through the pointer: p\n := 5 lands in Scrambled (n = 5), then Scrambled\n and Scrambled\k are read: 5 * 10 + 4 = 54
++Model:
++    n :int 7
++    k :int 3
++Scrambled:
++    k :int 4
++    n :int 9
++Probe:
++    return: int
++    run:
++        p :@Model @Scrambled
++        p\n := 5
++        return: Scrambled\n * 10 + Scrambled\k
+diff --git a/lmx-dev/kernel-3/programs/order_d1_run.lm2 b/lmx-dev/kernel-3/programs/order_d1_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..67054ddcb604f39057872922a2bd5d8b98c2f4e4
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_d1_run.lm2
+@@ -0,0 +1,11 @@
++# d) Bad has no n (only m): p :@Model @Bad is a refusal in words by the book (the reading of p\n has no place); the expected entry is the refusal
++Model:
++    n :int 7
++    k :int 3
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Bad
++        return: p\n
+diff --git a/lmx-dev/kernel-3/programs/order_d2_run.lm2 b/lmx-dev/kernel-3/programs/order_d2_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..38c6983f6944d09dcca8846f3b86288311cf270f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/order_d2_run.lm2
+@@ -0,0 +1,11 @@
++# d) the same through an Array of pointers: xs :[2]@Model [@Model @Bad], xs[1]\n: a refusal in words by the book
++Model:
++    n :int 7
++    k :int 3
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\n
+diff --git a/lmx-dev/kernel-3/tests/adjacent.lm2 b/lmx-dev/kernel-3/tests/adjacent.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcf5f59d6e3c127341c2adf7b1b0bf8587508631
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/adjacent.lm2
+@@ -0,0 +1,82 @@
++# adjacent.lm2 (mac-haiku, 29 December 2026, for mac's COPY FAILED on the 232 tool), third form for the acceptance row copy_foreign_block_beside_chunk: the whole start as copy_probe.lm2 (GraphTransfer copies the program's graph into a fresh arena), with a pointer field of the group that holds an address mmap returns exactly where it was asked. Case END: the address is the end of a chunk (chunk bytes + capacity); a refused copy there is exit 5. Case START: the address is chunk bytes minus 16384 (the mapping ends where the chunk starts); a refused copy there is exit 6. An address that is not found is not a refusal: it is printed and the program goes on. Everything else: exit 0, with the found addresses printed. Setup failures: exit 2 and 4.
++include: "<stdio.h>"
++include: "<sys/mman.h>"
++Adjacent:
++    import: @layout
++    hit :@byte 0
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        if: arena = 0 || arena\program_graph = 0
++            return: 2
++        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh = 0
++            return: 4
++        chunk :@KernelChunk
++        which :int 0
++        found :int 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_e :@byte (chunk\bytes + chunk\capacity)
++                got_e :@ c.mmap(hint_e 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_e) = (cast: (uintptr_t) hint_e)
++                    Adjacent\hit := (cast: (@byte) got_e)
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy :@KernelLmx
++        if: found = 1
++            c.printf("END %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
++            if: copy = 0
++                c.printf("COPY FAILED AT THE END\n")
++                c.fflush(c.stdout)
++                return: 5
++            c.printf("COPY OK AT THE END\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("END NOT FOUND\n")
++            c.fflush(c.stdout)
++        fresh2 :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh2 = 0
++            return: 4
++        which := 0
++        found := 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_s :@byte (chunk\bytes - 16384)
++                got_s :@ c.mmap(hint_s 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_s) = (cast: (uintptr_t) hint_s)
++                    Adjacent\hit := chunk\bytes
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy2 :@KernelLmx
++        if: found = 1
++            c.printf("START %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy2 := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh2 arena\program_graph 0)
++            if: copy2 = 0
++                c.printf("COPY FAILED AT THE START\n")
++                c.fflush(c.stdout)
++                return: 6
++            c.printf("COPY OK AT THE START\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("START NOT FOUND\n")
++            c.fflush(c.stdout)
++        return: 0
++    whole:
++        made :@KernelLmx sys.translate(@Adjacent)
++        if: made = 0
++            return: 7
++        return: 0
+diff --git a/lmx-dev/kernel-3/tests/running.lm2 b/lmx-dev/kernel-3/tests/running.lm2
+index 05faa230b18121def3fef54ba5f4acd9209131fb..58666b530e6908a9ac75380a5769ba8bfff6507c 100644
+--- a/lmx-dev/kernel-3/tests/running.lm2
++++ b/lmx-dev/kernel-3/tests/running.lm2
+@@ -486,11 +486,10 @@ RunningCheck:
+         grand_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(grandchild)
+         if: parent_value@ != 9 || child_value@ != 9 || (grand_fields\turn)@ != 9U
+             return: 59
+-        # the child's data outgrows what its scratch held: the collection of the child's scratch takes only the
+-        # growth - three rules over all eighty numbers: outside the child's sixteen every number is equal, in the
+-        # child's own arena no number is greater, in the child's scratch the capacity of its first chain (the slot
+-        # 16 + 8 + 1) is greater - and the next collection step leaves every number as it was. What no test shows
+-        # any more: that the collection searches nothing
++        # the child's data outgrows what its scratch holds, and the child is collected once. What no collection may do, over all eighty numbers: move a number
++        # outside the child's sixteen; make a number of the child's own arena greater; leave a chain of its scratch holding more than it held and more than one
++        # small chunk of 64 KiB (a collection gives back what it took: #memory-limits of docs/DECISIONS.md) - and the next collection step leaves every number
++        # as it was. That the collection ran is told by the arena's count of its collections. What no test shows any more: that the collection searches nothing
+         crowd :@KernelLmx Graph\arena_parent_count\create(child_arena child_graph 4096U)
+         at :size_t 0U
+         while: crowd != 0 && at < 4096U
+@@ -502,11 +501,13 @@ RunningCheck:
+             return: 63
+         if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
+             return: 64
++        collections_before :size_t child_arena\collections
+         if: Thread\item_ticks_now\step(parent 2U 110U) != 0
+             return: 64
+         if: arena_state\capture(parent_arena state_b) != 0 || arena_state\capture(child_arena state_b + 16U) != 0 || arena_state\capture(bare_arena state_b + 32U) != 0 || arena_state\capture(grand_arena state_b + 48U) != 0 || arena_state\capture(canonical state_b + 64U) != 0
+             return: 64
+-        grew :int 0
++        if: child_arena\collections = collections_before
++            return: 68
+         k :size_t 0U
+         while: k < 80U
+             if: k < 16U || k >= 32U
+@@ -514,10 +515,11 @@ RunningCheck:
+                     return: 65
+             if: k >= 16U && k < 24U && state_b[k] > state_a[k]
+                 return: 65
+-            if: k = 25U && state_b[k] > state_a[k]
+-                grew := 1
+             k := k + 1U
+-        if: grew = 0
++        # the scratch, the first chain (slots 24 chunks, 25 capacity) and the eternal one (28, 29)
++        if: state_b[25] > state_a[25] && (state_b[24] > 1U || state_b[25] > 65536U)
++            return: 65
++        if: state_b[29] > state_a[29] && (state_b[28] > 1U || state_b[29] > 65536U)
+             return: 65
+         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
+             return: 66
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 84583ec5d84857c3d26fd523350a119102a3081b..b36995317a3ad75d4b4be274fe289a7c19cda990 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3491,3 +3491,12 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++
++order_a_run	../programs/order_a_run.lm2	Probe\run	9	a) p :@Model @Scrambled, p\n reads Scrambled's n (9); the TYPE's layout would read k (4)
++order_a_root	../programs/order_a_root.lm2	-	9	the root twin of order_a_run
++order_b_run	../programs/order_b_run.lm2	Probe\run	9	b) xs :[2]@Model [@Model @Scrambled], xs[1]\n reads Scrambled's n (9)
++order_b_root	../programs/order_b_root.lm2	-	9	the root twin of order_b_run
++order_c_run	../programs/order_c_run.lm2	Probe\run	54	c) p\n := 5 lands in Scrambled: n = 5 and k = 4 give 5 * 10 + 4
++order_c_root	../programs/order_c_root.lm2	-	54	the root twin of order_c_run
++order_d1_run	../programs/order_d1_run.lm2	Probe\run	11	d) Bad has no n: p :@Model @Bad is a refusal in words by the book
++order_d2_run	../programs/order_d2_run.lm2	Probe\run	11	d) xs :[2]@Model [@Model @Bad], xs[1]\n: a refusal in words by the book

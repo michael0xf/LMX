@@ -1,0 +1,160 @@
+# prepare: program d091e5b44fca3ddd (prepare program d091e5b44fca3ddd kept (key 64367e676d35f446, built by the given tool); table 0 s)
+t_absent_places	PASS
+t_array_assign	PASS
+t_array_fill	PASS
+t_array_links_copy	PASS
+t_array_of_structures	PASS
+t_array_run_length_short	PASS
+t_arrays	PASS
+t_arrays_growth_pointer_m14	PASS
+t_atoms_in_graph	PASS
+t_base	PASS
+t_bigint_divide	PASS
+t_bigint_power	PASS
+t_block_defaults	PASS
+t_book_e105	PASS
+t_book_g023	PASS
+t_c4_unit_reader_refused	PASS
+t_c_call_compare_strstr	PASS
+t_c_call_printf_double	PASS
+t_c_call_strstr	PASS
+t_c_call_taken_returned	PASS
+t_c_type_result	FAIL exit 6, expected 0
+t_callback	PASS
+t_catalogue_text	PASS
+t_catch_before_call_control	PASS
+t_catch_nested_blocks_control	PASS
+t_child	PASS
+t_choose_uint_or_ulong	PASS
+t_collision_assertions	PREPARE case: the name ParserStreamCheck is declared at the root by the files parser_stream.lm2 t_parser_stream.lm2 , and the first line of the case names none of them: write # with: FILE; there, FILE one of 
+t_conditional	PASS
+t_context_chain_through	PASS
+t_context_missing_unused	PASS
+t_context_type_block	PASS
+t_control_calls_c23	PASS
+t_conversion_memory	PASS
+t_copy_merge_frame	PASS
+t_copy_path_stored	PASS
+t_decimal_add	PASS
+t_decimal_compare	PASS
+t_decimal_fold_quantum	PASS
+t_decimal_int_sign	PASS
+t_decimal_places	PASS
+t_decimal_signs	PASS
+t_decimal_type_keep	PASS
+t_deep_pointer	PASS
+t_dl_07_dyn_longer	PASS
+t_dl_12_2d_same	PASS
+t_doc_examples	PASS
+t_dot_call	PASS
+t_double_control	PASS
+t_each_forms	PASS
+t_endturn_deep	FAIL exit 124, expected 0
+t_enter_probe	PASS
+t_family_types_control	PASS
+t_fold_bases	PASS
+t_folded_field	PASS
+t_graph_tool_types	FAIL exit 6, expected 0
+t_group_elements	PASS
+t_group_pointer	PASS
+t_group_structure	PASS
+t_immutable_frame_copy	PASS
+t_in_08_2d_flat_six	PASS
+t_include_unreached	PASS
+t_int_pow	PASS
+t_interpreter_copy	PASS
+t_interpreter_fill	PASS
+t_interpreter_heads	PASS
+t_interpreter_lent	PASS
+t_interpreter_number	PASS
+t_interpreter_parent	FAIL exit 6, expected 0
+t_interpreter_random_s3	PASS
+t_interpreter_sizeof	PASS
+t_interpreter_stopped	FAIL exit 6, expected 0
+t_interpreter_turns_hold	PASS
+t_iterate_named	FAIL exit 6, expected 0
+t_keep_bare	FAIL exit 124, expected 0
+t_l1_emit_expr	PREPARE case: the name ParserStreamCheck is declared at the root by the files parser_stream.lm2 t_parser_stream.lm2 , and the first line of the case names none of them: write # with: FILE; there, FILE one of 
+t_l1_graph	PREPARE case: the name ParserStreamCheck is declared at the root by the files parser_stream.lm2 t_parser_stream.lm2 , and the first line of the case names none of them: write # with: FILE; there, FILE one of 
+t_l1_text	FAIL exit 139, expected 0
+t_layout_import	PASS
+t_left_out_unread	PASS
+t_linear_grouping	PASS
+t_lmx_places	PASS
+t_losses	PASS
+t_losses_return_local	FAIL exit 6, expected 0
+t_mail	FAIL exit 6, expected 0
+t_mail_admit_takes	PASS
+t_memory_returned	PASS
+t_name_identity	PASS
+t_names_index	PASS
+t_number_in_record	PASS
+t_omitted_under_shadow	PASS
+t_os_native_rows	PASS
+t_own_thread	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Service
+t_p0_right_tail	PREPARE case: the name ParserStreamCheck is declared at the root by the files parser_stream.lm2 t_parser_stream.lm2 , and the first line of the case names none of them: write # with: FILE; there, FILE one of 
+t_parser_parallel	FAIL exit 4, expected 0
+t_parser_stream	FAIL exit 4, expected 0
+t_path_through_root	PASS
+t_places	FAIL exit 4, expected 0
+t_platform_names	PASS
+t_point_numerals	PASS
+t_pointer_field	PASS
+t_pointer_part	PASS
+t_post_actual_fails	FAIL exit 7, expected 0
+t_post_catch_values	PASS
+t_post_graphs	PASS
+t_post_main_fails	FAIL exit 124, expected 0
+t_post_open_wait	PASS
+t_post_timeout	PASS
+t_power_check	PASS
+t_power_real	PASS
+t_refused_rows_d	PASS
+t_repair_graph	PASS
+t_returned_cell	PASS
+t_root_for_forms	PASS
+t_root_group_three	PASS
+t_root_int_write	PASS
+t_root_slot	PASS
+t_root_turns_three	FAIL exit 124, expected 0
+t_rows_interpreted	FAIL exit 6, expected 0
+t_running_endless	PASS
+t_shared_ref_3	PASS
+t_signature_inline	FAIL exit 4, expected 0
+t_sized_literals	PASS
+t_splice_check	PASS
+t_stack_left	PASS
+t_stale_interp	PASS
+t_struct_occurrence	PASS
+t_sys_thread	PASS
+t_test_data_group	PASS
+t_test_of_requirement	PASS
+t_thread_names	FAIL exit 4, expected 0
+t_throws_copy_operator	PASS
+t_throws_in_argument_control	PASS
+t_throws_in_sum_control	PASS
+t_throws_propagate_control	PASS
+t_throws_value_control	PASS
+t_throws_value_rethrow_control	PASS
+t_throws_value_shared_control	PASS
+t_throws_value_two_control	PASS
+t_translate_asked	PASS
+t_two_threads	PASS
+t_type_body_reads	PASS
+t_type_from_actual	PASS
+t_type_of_primitive	PASS
+t_type_word_names	PASS
+t_unread_default	PASS
+t_unset_locals_96	PASS
+t_valued_path_read	PASS
+t_walk_random_c1_branch_control	PASS
+t_walk_random_c2_negative_control	PASS
+t_walk_random_gen	FAIL exit 139, expected 0
+t_walk_random_s1_negative_control	PASS
+t_walk_random_s3	PASS
+t_walk_v3_hand9_negative_control	PASS
+t_walk_v3_p1_explicit_negative_control	PASS
+t_walk_v3_s1	PASS
+t_walk_v3_s3	PASS
+t_writer_marks	PREPARE case: the name ParserStreamCheck is declared at the root by the files parser_stream.lm2 t_parser_stream.lm2 , and the first line of the case names none of them: write # with: FILE; there, FILE one of 
+t_zero_last_value	PASS

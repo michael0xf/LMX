@@ -1,0 +1,9 @@
+# prepare: program 82de2f8f482add66 (prepare program 82de2f8f482add66 kept (key dbc816af44a3950d, built by the given tool); table 0 s)
+ord_comp_above_root	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA S
+ord_comp_above_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA S
+ord_comp_below_root	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA S
+ord_comp_below_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA S
+ord_letter_above_comp	FAIL exit 126, expected ?
+ord_letter_above_const	FAIL exit 55, expected ?
+ord_letter_below_comp	FAIL exit 126, expected ?
+ord_letter_below_const	FAIL exit 55, expected ?

@@ -1,0 +1,20 @@
+# T1: programs that touch the kernel, translated without components both ways by one tool (the T1 judge's: LMX_NOAPART keeps the old way); exit, C, text and the
+# refusal lines compared
+T=/tmp/k3-fifth-t1n; G=/tmp/k3-fifth-t1ng/b/3; W=/tmp/k3-fifth-peq2; rm -rf $W; mkdir -p $W; ulimit -s 524288
+P=$T/lmx-dev/kernel-3/programs
+{ grep -lE '\b(Printer|Names|Types|Arena|Thread|Platform|Memory|Records|Calls|Graph|Builder|Stub|Clock|Exchange|Message|Schedule|Interpreter|Walk|Unit|Static|Literal|Arrays|Ownership|Modifiers|Reader|Document|Splice|Recipe|Catalogue)\\' $P/*.lm2
+  grep -lE '\bsys\.' $P/*.lm2 | awk 'NR % 4 == 1'; } | sort -u > $W/list
+echo "programs: $(wc -l < $W/list)"
+one() {
+  f=$1; n=$(basename $f .lm2); d=$2/$n; mkdir -p $d/new $d/old; cp $f $d/program.lm2; printf 'recipe:\n    product: "lmx.c"\n    checks:\n' > $d/recipe.lm2
+  ( cd $d/new && timeout 300 $3/lmx ../recipe.lm2 .. ../program.lm2 . > run.txt 2>&1; echo $? > code )
+  ( cd $d/old && LMX_NOAPART=1 timeout 300 $3/lmx ../recipe.lm2 .. ../program.lm2 . > run.txt 2>&1; echo $? > code )
+  why=""
+  cmp -s $d/new/code $d/old/code || why="$why exit $(cat $d/old/code)->$(cat $d/new/code)"
+  for x in lmx.c lmx.lmx; do if [ -f $d/old/$x ] || [ -f $d/new/$x ]; then cmp -s $d/old/$x $d/new/$x || why="$why $x"; fi; done
+  diff <(grep -a -v "^T1JUDGE\|^tool: text:" $d/old/run.txt) <(grep -a -v "^T1JUDGE\|^tool: text:" $d/new/run.txt) > /dev/null || why="$why words"
+  if [ -z "$why" ]; then echo "SAME $n"; else echo "DIFFERS $n:$why"; fi
+}
+export -f one
+xargs -a $W/list -P 4 -I{} bash -c 'one "$@"' _ {} $W $G > $W/out
+echo "same: $(grep -c ^SAME $W/out), differs: $(grep -c ^DIFFERS $W/out)"; grep ^DIFFERS $W/out | head -30

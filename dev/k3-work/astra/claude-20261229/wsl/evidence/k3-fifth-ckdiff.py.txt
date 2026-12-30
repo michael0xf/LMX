@@ -1,0 +1,29 @@
+import re, collections
+def load(p):
+    return open(p, encoding='utf-8', errors='replace').read().split('\n')[2:]
+a, b = load('/tmp/k3-fifth-v233g/b/3/lmx.c'), load('/tmp/k3-fifth-ckg/b/3/lmx.c')
+names = lambda x: re.sub(r'"(Builder|CellKinds)\\\\(cells|list_place_to_int|arena_word_to_int)[^"]*"', '"MOVED"', re.sub(r'\b(l|lm)_(Builder|CellKinds)_(cells|list_place_to_int|arena_word_to_int)\w*', 'MOVED', x))
+nums = lambda x: re.sub(r'\b\d+U?\b', 'N', x)
+def diff(f):
+    x, y = collections.Counter(f(l) for l in a), collections.Counter(f(l) for l in b)
+    return x - y, y - x
+g, n = diff(names)
+print('names put aside: %d and %d lines' % (sum(g.values()), sum(n.values())))
+g2, n2 = diff(lambda l: nums(names(l)))
+print('names and numbers put aside: %d and %d lines' % (sum(g2.values()), sum(n2.values())))
+for l, c in list(g2.items())[:4]: print(' -', c, l[:300])
+for l, c in list(n2.items())[:4]: print(' +', c, l[:300])
+# which numbers differ, for the lines that differ only by numbers
+pairs = collections.Counter()
+import difflib
+ga = [names(l) for l in g.elements()]
+nb = [names(l) for l in n.elements()]
+key = collections.defaultdict(list)
+for l in nb: key[nums(l)].append(l)
+for l in ga:
+    k = nums(l)
+    if key[k]:
+        m = key[k].pop()
+        for u, v in zip(re.findall(r'\b\d+U?\b', l), re.findall(r'\b\d+U?\b', m)):
+            if u != v: pairs[(u, v)] += 1
+print('numbers that changed:', ', '.join('%s>%s x%d' % (u, v, c) for (u, v), c in pairs.most_common(12)))

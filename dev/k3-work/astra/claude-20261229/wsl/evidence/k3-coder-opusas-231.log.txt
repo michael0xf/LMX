@@ -1,0 +1,20 @@
+=== prepare: program bc4665a48a7e1a3e (prepare program bc4665a48a7e1a3e kept (key dc37fea8bd9b3f30, built by the given tool); table 0 s)
+=== the acceptance by the tool: /home/mtk/k3-tool/lmx (741d87759ece15f8…); the sources: /tmp/k3-tree-opus-jg6/lmx-dev/kernel-3 (105 files of the kernel); 10 cases; 5 at once
+as_bare                    | FAIL exit 77, expected 99
+as_bare_letter             | FAIL exit 77, expected 99
+as_ptr                     | FAIL exit 51, expected 75
+as_ptr_letter              | FAIL exit 126, expected 75
+as_ptr_store               | FAIL exit 1, expected 5
+as_ptr_store_letter        | FAIL exit 126, expected 5
+as_same                    | REFUSED the tool's exit 15: an operation whose operands only a conversion joins \
+as_same_letter             | PASS
+as_two                     | REFUSED the tool's exit 15: an operation whose operands only a conversion joins \
+as_two_letter              | PASS
+--- what the tool refused, every first line once with its count:
+      2 the tool's exit 15: an operation whose operands only a conversion joins \
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 10 other rows 7.2 s
+=== 2 of 10 PASS; 6 ran with another exit; 0 not built by TinyCC; 2 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 5 start whole, 3 start compact (8 products)
+refusals told by the number alone: 0

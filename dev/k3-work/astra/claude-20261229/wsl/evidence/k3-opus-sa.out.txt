@@ -1,0 +1,4 @@
+Tree and table ready in /tmp/k3-opus-sa-work
+start_asking.lm2 differ
+interpreter.lm2 differ;interpreter_debug.lm2 differ;walk.lm2 differ;
+SA-DONE

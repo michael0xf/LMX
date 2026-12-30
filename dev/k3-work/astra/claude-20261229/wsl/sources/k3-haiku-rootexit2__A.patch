@@ -1,0 +1,291 @@
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index add4b1b07294968f3e65c516f89b78705ad27ceb..32d5bfe71d449e50769933fcdd8bb6f016eeabf0 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -196,8 +196,8 @@ immutable:
+             run:
+                 # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
+                 # here and nowhere before
+-                # Settling a child can call Exchange by address. Its entry reads the current Thread's program graph.
+-                # Keep the root current until its children have settled, then leave before releasing its arena.
++                # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
++                # arena is gone
+                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
+                 if: arena != 0
+@@ -206,16 +206,14 @@ immutable:
+                     if: arena\exchange != 0
+                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                         turned(thread, 2)
++                Thread\item_to_int\leave(thread)
+                 if: arena = 0
+-                    Thread\item_to_int\leave(thread)
+                     return: result
+                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                 # the Threads the root still holds are stopped and settled before the arenas they stand in go
+                 if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0
+-                    Thread\item_to_int\leave(thread)
+                     Platform\text\line("the program ends with a Thread of its own still at work: its memory is not given back")
+                     return: result
+-                Thread\item_to_int\leave(thread)
+                 Ownership\arena\release(arena)
+                 if: canonical != 0
+                     Ownership\arena\release(canonical)
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6f18346f7a87a118a77c5e96f5b34810c5e1dc74..06548461f0f6f73f57bcbcda7a9bfcbb097e9b81 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -39759,11 +39759,6 @@ immutable:
+                     state\wanted := kept_wanted
+                     state\found := kept_found
+                     return: named
+-                # `@X\…` begins at the address of a place of the graph, not at a place that holds a reference
+-                if: Printer\arena_place\field(arena operands) = Printer\field\frame
+-                    head :@KernelLmx Names\arena_slot\lookup(arena operands)
+-                    if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
+-                        return: 0
+                 cell :@WalkType Walk\state_to_ref_type\cell(state)
+                 if: cell = 0
+                     return: 0
+diff --git a/lmx-dev/kernel-3/tests/root_ends_before_children.lm2 b/lmx-dev/kernel-3/tests/root_ends_before_children.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb32904ebcd43a7b7917fcdfd9bf81c7ba3e6cac
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/root_ends_before_children.lm2
+@@ -0,0 +1,152 @@
++include: "<stddef.h>"
++include: "<stdio.h>"
++
++# post_node.lm2 (coder, 27 December 2026): `answer:` under sys.translate. The translated Structure stands in no tree of the Thread, so the ask keeps the node of the answer's method by its address,
++# and the collector takes that node for a root while the ask stands. A node that nothing keeps is the control: the walk does not reach it
++PostNode:
++    import: @layout
++    seen:
++        arena :@KernelArena
++        value :@
++        return: int
++        by_the_walk:
++            scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
++            none :@ 0
++            state :@KernelLmx Collection\arena_handed_count_scratch\reach(arena @none 0U scratch)
++            if: state = 0
++                return: -1
++            context :@CollectionFields (cast: (@CollectionFields) state\storage)
++            held :int Collection\set_value\contains((cast: (@KernelSet) (context\visited)@) value)
++            Ownership\arena\release(scratch)
++            return: held
++    carried:
++        text :@KernelLmx
++        word :@char
++        return: int
++        inside:
++            size_t: long := Memory\text\measure(word), at := 0U
++            while: at + long <= length(text)
++                if: Memory\left_right_count\compare((cast: (@char) text\storage) + at word long) = 0
++                    return: 1
++                at := at + 1U
++            return: 0
++    ---
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        source :@char "Calc:\n    return: int\n    seven:\n        return: 7\nTake:\n    value :int\n    got :int 0\n    add:\n        Take\\got += value\nProbe:\n    return: int\n    run:\n        me :@ Thread.ref_lmx\\current()\n        post:\n            ask:\n                me\\Calc\\seven()\n            answer:\n                Take\\add\n        return: 0\nProbe\\run()\n"
++        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
++        graph :@KernelLmx sys.fromLmx(arena text)
++        if: graph = 0
++            return: 1
++        made :@KernelLmx sys.translate(graph)
++        if: made = 0
++            return: 2
++        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
++        if: length(answer\errors) != 0U
++            errors :@@ (cast: (@@) answer\errors\storage)
++            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
++            if: first\rule != 0
++                c.fwrite((cast: (@char) first\rule\storage) 1U length(first\rule) c.stdout)
++                c.puts("")
++            return: 3
++        if: answer\l1 = 0 || PostNode\carried\inside(answer\l1 "ask_node") = 0
++            return: 4
++        node :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
++        loose :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
++        wait :@ExchangeWait Exchange\post_wait\begun()
++        ask :@ExchangeAsk Exchange\post_names_actuals\formed(0U 0U)
++        if: node = 0 || loose = 0 || wait = 0 || ask = 0
++            return: 5
++        if: Exchange\ask_node\kept(ask node) != 0 || Exchange\wait_ask\answer(wait ask) != 0
++            return: 6
++        if: PostNode\seen\by_the_walk(arena (cast: (@) node)) != 1
++            return: 7
++        if: PostNode\seen\by_the_walk(arena (cast: (@) loose)) != 0
++            return: 8
++        arena\waits := (cast: (@) wait\next)
++        Exchange\wait_to_int\released(wait)
++        return: 0
++end: PostNode
++
++# WHAT A LETTER CARRIES BESIDE NUMBERS (html/LMX_semantics 15.5: a Message owns an isolated graph; 15.8): a text as written goes by a copy, by its place or by its name; a Thread goes by its address, which is that of the asker itself;
++# and `undelivered:` gets both as they were formed. Arrays and Structures wait for the interpreter's places
++ValueTaker:
++    first:
++        name :@char
++        more :int
++        return: int
++        of:
++            return: name@ + more
++    same:
++        one :@
++        other :@
++        return: int
++        as:
++            return: one = other
++ValueSeen:
++    sum :int 0
++    calls :int 0
++    lost :int 0
++    take:
++        value :int
++        accept:
++            ValueSeen\sum := ValueSeen\sum * 1000 + value
++            ValueSeen\calls := ValueSeen\calls + 1
++    why:
++        asked :@
++        name :@char
++        who :@
++        told:
++            if: asked = who
++                ValueSeen\lost := name@
++PostValues:
++    import: @layout
++    turns :int 0
++    return: int
++    turn:
++        PostValues\turns := PostValues\turns + 1
++        if: PostValues\turns > 2000
++            return: 9
++        if: PostValues\turns = 1
++            worker :@KernelLmx sys.thread(@ValueTaker)
++            post:
++                ask:
++                    worker\first\of("abc", 10)
++                answer:
++                    ValueSeen\take\accept
++            post:
++                ask:
++                    worker\first\of(more := 20, name := "")
++                answer:
++                    ValueSeen\take\accept
++            post:
++                ask:
++                    worker\same\as(worker, worker)
++                answer:
++                    ValueSeen\take\accept
++            post:
++                ask:
++                    worker\first\nobody("xyz", worker)
++                undelivered:
++                    asked :@
++                    name :@char
++                    who :@
++                    ValueSeen\why\told(asked, name, who)
++        if: ValueSeen\calls < 3 || ValueSeen\lost = 0
++            sys.endturn()
++        # 'a' + 10 = 107; the empty text, its NUL + 20 = 20; 1; and 'x' = 120
++        if: ValueSeen\sum != 107020001
++            return: 2
++        if: ValueSeen\lost != 120
++            return: 3
++        return: 0
++end: PostValues
++
++RootEndsBeforeChildren:
++    flag :int 0
++    return: int
++    run:
++        if: RootEndsBeforeChildren\flag = 1
++            return: PostNode\run()
++        return: PostValues\turn()
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+deleted file mode 100755
+index 7ea36ed6224118e92c4430ec10ed9fe0aa88e2fb..0000000000000000000000000000000000000000
+--- a/tools/layout_src.sh
++++ /dev/null
+@@ -1,56 +0,0 @@
+-#!/bin/sh
+-# The kernel laid out by component (dev/k3-actors/fable/FILE-TO-COMPONENT-20261221.md, with the lead's decisions: memory in arena,
+-# platform in cdoor, clock in thread, sys in translator, graph_put and graph_tool in graph): from the flat folder, never a moved
+-# tree. The files still change every hour; the move itself is one commit of the lead at the end.
+-#   sh layout_src.sh <the flat lmx-dev/kernel-3> <the out folder, not there yet>
+-# The out folder: kernel/<component>/*.lm2, tool/ (recipe.lm2 and tool-program.lm2), tests/ (a copy). The code of the tool and the reader
+-# of the recipe's fields are the last folder of the kernel, kernel/tool/, as they lie among the kernel's files in the flat folder; tool/
+-# holds the recipe and the program, whose root is one line. (Till 24 December their files were joined into the program file; a program
+-# names the kernel by the dot only since 13b95c3a3, and they are kernel code.) The build is: <tool> <out>/tool/recipe.lm2 <out>/kernel <out>/tool/tool-program.lm2 <product>.
+-# Exit: 0 laid out; 1 the flat folder and the table do not agree (a file unlisted or a listed file missing: each said); 2 a wrong call.
+-set -u
+-FLAT=${1:-}
+-OUT=${2:-}
+-[ -d "$FLAT/kernel" ] && [ -f "$FLAT/tool-program.lm2" ] && [ -n "$OUT" ] || { echo "usage: sh layout_src.sh <the flat kernel-3> <the out folder>" >&2; exit 2; }
+-[ -e "$OUT" ] && { echo "the out folder is there already: $OUT" >&2; exit 2; }
+-
+-# the components in the order of the recipe line, each with its files
+-COMPONENTS="arena types records names parser graph expression binding translator interpreter l1 cdoor thread tool"
+-files_of() {
+-    case "$1" in
+-        arena) echo "arena checkpoint ownership tables memory" ;;
+-        types) echo "types common_table conversion_index conversion_table" ;;
+-        records) echo "records runtime_records arrays row_table" ;;
+-        names) echo "names" ;;
+-        parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+-        expression) echo "operations operand static" ;;
+-        binding) echo "modifiers" ;;
+-        interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;
+-        translator) echo "walk walk_text translator native_thunks unit unit_check unit_declarations unit_text calls lower_text target sys catalogue" ;;
+-        l1) echo "l1_cname l1_emit_decl l1_emit_expr l1_emit_fn l1_emit_header l1_emit_stmt l1_headers l1_path l1_platform l1_state l1_text l1_unit splice" ;;
+-        cdoor) echo "cdoor cdoor_records atomic_doors l1_receivers layout thread_tls callback platform" ;;
+-        thread) echo "message thread thread_mail control post deliver exchange schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;
+-        tool) echo "recipe tool" ;;
+-    esac
+-}
+-
+-# the table against the folder: every file listed once, every listed file there
+-listed=$( for c in $COMPONENTS; do files_of "$c"; done | tr ' ' '\n' | grep . | LC_ALL=C sort )
+-there=$(ls "$FLAT/kernel" | grep '\.lm2$' | sed 's/\.lm2$//' | LC_ALL=C sort)
+-bad=0
+-for f in $(printf '%s\n' "$listed" | uniq -d); do echo "listed twice: $f"; bad=1; done
+-for f in $there; do printf '%s\n' "$listed" | grep -qx "$f" || { echo "in the folder, in no component: $f.lm2"; bad=1; }; done
+-for f in $(printf '%s\n' "$listed" | uniq); do printf '%s\n' "$there" | grep -qx "$f" || { echo "listed, not in the folder: $f.lm2"; bad=1; }; done
+-[ "$bad" = 0 ] || exit 1
+-
+-mkdir -p "$OUT/kernel" "$OUT/tool" || exit 2
+-for c in $COMPONENTS; do
+-    mkdir "$OUT/kernel/$c" || exit 2
+-    for f in $(files_of "$c"); do cp "$FLAT/kernel/$f.lm2" "$OUT/kernel/$c/" || exit 2; done
+-done
+-cp "$FLAT/tool-program.lm2" "$OUT/tool/tool-program.lm2" || exit 2
+-sed "s/^\([[:space:]]*components:\).*/\1 $COMPONENTS/" "$FLAT/recipe.lm2" > "$OUT/tool/recipe.lm2" || exit 2
+-grep -q "components: $COMPONENTS" "$OUT/tool/recipe.lm2" || { echo "the recipe has no components line" >&2; exit 2; }
+-[ -d "$FLAT/tests" ] && { cp -r "$FLAT/tests" "$OUT/tests" || exit 2; }
+-echo "laid out: $(ls "$OUT"/kernel/*/*.lm2 | wc -l) files of the kernel in $(echo $COMPONENTS | wc -w) components, the tool in tool/; recipe: components: $COMPONENTS"
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 64d7f359da94774f4e7c48a11721aecb0328d868..22f81e92ec85baf794921bbf5d04101fc4dd6121 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3668,7 +3668,7 @@ assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a
+ instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
+ admit_c1_flat	../programs/admit_c1_flat.lm2	Probe\run	1	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
+ admit_c1_flat_letter	../programs/admit_c1_flat_letter.lm2	-	1	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
+-admit_c1_bad_flat	../programs/admit_c1_bad_flat.lm2	Probe\run	refused:11	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
++admit_c1_bad_flat	../programs/admit_c1_bad_flat.lm2	Probe\run	refused:15	admit: p pointer, p := @Other (a pointer to a compatible group) (flat)
+ admit_c1_bad_flat_letter	../programs/admit_c1_bad_flat_letter.lm2	-	126	admit, the letter road: p pointer, p := @Other (a pointer to a compatible group) (flat)
+ admit_c2_flat	../programs/admit_c2_flat.lm2	Probe\run	1	admit: array of pointers from a list with @Other (flat)
+ admit_c2_flat_letter	../programs/admit_c2_flat_letter.lm2	-	1	admit, the letter road: array of pointers from a list with @Other (flat)
+@@ -3696,7 +3696,7 @@ admit_c2_bad_nested	../programs/admit_c2_bad_nested.lm2	Probe\run	refused:15	adm
+ admit_c2_bad_nested_letter	../programs/admit_c2_bad_nested_letter.lm2	-	126	admit, the letter road: array of pointers from a list with @Other (nested)
+ admit_c3_nested	../programs/admit_c3_nested.lm2	Probe\run	1	admit: pointer declared with the initial value @Other (nested)
+ admit_c3_nested_letter	../programs/admit_c3_nested_letter.lm2	-	1	admit, the letter road: pointer declared with the initial value @Other (nested)
+-admit_c3_bad_nested	../programs/admit_c3_bad_nested.lm2	Probe\run	refused:15	admit: pointer declared with the initial value @Other (nested)
++admit_c3_bad_nested	../programs/admit_c3_bad_nested.lm2	Probe\run	refused:11	admit: pointer declared with the initial value @Other (nested)
+ admit_c3_bad_nested_letter	../programs/admit_c3_bad_nested_letter.lm2	-	126	admit, the letter road: pointer declared with the initial value @Other (nested)
+ admit_c4_nested	../programs/admit_c4_nested.lm2	Probe\run	1	admit: element of an array of pointers assigned @Other (nested)
+ admit_c4_nested_letter	../programs/admit_c4_nested_letter.lm2	-	1	admit, the letter road: element of an array of pointers assigned @Other (nested)

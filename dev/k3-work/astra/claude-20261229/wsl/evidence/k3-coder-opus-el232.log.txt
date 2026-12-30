@@ -1,0 +1,15 @@
+=== prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+=== the acceptance by the tool: /home/mtk/k3-tool/lmx (62ff1cbf7977b0f5…); the sources: /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3 (105 files of the kernel); 3 cases; 3 at once
+bare_type                  | PASS
+element_row_deep           | REFUSED the tool's exit 15: an operation whose operands only a conversion joins +=
+element_row_pointer        | REFUSED the tool's exit 15: a method behind a pointer to its Structure that is named and not called 2
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: an operation whose operands only a conversion joins +=
+      1 the tool's exit 15: a method behind a pointer to its Structure that is named and not called 2
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 3 other rows 3.6 s
+=== 1 of 3 PASS; 0 ran with another exit; 0 not built by TinyCC; 2 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 0 start compact (0 products)
+=== starts of the rows: 0 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

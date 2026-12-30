@@ -1,0 +1,27 @@
+# the product of the red row, with a print of the arena's first chunk before and after each interpreted text of the check
+T=/tmp/k3-fifth-t1f; G=/tmp/k3-fifth-t1fg/b/3; O=/tmp/k3-coder-fifth-e6; rm -rf $O
+LMX_KEEP=1 LMX_CASE_WAY=short timeout 600 bash $T/tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/lmx $O --jobs 1 interpreter_records > $O.log 2>&1
+cut -c1-120 $O/*/result.tsv
+P=$O/interpreter_records/product; ls $P | tr '\n' ' '; echo
+python3 -I - $P/lmx.c <<'PY' || exit 2
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+m = None
+for m in re.finditer(r'\n(?:static )?int (l_InterpreterRecords_text_first_second_expected_gives_[0-9a-f]{16})\([^;\n]*\)\n\{\n', s):
+    break
+assert m, 'no gives'
+end = s.index('\n}\n', m.end())
+body = s[m.end():end]
+a = re.search(r'l_L1Graph_arena_bytes_count_refusal_read_[0-9a-f]{16}\(arena', body)
+assert a, 'no read'
+i = body.rfind('\n', 0, a.start())
+body = body[:i] + '\n    void * lm_first0 = arena->first; size_t lm_cap0 = ((size_t *)0 == 0) ? arena->first->capacity : 0;' + body[i:]
+body = re.sub(r'\n(\s*)return ([^;\n]+);', lambda r: '\n%s{ int lm_r = (%s); fprintf(stderr, "GIVES r=%%d first %%p->%%p capacity %%zu->%%zu expected %%llu\\n", lm_r, lm_first0, (void *)arena->first, lm_cap0, arena->first->capacity, (unsigned long long)expected); return lm_r; }' % (r.group(1), r.group(2)) if 'lm_first0' in body else r.group(0), body)
+body = body[:body.index('lm_first0')].replace('fprintf(stderr, "GIVES', '(void)0; (void)("GIVES') + body[body.index('lm_first0'):] if False else body
+s = '#include <stdio.h>\n' + s[:m.end()] + body + s[end:]
+open(p, 'w').write(s)
+print('patched')
+PY
+cd $P; . $T/tools/lmx_dev/target_row.sh; lmx_target lmx.build /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 2>/dev/null
+gcc -O0 -g -w $CFLAGS -o lm_dbg lmx.c $LMX_CSOURCES $LIBS 2>&1 | head -3; ls | grep -v lm_dbg | grep "lmx$\|\.lmx$" | tr '\n' ' '; echo
+B=$(ls *.lmx | head -1); cp $B lm_dbg.lmx; ulimit -s 524288; timeout 120 ./lm_dbg > run.out 2> run.err; echo "exit $?"; grep -a "^GIVES" run.err | head -12

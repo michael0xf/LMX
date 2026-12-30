@@ -1,0 +1,8 @@
+ok the look goes down the chain of tables, each Array read as it is now, and a growth of its own refreshes the words: layout, arena, names, row_table
+apply_all.py: applied sonnet/emit/apply_s1.py, fifth/texts/apply_texts.py, fifth/name-table/apply_cachefix.py
+generations: status 0 00:18 GENERATIONS EQUAL
+start: Command exited with non-zero status 2;5.39 0.37 5.76 116128;Command exited with non-zero status 2;5.14 0.40 5.55 116032;Command exited with non-zero status 2;5.05 0.33 5.39 116456;Command exited with non-zero status 2;5.61 0.37 5.99 116004;Command exited with non-zero status 2;5.50 0.42 5.93 116460;
+rows: 596
+status 1 00:58
+post_named	FAIL exit 9, expected 0
+=== 595 of 596 PASS; 1 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

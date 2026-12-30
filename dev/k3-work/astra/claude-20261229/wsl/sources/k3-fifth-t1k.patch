@@ -1,0 +1,3522 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index 79883fca71b05fa57045694b095836fb35a75639..555a010f2f55cfb1830d674a5301a629c9b38e77 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -49,6 +49,7 @@ immutable:
+                 arena\packages_found := 0
+                 arena\waiting_cells := 0
+                 arena\waiting_lost := 0
++                arena\waiting_arena := 0
+                 arena\collections := 0U
+                 arena\aimed_left := 0
+                 arena\aimed_again := 0
+@@ -60,6 +61,9 @@ immutable:
+                 arena\journal := 0
+                 arena\shadow := 0
+                 arena\shadow_of := 0
++                arena\behind_root := 0
++                arena\owing_held := 0
++                arena\owing_from := 0U
+                 arena\names_slots := 0
+                 arena\names_mask := 0U
+                 arena\names_behind := 0
+@@ -69,14 +73,23 @@ immutable:
+         # beyond its live data a process keeps one chunk an arena, and what is freed does not stay with it)
+         chunks:
+             system :size_t 65536U
++            # the room left empty before and after the bytes of a chunk, inside what the system gives: the address one past a chunk, and the one where its bytes
++            # begin, are no other block's (a value is asked by the word before its address, so without it the arena claims the block that lies right after the chunk)
++            spare :size_t 16U
+         ---
+         chunk_bytes:
+             capacity :size_t
+             return: @byte
+             take:
+-                if: capacity >= Arena\chunks\system
+-                    return: (cast: (@byte) Platform\pages_bytes\take(capacity))
+-                return: Memory\bytes\allocate(capacity)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                made :@byte 0
++                if: asked >= Arena\chunks\system
++                    made := (cast: (@byte) Platform\pages_bytes\take(asked))
++                else:
++                    made := Memory\bytes\allocate(asked)
++                if: made = 0
++                    return: 0
++                return: made + Arena\chunks\spare
+         ---
+         chunk_bytes_capacity:
+             bytes :@byte
+@@ -85,9 +98,11 @@ immutable:
+             give:
+                 if: bytes = 0
+                     return: 0
+-                if: capacity >= Arena\chunks\system
+-                    return: Platform\pages_address_bytes\give((cast: (@) bytes) capacity)
+-                Memory\address\free(bytes)
++                asked :size_t capacity + 2U * Arena\chunks\spare
++                taken :@byte bytes - Arena\chunks\spare
++                if: asked >= Arena\chunks\system
++                    return: Platform\pages_address_bytes\give((cast: (@) taken) asked)
++                Memory\address\free(taken)
+                 return: 0
+         ---
+         arena_count_alignment:
+@@ -145,8 +160,9 @@ immutable:
+                 if: large != 0
+                     capacity := count + extra
+                 else:
+-                    if: (arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system
+-                        capacity := Arena\chunks\system
++                    # the system is asked for a chunk of exactly its own size: the two spare rooms stand inside it
++                    if: capacity = Arena\chunks\system || ((arena\first != 0 || arena\eternal_first != 0) && capacity < Arena\chunks\system)
++                        capacity := Arena\chunks\system - 2U * Arena\chunks\spare
+                 if: capacity < count + extra
+                     capacity := count + extra
+                 chunk :@KernelChunk
+@@ -247,6 +263,9 @@ immutable:
+                     return: 1
+                 if: release_attached() != 0
+                     return: 1
++                if: arena\waiting_arena != 0
++                    Arena\arena\release(arena\waiting_arena)
++                    arena\waiting_arena := 0
+                 @KernelChunk: chunk sealed
+                 chunk := Memory\cell\acquire(@(arena\first))
+                 sealed := Memory\cell\acquire(@(arena\eternal_first))
+diff --git a/lmx-dev/kernel-3/kernel/arrays.lm2 b/lmx-dev/kernel-3/kernel/arrays.lm2
+index f55d5b5309e27cd96ba01d8063cc2197e65cf915..bbae76d5cf66775132d174a3ab49feebcb937540 100644
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2
+@@ -169,7 +169,7 @@ immutable:
+             arena :@KernelArena
+             description :@KernelLmx
+             return: int
+-            # 1 where the element TYPE is a Model with no pointer level (`[]Model`): the storage holds the addresses of the Array's OWN instances, whose parent is the Array
++            # 1 where the element TYPE is a Model with no pointer level (`[]Model`): the storage holds the addresses of its instances
+             owns:
+                 if: description = 0
+                     return: 0
+@@ -456,15 +456,7 @@ immutable:
+                     slots :@@ (cast: (@@) item\storage)
+                     at :size_t filled
+                     while: at < count
+-                        one :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena model item)
+-                        if: one = 0
+-                            return: 1
+-                        slots[at] := one
+-                        at += 1U
+-                    at := filled
+-                    while: at < count
+-                        if: Arrays\arena_instance_to_int\named(arena model (cast: (@KernelLmx) slots[at])) != 0
+-                            return: 1
++                        slots[at] := (cast: (@) Arrays\merged_source_to_ref_lmx\made(model))
+                         at += 1U
+                     return: 0
+                 stored :@KernelLmx Arrays\arena_description\stored(arena description)
+@@ -640,7 +632,7 @@ immutable:
+                     return: 0
+                 return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+         ---
+-        # `[]Model`: every element is an instance of the Array's own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
++        # `[]Model`: every element is a new instance, what `merge(@Model, ())` gives and nothing else (14.3.3), with the parent merge gives it: the Array is not its parent. The storage holds the
+         # addresses of the instances, and the element TYPE of the description is the Model with no pointer level
+         structure_instances_axes_count_to_ref_lmx:
+             structure :@KernelLmx
+@@ -657,64 +649,56 @@ immutable:
+                 elements :@@ (cast: (@@) made\storage)
+                 at :size_t 0U
+                 while: at < count
+-                    instance :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena structure made)
+-                    if: instance = 0
+-                        return: 0
+-                    elements[at] := instance
+-                    at := at + 1U
+-                at := 0U
+-                while: at < count
+-                    if: Arrays\arena_instance_to_int\named(arena structure (cast: (@KernelLmx) elements[at])) != 0
+-                        return: 0
++                    elements[at] := (cast: (@) Arrays\merged_source_to_ref_lmx\made(structure))
+                     at := at + 1U
+                 return: made
+         ---
+-        # one instance of its own of the Model, its parent owner, its places copied with their values and their names: the declaration of an Array of instances and its growth make
+-        # their elements by this one method
+-        instance_owner_to_ref_lmx:
++        arena_field_to_int:
+             arena :@KernelArena
+-            structure :@KernelLmx
+-            owner :@KernelLmx
+-            return: @KernelLmx
+-            bare:
+-                if: arena = 0 || structure = 0 || owner = 0
+-                    return: 0
+-                fields :@@ (cast: (@@) structure\storage)
+-                instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) owner length(structure))
+-                if: instance = 0
++            value :@byte
++            # the place of the field, whose name the words say; 0 where nothing asks for them
++            slot :@@
++            return: int
++            # what a field holds: 1 a Structure of data, 2 an Array, 3 a method or another piece of code, which no assignment of fields writes, 0 a record of a value
++            nested:
++                kind :@KernelLmx Records\value\type_of(value)
++                size_t: product := 0U, unknown := 0U
++                if: Arrays\arena_description_product_unknown\read(arena kind @product @unknown) = 0
++                    return: 2
++                if: kind != Types\arena_to_ref_lmx\structure(arena)
+                     return: 0
+-                instance\length := length(structure)
+-                into :@@ (cast: (@@) instance\storage)
++                if: Arrays\arena_field_to_int\code(arena value 0) != 0
++                    return: 3
++                return: 1
++            # what no assignment of a Structure writes yet stops the program by words, before its header would be copied and its storage shared
++            unwritten:
++                kind :int Arrays\arena_field_to_int\nested(arena value slot)
++                if: kind = 1 || kind = 2
++                    name :@KernelLmx Names\arena_slot\lookup(arena slot)
++                    if: kind = 1
++                        c.fputs("lmx: a nested Structure in an assignment of a Structure is not written yet" c.stderr)
++                    else:
++                        c.fputs("lmx: an Array in an assignment of a Structure is not written yet" c.stderr)
++                    if: name != 0 && Printer\arena_name\composite(arena name) = 0
++                        c.fprintf(c.stderr ": %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
++                    Platform\text\abort("\n")
++                return: kind
++            # 1 where a word stands in the Structure, or a `return:`: data holds records, Arrays and Structures of data alone
++            code:
++                node :@KernelLmx (cast: (@KernelLmx) value)
++                fields :@@ (cast: (@@) node\storage)
+                 index :size_t 0U
+-                while: index < length(structure)
++                while: index < length(node)
+                     child :@byte (cast: (@byte) fields[index])
+-                    if: child = 0
+-                        into[index] := 0
+-                    else:
++                    if: child != 0
+                         kind :@KernelLmx Records\value\type_of(child)
+-                        if: Types\item\bytes(kind) = 0U
+-                            into[index] := Records\arena_description\fresh(arena kind)
+-                        else:
+-                            into[index] := Records\arena_description_source\write(arena kind child)
+-                        if: into[index] = 0
+-                            return: 0
+-                    index := index + 1U
+-                return: instance
+-        ---
+-        # the names of the places of an instance that `bare` made, taken from the Model cell by cell. 0, or 1 where memory is short
+-        arena_instance_to_int:
+-            arena :@KernelArena
+-            structure :@KernelLmx
+-            instance :@KernelLmx
+-            return: int
+-            named:
+-                fields :@@ (cast: (@@) structure\storage)
+-                into :@@ (cast: (@@) instance\storage)
+-                index :size_t 0U
+-                while: index < length(structure)
+-                    name :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+-                    if: name != 0 && Names\arena_slot_record\bind(arena @into[index] name) != 0
+-                        return: 1
++                        if: kind = Types\arena_to_ref_lmx\name(arena)
++                            return: 1
++                        name :@KernelLmx Names\arena_slot\lookup(arena fields + index)
++                        if: name != 0 && length(name) = 6U && Memory\left_right_count\compare(name\storage "return" 6U) = 0
++                            return: 1
++                        if: kind = Types\arena_to_ref_lmx\structure(arena) && Arrays\arena_field_to_int\code(arena child 0) != 0
++                            return: 1
+                     index := index + 1U
+                 return: 0
+         ---
+@@ -734,7 +718,7 @@ immutable:
+                 while: index < length(destination) && index < length(source)
+                     target :@byte (cast: (@byte) into[index])
+                     held :@byte (cast: (@byte) from[index])
+-                    if: target != 0 && held != 0
++                    if: target != 0 && held != 0 && target != held && Arrays\arena_field_to_int\unwritten(arena target @into[index]) = 0
+                         kind :@KernelLmx Records\value\type_of(target)
+                         if: Records\value\type_of(held) = kind
+                             bytes :size_t Types\item\bytes(kind)
+@@ -760,6 +744,16 @@ immutable:
+                     Platform\no_local_memory\end()
+                 return: made
+         ---
++        # an Array held before the first store of a group assignment: a duplicate. One whose elements are Structures would hold the same Structures, not their values: by words
++        held_source_to_ref_lmx:
++            source :@KernelLmx
++            return: @KernelLmx
++            made:
++                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                if: arena != 0 && source != 0 && Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) source))) != 0
++                    Platform\text\abort("lmx: a group assignment of Arrays of Structures is not written yet\n")
++                return: Arrays\duplicate_source_to_ref_lmx\made(source)
++        ---
+         # a new Structure of the shape of source with the values and the names it holds, its inner Structures duplicated too, its parent owner; 0 where memory is short
+         # `copy` and `merge` called in CODE (semantics 14.3; dev/k3-actors/fable/LANGUAGE-METHODS-BY-NAME-20261225.md, section 2): the value is a new Structure in
+         # the arena of the Thread that executes. copy: new slots holding the SAME stored addresses (14.3.1)
+@@ -1226,7 +1220,7 @@ immutable:
+                 while: index < length(source)
+                     child :@byte (cast: (@byte) from[index])
+                     into[index] := from[index]
+-                    if: child != 0
++                    if: child != 0 && Arrays\arena_field_to_int\unwritten(arena child @from[index]) = 0
+                         kind :@KernelLmx Records\value\type_of(child)
+                         if: Types\item\bytes(kind) != 0U
+                             into[index] := Records\arena_description_source\write(arena kind child)
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 0c50f59af85e5689d0a5f468c4c692905fe69db2..67c6015e9193f84afa9ea37bc82ef8252c4c1542 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -46,11 +46,14 @@ immutable:
+                         if: olds = 0 || brought = 0
+                             failed := 1
+                         k :size_t 0U
++                        # the cells that bring names: from `from` on, or, for the one look after a text read in pieces, from the end of its first piece
++                        brings :size_t from
++                        if: arena\owing_from != 0U
++                            brings := arena\owing_from
+                         while: failed = 0 && k < length(root)
+-                            if: k < from
+-                                if: root_cells[k] != 0 && AddressTable\table_address\find(olds root_cells[k]) < 0
+-                                    failed := AddressTable\table_address\put(olds root_cells[k])
+-                            else:
++                            if: k < from && root_cells[k] != 0 && AddressTable\table_address\find(olds root_cells[k]) < 0
++                                failed := AddressTable\table_address\put(olds root_cells[k])
++                            if: failed = 0 && k >= brings
+                                 said :@KernelLmx Names\arena_slot\lookup(arena root_cells + k)
+                                 if: said != 0 && AddressTable\table_address\find(brought (cast: (@) said)) < 0
+                                     failed := AddressTable\table_address\put(brought (cast: (@) said))
+@@ -186,7 +189,7 @@ immutable:
+                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
+                             settled_out@ := settled_out@ + 1U
+                         if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && at != root && Builder\arena_structure_at_to_int\waits(arena at declared_at) != 0
+-                            waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 4U * sizeof(@) sys.alignof(@)))
++                            waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(arena) 4U * sizeof(@) sys.alignof(@)))
+                             if: waiting = 0
+                                 failed := 1
+                             else:
+@@ -322,13 +325,13 @@ immutable:
+                     return: 1
+                 # the owner's cells that waited for a name that this text brings
+                 settled :size_t 0U
+-                if: Builder\arena_root_from\owing(arena root old @settled) != 0
++                if: arena\owing_held = 0 && Builder\arena_root_from\owing(arena root old @settled) != 0
+                     return: 1
+                 settled_out@ := settled_out@ + settled
+                 return: 0
+             continued:
+                 # after a collection the owner's list of waiting cells is gone, and the old cells are walked: the text is read into the owner's arena, as before
+-                if: arena != 0 && (arena\waiting_lost != 0 || c.getenv("LMX_DIRECT") != 0)
++                if: arena != 0 && arena\waiting_lost != 0
+                     return: direct()
+                 return: apart()
+         ---
+@@ -1148,7 +1151,7 @@ immutable:
+                 if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena name) != 0
+                     return: 0
+                 top :@KernelLmx found@
+-                while: top\parent != 0 && top\parent != root
++                while: top\parent != 0 && top\parent != root && Walk\arena_cell_to_int\top_level(arena top) = 0
+                     top := top\parent
+                 k :size_t 0U
+                 while: k < arena\system_end && k < length(root)
+diff --git a/lmx-dev/kernel-3/kernel/collection.lm2 b/lmx-dev/kernel-3/kernel/collection.lm2
+index 0fa6e19ef48214002fe22c15c6df2041ea2ca549..ac06be1c0cbba27183784c250444e791f2d31b98 100644
+--- a/lmx-dev/kernel-3/kernel/collection.lm2
++++ b/lmx-dev/kernel-3/kernel/collection.lm2
+@@ -244,6 +244,9 @@ immutable:
+                     (roots\type_index)@ := 0
+                     # the list of waiting cells goes too: nothing holds its nodes, and it may name Structures that leave
+                     arena\waiting_cells := 0
++                    if: arena\waiting_arena != 0
++                        Arena\arena\release(arena\waiting_arena)
++                        arena\waiting_arena := 0
+                     arena\waiting_lost := 1
+                     arena\collections := arena\collections + 1U
+                     if: state_table_to_int\swept(state (cast: (@KernelLmx) (roots\names)@) 2U) != 0 || state_table_to_int\swept(state (cast: (@KernelLmx) (roots\spellings_index)@) 1U) != 0
+@@ -305,7 +308,7 @@ immutable:
+                 if: result = 0
+                     arena\collected := arena\allocated + 1U
+                 # what a collection took for itself beyond one small chunk goes back with it: beyond its live data an arena keeps no room
+-                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system)
++                if: arena\scratch != 0 && (arena\scratch\first != arena\scratch\last || arena\scratch\first\capacity >= Arena\chunks\system - 2U * Arena\chunks\spare)
+                     Arena\pages\release(arena\scratch\pages)
+                     Arena\chunk\release(arena\scratch\first)
+                     Arena\chunk\release(arena\scratch\eternal_first)
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index c2599e8bc4b5eedef6cc67ad2d9c19915e56d784..41dfc6c0ea1c88fd9ed25fadf289db51e6ab6d20 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -86,7 +86,7 @@ immutable:
+                 mask :size_t emit\slots_room - 1U
+                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
+                 while: emit\slots[at] != 0U
+-                    k :size_t emit\slots[at] - 1U
++                    k :size_t (cast: (size_t) emit\slots[at]) - 1U
+                     if: emit\met[k] = (cast: (@) value)
+                         return: (cast: (int) k) + 1
+                     at := (at + 1U) & mask
+@@ -98,19 +98,15 @@ immutable:
+             met:
+                 if: value = 0 || emit\failed != 0
+                     return: 0
+-                if: emit\behind != 0 && ((cast: (uintptr_t) value) < emit\low || (cast: (uintptr_t) value) >= emit\high)
+-                    chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(emit\from value 1U)
+-                    if: chunk = 0
+-                        return: 0
+-                    emit\low := (cast: (uintptr_t) chunk\bytes)
+-                    emit\high := emit\low + chunk\capacity
++                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
+                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
+                     return: 0
+                 mask :size_t emit\slots_room - 1U
+                 at :size_t ((((cast: (size_t) (cast: (uintptr_t) value)) >> 3U) * 2654435761U) & mask)
+                 k :size_t 0U
+                 while: emit\slots[at] != 0U
+-                    k := emit\slots[at] - 1U
++                    k := (cast: (size_t) emit\slots[at]) - 1U
+                     if: emit\met[k] = (cast: (@) value)
+                         return: (cast: (int) k) + 1
+                     at := (at + 1U) & mask
+@@ -121,9 +117,8 @@ immutable:
+                 if: type = 0
+                     Emit\emit_text_to_int\fail(emit "a record with no TYPE")
+                     return: 0
+-                emit\slots[at] := k + 1U
++                emit\slots[at] := (cast: (uint) k) + 1U
+                 emit\met[k] := (cast: (@) value)
+-                emit\types[k] := (cast: (@) type)
+                 emit\names[k] := (cast: (@) Names\arena_address\lookup(emit\from (cast: (@) value)))
+                 emit\count := k + 1U
+                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+@@ -138,14 +133,14 @@ immutable:
+                     return: 0
+                 if: emit\kids_count + length(old) > emit\kids_room && Emit\emit_more_to_int\lengthened(emit length(old)) != 0
+                     return: 0
+-                emit\base[k] := emit\kids_count
++                emit\base[k] := (cast: (uint) emit\kids_count)
+                 emit\kids_count := emit\kids_count + length(old)
+                 emit\open[emit\open_count] := (cast: (@) value)
+                 emit\next[emit\open_count] := 0U
+                 # the root of an appended text: its own cells begin at `first`
+                 if: emit\behind != 0 && k = 0U
+                     emit\next[emit\open_count] := emit\first
+-                emit\opened_base[emit\open_count] := emit\base[k]
++                emit\opened_base[emit\open_count] := (cast: (size_t) emit\base[k])
+                 emit\open_count := emit\open_count + 1U
+                 return: 0
+             # what a pointer holds is met: a record, or the Array whose storage holds the place
+@@ -158,7 +153,7 @@ immutable:
+                 return: met()
+             # what the record number `current` refers to apart from its cells is met: its parent, its TYPE, what it points at
+             referred:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -233,7 +228,7 @@ immutable:
+                 return: (cast: (@byte) held\storage) + (value - region\start)
+             # the record of the value number `current`, its cells empty; 0 for a TYPE value, which is made with the TYPEs
+             record:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -243,7 +238,7 @@ immutable:
+                 if: Types\item\bytes(type) = 0U
+                     if: type != emit\t_name
+                         return: Records\arena_description\fresh(to type)
+-                    w :size_t emit\word[emit\current]
++                    w :size_t (cast: (size_t) emit\word[emit\current])
+                     if: w = 0U
+                         return: Records\arena_description\fresh(to emit\t_atom)
+                     if: emit\atoms[w - 1U] = 0
+@@ -259,7 +254,7 @@ immutable:
+                     return: Records\arena_description_source\write(to type value)
+                 text :@KernelLmx (cast: (@KernelLmx) value)
+                 if: type = emit\t_characters && spelled = text && emit\word[emit\current] != 0U
+-                    return: (cast: (@byte) emit\texts[emit\word[emit\current] - 1U])
++                    return: (cast: (@byte) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
+                 element :@KernelLmx Arrays\arena_description\stored(from type)
+                 if: element = 0
+                     element := (cast: (@KernelLmx) (fields\target)@)
+@@ -314,7 +309,7 @@ immutable:
+                 room :size_t 8192U
+                 if: emit\slots_room != 0U
+                     room := 2U * emit\slots_room
+-                made :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
++                made :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
+                 if: made = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 mask :size_t room - 1U
+@@ -324,7 +319,7 @@ immutable:
+                     at := (((cast: (size_t) (cast: (uintptr_t) emit\met[i])) >> 3U) * 2654435761U) & mask
+                     while: made[at] != 0U
+                         at := (at + 1U) & mask
+-                    made[at] := i + 1U
++                    made[at] := (cast: (uint) i) + 1U
+                     i += 1U
+                 Memory\address\free(emit\slots)
+                 emit\slots := made
+@@ -336,29 +331,25 @@ immutable:
+                 met :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                 made :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                 names :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+-                types :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+-                base :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+-                word :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+-                if: met = 0 || made = 0 || names = 0 || types = 0 || base = 0 || word = 0
++                base :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
++                word :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
++                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 if: emit\count != 0U
+                     Memory\destination_source_count\copy(met emit\met emit\count * sizeof(@))
+                     Memory\destination_source_count\copy(made emit\made emit\count * sizeof(@))
+                     Memory\destination_source_count\copy(names emit\names emit\count * sizeof(@))
+-                    Memory\destination_source_count\copy(types emit\types emit\count * sizeof(@))
+-                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(size_t))
+-                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(size_t))
++                    Memory\destination_source_count\copy(base emit\base emit\count * sizeof(uint))
++                    Memory\destination_source_count\copy(word emit\word emit\count * sizeof(uint))
+                 Memory\address\free(emit\met)
+                 Memory\address\free(emit\made)
+                 Memory\address\free(emit\names)
+-                Memory\address\free(emit\types)
+                 Memory\address\free(emit\base)
+                 Memory\address\free(emit\word)
+                 emit\word := word
+                 emit\met := met
+                 emit\made := made
+                 emit\names := names
+-                emit\types := types
+                 emit\base := base
+                 emit\made_room := wider
+                 return: 0
+@@ -401,7 +392,7 @@ immutable:
+                     place := emit\opened_base[top] + i
+                     cells := (cast: (@@) old\storage)
+                     number := Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))
+-                    emit\kids[place] := (cast: (size_t) number)
++                    emit\kids[place] := (cast: (uint) number)
+                 return: 0
+             # what stands beside the graph in the builder's arena and goes with it: the native rows (their key and descriptor), the Methods aimed, the cells that wait
+             listed:
+@@ -465,10 +456,10 @@ immutable:
+                     if: name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
+                         found := AddressTable\table_address\find(emit\spellings (cast: (@) name))
+                         if: found >= 0
+-                            emit\word[at] := (cast: (size_t) found) + 1U
++                            emit\word[at] := (cast: (uint) found) + 1U
+                     if: found < 0 && name != 0 && Records\value\type_of((cast: (@byte) name)) = emit\t_characters
+                         k := emit\spellings\met_count
+-                        emit\word[at] := k + 1U
++                        emit\word[at] := (cast: (uint) k) + 1U
+                         if: k = emit\spellings_room
+                             wider :size_t 2U * emit\spellings_room + 1024U
+                             texts :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+@@ -486,8 +477,9 @@ immutable:
+                         emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))
+                         if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0
+                             return: Emit\emit_text_to_int\fail(emit "a spelling that is not interned")
++                        # a text appended: the arena's own table of spellings is told of every word of the graph, which a direct read leaves there (fifth)
+                         if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0
+-                            return: Emit\emit_text_to_int\fail(emit "a spelling that is not noted")
++                            return: Emit\emit_text_to_int\fail(emit "no memory for the table of spellings")
+                     at += 1U
+                 return: 0
+             # the records, one after another in the order of the walk
+@@ -500,7 +492,7 @@ immutable:
+                 while: at < emit\count && emit\failed = 0
+                     emit\current := at
+                     made := Emit\emit_value_to_ref_byte\record(emit (cast: (@byte) emit\met[at]))
+-                    if: made = 0 && (cast: (@KernelLmx) emit\types[at]) != emit\t_meta
++                    if: made = 0 && (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@) != emit\t_meta
+                         return: Emit\emit_text_to_int\fail(emit "a record that is not made")
+                     emit\made[at] := (cast: (@) made)
+                     at += 1U
+@@ -512,7 +504,7 @@ immutable:
+                 if: emit\behind != 0
+                     at := 1U
+                 while: at < emit\count && emit\failed = 0
+-                    type := (cast: (@KernelLmx) emit\types[at])
++                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
+                     if: type = emit\t_meta
+                         emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) emit\met[at])))
+                     else:
+@@ -529,7 +521,7 @@ immutable:
+                 at :size_t 0U
+                 type :@KernelLmx 0
+                 while: at < emit\count && emit\failed = 0
+-                    type := (cast: (@KernelLmx) emit\types[at])
++                    type := (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[at]) - sizeof(@)))@)
+                     if: emit\names[at] != 0 && type != emit\t_name && (emit\names[at] != emit\met[at] || type != emit\t_characters)
+                         named += 1U
+                     at += 1U
+@@ -617,13 +609,15 @@ immutable:
+                 child :@KernelLmx 0
+                 family :@KernelLmx 0
+                 while: i < more && emit\failed = 0
+-                    number := emit\kids[emit\base[0] + first + i]
++                    number := (cast: (size_t) emit\kids[(cast: (size_t) emit\base[0]) + first + i])
+                     if: number = 0U
++                        if: brought[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) brought[i])) != 0
++                            return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                         cells[old + i] := brought[i]
+                     else:
+                         cells[old + i] := emit\made[number - 1U]
+                         child := (cast: (@KernelLmx) emit\made[number - 1U])
+-                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) emit\types[number - 1U])\storage)\family
++                        family := (cast: (@KernelTypeFields) (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@)\storage)\family
+                         if: (family = emit\t_structure || family = emit\t_characters) && emit\names[number - 1U] != brought[i]
+                             child\parent := target
+                     i += 1U
+@@ -683,7 +677,7 @@ immutable:
+                 made :@@ 0
+                 node :@@ (cast: (@@) from\waiting_cells)
+                 while: node != 0
+-                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 4U * sizeof(@) sys.alignof(@)))
++                    made := (cast: (@@) Arena\arena_count_alignment\allocate(Emit\arena_to_ref_KernelArena\waiting(to) 4U * sizeof(@) sys.alignof(@)))
+                     if: made = 0
+                         return: 1
+                     made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
+@@ -709,7 +703,6 @@ immutable:
+                 Memory\address\free(emit\met)
+                 Memory\address\free(emit\made)
+                 Memory\address\free(emit\names)
+-                Memory\address\free(emit\types)
+                 Memory\address\free(emit\base)
+                 Memory\address\free(emit\word)
+                 Memory\address\free(emit\slots)
+@@ -733,16 +726,26 @@ immutable:
+             return: int
+             lengthened:
+                 wider :size_t 2U * emit\kids_room + more + 8192U
+-                kids :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
++                kids :@uint (cast: (@uint) Memory\count_size\allocate(wider sizeof(uint)))
+                 if: kids = 0
+                     return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
+                 if: emit\kids_count != 0U
+-                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(size_t))
++                    Memory\destination_source_count\copy(kids emit\kids emit\kids_count * sizeof(uint))
+                 Memory\address\free(emit\kids)
+                 emit\kids := kids
+                 emit\kids_room := wider
+                 return: 0
+         ---
++        arena_to_ref_KernelArena:
++            arena :@KernelArena
++            return: @KernelArena
++            # the arena of the builder's own that keeps, from one text to the next, what waits for a name: nothing of it stands in the graph's arena. Made when
++            # the first cell waits; it goes with `arena`, and at a collection, which drops the list. 0 where memory is short
++            waiting:
++                if: arena\waiting_arena = 0
++                    arena\waiting_arena := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                return: arena\waiting_arena
++        ---
+         emit_value_made_to_int:
+             emit :@KernelEmit
+             value :@byte
+@@ -750,7 +753,7 @@ immutable:
+             return: int
+             # the record made for the value number `current` takes its name, its parent, its cells, what it points at
+             filled:
+-                type :@KernelLmx (cast: (@KernelLmx) emit\types[emit\current])
++                type :@KernelLmx (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[emit\current]) - sizeof(@)))@)
+                 if: type = emit\t_meta
+                     return: 0
+                 from :@KernelArena emit\from
+@@ -759,7 +762,7 @@ immutable:
+                 if: name != 0 && (name != (cast: (@KernelLmx) value) || type != emit\t_characters)
+                     carried :@KernelLmx 0
+                     if: name != (cast: (@KernelLmx) value) && emit\word[emit\current] != 0U
+-                        carried := (cast: (@KernelLmx) emit\texts[emit\word[emit\current] - 1U])
++                        carried := (cast: (@KernelLmx) emit\texts[(cast: (size_t) emit\word[emit\current]) - 1U])
+                     else:
+                         carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
+                     if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0
+@@ -792,17 +795,19 @@ immutable:
+                 into :@@ (cast: (@@) copy\storage)
+                 i :size_t 0U
+                 if: fields\family = emit\t_structure
+-                    places :@size_t emit\kids + emit\base[emit\current]
++                    places :@uint emit\kids + emit\base[emit\current]
+                     number :size_t 0U
+                     child :@KernelLmx 0
+                     while: i < length(held)
+-                        number := places[i]
++                        number := (cast: (size_t) places[i])
+                         if: number = 0U
++                            if: cells[i] != 0 && Arena\arena_address\held_value(from (cast: (@byte) cells[i])) != 0
++                                return: Emit\emit_text_to_int\fail(emit "a cell that the walk did not take")
+                             into[i] := cells[i]
+                         else:
+                             into[i] := emit\made[number - 1U]
+                             # a literal's parent is its place in the graph (a spelling is one for all and has none)
+-                            if: (cast: (@KernelLmx) emit\types[number - 1U]) = emit\t_characters && emit\names[number - 1U] != cells[i]
++                            if: (cast: (@KernelLmx) (cast: (@@) ((cast: (@byte) emit\met[number - 1U]) - sizeof(@)))@) = emit\t_characters && emit\names[number - 1U] != cells[i]
+                                 child := (cast: (@KernelLmx) emit\made[number - 1U])
+                                 child\parent := copy
+                         i += 1U
+diff --git a/lmx-dev/kernel-3/kernel/graph_transfer.lm2 b/lmx-dev/kernel-3/kernel/graph_transfer.lm2
+index 6dbdf555e8787f1a583e76ea94a42d7032db25f0..d4b0d80c797201f3dc9c08e2864ec5e3826f39d0 100644
+--- a/lmx-dev/kernel-3/kernel/graph_transfer.lm2
++++ b/lmx-dev/kernel-3/kernel/graph_transfer.lm2
+@@ -476,7 +476,11 @@ immutable:
+                             (fields\error)@ := 1
+                             return: 0
+                         Memory\destination_source_count\copy(copied\storage, old\storage, taken * element_size)
+-                    if: parent(old) != 0
++                    # a merge does not climb into an `independent` block: the root of a value made under it has no parent (LMX_semantics 9.3.3)
++                    cut :int (cast: (int) ((fields\keeps)@ != 0 && link != 0 && GraphTransfer\arena_node_to_int_retained\rootless(source_arena old) != 0))
++                    if: cut != 0
++                        sys.changeParent(copied, (cast: (@KernelLmx) 0))
++                    if: parent(old) != 0 && cut = 0
+                         parent :@byte context_value\copy(session, (cast: (@byte) old\parent), 1)
+                         if: parent = 0
+                             (fields\error)@ := 1
+@@ -580,7 +584,7 @@ immutable:
+                     if: held_above != 0
+                         of_above :@TransferPairFields (cast: (@TransferPairFields) held_above\storage)
+                         begins := (of_above\linked)@
+-                    if: begins != 0 && GraphTransfer\free_carry\carried(context (cast: (@KernelArena) (fields\source)@) old) != 0
++                    if: begins != 0 && GraphTransfer\free_carry\carried(context (cast: (@KernelArena) (fields\source)@) old (cast: (@int) 0)) != 0
+                         (fields\error)@ := 1
+                         return: 1
+                 return: 0
+@@ -840,13 +844,9 @@ immutable:
+                 if: made != 0 && count != 0U && GraphTransfer\context_value\context_source_value_description_bytes\append(context (cast: (@byte) model\storage) (cast: (@byte) made\storage) 0 length(model) * sizeof(@)) != 0
+                     (fields\error)@ := 1
+                     made := 0
+-                if: made != 0 && model\parent != 0
+-                    above :@byte GraphTransfer\context_value\copy(context (cast: (@byte) model\parent) 1)
+-                    if: above = 0
+-                        (fields\error)@ := 1
+-                        made := 0
+-                    else:
+-                        sys.changeParent(made, (cast: (@KernelLmx) above))
++                rootless :int GraphTransfer\arena_node_to_int_retained\rootless(source_arena model)
++                if: made != 0
++                    sys.changeParent(made, (cast: (@KernelLmx) 0))
+                 if: made != 0
+                     into :@@ (cast: (@@) made\storage)
+                     at := 0U
+@@ -860,6 +860,30 @@ immutable:
+                             if: owners[at] != 0 && GraphTransfer\context_cell\named(context (cast: (@KernelArena) owners[at]) (cast: (@@) slots[at]) (into + at)) != 0
+                                 made := 0
+                         at := at + 1U
++                # what the code of the sources names above them goes with the copy, by the same map: the sources are mapped to it, so a source named by its own code is the copy
++                used :int 0
++                at := 0U
++                while: at < length(sources) && made != 0
++                    if: GraphTransfer\free_carry\carried(context source_arena (cast: (@KernelLmx) list[at]) @used) != 0
++                        (fields\error)@ := 1
++                        made := 0
++                    at := at + 1U
++                # an ancestor that a reference has brought into the copy is used too; and what a body bound at run time reads above it is not seen from here
++                over :@KernelLmx model\parent
++                while: made != 0 && used = 0 && rootless = 0 && over != 0
++                    if: GraphTransfer\context_row\exact(context (cast: (@byte) over)) != 0
++                        used := 1
++                    over := over\parent
++                bound_body :@ 0
++                if: made != 0 && used = 0 && model_owner != 0 && (Tables\arena_key_body\read(model_owner model @bound_body) != 0 || bound_body != 0)
++                    used := 1
++                if: made != 0 && used != 0 && model\parent != 0 && rootless = 0
++                    above :@byte GraphTransfer\context_value\copy(context (cast: (@byte) model\parent) 1)
++                    if: above = 0
++                        (fields\error)@ := 1
++                        made := 0
++                    else:
++                        sys.changeParent(made, (cast: (@KernelLmx) above))
+                 if: made != 0 && model_owner != 0
+                     body :@ 0
+                     if: Tables\arena_key_body\read(model_owner model @body) != 0 || (body != 0 && GraphTransfer\context_copied_body\carry(context made body) != 0) || NativeRows\source_destination_from_to_to_int\carried(model_owner destination model made) != 0
+@@ -876,6 +900,26 @@ immutable:
+             arena :@KernelArena
+             node :@KernelLmx
+             return: int
++            # 1 where the Structure is written in an `independent` block, blocks of other qualifiers between them or not, or beside an empty `independent`: a value made of it has no parent
++            rootless:
++                here :@KernelLmx node
++                while: here != 0 && here\parent != 0
++                    cells :@@ (cast: (@@) here\parent\storage)
++                    at :size_t 0U
++                    while: at < length(here\parent)
++                        beside :@KernelLmx (cast: (@KernelLmx) cells[at])
++                        if: beside != 0 && beside != here && Records\value\type_of((cast: (@byte) beside)) = Types\arena_to_ref_lmx\structure(arena) && length(beside) = 0U
++                            word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) beside))
++                            if: word != 0 && Printer\arena_name_word\equals(arena word "independent") != 0 && length(beside) = 0U
++                                return: 1
++                        at := at + 1U
++                    wrapping :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here\parent))
++                    if: wrapping = 0 || Modifiers\arena_name_to_int\modifier(arena wrapping) = 0
++                        return: 0
++                    if: Printer\arena_name_word\equals(arena wrapping "independent") != 0
++                        return: 1
++                    here := here\parent
++                return: 0
+             # 1 where the Structure stands under both `independent` and `immutable`: each is a Structure above it, or an empty one beside it or beside a Structure above it
+             qualified:
+                 above :@KernelLmx node
+@@ -893,7 +937,7 @@ immutable:
+                         at :size_t 0U
+                         while: at < length(holder) && (has_independent = 0 || has_immutable = 0)
+                             beside :@KernelLmx (cast: (@KernelLmx) cells[at])
+-                            if: beside != 0 && beside != above
++                            if: beside != 0 && beside != above && Records\value\type_of((cast: (@byte) beside)) = Types\arena_to_ref_lmx\structure(arena) && length(beside) = 0U
+                                 word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) beside))
+                                 if: word != 0 && Printer\arena_name_word\equals(arena word "independent") != 0 && length(beside) = 0U
+                                     has_independent := 1
+@@ -1181,10 +1225,35 @@ immutable:
+                 return: 0
+         ---
+         # before the links are filled: the cells of the ancestors that answer to those names are copied by the same map, the nearest one for each name
++        arena_node_to_int_above:
++            arena :@KernelArena
++            node :@KernelLmx
++            depth :size_t
++            return: int
++            # 1 where the code asks for a parent, `parent(x)`, or begins a path above the running method, `\\x`: neither is a name that free_scan finds
++            asked:
++                if: node = 0 || depth > 64U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
++                    return: 0
++                cells :@@ (cast: (@@) node\storage)
++                at :size_t 0U
++                while: at < length(node)
++                    child :@KernelLmx (cast: (@KernelLmx) cells[at])
++                    if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena)
++                        label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
++                        if: label != 0 && Printer\arena_name\composite(arena label) = 0
++                            if: Printer\arena_name_word\equals(arena label "parent") != 0 || (length(child) = 1U && Printer\arena_name_word\equals(arena label "\\") != 0)
++                                return: 1
++                        if: asked(arena child depth + 1U) != 0
++                            return: 1
++                    at := at + 1U
++                return: 0
++        ---
+         free_carry:
+             context :@KernelLmx
+             arena :@KernelArena
+             graph :@KernelLmx
++            # 1 is put there where the code of the graph uses something above it: a name, its parent, a path that begins above
++            used :@int
+             return: int
+             carried:
+                 if: graph = 0 || graph\parent = 0 || Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
+@@ -1196,6 +1265,8 @@ immutable:
+                 failed :int (cast: (int) (stack = 0 || free = 0))
+                 if: failed = 0
+                     failed := GraphTransfer\free_scan\names(arena graph stack @stacked free @found 0U)
++                if: failed = 0 && used != 0 && GraphTransfer\arena_node_to_int_above\asked(arena graph 0U) != 0
++                    used@ := 1
+                 which :size_t 0U
+                 while: failed = 0 && which < found
+                     above :@KernelLmx graph\parent
+@@ -1216,6 +1287,8 @@ immutable:
+                                     Builder\arena_place_declared_to_ref_lmx\head(arena fields + cell @its)
+                                 if: (cast: (@byte) its) = (cast: (@byte) free[which])
+                                     taken := 1
++                                    if: used != 0
++                                        used@ := 1
+                                     if: fields[cell] != 0 && GraphTransfer\context_value\copy(context (cast: (@byte) fields[cell]) 0) = 0
+                                         failed := 1
+                             cell := cell + 1U
+@@ -1249,6 +1322,7 @@ immutable:
+                 if: owner != 0 && checkpoint != 0 && context != 0
+                     held_fields :@TransferFields (cast: (@TransferFields) context\storage)
+                     (held_fields\keeps)@ := 1
++                    (held_fields\lexical)@ := 1
+                     result := GraphTransfer\context_merge\merged(context sources why)
+                     if: result != 0 && GraphTransfer\env\pointers(context) != 0
+                         result := 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index 883539c49971517c898713b775961f5e1843bba9..6e74e4edf0b4bac6d89997d9b4f1422933adf057 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -3595,7 +3595,7 @@ immutable:
+                     return: Interpreter\state_rule_to_int\refuse(state no_value_words)
+                 if: Interpreter\state_type_to_int\pointered(state type) != 0
+                     # a pointer of the TYPE of the place, or a number as an address candidate (LMX_semantics 11.3): a dereference checks what it is used for
+-                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
++                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && Interpreter\state_type_value_to_int_route\modeled(state type value) = 0 && value\magnitude != 0ULL)
+                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
+                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
+                     if: value\negative != 0
+@@ -4039,7 +4039,7 @@ immutable:
+                 holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                 return: (cast: (@KernelLmx) (holding\axes)@)
+         ---
+-        # `[]Model` (LMX_semantics, arrays): its cells hold instances of the Array's own, whose parent is the Array; the element TYPE is the Model with no pointer level. Made in the arena of
++        # `[]Model` (LMX_semantics, arrays): its cells hold instances that merge's copier makes; the element TYPE is the Model with no pointer level. Made in the arena of
+         # the graph, as every other record of the interpreter (Arrays structure_instances makes it in the Thread's)
+         state_type_model_count_to_ref_lmx:
+             state :@InterpreterState
+@@ -4062,45 +4062,13 @@ immutable:
+                 fields :@@ (cast: (@@) model\storage)
+                 at :size_t 0U
+                 while: at < count
+-                    instance :@KernelLmx Interpreter\state_model_parent_to_ref_lmx\cloned(state model made)
++                    instance :@KernelLmx Arrays\merged_source_to_ref_lmx\made(model)
+                     if: instance = 0
+                         return: 0
+                     elements[at] := instance
+                     at := at + 1U
+                 return: made
+         ---
+-        # an instance of its own for one slot of an Array: the fields of model, each a record of its own, with the names of model's
+-        state_model_parent_to_ref_lmx:
+-            state :@InterpreterState
+-            model :@KernelLmx
+-            parent :@KernelLmx
+-            return: @KernelLmx
+-            cloned:
+-                arena :@KernelArena state\arena
+-                fields :@@ (cast: (@@) model\storage)
+-                instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) model)) parent length(model))
+-                if: instance = 0
+-                    return: 0
+-                instance\length := length(model)
+-                into :@@ (cast: (@@) instance\storage)
+-                index :size_t 0U
+-                while: index < length(model)
+-                    child :@byte (cast: (@byte) fields[index])
+-                    into[index] := 0
+-                    if: child != 0
+-                        kind :@KernelLmx Records\value\type_of(child)
+-                        if: Types\item\bytes(kind) = 0U
+-                            into[index] := Records\arena_description\fresh(arena kind)
+-                        else:
+-                            into[index] := Records\arena_description_source\write(arena kind child)
+-                        if: into[index] = 0
+-                            return: 0
+-                    named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+-                    if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+-                        return: 0
+-                    index := index + 1U
+-                return: instance
+-        ---
+         state_record_to_int:
+             state :@InterpreterState
+             record :@byte
+@@ -4249,7 +4217,7 @@ immutable:
+                     if: addressed != 0
+                         elements[at] := item
+                     else:
+-                        elements[at] := Interpreter\state_model_parent_to_ref_lmx\cloned(state item made)
++                        elements[at] := Arrays\merged_source_to_ref_lmx\made(item)
+                         if: elements[at] = 0
+                             return: Interpreter\flows\memory
+                     at := at + 1U
+@@ -5033,7 +5001,7 @@ immutable:
+                             if: standing != given_one && Arrays\structure_fields_destination_source_to_int\copy(standing given_one) != 0
+                                 return: Interpreter\flows\memory
+                         else:
+-                            receiving[each] := Interpreter\state_model_parent_to_ref_lmx\cloned(state given_one into)
++                            receiving[each] := Arrays\merged_source_to_ref_lmx\made(given_one)
+                             if: receiving[each] = 0
+                                 return: Interpreter\flows\memory
+                         each := each + 1U
+@@ -5129,7 +5097,7 @@ immutable:
+                 if: type = 0
+                     return: 0
+                 if: Interpreter\state_type_to_int\pointered(state type) != 0
+-                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
++                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && Interpreter\state_type_value_to_int_route\modeled(state type value) = 0 && value\magnitude != 0ULL)
+                         return: 0
+                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
+                     if: value\negative != 0
+@@ -8685,7 +8653,7 @@ immutable:
+                         continue
+                     one :@KernelLmx Interpreter\state_slot_to_ref_lmx\instance_at(state right_cells + at)
+                     if: one != 0
+-                        copies[at] := Interpreter\state_model_parent_to_ref_lmx\cloned(state one 0)
++                        copies[at] := Arrays\duplicate_fields_owner_to_ref_lmx\made(one one)
+                         if: copies[at] = 0
+                             flow := Interpreter\flows\memory
+                     else:
+@@ -9418,7 +9386,7 @@ immutable:
+                 if: Interpreter\state_type_to_int\pointered(state type) != 0
+                     if: Interpreter\state_type_to_ref_lmx\behind(state type) != 0 && Interpreter\state_type_to_ref_lmx\element(state result\type) != 0
+                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
+-                    if: result\floating != 0 || (Interpreter\state_type_to_int\pointered(state result\type) != 0 && Interpreter\state_type_type_to_int\passes(state type result\type) = 0 && result\magnitude != 0ULL)
++                    if: result\floating != 0 || (Interpreter\state_type_to_int\pointered(state result\type) != 0 && Interpreter\state_type_type_to_int\passes(state type result\type) = 0 && Interpreter\state_type_value_to_int_route\modeled(state type result) = 0 && result\magnitude != 0ULL)
+                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
+                     result\type := type
+                     return: Interpreter\flows\returned
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 4740217ed6bfcfede8243456092a7eb8267bcc55..2601d13c39307561f0fea57274a00b6be314f700 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -275,14 +275,12 @@ immutable:
+             met :@@
+             made :@@
+             names :@@
+-            types :@@
+-            base :@size_t
+-            word :@size_t
+-            low :uintptr_t, high :uintptr_t
++            base :@uint
++            word :@uint
+             count :size_t, made_room :size_t
+-            slots :@size_t
++            slots :@uint
+             slots_room :size_t
+-            kids :@size_t
++            kids :@uint
+             kids_count :size_t, kids_room :size_t
+             spellings :@AddressTableFields
+             texts :@@, atoms :@@
+@@ -340,6 +338,12 @@ immutable:
+             # Structure (kernel/builder.lm2 continued); 0 elsewhere
+             shadow :@KernelLmx
+             shadow_of :@KernelLmx
++            # the root of the level behind this arena's own root (the tool's root behind a program's), 0 where there is none (kernel/walk.lm2 arena_cell_to_ref_lmx)
++            behind_root :@KernelLmx
++            # a text read in pieces: 1 while the cells that wait are not looked at after each piece; and the root's length after the first piece, from which the
++            # one look after the last piece takes the names that were brought (kernel/stub.lm2)
++            owing_held :int
++            owing_from :size_t
+             # the storage and the mask of the table of names (the root's `names`) and of the sealed one behind it, so that a look goes to the entries at once (kernel/names.lm2
+             # arena_names_to_int cached); 0 where there is none
+             names_slots :@@
+@@ -348,6 +352,8 @@ immutable:
+             names_behind :@KernelLmx
+             # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
+             waiting_lost :int
++            # the arena that holds the nodes of `waiting_cells` (kernel/emit.lm2); 0 where no cell has waited
++            waiting_arena :@KernelArena
+             # the collections of this arena so far: a memo keyed by addresses of its nodes is good only while this stands
+             collections :size_t
+             # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
+diff --git a/lmx-dev/kernel-3/kernel/names.lm2 b/lmx-dev/kernel-3/kernel/names.lm2
+index d66e08b1c5e82d3c98d71630bce5edbc3df24459..b67fb3f8a0a627eb39a8cab1bbeb95f1f32643bc 100644
+--- a/lmx-dev/kernel-3/kernel/names.lm2
++++ b/lmx-dev/kernel-3/kernel/names.lm2
+@@ -365,8 +365,10 @@ immutable:
+                     while: cell_at < cells_all
+                         cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(strings 1U cell_at 0U)
+                         cell_at := cell_at + 1U
+-                        if: cell@ != 0 && Names\arena_spelled_to_int\noted(arena (cast: (@KernelLmx) cell@)) != 0
+-                            return: 1
++                        if: cell@ != 0
++                            said :@KernelLmx (cast: (@KernelLmx) cell@)
++                            if: Names\arena_bytes_count\find(arena (cast: (@char) said\storage) length(said)) = 0 && Names\arena_spelled_to_int\noted(arena said) != 0
++                                return: 1
+                 if: donor = 0
+                     return: 0
+                 size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(donor 2U)
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 57f48b3967617bc6d7aa423bd388ac4475feb2cf..40e3914b1c427f9ece4ecfddb6f88cf662e4b56b 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -294,11 +294,14 @@ immutable:
+                     Names\arena_donor_to_int\joined(arena older_names older_strings)
+                     # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+                     size_t: taken := 0U, piece := 0U, least := 262144U
+-                    if: c.getenv("LMX_WHOLE") != 0
+-                        least := split
+                     while: taken < split && taken < least
+                         taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
++                    first_cells :size_t 0U
++                    if: kernel != 0
++                        first_cells := length(kernel)
++                    if: kernel != 0 && taken < split
++                        arena\owing_held := 1
+                     while: kernel != 0 && taken < split
+                         piece := taken
+                         while: piece < split && piece - taken < least
+@@ -307,6 +310,15 @@ immutable:
+                         if: Builder\arena_root_bytes_count_refusal\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
+                             kernel := 0
+                         taken := piece
++                    # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
++                    if: arena\owing_held != 0
++                        arena\owing_held := 0
++                        if: kernel != 0 && arena\waiting_lost = 0
++                            late :size_t 0U
++                            arena\owing_from := first_cells
++                            if: Builder\arena_root_from\owing(arena kernel length(kernel) @late) != 0
++                                kernel := 0
++                            arena\owing_from := 0U
+                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                     if: kernel != 0
+                         NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 7b91bc782cf35ba242962bbe3dd9ff223ad30c22..c67894df8c526075685f4de921a1aff1611fc881 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1564,6 +1564,56 @@ immutable:
+                     at := at + 1U
+                 return: 0
+         ---
++        arena_root_word_to_int:
++            arena :@KernelArena
++            root :@KernelLmx
++            word :@char
++            return: int
++            judged:
++                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                c.printf("T1JUDGE %s root=%lu names=%lu spellings=%lu allocations=%lu\n" word (cast: (ulong) length(root)) (cast: (ulong) RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\names)@))) (cast: (ulong) RowTable\table_to_size_t\counted((cast: (@KernelLmx) (roots\spellings_index)@))) (cast: (ulong) arena\allocated))
++                return: 0
++        ---
++        arena_root_count_to_ref_KernelArena:
++            arena :@KernelArena
++            root :@KernelLmx
++            count :size_t
++            return: @KernelArena
++            # the program's arena: the tool's tables behind its own, the tool's kernel cells first in its root, the tool's root behind it; nothing of the tool's changes
++            apart:
++                program :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                if: program = 0
++                    return: 0
++                program\system_end := arena\system_end
++                program\kernel_end := arena\kernel_end
++                program\natives_sealed := arena\natives_sealed
++                program\door := arena\door
++                program\platforms := arena\platforms
++                program\import_met := arena\import_met
++                program\behind_root := root
++                owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                own :@KernelRootFields (cast: (@KernelRootFields) program\root\storage)
++                own\decimal_written := owner\decimal_written
++                own\real_written := owner\real_written
++                own\bigint_written := owner\bigint_written
++                if: Names\arena_next_to_int\fronted(program (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0
++                    Arena\arena\release(program)
++                    return: 0
++                older_native :@KernelLmx (cast: (@KernelLmx) (owner\native)@)
++                if: older_native != 0
++                    (own\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(program Types\arena_to_ref_lmx\pointer_array(program) program\root older_native 2U 64U))
++                older_reserves :@KernelLmx (cast: (@KernelLmx) (owner\reserves)@)
++                if: older_reserves != 0
++                    (own\reserves)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(program Types\arena_to_ref_lmx\pointer_array(program) program\root older_reserves 2U 16U))
++                top :@KernelLmx Graph\arena_parent_count\create(program 0 count)
++                if: top = 0
++                    Arena\arena\release(program)
++                    return: 0
++                if: count != 0U
++                    Memory\destination_source_count\copy(top\storage root\storage count * sizeof(@))
++                program\program_graph := top
++                return: program
++        ---
+         arena_components_folder_path_whole_index_root:
+             arena :@KernelArena
+             listed :@KernelArena
+@@ -1867,6 +1917,9 @@ immutable:
+                 root_read :@ 0
+                 home :@KernelArena arena
+                 onto :@KernelLmx 0
++                program_arena :@KernelArena 0
++                judged_arena :@KernelArena 0
++                judged_root :@KernelLmx 0
+                 size_t: items := 0U, settled := 0U, unchanged := 0U, before := 0U
+                 if: result = 0 && components = 0
+                     thread :@KernelLmx Thread\ref_lmx\current()
+@@ -1874,11 +1927,23 @@ immutable:
+                     onto := Thread\item_to_ref_lmx\graph(thread)
+                     if: home != 0 && onto != 0
+                         items := Splice\arena_to_size_t\own_items(home)
++                    if: home != 0 && onto != 0
++                        judged_arena := home
++                        judged_root := onto
++                        Tool\arena_root_word_to_int\judged(judged_arena judged_root "before")
+                     if: items = 0U || items > length(onto)
+                         Platform\text\line("tool: the recipe names no components, and this tool cannot tell its own kernel in its graph (the first line of the C beside it)")
+                         result := 10
+                     else:
+-                        onto\length := items
++                        if: c.getenv("LMX_NOAPART") != 0
++                            onto\length := items
++                        else:
++                            program_arena := Tool\arena_root_count_to_ref_KernelArena\apart(home onto items)
++                        if: program_arena = 0 && c.getenv("LMX_NOAPART") = 0
++                            result := 3
++                        if: program_arena != 0
++                            onto := (cast: (@KernelLmx) program_arena\program_graph)
++                            home := program_arena
+                 # the layout of the sources (their CRC-32 and lengths, which the rows of the catalogue read) is made only where the recipe asks
+                 # for the rows: a plain translation passes no layout and computes no CRC
+                 laid :@LowerText 0
+@@ -2122,6 +2187,11 @@ immutable:
+                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
+                 if: result != 0
+                     Platform\text_code\line("tool: exit", result)
++                if: judged_arena != 0
++                    Tool\arena_root_word_to_int\judged(judged_arena judged_root "after")
++                # the program's arena goes with its graph
++                if: program_arena != 0
++                    Arena\arena\release(program_arena)
+                 # what was taken is given back; the graphs stay in the arena, which the stub releases
+                 Memory\address\free(recipe_text)
+                 if: whole != 0
+diff --git a/lmx-dev/kernel-3/kernel/unit.lm2 b/lmx-dev/kernel-3/kernel/unit.lm2
+index d8edbd4b0ad60a70fb8f466e6a7a7ef6d3e0aea5..2fd6f9d6e091a31c9679841026eab49216cffd41 100644
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -1813,8 +1813,7 @@ immutable:
+                 root :@KernelLmx 0
+                 if: state\reach_count != 0U
+                     root := (cast: (@KernelLmx) state\reach[0])
+-                while: root != 0 && root\parent != 0
+-                    root := root\parent
++                root := Walk\arena_cell_to_ref_lmx\unit_root(arena root)
+                 # the text of the kernel is left out: its calls of C are its own. What stands behind it, the packages and the program, may be translated while running
+                 at :size_t arena\kernel_end
+                 if: at = 0U
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index febe7148d73a3352a91624eff6531ec21acda53e..c430f18a71f189cc0d1d78755970dceec0ec966b 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -9,6 +9,31 @@ include: "<stdint.h>"
+ immutable:
+     Walk:
+         import: @layout
++        # THE ROOT OF A CELL AS THE UNIT SEES IT: the top its `parent` chain ends at; where that top is the root behind the unit's (a tool's kernel cells behind a program's
++        # root), the unit's root. No place compares with a root by itself
++        arena_cell_to_ref_lmx:
++            arena :@KernelArena
++            cell :@KernelLmx
++            return: @KernelLmx
++            unit_root:
++                top :@KernelLmx cell
++                while: top != 0 && top\parent != 0
++                    top := top\parent
++                if: top != 0 && arena\behind_root != 0 && top = arena\behind_root
++                    return: arena\program_graph
++                return: top
++        ---
++        # 1 where the cell is of the top level: its `parent` is a root (the unit's or one behind it)
++        arena_cell_to_int:
++            arena :@KernelArena
++            cell :@KernelLmx
++            return: int
++            top_level:
++                if: cell = 0 || cell\parent = 0
++                    return: 0
++                over :@KernelLmx cell\parent
++                return: (cast: (int) (over\parent = 0))
++        ---
+         method_group_to_ref_lmx:
+             state :@WalkState
+             method :@KernelLmx
+@@ -120,7 +145,7 @@ immutable:
+                     top := top\parent
+                 if: state\system_top = top && state\system_end_at = state\arena\system_end && state\system_at = state\arena\collections
+                     return: state\system_is
+-                root :@KernelLmx top\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena top\parent)
+                 cells :@@ (cast: (@@) root\storage)
+                 answer :int 0
+                 at :size_t 0U
+@@ -143,7 +168,7 @@ immutable:
+                     return: 0
+                 while: top\parent\parent != 0
+                     top := top\parent
+-                root :@KernelLmx top\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena top\parent)
+                 cells :@@ (cast: (@@) root\storage)
+                 at :size_t 0U
+                 while: at < state\arena\kernel_end && at < length(root)
+@@ -3491,7 +3516,7 @@ immutable:
+             text :@LowerText
+             return: int
+             copied:
+-                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_fields_destination_source_to_int")
++                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "merged_source_to_ref_lmx")
+                 if: copy_call = 0
+                     return: Walk\state_form_to_int\note(state "array_library_array" "Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).")
+                 arena :@KernelArena state\arena
+@@ -3512,16 +3537,16 @@ immutable:
+                         at := at + 1U
+                         continue
+                     LowerOut\text_count_to_int\spaces(text indent)
++                    if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "] := (cast: (@) ") != 0
++                        return: 2
+                     state\callee := copy_call
+                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+                     state\callee := 0
+-                    if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "], ") != 0
+-                        return: 2
+                     source_part :int Walk\state_source_text_to_int\written(state (cast: (@@) cells[at]) model indent text)
+                     if: source_part != 0
+                         return: source_part
+-                    if: LowerOut\text_word_to_int\add(text ")\n") != 0
++                    if: LowerOut\text_word_to_int\add(text "))\n") != 0
+                         return: 2
+                     at := at + 1U
+                 return: 0
+@@ -5096,7 +5121,7 @@ immutable:
+                                 return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                             if: admitted = 2
+                                 asked := 1
+-                    duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_source_to_ref_lmx")
++                    duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "held_source_to_ref_lmx")
+                     if: duplicate = 0
+                         return: Walk\state_form_to_int\note(state "group_place_type" "A group assignment whose place TYPE cannot be read is not written yet.")
+                     LowerOut\text_count_to_int\spaces(text indent)
+@@ -9975,9 +10000,7 @@ immutable:
+                 return: answer
+             # looked_for of the program's graph, by the table of one walk; asked only where code_root is not a source of its own (declared_anywhere)
+             gathered:
+-                top :@KernelLmx state\method
+-                while: top != 0 && top\parent != 0
+-                    top := top\parent
++                top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                 if: top = 0
+                     return: 1
+                 if: state\declared_top != top || state\declared_at_binds != state\arena\collections
+@@ -9993,9 +10016,7 @@ immutable:
+                 return: (cast: (int) ((bits & asked) != 0U))
+             # declared_else from the root of state form_group, by the table of one walk
+             elsewhere:
+-                top :@KernelLmx state\form_group
+-                while: top\parent != 0
+-                    top := top\parent
++                top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\form_group)
+                 if: state\level_top != top || state\level_at_binds != state\arena\collections
+                     state\level_top := top
+                     state\level_at_binds := state\arena\collections
+@@ -10018,9 +10039,7 @@ immutable:
+                 found :int 0
+                 pass :int 0
+                 while: found = 0 && pass < 2
+-                    top :@KernelLmx state\method
+-                    while: top != 0 && top\parent != 0
+-                        top := top\parent
++                    top :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                     if: pass = 1
+                         top := state\code_root
+                         if: top = 0 || top\parent = 0
+@@ -12945,32 +12964,6 @@ immutable:
+                     if: element_cells != 0
+                         Memory\address\free(element_cells)
+                     return: Walk\state_form_to_int\note(state "a written list of Structures held by value" 0)
+-                # the instances copy the Model's records: an Array field with a written initial value would come out EMPTY, so it is refused by name until the copy fills it
+-                if: by_value != 0 && structure_base != 0
+-                    model_cells :@@ (cast: (@@) structure_base\storage)
+-                    model_at :size_t 0U
+-                    while: model_at < length(structure_base)
+-                        model_field :int Printer\arena_place\field(arena model_cells + model_at)
+-                        filled_text :int 0
+-                        if: model_field = Printer\field\record
+-                            field_value :@byte Printer\arena_slot_to_ref_byte\recorded(arena model_cells + model_at)
+-                            field_type :@KernelLmx Records\value\type_of(field_value)
+-                            type_fields :@KernelTypeFields (cast: (@KernelTypeFields) field_type\storage)
+-                            if: type_fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_value_to_int\written(arena field_value) != 0
+-                                filled_text := 1
+-                        if: model_field = Printer\field\declaration
+-                            declared_holder :@KernelLmx (cast: (@KernelLmx) (model_cells + model_at)@)
+-                            declared_parts :@@ (cast: (@@) declared_holder\storage)
+-                            declared_part :size_t 0U
+-                            while: declared_part < length(declared_holder)
+-                                if: Printer\arena_place\field(arena declared_parts + declared_part) = Printer\field\square
+-                                    filled_text := 1
+-                                declared_part := declared_part + 1U
+-                        if: filled_text != 0
+-                            state\wanted := Names\arena_slot\lookup(arena model_cells + model_at)
+-                            LowerOut\text_to_int\release(element_text)
+-                            return: Walk\state_form_to_int\note(state "an Array field with a written value in a Structure held by value is not filled yet" 0)
+-                        model_at := model_at + 1U
+                 if: by_value != 0
+                     array_call := Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_instances_axes_count_to_ref_lmx")
+                     if: array_call = 0
+@@ -19763,9 +19756,7 @@ immutable:
+                 arena :@KernelArena state\arena
+                 if: state\method = 0
+                     return: 0
+-                root :@KernelLmx state\method
+-                while: root\parent != 0
+-                    root := root\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                 room :size_t 64U
+                 queue :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+                 if: queue = 0
+@@ -28106,7 +28097,7 @@ immutable:
+             # 1 where found stands among the kernel's cells of the root (before system_end), itself or under one of them
+             holds:
+                 top :@KernelLmx found
+-                while: top\parent != 0 && top\parent != root
++                while: top\parent != 0 && top\parent != root && Walk\arena_cell_to_int\top_level(state\arena top) = 0
+                     top := top\parent
+                 cells :@@ (cast: (@@) root\storage)
+                 at :size_t 0U
+@@ -29876,8 +29867,7 @@ immutable:
+                 root :@KernelLmx state\code_root
+                 if: root = 0
+                     return: 0
+-                while: root\parent != 0
+-                    root := root\parent
++                root := Walk\arena_cell_to_ref_lmx\unit_root(state\arena root)
+                 items :@@ (cast: (@@) root\storage)
+                 at :size_t state\kept_items
+                 while: at < length(root)
+@@ -33276,9 +33266,7 @@ immutable:
+                 arena :@KernelArena state\arena
+                 if: state\method = 0 || state\method\parent = 0 || state\head_places = 0 || state\head_places\count = 0U
+                     return: 0
+-                root :@KernelLmx state\method
+-                while: root\parent != 0
+-                    root := root\parent
++                root :@KernelLmx Walk\arena_cell_to_ref_lmx\unit_root(state\arena state\method)
+                 cells :@@ (cast: (@@) root\storage)
+                 at :size_t state\arena\system_end
+                 while: at < length(root)
+@@ -33335,7 +33323,7 @@ immutable:
+                     return: 0
+                 # the flat route (design 13.12): the formal of the method is a C parameter and is written by the name it was declared with; a place of an outer group needs the owner as a hidden parameter, not yet
+                 # a declaration of the root that a method names bare: the activation's working place takes the cell of the root (LMX_semantics :3583); read only, an assignment to it is not written yet
+-                if: state\flat != 0 && ((owner != state\group && owner\parent = 0 && (owner != state\code_root || met\cell = 0 || Walk\state_name_written_to_int\changed(state state\wanted) = 0 && Walk\state_slot_to_int_array\held(state met\cell) = 0)) || copied_place != 0) && met\type != 0 && state\wanted != 0
++                if: state\flat != 0 && ((Walk\arena_cell_to_ref_lmx\unit_root(state\arena owner) != state\group && owner\parent = 0 && (Walk\arena_cell_to_ref_lmx\unit_root(state\arena owner) != state\code_root || met\cell = 0 || Walk\state_name_written_to_int\changed(state state\wanted) = 0 && Walk\state_slot_to_int_array\held(state met\cell) = 0)) || copied_place != 0) && met\type != 0 && state\wanted != 0
+                     read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
+                     if: read_call = 0
+                         return: Walk\state_form_to_int\note(state "graph_place_read" "Reading this place of the graph through a path is not written yet.")
+@@ -37434,7 +37422,7 @@ immutable:
+                 called :@KernelLmx state\callee
+                 above :@KernelLmx Walk\method_group_to_ref_lmx\of(state called)\parent
+                 # the module is an owner too: its places are the formals of its methods, and a method of a group inside the module writes through them (`refusal\refuse` writes the refused_rule of L1Path); only the root of the tree is none
+-                while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
++                while: above != 0 && (above\parent != 0 || (above = state\code_root && Walk\state_node_root_to_int\kernel_cell(state called) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
+                     # an owner that holds no place of its own (a group of groups) hands nothing down: it is passed over, and a caller that stands outside it is no refusal
+                     state\want_name := 0
+                     state\want_on := 1
+@@ -37445,6 +37433,10 @@ immutable:
+                     if: state\want_name = 0
+                         above := above\parent
+                         continue
++                    # an owner whose data the unit does not print (none, or an owner at the level of the system) is no formal of the header: the call hands nothing for it
++                    if: above != state\code_root && (Walk\state_node_to_int\os_level(state above) != 0 || Unit\state_holder_to_ref_lmx\printed(state above) = 0)
++                        above := above\parent
++                        continue
+                     hops :size_t 0U
+                     walker :@KernelLmx caller
+                     while: walker != 0 && walker != above
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_bad_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c1_bad_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..68afa520dec9dc6cd9b2dbf09735994e374884c3
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_bad_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c1_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; p pointer, p := @Other (a pointer to a compatible group)
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Bad
++        return: p\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_bad_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c1_bad_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4432b343eee19bcea6e2ad44dba77dba948b9bb
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_bad_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c1_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; p pointer, p := @Other (a pointer to a compatible group)
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Bad
++        return: p\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_bad_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c1_bad_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f5d79d27632a2e1e19c9c3b44fd40118267be7fb
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_bad_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c1_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Bad
++        return: p\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_bad_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c1_bad_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a7caee754da0a34c3ec628766864817bc3751fd
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_bad_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c1_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Bad
++        return: p\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c1_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7488452ffdd61fa1f48b8e93310c37901a9dc723
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c1_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; p pointer, p := @Other (a pointer to a compatible group)
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        return: p\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c1_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ed4c1057e25c217488b3b0103b74037bfe68b55
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c1_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; p pointer, p := @Other (a pointer to a compatible group)
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        return: p\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c1_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..cc9cec80b33f9c884f9db8b6f9c63bdae797a369
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c1_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        return: p\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c1_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c1_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..87f787ba0b96ef2badf1d0ffe938b1e32793d75c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c1_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c1_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Model
++        p := @Other
++        return: p\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_bad_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c2_bad_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb5773d8f2d52c438eff8a86e0d4efad923b8081
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_bad_flat.lm2
+@@ -0,0 +1,13 @@
++# admit_c2_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; array of pointers from a list with @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_bad_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c2_bad_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..97d87e3b3297b7ca493fdefe70ebcc6052c85ae6
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_bad_flat_letter.lm2
+@@ -0,0 +1,34 @@
++# admit_c2_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; array of pointers from a list with @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_bad_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c2_bad_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..50e5496e27570a6f484864103afaeccb41d0253d
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_bad_nested.lm2
+@@ -0,0 +1,19 @@
++# admit_c2_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; array of pointers from a list with @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_bad_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c2_bad_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..75830bdc4b6b78d1de81ca8e14f19ef5ed351a05
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_bad_nested_letter.lm2
+@@ -0,0 +1,40 @@
++# admit_c2_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; array of pointers from a list with @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Bad]
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c2_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..efa841e125018c1b7e7591f7514215ea593ffbdc
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_flat.lm2
+@@ -0,0 +1,13 @@
++# admit_c2_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; array of pointers from a list with @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c2_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d6d823ff566869b279e4fc4333f5bfb27494939
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_flat_letter.lm2
+@@ -0,0 +1,34 @@
++# admit_c2_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; array of pointers from a list with @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c2_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4e92abb0b7eae271d7abaa2cb9225b5c495bf0f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_nested.lm2
+@@ -0,0 +1,19 @@
++# admit_c2_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; array of pointers from a list with @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c2_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c2_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..abb528e539fa08bb1c35a6f5b89be05dfe9066d6
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c2_nested_letter.lm2
+@@ -0,0 +1,40 @@
++# admit_c2_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; array of pointers from a list with @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Other]
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_bad_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c3_bad_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d49ce40e06d4324f3e3720c9debd73f5690e4456
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_bad_flat.lm2
+@@ -0,0 +1,13 @@
++# admit_c3_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; pointer declared with the initial value @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Bad
++        return: p\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_bad_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c3_bad_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6956917bd367c63285615c91461ae104cdbd3b5c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_bad_flat_letter.lm2
+@@ -0,0 +1,34 @@
++# admit_c3_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; pointer declared with the initial value @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Bad
++        return: p\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_bad_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c3_bad_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d80bee3a519838bf1259768dd2cad31a88dbaed9
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_bad_nested.lm2
+@@ -0,0 +1,19 @@
++# admit_c3_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; pointer declared with the initial value @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Bad
++        return: p\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_bad_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c3_bad_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..edcbb7f29b8d99ec3b833850649d294ee74bc24e
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_bad_nested_letter.lm2
+@@ -0,0 +1,40 @@
++# admit_c3_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; pointer declared with the initial value @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Bad
++        return: p\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c3_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..66fd180ef12c9fa561c7feb009fd2daa88cc2e81
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_flat.lm2
+@@ -0,0 +1,13 @@
++# admit_c3_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; pointer declared with the initial value @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        return: p\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c3_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..95f1498f4d75f41dba1fc549732735283fcce083
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_flat_letter.lm2
+@@ -0,0 +1,34 @@
++# admit_c3_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; pointer declared with the initial value @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        return: p\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c3_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5878316ac27e4c791beff3305a2753fb164d3a4
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_nested.lm2
+@@ -0,0 +1,19 @@
++# admit_c3_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; pointer declared with the initial value @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        return: p\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c3_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c3_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..be05e6d31f2e97f255be1cad1f276aba4c24c8b6
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c3_nested_letter.lm2
+@@ -0,0 +1,40 @@
++# admit_c3_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; pointer declared with the initial value @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        p :@Model @Other
++        return: p\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_bad_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c4_bad_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..4660659328892153d7c9241b44babc1d4f91e704
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_bad_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c4_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; element of an array of pointers assigned @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Bad
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_bad_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c4_bad_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d01cf31c20efe3d433d59ecfc11199ec3423c9e7
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_bad_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c4_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; element of an array of pointers assigned @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Bad
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_bad_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c4_bad_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..19496e0fd39b6c145bf690ef4fa0e2c42df04c48
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_bad_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c4_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of pointers assigned @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Bad
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_bad_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c4_bad_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d2c2961c0dd4585eaaacdb2cee2f51150477686
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_bad_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c4_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of pointers assigned @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Bad
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c4_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cc65776e93cc8483297b1a7d65e3d9f07c6be13
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c4_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; element of an array of pointers assigned @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Other
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c4_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..930927c7ecad6f0a740eaa5a3e681222e25dc90b
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c4_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; element of an array of pointers assigned @Other
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Other
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c4_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2e10288b8bac956aefcee9cd38e26626526bd6ed
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c4_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; element of an array of pointers assigned @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Other
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c4_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c4_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f5256e2abdeda6d953cb2448a740a96702cb1f6c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c4_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c4_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; element of an array of pointers assigned @Other
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]@Model [@Model @Model]
++        xs[1] := @Other
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_bad_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c5_bad_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f46137e45a74eb9464589e62fde5d279aa0530d4
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_bad_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c5_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; element of an array of copies assigned @Other, from the list [@Model @Other]
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Bad]
++        xs[1] := @Other
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_bad_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c5_bad_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b0621fd778cd148e8bec1ae26c5a3224ce4cb37
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_bad_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c5_bad_flat (haiku, for opus's 232, 29 December 2026): not compatible; flat; element of an array of copies assigned @Other, from the list [@Model @Other]
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Bad]
++        xs[1] := @Other
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_bad_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c5_bad_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c805245cd3e4e7b3d250610ae757bc8105963e62
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_bad_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c5_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Bad]
++        xs[1] := @Other
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_bad_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c5_bad_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5233eea34564db55c36ec98fb34d7cad4fd96953
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_bad_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c5_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Bad]
++        xs[1] := @Other
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_flat.lm2 b/lmx-dev/kernel-3/programs/admit_c5_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c37a3db2a62581facfacb30a5cf1733d44542173
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_flat.lm2
+@@ -0,0 +1,14 @@
++# admit_c5_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; element of an array of copies assigned @Other, from the list [@Model @Other]
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1] := @Other
++        return: xs[1]\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_flat_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c5_flat_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..e085555a47462a937dd59d978d22246e91e5b50e
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_flat_letter.lm2
+@@ -0,0 +1,35 @@
++# admit_c5_flat (haiku, for opus's 232, 29 December 2026): compatible; flat; element of an array of copies assigned @Other, from the list [@Model @Other]
++Model:
++    n :int 7
++Other:
++    n :int 1
++Bad:
++    m :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1] := @Other
++        return: xs[1]\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_nested.lm2 b/lmx-dev/kernel-3/programs/admit_c5_nested.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..031d4a09c837bc2c45bea55a7853dd845dcc2cea
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_nested.lm2
+@@ -0,0 +1,20 @@
++# admit_c5_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1] := @Other
++        return: xs[1]\s\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/admit_c5_nested_letter.lm2 b/lmx-dev/kernel-3/programs/admit_c5_nested_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a9111cb9e60c0d12a209ecd59507343f3803caa4
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/admit_c5_nested_letter.lm2
+@@ -0,0 +1,41 @@
++# admit_c5_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
++Inner7:
++    n :int 7
++Inner1:
++    n :int 1
++InnerBad:
++    m :int 2
++Model:
++    s :Inner7
++Other:
++    s :Inner1
++Bad:
++    s :InnerBad
++Probe:
++    return: int
++    run:
++        xs :[2]Model [@Model @Other]
++        xs[1] := @Other
++        return: xs[1]\s\n
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/assign_array_words.lm2 b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4fb5706f7366e5ab11843ea8f6004490033b164
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_array_words.lm2
+@@ -0,0 +1,11 @@
++# the same of a Model with an Array field
++Model:
++    flat :int 3
++    row :[2]int [4 5]
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        xs[0] := Model
++        return: xs[0]\flat
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_method_between.lm2 b/lmx-dev/kernel-3/programs/assign_method_between.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6aedd63b3484827f1e25e5ee7d37203b8b9f052
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_method_between.lm2
+@@ -0,0 +1,20 @@
++# a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over
++Model:
++    a :int 1
++    up:
++        return: int
++        run:
++            b += 1
++            return: b
++    b :int 2
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        xs[0]\a := 5
++        xs[0]\b := 6
++        xs[1] := xs[0]
++        p :@Model @xs[1]
++        p\up\run()
++        return: xs[1]\a * 20 + xs[1]\b * 5 + xs[0]\b
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/assign_nested_words.lm2 b/lmx-dev/kernel-3/programs/assign_nested_words.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0673e1fa63b03da649e5fc116afad01478cd0378
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/assign_nested_words.lm2
+@@ -0,0 +1,14 @@
++# `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
++Model:
++    flat :int 3
++    detail:
++        n :int 7
++        deep:
++            m :int 5
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        xs[0] := Model
++        return: xs[0]\flat
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_array_field.lm2 b/lmx-dev/kernel-3/programs/instance_array_field.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..161f9508ecd7ce8a0412f7204f6747162250d646
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_array_field.lm2
+@@ -0,0 +1,13 @@
++# an Array of the Model with a written value: each instance has its own, filled
++Model:
++    flat :int 3
++    row :[2]int [4 5]
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\row[0] := 9
++        return: a\row[0] * 10 + b\row[0] + b\row[1] + Model\row[0]
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_deep.lm2 b/lmx-dev/kernel-3/programs/instance_deep.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..21d747c51e0d8449d6b65260919410497c985f22
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_deep.lm2
+@@ -0,0 +1,19 @@
++# the instances of `xs :[2]Model` share nothing with the Model or with one another, two levels down; an Array declared later has the values of the Model (the case of Astra)
++Model:
++    flat :int 3
++    detail:
++        n :int 7
++        deep:
++            m :int 5
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\detail\n := 9
++        b\detail\deep\m := 1
++        ys :[1]Model
++        c :@Model @ys[0]
++        return: a\detail\n * 10 + b\detail\n + c\detail\n + a\detail\deep\m + c\detail\deep\m + Model\detail\n + Model\detail\deep\m + 1
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_grown.lm2 b/lmx-dev/kernel-3/programs/instance_grown.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..27614d50600c633890bd802d3a3f11b3d2d26c6c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_grown.lm2
+@@ -0,0 +1,25 @@
++# the instances that sys.resize adds, after a cut too, are new instances of the Model as it stands
++Model:
++    flat :int 3
++    detail:
++        n :int 7
++        deep:
++            m :int 5
++Probe:
++    return: int
++    run:
++        n :size_t 1U
++        xs :[]Model
++        sys.resize(xs n)
++        a :@Model @xs[0]
++        a\detail\n := 9
++        sys.resize(xs 3)
++        b :@Model @xs[2]
++        b\detail\n := 8
++        sys.resize(xs 1)
++        sys.resize(xs 3)
++        c :@Model @xs[1]
++        d :@Model @xs[2]
++        e :@Model @xs[0]
++        return: e\detail\n * 10 + c\detail\n + d\detail\n + Model\detail\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_inner_pointer.lm2 b/lmx-dev/kernel-3/programs/instance_inner_pointer.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..50f7efc95b3d0669a054f1147dc26267d96379d7
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_inner_pointer.lm2
+@@ -0,0 +1,18 @@
++# a pointer into the Model leads into the instance; one to a Structure outside leads to the copy that merge makes of it, one for each instance (14.3.3)
++Out:
++    k :int 2
++Model:
++    detail:
++        n :int 7
++    into :@Model\detail @Model\detail
++    outer :@Out @Out
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\into\n := 9
++        a\outer\k := 4
++        return: a\detail\n * 10 + b\detail\n + b\outer\k + Model\detail\n + Out\k
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_kept_branch.lm2 b/lmx-dev/kernel-3/programs/instance_kept_branch.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c38b16b310b8647a6669b57f750050b33cc97620
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_kept_branch.lm2
+@@ -0,0 +1,17 @@
++# a branch under both `independent` and `immutable` stays the original in every instance (LMX_semantics 14.3.3, the one sharing the book allows): the same address in both and in the Model
++independent:
++    immutable:
++        Table:
++            k :int 5
++Model:
++    n :int 7
++    table :@Table @Table
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\n := 9
++        return: (cast: (int) (a\table = b\table)) * 100 + (cast: (int) (a\table = Model\table)) * 50 + a\table\k + b\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_listed_bare.lm2 b/lmx-dev/kernel-3/programs/instance_listed_bare.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9742a265b7b0e4a5d8db8d4c7b484d22710250c5
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_listed_bare.lm2
+@@ -0,0 +1,17 @@
++# a bare name of a Structure in the list asks a new instance too, by the same maker; `@Model` is the Model itself
++Model:
++    flat :int 3
++    detail:
++        n :int 7
++        deep:
++            m :int 5
++Probe:
++    return: int
++    run:
++        xs :[]Model [Model @Model]
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\detail\n := 9
++        b\flat := 4
++        return: a\detail\n * 10 + b\detail\n + Model\flat + a\flat
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_method.lm2 b/lmx-dev/kernel-3/programs/instance_method.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecc54ca9b1ff922b11414aa642252cef7cd92b74
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_method.lm2
+@@ -0,0 +1,15 @@
++# a flat Model with a method: the instance is what merge gives
++Model:
++    n :int 7
++    twice:
++        return: int
++        of:
++            k :int 2
++            return: Model\n * k
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        xs[0]\n := 9
++        return: xs[0]\n * 10 + xs[1]\n + Model\n + Model\twice\of()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_method_outer.lm2 b/lmx-dev/kernel-3/programs/instance_method_outer.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6dc186851b8417cff4c0f3efa0c68be074691d91
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_method_outer.lm2
+@@ -0,0 +1,21 @@
++# a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
++Out:
++    k :int 2
++Model:
++    n :int 7
++    bump:
++        return: int
++        run:
++            Out\k += 1
++            return: Out\k
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        a :@Model @xs[0]
++        b :@Model @xs[1]
++        a\bump\run()
++        x :int a\bump\run()
++        y :int b\bump\run()
++        return: x * 10 + y * 5 + Out\k
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/instance_method_own.lm2 b/lmx-dev/kernel-3/programs/instance_method_own.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..04cb16ef181df534816da1bb3a201051e237ec25
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/instance_method_own.lm2
+@@ -0,0 +1,16 @@
++# a method called through an instance writes the field of that instance
++Model:
++    n :int 7
++    up:
++        return: int
++        run:
++            n += 1
++            return: n
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        b :@Model @xs[1]
++        y :int b\up\run()
++        return: y * 10 + xs[0]\n + Model\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_independent_own.lm2 b/lmx-dev/kernel-3/programs/merge_independent_own.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4914f60538d6fc20a95d84a231975212204ff1b
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_independent_own.lm2
+@@ -0,0 +1,16 @@
++# a Model under `independent`: the method of the copy reads and writes the fields of the copy
++independent:
++    Model:
++        n :int 7
++        up:
++            return: int
++            run:
++                n += 1
++                return: n
++Probe:
++    return: int
++    run:
++        m :@Model (merge(@Model, ()))
++        r :int m\up\run()
++        return: r * 10 + Model\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_independent_parent.lm2 b/lmx-dev/kernel-3/programs/merge_independent_parent.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..10a720c6d462f396a4122db82fc29c4ef5601654
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_independent_parent.lm2
+@@ -0,0 +1,18 @@
++# the root of a copy of a Model written under `independent` has no parent, another qualifier between them or not (LMX_semantics 9.3.3; the case of Astra); nor has a copy of a plain Model whose code uses nothing above it
++Owner:
++    import: @layout
++    independent:
++        Model:
++            n :int 7
++        const:
++            Held:
++                n :int 5
++    Plain:
++        n :int 3
++    return: int
++    run:
++        a :@Model (merge(@Model, ()))
++        b :@Held (merge(@Held, ()))
++        c :@Plain (merge(@Plain, ()))
++        return: (cast: (int) (parent((cast: (@KernelLmx) a)) = 0)) * 100 + (cast: (int) (parent((cast: (@KernelLmx) b)) = 0)) * 50 + (cast: (int) (parent((cast: (@KernelLmx) c)) = 0)) * 20 + a\n
++end: Owner
+diff --git a/lmx-dev/kernel-3/programs/merge_outer.lm2 b/lmx-dev/kernel-3/programs/merge_outer.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..66a870d8b246f395494291c3840ee72fd0d5f162
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_outer.lm2
+@@ -0,0 +1,17 @@
++# a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keeps 2
++Out:
++    k :int 2
++Model:
++    n :int 7
++    bump:
++        return: int
++        run:
++            Out\k += 1
++            return: Out\k
++Probe:
++    return: int
++    run:
++        m :@Model (merge(@Model, ()))
++        m\bump\run()
++        return: Out\k * 10 + m\n
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_outer_array.lm2 b/lmx-dev/kernel-3/programs/merge_outer_array.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d2f4395c6cfd48e4e5b3c46d9754b71fa7ac502b
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_outer_array.lm2
+@@ -0,0 +1,16 @@
++# an outer Array that a method of the copy writes
++row :[3]int [1 2 3]
++Model:
++    n :int 7
++    put:
++        return: int
++        run:
++            row[1] := 9
++            return: row[1]
++Probe:
++    return: int
++    run:
++        m :@Model (merge(@Model, ()))
++        r :int m\put\run()
++        return: r * 10 + row[1]
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_outer_levels.lm2 b/lmx-dev/kernel-3/programs/merge_outer_levels.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ff7a5cc387e545b1cf222127a044b82c080f224
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_outer_levels.lm2
+@@ -0,0 +1,20 @@
++# an outer name two levels above the Model, and one beside it
++Far:
++    k :int 2
++Holder:
++    near :int 4
++    Model:
++        n :int 7
++        sum:
++            return: int
++            run:
++                Far\k += 1
++                near += 1
++                return: Far\k * 10 + near
++Probe:
++    return: int
++    run:
++        m :@Holder\Model (merge(@Holder\Model, ()))
++        r :int m\sum\run()
++        return: r + Far\k + Holder\near
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_outer_shared.lm2 b/lmx-dev/kernel-3/programs/merge_outer_shared.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d3301de41b52df5cc2c84a9acf747e4be619ccf0
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_outer_shared.lm2
+@@ -0,0 +1,21 @@
++# two methods that name one outer Structure share its one copy
++Out:
++    k :int 2
++Model:
++    n :int 7
++    up:
++        return: int
++        run:
++            Out\k += 1
++            return: Out\k
++    down:
++        return: int
++        run:
++            return: Out\k
++Probe:
++    return: int
++    run:
++        m :@Model (merge(@Model, ()))
++        m\up\run()
++        return: m\down\run() * 10 + Out\k
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_outer_twice.lm2 b/lmx-dev/kernel-3/programs/merge_outer_twice.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d3af48ec9bcd977701e8636ef47aa5bf4f7926f
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_outer_twice.lm2
+@@ -0,0 +1,20 @@
++# two merges are two copies of the outer Structure too
++Out:
++    k :int 2
++Model:
++    n :int 7
++    bump:
++        return: int
++        run:
++            Out\k += 1
++            return: Out\k
++Probe:
++    return: int
++    run:
++        a :@Model (merge(@Model, ()))
++        b :@Model (merge(@Model, ()))
++        a\bump\run()
++        x :int a\bump\run()
++        y :int b\bump\run()
++        return: x * 100 + y * 10 + Out\k
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/merge_used_bytes.lm2 b/lmx-dev/kernel-3/programs/merge_used_bytes.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b93894ff51d3df1d8342cbe9cefec92d92618d8
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_used_bytes.lm2
+@@ -0,0 +1,27 @@
++# a merge of a Model of data takes the bytes of the Model, whatever the program holds beside it: the root here has more than 750 names
++Owner:
++    import: @layout
++    Data:
++        n :int 7
++        m :int 5
++    usage:
++        arena :@KernelArena
++        return: size_t
++        bytes:
++            total :size_t 0U
++            chunk :@KernelChunk arena\first
++            while: chunk != 0
++                total += chunk\used
++                chunk := chunk\next
++            return: total
++    ---
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        before :size_t usage\bytes(arena)
++        a :@Data (merge(@Data, ()))
++        after :size_t usage\bytes(arena)
++        if: after - before > 512U
++            return: 1
++        return: a\n * 10 + a\m
++end: Owner
+diff --git a/lmx-dev/kernel-3/programs/merge_used_parent.lm2 b/lmx-dev/kernel-3/programs/merge_used_parent.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..235dc550cb13a4294b5f2a8badd56dd6f744e25c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_used_parent.lm2
+@@ -0,0 +1,32 @@
++# a copy has an ancestor only where the code of the Model uses one: by a name, by `parent`; a Model of data, and one whose code names its own fields alone, are copied without (14.3.3)
++Owner:
++    import: @layout
++    Out:
++        k :int 2
++    Data:
++        n :int 7
++        deep:
++            m :int 5
++    Own:
++        n :int 3
++        up:
++            return: int
++            run:
++                n += 1
++                return: n
++    Names:
++        n :int 3
++        up:
++            return: int
++            run:
++                return: Out\k
++    return: int
++    run:
++        a :@Data (merge(@Data, ()))
++        b :@Own (merge(@Own, ()))
++        c :@Names (merge(@Names, ()))
++        x :int (cast: (int) (parent((cast: (@KernelLmx) a)) = 0))
++        y :int (cast: (int) (parent((cast: (@KernelLmx) b)) = 0))
++        z :int (cast: (int) (parent((cast: (@KernelLmx) c)) != 0))
++        return: x * 100 + y * 50 + z * 20 + b\up\run()
++end: Owner
+diff --git a/lmx-dev/kernel-3/programs/merge_used_reference.lm2 b/lmx-dev/kernel-3/programs/merge_used_reference.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..36c79191e490734a7e827fdce77234b1ef0ee09c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/merge_used_reference.lm2
+@@ -0,0 +1,13 @@
++# a reference of the Model to its own ancestor brings that ancestor into the copy, whole, and the copy stands in it
++Holder:
++    k :int 4
++    Model:
++        n :int 7
++        up :@Holder @Holder
++Probe:
++    return: int
++    run:
++        m :@Holder\Model (merge(@Holder\Model, ()))
++        m\up\k := 9
++        return: m\up\k * 10 + Holder\k
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/swap_arrays_words.lm2 b/lmx-dev/kernel-3/programs/swap_arrays_words.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fa6b5f7f870cc0bce36216d2e9781e4e34998f50
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/swap_arrays_words.lm2
+@@ -0,0 +1,11 @@
++# two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
++Model:
++    a :int 1
++Probe:
++    return: int
++    run:
++        xs :[1]Model
++        ys :[1]Model
++        (xs ys) := (ys xs)
++        return: xs[0]\a
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/swap_nested_words.lm2 b/lmx-dev/kernel-3/programs/swap_nested_words.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..df2792262ca78171d6f8175a58fc6a87043b064c
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/swap_nested_words.lm2
+@@ -0,0 +1,14 @@
++# the same where two instances change places
++Model:
++    flat :int 3
++    detail:
++        n :int 7
++        deep:
++            m :int 5
++Probe:
++    return: int
++    run:
++        xs :[2]Model
++        (xs[0] xs[1]) := (xs[1] xs[0])
++        return: xs[0]\flat
++end: Probe
+diff --git a/lmx-dev/kernel-3/tests/adjacent.lm2 b/lmx-dev/kernel-3/tests/adjacent.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcf5f59d6e3c127341c2adf7b1b0bf8587508631
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/adjacent.lm2
+@@ -0,0 +1,82 @@
++# adjacent.lm2 (mac-haiku, 29 December 2026, for mac's COPY FAILED on the 232 tool), third form for the acceptance row copy_foreign_block_beside_chunk: the whole start as copy_probe.lm2 (GraphTransfer copies the program's graph into a fresh arena), with a pointer field of the group that holds an address mmap returns exactly where it was asked. Case END: the address is the end of a chunk (chunk bytes + capacity); a refused copy there is exit 5. Case START: the address is chunk bytes minus 16384 (the mapping ends where the chunk starts); a refused copy there is exit 6. An address that is not found is not a refusal: it is printed and the program goes on. Everything else: exit 0, with the found addresses printed. Setup failures: exit 2 and 4.
++include: "<stdio.h>"
++include: "<sys/mman.h>"
++Adjacent:
++    import: @layout
++    hit :@byte 0
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        if: arena = 0 || arena\program_graph = 0
++            return: 2
++        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh = 0
++            return: 4
++        chunk :@KernelChunk
++        which :int 0
++        found :int 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_e :@byte (chunk\bytes + chunk\capacity)
++                got_e :@ c.mmap(hint_e 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_e) = (cast: (uintptr_t) hint_e)
++                    Adjacent\hit := (cast: (@byte) got_e)
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy :@KernelLmx
++        if: found = 1
++            c.printf("END %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
++            if: copy = 0
++                c.printf("COPY FAILED AT THE END\n")
++                c.fflush(c.stdout)
++                return: 5
++            c.printf("COPY OK AT THE END\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("END NOT FOUND\n")
++            c.fflush(c.stdout)
++        fresh2 :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++        if: fresh2 = 0
++            return: 4
++        which := 0
++        found := 0
++        while: which < 2 && found = 0
++            if: which = 0
++                chunk := arena\first
++            if: which = 1
++                chunk := arena\eternal_first
++            while: chunk != 0 && found = 0
++                hint_s :@byte (chunk\bytes - 16384)
++                got_s :@ c.mmap(hint_s 16384 c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
++                if: (cast: (uintptr_t) got_s) = (cast: (uintptr_t) hint_s)
++                    Adjacent\hit := chunk\bytes
++                    found := 1
++                chunk := chunk\next
++            which := which + 1
++        copy2 :@KernelLmx
++        if: found = 1
++            c.printf("START %p\n" Adjacent\hit)
++            c.fflush(c.stdout)
++            copy2 := GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh2 arena\program_graph 0)
++            if: copy2 = 0
++                c.printf("COPY FAILED AT THE START\n")
++                c.fflush(c.stdout)
++                return: 6
++            c.printf("COPY OK AT THE START\n")
++            c.fflush(c.stdout)
++        if: found = 0
++            c.printf("START NOT FOUND\n")
++            c.fflush(c.stdout)
++        return: 0
++    whole:
++        made :@KernelLmx sys.translate(@Adjacent)
++        if: made = 0
++            return: 7
++        return: 0
+diff --git a/lmx-dev/kernel-3/tests/names_join_behind.lm2 b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2a33e826857c08c97a97c64c11a65a7395486f88
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+@@ -0,0 +1,41 @@
++include: "<stddef.h>"
++
++# A donor arena joined into one whose word stands in a table BEHIND its own (the kernel's table behind a program's): the donor's string is not noted over it, so the
++# word is still the receiver's own string and a name that the donor brought becomes that string. Red where `joined` notes every donor string that is not in the
++# receiver's OWN table: the word found is then the donor's and hides the one behind (post_named, 29 December)
++NamesJoinBehind:
++    import: @layout
++    return: int
++    run:
++        canonical :@KernelArena Arena\chunk_size\create(4096U)
++        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
++            return: 2
++        behind :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        receiver :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: behind = 0 || receiver = 0 || donor = 0
++            return: 3
++        word :@KernelLmx Names\arena_bytes_count\intern(behind "kernelword" 10U)
++        if: word = 0
++            return: 4
++        under :@KernelRootFields (cast: (@KernelRootFields) behind\root\storage)
++        if: Names\arena_next_to_int\fronted(receiver (cast: (@KernelLmx) (under\names)@) (cast: (@KernelLmx) (under\spellings_index)@)) != 0
++            return: 5
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 6
++        said :@KernelLmx Names\arena_bytes_count\intern(donor "kernelword" 10U)
++        record :@ Arena\arena_count_alignment\allocate(donor 8U 8U)
++        if: said = 0 || record = 0 || Names\arena_address_record\bind(donor record said) != 0
++            return: 7
++        from :@KernelRootFields (cast: (@KernelRootFields) donor\root\storage)
++        if: Names\arena_donor_to_int\joined(receiver (cast: (@KernelLmx) (from\names)@) (cast: (@KernelLmx) (from\spellings_index)@)) != 0
++            return: 8
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 9
++        if: Names\arena_address\lookup(receiver record) != word
++            return: 10
++        Ownership\arena\release(donor)
++        Ownership\arena\release(receiver)
++        Ownership\arena\release(behind)
++        Arena\arena\release(canonical)
++        return: 0
+diff --git a/lmx-dev/kernel-3/tests/sljit_emit.lm2 b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+index 462e18f0d755ad6618122e842044966b9ac62901..12fb535a4b54d07d08ce2585512a397bcf749743 100644
+--- a/lmx-dev/kernel-3/tests/sljit_emit.lm2
++++ b/lmx-dev/kernel-3/tests/sljit_emit.lm2
+@@ -1951,10 +1951,6 @@ SljitEmit:
+             node :@KernelLmx (cast: (@KernelLmx) slot@)
+             @@: first := 0, second := 0
+             carried :size_t SljitEmit\node_cells\carried(node @first @second)
+-            if: Printer\arena_name_word\equals(arena name "l1_jump") != 0 || Printer\arena_name_word\equals(arena name "l1_label") != 0
+-                if: other != 0 || carried != 1U || Printer\arena_place\field(arena first) != Printer\field\atom
+-                    return: 15
+-                return: SljitJumps\place\written(s Names\arena_slot\lookup(arena first) Printer\arena_name_word\equals(arena name "l1_label"))
+             if: Printer\arena_name_word\equals(arena name "if") != 0
+                 if: carried < 2U
+                     return: 15
+@@ -2453,12 +2449,9 @@ SljitEmit:
+                         return: SljitRefusal\reason\told(s n "more values of 16 bytes than places")
+                     SljitEmit\place\store(s n (cast: (int) passed_in) c.SLJIT_R0)
+                 passed_in := passed_in + 1U
+-            s[208U] := 0
+             written :int SljitEmit\block\written(s n body 0U)
+             if: written != 0
+                 return: written
+-            if: SljitJumps\places\open(s) != 0
+-                return: SljitRefusal\reason\told(s n "a jump to a label this method does not write")
+             # a body that runs to its end gives 0: the walk has refused a method with a result that may end without a value
+             if: nothing != 0
+                 c.sljit_emit_return_void(compiler)
+@@ -5958,59 +5951,6 @@ SljitState:
+     ---
+ end: SljitState
+ 
+-# `l1_label(L)` and `l1_jump(L)` of one method. Each record of the list: the name, the label once written (else 0), a jump that waits for it (else 0), the next.
+-SljitJumps:
+-    import: @layout
+-    places:
+-        s :@@
+-        return: int
+-        # 1 where a jump of the method still waits for its label
+-        open:
+-            record :@@ (cast: (@@) s[208U])
+-            while: record != 0
+-                if: record[2] != 0
+-                    return: 1
+-                record := (cast: (@@) record[3])
+-            return: 0
+-    place:
+-        s :@@
+-        name :@KernelLmx
+-        labelled :int
+-        return: int
+-        written:
+-            known :@ 0
+-            record :@@ (cast: (@@) s[208U])
+-            while: record != 0
+-                if: record[0] = (cast: (@) name) && record[1] != 0
+-                    known := record[1]
+-                record := (cast: (@@) record[3])
+-            made :@@ SljitState\kept\cells(s 4U)
+-            if: made = 0
+-                return: 16
+-            made[0] := (cast: (@) name)
+-            made[3] := s[208U]
+-            s[208U] := (cast: (@) made)
+-            if: labelled != 0
+-                if: known != 0
+-                    return: 15
+-                label :@ c.sljit_emit_label(s[0])
+-                made[1] := label
+-                record := (cast: (@@) s[208U])
+-                while: record != 0
+-                    if: record[0] = (cast: (@) name) && record[2] != 0
+-                        c.sljit_set_label(record[2], label)
+-                        record[2] := 0
+-                    record := (cast: (@@) record[3])
+-                return: 0
+-            jump :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+-            if: known != 0
+-                c.sljit_set_label(jump, known)
+-            else:
+-                made[2] := jump
+-            return: 0
+----
+-end: SljitJumps
+-
+ # the list of the breaks that wait for the end of their loop: twice as long when it is full
+ SljitBreakList:
+     import: @layout

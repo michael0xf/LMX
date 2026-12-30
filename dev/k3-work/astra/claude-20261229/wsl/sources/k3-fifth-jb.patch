@@ -1,0 +1,56 @@
+diff --git a/lmx-dev/kernel-3/tests/names_join_behind.lm2 b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2a33e826857c08c97a97c64c11a65a7395486f88
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/names_join_behind.lm2
+@@ -0,0 +1,41 @@
++include: "<stddef.h>"
++
++# A donor arena joined into one whose word stands in a table BEHIND its own (the kernel's table behind a program's): the donor's string is not noted over it, so the
++# word is still the receiver's own string and a name that the donor brought becomes that string. Red where `joined` notes every donor string that is not in the
++# receiver's OWN table: the word found is then the donor's and hides the one behind (post_named, 29 December)
++NamesJoinBehind:
++    import: @layout
++    return: int
++    run:
++        canonical :@KernelArena Arena\chunk_size\create(4096U)
++        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
++            return: 2
++        behind :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        receiver :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        donor :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: behind = 0 || receiver = 0 || donor = 0
++            return: 3
++        word :@KernelLmx Names\arena_bytes_count\intern(behind "kernelword" 10U)
++        if: word = 0
++            return: 4
++        under :@KernelRootFields (cast: (@KernelRootFields) behind\root\storage)
++        if: Names\arena_next_to_int\fronted(receiver (cast: (@KernelLmx) (under\names)@) (cast: (@KernelLmx) (under\spellings_index)@)) != 0
++            return: 5
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 6
++        said :@KernelLmx Names\arena_bytes_count\intern(donor "kernelword" 10U)
++        record :@ Arena\arena_count_alignment\allocate(donor 8U 8U)
++        if: said = 0 || record = 0 || Names\arena_address_record\bind(donor record said) != 0
++            return: 7
++        from :@KernelRootFields (cast: (@KernelRootFields) donor\root\storage)
++        if: Names\arena_donor_to_int\joined(receiver (cast: (@KernelLmx) (from\names)@) (cast: (@KernelLmx) (from\spellings_index)@)) != 0
++            return: 8
++        if: Names\arena_bytes_count\find(receiver "kernelword" 10U) != word
++            return: 9
++        if: Names\arena_address\lookup(receiver record) != word
++            return: 10
++        Ownership\arena\release(donor)
++        Ownership\arena\release(receiver)
++        Ownership\arena\release(behind)
++        Arena\arena\release(canonical)
++        return: 0
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 84583ec5d84857c3d26fd523350a119102a3081b..c5ecaf926f0699d53aef9e185f59a8e3e8cf04df 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3491,3 +3491,4 @@ array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Pr
+ array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+ array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+ array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++names_join_behind	names_join_behind.lm2	NamesJoinBehind\run	0	a word of a table behind is not hidden by a donor word

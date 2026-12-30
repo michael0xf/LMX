@@ -1,0 +1,289 @@
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index dacec721a1b0c2193a9d5bae16111f463b78b5d5..d82a9ebf92ae8f1576634933f6aa63ce4f4d5c9a 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -47,6 +47,7 @@ immutable:
+                 emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                 made :@KernelLmx 0
+                 if: emit\spellings != 0
++                    Emit\emit_to_int\sized(emit)
+                     Emit\emit_value_to_int\met(emit (cast: (@byte) root))
+                     Emit\emit_to_int\contained(emit)
+                     Emit\emit_to_int\listed(emit)
+@@ -310,6 +311,37 @@ immutable:
+         emit_to_int:
+             emit :@KernelEmit
+             return: int
++            # the tables of the walk made once for the records the builder's arena holds (about half of its allocations): no doubling and no rehash, `widened` and
++            # `rehashed` stay for more. 0 always: where memory is short nothing is made here and the tables grow as before
++            sized:
++                most :size_t emit\from\allocated
++                most := most / 2U + most / 16U + 64U
++                room :size_t 8192U
++                while: room < 2U * most
++                    room := 2U * room
++                met :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                made :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                names :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                base :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                word :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                slots :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
++                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0 || slots = 0
++                    Memory\address\free(met)
++                    Memory\address\free(made)
++                    Memory\address\free(names)
++                    Memory\address\free(base)
++                    Memory\address\free(word)
++                    Memory\address\free(slots)
++                    return: 0
++                emit\met := met
++                emit\made := made
++                emit\names := names
++                emit\base := base
++                emit\word := word
++                emit\made_room := most
++                emit\slots := slots
++                emit\slots_room := room
++                return: 0
+             # the table of the numbers by address made twice as large, every record put again. 0, or 1 where memory is short
+             rehashed:
+                 room :size_t 8192U
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6f1a022a2a5af19c0243ebfab1e236bad07d0d38..75a5a3ef272cbc072ef5cae9663493cfc12d6be4 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -16138,6 +16138,12 @@ immutable:
+                                 pointers := 0U
+                             if: pointers != 0U && Walk\state_language_to_int\record(state result_name) != 0
+                                 result_name := Names\arena_bytes_count\intern(arena "KernelLmx" 9U)
++                            if: result_name != 0 && (Records\value\type_of((cast: (@byte) result_name)) != Types\arena_to_ref_lmx\characters(arena) || c.memchr((cast: (@char) result_name\storage) '[' length(result_name)) != 0)
++                                LowerOut\text_count_to_int\spaces(text indent)
++                                if: LowerOut\text_word_to_int\add(text "return: @KernelLmx\n") != 0
++                                    return: 2
++                                at := at + 1U
++                                continue
+                             result_name := Walk\state_name_to_ref_lmx\c_word(state result_name)
+                             if: result_name = 0 || length(result_name) = 0U
+                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
+@@ -16394,6 +16400,10 @@ immutable:
+                                 return: 1
+                             if: pointers != 0U && Walk\state_language_to_int\record(state result_name) != 0
+                                 result_name := Names\arena_bytes_count\intern(arena "KernelLmx" 9U)
++                            if: result_name != 0 && (Records\value\type_of((cast: (@byte) result_name)) != Types\arena_to_ref_lmx\characters(arena) || c.memchr((cast: (@char) result_name\storage) '[' length(result_name)) != 0)
++                                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
++                                    return: 2
++                                return: 0
+                             result_name := Walk\state_name_to_ref_lmx\c_word(state result_name)
+                             if: result_name != 0 && length(result_name) != 0U
+                                 while: pointers > 0U
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
+deleted file mode 100644
+index 98a74850d8f32c54ee50f2aa40f8ed6f1f692c47..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
+deleted file mode 100644
+index 7cb7afd5c9e4f240d9c7fa6ba8c15abda9476463..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
+deleted file mode 100644
+index 8421b54f7cd9c54082dc89fd363a0dc413f2dbb3..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
+deleted file mode 100644
+index db0ffd4091e992d41c341d3df935afe63a415957..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
+deleted file mode 100644
+index 77f4e480458a3a3082ae4ba0eafd0def0ccfb22e..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
+deleted file mode 100644
+index 377f52ae262ad857a7fed6c5066d1ab48b63819b..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 7dbacd217ebdebf43b1b137bc59347682192c3db..4b5034bcb5eed04fccee144bbd13d87028bdeeed 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3781,11 +3781,3 @@ assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open
+ assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+ assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+ result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)
+-emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+-conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+-aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+-aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
+-aimed_late_translate_run	aimed_late_translate_run.lm2	Probe\run	1	aimed table: run
+-aimed_late_translate_letter	aimed_late_translate_letter.lm2	BookDriver\start	1	aimed table: letter
+-aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
+-aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	126	aimed table: letter

@@ -1,0 +1,105 @@
+diff --git a/lmx-dev/kernel-3/kernel/splice.lm2 b/lmx-dev/kernel-3/kernel/splice.lm2
+index f6b209466af756fae550785be5d3bcc83567d570..4e2cd6471ffadf4effc5e5e73e745da4e149c711 100644
+--- a/lmx-dev/kernel-3/kernel/splice.lm2
++++ b/lmx-dev/kernel-3/kernel/splice.lm2
+@@ -279,6 +279,44 @@ immutable:
+                     at := Splice\text_count_start_to_size_t\line(text count at)
+                 return: at
+         ---
++        # THE TEXT OF THE SYSTEM, read the same way by the start of a product and by the tool that translates it (work_plan.md, item 72.1): pieces of whole root items,
++        # at least 256 KiB each, of which the builder holds one at a time. The first makes the root, the others continue it; the cells that wait are settled once, after
++        # the last, when every cell of the root stands. 0 where the reader or the builder refuses (refusal) or memory is short
++        arena_text_count_refusal_to_ref_lmx:
++            arena :@KernelArena
++            const: text :@char
++            count :size_t
++            refusal :@@P0Document
++            return: @KernelLmx
++            pieces:
++                size_t: taken := 0U, piece := 0U, least := 262144U
++                while: taken < count && taken < least
++                    taken := Splice\text_count_start_to_size_t_item\item((cast: (@char) text) count taken)
++                loaded :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken refusal)
++                first_cells :size_t 0U
++                if: loaded != 0
++                    first_cells := length(loaded)
++                if: loaded != 0 && taken < count
++                    arena\owing_held := 1
++                while: loaded != 0 && taken < count
++                    piece := taken
++                    while: piece < count && piece - taken < least
++                        piece := Splice\text_count_start_to_size_t_item\item((cast: (@char) text) count piece)
++                    more_settled :size_t 0U
++                    if: Builder\arena_root_bytes_count_refusal\continued(arena loaded text + taken piece - taken refusal @more_settled) != 0
++                        loaded := 0
++                    taken := piece
++                # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
++                if: arena\owing_held != 0
++                    arena\owing_held := 0
++                    if: loaded != 0 && arena\waiting_lost = 0
++                        late :size_t 0U
++                        arena\owing_from := first_cells
++                        if: Builder\arena_root_from\owing(arena loaded length(loaded) @late) != 0
++                            loaded := 0
++                        arena\owing_from := 0U
++                return: loaded
++        ---
+         text_count_to_size_t:
+             text :@char
+             count :size_t
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 9c5f6dbf44f8d950e0a56991e35d34667edd7b6a..3a82675c3ed6ede7eadccad85f10131402cc908c 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -294,33 +294,7 @@ immutable:
+                     (roots\names)@ := 0
+                     (roots\spellings_index)@ := 0
+                     Names\arena_donor_to_int\joined(arena older_names older_strings)
+-                    # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+-                    size_t: taken := 0U, piece := 0U, least := 262144U
+-                    while: taken < split && taken < least
+-                        taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+-                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
+-                    first_cells :size_t 0U
+-                    if: kernel != 0
+-                        first_cells := length(kernel)
+-                    if: kernel != 0 && taken < split
+-                        arena\owing_held := 1
+-                    while: kernel != 0 && taken < split
+-                        piece := taken
+-                        while: piece < split && piece - taken < least
+-                            piece := Splice\text_count_start_to_size_t_item\item(text split piece)
+-                        more_settled :size_t 0U
+-                        if: Builder\arena_root_bytes_count_refusal\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
+-                            kernel := 0
+-                        taken := piece
+-                    # the cells that wait, once: every cell of the root stands, and the names of the pieces after the first are the brought ones
+-                    if: arena\owing_held != 0
+-                        arena\owing_held := 0
+-                        if: kernel != 0 && arena\waiting_lost = 0
+-                            late :size_t 0U
+-                            arena\owing_from := first_cells
+-                            if: Builder\arena_root_from\owing(arena kernel length(kernel) @late) != 0
+-                                kernel := 0
+-                            arena\owing_from := 0U
++                    kernel :@KernelLmx Splice\arena_text_count_refusal_to_ref_lmx\pieces(arena text split @refusal)
+                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                     if: kernel != 0
+                         NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 7b91bc782cf35ba242962bbe3dd9ff223ad30c22..affff20d9d017fb1b4e4a14e789a76219f003967 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1631,7 +1631,11 @@ immutable:
+                             return: gathered
+                         at := at + 1U
+                     if: root = 0
+-                        root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
++                        root := Splice\arena_text_count_refusal_to_ref_lmx\pieces(arena whole\bytes + started whole\used - started @refusal)
++                        if: root = 0 && refusal != 0
++                            Document\document\close(refusal)
++                            refusal := 0
++                            root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                     else:
+                         settled_part :size_t 0U
+                         if: whole\used != started && Builder\arena_root_bytes_count_refusal\continued(arena root whole\bytes + started whole\used - started @refusal @settled_part) = 1

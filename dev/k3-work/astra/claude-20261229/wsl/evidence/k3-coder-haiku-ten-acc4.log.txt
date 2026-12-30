@@ -1,0 +1,12 @@
+=== prepare: program 7e3863619c5907f8 (prepare program 7e3863619c5907f8 kept (key d4e4f8b1ed0e5a3d, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-fifth-vblg/b/3/lmx (05e8d448cbc37d02…); the sources: /tmp/k3-fifth-vbl/lmx-dev/kernel-3 (105 files of the kernel); 3 cases; 2 at once
+array_address_translate    | PASS
+interpreter_repeated_names | PASS
+interpreter_sys_name       | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 3 other rows 4.1 s
+=== 3 of 3 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 3 start whole, 0 start compact (3 products)
+refusals told by the number alone: 0

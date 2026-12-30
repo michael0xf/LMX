@@ -1,0 +1,3 @@
+Files /tmp/k3-tree-opus-kn233/lmx-dev/kernel-3/kernel/interpreter.lm2 and /tmp/k3-tree-opus-lm233/lmx-dev/kernel-3/kerne
+Files /tmp/k3-tree-opus-kn233/lmx-dev/kernel-3/kernel/reader.lm2 and /tmp/k3-tree-opus-lm233/lmx-dev/kernel-3/kernel/rea
+started lm233

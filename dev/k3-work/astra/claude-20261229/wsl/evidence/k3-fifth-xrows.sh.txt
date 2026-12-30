@@ -1,0 +1,6 @@
+# rows on the sealed-read tool (234A + selfown + sealed): the kernel, packages, builds over the kernel
+T=/tmp/k3-fifth-xsealed; O=/tmp/k3-coder-fifth-xrows; cd $T; rm -rf $O $O.log
+NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "^(builder|memory|ownership|root_|package|include|import|join|layout|thread|collect|parser|interpreter)" | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 4000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T /tmp/k3-fifth-xsealedg/b/3/lmx $O --jobs 4 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-240

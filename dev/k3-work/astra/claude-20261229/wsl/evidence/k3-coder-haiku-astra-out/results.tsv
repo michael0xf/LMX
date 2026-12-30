@@ -1,0 +1,12 @@
+# prepare: program 787d2815a8418101 (prepare program 787d2815a8418101 kept (key d308a48bfab13f89, built by the given tool); table 1 s)
+astra_batch	PASS
+astra_compiled	PASS
+astra_cycle	PASS
+astra_independent_merge	PASS
+astra_instance_storage	FAIL exit 5, expected 0
+astra_mail_alias	PASS
+astra_mail_kept	PASS
+astra_name_threshold	FAIL exit 5, expected 0
+astra_nested_array	PASS
+astra_owner	PASS
+astra_subscriber	FAIL exit 3, expected 0

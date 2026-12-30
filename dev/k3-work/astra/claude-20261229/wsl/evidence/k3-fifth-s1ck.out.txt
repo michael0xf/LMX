@@ -1,0 +1,15 @@
+applied step 1 of 72.1: the start and the tool read the system's text by one method, in the same pieces
+s1 generations: status 0 12:17 GENERATIONS EQUAL
+   layout: in the folder, in no component: emit.lm2
+RESULT: NOT clean
+ck generations: status 2 12:18 
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 62ff1cbf7977b0f558f0b169d8b758eb7cbb6df95af2a07883367ee413bfc1d0), the kernel of main 7a222fa51; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 15, the greatest resident set 328100 KiB, 36.58 s
+every method is walked, for: the program has no C and text of its own beside it
+A name whose TYPE is not known here is not written yet. list
+in immutable\CellKinds\list_place_to_int\cell
+A name whose TYPE is not known here is not written yet. name
+in immutable\CellKinds\arena_word_to_int\statement
+tool: exit 15
+product 1, by generation 1: no C or no text of the program

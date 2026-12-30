@@ -1,0 +1,225 @@
+APPEND from=754 length=756 nested=0
+MEMORY VmHWM:	  629584 kB
+MEMORY VmRSS:	  586500 kB
+TABLE names capacity=1024 count=38
+DEADSTRUCT length=2 parent_in_graph=1 name: \ | cells: Tool.arena_launch run | parent: -
+DEAD_PTR pointer_values=0 array_parents=0
+DEAD_USED waiting=0 aimed_methods=0 aimed_addresses=0 native_key=0 type_target=0 name_of=0
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd5f8 d=0 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd5f8 d=1 by=0x4eb5af reach=1 name: held
+CHAIN 0x40fd5f8 d=2 by=0x4eb5af reach=1 name: @
+CHAIN 0x40fd5f8 d=3 by=0x4eb5af reach=1 name: =
+CHAIN 0x40fd5f8 d=4 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd5f8 d=5 by=0x4eb5af reach=1 name: sign
+CHAIN 0x40fd5f8 d=6 by=0x4eb5af reach=1 name: ||
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd1e8 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd1e8 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd1e8 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd1e8 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd1e8 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd1e8 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd1e8 d=6 by=0x4eb5af reach=1 name: immutable
+DEADSTRUCT length=2 parent_in_graph=0 name: \ | cells: Thread.item_to_ref_KernelArena arena | parent: run
+DEAD_PTR pointer_values=0 array_parents=0
+DEAD_USED waiting=0 aimed_methods=0 aimed_addresses=0 native_key=0 type_target=0 name_of=0
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd660 d=0 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd660 d=1 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd660 d=2 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd660 d=3 by=0x4eb5af reach=1 name: if
+CHAIN 0x40fd660 d=4 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd660 d=5 by=0x4eb5af reach=1 name: if
+CHAIN 0x40fd660 d=6 by=0x4eb5af reach=1 name: before
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd4d8 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd4d8 d=1 by=0x4eb5af reach=1 name: arena_to_ref_lmx
+CHAIN 0x40fd4d8 d=2 by=0x4eb5af reach=1 name: lookup
+CHAIN 0x40fd4d8 d=3 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd4d8 d=4 by=0x4eb5af reach=1 name: return
+CHAIN 0x40fd4d8 d=5 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd4d8 d=6 by=0x4eb5af reach=1 name: while
+DEADSTRUCT length=1 parent_in_graph=0 name: launch | cells: \ | parent: \
+DEAD_PTR pointer_values=0 array_parents=0
+DEAD_USED waiting=0 aimed_methods=0 aimed_addresses=0 native_key=0 type_target=0 name_of=0
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd750 d=0 by=0x4eb5af reach=0 name: launch
+CHAIN 0x40fd750 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd750 d=2 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd750 d=3 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd750 d=4 by=0x4eb5af reach=1 name: held
+CHAIN 0x40fd750 d=5 by=0x4eb5af reach=1 name: @
+CHAIN 0x40fd750 d=6 by=0x4eb5af reach=1 name: =
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd6c0 d=0 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6c0 d=1 by=0x4eb5af reach=0 name: arena
+CHAIN 0x40fd6c0 d=2 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6c0 d=3 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd6c0 d=4 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd6c0 d=5 by=0x4eb5af reach=1 name: if
+CHAIN 0x40fd6c0 d=6 by=0x4eb5af reach=1 name: -
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd748 d=0 by=0x4eb5af reach=0 name: Thread.item_to_ref_lmx
+CHAIN 0x40fd748 d=1 by=0x4eb5af reach=1 name: page
+CHAIN 0x40fd748 d=2 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd748 d=3 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd748 d=4 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd748 d=5 by=0x4eb5af reach=1 name: immutable
+CHAIN 0x40fd748 d=6 by=0x4ea1c9 reach=-1 name:
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd2e0 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd2e0 d=1 by=0x4eb5af reach=1 name: +
+CHAIN 0x40fd2e0 d=2 by=0x4eb5af reach=1 name: KernelRootFields
+CHAIN 0x40fd2e0 d=3 by=0x4eb5af reach=1 name: i
+CHAIN 0x40fd2e0 d=4 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd2e0 d=5 by=0x4eb5af reach=1 name: met
+CHAIN 0x40fd2e0 d=6 by=0x4eb5af reach=1 name: laid
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd448 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd448 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd448 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd448 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd448 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd448 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd448 d=6 by=0x4eb5af reach=1 name: immutable
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd778 d=0 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd778 d=1 by=0x4eb5af reach=0 name: launch
+CHAIN 0x40fd778 d=2 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd778 d=3 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd778 d=4 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd778 d=5 by=0x4eb5af reach=1 name: held
+CHAIN 0x40fd778 d=6 by=0x4eb5af reach=1 name: @
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd148 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd148 d=1 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd148 d=2 by=0x4eb5af reach=1 name: sign
+CHAIN 0x40fd148 d=3 by=0x4eb5af reach=1 name: characters
+CHAIN 0x40fd148 d=4 by=0x4eb5af reach=1 name: arena_to_ref_lmx
+CHAIN 0x40fd148 d=5 by=0x4eb5af reach=1 name: lookup
+CHAIN 0x40fd148 d=6 by=0x4eb5af reach=1 name: \
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd628 d=0 by=0x4eb5af reach=0 name: Tool.arena_launch
+CHAIN 0x40fd628 d=1 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd628 d=2 by=0x4eb5af reach=1 name: storage
+CHAIN 0x40fd628 d=3 by=0x4eb5af reach=1 name: sign
+CHAIN 0x40fd628 d=4 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd628 d=5 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd628 d=6 by=0x4eb5af reach=1 name: page
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd0b0 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd0b0 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd0b0 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd0b0 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd0b0 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd0b0 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd0b0 d=6 by=0x4eb5af reach=1 name: immutable
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd690 d=0 by=0x4eb5af reach=0 name: Thread.item_to_ref_KernelArena
+CHAIN 0x40fd690 d=1 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd690 d=2 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd690 d=3 by=0x4eb5af reach=1 name: page
+CHAIN 0x40fd690 d=4 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd690 d=5 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd690 d=6 by=0x4eb5af reach=1 name: Tool
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd578 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd578 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd578 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd578 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd578 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd578 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd578 d=6 by=0x4eb5af reach=1 name: immutable
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd7a8 d=0 by=0x4eb5af reach=0 name: current
+CHAIN 0x40fd7a8 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd7a8 d=2 by=0x4eb5af reach=0 name: launch
+CHAIN 0x40fd7a8 d=3 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd7a8 d=4 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd7a8 d=5 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd7a8 d=6 by=0x4eb5af reach=1 name: held
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd698 d=0 by=0x4eb5af reach=0 name: arena
+CHAIN 0x40fd698 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd698 d=2 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd698 d=3 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd698 d=4 by=0x4eb5af reach=1 name: if
+CHAIN 0x40fd698 d=5 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd698 d=6 by=0x4eb5af reach=1 name: if
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd300 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd300 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd300 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd300 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd300 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd300 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd300 d=6 by=0x4eb5af reach=1 name: immutable
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd6f0 d=0 by=0x4eb5af reach=0 name: Thread.ref_lmx
+CHAIN 0x40fd6f0 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6f0 d=2 by=0x4eb5af reach=0 name: launch
+CHAIN 0x40fd6f0 d=3 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6f0 d=4 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd6f0 d=5 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6f0 d=6 by=0x4eb5af reach=1 name: held
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd630 d=0 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd630 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd630 d=2 by=0x4eb5af reach=1 name: held
+CHAIN 0x40fd630 d=3 by=0x4eb5af reach=1 name: @
+CHAIN 0x40fd630 d=4 by=0x4eb5af reach=1 name: =
+CHAIN 0x40fd630 d=5 by=0x4eb5af reach=1 name: ||
+CHAIN 0x40fd630 d=6 by=0x4eb5af reach=1 name: sign
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd3a0 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd3a0 d=1 by=0x4eb5af reach=1 name: root
+CHAIN 0x40fd3a0 d=2 by=0x4eb5af reach=1 name: i
+CHAIN 0x40fd3a0 d=3 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd3a0 d=4 by=0x4eb5af reach=1 name: met
+CHAIN 0x40fd3a0 d=5 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd3a0 d=6 by=0x4eb5af reach=1 name: arena_root_library_to_int
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd288 d=0 by=0x4eb5af reach=0 name: #
+CHAIN 0x40fd288 d=1 by=0x4eb5af reach=1 name: deep
+CHAIN 0x40fd288 d=2 by=0x4eb5af reach=1 name: :=
+CHAIN 0x40fd288 d=3 by=0x4eb5af reach=1 name: laid
+CHAIN 0x40fd288 d=4 by=0x4eb5af reach=1 name: arena_root_library_to_int
+CHAIN 0x40fd288 d=5 by=0x4eb5af reach=1 name: Tool
+CHAIN 0x40fd288 d=6 by=0x4eb5af reach=1 name: immutable
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd718 d=0 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd718 d=1 by=0x4eb5af reach=0 name: run
+CHAIN 0x40fd718 d=2 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd718 d=3 by=0x4eb5af reach=1 name: held
+CHAIN 0x40fd718 d=4 by=0x4eb5af reach=1 name: @
+CHAIN 0x40fd718 d=5 by=0x4eb5af reach=1 name: =
+CHAIN 0x40fd718 d=6 by=0x4eb5af reach=1 name: ||
+WHO 0x452335 0x4ee901 0x4ec4cc 0x4ea229 0x459074 0x4586b0
+CHAIN 0x40fd6f8 d=0 by=0x4eb5af reach=0 name: current
+CHAIN 0x40fd6f8 d=1 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6f8 d=2 by=0x4eb5af reach=0 name: arena
+CHAIN 0x40fd6f8 d=3 by=0x4eb5af reach=0 name: \
+CHAIN 0x40fd6f8 d=4 by=0x4eb5af reach=1 name: \
+CHAIN 0x40fd6f8 d=5 by=0x4eb5af reach=1 name: -
+CHAIN 0x40fd6f8 d=6 by=0x4eb5af reach=1 name: if
+TABLE names capacity=1048576 count=434531
+LITERALS in_cells=18350 parent_elsewhere=0 of_them_unreached=0 at_arena_root=0
+STRUCTURES parent_elsewhere=0 of_them_unreached=0 walked=507420
+OTHER native_table=608 reserves_table=0 root_record=472
+BESIDE types=82 type_bytes=9464 waiting=25917 waiting_bytes=829344 aimed=0 owner_entry_bytes=682608
+OWNER chunks=394 used=41263632 owner_entries=28442 made_bytes=41946240
+REACH records=507420 typeref=4059360 structures=396782 slots=814453 atoms=18889 strings=18365 values_and_headers=18528920 bytes=22588280
+NAMES rows=434569 reached=434545 dead=24 (structure=10 string=10 value=0 atom=4)
+TABLES rows_bytes=17063936 spellings=9907 spellings_bytes=482304
+DEADNAME 10 # (other, 24 bytes)
+DEADNAME 5 \ (other, 24 bytes)
+DEADNAME 2 current (other, 24 bytes)
+DEADNAME 1 launch (other, 24 bytes)
+DEADNAME 1 Thread.item_to_ref_lmx (other, 0 bytes)
+DEADNAME 1 Tool.arena_launch (other, 0 bytes)
+DEADNAME 1 Thread.item_to_ref_KernelArena (other, 0 bytes)
+DEADNAME 1 arena (other, 24 bytes)
+BUILDER released=18 held_bytes=81275133
+REST made - reached - tables - spellings = 1811720
+tool: text: 6979366 bytes taken as stored, 128 written

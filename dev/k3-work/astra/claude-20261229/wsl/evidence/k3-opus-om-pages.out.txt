@@ -1,0 +1,2 @@
+tool: text: 7072126 bytes taken as stored, 49659 written
+PASS 16 seeded documents, 256 random and 132 fixed edits vs full parse, stable neighbouring marks, stale and invalid edits refused

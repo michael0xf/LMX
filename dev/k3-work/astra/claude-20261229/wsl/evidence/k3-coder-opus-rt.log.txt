@@ -1,0 +1,34 @@
+=== prepare: program b3c4bd5110138c5b (prepare program b3c4bd5110138c5b kept (key f5c0fe9c0facc7df, built by the given tool); table 3 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-ex234a/generations/tool-gcc/lmx (d2d8a9f4bafa3edb…); the sources: /tmp/k3-tree-opus-ex234a/lmx-dev/kernel-3 (105 files of the kernel); 23 cases; 3 at once
+Segmentation fault
+conversion_rule            | FAIL exit 6, expected 0
+conversions                | FAIL exit 139, expected 0
+refused_test_in_code       | PASS
+refused_test_no_input      | PASS
+refused_test_of_requirement | PASS
+refused_test_override      | PASS
+refused_test_requirement_minus | PASS
+refused_test_requirement_two | PASS
+refused_test_returns_minus | PASS
+refused_test_returns_two   | PASS
+refused_test_second        | PASS
+refused_test_throws        | PASS
+refused_test_two_calls     | PASS
+refused_test_zero          | PASS
+test_data_group            | PASS
+test_expression            | PASS
+test_in_code               | PASS
+test_in_data               | PASS
+test_of_requirement        | PASS
+test_override_rev          | PASS
+test_uncalled              | PASS
+test_unknown_candidate     | PASS
+test_unreadable            | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 23 other rows 37.2 s
+=== 21 of 23 PASS; 2 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 21 start compact (21 products)
+=== starts of the rows: 0 whole, 21 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

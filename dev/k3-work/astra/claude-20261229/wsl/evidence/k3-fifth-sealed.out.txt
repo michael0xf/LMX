@@ -1,0 +1,13 @@
+base generations: status 0 15:52 GENERATIONS EQUAL
+applied selfown: a build from components reads the product's graph into a fresh arena
+applied sealed: the start and the tool read the kernel's items into the sealed chain by one method
+sealed generations: status 2 15:56 
+=== the generations of /tmp/k3-fifth-xsealed
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 1e881f052ef57166e60c13910e4837e9b8b675b137dc1e1ade54d23d4d83d76e), the kernel of main d17032612; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 15, the greatest resident set 241380 KiB, 159.14 s
+every method is walked, for: the program has no C and text of its own beside it
+A name that is not declared here is not written yet. read
+in immutable\Splice\arena_text_split_bound_refusal_to_ref_lmx\sealed
+tool: exit 15
+product 1, by generation 1: no C or no text of the program

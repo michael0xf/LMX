@@ -1,0 +1,1 @@
+operator_read_interp	operator_read_interp.lm2	OperatorReadInterp\run	0	an operator registered in sys.operators groups a text read afterwards; the interpreter calls it

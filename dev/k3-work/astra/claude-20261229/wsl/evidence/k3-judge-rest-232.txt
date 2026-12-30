@@ -1,0 +1,50 @@
+START runs=7 cpu_min=7.39 s wall_min=7.40 s resident=115468 KiB
+puts traced
+allocations noted
+patched l_Builder_arena_root_from_graph_da0d642ffe7aed65 release calls 0
+DEADSTRUCT length=2 parent_in_graph=-1 name: \ | cells: Printer arena_place | parent:
+DEADSTRUCT length=2 parent_in_graph=-1 name: \ | cells: Walk state_slot_text_to_int | parent:
+OTHER native_table=608 reserves_table=0 root_record=480
+WAIT nodes=26266 noword=25538 stand=26266 stand_noword=25538
+BESIDE types=82 type_bytes=9464 waiting=26266 waiting_bytes=840512 aimed=0 owner_entry_bytes=861240
+OWNER chunks=560 used=68992761 owner_entries=35885 made_bytes=69854001
+REACH records=829581 typeref=6636648 structures=402246 slots=826094 atoms=334104 strings=18639 values_and_headers=18785072 bytes=25421720
+NAMES rows=897662 reached=755735 dead=141927 (structure=73210 string=0 value=19902 atom=48815)
+TABLES rows_bytes=33841152 spellings=13633 spellings_bytes=742632
+DEADNAME 1164 \ (other, 24 bytes)
+DEADNAME 504 : (other, 0 bytes)
+DEADNAME 224 1U (pointer, 8 bytes)
+DEADNAME 161 0U (pointer, 8 bytes)
+DEADNAME 145 :size_t (other, 24 bytes)
+DEADNAME 105 :int (other, 24 bytes)
+DEADNAME 92 :@@ (other, 24 bytes)
+DEADNAME 48 arena (other, 0 bytes)
+BUILDER released=0 held_bytes=0
+REST made - reached - tables - spellings = 9848497
+MEMORY VmHWM:	  116884 kB
+MEMORY VmRSS:	  106628 kB
+TABLE names capacity=1024 count=25
+TABLE names capacity=2097152 count=897637
+OTHER native_table=608 reserves_table=0 root_record=480
+WAIT nodes=26266 noword=25538 stand=26266 stand_noword=25538
+BESIDE types=82 type_bytes=9464 waiting=26266 waiting_bytes=840512 aimed=0 owner_entry_bytes=861312
+OWNER chunks=560 used=68994873 owner_entries=35888 made_bytes=69856185
+REACH records=829581 typeref=6636648 structures=402246 slots=826094 atoms=334104 strings=18639 values_and_headers=18785072 bytes=25421720
+NAMES rows=897662 reached=755735 dead=141927 (structure=73210 string=0 value=19902 atom=48815)
+TABLES rows_bytes=33841152 spellings=13633 spellings_bytes=742632
+DEADNAME 1164 \ (other, 24 bytes)
+DEADNAME 504 : (other, 0 bytes)
+DEADNAME 224 1U (pointer, 8 bytes)
+DEADNAME 161 0U (pointer, 8 bytes)
+DEADNAME 145 :size_t (other, 24 bytes)
+DEADNAME 105 :int (other, 24 bytes)
+DEADNAME 92 :@@ (other, 24 bytes)
+DEADNAME 48 arena (other, 0 bytes)
+BUILDER released=0 held_bytes=0
+REST made - reached - tables - spellings = 9850681
+-- mmap threshold fixed at 128 KiB
+MEMORY VmHWM:	  116504 kB
+MEMORY VmRSS:	   80616 kB
+MEMORY VmHWM:	  116504 kB
+MEMORY VmRSS:	   96836 kB
+START with the fixed threshold cpu_min=7.26 s

@@ -1,0 +1,8 @@
+# trialH.sh NAME CASE… : the tree of ex233c by hard links, with the kernel of join233 as it is now; generations and the named cases
+n=$1; shift; B=/tmp/k3-tree-opus-kn233; T=/tmp/k3-tree-opus-$n; [ ! -e $T ] && [ ! -e /tmp/k3-coder-fast-$n ] || { echo "the name $n is taken"; exit 1; }
+cp -al $B $T; C=$T/tools/lmx_dev/acceptance_cases.tsv; cp $C $C.own && mv $C.own $C
+K=/mnt/c/Nyasha_Planet/worktrees/join233/lmx-dev/kernel-3/kernel; rm -f $T/lmx-dev/kernel-3/kernel/*.lm2; for f in $K/*.lm2; do tr -d '\r' < $f > $T/lmx-dev/kernel-3/kernel/$(basename $f); done
+diff -rq $B/lmx-dev/kernel-3/kernel $T/lmx-dev/kernel-3/kernel | cut -c1-120
+export LMX_CASE_WAY=short ROOM_WHO=opus LMX_KEEP=0
+setsid nohup bash /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/room_wsl.sh bash $T/tools/lmx_dev/fast_check_wsl.sh $n $T - "$@" > /tmp/k3-opus-$n.log 2>&1 < /dev/null &
+sleep 2; echo started $n

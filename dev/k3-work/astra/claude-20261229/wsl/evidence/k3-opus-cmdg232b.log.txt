@@ -1,0 +1,1 @@
+commander exit 1 1834 s: Failed Commander checks:|PTY editor apps|

@@ -1,0 +1,13 @@
+=== prepare: program 6fe155317afbe402 (prepare program 6fe155317afbe402 kept (key ba7b3e64c15d8881, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-fifth-t1sg/b/3/lmx (c98b5347fd0b783d…); the sources: /tmp/k3-fifth-t1s/lmx-dev/kernel-3 (105 files of the kernel); 2 cases; 2 at once
+root_group_named           | REFUSED the tool's exit 13: every method is walked, for:
+root_order_chain           | PASS
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 13: every method is walked, for:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 2 other rows 2.0 s
+=== 1 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 2 start compact (2 products)
+=== starts of the rows: 0 whole, 2 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

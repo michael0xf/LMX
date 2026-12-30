@@ -1,0 +1,8 @@
+# the tool of 232g + S1 + slice + cachefix 0952bae5f (product 2 of the 00:18 build) under AddressSanitizer with the freed memory poisoned, translating the kernel
+W=${1:-before}; G=${2:-/tmp/k3-fifth-232g/b/3}; T=${3:-/tmp/k3-fifth-232}; D=/tmp/k3-fifth-asan-$W; rm -rf $D; mkdir -p $D/out
+cp $G/lmx.c $G/lmx.lmx $G/lmx.build $D/
+cd $T; . tools/lmx_dev/target_row.sh; lmx_target "$D/lmx.build" /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 || exit 2
+cd $D; timeout 1800 gcc -std=gnu11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer $CFLAGS -w -o lmx lmx.c $LMX_CSOURCES $LIBS > compile.out 2>&1 || { head -5 compile.out; exit 2; }
+S=$T/lmx-dev/kernel-3; ulimit -s 524288; export ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:abort_on_error=0 LMX_POISON_FREED=1
+cd $D/out; timeout 3000 $D/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $D/out > run.out 2> run.err; echo "asan $W exit $?"
+grep -m1 -A40 "ERROR: AddressSanitizer\|runtime error:" run.err | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-220

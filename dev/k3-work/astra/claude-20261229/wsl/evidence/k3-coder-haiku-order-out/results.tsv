@@ -1,0 +1,9 @@
+# prepare: program da16b1b3cb33309c (prepare program da16b1b3cb33309c kept (key 994cc623dc4610ae, built by the given tool); table 0 s)
+order_a_root	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place p
+order_a_run	PASS
+order_b_root	FAIL exit 4, expected 9
+order_b_run	FAIL exit 4, expected 9
+order_c_root	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place p
+order_c_run	PASS
+order_d1_run	REFUSED the tool's exit 11: the Structure that this pointer was declared with has no field of this name n
+order_d2_run	FAIL exit 2, expected 11

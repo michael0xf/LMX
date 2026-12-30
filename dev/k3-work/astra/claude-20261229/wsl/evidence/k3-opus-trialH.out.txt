@@ -1,0 +1,4 @@
+Files /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3/kernel/builder.lm2 and /tmp/k3-tree-opus-jm233/lmx-dev/kernel-3/kernel/b
+Files /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3/kernel/reader.lm2 and /tmp/k3-tree-opus-jm233/lmx-dev/kernel-3/kernel/re
+Files /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3/kernel/walk.lm2 and /tmp/k3-tree-opus-jm233/lmx-dev/kernel-3/kernel/walk
+started jm233

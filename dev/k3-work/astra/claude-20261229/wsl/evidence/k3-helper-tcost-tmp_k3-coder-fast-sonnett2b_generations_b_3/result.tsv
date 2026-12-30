@@ -1,0 +1,4 @@
+# tool C sha256 b9137c5652c84d8e, built binary sha256 fca4ed95eae5075c, folder /tmp/k3-coder-fast-sonnett2b/generations/b/3, tree /tmp/k3-tree-sonnet-t2b, translate exit 0
+case	instructions	cpu_s	wall_s	peak_KiB	C_bytes	C_sha256	verdict
+start	13212492719	24.35	24.74	104472	-	-	ok
+translate	-	421.38	430.87	381956	6845326	281f8f40de07b571	ok

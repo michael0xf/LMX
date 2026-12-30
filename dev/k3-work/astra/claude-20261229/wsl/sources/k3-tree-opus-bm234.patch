@@ -1,0 +1,962 @@
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 797b41331d47e7be12792ce7b5b81f1beaaad8ea..6cdb33834941278b79d02ad98e6d165bb4c2b13c 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -304,6 +304,9 @@ immutable:
+                 builder\system_end := arena\system_end
+                 builder\kernel_end := arena\kernel_end
+                 builder\door := arena\door
++                # a long text's records in one chunk (a short one keeps the small chunk an arena begins with); a failure only means more chunks
++                if: count >= 65536U
++                    Arena\arena_bytes_to_int\reserve(builder 16U * count + Arena\chunks\system)
+                 owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                 if: Names\arena_next_to_int\fronted(builder (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0 || Names\arena_names_reserve\address_table(builder count / 8U) != 0
+                     Arena\arena\release(builder)
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index 9039bb0b75a43aa74ee91e2e6fbe184deb6d6bbe..a60d8ec070a9027114477d15355351de80d9d0c9 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -74,6 +74,10 @@ immutable:
+                 emit\to := to
+                 emit\behind := behind
+                 emit\first := first
++                tail :@KernelChunk from\last
++                if: tail != 0
++                    emit\own_start := (cast: (uintptr_t) tail\bytes)
++                    emit\own_room := tail\used
+                 emit\t_structure := Types\arena_to_ref_lmx\structure(from)
+                 emit\t_name := Types\arena_to_ref_lmx\name(from)
+                 emit\t_characters := Types\arena_to_ref_lmx\characters(from)
+@@ -140,7 +144,7 @@ immutable:
+             met:
+                 if: value = 0 || emit\failed != 0
+                     return: 0
+-                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                if: emit\behind != 0 && (cast: (uintptr_t) value) - emit\own_start >= emit\own_room && Arena\arena_address\held_value(emit\from value) = 0
+                     return: 0
+                 if: 2U * (emit\count + 1U) > emit\slots_room && Emit\emit_to_int\rehashed(emit) != 0
+                     return: 0
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index b70d274a2b96f6c1e90c42d8a40e5174ab83a56e..d4677e6b5a3ae20dcd1d4961643b9c544481085a 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -10268,6 +10268,9 @@ immutable:
+                         if: unfit_walking != 0 && Walk\state_node_to_int_marked\within(unfit_walking within) != 0
+                             Interpreter\state_rule_to_int\refuse(state "a declaration with a Mix mark inside it is not interpreted yet: write the mark before the declaration or behind its whole value")
+                             return: 0
++                        if: unfit_walking != 0 && Walk\state_node_to_int_computed\written(unfit_walking within) != 0
++                            Interpreter\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
++                            return: 0
+                         Interpreter\state_rule_to_int\refuse(state "a named block of several expressions in an operation is not interpreted yet")
+                         return: 0
+                     if: Printer\arena_place\field(arena one) != Printer\field\group
+diff --git a/lmx-dev/kernel-3/kernel/interpreter_debug.lm2 b/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
+index 1c4f45866563a75cd9ab1306fef842749acf284d..18ae0291549e9947bc63faae55d94dbedee57345 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter_debug.lm2
+@@ -1009,7 +1009,131 @@ immutable:
+                 type :@KernelLmx leaf()
+                 if: type = 0
+                     return: 0
+-                return: Types\arena_type_to_ref_lmx\system_name(state\arena type)
++                if: Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) != 0
++                    return: Names\arena_bytes_count\intern(state\arena "structure" 9U)
++                return: InterpreterDebug\state_type_place\label(state type 0)
++        ---
++        # Character pointers are readable only at byte zero of an Array of char
++        # known to the arena. Never print an address or scan to an unknown NUL.
++        state_type_place:
++            state :@InterpreterState
++            type :@KernelLmx
++            place :@byte
++            return: @KernelLmx
++            label:
++                if: type = 0
++                    return: 0
++                if: Types\item_to_ref_lmx\numeric(type) != 0
++                    return: Types\arena_type_to_ref_lmx\system_name(state\arena type)
++                if: type = Types\arena_item\pointer(state\arena Types\arena_to_ref_lmx\character(state\arena))
++                    return: Names\arena_bytes_count\intern(state\arena "text" 4U)
++                return: 0
++            characters:
++                if: place = 0 || type != Types\arena_item\pointer(state\arena Types\arena_to_ref_lmx\character(state\arena))
++                    return: 0
++                address :@byte (cast: (@byte) ((cast: (@@) place))@)
++                string :@KernelLmx Printer\arena_type_address\string(state\arena type address)
++                if: string = 0 || length(string) > 4032U || Interpreter\state_key_bytes_to_int\holds_zero(state string) != 0
++                    return: 0
++                return: string
++        ---
++        # A text in a request is an Array of char, never an address. Keep its
++        # actual byte length, and give the new text storage of its own, so the
++        # outgoing message cannot become an alias of the stopped program.
++        state_input_to_ref_lmx:
++            state :@InterpreterState
++            cell :@@
++            return: @KernelLmx
++            text:
++                arena :@KernelArena state\arena
++                if: cell = 0 || cell@ = 0 || Arena\arena_address\held_record(arena (cast: (@byte) cell@)) = 0
++                    return: 0
++                type :@KernelLmx Records\value\type_of((cast: (@byte) cell@))
++                if: Interpreter\state_type_to_ref_lmx\element(state type) != Types\arena_to_ref_lmx\character(arena)
++                    return: 0
++                value :@KernelLmx (cast: (@KernelLmx) cell@)
++                if: length(value) > 4032U || Interpreter\state_key_bytes_to_int\holds_zero(state value) != 0
++                    return: 0
++                return: value
++        ---
++        # One more decimal component selects an actual named data record of
++        # the instance. An omitted field does not renumber its neighbours.
++        state_instance_field:
++            state :@InterpreterState
++            instance :@KernelLmx
++            index :size_t
++            return: @byte
++            record:
++                if: instance = 0 || index >= length(instance) || instance\storage = 0
++                    return: 0
++                cell :@@ (cast: (@@) instance\storage) + index
++                arena :@KernelArena state\arena
++                if: cell@ = 0 || Arena\arena_address\held_record(arena (cast: (@byte) cell@)) = 0 || Printer\arena_place\field(arena cell) != Printer\field\record
++                    return: 0
++                name :@KernelLmx Names\arena_address\lookup(arena cell@)
++                if: name = 0 || length(name) = 0U || length(name) > 1024U
++                    return: 0
++                bytes :@char (cast: (@char) name\storage)
++                if: Scan\character\is_word_start_byte(bytes[0]) = 0
++                    return: 0
++                at :size_t 1U
++                while: at < length(name)
++                    if: Text\value\is_word_byte(bytes[at]) = 0
++                        return: 0
++                    at := at + 1U
++                place :@byte (cast: (@byte) cell@)
++                type :@KernelLmx Records\value\type_of(place)
++                if: InterpreterDebug\state_type_place\label(state type place) = 0
++                    return: 0
++                if: Types\item_to_ref_lmx\numeric(type) = 0 && InterpreterDebug\state_type_place\characters(state type place) = 0
++                    return: 0
++                return: place
++        ---
++        state_instance_record:
++            state :@InterpreterState
++            @KernelLmx: array instance
++            index :size_t
++            place :@byte
++            return: int
++            fixed:
++                arena :@KernelArena state\arena
++                # Check the declaration too: a freshly copied field has its
++                # own address and a const mark can belong to the model.
++                model :@KernelLmx Interpreter\state_type_to_ref_lmx\instanced(state Records\value\type_of((cast: (@byte) array)))
++                if: model = 0 || index >= length(model) || model\storage = 0
++                    return: 1
++                original :@ (cast: (@@) model\storage)[index]
++                if: original = 0 || Names\arena_address\lookup(arena original) != Names\arena_address\lookup(arena place)
++                    return: 1
++                if: ModifierMarks\arena_word_address_to_int\holds(arena ModifierMarks\words\constant original) != 0 || ModifierMarks\arena_address_to_int\guarded(arena (cast: (@byte) original)) != 0
++                    return: 1
++                return: (cast: (int) (ModifierMarks\arena_word_address_to_int\holds(arena ModifierMarks\words\constant place) != 0 || ModifierMarks\arena_word_node_to_int\under(arena ModifierMarks\words\immutable_word instance) != 0 || ModifierMarks\arena_address_to_int\guarded(arena place) != 0))
++        ---
++        state_instance_index_text:
++            state :@InterpreterState
++            @KernelLmx: array instance
++            index :size_t
++            text :@LowerText
++            return: int
++            describe:
++                arena :@KernelArena state\arena
++                place :@byte InterpreterDebug\state_instance_field\record(state instance index)
++                if: place = 0
++                    return: LowerOut\text_word_to_int\add(text " absent")
++                type :@KernelLmx Records\value\type_of(place)
++                label :@KernelLmx InterpreterDebug\state_type_place\label(state type place)
++                value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena place Printer\part\value 0U)
++                if: label = 0 || value = 0 || length(value) = 0U
++                    return: LowerOut\text_word_to_int\add(text " absent")
++                LowerOut\text_word_to_int\add(text " field ")
++                LowerOut\text_name_to_int\add(text Names\arena_address\lookup(arena (cast: (@) place)))
++                LowerOut\text_word_to_int\add(text " ")
++                LowerOut\text_name_to_int\add(text label)
++                if: InterpreterDebug\state_instance_record\fixed(state array instance index place) != 0
++                    LowerOut\text_word_to_int\add(text " 0 ")
++                else:
++                    LowerOut\text_word_to_int\add(text " 1 ")
++                return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) value\storage) length(value))
+         ---
+         state_frame_record_to_int:
+             state :@InterpreterState
+@@ -1056,6 +1180,13 @@ immutable:
+             array :@KernelLmx
+             offset :size_t
+             return: @KernelLmx
++            instance:
++                if: offset >= length(array) || array\storage = 0 || Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) = 0
++                    return: 0
++                child :@byte (cast: (@byte) ((cast: (@@) array\storage))[offset])
++                if: child = 0 || Arena\arena_address\held_record(state\arena child) = 0 || Records\value\type_of(child) != Types\arena_to_ref_lmx\structure(state\arena)
++                    return: 0
++                return: (cast: (@KernelLmx) child)
+             # One []@[]T row, possibly shorter than its neighbour or absent.
+             row:
+                 if: offset >= length(array) || array\storage = 0
+@@ -1072,7 +1203,7 @@ immutable:
+             state :@InterpreterState
+             array :@KernelLmx
+             path :@KernelLmx
+-            @size_t: axis offset
++            @size_t: axis offset member
+             return: @KernelLmx
+             # A prefix ends just before the next axis. A complete path leaves axis
+             # at the rank of the final Array. Check every extent before flattening.
+@@ -1083,6 +1214,7 @@ immutable:
+                 size_t: at := 0U, rank := 0U, extent := 0U, maximum := (cast: (size_t) -1)
+                 axis@ := 0U
+                 offset@ := 0U
++                member@ := maximum
+                 while: at < length(path)
+                     if: digits[at] < '0' || digits[at] > '9'
+                         return: 0
+@@ -1097,6 +1229,11 @@ immutable:
+                         if: digits[at] != ',' || at + 1U = length(path)
+                             return: 0
+                         at := at + 1U
++                    if: axis@ != 0U && axis@ = rank
++                        if: at != length(path) || index = maximum || Arrays\arena_description_to_int\owns(state\arena Records\value\type_of((cast: (@byte) array))) = 0
++                            return: 0
++                        member@ := index
++                        return: array
+                     if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis@ @rank @extent) != 0 || index >= extent
+                         return: 0
+                     if: offset@ > (maximum - index) / extent
+@@ -1138,7 +1275,7 @@ immutable:
+                     LowerOut\text_name_to_int\add(text label)
+                 LowerOut\text_word_to_int\add(text " axes")
+                 known :int InterpreterDebug\array_axis_text_to_int\axes(array 0U text)
+-                if: known != 0 || kind = 0 || Types\item_to_ref_lmx\numeric(kind) = 0 || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
++                if: known != 0 || kind = 0 || label = 0 || (frame\unmade != 0 && (frame\unmade)[slot] != 0)
+                     LowerOut\text_word_to_int\add(text " read 0 write 0\n")
+                     return: 0
+                 if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0 || ModifierMarks\arena_address_to_int\guarded(state\arena (cast: (@byte) array\storage)) != 0 || length(array) = 0U
+@@ -1155,8 +1292,12 @@ immutable:
+             page:
+                 arena :@KernelArena state\arena
+                 size_t: rank := 0U, extent := 0U
++                instance :@KernelLmx 0
+                 if: Arrays\query_source_axis_to_int\held((cast: (@) array) axis @rank @extent) != 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "elements needs a prefix ending before an axis")
++                    instance := InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array offset)
++                    if: instance = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "elements needs a prefix ending before an axis or a Structure")
++                    extent := length(instance)
+                 start :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "start")
+                 count :size_t InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "count")
+                 if: start > extent || count = 0U || count = (cast: (size_t) -1)
+@@ -1195,28 +1336,42 @@ immutable:
+                     before :size_t rows\used
+                     LowerOut\text_word_to_int\add(rows "    element: ")
+                     LowerOut\text_number_to_int\write(rows index)
+-                    if: axis + 1U < rank
+-                        LowerOut\text_word_to_int\add(rows " axes")
+-                        InterpreterDebug\array_axis_text_to_int\axes(array axis + 1U rows)
++                    if: instance != 0
++                        InterpreterDebug\state_instance_index_text\describe(state array instance index rows)
+                     else:
+-                        if: offset > ((cast: (size_t) -1) - index) / extent
+-                            break
+-                        cell :size_t offset * extent + index
+-                        if: cell >= length(array) || array\storage = 0
+-                            break
+-                        if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
+-                            child :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\row(state array cell)
+-                            if: child = 0
+-                                LowerOut\text_word_to_int\add(rows " absent")
+-                            else:
+-                                LowerOut\text_word_to_int\add(rows " axes")
+-                                InterpreterDebug\array_axis_text_to_int\axes(child 0U rows)
++                        if: axis + 1U < rank
++                            LowerOut\text_word_to_int\add(rows " axes")
++                            InterpreterDebug\array_axis_text_to_int\axes(array axis + 1U rows)
+                         else:
+-                            value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element cell)
+-                            if: value = 0 || length(value) = 0U
++                            if: offset > ((cast: (size_t) -1) - index) / extent
++                                break
++                            cell :size_t offset * extent + index
++                            if: cell >= length(array) || array\storage = 0
+                                 break
+-                            LowerOut\text_word_to_int\add(rows " value ")
+-                            LowerOut\text_bytes_count_to_int\add(rows (cast: (@char) value\storage) length(value))
++                            if: Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) array))) != 0
++                                model :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array cell)
++                                if: model = 0
++                                    LowerOut\text_word_to_int\add(rows " absent")
++                                else:
++                                    LowerOut\text_word_to_int\add(rows " axes ")
++                                    LowerOut\text_number_to_int\write(rows length(model))
++                            else:
++                                if: Interpreter\state_type_to_ref_lmx\behind(state kind) != 0
++                                    child :@KernelLmx InterpreterDebug\state_array_offset_to_ref_lmx\row(state array cell)
++                                    if: child = 0
++                                        LowerOut\text_word_to_int\add(rows " absent")
++                                    else:
++                                        LowerOut\text_word_to_int\add(rows " axes")
++                                        InterpreterDebug\array_axis_text_to_int\axes(child 0U rows)
++                                else:
++                                    if: Types\item_to_ref_lmx\numeric(kind) = 0 && InterpreterDebug\state_type_place\characters(state kind (cast: (@byte) array\storage) + cell * sizeof(@)) = 0
++                                        LowerOut\text_word_to_int\add(rows " absent")
++                                    else:
++                                        value :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element cell)
++                                        if: value = 0 || length(value) = 0U
++                                            break
++                                        LowerOut\text_word_to_int\add(rows " value ")
++                                        LowerOut\text_bytes_count_to_int\add(rows (cast: (@char) value\storage) length(value))
+                     LowerOut\text_word_to_int\add(rows "\n")
+                     if: rows\used + text\used > 4032U
+                         rows\used := before
+@@ -1267,32 +1422,55 @@ immutable:
+                 path :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\quoted(arena letter "path")
+                 if: root = 0 || path = 0 || length(path) > 1024U
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an Array and a path of indices are required")
+-                size_t: axis := 0U, offset := 0U
+-                array :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state root path @axis @offset)
++                size_t: axis := 0U, offset := 0U, member := 0U
++                array :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state root path @axis @offset @member)
+                 if: array = 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "an index is outside the Array or a row is absent")
+                 leaf :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\leaf(state array)
+-                if: leaf = 0 || Types\item_to_ref_lmx\numeric(leaf) = 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "only numeric Array elements are accessible")
++                if: leaf = 0 || InterpreterDebug\state_array_to_ref_lmx\label(state array) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the Array has no readable element TYPE")
+                 if: writing = 0
++                    if: member != (cast: (size_t) -1)
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a field has no further axis")
+                     return: InterpreterDebug\state_letter_array_path_to_ref_lmx\page(state letter array path axis offset)
+                 shape :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state Records\value\type_of((cast: (@byte) array)))
+                 if: shape = 0 || axis != length(shape) || axis = 0U || offset >= length(array)
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs one index per axis")
+                 if: InterpreterDebug\state_frame_record_to_int\fixed(state frame record) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a const place is not written")
+-                target :@byte (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf)
+-                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                kind :@KernelLmx InterpreterDebug\state_array_to_ref_lmx\kind(state array)
++                if: kind = 0 || kind != leaf
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the path ends before an element")
++                base :@byte (cast: (@byte) array\storage) + offset * Types\item\bytes(kind)
++                target :@byte base
++                instance :@KernelLmx 0
++                if: Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) array))) != 0
++                    instance := InterpreterDebug\state_array_offset_to_ref_lmx\instance(state array offset)
++                    target := InterpreterDebug\state_instance_field\record(state instance member)
++                    if: target = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs a readable field of the Structure")
++                    if: InterpreterDebug\state_instance_record\fixed(state array instance member target) != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the field is const or immutable")
++                    leaf := Records\value\type_of(target)
++                is_text :int (cast: (int) (Types\item_to_ref_lmx\numeric(leaf) = 0))
++                if: is_text != 0 && InterpreterDebug\state_type_place\characters(state leaf target) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the element is not a text of this arena")
++                if: ModifierMarks\arena_address_to_int\guarded(arena base) != 0 || ModifierMarks\arena_address_to_int\guarded(arena target) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+                 seen_cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "seen")
+                 seen :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "seen")
+                 if: seen_cell = 0 || seen = 0 || seen_cell@ = 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "writeElement needs the typed value last seen")
+-                former :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                former :@KernelLmx 0
++                if: instance = 0
++                    former := Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                else:
++                    former := Printer\arena_record_part_to_ref_lmx\text(arena target Printer\part\value 0U)
+                 if: former = 0 || length(former) != length(seen) || Memory\left_right_count\compare(former\storage seen\storage length(seen)) != 0
+                     return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena former)
+-                seen_type :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) seen_cell@))
+-                if: seen_type != leaf
++                if: is_text != 0 && InterpreterDebug\state_input_to_ref_lmx\text(state seen_cell) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "seen needs a text")
++                if: is_text = 0 && Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) seen_cell@)) != leaf
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "seen has another TYPE than the element")
+                 supplied :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "value")
+                 given :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "value")
+@@ -1302,24 +1480,46 @@ immutable:
+                 temp :@byte Records\arena_description_source\write(arena leaf 0)
+                 if: temp = 0
+                     return: 0
+-                words :@char InterpreterDebug\state_type_record_to_ref_char\put(state leaf temp supplied)
+-                if: words != 0
+-                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
++                if: is_text != 0
++                    input :@KernelLmx InterpreterDebug\state_input_to_ref_lmx\text(state supplied)
++                    if: input = 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a text without embedded zero bytes is required")
++                    owned :@KernelLmx Admission\arena_element_count\terminated(arena Types\arena_to_ref_lmx\character(arena) length(input))
++                    if: owned = 0
++                        return: 0
++                    if: length(input) != 0U
++                        Memory\destination_source_count\copy(owned\storage input\storage length(input))
++                    ((cast: (@@) temp))@ := owned\storage
++                else:
++                    words :@char InterpreterDebug\state_type_record_to_ref_char\put(state leaf temp supplied)
++                    if: words != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
+                 # Check the selected element again after conversion, before the only store.
+-                size_t: again_axis := 0U, again_offset := 0U
++                size_t: again_axis := 0U, again_offset := 0U, again_member := 0U
+                 if: stand != (fields\stands)@ || slot >= frame\used || (cast: (@@) frame\places\storage)[slot] != (cast: (@) record)
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place has changed")
+-                again :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state InterpreterDebug\state_record_to_ref_lmx\array(state record) path @again_axis @again_offset)
+-                if: again != array || again_axis != axis || again_offset != offset || InterpreterDebug\state_array_to_ref_lmx\kind(state again) != leaf || (cast: (@byte) array\storage) + offset * Types\item\bytes(leaf) != target
++                again :@KernelLmx InterpreterDebug\state_array_path_to_ref_lmx\selected(state InterpreterDebug\state_record_to_ref_lmx\array(state record) path @again_axis @again_offset @again_member)
++                if: again != array || again_axis != axis || again_offset != offset || again_member != member || InterpreterDebug\state_array_to_ref_lmx\kind(state again) != kind || (cast: (@byte) array\storage) + offset * Types\item\bytes(kind) != base
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the element has changed")
+-                current :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                if: instance != 0
++                    if: InterpreterDebug\state_array_offset_to_ref_lmx\instance(state again offset) != instance || InterpreterDebug\state_instance_field\record(state instance member) != target || Records\value\type_of(target) != leaf || InterpreterDebug\state_instance_record\fixed(state array instance member target) != 0
++                        return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the field has changed")
++                if: is_text != 0 && InterpreterDebug\state_type_place\characters(state leaf target) = 0
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the text has changed")
++                current :@KernelLmx 0
++                if: instance = 0
++                    current := Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) array) Printer\part\element offset)
++                else:
++                    current := Printer\arena_record_part_to_ref_lmx\text(arena target Printer\part\value 0U)
+                 if: current = 0 || length(current) != length(seen) || Memory\left_right_count\compare(current\storage seen\storage length(seen)) != 0
+                     return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena current)
+-                if: ModifierMarks\arena_address_to_int\guarded(arena target) != 0
++                if: ModifierMarks\arena_address_to_int\guarded(arena base) != 0 || ModifierMarks\arena_address_to_int\guarded(arena target) != 0
+                     return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
+                 now :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena temp Printer\part\value 0U)
+                 if: now = 0
+                     return: 0
++                if: length(former) + length(now) > 4032U
++                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the edit does not fit one response")
+                 text :@LowerText LowerOut\to_ref_text\new()
+                 if: text = 0
+                     return: 0
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 9d30fb699bb36ed980dcaafb3702dcdc5a2cfa08..a05d7199045e421a3cd543d80733ca739e480c19 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -301,6 +301,9 @@ immutable:
+         # of its children begin; the table of the numbers by address; the numbers of the children; the spellings; the Structures open in the walk
+         KernelEmit:
+             from :@KernelArena, to :@KernelArena
++            # the used bytes of the builder's last chunk: a record in them is the builder's, asked of nobody
++            own_start :uintptr_t
++            own_room :size_t
+             met :@@
+             made :@@
+             names :@@
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 9e63a40ac601d672188fcea109fc90467e4f192e..a65f71343fd334695e042275241dbe1dba5107ea 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -99,6 +99,9 @@ immutable:
+                 box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
+                 while: 1
++                    # An own product has no kernel graph. Reject a door even at the very last boundary.
++                    if: arena\door != 0 && arena\kernel_end = 0U
++                        Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+                     # Publish the text or the last callback, acknowledge the children and collect at the boundary.
+                     if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+                         return: 1
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index f13aaeb6f04e011f1c88f5be50e547a7bcb04c2c..37777ce68f83d67a4903078d8b6dbd88e9420360 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -41,15 +41,6 @@ os:
+ # source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the translator wrote a
+ # unit that its own reader refuses: a fault of the translator, not a refusal of the program (the acceptance counts it apart). A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
+ # says its exit code once.
+-# What the tool keeps across a turn of its own that it lends (kernel/interpreter.lm2 runs the build's checks in it): a place of the graph, written by path. It stands
+-# outside `immutable:`, for it is written; the graph is the tool's Thread's own
+-ToolBuild:
+-    build:
+-        stage :int 0
+-        # the parent Thread made aside for the checks, and its arena: the addresses, as numbers
+-        holder :size_t 0U
+-        above :size_t 0U
+-
+ immutable:
+     Tool:
+         import: @layout
+@@ -78,6 +69,35 @@ immutable:
+                 Memory\destination_source_count\copy(made word\storage length(word))
+                 return: made
+         ---
++        # A loan suspends this translation. The launch is a single Message and
++        # will not run again. Wait for the loan here, before the turn boundary.
++        lender_holder_above_number:
++            @KernelLmx: lender holder
++            above :@KernelArena
++            number :size_t
++            return: int
++            verdict:
++                Stub\another\turn(lender)
++                # The service can still be finishing its own turn after returning
++                # the loan. Join it before the tool may release the kernel graph.
++                if: Settle\item_arena_deadline\one_level(holder above Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(above holder) != 0
++                    Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
++                    c.exit(3)
++                Ownership\arena\release(above)
++                told :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(lender Post\lane\inbox)
++                if: told != 0 && Deliver\letter\read(told) = lender
++                    carried :@MessageFields Message\item_to_ref_MessageFields\fields(told)
++                    @KernelLmx:
++                        around := (cast: (@KernelLmx) (carried\graph)@)
++                        said := (cast: (@KernelLmx) Records\owner_index_to_ref\read(around Deliver\envelope_fields\payload))
++                    if: said != 0 && length(said) = 2U
++                        cells :@@ (cast: (@@) said\storage)
++                        own :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
++                        if: cells[0] != 0 && cells[1] != 0 && Records\value\type_of((cast: (@byte) cells[0])) = Types\arena_to_ref_lmx\size(own) && Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\integer(own) && (cast: (@size_t) cells[0])@ = number
++                            return: (cast: (@int) cells[1])@
++                Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
++                return: 3
++        ---
+         arena_launch:
+             arena :@KernelArena
+             launch :@KernelLmx
+@@ -87,36 +107,6 @@ immutable:
+                 # The builder knows its own turn, including a complete kernel translation.
+                 if: Schedule\current_setting_value\put(Schedule\setting\limit Schedule\defaults\build) = 0U
+                     return: 3
+-                # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
+-                if: ToolBuild\build\stage = 1
+-                    # THE VERDICT IS A LETTER the checks' Thread put into the box before it gave the turn back
+-                    own :@KernelLmx Thread\ref_lmx\current()
+-                    told :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(own Post\lane\inbox)
+-                    verdict :int 3
+-                    if: told != 0
+-                        carried :@MessageFields Message\item_to_ref_MessageFields\fields(told)
+-                        @KernelLmx:
+-                            around := (cast: (@KernelLmx) (carried\graph)@)
+-                            said := (cast: (@KernelLmx) Records\owner_index_to_ref\read(around Deliver\envelope_fields\payload))
+-                        if: said != 0 && length(said) = 2U
+-                            cells_said :@@ (cast: (@@) said\storage)
+-                            verdict := (cast: (@int) cells_said[1])@
+-                    else:
+-                        Platform\text\line("tool: the Thread of the checks of the build gave no verdict")
+-                    # THE CHECKS' THREAD IS STOPPED AND SETTLED BEFORE THE VERDICT IS RETURNED: it gives the turn back and then does one turn more, which reads the
+-                    # kernel's graph in the arena that the program's end releases, and no other Thread waits for it
+-                    if: ToolBuild\build\holder != 0U
+-                        holder :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) ToolBuild\build\holder))
+-                        made_in :@KernelArena (cast: (@KernelArena) (cast: (uintptr_t) ToolBuild\build\above))
+-                        ToolBuild\build\holder := 0U
+-                        if: Settle\item_arena_deadline\one_level(holder made_in Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(made_in holder) != 0
+-                            Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
+-                            c.exit(verdict)
+-                        else:
+-                            Ownership\arena\release(made_in)
+-                    if: verdict != 0
+-                        Platform\text_code\line("tool: exit", verdict)
+-                    return: verdict
+                 if: arena = 0 || launch = 0
+                     c.printf("tool: the start has no arena or no launch values from its caller\n")
+                     return: 2
+@@ -2086,7 +2076,7 @@ immutable:
+                     # in the arena of the tool's own Thread
+                     if: components = 0
+                         # THE SHORT WAY: the program stands in the arena of the tool's own Thread, so the tool lends its turn to the interpreter's Thread, which stands
+-                        # on an arena of its own, under a Thread made for it; the checks and the verdict are that turn, and the tool's next turn reads the verdict
++                        # on an arena of its own, under a Thread made for it; the verdict ends the loan within this launch
+                         lender :@KernelLmx Thread\ref_lmx\current()
+                         lender_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
+                         above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+@@ -2111,13 +2101,10 @@ immutable:
+                                 letter :@KernelLmx Deliver\arena_destination_payload\create(donor lender request)
+                                 if: letter != 0 && Calls\arena_graph_body\put(side served @(Interpreter\arena_lexical_result\serve)) = 0 && Thread\arena_parent_child\add(above parent_thread service) = Thread\status\ok
+                                     schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+-                                    # the turn is lent: kernel/stub.lm2 goes back to the entry before the end of a turn, so nothing of this arena is collected while the checks stand in it
+                                     if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
+-                                        ToolBuild\build\holder := (cast: (size_t) (cast: (uintptr_t) parent_thread))
+-                                        ToolBuild\build\above := (cast: (size_t) (cast: (uintptr_t) above))
+-                                        ToolBuild\build\stage := 1
+-                                        sys.endturn()
+-                        Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made")
++                                        result := lender_holder_above_number\verdict(lender parent_thread above asked_number)
++                        if: result = 3
++                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
+                     else:
+                         result := Interpreter\arena_root_tests_to_int\checked(home root answer\tests)
+                         if: result = 3
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 9ff1d6d560d0215ef67fc97942739c9f30daea54..eb98add4c59d3b329d7d2e0125bdfef9d9218abe 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -6623,6 +6623,50 @@ immutable:
+                     at := at + 1U
+                 return: 0
+         ---
++        state_slot_to_int_recorded:
++            state :@WalkState
++            slot :@@
++            return: int
++            # 1 where the path at slot ends at a computed declaration of the graph
++            computed:
++                arena :@KernelArena state\arena
++                if: state\flat = 0 || Walk\arena_slot_to_int\path(arena slot) = 0
++                    return: 0
++                cell :@WalkType Walk\state_to_ref_type\cell(state)
++                if: cell = 0
++                    return: 0
++                outcome :int Walk\state_slot_out_to_int\type(state slot cell)
++                # the record goes back to the stack: its answer is taken first
++                place :@@ cell\path_cell
++                state\top := state\top - 1U
++                if: outcome != 0 || place = 0 || Printer\arena_place\field(arena place) != Printer\field\declaration
++                    return: 0
++                return: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) place@))
++        ---
++        # 1 where the declaration `name :T value` of a system numeric TYPE holds an expression or a name for its value: a computed declaration
++        state_node_to_int_computed:
++            state :@WalkState
++            declared :@KernelLmx
++            return: int
++            written:
++                arena :@KernelArena state\arena
++                if: declared = 0 || Records\value\type_of((cast: (@byte) declared)) != Types\arena_to_ref_lmx\structure(arena) || length(declared) < 3U
++                    return: 0
++                cells :@@ (cast: (@@) declared\storage)
++                head :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
++                if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
++                    return: 0
++                type :@KernelLmx Types\arena_spelling\system(arena head)
++                if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
++                    return: 0
++                at :size_t 2U
++                while: at < length(declared)
++                    field :int Printer\arena_place\field(arena cells + at)
++                    if: field = Printer\field\atom || field = Printer\field\frame || field = Printer\field\group
++                        return: 1
++                    at := at + 1U
++                return: 0
++        ---
+         # the same asked of the declaration's Structure: its cells are the colon, the TYPE and what was written after it
+         state_node_to_ref_char_unfit:
+             state :@WalkState
+@@ -33056,6 +33100,12 @@ immutable:
+                             if: level_named = 0
+                                 state\found := 0
+                                 Walk\state_container_limit_into_to_int\scan(state out\container (cast: (size_t) -1) @met)
++                                # an input of a group of methods: a field with no value, beside a method. It has none before a call
++                                if: out\view != 0 && met\hits = 1 && met\cell != 0 && Walk\arena_place_to_int\unwritable(arena met\cell) != 0
++                                    viewed :@KernelLmx out\container
++                                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @viewed)) != 0
++                                        state\wanted := name
++                                        return: Walk\state_form_to_int\note(state "a place of a group of methods behind a pointer to its Structure" 0)
+                                 if: met\hits = 1 && out\view = 0 && met\block != 0
+                                     group_word :@KernelLmx Walk\state_container_name_to_ref_lmx\grouped(state out\container name)
+                                     if: group_word != 0 && group_word != passed_word
+@@ -39486,6 +39536,8 @@ immutable:
+                 addressed :@@ 0
+                 if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0
+                     addressed := operand
++                    if: Walk\state_slot_to_int_recorded\computed(state operand) != 0
++                        return: Walk\state_form_to_int\note(state "the address of the record of a computed declaration" 0)
+                     marked :int Walk\state_slot_text_to_int\marked_address(state operand text)
+                     if: marked >= 0
+                         return: marked
+@@ -40608,6 +40660,8 @@ immutable:
+                     marked_at :@@ met\cell
+                     if: Walk\state_node_to_int_marked\within(state (cast: (@KernelLmx) marked_at@)) != 0
+                         return: Walk\state_form_to_int\note(state "the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value" 0)
++                    if: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) marked_at@)) != 0
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                     return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
+                 met_cell :@@ met\cell
+                 if: Printer\arena_place\field(arena met_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena met_cell) ":=") != 0 && length((cast: (@KernelLmx) met_cell@)) = 2U
+@@ -40615,7 +40669,7 @@ immutable:
+                     of_line :@byte (cast: (@byte) ((cast: (@@) line_sides\storage))[1])
+                     if: of_line != 0 && Records\value\type_of(of_line) = Types\arena_to_ref_lmx\structure(arena)
+                         state\wanted := member
+-                        return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                 field_type :@KernelLmx Walk\state_shape_to_ref_lmx\placed(state met\type)
+                 # `message\graph` of a record that holds no running root is no read of it (state_read_to_int)
+                 if: Printer\arena_name_word\equals(arena member "graph") != 0 && Walk\state_read_to_int\holds_root(state model) = 0 && Walk\state_read_to_int\apart(state holder) != 0
+@@ -40796,7 +40850,7 @@ immutable:
+                     owner := (cast: (@KernelLmx) leaf@)
+                     leaf := (cast: (@@) owner\storage) + 1U
+                     if: leaf@ != 0 && Records\value\type_of((cast: (@byte) leaf@)) = Types\arena_to_ref_lmx\structure(arena)
+-                        return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                 # a field that the graph holds as its declaration (`j :int f()`, and every pointer to a Structure of the source, `link :@Model 0`, whose TYPE the graph's builder does not know) has no value of its
+                 # own: «An explicit path reads the selected field, including the record of a computed declaration, without executing it» (LMX_semantics :928); its read, store and address as a value are not written
+                 if: Printer\arena_place\field(arena leaf) = Printer\field\declaration
+@@ -40808,6 +40862,8 @@ immutable:
+                         return: Walk\state_rule_to_int\refuse(state refused_leaf)
+                     if: Walk\state_node_to_int_marked\within(state (cast: (@KernelLmx) leaf@)) != 0
+                         return: Walk\state_form_to_int\note(state "the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value" 0)
++                    if: Walk\state_node_to_int_computed\written(state (cast: (@KernelLmx) leaf@)) != 0
++                        return: Walk\state_rule_to_int\refuse(state "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path)")
+                     return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record" 0)
+                 if: place_type = 0 && place_text = 0
+                     return: Walk\state_form_to_int\note(state "graph_place_none" "A place of the graph with no value and no TYPE is not written yet.")
+diff --git a/lmx-dev/kernel-3/tests/debug_compound.lm2 b/lmx-dev/kernel-3/tests/debug_compound.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..95f00563d5d405a9b8702cd2db282253e9c4bec1
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/debug_compound.lm2
+@@ -0,0 +1,148 @@
++include: "<stdio.h>"
++include: "<string.h>"
++include: "<stddef.h>"
++Active:
++    Model:
++        n :int 7
++        msg :@char "Old"
++        m :int 4
++        const: m
++    return: int
++    run:
++        labels :[]@char ["Red" "blue" "" 0]
++        xs :[2]Model
++        const: locked :[1]@char ["kept"]
++        const: kept :[1]Model
++        alias :@char labels[1]
++        if: Inspect\run() != 0
++            return: 18
++        if: xs[0]\m != 4 || xs[1]\m != 4 || Model\n != 7
++            return: 13
++        if: alias[0] != 'b'
++            return: 14
++        return: xs[0]\n + xs[1]\n
++Inspect:
++    import: @layout
++    return: int
++    run:
++        item :@KernelLmx Thread\ref_lmx\current()
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
++        state :@InterpreterState arena\interpreting
++        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
++        if: state = 0 || fields = 0 || fields\stands = 0
++            return: 1
++        (fields\stands)@ := 1U
++        shown :@KernelLmx InterpreterDebug\state_to_ref_lmx\observed(state)
++        if: shown = 0
++            return: 3
++        text :@KernelLmx sys.toLmx(shown)
++        c.printf("report: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"Red\") element(1, value, \"blue\") element(2, value, \"\") element(3, absent)") != 0
++            return: 4
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, axes, 4) element(1, axes, 4)") != 0
++            return: 5
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 0\ncount: 5\n" 0 "element(0, field, n, `int`, 1, 7)") != 0
++            return: 6
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 1\ncount: 1\n" 0 "element(1, field, msg, text, 1, \"Old\")") != 0
++            return: 7
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 2\ncount: 5\n" 0 "element(2, field, m, `int`, 0, 4) element(3, absent)") != 0
++            return: 8
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"blue\"\nvalue: \"abc\"\n" 1 "value: \"abc\"") != 0
++            return: 9
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 7\nvalue: 42\n" 1 "value: 42") != 0
++            return: 10
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"Old\"\nvalue: \"new\"\n" 1 "value: \"new\"") != 0
++            return: 11
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"blue\"\nvalue: \"x\"\n" 1 "holds another value") != 0
++            return: 12
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 7\nvalue: 75\n" 1 "holds another value") != 0
++            return: 13
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"Old\"\nvalue: \"wrong\"\n" 1 "holds another value") != 0
++            return: 14
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,2\"\nseen: 4\nvalue: 27\n" 1 "const") != 0
++            return: 15
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42\nvalue: \"x\"\n" 1 "refused") != 0
++            return: 16
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42U\nvalue: 12\n" 1 "refused") != 0
++            return: 17
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,1\"\nseen: \"new\"\nvalue: \"B\\000C\"\n" 1 "refused") != 0
++            return: 18
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nseen: \"abc\"\nvalue: 0\n" 1 "refused") != 0
++            return: 19
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"2\"\nseen: \"\"\nvalue: \"строка\"\n" 1 "value: \"строка\"") != 0
++            return: 20
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"0\"\nseen: \"Red\"\nvalue: \"\"\n" 1 "value: \"\"") != 0
++            return: 21
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"3\"\nseen: 0\nvalue: \"bad\"\n" 1 "refused") != 0
++            return: 22
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
++            return: 23
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,3\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
++            return: 24
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,4\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
++            return: 25
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1,0,0\"\nseen: 7\nvalue: 5\n" 1 "refused") != 0
++            return: 26
++        if: Check\run("stand: 2\ncall: 1\nslot: 1\npath: \"1,0\"\nseen: 42\nvalue: 11\n" 1 "another stand") != 0
++            return: 27
++        if: Check\run("stand: 1\ncall: 1\nslot: 2\npath: \"0\"\nseen: \"kept\"\nvalue: \"bad\"\n" 1 "const") != 0
++            return: 28
++        if: Check\run("stand: 1\ncall: 1\nslot: 3\npath: \"0,0\"\nseen: 7\nvalue: 11\n" 1 "const") != 0
++            return: 29
++        # The values must outlive every message and the collection of
++        # temporaries. One existing pointer still holds the former string.
++        if: Turn\item_now_body_status\finish(item Clock\ulong\now() 0) != 0
++            return: 40
++        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"\") element(1, value, \"abc\") element(2, value, \"строка\") element(3, absent)") != 0
++            return: 30
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"1\"\nstart: 0\ncount: 5\n" 0 "element(0, field, n, `int`, 1, 42) element(1, field, msg, text, 1, \"new\")") != 0
++            return: 31
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"0\"\nstart: 0\ncount: 5\n" 0 "element(1, field, msg, text, 1, \"Old\")") != 0
++            return: 32
++        if: Check\run("stand: 1\ncall: 1\nslot: 2\npath: \"\"\nstart: 0\ncount: 5\n" 0 "element(0, value, \"kept\")") != 0
++            return: 33
++        held :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) state\frame\caller\places\storage))[1])
++        if: ModifierMarks\address_to_ref\given(held\storage) = 0
++            return: 41
++        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"0,0\"\nseen: 7\nvalue: 44\n" 1 "immutable") != 0
++            return: 34
++        return: 0
++Check:
++    import: @layout
++    msg :@char
++    editing :int
++    expected :@char
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        letter :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena msg)
++        response :@KernelLmx InterpreterDebug\state_letter_array_to_ref_lmx\elements(arena\interpreting letter editing)
++        if: response = 0
++            return: 1
++        text :@KernelLmx sys.toLmx(response)
++        c.printf("answer: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
++        buf :[8192]char
++        if: length(text) >= 8192U
++            return: 2
++        Memory\destination_source_count\copy(@buf[0] text\storage length(text))
++        buf[length(text)] := 0
++        return: (cast: (int) (c.strstr(@buf[0] expected) = 0))
++Test:
++    import: @layout
++    return: int
++    run:
++        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++        if: arena = 0
++            return: Inspect\run()
++        group :@KernelLmx (cast: (@KernelLmx) @Active)
++        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
++        value :c.StaticValue sys.c\zero(c.StaticValue)
++        rule :@char 0
++        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
++        if: flow != Interpreter\flows\returned || value\state != Static\states\known
++            if: rule != 0
++                Platform\text\line(rule)
++            return: 18
++        if: value\magnitude != 49ULL
++            return: 19
++        return: 0
+diff --git a/lmx-dev/kernel-3/tests/door_turns.lm2 b/lmx-dev/kernel-3/tests/door_turns.lm2
+index 8cc77628d2411120c7d62b136f25b8127ca5e55d..f9eb21cf1a73f4aab88ec3a3e19934b7cf03f6ac 100644
+--- a/lmx-dev/kernel-3/tests/door_turns.lm2
++++ b/lmx-dev/kernel-3/tests/door_turns.lm2
+@@ -21,6 +21,11 @@ DoorTurns:
+             DoorTurns\Box\served := DoorTurns\Box\served + x
+             return: DoorTurns\Box\served
+     program:
++        next:
++            me :@KernelLmx Thread\ref_lmx\current()
++            post:
++                ask:
++                    me\AcceptanceLaunch\advance()
+         posts:
+             me :@KernelLmx Thread\ref_lmx\current()
+             post:
+@@ -57,7 +62,7 @@ DoorTurns:
+         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+         DoorTurns\Box\turns := DoorTurns\Box\turns + 1
+         if: DoorTurns\Box\turns = 1
+-            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                door.tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\nend: calls\n") != 0
++            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\n        DoorTurns\\program\\next()\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                door.tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\n        DoorTurns\\program\\next()\nend: calls\n") != 0
+                 return: 1
+         if: DoorTurns\Box\turns < 40
+             return: AcceptanceRelay\wait()
+@@ -113,10 +118,13 @@ AcceptanceLaunch:
+     advance:
+         AcceptanceRelay\repeat := 0
+         result :int DoorTurns\turn()
+-        to :@ AcceptanceLaunch\worker
+-        post:
+-            ask:
+-                to\receive\put(result, AcceptanceRelay\repeat)
++        # one posts the turn between the first two documents. calls resumes the rest of the relay.
++        # A child waking on its own clock cannot order two documents already queued at the root.
++        if: AcceptanceRelay\repeat = 0 || DoorTurns\Box\turns >= 3
++            to :@ AcceptanceLaunch\worker
++            post:
++                ask:
++                    to\receive\put(result, AcceptanceRelay\repeat)
+     finish:
+         value :int
+         report:
+diff --git a/lmx-dev/kernel-3/tests/refused_rows_a.lm2 b/lmx-dev/kernel-3/tests/refused_rows_a.lm2
+index 8186a882206b251d38be74a1f1685086d8c41a2b..fd9bf9de5f0403a9a42a51b9b9c3486be77c3cc8 100644
+--- a/lmx-dev/kernel-3/tests/refused_rows_a.lm2
++++ b/lmx-dev/kernel-3/tests/refused_rows_a.lm2
+@@ -63,7 +63,7 @@ RefusedRowsA:
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_wrong_arity", 0)
+             bad := bad + 1
+-        if: RefusedRowsA\first\ask("# a path that reads a field whose initial value is computed reads no value: the graph keeps the declaration (LMX_semantics :928, :1167)\nComputedField:\n    import: @layout\n    g:\n        return: int\n        two:\n            return: 2\n    S:\n        j :int g\\two()\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        return: S\\j\nComputedField\\run()\n", 15, "the field is a declaration that is not one record j") != 1
++        if: RefusedRowsA\first\ask("# a path that reads a field whose initial value is computed reads no value: the graph keeps the declaration (LMX_semantics :928, :1167)\nComputedField:\n    import: @layout\n    g:\n        return: int\n        two:\n            return: 2\n    S:\n        j :int g\\two()\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        return: S\\j\nComputedField\\run()\n", 11, "the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path) j") != 1
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: computed_field", 0)
+             bad := bad + 1
+diff --git a/lmx-dev/kernel-3/tests/refused_rows_c.lm2 b/lmx-dev/kernel-3/tests/refused_rows_c.lm2
+index 59b786ccef846645a97cb9e31363d73c0aac5e8a..f5b432f9afc2efc693d6e2e9f77eb66ce7c3b5d7 100644
+--- a/lmx-dev/kernel-3/tests/refused_rows_c.lm2
++++ b/lmx-dev/kernel-3/tests/refused_rows_c.lm2
+@@ -51,17 +51,17 @@ RefusedRowsC:
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: modified_row_named", 0)
+             bad := bad + 1
+-        if: RefusedRowsC\first\ask("# nothing stores into a place under `immutable` (LMX_semantics :1548)\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStore:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body := 5\n        return: 0\nRefusedImmutableStore\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics :1548) body") != 1
++        if: RefusedRowsC\first\ask("# nothing stores into a place under `immutable` (LMX_semantics :1548)\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStore:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body := 5\n        return: 0\nRefusedImmutableStore\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics 9.3.2) body") != 1
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_immutable_store", 0)
+             bad := bad + 1
+-        if: RefusedRowsC\first\ask("# nor increments it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStep:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body++\n        return: 0\nRefusedImmutableStep\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics :1548) body") != 1
++        if: RefusedRowsC\first\ask("# nor increments it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableStep:\n    import: @layout\n    return: int\n    run:\n        Lib\\codes\\body++\n        return: 0\nRefusedImmutableStep\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics 9.3.2) body") != 1
+             if: bad = 0
+                 Platform\text_code\line("the first row that differs: refused_immutable_step", 0)
+             bad := bad + 1
+-        if: RefusedRowsC\first\ask("# nor takes an address that would write it\nimmutable:\n    Lib:\n        import: @layout\n        codes:\n            body :int 3\n            wide :ulonglong 40ULL\n---\nRefusedImmutableAddress:\n    import: @layout\n    return: int\n    run:\n        p :@int @(Lib\\codes\\body)\n        return: 0\nRefusedImmutableAddress\\run()\n", 11, "the place is immutable: no address of it is taken (LMX_semantics :1548) body") != 1
++        if: RefusedRowsC\first\ask("# nor changes its length\nimmutable:\n    Lib:\n        cells :[]int [1 2]\n---\nRefusedImmutableResize:\n    return: int\n    run:\n        sys.resize(Lib\\cells, 3)\n        return: 0\nRefusedImmutableResize\\run()\n", 11, "the place is immutable: nothing writes it (LMX_semantics 9.3.2) cells") != 1
+             if: bad = 0
+-                Platform\text_code\line("the first row that differs: refused_immutable_address", 0)
++                Platform\text_code\line("the first row that differs: refused_immutable_resize", 0)
+             bad := bad + 1
+         if: RefusedRowsC\first\ask("include: \"<stdio.h>\"\n\n# `return: x` in a method whose group declares no result. «`return: int` in DATA describes the requirement for an int result. Each activation obtains its own result when `return: value`\n# executes in CODE» (html LMX_semantics 1265) and a group with no result description gives none («No result can be obtained», :949). The method was emitted as a void function and the value was\n# dropped, the tool saying nothing. EXPECTED: the tool refuses this file, «a form is not written yet: return_no_result …  in LossesReturnNoResult\\silent\\give», exit 11; a program that runs\n# cannot hold the case, so the run is the refusal itself. Add `return: int` to the DATA of `silent` and it translates and prints «return result: PASS».\nLossesReturnNoResult:\n    silent:\n        give:\n            return: 5\n    ---\n    return: int\n    run:\n        silent\\give()\n        Platform\\text\\line(\"return result: PASS\")\n        return: 0\nLossesReturnNoResult\\run()\n", 11, "return: value in a method whose group describes no result return") != 1
+             if: bad = 0
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index e37773b8fbbd76dc11d9f4c2b476ac5401c9206e..ec0eb3cd9666ff37abcc68e0b0d429435281cee2 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -2105,8 +2105,8 @@ copy_own	../programs/copy_own.lm2	Probe\run	4	examples: a slice given as the val
+ copy_reverse	../programs/copy_reverse.lm2	Probe\run	82	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+ copy_step	../programs/copy_step.lm2	Probe\run	62	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+ copy_zero_step	../programs/copy_zero_step.lm2	Probe\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+-block_computed_call	../programs/block_computed_call.lm2	BlockComputedCall\run	refused:15 the field is a declaration that is not one record x	`S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number
+-block_computed_sum	../programs/block_computed_sum.lm2	BlockComputedSum\run	refused:15 the field is a declaration that is not one record x	the same of an operation over a place
++block_computed_call	../programs/block_computed_call.lm2	BlockComputedCall\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing	`S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number
++block_computed_sum	../programs/block_computed_sum.lm2	BlockComputedSum\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing	the same of an operation over a place
+ block_computed_behind	../programs/block_computed_behind.lm2	BlockComputedBehind\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write int\x	behind a pointer the word is asked first
+ block_computed_method	../programs/block_computed_method.lm2	BlockComputedMethod\run	23	a method of the owner computes the value and reads it
+ block_computed_closed	../programs/block_computed_closed.lm2	BlockComputedClosed\run	5	`x := 2 + 3` is a number of the graph
+@@ -2673,7 +2673,7 @@ field_no_value_absent_letter	../programs/field_no_value_absent_letter.lm2	-	0	s1
+ group_pointer_refused	../programs/group_pointer_refused.lm2	GroupPointer\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write int\b	behind a pointer too
+ group_pointer_letter	../programs/group_pointer_letter.lm2	-	126	the interpreter refuses it behind a pointer too
+ group_pointer_read	../programs/group_pointer_read.lm2	GroupRead\run	39	p\int\b read, stored and addressed
+-group_computed_worded	../programs/group_computed_worded.lm2	GroupComputedWorded\run	refused:15	a computed member behind a pointer, by the word
++group_computed_worded	../programs/group_computed_worded.lm2	GroupComputedWorded\run	refused:11 the field is a computed declaration: a path reads its record and computes nothing	a computed member behind a pointer, by the word
+ record_twice	../programs/record_twice.lm2	RecordTwice\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+ record_stored	../programs/record_stored.lm2	RecordStored\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+ record_array	../programs/record_array.lm2	RecordArray\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+@@ -3845,3 +3845,4 @@ debug_breaks	debug_breaks.lm2	Test\run	0	Debugger breaks
+ debug_recursive	debug_recursive.lm2	Test\run	0	Debugger recursive
+ debug_pause	debug_pause.lm2	Test\run	0	Debugger pause
+ record_turn_letter	../programs/record_turn_letter.lm2	AcceptanceLaunch\start	40	Owner records after endturn from the launch and from a letter
++debug_compound	debug_compound.lm2	Test\run	0	Edit strings and fields of Array elements at a stop

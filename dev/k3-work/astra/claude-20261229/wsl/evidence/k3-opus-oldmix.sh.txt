@@ -1,0 +1,2 @@
+cd /tmp/k3-opus-m8k; export CC=$PWD/tcc ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+for c in forms text pages storage; do timeout 900 sh docs/com.mtk.map/validation/native/check_$c.sh /tmp/k3-coder-fast-jm232/generations/tool-gcc/lmx > /tmp/k3-opus-om-$c.out 2>&1; echo "$c exit $?: $(tail -1 /tmp/k3-opus-om-$c.out | cut -c1-140)"; done; echo OLDMIX-DONE

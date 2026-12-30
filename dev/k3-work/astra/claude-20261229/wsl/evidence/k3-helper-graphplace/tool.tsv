@@ -1,0 +1,26 @@
+R	structure	769	-	-	-	-	15	12504
+R.758	characters	117	self	 The PROGRAM FILE of the build tool (decided by the lead on 19 December, dev/k3-actors/fable/GENERATIONS-20261219.md,	-	-	386	52608
+R.759	characters	123	self	 section 7): its root is R0, no DATA and no user arguments (html/LMX_semantics.en.md, 17.1), and its last expression is the	-	-	386	52760
+R.760	characters	123	self	 exit value of the program. The group Tool is a kernel file of its own (kernel/tool.lm2). The bootstrap is never given this	-	-	386	52920
+R.761	characters	54	self	 file: generations 2 and 3 get it as the program path.	-	-	386	53080
+R.762	characters	0	none	-	-	-	386	53168
+R.763	characters	126	self	 The two runtime values. Â«Internal Thread launch parameters and the native method's local graph pointer are runtime concerns,	-	-	386	53200
+R.764	characters	127	self	 not user arguments or hidden graph fieldsÂ» (docs/spec/kernel-implementation.en.md:933-935). The stub writes the launch record	-	-	386	53360
+R.765	characters	107	self	 into the slot `launch` of the Thread and hands the Thread to the function of R0; the walk writes a call of	-	-	386	53528
+R.766	characters	125	self	 Thread\\ref_lmx\\current() in the code of the root as that formal (the unit, 20 December). The file is ONE expression: a local	-	-	386	53672
+R.767	characters	89	self	 of the root code is not found by its use in a later statement yet (Sonnet, 20 December).	-	-	386	53832
+R.768	structure	2	-	-	-	-	386	53960
+R.768.0	name	125696453759704	none	-	-	-	386	54008
+R.768.1	structure	2	-	-	-	-	386	54016
+R.768.1.0	structure	2	-	-	-	-	386	54064
+R.768.1.1	structure	2	-	-	-	-	386	54248
+R.768.1.0.0	name	125696453759808	none	-	-	-	386	54112
+R.768.1.0.1	structure	1	-	-	-	-	386	54120
+R.768.1.1.0	name	125696453759992	none	-	-	-	386	54296
+R.768.1.1.1	structure	1	-	-	-	-	386	54304
+R.768.1.0.1.0	structure	2	-	-	-	-	386	54160
+R.768.1.1.1.0	structure	2	-	-	-	-	386	54344
+R.768.1.0.1.0.0	name	125696453759904	none	-	-	-	386	54208
+R.768.1.0.1.0.1	structure	0	-	-	-	-	386	54216
+R.768.1.1.1.0.1	structure	0	-	-	-	-	386	54392
+# records 25, children outside the arena's chunks 0, root children skipped 758, sealed chunks 0, ordinary chunks 387, placed sealed 0, placed ordinary 25, not placed 0, root family structure, families named 57, system_end 758, kernel_end 758, text characters/none=1 characters/self=9 name/none=4

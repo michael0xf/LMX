@@ -1,0 +1,4 @@
+# post_named by the tool of 232g with the cache mend only (no S1), over the same tree
+T=/tmp/k3-fifth-232; O=/tmp/k3-coder-fifth-pn; rm -rf $O; cd $T
+LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T /tmp/k3-fifth-cfxg/b/3/lmx $O --jobs 1 post_named > $O.log 2>&1
+cat $O/*/result.tsv | cut -c1-150

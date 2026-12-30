@@ -1,0 +1,9 @@
+ok
+=== GENERATIONS EQUAL
+=== 15 of 19 PASS; 1 ran with another exit; 0 not built by TinyCC; 3 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+typeat_decl_arr_letter     | REFUSED the tool's exit 13: every method is walked, for:
+typeat_decl_arr_run        | REFUSED the tool's exit 13: every method is walked, for:
+typeat_prefix_plus_letter  | FAIL exit 126, expected 15
+typeat_prefix_plus_run     | REFUSED the tool's exit 15: This operator sign in an expression is not written yet. [+]
+-- the same rows by 232
+cut: /tmp/k3-coder-speed-speed-ar3b-232/results.tsv: No such file or directory

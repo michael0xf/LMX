@@ -1,0 +1,2 @@
+build failed
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/start-cost/tcc_build.sh: 9: XFLAGS: parameter not set

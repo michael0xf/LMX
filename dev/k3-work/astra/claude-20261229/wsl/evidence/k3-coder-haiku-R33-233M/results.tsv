@@ -1,0 +1,34 @@
+# prepare: program 57b4921f5fb36650 (prepare program 57b4921f5fb36650 kept (key ba1dd7a880cc1f3f, built by the given tool); table 0 s)
+book_122_letter	PASS
+book_123_letter	PASS
+book_124_letter	PASS
+book_125_letter	PASS
+book_127_letter	PASS
+book_128_letter	PASS
+book_20_letter	PASS
+book_21_letter	PASS
+book_22_letter	FAIL exit 126, expected 102
+book_23_letter	FAIL exit 126, expected 210
+book_24_letter	FAIL exit 126, expected 193
+book_25_letter	FAIL exit 126, expected 219
+book_28_letter	FAIL exit 126, expected 150
+book_31_letter	FAIL exit 126, expected 177
+book_35_letter	PASS
+book_36_letter	PASS
+book_37_letter	PASS
+book_38_letter	PASS
+book_40_letter	PASS
+book_51_letter	PASS
+book_53_letter	PASS
+book_85_letter	PASS
+book_86_letter	FAIL exit 126, expected 154
+book_87_letter	FAIL exit 126, expected 181
+book_88_letter	PASS
+book_89_letter	PASS
+book_90_letter	FAIL exit 126, expected 221
+book_91_letter	FAIL exit 126, expected 187
+conv_child_at_creation_letter	FAIL exit 126, expected 30
+conv_later_change_letter	FAIL exit 126, expected 60
+conv_remove_int_double_letter	FAIL exit 126, expected 70
+probe1_field_path_letter	FAIL exit 126, expected 1
+probe3_local_path_letter	FAIL exit 126, expected 1

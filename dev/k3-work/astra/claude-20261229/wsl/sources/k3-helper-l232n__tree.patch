@@ -1,0 +1,17 @@
+diff --git a/lmx-dev/kernel-3/programs/result_array_pointer.lm2 b/lmx-dev/kernel-3/programs/result_array_pointer.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ebd0f412bd337ad717e8e3788419105afead9390
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/result_array_pointer.lm2
+@@ -0,0 +1,11 @@
++# a method whose result is a pointer to an Array of pointers, its address taken: its prototype and its thunk are C (found by the library Mix on 232K)
++Vec:
++    return: @[]@
++    create:
++        return: (copy(()))
++---
++Probe:
++    return: int
++    run:
++        f :@ @(Vec\create)
++        return: 7

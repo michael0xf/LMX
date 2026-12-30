@@ -1,0 +1,23 @@
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
+test_expression	test_expression.lm2	CheckExpression\run	refused:15 test in CheckExpression\run	a test: with an expression beside its reference is still refused
+test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15 test in CheckUnreadable\run	a test Frame that cannot be told from a check is said aloud
+test_data_group	test_data_group.lm2	CheckData\run	0	a group of data named test translates
+refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16 the check of the build positive returned 0: the build stops	a check that returns 0 stops the build and is named
+refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17 more arguments than the method has inputs	a check with no input cannot take the candidate
+test_in_data	test_in_data.lm2	CheckRefused\run	3	a check in DATA is run by the build and passes; the program answers its value
+refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\run	refused:16 the check of the build positive returned 0: the build stops	a check of a requirement that returns 0 stops the build and is named
+test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a requirement is run by the build at the admission and passes
+conversion_rule	conversion_rule.lm2	ConversionRuleCheck\run	0	one rule by class, sign and rank gives the kind of every pair of arithmetic TYPEs; the 76 rows it replaced are the proof
+test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is run by the build and passes
+refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16 the check of the build positive returned 0: the build stops	a check among the statements that returns 0 stops the build
+refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16 the check of the build positive threw Halt: the build stops	a check that throws stops the build
+test_unknown_candidate	test_unknown_candidate.lm2	CheckUnknown\run	3	a check of a value the build does not have is not run, and said
+refused_test_returns_two	refused_test_returns_two.lm2	CheckTwo\run	refused:16 the check of the build positive returned 2: the build stops	a check that returns 2 stops the build
+refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused:16 the check of the build positive returned -1: the build stops	a check that returns -1 stops the build
+refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16 the check of the build positive returned 2: the build stops	a check of a requirement that returns 2 stops the build
+refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16 the check of the build positive returned -1: the build stops	a check of a requirement that returns -1 stops the build
+refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16 the check of the build second returned 2: the build stops	the second of two checks fails and stops the build
+refused_test_override	refused_test_override.lm2	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	declared 3, the call gives 0: the test checks the candidate 0 and refuses it
+test_override_rev	test_override_rev.lm2	CheckPositive\run	3	declared 0, the call gives 3: the candidate 3 passes; the program answers 3
+refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	one method called with 3 (passes) and with 0 (refused)

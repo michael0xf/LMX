@@ -1,0 +1,3331 @@
+diff --git a/lmx-dev/kernel-3/programs/book_119_letter.lm2 b/lmx-dev/kernel-3/programs/book_119_letter.lm2
+index ddb40f3fc755bab44837d9f76b7712d364cfd5a2..fc05b1d06449295b093bf1b38243840b23944e4f 100644
+--- a/lmx-dev/kernel-3/programs/book_119_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_119_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight, and count is added.
++# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
+ Other:
+     mark :int 61
+     cells :[5]int
+@@ -12,7 +12,7 @@ Leaf:
+     ---
+     return: int
+     peek:
+-        return: weight
++        return: \weight
+ Probe:
+     ---
+     return: int
+diff --git a/lmx-dev/kernel-3/programs/book_119_run.lm2 b/lmx-dev/kernel-3/programs/book_119_run.lm2
+index 2fac135ca2a6f842c678d2a9945d3c74895e5012..aa5c1de13ffb7277998fcda45b72eb4ead75912f 100644
+--- a/lmx-dev/kernel-3/programs/book_119_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_119_run.lm2
+@@ -1,4 +1,4 @@
+-# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight, and count is added.
++# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexical \weight), and count 47 is added.
+ Other:
+     mark :int 61
+     cells :[5]int
+@@ -12,7 +12,7 @@ Leaf:
+     ---
+     return: int
+     peek:
+-        return: weight
++        return: \weight
+ Probe:
+     ---
+     return: int
+diff --git a/lmx-dev/kernel-3/programs/book_121_letter.lm2 b/lmx-dev/kernel-3/programs/book_121_letter.lm2
+index d4d48373cb094fc4e38d66cb7b86fbbc48774509..33207f41c602a8ba5d645f18cc54eff83acfe8e5 100644
+--- a/lmx-dev/kernel-3/programs/book_121_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_121_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek takes the weight of Second, and count is added.
++# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
+ Other:
+     mark :int 61
+     cells :[7]int
+@@ -14,7 +14,7 @@ Leaf:
+     ---
+     return: int
+     peek:
+-        return: weight
++        return: \weight
+ Probe:
+     ---
+     return: int
+diff --git a/lmx-dev/kernel-3/programs/book_121_run.lm2 b/lmx-dev/kernel-3/programs/book_121_run.lm2
+index cbff8e7cf2951269388d0e73902fd909fc555305..58bd74811e4a99eb282504f16b170cd4a0205c63 100644
+--- a/lmx-dev/kernel-3/programs/book_121_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_121_run.lm2
+@@ -1,4 +1,4 @@
+-# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek takes the weight of Second, and count is added.
++# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lexical \weight, and count 47 is added.
+ Other:
+     mark :int 61
+     cells :[7]int
+@@ -14,7 +14,7 @@ Leaf:
+     ---
+     return: int
+     peek:
+-        return: weight
++        return: \weight
+ Probe:
+     ---
+     return: int
+diff --git a/lmx-dev/kernel-3/programs/book_122_letter.lm2 b/lmx-dev/kernel-3/programs/book_122_letter.lm2
+index 171827b49f2ee3fd6520fef7cb552da4269e866e..fd3e72e88888e9e4626d7ed9d8b53d1613b668d0 100644
+--- a/lmx-dev/kernel-3/programs/book_122_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_122_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, a form the book says is refused.
++# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inner) (the bare block form was refused as a named block with no value), a form the book says is refused.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -18,7 +18,7 @@ Probe:
+     return: int
+     run:
+         outside :@Other @Other
+-        sys.changeParent(@Leaf, @Leaf\inner)
++        sys.changeParent(@Leaf, @(Leaf\inner))
+         return: Leaf\count
+ 
+ BookDriver:
+diff --git a/lmx-dev/kernel-3/programs/book_122_run.lm2 b/lmx-dev/kernel-3/programs/book_122_run.lm2
+index 2944ac766c788ea6a9228e72303add6309fe6328..7227b004e73ae5dccf9658d985134adc6fee5bab 100644
+--- a/lmx-dev/kernel-3/programs/book_122_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_122_run.lm2
+@@ -1,4 +1,4 @@
+-# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, a form the book says is refused.
++# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inner) (the bare block form was refused as a named block with no value), a form the book says is refused.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -18,5 +18,5 @@ Probe:
+     return: int
+     run:
+         outside :@Other @Other
+-        sys.changeParent(@Leaf, @Leaf\inner)
++        sys.changeParent(@Leaf, @(Leaf\inner))
+         return: Leaf\count
+diff --git a/lmx-dev/kernel-3/programs/book_123_letter.lm2 b/lmx-dev/kernel-3/programs/book_123_letter.lm2
+index fd6bec729503233cbd98f6788a2ea878436faf92..bdfb24ae5387a6cf9183a0f3b65c9dfdde5e82d8 100644
+--- a/lmx-dev/kernel-3/programs/book_123_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_123_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count and nested deep, and the two are summed.
++# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count 47 and nested deep 29, and the two are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,19 +12,19 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\count + Dest\carried\inner\deep
+ 
+ BookDriver:
+diff --git a/lmx-dev/kernel-3/programs/book_123_run.lm2 b/lmx-dev/kernel-3/programs/book_123_run.lm2
+index 9655b6666fc36ba389b0626d0af18646d2741c2f..c8e0d9e5d91fb3aaa2fcd0d1695fb762065c6128 100644
+--- a/lmx-dev/kernel-3/programs/book_123_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_123_run.lm2
+@@ -1,4 +1,4 @@
+-# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count and nested deep, and the two are summed.
++# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count 47 and nested deep 29, and the two are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,17 +12,17 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\count + Dest\carried\inner\deep
+diff --git a/lmx-dev/kernel-3/programs/book_124_letter.lm2 b/lmx-dev/kernel-3/programs/book_124_letter.lm2
+index 738b5c15eeef36f91e2646f4763700ade9d41c56..4735e2692073526c544e72b2d5d9db5caee826fd 100644
+--- a/lmx-dev/kernel-3/programs/book_124_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_124_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest, not of Source, and count is added.
++# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest (59) through the lexical \weight, not that of Source, and count 47 is added.
+ Other:
+     mark :int 53
+     cells :[9]int
+@@ -12,19 +12,19 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\peek() + Dest\carried\count
+ 
+ BookDriver:
+diff --git a/lmx-dev/kernel-3/programs/book_124_run.lm2 b/lmx-dev/kernel-3/programs/book_124_run.lm2
+index 059c9d8223521372a3fa2dc4c28324722120f347..154fe838aeff3b16bd73219df7fd813aff11abd6 100644
+--- a/lmx-dev/kernel-3/programs/book_124_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_124_run.lm2
+@@ -1,4 +1,4 @@
+-# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest, not of Source, and count is added.
++# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest (59) through the lexical \weight, not that of Source, and count 47 is added.
+ Other:
+     mark :int 53
+     cells :[9]int
+@@ -12,17 +12,17 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\peek() + Dest\carried\count
+diff --git a/lmx-dev/kernel-3/programs/book_125_letter.lm2 b/lmx-dev/kernel-3/programs/book_125_letter.lm2
+index f2bc17eb312e4aea273def02f9e1cbfec1bf1a98..40e027fdc1df4e8600c71a63efbed7d3ee9f2595 100644
+--- a/lmx-dev/kernel-3/programs/book_125_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_125_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values, the moved count is read through Dest, and the three values are summed.
++# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values (anchor 37, tail 53), the moved count 47 is read through Dest, and the three values are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -14,19 +14,19 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Source\anchor + Source\tail + Dest\carried\count
+ 
+ BookDriver:
+diff --git a/lmx-dev/kernel-3/programs/book_125_run.lm2 b/lmx-dev/kernel-3/programs/book_125_run.lm2
+index 52070b4a4bf358ae277a697904ad5fe5fd5a0751..048a0c4dacc5a37fe5520a2cd472f634cdb65d7a 100644
+--- a/lmx-dev/kernel-3/programs/book_125_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_125_run.lm2
+@@ -1,4 +1,4 @@
+-# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values, the moved count is read through Dest, and the three values are summed.
++# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values (anchor 37, tail 53), the moved count 47 is read through Dest, and the three values are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -14,17 +14,17 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Source\anchor + Source\tail + Dest\carried\count
+diff --git a/lmx-dev/kernel-3/programs/book_127_letter.lm2 b/lmx-dev/kernel-3/programs/book_127_letter.lm2
+index 7fd7540ecc98c7775a26cd74ecbc6d3da539d7a6..f12c8b5417e83bda05a553c92734b851ade54d7e 100644
+--- a/lmx-dev/kernel-3/programs/book_127_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_127_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so peek returns the copy's weight, and the later write to the original weight is added.
++# book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so its carried peek reads the copy's weight 83 through the lexical \weight, and the later write Source\weight := 59 is added.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,15 +12,15 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        copied :@ (merge(@Source))
++        copied :@ (merge(@Source @Other))
+         Source\weight := 59
+-        return: copied@\carried\peek() + Source\weight
++        return: copied\carried\peek() + Source\weight
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_127_run.lm2 b/lmx-dev/kernel-3/programs/book_127_run.lm2
+index de160f8f0fefe71f13e992e22801cc99f906e88c..f2aacb2543d6bb5e8c420165102a907a17a097e8 100644
+--- a/lmx-dev/kernel-3/programs/book_127_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_127_run.lm2
+@@ -1,4 +1,4 @@
+-# book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so peek returns the copy's weight, and the later write to the original weight is added.
++# book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so its carried peek reads the copy's weight 83 through the lexical \weight, and the later write Source\weight := 59 is added.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,12 +12,12 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        copied :@ (merge(@Source))
++        copied :@ (merge(@Source @Other))
+         Source\weight := 59
+-        return: copied@\carried\peek() + Source\weight
++        return: copied\carried\peek() + Source\weight
+diff --git a/lmx-dev/kernel-3/programs/book_128_letter.lm2 b/lmx-dev/kernel-3/programs/book_128_letter.lm2
+index 49b1cdcbf9d19c261f4879cc212665e48435c96d..51c82542d21690bc7cdb50d69be6b1456b63704c 100644
+--- a/lmx-dev/kernel-3/programs/book_128_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_128_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest, the nested deep field is read through the new element path, and the two are summed.
++# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest (59) through the lexical \weight, the nested deep field 29 is read through the new element path, and the two are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,19 +12,19 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\peek() + Dest\carried\inner\deep
+ 
+ BookDriver:
+diff --git a/lmx-dev/kernel-3/programs/book_128_run.lm2 b/lmx-dev/kernel-3/programs/book_128_run.lm2
+index c4c5aeea990aa181517fe6d6d0bfef4eb3fd2b94..58bfd8a58a94e09c6a2205a34e8330e0bed48b39 100644
+--- a/lmx-dev/kernel-3/programs/book_128_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_128_run.lm2
+@@ -1,4 +1,4 @@
+-# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest, the nested deep field is read through the new element path, and the two are summed.
++# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest (59) through the lexical \weight, the nested deep field 29 is read through the new element path, and the two are summed.
+ Other:
+     mark :int 61
+     cells :[3]int
+@@ -12,17 +12,17 @@ Source:
+         ---
+         return: int
+         peek:
+-            return: weight
++            return: \weight
+ Dest:
+     weight :int 59
+-    spare:
+-        hold :int 73
+-    filler:
+-        hold :int 67
++    spare :@ 0
++    filler :@ 0
+ Probe:
+     ---
+     return: int
+     run:
+         outside :@Other @Other
+-        Dest\moveField(@Source\carried, 2)
++        item :lmx @(Source\carried)
++        dest :lmx @Dest
++        moveField(item dest 2)
+         return: Dest\carried\peek() + Dest\carried\inner\deep
+diff --git a/lmx-dev/kernel-3/programs/book_20_letter.lm2 b/lmx-dev/kernel-3/programs/book_20_letter.lm2
+index 018824cbe4dfcbe0604d4a97de5b0e5db93bef14..ae5b42578e50286e2ba1d0f02f4d188a44bd1b29 100644
+--- a/lmx-dev/kernel-3/programs/book_20_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_20_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 20: For a pointer, const prevents pointer replacement; expected 11: the book says const prevents the replacement, so the refused replacement of the const pointer exits 11.
++# book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,12 +8,14 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         const: lock :@Other @Other
+         lock := @Other
+-        return: lock\tag + Probe\get()
++        return: lock\tag + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_20_run.lm2 b/lmx-dev/kernel-3/programs/book_20_run.lm2
+index ce54056f6bcfe0340e38c2acb2ff805e8f46bd09..4815e6a17826995c2eaab0c86381c0e95a412541 100644
+--- a/lmx-dev/kernel-3/programs/book_20_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_20_run.lm2
+@@ -1,4 +1,4 @@
+-# book 20: For a pointer, const prevents pointer replacement; expected 11: the book says const prevents the replacement, so the refused replacement of the const pointer exits 11.
++# book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,9 +8,11 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         const: lock :@Other @Other
+         lock := @Other
+-        return: lock\tag + Probe\get()
++        return: lock\tag + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_21_letter.lm2 b/lmx-dev/kernel-3/programs/book_21_letter.lm2
+index ee0b509d79ff37dea40b09bc585e67874ee72e46..3ffeeeda7f063c86c42d8f3f134af08ae3face40 100644
+--- a/lmx-dev/kernel-3/programs/book_21_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_21_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 21: const: immutable combines both protections; expected 11: the book says the combined pointer keeps both protections, so the write through it to its immutable target is refused and exits 11.
++# book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,12 +8,14 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         const: immutable: seal :@Other @Other
+         seal\tag := 31
+-        return: seal\tag + Probe\get()
++        return: seal\tag + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_21_run.lm2 b/lmx-dev/kernel-3/programs/book_21_run.lm2
+index aef80749c7573ce915b46e6364010aa1d86f5ce4..39f4bff127f0131e42328e952f0b53645b7ca16d 100644
+--- a/lmx-dev/kernel-3/programs/book_21_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_21_run.lm2
+@@ -1,4 +1,4 @@
+-# book 21: const: immutable combines both protections; expected 11: the book says the combined pointer keeps both protections, so the write through it to its immutable target is refused and exits 11.
++# book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,9 +8,11 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         const: immutable: seal :@Other @Other
+         seal\tag := 31
+-        return: seal\tag + Probe\get()
++        return: seal\tag + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_22_letter.lm2 b/lmx-dev/kernel-3/programs/book_22_letter.lm2
+index e152df2bcb56d407e357bc504234c3ba7f4b65a8..f5554a92f84babf29882ed7edad7947f338e48ad 100644
+--- a/lmx-dev/kernel-3/programs/book_22_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_22_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 22: The modifier remains in the graph, for example on the path D\const\Inner; expected 102: the book says the path reaches Inner, so k reads 31 and the total is 31 + 71.
++# book 22: the modifier remains in the graph, on the path D\const\Inner; expected 102: the path reaches Inner, so k reads 31 and the total is 31 + 71 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -12,10 +12,12 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: D\const\Inner\k + Probe\get()
++        return: D\const\Inner\k + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_22_run.lm2 b/lmx-dev/kernel-3/programs/book_22_run.lm2
+index f0152c38d6621d5041094f9a29dd41763154c2a0..363499fd5ae7993cdb9a2039895521a9815e929b 100644
+--- a/lmx-dev/kernel-3/programs/book_22_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_22_run.lm2
+@@ -1,4 +1,4 @@
+-# book 22: The modifier remains in the graph, for example on the path D\const\Inner; expected 102: the book says the path reaches Inner, so k reads 31 and the total is 31 + 71.
++# book 22: the modifier remains in the graph, on the path D\const\Inner; expected 102: the path reaches Inner, so k reads 31 and the total is 31 + 71 (9.3.1).
+ Other:
+     tag :int 23
+     Inner:
+@@ -12,7 +12,9 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: D\const\Inner\k + Probe\get()
++        return: D\const\Inner\k + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_23_letter.lm2 b/lmx-dev/kernel-3/programs/book_23_letter.lm2
+index ede52023f438fe15be98f78a50ff884f010188a4..86a583b0ba829d00d0a47fd5fff22c55a36b8c45 100644
+--- a/lmx-dev/kernel-3/programs/book_23_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_23_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 23: immutable applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements; expected 210: the book says all three are protected values that stay readable, so 37 + 41 + 61 + 71 = 210.
++# book 23: immutable applies to a primitive, a selected Structure tree and an Array; expected 210: all three stay readable, so 37 + 41 + 61 + 71 = 210 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -14,10 +14,12 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Frozen\immutable\prim + Frozen\immutable\Tree\leaf + Frozen\immutable\arr[4] + Probe\get()
++        return: Frozen\immutable\prim + Frozen\immutable\Tree\leaf + Frozen\immutable\arr[4] + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_23_run.lm2 b/lmx-dev/kernel-3/programs/book_23_run.lm2
+index 21146f41f5288c9b8d764f7002f90e1665b74ff8..4ad60bafeccadb2c8219f115b00caef066ad8f2b 100644
+--- a/lmx-dev/kernel-3/programs/book_23_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_23_run.lm2
+@@ -1,4 +1,4 @@
+-# book 23: immutable applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements; expected 210: the book says all three are protected values that stay readable, so 37 + 41 + 61 + 71 = 210.
++# book 23: immutable applies to a primitive, a selected Structure tree and an Array; expected 210: all three stay readable, so 37 + 41 + 61 + 71 = 210 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -14,7 +14,9 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Frozen\immutable\prim + Frozen\immutable\Tree\leaf + Frozen\immutable\arr[4] + Probe\get()
++        return: Frozen\immutable\prim + Frozen\immutable\Tree\leaf + Frozen\immutable\arr[4] + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_24_letter.lm2 b/lmx-dev/kernel-3/programs/book_24_letter.lm2
+index cda332228da4aca59de7433c8505d8a1461084d7..2e5d3528229655df5eb4696aa0b74c8aeecaf4f7 100644
+--- a/lmx-dev/kernel-3/programs/book_24_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_24_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 24: All references preserve its identity; qualification does not create a copy; expected 193: the book says the name and a pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193.
++# book 24: all references preserve the identity of one object and qualification creates no copy; expected 193: the name and the pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,11 +11,13 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         alias :@Frozen @Frozen
+-        return: alias\immutable\prim + Frozen\immutable\prim + Probe\get()
++        return: alias\immutable\prim + Frozen\immutable\prim + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_24_run.lm2 b/lmx-dev/kernel-3/programs/book_24_run.lm2
+index 7e710b2fe1d061eb756e25944104be60657f0e64..98b49c20eee2b822bdb94226abc1753eaecfb63a 100644
+--- a/lmx-dev/kernel-3/programs/book_24_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_24_run.lm2
+@@ -1,4 +1,4 @@
+-# book 24: All references preserve its identity; qualification does not create a copy; expected 193: the book says the name and a pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193.
++# book 24: all references preserve the identity of one object and qualification creates no copy; expected 193: the name and the pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,8 +11,10 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         alias :@Frozen @Frozen
+-        return: alias\immutable\prim + Frozen\immutable\prim + Probe\get()
++        return: alias\immutable\prim + Frozen\immutable\prim + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_25_letter.lm2 b/lmx-dev/kernel-3/programs/book_25_letter.lm2
+index 0fc19cbc2325eacf25076da063f98e0533d3168c..a22a2dfe2b1ec9233d9124940faba917ec188db5 100644
+--- a/lmx-dev/kernel-3/programs/book_25_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_25_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 25: An immutable external-resource descriptor does not prevent changes to the external resource itself; expected 219: the book says the resource stays changeable, so the write of 59 shows through the descriptor and the total is 53 + 59 + 107 = 219.
++# book 25: an immutable external-resource descriptor does not prevent changes to the resource itself; expected 219: the write Other\tag := 59 shows through peek and through link, so 53 + 59 + (19 + 59 + 29) = 219 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -6,19 +6,22 @@ Other:
+ Desc:
+     immutable:
+         extent :int 53
+-        return: int
+         peek:
+-            return: Other\tag
++            return: int
++            run:
++                return: Other\tag
+ Probe:
+     cells :[3]int [13 17 19]
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         Other\tag := 59
+-        return: Desc\immutable\extent + Desc\immutable\peek() + Probe\get()
++        return: Desc\immutable\extent + Desc\immutable\peek\run() + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_25_run.lm2 b/lmx-dev/kernel-3/programs/book_25_run.lm2
+index 4da3c4e06cb369dd363bf93a46be3dd2b87da1c6..77832f3fcdbdc948cadafb7f6e6e39e33bd11493 100644
+--- a/lmx-dev/kernel-3/programs/book_25_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_25_run.lm2
+@@ -1,4 +1,4 @@
+-# book 25: An immutable external-resource descriptor does not prevent changes to the external resource itself; expected 219: the book says the resource stays changeable, so the write of 59 shows through the descriptor and the total is 53 + 59 + 107 = 219.
++# book 25: an immutable external-resource descriptor does not prevent changes to the resource itself; expected 219: the write Other\tag := 59 shows through peek and through link, so 53 + 59 + (19 + 59 + 29) = 219 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -6,16 +6,19 @@ Other:
+ Desc:
+     immutable:
+         extent :int 53
+-        return: int
+         peek:
+-            return: Other\tag
++            return: int
++            run:
++                return: Other\tag
+ Probe:
+     cells :[3]int [13 17 19]
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         Other\tag := 59
+-        return: Desc\immutable\extent + Desc\immutable\peek() + Probe\get()
++        return: Desc\immutable\extent + Desc\immutable\peek\run() + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_26_letter.lm2 b/lmx-dev/kernel-3/programs/book_26_letter.lm2
+index a9545a688e1f711d51a6ad5bcc86fef8fd752568..fd122eb9703b83e2f773631378571ff670863654 100644
+--- a/lmx-dev/kernel-3/programs/book_26_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_26_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 26: A new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the book says the mark is set before publication, so the new value reads 61 and the total is 61 + 71 = 132.
++# book 26: a new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the new value reads 61 and the total is 61 + 71 = 132 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,11 +8,13 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         immutable: fresh :int 61
+-        return: fresh + Probe\get()
++        return: fresh + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_26_run.lm2 b/lmx-dev/kernel-3/programs/book_26_run.lm2
+index 08248b408c0cd28501c97e800a6156f53fb9308c..2a34ace80b2ec161720fe39495f01ef8e6ccec4f 100644
+--- a/lmx-dev/kernel-3/programs/book_26_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_26_run.lm2
+@@ -1,4 +1,4 @@
+-# book 26: A new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the book says the mark is set before publication, so the new value reads 61 and the total is 61 + 71 = 132.
++# book 26: a new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the new value reads 61 and the total is 61 + 71 = 132 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,8 +8,10 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         immutable: fresh :int 61
+-        return: fresh + Probe\get()
++        return: fresh + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_27_letter.lm2 b/lmx-dev/kernel-3/programs/book_27_letter.lm2
+index feb9a74dff94b01c2b13e29b373f3b8e198f7f25..b3b0832e35d1c019f967e5588678abab4025af2c 100644
+--- a/lmx-dev/kernel-3/programs/book_27_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_27_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 27: Its base TypeRef is retained; no separate immutable description is created for each base type; expected 209: the book says the base type stays, so two immutable ints of that type add to 138 and the total is 138 + 71 = 209.
++# book 27: the base TypeRef is retained and no separate immutable description is made for each base type; expected 209: two immutable ints add as 67 + 71 = 138, and the total is 138 + 71 = 209 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,13 +8,15 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         immutable: first :int 67
+         immutable: second :int 71
+         mine :int (first + second)
+-        return: mine + Probe\get()
++        return: mine + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_27_run.lm2 b/lmx-dev/kernel-3/programs/book_27_run.lm2
+index 90d8d9c8be1e91c297741b3f4f6ed54eabe05f0c..f8809890a314e58dd63c142294570bba4209523a 100644
+--- a/lmx-dev/kernel-3/programs/book_27_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_27_run.lm2
+@@ -1,4 +1,4 @@
+-# book 27: Its base TypeRef is retained; no separate immutable description is created for each base type; expected 209: the book says the base type stays, so two immutable ints of that type add to 138 and the total is 138 + 71 = 209.
++# book 27: the base TypeRef is retained and no separate immutable description is made for each base type; expected 209: two immutable ints add as 67 + 71 = 138, and the total is 138 + 71 = 209 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -8,10 +8,12 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         immutable: first :int 67
+         immutable: second :int 71
+         mine :int (first + second)
+-        return: mine + Probe\get()
++        return: mine + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_28_letter.lm2 b/lmx-dev/kernel-3/programs/book_28_letter.lm2
+index b38967d4ece8fc5264e7cf9ace6f0e443e7ab4fc..c8acda8e6e712563f7486a832df41a9032ea4139 100644
+--- a/lmx-dev/kernel-3/programs/book_28_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_28_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 28: An existing immutable value retains protection; immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: the book says Plain stays mutable, so the write of 79 is accepted and the total is 79 + 71 = 150.
++# book 28: immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: Plain stays mutable, so the write Plain\tag := 79 is accepted and the total is 79 + 71 = 150 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,11 +11,13 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         Plain\tag := 79
+-        return: Plain\tag + Probe\get()
++        return: Plain\tag + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_28_run.lm2 b/lmx-dev/kernel-3/programs/book_28_run.lm2
+index 27a6c30d5c13c4916b43793251aa3f475d81375f..006f6be60b9f383d2cd2546bb3244af3a830f7df 100644
+--- a/lmx-dev/kernel-3/programs/book_28_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_28_run.lm2
+@@ -1,4 +1,4 @@
+-# book 28: An existing immutable value retains protection; immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: the book says Plain stays mutable, so the write of 79 is accepted and the total is 79 + 71 = 150.
++# book 28: immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: Plain stays mutable, so the write Plain\tag := 79 is accepted and the total is 79 + 71 = 150 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,8 +11,10 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+         Plain\tag := 79
+-        return: Plain\tag + Probe\get()
++        return: Plain\tag + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_29_letter.lm2 b/lmx-dev/kernel-3/programs/book_29_letter.lm2
+index bd5beb14013f98e88068532a5e97426bbc6a30bd..73575e4b10eb5964765552e0b1efe538f45cfdec 100644
+--- a/lmx-dev/kernel-3/programs/book_29_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_29_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 29: Before publication, the whole constructed immutable tree is checked; expected 11: the book says a stored reference inside the immutable tree needs an immutable target and a failed check publishes nothing, so the refusal exits 11.
++# book 29: before publication the whole constructed immutable tree is checked; expected 11: the stored reference hold :@Other inside immutable requires an immutable target, Other is not one, so publication is refused and the run exits 11 (9.3.2 table).
+ Other:
+     tag :int 23
+     Inner:
+@@ -12,10 +12,12 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Sealed\immutable\Tree\hold\tag + Probe\get()
++        return: Sealed\immutable\Tree\hold\tag + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_29_run.lm2 b/lmx-dev/kernel-3/programs/book_29_run.lm2
+index 38dffe4dc7b4bb06bad7fdb9f8041d286e9f1c1c..4223cb414a196e7f59640063137312e95d083a2f 100644
+--- a/lmx-dev/kernel-3/programs/book_29_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_29_run.lm2
+@@ -1,4 +1,4 @@
+-# book 29: Before publication, the whole constructed immutable tree is checked; expected 11: the book says a stored reference inside the immutable tree needs an immutable target and a failed check publishes nothing, so the refusal exits 11.
++# book 29: before publication the whole constructed immutable tree is checked; expected 11: the stored reference hold :@Other inside immutable requires an immutable target, Other is not one, so publication is refused and the run exits 11 (9.3.2 table).
+ Other:
+     tag :int 23
+     Inner:
+@@ -12,7 +12,9 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Sealed\immutable\Tree\hold\tag + Probe\get()
++        return: Sealed\immutable\Tree\hold\tag + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_30_letter.lm2 b/lmx-dev/kernel-3/programs/book_30_letter.lm2
+index b0ce825b7e0f1edcdfe31f4410d2bfa8a4079476..fc536c3a14e9937b89d62f00e82bb6f2599c6808 100644
+--- a/lmx-dev/kernel-3/programs/book_30_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_30_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 30: This is an immutable-construction rule, separate from checking used fields through satisfies; expected 11: the book says a stored reference needs an immutable target even when the field type fits, so the refusal exits 11.
++# book 30: the immutable-construction rule is separate from checking used fields through satisfies; expected 11: the stored reference hold :@Other needs an immutable target even though its type fits, so the refusal exits 11 (9.3.2 table).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,10 +11,12 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Guarded\immutable\hold\tag + Probe\get()
++        return: Guarded\immutable\hold\tag + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_30_run.lm2 b/lmx-dev/kernel-3/programs/book_30_run.lm2
+index 1109b9339413ebbd8a144a7535e3e7e9f7ce748a..04edd5722f625c8b2de23ba43e6b4008ce2f89c2 100644
+--- a/lmx-dev/kernel-3/programs/book_30_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_30_run.lm2
+@@ -1,4 +1,4 @@
+-# book 30: This is an immutable-construction rule, separate from checking used fields through satisfies; expected 11: the book says a stored reference needs an immutable target even when the field type fits, so the refusal exits 11.
++# book 30: the immutable-construction rule is separate from checking used fields through satisfies; expected 11: the stored reference hold :@Other needs an immutable target even though its type fits, so the refusal exits 11 (9.3.2 table).
+ Other:
+     tag :int 23
+     Inner:
+@@ -11,7 +11,9 @@ Probe:
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Guarded\immutable\hold\tag + Probe\get()
++        return: Guarded\immutable\hold\tag + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_31_letter.lm2 b/lmx-dev/kernel-3/programs/book_31_letter.lm2
+index 55e1600a5ac9cffdb1f6f43f3e2eca316455553a..3d6a9302191f50aab9cb192c4bed4482bf6ec775 100644
+--- a/lmx-dev/kernel-3/programs/book_31_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_31_letter.lm2
+@@ -1,4 +1,4 @@
+-# book 31: Primitives and methods are leaves of the parent topology; expected 177: the book says stored CODE may read mutable external data and the check does not traverse it, so the call is accepted and the total is 83 + 23 + 71 = 177.
++# book 31: primitives and methods are leaves of the parent topology; expected 177: stored CODE may read mutable external data and the check does not traverse it, so 83 + 23 + 71 = 177 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -6,18 +6,21 @@ Other:
+ Stable:
+     immutable:
+         level :int 83
+-        return: int
+         pull:
+-            return: level + Other\tag
++            return: int
++            run:
++                return: level + Other\tag
+ Probe:
+     cells :[3]int [13 17 19]
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Stable\immutable\pull() + Probe\get()
++        return: Stable\immutable\pull\run() + Probe\get\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_31_run.lm2 b/lmx-dev/kernel-3/programs/book_31_run.lm2
+index 38ff5566012d1c6a8697ea1862bd9dd930071ea5..f723304b8b30d67850e4d494a84e7f4b811c99cb 100644
+--- a/lmx-dev/kernel-3/programs/book_31_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_31_run.lm2
+@@ -1,4 +1,4 @@
+-# book 31: Primitives and methods are leaves of the parent topology; expected 177: the book says stored CODE may read mutable external data and the check does not traverse it, so the call is accepted and the total is 83 + 23 + 71 = 177.
++# book 31: primitives and methods are leaves of the parent topology; expected 177: stored CODE may read mutable external data and the check does not traverse it, so 83 + 23 + 71 = 177 (9.3.2).
+ Other:
+     tag :int 23
+     Inner:
+@@ -6,15 +6,18 @@ Other:
+ Stable:
+     immutable:
+         level :int 83
+-        return: int
+         pull:
+-            return: level + Other\tag
++            return: int
++            run:
++                return: level + Other\tag
+ Probe:
+     cells :[3]int [13 17 19]
+     link :@Other @Other
+     return: int
+     get:
+-        return: cells[2] + link\tag + link\Inner\deep
+-    return: int
++        return: int
++        run:
++            return: cells[2] + link\tag + link\Inner\deep
+     run:
+-        return: Stable\immutable\pull() + Probe\get()
++        return: Stable\immutable\pull\run() + Probe\get\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_32_letter.lm2 b/lmx-dev/kernel-3/programs/book_32_letter.lm2
+index 996ffe8dad144d355c2f4f77ff584812f27bd28e..c8bddd21c568e1372d38091e6f414ffa385c61f9 100644
+--- a/lmx-dev/kernel-3/programs/book_32_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_32_letter.lm2
+@@ -1,28 +1,15 @@
+-# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
+     stored:
+-        immutable(mark :int 47)
+-        return: mark
+-    return: int
++        return: int
++        immutable:
++            mark :int 47
++        run:
++            return: mark
+     run:
+-        return: stored()
++        return: stored\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_32_run.lm2 b/lmx-dev/kernel-3/programs/book_32_run.lm2
+index fbd71e9bc06876e3e7fbb1812e26bd11ec1ff8b8..00b93a1fccaabaf572e6836679cc2f87993b25a8 100644
+--- a/lmx-dev/kernel-3/programs/book_32_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_32_run.lm2
+@@ -1,25 +1,12 @@
+-# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
+     stored:
+-        immutable(mark :int 47)
+-        return: mark
+-    return: int
++        return: int
++        immutable:
++            mark :int 47
++        run:
++            return: mark
+     run:
+-        return: stored()
++        return: stored\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_33_letter.lm2 b/lmx-dev/kernel-3/programs/book_33_letter.lm2
+index f89f2d9a8ee1fa2030fbed7a72fb2fdac71e92d9..f5e1a3948263c7c945ef331c19ea54bd91b77c06 100644
+--- a/lmx-dev/kernel-3/programs/book_33_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_33_letter.lm2
+@@ -1,31 +1,18 @@
+ # book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    immutable(pool :[3]int (41; 52; 63))
+-    Keep:
+-        aim :@[3]int @pool
+-        return: int
+-        fetch:
+-            return: aim@[2]
+-    immutable(keep :Keep)
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        pool :[3]int [41 52 63]
++    immutable:
++        Keep:
++            aim :@[]int @pool
++            fetch:
++                return: int
++                run:
++                    return: aim[2]
+     run:
+-        return: keep\fetch()
++        return: Keep\fetch\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_33_run.lm2 b/lmx-dev/kernel-3/programs/book_33_run.lm2
+index 07b2967c25322a68e570b6c6e69db6bdd28e9ef0..06bcefdacfe7e6502a76977a09529f51dd58fe22 100644
+--- a/lmx-dev/kernel-3/programs/book_33_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_33_run.lm2
+@@ -1,28 +1,15 @@
+ # book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    immutable(pool :[3]int (41; 52; 63))
+-    Keep:
+-        aim :@[3]int @pool
+-        return: int
+-        fetch:
+-            return: aim@[2]
+-    immutable(keep :Keep)
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        pool :[3]int [41 52 63]
++    immutable:
++        Keep:
++            aim :@[]int @pool
++            fetch:
++                return: int
++                run:
++                    return: aim[2]
+     run:
+-        return: keep\fetch()
++        return: Keep\fetch\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_34_letter.lm2 b/lmx-dev/kernel-3/programs/book_34_letter.lm2
+index 956ab5e5d2088e8407dfbe3ea44572c593fa3d8b..528f8fdb0f2edb1553c03f89753cbbc34d820f3f 100644
+--- a/lmx-dev/kernel-3/programs/book_34_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_34_letter.lm2
+@@ -1,25 +1,11 @@
+-# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array built from three supplied values reads its element 2 back as 36.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array of three supplied values reads its element 2 back as 36.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    immutable(tab :[3]int (14; 25; 36))
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        tab :[3]int [14 25 36]
+     run:
+         return: tab[2]
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_34_run.lm2 b/lmx-dev/kernel-3/programs/book_34_run.lm2
+index ed06dfa60a1ca61321924d26e52be64675354ced..912c64f46a4c5f67ce79246e4cdc445547aa6971 100644
+--- a/lmx-dev/kernel-3/programs/book_34_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_34_run.lm2
+@@ -1,22 +1,8 @@
+-# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array built from three supplied values reads its element 2 back as 36.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array of three supplied values reads its element 2 back as 36.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    immutable(tab :[3]int (14; 25; 36))
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        tab :[3]int [14 25 36]
+     run:
+         return: tab[2]
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_35_letter.lm2 b/lmx-dev/kernel-3/programs/book_35_letter.lm2
+index e486b39c5fbcaf0219ab7c5817d7de0fc4cab5ce..076f87e2966f190c88069b2ac17f75082cdd31e0 100644
+--- a/lmx-dev/kernel-3/programs/book_35_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_35_letter.lm2
+@@ -1,30 +1,23 @@
+-# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: the final write to held is refused, a refusal.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: after the method call, the pointer change and the merge, the write to Held is still refused.
+ Probe:
+-    immutable(held :Other)
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        Held:
++            weight :int 12
++            peek:
++                return: int
++                run:
++                    return: weight
++    Spare:
++        weight :int 5
+     run:
+-        alias_ptr :@Other @held
+-        alias_ptr := @spare
+-        peeked :int held\peek()
+-        merged :Other merge(held)
+-        held\weight := 99
+-        return: held\weight
++        peeked :int Held\peek\run()
++        alias_ptr :lmx @Held
++        alias_ptr := @Spare
++        merged :@ (merge(@Held @Spare))
++        Held\weight := 99
++        return: Held\weight
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_35_run.lm2 b/lmx-dev/kernel-3/programs/book_35_run.lm2
+index 9e72767f8bd294a8935a69e2f29138d6a7969d3d..016b508866f0af1771810275e3cfb5f717f5cdac 100644
+--- a/lmx-dev/kernel-3/programs/book_35_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_35_run.lm2
+@@ -1,27 +1,20 @@
+-# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: the final write to held is refused, a refusal.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: after the method call, the pointer change and the merge, the write to Held is still refused.
+ Probe:
+-    immutable(held :Other)
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        Held:
++            weight :int 12
++            peek:
++                return: int
++                run:
++                    return: weight
++    Spare:
++        weight :int 5
+     run:
+-        alias_ptr :@Other @held
+-        alias_ptr := @spare
+-        peeked :int held\peek()
+-        merged :Other merge(held)
+-        held\weight := 99
+-        return: held\weight
++        peeked :int Held\peek\run()
++        alias_ptr :lmx @Held
++        alias_ptr := @Spare
++        merged :@ (merge(@Held @Spare))
++        Held\weight := 99
++        return: Held\weight
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_36_letter.lm2 b/lmx-dev/kernel-3/programs/book_36_letter.lm2
+index 5cd48d7525b711ec1c1af3ac82cfec4ee6e36a56..981433604a1d204e0d131e892e9e19212c2de983 100644
+--- a/lmx-dev/kernel-3/programs/book_36_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_36_letter.lm2
+@@ -1,25 +1,14 @@
+-# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back as 26.
+ Probe:
+-    immutable(held :Other)
+-    outside :@Other @held
+-    values :[4]int
+-    Part:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    immutable(box :Part)
+     return: int
++    immutable:
++        Box:
++            n :int 23
++            inner:
++                v :int 26
+     run:
+-        return: box\inner\v
++        return: Box\inner\v
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_36_run.lm2 b/lmx-dev/kernel-3/programs/book_36_run.lm2
+index 22d79a142994488448b09dc80bd071c6ee8be6c4..efb1aa4cacb6dfe88fb12dc45bbe2c377de5f6a4 100644
+--- a/lmx-dev/kernel-3/programs/book_36_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_36_run.lm2
+@@ -1,22 +1,11 @@
+-# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back as 26.
+ Probe:
+-    immutable(held :Other)
+-    outside :@Other @held
+-    values :[4]int
+-    Part:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    immutable(box :Part)
+     return: int
++    immutable:
++        Box:
++            n :int 23
++            inner:
++                v :int 26
+     run:
+-        return: box\inner\v
++        return: Box\inner\v
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_37_letter.lm2 b/lmx-dev/kernel-3/programs/book_37_letter.lm2
+index 22c781ccbb436ae40fc2f101e02d9dc06455fc3f..2d9805c56467af818d2ca37643425c11abb77a04 100644
+--- a/lmx-dev/kernel-3/programs/book_37_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_37_letter.lm2
+@@ -1,30 +1,19 @@
+-# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 56: the write made before the refused immutable construction is still there after catch.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary throw/catch handles the failure. expected 57: the write weight := 56 made before the failing assignment survives (56), the target keeps its old value 1 (no partial result), and the ordinary catch: interpreter takes the failure. Not checked: a failing immutable construction itself; the tool refuses a write to an immutable place at translation, so no runtime immutable failure is written here (uncertain).
++include: "<stddef.h>"
++
+ Probe:
+-    held :Other
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    Bad:
+-        link :@Other @spare
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
+     run:
+-        spare\weight := 56
++        weight :int 0
++        target :[2]int [1 2]
++        source :[]int [7 8 9]
++        weight := 56
++        target := source
+         catch:
+-            immutable(bad :Bad)
+-        return: spare\weight
++            interpreter:
++                return: weight + target[0]
++        return: 0
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_37_run.lm2 b/lmx-dev/kernel-3/programs/book_37_run.lm2
+index 0c4df562d2047e10bc6eea6e6a9cb768544cd29d..efed79b0c638d200aeab5521f8186cac81ee11da 100644
+--- a/lmx-dev/kernel-3/programs/book_37_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_37_run.lm2
+@@ -1,27 +1,16 @@
+-# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 56: the write made before the refused immutable construction is still there after catch.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary throw/catch handles the failure. expected 57: the write weight := 56 made before the failing assignment survives (56), the target keeps its old value 1 (no partial result), and the ordinary catch: interpreter takes the failure. Not checked: a failing immutable construction itself; the tool refuses a write to an immutable place at translation, so no runtime immutable failure is written here (uncertain).
++include: "<stddef.h>"
++
+ Probe:
+-    held :Other
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    Bad:
+-        link :@Other @spare
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
+     run:
+-        spare\weight := 56
++        weight :int 0
++        target :[2]int [1 2]
++        source :[]int [7 8 9]
++        weight := 56
++        target := source
+         catch:
+-            immutable(bad :Bad)
+-        return: spare\weight
++            interpreter:
++                return: weight + target[0]
++        return: 0
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_38_letter.lm2 b/lmx-dev/kernel-3/programs/book_38_letter.lm2
+index a3fd7461ff652a72b38fa418d894540b909b9c8c..195d581192e66faf917d082c441547afd00488b4 100644
+--- a/lmx-dev/kernel-3/programs/book_38_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_38_letter.lm2
+@@ -1,26 +1,13 @@
+ # book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    immutable(held :Other)
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        held:
++            weight :int 12
+     run:
+         held\weight := 99
+         return: held\weight
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_38_run.lm2 b/lmx-dev/kernel-3/programs/book_38_run.lm2
+index b2ccfddc893719912f179a1ea767b3a8da0459d6..57c41399312ed0028a27aebbdca1a781f969b56b 100644
+--- a/lmx-dev/kernel-3/programs/book_38_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_38_run.lm2
+@@ -1,23 +1,10 @@
+ # book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    immutable(held :Other)
+-    spare :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    immutable:
++        held:
++            weight :int 12
+     run:
+         held\weight := 99
+         return: held\weight
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_39_letter.lm2 b/lmx-dev/kernel-3/programs/book_39_letter.lm2
+index ac0aee72eaf8785934e7c425d662d9201dba453c..8b9e9ddb6cc8edb1ded3391645c4c10c3f3a4554 100644
+--- a/lmx-dev/kernel-3/programs/book_39_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_39_letter.lm2
+@@ -1,27 +1,15 @@
+-# book 39: independent constructs a root whose parent link is removed, retaining its fields and internal links; expected 35: the root keeps n and its internal link own_link reaches the weight of its own part.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 39: independent constructs a root with parent = 0, retaining its fields and internal links; expected 35: the root keeps n (23) and its internal link own_link still reaches weight (12) of its own part.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        own :Other
+-        own_link :@Other @own
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    independent(root :box)
+     return: int
++    independent:
++        Root:
++            n :int 23
++            own:
++                weight :int 12
++            own_link :@ @(Root\own)
+     run:
+-        return: root\n + root\own_link@\weight
++        return: Root\n + Root\own_link\weight
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_39_run.lm2 b/lmx-dev/kernel-3/programs/book_39_run.lm2
+index ccf6b0639596adf88a7e9b545ac0994cee38ee66..796737ba8264d2dee3408681664e24937b8b4c92 100644
+--- a/lmx-dev/kernel-3/programs/book_39_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_39_run.lm2
+@@ -1,24 +1,12 @@
+-# book 39: independent constructs a root whose parent link is removed, retaining its fields and internal links; expected 35: the root keeps n and its internal link own_link reaches the weight of its own part.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 39: independent constructs a root with parent = 0, retaining its fields and internal links; expected 35: the root keeps n (23) and its internal link own_link still reaches weight (12) of its own part.
+ Probe:
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        own :Other
+-        own_link :@Other @own
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    independent(root :box)
+     return: int
++    independent:
++        Root:
++            n :int 23
++            own:
++                weight :int 12
++            own_link :@ @(Root\own)
+     run:
+-        return: root\n + root\own_link@\weight
++        return: Root\n + Root\own_link\weight
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_40_letter.lm2 b/lmx-dev/kernel-3/programs/book_40_letter.lm2
+index f15c368b856b93f674ff0f6eb5a91cb87be7a607..93831193c451e39c3aea12b8815a72f97c12c0d7 100644
+--- a/lmx-dev/kernel-3/programs/book_40_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_40_letter.lm2
+@@ -1,26 +1,19 @@
+-# book 40: It does not change an existing object's parent; expected 68: after independent(root :box) the existing box still reads probe_base and n through its parent Probe.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
+ Probe:
++    return: int
+     probe_base :int 45
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+     box:
+         n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+         reach:
+-            return: n + probe_base
+-    independent(root :box)
+-    return: int
++            return: int
++            run:
++                return: n + probe_base
++    independent:
++        Root:
++            n :int 1
+     run:
+-        return: box\reach()
++        return: box\reach\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_40_run.lm2 b/lmx-dev/kernel-3/programs/book_40_run.lm2
+index 07a510d93924a4010eab455b9353d278fd883a88..f9d37b5868102ed722f7c805baf746b206193dae 100644
+--- a/lmx-dev/kernel-3/programs/book_40_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_40_run.lm2
+@@ -1,23 +1,16 @@
+-# book 40: It does not change an existing object's parent; expected 68: after independent(root :box) the existing box still reads probe_base and n through its parent Probe.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
+ Probe:
++    return: int
+     probe_base :int 45
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+     box:
+         n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+         reach:
+-            return: n + probe_base
+-    independent(root :box)
+-    return: int
++            return: int
++            run:
++                return: n + probe_base
++    independent:
++        Root:
++            n :int 1
+     run:
+-        return: box\reach()
++        return: box\reach\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_51_letter.lm2 b/lmx-dev/kernel-3/programs/book_51_letter.lm2
+index e9d81dc84e49b4103dd503efeeacc7226d809b23..c384ed1b76b8ed535ea6da5d5b8c720cfd6cd277 100644
+--- a/lmx-dev/kernel-3/programs/book_51_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_51_letter.lm2
+@@ -1,25 +1,10 @@
+-# book 51: const(a :int ...; b :int ...) processes two declarations; expected 73: both declared names a and b are read back in Probe and added.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 51: const(a :int 31; b :int 42) processes two declarations; expected 73: both declared names a and b are read back in Probe and added (31 + 42).
+ Probe:
+-    const(a :int 31; b :int 42)
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    const(a :int 31; b :int 42)
+     run:
+         return: a + b
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_51_run.lm2 b/lmx-dev/kernel-3/programs/book_51_run.lm2
+index 2162c135b6c45c72f7d909115005c8d4c91c1f96..635e672d44ed0d62b63d7de3c11a5894f3e9ecf2 100644
+--- a/lmx-dev/kernel-3/programs/book_51_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_51_run.lm2
+@@ -1,22 +1,7 @@
+-# book 51: const(a :int ...; b :int ...) processes two declarations; expected 73: both declared names a and b are read back in Probe and added.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 51: const(a :int 31; b :int 42) processes two declarations; expected 73: both declared names a and b are read back in Probe and added (31 + 42).
+ Probe:
+-    const(a :int 31; b :int 42)
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+     return: int
++    const(a :int 31; b :int 42)
+     run:
+         return: a + b
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_52_letter.lm2 b/lmx-dev/kernel-3/programs/book_52_letter.lm2
+index b470d63707b45e99df43b50372a0cb48be937a81..3b074af6f2be991f1d06c951b30fe8922a9d363b 100644
+--- a/lmx-dev/kernel-3/programs/book_52_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_52_letter.lm2
+@@ -1,26 +1,11 @@
+-# book 52: const: (a :int ...; b :int ...) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 52: const: (a :int 27; b :int 58) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added (27 + 58).
+ Probe:
++    return: int
+     pack:
+         const: (a :int 27; b :int 58)
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    return: int
+     run:
+         return: pack\a + pack\b
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_52_run.lm2 b/lmx-dev/kernel-3/programs/book_52_run.lm2
+index 509994ff213dfdb3a7529f63f3b6feb3d63d9a3d..1077581e108258a254720695271a42a594958929 100644
+--- a/lmx-dev/kernel-3/programs/book_52_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_52_run.lm2
+@@ -1,23 +1,8 @@
+-# book 52: const: (a :int ...; b :int ...) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
++# book 52: const: (a :int 27; b :int 58) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added (27 + 58).
+ Probe:
++    return: int
+     pack:
+         const: (a :int 27; b :int 58)
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        total:
+-            return: n + inner\v
+-    return: int
+     run:
+         return: pack\a + pack\b
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_53_letter.lm2 b/lmx-dev/kernel-3/programs/book_53_letter.lm2
+index 60fab7ea95ce5816f86ac17d0590de8572b7c359..62bcca6d208a9d41d243a63e8ee6e5b8d463ef19 100644
+--- a/lmx-dev/kernel-3/programs/book_53_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_53_letter.lm2
+@@ -1,26 +1,17 @@
+ # book 53: independent also sets the new root's parent; expected 11: the root's parent is removed, so reach() cannot use probe_base and the call is refused.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    probe_base :int 45
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        reach:
+-            return: n + probe_base
+-    independent(root :box)
+     return: int
++    probe_base :int 45
++    independent:
++        Root:
++            n :int 23
++            reach:
++                return: int
++                run:
++                    return: n + probe_base
+     run:
+-        return: root\reach()
++        return: Root\reach\run()
++end: Probe
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_53_run.lm2 b/lmx-dev/kernel-3/programs/book_53_run.lm2
+index 50c06c00985c7f793c8a44fbaaa606ad1f32ecff..2d88e9fed0644dc94cb4494fde481d9409d44966 100644
+--- a/lmx-dev/kernel-3/programs/book_53_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_53_run.lm2
+@@ -1,23 +1,14 @@
+ # book 53: independent also sets the new root's parent; expected 11: the root's parent is removed, so reach() cannot use probe_base and the call is refused.
+-Other:
+-    weight :int 12
+-    return: int
+-    peek:
+-        return: weight
+ Probe:
+-    probe_base :int 45
+-    held :Other
+-    outside :@Other @held
+-    values :[4]int
+-    box:
+-        n :int 23
+-        inner:
+-            v :int 26
+-        link :@Other @held
+-        return: int
+-        reach:
+-            return: n + probe_base
+-    independent(root :box)
+     return: int
++    probe_base :int 45
++    independent:
++        Root:
++            n :int 23
++            reach:
++                return: int
++                run:
++                    return: n + probe_base
+     run:
+-        return: root\reach()
++        return: Root\reach\run()
++end: Probe
+diff --git a/lmx-dev/kernel-3/programs/book_85_letter.lm2 b/lmx-dev/kernel-3/programs/book_85_letter.lm2
+index 567cd725cb303c809969b617772947a467bc2ae1..c98e7337ad9a4a66d077218115abbe93d6a0c199 100644
+--- a/lmx-dev/kernel-3/programs/book_85_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_85_letter.lm2
+@@ -1,22 +1,22 @@
+-# book 85: An Array instance arises under the common place-filling rules; expected 158: the three written Array elements, the nested default and the stored default read through two pointers add up to it (book line 2005).
++# book 85: An Array instance arises under the common place-filling rules; expected 158: the written elements 17, 29 and 41 give 87, the nested default 53 and the stored value 9 read twice give 71, total 158 (book 11.3, line 2005).
+ Other:
+     stored :int 9
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 53
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 53
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 17
+-        Probe\slots[2] := 29
+-        Probe\slots[3] := 41
+-        return: Probe\slots[1] + Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots :[4]int
++        slots[1] := 17
++        slots[2] := 29
++        slots[3] := 41
++        viaLink :int Probe\link\peek\run()
++        return: slots[1] + slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_85_run.lm2 b/lmx-dev/kernel-3/programs/book_85_run.lm2
+index d095b4183c6cc7eb4efffa39df512baa6ac0b90a..014ebe3ecee056a86ad7a374e858d058a22c5ffd 100644
+--- a/lmx-dev/kernel-3/programs/book_85_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_85_run.lm2
+@@ -1,19 +1,19 @@
+-# book 85: An Array instance arises under the common place-filling rules; expected 158: the three written Array elements, the nested default and the stored default read through two pointers add up to it (book line 2005).
++# book 85: An Array instance arises under the common place-filling rules; expected 158: the written elements 17, 29 and 41 give 87, the nested default 53 and the stored value 9 read twice give 71, total 158 (book 11.3, line 2005).
+ Other:
+     stored :int 9
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 53
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 53
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 17
+-        Probe\slots[2] := 29
+-        Probe\slots[3] := 41
+-        return: Probe\slots[1] + Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots :[4]int
++        slots[1] := 17
++        slots[2] := 29
++        slots[3] := 41
++        viaLink :int Probe\link\peek\run()
++        return: slots[1] + slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_86_letter.lm2 b/lmx-dev/kernel-3/programs/book_86_letter.lm2
+index 907656f5d458d636bf89f8d21436e5a05acfed3c..adee556c12b765a17058068e2c27b935916b873f 100644
+--- a/lmx-dev/kernel-3/programs/book_86_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_86_letter.lm2
+@@ -1,29 +1,32 @@
+-# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: the supplied actual is used, the default call never runs so the counter keeps its start value, and the other reads are added (book line 2005).
++# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: scale(52) takes 52, so its default bump() never runs and calls stays 5; 57 + 5 + 31 + 23 + 19 + 19 = 154 (book 11.3, line 2005).
+ Other:
+     stored :int 19
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 23
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 23
+     link :@Other @Other
+     calls :int 5
+-    return: int
+     bump:
+-        Probe\calls += 1
+-        return: 7
+-    return: int
++        return: int
++        run:
++            Probe\calls := Probe\calls + 1
++            return: 7
+     scale:
+-        amount :int Probe\bump()
+-        return: amount + Probe\calls
++        amount :int Probe\bump\run()
++        return: int
++        run:
++            return: amount + Probe\calls
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 31
+-        return: Probe\scale(52) + Probe\calls + Probe\slots[1] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots :[4]int
++        slots[1] := 31
++        scaled :int Probe\scale\run(52)
++        viaLink :int Probe\link\peek\run()
++        return: scaled + Probe\calls + slots[1] + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_86_run.lm2 b/lmx-dev/kernel-3/programs/book_86_run.lm2
+index 63f520ba34fcfaf88a5887d2d248b067243fc38e..a788c1b7918937e5a69f4c96c4b61ffad5c385dd 100644
+--- a/lmx-dev/kernel-3/programs/book_86_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_86_run.lm2
+@@ -1,26 +1,29 @@
+-# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: the supplied actual is used, the default call never runs so the counter keeps its start value, and the other reads are added (book line 2005).
++# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: scale(52) takes 52, so its default bump() never runs and calls stays 5; 57 + 5 + 31 + 23 + 19 + 19 = 154 (book 11.3, line 2005).
+ Other:
+     stored :int 19
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 23
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 23
+     link :@Other @Other
+     calls :int 5
+-    return: int
+     bump:
+-        Probe\calls += 1
+-        return: 7
+-    return: int
++        return: int
++        run:
++            Probe\calls := Probe\calls + 1
++            return: 7
+     scale:
+-        amount :int Probe\bump()
+-        return: amount + Probe\calls
++        amount :int Probe\bump\run()
++        return: int
++        run:
++            return: amount + Probe\calls
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 31
+-        return: Probe\scale(52) + Probe\calls + Probe\slots[1] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots :[4]int
++        slots[1] := 31
++        scaled :int Probe\scale\run(52)
++        viaLink :int Probe\link\peek\run()
++        return: scaled + Probe\calls + slots[1] + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_87_letter.lm2 b/lmx-dev/kernel-3/programs/book_87_letter.lm2
+index aa809517f7f4ad4ecbd27ba6f3448a961bd1b958..b7597871d291086cb57b6d7ef5bcfdea1afd9d31 100644
+--- a/lmx-dev/kernel-3/programs/book_87_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_87_letter.lm2
+@@ -1,26 +1,28 @@
+-# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: each call evaluates its own computed extent and fills two cells, then the nested default and the stored default twice are added (book line 2005).
++# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: fill(3) has extent 4 and gives 20 + 26 = 46, fill(2) has extent 3 and gives 19 + 25 = 44; 46 + 44 + 29 + 31 + 31 = 181 (book 11.3, line 2005).
+ Other:
+     stored :int 31
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 29
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 29
+     link :@Other @Other
+-    return: int
+     fill:
+         count :int
+-        cells :[count + 1]int
+-        cells[1] := count + 17
+-        cells[count] := count + 23
+-        return: cells[1] + cells[count]
++        return: int
++        run:
++            cells :[count + 1]int
++            cells[1] := count + 17
++            cells[count] := count + 23
++            return: cells[1] + cells[count]
+     return: int
+     run:
+-        outside :@Other @Other
+-        return: Probe\fill(3) + Probe\fill(2) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        filledThree :int Probe\fill\run(3)
++        filledTwo :int Probe\fill\run(2)
++        viaLink :int Probe\link\peek\run()
++        return: filledThree + filledTwo + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_87_run.lm2 b/lmx-dev/kernel-3/programs/book_87_run.lm2
+index 5583ceba297e313441565c9f53d91de6822eb67f..d57feff65393cf51a885455615a424ee0997f370 100644
+--- a/lmx-dev/kernel-3/programs/book_87_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_87_run.lm2
+@@ -1,23 +1,25 @@
+-# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: each call evaluates its own computed extent and fills two cells, then the nested default and the stored default twice are added (book line 2005).
++# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: fill(3) has extent 4 and gives 20 + 26 = 46, fill(2) has extent 3 and gives 19 + 25 = 44; 46 + 44 + 29 + 31 + 31 = 181 (book 11.3, line 2005).
+ Other:
+     stored :int 31
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 29
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 29
+     link :@Other @Other
+-    return: int
+     fill:
+         count :int
+-        cells :[count + 1]int
+-        cells[1] := count + 17
+-        cells[count] := count + 23
+-        return: cells[1] + cells[count]
++        return: int
++        run:
++            cells :[count + 1]int
++            cells[1] := count + 17
++            cells[count] := count + 23
++            return: cells[1] + cells[count]
+     return: int
+     run:
+-        outside :@Other @Other
+-        return: Probe\fill(3) + Probe\fill(2) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        filledThree :int Probe\fill\run(3)
++        filledTwo :int Probe\fill\run(2)
++        viaLink :int Probe\link\peek\run()
++        return: filledThree + filledTwo + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_88_letter.lm2 b/lmx-dev/kernel-3/programs/book_88_letter.lm2
+index c81c99ec96937d7b4cd78f1b1fbc567289014d14..6e18599194da9a3841705741e7edb9c2331c6edc 100644
+--- a/lmx-dev/kernel-3/programs/book_88_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_88_letter.lm2
+@@ -1,24 +1,24 @@
+-# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: the pointer is only aimed at the Array field, so a write through it lands in that field, and the other reads are added (book line 2007).
++# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: view is aimed at slots, view[2] := 37 writes slots[2], so slots[2] + slots[3] = 37 + 29 = 66, and with the nested default 43 and the stored value 47 read twice the sum is 203 (book 11.3, line 2007).
+ Other:
+     stored :int 47
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 43
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 43
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
++        slots :[4]int
+         view :@[4]int
+-        Probe\slots[2] := 23
+-        Probe\slots[3] := 29
+-        view := @Probe\slots
+-        view@[2] := 37
+-        return: Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots[2] := 23
++        slots[3] := 29
++        view := @slots
++        view[2] := 37
++        viaLink :int Probe\link\peek\run()
++        return: slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_88_run.lm2 b/lmx-dev/kernel-3/programs/book_88_run.lm2
+index ad2029ff9253ff3a48629f69bd663c751c5b393a..0fd30b77da4c4462a953c643d7ae1a7ad0377e03 100644
+--- a/lmx-dev/kernel-3/programs/book_88_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_88_run.lm2
+@@ -1,21 +1,21 @@
+-# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: the pointer is only aimed at the Array field, so a write through it lands in that field, and the other reads are added (book line 2007).
++# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: view is aimed at slots, view[2] := 37 writes slots[2], so slots[2] + slots[3] = 37 + 29 = 66, and with the nested default 43 and the stored value 47 read twice the sum is 203 (book 11.3, line 2007).
+ Other:
+     stored :int 47
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 43
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 43
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
++        slots :[4]int
+         view :@[4]int
+-        Probe\slots[2] := 23
+-        Probe\slots[3] := 29
+-        view := @Probe\slots
+-        view@[2] := 37
+-        return: Probe\slots[2] + Probe\slots[3] + Probe\mid\deep + Probe\link\stored + outside\peek()
++        slots[2] := 23
++        slots[3] := 29
++        view := @slots
++        view[2] := 37
++        viaLink :int Probe\link\peek\run()
++        return: slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_89_letter.lm2 b/lmx-dev/kernel-3/programs/book_89_letter.lm2
+index 0e7f7ffe474e5e370c3896ec184519b5ea9e4aa9..8f871b92b5374695c8767c34aa69da81675037ca 100644
+--- a/lmx-dev/kernel-3/programs/book_89_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_89_letter.lm2
+@@ -1,23 +1,24 @@
+-# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: two Array fields of one shared description keep separate elements, and the stored value is read through three pointer paths and added with the nested default (book line 2007).
++# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: slots and cells, two locals of one [4]int description, keep separate elements (17 + 23 = 40), and the nested default 19 with the stored value 53 read three times give 218 (book 11.3, line 2007).
+ Other:
+     stored :int 53
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 19
+-    cells :[4]int
+-    held :@Other @Other
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 19
++        held :@Other @Other
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 17
+-        Probe\mid\cells[1] := 23
+-        return: Probe\slots[1] + Probe\mid\cells[1] + Probe\mid\deep + Probe\mid\held\peek() + Probe\link\stored + outside\peek()
++        slots :[4]int
++        cells :[4]int
++        slots[1] := 17
++        cells[1] := 23
++        viaHeld :int Probe\mid\held\peek\run()
++        viaLink :int Probe\link\peek\run()
++        return: slots[1] + cells[1] + Probe\mid\deep + viaHeld + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_89_run.lm2 b/lmx-dev/kernel-3/programs/book_89_run.lm2
+index 643f45e47c04353b1bd96551d1e5bfdb11818fdc..66586b9ac30f35b517a292f2db674f0b75d6b5b2 100644
+--- a/lmx-dev/kernel-3/programs/book_89_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_89_run.lm2
+@@ -1,20 +1,21 @@
+-# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: two Array fields of one shared description keep separate elements, and the stored value is read through three pointer paths and added with the nested default (book line 2007).
++# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: slots and cells, two locals of one [4]int description, keep separate elements (17 + 23 = 40), and the nested default 19 with the stored value 53 read three times give 218 (book 11.3, line 2007).
+ Other:
+     stored :int 53
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 19
+-    cells :[4]int
+-    held :@Other @Other
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 19
++        held :@Other @Other
+     link :@Other @Other
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\slots[1] := 17
+-        Probe\mid\cells[1] := 23
+-        return: Probe\slots[1] + Probe\mid\cells[1] + Probe\mid\deep + Probe\mid\held\peek() + Probe\link\stored + outside\peek()
++        slots :[4]int
++        cells :[4]int
++        slots[1] := 17
++        cells[1] := 23
++        viaHeld :int Probe\mid\held\peek\run()
++        viaLink :int Probe\link\peek\run()
++        return: slots[1] + cells[1] + Probe\mid\deep + viaHeld + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_90_letter.lm2 b/lmx-dev/kernel-3/programs/book_90_letter.lm2
+index 38424268d49ebe8e2a6896451b33f770f335cfe1..6c7f1c955b826513b4b79fcdb54f47b80869a1df 100644
+--- a/lmx-dev/kernel-3/programs/book_90_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_90_letter.lm2
+@@ -1,26 +1,28 @@
+-# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: two calls with different base values give their own extents and cells, and the nested default and the stored default twice are added (book line 2009).
++# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: window(4) has extent 9 and gives 35 + 45 = 80, window(5) has extent 11 and gives 36 + 46 = 82; 80 + 82 + 37 + 11 + 11 = 221 (book 11.3, line 2009).
+ Other:
+     stored :int 11
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 37
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 37
+     link :@Other @Other
+-    return: int
+     window:
+         base :int
+-        cells :[base * 2 + 1]int
+-        cells[1] := base + 31
+-        cells[base] := base + 41
+-        return: cells[1] + cells[base]
++        return: int
++        run:
++            cells :[base * 2 + 1]int
++            cells[1] := base + 31
++            cells[base] := base + 41
++            return: cells[1] + cells[base]
+     return: int
+     run:
+-        outside :@Other @Other
+-        return: Probe\window(4) + Probe\window(5) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        fourWindow :int Probe\window\run(4)
++        fiveWindow :int Probe\window\run(5)
++        viaLink :int Probe\link\peek\run()
++        return: fourWindow + fiveWindow + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_90_run.lm2 b/lmx-dev/kernel-3/programs/book_90_run.lm2
+index 3d3f54a2b459f52d6391c2357670b94ee7153732..68e742785bca6ee9604d53351d02f44c686da4b4 100644
+--- a/lmx-dev/kernel-3/programs/book_90_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_90_run.lm2
+@@ -1,23 +1,25 @@
+-# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: two calls with different base values give their own extents and cells, and the nested default and the stored default twice are added (book line 2009).
++# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: window(4) has extent 9 and gives 35 + 45 = 80, window(5) has extent 11 and gives 36 + 46 = 82; 80 + 82 + 37 + 11 + 11 = 221 (book 11.3, line 2009).
+ Other:
+     stored :int 11
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 37
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    slots :[4]int
++    mid:
++        deep :int 37
+     link :@Other @Other
+-    return: int
+     window:
+         base :int
+-        cells :[base * 2 + 1]int
+-        cells[1] := base + 31
+-        cells[base] := base + 41
+-        return: cells[1] + cells[base]
++        return: int
++        run:
++            cells :[base * 2 + 1]int
++            cells[1] := base + 31
++            cells[base] := base + 41
++            return: cells[1] + cells[base]
+     return: int
+     run:
+-        outside :@Other @Other
+-        return: Probe\window(4) + Probe\window(5) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        fourWindow :int Probe\window\run(4)
++        fiveWindow :int Probe\window\run(5)
++        viaLink :int Probe\link\peek\run()
++        return: fourWindow + fiveWindow + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/book_91_letter.lm2 b/lmx-dev/kernel-3/programs/book_91_letter.lm2
+index 3cb66d81448374c2cae096eb381e915ab1d7224a..21fe9790abd0257985ec015a5fcce1b9c5d4c2d8 100644
+--- a/lmx-dev/kernel-3/programs/book_91_letter.lm2
++++ b/lmx-dev/kernel-3/programs/book_91_letter.lm2
+@@ -1,31 +1,34 @@
+-# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array actuals of equal extent satisfy one computed formal, giving 43 and 89, and the nested default and the stored default twice are added (book line 2009).
++# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array locals of extent 4 satisfy one computed formal items :[count]int, giving 11 + 13 + 19 = 43 and 23 + 29 + 37 = 89; 43 + 89 + 41 + 7 + 7 = 187 (book 11.3, line 2009).
+ Other:
+     stored :int 7
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 41
+-    cells :[4]int
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    trio :[4]int
++    mid:
++        deep :int 41
+     link :@Other @Other
+-    return: int
+     total:
+         count :int
+         items :[count]int
+-        return: items[1] + items[2] + items[3]
++        return: int
++        run:
++            return: items[1] + items[2] + items[3]
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\trio[1] := 11
+-        Probe\trio[2] := 13
+-        Probe\trio[3] := 19
+-        Probe\mid\cells[1] := 23
+-        Probe\mid\cells[2] := 29
+-        Probe\mid\cells[3] := 37
+-        return: Probe\total(4, Probe\trio) + Probe\total(4, Probe\mid\cells) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        trio :[4]int
++        cells :[4]int
++        trio[1] := 11
++        trio[2] := 13
++        trio[3] := 19
++        cells[1] := 23
++        cells[2] := 29
++        cells[3] := 37
++        firstTotal :int Probe\total\run(4, trio)
++        secondTotal :int Probe\total\run(4, cells)
++        viaLink :int Probe\link\peek\run()
++        return: firstTotal + secondTotal + Probe\mid\deep + Probe\link\stored + viaLink
+ 
+ BookDriver:
+     turns :int 0
+diff --git a/lmx-dev/kernel-3/programs/book_91_run.lm2 b/lmx-dev/kernel-3/programs/book_91_run.lm2
+index b8f10d1e2a4b7b64d151cb483357735558e6a068..4da94a5d8625b35f8c784daec0df38c9a2f81491 100644
+--- a/lmx-dev/kernel-3/programs/book_91_run.lm2
++++ b/lmx-dev/kernel-3/programs/book_91_run.lm2
+@@ -1,28 +1,31 @@
+-# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array actuals of equal extent satisfy one computed formal, giving 43 and 89, and the nested default and the stored default twice are added (book line 2009).
++# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array locals of extent 4 satisfy one computed formal items :[count]int, giving 11 + 13 + 19 = 43 and 23 + 29 + 37 = 89; 43 + 89 + 41 + 7 + 7 = 187 (book 11.3, line 2009).
+ Other:
+     stored :int 7
+-    return: int
+     peek:
+-        return: Other\stored
+-Mid:
+-    deep :int 41
+-    cells :[4]int
++        return: int
++        run:
++            return: Other\stored
+ Probe:
+-    mid :Mid
+-    trio :[4]int
++    mid:
++        deep :int 41
+     link :@Other @Other
+-    return: int
+     total:
+         count :int
+         items :[count]int
+-        return: items[1] + items[2] + items[3]
++        return: int
++        run:
++            return: items[1] + items[2] + items[3]
+     return: int
+     run:
+-        outside :@Other @Other
+-        Probe\trio[1] := 11
+-        Probe\trio[2] := 13
+-        Probe\trio[3] := 19
+-        Probe\mid\cells[1] := 23
+-        Probe\mid\cells[2] := 29
+-        Probe\mid\cells[3] := 37
+-        return: Probe\total(4, Probe\trio) + Probe\total(4, Probe\mid\cells) + Probe\mid\deep + Probe\link\stored + outside\peek()
++        trio :[4]int
++        cells :[4]int
++        trio[1] := 11
++        trio[2] := 13
++        trio[3] := 19
++        cells[1] := 23
++        cells[2] := 29
++        cells[3] := 37
++        firstTotal :int Probe\total\run(4, trio)
++        secondTotal :int Probe\total\run(4, cells)
++        viaLink :int Probe\link\peek\run()
++        return: firstTotal + secondTotal + Probe\mid\deep + Probe\link\stored + viaLink
+diff --git a/lmx-dev/kernel-3/programs/mf01_letter.lm2 b/lmx-dev/kernel-3/programs/mf01_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..cfeb324823dca146dbf014aee7a9e0db81834d17
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/mf01_letter.lm2
+@@ -0,0 +1,61 @@
++include: "<stddef.h>"
++
++# moveField, case 1: into an empty element. Item is in Former's cell 0 and its parent is Former; moveField(item box 1) puts it into Box's
++# empty cell 1, its parent becomes Box, and Former's cell 0 is emptied. Box's cell 0 is kept as it was before the move: its value is saved
++# before the move and compared after it (a declared cell is not NULL). 0 where all are right; 1..4 name the check that failed.
++Probe:
++    import: @layout
++    Item:
++        value :int 1
++    Former:
++        cell :@ 0
++    Box:
++        first :@ 0
++        second :@ 0
++    return: int
++    run:
++        item :lmx @Item
++        former :lmx @Former
++        box :lmx @Box
++        sys.changeParent(item former)
++        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
++        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
++        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
++        fcells :@@ (cast: (@@) formerp\storage)
++        fcells[0] := (cast: (@) @Item)
++        bcells :@@ (cast: (@@) boxp\storage)
++        before0 :@ 0
++        before0 := bcells[0]
++        moveField(item box 1)
++        if: bcells[1] != (cast: (@) @Item)
++            return: 1
++        if: itemp\parent != boxp
++            return: 2
++        if: fcells[0] != 0
++            return: 3
++        if: bcells[0] != before0
++            return: 4
++        return: 0
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/ba_copy.lm2 b/lmx-dev/kernel-3/tests/ba_copy.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7bde4fa7445a3bbf6304da297ea75e74b9c6fd53
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/ba_copy.lm2
+@@ -0,0 +1,14 @@
++Shared:
++    value :int 7
++Other:
++    value :int 9
++Pair:
++    left :@ @Shared
++    right :@ @Shared
++Probe:
++    return: int
++    run:
++        c :@ (copy(@Pair))
++        c\left := @Other
++        c\right\value := 3
++        return: Pair\left\value * 10 + c\left\value
+diff --git a/lmx-dev/kernel-3/tests/bb_copy2.lm2 b/lmx-dev/kernel-3/tests/bb_copy2.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3182e09050dbfdca9b6ffeea8eaebf10b033a7b
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/bb_copy2.lm2
+@@ -0,0 +1,13 @@
++Shared:
++    value :int 7
++Other:
++    value :int 9
++Pair:
++    left :@Shared @Shared
++    right :@Shared @Shared
++Probe:
++    return: int
++    run:
++        c :@ (copy(@Pair))
++        c\left := @Other
++        return: Pair\left\value * 10 + c\left\value
+diff --git a/lmx-dev/kernel-3/tests/bc_mbump.lm2 b/lmx-dev/kernel-3/tests/bc_mbump.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8111a71cb55d4e4310dd321a0421a121ebc43064
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/bc_mbump.lm2
+@@ -0,0 +1,12 @@
++Original:
++    x :int 2
++    return: int
++    bump:
++        x := x + 1
++        return: x
++Probe:
++    return: int
++    run:
++        m :@ (merge(@Original, ()))
++        m\bump()
++        return: m\x * 10 + Original\x
+diff --git a/lmx-dev/kernel-3/tests/bd_rows.lm2 b/lmx-dev/kernel-3/tests/bd_rows.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..101d8f425c545f9c2fd180337d281a2383c40ddf
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/bd_rows.lm2
+@@ -0,0 +1,7 @@
++Probe:
++    return: int
++    run:
++        a :[3][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        a[0][0] := 9
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/be_flat.lm2 b/lmx-dev/kernel-3/tests/be_flat.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f0ddab7b27c85324dcb992bdbd3675ee4c3da215
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/be_flat.lm2
+@@ -0,0 +1,6 @@
++Probe:
++    return: int
++    run:
++        a :[6]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][1][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_00.lm2 b/lmx-dev/kernel-3/tests/sh_00.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ccd6436f31f88af92153ba3d6547151acb41aa9e
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_00.lm2
+@@ -0,0 +1,7 @@
++# [6]
++Probe:
++    return: int
++    run:
++        a :[6]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_01.lm2 b/lmx-dev/kernel-3/tests/sh_01.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c709f1c08bf6ad3935540841de1ceb02a42c447c
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_01.lm2
+@@ -0,0 +1,7 @@
++# []
++Probe:
++    return: int
++    run:
++        a :[]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_02.lm2 b/lmx-dev/kernel-3/tests/sh_02.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d66260a46a171cbc8276e0fa4e167cdce9d9fd9
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_02.lm2
+@@ -0,0 +1,7 @@
++# [3][2]
++Probe:
++    return: int
++    run:
++        a :[3][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_03.lm2 b/lmx-dev/kernel-3/tests/sh_03.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..54f7519d8a13cfd0c8bff1333467837de26c7e68
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_03.lm2
+@@ -0,0 +1,7 @@
++# [][2]
++Probe:
++    return: int
++    run:
++        a :[][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_04.lm2 b/lmx-dev/kernel-3/tests/sh_04.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c43f90f89b9a68ddff63ab57ce1bdc84fdb3088
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_04.lm2
+@@ -0,0 +1,7 @@
++# [3][]
++Probe:
++    return: int
++    run:
++        a :[3][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_05.lm2 b/lmx-dev/kernel-3/tests/sh_05.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..b4b93f86293f3b74cdfb110fd261b7d895ab8de1
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_05.lm2
+@@ -0,0 +1,7 @@
++# [][]
++Probe:
++    return: int
++    run:
++        a :[][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_06.lm2 b/lmx-dev/kernel-3/tests/sh_06.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1833f1c2b605c85ef80c3892a0308b49d00fe9ca
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_06.lm2
+@@ -0,0 +1,7 @@
++# [2][3]
++Probe:
++    return: int
++    run:
++        a :[2][3]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_07.lm2 b/lmx-dev/kernel-3/tests/sh_07.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f73f23b3754e964b81527ce5660ab81c371c904c
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_07.lm2
+@@ -0,0 +1,7 @@
++# [1][6]
++Probe:
++    return: int
++    run:
++        a :[1][6]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_08.lm2 b/lmx-dev/kernel-3/tests/sh_08.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d5bccf6d0f82d85d43577681cdd8a9668b0a164e
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_08.lm2
+@@ -0,0 +1,7 @@
++# [1][3][2]
++Probe:
++    return: int
++    run:
++        a :[1][3][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_09.lm2 b/lmx-dev/kernel-3/tests/sh_09.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f5d1f80c3e3528b5d2f280c6a6365054de3da8f3
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_09.lm2
+@@ -0,0 +1,7 @@
++# [][3][2]
++Probe:
++    return: int
++    run:
++        a :[][3][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_10.lm2 b/lmx-dev/kernel-3/tests/sh_10.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d15cd7875c633478e8aebac9fe97cca1f6651ac
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_10.lm2
+@@ -0,0 +1,7 @@
++# [1][][2]
++Probe:
++    return: int
++    run:
++        a :[1][][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_11.lm2 b/lmx-dev/kernel-3/tests/sh_11.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..124fe0a9f6c2f8f2ce77143bedeeed384f640164
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_11.lm2
+@@ -0,0 +1,7 @@
++# [1][3][]
++Probe:
++    return: int
++    run:
++        a :[1][3][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_12.lm2 b/lmx-dev/kernel-3/tests/sh_12.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..345e22c6f234bcc6fa544294b74096989d770122
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_12.lm2
+@@ -0,0 +1,7 @@
++# [][][2]
++Probe:
++    return: int
++    run:
++        a :[][][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_13.lm2 b/lmx-dev/kernel-3/tests/sh_13.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fed13d05f18c9dfeef7f5346a0a16dd95a7833b7
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_13.lm2
+@@ -0,0 +1,7 @@
++# [][3][]
++Probe:
++    return: int
++    run:
++        a :[][3][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_14.lm2 b/lmx-dev/kernel-3/tests/sh_14.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..04181cd249253bef86a5d155ad3078e717f992bf
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_14.lm2
+@@ -0,0 +1,7 @@
++# [1][][]
++Probe:
++    return: int
++    run:
++        a :[1][][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_15.lm2 b/lmx-dev/kernel-3/tests/sh_15.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8a225960039b5228dd1b299656573eb8bb31723
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_15.lm2
+@@ -0,0 +1,7 @@
++# [][][]
++Probe:
++    return: int
++    run:
++        a :[][][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_16.lm2 b/lmx-dev/kernel-3/tests/sh_16.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..da9fd269a9ccc75a247112b4f992b4a4db22b860
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_16.lm2
+@@ -0,0 +1,7 @@
++# [3][1][2]
++Probe:
++    return: int
++    run:
++        a :[3][1][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_17.lm2 b/lmx-dev/kernel-3/tests/sh_17.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ba35d67adca8f382b5ad31ecd6cfd2804f09da4
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_17.lm2
+@@ -0,0 +1,7 @@
++# [][1][2]
++Probe:
++    return: int
++    run:
++        a :[][1][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_18.lm2 b/lmx-dev/kernel-3/tests/sh_18.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f48a155b9ef3af22e5363bf98e9ef16bdfd727dc
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_18.lm2
+@@ -0,0 +1,7 @@
++# [1][2][3]
++Probe:
++    return: int
++    run:
++        a :[1][2][3]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/sh_19.lm2 b/lmx-dev/kernel-3/tests/sh_19.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..43012e93fe4221f6d43edd966b309b21287a8fa2
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/sh_19.lm2
+@@ -0,0 +1,7 @@
++# [1][1][3][2]
++Probe:
++    return: int
++    run:
++        a :[1][1][3][2]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_00.lm2 b/lmx-dev/kernel-3/tests/si_00.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..3eaba09d1dbebd9a9f17e19a4efc59c1d0e7bba3
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_00.lm2
+@@ -0,0 +1,7 @@
++# [][6]
++Probe:
++    return: int
++    run:
++        a :[][6]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_01.lm2 b/lmx-dev/kernel-3/tests/si_01.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..bd5a2541f7f0a59c20537aa04387ad57019a823b
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_01.lm2
+@@ -0,0 +1,7 @@
++# [1][]
++Probe:
++    return: int
++    run:
++        a :[1][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_02.lm2 b/lmx-dev/kernel-3/tests/si_02.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0aa684744af7a2ee1e4415d6454ce3a31da98990
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_02.lm2
+@@ -0,0 +1,7 @@
++# [1][3][2][1]
++Probe:
++    return: int
++    run:
++        a :[1][3][2][1]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_03.lm2 b/lmx-dev/kernel-3/tests/si_03.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..4690a3af52594ef7f95b71145e97e5978b9285b5
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_03.lm2
+@@ -0,0 +1,7 @@
++# [][][][]
++Probe:
++    return: int
++    run:
++        a :[][][][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_04.lm2 b/lmx-dev/kernel-3/tests/si_04.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9204d144fa139e416846c9d7aaeeb88d3916ce0b
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_04.lm2
+@@ -0,0 +1,7 @@
++# [1][3][][]
++Probe:
++    return: int
++    run:
++        a :[1][3][][]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/lmx-dev/kernel-3/tests/si_05.lm2 b/lmx-dev/kernel-3/tests/si_05.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..83c3c240c18f74121312fab6379815a012f7018c
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/si_05.lm2
+@@ -0,0 +1,7 @@
++# [6][1]
++Probe:
++    return: int
++    run:
++        a :[6][1]int [1 2 3 4 5 6]
++        xs :[1][3][2]int a
++        return: xs[0][2][1] * 10 + xs[0][0][0]
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index a79d06097cc2d1d5cabd69347e9df94bb1e08514..0b2a64b2bdb933857b213be0d65e79eb11e707cb 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3762,87 +3762,89 @@ order_g_letter	../programs/order_g_letter.lm2	-	9	the letter twin of order_g_run
+ order_i1_letter	../programs/order_i1_letter.lm2	-	9	the letter twin of order_i1_run: the same program through the BookDriver (the interpreter road)
+ order_i2_letter	../programs/order_i2_letter.lm2	-	9	the letter twin of order_i2_run: the same program through the BookDriver (the interpreter road)
+ 
+-book_20_run	../programs/book_20_run.lm2	Probe\run	11	book 20 (writer): Checks that a const pointer local refuses replacement: the book says const prevents pointer replacement, so the refused assignment lo:=@Other exits 11 (refusal form is in the program).
+-book_20_letter	../programs/book_20_letter.lm2	-	11	book 20, letter twin (writer): Checks that a const pointer local refuses replacement: the book says const prevents pointer replacement, so the refused assignment lo:=@Other exits 11 (refusal form is in the program).
+-book_21_run	../programs/book_21_run.lm2	Probe\run	11	book 21 (writer): Checks the combined const: immutable pointer by writing through it: the book says the combination protects both the pointer and its target, so the refused write exits 11 (refusal form is in the program); uncertain becaus
+-book_21_letter	../programs/book_21_letter.lm2	-	11	book 21, letter twin (writer): Checks the combined const: immutable pointer by writing through it: the book says the combination protects both the pointer and its target, so the refused write exits 11 (refusal form is in the program); uncertain becaus
+-book_22_run	../programs/book_22_run.lm2	Probe\run	102	book 22 (writer): Checks that the const group stays in the graph on the path D\const\Inner so that k reads 31; the book says the modifier remains in the graph, so the total is 31 + 71 = 102.
+-book_22_letter	../programs/book_22_letter.lm2	-	102	book 22, letter twin (writer): Checks that the const group stays in the graph on the path D\const\Inner so that k reads 31; the book says the modifier remains in the graph, so the total is 31 + 71 = 102.
+-book_23_run	../programs/book_23_run.lm2	Probe\run	210	book 23 (writer): Checks that immutable applies to a primitive, a nested Structure field and an Array element, all still readable; the book says each is a protected value, so 37 + 41 + 61 + 71 = 210.
+-book_23_letter	../programs/book_23_letter.lm2	-	210	book 23, letter twin (writer): Checks that immutable applies to a primitive, a nested Structure field and an Array element, all still readable; the book says each is a protected value, so 37 + 41 + 61 + 71 = 210.
+-book_24_run	../programs/book_24_run.lm2	Probe\run	193	book 24 (writer): Checks identity by reading one immutable Structure through its name and through a pointer; the book says all references keep one identity and qualification makes no copy, so both reads give 61 and the total is 61 + 61 + 
+-book_24_letter	../programs/book_24_letter.lm2	-	193	book 24, letter twin (writer): Checks identity by reading one immutable Structure through its name and through a pointer; the book says all references keep one identity and qualification makes no copy, so both reads give 61 and the total is 61 + 61 + 
+-book_25_run	../programs/book_25_run.lm2	Probe\run	219	book 25 (writer): Checks that an immutable descriptor does not block a write to the resource it describes; the book says the resource itself stays changeable, so the write of 59 shows through the descriptor and the total is 53 + 59 + 107 
+-book_25_letter	../programs/book_25_letter.lm2	-	219	book 25, letter twin (writer): Checks that an immutable descriptor does not block a write to the resource it describes; the book says the resource itself stays changeable, so the write of 59 shows through the descriptor and the total is 53 + 59 + 107 
+-book_26_run	../programs/book_26_run.lm2	Probe\run	132	book 26 (writer): Checks that a new immutable local is readable after its mark is applied; the book says the mark is set before publication, so the value 61 gives 61 + 71 = 132.
+-book_26_letter	../programs/book_26_letter.lm2	-	132	book 26, letter twin (writer): Checks that a new immutable local is readable after its mark is applied; the book says the mark is set before publication, so the value 61 gives 61 + 71 = 132.
+-book_27_run	../programs/book_27_run.lm2	Probe\run	209	book 27 (writer): Checks that two immutable ints of one base type read and combine into a mutable int; the book says the base TypeRef is retained, so 67 + 71 + 71 = 209; uncertain because the no-separate-description claim is only indirect
+-book_27_letter	../programs/book_27_letter.lm2	-	209	book 27, letter twin (writer): Checks that two immutable ints of one base type read and combine into a mutable int; the book says the base TypeRef is retained, so 67 + 71 + 71 = 209; uncertain because the no-separate-description claim is only indirect
+-book_28_run	../programs/book_28_run.lm2	Probe\run	150	book 28 (writer): Checks that a mark change through immutable: Plain leaves the published mutable Structure writable; the book says it does not become immutable, so the write of 79 is accepted and the total is 79 + 71 = 150; uncertain bec
+-book_28_letter	../programs/book_28_letter.lm2	-	150	book 28, letter twin (writer): Checks that a mark change through immutable: Plain leaves the published mutable Structure writable; the book says it does not become immutable, so the write of 79 is accepted and the total is 79 + 71 = 150; uncertain bec
+-book_29_run	../programs/book_29_run.lm2	Probe\run	11	book 29 (writer): Checks that the immutable check reaches a nested child Structure: a stored pointer to a mutable target inside the tree is refused, so the exit is 11 (refusal form is in the program); the book says the whole tree is check
+-book_29_letter	../programs/book_29_letter.lm2	-	11	book 29, letter twin (writer): Checks that the immutable check reaches a nested child Structure: a stored pointer to a mutable target inside the tree is refused, so the exit is 11 (refusal form is in the program); the book says the whole tree is check
+-book_30_run	../programs/book_30_run.lm2	Probe\run	11	book 30 (writer): Checks the immutable-construction rule alone: a root-level stored pointer to a mutable target is refused although the pointer type fits, so the exit is 11 (refusal form is in the program); the book says this rule is sepa
+-book_30_letter	../programs/book_30_letter.lm2	-	11	book 30, letter twin (writer): Checks the immutable-construction rule alone: a root-level stored pointer to a mutable target is refused although the pointer type fits, so the exit is 11 (refusal form is in the program); the book says this rule is sepa
+-book_31_run	../programs/book_31_run.lm2	Probe\run	177	book 31 (writer): Checks that a method inside an immutable Structure is accepted while it reads mutable external data; the book says primitives and methods are leaves and stored CODE may read mutable data, so the total is 83 + 23 + 71 = 1
+-book_31_letter	../programs/book_31_letter.lm2	-	177	book 31, letter twin (writer): Checks that a method inside an immutable Structure is accepted while it reads mutable external data; the book says primitives and methods are leaves and stored CODE may read mutable data, so the total is 83 + 23 + 71 = 1
+-book_32_run	../programs/book_32_run.lm2	Probe\run	47	book 32 (writer): Checks that data stored inside method stored() meets the immutable requirement: the immutable mark 47 declared there reads back through run; uncertain because the immutable(...) form inside a method body is a best guess 
+-book_32_letter	../programs/book_32_letter.lm2	-	47	book 32, letter twin (writer): Checks that data stored inside method stored() meets the immutable requirement: the immutable mark 47 declared there reads back through run; uncertain because the immutable(...) form inside a method body is a best guess 
+-book_33_run	../programs/book_33_run.lm2	Probe\run	63	book 33 (writer): Checks that the immutable Keep reads element 2 (63) through a pointer to the immutable external pool, so the Array's storage stays outside the parent tree; uncertain because the pointer-to-Array type and the supplied gro
+-book_33_letter	../programs/book_33_letter.lm2	-	63	book 33, letter twin (writer): Checks that the immutable Keep reads element 2 (63) through a pointer to the immutable external pool, so the Array's storage stays outside the parent tree; uncertain because the pointer-to-Array type and the supplied gro
+-book_34_run	../programs/book_34_run.lm2	Probe\run	36	book 34 (writer): Checks that an immutable fixed-length [3]int built from three supplied values reads element 2 back as 36 under the place-filling rules; uncertain because the immutable(...) form and the supplied-group syntax are guesses,
+-book_34_letter	../programs/book_34_letter.lm2	-	36	book 34, letter twin (writer): Checks that an immutable fixed-length [3]int built from three supplied values reads element 2 back as 36 under the place-filling rules; uncertain because the immutable(...) form and the supplied-group syntax are guesses,
+-book_35_run	../programs/book_35_run.lm2	Probe\run	11	book 35 (writer): Checks that a method call, a re-pointed local pointer and a merge leave held protected, so the final write held\weight := 99 is refused and the book's refusal gives exit 11; uncertain because the peeked and merged declar
+-book_35_letter	../programs/book_35_letter.lm2	-	11	book 35, letter twin (writer): Checks that a method call, a re-pointed local pointer and a merge leave held protected, so the final write held\weight := 99 is refused and the book's refusal gives exit 11; uncertain because the peeked and merged declar
+-book_36_run	../programs/book_36_run.lm2	Probe\run	26	book 36 (writer): Checks that the immutable box with its nested inner Structure is checked and published whole, so inner v reads back 26; uncertain because the immutable(box :Part) form is a guess, and the check-before-publication orderin
+-book_36_letter	../programs/book_36_letter.lm2	-	26	book 36, letter twin (writer): Checks that the immutable box with its nested inner Structure is checked and published whole, so inner v reads back 26; uncertain because the immutable(box :Part) form is a guess, and the check-before-publication orderin
+-book_37_run	../programs/book_37_run.lm2	Probe\run	56	book 37 (writer): Checks that spare\weight := 56, written before a refused immutable construction, is not rolled back, so 56 reads back after catch; uncertain because the catch: block form is my best guess for the book's ordinary throw/ca
+-book_37_letter	../programs/book_37_letter.lm2	-	56	book 37, letter twin (writer): Checks that spare\weight := 56, written before a refused immutable construction, is not rolled back, so 56 reads back after catch; uncertain because the catch: block form is my best guess for the book's ordinary throw/ca
+-book_38_run	../programs/book_38_run.lm2	Probe\run	11	book 38 (writer): The book says the interpreter rejects an immutable write, so held\weight := 99 is refused and the run exits 11 as a refusal; uncertain because the immutable(...) declaration form is a guess.
+-book_38_letter	../programs/book_38_letter.lm2	-	11	book 38, letter twin (writer): The book says the interpreter rejects an immutable write, so held\weight := 99 is refused and the run exits 11 as a refusal; uncertain because the immutable(...) declaration form is a guess.
+-book_39_run	../programs/book_39_run.lm2	Probe\run	35	book 39 (writer): Checks that the independent root keeps its field n (23) and its internal link own_link, which reaches its own weight (12), giving 35; uncertain because the independent(root :box) form and the deref path root\own_link@\we
+-book_39_letter	../programs/book_39_letter.lm2	-	35	book 39, letter twin (writer): Checks that the independent root keeps its field n (23) and its internal link own_link, which reaches its own weight (12), giving 35; uncertain because the independent(root :box) form and the deref path root\own_link@\we
+-book_40_run	../programs/book_40_run.lm2	Probe\run	68	book 40 (writer): Checks that making an independent copy leaves the existing box's parent unchanged, so box reach() still reads probe_base (45) plus n (23), giving 68; uncertain because the independent(...) form and the lexical lookup thr
+-book_40_letter	../programs/book_40_letter.lm2	-	68	book 40, letter twin (writer): Checks that making an independent copy leaves the existing box's parent unchanged, so box reach() still reads probe_base (45) plus n (23), giving 68; uncertain because the independent(...) form and the lexical lookup thr
+-book_51_run	../programs/book_51_run.lm2	Probe\run	73	book 51 (writer): Checks that const(a :int ...; b :int ...) declares both names in Probe, so run reads a (31) and b (42) and returns their sum 73; the form is the book's own line, so uncertain is false.
+-book_51_letter	../programs/book_51_letter.lm2	-	73	book 51, letter twin (writer): Checks that const(a :int ...; b :int ...) declares both names in Probe, so run reads a (31) and b (42) and returns their sum 73; the form is the book's own line, so uncertain is false.
+-book_52_run	../programs/book_52_run.lm2	Probe\run	85	book 52 (writer): Checks that const: (...) supplies one anonymous Structure whose two fields pack\a (27) and pack\b (58) read back and sum to 85; uncertain because the nested pack: block with const: and the pack\a path are my best guess.
+-book_52_letter	../programs/book_52_letter.lm2	-	85	book 52, letter twin (writer): Checks that const: (...) supplies one anonymous Structure whose two fields pack\a (27) and pack\b (58) read back and sum to 85; uncertain because the nested pack: block with const: and the pack\a path are my best guess.
+-book_53_run	../programs/book_53_run.lm2	Probe\run	11	book 53 (writer): The book says independent sets the new root's parent to 0, so reach() in the root cannot use probe_base through the removed parent link, the call is refused, and the exit is 11; uncertain because the independent(...) for
+-book_53_letter	../programs/book_53_letter.lm2	-	11	book 53, letter twin (writer): The book says independent sets the new root's parent to 0, so reach() in the root cannot use probe_base through the removed parent link, the call is refused, and the exit is 11; uncertain because the independent(...) for
+-book_85_run	../programs/book_85_run.lm2	Probe\run	158	book 85 (writer): Checks that Array elements written in Probe read back and that place-filling supplies the nested default 53 and the stored default 9 read through two pointers, so 17+29+41+53+9+9 = 158; uncertain because the indexed path
+-book_85_letter	../programs/book_85_letter.lm2	-	158	book 85, letter twin (writer): Checks that Array elements written in Probe read back and that place-filling supplies the nested default 53 and the stored default 9 read through two pointers, so 17+29+41+53+9+9 = 158; uncertain because the indexed path
+-book_86_run	../programs/book_86_run.lm2	Probe\run	154	book 86 (writer): Checks that the supplied actual 52 replaces the default `Probe\bump()`, which never runs so calls stays 5, giving 57+5+31+23+19+19 = 154; uncertain because the parameter-default form `amount :int Probe\bump()` and the ca
+-book_86_letter	../programs/book_86_letter.lm2	-	154	book 86, letter twin (writer): Checks that the supplied actual 52 replaces the default `Probe\bump()`, which never runs so calls stays 5, giving 57+5+31+23+19+19 = 154; uncertain because the parameter-default form `amount :int Probe\bump()` and the ca
+-book_87_run	../programs/book_87_run.lm2	Probe\run	181	book 87 (writer): Checks that each call of fill evaluates `[count + 1]int` in its own frame, giving 20+26 for fill(3) and 19+25 for fill(2), plus 29 and 31 twice, for 181; uncertain because the call-with-actual form and a computed Array d
+-book_87_letter	../programs/book_87_letter.lm2	-	181	book 87, letter twin (writer): Checks that each call of fill evaluates `[count + 1]int` in its own frame, giving 20+26 for fill(3) and 19+25 for fill(2), plus 29 and 31 twice, for 181; uncertain because the call-with-actual form and a computed Array d
+-book_88_run	../programs/book_88_run.lm2	Probe\run	203	book 88 (writer): Checks that the pointer `view :@[4]int` starts with no target of its own and that writes through it after `view := @Probe\slots` land in the Array field (slots[2] becomes 37), giving 37+29+43+47+47 = 203; uncertain becau
+-book_88_letter	../programs/book_88_letter.lm2	-	203	book 88, letter twin (writer): Checks that the pointer `view :@[4]int` starts with no target of its own and that writes through it after `view := @Probe\slots` land in the Array field (slots[2] becomes 37), giving 37+29+43+47+47 = 203; uncertain becau
+-book_89_run	../programs/book_89_run.lm2	Probe\run	218	book 89 (writer): Checks that the same `:int`, `[4]int` and `:@Other` descriptions used in Probe and Mid give separate instances (17 and 23 stay apart) and that the stored value reads as 53 through three pointer paths, giving 218; uncerta
+-book_89_letter	../programs/book_89_letter.lm2	-	218	book 89, letter twin (writer): Checks that the same `:int`, `[4]int` and `:@Other` descriptions used in Probe and Mid give separate instances (17 and 23 stay apart) and that the stored value reads as 53 through three pointer paths, giving 218; uncerta
+-book_90_run	../programs/book_90_run.lm2	Probe\run	221	book 90 (writer): Checks that `cells :[base * 2 + 1]int` takes the lexical base of each call, giving 35+45 for window(4) and 36+46 for window(5), plus 37 and 11 twice, for 221; uncertain because the call-with-actual form and a computed Ar
+-book_90_letter	../programs/book_90_letter.lm2	-	221	book 90, letter twin (writer): Checks that `cells :[base * 2 + 1]int` takes the lexical base of each call, giving 35+45 for window(4) and 36+46 for window(5), plus 37 and 11 twice, for 221; uncertain because the call-with-actual form and a computed Ar
+-book_91_run	../programs/book_91_run.lm2	Probe\run	187	book 91 (writer): Checks that the computed formal `items :[count]int` accepts two Array actuals of equal extent with separate description addresses, giving 11+13+19 = 43 and 23+29+37 = 89, plus 41 and 7 twice, for 187; uncertain because t
+-book_91_letter	../programs/book_91_letter.lm2	-	187	book 91, letter twin (writer): Checks that the computed formal `items :[count]int` accepts two Array actuals of equal extent with separate description addresses, giving 11+13+19 = 43 and 23+29+37 = 89, plus 41 and 7 twice, for 187; uncertain because t
+-book_118_run	../programs/book_118_run.lm2	Probe\run	130	book 118 (writer): Checks that sys.changeParent writes only the parent header, so count 47 plus weight 83 read after the change gives 130 because the book leaves field storage unchanged; uncertain because the pointer field `link :@Other @O
+-book_118_letter	../programs/book_118_letter.lm2	-	130	book 118, letter twin (writer): Checks that sys.changeParent writes only the parent header, so count 47 plus weight 83 read after the change gives 130 because the book leaves field storage unchanged; uncertain because the pointer field `link :@Other @O
+-book_119_run	../programs/book_119_run.lm2	Probe\run	135	book 119 (writer): Checks that a write to Branch made after the change shows through Leaf's parent link, which shows no copy was made, so peek gives 88 and 88 plus count 47 gives 135; uncertain because the dynamic lookup of the external na
+-book_119_letter	../programs/book_119_letter.lm2	-	135	book 119, letter twin (writer): Checks that a write to Branch made after the change shows through Leaf's parent link, which shows no copy was made, so peek gives 88 and 88 plus count 47 gives 135; uncertain because the dynamic lookup of the external na
+-book_120_run	../programs/book_120_run.lm2	Probe\run	76	book 120 (writer): Checks that removing the link with sys.changeParent(@Leaf, 0) leaves Leaf's own count 47 and nested deep 29 intact, so mine plus deep gives 76; the removal itself is not directly observable in this program, so the check 
+-book_120_letter	../programs/book_120_letter.lm2	-	76	book 120, letter twin (writer): Checks that removing the link with sys.changeParent(@Leaf, 0) leaves Leaf's own count 47 and nested deep 29 intact, so mine plus deep gives 76; the removal itself is not directly observable in this program, so the check 
+-book_121_run	../programs/book_121_run.lm2	Probe\run	106	book 121 (writer): Checks that the call after the change to Second takes weight 59 from the new parent, so peek plus count 47 gives 106; existing frames are not covered by this sequential program, and it is uncertain because the dynamic ex
+-book_121_letter	../programs/book_121_letter.lm2	-	106	book 121, letter twin (writer): Checks that the call after the change to Second takes weight 59 from the new parent, so peek plus count 47 gives 106; existing frames are not covered by this sequential program, and it is uncertain because the dynamic ex
+-book_122_run	../programs/book_122_run.lm2	Probe\run	11	book 122 (writer): Checks that passing a descendant as the parent, sys.changeParent(@Leaf, @Leaf\inner), is refused in every mode, so the expected exit is 11 and the program contains that form (the self-parent form is not included); uncert
+-book_122_letter	../programs/book_122_letter.lm2	-	11	book 122, letter twin (writer): Checks that passing a descendant as the parent, sys.changeParent(@Leaf, @Leaf\inner), is refused in every mode, so the expected exit is 11 and the program contains that form (the self-parent form is not included); uncert
+-book_123_run	../programs/book_123_run.lm2	Probe\run	76	book 123 (writer): Checks that moveField places carried into element 2 of Dest with its name kept, so Dest\carried count 47 plus inner deep 29 gives 76; uncertain because the moveField call form, the @ path argument and the index base (0 o
+-book_123_letter	../programs/book_123_letter.lm2	-	76	book 123, letter twin (writer): Checks that moveField places carried into element 2 of Dest with its name kept, so Dest\carried count 47 plus inner deep 29 gives 76; uncertain because the moveField call form, the @ path argument and the index base (0 o
+-book_124_run	../programs/book_124_run.lm2	Probe\run	106	book 124 (writer): Checks that after the move the Structure's parent is Dest, so peek reads the weight 59 of Dest and 59 plus count 47 gives 106; uncertain because the moveField call form, the external-name lookup through the new parent an
+-book_124_letter	../programs/book_124_letter.lm2	-	106	book 124, letter twin (writer): Checks that after the move the Structure's parent is Dest, so peek reads the weight 59 of Dest and 59 plus count 47 gives 106; uncertain because the moveField call form, the external-name lookup through the new parent an
+-book_125_run	../programs/book_125_run.lm2	Probe\run	137	book 125 (writer): Checks that the move keeps the other Source elements anchor 37 and tail 53 and reads the moved count 47 through Dest, giving 137; uncertain because the moveField call form, the @ path argument and the index base are unve
+-book_125_letter	../programs/book_125_letter.lm2	-	137	book 125, letter twin (writer): Checks that the move keeps the other Source elements anchor 37 and tail 53 and reads the moved count 47 through Dest, giving 137; uncertain because the moveField call form, the @ path argument and the index base are unve
+-book_126_run	../programs/book_126_run.lm2	Probe\run	108	book 126 (writer): Checks that a pointer made to the body of Other identifies it, so ptr@\mark 61 plus the Leaf count 47 gives 108; the native descriptor cannot be observed by this program, and it is uncertain because the dereference path 
+-book_126_letter	../programs/book_126_letter.lm2	-	108	book 126, letter twin (writer): Checks that a pointer made to the body of Other identifies it, so ptr@\mark 61 plus the Leaf count 47 gives 108; the native descriptor cannot be observed by this program, and it is uncertain because the dereference path 
+-book_127_run	../programs/book_127_run.lm2	Probe\run	142	book 127 (writer): Checks that a deep merge copy keeps its own parent link, so the copy's peek returns its weight 83 while the later write 59 to the original is added, giving 142; uncertain because the merge(@Source) call form and the copi
+-book_127_letter	../programs/book_127_letter.lm2	-	142	book 127, letter twin (writer): Checks that a deep merge copy keeps its own parent link, so the copy's peek returns its weight 83 while the later write 59 to the original is added, giving 142; uncertain because the merge(@Source) call form and the copi
+-book_128_run	../programs/book_128_run.lm2	Probe\run	88	book 128 (writer): Checks that after moveField both the parent link (peek reads Dest's weight 59) and the nested path through the new element (inner deep 29) are consistent, giving 88; uncertain because the moveField call form and the inde
+-book_128_letter	../programs/book_128_letter.lm2	-	88	book 128, letter twin (writer): Checks that after moveField both the parent link (peek reads Dest's weight 59) and the nested path through the new element (inner deep 29) are consistent, giving 88; uncertain because the moveField call form and the inde
++book_20_run	../programs/book_20_run.lm2	Probe\run	11	# book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
++book_20_letter	../programs/book_20_letter.lm2	-	126	letter twin of book 20: the interpreter's words of a refusal are in run.out # book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
++book_21_run	../programs/book_21_run.lm2	Probe\run	11	# book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
++book_21_letter	../programs/book_21_letter.lm2	-	126	letter twin of book 21: the interpreter's words of a refusal are in run.out # book 21: const: immutable combines both protections; expected 11: the pointer seal keeps const and its immutable target refuses the write seal\tag := 31, so the run exits 11 (9.3.1).
++book_22_run	../programs/book_22_run.lm2	Probe\run	102	# book 22: the modifier remains in the graph, on the path D\const\Inner; expected 102: the path reaches Inner, so k reads 31 and the total is 31 + 71 (9.3.1).
++book_22_letter	../programs/book_22_letter.lm2	-	102	letter twin of book 22: # book 22: the modifier remains in the graph, on the path D\const\Inner; expected 102: the path reaches Inner, so k reads 31 and the total is 31 + 71 (9.3.1).
++book_23_run	../programs/book_23_run.lm2	Probe\run	210	# book 23: immutable applies to a primitive, a selected Structure tree and an Array; expected 210: all three stay readable, so 37 + 41 + 61 + 71 = 210 (9.3.2).
++book_23_letter	../programs/book_23_letter.lm2	-	210	letter twin of book 23: # book 23: immutable applies to a primitive, a selected Structure tree and an Array; expected 210: all three stay readable, so 37 + 41 + 61 + 71 = 210 (9.3.2).
++book_24_run	../programs/book_24_run.lm2	Probe\run	193	# book 24: all references preserve the identity of one object and qualification creates no copy; expected 193: the name and the pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193 (9.3.2).
++book_24_letter	../programs/book_24_letter.lm2	-	193	letter twin of book 24: # book 24: all references preserve the identity of one object and qualification creates no copy; expected 193: the name and the pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193 (9.3.2).
++book_25_run	../programs/book_25_run.lm2	Probe\run	219	# book 25: an immutable external-resource descriptor does not prevent changes to the resource itself; expected 219: the write Other\tag := 59 shows through peek and through link, so 53 + 59 + (19 + 59 + 29) = 219 (9.3.2)
++book_25_letter	../programs/book_25_letter.lm2	-	219	letter twin of book 25: # book 25: an immutable external-resource descriptor does not prevent changes to the resource itself; expected 219: the write Other\tag := 59 shows through peek and through link, so 53 + 59 + (19 + 59 + 29) = 219 (9.3.2)
++book_26_run	../programs/book_26_run.lm2	Probe\run	132	# book 26: a new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the new value reads 61 and the total is 61 + 71 = 132 (9.3.2).
++book_26_letter	../programs/book_26_letter.lm2	-	132	letter twin of book 26: # book 26: a new value receives its immutable mark before publication, after the ordinary preflight; expected 132: the new value reads 61 and the total is 61 + 71 = 132 (9.3.2).
++book_27_run	../programs/book_27_run.lm2	Probe\run	209	# book 27: the base TypeRef is retained and no separate immutable description is made for each base type; expected 209: two immutable ints add as 67 + 71 = 138, and the total is 138 + 71 = 209 (9.3.2).
++book_27_letter	../programs/book_27_letter.lm2	-	209	letter twin of book 27: # book 27: the base TypeRef is retained and no separate immutable description is made for each base type; expected 209: two immutable ints add as 67 + 71 = 138, and the total is 138 + 71 = 209 (9.3.2).
++book_28_run	../programs/book_28_run.lm2	Probe\run	150	# book 28: immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: Plain stays mutable, so the write Plain\tag := 79 is accepted and the total is 79 + 71 = 150 (
++book_28_letter	../programs/book_28_letter.lm2	-	150	letter twin of book 28: # book 28: immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: Plain stays mutable, so the write Plain\tag := 79 is accepted and the total is 79 + 71 = 150 (
++book_29_run	../programs/book_29_run.lm2	Probe\run	11	# book 29: before publication the whole constructed immutable tree is checked; expected 11: the stored reference hold :@Other inside immutable requires an immutable target, Other is not one, so publication is refused and
++book_29_letter	../programs/book_29_letter.lm2	-	126	letter twin of book 29: the interpreter's words of a refusal are in run.out # book 29: before publication the whole constructed immutable tree is checked; expected 11: the stored reference hold :@Other inside immutable requires an immutable target, Other is not one, so publication is refused and
++book_30_run	../programs/book_30_run.lm2	Probe\run	11	# book 30: the immutable-construction rule is separate from checking used fields through satisfies; expected 11: the stored reference hold :@Other needs an immutable target even though its type fits, so the refusal exits
++book_30_letter	../programs/book_30_letter.lm2	-	126	letter twin of book 30: the interpreter's words of a refusal are in run.out # book 30: the immutable-construction rule is separate from checking used fields through satisfies; expected 11: the stored reference hold :@Other needs an immutable target even though its type fits, so the refusal exits
++book_31_run	../programs/book_31_run.lm2	Probe\run	177	# book 31: primitives and methods are leaves of the parent topology; expected 177: stored CODE may read mutable external data and the check does not traverse it, so 83 + 23 + 71 = 177 (9.3.2).
++book_31_letter	../programs/book_31_letter.lm2	-	177	letter twin of book 31: # book 31: primitives and methods are leaves of the parent topology; expected 177: stored CODE may read mutable external data and the check does not traverse it, so 83 + 23 + 71 = 177 (9.3.2).
++book_32_run	../programs/book_32_run.lm2	Probe\run	47	# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
++book_32_letter	../programs/book_32_letter.lm2	-	47	letter twin of book 32: # book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
++book_33_run	../programs/book_33_run.lm2	Probe\run	63	# book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
++book_33_letter	../programs/book_33_letter.lm2	-	63	letter twin of book 33: # book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
++book_34_run	../programs/book_34_run.lm2	Probe\run	36	# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array of three supplied values reads its element 2 back as 36.
++book_34_letter	../programs/book_34_letter.lm2	-	36	letter twin of book 34: # book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array of three supplied values reads its element 2 back as 36.
++book_35_run	../programs/book_35_run.lm2	Probe\run	11	# book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: after the method call, the pointer change and the merge, the write to 
++book_35_letter	../programs/book_35_letter.lm2	-	126	letter twin of book 35: the interpreter's words of a refusal are in run.out # book 35: Calling a method, changing a local pointer or constructing a merge result does not remove protection from the original value; expected 11: after the method call, the pointer change and the merge, the write to 
++book_36_run	../programs/book_36_run.lm2	Probe\run	26	# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back as 26.
++book_36_letter	../programs/book_36_letter.lm2	-	26	letter twin of book 36: # book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back as 26.
++book_37_run	../programs/book_37_run.lm2	Probe\run	68	# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 68: the write of 56 to spare stays, the refused write to held leaves held at 12, and the handler returns 56 + 12.
++book_37_letter	../programs/book_37_letter.lm2	-	68	letter twin of book 37: # book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 68: the write of 56 to spare stays, the refused write to held leaves held at 12, and the handler returns 56 + 12.
++book_38_run	../programs/book_38_run.lm2	Probe\run	11	# book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
++book_38_letter	../programs/book_38_letter.lm2	-	126	letter twin of book 38: the interpreter's words of a refusal are in run.out # book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
++book_39_run	../programs/book_39_run.lm2	Probe\run	35	# book 39: independent constructs a root with parent = 0, retaining its fields and internal links; expected 35: the root keeps n (23) and its internal link own_link still reaches weight (12) of its own part.
++book_39_letter	../programs/book_39_letter.lm2	-	35	letter twin of book 39: # book 39: independent constructs a root with parent = 0, retaining its fields and internal links; expected 35: the root keeps n (23) and its internal link own_link still reaches weight (12) of its own part.
++book_40_run	../programs/book_40_run.lm2	Probe\run	68	# book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
++book_40_letter	../programs/book_40_letter.lm2	-	68	letter twin of book 40: # book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
++book_51_run	../programs/book_51_run.lm2	Probe\run	73	# book 51: const(a :int 31; b :int 42) processes two declarations; expected 73: both declared names a and b are read back in Probe and added (31 + 42).
++book_51_letter	../programs/book_51_letter.lm2	-	73	letter twin of book 51: # book 51: const(a :int 31; b :int 42) processes two declarations; expected 73: both declared names a and b are read back in Probe and added (31 + 42).
++book_52_run	../programs/book_52_run.lm2	Probe\run	85	# book 52: const: (a :int 27; b :int 58) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added (27 + 58).
++book_52_letter	../programs/book_52_letter.lm2	-	85	letter twin of book 52: # book 52: const: (a :int 27; b :int 58) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added (27 + 58).
++book_53_run	../programs/book_53_run.lm2	Probe\run	11	# book 53: independent also sets the new root's parent; expected 11: the root's parent is removed, so reach() cannot use probe_base and the call is refused.
++book_53_letter	../programs/book_53_letter.lm2	-	126	letter twin of book 53: the interpreter's words of a refusal are in run.out # book 53: independent also sets the new root's parent; expected 11: the root's parent is removed, so reach() cannot use probe_base and the call is refused.
++book_85_run	../programs/book_85_run.lm2	Probe\run	158	# book 85: An Array instance arises under the common place-filling rules; expected 158: the written elements 17, 29 and 41 give 87, the nested default 53 and the stored value 9 read twice give 71, total 158 (book 11.3, l
++book_85_letter	../programs/book_85_letter.lm2	-	158	letter twin of book 85: # book 85: An Array instance arises under the common place-filling rules; expected 158: the written elements 17, 29 and 41 give 87, the nested default 53 and the stored value 9 read twice give 71, total 158 (book 11.3, l
++book_86_run	../programs/book_86_run.lm2	Probe\run	154	# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: scale(52) takes 52, so its default bump() never runs and calls stays 5; 57 + 5 + 31 + 23 + 19 + 19 = 154 (book 11.3
++book_86_letter	../programs/book_86_letter.lm2	-	154	letter twin of book 86: # book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: scale(52) takes 52, so its default bump() never runs and calls stays 5; 57 + 5 + 31 + 23 + 19 + 19 = 154 (book 11.3
++book_87_run	../programs/book_87_run.lm2	Probe\run	181	# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: fill(3) has extent 4 and gives 20 + 26 = 46, fill(2) has extent 3 and gives 19 + 25 = 44; 46 + 44 + 29 + 31
++book_87_letter	../programs/book_87_letter.lm2	-	181	letter twin of book 87: # book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: fill(3) has extent 4 and gives 20 + 26 = 46, fill(2) has extent 3 and gives 19 + 25 = 44; 46 + 44 + 29 + 31
++book_88_run	../programs/book_88_run.lm2	Probe\run	203	# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: view is aimed at slots, view[2] := 37 writes slots[2], so slots[2] + slots[3] = 37 + 29 = 66, an
++book_88_letter	../programs/book_88_letter.lm2	-	203	letter twin of book 88: # book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: view is aimed at slots, view[2] := 37 writes slots[2], so slots[2] + slots[3] = 37 + 29 = 66, an
++book_89_run	../programs/book_89_run.lm2	Probe\run	218	# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: slots and cells, two locals of one [4]int description, keep separate elements (17 + 23 = 40), and the nested 
++book_89_letter	../programs/book_89_letter.lm2	-	218	letter twin of book 89: # book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: slots and cells, two locals of one [4]int description, keep separate elements (17 + 23 = 40), and the nested 
++book_90_run	../programs/book_90_run.lm2	Probe\run	221	# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: window(4) has extent 9 and gives 3
++book_90_letter	../programs/book_90_letter.lm2	-	221	letter twin of book 90: # book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: window(4) has extent 9 and gives 3
++book_91_run	../programs/book_91_run.lm2	Probe\run	187	# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array locals of extent 4 satisfy one computed formal items :[count
++book_91_letter	../programs/book_91_letter.lm2	-	187	letter twin of book 91: # book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array locals of extent 4 satisfy one computed formal items :[count
++book_118_run	../programs/book_118_run.lm2	Probe\run	130	# book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count pl
++book_118_letter	../programs/book_118_letter.lm2	-	130	letter twin of book 118: # book 118: sys.changeParent(@Struct, @Parent) receives references to two named Structures and writes only Struct's parent header; expected 130: the book leaves the field storage of both Structures unchanged, so count pl
++book_119_run	../programs/book_119_run.lm2	Probe\run	135	# book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexic
++book_119_letter	../programs/book_119_letter.lm2	-	135	letter twin of book 119: # book 119: sys.changeParent changes neither parent's field storage and makes no copy; expected 135: a later write to Branch shows through the parent link of Leaf, so peek returns the written weight 88 (read by the lexic
++book_120_run	../programs/book_120_run.lm2	Probe\run	76	# book 120: sys.changeParent(@Struct, 0) removes the parent link; expected 76: after the removal Leaf still runs its own method, and its own count and nested deep field are unchanged, so both are summed.
++book_120_letter	../programs/book_120_letter.lm2	-	76	letter twin of book 120: # book 120: sys.changeParent(@Struct, 0) removes the parent link; expected 76: after the removal Leaf still runs its own method, and its own count and nested deep field are unchanged, so both are summed.
++book_121_run	../programs/book_121_run.lm2	Probe\run	106	# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lex
++book_121_letter	../programs/book_121_letter.lm2	-	106	letter twin of book 121: # book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek reads the weight of Second (59) through the lex
++book_122_run	../programs/book_122_run.lm2	Probe\run	11	# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inne
++book_122_letter	../programs/book_122_letter.lm2	-	126	letter twin of book 122: the interpreter's words of a refusal are in run.out # book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inne
++book_123_run	../programs/book_123_run.lm2	Probe\run	76	# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count 47 and nested deep 29, and 
++book_123_letter	../programs/book_123_letter.lm2	-	76	letter twin of book 123: # book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count 47 and nested deep 29, and 
++book_124_run	../programs/book_124_run.lm2	Probe\run	106	# book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest (59) through the lexical \weight, not that 
++book_124_letter	../programs/book_124_letter.lm2	-	106	letter twin of book 124: # book 124: moveField stores the Structure's address in that element, changes its parent and empties its former slot; expected 106: after the move peek reads the weight of Dest (59) through the lexical \weight, not that 
++book_125_run	../programs/book_125_run.lm2	Probe\run	137	# book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values (anchor 37, tail 53), the moved count 47 is r
++book_125_letter	../programs/book_125_letter.lm2	-	137	letter twin of book 125: # book 125: the operation combines an element store, sys.changeParent and an occurrence lookup in the former parent; expected 137: the other Source elements keep their values (anchor 37, tail 53), the moved count 47 is r
++book_126_run	../programs/book_126_run.lm2	Probe\run	108	# book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
++book_126_letter	../programs/book_126_letter.lm2	-	108	letter twin of book 126: # book 126: the body address identifies the Structure and retains its native descriptor; expected 108: a pointer to the body of Other reads its mark through the pointer, and the count of Leaf is added.
++book_127_run	../programs/book_127_run.lm2	Probe\run	142	# book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so its carried peek reads the copy's weight 83 through the lexical \weight, and the later write Sou
++book_127_letter	../programs/book_127_letter.lm2	-	142	letter twin of book 127: # book 127: deep merge sets new parent links through its shared map; expected 142: the merged copy keeps its own parent, so its carried peek reads the copy's weight 83 through the lexical \weight, and the later write Sou
++book_128_run	../programs/book_128_run.lm2	Probe\run	88	# book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest (59) through the lexical \weight
++book_128_letter	../programs/book_128_letter.lm2	-	88	letter twin of book 128: # book 128: changing parent and moving a field affect different parts of the representation, so a move updates both consistently; expected 88: after the move peek reads the weight of Dest (59) through the lexical \weight
++mf01_moveField_compiled	mf01.lm2	MF01\run	0	the moveField test as it stands, compiled road: moveField(item box 1) is written as in the test
++mf01_moveField_letter	../programs/mf01_letter.lm2	-	0	the same moveField test in a letter (structure renamed Probe, the driver of the book letters)

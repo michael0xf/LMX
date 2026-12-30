@@ -1,0 +1,10 @@
+T1 generations done 17:53:56: exit 0 FAST-DONE 
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/receiver-cost/receiver_cost.sh: 34: XFLAGS: parameter not set
+T0 loop: no product (translation exit 127)
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/receiver-cost/receiver_cost.sh: 34: XFLAGS: parameter not set
+T0 whole: no product (translation exit 127)
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/receiver-cost/receiver_cost.sh: 34: XFLAGS: parameter not set
+T1 loop: no product (translation exit 127)
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/receiver-cost/receiver_cost.sh: 34: XFLAGS: parameter not set
+T1 whole: no product (translation exit 127)
+== receiver cost done 17:53:57

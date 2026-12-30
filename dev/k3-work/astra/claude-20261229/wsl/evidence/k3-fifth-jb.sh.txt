@@ -1,0 +1,7 @@
+# the new case by the tool of 232g + the chain fix WITHOUT the join fix (cfx, before): it must be red
+T=/tmp/k3-fifth-jb; O=/tmp/k3-coder-fifth-jb; rm -rf $T $O; mkdir -p $T
+R=/mnt/c/Nyasha_Planet/LMX
+cp -a /tmp/k3-fifth-cfx/. $T/ 2>/dev/null; cp $R/dev/k3-work/fifth/name-table/tests/names_join_behind.lm2 $T/lmx-dev/kernel-3/tests/
+printf 'names_join_behind\tnames_join_behind.lm2\tNamesJoinBehind\\run\t0\ta word of a table behind is not hidden by a donor word\n' >> $T/tools/lmx_dev/acceptance_cases.tsv
+cd $T; LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T /tmp/k3-fifth-cfxg/b/3/lmx $O --jobs 1 names_join_behind > $O.log 2>&1
+cat $O/*/result.tsv | cut -c1-150; grep -a -m3 "names an input\|not made" $O/*/run.out | cut -c1-200

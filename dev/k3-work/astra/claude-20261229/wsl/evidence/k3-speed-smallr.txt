@@ -1,0 +1,15 @@
+tools: A lmx.c 73117ebe616d, B lmx.c 4428bd932a73
+230 exit 0 8268045142
+231 exit 0 8474648639
+   +510.3 M  (1341.5 -> 1851.8) l_Walk_state_slot_indent_text_to_int_state
+   +488.6 M  (2899.6 -> 3388.2) l_Tool_arena_launch_run
+   +488.6 M  (2899.6 -> 3388.2) l_R0_R0_R0
+   +488.6 M  (2899.6 -> 3388.2) l_Tool_arena_recipe_sources_program_produc
+   +476.5 M  (1493.5 -> 1970.0) l_Unit_arena_entries_declarations_methods_
+   +474.8 M  (2315.2 -> 2790.1) l_Tool_arena_root_made_compile
+   +474.8 M  (2315.2 -> 2790.1) l_Translator_arena_entries_size_t_to_ref_l
+   +474.8 M  (2315.2 -> 2790.1) l_Translator_arena_entries_phase_to_ref_lm
+   +471.6 M  (1416.2 -> 1887.8) l_Unit_arena_entries_methods_declarations_
+   +432.9 M  (498.9 -> 931.8) l_Walk_state_slot_indent_text_to_int_cells
+   +431.3 M  (447.9 -> 879.1) l_Walk_state_slot_indent_text_to_int_piece
+   +429.3 M  (0.0 -> 429.3) l_Walk_state_slot_under_to_int_holds'2

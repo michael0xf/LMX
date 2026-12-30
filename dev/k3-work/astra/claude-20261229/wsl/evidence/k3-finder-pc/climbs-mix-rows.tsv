@@ -1,0 +1,172 @@
+ROW	Stub_again_turn	3	434,0,7	Door_item_to_int_turned
+ROW	Stub_again_turn	3	434,0,7	Door_item_to_int_turned
+ROW	Thread_arena_lexical_result_letters	3	461,0,5	InterpreterPost_arena_item_to_int_turned
+ROW	Tool_arena_launch_run	3		if ((*((((int *)(((((void **)((((KernelLmx *)(((((void **)((
+ROW	Tool_arena_launch_run	3		if ((*((((size_t *)(((((void **)((((KernelLmx *)(((((void **
+ROW	Tool_arena_launch_run	3		KernelLmx * lm_first1 = (((KernelLmx *)((((uintptr_t)(*((((s
+ROW	Tool_arena_launch_run	3		KernelArena * made_in = (((KernelArena *)((((uintptr_t)(*(((
+ROW	Tool_arena_launch_run	3		(*((((size_t *)(((((void **)((((KernelLmx *)(((((void **)(((
+ROW	Tool_arena_launch_run	1	15	Tool_list_road_run
+ROW	Tool_arena_launch_run	1	67	Tool_arena_recipe_sources_program_produc
+ROW	Tool_list_road_run	1	67	Tool_arena_recipe_sources_program_produc
+ROW	Tool_arena_recipe_sources_program_produc	1	66	Tool_arena_root_made_compile
+ROW	Tool_arena_recipe_sources_program_produc	1	66	Tool_arena_root_made_compile
+ROW	Tool_arena_recipe_sources_program_produc	3		(*((((size_t *)(((((void **)((((KernelLmx *)(((((void **)(((
+ROW	Tool_arena_recipe_sources_program_produc	3		(*((((size_t *)(((((void **)((((KernelLmx *)(((((void **)(((
+ROW	Tool_arena_recipe_sources_program_produc	3		(*((((int *)(((((void **)((((KernelLmx *)(((((void **)((((Ke
+ROW	Tool_arena_root_made_compile	3	383,0,44	Translator_arena_entries_size_t_to_ref_l
+ROW	Door_item_to_int_turned	1	14	Door_arena_thread_to_int_one
+ROW	Door_arena_thread_to_int_one	1	23	Door_arena_root_source_count_answer
+ROW	Door_arena_root_source_count_answer	1	24	Door_arena_name_group_method_ran
+ROW	Door_arena_name_group_method_ran	3		int flow = l_Interpreter_arena_group_method_arguments_2afcce
+ROW	Interpreter_arena_lexical_result_serve	1	355	Interpreter_arena_service_letter_answer
+ROW	Interpreter_arena_service_letter_answer	1		int flow = l_Interpreter_arena_group_method_arguments_2afcce
+ROW	Translator_arena_entries_size_t_to_ref_l	1	45	Translator_arena_entries_phase_to_ref_lm
+ROW	Translator_arena_entries_phase_to_ref_lm	1	9	Translator_arena_phase_errors_declaratio
+ROW	Translator_arena_phase_errors_declaratio	1	18	Translator_arena_made_errors_declaration
+ROW	Translator_arena_phase_errors_declaratio	1	12	Translator_arena_made_declarations_metho
+ROW	Translator_arena_phase_errors_declaratio	1	12	Translator_arena_made_declarations_metho
+ROW	Translator_arena_made_errors_declaration	3	573,0	L1Unit_L1Unit_write
+ROW	Translator_arena_made_declarations_metho	3	350,0	NativeThunks_NativeThunks_write
+ROW	Translator_arena_made_declarations_metho	3	573,0	L1Unit_L1Unit_write
+ROW	L1Unit_L1Unit_write	2	520,0	L1EmitHeader_L1EmitHeader_write
+ROW	L1Unit_L1Unit_write	2		L1EmitHeader_L1EmitHeader_write
+ROW	L1Unit_L1Unit_write	2	510,0	L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2	510,0	L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2	510,0	L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2	510,0	L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2		L1EmitFn_L1EmitFn_unit_text
+ROW	L1Unit_L1Unit_write	2	609,0	L1Receivers_L1Receivers_scalar_unit_text
+ROW	L1Unit_L1Unit_write	2		L1Receivers_L1Receivers_scalar_unit_text
+ROW	L1Unit_L1Unit_write	2	609,0	L1Receivers_L1Receivers_tls_unit_text
+ROW	L1Unit_L1Unit_write	2		L1Receivers_L1Receivers_tls_unit_text
+ROW	NativeThunks_arena_module_to_int_listed	3		char * signature = l_L1EmitDecl_L1EmitDecl_signature_text_52
+ROW	L1EmitHeader_parts_includes	3	609,0	L1Receivers_L1Receivers_include_text
+ROW	L1EmitHeader_parts_includes	3		L1Receivers_L1Receivers_include_text
+ROW	L1EmitHeader_parts_includes	3	609,0	L1Receivers_L1Receivers_include_text
+ROW	L1EmitHeader_parts_includes	3		L1Receivers_L1Receivers_include_text
+ROW	L1EmitHeader_parts_aliases	3		char * text = l_L1EmitDecl_L1EmitDecl_type_alias_text_565b85
+ROW	L1EmitHeader_parts_forwards	3		char * text = l_L1EmitDecl_L1EmitDecl_struct_forward_tex_176
+ROW	L1EmitHeader_parts_enums	3		char * text = l_L1EmitDecl_L1EmitDecl_enum_def_text_2c9dae41
+ROW	L1EmitHeader_parts_definitions	3		char * text = l_L1EmitDecl_L1EmitDecl_struct_def_text_f0b78c
+ROW	L1EmitHeader_parts_definitions	3		char * fn_text = l_L1EmitDecl_L1EmitDecl_fnptr_def_text_3bc9
+ROW	L1EmitHeader_parts_prototypes	3		char * text = l_L1EmitDecl_L1EmitDecl_prototype_text_486b081
+ROW	L1EmitFn_L1EmitFn_unit_text	2		char * signature = l_L1EmitDecl_L1EmitDecl_signature_text_52
+ROW	L1EmitFn_L1EmitFn_unit_text	2		char * other_signature = l_L1EmitDecl_L1EmitDecl_signature_t
+ROW	L1EmitFn_remember_check	1	82,6	L1EmitFn_record_add_run
+ROW	L1EmitFn_prototype_of_text	3		char * signature = l_L1EmitDecl_L1EmitDecl_signature_text_52
+ROW	L1EmitFn_method_text_text	3		char * signature = l_L1EmitDecl_L1EmitDecl_signature_text_52
+ROW	L1EmitFn_method_text_text	3	529,0	L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_method_text_text	3		L1EmitStmt_L1EmitStmt_block_text
+ROW	L1EmitFn_record_add_run	2		return l_L1EmitFn_collision_report_4a916c56f4f4d7b9(name, ro
+ROW	L1EmitFn_record_add_run	2		return l_L1EmitFn_collision_report_4a916c56f4f4d7b9(name, ro
+ROW	L1EmitFn_record_add_run	2		return l_L1EmitFn_collision_report_4a916c56f4f4d7b9(name, ro
+ROW	L1EmitFn_record_add_run	2		return l_L1EmitFn_collision_report_4a916c56f4f4d7b9(name, ro
+ROW	L1Receivers_tls_fields_write	3		char * place = l_L1EmitDecl_L1EmitDecl_declaration_text_3fe3
+ROW	InterpreterPost_arena_item_to_int_turned	3		int flow = l_Interpreter_arena_group_method_arguments_2afcce
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_block_open_run	3		char * condition_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_statement_at_run	1	111	L1EmitStmt_operation_statement_body
+ROW	L1EmitStmt_statement_at_run	1	111	L1EmitStmt_operation_statement_body
+ROW	L1EmitStmt_statement_at_run	1	59	L1EmitStmt_assign_statement_run
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_statement_at_run	1	71	L1EmitStmt_local_at_write
+ROW	L1EmitStmt_statement_at_run	1	71	L1EmitStmt_local_at_write
+ROW	L1EmitStmt_statement_at_run	1	59	L1EmitStmt_assign_statement_run
+ROW	L1EmitStmt_statement_at_run	1	74	L1EmitStmt_call_statement_run
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_operation_statement_body	3		char * statement_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * place_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	1	56	L1EmitStmt_prefix_write
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_assign_statement_run	3		char * value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_local_at_write	3		char * line = l_L1EmitDecl_L1EmitDecl_declaration_text_3fe3f
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_literal_text_16532f321b
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_literal_text_16532f321b
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_local_at_write	3		value_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be65055a
+ROW	L1EmitStmt_call_statement_run	1	71	L1EmitStmt_local_at_write
+ROW	L1EmitStmt_call_statement_run	1	56	L1EmitStmt_prefix_write
+ROW	L1EmitStmt_call_statement_run	1	56	L1EmitStmt_prefix_write
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * actuals = l_L1EmitExpr_L1EmitExpr_actuals_text_28061f
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_call_statement_run	3		char * call_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3be
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b
+ROW	L1EmitStmt_prefix_write	3		char * index_text = l_L1EmitExpr_L1EmitExpr_expr_text_f7bd3b

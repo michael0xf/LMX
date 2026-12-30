@@ -1,0 +1,70 @@
+=== prepare: program 3a9d48c774a5bcd0 (prepare program 3a9d48c774a5bcd0 kept (key ac5cd15f2fb781d0, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-dm234/generations/tool-gcc/lmx (c21fd968b845eb82…); the sources: /tmp/k3-tree-opus-fn234/lmx-dev/kernel-3 (107 files of the kernel); 59 cases; 3 at once
+alpha_local_letter         | PASS
+alpha_method_letter        | PASS
+gr_asg_form_refused_letter | PASS
+gr_asg_takes_letter        | PASS
+gr_decl_26_refused_letter  | PASS
+gr_decl_32_refused_letter  | PASS
+gr_decl_count_refused_letter | PASS
+gr_decl_flat_takes_letter  | PASS
+gr_decl_form12_refused_letter | PASS
+gr_decl_form_refused_letter | PASS
+gr_decl_open_refused_letter | PASS
+gr_decl_open_takes_letter  | PASS
+gr_decl_six_back_refused_letter | PASS
+gr_decl_six_refused_letter | PASS
+gr_decl_takes_letter       | PASS
+gr_in_form_refused_letter  | PASS
+gr_in_takes_letter         | PASS
+gr_list_count_refused_letter | PASS
+gr_list_takes_letter       | PASS
+gr_open_form_refused_letter | PASS
+gr_res_form_refused_letter | PASS
+gr_res_takes_letter        | PASS
+ll_ar_letter_p1            | PASS
+ll_ar_letter_p2            | PASS
+ll_ar_letter_p3            | PASS
+ll_ar_letter_p4            | PASS
+ll_int_row_bare_letter     | PASS
+ll_ptr_row_bare_letter     | PASS
+named_through_letter       | PASS
+omicron_local_letter       | PASS
+os_c_pointer_letter        | PASS
+pb_a_initial_letter        | PASS
+pb_c_later_field_letter    | PASS
+pb_c_later_method_letter   | PASS
+pb_c_later_sum_letter      | PASS
+pp_pp_long_path_letter     | PASS
+pp_pp_refusal_letter       | PASS
+pp_pp_write_read_letter    | PASS
+rr_int_write_letter        | PASS
+rr_ptr_read_letter         | PASS
+rr_ptr_write_letter        | PASS
+rr_row_sum_f8_letter       | PASS
+rs_chain_read_letter       | PASS
+rs_chain_write_letter      | PASS
+rs_col_assign_letter       | PASS
+rs_count_abort_letter      | PASS
+rs_fill_row_letter         | PASS
+rs_outside_abort_letter    | PASS
+rs_part_assign_letter      | PASS
+rs_range_assign_letter     | PASS
+rs_row_assign_letter       | PASS
+rs_step_assign_letter      | PASS
+sc_copy_no_source_l        | PASS
+sc_copy_one_source_l       | PASS
+sc_copy_two_sources_l      | PASS
+sc_import_no_source_l      | REFUSED the tool's exit 15: import takes at least one source
+sc_merge_empty_group_l     | PASS
+sc_merge_no_source_l       | PASS
+sc_merge_one_source_l      | PASS
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: import takes at least one source
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: RED, of 1 programs these do not link or say something: tool (win32-*.log)
+=== prepare (program): 0 rows with packages 0.0 s; 59 other rows 25.4 s
+=== 58 of 59 PASS; 0 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 55 start whole, 0 start compact (55 products)
+=== starts of the rows: 55 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

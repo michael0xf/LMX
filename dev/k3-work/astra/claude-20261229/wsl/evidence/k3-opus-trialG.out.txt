@@ -1,0 +1,3 @@
+Files /tmp/k3-fifth-v233/lmx-dev/kernel-3/kernel/emit.lm2 and /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3/kernel/emit.lm2 differ
+Files /tmp/k3-fifth-v233/lmx-dev/kernel-3/kernel/walk.lm2 and /tmp/k3-tree-opus-ex233c/lmx-dev/kernel-3/kernel/walk.lm2 differ
+started ex233c

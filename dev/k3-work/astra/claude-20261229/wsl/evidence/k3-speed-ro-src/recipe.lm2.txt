@@ -1,0 +1,5 @@
+recipe:
+    components: kernel
+    program: test
+    product: "lmx.c"
+    checks:

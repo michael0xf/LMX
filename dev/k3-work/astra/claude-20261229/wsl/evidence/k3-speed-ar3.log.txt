@@ -1,0 +1,12 @@
+=== prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-speed-ar3-tool4/lmx (cbcf68fc7493e0a2…); the sources: /tmp/k3-speed-ar3-tree/lmx-dev/kernel-3 (105 files of the kernel); 1 cases; 1 at once
+result_array_pointer       | REFUSED the tool's exit 11: every method is walked, for:
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 11: every method is walked, for:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 1.4 s
+=== 0 of 1 PASS; 0 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 0 start compact (0 products)
+=== starts of the rows: 0 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

@@ -1,0 +1,2776 @@
+diff --git a/lmx-dev/kernel-3/kernel/checkpoint.lm2 b/lmx-dev/kernel-3/kernel/checkpoint.lm2
+index 8f9d592e1564bb8e1e3033a65d8f7b746fe7b008..3654cb336a0777a5b10dade1ee1df818e69dde93 100644
+--- a/lmx-dev/kernel-3/kernel/checkpoint.lm2
++++ b/lmx-dev/kernel-3/kernel/checkpoint.lm2
+@@ -132,7 +132,7 @@ immutable:
+                     reserved_counted@ := (saved\reserves_count)@
+                 # the descriptor that the context of the Thread keeps for its graph may be of the trial: it is asked again
+                 if: arena\context != 0
+-                    arena\context\descriptor_stale := 1
++                    arena\context\graph := 0
+                 RowTable\arena_size_t_to_int\undone(arena (saved\journal_mark)@)
+                 keep()
+                 chunk :@KernelChunk last\next
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index 7c4a32f1f23e382d04f39b1f7b907ba8f24aab69..138d1dc0706636f04cc164297de0a52c9d9b4ce5 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -8407,8 +8407,6 @@ immutable:
+                                     base :@byte (cast: (@byte) filled\storage)
+                                     width :size_t Types\item\bytes(each)
+                                     i :size_t 0U
+-                                    if: Interpreter\state_type_to_int\pointered(state (held + at)\type) != 0 && Interpreter\state_type_to_int\pointered(state each) = 0
+-                                        flow := Interpreter\state_rule_to_int\refuse(state "an address is not written into the elements of an Array")
+                                     while: i < length(filled) && flow = Interpreter\flows\next
+                                         flow := Interpreter\state_type_record_value_to_int\stored(state each base + i * width held + at)
+                                         i := i + 1U
+@@ -8549,25 +8547,21 @@ immutable:
+                     source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
+                     if: source = 0
+                         source := Interpreter\state_slot_to_ref_byte\array_reached(state cells + 1U)
+-                    if: source = 0
+-                        source := Interpreter\state_slot_to_ref_byte\pointed(state cells + 1U)
+                     if: source != 0
+                         return: Interpreter\state_destination_source_to_int\assigned(state record source)
+-                    # the value is computed once, whatever node it is (a call, a sign, a sign with a depth `.(n)op`), and judged by what it answers: an Array is copied
+-                    # into the elements, one value fills every element that exists
++                    # the Array a call answers
++                    if: Printer\arena_place\field(arena cells + 1U) = Printer\field\frame
++                        outcome :int Interpreter\state_slot_to_int\computed(state cells + 1U)
++                        if: outcome != Interpreter\flows\next
++                            return: outcome
++                        came :@StaticValue state\answer
++                        if: Interpreter\state_type_to_ref_lmx\element(state came\type) != 0
++                            return: Interpreter\state_destination_source_to_int\assigned(state record (cast: (@byte) (cast: (uintptr_t) came\magnitude)))
++                        ---
++                    # one value: it fills every element that exists
+                     valued :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+                     if: valued != Interpreter\flows\next
+                         return: valued
+-                    came :@StaticValue state\answer
+-                    pointee :@KernelLmx Interpreter\state_type_to_ref_lmx\behind(state came\type)
+-                    if: pointee != 0 && Interpreter\state_type_to_ref_lmx\element(state pointee) != 0
+-                        if: came\magnitude = 0ULL
+-                            return: Interpreter\state_failure_to_int\raised(state "a dereference of a null pointer")
+-                        return: Interpreter\state_destination_source_to_int\assigned(state record (cast: (@byte) (cast: (uintptr_t) came\magnitude)))
+-                    if: Interpreter\state_type_to_ref_lmx\element(state came\type) != 0
+-                        return: Interpreter\state_destination_source_to_int\assigned(state record (cast: (@byte) (cast: (uintptr_t) came\magnitude)))
+-                    if: Interpreter\state_type_to_int\pointered(state came\type) != 0 && Interpreter\state_type_to_int\pointered(state Interpreter\state_type_to_ref_lmx\element(state of_record)) = 0 && Interpreter\state_type_to_int_library\is(state came\type) = 0
+-                        return: Interpreter\state_rule_to_int\refuse(state "an address is not written into the elements of an Array")
+                     items :@KernelLmx (cast: (@KernelLmx) record)
+                     each :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state of_record)
+                     base :@byte (cast: (@byte) items\storage)
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index a859bfa913a96ae6b66b76c19ec05ea1ec2d31cb..80971576f8ccfcd30b456cc24d4995213c9a1ea5 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -451,10 +451,8 @@ immutable:
+             entry :@
+             ticks :uint
+             now :ulong
+-            # the graph whose body was asked last and its native descriptor, 0 where it has none; descriptor_stale is 1 where the answer is to be asked again. The mark is a
+-            # member of its own: a write into `graph` would make every method that binds a descriptor one that reaches the running graph (walk.lm2 reads_graph)
++            # the graph whose body was asked last and its native descriptor, 0 where it has none; graph is 0 where the answer is to be asked again
+             graph :@KernelLmx, descriptor :@KernelLmx
+-            descriptor_stale :int
+         ExecutorFields:
+             canonical :@@, parent_arena :@@, parent :@@, arena :@@, thread :@@, root_token :@@, watchdog :@@
+             close_limit :@size_t
+diff --git a/lmx-dev/kernel-3/kernel/platform.lm2 b/lmx-dev/kernel-3/kernel/platform.lm2
+index 42d9daafa153dac35bdfe12be74a8aef02741822..ed3a98461206594c65c29a9ff5531ce49270bcbd 100644
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -4,6 +4,7 @@ include: "<limits.h>"
+ os:
+     win:
+         include: "<windows.h>"
++        include: "<malloc.h>"
+         include: "<direct.h>"
+         include: "<io.h>"
+         include: "<fcntl.h>"
+@@ -17,9 +18,11 @@ os:
+         include: "<unistd.h>"
+         include: "<errno.h>"
+         include: "<mach-o/dyld.h>"
++        include: "<malloc/malloc.h>"
+         include: "<sys/stat.h>"
+     default:
+         include: "<dirent.h>"
++        include: "<malloc.h>"
+         include: "<pthread.h>"
+         include: "<sched.h>"
+         include: "<time.h>"
+@@ -518,6 +521,13 @@ immutable:
+             ---
+         os:
+             win:
++                # the memory that was freed goes back to the system, not only to the library's free lists
++                heap:
++                    return: int
++                    given_back:
++                        c._heapmin()
++                        return: 0
++                    ---
+                 # THE BELL (dev/k3-actors/fable/WAITING-FOR-A-LETTER-20261223.md): one bit and a way to sleep until it is set or a time comes. It guards no data: who rings makes the
+                 # change first, and who has waited reads the state again. A ring when nobody sleeps is kept, and the next wait returns at once. Here it is an event that resets itself
+                 bell_made:
+@@ -963,6 +973,13 @@ immutable:
+                 ---
+             # macOS has all of `default:` but two calls: what is not written here is default's
+             mac:
++                # the memory that was freed goes back to the system, not only to the library's free lists
++                heap:
++                    return: int
++                    given_back:
++                        c.malloc_zone_pressure_relief(c.NULL 0U)
++                        return: 0
++                    ---
+                 bell_made:
+                     return: @
+                     open:
+@@ -1025,6 +1042,13 @@ immutable:
+                         return: buffer
+                     ---
+             default:
++                # the memory that was freed goes back to the system, not only to the library's free lists
++                heap:
++                    return: int
++                    given_back:
++                        c.malloc_trim(0U)
++                        return: 0
++                    ---
+                 bell_made:
+                     return: @
+                     open:
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 32d5bfe71d449e50769933fcdd8bb6f016eeabf0..8a6774c4b9d26a764237a082f5098149b9368403 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -478,6 +478,8 @@ immutable:
+                 NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
+                 NativeRows\arena\completed(arena)
+                 arena\program_graph := root
++                # the reading of the graph is over: what it took and freed goes back to the system
++                Platform\heap\given_back()
+                 if: Stub\arena_record_to_int\parameters(arena record) != 0
+                     Thread\item_to_int\leave(thread)
+                     Ownership\arena\release(arena)
+diff --git a/lmx-dev/kernel-3/kernel/tables.lm2 b/lmx-dev/kernel-3/kernel/tables.lm2
+index ace6fef95a63dad02dd4d7b84c5ca113a22f4714..232b0e4de666d7c7b714980c270f15d8b16232d0 100644
+--- a/lmx-dev/kernel-3/kernel/tables.lm2
++++ b/lmx-dev/kernel-3/kernel/tables.lm2
+@@ -73,7 +73,7 @@ immutable:
+                     return: 1
+                 # the descriptor that the context of the Thread keeps for its graph is asked again (kernel/thread.lm2 body_row)
+                 if: arena\context != 0
+-                    arena\context\descriptor_stale := 1
++                    arena\context\graph := 0
+                 return: 0
+         arena_donor_to_int:
+             arena :@KernelArena
+diff --git a/lmx-dev/kernel-3/kernel/thread.lm2 b/lmx-dev/kernel-3/kernel/thread.lm2
+index daae599a3483d4fac1166d42f5541b98b6292f1b..35033565f13d5fc7b728a8409b527ee2cad00bf2 100644
+--- a/lmx-dev/kernel-3/kernel/thread.lm2
++++ b/lmx-dev/kernel-3/kernel/thread.lm2
+@@ -1059,9 +1059,8 @@ immutable:
+                 # A Thread reads only the table of its own arena; a graph of another arena brought its body at the binding.
+                 # The row is searched once, for a new graph or, while there is no row, once the table changes.
+                 context :@KernelContext arena\context
+-                if: context\graph = graph && context\descriptor_stale = 0
++                if: context\graph = graph
+                     return: context\descriptor
+-                context\descriptor_stale := 0
+                 context\graph := graph
+                 context\descriptor := Tables\arena_key\native(arena graph)
+                 return: context\descriptor
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_add.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_add.lm2
+deleted file mode 100644
+index 7e5feeeda7f4bc487aedda0a1e193d1475583528..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_add.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(0)+ b`: p[1][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(0)+ b
+-        return: p[1][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_add_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_add_letter.lm2
+deleted file mode 100644
+index a1a5ffc80f00cde36edccacc4a8ded12f17f5590..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_add_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(0)+ b`: p[1][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(0)+ b
+-        return: p[1][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_add_whole.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_add_whole.lm2
+deleted file mode 100644
+index fa3413251556715fe25b4e3d81f97e65624daf25..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_add_whole.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(1)+ b`: a depth that leaves cells whole is refused by words
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(1)+ b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_add_whole_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_add_whole_letter.lm2
+deleted file mode 100644
+index 669e8da6e4eb6dc4f08e1f18d40b2b5acb677b8e..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_add_whole_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(1)+ b`: a depth that leaves cells whole is refused by words
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(1)+ b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_address.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_address.lm2
+deleted file mode 100644
+index af721be67da64de720eedc3484286eceb30765df..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_address.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# `p := @x`, an address into the elements of an int Array: words, never a filled address
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        x :int 5
+-        p :[2]int [0 0]
+-        p := @x
+-        return: p[0]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_address_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_address_letter.lm2
+deleted file mode 100644
+index fb3b758acc9139dcf9ae9ab4376a566f87935ada..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_address_letter.lm2
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# `p := @x`, an address into the elements of an int Array: words, never a filled address
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        x :int 5
+-        p :[2]int [0 0]
+-        p := @x
+-        return: p[0]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole.lm2
+deleted file mode 100644
+index 5549e37c7d5bd3731eafad7803b5dee39f8cf34d..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(1)* b`: a depth that leaves cells whole is refused by words
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(1)* b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole_letter.lm2
+deleted file mode 100644
+index 24c4ecc5d375fa309b26bb216d5b17088966c905..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_cells_whole_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(1)* b`: a depth that leaves cells whole is refused by words
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(1)* b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_compare.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_compare.lm2
+deleted file mode 100644
+index 8bcc6a08dddc9923c0d8403e89445f5c8b2d1fce..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_compare.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(0)= b` into bool: no cell equal, so 10
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]bool (a = a)
+-        p := a .(0)= b
+-        return: (cast: (int) p[0][0]) + 10
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_compare_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_compare_letter.lm2
+deleted file mode 100644
+index c6f5ca01a725968cac5a4ca08514f20714a8c13c..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_compare_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(0)= b` into bool: no cell equal, so 10
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]bool (a = a)
+-        p := a .(0)= b
+-        return: (cast: (int) p[0][0]) + 10
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_deref.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_deref.lm2
+deleted file mode 100644
+index 6902fc8d997c308040633a6571c2f51d05dd7b67..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_deref.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := u@` of a pointer to an Array: the Array's elements, 34
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2]int [3 4]
+-        u :@[2]int @a
+-        p :[2]int [0 0]
+-        p := u@
+-        return: p[0] * 10 + p[1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_deref_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_deref_letter.lm2
+deleted file mode 100644
+index cefc9ea1ddc7250363b5e7d2df01072b248ce9bb..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_deref_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := u@` of a pointer to an Array: the Array's elements, 34
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2]int [3 4]
+-        u :@[2]int @a
+-        p :[2]int [0 0]
+-        p := u@
+-        return: p[0] * 10 + p[1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field.lm2
+deleted file mode 100644
+index 86d48c1234aeb19914c77f568ac74aba7e625d7e..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := Box\xs`, a field that holds an Array: 98
+-Box:
+-    xs :[]int [9 8]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := Box\xs
+-        return: p[0] * 10 + p[1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field_depth.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field_depth.lm2
+deleted file mode 100644
+index cac292384b7d04248151484a2de2f344b7afe988..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field_depth.lm2
++++ /dev/null
+@@ -1,11 +0,0 @@
+-# `Box\xs := a .(0)* b`, the destination a field: 12
+-Box:
+-    xs :[2][2]int [0 0 0 0]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        Box\xs := a .(0)* b
+-        return: Box\xs[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field_depth_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field_depth_letter.lm2
+deleted file mode 100644
+index f944467cc14100b7452048bc5005a8ee797aa2a3..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field_depth_letter.lm2
++++ /dev/null
+@@ -1,33 +0,0 @@
+-# `Box\xs := a .(0)* b`, the destination a field: 12
+-Box:
+-    xs :[2][2]int [0 0 0 0]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        Box\xs := a .(0)* b
+-        return: Box\xs[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field_letter.lm2
+deleted file mode 100644
+index 41ffc66125f61aa4fe58c2a8298af3fefe000f7f..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := Box\xs`, a field that holds an Array: 98
+-Box:
+-    xs :[]int [9 8]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := Box\xs
+-        return: p[0] * 10 + p[1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field_plus.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field_plus.lm2
+deleted file mode 100644
+index 2a6cff539b4f85edb549884f87a8792a06b6f1e0..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field_plus.lm2
++++ /dev/null
+@@ -1,11 +0,0 @@
+-# `Box\xs := a + b`, the destination a field: 8
+-Box:
+-    xs :[2][2]int [0 0 0 0]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        Box\xs := a + b
+-        return: Box\xs[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_field_plus_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_field_plus_letter.lm2
+deleted file mode 100644
+index a0705d144b5098cc0e2ac20c818f3afe74075cb9..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_field_plus_letter.lm2
++++ /dev/null
+@@ -1,33 +0,0 @@
+-# `Box\xs := a + b`, the destination a field: 8
+-Box:
+-    xs :[2][2]int [0 0 0 0]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        Box\xs := a + b
+-        return: Box\xs[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_filled.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_filled.lm2
+deleted file mode 100644
+index 0f840a3ea6f99f19330bc8f9584a81b5da994819..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_filled.lm2
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# `p := 7`: one value fills every element, 77
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := 7
+-        return: p[0] * 10 + p[1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_filled_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_filled_letter.lm2
+deleted file mode 100644
+index 85998b968d34f4ff3f59ebd191157869c67a544c..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_filled_letter.lm2
++++ /dev/null
+@@ -1,30 +0,0 @@
+-# `p := 7`: one value fills every element, 77
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := 7
+-        return: p[0] * 10 + p[1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_from_result.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_from_result.lm2
+deleted file mode 100644
+index e66c0a45a8c50c10e9332fabb0c1ac1f39c73211..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_from_result.lm2
++++ /dev/null
+@@ -1,14 +0,0 @@
+-# `p := Give\it()`, a method that answers a pointer to an Array: its elements, 98
+-Box:
+-    xs :[]int [9 8]
+-Give:
+-    return: @[]int
+-    it:
+-        return: @(Box\xs)
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := Give\it()
+-        return: p[0] * 10 + p[1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_from_result_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_from_result_letter.lm2
+deleted file mode 100644
+index 2ba571c71f5ef03eaf558404eaeb8dd11fdf9c6a..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_from_result_letter.lm2
++++ /dev/null
+@@ -1,36 +0,0 @@
+-# `p := Give\it()`, a method that answers a pointer to an Array: its elements, 98
+-Box:
+-    xs :[]int [9 8]
+-Give:
+-    return: @[]int
+-    it:
+-        return: @(Box\xs)
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        p :[2]int [0 0]
+-        p := Give\it()
+-        return: p[0] * 10 + p[1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_address.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_address.lm2
+deleted file mode 100644
+index 27f05cb0d0bfbb211800d5da543fe312c1754142..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_address.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# `(p y) := (@x 1)`: an address into the elements by a group is refused by words
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        (p y) := (@x 1)
+-        return: p[0]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_address_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_address_letter.lm2
+deleted file mode 100644
+index a5e76cefb2282f2ad3d33958b53c74eb4d217842..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_address_letter.lm2
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# `(p y) := (@x 1)`: an address into the elements by a group is refused by words
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        (p y) := (@x 1)
+-        return: p[0]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_array.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_array.lm2
+deleted file mode 100644
+index ede9f9bb433d9ec6052f8cf80153eac5905ab3f4..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_array.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `(p y) := (a 1)`: an Array of a group is copied, 35
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        a :[2]int [3 4]
+-        (p y) := (a 1)
+-        return: p[0] * 10 + p[1] + y
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_array_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_array_letter.lm2
+deleted file mode 100644
+index b0762ff1a18c3c34f0c9f8909634af153b79e530..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_array_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `(p y) := (a 1)`: an Array of a group is copied, 35
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        a :[2]int [3 4]
+-        (p y) := (a 1)
+-        return: p[0] * 10 + p[1] + y
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_value.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_value.lm2
+deleted file mode 100644
+index 12a0dc992c8fe5a2f48ec62d531ff6ce36112089..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_value.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# `(p y) := (7 1)`: one value of a group fills the elements, 78
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        (p y) := (7 1)
+-        return: p[0] * 10 + p[1] + y
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_group_value_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_group_value_letter.lm2
+deleted file mode 100644
+index c56fe502123705078e227be96a434f3a7c88e4b1..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_group_value_letter.lm2
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# `(p y) := (7 1)`: one value of a group fills the elements, 78
+-Probe:
+-    return: int
+-    run:
+-        x :int 5
+-        y :int 0
+-        p :[2]int [0 0]
+-        (p y) := (7 1)
+-        return: p[0] * 10 + p[1] + y
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_grouped.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_grouped.lm2
+deleted file mode 100644
+index 86d3f15ef8bcea514b95aff0f50a6f860b23156b..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_grouped.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := (a * b)` in parentheses: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := (a * b)
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_grouped_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_grouped_letter.lm2
+deleted file mode 100644
+index 310481c3684f877ea55ef3adff38263d64ac1ee9..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_grouped_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := (a * b)` in parentheses: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := (a * b)
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_input_depth.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_input_depth.lm2
+deleted file mode 100644
+index 20214c6d864dd35433e69f307d2f96572a236907..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_input_depth.lm2
++++ /dev/null
+@@ -1,17 +0,0 @@
+-# `p := a .(0)* b`, the destination a method's input: 12
+-W:
+-    p :@[2][2]int
+-    return: int
+-    go:
+-        throws: copy(@`*`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p := a .(0)* b
+-        return: p[0][1]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        q :[2][2]int [0 0 0 0]
+-        r :int W\go(@q)
+-        return: q[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_input_depth_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_input_depth_letter.lm2
+deleted file mode 100644
+index 72a30be01568ff85ae45bac997ceabe2fd125c1c..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_input_depth_letter.lm2
++++ /dev/null
+@@ -1,39 +0,0 @@
+-# `p := a .(0)* b`, the destination a method's input: 12
+-W:
+-    p :@[2][2]int
+-    return: int
+-    go:
+-        throws: copy(@`*`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p := a .(0)* b
+-        return: p[0][1]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        q :[2][2]int [0 0 0 0]
+-        r :int W\go(@q)
+-        return: q[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_input_plus.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_input_plus.lm2
+deleted file mode 100644
+index c96d9f347047bf2d162ce121c2f4ee65f373094d..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_input_plus.lm2
++++ /dev/null
+@@ -1,17 +0,0 @@
+-# `p := a + b`, the destination a method's input: 8
+-W:
+-    p :@[2][2]int
+-    return: int
+-    go:
+-        throws: copy(@`*`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p := a + b
+-        return: p[0][1]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        q :[2][2]int [0 0 0 0]
+-        r :int W\go(@q)
+-        return: q[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_input_plus_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_input_plus_letter.lm2
+deleted file mode 100644
+index f49428753c71525286de432cbdfb0d16b03e731c..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_input_plus_letter.lm2
++++ /dev/null
+@@ -1,39 +0,0 @@
+-# `p := a + b`, the destination a method's input: 8
+-W:
+-    p :@[2][2]int
+-    return: int
+-    go:
+-        throws: copy(@`*`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p := a + b
+-        return: p[0][1]
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        q :[2][2]int [0 0 0 0]
+-        r :int W\go(@q)
+-        return: q[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_mul.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_mul.lm2
+deleted file mode 100644
+index c4e7a73dc3de468b5eb571be97f342e82460eb69..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_mul.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(0)* b` into an Array: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(0)* b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes.lm2
+deleted file mode 100644
+index cfe776a243b91bcf5a0e694b13625f9bbd0e17c2..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a .(2)* b`, both axes written: p[1][1] = 32
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(2)* b
+-        return: p[1][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes_letter.lm2
+deleted file mode 100644
+index ffbcf84f7d62a8e6aaf647f39b59aec77c424edd..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_mul_axes_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(2)* b`, both axes written: p[1][1] = 32
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(2)* b
+-        return: p[1][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_mul_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_mul_letter.lm2
+deleted file mode 100644
+index d16b7e04d59ffd6b07c167d04dca55e55b28d463..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_mul_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a .(0)* b` into an Array: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a .(0)* b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_no_depth.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_no_depth.lm2
+deleted file mode 100644
+index 25d8b289cd9923426c328d44bf218747903b1a58..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_no_depth.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a * b`: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a * b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_no_depth_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_no_depth_letter.lm2
+deleted file mode 100644
+index 321e14c3d2bec05a5f59cc3781598999183a4197..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_no_depth_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a * b`: p[0][1] = 12
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a * b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_plus.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_plus.lm2
+deleted file mode 100644
+index d6cf00d8d1af58908276e92e8043feea78231604..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_plus.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a + b`: 8
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a + b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_plus_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_plus_letter.lm2
+deleted file mode 100644
+index 596042e875c9abeb2868ba4984f7af8356215aca..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_plus_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a + b`: 8
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a + b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_product.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_product.lm2
+deleted file mode 100644
+index 12b448b6fd889d8af2a47001e214dfa67ad7c21a..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_product.lm2
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# `p := a [*] b`: p[0][1] = 22
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a [*] b
+-        return: p[0][1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_product_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_product_letter.lm2
+deleted file mode 100644
+index 61a5004432a5946973bee761122a68c8c3e80dc8..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_product_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# `p := a [*] b`: p[0][1] = 22
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[2][2]int [1 2 3 4]
+-        b :[2][2]int [5 6 7 8]
+-        p :[2][2]int [0 0 0 0]
+-        p := a [*] b
+-        return: p[0][1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_slice.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_slice.lm2
+deleted file mode 100644
+index 42af81f7e5490e097bf9a58de5be5ccbb6f3c994..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_slice.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# `p := a[0:2]` of a slice: 56
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[3]int [5 6 7]
+-        p :[2]int [0 0]
+-        p := a[0:2]
+-        return: p[0] * 10 + p[1]
+diff --git a/lmx-dev/kernel-3/programs/array_depth_assign_slice_letter.lm2 b/lmx-dev/kernel-3/programs/array_depth_assign_slice_letter.lm2
+deleted file mode 100644
+index fa966665f6efef36a0646a918b00a3ef7c2bc617..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/array_depth_assign_slice_letter.lm2
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# `p := a[0:2]` of a slice: 56
+-Probe:
+-    return: int
+-    run:
+-        throws: copy(@`*`\throws) copy(@`[*]`\throws)
+-        a :[3]int [5 6 7]
+-        p :[2]int [0 0]
+-        p := a[0:2]
+-        return: p[0] * 10 + p[1]
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/programs/env_letter.lm2 b/lmx-dev/kernel-3/programs/env_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..71ebf2ef6271030706a0336bb4b904acb1dd3daf
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/env_letter.lm2
+@@ -0,0 +1,20 @@
++# env_letter.lm2 (haiku, 29 December 2026; opus's order: a program asks the environment for a variable that is set and for one that is not, and prints both).
++# The run sets LMX_HAIKU_SET_PROBE to yes; LMX_HAIKU_UNSET_PROBE is not set. Exit 0: the set variable came back, the unset one is empty.
++include: "<stdio.h>"
++Pick:
++    x :int
++    return: int
++    of:
++        return: x
++set_value :@char sys.platform\name\environment("LMX_HAIKU_SET_PROBE")
++unset_value :@char sys.platform\name\environment("LMX_HAIKU_UNSET_PROBE")
++v :int 0
++if: set_value = 0
++    v := 1
++if: unset_value != 0
++    v := 2
++if: set_value != 0
++    c.printf("set: %s\n" set_value)
++if: unset_value = 0
++    c.printf("unset: none\n")
++Pick\of(v)
+diff --git a/lmx-dev/kernel-3/tests/sljit_places.lm2 b/lmx-dev/kernel-3/tests/sljit_places.lm2
+index 0b716c6f0498a925f00247faa113580e20558106..736039c50cbdddc54e01ece427acbb8c0464ab00 100644
+--- a/lmx-dev/kernel-3/tests/sljit_places.lm2
++++ b/lmx-dev/kernel-3/tests/sljit_places.lm2
+@@ -157,7 +157,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelLinkFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_6:
++        of_7:
+             one :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) Memory\count_size\allocate(1U sizeof(KernelIndexedAssociationFields)))
+             if: one = 0
+                 return: 1
+@@ -169,7 +169,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelIndexedAssociationFields" "chain" (cast: (size_t) ((cast: (@byte) @(one\chain)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_7:
++        of_8:
+             one :@KernelConversionFields (cast: (@KernelConversionFields) Memory\count_size\allocate(1U sizeof(KernelConversionFields)))
+             if: one = 0
+                 return: 1
+@@ -182,7 +182,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelConversionFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_8:
++        of_9:
+             one :@KernelCommonFields (cast: (@KernelCommonFields) Memory\count_size\allocate(1U sizeof(KernelCommonFields)))
+             if: one = 0
+                 return: 1
+@@ -194,7 +194,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelCommonFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_9:
++        of_11:
+             one :@P0Document (cast: (@P0Document) Memory\count_size\allocate(1U sizeof(P0Document)))
+             if: one = 0
+                 return: 1
+@@ -211,7 +211,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "P0Document" "root" (cast: (size_t) ((cast: (@byte) @(one\root)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_10:
++        of_12:
+             one :@ReadState (cast: (@ReadState) Memory\count_size\allocate(1U sizeof(ReadState)))
+             if: one = 0
+                 return: 1
+@@ -238,7 +238,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReadState" "block_level" (cast: (size_t) ((cast: (@byte) @(one\block_level)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_11:
++        of_13:
+             one :@ReadList (cast: (@ReadList) Memory\count_size\allocate(1U sizeof(ReadList)))
+             if: one = 0
+                 return: 1
+@@ -273,7 +273,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReadList" "depth" (cast: (size_t) ((cast: (@byte) @(one\depth)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_12:
++        of_14:
+             one :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
+             if: one = 0
+                 return: 1
+@@ -284,7 +284,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "DoorDocument" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_13:
++        of_15:
+             one :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
+             if: one = 0
+                 return: 1
+@@ -305,7 +305,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "DoorInput" "told" (cast: (size_t) ((cast: (@byte) @(one\told)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_14:
++        of_16:
+             one :@ExchangeWait (cast: (@ExchangeWait) Memory\count_size\allocate(1U sizeof(ExchangeWait)))
+             if: one = 0
+                 return: 1
+@@ -329,7 +329,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExchangeWait" "door" (cast: (size_t) ((cast: (@byte) @(one\door)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_15:
++        of_17:
+             one :@ExchangeLeaving (cast: (@ExchangeLeaving) Memory\count_size\allocate(1U sizeof(ExchangeLeaving)))
+             if: one = 0
+                 return: 1
+@@ -341,7 +341,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExchangeLeaving" "donor" (cast: (size_t) ((cast: (@byte) @(one\donor)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_16:
++        of_18:
+             one :@PostParts (cast: (@PostParts) Memory\count_size\allocate(1U sizeof(PostParts)))
+             if: one = 0
+                 return: 1
+@@ -357,7 +357,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PostParts" "formed_last" (cast: (size_t) ((cast: (@byte) @(one\formed_last)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_17:
++        of_19:
+             one :@ExchangeAsk (cast: (@ExchangeAsk) Memory\count_size\allocate(1U sizeof(ExchangeAsk)))
+             if: one = 0
+                 return: 1
+@@ -368,7 +368,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExchangeAsk" "path" (cast: (size_t) ((cast: (@byte) @(one\path)) - base)))
+             wrong += asked\differs(lowered "ExchangeAsk" "inputs" (cast: (size_t) ((cast: (@byte) @(one\inputs)) - base)))
+             wrong += asked\differs(lowered "ExchangeAsk" "handler" (cast: (size_t) ((cast: (@byte) @(one\handler)) - base)))
+-            wrong += asked\differs(lowered "ExchangeAsk" "node" (cast: (size_t) ((cast: (@byte) @(one\node)) - base)))
+             wrong += asked\differs(lowered "ExchangeAsk" "named" (cast: (size_t) ((cast: (@byte) @(one\named)) - base)))
+             wrong += asked\differs(lowered "ExchangeAsk" "given" (cast: (size_t) ((cast: (@byte) @(one\given)) - base)))
+             wrong += asked\differs(lowered "ExchangeAsk" "failed" (cast: (size_t) ((cast: (@byte) @(one\failed)) - base)))
+@@ -376,7 +375,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExchangeAsk" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_18:
++        of_20:
+             one :@KernelChunk (cast: (@KernelChunk) Memory\count_size\allocate(1U sizeof(KernelChunk)))
+             if: one = 0
+                 return: 1
+@@ -387,11 +386,10 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelChunk" "used" (cast: (size_t) ((cast: (@byte) @(one\used)) - base)))
+             wrong += asked\differs(lowered "KernelChunk" "bytes" (cast: (size_t) ((cast: (@byte) @(one\bytes)) - base)))
+             wrong += asked\differs(lowered "KernelChunk" "sealed" (cast: (size_t) ((cast: (@byte) @(one\sealed)) - base)))
+-            wrong += asked\differs(lowered "KernelChunk" "own" (cast: (size_t) ((cast: (@byte) @(one\own)) - base)))
+             wrong += asked\differs(lowered "KernelChunk" "owned" (cast: (size_t) ((cast: (@byte) @(one\owned)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_19:
++        of_21:
+             one :@KernelOwned (cast: (@KernelOwned) Memory\count_size\allocate(1U sizeof(KernelOwned)))
+             if: one = 0
+                 return: 1
+@@ -402,7 +400,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelOwned" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_20:
++        of_22:
+             one :@KernelArena (cast: (@KernelArena) Memory\count_size\allocate(1U sizeof(KernelArena)))
+             if: one = 0
+                 return: 1
+@@ -430,11 +428,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelArena" "natives_sealed" (cast: (size_t) ((cast: (@byte) @(one\natives_sealed)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "aimed_methods" (cast: (size_t) ((cast: (@byte) @(one\aimed_methods)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "aimed_addresses" (cast: (size_t) ((cast: (@byte) @(one\aimed_addresses)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "packages_found" (cast: (size_t) ((cast: (@byte) @(one\packages_found)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "waiting_cells" (cast: (size_t) ((cast: (@byte) @(one\waiting_cells)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "journal" (cast: (size_t) ((cast: (@byte) @(one\journal)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "waiting_lost" (cast: (size_t) ((cast: (@byte) @(one\waiting_lost)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "collections" (cast: (size_t) ((cast: (@byte) @(one\collections)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "aimed_left" (cast: (size_t) ((cast: (@byte) @(one\aimed_left)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "aimed_again" (cast: (size_t) ((cast: (@byte) @(one\aimed_again)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "aimed_none" (cast: (size_t) ((cast: (@byte) @(one\aimed_none)) - base)))
+@@ -456,9 +449,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelArena" "exchange" (cast: (size_t) ((cast: (@byte) @(one\exchange)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "main_due" (cast: (size_t) ((cast: (@byte) @(one\main_due)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "turn_ended" (cast: (size_t) ((cast: (@byte) @(one\turn_ended)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "import_met" (cast: (size_t) ((cast: (@byte) @(one\import_met)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "interpreted" (cast: (size_t) ((cast: (@byte) @(one\interpreted)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "immutable_asked" (cast: (size_t) ((cast: (@byte) @(one\immutable_asked)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "door" (cast: (size_t) ((cast: (@byte) @(one\door)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "catalogue" (cast: (size_t) ((cast: (@byte) @(one\catalogue)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "catalogue_whole" (cast: (size_t) ((cast: (@byte) @(one\catalogue_whole)) - base)))
+@@ -469,13 +460,12 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelArena" "free_names" (cast: (size_t) ((cast: (@byte) @(one\free_names)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "own_product" (cast: (size_t) ((cast: (@byte) @(one\own_product)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "own_candidate" (cast: (size_t) ((cast: (@byte) @(one\own_candidate)) - base)))
+-            wrong += asked\differs(lowered "KernelArena" "writer_root" (cast: (size_t) ((cast: (@byte) @(one\writer_root)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "start_mode" (cast: (size_t) ((cast: (@byte) @(one\start_mode)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "memo" (cast: (size_t) ((cast: (@byte) @(one\memo)) - base)))
+             wrong += asked\differs(lowered "KernelArena" "listed" (cast: (size_t) ((cast: (@byte) @(one\listed)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_21:
++        of_23:
+             one :@KernelSeen (cast: (@KernelSeen) Memory\count_size\allocate(1U sizeof(KernelSeen)))
+             if: one = 0
+                 return: 1
+@@ -486,7 +476,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelSeen" "used" (cast: (size_t) ((cast: (@byte) @(one\used)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_22:
++        of_24:
+             one :@KernelCellMemo (cast: (@KernelCellMemo) Memory\count_size\allocate(1U sizeof(KernelCellMemo)))
+             if: one = 0
+                 return: 1
+@@ -502,7 +492,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelCellMemo" "kind" (cast: (size_t) ((cast: (@byte) @(one\kind)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_23:
++        of_25:
+             one :@KernelPages (cast: (@KernelPages) Memory\count_size\allocate(1U sizeof(KernelPages)))
+             if: one = 0
+                 return: 1
+@@ -515,7 +505,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelPages" "shift" (cast: (size_t) ((cast: (@byte) @(one\shift)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_24:
++        of_26:
+             one :@KernelSet (cast: (@KernelSet) Memory\count_size\allocate(1U sizeof(KernelSet)))
+             if: one = 0
+                 return: 1
+@@ -528,7 +518,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelSet" "mask" (cast: (size_t) ((cast: (@byte) @(one\mask)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_25:
++        of_27:
+             one :@KernelRelocation (cast: (@KernelRelocation) Memory\count_size\allocate(1U sizeof(KernelRelocation)))
+             if: one = 0
+                 return: 1
+@@ -543,19 +533,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelRelocation" "again" (cast: (size_t) ((cast: (@byte) @(one\again)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_26:
+-            one :@KernelTableJournal (cast: (@KernelTableJournal) Memory\count_size\allocate(1U sizeof(KernelTableJournal)))
+-            if: one = 0
+-                return: 1
+-            base :@byte (cast: (@byte) one)
+-            wrong :int asked\differs(lowered "KernelTableJournal" 0 sizeof(KernelTableJournal))
+-            wrong += asked\differs(lowered "KernelTableJournal" "entries" (cast: (size_t) ((cast: (@byte) @(one\entries)) - base)))
+-            wrong += asked\differs(lowered "KernelTableJournal" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+-            wrong += asked\differs(lowered "KernelTableJournal" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
+-            wrong += asked\differs(lowered "KernelTableJournal" "depth" (cast: (size_t) ((cast: (@byte) @(one\depth)) - base)))
+-            Memory\address\free(one)
+-            return: wrong
+-        of_27:
++        of_29:
+             one :@KernelTypeIndex (cast: (@KernelTypeIndex) Memory\count_size\allocate(1U sizeof(KernelTypeIndex)))
+             if: one = 0
+                 return: 1
+@@ -569,7 +547,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelTypeIndex" "mask" (cast: (size_t) ((cast: (@byte) @(one\mask)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_28:
++        of_30:
+             one :@KernelContext (cast: (@KernelContext) Memory\count_size\allocate(1U sizeof(KernelContext)))
+             if: one = 0
+                 return: 1
+@@ -583,10 +561,9 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelContext" "now" (cast: (size_t) ((cast: (@byte) @(one\now)) - base)))
+             wrong += asked\differs(lowered "KernelContext" "graph" (cast: (size_t) ((cast: (@byte) @(one\graph)) - base)))
+             wrong += asked\differs(lowered "KernelContext" "descriptor" (cast: (size_t) ((cast: (@byte) @(one\descriptor)) - base)))
+-            wrong += asked\differs(lowered "KernelContext" "descriptor_stale" (cast: (size_t) ((cast: (@byte) @(one\descriptor_stale)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_29:
++        of_31:
+             one :@ExecutorFields (cast: (@ExecutorFields) Memory\count_size\allocate(1U sizeof(ExecutorFields)))
+             if: one = 0
+                 return: 1
+@@ -608,7 +585,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExecutorFields" "keeps" (cast: (size_t) ((cast: (@byte) @(one\keeps)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_30:
++        of_32:
+             one :@ReservationFields (cast: (@ReservationFields) Memory\count_size\allocate(1U sizeof(ReservationFields)))
+             if: one = 0
+                 return: 1
+@@ -622,7 +599,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReservationFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_31:
++        of_33:
+             one :@OrphanFields (cast: (@OrphanFields) Memory\count_size\allocate(1U sizeof(OrphanFields)))
+             if: one = 0
+                 return: 1
+@@ -632,7 +609,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "OrphanFields" "reclaimed" (cast: (size_t) ((cast: (@byte) @(one\reclaimed)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_32:
++        of_34:
+             one :@TransferFields (cast: (@TransferFields) Memory\count_size\allocate(1U sizeof(TransferFields)))
+             if: one = 0
+                 return: 1
+@@ -647,13 +624,11 @@ SljitPlaces:
+             wrong += asked\differs(lowered "TransferFields" "error" (cast: (size_t) ((cast: (@byte) @(one\error)) - base)))
+             wrong += asked\differs(lowered "TransferFields" "external" (cast: (size_t) ((cast: (@byte) @(one\external)) - base)))
+             wrong += asked\differs(lowered "TransferFields" "materialize" (cast: (size_t) ((cast: (@byte) @(one\materialize)) - base)))
+-            wrong += asked\differs(lowered "TransferFields" "lexical" (cast: (size_t) ((cast: (@byte) @(one\lexical)) - base)))
+-            wrong += asked\differs(lowered "TransferFields" "keeps" (cast: (size_t) ((cast: (@byte) @(one\keeps)) - base)))
+             wrong += asked\differs(lowered "TransferFields" "map" (cast: (size_t) ((cast: (@byte) @(one\map)) - base)))
+             wrong += asked\differs(lowered "TransferFields" "places" (cast: (size_t) ((cast: (@byte) @(one\places)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_33:
++        of_35:
+             one :@TransferPairFields (cast: (@TransferPairFields) Memory\count_size\allocate(1U sizeof(TransferPairFields)))
+             if: one = 0
+                 return: 1
+@@ -666,7 +641,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "TransferPairFields" "linked" (cast: (size_t) ((cast: (@byte) @(one\linked)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_34:
++        of_36:
+             one :@NativeEntryFields (cast: (@NativeEntryFields) Memory\count_size\allocate(1U sizeof(NativeEntryFields)))
+             if: one = 0
+                 return: 1
+@@ -675,7 +650,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "NativeEntryFields" "body" (cast: (size_t) ((cast: (@byte) @(one\body)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_35:
++        of_37:
+             one :@MessageFields (cast: (@MessageFields) Memory\count_size\allocate(1U sizeof(MessageFields)))
+             if: one = 0
+                 return: 1
+@@ -687,7 +662,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "MessageFields" "graph" (cast: (size_t) ((cast: (@byte) @(one\graph)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_36:
++        of_38:
+             one :@ThreadFields (cast: (@ThreadFields) Memory\count_size\allocate(1U sizeof(ThreadFields)))
+             if: one = 0
+                 return: 1
+@@ -715,25 +690,15 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ThreadFields" "result" (cast: (size_t) ((cast: (@byte) @(one\result)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "manager" (cast: (size_t) ((cast: (@byte) @(one\manager)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "requests" (cast: (size_t) ((cast: (@byte) @(one\requests)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "control" (cast: (size_t) ((cast: (@byte) @(one\control)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "activations" (cast: (size_t) ((cast: (@byte) @(one\activations)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "stands" (cast: (size_t) ((cast: (@byte) @(one\stands)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "asked" (cast: (size_t) ((cast: (@byte) @(one\asked)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "marked" (cast: (size_t) ((cast: (@byte) @(one\marked)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "entered_from" (cast: (size_t) ((cast: (@byte) @(one\entered_from)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "landing" (cast: (size_t) ((cast: (@byte) @(one\landing)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "catching" (cast: (size_t) ((cast: (@byte) @(one\catching)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "raised" (cast: (size_t) ((cast: (@byte) @(one\raised)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "leap_words" (cast: (size_t) ((cast: (@byte) @(one\leap_words)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "leap_aborts" (cast: (size_t) ((cast: (@byte) @(one\leap_aborts)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "leap_stop" (cast: (size_t) ((cast: (@byte) @(one\leap_stop)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "held_guard" (cast: (size_t) ((cast: (@byte) @(one\held_guard)) - base)))
+-            wrong += asked\differs(lowered "ThreadFields" "owners" (cast: (size_t) ((cast: (@byte) @(one\owners)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "launch" (cast: (size_t) ((cast: (@byte) @(one\launch)) - base)))
+             wrong += asked\differs(lowered "ThreadFields" "callback_packet" (cast: (size_t) ((cast: (@byte) @(one\callback_packet)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_37:
++        of_39:
+             one :@KernelCRow (cast: (@KernelCRow) Memory\count_size\allocate(1U sizeof(KernelCRow)))
+             if: one = 0
+                 return: 1
+@@ -744,7 +709,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelCRow" "thunk" (cast: (size_t) ((cast: (@byte) @(one\thunk)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_38:
++        of_40:
+             one :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+             if: one = 0
+                 return: 1
+@@ -757,7 +722,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "KernelNativeRow" "address" (cast: (size_t) ((cast: (@byte) @(one\address)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_39:
++        of_41:
+             one :@ScheduleFields (cast: (@ScheduleFields) Memory\count_size\allocate(1U sizeof(ScheduleFields)))
+             if: one = 0
+                 return: 1
+@@ -767,7 +732,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ScheduleFields" "arena" (cast: (size_t) ((cast: (@byte) @(one\arena)) - base)))
+             wrong += asked\differs(lowered "ScheduleFields" "started" (cast: (size_t) ((cast: (@byte) @(one\started)) - base)))
+             wrong += asked\differs(lowered "ScheduleFields" "limit" (cast: (size_t) ((cast: (@byte) @(one\limit)) - base)))
+-            wrong += asked\differs(lowered "ScheduleFields" "period" (cast: (size_t) ((cast: (@byte) @(one\period)) - base)))
+             wrong += asked\differs(lowered "ScheduleFields" "state" (cast: (size_t) ((cast: (@byte) @(one\state)) - base)))
+             wrong += asked\differs(lowered "ScheduleFields" "lane" (cast: (size_t) ((cast: (@byte) @(one\lane)) - base)))
+             wrong += asked\differs(lowered "ScheduleFields" "body" (cast: (size_t) ((cast: (@byte) @(one\body)) - base)))
+@@ -776,7 +740,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ScheduleFields" "donor" (cast: (size_t) ((cast: (@byte) @(one\donor)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_40:
++        of_42:
+             one :@ManagerFields (cast: (@ManagerFields) Memory\count_size\allocate(1U sizeof(ManagerFields)))
+             if: one = 0
+                 return: 1
+@@ -786,7 +750,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ManagerFields" "cursor" (cast: (size_t) ((cast: (@byte) @(one\cursor)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_41:
++        of_43:
+             one :@PostFields (cast: (@PostFields) Memory\count_size\allocate(1U sizeof(PostFields)))
+             if: one = 0
+                 return: 1
+@@ -810,7 +774,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PostFields" "bell" (cast: (size_t) ((cast: (@byte) @(one\bell)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_42:
++        of_44:
+             one :@PostInboxSlotFields (cast: (@PostInboxSlotFields) Memory\count_size\allocate(1U sizeof(PostInboxSlotFields)))
+             if: one = 0
+                 return: 1
+@@ -820,7 +784,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PostInboxSlotFields" "source_arena" (cast: (size_t) ((cast: (@byte) @(one\source_arena)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_43:
++        of_45:
+             one :@PostLinkFields (cast: (@PostLinkFields) Memory\count_size\allocate(1U sizeof(PostLinkFields)))
+             if: one = 0
+                 return: 1
+@@ -830,7 +794,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PostLinkFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_44:
++        of_46:
+             one :@PostCursorFields (cast: (@PostCursorFields) Memory\count_size\allocate(1U sizeof(PostCursorFields)))
+             if: one = 0
+                 return: 1
+@@ -843,7 +807,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PostCursorFields" "open" (cast: (size_t) ((cast: (@byte) @(one\open)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_45:
++        of_47:
+             one :@ServiceFields (cast: (@ServiceFields) Memory\count_size\allocate(1U sizeof(ServiceFields)))
+             if: one = 0
+                 return: 1
+@@ -853,7 +817,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ServiceFields" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_46:
++        of_48:
+             one :@ServiceEntryFields (cast: (@ServiceEntryFields) Memory\count_size\allocate(1U sizeof(ServiceEntryFields)))
+             if: one = 0
+                 return: 1
+@@ -870,7 +834,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ServiceEntryFields" "overdue" (cast: (size_t) ((cast: (@byte) @(one\overdue)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_47:
++        of_49:
+             one :@DeliverServiceFields (cast: (@DeliverServiceFields) Memory\count_size\allocate(1U sizeof(DeliverServiceFields)))
+             if: one = 0
+                 return: 1
+@@ -880,7 +844,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "DeliverServiceFields" "registry" (cast: (size_t) ((cast: (@byte) @(one\registry)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_48:
++        of_50:
+             one :@CheckpointFields (cast: (@CheckpointFields) Memory\count_size\allocate(1U sizeof(CheckpointFields)))
+             if: one = 0
+                 return: 1
+@@ -900,19 +864,9 @@ SljitPlaces:
+             wrong += asked\differs(lowered "CheckpointFields" "thread" (cast: (size_t) ((cast: (@byte) @(one\thread)) - base)))
+             wrong += asked\differs(lowered "CheckpointFields" "execution_roots" (cast: (size_t) ((cast: (@byte) @(one\execution_roots)) - base)))
+             wrong += asked\differs(lowered "CheckpointFields" "opened" (cast: (size_t) ((cast: (@byte) @(one\opened)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "names_rows" (cast: (size_t) ((cast: (@byte) @(one\names_rows)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "spellings" (cast: (size_t) ((cast: (@byte) @(one\spellings)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "spellings_rows" (cast: (size_t) ((cast: (@byte) @(one\spellings_rows)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "names_count" (cast: (size_t) ((cast: (@byte) @(one\names_count)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "spellings_count" (cast: (size_t) ((cast: (@byte) @(one\spellings_count)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "journal_mark" (cast: (size_t) ((cast: (@byte) @(one\journal_mark)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "native_rows" (cast: (size_t) ((cast: (@byte) @(one\native_rows)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "reserves_rows" (cast: (size_t) ((cast: (@byte) @(one\reserves_rows)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "native_count" (cast: (size_t) ((cast: (@byte) @(one\native_count)) - base)))
+-            wrong += asked\differs(lowered "CheckpointFields" "reserves_count" (cast: (size_t) ((cast: (@byte) @(one\reserves_count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_49:
++        of_51:
+             one :@CollectionFields (cast: (@CollectionFields) Memory\count_size\allocate(1U sizeof(CollectionFields)))
+             if: one = 0
+                 return: 1
+@@ -928,7 +882,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "CollectionFields" "eternal" (cast: (size_t) ((cast: (@byte) @(one\eternal)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_50:
++        of_52:
+             one :@RunningWorkFields (cast: (@RunningWorkFields) Memory\count_size\allocate(1U sizeof(RunningWorkFields)))
+             if: one = 0
+                 return: 1
+@@ -943,7 +897,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "RunningWorkFields" "status" (cast: (size_t) ((cast: (@byte) @(one\status)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_51:
++        of_53:
+             one :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) Memory\count_size\allocate(1U sizeof(ProcessDeadlineFields)))
+             if: one = 0
+                 return: 1
+@@ -956,7 +910,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ProcessDeadlineFields" "armed" (cast: (size_t) ((cast: (@byte) @(one\armed)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_52:
++        of_54:
+             one :@CallbackFields (cast: (@CallbackFields) Memory\count_size\allocate(1U sizeof(CallbackFields)))
+             if: one = 0
+                 return: 1
+@@ -972,7 +926,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "CallbackFields" "home" (cast: (size_t) ((cast: (@byte) @(one\home)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_53:
++        of_55:
+             one :@RetentionVisitFields (cast: (@RetentionVisitFields) Memory\count_size\allocate(1U sizeof(RetentionVisitFields)))
+             if: one = 0
+                 return: 1
+@@ -983,7 +937,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "RetentionVisitFields" "bytes" (cast: (size_t) ((cast: (@byte) @(one\bytes)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_54:
++        of_56:
+             one :@ReparentFields (cast: (@ReparentFields) Memory\count_size\allocate(1U sizeof(ReparentFields)))
+             if: one = 0
+                 return: 1
+@@ -1000,7 +954,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReparentFields" "external" (cast: (size_t) ((cast: (@byte) @(one\external)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_55:
++        of_57:
+             one :@ReparentBranchFields (cast: (@ReparentBranchFields) Memory\count_size\allocate(1U sizeof(ReparentBranchFields)))
+             if: one = 0
+                 return: 1
+@@ -1010,7 +964,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReparentBranchFields" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_56:
++        of_58:
+             one :@ReparentEdgeFields (cast: (@ReparentEdgeFields) Memory\count_size\allocate(1U sizeof(ReparentEdgeFields)))
+             if: one = 0
+                 return: 1
+@@ -1022,7 +976,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ReparentEdgeFields" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_57:
++        of_59:
+             one :@ExecutorEnvelopeFields (cast: (@ExecutorEnvelopeFields) Memory\count_size\allocate(1U sizeof(ExecutorEnvelopeFields)))
+             if: one = 0
+                 return: 1
+@@ -1032,7 +986,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExecutorEnvelopeFields" "payload" (cast: (size_t) ((cast: (@byte) @(one\payload)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_58:
++        of_60:
+             one :@SysDiagnosticFields (cast: (@SysDiagnosticFields) Memory\count_size\allocate(1U sizeof(SysDiagnosticFields)))
+             if: one = 0
+                 return: 1
+@@ -1041,10 +995,9 @@ SljitPlaces:
+             wrong += asked\differs(lowered "SysDiagnosticFields" "rule" (cast: (size_t) ((cast: (@byte) @(one\rule)) - base)))
+             wrong += asked\differs(lowered "SysDiagnosticFields" "node" (cast: (size_t) ((cast: (@byte) @(one\node)) - base)))
+             wrong += asked\differs(lowered "SysDiagnosticFields" "fault" (cast: (size_t) ((cast: (@byte) @(one\fault)) - base)))
+-            wrong += asked\differs(lowered "SysDiagnosticFields" "missing" (cast: (size_t) ((cast: (@byte) @(one\missing)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_59:
++        of_61:
+             one :@SysTranslateFields (cast: (@SysTranslateFields) Memory\count_size\allocate(1U sizeof(SysTranslateFields)))
+             if: one = 0
+                 return: 1
+@@ -1054,7 +1007,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "SysTranslateFields" "errors" (cast: (size_t) ((cast: (@byte) @(one\errors)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_60:
++        of_62:
+             one :@SysCompileFields (cast: (@SysCompileFields) Memory\count_size\allocate(1U sizeof(SysCompileFields)))
+             if: one = 0
+                 return: 1
+@@ -1069,7 +1022,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "SysCompileFields" "own" (cast: (size_t) ((cast: (@byte) @(one\own)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_61:
++        of_63:
+             one :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) Memory\count_size\allocate(1U sizeof(ExecutorSettingsFields)))
+             if: one = 0
+                 return: 1
+@@ -1077,23 +1030,9 @@ SljitPlaces:
+             wrong :int asked\differs(lowered "ExecutorSettingsFields" 0 sizeof(ExecutorSettingsFields))
+             wrong += asked\differs(lowered "ExecutorSettingsFields" "mainArgs" (cast: (size_t) ((cast: (@byte) @(one\mainArgs)) - base)))
+             wrong += asked\differs(lowered "ExecutorSettingsFields" "environment" (cast: (size_t) ((cast: (@byte) @(one\environment)) - base)))
+-            wrong += asked\differs(lowered "ExecutorSettingsFields" "text" (cast: (size_t) ((cast: (@byte) @(one\text)) - base)))
+-            wrong += asked\differs(lowered "ExecutorSettingsFields" "parameters" (cast: (size_t) ((cast: (@byte) @(one\parameters)) - base)))
+-            wrong += asked\differs(lowered "ExecutorSettingsFields" "refused" (cast: (size_t) ((cast: (@byte) @(one\refused)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_62:
+-            one :@ExecutorRefusedFields (cast: (@ExecutorRefusedFields) Memory\count_size\allocate(1U sizeof(ExecutorRefusedFields)))
+-            if: one = 0
+-                return: 1
+-            base :@byte (cast: (@byte) one)
+-            wrong :int asked\differs(lowered "ExecutorRefusedFields" 0 sizeof(ExecutorRefusedFields))
+-            wrong += asked\differs(lowered "ExecutorRefusedFields" "line" (cast: (size_t) ((cast: (@byte) @(one\line)) - base)))
+-            wrong += asked\differs(lowered "ExecutorRefusedFields" "column" (cast: (size_t) ((cast: (@byte) @(one\column)) - base)))
+-            wrong += asked\differs(lowered "ExecutorRefusedFields" "words" (cast: (size_t) ((cast: (@byte) @(one\words)) - base)))
+-            Memory\address\free(one)
+-            return: wrong
+-        of_63:
++        of_64:
+             one :@ExecutorEnvironmentFields (cast: (@ExecutorEnvironmentFields) Memory\count_size\allocate(1U sizeof(ExecutorEnvironmentFields)))
+             if: one = 0
+                 return: 1
+@@ -1102,7 +1041,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExecutorEnvironmentFields" "workingDirectory" (cast: (size_t) ((cast: (@byte) @(one\workingDirectory)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_64:
++        of_65:
+             one :@ExecutorExitFields (cast: (@ExecutorExitFields) Memory\count_size\allocate(1U sizeof(ExecutorExitFields)))
+             if: one = 0
+                 return: 1
+@@ -1113,7 +1052,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExecutorExitFields" "standard_error" (cast: (size_t) ((cast: (@byte) @(one\standard_error)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_65:
++        of_66:
+             one :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+             if: one = 0
+                 return: 1
+@@ -1131,7 +1070,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PrinterState" "digits" (cast: (size_t) ((cast: (@byte) @(one\digits)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_66:
++        of_67:
+             one :@GraphWalkState (cast: (@GraphWalkState) Memory\count_size\allocate(1U sizeof(GraphWalkState)))
+             if: one = 0
+                 return: 1
+@@ -1158,7 +1097,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "GraphWalkState" "again" (cast: (size_t) ((cast: (@byte) @(one\again)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_67:
++        of_68:
+             one :@WriterForm (cast: (@WriterForm) Memory\count_size\allocate(1U sizeof(WriterForm)))
+             if: one = 0
+                 return: 1
+@@ -1177,13 +1116,12 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WriterForm" "depth" (cast: (size_t) ((cast: (@byte) @(one\depth)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_68:
++        of_69:
+             one :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
+             if: one = 0
+                 return: 1
+             base :@byte (cast: (@byte) one)
+             wrong :int asked\differs(lowered "WriterState" 0 sizeof(WriterState))
+-            wrong += asked\differs(lowered "WriterState" "of_root" (cast: (size_t) ((cast: (@byte) @(one\of_root)) - base)))
+             wrong += asked\differs(lowered "WriterState" "saved" (cast: (size_t) ((cast: (@byte) @(one\saved)) - base)))
+             wrong += asked\differs(lowered "WriterState" "chain" (cast: (size_t) ((cast: (@byte) @(one\chain)) - base)))
+             wrong += asked\differs(lowered "WriterState" "chain_room" (cast: (size_t) ((cast: (@byte) @(one\chain_room)) - base)))
+@@ -1196,7 +1134,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WriterState" "pending" (cast: (size_t) ((cast: (@byte) @(one\pending)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_69:
++        of_70:
+             one :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+             if: one = 0
+                 return: 1
+@@ -1209,7 +1147,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "AddressTableFields" "table_room" (cast: (size_t) ((cast: (@byte) @(one\table_room)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_70:
++        of_71:
+             one :@GraphPutState (cast: (@GraphPutState) Memory\count_size\allocate(1U sizeof(GraphPutState)))
+             if: one = 0
+                 return: 1
+@@ -1229,7 +1167,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "GraphPutState" "failed" (cast: (size_t) ((cast: (@byte) @(one\failed)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_71:
++        of_72:
+             one :@GraphToolState (cast: (@GraphToolState) Memory\count_size\allocate(1U sizeof(GraphToolState)))
+             if: one = 0
+                 return: 1
+@@ -1267,7 +1205,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "GraphToolState" "run" (cast: (size_t) ((cast: (@byte) @(one\run)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_72:
++        of_73:
+             one :@GraphToolPairs (cast: (@GraphToolPairs) Memory\count_size\allocate(1U sizeof(GraphToolPairs)))
+             if: one = 0
+                 return: 1
+@@ -1283,7 +1221,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "GraphToolPairs" "held_two" (cast: (size_t) ((cast: (@byte) @(one\held_two)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_73:
++        of_74:
+             one :@L1CUses (cast: (@L1CUses) Memory\count_size\allocate(1U sizeof(L1CUses)))
+             if: one = 0
+                 return: 1
+@@ -1292,7 +1230,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "L1CUses" "tls" (cast: (size_t) ((cast: (@byte) @(one\tls)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_74:
++        of_75:
+             one :@L1ExprJob (cast: (@L1ExprJob) Memory\count_size\allocate(1U sizeof(L1ExprJob)))
+             if: one = 0
+                 return: 1
+@@ -1309,7 +1247,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "L1ExprJob" "closer" (cast: (size_t) ((cast: (@byte) @(one\closer)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_75:
++        of_76:
+             one :@L1FnName (cast: (@L1FnName) Memory\count_size\allocate(1U sizeof(L1FnName)))
+             if: one = 0
+                 return: 1
+@@ -1322,7 +1260,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "L1FnName" "defined" (cast: (size_t) ((cast: (@byte) @(one\defined)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_76:
++        of_77:
+             one :@L1FnUnitFields (cast: (@L1FnUnitFields) Memory\count_size\allocate(1U sizeof(L1FnUnitFields)))
+             if: one = 0
+                 return: 1
+@@ -1336,7 +1274,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "L1FnUnitFields" "stack_room" (cast: (size_t) ((cast: (@byte) @(one\stack_room)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_77:
++        of_78:
+             one :@L1StmtFrame (cast: (@L1StmtFrame) Memory\count_size\allocate(1U sizeof(L1StmtFrame)))
+             if: one = 0
+                 return: 1
+@@ -1348,7 +1286,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "L1StmtFrame" "closes" (cast: (size_t) ((cast: (@byte) @(one\closes)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_78:
++        of_79:
+             one :@AdmissionAxis (cast: (@AdmissionAxis) Memory\count_size\allocate(1U sizeof(AdmissionAxis)))
+             if: one = 0
+                 return: 1
+@@ -1359,7 +1297,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "AdmissionAxis" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_79:
++        of_80:
+             one :@AdmissionRow (cast: (@AdmissionRow) Memory\count_size\allocate(1U sizeof(AdmissionRow)))
+             if: one = 0
+                 return: 1
+@@ -1370,7 +1308,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "AdmissionRow" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_80:
++        of_81:
+             one :@AdmissionWalk (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))
+             if: one = 0
+                 return: 1
+@@ -1385,7 +1323,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "AdmissionWalk" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_81:
++        of_82:
+             one :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(1U sizeof(BuilderStep)))
+             if: one = 0
+                 return: 1
+@@ -1397,7 +1335,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "BuilderStep" "declares" (cast: (size_t) ((cast: (@byte) @(one\declares)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_82:
++        of_83:
+             one :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+             if: one = 0
+                 return: 1
+@@ -1416,7 +1354,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "StaticValue" "cell_high" (cast: (size_t) ((cast: (@byte) @(one\cell_high)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_83:
++        of_84:
+             one :@InterpreterOuter (cast: (@InterpreterOuter) Memory\count_size\allocate(1U sizeof(InterpreterOuter)))
+             if: one = 0
+                 return: 1
+@@ -1428,7 +1366,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterOuter" "below" (cast: (size_t) ((cast: (@byte) @(one\below)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_84:
++        of_85:
+             one :@InterpreterHead (cast: (@InterpreterHead) Memory\count_size\allocate(1U sizeof(InterpreterHead)))
+             if: one = 0
+                 return: 1
+@@ -1448,10 +1386,9 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterHead" "print" (cast: (size_t) ((cast: (@byte) @(one\print)) - base)))
+             wrong += asked\differs(lowered "InterpreterHead" "named" (cast: (size_t) ((cast: (@byte) @(one\named)) - base)))
+             wrong += asked\differs(lowered "InterpreterHead" "age" (cast: (size_t) ((cast: (@byte) @(one\age)) - base)))
+-            wrong += asked\differs(lowered "InterpreterHead" "name_checked" (cast: (size_t) ((cast: (@byte) @(one\name_checked)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_85:
++        of_86:
+             one :@InitialPlace (cast: (@InitialPlace) Memory\count_size\allocate(1U sizeof(InitialPlace)))
+             if: one = 0
+                 return: 1
+@@ -1461,15 +1398,13 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InitialPlace" "outer" (cast: (size_t) ((cast: (@byte) @(one\outer)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_86:
++        of_87:
+             one :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+             if: one = 0
+                 return: 1
+             base :@byte (cast: (@byte) one)
+             wrong :int asked\differs(lowered "InterpreterState" 0 sizeof(InterpreterState))
+             wrong += asked\differs(lowered "InterpreterState" "lettered" (cast: (size_t) ((cast: (@byte) @(one\lettered)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "declaring" (cast: (size_t) ((cast: (@byte) @(one\declaring)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "cycled" (cast: (size_t) ((cast: (@byte) @(one\cycled)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "arena" (cast: (size_t) ((cast: (@byte) @(one\arena)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "stepped_to" (cast: (size_t) ((cast: (@byte) @(one\stepped_to)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "region_label" (cast: (size_t) ((cast: (@byte) @(one\region_label)) - base)))
+@@ -1478,7 +1413,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterState" "yield_at" (cast: (size_t) ((cast: (@byte) @(one\yield_at)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "seek_list" (cast: (size_t) ((cast: (@byte) @(one\seek_list)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "seek_at" (cast: (size_t) ((cast: (@byte) @(one\seek_at)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "tail_list" (cast: (size_t) ((cast: (@byte) @(one\tail_list)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "yield_checked" (cast: (size_t) ((cast: (@byte) @(one\yield_checked)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "library_rule" (cast: (size_t) ((cast: (@byte) @(one\library_rule)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "age" (cast: (size_t) ((cast: (@byte) @(one\age)) - base)))
+@@ -1491,12 +1425,10 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterState" "joining" (cast: (size_t) ((cast: (@byte) @(one\joining)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "declare_into" (cast: (size_t) ((cast: (@byte) @(one\declare_into)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "supplied" (cast: (size_t) ((cast: (@byte) @(one\supplied)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "root_statement" (cast: (size_t) ((cast: (@byte) @(one\root_statement)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "skip_to" (cast: (size_t) ((cast: (@byte) @(one\skip_to)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "system_end" (cast: (size_t) ((cast: (@byte) @(one\system_end)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "began" (cast: (size_t) ((cast: (@byte) @(one\began)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "within" (cast: (size_t) ((cast: (@byte) @(one\within)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "root_procedure" (cast: (size_t) ((cast: (@byte) @(one\root_procedure)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "linked" (cast: (size_t) ((cast: (@byte) @(one\linked)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "heads" (cast: (size_t) ((cast: (@byte) @(one\heads)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "outers" (cast: (size_t) ((cast: (@byte) @(one\outers)) - base)))
+@@ -1504,10 +1436,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterState" "head_room" (cast: (size_t) ((cast: (@byte) @(one\head_room)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "list" (cast: (size_t) ((cast: (@byte) @(one\list)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "frame" (cast: (size_t) ((cast: (@byte) @(one\frame)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "received_cells" (cast: (size_t) ((cast: (@byte) @(one\received_cells)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "received_into" (cast: (size_t) ((cast: (@byte) @(one\received_into)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "received_marks" (cast: (size_t) ((cast: (@byte) @(one\received_marks)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "received_count" (cast: (size_t) ((cast: (@byte) @(one\received_count)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "result" (cast: (size_t) ((cast: (@byte) @(one\result)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "rule" (cast: (size_t) ((cast: (@byte) @(one\rule)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "answer" (cast: (size_t) ((cast: (@byte) @(one\answer)) - base)))
+@@ -1517,29 +1445,23 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterState" "taken" (cast: (size_t) ((cast: (@byte) @(one\taken)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "margin" (cast: (size_t) ((cast: (@byte) @(one\margin)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "aimed_at" (cast: (size_t) ((cast: (@byte) @(one\aimed_at)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "entered_at" (cast: (size_t) ((cast: (@byte) @(one\entered_at)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "wanted" (cast: (size_t) ((cast: (@byte) @(one\wanted)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "path_base" (cast: (size_t) ((cast: (@byte) @(one\path_base)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "stored_into" (cast: (size_t) ((cast: (@byte) @(one\stored_into)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "bound_cells" (cast: (size_t) ((cast: (@byte) @(one\bound_cells)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "running_method" (cast: (size_t) ((cast: (@byte) @(one\running_method)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "material" (cast: (size_t) ((cast: (@byte) @(one\material)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "asked_calls" (cast: (size_t) ((cast: (@byte) @(one\asked_calls)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "asked_at" (cast: (size_t) ((cast: (@byte) @(one\asked_at)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "running_block" (cast: (size_t) ((cast: (@byte) @(one\running_block)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "import_block" (cast: (size_t) ((cast: (@byte) @(one\import_block)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "import_told" (cast: (size_t) ((cast: (@byte) @(one\import_told)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "names" (cast: (size_t) ((cast: (@byte) @(one\names)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "target" (cast: (size_t) ((cast: (@byte) @(one\target)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "aimed_type" (cast: (size_t) ((cast: (@byte) @(one\aimed_type)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "thrown" (cast: (size_t) ((cast: (@byte) @(one\thrown)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "failure_rule" (cast: (size_t) ((cast: (@byte) @(one\failure_rule)) - base)))
+-            wrong += asked\differs(lowered "InterpreterState" "holding" (cast: (size_t) ((cast: (@byte) @(one\holding)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "payload" (cast: (size_t) ((cast: (@byte) @(one\payload)) - base)))
+             wrong += asked\differs(lowered "InterpreterState" "payload_count" (cast: (size_t) ((cast: (@byte) @(one\payload_count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_87:
++        of_88:
+             one :@InterpreterFrame (cast: (@InterpreterFrame) Memory\count_size\allocate(1U sizeof(InterpreterFrame)))
+             if: one = 0
+                 return: 1
+@@ -1547,10 +1469,6 @@ SljitPlaces:
+             wrong :int asked\differs(lowered "InterpreterFrame" 0 sizeof(InterpreterFrame))
+             wrong += asked\differs(lowered "InterpreterFrame" "block" (cast: (size_t) ((cast: (@byte) @(one\block)) - base)))
+             wrong += asked\differs(lowered "InterpreterFrame" "supplied" (cast: (size_t) ((cast: (@byte) @(one\supplied)) - base)))
+-            wrong += asked\differs(lowered "InterpreterFrame" "method" (cast: (size_t) ((cast: (@byte) @(one\method)) - base)))
+-            wrong += asked\differs(lowered "InterpreterFrame" "at_list" (cast: (size_t) ((cast: (@byte) @(one\at_list)) - base)))
+-            wrong += asked\differs(lowered "InterpreterFrame" "at" (cast: (size_t) ((cast: (@byte) @(one\at)) - base)))
+-            wrong += asked\differs(lowered "InterpreterFrame" "number" (cast: (size_t) ((cast: (@byte) @(one\number)) - base)))
+             wrong += asked\differs(lowered "InterpreterFrame" "group" (cast: (size_t) ((cast: (@byte) @(one\group)) - base)))
+             wrong += asked\differs(lowered "InterpreterFrame" "places" (cast: (size_t) ((cast: (@byte) @(one\places)) - base)))
+             wrong += asked\differs(lowered "InterpreterFrame" "used" (cast: (size_t) ((cast: (@byte) @(one\used)) - base)))
+@@ -1572,7 +1490,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterFrame" "level" (cast: (size_t) ((cast: (@byte) @(one\level)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_88:
++        of_89:
+             one :@InterpreterLink (cast: (@InterpreterLink) Memory\count_size\allocate(1U sizeof(InterpreterLink)))
+             if: one = 0
+                 return: 1
+@@ -1584,7 +1502,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "InterpreterLink" "writable" (cast: (size_t) ((cast: (@byte) @(one\writable)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_89:
++        of_90:
+             one :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(1U sizeof(ExpressionSign)))
+             if: one = 0
+                 return: 1
+@@ -1598,7 +1516,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ExpressionSign" "kind" (cast: (size_t) ((cast: (@byte) @(one\kind)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_90:
++        of_91:
+             one :@OperationList (cast: (@OperationList) Memory\count_size\allocate(1U sizeof(OperationList)))
+             if: one = 0
+                 return: 1
+@@ -1642,7 +1560,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "OperationList" "linear" (cast: (size_t) ((cast: (@byte) @(one\linear)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_91:
++        of_92:
+             one :@WalkType (cast: (@WalkType) Memory\count_size\allocate(1U sizeof(WalkType)))
+             if: one = 0
+                 return: 1
+@@ -1664,7 +1582,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkType" "container" (cast: (size_t) ((cast: (@byte) @(one\container)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_92:
++        of_93:
+             one :@BuilderLevel (cast: (@BuilderLevel) Memory\count_size\allocate(1U sizeof(BuilderLevel)))
+             if: one = 0
+                 return: 1
+@@ -1689,7 +1607,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "BuilderLevel" "import_room" (cast: (size_t) ((cast: (@byte) @(one\import_room)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_93:
++        of_94:
+             one :@BuilderLevels (cast: (@BuilderLevels) Memory\count_size\allocate(1U sizeof(BuilderLevels)))
+             if: one = 0
+                 return: 1
+@@ -1705,7 +1623,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "BuilderLevels" "sources_used" (cast: (size_t) ((cast: (@byte) @(one\sources_used)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_94:
++        of_95:
+             one :@ScopeIndex (cast: (@ScopeIndex) Memory\count_size\allocate(1U sizeof(ScopeIndex)))
+             if: one = 0
+                 return: 1
+@@ -1728,7 +1646,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "ScopeIndex" "import_count" (cast: (size_t) ((cast: (@byte) @(one\import_count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_95:
++        of_96:
+             one :@PlaceEntry (cast: (@PlaceEntry) Memory\count_size\allocate(1U sizeof(PlaceEntry)))
+             if: one = 0
+                 return: 1
+@@ -1745,7 +1663,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PlaceEntry" "member_flag" (cast: (size_t) ((cast: (@byte) @(one\member_flag)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_96:
++        of_97:
+             one :@PlaceName (cast: (@PlaceName) Memory\count_size\allocate(1U sizeof(PlaceName)))
+             if: one = 0
+                 return: 1
+@@ -1765,7 +1683,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PlaceName" "flag_context" (cast: (size_t) ((cast: (@byte) @(one\flag_context)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_97:
++        of_98:
+             one :@PlaceList (cast: (@PlaceList) Memory\count_size\allocate(1U sizeof(PlaceList)))
+             if: one = 0
+                 return: 1
+@@ -1794,7 +1712,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "PlaceList" "import_count" (cast: (size_t) ((cast: (@byte) @(one\import_count)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_98:
++        of_99:
+             one :@NeedTable (cast: (@NeedTable) Memory\count_size\allocate(1U sizeof(NeedTable)))
+             if: one = 0
+                 return: 1
+@@ -1820,7 +1738,7 @@ SljitPlaces:
+             wrong += asked\differs(lowered "NeedTable" "overflow" (cast: (size_t) ((cast: (@byte) @(one\overflow)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_99:
++        of_100:
+             one :@CellAsked (cast: (@CellAsked) Memory\count_size\allocate(1U sizeof(CellAsked)))
+             if: one = 0
+                 return: 1
+@@ -1835,18 +1753,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "CellAsked" "head" (cast: (size_t) ((cast: (@byte) @(one\head)) - base)))
+             Memory\address\free(one)
+             return: wrong
+-        of_100:
+-            one :@OwnerPlace (cast: (@OwnerPlace) Memory\count_size\allocate(1U sizeof(OwnerPlace)))
+-            if: one = 0
+-                return: 1
+-            base :@byte (cast: (@byte) one)
+-            wrong :int asked\differs(lowered "OwnerPlace" 0 sizeof(OwnerPlace))
+-            wrong += asked\differs(lowered "OwnerPlace" "before" (cast: (size_t) ((cast: (@byte) @(one\before)) - base)))
+-            wrong += asked\differs(lowered "OwnerPlace" "owner" (cast: (size_t) ((cast: (@byte) @(one\owner)) - base)))
+-            wrong += asked\differs(lowered "OwnerPlace" "index" (cast: (size_t) ((cast: (@byte) @(one\index)) - base)))
+-            wrong += asked\differs(lowered "OwnerPlace" "place" (cast: (size_t) ((cast: (@byte) @(one\place)) - base)))
+-            Memory\address\free(one)
+-            return: wrong
+         of_101:
+             one :@NameHit (cast: (@NameHit) Memory\count_size\allocate(1U sizeof(NameHit)))
+             if: one = 0
+@@ -1908,7 +1814,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "FailureValues" "numbers" (cast: (size_t) ((cast: (@byte) @(one\numbers)) - base)))
+             wrong += asked\differs(lowered "FailureValues" "count" (cast: (size_t) ((cast: (@byte) @(one\count)) - base)))
+             wrong += asked\differs(lowered "FailureValues" "room" (cast: (size_t) ((cast: (@byte) @(one\room)) - base)))
+-            wrong += asked\differs(lowered "FailureValues" "texts" (cast: (size_t) ((cast: (@byte) @(one\texts)) - base)))
+             Memory\address\free(one)
+             return: wrong
+         of_106:
+@@ -2018,10 +1923,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "call_to" (cast: (size_t) ((cast: (@byte) @(one\call_to)) - base)))
+             wrong += asked\differs(lowered "WalkState" "call_count" (cast: (size_t) ((cast: (@byte) @(one\call_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "call_room" (cast: (size_t) ((cast: (@byte) @(one\call_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "enter_from" (cast: (size_t) ((cast: (@byte) @(one\enter_from)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "enter_to" (cast: (size_t) ((cast: (@byte) @(one\enter_to)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "enter_count" (cast: (size_t) ((cast: (@byte) @(one\enter_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "enter_room" (cast: (size_t) ((cast: (@byte) @(one\enter_room)) - base)))
+             wrong += asked\differs(lowered "WalkState" "tests_wanted" (cast: (size_t) ((cast: (@byte) @(one\tests_wanted)) - base)))
+             wrong += asked\differs(lowered "WalkState" "tests" (cast: (size_t) ((cast: (@byte) @(one\tests)) - base)))
+             wrong += asked\differs(lowered "WalkState" "test_count" (cast: (size_t) ((cast: (@byte) @(one\test_count)) - base)))
+@@ -2076,7 +1977,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "piece_calls" (cast: (size_t) ((cast: (@byte) @(one\piece_calls)) - base)))
+             wrong += asked\differs(lowered "WalkState" "called_field" (cast: (size_t) ((cast: (@byte) @(one\called_field)) - base)))
+             wrong += asked\differs(lowered "WalkState" "called_bare" (cast: (size_t) ((cast: (@byte) @(one\called_bare)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "called_from_within" (cast: (size_t) ((cast: (@byte) @(one\called_from_within)) - base)))
+             wrong += asked\differs(lowered "WalkState" "called_view" (cast: (size_t) ((cast: (@byte) @(one\called_view)) - base)))
+             wrong += asked\differs(lowered "WalkState" "view_frame" (cast: (size_t) ((cast: (@byte) @(one\view_frame)) - base)))
+             wrong += asked\differs(lowered "WalkState" "view_model" (cast: (size_t) ((cast: (@byte) @(one\view_model)) - base)))
+@@ -2252,7 +2152,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "unless_given" (cast: (size_t) ((cast: (@byte) @(one\unless_given)) - base)))
+             wrong += asked\differs(lowered "WalkState" "held_elements" (cast: (size_t) ((cast: (@byte) @(one\held_elements)) - base)))
+             wrong += asked\differs(lowered "WalkState" "type_asked" (cast: (size_t) ((cast: (@byte) @(one\type_asked)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "views_seen" (cast: (size_t) ((cast: (@byte) @(one\views_seen)) - base)))
+             wrong += asked\differs(lowered "WalkState" "reads_ring" (cast: (size_t) ((cast: (@byte) @(one\reads_ring)) - base)))
+             wrong += asked\differs(lowered "WalkState" "reads_depth" (cast: (size_t) ((cast: (@byte) @(one\reads_depth)) - base)))
+             wrong += asked\differs(lowered "WalkState" "reads_owner" (cast: (size_t) ((cast: (@byte) @(one\reads_owner)) - base)))
+@@ -2282,11 +2181,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "fault_callee" (cast: (size_t) ((cast: (@byte) @(one\fault_callee)) - base)))
+             wrong += asked\differs(lowered "WalkState" "fault_holder" (cast: (size_t) ((cast: (@byte) @(one\fault_holder)) - base)))
+             wrong += asked\differs(lowered "WalkState" "fault_answer" (cast: (size_t) ((cast: (@byte) @(one\fault_answer)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "loop_marks" (cast: (size_t) ((cast: (@byte) @(one\loop_marks)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "loop_mark_methods" (cast: (size_t) ((cast: (@byte) @(one\loop_mark_methods)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "loop_mark_count" (cast: (size_t) ((cast: (@byte) @(one\loop_mark_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "loop_mark_room" (cast: (size_t) ((cast: (@byte) @(one\loop_mark_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "carried_text" (cast: (size_t) ((cast: (@byte) @(one\carried_text)) - base)))
+             wrong += asked\differs(lowered "WalkState" "fault_serial" (cast: (size_t) ((cast: (@byte) @(one\fault_serial)) - base)))
+             wrong += asked\differs(lowered "WalkState" "fault_visits" (cast: (size_t) ((cast: (@byte) @(one\fault_visits)) - base)))
+             wrong += asked\differs(lowered "WalkState" "read_names" (cast: (size_t) ((cast: (@byte) @(one\read_names)) - base)))
+@@ -2297,20 +2191,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "sought_answers" (cast: (size_t) ((cast: (@byte) @(one\sought_answers)) - base)))
+             wrong += asked\differs(lowered "WalkState" "sought_count" (cast: (size_t) ((cast: (@byte) @(one\sought_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "sought_room" (cast: (size_t) ((cast: (@byte) @(one\sought_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "system_top" (cast: (size_t) ((cast: (@byte) @(one\system_top)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "system_end_at" (cast: (size_t) ((cast: (@byte) @(one\system_end_at)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "system_at" (cast: (size_t) ((cast: (@byte) @(one\system_at)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "system_is" (cast: (size_t) ((cast: (@byte) @(one\system_is)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "declared_rows" (cast: (size_t) ((cast: (@byte) @(one\declared_rows)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "declared_top" (cast: (size_t) ((cast: (@byte) @(one\declared_top)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "declared_count" (cast: (size_t) ((cast: (@byte) @(one\declared_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "declared_full" (cast: (size_t) ((cast: (@byte) @(one\declared_full)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "level_rows" (cast: (size_t) ((cast: (@byte) @(one\level_rows)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "level_top" (cast: (size_t) ((cast: (@byte) @(one\level_top)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "level_count" (cast: (size_t) ((cast: (@byte) @(one\level_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "level_full" (cast: (size_t) ((cast: (@byte) @(one\level_full)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "declared_at_binds" (cast: (size_t) ((cast: (@byte) @(one\declared_at_binds)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "level_at_binds" (cast: (size_t) ((cast: (@byte) @(one\level_at_binds)) - base)))
+             wrong += asked\differs(lowered "WalkState" "values_groups" (cast: (size_t) ((cast: (@byte) @(one\values_groups)) - base)))
+             wrong += asked\differs(lowered "WalkState" "values_targets" (cast: (size_t) ((cast: (@byte) @(one\values_targets)) - base)))
+             wrong += asked\differs(lowered "WalkState" "values_kept" (cast: (size_t) ((cast: (@byte) @(one\values_kept)) - base)))
+@@ -2323,22 +2203,6 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "fault_inner" (cast: (size_t) ((cast: (@byte) @(one\fault_inner)) - base)))
+             wrong += asked\differs(lowered "WalkState" "guard_callee" (cast: (size_t) ((cast: (@byte) @(one\guard_callee)) - base)))
+             wrong += asked\differs(lowered "WalkState" "fault_guarded" (cast: (size_t) ((cast: (@byte) @(one\fault_guarded)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "record_lines" (cast: (size_t) ((cast: (@byte) @(one\record_lines)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "record_making" (cast: (size_t) ((cast: (@byte) @(one\record_making)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owned" (cast: (size_t) ((cast: (@byte) @(one\owned)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owned_count" (cast: (size_t) ((cast: (@byte) @(one\owned_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owned_room" (cast: (size_t) ((cast: (@byte) @(one\owned_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owned_callee" (cast: (size_t) ((cast: (@byte) @(one\owned_callee)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owned_making" (cast: (size_t) ((cast: (@byte) @(one\owned_making)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "owner_found" (cast: (size_t) ((cast: (@byte) @(one\owner_found)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "directs" (cast: (size_t) ((cast: (@byte) @(one\directs)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "direct_count" (cast: (size_t) ((cast: (@byte) @(one\direct_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "direct_room" (cast: (size_t) ((cast: (@byte) @(one\direct_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "direct_making" (cast: (size_t) ((cast: (@byte) @(one\direct_making)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "referred" (cast: (size_t) ((cast: (@byte) @(one\referred)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "referred_count" (cast: (size_t) ((cast: (@byte) @(one\referred_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "referred_room" (cast: (size_t) ((cast: (@byte) @(one\referred_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "referred_built" (cast: (size_t) ((cast: (@byte) @(one\referred_built)) - base)))
+             wrong += asked\differs(lowered "WalkState" "guarded" (cast: (size_t) ((cast: (@byte) @(one\guarded)) - base)))
+             wrong += asked\differs(lowered "WalkState" "guarded_count" (cast: (size_t) ((cast: (@byte) @(one\guarded_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "guarded_room" (cast: (size_t) ((cast: (@byte) @(one\guarded_room)) - base)))
+@@ -2347,23 +2211,8 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "held_count" (cast: (size_t) ((cast: (@byte) @(one\held_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "held_room" (cast: (size_t) ((cast: (@byte) @(one\held_room)) - base)))
+             wrong += asked\differs(lowered "WalkState" "held_serial" (cast: (size_t) ((cast: (@byte) @(one\held_serial)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "stepped_over" (cast: (size_t) ((cast: (@byte) @(one\stepped_over)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "lift_method" (cast: (size_t) ((cast: (@byte) @(one\lift_method)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "lift_scope" (cast: (size_t) ((cast: (@byte) @(one\lift_scope)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "lift_used" (cast: (size_t) ((cast: (@byte) @(one\lift_used)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "lift_repeats" (cast: (size_t) ((cast: (@byte) @(one\lift_repeats)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "unfold_from" (cast: (size_t) ((cast: (@byte) @(one\unfold_from)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "unfold_to" (cast: (size_t) ((cast: (@byte) @(one\unfold_to)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "unfold_count" (cast: (size_t) ((cast: (@byte) @(one\unfold_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "unfold_room" (cast: (size_t) ((cast: (@byte) @(one\unfold_room)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "depth_from" (cast: (size_t) ((cast: (@byte) @(one\depth_from)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "depth_to" (cast: (size_t) ((cast: (@byte) @(one\depth_to)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "depth_count" (cast: (size_t) ((cast: (@byte) @(one\depth_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "depth_room" (cast: (size_t) ((cast: (@byte) @(one\depth_room)) - base)))
+             wrong += asked\differs(lowered "WalkState" "absorbing" (cast: (size_t) ((cast: (@byte) @(one\absorbing)) - base)))
+             wrong += asked\differs(lowered "WalkState" "quoted" (cast: (size_t) ((cast: (@byte) @(one\quoted)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "index_base" (cast: (size_t) ((cast: (@byte) @(one\index_base)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "branch_into" (cast: (size_t) ((cast: (@byte) @(one\branch_into)) - base)))
+             wrong += asked\differs(lowered "WalkState" "literal_text" (cast: (size_t) ((cast: (@byte) @(one\literal_text)) - base)))
+             wrong += asked\differs(lowered "WalkState" "literal_indent" (cast: (size_t) ((cast: (@byte) @(one\literal_indent)) - base)))
+             wrong += asked\differs(lowered "WalkState" "want_required" (cast: (size_t) ((cast: (@byte) @(one\want_required)) - base)))
+@@ -2386,44 +2235,24 @@ SljitPlaces:
+             wrong += asked\differs(lowered "WalkState" "heads" (cast: (size_t) ((cast: (@byte) @(one\heads)) - base)))
+             wrong += asked\differs(lowered "WalkState" "heads_serial" (cast: (size_t) ((cast: (@byte) @(one\heads_serial)) - base)))
+             wrong += asked\differs(lowered "WalkState" "array_serial" (cast: (size_t) ((cast: (@byte) @(one\array_serial)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_count" (cast: (size_t) ((cast: (@byte) @(one\fin_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_lists" (cast: (size_t) ((cast: (@byte) @(one\fin_lists)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_actions" (cast: (size_t) ((cast: (@byte) @(one\fin_actions)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_texts" (cast: (size_t) ((cast: (@byte) @(one\fin_texts)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_plain" (cast: (size_t) ((cast: (@byte) @(one\fin_plain)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_returns" (cast: (size_t) ((cast: (@byte) @(one\fin_returns)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "fin_release" (cast: (size_t) ((cast: (@byte) @(one\fin_release)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "done_list" (cast: (size_t) ((cast: (@byte) @(one\done_list)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "done_after" (cast: (size_t) ((cast: (@byte) @(one\done_after)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_holders" (cast: (size_t) ((cast: (@byte) @(one\stated_holders)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_types" (cast: (size_t) ((cast: (@byte) @(one\stated_types)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_count" (cast: (size_t) ((cast: (@byte) @(one\stated_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_room" (cast: (size_t) ((cast: (@byte) @(one\stated_room)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_serial" (cast: (size_t) ((cast: (@byte) @(one\stated_serial)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_steps" (cast: (size_t) ((cast: (@byte) @(one\stated_steps)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "dispatched" (cast: (size_t) ((cast: (@byte) @(one\dispatched)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "put_serial" (cast: (size_t) ((cast: (@byte) @(one\put_serial)) - base)))
+             wrong += asked\differs(lowered "WalkState" "stated_beside" (cast: (size_t) ((cast: (@byte) @(one\stated_beside)) - base)))
+             wrong += asked\differs(lowered "WalkState" "entry_through" (cast: (size_t) ((cast: (@byte) @(one\entry_through)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "told_depth" (cast: (size_t) ((cast: (@byte) @(one\told_depth)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "bare_stop" (cast: (size_t) ((cast: (@byte) @(one\bare_stop)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "bare_lexical" (cast: (size_t) ((cast: (@byte) @(one\bare_lexical)) - base)))
+             wrong += asked\differs(lowered "WalkState" "named_kept" (cast: (size_t) ((cast: (@byte) @(one\named_kept)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_slot" (cast: (size_t) ((cast: (@byte) @(one\still_slot)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_names" (cast: (size_t) ((cast: (@byte) @(one\still_names)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "carried_rows" (cast: (size_t) ((cast: (@byte) @(one\carried_rows)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "carried_count" (cast: (size_t) ((cast: (@byte) @(one\carried_count)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "carried_cuts" (cast: (size_t) ((cast: (@byte) @(one\carried_cuts)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_count" (cast: (size_t) ((cast: (@byte) @(one\still_count)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_room" (cast: (size_t) ((cast: (@byte) @(one\still_room)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_from" (cast: (size_t) ((cast: (@byte) @(one\still_from)) - base)))
+             wrong += asked\differs(lowered "WalkState" "still_serial" (cast: (size_t) ((cast: (@byte) @(one\still_serial)) - base)))
+             wrong += asked\differs(lowered "WalkState" "ret_word" (cast: (size_t) ((cast: (@byte) @(one\ret_word)) - base)))
+             wrong += asked\differs(lowered "WalkState" "ret_done" (cast: (size_t) ((cast: (@byte) @(one\ret_done)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "ret_block" (cast: (size_t) ((cast: (@byte) @(one\ret_block)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "root_rv" (cast: (size_t) ((cast: (@byte) @(one\root_rv)) - base)))
+             wrong += asked\differs(lowered "WalkState" "call_at" (cast: (size_t) ((cast: (@byte) @(one\call_at)) - base)))
+-            wrong += asked\differs(lowered "WalkState" "ret_value_at" (cast: (size_t) ((cast: (@byte) @(one\ret_value_at)) - base)))
+             wrong += asked\differs(lowered "WalkState" "form_name" (cast: (size_t) ((cast: (@byte) @(one\form_name)) - base)))
+             wrong += asked\differs(lowered "WalkState" "form_group" (cast: (size_t) ((cast: (@byte) @(one\form_group)) - base)))
+             wrong += asked\differs(lowered "WalkState" "form_slot" (cast: (size_t) ((cast: (@byte) @(one\form_slot)) - base)))
+@@ -2467,7 +2296,7 @@ SljitPlaces:
+     return: int
+     run:
+         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-        source :@char "Probe:\n    import: @layout\n    all:\n        return: int\n        spelled:\n            r0 :@KernelLmx 0\n            r1 :@LmxDecimal 0\n            r2 :@LmxReal 0\n            r3 :@KernelTypeFields 0\n            r4 :@KernelRootFields 0\n            r5 :@KernelLinkFields 0\n            r6 :@KernelIndexedAssociationFields 0\n            r7 :@KernelConversionFields 0\n            r8 :@KernelCommonFields 0\n            r9 :@P0Document 0\n            r10 :@ReadState 0\n            r11 :@ReadList 0\n            r12 :@DoorDocument 0\n            r13 :@DoorInput 0\n            r14 :@ExchangeWait 0\n            r15 :@ExchangeLeaving 0\n            r16 :@PostParts 0\n            r17 :@ExchangeAsk 0\n            r18 :@KernelChunk 0\n            r19 :@KernelOwned 0\n            r20 :@KernelArena 0\n            r21 :@KernelSeen 0\n            r22 :@KernelCellMemo 0\n            r23 :@KernelPages 0\n            r24 :@KernelSet 0\n            r25 :@KernelRelocation 0\n            r26 :@KernelTableJournal 0\n            r27 :@KernelTypeIndex 0\n            r28 :@KernelContext 0\n            r29 :@ExecutorFields 0\n            r30 :@ReservationFields 0\n            r31 :@OrphanFields 0\n            r32 :@TransferFields 0\n            r33 :@TransferPairFields 0\n            r34 :@NativeEntryFields 0\n            r35 :@MessageFields 0\n            r36 :@ThreadFields 0\n            r37 :@KernelCRow 0\n            r38 :@KernelNativeRow 0\n            r39 :@ScheduleFields 0\n            r40 :@ManagerFields 0\n            r41 :@PostFields 0\n            r42 :@PostInboxSlotFields 0\n            r43 :@PostLinkFields 0\n            r44 :@PostCursorFields 0\n            r45 :@ServiceFields 0\n            r46 :@ServiceEntryFields 0\n            r47 :@DeliverServiceFields 0\n            r48 :@CheckpointFields 0\n            r49 :@CollectionFields 0\n            r50 :@RunningWorkFields 0\n            r51 :@ProcessDeadlineFields 0\n            r52 :@CallbackFields 0\n            r53 :@RetentionVisitFields 0\n            r54 :@ReparentFields 0\n            r55 :@ReparentBranchFields 0\n            r56 :@ReparentEdgeFields 0\n            r57 :@ExecutorEnvelopeFields 0\n            r58 :@SysDiagnosticFields 0\n            r59 :@SysTranslateFields 0\n            r60 :@SysCompileFields 0\n            r61 :@ExecutorSettingsFields 0\n            r62 :@ExecutorRefusedFields 0\n            r63 :@ExecutorEnvironmentFields 0\n            r64 :@ExecutorExitFields 0\n            r65 :@PrinterState 0\n            r66 :@GraphWalkState 0\n            r67 :@WriterForm 0\n            r68 :@WriterState 0\n            r69 :@AddressTableFields 0\n            r70 :@GraphPutState 0\n            r71 :@GraphToolState 0\n            r72 :@GraphToolPairs 0\n            r73 :@L1CUses 0\n            r74 :@L1ExprJob 0\n            r75 :@L1FnName 0\n            r76 :@L1FnUnitFields 0\n            r77 :@L1StmtFrame 0\n            r78 :@AdmissionAxis 0\n            r79 :@AdmissionRow 0\n            r80 :@AdmissionWalk 0\n            r81 :@BuilderStep 0\n            r82 :@StaticValue 0\n            r83 :@InterpreterOuter 0\n            r84 :@InterpreterHead 0\n            r85 :@InitialPlace 0\n            r86 :@InterpreterState 0\n            r87 :@InterpreterFrame 0\n            r88 :@InterpreterLink 0\n            r89 :@ExpressionSign 0\n            r90 :@OperationList 0\n            r91 :@WalkType 0\n            r92 :@BuilderLevel 0\n            r93 :@BuilderLevels 0\n            r94 :@ScopeIndex 0\n            r95 :@PlaceEntry 0\n            r96 :@PlaceName 0\n            r97 :@PlaceList 0\n            r98 :@NeedTable 0\n            r99 :@CellAsked 0\n            r100 :@OwnerPlace 0\n            r101 :@NameHit 0\n            r102 :@FailureVisit 0\n            r103 :@PathVisit 0\n            r104 :@FailureList 0\n            r105 :@FailureValues 0\n            r106 :@HeadPlaces 0\n            r107 :@CallBinding 0\n            r108 :@OperationAnswer 0\n            r109 :@WalkState 0\n            r110 :@LowerText 0\n            return: 0\n    ---\nProbe\\all\\spelled()\n"
++        source :@char "Probe:\n    import: @layout\n    all:\n        return: int\n        spelled:\n            r0 :@KernelLmx 0\n            r1 :@LmxDecimal 0\n            r2 :@LmxReal 0\n            r3 :@KernelTypeFields 0\n            r4 :@KernelRootFields 0\n            r5 :@KernelLinkFields 0\n            r7 :@KernelIndexedAssociationFields 0\n            r8 :@KernelConversionFields 0\n            r9 :@KernelCommonFields 0\n            r11 :@P0Document 0\n            r12 :@ReadState 0\n            r13 :@ReadList 0\n            r14 :@DoorDocument 0\n            r15 :@DoorInput 0\n            r16 :@ExchangeWait 0\n            r17 :@ExchangeLeaving 0\n            r18 :@PostParts 0\n            r19 :@ExchangeAsk 0\n            r20 :@KernelChunk 0\n            r21 :@KernelOwned 0\n            r22 :@KernelArena 0\n            r23 :@KernelSeen 0\n            r24 :@KernelCellMemo 0\n            r25 :@KernelPages 0\n            r26 :@KernelSet 0\n            r27 :@KernelRelocation 0\n            r29 :@KernelTypeIndex 0\n            r30 :@KernelContext 0\n            r31 :@ExecutorFields 0\n            r32 :@ReservationFields 0\n            r33 :@OrphanFields 0\n            r34 :@TransferFields 0\n            r35 :@TransferPairFields 0\n            r36 :@NativeEntryFields 0\n            r37 :@MessageFields 0\n            r38 :@ThreadFields 0\n            r39 :@KernelCRow 0\n            r40 :@KernelNativeRow 0\n            r41 :@ScheduleFields 0\n            r42 :@ManagerFields 0\n            r43 :@PostFields 0\n            r44 :@PostInboxSlotFields 0\n            r45 :@PostLinkFields 0\n            r46 :@PostCursorFields 0\n            r47 :@ServiceFields 0\n            r48 :@ServiceEntryFields 0\n            r49 :@DeliverServiceFields 0\n            r50 :@CheckpointFields 0\n            r51 :@CollectionFields 0\n            r52 :@RunningWorkFields 0\n            r53 :@ProcessDeadlineFields 0\n            r54 :@CallbackFields 0\n            r55 :@RetentionVisitFields 0\n            r56 :@ReparentFields 0\n            r57 :@ReparentBranchFields 0\n            r58 :@ReparentEdgeFields 0\n            r59 :@ExecutorEnvelopeFields 0\n            r60 :@SysDiagnosticFields 0\n            r61 :@SysTranslateFields 0\n            r62 :@SysCompileFields 0\n            r63 :@ExecutorSettingsFields 0\n            r64 :@ExecutorEnvironmentFields 0\n            r65 :@ExecutorExitFields 0\n            r66 :@PrinterState 0\n            r67 :@GraphWalkState 0\n            r68 :@WriterForm 0\n            r69 :@WriterState 0\n            r70 :@AddressTableFields 0\n            r71 :@GraphPutState 0\n            r72 :@GraphToolState 0\n            r73 :@GraphToolPairs 0\n            r74 :@L1CUses 0\n            r75 :@L1ExprJob 0\n            r76 :@L1FnName 0\n            r77 :@L1FnUnitFields 0\n            r78 :@L1StmtFrame 0\n            r79 :@AdmissionAxis 0\n            r80 :@AdmissionRow 0\n            r81 :@AdmissionWalk 0\n            r82 :@BuilderStep 0\n            r83 :@StaticValue 0\n            r84 :@InterpreterOuter 0\n            r85 :@InterpreterHead 0\n            r86 :@InitialPlace 0\n            r87 :@InterpreterState 0\n            r88 :@InterpreterFrame 0\n            r89 :@InterpreterLink 0\n            r90 :@ExpressionSign 0\n            r91 :@OperationList 0\n            r92 :@WalkType 0\n            r93 :@BuilderLevel 0\n            r94 :@BuilderLevels 0\n            r95 :@ScopeIndex 0\n            r96 :@PlaceEntry 0\n            r97 :@PlaceName 0\n            r98 :@PlaceList 0\n            r99 :@NeedTable 0\n            r100 :@CellAsked 0\n            r101 :@NameHit 0\n            r102 :@FailureVisit 0\n            r103 :@PathVisit 0\n            r104 :@FailureList 0\n            r105 :@FailureValues 0\n            r106 :@HeadPlaces 0\n            r107 :@CallBinding 0\n            r108 :@OperationAnswer 0\n            r109 :@WalkState 0\n            r110 :@LowerText 0\n            return: 0\n    ---\nProbe\\all\\spelled()\n"
+         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+         graph :@KernelLmx sys.fromLmx(arena text)
+         if: graph = 0
+@@ -2488,11 +2317,9 @@ SljitPlaces:
+         wrong += records\of_3(lowered)
+         wrong += records\of_4(lowered)
+         wrong += records\of_5(lowered)
+-        wrong += records\of_6(lowered)
+         wrong += records\of_7(lowered)
+         wrong += records\of_8(lowered)
+         wrong += records\of_9(lowered)
+-        wrong += records\of_10(lowered)
+         wrong += records\of_11(lowered)
+         wrong += records\of_12(lowered)
+         wrong += records\of_13(lowered)
+@@ -2510,7 +2337,6 @@ SljitPlaces:
+         wrong += records\of_25(lowered)
+         wrong += records\of_26(lowered)
+         wrong += records\of_27(lowered)
+-        wrong += records\of_28(lowered)
+         wrong += records\of_29(lowered)
+         wrong += records\of_30(lowered)
+         wrong += records\of_31(lowered)
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 9dbe5b256e2f1aac6b8d32a70cf13332a5a6e24c..d07d1cb77e17e9c1f5c41f228bff5f2d369abafe 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3423,49 +3423,4 @@ array_pointer_compare_result_letter	../programs/array_pointer_compare_result_let
+ array_pointer_compare_arrays_stay	../programs/array_pointer_compare_arrays_stay.lm2	Probe\run	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured
+ array_pointer_compare_arrays_stay_letter	../programs/array_pointer_compare_arrays_stay_letter.lm2	-	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured (the interpreter, by a letter)
+ names_checkpoint	names_checkpoint.lm2	NamesCheckpoint\run	0	a table of names that grows inside a checkpoint: after the return the old names answer and the new ones are gone; after a kept one all answer
+-array_depth_assign_mul	../programs/array_depth_assign_mul.lm2	Probe\run	12	`p := a .(0)* b`
+-array_depth_assign_mul_letter	../programs/array_depth_assign_mul_letter.lm2	-	12	`p := a .(0)* b` (the interpreter, by a letter)
+-array_depth_assign_mul_axes	../programs/array_depth_assign_mul_axes.lm2	Probe\run	32	`p := a .(2)* b`
+-array_depth_assign_mul_axes_letter	../programs/array_depth_assign_mul_axes_letter.lm2	-	32	`p := a .(2)* b` (the interpreter, by a letter)
+-array_depth_assign_add	../programs/array_depth_assign_add.lm2	Probe\run	12	`p := a .(0)+ b`
+-array_depth_assign_add_letter	../programs/array_depth_assign_add_letter.lm2	-	12	`p := a .(0)+ b` (the interpreter, by a letter)
+-array_depth_assign_compare	../programs/array_depth_assign_compare.lm2	Probe\run	10	`p := a .(0)= b` into bool
+-array_depth_assign_compare_letter	../programs/array_depth_assign_compare_letter.lm2	-	10	`p := a .(0)= b` into bool (the interpreter, by a letter)
+-array_depth_assign_cells_whole	../programs/array_depth_assign_cells_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)* b` leaves cells whole
+-array_depth_assign_cells_whole_letter	../programs/array_depth_assign_cells_whole_letter.lm2	-	126	`p := a .(1)* b` leaves cells whole (the interpreter, by a letter)
+-array_depth_assign_no_depth	../programs/array_depth_assign_no_depth.lm2	Probe\run	12	`p := a * b`
+-array_depth_assign_no_depth_letter	../programs/array_depth_assign_no_depth_letter.lm2	-	12	`p := a * b` (the interpreter, by a letter)
+-array_depth_assign_product	../programs/array_depth_assign_product.lm2	Probe\run	22	`p := a [*] b`
+-array_depth_assign_product_letter	../programs/array_depth_assign_product_letter.lm2	-	22	`p := a [*] b` (the interpreter, by a letter)
+-array_depth_assign_grouped	../programs/array_depth_assign_grouped.lm2	Probe\run	refused:15 An operator applied to a whole Array is not written yet.	`p := (a * b)`
+-array_depth_assign_grouped_letter	../programs/array_depth_assign_grouped_letter.lm2	-	12	`p := (a * b)` (the interpreter, by a letter)
+-array_depth_assign_field	../programs/array_depth_assign_field.lm2	Probe\run	98	`p := Box\xs`
+-array_depth_assign_field_letter	../programs/array_depth_assign_field_letter.lm2	-	98	`p := Box\xs` (the interpreter, by a letter)
+-array_depth_assign_slice	../programs/array_depth_assign_slice.lm2	Probe\run	refused:15 A name that is not declared here is not written yet.	`p := a[0:2]`
+-array_depth_assign_slice_letter	../programs/array_depth_assign_slice_letter.lm2	-	56	`p := a[0:2]` (the interpreter, by a letter)
+-array_depth_assign_filled	../programs/array_depth_assign_filled.lm2	Probe\run	77	`p := 7` fills
+-array_depth_assign_filled_letter	../programs/array_depth_assign_filled_letter.lm2	-	77	`p := 7` fills (the interpreter, by a letter)
+-array_depth_assign_deref	../programs/array_depth_assign_deref.lm2	Probe\run	refused:15 A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.	`p := u@` of a pointer to an Array
+-array_depth_assign_deref_letter	../programs/array_depth_assign_deref_letter.lm2	-	34	`p := u@` of a pointer to an Array (the interpreter, by a letter)
+-array_depth_assign_field_depth	../programs/array_depth_assign_field_depth.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	into a field
+-array_depth_assign_field_depth_letter	../programs/array_depth_assign_field_depth_letter.lm2	-	126	into a field (the interpreter, by a letter)
+-array_depth_assign_field_plus	../programs/array_depth_assign_field_plus.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	`+` into a field
+-array_depth_assign_field_plus_letter	../programs/array_depth_assign_field_plus_letter.lm2	-	126	`+` into a field (the interpreter, by a letter)
+-array_depth_assign_input_depth	../programs/array_depth_assign_input_depth.lm2	Probe\run	12	into an input
+-array_depth_assign_input_depth_letter	../programs/array_depth_assign_input_depth_letter.lm2	-	12	into an input (the interpreter, by a letter)
+-array_depth_assign_input_plus	../programs/array_depth_assign_input_plus.lm2	Probe\run	8	`+` into an input
+-array_depth_assign_input_plus_letter	../programs/array_depth_assign_input_plus_letter.lm2	-	8	`+` into an input (the interpreter, by a letter)
+-array_depth_assign_plus	../programs/array_depth_assign_plus.lm2	Probe\run	8	`p := a + b`
+-array_depth_assign_plus_letter	../programs/array_depth_assign_plus_letter.lm2	-	8	`p := a + b` (the interpreter, by a letter)
+-array_depth_assign_add_whole	../programs/array_depth_assign_add_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)+ b` leaves cells whole
+-array_depth_assign_add_whole_letter	../programs/array_depth_assign_add_whole_letter.lm2	-	126	`p := a .(1)+ b` leaves cells whole (the interpreter, by a letter)
+-array_depth_assign_from_result	../programs/array_depth_assign_from_result.lm2	Probe\run	98	a pointer a method answers
+-array_depth_assign_from_result_letter	../programs/array_depth_assign_from_result_letter.lm2	-	98	a pointer a method answers (the interpreter, by a letter)
+-array_depth_assign_address	../programs/array_depth_assign_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	an address into an int Array
+-array_depth_assign_address_letter	../programs/array_depth_assign_address_letter.lm2	-	126	an address into an int Array (the interpreter, by a letter)
+-array_depth_assign_group_address	../programs/array_depth_assign_group_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`(p y) := (@x 1)`: an address into the elements by a group is refused by words
+-array_depth_assign_group_address_letter	../programs/array_depth_assign_group_address_letter.lm2	-	126	`(p y) := (@x 1)`: an address into the elements by a group is refused by words (the interpreter, by a letter)
+-array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Probe\run	78	`(p y) := (7 1)`: one value of a group fills the elements, 78
+-array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+-array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+-array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)
++env_letter	../programs/env_letter.lm2	-	0	the environment asked for a variable that is set and for one that is not (letter twin of the order of opus, 29 December)

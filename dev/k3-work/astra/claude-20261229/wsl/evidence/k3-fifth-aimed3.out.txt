@@ -1,0 +1,6 @@
+== aimed_late_translate_run: aimed_late_translate_run	REFUSED the tool's exit 11: the native rows and thunks of the unit are not written
+== aimed_late_translate_letter: aimed_late_translate_letter	FAIL exit 126, expected 1
+a call of a post was not made: a path that names no one value is not interpreted yet
+== aimed_late_translate_run_b: aimed_late_translate_run_b	REFUSED the tool's exit 11: the native rows and thunks of the unit are not written
+== aimed_late_translate_letter_b: aimed_late_translate_letter_b	FAIL exit 126, expected 1
+a call of a post was not made: a path that names no one value is not interpreted yet

@@ -1,0 +1,85 @@
+# prepare: program 6df99918f870920d (prepare program 6df99918f870920d kept (key 5ff8a06739b814f3, built by the given tool); table 0 s)
+book_118_letter	PASS
+book_118_run	PASS
+book_119_letter	PASS
+book_119_run	REFUSED the tool's exit 15: A name that is not declared here is not written yet. weight
+book_120_letter	FAIL exit 126, expected 76
+book_120_run	PASS
+book_121_letter	PASS
+book_121_run	REFUSED the tool's exit 15: A name that is not declared here is not written yet. weight
+book_122_letter	FAIL exit 126, expected 11
+book_122_run	REFUSED the tool's exit 11: a named block that has no value stands where a value is due; for the address of a Structure write @(path) inner
+book_123_letter	FAIL exit 126, expected 76
+book_123_run	REFUSED the tool's exit 15: The program has no method of this name. moveField
+book_124_letter	FAIL exit 126, expected 106
+book_124_run	REFUSED the tool's exit 15: The program has no method of this name. moveField
+book_125_letter	FAIL exit 126, expected 137
+book_125_run	REFUSED the tool's exit 15: The program has no method of this name. moveField
+book_126_letter	PASS
+book_126_run	PASS
+book_127_letter	FAIL exit 126, expected 142
+book_127_run	REFUSED the tool's exit 11: merge takes at least two sources Source
+book_128_letter	FAIL exit 126, expected 88
+book_128_run	REFUSED the tool's exit 15: The program has no method of this name. moveField
+book_20_letter	FAIL exit 126, expected 11
+book_20_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_21_letter	FAIL exit 126, expected 11
+book_21_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_22_letter	FAIL exit 126, expected 102
+book_22_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_23_letter	FAIL exit 126, expected 210
+book_23_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_24_letter	FAIL exit 126, expected 193
+book_24_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_25_letter	FAIL exit 126, expected 219
+book_25_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_26_letter	FAIL exit 126, expected 132
+book_26_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_27_letter	FAIL exit 126, expected 209
+book_27_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_28_letter	FAIL exit 126, expected 150
+book_28_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_29_letter	REFUSED the tool's exit 11: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)
+book_29_run	REFUSED the tool's exit 11: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)
+book_30_letter	REFUSED the tool's exit 11: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)
+book_30_run	REFUSED the tool's exit 11: a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2)
+book_31_letter	FAIL exit 126, expected 177
+book_31_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_32_letter	FAIL exit 126, expected 47
+book_32_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_33_letter	FAIL exit 126, expected 63
+book_33_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value keep
+book_34_letter	FAIL exit 126, expected 36
+book_34_run	REFUSED the tool's exit 11: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)
+book_35_letter	FAIL exit 126, expected 11
+book_35_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value held
+book_36_letter	FAIL exit 126, expected 26
+book_36_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value box
+book_37_letter	FAIL exit 126, expected 56
+book_37_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value spare
+book_38_letter	FAIL exit 126, expected 11
+book_38_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value held
+book_39_letter	FAIL exit 126, expected 35
+book_39_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value root
+book_40_letter	FAIL exit 126, expected 68
+book_40_run	REFUSED the tool's exit 11: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)
+book_51_letter	FAIL exit 126, expected 73
+book_51_run	REFUSED the tool's exit 11: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)
+book_52_letter	FAIL exit 126, expected 85
+book_52_run	REFUSED the tool's exit 11: a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408)
+book_53_letter	FAIL exit 126, expected 11
+book_53_run	REFUSED the tool's exit 11: the call leaves out an input that the method reads and that has no value root
+book_85_letter	FAIL exit 126, expected 158
+book_85_run	REFUSED the tool's exit 15: a local that points to a Structure of the source outside
+book_86_letter	FAIL exit 126, expected 154
+book_86_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_87_letter	FAIL exit 126, expected 181
+book_87_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_88_letter	FAIL exit 126, expected 203
+book_88_run	REFUSED the tool's exit 15: a local that points to a Structure of the source outside
+book_89_letter	FAIL exit 126, expected 218
+book_89_run	REFUSED the tool's exit 15: a local that points to a Structure of the source outside
+book_90_letter	FAIL exit 126, expected 221
+book_90_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe
+book_91_letter	FAIL exit 126, expected 187
+book_91_run	REFUSED the tool's exit 11: a group describes its result once: a second return: stands in its DATA Probe

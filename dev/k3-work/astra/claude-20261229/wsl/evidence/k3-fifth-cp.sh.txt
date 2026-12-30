@@ -1,0 +1,18 @@
+# the four programs of b136 with a silent letter, run and letter forms, by the 232 tool and the 233K tool
+R=/mnt/c/Nyasha_Planet/LMX; T=/tmp/k3-fifth-cp; rm -rf $T; mkdir -p $T
+cd $R && git archive refs/opus/233K lmx-dev tools third_party docs | tar -x -C $T
+V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+D=$R/dev/k3-work/haiku/book-rows/b136; tab=$T/tools/lmx_dev/acceptance_cases.tsv; : > $tab; names=""
+for n in 118 119 121 126; do
+  case $n in 118) e=130;; 119) e=135;; 121) e=106;; 126) e=108;; esac
+  for w in run letter; do
+    f=book_${n}_$w; tr -d '\r' < $D/$f.lm2 > $T/lmx-dev/kernel-3/tests/$f.lm2
+    en='Probe\run'; [ $w = letter ] && en='BookDriver\start'
+    printf '%s\t%s.lm2\t%s\t%s\tchangeParent probe\n' $f $f "$en" $e >> $tab; names="$names $f"
+  done
+done
+for t in 232:/home/mtk/k3-tool/lmx 233K:/tmp/k3-coder-fast-kn233/generations/tool-gcc/lmx; do
+  k=${t%%:*}; O=/tmp/k3-coder-fifth-cp$k; rm -rf $O
+  cd $T; LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T ${t#*:} $O --jobs 4 $names > $O.log 2>&1
+  echo "== $k"; for c in $names; do printf '%s: %s | %s\n' $c "$(cut -f2 $O/$c/result.tsv | cut -c1-90)" "$(cat $O/$c/run.out $O/$c/run.err 2>/dev/null | grep -v '^\s*$' | head -2 | tr '\n' ' ' | cut -c1-200)"; done
+done

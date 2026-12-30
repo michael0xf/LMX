@@ -1,0 +1,10 @@
+# prepare: program 82de2f8f482add66 (prepare program 82de2f8f482add66 kept (key dbc816af44a3950d, built by the given tool); table 0 s)
+aimed_computed_address_letter	FAIL exit 0, expected 126
+aimed_late_translate_letter	FAIL exit 126, expected 1
+aimed_late_translate_run	REFUSED the tool's exit 15: a local that points to a Structure of the source a
+assign_fixed	FAIL exit 134, expected 102
+assign_method_between	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. a
+assign_nested_words	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. flat
+assign_swap_field	FAIL exit 134, expected 95
+interpreter_whole	FAIL exit 2, expected 0
+result_array_pointer	REFUSED the tool's exit 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)

@@ -1,0 +1,19 @@
+translation side exit 0
+product side exit 0
+== translation side
+PATH R.460.0.25.9.37.1.0.0.0 (compile)
+  leaf: unsigned_integer(len 133505110587264, storage 30)
+PATH R.399.0.9.7.25.0.1.1.0.0.1 (compile)
+  leaf: ?(len 96636308100520, storage 796c099f5cd8)
+PATH R.320.0.50.1.3.7.0.1.0.0.0.0.0.0 (compile)
+  leaf: unsigned_integer(len 133505110582224, storage 5)
+PATH WORDS done: 3 paths (compile)
+== product side
+PATH R.460.0.25.9.37.1.0.0.0 (product)
+  leaf: written_decimal(len 134880404535168, storage 30)
+PATH R.399.0.9.7.25.0.1.1.0.0.1 (product)
+  leaf: written_decimal(len 98937056896424, storage 7aac47062cd8)
+PATH R.320.0.50.1.3.7.0.1.0.0.0.0.0.0 (product)
+  leaf: written_decimal(len 134880404530128, storage 5)
+PATH WORDS done: 3 paths (product)
+== ysealed words done

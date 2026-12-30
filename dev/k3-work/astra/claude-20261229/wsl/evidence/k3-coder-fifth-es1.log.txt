@@ -1,0 +1,11 @@
+=== prepare: program fd42c1933fdebaf8 (prepare program fd42c1933fdebaf8 built by the given tool (tool 53511d33388704ec) in 107 s (key 86156ca2234317af); table 107 s)
+=== the acceptance by the tool: /tmp/k3-fifth-vbg/b/3/lmx (53511d33388704ec…); the sources: /tmp/k3-fifth-vb/lmx-dev/kernel-3 (105 files of the kernel); 1 cases; 1 at once
+emit_storage               | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 1 other rows 1.3 s
+=== 1 of 1 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 1 start compact (1 products)
+=== starts of the rows: 0 whole, 1 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

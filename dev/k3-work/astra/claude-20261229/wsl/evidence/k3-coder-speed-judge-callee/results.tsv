@@ -1,0 +1,11 @@
+# prepare: program 4a3fb443a4e257a7 (prepare program 4a3fb443a4e257a7 built by the given tool (tool d493e4970c4fe2a5) in 44 s (key bb1d52f98bc4762f); table 44 s)
+fx_library_foldl_catch_all	TCC /tmp/k3-coder-speed-judge-callee/fx_library_foldl_catch_all/product/lmx.c:192825: error: assignment from incompatible pointer type
+fx_library_names_count	TCC /tmp/k3-coder-speed-judge-callee/fx_library_names_count/product/lmx.c:192651: error: assignment from incompatible pointer type
+library_path_slice	TCC /tmp/k3-coder-speed-judge-callee/library_path_slice/product/lmx.c:192883: error: 'lm_extendFirst' undeclared
+library_path_split	TCC /tmp/k3-coder-speed-judge-callee/library_path_split/product/lmx.c:192758: error: 'lm_extendFirst' undeclared
+root_owner_array	PASS
+root_owner_nested	PASS
+root_owner_pointer	PASS
+root_owner_read	PASS
+root_owner_shadow	PASS
+root_owner_write	PASS

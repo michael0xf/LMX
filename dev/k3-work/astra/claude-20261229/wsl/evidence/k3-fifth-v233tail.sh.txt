@@ -1,0 +1,7 @@
+# the last 250 rows of the 233D set beside the main run (opus: the main one will be cut by its timeout), the same tool and tree
+T=/tmp/k3-fifth-v233; G=/tmp/k3-fifth-v233g; O=/tmp/k3-coder-fifth-v233tail; rm -rf $O $O.log
+P="(aimed|conversions|sljit_places|sljit_call_index|name|import|include|package|layout|join|memory|ownership|sys_|root_|repair|thread|collect|translat|catalogue|parser|interpreter|array|emit_storage|post_named|^assign_|result|return)"
+cd $T; NAMES=$(awk -F'\t' '!/^#/ {print $1}' tools/lmx_dev/acceptance_cases.tsv | grep -E "$P" | tail -250 | tr '\n' ' ')
+echo "rows: $(echo $NAMES | wc -w)"
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 4000 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/b/3/lmx $O --jobs 5 $NAMES > $O.log 2>&1
+echo "status $? $(date +%H:%M)"; cat $O/*/result.tsv | grep -a -v "PASS" | cut -c1-200; grep -a "PASS;" $O.log | cut -c1-250

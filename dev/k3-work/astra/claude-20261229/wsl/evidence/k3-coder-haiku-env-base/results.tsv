@@ -1,0 +1,24 @@
+# prepare: program 2db803e8b09b3519 (prepare program 2db803e8b09b3519 built by the given tool (tool 3d330db7a8ca737e) in 78 s (key 4c6685cdc9c4ef38); table 79 s)
+atoms_in_graph	PASS
+doc_examples	FAIL exit 2, expected 0
+env_letter	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. set_value
+extents	PASS
+fold	PASS
+forms	PASS
+graph_copy_bytes	PASS
+kernel_lines	PASS
+l1_emit_header	PASS
+l1_receivers	PASS
+l1_two_routes	PASS
+l1_unit	PASS
+lexer	PASS
+pair	PASS
+parser_set	PASS
+parser_stream	PASS
+platform_file	PASS
+printer	PASS
+reader_check	PASS
+service_text	PASS
+splice_check	PASS
+walk_check	PASS
+writer_marks	PASS

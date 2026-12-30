@@ -1,0 +1,2 @@
+cp: cannot create regular file '/tmp/k3-tree-opus-t232H/lmx-dev/kernel-3/./tests/interpreter_check.lm2': File exists
+started: /tmp/k3-coder-fast-t232H/log

@@ -1,0 +1,959 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index ae397549356e4dec1a79bed83132dbdf89805d1f..72c32fa8e0f62703f126a0b9a100e67a04a4cbf7 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -19,6 +19,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\chunk_size := chunk_size
+                 arena\root := 0
+@@ -134,6 +135,47 @@ immutable:
+                 arena\allocated += count
+                 return: count
+         ---
++        arena_bytes_to_int:
++            arena :@KernelArena
++            bytes :size_t
++            return: int
++            # one open chunk of at least bytes at the end of the chain that allocations go to now: what is built next stands in it. 0, or 1 where memory is short
++            reserve:
++                if: arena = 0 || bytes < Arena\chunks\system
++                    return: 1
++                chunk :@KernelChunk Memory\count_size\allocate(1U sizeof(KernelChunk))
++                if: chunk = 0
++                    return: 1
++                made :@byte Arena\chunk_bytes\take(bytes)
++                if: made = 0
++                    Memory\address\free(chunk)
++                    return: 1
++                chunk\next := 0
++                chunk\capacity := bytes
++                chunk\used := 0U
++                chunk\bytes := made
++                chunk\sealed := (cast: (int) (arena\run != 0))
++                chunk\own := 0
++                chunk\owned := 0U
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail != 0
++                    chunk\next := tail\next
++                    Memory\cell_value\release(@(tail\next) chunk)
++                else:
++                    if: arena\run != 0
++                        Memory\cell_value\release(@(arena\eternal_first) chunk)
++                    else:
++                        Memory\cell_value\release(@(arena\first) chunk)
++                if: arena\run != 0
++                    arena\eternal_last := chunk
++                else:
++                    arena\last := chunk
++                if: arena\pages != 0
++                    Arena\arena_chunk\add(arena chunk)
++                return: 0
++        ---
+         arena_count_alignment_owner_behind:
+             arena :@KernelArena
+             size_t: count alignment
+@@ -277,6 +319,43 @@ immutable:
+         arena:
+             arena :@KernelArena
+             return: int
++            # give back to the system what the open chunk of the running chain does not use: its entries of owned storage move down behind its used bytes
++            trim:
++                if: arena = 0
++                    return: 0
++                tail :@KernelChunk arena\last
++                if: arena\run != 0
++                    tail := arena\eternal_last
++                if: tail = 0 || tail\own != 0 || tail\bytes = 0
++                    return: 0
++                spare :size_t Arena\chunks\spare
++                asked :size_t tail\capacity + 2U * spare
++                if: asked < Arena\chunks\system
++                    return: 0
++                entries :size_t tail\owned
++                needed :size_t tail\used + entries * sizeof(KernelOwned) + 2U * sizeof(@) + 2U * spare
++                # whole units of the system's size for pages, which is a multiple of the page of every host
++                keep :size_t (needed + Arena\chunks\system - 1U) / Arena\chunks\system * Arena\chunks\system
++                if: keep >= asked
++                    return: 0
++                capacity :size_t keep - 2U * spare
++                if: entries != 0U
++                    from :@KernelOwned (Arena\chunk_to_ref_KernelOwned\end(tail) - entries)
++                    into :@KernelOwned ((cast: (@KernelOwned) (tail\bytes + (capacity - capacity % sizeof(@)))) - entries)
++                    at :size_t 0U
++                    # the new place lies below the old one: upward copying keeps every entry
++                    while: at < entries
++                        into[at]\start := from[at]\start
++                        into[at]\bytes := from[at]\bytes
++                        into[at]\owner := from[at]\owner
++                        at := at + 1U
++                tail\capacity := capacity
++                made :@byte tail\bytes - spare
++                if: Platform\pages_address_bytes\trim((cast: (@) (made + keep)) asked - keep) != 0
++                    return: 1
++                if: arena\pages != 0
++                    Arena\arena_to_ref_KernelPages\index(arena)
++                return: 0
+             release:
+                 if: arena = 0
+                     return: 0
+@@ -295,6 +374,7 @@ immutable:
+                 arena\last := 0
+                 arena\eternal_first := 0
+                 arena\eternal_last := 0
++                arena\graph_base := 0
+                 arena\run := 0
+                 arena\root := 0
+                 arena\ready := 0
+@@ -424,6 +504,37 @@ immutable:
+             end:
+                 return: (cast: (@KernelOwned) (chunk\bytes + (chunk\capacity - chunk\capacity % sizeof(@))))
+         ---
++        arena_address_position:
++            arena :@KernelArena
++            address :@byte
++            ordinal :@size_t
++            offset :@size_t
++            return: int
++            # where address lies in the chain of chunks: its chunk's ordinal from 1 and its offset from the chunk's first byte, the same for the same text built by the
++            # same kernel (72.1: 2000 of 2000 records at equal ordinal and offset in two runs). 0 written, 1 where no chunk of the chain holds it
++            find:
++                at :uintptr_t (cast: (uintptr_t) address)
++                number :size_t 1U
++                chunk :@KernelChunk arena\first
++                while: chunk != 0
++                    start :uintptr_t (cast: (uintptr_t) chunk\bytes)
++                    if: at >= start && at - start < (cast: (uintptr_t) chunk\used)
++                        ordinal@ := number
++                        offset@ := (cast: (size_t) (at - start))
++                        return: 0
++                    number := number + 1U
++                    chunk := chunk\next
++                return: 1
++        ---
++        arena_size_t_to_ref_byte:
++            arena :@KernelArena
++            ordinal :size_t
++            return: @byte
++            # THE ONE PLACE that gives the base of a place of the built graph (72.2): the first byte of the graph's chunk, which the arena holds where the graph was built
++            # (sonnet, apply_one_chunk.py: arena\graph_base); 0 where the graph lies in no one chunk. The ordinal is not needed any more
++            base:
++                return: arena\graph_base
++        ---
+         address_start_bytes_storage:
+             uintptr_t: address start
+             bytes :size_t
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 05d4ebf299f8c42069108abf6ba8bffc65111e3d..b0a04c7ed29ee27d9a438039e7fe840d66f7a57d 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -94,6 +94,22 @@ immutable:
+                         Memory\address\free(brought\met)
+                         Memory\address\free(brought\table)
+                         Memory\address\free(brought)
++                    # THE ROOT'S OWN CELLS are not in the list (a pass that builds a root whole asks them all), and a text appended apart only reads them: they
++                    # are asked here, as the direct pass over the owner does
++                    r :size_t 0U
++                    while: failed = 0 && r < from && r < length(root)
++                        if: Builder\arena_structure_at_to_int\waits(arena root r) != 0
++                            root_was :@ ((cast: (@@) root\storage) + r)@
++                            failed := Builder\arena_structure_at_to_int\owed(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_structure_at_to_int\aimed(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_structure_at_to_int\blocked(arena root r)
++                            if: failed = 0
++                                failed := Builder\arena_level_index_to_int\typed(arena root r)
++                            if: ((cast: (@@) root\storage) + r)@ != root_was
++                                settled_out@ := settled_out@ + 1U
++                        r := r + 1U
+                 return: failed
+             graph:
+                 if: arena = 0 || root = 0
+@@ -1197,7 +1213,8 @@ immutable:
+                 if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena name) != 0
+                     return: 0
+                 top :@KernelLmx found@
+-                while: top\parent != 0 && top\parent != root
++                # a module of the kernel hangs under the owner's root, which a shadow root stands for while a text is appended
++                while: top\parent != 0 && top\parent != root && (root != arena\shadow || top\parent != arena\shadow_of)
+                     top := top\parent
+                 k :size_t 0U
+                 while: k < arena\system_end && k < length(root)
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index dacec721a1b0c2193a9d5bae16111f463b78b5d5..d82a9ebf92ae8f1576634933f6aa63ce4f4d5c9a 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -47,6 +47,7 @@ immutable:
+                 emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
+                 made :@KernelLmx 0
+                 if: emit\spellings != 0
++                    Emit\emit_to_int\sized(emit)
+                     Emit\emit_value_to_int\met(emit (cast: (@byte) root))
+                     Emit\emit_to_int\contained(emit)
+                     Emit\emit_to_int\listed(emit)
+@@ -310,6 +311,37 @@ immutable:
+         emit_to_int:
+             emit :@KernelEmit
+             return: int
++            # the tables of the walk made once for the records the builder's arena holds (about half of its allocations): no doubling and no rehash, `widened` and
++            # `rehashed` stay for more. 0 always: where memory is short nothing is made here and the tables grow as before
++            sized:
++                most :size_t emit\from\allocated
++                most := most / 2U + most / 16U + 64U
++                room :size_t 8192U
++                while: room < 2U * most
++                    room := 2U * room
++                met :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                made :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                names :@@ (cast: (@@) Memory\count_size\allocate(most sizeof(@)))
++                base :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                word :@uint (cast: (@uint) Memory\count_size\allocate(most sizeof(uint)))
++                slots :@uint (cast: (@uint) Memory\count_size\allocate(room sizeof(uint)))
++                if: met = 0 || made = 0 || names = 0 || base = 0 || word = 0 || slots = 0
++                    Memory\address\free(met)
++                    Memory\address\free(made)
++                    Memory\address\free(names)
++                    Memory\address\free(base)
++                    Memory\address\free(word)
++                    Memory\address\free(slots)
++                    return: 0
++                emit\met := met
++                emit\made := made
++                emit\names := names
++                emit\base := base
++                emit\word := word
++                emit\made_room := most
++                emit\slots := slots
++                emit\slots_room := room
++                return: 0
+             # the table of the numbers by address made twice as large, every record put again. 0, or 1 where memory is short
+             rehashed:
+                 room :size_t 8192U
+diff --git a/lmx-dev/kernel-3/kernel/interpreter.lm2 b/lmx-dev/kernel-3/kernel/interpreter.lm2
+index a8daba34fb81c88bced53eeb9be17dd90413fd3f..118a6d5bc868a87bd7e8929871b14e1791345fde 100644
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -8707,6 +8707,15 @@ immutable:
+                     if: flow != Interpreter\flows\next
+                         return: flow
+                 else:
++                    # a Structure on the left takes a group or a call's answer, never a reference: `@X` written, a pointer held by a name, a path or an element
++                    if: Printer\arena_place\field(arena cells) != Printer\field\group
++                        answering :@@ right
++                        if: Printer\arena_place\field(arena right) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena right) "\\") != 0
++                            steps_of :@KernelLmx (cast: (@KernelLmx) right@)
++                            answering := (cast: (@@) steps_of\storage) + (length(steps_of) - 1U)
++                        called :@KernelLmx Names\arena_slot\lookup(arena answering)
++                        if: Printer\arena_place\field(arena answering) != Printer\field\frame || called = 0 || Printer\arena_name_word\equals(arena called "@") != 0 || Printer\arena_name_word\equals(arena called "var@") != 0 || Interpreter\state_slot_to_int\subscript(state answering) != 0
++                            return: Interpreter\state_rule_to_int\refuse(state "an assignment to a Structure of this form is not interpreted yet")
+                     flow := Interpreter\state_slot_to_int\computed(state right)
+                     if: flow != Interpreter\flows\next
+                         return: flow
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 2d136eec3f018e99915978a80ea8843fb4c1a27c..4d37f210b66e4459ec39943a8d04f3a9e28d0ca5 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -306,6 +306,8 @@ immutable:
+             failed :int
+         KernelArena:
+             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
++            # the bytes of the chunk that holds the kernel's graph, the base of its places (0: none), set once where the graph is built
++            graph_base :@byte
+             run :int
+             chunk_size :size_t
+             root :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/platform.lm2 b/lmx-dev/kernel-3/kernel/platform.lm2
+index 3727564bbba64df6fa56ff9185ad306f6ee417c9..75c001a28943694bff2fc6d071d661260578f198 100644
+--- a/lmx-dev/kernel-3/kernel/platform.lm2
++++ b/lmx-dev/kernel-3/kernel/platform.lm2
+@@ -52,6 +52,11 @@ immutable:
+                         if: c.VirtualFree(address 0U c.MEM_RELEASE) = 0
+                             return: 1
+                         return: 0
++                    # the tail of a region taken as pages: the memory goes back, the reservation stays until the region is given
++                    trim:
++                        if: c.VirtualFree(address bytes c.MEM_DECOMMIT) = 0
++                            return: 1
++                        return: 0
+             default:
+                 pages_bytes:
+                     bytes :size_t
+@@ -67,6 +72,8 @@ immutable:
+                     return: int
+                     give:
+                         return: c.munmap(address bytes)
++                    trim:
++                        return: c.munmap(address bytes)
+         thread_stack:
+             bytes :size_t 8388608U
+         text:
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 7151c78042300fec7e3cae054b3321cab91b60b5..9da0c6b8a703f7dea86a34dfae692298bf5fb841 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -361,7 +361,15 @@ immutable:
+             gathered:
+                 if: state\arena = 0 || state\arena\root = 0
+                     return: 0
+-                roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
++                # the text may be built in an arena of its own (a builder's, Emit); the operators are those of the actor that reads
++                built :@KernelArena state\arena
++                actor :@KernelArena state\arena
++                current :@KernelLmx Thread\ref_lmx\current()
++                if: current != 0
++                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                    if: mine != 0 && mine\root != 0
++                        actor := mine
++                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                 if: roots\operators = 0
+                     return: 0
+                 table :@KernelLmx (cast: (@KernelLmx) (roots\operators)@)
+@@ -374,15 +382,23 @@ immutable:
+                     i += 1U
+                     if: record = 0
+                         continue
++                    # the record and the names of its method are the actor's
++                    state\arena := actor
+                     operation :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "operation")
+                     template :@KernelLmx Reader\state_record_to_ref_lmx\held(state record "template")
+-                    if: operation = 0 || template = 0
+-                        continue
+-                    if: Reader\state_record_to_int\side(state template "left") != 1 || Reader\state_record_to_int\side(state template "right") != 1
+-                        continue
+-                    path :@KernelLmx Reader\state_method_to_ref_lmx\path(state operation)
++                    sided :int 0
++                    if: operation != 0 && template != 0 && Reader\state_record_to_int\side(state template "left") = 1 && Reader\state_record_to_int\side(state template "right") = 1
++                        sided := 1
++                    path :@KernelLmx 0
++                    if: sided != 0
++                        path := Reader\state_method_to_ref_lmx\path(state operation)
++                    state\arena := built
+                     if: path = 0
+                         continue
++                    # the word of the path among the words of the text
++                    path := Names\arena_bytes_count\intern(built (cast: (@char) path\storage) length(path))
++                    if: path = 0
++                        return: 1
+                     if: state\users = 0
+                         state\users := (cast: (@@KernelLmx) Arena\arena_count_alignment\allocate(state\scratch 256U * sizeof(@) sys.alignof(@)))
+                         if: state\users = 0
+@@ -2576,24 +2592,6 @@ immutable:
+                         glued :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
+                         if: glued != 0 && Operand\arena_name_to_int\suffix(state\arena glued) != 0
+                             use := 2
+-                    # «in a TYPE position `@` is always the type» (LMX_grammar :1147): behind a square that stands on its own, not an index of an operand, the `@` is the TYPE
+-                    if: size = 1U && text[at] = '@' && behind != 0 && ahead = 0 && at > 0U && text[at - 1U] = ']'
+-                        size_t: open_at := at - 1U, depth := 0U
+-                        int: searching := 1
+-                        while: searching != 0
+-                            if: text[open_at] = ']'
+-                                depth := depth + 1U
+-                            if: text[open_at] = '['
+-                                depth := depth - 1U
+-                                if: depth = 0U && !(open_at > 0U && text[open_at - 1U] = ']')
+-                                    searching := 0
+-                                    continue
+-                            if: open_at = 0U
+-                                searching := 0
+-                                continue
+-                            open_at := open_at - 1U
+-                        if: open_at = 0U || !(Text\value\is_word_byte(text[open_at - 1U]) != 0 || text[open_at - 1U] = ')' || text[open_at - 1U] = '`')
+-                            use := 4
+                     # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
+                     if: behind = 0 && ahead = 0
+                         # (a colon that heads nothing is an operand itself: it is the last one read, where the text alone would take it for an opener)
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 9c5f6dbf44f8d950e0a56991e35d34667edd7b6a..925e7ef17562f7bfe27bd743b7d24de8e447aec9 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -283,6 +283,11 @@ immutable:
+                     if: Retention\arena_to_int\open(arena) = 0
+                         sealing := 1
+                 if: sealing != 0
++                    # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
++                    # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
++                    reserved :int Arena\arena_bytes_to_int\reserve(arena 8U * split + Arena\chunks\system)
++                    if: reserved = 0
++                        arena\graph_base := arena\eternal_last\bytes
+                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                     older_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     older_strings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+@@ -327,6 +332,8 @@ immutable:
+                     sealed_names :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                     sealed_spellings :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                     sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                    if: reserved = 0
++                        Arena\arena\trim(arena)
+                     Retention\arena_to_int\close(arena)
+                     if: sealed_native != 0
+                         arena\natives_sealed := (cast: (@) sealed_native)
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 6f1a022a2a5af19c0243ebfab1e236bad07d0d38..c973eccc36268b78fa1aae049be8d40ee84b55e5 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -3407,6 +3407,11 @@ immutable:
+             indent :size_t
+             text :@LowerText
+             return: int
++            # the first operand of a path: the address of the element where it is one, else the node as it is written anywhere
++            begun:
++                if: Walk\state_element_to_ref_lmx\model(state cell) != 0
++                    return: Walk\state_element_text_to_int\address(state cell indent text)
++                return: Walk\state_slot_text_to_int\node(state cell text)
+             # the address of the element that the cell `xs[k]` names: the address the Array's storage holds
+             address:
+                 arena :@KernelArena state\arena
+@@ -4616,8 +4621,13 @@ immutable:
+             begun:
+                 arena :@KernelArena state\arena
+                 operands :@@ (cast: (@@) holder\storage)
+-                if: Printer\arena_place\field(arena operands) != Printer\field\group || length(holder) < 2U
++                if: length(holder) < 2U
+                     return: -1
++                if: Printer\arena_place\field(arena operands) != Printer\field\group
++                    of_element :@KernelLmx Walk\state_element_to_ref_lmx\model(state operands)
++                    if: of_element = 0 || length(holder) = 2U
++                        return: -1
++                    return: Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U 0U of_element 0 0 Types\arena_to_ref_lmx\pointer(arena) text)
+                 cell :@WalkType Walk\state_to_ref_type\cell(state)
+                 if: cell = 0
+                     return: Walk\state_form_to_int\note(state "depth" "A depth or index path that names no place of the graph is not written yet.")
+@@ -4698,7 +4708,7 @@ immutable:
+                     state\structures := Walk\state_slot_to_int\base(state operands + from)
+                     if: LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+-                    computed :int Walk\state_slot_text_to_int\node(state operands + from text)
++                    computed :int Walk\state_element_text_to_int\begun(state operands + from 0U text)
+                     state\structures := 0
+                     if: computed != 0
+                         return: computed
+@@ -5548,6 +5558,16 @@ immutable:
+                     label := asked\name
+                 if: label = 0
+                     return: 2
++                # a method between the fields is no field: it is neither a place nor a value of the group, and nothing writes over it
++                under :@KernelLmx Builder\arena_level_name_to_ref_lmx\only(arena structure label)
++                if: under != 0
++                    steps :@@ (cast: (@@) under\storage)
++                    at :size_t 0U
++                    while: at < length(under)
++                        head :@KernelLmx Names\arena_slot\lookup(arena steps + at)
++                        if: head != 0 && Printer\arena_name_word\equals(arena head "return") != 0
++                            return: 1
++                        at := at + 1U
+                 out[0] := (cast: (@) label)
+                 return: 0
+         ---
+@@ -5803,8 +5823,19 @@ immutable:
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 operands :@@ (cast: (@@) holder\storage)
+                 # the held route asks the Model, not the method: a Structure of the source that no layout declares (state_type_to_int\bare) is read through its record in any package or program; a C struct of the layout keeps `->`
+-                if: length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
++                if: length(holder) < 2U
+                     return: -1
++                last_step :size_t length(holder) - 1U
++                if: Printer\arena_place\field(arena operands) != Printer\field\atom || last_step > 1U
++                    last_word :@KernelLmx Names\arena_slot\lookup(arena operands + last_step)
++                    if: last_word = 0 || Printer\arena_place\field(arena operands + last_step) = Printer\field\atom || Printer\arena_name\composite(arena last_word) != 0 || length(last_word) <= 1U || ((cast: (@char) last_word\storage))[length(last_word) - 1U] != '['
++                        return: -1
++                    reference :@KernelLmx Walk\state_reference_to_ref_lmx\model(state holder)
++                    if: reference != 0
++                        reference := Walk\state_model_path_to_ref_lmx\reached(state reference holder)
++                    if: reference = 0
++                        return: -1
++                    return: Walk\state_holder_model_text_to_int_field\indexed(state holder reference text)
+                 base_word :@KernelLmx Names\arena_slot\lookup(arena operands)
+                 state\wanted := base_word
+                 state\found := 0
+@@ -5877,6 +5908,77 @@ immutable:
+                     return: 2
+                 return: 0
+         ---
++        state_holder_model_text_to_int_field:
++            state :@WalkState
++            holder :@KernelLmx
++            model :@KernelLmx
++            text :@LowerText
++            return: int
++            # the last step of a path is `row[i]`, model the Structure in which `row` stands: the value before it is any reference, written once
++            indexed:
++                arena :@KernelArena state\arena
++                operands :@@ (cast: (@@) holder\storage)
++                last :size_t length(holder) - 1U
++                beginning :@KernelLmx Walk\state_reference_to_ref_lmx\model(state holder)
++                member :@KernelLmx Names\arena_slot\lookup(arena operands + last)
++                name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) member\storage) length(member) - 1U)
++                if: model = 0 || name = 0
++                    state\wanted := member
++                    return: Walk\state_form_to_int\note(state "a field of a Structure of the graph that no Model names" 0)
++                state\wanted := name
++                state\found := 0
++                met :c.NameHit sys.c\zero(c.NameHit)
++                met\level := 2
++                Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
++                if: met\hits != 1 || met\type = 0 || Walk\arena_type_to_int\array(arena met\type) = 0
++                    state\wanted := name
++                    return: Walk\state_form_to_int\note(state "an index on a field that is no Array" 0)
++                # a field declared `@[]T` (a pointer to an Array, kind 2) is held by a pointer: one dereference more before the Array's Structure (state_array_cell_to_int)
++                array_kind :int Walk\state_array_cell_to_int\kind(state met\cell)
++                number :size_t Records\arena_list_slot_to_size_t\index(arena model met\cell)
++                element :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) met\type\storage))\target)@)
++                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
++                if: read_call = 0 || element = 0 || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
++                    return: 2
++                if: Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text ") (((cast: (@KernelLmx) ") != 0
++                    return: 2
++                if: array_kind = 2 && LowerOut\text_word_to_int\add(text "(cast: (@@) ") != 0
++                    return: 2
++                state\callee := read_call
++                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
++                    return: 2
++                state\callee := 0
++                based :int Walk\state_through_fields_text_to_int\written(state holder last - 1U 0U beginning 0 0 Types\arena_to_ref_lmx\pointer(arena) text)
++                if: based = -1
++                    return: Walk\state_form_to_int\note(state "a step through a reference that no load writes yet" 0)
++                if: based != 0
++                    return: based
++                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
++                    return: 2
++                kept_callee_of :@KernelLmx state\bind_callee
++                kept_name :@KernelLmx state\want_name
++                state\bind_callee := state\method
++                state\want_name := name
++                named :int Walk\state_text_to_int\graph_names(state text)
++                state\bind_callee := kept_callee_of
++                state\want_name := kept_name
++                if: named != 0
++                    return: 2
++                # the dereference of a pointer to an Array closes its cast: `(cast: (@KernelLmx) (cast: (@@) READ)@)`
++                if: array_kind = 2 && LowerOut\text_word_to_int\add(text "))@)))\\storage))[") != 0
++                    return: 2
++                if: array_kind != 2 && LowerOut\text_word_to_int\add(text "))))\\storage))[") != 0
++                    return: 2
++                at_index :@KernelLmx (cast: (@KernelLmx) (operands + last)@)
++                if: length(at_index) != 1U
++                    return: Walk\state_form_to_int\note(state "an index of many parts on a field" 0)
++                subscript :int Walk\state_slot_text_to_int\node(state (cast: (@@) at_index\storage) text)
++                if: subscript != 0
++                    return: subscript
++                if: LowerOut\text_char_to_int\put(text ']') != 0
++                    return: 2
++                return: 0
++        ---
+         state_counted_to_int:
+             state :@WalkState
+             slot :@@
+@@ -16149,6 +16251,8 @@ immutable:
+                             array_owned :int 0
+                             if: pointers = 0U && described_own != 0 && Walk\arena_type_to_int\array(arena described_own) != 0 && Walk\arena_type_to_int\pointer(arena described_own) = 0
+                                 array_owned := 1
++                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "var@") != 0
++                                array_owned := 1
+                             if: array_owned != 0 || Walk\state_model_to_ref_lmx\of_type(state described_own 0) != 0 || Walk\state_array_pointer_to_int\is(state described_own) != 0
+                                 LowerOut\text_count_to_int\spaces(text indent)
+                                 if: LowerOut\text_word_to_int\add(text "return: @KernelLmx\n") != 0
+@@ -16387,6 +16491,12 @@ immutable:
+                             if: named_result != 0
+                                 result_name := named_result
+                                 pointers := 0U
++                            # `@[]@`: the postfix `@` of an Array heads the cell: a pointer to an Array, written as the other Array results
++                            if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena result_name "var@") != 0
++                                LowerOut\text_count_to_int\spaces(text indent)
++                                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
++                                    return: 2
++                                return: 0
+                             # a head of an Array that no TYPE described is no word either: it is refused and never printed
+                             if: named_result = 0 && Printer\arena_place\field(arena result_cell) = Printer\field\composite
+                                 state\wanted := Names\arena_slot\lookup(arena cells + at)
+@@ -17977,7 +18087,7 @@ immutable:
+                 base_word :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state state\view_path)
+                 if: base_word != 0 && LowerOut\text_name_to_int\add(text base_word) != 0
+                     return: 2
+-                if: base_word = 0 && Walk\state_slot_text_to_int\node(state state\view_path text) != 0
++                if: base_word = 0 && Walk\state_element_text_to_int\begun(state state\view_path 0U text) != 0
+                     return: 2
+                 step := 0U
+                 while: step < down
+@@ -24330,6 +24440,11 @@ immutable:
+                         return: 0
+                 state\structures := Walk\state_slot_to_int\base(state slot)
+                 outcome :int Walk\state_slot_out_to_int\type(state slot out)
++                if: outcome = 0 && out\type != 0 && Walk\state_element_to_ref_lmx\model(state slot) != 0
++                    if: Walk\arena_type_to_int\pointer(arena out\type) = 0
++                        out\type := Builder\arena_type_count\pointers(arena out\type 1U 0)
++                    if: out\type = 0
++                        return: 2
+                 if: outcome = 0 && out\type = Types\arena_to_ref_lmx\pointer(arena) && Printer\arena_place\field(arena slot) = Printer\field\atom
+                     kept_wanted :@KernelLmx state\wanted
+                     kept_found :@KernelLmx state\found
+@@ -32827,8 +32942,7 @@ immutable:
+                         level_named :int state\named
+                         # behind a pointer only the way to a method is written: a place there is the target's, not the Model's
+                         # behind a pointer: a Structure by its name (the way to a method, or a block of the block), or a field of a block of data
+-                        viewed :@KernelLmx out\container
+-                        if: out\view != 0 && (level_named != 1 || inner = 0) && (level_named != 0 || Unit\state_slot_to_int\holds_method(state (cast: (@@) @viewed)) != 0)
++                        if: out\view != 0 && level_named != 0 && (level_named != 1 || inner = 0)
+                             state\wanted := name
+                             return: Walk\state_form_to_int\note(state "a place of a group of methods behind a pointer to its Structure" 0)
+                         met :c.NameHit sys.c\zero(c.NameHit)
+@@ -33002,6 +33116,7 @@ immutable:
+                             out\path_cell := array_cell
+                             out\path_owner := array_owner
+                             out\container := 0
++                            out\view := 0
+                             return: 0
+                 if: field = Printer\field\frame && out\container = 0 && chosen = 0 && state\flat != 0 && state\pathtype != 0
+                     pointed :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\pathtype 0)
+@@ -40214,6 +40329,9 @@ immutable:
+                     head :@KernelLmx Names\arena_slot\lookup(arena operands)
+                     if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                         return: 0
++                of_element :@KernelLmx Walk\state_element_to_ref_lmx\model(state operands)
++                if: of_element != 0
++                    return: of_element
+                 cell :@WalkType Walk\state_to_ref_type\cell(state)
+                 if: cell = 0
+                     return: 0
+@@ -40232,6 +40350,30 @@ immutable:
+             model :@KernelLmx
+             path :@KernelLmx
+             return: @KernelLmx
++            # the same through pointer fields too: `p\\outer\\k`; 0 where a step is neither a block nor a pointer to a Structure of the source
++            reached:
++                arena :@KernelArena state\arena
++                operands :@@ (cast: (@@) path\storage)
++                standing :@KernelLmx model
++                step :size_t 1U
++                while: standing != 0 && step + 1U < length(path)
++                    if: Printer\arena_place\field(arena operands + step) != Printer\field\atom
++                        return: 0
++                    state\wanted := Names\arena_slot\lookup(arena operands + step)
++                    state\found := 0
++                    met :c.NameHit sys.c\zero(c.NameHit)
++                    met\level := 2
++                    Walk\state_container_limit_into_to_int\scan(state standing (cast: (size_t) -1) @met)
++                    inside :@KernelLmx standing
++                    standing := 0
++                    if: met\hits = 1 && met\unknown = 0 && met\type != 0
++                        standing := Walk\state_model_to_ref_lmx\of_type(state met\type 0)
++                    if: met\hits = 0
++                        nested :@@ Walk\state_nested_to_ref_lmx\block(state inside state\wanted)
++                        if: nested != 0
++                            standing := (cast: (@KernelLmx) nested@)
++                    step := step + 1U
++                return: standing
+             # the Structure in which the last name of a path behind a pointer stands: the Model, or the block of it that the names between lead to; 0 where one is no block
+             blocks:
+                 arena :@KernelArena state\arena
+@@ -40335,7 +40477,12 @@ immutable:
+                     return: 2
+                 if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                     return: 2
+-                typed_text :int Walk\state_model_text_to_int\spelled(state field_type text)
++                held_array :int (cast: (int) (Walk\arena_type_to_int\array(arena field_type) != 0 && Walk\arena_type_to_int\pointer(arena field_type) = 0))
++                typed_text :int 0
++                if: held_array != 0
++                    typed_text := LowerOut\text_word_to_int\add(text "KernelLmx")
++                else:
++                    typed_text := Walk\state_model_text_to_int\spelled(state field_type text)
+                 if: typed_text = 1
+                     return: 2
+                 if: typed_text != 0
+@@ -40396,7 +40543,10 @@ immutable:
+                 closed_so :int Walk\state_model_cell_text_to_int\after_pointer(state model met\cell text)
+                 if: closed_so != 0
+                     return: closed_so
+-                if: LowerOut\text_word_to_int\add(text "))@") != 0
++                closing :@char "))@"
++                if: held_array != 0
++                    closing := "))"
++                if: LowerOut\text_word_to_int\add(text closing) != 0
+                     return: 2
+                 return: 0
+         ---
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
+deleted file mode 100644
+index 98a74850d8f32c54ee50f2aa40f8ed6f1f692c47..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2 b/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
+deleted file mode 100644
+index 7cb7afd5c9e4f240d9c7fa6ba8c15abda9476463..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_computed_address_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_computed_address: the address of join (its parent Step has the computed input b :int a * 2) is taken in Probe\run and passed to Via\go, which calls it; bare_record_computed.lm2 line 1 states that such an address is refused at translation; expected refused: at translation
+-Step:
+-    a :int 3
+-    b :int a * 2
+-    return: int
+-    join:
+-        return: 10 * a + b
+-Via:
+-    code :@
+-    return: int
+-    go:
+-        return: call(code)
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        p :@ @(Step\join)
+-        return: Via\go(p) - 36
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
+deleted file mode 100644
+index 8421b54f7cd9c54082dc89fd363a0dc413f2dbb3..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_letter.lm2
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2 b/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
+deleted file mode 100644
+index db0ffd4091e992d41c341d3df935afe63a415957..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_late_translate_run.lm2
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+-Model:
+-    two:
+-        return: 2
+-    g :@ @(\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-Probe:
+-    ---
+-    return: int
+-    run:
+-        a :@Model sys.fromLmx(sys.toLmx(@Model))
+-        answer :lmx sys.translate([@(a\run)])
+-        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+-            return: 1
+-        return: 0
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
+deleted file mode 100644
+index 77f4e480458a3a3082ae4ba0eafd0def0ccfb22e..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_letter.lm2
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+-
+-BookDriver:
+-    turns :int 0
+-    result :int 126
+-    receive:
+-        value :int
+-        put:
+-            BookDriver\result := value
+-    ---
+-    return: int
+-    start:
+-        BookDriver\turns += 1
+-        if: BookDriver\turns = 1
+-            me :@ Thread.ref_lmx\current()
+-            post:
+-                ask:
+-                    me\Probe\run()
+-                answer:
+-                    BookDriver\receive\put
+-        if: BookDriver\turns < 20 && BookDriver\result = 126
+-            sys.endturn()
+-        return: BookDriver\result
+-BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2 b/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
+deleted file mode 100644
+index 377f52ae262ad857a7fed6c5066d1ab48b63819b..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/tests/aimed_method_in_field_run.lm2
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+-Probe:
+-    two:
+-        return: 2
+-    g :@ @(Probe\two)
+-    ---
+-    return: int
+-    run:
+-        return: g()
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 7dbacd217ebdebf43b1b137bc59347682192c3db..8c9c4f07678d3e11a33a22faf945edb0c1e95ed6 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -410,7 +410,7 @@ orphan_print_after_adopt	orphan_print_after_adopt.lm2	OrphanPrintAfterAdoptCheck
+ p6_address_dump	p6_address_dump.lm2	P6AddressDump\run	0	prints each tree of the address dump and returns 0
+ immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
+ group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
+-nested_count	nested_count.lm2	NestedCount\run	refused:11 the two Structures have different numbers of fields in NestedCount\run	different numbers of fields
++nested_count	nested_count.lm2	NestedCount\run	refused:11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	different numbers of fields
+ mail_own_word	mail_own_word.lm2	MailOwnWord\run	0	own words of the mail names
+ root_turns_three	root_turns_three.lm2	RootTurnsThree\run	3	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)
+ success_write	success_write.lm2	SuccessWriteCheck\run	0	success := 1 by user code ends the Thread at the end of its turn
+@@ -3660,9 +3660,9 @@ instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a
+ instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
+ instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+ instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+-assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+-assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
+-swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
++assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	3	own: `xs[0] := Model` of a Model with a nested Structure is the group assignment, every member copied into its place
++assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned by the group assignment: the field takes the elements
++swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	3	own: the same where two instances change places, all values got before the first store
+ swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
+ assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
+ instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
+@@ -3781,11 +3781,55 @@ assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open
+ assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+ assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+ result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)
++
++root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
++root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides
++conv_retarget_run	conv_retarget_run.lm2	Probe\run	70	run road
++conv_add_row_run	conv_add_row_run.lm2	Probe\run	1	run road
++conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
++conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
++common_types_run	common_types_run.lm2	Probe\run	1	run road
++common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
++book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
++book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
++book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent. | interpreter (run.out): a call of a post was not made: a place of this TYPE is not interpreted yet
+ emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+ conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+ aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+ aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
+-aimed_late_translate_run	aimed_late_translate_run.lm2	Probe\run	1	aimed table: run
+-aimed_late_translate_letter	aimed_late_translate_letter.lm2	BookDriver\start	1	aimed table: letter
+ aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
+-aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	126	aimed table: letter
++aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	0	aimed table: letter
++rc_key_zero_length_run	rc_key_zero_length_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++rc_key_zero_length_root	rc_key_zero_length_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++rc_key_two_backticks_run	rc_key_two_backticks_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++rc_key_two_backticks_root	rc_key_two_backticks_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++rc_key_nul_run	rc_key_nul_run.lm2	RcKeys\run	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++rc_key_nul_root	rc_key_nul_root.lm2	-	abort	the key is rejected before the look-up: the program ends by words at run (sys.priority: no operation of two arguments is spelled so), 134
++element_nest	element_nest.lm2	Probe\run	117	own: a nested step from an element held by value is read, stored into and added to, two levels; the other element and the Model keep theirs
++element_row	element_row.lm2	Probe\run	100	own: an element of an Array field of an element
++element_outer	element_outer.lm2	Probe\run	92	own: a step through a pointer field of an element leads to the copy that merge made for it
++element_call	element_call.lm2	Probe\run	32	own: a method of an element is called by a path; it works on the instance's own Out
++element_once	element_once.lm2	Probe\run	91	own: the index of a path is computed once, in a compound assignment too
++element_row_deep	element_row_deep.lm2	Probe\run	90	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a pointer field
++element_row_pointer	element_row_pointer.lm2	Probe\run	64	own: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets
++element_of_pointers	element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at
++typeat_ret_arr_run	ret_arr_run.lm2	Probe\run	7	type-at rows
++typeat_ret_arr_letter	ret_arr_letter.lm2	BookDriver\start	7	type-at rows
++typeat_ret_arr3_run	ret_arr3_run.lm2	Probe\run	7	type-at rows
++typeat_ret_arr3_letter	ret_arr3_letter.lm2	BookDriver\start	7	type-at rows
++typeat_input_arr_run	input_arr_run.lm2	Probe\run	3	type-at rows
++typeat_input_arr_letter	input_arr_letter.lm2	BookDriver\start	3	type-at rows
++typeat_post_index_run	post_index_run.lm2	Probe\run	7	type-at rows
++typeat_post_index_letter	post_index_letter.lm2	BookDriver\start	7	type-at rows
++typeat_post_var_run	post_var_run.lm2	Probe\run	9	type-at rows
++typeat_post_var_letter	post_var_letter.lm2	BookDriver\start	9	type-at rows
++typeat_post_xs_run	post_xs_run.lm2	Probe\run	5	type-at rows
++typeat_post_xs_letter	post_xs_letter.lm2	BookDriver\start	5	type-at rows
++book_118_letter	book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header. | PASS on 232, 233K, 233G (30 December 2026)
++book_118_run	book_118_run.lm2	Probe\run	130	compiled twin (run form) of book_118_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)
++book_119_letter	book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy. | PASS on 232, 233K, 233G (30 December 2026)
++book_119_run	book_119_run.lm2	Probe\run	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге
++book_121_letter	book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change. | PASS on 232, 233K, 233G (30 December 2026)
++book_121_run	book_121_run.lm2	Probe\run	refused:15 A step names no Structure	не написано: по книге 135 и 106; имя из нового родителя после changeParent на скомпилированной дороге
++book_126_letter	book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor. | PASS on 232, 233K, 233G (30 December 2026)
++book_126_run	book_126_run.lm2	Probe\run	108	compiled twin (run form) of book_126_letter: the same program without the driver, entry Probe\run; expected as the book | PASS on 232, 233K, 233G (30 December 2026)

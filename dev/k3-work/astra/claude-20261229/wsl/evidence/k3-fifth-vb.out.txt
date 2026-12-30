@@ -1,0 +1,3 @@
+apply_all.py: applied sonnet/emit/apply_s1.py, fifth/texts/apply_texts.py, sonnet/apply_native_rows.py
+generations: status 0 05:56 GENERATIONS EQUAL
+tool: /tmp/k3-fifth-vbg/b/3 tree: /tmp/k3-fifth-vb

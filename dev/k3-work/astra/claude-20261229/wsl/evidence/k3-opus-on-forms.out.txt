@@ -1,0 +1,7 @@
+tool: text: 7072126 bytes taken as stored, 260265 written
+PASS Mix vector identity and bounds, ordered integers, byte views, ASCII and UTF-8 text
+PASS Mix integer hash, signed 64-bit lookup, document length, left and right cursor bias, erase
+PASS 6084 interval pairs, point marks, shared endpoint bias, key and prefix
+PASS Mix snapshot identities and Var pairing, 1183 cuts through intervals and points
+PASS whole fields of saved marks, independent copies, root const, bounded group swap and empty vector
+PASS Mix independent integer records, optional access, compaction, capacity and link prefixes

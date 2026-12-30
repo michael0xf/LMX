@@ -1,0 +1,41 @@
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 0c50f59af85e5689d0a5f468c4c692905fe69db2..7de01d46fd40e72b22e76481316c0ef4c1a9f6ce 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -328,7 +328,7 @@ immutable:
+                 return: 0
+             continued:
+                 # after a collection the owner's list of waiting cells is gone, and the old cells are walked: the text is read into the owner's arena, as before
+-                if: arena != 0 && (arena\waiting_lost != 0 || c.getenv("LMX_DIRECT") != 0)
++                if: arena != 0 && arena\waiting_lost != 0
+                     return: direct()
+                 return: apart()
+         ---
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+index c2599e8bc4b5eedef6cc67ad2d9c19915e56d784..f5f99a6fba0411aa480232daf12dedcb53dbe7b6 100644
+--- a/lmx-dev/kernel-3/kernel/emit.lm2
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -486,8 +486,9 @@ immutable:
+                         emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))
+                         if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0
+                             return: Emit\emit_text_to_int\fail(emit "a spelling that is not interned")
++                        # a text appended: the arena's own table of spellings is told of every word of the graph, which a direct read leaves there (fifth)
+                         if: emit\behind != 0 && Names\arena_spelled_to_int\noted(emit\to (cast: (@KernelLmx) emit\texts[k])) != 0
+-                            return: Emit\emit_text_to_int\fail(emit "a spelling that is not noted")
++                            return: Emit\emit_text_to_int\fail(emit "no memory for the table of spellings")
+                     at += 1U
+                 return: 0
+             # the records, one after another in the order of the walk
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 57f48b3967617bc6d7aa423bd388ac4475feb2cf..6b257b58998f7852918a8784f51404fcc96560cd 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -294,8 +294,6 @@ immutable:
+                     Names\arena_donor_to_int\joined(arena older_names older_strings)
+                     # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
+                     size_t: taken := 0U, piece := 0U, least := 262144U
+-                    if: c.getenv("LMX_WHOLE") != 0
+-                        least := split
+                     while: taken < split && taken < least
+                         taken := Splice\text_count_start_to_size_t_item\item(text split taken)
+                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)

@@ -1,0 +1,4 @@
+# prepare: program f52a8a1de92a4cc6 (prepare program f52a8a1de92a4cc6 kept (key 8b58a97b2c78789b, built by the given tool); table 0 s)
+ba_copy	FAIL exit 99, expected 39
+bb_copy2	FAIL exit 99, expected 79
+bc_mbump	REFUSED the tool's exit 15: This kind of path step is not written yet. bump

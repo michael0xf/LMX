@@ -1,0 +1,7 @@
+cd /tmp/k3-fifth-pndbg
+F=$(grep -o "^static int l_Exchange_arena_method_inputs_value_words_[0-9a-f]\{16\}\|l_Exchange_arena_method_inputs_value_words_[0-9a-f]\{16\}" lmx.c | grep -o "l_.*" | head -1)
+P=$(grep -o "l_Interpreter_arena_group_method_arguments_[0-9a-f]\{16\}" lmx.c | head -1)
+printf 'set breakpoint pending on\nbreak %s\nrun\nbt 8\ncontinue\nbt 8\n' "$F" > b.cmd
+ulimit -s 524288
+echo "== new"; timeout 300 gdb -batch -x b.cmd --args ./lmx 2>&1 | grep -a "^#\|Breakpoint\|exited\|inferior" | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-120 | head -20
+echo "== direct"; LMX_DIRECT=1 timeout 300 gdb -batch -x b.cmd --args ./lmx 2>&1 | grep -a "^#\|Breakpoint\|exited\|inferior" | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-120 | head -20

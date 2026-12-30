@@ -1,0 +1,30 @@
+ok
+=== GENERATIONS EQUAL
+=== 4 of 4 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+tools: A lmx.c 4428bd932a73, B lmx.c 0d70804474c5
+tool 1 run 1 5.06 5.01 G(instr cycles) 2.64s 113340KiB
+tool 2 run 1 4.88 4.83 G(instr cycles) 2.49s 113848KiB
+tool 1 run 2 5.06 4.84 G(instr cycles) 2.49s 113480KiB
+tool 2 run 2 4.88 4.89 G(instr cycles) 2.53s 113888KiB
+tool 1 run 3 5.06 4.94 G(instr cycles) 2.53s 113584KiB
+tool 2 run 3 4.88 4.74 G(instr cycles) 2.42s 113920KiB
+tool 1 run 4 5.06 5.17 G(instr cycles) 2.74s 113516KiB
+tool 2 run 4 4.88 4.81 G(instr cycles) 2.48s 113836KiB
+tool 1 run 5 5.06 4.88 G(instr cycles) 2.50s 113604KiB
+tool 2 run 5 4.88 4.83 G(instr cycles) 2.49s 113856KiB
+total instructions, G: 5.09 -> 4.91
+   -271.3 M  (359.7 -> 88.4) l_Operations_list_name_to_ref_sign_row
+   -181.4 M  (3374.0 -> 3192.6) l_Reader_arena_source_count_read
+   -181.4 M  (3422.3 -> 3240.9) l_Reader_arena_source_count_list_read
+   -181.4 M  (5086.5 -> 4905.1) PROGRAM TOTALS
+   -181.4 M  (5084.3 -> 4902.9) l_Stub_load_graph
+   -181.4 M  (5084.3 -> 4902.9) l_Stub_program_to_ref_lmx_read
+   -181.4 M  (3240.8 -> 3059.4) l_Reader_state_run_first_indent_stop_end_t
+   -181.3 M  (4466.1 -> 4284.7) l_L1Graph_arena_bytes_count_refusal_read
+   -181.3 M  (3325.3 -> 3143.9) l_Reader_state_to_int_run
+   -181.3 M  (3328.3 -> 3146.9) l_Reader_state_to_int_line
+   -177.1 M  (4587.2 -> 4410.1) events annotated
+   -148.1 M  (2807.5 -> 2659.4) l_Reader_state_stop_to_int_elements
+   -148.1 M  (2812.0 -> 2663.9) l_Reader_state_at_stop_to_int_element
+    -81.8 M  (464.7 -> 382.8) l_Fold_list_to_int_run
+ 06:02:06 up 5 days,  8:48,  0 users,  load average: 10.10, 11.57, 12.03

@@ -1,0 +1,52 @@
+diff --git a/lmx-dev/kernel-3/tests/translate_bodies.lm2 b/lmx-dev/kernel-3/tests/translate_bodies.lm2
+index 82669b1733fd3766a055d5c26cf3280bb531a073..a60f954e35d1e5d7ea2b5748f468e0912147211b 100644
+--- a/lmx-dev/kernel-3/tests/translate_bodies.lm2
++++ b/lmx-dev/kernel-3/tests/translate_bodies.lm2
+@@ -1,5 +1,15 @@
+ # A selected Structure calls methods of the kernel that the running product was built without: the unit carries their bodies (kernel/unit.lm2, written), and the
+ # machine code calls them there. The product must lack them, or the test says nothing: it asks its own tables first.
++# Four bodies travel in two chains of two, each method calling the next: Clock\deadline_now_to_size_t\milliseconds calls Clock\deadline_now_to_int\passed, and
++# Scan\text_end_index_start_to_size_t\protected_end calls Scan\text_index_to_int\index_is_line_start. The former third link, Clock\size_t\half, is held by the
++# product now (the mail of Astra uses it), so passed calls the held method, and the test does not ask for it.
++# Values worked out by hand. The first chain at now = 3: passed(deadline, now) is true when now - deadline, as a size_t, is below the half of the range (size_t
++# half is 2^63 on this machine), and milliseconds is 0 when passed, else deadline - now. left(10): 3 - 10 wraps above the half, not passed, so 10 - 3 = 7.
++# left(3): 3 - 3 = 0 is below the half, passed, 0. left(1): 3 - 1 = 2 is below the half, passed, 0. Expected 7, 0, 0.
++# The second chain on the text "a=b" with end 3: protected_end gives the start when the byte there is neither a '=' nor a '###' fence.
++# index_is_line_start is asked only where the byte is '=' or a fence. bound(0): the byte is 'a', nothing is asked, 0. bound(1): the byte is '=', and
++# index_is_line_start(1) is false because the byte before is 'a' (not a line break), so the block is skipped and the result is 1. bound(2): the byte is 'b',
++# nothing is asked, 2. Expected 0, 1, 2.
+ TranslateBodies:
+     import: @layout
+     ShapeAsked:
+@@ -18,10 +28,10 @@ TranslateBodies:
+     ---
+     return: int
+     run:
+-        if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\passed") != 0 || lacks\one("Clock\\size_t\\half") != 0 || lacks\one("GraphTool\\structure_kind\\number") != 0
++        if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\passed") != 0 || lacks\one("Scan\\text_end_index_start_to_size_t\\protected_end") != 0 || lacks\one("Scan\\text_index_to_int\\index_is_line_start") != 0 || lacks\one("GraphTool\\structure_kind\\number") != 0
+             return: 1
+         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-        source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n            return: (cast: (int) Clock\\deadline_now_to_size_t\\milliseconds((cast: (size_t) x) 3U))\n        held:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: x + GraphTool\\structure_kind\\number(arena)\n    ---\nProbe\\asked\\left(1)\nProbe\\asked\\held(1)\n"
++        source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n            return: (cast: (int) Clock\\deadline_now_to_size_t\\milliseconds((cast: (size_t) x) 3U))\n        held:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: x + GraphTool\\structure_kind\\number(arena)\n        bound:\n            return: (cast: (int) Scan\\text_end_index_start_to_size_t\\protected_end(\"a=b\" 3U (cast: (size_t) x)))\n    ---\nProbe\\asked\\left(1)\nProbe\\asked\\held(1)\nProbe\\asked\\bound(1)\n"
+         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+         graph :@KernelLmx sys.fromLmx(arena text)
+         if: graph = 0
+@@ -36,12 +46,17 @@ TranslateBodies:
+         if: lowered = 0
+             return: 5
+         fault :int 0
+-        # three methods, each calling the next
++        # two chains of two methods, each calling the next
+         left :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\left", @fault)
+         if: left = 0 || fault != 0
+             return: 6
+         if: left(10) != 7 || left(3) != 0 || left(1) != 0
+             return: 7
++        bound :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\bound", @fault)
++        if: bound = 0 || fault != 0
++            return: 10
++        if: bound(0) != 0 || bound(1) != 1 || bound(2) != 2
++            return: 11
+         # one that calls a method the product has
+         held :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\held", @fault)
+         if: held = 0 || fault != 0

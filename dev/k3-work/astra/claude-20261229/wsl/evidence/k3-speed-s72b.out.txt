@@ -1,0 +1,11 @@
+applied one_chunk: the kernel's graph stands in one chunk, the unused tail given back
+ok
+--- product 1, by generation 1: exit 0, the greatest resident set 347616 KiB, 269.15 s
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17660 KiB, 0.30 s
+--- product 2, by product 1: exit 0, the greatest resident set 348760 KiB, 153.37 s
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 17692 KiB, 0.31 s
+--- product 3, by product 2: exit 0, the greatest resident set 355760 KiB, 201.72 s
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL
+=== 2 of 2 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+ 15:12:31 up 5 days, 17:58,  0 users,  load average: 12.74, 14.19, 15.89

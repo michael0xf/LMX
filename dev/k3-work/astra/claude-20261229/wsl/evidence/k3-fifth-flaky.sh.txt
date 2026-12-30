@@ -1,0 +1,7 @@
+# the tool b/3 of the pnt build translates the kernel twice more; then a gcc copy of it that counts the donor strings `joined` skips
+T=/tmp/k3-fifth-pnt; G=/tmp/k3-fifth-pntg/b/3; O=/tmp/k3-fifth-flaky; rm -rf $O; mkdir -p $O/1 $O/2 $O/tool
+S=$T/lmx-dev/kernel-3; ulimit -s 524288
+for n in 1 2; do ( cd $O/$n && timeout 900 $G/lmx $S/recipe.lm2 $S $S/tool-program.lm2 $O/$n > run.out 2> run.err; echo "run $n exit $?" ); done
+for f in lmx.c lmx.lmx; do cmp -s $O/1/$f $O/2/$f && echo "1=2 $f" || echo "1!=2 $f"; cmp -s $O/1/$f /tmp/k3-fifth-pntg/b/4/$f && echo "1=b4 $f" || echo "1!=b4 $f"; done
+diff $O/1/lmx.c $O/2/lmx.c | head -6 | cut -c1-120
+cp $G/lmx.c $G/lmx.lmx $G/lmx.build $O/tool/; cd $O/tool && python3 -I /mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/855982031723/scratchpad/nt/skipc.py && gcc -O1 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -w -o lmx lmx.c -latomic -lm && mkdir -p out && ( cd out && timeout 1800 ../lmx $S/recipe.lm2 $S $S/tool-program.lm2 . > run.out 2> run.err; echo "counted exit $?"; grep -a "JOINED\|SKIP" run.err | head -5 )

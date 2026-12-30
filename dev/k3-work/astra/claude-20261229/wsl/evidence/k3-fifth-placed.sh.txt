@@ -1,0 +1,5 @@
+S=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/855982031723/scratchpad/nt
+for w in new old; do D=/tmp/k3-fifth-placed-$w; rm -rf $D; mkdir -p $D; P=/tmp/k3-coder-fifth-pnt-$w/post_named/product; cp $P/lmx.c $P/lmx.lmx $D/; cd $D
+  python3 -I $S/walk.py >/dev/null && python3 -I $S/placed.py && gcc -g -O0 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -w -o lmx lmx.c -latomic -lm || exit 2
+  echo "== $w"; ulimit -s 524288; ./lmx > out.txt 2>&1; echo "exit $?"; grep -a "extra at r\.14" out.txt | head -1; grep -a "placed extra\|names an" out.txt | head -4
+done

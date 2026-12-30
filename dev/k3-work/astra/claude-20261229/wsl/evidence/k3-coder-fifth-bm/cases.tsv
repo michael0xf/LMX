@@ -1,0 +1,231 @@
+builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
+mark_byte	mark_byte.lm2	MarkByteCheck\run	0	
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	the cap of its refused-allocations check is 4096 bytes: the first TYPE an actor's arena makes lays a table of about 216 bytes where a row of 24 stood
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+collect_current	collect_current.lm2	CollectCurrentCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+modified_name	modified_name.lm2	ModifiedName\run	0	a name passes over a modifier
+step_names_modifier	step_names_modifier.lm2	StepNamesModifier\run	0	the path names the modifier
+modified_row_direct	modified_row_direct.lm2	ModifiedRowDirect\run	0	the author's table of lookups through a modifier
+immutable_read	immutable_read.lm2	ImmutableRead\run	0	a place under immutable
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+writer_marks	writer_marks.lm2	WriterMarksCheck\run	0	every record of the reader sets that holds a mark of Mix, written and read again, gives the same graph
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+end_without_value	end_without_value.lm2	EndWithoutValue\run	0	a method with a result whose body ends without a return gives none (html/LMX_semantics :1265)
+builder_continue	builder_continue.lm2	BuilderContinueCheck\run	0	a root continued with a text is cell for cell the graph of the two texts read as one
+endturn_deep	endturn_deep.lm2	AcceptanceLaunch\start	0	sys.endturn three calls deep ends the turn, no statement after the calls is reached
+endturn_past_catch	endturn_past_catch.lm2	AcceptanceLaunch\start	0	an ordinary catch does not meet sys.endturn
+endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
+const_table_call	const_table_call.lm2	ConstTableCallCheck\run	0	file-scope const table with a function name in a row (Clock ticks read by its C name), called through the table; syntax check only
+const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only
+const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)
+immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
+root_turns_three	root_turns_three.lm2	AcceptanceLaunch\start	3	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)
+root_read	../programs/root_read.lm2	RootRead\run	0	a method reads a declaration of the root
+root_write	../programs/root_write.lm2	RootWrite\run	0	a method writes a root place; the next method reads it
+root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
+root_once	../programs/root_once.lm2	RootOnce\run	0	a write through an address of a root place is seen by the next method
+root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` writes the cell; a bare `k` keeps the root place
+root_service	../programs/root_service.lm2	RootService\run	8	a Structure Service at the root of a program beside the kernel's: the program's own (LMX_grammar :1089)
+root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
+root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block
+root_call	../programs/root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15 the field is a declaration that is not one record	a write to a pointer of the root is not written yet
+root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: the value of the program is what the call returns
+root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
+root_book_e072	../programs/root_book_e072.lm2	E072\run	0	book e072: a path through a pointer field of a Structure of the root
+root_through	../programs/root_through.lm2	RootThrough\run	0	a path through a pointer field: read, written, its address in brackets, two pointers in a row
+memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter takes is given back: 8000 walks and 1000 waits do not make the program grow; POSIX
+root_through_own	../programs/root_through_own.lm2	RootThroughOwn\run	0	a method of the Structure itself reads and writes the path from its own name
+root_lines	../programs/root_lines.lm2	-	57	the first assignment, if/else, while, += of a root
+root_loops	../programs/root_loops.lm2	-	53	while with break, ++, a block with no name, in a root
+root_locals	../programs/root_locals.lm2	-	56	the locals of a root, ++, +=, a pointer given its address later, a write through it
+root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read and written
+root_return	../programs/root_return.lm2	-	0	a bare return ends the program
+root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
+root_for	../programs/root_for.lm2	-	7	for: in a root
+root_until	../programs/root_until.lm2	-	7	until: in a root takes the block before it
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
+root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
+root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
+root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
+power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
+root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
+root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until
+collect_waits	collect_waits.lm2	CollectWaits\run	0	a post that waits keeps its handlers through a collection
+root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
+root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
+root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11 a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx	a Structure declares no variables of its TYPE
+root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	a Structure declares no variables of its TYPE
+root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
+root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
+root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
+root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
+root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
+root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	0	sys.operators is the actor's table of operators since 232 and is empty here; the name that is not resolved is root_unresolved_dot
+root_e099	root_e099.lm2	E099\run	refused:15 throws expression (a call that can fail inside a larger expression)	a returned group behind a call that throws, not written yet
+root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11 the two sides of a group assignment have different numbers of places	a group returned by a call, assigned to a group
+root_group_next	root_group_next.lm2	GroupReturnE\run	0	one method called twice: the first result held keeps its elements
+root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
+root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	0	the second element of a group result, through its slot
+root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
+block_p_e081_noconst	../programs/book/p_e081_noconst.lm2	P_E081_NOCONST\run	0	the author's block, example 81 (LMX_semantics.en.md:1002)
+package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	a package is written with the dot, so no input, field or local of its name can hide it (the author, 25 December)
+root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
+root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
+package_file_root	package_file_root.lm2	PackageFileRoot\run	0	packages: parts; the fields of a package file by the dot
+package_file_bare	package_file_bare.lm2	PackageFileBare\run	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	packages: parts; the bare name of a package field
+package_rows	package_rows.lm2	PackageRows\run	0	packages: db door; the rows of a package file begin with its name
+package_file_text	package_file_text.lm2	PackageFileText\run	0	packages: parts; a fenced text with an empty line in a package file
+root_running	root_running.lm2	RootRunning\run	0	whole: the program takes its graph itself by Calls\method_to_ref_lmx\running
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+interpreter_const	interpreter_const.lm2	InterpreterConst\run	0	const protects a binding in the interpreter as in the translator
+const_binding	const_binding.lm2	ConstBinding\run	0	what const allows, and a method inside const: written like any other
+refused_const_inside	refused_const_inside.lm2	ConstInside\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) value	a bare write in a method inside `const:`
+refused_const_outside	refused_const_outside.lm2	ConstOutside\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) value	a bare write in a method outside the `const:` block
+refused_const_pointer	refused_const_pointer.lm2	ConstPointer\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) p	another address into a const pointer
+interpreter_const_body	interpreter_const_body.lm2	InterpreterConstBody\run	0	a const: block in a method body runs in the interpreter, and its names are const
+root_bare_data	root_bare_data.lm2	RootBareData\run	0	a bare `@` record in the root of a file is admitted
+root_bare_path	root_bare_path.lm2	RootBarePath\run	0	a bare `@` record in the root of a file is admitted
+package_deep_row	package_deep_row.lm2	AcceptanceLaunch\start	0	packages: deeppack; a method two groups deep in a package is bound
+root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the root and one level down, target above and below
+root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
+const_read_int	../programs/const_read_int.lm2	ConstReadInt\run	0	a constant of the root read by a method
+const_read_pointer	../programs/const_read_pointer.lm2	ConstReadPointer\run	0	a constant pointer of the root: compared, first value of a local
+const_read_member	../programs/const_read_member.lm2	ConstReadMember\run	0	a field through a constant pointer of the root
+root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	`:@ @X` at the root read by a method of a program, the target above and below
+thread_of_read_graph	thread_of_read_graph.lm2	AcceptanceLaunch\start	0	a Thread of a branch of a graph read from a text while running, and a post to it
+thread_bare	../programs/thread_bare.lm2	Made\one	0	Thread and sys.thread without import: the names of the language
+method_ref_const	method_ref_const.lm2	MethodRefConst\run	refused:11 return: value in a method whose group describes no result	s0983/02b: under const there is no result description
+root_bare	../programs/root_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the methods the walk refused	two root methods of one name, bare call: refused by words (the root counts as any level)
+root_shadow	../programs/root_shadow.lm2	Probe\run	9	a group method shadows the root method of the same name: 9
+sig_in_group_modified	sig_in_group_modified.lm2	SigInGroupModified\run	0	a header with const: and a block of one TYPE stands for itself
+sig_default_const	sig_default_const.lm2	SigDefaultConst\run	0	const inputs and a text value with spaces
+root_caught	../programs/root_caught.lm2	-	5	examples: a call of the root catches its failures or is rejected
+root_passed	../programs/root_passed.lm2	-	7	examples: a call of the root catches its failures or is rejected
+root_uncaught	../programs/root_uncaught.lm2	-	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	examples: a call of the root catches its failures or is rejected
+merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPENDENT\run	0	examples: one qualifier alone is no retention: the branch is copied
+merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	examples: one source, one qualifier: copied
+root_owner_read	../programs/root_owner_read.lm2	Probe\run	0	a method sees a root place assigned after start
+root_owner_write	../programs/root_owner_write.lm2	Probe\run	0	a method writes a root place and the root sees it
+root_owner_nested	../programs/root_owner_nested.lm2	Probe\run	0	a method calls a method that writes a root place
+root_owner_shadow	../programs/root_owner_shadow.lm2	Probe\run	0	a local of the same name is not the root place
+root_owner_pointer	../programs/root_owner_pointer.lm2	Probe\run	0	a method writes through a root pointer
+root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array
+root_owner_computed	../programs/root_owner_computed.lm2	Probe\run	0	a value computed at a root declaration
+root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5
+root_letter_read	../programs/root_letter_read.lm2	AcceptanceLaunch\start	0	a letter finds no frame of the root
+root_letter_write	../programs/root_letter_write.lm2	AcceptanceLaunch\start	0	the write stays in the letter
+root_worker_read	../programs/root_worker_read.lm2	AcceptanceLaunch\start	0	a worker reads a root place from the graph
+root_worker_write	../programs/root_worker_write.lm2	AcceptanceLaunch\start	0	the write stays in the letter of a worker
+root_worker_array	../programs/root_worker_array.lm2	AcceptanceLaunch\start	0	a worker reads a root Array
+root_worker_independent	../programs/root_worker_independent.lm2	AcceptanceLaunch\start	0	independent cuts the name in a worker
+root_own_local	../programs/root_own_local.lm2	RootOwnLocal\run	9	a method with a local, a loop's local, an input and a field of its owner that bear the name of a place of the root: none reads the root (226)
+root_need_directives	../programs/root_need_directives.lm2	RootNeedDirectives\run	0	the heads include: and os: read no place of the root
+root_need_data	../programs/root_need_data.lm2	RootNeedData\run	0	a path into data at the root reads that data, not its neighbours
+root_order_chain	../programs/root_order_chain.lm2	RootOrderChain\run	0	a statement of the root comes after the places it needs
+root_order_translate	root_order_translate.lm2	RootOrderTranslate\run	0	the order of need by sys.translate: a ring refused by words, a chain written
+root_order_interp	root_order_interp.lm2	RootOrderInterp\run	0	the same by the interpreter
+independent_own	../programs/independent_own.lm2	OwnProbe\run	15	own fields, own Structures and `\x` inside an independent block
+independent_own_interpreted	../programs/independent_own_interpreted.lm2	-	15	the same on the interpreter
+independent_cut	../programs/independent_cut.lm2	CutProbe\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a name of the former surroundings is refused
+independent_cut_interpreted	../programs/independent_cut_interpreted.lm2	-	126	the interpreter refuses it too
+independent_type	../programs/independent_type.lm2	IndType\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a TYPE of the outer surroundings is refused
+independent_type_interpreted	../programs/independent_type_interpreted.lm2	-	126	the interpreter refuses it too
+independent_call	../programs/independent_call.lm2	IndCall\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a call by path of an outer method
+independent_bare_call	../programs/independent_bare_call.lm2	IndBare\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	a bare call of an outer name
+independent_import_outer	../programs/independent_import_outer.lm2	IndOuter\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	an import of an outer Structure inside the block
+independent_package	../programs/independent_package.lm2	IndPack\run	3	an import of a package inside the block works
+root_group_field	../programs/root_group_field.lm2	Rs1\run	10	a method reads a field of the unnamed Structure given to a declaration of the root
+root_group_store	../programs/root_group_store.lm2	Rs5\run	50	a method stores into its field and reads both
+root_group_occurrence	../programs/root_group_occurrence.lm2	Ow_h_path_read_book\run	20	the example of the book, 13.1.1: an occurrence chosen by a number known at run
+root_group_named	../programs/root_group_named.lm2	Rs2\run	10	a named Structure given to it: as before
+root_call_procedure	../programs/root_call_procedure.lm2	Probe\run	0	a root group called by its bare name runs as a procedure (LMX_semantics 17.3.9)
+root_call_translate	root_call_translate.lm2	RootCallTranslate\run	0	the same under sys.translate; a result taken from a root method is refused with its reason
+root_call_interp	root_call_interp.lm2	RootCallInterp\run	0	the same by the interpreter
+root_call_control	root_call_control.lm2	-	7	control: a call that is a statement of the root gives its value
+root_cfile	root_cfile.lm2	-	0	item 3: a C TYPE place at the root with C calls; compiled writes x.txt; the interpreter dumps at the root (LM3), no row until it refuses by words
+package_alias_root	../programs/package_alias_root.lm2	Probe\run	7	a signature alias with a bare `@` result, used as a field TYPE
+package_alias_root_letter	../programs/package_alias_root_letter.lm2	-	7	a signature alias with a bare `@` result, used as a field TYPE (the interpreter, by a letter)
+root_cond_stmt	root_cond_stmt.lm2	-	2	item 2: a conditional as a root statement is an expression; the chosen branch gives 2 (opus, 27 December); the interpreter refused it by words before
+root_shadow_input	../programs/root_shadow_input.lm2	Probe\run	0	a method of the root takes the working place of the root's name, not the caller's own of that name
+root_shadow_local	../programs/root_shadow_local.lm2	Probe\run	0	the same where the caller's own is a local
+root_shadow_interp	root_shadow_interp.lm2	RootShadowInterp\run	0	both by the interpreter
+root_shadow_chain	../programs/root_shadow_chain.lm2	Probe\run	0	the same through a method of the root that calls another
+independent_bare_interp	independent_bare_interp.lm2	IndependentBareInterp\run	0	a bare call out of an independent block is refused, interpreter road
+store_name_immutable	../programs/store_name_immutable.lm2	Probe\run	abort	a field under `immutable`: words, nothing is written
+group_by_name_immutable	../programs/group_by_name_immutable.lm2	Gp9\run	abort	the group stands under `immutable`
+compound_name_immutable	../programs/compound_name_immutable.lm2	Cn15\run	abort	a field under immutable: words
+root_array_call	../programs/root_array_call.lm2	-	7	an Array of the root, then a call: the value of the call; translated in seconds
+step_modified_named	../programs/step_modified_named.lm2	Probe\run	3	s1646/01a: the path names the modifier
+step_modified_named_letter	../programs/step_modified_named_letter.lm2	-	3	s1646/01a: the path names the modifier (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_under_modifier	../programs/step_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	s1646/01b: a step does not look into a modifier's block
+step_under_modifier_letter	../programs/step_under_modifier_letter.lm2	-	126	s1646/01b: a step does not look into a modifier's block (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_under_immutable	../programs/step_under_immutable.lm2	Probe\run	refused:11 a step of a path takes a physical field	the same under `immutable`
+step_under_immutable_letter	../programs/step_under_immutable_letter.lm2	-	126	the same under `immutable` (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_call_under_modifier	../programs/step_call_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	a call through such a step
+step_call_under_modifier_letter	../programs/step_call_under_modifier_letter.lm2	-	126	a call through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_write_under_modifier	../programs/step_write_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	a write through such a step
+step_write_under_modifier_letter	../programs/step_write_under_modifier_letter.lm2	-	126	a write through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+root_rows_interp2	root_rows_interp2.lm2	RootRowsInterp2\run	0	the interpreter runs a root text as a program of its own (14 rows, both roads named in the README): the last statement of a root block or of an if: body gives its value; a loop at the end of the root (each:, until:) gives none; finally: at the end keeps the retained result (LMX_semantics 17.1 and 10.2 :1806); a return: in the root gives its value; a method keeps the refusal of a bare expression (words checked)
+merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	Probe\run	2	it refers to another immutable Structure: kept
+import_code_const	../programs/import_code_const.lm2	Probe\run	9	a constant of the source by its bare name
+numbered_const_one_line	../programs/numbered_const_one_line.lm2	Probe\run	96	`(1)k` and `(0)k`: two sources of one `import:` in the method
+numbered_const_two_lines	../programs/numbered_const_two_lines.lm2	Probe\run	3	two `import:` lines of the group
+numbered_const_none	../programs/numbered_const_none.lm2	Probe\run	refused:11 the occurrence selects no field of that name k in Probe\run	a number that no source gives
+numbered_const_bare	../programs/numbered_const_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	the bare name of two sources
+numbered_const_own_first	../programs/numbered_const_own_first.lm2	Probe\run	96	the numbers go in the order written: the two sources of the `import:` line, then the own ones; was 21, by the reading that own places are nearer
+root_seven_last	../programs/root_seven_last.lm2	-	7	the literal 7 last in the root is the exit value
+root_seven_then_call	../programs/root_seven_then_call.lm2	-	5	7 followed by a call that gives 5: the call is the exit
+root_text_last	../programs/root_text_last.lm2	-	0	a text last in the root has no route to int: exit 0
+root_declaration_then_number	../programs/root_declaration_then_number.lm2	-	2	the same pair at the end of a root: the number is the last statement and gives the file's value (LMX_semantics 5.5, 17.1)
+root_finally_value	root_finally_value.lm2	-	85	`finally:` in the root of a file: the value is kept before the action
+root_finally_call	root_finally_call.lm2	-	85	`finally:` in the root of a file: the action does not take the place of the value of a call
+root_finally_return	root_finally_return.lm2	-	7	`finally:` in the root of a file: `return:` past it
+root_finally_statements	root_finally_statements.lm2	-	10	`finally:` in the root of a file: the statements behind it run before the action
+root_finally_block	root_finally_block.lm2	-	12	`finally:` in the root of a file: the value of an `if:` block is kept before the action
+import_const	import_const.lm2	Root\run	7	a constant of the source by its bare name, `import:` in the method block
+immutable_build_plain	../programs/immutable_build_plain.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+immutable_build_path	../programs/immutable_build_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+immutable_build_nested	../programs/immutable_build_nested.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+immutable_build_one_line	../programs/immutable_build_one_line.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line
+immutable_build_inside	../programs/immutable_build_inside.lm2	Probe\run	3	a reference into the branch
+immutable_build_method	../programs/immutable_build_method.lm2	Probe\run	9	the address of a method, called through the field
+immutable_build_const	../programs/immutable_build_const.lm2	Probe\run	5	`const:` is not named by the rule
+immutable_interp	immutable_interp.lm2	ImmutableInterp\run	0	the same rule asked of the interpreter: four texts refused by its words, five accepted
+mark_after_value	../programs/mark_after_value.lm2	MarkProbe\run	7	s3215/01a: the mark after the value goes beside the declaration
+mark_after_value_letter	../programs/mark_after_value_letter.lm2	-	7	the same by a letter
+mark_cells_counted	../programs/mark_cells_counted.lm2	MarkProbe\run	3	the mark, the declaration, the mark
+mark_cells_counted_letter	../programs/mark_cells_counted_letter.lm2	-	3	the same by a letter
+mark_then_value	../programs/mark_then_value.lm2	MarkProbe\run	73	x is 7; the mark and 8 are the next two cells
+mark_then_value_letter	../programs/mark_then_value_letter.lm2	-	73	the same by a letter
+mark_inside_leading	../programs/mark_inside_leading.lm2	MarkProbe\run	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_leading_letter	../programs/mark_inside_leading_letter.lm2	-	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_before_sign	../programs/mark_inside_before_sign.lm2	MarkProbe\run	8	a mark before a sign in the value: 8 (was refused by words)
+mark_inside_before_sign_letter	../programs/mark_inside_before_sign_letter.lm2	-	8	a mark before a sign in the value: 8 (was refused by words)
+mark_round_trip	../programs/mark_round_trip.lm2	MarkTrip\run	0	toLmx, fromLmx, toLmx: the same text
+thread_copied_throws	thread_copied_throws.lm2	AcceptanceLaunch\start	0	a made Thread holds the failure list its method names; a post catch takes it, copied list or name, compiled and read
+thread_copied_throws_program	../programs/thread_copied_throws_program.lm2	-	0	a made Thread holds the failure list its method names (copied or written): a post catch takes the failure; compiled
+memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	4000 ordinary comments and no fence: the memory of before (674 MB), no growth per comment
+numbered_const_own_last	../programs/numbered_const_own_last.lm2	Probe\run	21	the own declarations behind an `import:` line of two sources bear the numbers 2 and 3 (LMX_semantics 5.4.1, 7.1)
+L12_const_letters	../programs/const_letters.lm2	Ω\run	6	a constant field π in a group named by a Greek capital letter
+mark_leading_value	../programs/mark_leading_value.lm2	MarkProbe\run	72	a mark between the TYPE and the value stands before the declaration: the mark, then the record
+mark_leading_value_letter	../programs/mark_leading_value_letter.lm2	-	72	the same by a letter
+mark_in_sum	../programs/mark_in_sum.lm2	MarkProbe\run	82	a mark before a sign in the value: 8, the mark before the declaration
+mark_in_sum_letter	../programs/mark_in_sum_letter.lm2	-	82	the same by a letter
+mark_in_code	../programs/mark_in_code.lm2	MarkProbe\run	8	the same in the code of a method
+mark_in_code_letter	../programs/mark_in_code_letter.lm2	-	8	the same by a letter
+mark_around_value	../programs/mark_around_value.lm2	MarkTrip\run	105	toLmx, fromLmx, toLmx; three marks and two records
+mark_leading_text	../programs/mark_leading_text.lm2	MarkProbe\run	36	a mark before a text value; marks inside a string stay
+mark_leading_text_letter	../programs/mark_leading_text_letter.lm2	-	36	the same by a letter
+mark_line_in_method	../programs/mark_line_in_method.lm2	MarkProbe\run	5	marks on their own lines in a method (230: the program did not start)
+mark_line_in_method_letter	../programs/mark_line_in_method_letter.lm2	-	5	the same by a letter
+group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an inner group is made anew too
+merge_independent_own	../programs/merge_independent_own.lm2	Probe\run	87	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy
+merge_independent_parent	../programs/merge_independent_parent.lm2	Owner\run	177	own: the root of a copy of a Model written under `independent` has no parent (9.3.3; the case of Astra); nor has one whose code uses nothing above it (merge-used)
+astra_independent_merge	astra_independent_merge.lm2	IndependentProbe\run	0	Astra's independent_merge (her check.sh, models)
+root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
+root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides

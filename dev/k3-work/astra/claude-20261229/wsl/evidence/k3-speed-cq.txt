@@ -1,0 +1,8 @@
+230 run 1 exit 0 72.02 G wall,user s,KiB 32.59 31.61 307956
+231 run 1 exit 0 71.78 G wall,user s,KiB 33.98 33.06 308032
+230 run 2 exit 0 71.77 G wall,user s,KiB 29.41 28.69 307936
+231 run 2 exit 0 71.88 G wall,user s,KiB 21.67 21.00 307944
+230 run 3 exit 0 71.81 G wall,user s,KiB 20.87 20.32 308040
+231 run 3 exit 0 71.82 G wall,user s,KiB 27.08 25.98 307416
+lmx.c same
+ 00:04:11 up 5 days,  2:50,  0 users,  load average: 6.74, 8.31, 11.76

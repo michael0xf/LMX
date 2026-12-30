@@ -1,0 +1,14 @@
+=== prepare: program f52a8a1de92a4cc6 (prepare program f52a8a1de92a4cc6 kept (key 8b58a97b2c78789b, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-ji232/generations/tool-gcc/lmx (970748d1e32acdaa…); the sources: /tmp/k3-tree-opus-t232H/lmx-dev/kernel-3 (104 files of the kernel); 3 cases; 3 at once
+ba_copy                    | FAIL exit 99, expected 39
+bb_copy2                   | FAIL exit 99, expected 79
+bc_mbump                   | REFUSED the tool's exit 15: This kind of path step is not written yet. bump
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 15: This kind of path step is not written yet. bump
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 3 other rows 4.0 s
+=== 0 of 3 PASS; 2 ran with another exit; 0 not built by TinyCC; 1 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 2 start whole, 0 start compact (2 products)
+=== starts of the rows: 2 whole, 0 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

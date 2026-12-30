@@ -1,0 +1,17 @@
+# 232g + S1 + texts with the trial switches + cache mend: post_named the new way and the old way (LMX_DIRECT, LMX_WHOLE: S1 without the slice)
+T=/tmp/k3-fifth-pnt; G=/tmp/k3-fifth-pntg; rm -rf $T $G $G.log; mkdir -p $T
+R=/mnt/c/Nyasha_Planet/LMX
+cd $R && git archive refs/opus/232g lmx-dev tools third_party docs | tar -x -C $T
+V=$T/third_party/lmx_c99_compact/vendor; mkdir -p $V; for d in /opt/apps/LMX/third_party/lmx_c99_compact/vendor/*; do [ -e $V/$(basename $d) ] || ln -s $d $V/; done
+python3 -I $R/dev/k3-work/sonnet/emit/apply_s1.py $T | tail -1 || exit 3
+python3 -I $R/dev/k3-work/fifth/texts/apply_texts.py $T --switch | tail -1 || exit 3
+python3 -I $R/dev/k3-work/fifth/name-table/apply_cachefix.py $T/lmx-dev/kernel-3/kernel | tail -1 | cut -c1-60 || exit 3
+cd $T; LMX_GENERATIONS_BOUND=900 LMX_GENERATIONS_FROM_BINARY=/home/mtk/k3-tool/lmx timeout 2400 bash tools/lmx_dev/generations_wsl.sh $T $G > $G.log 2>&1
+echo "generations: status $? $(date +%H:%M) $(grep -a -o 'GENERATIONS [A-Z]*' $G.log)"
+[ -x $G/b/3/lmx ] || { grep -a -v "part of a graph" $G.log | tail -10 | cut -c1-240; exit 2; }
+for way in new old; do
+  O=/tmp/k3-coder-fifth-pnt-$way; rm -rf $O
+  if [ $way = old ]; then export LMX_DIRECT=1 LMX_WHOLE=1; else unset LMX_DIRECT LMX_WHOLE; fi
+  LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T $G/b/3/lmx $O --jobs 1 post_named > $O.log 2>&1
+  echo "== $way $(cat $O/*/result.tsv | cut -c1-100)"
+done

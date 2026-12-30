@@ -1,0 +1,28 @@
+=== prepare: program 6f3f2c862a56a075 (prepare program 6f3f2c862a56a075 kept (key 3ba2ed507d4f0fb4, built by the given tool); table 0 s)
+=== the acceptance by the tool: /home/mtk/k3-tool/lmx (62ff1cbf7977b0f5…); the sources: /tmp/k3-speed-ta232.6S5u/lmx-dev/kernel-3 (104 files of the kernel); 16 cases; 4 at once
+typeat_decl_arr_letter     | REFUSED the tool's exit 13: every method is walked, for:
+typeat_decl_arr_run        | REFUSED the tool's exit 13: every method is walked, for:
+typeat_input_arr_letter    | PASS
+typeat_input_arr_run       | PASS
+typeat_post_index_letter   | PASS
+typeat_post_index_run      | PASS
+typeat_post_var_letter     | PASS
+typeat_post_var_run        | PASS
+typeat_post_xs_letter      | PASS
+typeat_post_xs_run         | PASS
+typeat_prefix_plus_letter  | FAIL exit 126, expected 15
+typeat_prefix_plus_run     | REFUSED the tool's exit 15: This operator sign in an expression is not written yet. [+]
+typeat_ret_arr3_letter     | PASS
+typeat_ret_arr3_run        | PASS
+typeat_ret_arr_letter      | PASS
+typeat_ret_arr_run         | PASS
+--- what the tool refused, every first line once with its count:
+      2 the tool's exit 13: every method is walked, for:
+      1 the tool's exit 15: This operator sign
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 16 other rows 11.4 s
+=== 12 of 16 PASS; 1 ran with another exit; 0 not built by TinyCC; 3 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 8 start whole, 7 start compact (15 products)
+=== starts of the rows: 8 whole, 7 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

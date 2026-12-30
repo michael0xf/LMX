@@ -1,0 +1,1070 @@
+diff --git a/lmx-dev/kernel-3/kernel/arena.lm2 b/lmx-dev/kernel-3/kernel/arena.lm2
+index d6da3480ce967b6ea4f91a42ad2f0730241c938d..79883fca71b05fa57045694b095836fb35a75639 100644
+--- a/lmx-dev/kernel-3/kernel/arena.lm2
++++ b/lmx-dev/kernel-3/kernel/arena.lm2
+@@ -58,6 +58,8 @@ immutable:
+                 arena\code_hidden := 0
+                 arena\lent := 0
+                 arena\journal := 0
++                arena\shadow := 0
++                arena\shadow_of := 0
+                 arena\names_slots := 0
+                 arena\names_mask := 0U
+                 arena\names_behind := 0
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index 204a8656ee743d776cac5a613bc5538471b07f49..7de01d46fd40e72b22e76481316c0ef4c1a9f6ce 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -30,47 +30,47 @@ immutable:
+             # the same over a root whose cells before `from` this pass has built already. Under those only a declaration that waits for its Model can change when a
+             # name arrives, so they are walked for that step alone (`owed`; the step says 2 where it declares); the cells from `from` take the whole pass, and the
+             # root itself is settled and asked for its records whole. 0 when done
+-            graph:
+-                if: arena = 0 || root = 0
+-                    return: 1
+-                capacity :size_t 64U
+-                steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))
+-                if: steps = 0
+-                    return: 1
+-                steps[0]\structure := root
+-                steps[0]\next := 0U
+-                steps[0]\declaring := 0
+-                steps[0]\declares := 0
+-                count :size_t 1U
++            owing:
+                 failed :int 0
++                gone :int arena\waiting_lost
+                 # the cells that stood before `from` and wait: the four steps over each, where its Structure still stands under this root
+                 # after a collection the list is gone: this pass walks the old cells, as before the list, and lists them
+-                lost :int arena\waiting_lost
+-                if: from != 0U && lost = 0
++                if: from != 0U && gone = 0
+                     kept :@@ (cast: (@@) arena\waiting_cells)
+                     root_cells :@@ (cast: (@@) root\storage)
++                    olds :@AddressTableFields 0
++                    brought :@AddressTableFields 0
++                    if: kept != 0
++                        olds := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
++                        brought := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
++                        if: olds = 0 || brought = 0
++                            failed := 1
++                        k :size_t 0U
++                        while: failed = 0 && k < length(root)
++                            if: k < from
++                                if: root_cells[k] != 0 && AddressTable\table_address\find(olds root_cells[k]) < 0
++                                    failed := AddressTable\table_address\put(olds root_cells[k])
++                            else:
++                                said :@KernelLmx Names\arena_slot\lookup(arena root_cells + k)
++                                if: said != 0 && AddressTable\table_address\find(brought (cast: (@) said)) < 0
++                                    failed := AddressTable\table_address\put(brought (cast: (@) said))
++                            k := k + 1U
+                     while: kept != 0 && failed = 0
+                         holder :@KernelLmx (cast: (@KernelLmx) kept[0])
+                         index :size_t (cast: (size_t) (cast: (uintptr_t) kept[2]))
+                         # an owed cell is completed only by a new root name that is its word; a text brings few names, so that is asked first
+                         word :@KernelLmx (cast: (@KernelLmx) kept[3])
+                         named :int (cast: (int) (word = 0))
+-                        fresh :size_t from
+-                        while: named = 0 && fresh < length(root)
+-                            if: Names\arena_slot\lookup(arena root_cells + fresh) = word
+-                                named := 1
+-                            fresh := fresh + 1U
++                        if: named = 0 && AddressTable\table_address\find(brought (cast: (@) word)) >= 0
++                            named := 1
+                         top :@KernelLmx 0
+                         if: named != 0
+                             top := holder
+                         while: top != 0 && top\parent != 0 && top\parent != root
+                             top := top\parent
+                         stands :int 0
+-                        found :size_t 0U
+-                        while: top != 0 && top\parent = root && stands = 0 && found < from
+-                            if: root_cells[found] = (cast: (@) top)
+-                                stands := 1
+-                            found := found + 1U
++                        if: top != 0 && top\parent = root && AddressTable\table_address\find(olds (cast: (@) top)) >= 0
++                            stands := 1
+                         if: stands != 0 && index < length(holder)
+                             was :@ ((cast: (@@) holder\storage) + index)@
+                             failed := Builder\arena_structure_at_to_int\owed(arena holder index)
+@@ -83,6 +83,31 @@ immutable:
+                             if: ((cast: (@@) holder\storage) + index)@ != was
+                                 settled_out@ := settled_out@ + 1U
+                         kept := (cast: (@@) kept[1])
++                    if: olds != 0
++                        Memory\address\free(olds\met)
++                        Memory\address\free(olds\table)
++                        Memory\address\free(olds)
++                    if: brought != 0
++                        Memory\address\free(brought\met)
++                        Memory\address\free(brought\table)
++                        Memory\address\free(brought)
++                return: failed
++            graph:
++                if: arena = 0 || root = 0
++                    return: 1
++                capacity :size_t 64U
++                steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))
++                if: steps = 0
++                    return: 1
++                steps[0]\structure := root
++                steps[0]\next := 0U
++                steps[0]\declaring := 0
++                steps[0]\declares := 0
++                count :size_t 1U
++                failed :int 0
++                lost :int arena\waiting_lost
++                if: owing() != 0
++                    failed := 1
+                 while: count != 0U && failed = 0
+                     step :@BuilderStep (steps + (count - 1U))
+                     at :@KernelLmx step\structure
+@@ -103,7 +128,7 @@ immutable:
+                             capacity := 2U * capacity
+                         ---
+                         name :@KernelLmx Names\arena_slot\lookup(arena slot)
+-                        if: name != 0
++                        if: name != 0 && (arena\shadow = 0 || built = 0 || count != 1U)
+                             if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                                 steps[count]\structure := name
+                                 steps[count]\next := 0U
+@@ -146,6 +171,9 @@ immutable:
+                     declared_at :size_t 0U
+                     while: failed = 0 && declared_at < length(at)
+                         # a cell that stood before `from` and takes a record here is a change of what was built: it is counted
++                        if: arena\shadow != 0 && count = 0U && declared_at < from
++                            declared_at := declared_at + 1U
++                            continue
+                         old :int (cast: (int) (step\declaring = 2 || (count = 0U && declared_at < from)))
+                         before :@ ((cast: (@@) at\storage) + declared_at)@
+                         failed := Builder\arena_structure_at_to_int\owed(arena at declared_at)
+@@ -192,7 +220,7 @@ immutable:
+             # same arena, so a spelling is the one the root's cells have; its cells move under root and the pass of the Builder goes over them, and over the cells
+             # root held before it takes the one step a new name can change (arena_root_from). 0; 1 where memory is short or the Builder fails; 2 where the Reader
+             # refuses the text: its document stands in refusal@, left open for the caller as L1Graph leaves it, and root is as it was. In settled_out@ the number of the cells root held before that took a record from the new text. Where the Builder fails, which is where memory is short, root has its own cells again
+-            continued:
++            direct:
+                 refusal@ := 0
+                 settled_out@ := 0U
+                 if: arena = 0 || root = 0 || Names\arena\own_spellings(arena) != 0
+@@ -232,6 +260,77 @@ immutable:
+                     root\length := old
+                     return: 1
+                 return: 0
++            apart:
++                refusal@ := 0
++                settled_out@ := 0U
++                if: arena = 0 || root = 0 || Names\arena\own_spellings(arena) != 0
++                    return: 1
++                builder :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                if: builder = 0
++                    return: 1
++                builder\system_end := arena\system_end
++                builder\kernel_end := arena\kernel_end
++                builder\door := arena\door
++                owner :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                if: Names\arena_next_to_int\fronted(builder (cast: (@KernelLmx) (owner\names)@) (cast: (@KernelLmx) (owner\spellings_index)@)) != 0 || Names\arena_names_reserve\address_table(builder count / 8U) != 0
++                    Arena\arena\release(builder)
++                    return: 1
++                document :@P0Document Reader\arena_source_count\read(builder bytes count)
++                if: document = 0
++                    Arena\arena\release(builder)
++                    return: 1
++                if: document\code != 0
++                    # the words of a refusal lie in the document's own memory, and nobody reads a tree of a refused text
++                    document\arena := arena
++                    document\root := 0
++                    refusal@ := document
++                    Arena\arena\release(builder)
++                    return: 2
++                more :@KernelLmx document\root
++                Document\document\close(document)
++                if: more = 0 || length(more) = 0U
++                    Arena\arena\release(builder)
++                    return: (cast: (int) (more = 0))
++                size_t: old := length(root), whole := length(root) + length(more)
++                shadow :@KernelLmx Graph\arena_parent_count\create(builder root\parent whole)
++                if: shadow = 0
++                    Arena\arena\release(builder)
++                    return: 1
++                cells :@@ (cast: (@@) shadow\storage)
++                if: old != 0U
++                    Memory\destination_source_count\copy(cells root\storage old * sizeof(@))
++                Memory\destination_source_count\copy(cells + old more\storage (whole - old) * sizeof(@))
++                called :@KernelLmx Names\arena_address\lookup(arena (cast: (@) root))
++                if: called != 0 && Names\arena_address_record\bind(builder (cast: (@) shadow) called) != 0
++                    Arena\arena\release(builder)
++                    return: 1
++                at :size_t old
++                while: at < whole
++                    type :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
++                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                    if: fields\family = Types\arena_to_ref_lmx\structure(builder) || fields\family = Types\arena_to_ref_lmx\characters(builder)
++                        sys.changeParent((cast: (@KernelLmx) cells[at]) shadow)
++                    at := at + 1U
++                builder\shadow := shadow
++                builder\shadow_of := root
++                # sonnet's entry for a text appended: the shadow's cells from `old` on are made in `arena` and go behind those of `root` in a storage made once
++                made :@KernelLmx 0
++                if: Builder\arena_root_from\graph(builder shadow old settled_out) = 0
++                    made := Emit\from_to_root_behind_to_ref_lmx\made(builder arena shadow root old)
++                Arena\arena\release(builder)
++                if: made = 0
++                    return: 1
++                # the owner's cells that waited for a name that this text brings
++                settled :size_t 0U
++                if: Builder\arena_root_from\owing(arena root old @settled) != 0
++                    return: 1
++                settled_out@ := settled_out@ + settled
++                return: 0
++            continued:
++                # after a collection the owner's list of waiting cells is gone, and the old cells are walked: the text is read into the owner's arena, as before
++                if: arena != 0 && arena\waiting_lost != 0
++                    return: direct()
++                return: apart()
+         ---
+         arena_structure_slot:
+             arena :@KernelArena
+@@ -1079,9 +1178,12 @@ immutable:
+                     top_of := top_of\parent
+                 around :@KernelLmx top_of\parent
+                 held :@@ (cast: (@@) around\storage)
++                mine :@KernelLmx top_of
++                if: mine = arena\shadow
++                    mine := arena\shadow_of
+                 i :size_t 0U
+                 while: i < arena\system_end && i < length(around)
+-                    if: (cast: (@byte) held[i]) = (cast: (@byte) top_of)
++                    if: (cast: (@byte) held[i]) = (cast: (@byte) mine)
+                         return: 1
+                     i := i + 1U
+                 return: 0
+diff --git a/lmx-dev/kernel-3/kernel/emit.lm2 b/lmx-dev/kernel-3/kernel/emit.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..9f3ec4fcac2359d2759cff21bfe9d3a907763543
+--- /dev/null
++++ b/lmx-dev/kernel-3/kernel/emit.lm2
+@@ -0,0 +1,674 @@
++include: "<stddef.h>"
++include: "<stdio.h>"
++
++# THE EMIT (dev/k3-actors/fable/BUILDER-AS-ACTOR-20261228.md, slice S1): the settled tree of one arena, the builder's, becomes the finished graph of another, the owner's, made
++# there once by the makers that exist. THE ORDER (the author, 28 December: a stream of {type value} in the order of the text): first the walk that finds the order, depth
++# first through the cells, and the spellings, which go into the tables apart; then the records, one after another in that order with no other request between them; then
++# the TYPEs, the composite names and what points where. A free atom is one record of `to` for each spelling (fable_pc: one record per spelling in a context). Its own
++# working data are plain memory, freed at the end (S4 makes them records)
++immutable:
++    Emit:
++        import: @layout
++        # the root of the graph in `to`; 0 where memory is short or the graph holds what the Emit does not make (the line says which)
++        from_to_root_to_ref_lmx:
++            from :@KernelArena
++            to :@KernelArena
++            root :@KernelLmx
++            return: @KernelLmx
++            graph:
++                return: Emit\from_to_root_behind_to_ref_lmx\made(from to root 0 0U)
++        ---
++        # A TEXT APPENDED (fable_pc, 29 December): `root` is the builder's Structure of the level of `behind`, a Structure of `to`; its cells from `first` on are the
++        # text's (those before may be pointers to the cells of `behind`, which the builder only reads: a shadow). The text's cells go behind those of `behind`, in a
++        # storage made once for the whole count; no Structure is made for `root` itself. `behind` 0: a graph of its own (`first` 0).
++        # The former storage of `behind` stays in `to` (the one remainder of an append: an arena gives no block back)
++        from_to_root_behind_to_ref_lmx:
++            from :@KernelArena
++            to :@KernelArena
++            root :@KernelLmx
++            behind :@KernelLmx
++            first :size_t
++            return: @KernelLmx
++            made:
++                emit :@KernelEmit (cast: (@KernelEmit) Memory\count_size\allocate(1U sizeof(KernelEmit)))
++                if: emit = 0
++                    return: 0
++                emit\from := from
++                emit\to := to
++                emit\behind := behind
++                emit\first := first
++                emit\map := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
++                emit\spellings := (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))
++                made :@KernelLmx 0
++                if: emit\map != 0 && emit\spellings != 0
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) root))
++                    Emit\emit_to_int\contained(emit)
++                    Emit\emit_to_int\listed(emit)
++                    Emit\emit_to_int\referred(emit)
++                    Emit\emit_to_int\spelled(emit)
++                    Emit\emit_to_int\created(emit)
++                    Emit\emit_to_int\typed(emit)
++                    Emit\emit_to_int\reserved(emit)
++                    Emit\emit_to_int\filled(emit)
++                    if: emit\failed = 0 && Emit\emit_to_int\carried(emit) != 0
++                        Emit\emit_text_to_int\fail(emit "no memory for the lists beside the graph")
++                    # last, so that a failure before leaves `behind` as it was
++                    if: emit\failed = 0 && emit\behind != 0
++                        Emit\emit_to_int\appended(emit)
++                    if: emit\failed = 0
++                        made := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) root)))
++                Emit\emit_to_int\released(emit)
++                return: made
++        ---
++        emit_text_to_int:
++            emit :@KernelEmit
++            const: text :@char
++            return: int
++            fail:
++                c.fprintf(c.stderr "the graph the builder read cannot be made: %s\n" text)
++                emit\failed := 1
++                return: 1
++        ---
++        emit_value_to_int:
++            emit :@KernelEmit
++            value :@byte
++            return: int
++            # value is met: a record of the builder's arena takes its place in the order, and a Structure is opened for its cells. In a graph of its own what a cell,
++            # a composite name or the header of a record of the builder holds is the builder's by construction, so nobody is asked whose it is (the two places where
++            # a record of the canonical arena may stand, a TYPE's target and what a pointer holds, ask before they call). A text appended may hold what it found in
++            # the owner's graph: there the arena is asked, by its page index
++            met:
++                if: value = 0 || emit\failed != 0
++                    return: 0
++                if: emit\behind != 0 && Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
++                if: AddressTable\table_address\find(emit\map (cast: (@) value)) >= 0
++                    return: 0
++                at :size_t emit\map\met_count
++                if: at = emit\made_room
++                    wider :size_t 2U * emit\made_room + 4096U
++                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
++                    named :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
++                    if: grown = 0 || named = 0
++                        return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
++                    if: at != 0U
++                        Memory\destination_source_count\copy(grown emit\made at * sizeof(@))
++                        Memory\destination_source_count\copy(named emit\names at * sizeof(@))
++                    Memory\address\free(emit\made)
++                    Memory\address\free(emit\names)
++                    emit\made := grown
++                    emit\names := named
++                    emit\made_room := wider
++                if: AddressTable\table_address\put(emit\map (cast: (@) value)) != 0
++                    return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
++                type :@KernelLmx Records\value\type_of(value)
++                if: type = 0
++                    return: Emit\emit_text_to_int\fail(emit "a record with no TYPE")
++                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                if: fields\family != Types\arena_to_ref_lmx\structure(emit\from) || Types\item\bytes(type) = 0U
++                    return: 0
++                if: emit\open_count = emit\open_room
++                    more :size_t 2U * emit\open_room + 64U
++                    opened :@@ (cast: (@@) Memory\count_size\allocate(more sizeof(@)))
++                    nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(more sizeof(size_t)))
++                    if: opened = 0 || nexts = 0
++                        return: Emit\emit_text_to_int\fail(emit "no memory for the walk")
++                    if: emit\open_count != 0U
++                        Memory\destination_source_count\copy(opened emit\open emit\open_count * sizeof(@))
++                        Memory\destination_source_count\copy(nexts emit\next emit\open_count * sizeof(size_t))
++                    Memory\address\free(emit\open)
++                    Memory\address\free(emit\next)
++                    emit\open := opened
++                    emit\next := nexts
++                    emit\open_room := more
++                emit\open[emit\open_count] := (cast: (@) value)
++                emit\next[emit\open_count] := 0U
++                # the root of an appended text: its own cells begin at `first`
++                if: emit\behind != 0 && at = 0U
++                    emit\next[emit\open_count] := emit\first
++                emit\open_count := emit\open_count + 1U
++                return: 0
++            # what a pointer holds is met: a record, or the Array whose storage holds the place
++            pointed:
++                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                    return: 0
++                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region != 0 && region\owner != 0
++                    return: Emit\emit_value_to_int\met(emit (cast: (@byte) region\owner))
++                return: met()
++            # what value refers to apart from its cells is met: a composite name, its parent, its TYPE, what it points at
++            referred:
++                from :@KernelArena emit\from
++                type :@KernelLmx Records\value\type_of(value)
++                if: type = Types\arena_to_ref_lmx\meta(from)
++                    return: 0
++                # the three descriptions of almost every record are canonical: they have nothing of the builder's behind them
++                described :@KernelLmx type
++                if: type = Types\arena_to_ref_lmx\structure(from) || type = Types\arena_to_ref_lmx\name(from) || type = Types\arena_to_ref_lmx\characters(from)
++                    described := 0
++                while: described != 0 && Arena\arena_address\held_value(from (cast: (@byte) described)) != 0
++                    own :@KernelTypeFields (cast: (@KernelTypeFields) described\storage)
++                    target :@KernelLmx (cast: (@KernelLmx) (own\target)@)
++                    if: target != 0 && own\family = Types\arena_to_ref_lmx\structure(from)
++                        if: Arena\arena_address\held_value(from (cast: (@byte) target)) != 0
++                            Emit\emit_value_to_int\met(emit (cast: (@byte) target))
++                        target := 0
++                    described := target
++                if: Types\item\bytes(type) = 0U
++                    return: 0
++                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                if: fields\family = Types\arena_to_ref_lmx\pointer(from)
++                    at :@@ (cast: (@@) value)
++                    return: Emit\emit_value_to_int\pointed(emit (cast: (@byte) at@))
++                if: fields\family != Types\arena_to_ref_lmx\structure(from) && fields\family != Types\arena_to_ref_lmx\characters(from)
++                    return: 0
++                if: type = Types\arena_to_ref_lmx\characters(from) && Names\arena_address\lookup(from (cast: (@) value)) = (cast: (@KernelLmx) value)
++                    return: 0
++                held :@KernelLmx (cast: (@KernelLmx) value)
++                # the root of an arena is the arena's own, never a record of the graph
++                # a literal's header is not followed: the builder moves a literal and leaves the header on what it dropped; its holder gives it its parent
++                if: type != Types\arena_to_ref_lmx\characters(from) && parent(held) != 0 && parent(held) != from\root
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) parent(held)))
++                if: fields\family != Types\arena_to_ref_lmx\characters(from)
++                    return: 0
++                element :@KernelLmx Arrays\arena_description\stored(from type)
++                if: element = 0
++                    element := (cast: (@KernelLmx) (fields\target)@)
++                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
++                if: element_fields\family = Types\arena_to_ref_lmx\pointer(from)
++                    cells :@@ (cast: (@@) held\storage)
++                    i :size_t 0U
++                    while: i < length(held) && emit\failed = 0
++                        Emit\emit_value_to_int\pointed(emit (cast: (@byte) cells[i]))
++                        i += 1U
++                else:
++                    if: element_fields\family = Types\arena_to_ref_lmx\structure(from) || element_fields\family = Types\arena_to_ref_lmx\characters(from) || element_fields\family = Types\arena_to_ref_lmx\meta(from)
++                        return: Emit\emit_text_to_int\fail(emit "an Array of records")
++                return: 0
++        ---
++        emit_value_to_ref_byte:
++            emit :@KernelEmit
++            value :@byte
++            return: @byte
++            # what stands in `to` for value: value itself where it is not the builder's, else the record made for it
++            mapped:
++                if: value = 0
++                    return: value
++                at :int AddressTable\table_address\find(emit\map (cast: (@) value))
++                if: at >= 0 && emit\made[at] != 0
++                    return: (cast: (@byte) emit\made[at])
++                if: at >= 0 || Arena\arena_address\held_value(emit\from value) != 0
++                    Emit\emit_text_to_int\fail(emit "a record that the walk did not reach")
++                return: value
++            # what a pointer of the builder's holds, in `to`: a record, or the same place inside the storage of the copy of its Array
++            pointed:
++                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
++                    return: value
++                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(emit\from value)
++                if: region = 0 || region\owner = 0
++                    return: mapped()
++                held :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) region\owner)))
++                if: emit\failed != 0
++                    return: value
++                return: (cast: (@byte) held\storage) + (value - region\start)
++            # the record of value, its cells empty; 0 for a TYPE value, which is made with the TYPEs
++            record:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                type :@KernelLmx Records\value\type_of(value)
++                if: type = Types\arena_to_ref_lmx\meta(from)
++                    return: 0
++                if: Types\item\bytes(type) = 0U
++                    if: type != Types\arena_to_ref_lmx\name(from)
++                        return: Records\arena_description\fresh(to type)
++                    spelled :@KernelLmx Names\arena_address\lookup(from (cast: (@) value))
++                    k :int -1
++                    if: spelled != 0
++                        k := AddressTable\table_address\find(emit\spellings (cast: (@) spelled))
++                    if: k < 0
++                        return: Records\arena_description\fresh(to Types\arena_to_ref_lmx\name(to))
++                    if: emit\atoms[k] = 0
++                        emit\atoms[k] := (cast: (@) Records\arena_description\fresh(to Types\arena_to_ref_lmx\name(to)))
++                    return: (cast: (@byte) emit\atoms[k])
++                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                if: fields\family = Types\arena_to_ref_lmx\structure(from)
++                    old :@KernelLmx (cast: (@KernelLmx) value)
++                    if: type = Types\arena_to_ref_lmx\structure(from)
++                        return: (cast: (@byte) Graph\arena_parent_count\create(to 0 length(old)))
++                    return: (cast: (@byte) Records\arena_description_parent_count\create(to type 0 length(old)))
++                if: fields\family != Types\arena_to_ref_lmx\characters(from)
++                    return: Records\arena_description_source\write(to type value)
++                text :@KernelLmx (cast: (@KernelLmx) value)
++                if: type = Types\arena_to_ref_lmx\characters(from) && Names\arena_address\lookup(from (cast: (@) value)) = text
++                    at :int AddressTable\table_address\find(emit\spellings (cast: (@) text))
++                    if: at >= 0
++                        return: (cast: (@byte) emit\texts[at])
++                element :@KernelLmx Arrays\arena_description\stored(from type)
++                if: element = 0
++                    element := (cast: (@KernelLmx) (fields\target)@)
++                size :size_t Types\item\bytes(element)
++                taken :size_t length(text)
++                region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(from, (cast: (@byte) text\storage))
++                if: region != 0 && region\owner = text && size != 0U
++                    taken := region\bytes / size
++                copied :@KernelLmx Records\arena_description_parent_count\create(to type 0 taken)
++                if: copied = 0
++                    return: 0
++                copied\length := length(text)
++                if: taken != 0U && text\storage != 0
++                    Memory\destination_source_count\copy(copied\storage text\storage taken * size)
++                return: (cast: (@byte) copied)
++        ---
++        # the description that stands in `to` for one of the builder's arena: found or made there, its target first
++        emit_type_to_ref_lmx:
++            emit :@KernelEmit
++            type :@KernelLmx
++            return: @KernelLmx
++            localize:
++                if: type = 0 || emit\failed != 0
++                    return: type
++                from :@KernelArena emit\from
++                if: Arena\arena_address\held_value(from (cast: (@byte) type)) = 0
++                    return: type
++                own :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                # a computed TYPE names slots of a method's frame: a text that is read holds none
++                if: (own\template)@ != 0 || (own\requirements)@ != 0
++                    Emit\emit_text_to_int\fail(emit "a computed TYPE")
++                    return: type
++                target :@KernelLmx (cast: (@KernelLmx) (own\target)@)
++                if: target != 0
++                    if: own\family = Types\arena_to_ref_lmx\structure(from)
++                        target := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) target)))
++                    else:
++                        target := localize(emit target)
++                # the axes go as they are: the description keeps a copy of its own of them (Types arena_source_parent preserve)
++                axes :@KernelLmx (cast: (@KernelLmx) (own\axes)@)
++                made :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(emit\to own\family (own\bytes)@ (own\alignment)@ target axes 0 0 (cast: (@KernelLmx) (own\rank)@))
++                if: made = 0
++                    Emit\emit_text_to_int\fail(emit "no TYPE in the owner's arena")
++                    return: type
++                return: made
++        ---
++        emit_to_int:
++            emit :@KernelEmit
++            return: int
++            # the cells of the open Structures, depth first: the order of the text
++            contained:
++                while: emit\open_count != 0U && emit\failed = 0
++                    top :size_t emit\open_count - 1U
++                    old :@KernelLmx (cast: (@KernelLmx) emit\open[top])
++                    i :size_t emit\next[top]
++                    if: i >= length(old)
++                        emit\open_count := top
++                        continue
++                    emit\next[top] := i + 1U
++                    cells :@@ (cast: (@@) old\storage)
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))
++                return: 0
++            # what stands beside the graph in the builder's arena and goes with it: the native rows (their key and descriptor), the Methods aimed, the cells that wait
++            listed:
++                from :@KernelArena emit\from
++                roots :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
++                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                size_t: place := 0U, places := 0U
++                if: table != 0
++                    places := RowTable\table_width_to_size_t\capacity(table 2U)
++                while: place < places && emit\failed = 0
++                    pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
++                    if: pair[0] != 0 && Arena\arena_address\held_value(from (cast: (@byte) pair[0])) != 0
++                        Emit\emit_value_to_int\met(emit (cast: (@byte) pair[0]))
++                        contained()
++                        Emit\emit_value_to_int\met(emit (cast: (@byte) pair[1]))
++                        contained()
++                    place += 1U
++                aimed :@@ (cast: (@@) from\aimed_methods)
++                while: aimed != 0 && emit\failed = 0
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) aimed[0]))
++                    contained()
++                    aimed := (cast: (@@) aimed[1])
++                aimed := (cast: (@@) from\aimed_addresses)
++                while: aimed != 0 && emit\failed = 0
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) aimed[0]))
++                    contained()
++                    aimed := (cast: (@@) aimed[1])
++                waiting :@@ (cast: (@@) from\waiting_cells)
++                while: waiting != 0 && emit\failed = 0
++                    Emit\emit_value_to_int\met(emit (cast: (@byte) waiting[0]))
++                    contained()
++                    waiting := (cast: (@@) waiting[1])
++                return: 0
++            referred:
++                from :@KernelArena emit\from
++                at :size_t 0U
++                while: at < emit\map\met_count && emit\failed = 0
++                    value :@byte (cast: (@byte) emit\map\met[at])
++                    name :@KernelLmx Names\arena_address\lookup(from (cast: (@) value))
++                    emit\names[at] := (cast: (@) name)
++                    # a name that is no spelling is a record of the builder's arena as any other: it goes with the graph
++                    if: name != 0 && name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(from)
++                        Emit\emit_value_to_int\met(emit (cast: (@byte) name))
++                        contained()
++                    Emit\emit_value_to_int\referred(emit value)
++                    contained()
++                    at += 1U
++                return: 0
++            # every spelling of the graph, in the owner's tables: none of it between two records of the graph
++            spelled:
++                from :@KernelArena emit\from
++                at :size_t 0U
++                while: at < emit\map\met_count && emit\failed = 0
++                    name :@KernelLmx (cast: (@KernelLmx) emit\names[at])
++                    if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(from) && AddressTable\table_address\find(emit\spellings (cast: (@) name)) < 0
++                        k :size_t emit\spellings\met_count
++                        if: k = emit\spellings_room
++                            wider :size_t 2U * emit\spellings_room + 1024U
++                            texts :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
++                            atoms :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
++                            if: texts = 0 || atoms = 0
++                                return: Emit\emit_text_to_int\fail(emit "no memory for the spellings")
++                            if: k != 0U
++                                Memory\destination_source_count\copy(texts emit\texts k * sizeof(@))
++                                Memory\destination_source_count\copy(atoms emit\atoms k * sizeof(@))
++                            Memory\address\free(emit\texts)
++                            Memory\address\free(emit\atoms)
++                            emit\texts := texts
++                            emit\atoms := atoms
++                            emit\spellings_room := wider
++                        emit\texts[k] := (cast: (@) Names\arena_bytes_count\intern(emit\to (cast: (@char) name\storage) length(name)))
++                        if: emit\texts[k] = 0 || AddressTable\table_address\put(emit\spellings (cast: (@) name)) != 0
++                            return: Emit\emit_text_to_int\fail(emit "a spelling that is not interned")
++                    at += 1U
++                return: 0
++            # the records, one after another in the order of the walk
++            created:
++                at :size_t 0U
++                if: emit\behind != 0 && emit\map\met_count != 0U
++                    emit\made[0] := (cast: (@) emit\behind)
++                    at := 1U
++                while: at < emit\map\met_count && emit\failed = 0
++                    value :@byte (cast: (@byte) emit\map\met[at])
++                    made :@byte Emit\emit_value_to_ref_byte\record(emit value)
++                    if: made = 0 && Records\value\type_of(value) != Types\arena_to_ref_lmx\meta(emit\from)
++                        return: Emit\emit_text_to_int\fail(emit "a record that is not made")
++                    emit\made[at] := (cast: (@) made)
++                    at += 1U
++                return: 0
++            # TYPE values, and the TypeRef of every record whose description is the builder's
++            typed:
++                from :@KernelArena emit\from
++                at :size_t 0U
++                if: emit\behind != 0
++                    at := 1U
++                while: at < emit\map\met_count && emit\failed = 0
++                    value :@byte (cast: (@byte) emit\map\met[at])
++                    type :@KernelLmx Records\value\type_of(value)
++                    if: type = Types\arena_to_ref_lmx\meta(from)
++                        emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) value)))
++                    else:
++                        if: type != Types\arena_to_ref_lmx\structure(from) && type != Types\arena_to_ref_lmx\name(from) && type != Types\arena_to_ref_lmx\characters(from)
++                            local :@KernelLmx Emit\emit_type_to_ref_lmx\localize(emit type)
++                            if: local != type
++                                ref :@@ (cast: (@@) ((cast: (@byte) emit\made[at]) - sizeof(@)))
++                                ref@ := (cast: (@) local)
++                    at += 1U
++                return: 0
++            # the owner's table of names is made once, by the number of the names the graph brings: no table that was left behind stays with the owner
++            reserved:
++                from :@KernelArena emit\from
++                named :size_t emit\spellings\met_count
++                at :size_t 0U
++                while: at < emit\map\met_count && emit\failed = 0
++                    name :@KernelLmx (cast: (@KernelLmx) emit\names[at])
++                    if: name != 0 && Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\name(from) && (name != (cast: (@KernelLmx) emit\map\met[at]) || Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\characters(from))
++                        named += 1U
++                    at += 1U
++                if: emit\failed = 0 && named != 0U
++                    if: Names\arena_names_reserve\address_table(emit\to named) != 0
++                        return: Emit\emit_text_to_int\fail(emit "no memory for the table of names")
++                    emit\table := Names\arena_name_table\made(emit\to named)
++                return: 0
++            filled:
++                at :size_t 0U
++                if: emit\behind != 0
++                    at := 1U
++                while: at < emit\map\met_count && emit\failed = 0
++                    Emit\emit_value_made_to_int\filled(emit (cast: (@byte) emit\map\met[at]) (cast: (@byte) emit\made[at]) (cast: (@KernelLmx) emit\names[at]))
++                    at += 1U
++                return: 0
++            # the tables and lists beside the graph, in `to`, under the new addresses; each list keeps its order, in front of what `to` holds. 0, or 1 where memory is short
++            carried:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                roots :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
++                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
++                size_t: place := 0U, places := 0U
++                pair :@@ 0
++                if: table != 0
++                    places := RowTable\table_width_to_size_t\capacity(table 2U)
++                while: place < places
++                    pair := RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
++                    if: pair[0] != 0 && Arena\arena_address\held_value(from (cast: (@byte) pair[0])) != 0
++                        key :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[0]))
++                        descriptor :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[1])))
++                        if: Tables\arena_key_value\native(to (cast: (@) key) descriptor) != 0
++                            return: 1
++                    place += 1U
++                table := (cast: (@KernelLmx) (roots\reserves)@)
++                places := 0U
++                if: table != 0
++                    places := RowTable\table_width_to_size_t\capacity(table 2U)
++                place := 0U
++                while: place < places
++                    pair := RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
++                    if: pair[0] != 0 && Arena\arena_address\held_value(from (cast: (@byte) pair[0])) != 0
++                        held :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[0]))
++                        if: Arrays\arena_address_capacity_to_int\reserved(to (cast: (@) held) (cast: (size_t) (cast: (uintptr_t) pair[1]))) != 0
++                            return: 1
++                    place += 1U
++                if: Emit\emit_to_int\aimed(emit) != 0
++                    return: 1
++                marked()
++                return: Emit\emit_to_int\waited(emit)
++            # what the interning of a word told the arena it was read in: the owner of the graph is told the same
++            marked:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                if: from\import_met != 0
++                    to\import_met := 1
++                read :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
++                owner :@KernelRootFields (cast: (@KernelRootFields) to\root\storage)
++                if: read\decimal_written != 0
++                    owner\decimal_written := owner\decimal_class
++                if: read\real_written != 0
++                    owner\real_written := owner\real_class
++                if: read\bigint_written != 0
++                    owner\bigint_written := owner\bigint_class
++                return: 0
++            # the piece's cells behind those of `behind`; the parent of a Structure or a literal among them is `behind`, as `continued` makes it
++            appended:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                piece :@KernelLmx (cast: (@KernelLmx) emit\map\met[0])
++                target :@KernelLmx emit\behind
++                size_t: old := length(target), first := emit\first
++                if: length(piece) <= first
++                    return: 0
++                more :size_t length(piece) - first
++                cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(to (old + more) * sizeof(@) sys.alignof(@)))
++                if: cells = 0
++                    return: Emit\emit_text_to_int\fail(emit "no memory for the cells of the appended text")
++                if: old != 0U
++                    Memory\destination_source_count\copy(cells target\storage old * sizeof(@))
++                brought :@@ (cast: (@@) piece\storage) + first
++                i :size_t 0U
++                while: i < more && emit\failed = 0
++                    child :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) brought[i]))
++                    cells[old + i] := (cast: (@) child)
++                    if: brought[i] != 0
++                        fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) brought[i]))\storage)
++                        if: (fields\family = Types\arena_to_ref_lmx\structure(from) || fields\family = Types\arena_to_ref_lmx\characters(from)) && Names\arena_address\lookup(from (cast: (@) brought[i])) != (cast: (@KernelLmx) brought[i])
++                            sys.changeParent((cast: (@KernelLmx) child) target)
++                    i += 1U
++                if: emit\failed != 0
++                    return: 1
++                target\storage := (cast: (@byte) cells)
++                target\length := old + more
++                return: 0
++            aimed:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                first :@@ 0
++                last :@@ 0
++                made :@@ 0
++                node :@@ (cast: (@@) from\aimed_methods)
++                while: node != 0
++                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 2U * sizeof(@) sys.alignof(@)))
++                    if: made = 0
++                        return: 1
++                    made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
++                    made[1] := 0
++                    if: first = 0
++                        first := made
++                    else:
++                        last[1] := (cast: (@) made)
++                    last := made
++                    node := (cast: (@@) node[1])
++                if: first != 0
++                    last[1] := to\aimed_methods
++                    to\aimed_methods := (cast: (@) first)
++                first := 0
++                node := (cast: (@@) from\aimed_addresses)
++                while: node != 0
++                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 3U * sizeof(@) sys.alignof(@)))
++                    if: made = 0
++                        return: 1
++                    made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
++                    made[1] := 0
++                    made[2] := node[2]
++                    if: first = 0
++                        first := made
++                    else:
++                        last[1] := (cast: (@) made)
++                    last := made
++                    node := (cast: (@@) node[1])
++                if: first != 0
++                    last[1] := to\aimed_addresses
++                    to\aimed_addresses := (cast: (@) first)
++                return: 0
++            waited:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                if: from\waiting_lost != 0
++                    to\waiting_lost := 1
++                first :@@ 0
++                last :@@ 0
++                made :@@ 0
++                node :@@ (cast: (@@) from\waiting_cells)
++                while: node != 0
++                    made := (cast: (@@) Arena\arena_count_alignment\allocate(to 4U * sizeof(@) sys.alignof(@)))
++                    if: made = 0
++                        return: 1
++                    made[0] := (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) node[0])))
++                    made[1] := 0
++                    made[2] := node[2]
++                    made[3] := 0
++                    if: node[3] != 0
++                        word :@KernelLmx (cast: (@KernelLmx) node[3])
++                        made[3] := (cast: (@) Names\arena_bytes_count\intern(to (cast: (@char) word\storage) length(word)))
++                        if: made[3] = 0
++                            return: 1
++                    if: first = 0
++                        first := made
++                    else:
++                        last[1] := (cast: (@) made)
++                    last := made
++                    node := (cast: (@@) node[1])
++                if: first != 0
++                    last[1] := to\waiting_cells
++                    to\waiting_cells := (cast: (@) first)
++                return: 0
++            released:
++                Memory\address\free(emit\made)
++                Memory\address\free(emit\names)
++                Memory\address\free(emit\texts)
++                Memory\address\free(emit\atoms)
++                Memory\address\free(emit\open)
++                Memory\address\free(emit\next)
++                if: emit\map != 0
++                    Memory\address\free(emit\map\met)
++                    Memory\address\free(emit\map\table)
++                    Memory\address\free(emit\map)
++                if: emit\spellings != 0
++                    Memory\address\free(emit\spellings\met)
++                    Memory\address\free(emit\spellings\table)
++                    Memory\address\free(emit\spellings)
++                Memory\address\free(emit)
++                return: 0
++        ---
++        emit_value_made_to_int:
++            emit :@KernelEmit
++            value :@byte
++            made :@byte
++            name :@KernelLmx
++            return: int
++            # the record made for value takes its name, its parent, its cells, what it points at
++            filled:
++                from :@KernelArena emit\from
++                to :@KernelArena emit\to
++                type :@KernelLmx Records\value\type_of(value)
++                if: type = Types\arena_to_ref_lmx\meta(from)
++                    return: 0
++                if: name != 0 && (name != (cast: (@KernelLmx) value) || type != Types\arena_to_ref_lmx\characters(from))
++                    carried :@KernelLmx 0
++                    if: name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(from)
++                        k :int AddressTable\table_address\find(emit\spellings (cast: (@) name))
++                        if: k < 0
++                            return: Emit\emit_text_to_int\fail(emit "a spelling that the walk did not take")
++                        carried := (cast: (@KernelLmx) emit\texts[k])
++                    else:
++                        carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
++                    if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0
++                        return: Emit\emit_text_to_int\fail(emit "a name that is not bound")
++                    to\binds := to\binds + 1U
++                if: Types\item\bytes(type) = 0U
++                    return: 0
++                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                if: fields\family = Types\arena_to_ref_lmx\pointer(from)
++                    before :@@ (cast: (@@) value)
++                    after :@@ (cast: (@@) made)
++                    after@ := (cast: (@) Emit\emit_value_to_ref_byte\pointed(emit (cast: (@byte) before@)))
++                    return: 0
++                if: fields\family != Types\arena_to_ref_lmx\structure(from) && fields\family != Types\arena_to_ref_lmx\characters(from)
++                    return: 0
++                if: name = (cast: (@KernelLmx) value) && type = Types\arena_to_ref_lmx\characters(from)
++                    return: 0
++                held :@KernelLmx (cast: (@KernelLmx) value)
++                copy :@KernelLmx (cast: (@KernelLmx) made)
++                if: type != Types\arena_to_ref_lmx\characters(from) && parent(held) != 0
++                    if: parent(held) = from\root
++                        sys.changeParent(copy to\root)
++                    else:
++                        sys.changeParent(copy (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) parent(held)))))
++                cells :@@ (cast: (@@) held\storage)
++                into :@@ (cast: (@@) copy\storage)
++                i :size_t 0U
++                if: fields\family = Types\arena_to_ref_lmx\structure(from)
++                    while: i < length(held)
++                        child :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) cells[i]))
++                        into[i] := (cast: (@) child)
++                        # a literal's parent is its place in the graph (a spelling is one for all and has none)
++                        if: cells[i] != 0 && child != (cast: (@byte) cells[i]) && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\characters(from)
++                            if: Names\arena_address\lookup(from (cast: (@) cells[i])) != (cast: (@KernelLmx) cells[i])
++                                sys.changeParent((cast: (@KernelLmx) child) copy)
++                        i += 1U
++                    return: 0
++                element :@KernelLmx Arrays\arena_description\stored(from type)
++                if: element = 0
++                    element := (cast: (@KernelLmx) (fields\target)@)
++                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
++                if: element_fields\family = Types\arena_to_ref_lmx\pointer(from)
++                    while: i < length(held)
++                        into[i] := (cast: (@) Emit\emit_value_to_ref_byte\pointed(emit (cast: (@byte) cells[i])))
++                        i += 1U
++                return: 0
++    end: Emit
+diff --git a/lmx-dev/kernel-3/kernel/l1_graph.lm2 b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+index afcdc782e70d1073c03e52a374b446e97385730b..963c29dc3300a6de6fd51752e812b122ec177f23 100644
+--- a/lmx-dev/kernel-3/kernel/l1_graph.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+@@ -106,17 +106,34 @@ immutable:
+                 refusal@ := 0
+                 if: Names\arena\own_spellings(arena) != 0
+                     return: 0
+-                document :@P0Document Reader\arena_source_count\read(arena bytes count)
++                # THE BUILDER'S OWN ARENA: the Reader and the Builder work there, and the graph they leave is made once in `arena` by the Emit (BUILDER-AS-ACTOR, S1)
++                builder :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
++                if: builder = 0
++                    return: 0
++                builder\system_end := arena\system_end
++                builder\kernel_end := arena\kernel_end
++                # the builder's table of names is made once, by the length of the text: a growth would leave every former Array behind in its arena
++                if: Names\arena_names_reserve\address_table(builder count / 8U) != 0
++                    Arena\arena\release(builder)
++                    return: 0
++                document :@P0Document Reader\arena_source_count\read(builder bytes count)
+                 if: document = 0
++                    Arena\arena\release(builder)
+                     return: 0
+                 if: document\code != 0
++                    # the words of a refusal lie in the document's own memory, and nobody reads a tree of a refused text: the builder's arena goes at once
++                    document\arena := arena
++                    document\root := 0
+                     refusal@ := document
++                    Arena\arena\release(builder)
+                     return: 0
+                 graph :@KernelLmx document\root
+                 Document\document\close(document)
+-                if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
+-                    return: 0
+-                return: graph
++                made :@KernelLmx 0
++                if: graph != 0 && Builder\arena_root\graph(builder graph) = 0
++                    made := Emit\from_to_root_to_ref_lmx\graph(builder arena graph)
++                Arena\arena\release(builder)
++                return: made
+         ---
+         read:
+             arena :@KernelArena
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 2d2df0ef3540e2b5df9fa330a5a33f68d5897fe8..cff862cadc82badf3d4699b9ff5009ad985e288a 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -264,6 +264,24 @@ immutable:
+             start :@byte
+             bytes :size_t
+             owner :@KernelLmx
++        # the working data of one Emit (kernel/emit.lm2): the records met, in their order, the record made for each, the spellings with their string and the one free atom of
++        # each, and the Structures open in the walk
++        KernelEmit:
++            from :@KernelArena, to :@KernelArena
++            map :@AddressTableFields
++            made :@@
++            names :@@
++            table :@KernelLmx
++            made_room :size_t
++            spellings :@AddressTableFields
++            texts :@@, atoms :@@
++            spellings_room :size_t
++            open :@@
++            next :@size_t
++            open_count :size_t, open_room :size_t
++            failed :int
++            behind :@KernelLmx
++            first :size_t
+         KernelArena:
+             first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
+             run :int
+@@ -301,6 +319,10 @@ immutable:
+             waiting_cells :@
+             # the journal of the open checkpoint (KernelTableJournal, kernel/row_table.lm2): what stood in a row of a table before the trial wrote it; 0 when no point is open
+             journal :@
++            # a builder that appends a text: the Structure of its own that shadows the owner's one (the pointers of its cells, then the new cells), and that owner's
++            # Structure (kernel/builder.lm2 continued); 0 elsewhere
++            shadow :@KernelLmx
++            shadow_of :@KernelLmx
+             # the storage and the mask of the table of names (the root's `names`) and of the sealed one behind it, so that a look goes to the entries at once (kernel/names.lm2
+             # arena_names_to_int cached); 0 where there is none
+             names_slots :@@
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 32d5bfe71d449e50769933fcdd8bb6f016eeabf0..6b257b58998f7852918a8784f51404fcc96560cd 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -291,11 +291,20 @@ immutable:
+                     # the kernel's tables of names are made inside the run, so that they lie in the sealed chunks; what was named before goes into them
+                     (roots\names)@ := 0
+                     (roots\spellings_index)@ := 0
+-                    # the address table made at once at the size the whole text asks for (helper's kernel/names.lm2 arena_names_reserve): else it is widened again and again, and
+-                    # each widening puts every row again
+-                    Names\arena_names_reserve\address_table(arena count / 8U)
+                     Names\arena_donor_to_int\joined(arena older_names older_strings)
+-                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
++                    # ONE TEXT AT A TIME: pieces of whole root items, at least 256 KiB each; the builder holds one of them
++                    size_t: taken := 0U, piece := 0U, least := 262144U
++                    while: taken < split && taken < least
++                        taken := Splice\text_count_start_to_size_t_item\item(text split taken)
++                    kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text taken @refusal)
++                    while: kernel != 0 && taken < split
++                        piece := taken
++                        while: piece < split && piece - taken < least
++                            piece := Splice\text_count_start_to_size_t_item\item(text split piece)
++                        more_settled :size_t 0U
++                        if: Builder\arena_root_bytes_count_refusal\continued(arena kernel text + taken piece - taken @refusal @more_settled) != 0
++                            kernel := 0
++                        taken := piece
+                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                     if: kernel != 0
+                         NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
+@@ -317,7 +326,8 @@ immutable:
+                         cells :@@ (cast: (@@) root\storage)
+                         at :size_t 0U
+                         while: at < length(root)
+-                            if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
++                            held :@KernelLmx Records\value\type_of((cast: (@byte) cells[at]))
++                            if: held = Types\arena_to_ref_lmx\structure(arena) || held = Types\arena_to_ref_lmx\characters(arena)
+                                 child :@KernelLmx (cast: (@KernelLmx) cells[at])
+                                 if: child\parent = kernel
+                                     child\parent := root
+diff --git a/lmx-dev/kernel-3/kernel/tool.lm2 b/lmx-dev/kernel-3/kernel/tool.lm2
+index 5f08099837351f8ac2a4972dfd0be751d9a78fa6..7b91bc782cf35ba242962bbe3dd9ff223ad30c22 100644
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -1630,9 +1630,6 @@ immutable:
+                         if: gathered != 0
+                             return: gathered
+                         at := at + 1U
+-                    # the text of the sources is known before it is read: the table of names is asked for room by it (a name for every six bytes and some air),
+-                    # and grows as before if that is short
+-                    Names\arena_names_reserve\address_table(arena (whole\used - started) / 6U)
+                     if: root = 0
+                         root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                     else:
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 6a6d0074c9cb424c84766022f3e02ee87bcd1628..80aa93b74695ca738f9bf46869ce683dc3f4c3a0 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -23,7 +23,7 @@ files_of() {
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+-        graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
++        graph) echo "graph builder emit fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
+         expression) echo "operations operand static" ;;
+         binding) echo "modifiers" ;;
+         interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;

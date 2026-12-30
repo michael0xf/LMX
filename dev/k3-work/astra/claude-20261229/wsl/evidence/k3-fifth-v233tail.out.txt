@@ -1,0 +1,11 @@
+rows: 250
+status 1 12:02
+aimed_computed_address_letter	FAIL exit 0, expected 126
+aimed_late_translate_letter	FAIL exit 126, expected 1
+aimed_late_translate_run	REFUSED the tool's exit 15: a local that points to a Structure of the source a
+assign_fixed	FAIL exit 134, expected 102
+assign_method_between	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. a
+assign_nested_words	REFUSED the tool's exit 15: A group assignment whose place TYPE cannot be read is not written yet. flat
+assign_swap_field	FAIL exit 134, expected 95
+result_array_pointer	REFUSED the tool's exit 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+=== 242 of 250 PASS; 4 ran with another exit; 0 not built by TinyCC; 4 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0

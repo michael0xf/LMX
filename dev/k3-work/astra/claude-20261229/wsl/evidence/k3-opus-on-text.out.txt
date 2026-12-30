@@ -1,0 +1,2 @@
+tool: text: 7072126 bytes taken as stored, 36164 written
+PASS Mix text: live cursors, mark order, nested and string slots, UTF-8, CRLF, shared Item

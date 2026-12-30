@@ -1,0 +1,497 @@
+diff --git a/lmx-dev/kernel-3/programs/result_array_pointer.lm2 b/lmx-dev/kernel-3/programs/result_array_pointer.lm2
+deleted file mode 100644
+index ebd0f412bd337ad717e8e3788419105afead9390..0000000000000000000000000000000000000000
+--- a/lmx-dev/kernel-3/programs/result_array_pointer.lm2
++++ /dev/null
+@@ -1,11 +0,0 @@
+-# a method whose result is a pointer to an Array of pointers, its address taken: its prototype and its thunk are C (found by the library Mix on 232K)
+-Vec:
+-    return: @[]@
+-    create:
+-        return: (copy(()))
+----
+-Probe:
+-    return: int
+-    run:
+-        f :@ @(Vec\create)
+-        return: 7
+diff --git a/lmx-dev/kernel-3/tests/decl_arr_letter.lm2 b/lmx-dev/kernel-3/tests/decl_arr_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d1fd97b6db755e35ebac15ede71cc1f173f3abf
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/decl_arr_letter.lm2
+@@ -0,0 +1,31 @@
++# decl_arr: field x declared :[]@[]@ with the empty value []; Probe returns length(Holder\x); expected 0
++Holder:
++    x :[]@[]@ []
++Probe:
++    ---
++    return: int
++    run:
++        return: length(Holder\x)
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/decl_arr_run.lm2 b/lmx-dev/kernel-3/tests/decl_arr_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..d88542a74097426afcd30680bd9f9e7ffc569096
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/decl_arr_run.lm2
+@@ -0,0 +1,8 @@
++# decl_arr: field x declared :[]@[]@ with the empty value []; Probe returns length(Holder\x); expected 0
++Holder:
++    x :[]@[]@ []
++Probe:
++    ---
++    return: int
++    run:
++        return: length(Holder\x)
+diff --git a/lmx-dev/kernel-3/tests/input_arr_letter.lm2 b/lmx-dev/kernel-3/tests/input_arr_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2a6001f4086719f1c8fd23e54ea7c9dec6bdb80
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/input_arr_letter.lm2
+@@ -0,0 +1,33 @@
++# input_arr: method take with the input v :@[]@ declared and never called; Probe returns 3; expected 3
++Holder:
++    take:
++        v :@[]@
++        return: int
++Probe:
++    ---
++    return: int
++    run:
++        return: 3
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/input_arr_run.lm2 b/lmx-dev/kernel-3/tests/input_arr_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..c644553b055654371ebe3210bcfeb9db91138b6e
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/input_arr_run.lm2
+@@ -0,0 +1,10 @@
++# input_arr: method take with the input v :@[]@ declared and never called; Probe returns 3; expected 3
++Holder:
++    take:
++        v :@[]@
++        return: int
++Probe:
++    ---
++    return: int
++    run:
++        return: 3
+diff --git a/lmx-dev/kernel-3/tests/post_index_letter.lm2 b/lmx-dev/kernel-3/tests/post_index_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..370a3cc030118c741ca6200bbdec51d22788dd12
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_index_letter.lm2
+@@ -0,0 +1,32 @@
++# post_index: a[i]@ is postfix; a is an array of pointers to int and a[0] points to 7; expected 7
++Probe:
++    ---
++    return: int
++    run:
++        seven :int 7
++        a :[]@int [@seven]
++        i :int 0
++        return: a[i]@
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/post_index_run.lm2 b/lmx-dev/kernel-3/tests/post_index_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b422e4489ccad2ef2c528dcdded4e13dbc0a161
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_index_run.lm2
+@@ -0,0 +1,9 @@
++# post_index: a[i]@ is postfix; a is an array of pointers to int and a[0] points to 7; expected 7
++Probe:
++    ---
++    return: int
++    run:
++        seven :int 7
++        a :[]@int [@seven]
++        i :int 0
++        return: a[i]@
+diff --git a/lmx-dev/kernel-3/tests/post_var_letter.lm2 b/lmx-dev/kernel-3/tests/post_var_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..98c148ab8c4bae31c984d53fedca0412e77f3c61
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_var_letter.lm2
+@@ -0,0 +1,31 @@
++# post_var: v@ is postfix; v is a pointer to an int holding 9; expected 9
++Probe:
++    ---
++    return: int
++    run:
++        nine :int 9
++        v :@int @nine
++        return: v@
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/post_var_run.lm2 b/lmx-dev/kernel-3/tests/post_var_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..32e83c5e4d25a5ea7d3ccd40722f66c9632eabdd
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_var_run.lm2
+@@ -0,0 +1,8 @@
++# post_var: v@ is postfix; v is a pointer to an int holding 9; expected 9
++Probe:
++    ---
++    return: int
++    run:
++        nine :int 9
++        v :@int @nine
++        return: v@
+diff --git a/lmx-dev/kernel-3/tests/post_xs_letter.lm2 b/lmx-dev/kernel-3/tests/post_xs_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f3784b6cc5a87bd9da1591be1b55b3c5e427cd17
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_xs_letter.lm2
+@@ -0,0 +1,31 @@
++# post_xs: xs[0]@ is postfix; xs is an array of pointers to int and element 0 points to 5; expected 5
++Probe:
++    ---
++    return: int
++    run:
++        five :int 5
++        xs :[]@int [@five]
++        return: xs[0]@
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/post_xs_run.lm2 b/lmx-dev/kernel-3/tests/post_xs_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ce21c1a6e66906a9940f9bcc02455d81a303264
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/post_xs_run.lm2
+@@ -0,0 +1,8 @@
++# post_xs: xs[0]@ is postfix; xs is an array of pointers to int and element 0 points to 5; expected 5
++Probe:
++    ---
++    return: int
++    run:
++        five :int 5
++        xs :[]@int [@five]
++        return: xs[0]@
+diff --git a/lmx-dev/kernel-3/tests/prefix_plus_letter.lm2 b/lmx-dev/kernel-3/tests/prefix_plus_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e14a96ce0f401762aa6013e9e6861a254badf18
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/prefix_plus_letter.lm2
+@@ -0,0 +1,32 @@
++# prefix_plus: [+: 1:]A is the prefix sum along axis 1; A is [[1 2 3] [4 5 6]], so sums[1] is 15; expected 15
++Probe:
++    ---
++    return: int
++    run:
++        A :[2][3]int [1 2 3 4 5 6]
++        sums :[2]int
++        sums := [+: 1:]A
++        return: sums[1]
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/prefix_plus_run.lm2 b/lmx-dev/kernel-3/tests/prefix_plus_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d3e4e89f59b7facdb3c4105c9cdb4e4745b7645
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/prefix_plus_run.lm2
+@@ -0,0 +1,9 @@
++# prefix_plus: [+: 1:]A is the prefix sum along axis 1; A is [[1 2 3] [4 5 6]], so sums[1] is 15; expected 15
++Probe:
++    ---
++    return: int
++    run:
++        A :[2][3]int [1 2 3 4 5 6]
++        sums :[2]int
++        sums := [+: 1:]A
++        return: sums[1]
+diff --git a/lmx-dev/kernel-3/tests/ret_arr3_letter.lm2 b/lmx-dev/kernel-3/tests/ret_arr3_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe827417bb2f8f3f07a4161c6566dd60706f3bf2
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/ret_arr3_letter.lm2
+@@ -0,0 +1,32 @@
++# ret_arr3: return: @[3]@ in a method shape that is declared and never called; expected 7
++Holder:
++    pick:
++        return: @[3]@
++Probe:
++    ---
++    return: int
++    run:
++        return: 7
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/ret_arr3_run.lm2 b/lmx-dev/kernel-3/tests/ret_arr3_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..2493c94bd380a5ef2afeebf0c5e8fb43d0dcf50d
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/ret_arr3_run.lm2
+@@ -0,0 +1,9 @@
++# ret_arr3: return: @[3]@ in a method shape that is declared and never called; expected 7
++Holder:
++    pick:
++        return: @[3]@
++Probe:
++    ---
++    return: int
++    run:
++        return: 7
+diff --git a/lmx-dev/kernel-3/tests/ret_arr_letter.lm2 b/lmx-dev/kernel-3/tests/ret_arr_letter.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..ce4272676dc2c1a6bab6107e79489caa9278e015
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/ret_arr_letter.lm2
+@@ -0,0 +1,32 @@
++# ret_arr: return: @[]@ in a method shape that is declared and never called; expected 7
++Holder:
++    pick:
++        return: @[]@
++Probe:
++    ---
++    return: int
++    run:
++        return: 7
++
++BookDriver:
++    turns :int 0
++    result :int 126
++    receive:
++        value :int
++        put:
++            BookDriver\result := value
++    ---
++    return: int
++    start:
++        BookDriver\turns += 1
++        if: BookDriver\turns = 1
++            me :@ Thread.ref_lmx\current()
++            post:
++                ask:
++                    me\Probe\run()
++                answer:
++                    BookDriver\receive\put
++        if: BookDriver\turns < 20 && BookDriver\result = 126
++            sys.endturn()
++        return: BookDriver\result
++BookDriver\start()
+diff --git a/lmx-dev/kernel-3/tests/ret_arr_run.lm2 b/lmx-dev/kernel-3/tests/ret_arr_run.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..3bac3f0ee17d7232d8f3dbba910d3f836cf87459
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/ret_arr_run.lm2
+@@ -0,0 +1,9 @@
++# ret_arr: return: @[]@ in a method shape that is declared and never called; expected 7
++Holder:
++    pick:
++        return: @[]@
++Probe:
++    ---
++    return: int
++    run:
++        return: 7
+diff --git a/tools/layout_src.sh b/tools/layout_src.sh
+index 7ea36ed6224118e92c4430ec10ed9fe0aa88e2fb..6a6d0074c9cb424c84766022f3e02ee87bcd1628 100755
+--- a/tools/layout_src.sh
++++ b/tools/layout_src.sh
+@@ -19,7 +19,7 @@ COMPONENTS="arena types records names parser graph expression binding translator
+ files_of() {
+     case "$1" in
+         arena) echo "arena checkpoint ownership tables memory" ;;
+-        types) echo "types common_table conversion_index conversion_table" ;;
++        types) echo "types common_table conversion_table" ;;
+         records) echo "records runtime_records arrays row_table" ;;
+         names) echo "names" ;;
+         parser) echo "reader scan text literal numbers square_parts source_document parser_service" ;;
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 4b5034bcb5eed04fccee144bbd13d87028bdeeed..349654b2e4203db82db3b77f056bb4d8f5de60ab 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3660,9 +3660,9 @@ instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a
+ instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
+ instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
+ instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
+-assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
++assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	3	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
+ assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
+-swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
++swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	3	own: the same where two instances change places
+ swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
+ assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
+ instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
+@@ -3781,3 +3781,30 @@ assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open
+ assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+ assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+ result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)
++
++root_array_literal_call_and	root_array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	stays: where C decides
++root_array_literal_call_loop	root_array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	stays: where C decides
++conv_retarget_run	conv_retarget_run.lm2	Probe\run	70	run road
++conv_add_row_run	conv_add_row_run.lm2	Probe\run	1	run road
++conv_add_row_letter	conv_add_row_letter.lm2	BookDriver\start	1	letter road
++conv_replace_row_run	conv_replace_row_run.lm2	Probe\run	70	run road
++common_types_run	common_types_run.lm2	Probe\run	1	run road
++common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
++book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
++book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
++book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.typeat_ret_arr_run	ret_arr_run.lm2	Probe\run	7	type-at rows
++typeat_ret_arr_letter	ret_arr_letter.lm2	BookDriver\start	7	type-at rows
++typeat_ret_arr3_run	ret_arr3_run.lm2	Probe\run	7	type-at rows
++typeat_ret_arr3_letter	ret_arr3_letter.lm2	BookDriver\start	7	type-at rows
++typeat_decl_arr_run	decl_arr_run.lm2	Probe\run	0	type-at rows
++typeat_decl_arr_letter	decl_arr_letter.lm2	BookDriver\start	0	type-at rows
++typeat_input_arr_run	input_arr_run.lm2	Probe\run	3	type-at rows
++typeat_input_arr_letter	input_arr_letter.lm2	BookDriver\start	3	type-at rows
++typeat_post_index_run	post_index_run.lm2	Probe\run	7	type-at rows
++typeat_post_index_letter	post_index_letter.lm2	BookDriver\start	7	type-at rows
++typeat_post_var_run	post_var_run.lm2	Probe\run	9	type-at rows
++typeat_post_var_letter	post_var_letter.lm2	BookDriver\start	9	type-at rows
++typeat_post_xs_run	post_xs_run.lm2	Probe\run	5	type-at rows
++typeat_post_xs_letter	post_xs_letter.lm2	BookDriver\start	5	type-at rows
++typeat_prefix_plus_run	prefix_plus_run.lm2	Probe\run	15	type-at rows
++typeat_prefix_plus_letter	prefix_plus_letter.lm2	BookDriver\start	15	type-at rows

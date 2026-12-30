@@ -1,0 +1,13 @@
+# the three red aimed rows, mended texts, on the 233D tool; a copy of the tree with three rows only
+T=/tmp/k3-fifth-aimed3; O=/tmp/k3-coder-fifth-aimed3; rm -rf $T $O $O.log; cp -a /tmp/k3-fifth-v233 $T
+R=/mnt/c/Nyasha_Planet/LMX
+for f in $R/dev/k3-work/fifth/aimed/rows/*.lm2; do tr -d '\r' < $f > $T/lmx-dev/kernel-3/tests/$(basename $f); done
+tab=$T/tools/lmx_dev/acceptance_cases.tsv
+printf 'aimed_late_translate_run\taimed_late_translate_run.lm2\tProbe\\run\t1\taimed table\n' > $tab
+printf 'aimed_late_translate_letter\taimed_late_translate_letter.lm2\tBookDriver\\start\t1\taimed table\n' >> $tab
+printf 'aimed_late_translate_run_b\taimed_late_translate_run_b.lm2\tProbe\\run\t1\taimed table\n' >> $tab
+printf 'aimed_late_translate_letter_b\taimed_late_translate_letter_b.lm2\tBookDriver\\start\t1\taimed table\n' >> $tab
+cd $T; LMX_KEEP=1 LMX_CASE_WAY=short timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T /tmp/k3-fifth-v233g/b/3/lmx $O --jobs 4 aimed_late_translate_run aimed_late_translate_letter aimed_late_translate_run_b aimed_late_translate_letter_b > $O.log 2>&1
+for c in aimed_late_translate_run aimed_late_translate_letter aimed_late_translate_run_b aimed_late_translate_letter_b; do
+  echo "== $c: $(cut -c1-200 $O/$c/result.tsv)"; cat $O/$c/tool.err $O/$c/run.err $O/$c/run.out 2>/dev/null | grep -v '^\s*$\|^tool: ' | head -3 | cut -c1-220
+done

@@ -1,0 +1,61 @@
+diff --git a/lmx-dev/kernel-3/kernel/unit.lm2 b/lmx-dev/kernel-3/kernel/unit.lm2
+index d77f4b9d7897f601f36bdf994e5479da1c291e57..6056b93e3591c80b14b22d84d250a7a3096fe8d2 100644
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -1503,7 +1503,10 @@ immutable:
+             # 1 where the methods left and right declare one signature: the DATA of their groups (the formals and the `return:` of the
+             # result), as the Printer writes it. A method's own `return:` is its action
+             signature:
+-                return: Unit\left_right_to_int\written(Unit\state_holder_to_ref_lmx\printed(state left\parent) Unit\state_holder_to_ref_lmx\printed(state right\parent))
++                # the left text, then the right one: each is allocated in the arena, and C does not order the two arguments of a call
++                left_text :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state left\parent)
++                right_text :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state right\parent)
++                return: Unit\left_right_to_int\written(left_text right_text)
+         ---
+         left_right_to_int:
+             left :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 5c8e1a18db5628a7ff1ed88ed4e4e4cba4ce4794..0ffd838aa1ae9b0a11800e09475db255fcd93305 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -5116,7 +5116,10 @@ immutable:
+                     return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
+                 if: places = 0U
+                     return: 0
+-                if: Walk\state_many_slot_to_size_t\shaped(state cell) != Walk\state_many_slot_to_size_t\shaped(state cell + 1U)
++                # the left shape, then the right one: each sets `state\wanted`, and C does not order the two sides of `!=`
++                left_shape :size_t Walk\state_many_slot_to_size_t\shaped(state cell)
++                right_shape :size_t Walk\state_many_slot_to_size_t\shaped(state cell + 1U)
++                if: left_shape != right_shape
+                     return: Walk\state_rule_to_int\refuse(state "the two sides of a group assignment have different shapes (html #group-assign: shape is checked before the first store)")
+                 # the places, the values, and the numbers of the locals of the fields found by name
+                 slots :@@ (cast: (@@) Memory\count_size\allocate(places * 3U sizeof(@)))
+diff --git a/lmx-dev/kernel-3/programs/group_order.lm2 b/lmx-dev/kernel-3/programs/group_order.lm2
+new file mode 100644
+index 0000000000000000000000000000000000000000..57d7f0950218583aab6aa0c5387d5b318623f7da
+--- /dev/null
++++ b/lmx-dev/kernel-3/programs/group_order.lm2
+@@ -0,0 +1,14 @@
++Points:
++    Point:
++        x :int 1
++        y :int 2
++        z :int 3
++
++Order:
++    import: @Points
++    return: int
++    run:
++        a :@Point (cast: (@Point) @(Points\Point))
++        b :@Point (cast: (@Point) @(Points\Point))
++        ((a\x a\y) a\z) := (b\x b\y b\z)
++        return: 0
+diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+index 580d6ca71e937c9fd12d1fb530a61de153a24404..eb998ef32075cda3a4918a940a400d91c55724b5 100644
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -3848,3 +3848,4 @@ record_turn_letter	../programs/record_turn_letter.lm2	AcceptanceLaunch\start	40
+ debug_compound	debug_compound.lm2	Test\run	0	Edit strings and fields of Array elements at a stop
+ merge_held_twice_beside	../programs/merge_held_twice_beside.lm2	Mh6b\run	10	an empty `immutable:` beside the branch says nothing of it (9.3.4): one qualifier, copied once
+ named_through_letter	named_through_letter.lm2	-	126	plan 70: the same by a letter
++group_order	../programs/group_order.lm2	Order\run	refused:11 b in Order\run	the two shapes of a group assignment are asked left, then right (Astra)

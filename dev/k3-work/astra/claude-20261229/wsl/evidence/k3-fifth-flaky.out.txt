@@ -1,0 +1,16 @@
+run 1 exit 0
+run 2 exit 0
+1!=2 lmx.c
+1!=b4 lmx.c
+1!=2 lmx.lmx
+1!=b4 lmx.lmx
+2c2
+< /* text 6979899 e3c0aa405373669e 754 f39516df62f0c5a3 */
+---
+> /* text 6979899 cd0b0fdd3bc3900f 754 f39516df62f0c5a3 */
+61331c61331
+<     char * words = "\346\353\023";
+Traceback (most recent call last):
+  File "/mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/855982031723/scratchpad/nt/skipc.py", line 11, in <module>
+    assert a, 'no find'
+AssertionError: no find

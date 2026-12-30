@@ -1,0 +1,14 @@
+book_118_letter	book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.
+book_118_run	book_118_run.lm2	Probe\run	130	compiled twin (run form) of book_118_letter: the same program without the driver, entry Probe\run; expected as the book
+book_119_letter	book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy.
+book_119_run	book_119_run.lm2	Probe\run	135	compiled twin (run form) of book_119_letter: the same program without the driver, entry Probe\run; expected as the book
+book_121_letter	book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.
+book_121_run	book_121_run.lm2	Probe\run	106	compiled twin (run form) of book_121_letter: the same program without the driver, entry Probe\run; expected as the book
+book_126_letter	book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.
+book_126_run	book_126_run.lm2	Probe\run	108	compiled twin (run form) of book_126_letter: the same program without the driver, entry Probe\run; expected as the book
+shape1_letter	shape1_letter.lm2	-	1	diagnostic (haiku, 30 December): Leaf and Branch at the root; changeParent(@Leaf, @Branch); return: 1 (reads nothing)
+shape1_run	shape1_run.lm2	Probe\run	1	diagnostic (haiku, 30 December): compiled twin of shape1_letter
+shape2_letter	shape2_letter.lm2	-	83	diagnostic (haiku, 30 December): the same, without reading Leaf's count: return Branch's weight
+shape2_run	shape2_run.lm2	Probe\run	83	diagnostic (haiku, 30 December): compiled twin of shape2_letter
+shape3_letter	shape3_letter.lm2	-	1	diagnostic (haiku, 30 December): Leaf and Branch inside a group Holder, not at the root; changeParent of the two inside Holder; return: 1
+shape3_run	shape3_run.lm2	Probe\run	1	diagnostic (haiku, 30 December): compiled twin of shape3_letter

@@ -1,0 +1,20 @@
+translation walk at compile exit 0
+COMPILE entry hit 1: arena 0x59d65b61ece0, root 0x59d65b631a48, root length 769, WALK_ROOT_SKIP=0
+WALK written /tmp/k3-helper-ysealed/tr.tsv: 520524 records, placed sealed 520499, placed ordinary 25, not placed 0, root children skipped 0
+product walk exit 0
+WALK written /tmp/k3-helper-ysealed/pr.tsv: 520524 records, placed sealed 520499, placed ordinary 25, not placed 0, root children skipped 0
+shift for the comparison: 0
+root: translation program part 769 (shift 0, system children below the shift 0); product 769
+STRUCTURE (paths, names left out): translation 502657, product 502657; in both 502657; only translation 0; only product 0; family differs 3; length differs (structure, characters) 0; same family, length not compared 76699
+  family differs R.460.0.25.9.37.1.0.0.0: translation unsigned_integer/131065445406592, product written_decimal/128982242805632
+  family differs R.399.0.9.7.25.0.1.1.0.0.1: translation ?/98777190946216, product written_decimal/100951031227816
+  family differs R.320.0.50.1.3.7.0.1.0.0.0.0.0.0: translation unsigned_integer/131065445401552, product written_decimal/128982242800592
+NAMES (set of strings): translation 18803 name records resolved, 55 unresolved, 13621 distinct; product 18803 resolved, 55 unresolved, 13621 distinct; in both 13614; only translation 7; only product 7
+  first five only translation: ['\x19\x19', '1\x13', 'i\x19#\x024w\x00\x00¡\x19#\x024w\x00\x00É\x19#\x024w\x00\x00\x01\x1a', '\x89\x13#\x024w\x00\x00Á\x13#\x024w\x00\x00é\x13#\x024w\x00\x00!\x14#\x02', '\x89\x1e#\x024w']
+  first five only product: ['\x19ù', '1ó', 'iù*\x01Ou\x00\x00¡ù*\x01Ou\x00\x00Éù*\x01Ou\x00\x00\x01ú', '\x89ó*\x01Ou\x00\x00Áó*\x01Ou\x00\x00éó*\x01Ou\x00\x00!ô*\x01', '\x89þ*\x01Ou']
+first chunk of the graph: translation sealed 19, ordinary 4; product sealed 19, ordinary 4
+PLACE (same structure paths; chunk counted from the first chunk of the graph in that chain; offset = address - bytes): the chain of the record differs on 0 paths
+  sealed chain: placed on both 502636, matched by place 502636, not matched 0, only translation 0, only product 0
+  ordinary chain: placed on both 21, matched by place 21, not matched 0, only translation 0, only product 0
+VERDICT structure DIFFERENT; names DIFFERENT; place MATCHED
+== ysealed done 17:04:02

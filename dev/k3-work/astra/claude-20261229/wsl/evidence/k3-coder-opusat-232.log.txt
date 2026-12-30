@@ -1,0 +1,26 @@
+=== prepare: program da16b1b3cb33309c (prepare program da16b1b3cb33309c kept (key 994cc623dc4610ae, built by the given tool); table 1 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-t232s/generations/tool-gcc/lmx (4f8f55c5bfd5e2dd…); the sources: /tmp/k3-tree-opus-t232s/lmx-dev/kernel-3 (104 files of the kernel); 16 cases; 8 at once
+at_flat                    | PASS
+at_flat_letter             | FAIL exit 126, expected 75
+at_flat_read               | PASS
+at_flat_read_letter        | FAIL exit 126, expected 1
+at_nest_read               | FAIL exit 7, expected 1
+at_nest_read_letter        | FAIL exit 126, expected 1
+at_one                     | FAIL exit 51, expected 75
+at_one_letter              | PASS
+at_one_read                | FAIL exit 7, expected 1
+at_one_read_letter         | PASS
+at_open                    | FAIL exit 51, expected 75
+at_open_letter             | FAIL exit 126, expected 75
+at_step                    | FAIL exit 51, expected 75
+at_step_letter             | FAIL exit 126, expected 75
+at_turn                    | FAIL exit 51, expected 75
+at_turn_letter             | FAIL exit 126, expected 75
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 16 other rows 8.8 s
+=== 4 of 16 PASS; 12 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 8 start whole, 8 start compact (16 products)
+=== starts of the rows: 8 whole, 8 compact (OUT/starts.tsv)
+refusals told by the number alone: 0

@@ -1,0 +1,8 @@
+applied S1
+applied: every text is built apart, one at a time
+applied emit storage: an address inside Array storage asks its owner first (emit.lm2 held it already)
+applied native rows
+applied steady: the path through a pointer is read in an arena of its own
+applied T1 form: behind_root, the pair, twelve climbs, the program's arena
+apply_q1: 12 comparisons turned in 4 files (Q1 of the verdict)
+apply_all.py: applied sonnet/emit/apply_s1.py, fifth/texts/apply_texts.py, fifth/emit-storage/apply_emit_storage.py, sonnet/apply_native_rows.py, fifth/steady-chunk/apply_steady.py, fifth/t1/apply_t1form.py, helper/t1-climbs/apply_q1.py

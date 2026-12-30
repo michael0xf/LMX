@@ -1,0 +1,4 @@
+D=/tmp/k3-fifth-dbg232; rm -rf $D; mkdir -p $D; cp /tmp/k3-fifth-232g/a/2/lmx.c /tmp/k3-fifth-232g/a/2/lmx.lmx /tmp/k3-fifth-232g/a/2/lmx.build $D/
+cd /tmp/k3-fifth-232g/a/2 && ulimit -s 524288; ./lmx >/dev/null 2>&1; echo "noargs exit $?"
+cd $D && gcc -g -O1 -pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -w -o lmx lmx.c -latomic -lm || exit 2
+timeout 600 gdb -batch -ex run -ex bt --args ./lmx 2>&1 | grep -a "^#\|SIG\|exited" | sed "s/_[0-9a-f]\{16\}//g" | cut -c1-200 | head -14

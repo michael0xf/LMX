@@ -1,0 +1,30 @@
+=== the generations of /tmp/k3-fifth-pnt
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 741d87759ece15f8a59d482e2ee77cf999020bb174f1b07c28da56c63fd173f7), the kernel of main c2409cf9d; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 399684 KiB, 80.49 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 6979960 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 17560 KiB, 0.39 s
+--- product 2, by product 1: exit 0, the greatest resident set 331752 KiB, 158.80 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 6979891 written
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 17532 KiB, 0.30 s
+--- product 3, by product 2: exit 0, the greatest resident set 330444 KiB, 153.99 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 6979891 written
+product 2 and product 3 differ in the mark of their writer alone (line 2): one generation more
+--- product 3 built by TinyCC (0 warnings): exit 0, the greatest resident set 17516 KiB, 0.25 s
+--- product 4, by product 3: exit 0, the greatest resident set 340732 KiB, 159.41 s
+every method is walked, for:
+the kernel of the graph is not the program's own
+tool: text: 0 bytes taken as stored, 6979899 written
+a/2: C 814ecc655559c976edacc62c8354797a19d79ceb582109e65c38af3abdd1b468 (8030832 bytes), text fe6f10f5778e64b602e6b0c131f4afd7468b3c0aed1e327be2343e2f31224891 (6979960 bytes)
+b/3: C 568d816bf4b52118461cf46ebe9c79617358fa3eff8de4796a4ddf98d9969a3f (8030763 bytes), text 76bac5422c586250a6d2c4f25c88fe05020c183c55da6daf3b85ad28f80baea1 (6979891 bytes)
+b/4: C e26e358a8ee758c99e044cc5b8602e3cab644f4b97b3cfbd184d29991dbf11b7 (8030761 bytes), text 85adb556fabf26d24408d214764b18816d82157e078ec2e546d68a6c45357bc0 (6979899 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 4
+=== GENERATIONS DIFFER
+/tmp/k3-fifth-pntg/b/3/lmx.c /tmp/k3-fifth-pntg/b/4/lmx.c differ: byte 26, line 2
+/tmp/k3-fifth-pntg/b/3/lmx.lmx /tmp/k3-fifth-pntg/b/4/lmx.lmx differ: byte 1192816, line 14807

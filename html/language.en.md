@@ -15,7 +15,9 @@
 
 The compact build includes only the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
 
-The [full LMX build](index.html?lang=en#downloads) includes all LMX modules and opens [LMX Commander](commander.en.md) on startup. To build your own programs, [install the LMX translator and a C compiler](verify-downloads.en.md#compiler).
+The [full LMX build](index.html?lang=en#downloads) includes all LMX modules and opens [LMX Commander](commander.en.md) on startup.
+
+Both builds include an [automatic installer](verify-downloads.en.md#installer). It lists the C compilers and Python versions available for your system and installs your choice after you confirm. For the [LMX translator](verify-downloads.en.md#compiler), it selects a compatible version of GCC for you.
 
 **Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime.
 

@@ -23,7 +23,9 @@ Let’s start with the [compact LMX build](read.html?doc=language&lang=en#compac
 
 So how much does “everything we need” weigh? For the same system, the [full LMX build](index.html?lang=en#downloads) comes to **28.66 MB** for the ZIP archive and **86.34 MB** unpacked. That same archive holds [Commander](commander-download.en.md#applications), a spreadsheet editor, a QR code generator and an audio editor.
 
-The [LMX library catalog](#catalog) even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The [LMX library catalog](#catalog) even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md).
+
+Need a C compiler or Python? LMX has a [built-in automatic installer](verify-downloads.en.md#installer) for that, too. Pick a version from the list for your system and confirm. LMX downloads the archive, checks it and unpacks it in your home directory.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -760,7 +762,7 @@ The names below describe extensions for networking and module management. Each c
 - `module.apply` executes an approved installation plan. The loader verifies the signature on the list and checks the file size and checksum. It can retrieve files from GitHub, a GitLab mirror or a local directory. [Checksums](reading/checksums.en.md#reading-content).
 - `module.find` is intended to locate an installed version. Loading by absolute path and unloading are available through [`module.attach` and `module.detach`](#module-lifetime).
 
-The [full LMX build](index.html?lang=en#downloads) includes all LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+The [full LMX build](index.html?lang=en#downloads) includes all LMX modules. Your application can call the [built-in installer](#lmx_loader_apply) to install a C compiler or Python. It shows available versions and download sizes. Once you confirm, it automatically downloads, verifies and installs the package. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
 <a id="catalog"></a>
 ## Library catalog

@@ -46,18 +46,39 @@ Extract the archive. In `LMX-Embedded`, run `./check` on Linux or macOS, or `.\c
 
 [Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)
 
+<a id="installer"></a>
+## How LMX installs compilers and Python for you
+
+Both the full and compact builds include an **automatic installer**. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `.lmx-modules` in your home directory and prints the path to the program. Your system `PATH` stays unchanged.
+
+On Windows x64 and macOS arm64 you can choose Python, TinyCC or Clang. Windows x64 also offers GCC. To see the list for your system, open a terminal in the `LMX` folder and run `.\lmx.exe install list` in Windows PowerShell or `./lmx install list` on macOS.
+
+For example, if Python version `3.14.11+20261215` appears in the list, preview the installation plan in PowerShell.
+
+```powershell
+.\lmx.exe install add python 3.14.11+20261215 --online
+```
+
+To install Python, repeat the command with `--yes` at the end. On macOS, replace `.\lmx.exe` with `./lmx`. To install a compiler, use its name and version from the list instead.
+
+**Linux x86-64.** The [installer in the LMX Embedded library](c-api.en.md#lmx_loader_apply) offers Python and compiler packages built for glibc. The full and compact Linux builds of LMX 233 use musl. The catalog has no matching packages for those builds yet.
+
+For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
+
 <a id="compiler"></a>
 ## Translator and GCC
 
 GCC 15.2.0-1 is distributed separately under GPL-3.0-or-later. The GCC download for Linux x86-64 is 172.16 MB. LMX runs without it.
 
-To install the translator and GCC on Linux x86-64, open a terminal in the `LMX` folder and fetch the signed module list.
+When you choose the `lmx-tool` translator, the installer automatically adds a compatible version of GCC to the plan. If LMX has already installed that version, it reuses it.
+
+In a Commander build for Linux x86-64 linked against glibc, open a terminal in the `LMX` folder and fetch the signed module list.
 
 ```sh
 ./lmx install: list online yes
 ```
 
-Replace `VERSION` with the version of `lmx-tool` from the list. Review the installation plan. The installer reuses a matching version of GCC installed through this manager.
+Replace `VERSION` with the version of `lmx-tool` from the list and review the installation plan.
 
 ```sh
 ./lmx install: add "lmx-tool" "VERSION" online

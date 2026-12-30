@@ -1,6 +1,6 @@
 # LMX Commander in a terminal or window
 
-Open two folders side by side, copy a file or invite someone to work on a document with you. Commander runs LMX files without an external compiler, Python, Node.js or a browser. You can install a C compiler or Python separately for your own projects.
+Open two folders side by side, copy a file or invite someone to work on a document with you. Commander runs LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
 
 ## Download and start
 

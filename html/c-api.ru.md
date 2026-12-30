@@ -23,7 +23,9 @@
 
 А сколько весит «всё необходимое»? [Полная сборка LMX](index.html?lang=ru#downloads) для той же системы занимает **28,66 МБ** в ZIP-архиве и **86,34 МБ** после распаковки. В один архив с [Commander](commander-download.ru.md#applications) поместились электронные таблицы, генератор QR-кодов и редактор звука.
 
-А в [каталоге библиотек LMX](#catalog) есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
+А в [каталоге библиотек LMX](#catalog) есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md).
+
+Понадобится компилятор Си или Python? В LMX есть и [автоматический установщик](verify-downloads.ru.md#installer). Вы выбираете версию из списка для своей системы и подтверждаете установку. LMX сам скачивает архив, проверяет его и распаковывает в вашу домашнюю папку.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -760,7 +762,7 @@ seconds: 60
 - `module.apply` выполняет подтверждённый план установки. Загрузчик проверяет подпись списка, размер и контрольную сумму файла. Источником может быть GitHub, зеркало GitLab или локальный каталог. [Контрольные суммы](reading/checksums.ru.md#reading-content).
 - `module.find` предназначена для поиска установленной версии. Подключение по полному пути и отключение уже доступны через [`module.attach` и `module.detach`](#module-lifetime).
 
-В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. Компиляторы и Python устанавливаются отдельно. [Устройство загрузчика](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. Для установки компилятора Си или Python из вашего приложения вызовите [встроенный установщик](#lmx_loader_apply). Он покажет доступные версии и объём загрузки, а после подтверждения сам скачает, проверит и установит выбранный пакет. [Устройство загрузчика](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
 <a id="catalog"></a>
 ## Каталог библиотек

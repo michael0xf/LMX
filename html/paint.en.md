@@ -6,7 +6,7 @@ Use LMX Paint to resize an image, extend or crop its canvas, and edit individual
 
 In the graphical edition of [LMX Commander](commander.en.md#view), select a local image or PDF and press **F4**. If you opened the image with **F3**, press **F4** in the viewer.
 
-To start a new drawing, select a directory and choose [**Alt+Y → Applications → LMX Paint**](read.html?doc=tools&lang=en#applications). This opens a transparent 256 × 256 canvas. If you select an image instead, the same command opens it.
+To start a new drawing, select a directory and choose [**Alt+Y → LMX Paint**](read.html?doc=tools&lang=en#applications). This opens a transparent 256 × 256 canvas. If you select an image instead, the same command opens it.
 
 <a id="size"></a>
 ## Resizing the image

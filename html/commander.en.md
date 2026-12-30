@@ -4,7 +4,7 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Root directories](#roots) · [LMX Tools](read.html?doc=tools&lang=en) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
+[Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Root directories](#roots) · [Applications](read.html?doc=tools&lang=en) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
 
 In the `LMX` folder of the [full build](index.html?lang=en#downloads), run `./lmx` on Linux or `lmx.exe` on Windows. Commander opens a window with two panels.
 
@@ -45,9 +45,13 @@ The top line contains the menu. The current terminal line appears immediately be
 
 The current panel highlights the row under the cursor in turquoise. On the left, the cursor is on `layout.lmx`. The counter `7 / 19` at the bottom gives its position in the list. The right panel remembers the position of `reply.lmx`. Press **Tab** to return to it.
 
-**Left** and **Right** open the menu for the corresponding panel. To find a file by name in the right directory, choose **Right**, then **Files** and **Find by name**. If you choose **Files** or **Commands** from the top row, Commander first asks which panel to use. **Options** and **F1** (Help) use the space of both panels.
+A panel at least 40 characters wide displays files in two columns. Press **←** or **→** to move by one column’s height. Click a row to select it, then click the same row again to open the file or directory. You can also press **Enter** to open it.
 
-In a file panel, **F9** opens the top menu and **F2** opens the user menu. Choose **Tools** for the [built-in applications](#tools). The menu takes the current panel and leaves the other panel available.
+The second-to-last row shows the file size or item type and the modification date. On Unix it also shows the owner and group when space permits. The bottom row gives the total size of the files in the current directory.
+
+**Left** and **Right** open the menu for the corresponding panel. To find a file by name in the right directory, choose **Right → Поиск имён** (Find names). **Files**, **Commands** and **Applications** open in the active panel. Press **Tab** or click the other panel to switch sides. **Options** and **F1** (Help) use both panels.
+
+In a file panel, **F9** opens the top menu and **F2** opens the user menu. Choose **Applications** or press **Alt+Y** to see [built-in programs and shortcuts for installed applications](#tools).
 
 With the [database navigator](db-navigator.en.md#query) installed, **F9** runs a query in the standard editor. In the [IDE](ide.en.md) the same key runs the program.
 
@@ -58,6 +62,7 @@ With the [database navigator](db-navigator.en.md#query) installed, **F9** runs a
 | F3 | View a file | F8 | Delete |
 | F4 | Edit | F9 | File panel menu |
 | F5 | Copy | F10 | Exit the current workspace |
+| Alt+Y | Applications in the active panel | Alt+T | Terminals and bookmarks |
 
 <a id="roots"></a>
 ## Drives and root directories
@@ -88,7 +93,7 @@ Choose **Selections** from the panel menu. The list shows selected [paths](readi
 In the terminal press **Alt+M** to open the [current selection](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/collection.txt). A plus sign marks an included path and a minus sign marks an exception. Here `again` is the only file copied from `tree/a`. Use **↑** and **↓** in the [confirmation prompt](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/group.txt) to inspect each path.
 
 ```text
-tree > a > tree > Left > Tools > Выделения      /demo/Right
+tree > a > tree > Left > Выделения              /demo/Right
   1 +/demo/Left/tree                              1 /..
   2 +/demo/Left/tree/a/again                      2 *other
   3 +/demo/Left/single
@@ -232,7 +237,7 @@ In the Commander window, switch to the right panel, type `ls` and press **Enter*
 
 In command-line mode **Enter** submits the text from the beginning of the line to the cursor. You can continue editing the rest of the line. The first command starts a program. Subsequent lines go to its standard input while it runs. Output and error messages appear in the common log.
 
-In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
+In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Files → Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
 
 A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. **Ctrl+O** hides the session and leaves the program running.
 
@@ -251,14 +256,14 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 
 **Alt+B** bookmarks the current directory or, while viewing a file, the file itself. Both panels share a bookmark list. To open the same directory on the right, bookmark it on the left, press **Tab**, then **Alt+T** and select the saved path. Directory bookmarks also appear in the [list of roots](#roots).
 
-**Alt+T** and **Terminals** open the same list. The first two entries switch between panels. Running programs follow in launch order, then bookmarks in the order you added them. Selecting a program switches to its screen. Selecting a bookmark opens the directory or file in the panel from which you invoked the list. **Delete** removes the bookmark and leaves the file intact.
+**Alt+T** and **Commands → Терминалы и закладки** (Terminals and bookmarks) open the same list. The first two entries switch between panels. Running programs follow in launch order, then bookmarks in the order you added them. Selecting a program switches to its screen. Selecting a bookmark opens the directory or file in the panel from which you invoked the list. **Delete** removes the bookmark and leaves the file intact.
 
 [![The cat terminal followed by the MIX and LMX bookmarks.](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)
 
-Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
+Choose **Сортировка закладок** (Sort bookmarks) from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=calculator&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) · [Agent chat](read.html?doc=chat&lang=en) · [Klava](read.html?doc=keyboard&lang=en).
+[Applications](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=calculator&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) · [Agent chat](read.html?doc=chat&lang=en) · [Klava](read.html?doc=keyboard&lang=en).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation

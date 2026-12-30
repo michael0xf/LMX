@@ -1,6 +1,6 @@
 # LMX Math
 
-Can you draw a spiral using only the straight sides of 96 squares? In the graphical version of [LMX Commander](commander.en.md#tools), press **Alt+Y**, choose **Приложения → LMX Math** and press **7**.
+Can you draw a spiral using only the straight sides of 96 squares? In the graphical version of [LMX Commander](commander.en.md#tools), press **Alt+Y**, choose **LMX Math** and press **7**.
 
 [Spiral of squares](#spiral) · [Chladni figures](#chladni) · [Demonstrations](#demos) · [Sunflower](#sunflower) · [Parabola](#parabola) · [Program](#program) · [What else to plot](#experiments) · [Asking about a plot](#agent)
 

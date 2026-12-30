@@ -4,7 +4,7 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Download the full LMX 233-r5 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
+1. [Download the full LMX 233-r6 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
 2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
 3. Extract the entire `LMX` folder and open a terminal in it. Run the file check and choose how to start Commander.
 
@@ -41,7 +41,7 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 <a id="applications"></a>
 ## Commander applications
 
-Press **Alt+Y** in a directory. Choose a tool directly or open **Приложения** (Applications) to see the full list. The menu labels below are the ones displayed in Commander.
+Choose a panel with the mouse or **Tab**, then press **Alt+Y**. Built-in applications open in the selected panel. Installed system applications follow them in the same list.
 
 | Menu entry | First steps |
 | --- | --- |

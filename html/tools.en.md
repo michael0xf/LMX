@@ -1,9 +1,9 @@
-# LMX Tools
+# LMX Commander applications
 
 <a id="tools"></a>
-Open a directory in [LMX Commander](read.html?doc=commander&lang=en#tools). Press **Alt+Y** or click **Tools** on the top row. Choose an application and press **Enter**. If it occupies one panel, press **Tab** to move to the other and open another application there.
+In [LMX Commander](read.html?doc=commander&lang=en#tools), click a panel or use **Tab** to select it. Press **Alt+Y** or click **Applications** on the top row. Choose a program and press **Enter**. For example, to open Notepad on the right, select the right panel and choose **Alt+Y → Блокнот**.
 
-In the [full LMX build](index.html?lang=en#downloads), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. These commands are directly on the **Tools** menu. Press **Ctrl+G** and type part of a name to search.
+In the [full LMX build](index.html?lang=en#downloads), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. Press **Ctrl+G** and type part of a name to search.
 
 [Applications](#applications) · [File manager](#commander) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes and terminals](#processes)
 
@@ -22,11 +22,13 @@ In the [full LMX build](index.html?lang=en#downloads), select a file and press *
 <a id="applications"></a>
 ## Applications
 
-[![Tools menu in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
+[![Applications list in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
-Open **Tools → Приложения** (Applications). Built-in programs come first, followed by application shortcuts from your computer. To find a program, type part of its name in the search box.
+**Alt+Y**, **F9 → Applications** and **F2 → Приложения** open the same list. Built-in programs come first, followed by shortcuts for installed applications. The first item, **Файлы** (Files), takes you back to the directory.
 
-Select a program and press **Enter**. For a Linux shortcut, Commander opens the application details.
+The windowed edition displays an application icon beside the name when available. The list includes Windows Start menu shortcuts, Linux `.desktop` files in user and system directories, and macOS apps from `~/Applications`, `/Applications` and `/System/Applications`.
+
+Press **Enter** on an installed application to see its name and path. If **Enter Запустить** (Launch) appears at the bottom, press **Enter** again to open the program in its own window. On Linux, launching requires the `gio` utility. Press **Esc** to go back without launching.
 
 [![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
 
@@ -38,7 +40,7 @@ Select a program and press **Enter**. For a Linux shortcut, Commander opens the 
 <a id="calculator"></a>
 ### Calculator
 
-Choose **Alt+Y → Калькулятор**, enter `(120+80)*1.15` and press **Enter**. [Calculator](read.html?doc=calculator&lang=en) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
+The [calculator](read.html?doc=calculator&lang=en) accepts LMX expressions.
 
 <a id="player"></a>
 ### MP3 player
@@ -68,12 +70,12 @@ Select a ZIP file and choose **Alt+Y → Архивы ZIP**. Compare the [archiv
 <a id="ssh"></a>
 ### SSH terminal
 
-The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both editions. Choose **Alt+Y → Приложения → SSH — Подключения** (Applications → SSH connections). **Ctrl+O** gives control back to Commander. Press **Enter** in the session panel to resume typing in the remote program.
+The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both editions. Choose **Alt+Y → SSH — Подключения** (SSH connections). **Ctrl+O** gives control back to Commander. Press **Enter** in the session panel to resume typing in the remote program.
 
 <a id="math"></a>
 ### LMX Math
 
-Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → Приложения → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
+Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
 
 <a id="ide"></a>
 ### LMX IDE

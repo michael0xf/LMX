@@ -20,7 +20,7 @@ The [full LMX build](index.html?lang=en#downloads) for Linux and Windows include
 <a id="connect"></a>
 ## Connecting
 
-In [LMX Commander](commander.en.md#tools), press **Alt+Y**, open **Applications → SSH**, and select **New connection**. Enter `anna@server:2222` to connect to `server` as `anna` on port 2222. The default port is 22. Enclose IPv6 addresses in square brackets, as in `anna@[2001:db8::7]`.
+In [LMX Commander](commander.en.md#tools), press **Alt+Y**, open **SSH**, and select **New connection**. Enter `anna@server:2222` to connect to `server` as `anna` on port 2222. The default port is 22. Enclose IPv6 addresses in square brackets, as in `anna@[2001:db8::7]`.
 
 Press **Enter** to connect once. To save a profile, press **Tab**, enter a name and press **F2**. From the list, **Enter** starts a new session and **F4** edits the profile. Existing sessions keep their settings.
 

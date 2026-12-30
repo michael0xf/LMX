@@ -438,6 +438,7 @@
 
   function sourceLanguage(name) {
     if (/\.h\.(?:in|generic)$/i.test(name)) return "h";
+    if (/\.lm2\.in$/i.test(name)) return "lm2";
     return /\.([a-z0-9+]+)$/i.exec(name)?.[1].toLowerCase() || "";
   }
 
@@ -1035,7 +1036,7 @@
     label.textContent = message || t("Open a document or source file", "Открыть документ или исходный файл");
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = [".md", ".txt", ".h.in", ".h.generic", ...[...sourceExtensions].map(extension => "." + extension)].join(",");
+    input.accept = [".md", ".txt", ".h.in", ".h.generic", ".lm2.in", ...[...sourceExtensions].map(extension => "." + extension)].join(",");
     input.addEventListener("change", async () => {
       const file = input.files[0];
       if (!file) return;

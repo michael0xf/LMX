@@ -121,7 +121,7 @@ test("foreign repositories, credentials, binary files and escaped path boundarie
 });
 
 test("C header templates, C++ filename aliases and ordinary LMX files are supported", () => {
-  for (const name of ["api.h.in", "api.h.generic", "body.C", "body.c++", "body.h++", "graph.lm2", "README.md", "LICENSE"])
+  for (const name of ["api.h.in", "api.h.generic", "driver.lm2.in", "body.C", "body.c++", "body.h++", "graph.lm2", "README.md", "LICENSE"])
     assert.equal(isRepositoryTextPath("src/" + name), true, name);
   for (const name of ["../secret.c", "/outside.c", "src//file.c", "src/../file.c", "src/file.exe"])
     assert.equal(isRepositoryTextPath(name), false, name);

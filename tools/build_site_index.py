@@ -166,7 +166,7 @@ def local_document(href, source, base, reader=False):
     if (not resolved.is_relative_to(ROOT) or
             (not resolved.is_relative_to(ROOT / DOWNLOADS_ROOT)
              and relative.suffix.lower() not in PUBLISHED_SUFFIXES
-             and not str(relative).lower().endswith((".h.in", ".h.generic")))):
+             and not str(relative).lower().endswith((".h.in", ".h.generic", ".lm2.in")))):
         return None
     relative = resolved.relative_to(ROOT)
     return method_help_document(relative, language) if reader else relative
@@ -385,7 +385,7 @@ def source_files_document(root=None, implementation=None, published=None, head=N
     published = published if published is not None else published_git_files(root)
     for name in published:
         if (Path(name).suffix.lower() in LMX_SUFFIXES | {".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".inc", ".inl"}
-                or str(name).lower().endswith((".h.in", ".h.generic"))):
+                or str(name).lower().endswith((".h.in", ".h.generic", ".lm2.in"))):
             names.add(Path(name).as_posix())
     files, unpinned = {}, []
     for name in sorted(names):

@@ -59,7 +59,7 @@ function revision(value) {
 /** Text files only; binary downloads retain their original links. */
 export function isRepositoryTextPath(path) {
   if (!validPath(path)) return false;
-  if (/\.h\.(?:in|generic)$/i.test(path)) return true;
+  if (/\.(?:h\.(?:in|generic)|lm2\.in)$/i.test(path)) return true;
   const name = path.split("/").at(-1);
   return TEXT_EXTENSIONS.has(/\.([a-z0-9+]+)$/i.exec(name)?.[1].toLowerCase())
     || TEXT_BASENAMES.has(name.toLowerCase())

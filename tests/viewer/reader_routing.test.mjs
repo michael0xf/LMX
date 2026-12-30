@@ -274,6 +274,7 @@ test("C/C++ raw extensions and header templates keep their precise language labe
   }
   assert.equal(api.sourceLanguage("file.h.in"), "h");
   assert.equal(api.sourceLanguage("file.h.generic"), "h");
+  assert.equal(api.sourceLanguage("file.lm2.in"), "lm2");
   assert.equal(api.sourceLanguage("file.in"), "in");
 });
 

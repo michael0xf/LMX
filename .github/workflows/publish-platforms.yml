@@ -20,7 +20,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /.github/platform-publication.json
+          sparse-checkout: |
+            /.github/platform-publication.json
+            /tools/verify_platform_run.py
       - name: Check successful main builds, approved SHA-256 and archive integrity
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,17 +35,14 @@ jobs:
           jq -r 'to_entries[] | [.key, .value.run, .value.sha256] | @tsv' "$request" > requested
           upload=()
           while read -r file id digest; do
-            [[ "$file" =~ ^LMX-(Embedded-|Terminal-)?[0-9]+-(abi1-)?r[0-9]+-[a-z0-9_-]+\.zip$ ]]
+            [[ "$file" =~ ^LMX-(Embedded-|Terminal-|Compact-(Terminal-)?)?[0-9]+-(abi1-)?r[0-9]+-[a-z0-9_-]+\.zip$ ]]
             [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
             old=$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest' release.json)
             if [[ -n "$old" ]]; then
               [[ "$old" = "sha256:$digest" ]] || { echo "Refusing to overwrite $file"; exit 1; }
               continue
             fi
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" | jq -e '
-              .head_branch == "main" and .repository.id==.head_repository.id and .conclusion=="success"
-              and (.event=="push" or .event=="workflow_dispatch")
-              and (.path|test("^\\.github/workflows/(embedded-desktop|embedded-cross|terminal-desktop|terminal-cross)\\.yml$"))'
+            python3 -B tools/verify_platform_run.py "$id" "$file"
             stem=${file%.zip}
             gh run download "$id" --name "$stem" --dir "$stem"
             grep -Fx "$digest  $file" "$stem/SHA256SUMS"

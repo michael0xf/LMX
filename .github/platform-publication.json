@@ -1,34 +1,22 @@
 {
-  "LMX-Embedded-233-abi1-r4-android.zip": {
-    "run": 52949229512,
-    "sha256": "78815bb0baec77eecb1a6dc720a016223e6198f0380571366b6449f4525b80cc"
+  "LMX-Embedded-233-abi1-r5-linux-x86_64.zip": {
+    "run": 52956170223,
+    "sha256": "4ceba0c8e2edfcefa46100ee2d1128bbedcad9e7d5369783a358ebe7b52c1f7a"
   },
-  "LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip": {
-    "run": 52949229512,
-    "sha256": "d306ea4ab9a38bd9306d6fff6e037a306ea2ffd28051e38ae8609065639435d6"
+  "LMX-Embedded-233-abi1-r5-windows-x64.zip": {
+    "run": 52956170223,
+    "sha256": "6fc8cff9b8751b3f79c98516bb83e58ffeb2f9a6e16575b1942770acf836c485"
   },
-  "LMX-Embedded-233-abi1-r4-macos-x86_64.zip": {
-    "run": 52948561164,
-    "sha256": "a19ad50757a37c316c601e3c09689a114ff787b7526f200e4fa0ee5dfdaee158"
+  "LMX-Terminal-233-r17-android-arm64.zip": {
+    "run": 52956170172,
+    "sha256": "06854ea614dd3b333211aeccae43b3b9d506ee5347b560c2587f60b0037bac90"
   },
-  "LMX-Terminal-233-r16-android-arm64.zip": {
-    "run": 52949670936,
-    "sha256": "dc7c0a6e8c27724de6df46b3e983f96c69ed60a946fd8c4ecad1f152698d5e7c"
+  "LMX-Terminal-233-r17-android-x86_64.zip": {
+    "run": 52956170172,
+    "sha256": "6f7bf2e6b2291c1a2d4faa1321c18ce4df27190b35222ca6b137b7572372e045"
   },
-  "LMX-Terminal-233-r16-android-x86_64.zip": {
-    "run": 52949670936,
-    "sha256": "8cb218a0e534329ed3f0a3497376c72e0ad1587f52a2c7577bd3c1861731a1a0"
-  },
-  "LMX-Terminal-233-r16-linux-riscv64-musl.zip": {
-    "run": 52949670936,
-    "sha256": "8f23488c93028051b96c063001a791b07aeb83111de4ce1002bf99ad3e5df9a2"
-  },
-  "LMX-Terminal-233-r16-macos-arm64.zip": {
-    "run": 52950954181,
-    "sha256": "93aa7262770a7f1db04e774a575c059dc9e608c3d5d3664cd3a065dd504f70f9"
-  },
-  "LMX-Terminal-233-r16-windows-x64.zip": {
-    "run": 52950691300,
-    "sha256": "11f6da59b4002bc226a6c77370e83e26b95b103698f5b8d67c70f6492293ba05"
+  "LMX-Terminal-233-r17-linux-riscv64-musl.zip": {
+    "run": 52956170172,
+    "sha256": "f4699171da1b829b1656bd85ca368604d4b57c7b0332d104d1cc8b02b1a66ffc"
   }
 }

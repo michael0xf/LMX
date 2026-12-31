@@ -1,0 +1,56 @@
+"""Check the exact platform job that produced each individually approved archive."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+def producer(workflow, name):
+    match = re.fullmatch(r'LMX-(Embedded-|Terminal-|Compact-(?:Terminal-)?)?\d+-(?:abi1-)?r\d+-([a-z0-9_-]+)\.zip', name)
+    if not match:
+        raise ValueError('Unknown package name')
+    product, platform = match.groups()
+    if workflow == 'platforms':
+        if platform == 'freedos-x86' and product != 'Embedded-':
+            return ['packages (freedos)']
+        osname = {'windows-x64':'windows', 'linux-x86_64':'linux'}[platform]
+        if product == 'Embedded-':
+            osname += '-sdk'
+        elif product and not (product == 'Terminal-' and osname == 'linux'):
+            raise ValueError('Unexpected desktop product')
+        return [f'packages ({osname})']
+    if workflow == 'embedded-desktop' and product in (None, 'Embedded-'):
+        arch = {'macos-arm64':'arm64', 'macos-x86_64':'x86_64'}[platform]
+        mode = 'libraries' if product else 'commander'
+        return [f'macos ({arch}, {mode})']
+    if workflow == 'terminal-desktop' and product == 'Terminal-' and platform in ('windows-x64','macos-arm64','macos-x86_64'):
+        return [f'build ({platform})', f'test ({platform})']
+    if workflow == 'terminal-cross' and product == 'Terminal-' and platform in ('android-arm64','android-x86_64','linux-riscv64-musl'):
+        return [f'terminal ({platform})']
+    if workflow == 'embedded-cross' and product == 'Embedded-' and platform in ('android','linux-riscv64-musl'):
+        return [f'package ({platform})']
+    raise ValueError('Unexpected workflow for ' + name)
+
+def verify(run, jobs, name, repo):
+    if (repo != 'michael0xf/LMX' or run['repository']['full_name'] != repo or
+            run['head_repository']['id'] != run['repository']['id'] or
+            run['head_branch'] != 'main' or run['event'] not in ('push', 'workflow_dispatch')):
+        raise ValueError('Expected a trusted main build')
+    match = re.fullmatch(r'\.github/workflows/([a-z-]+)\.yml', run['path'])
+    if not match:
+        raise ValueError('Unexpected workflow')
+    for expected in producer(match[1], name):
+        matches = [j for j in jobs if j['name'] == expected]
+        if len(matches) != 1 or matches[0]['conclusion'] != 'success' or matches[0]['head_sha'] != run['head_sha']:
+            raise ValueError('Missing or unsuccessful job for ' + name + ' — ' + expected)
+        print(name, expected, matches[0]['html_url'])
+
+if __name__ == '__main__':
+    id_, name = sys.argv[1:]
+    if not re.fullmatch('[0-9]+', id_):
+        raise ValueError('Invalid run number')
+    repo = os.environ['GITHUB_REPOSITORY']
+    def get(extra=''):
+        url = f'repos/{repo}/actions/runs/{id_}' + extra
+        return json.loads(subprocess.check_output(['gh','api',url]))
+    verify(get(), get('/jobs?filter=latest&per_page=100')['jobs'], name, repo)

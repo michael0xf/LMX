@@ -55,6 +55,8 @@ jobs:
             /lmx-dev/libraries/
             /lmx-dev/kernel-3/
             /html/c-api/
+            /html/commander-download.ru.md
+            /html/commander-download.en.md
             /src/
             /dev/mixa_sandbox/
             /dev/commander/
@@ -63,6 +65,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(uname -m)" = "$MAC_ARCH"
+          test -s html/commander-download.ru.md
+          test -s html/commander-download.en.md
           gcc-15 --version
           gcc-15 -dumpmachine
           "$CXX" --version

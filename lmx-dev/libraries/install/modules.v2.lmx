@@ -1,8 +1,8 @@
-# ed25519 51530a76b8148f8a26bf8b8617295850fd67953aa52b7a8874a0e9419ff36cc863be73dcb4b7b2c9a99814ffb9e2f7ab6e996368dc11be21e2800180beb7bb00
+# ed25519 5bc67097c25336fb90ae76ac8812d99157f12714cb4800f7250da6eb345118d51f87f95ef78f1ebf9c07ff802fb32f35bc0bcee75e84f0dd90f28254c0bde105
 catalogue:
     format: 1
-    serial: 16
-    date: "2026-12-28"
+    serial: 17
+    date: "2026-12-31"
     module:
         name: "toy"
         version: "1"
@@ -394,167 +394,197 @@ catalogue:
         archive: "zip"
         entry: "tccbox/tcc_dist/tcc.exe"
     module:
-        name: "embedded"
-        version: "226-r2"
+        name: "lmx"
+        version: "233-r16"
         kind: "app"
         platform: "linux-x86_64-gnu"
         needs: "-"
-        bytes: 2392757
-        path: "apps/LMX-Embedded-226-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip"
-        sha256: "3465ce32adbdf5b34e8803f13b8a28850c38d0d1544e45bcb67639c0f7b65e13"
+        bytes: 28806912
+        path: "apps/LMX-233-r16-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "e4b635c0500d2f8baf913938a77ee2e88d2b118b8cf9cd1c3efb72cbf69c7728"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Embedded/check"
+        entry: "LMX/lmx"
     module:
-        name: "lmx-tool"
-        version: "226-r2"
+        name: "lmx"
+        version: "233-r16"
         kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "gcc@15.2.0-1"
-        bytes: 3548235
-        path: "apps/LMX-Tool-226-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip"
-        sha256: "3099a7b9b57f99ccd872b1dea4076bb9471bd27e450b87a0279d2cde7fbf44a9"
+        platform: "linux-x86_64-musl"
+        needs: "-"
+        bytes: 28806912
+        path: "apps/LMX-233-r16-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "e4b635c0500d2f8baf913938a77ee2e88d2b118b8cf9cd1c3efb72cbf69c7728"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Tool/lmx"
+        entry: "LMX/lmx"
     module:
-        name: "commander-window"
-        version: "227"
+        name: "lmx-terminal"
+        version: "233-r16"
         kind: "app"
         platform: "linux-x86_64-gnu"
         needs: "-"
-        bytes: 16890475
-        path: "apps/LMX-Commander-Window-227-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/227/LMX-Commander-Window-227-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227/LMX-Commander-Window-227-linux-x86_64.zip"
-        sha256: "01b6e6ffe34ad64b61a9a53f93ee6aeabbe3f04f8411dad5401cfb74e10f4d8a"
+        bytes: 12979102
+        path: "apps/LMX-Terminal-233-r16-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "44e5f866250c4148e0db3d04c503733d8cd947768bce0107f7d948249a455577"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Commander/mix"
+        entry: "LMX/lmx"
     module:
-        name: "commander-window"
-        version: "227-r2"
+        name: "lmx-terminal"
+        version: "233-r16"
         kind: "app"
-        platform: "linux-x86_64-gnu"
+        platform: "linux-x86_64-musl"
         needs: "-"
-        bytes: 16948605
-        path: "apps/LMX-Commander-Window-227-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip"
-        sha256: "8798ed22bdee6d9cfecc461e7be7e56c8ae169d03683170349bb5d364e097700"
+        bytes: 12979102
+        path: "apps/LMX-Terminal-233-r16-linux-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-x86_64.zip"
+        mirror: "-"
+        sha256: "44e5f866250c4148e0db3d04c503733d8cd947768bce0107f7d948249a455577"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Commander/mix"
+        entry: "LMX/lmx"
     module:
-        name: "commander-window"
-        version: "227-r3"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 17226372
-        path: "apps/LMX-Commander-Window-227-r3-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip"
-        sha256: "e1995eb64dda54f2d4bc74399cf83b70d4e37d45cb6080d244d9eb8d403a768a"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander-window"
-        version: "227-r4"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 17452034
-        path: "apps/LMX-Commander-Window-227-r4-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip"
-        sha256: "2ee8982548a7fa37624fc9aa2d0226427e8e6d0bd9dfdb761b7ff63f31dee3a9"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander-window"
-        version: "229-r1"
+        name: "lmx"
+        version: "233-r16"
         kind: "app"
         platform: "windows-x86_64"
         needs: "-"
-        bytes: 16136258
-        path: "apps/LMX-Commander-Window-229-r1-windows-x64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip"
-        sha256: "8716a4403cff590ff91f3b07855d6f2498fb5163c148305524a7671f4bfe8179"
+        bytes: 21564952
+        path: "apps/LMX-233-r16-windows-x64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-windows-x64.zip"
+        mirror: "-"
+        sha256: "b88cccb718567358a8339946eb2b74f9d54690ee46dea4e95c7356d9ce2c0ad1"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Commander/mix.exe"
+        entry: "LMX/lmx.exe"
     module:
-        name: "commander-window"
-        version: "229-r2"
+        name: "lmx"
+        version: "233-r16"
+        kind: "app"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 25347499
+        path: "apps/LMX-233-r16-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-macos-arm64.zip"
+        mirror: "-"
+        sha256: "86aa735437e842d57143c49011a5e071a00608c20f218a67650e4e856586e93c"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "lmx"
+    module:
+        name: "lmx"
+        version: "233-r16"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 6733774
+        path: "apps/LMX-233-r16-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-freedos-x86.zip"
+        mirror: "-"
+        sha256: "336fd807504ac193942afcd1c5700191164d76784d338b2ad8ab2c35f5cfa84a"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 6731831
+        path: "apps/LMX-Terminal-233-r16-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-freedos-x86.zip"
+        mirror: "-"
+        sha256: "ff405c0ed50836521e10339431ec3176dbec7f18ab33423809db12d3b3bacb5d"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
+        kind: "app"
+        platform: "android-arm64"
+        needs: "-"
+        bytes: 7174978
+        path: "apps/LMX-Terminal-233-r16-android-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-android-arm64.zip"
+        mirror: "-"
+        sha256: "dc7c0a6e8c27724de6df46b3e983f96c69ed60a946fd8c4ecad1f152698d5e7c"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx_commander"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
+        kind: "app"
+        platform: "android-x86_64"
+        needs: "-"
+        bytes: 7059005
+        path: "apps/LMX-Terminal-233-r16-android-x86_64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-android-x86_64.zip"
+        mirror: "-"
+        sha256: "8cb218a0e534329ed3f0a3497376c72e0ad1587f52a2c7577bd3c1861731a1a0"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx_commander"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
+        kind: "app"
+        platform: "linux-riscv64-musl"
+        needs: "-"
+        bytes: 17880498
+        path: "apps/LMX-Terminal-233-r16-linux-riscv64-musl.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-riscv64-musl.zip"
+        mirror: "-"
+        sha256: "8f23488c93028051b96c063001a791b07aeb83111de4ce1002bf99ad3e5df9a2"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx_commander"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
+        kind: "app"
+        platform: "macos-arm64"
+        needs: "-"
+        bytes: 14541817
+        path: "apps/LMX-Terminal-233-r16-macos-arm64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-macos-arm64.zip"
+        mirror: "-"
+        sha256: "93aa7262770a7f1db04e774a575c059dc9e608c3d5d3664cd3a065dd504f70f9"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx"
+    module:
+        name: "lmx-terminal"
+        version: "233-r16"
         kind: "app"
         platform: "windows-x86_64"
         needs: "-"
-        bytes: 16136466
-        path: "apps/LMX-Commander-Window-229-r2-windows-x64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip"
-        sha256: "97d492c1430a904fdeb048714032e2fd86cf9cc6c6cfd885660dcf7ea6dd1f98"
+        bytes: 12478358
+        path: "apps/LMX-Terminal-233-r16-windows-x64.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-windows-x64.zip"
+        mirror: "-"
+        sha256: "11f6da59b4002bc226a6c77370e83e26b95b103698f5b8d67c70f6492293ba05"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
-        entry: "LMX-Commander/mix.exe"
-    module:
-        name: "commander-window"
-        version: "229-r2"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 17639121
-        path: "apps/LMX-Commander-Window-229-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip"
-        sha256: "9020b0992b0ab2c38ba0960501357f9bfaaf36c8ee61fc881fcc4b10f4f8678b"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander-window"
-        version: "229-r3"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 18153431
-        path: "apps/LMX-Commander-Window-229-r3-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip"
-        sha256: "6e2c7f48846cc5b05b3c38d134d783a30d2687f12a94cce9db369d3f7937c28b"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander-window"
-        version: "229-r3"
-        kind: "app"
-        platform: "windows-x86_64"
-        needs: "-"
-        bytes: 16529446
-        path: "apps/LMX-Commander-Window-229-r3-windows-x64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip"
-        sha256: "8740c3ca804592285eb251f3d333120863bee0003e67ac9294730d944601d9b0"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix.exe"
+        entry: "LMX/lmx.exe"

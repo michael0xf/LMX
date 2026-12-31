@@ -2,7 +2,7 @@
 
 Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text. Klava opens only when you ask for it.
 
-In Linux and Windows terminals, press **Alt+K** or click **[Kbd]** next to the search field. Clicking keys requires a terminal that reports mouse coordinates. The terminal font draws the labels. With `TERM=dumb`, use the physical keyboard.
+In Linux and Windows terminals, press **Alt+K** or click **[Kbd]** next to the search field. Clicking keys requires a terminal that reports mouse coordinates. Klava uses the terminal font. In a narrow window long labels are shortened so the keys stay in place when you switch layouts. With `TERM=dumb`, use the physical keyboard.
 
 At the right end of the top row, **⌫** (Backspace) removes the character before the cursor. The rightmost key, **Del**, removes the character under it.
 
@@ -17,7 +17,7 @@ In a portrait window, press **F3** to expand the editor, then open Klava. The do
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
-In a narrow panel, **F1** through **F9**, **Fα**, **Fβ**, **Fγ** and **⇪** (Caps Lock) sit above the numbers. In a wide panel, the function keys move to the right in four rows of three. **F1** through **F3** line up with **Esc**, with **F3** in the top right corner. The second and fourth rows shift half a key spacing to the left. **⇪** sits in the fifth row, centred below the gap between **Fβ** and **Fγ**.
+In a narrow panel, **F1** through **F9**, **Fα**, **Fβ**, **Fγ** and **⇪** (Caps Lock) sit above the numbers. In a wide panel, the function keys move to the right in four rows of three. The top row of this block runs from **F1** to **F3** in the top right corner. The second and fourth rows shift half a key spacing to the left. **⇪** sits in the fifth row, centred below the gap between **Fβ** and **Fγ**.
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)
 
@@ -25,13 +25,15 @@ In both layouts, **Esc** is followed by **⇄**, **AI**, the layout keys and **�
 
 **Fα**, **Fβ** and **Fγ** are the 10th, 11th and 12th function keys on a physical keyboard. All Klava implementations should try to forward these key presses using the mapping **Fα → F10**, **Fβ → F11**, **Fγ → F12**.
 
-Drag the cyan divider to change how much space the keys take up. Double-click the divider to return to equal halves.
+Drag the cyan divider to adjust the height of Klava. When the regular gap between rows exceeds the gap between adjacent keys, the odd-numbered keys in each row move up slightly. Even-numbered keys move down. The larger the difference between the gaps, the more visible the shift. Double-click the divider to return to equal halves.
+
+In a graphical window, tap **↻** next to the keyboard button to switch between portrait and landscape. Your text stays in place. On Android, you control the orientation manually.
 
 **⇄** moves Klava and the input focus to the other panel. With both panels visible, that panel expands to fill the window with Klava. In full screen, **⇄** brings both panels back and puts Klava in the other one. Tap twice to return to the original layout.
 
 The **>** prompt stays at the top even when you expand a file panel or close Klava. Type `echo LMX`. While the file list has focus, the arrow keys move the selection. Tap the prompt to move the cursor within the command instead.
 
-[![After ⇄ the echo LMX command appears above the expanded file panel](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png) [![The command stays at the top when the screen rotates](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
+[![After ⇄ the echo LMX command appears above the expanded file panel](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png) [![After tapping ↻ the command stays at the top and Klava has more space between rows](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
 
 In an expanded **Ctrl+O** terminal, the keys go to the terminal itself. In the editor, spreadsheet and calculator, you type directly into the document. The separate command prompt is hidden in these views.
 
@@ -80,6 +82,10 @@ In the Brazilian Portuguese **PT** layout, tap **~** followed by **a** to type t
 
 Tap **ƒx** in an editor or terminal to enter LMX formulas. **√** inserts `sqrt(`, **π** types `pi` and **x²** appends `** 2`. To enter `sin(toRadians(30))`, tap **sin**, **rad**, **3**, **0** and **)** twice.
 
+Math functions occupy the letter keys of the **US** layout. The letters **e**, **x**, **c** and **y** stay in place. The number row reads **1–9**, **0**, `-` and `=`. All ten digits remain available with **2nd**. In an editor or terminal, punctuation keys keep their **US** positions.
+
+[![Entering sin(toRadians(30)) in the ƒx layout with digits above the functions](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fx.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fx.png)
+
 Tap **2nd** or **⇧** to select an alternate function for your next entry.
 
 | Keys | With **2nd** |
@@ -89,11 +95,12 @@ Tap **2nd** or **⇧** to select an alternate function for your next entry.
 | **rad**, **deg** | **ln1p** inserts `log1p(` and **eˣ-1** inserts `expm1(` |
 | **√**, **x²**, **xʸ** | **∛**, **x³**, **1/x** |
 | **abs**, **flr**, **ceil** | **sgn**, **rnd**, **rint** |
-| **x**, **y**, **E**, **:=** | **z**, **t**, **E-**, **#** |
+| **x**, **y**, **e**, **±**, **:=** | **z**, **t**, **E**, **E-**, **#** |
+| `-`, `=`, `/` | `_`, `+`, `?` |
 
 Tap **±** before the digits to type a negative number. Use **-** for subtraction. **E** and **E-** help you type numbers in scientific notation such as `1.5e-3`.
 
-In the [calculator](read.html?doc=calculator&lang=en), tap **⌨** to open Klava in **ƒx**. Only its sheet offers the **Vars**, **Ans**, **ClrV**, **AC**, **R2**, **R20** and **Eval** commands. Tap **⌨** or press **Alt+K** to give the entire panel to the editor.
+In the [calculator](read.html?doc=calculator&lang=en), tap **⌨** to open Klava in **ƒx**. Seven keys are reserved for sheet commands. **R2** and **R20** replace `[` and `]`, while **Vars** and **ClrV** replace `;` and `'`. **Ans** replaces the comma, **AC** the backslash and **Eval** the grave accent. Only available commands appear. Tap **⌨** or press **Alt+K** to give the entire panel to the editor.
 
 <a id="symbols"></a>
 ## Symbols and numbers

@@ -3,24 +3,46 @@
   "version": "233-r18",
   "packages": {
     "LMX-Embedded-233-abi1-r6-linux-x86_64.zip": {
-      "sha256": "fe9f7ff72748ce5592aa548804f8f9f8d0fbfb797da8950a92dae797920c7674",
-      "run": 53008981152
+      "sha256": "0f0d51301c9b5ff9cc845f1482cde3d7961a05e8a0cab0934c864d0448b91874",
+      "run": 53013885393
     },
     "LMX-Embedded-233-abi1-r6-windows-x64.zip": {
-      "sha256": "9b28ce684d4868dea2eb6e10930edfe7f5bfac9e43b77ce6ab8d3260da0cfcba",
-      "run": 53008981152
+      "sha256": "d2e88241bc02eae16ce45293f31c96d86463b9ce35104c249a210a0fb4a4469c",
+      "run": 53013885393
     },
     "LMX-Embedded-233-abi1-r6-linux-riscv64-musl.zip": {
       "sha256": "da86fdbedc418b4f9532228bcfdafca3686e25b390042d7036692cbbabace56a",
       "run": 53009202323
     },
     "LMX-Embedded-233-abi1-r6-macos-arm64.zip": {
-      "sha256": "1f850913e5213a6eda6cf610cc32b009796f47ae669671912f5bb55c2dacb540",
-      "run": 53009994965
+      "sha256": "5284afba753f16de0e48877f83d210debe88a1d2545a769db6257d624cb99786",
+      "run": 53013885383
     },
     "LMX-Embedded-233-abi1-r6-macos-x86_64.zip": {
-      "sha256": "a8228a21dd4cde98bbbe37572913a585e4448b7e6287a10b3a504959af8bc628",
-      "run": 53009994965
+      "sha256": "794eee7c6d07cb2ac37141d6ad8fb11f124876c7885fb01ab4076a64f55b6727",
+      "run": 53013885383
+    }
+  },
+  "full": {
+    "LMX-233-r18-linux-x86_64.zip": {
+      "sha256": "f49c98b704241d828d0265892e35b6db10b0a677f6769c87c5b698f012fcc30a",
+      "run": 53011992834
+    },
+    "LMX-Terminal-233-r18-linux-x86_64.zip": {
+      "sha256": "ac637f4d1045ac951b26c40bbfc6d97d6d4d19f51f90ee53b4bda4bdd4f41ba3",
+      "run": 53011992834
+    },
+    "LMX-233-r18-windows-x64.zip": {
+      "sha256": "67d6cf7d2ef82d82ac61a4c5e96f41b3b9386acaacb5e78e798a6ac0666e0e37",
+      "run": 53011992834
+    },
+    "LMX-233-r18-macos-arm64.zip": {
+      "sha256": "9732e03f7b2c41108676442a09d703a2e716748193563e427be960576dd7eb47",
+      "run": 53011453388
+    },
+    "LMX-233-r18-macos-x86_64.zip": {
+      "sha256": "06c41c4fdf45389638e4e162cdcef5353d5a95a6636ab63fa65d2c4948c6b8ee",
+      "run": 53011453388
     }
   }
 }

@@ -22,7 +22,7 @@ Linux x86-64, Windows x64, macOS arm64 and Intel, Android and Linux RISC-V 64 ha
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
-Desktop Full archives include the ABI 1 library and adapter sources in the `abi/` folder. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
+Full archives for Linux x86-64, Windows x64 and macOS include the ABI 1 library and adapter sources in `abi/`. For Windows NT x86, use the library and adapters from Compact. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
 
 **Android and Linux RISC-V**
 

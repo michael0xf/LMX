@@ -22,7 +22,7 @@
 
 В этих настольных архивах Terminal сохранены загрузчик модулей, служба общих документов, SQLite и клиенты MySQL, PostgreSQL и MongoDB.
 
-В настольных архивах Full библиотека ABI 1 и исходники адаптеров лежат в папке `abi/`. Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl.
+В архивах Full для Linux x86-64, Windows x64 и macOS библиотека ABI 1 и исходники адаптеров лежат в папке `abi/`. Для Windows NT x86 возьмите библиотеку с адаптерами из Compact. Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl.
 
 **Android и Linux RISC-V**
 

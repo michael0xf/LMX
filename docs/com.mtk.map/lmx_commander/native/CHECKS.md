@@ -107,10 +107,23 @@ python3 -B "$N/tests/keyboard_terminal.py" "$COMMANDER"
 python3 -B "$N/tests/navigation_pty.py" "$COMMANDER"
 ```
 
+[Тест жестов](tests/touch.lm2) проверяет касание, прокрутку, отмену и подсветку на 330 мс. [Тест колонок](tests/columns.lm2) проверяет физическую ширину панели, переносы и переходы между колонками. Оба используют те же функции LMX, что и окно Commander.
+
+```sh
+sh "$N/tests/touch.sh" "$TOOL"
+sh "$N/tests/columns.sh" "$TOOL"
+sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" roots
+```
+
+[Тест командной строки](tests/prompt_sdl.py) набирает текст с физической и экранной клавиатур при выделенной панели. Стрелки управляют списком до явного выбора строки **>**. Сценарий повторяется после переключения **⇄** на Roots. На Android [проверка в эмуляторе](../../../../tools/android-touch/README.md) сохраняет кадры до и после жестов.
+
 [Оконный сценарий](tests/keyboard_sdl.py) рассчитан на сборку с `NC_SDL=1 NC_SDL_CHECK=1`. Он проверяет вызов клавиатуры с обеих панелей кнопкой **⌨** и сочетанием **Alt+K**, диаметр и порядок клавиш, шаг сетки с разным числом раскладок, один пробел в центре, нажатия в центре и за краем круга, переключение раскладок, работу **Á** как AltGr, ввод и отмену диакритики и портретный режим. Два местных сервера проверяют выбор профиля, содержимое запроса, отмену и отказ от замены слова фразой. Ответ на первое слово задерживается до ввода второго. После перемещения курсора прежний ответ должен быть отброшен, даже если курсор вернулся на то же место.
 
 ```sh
 python3 -B "$N/tests/keyboard_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/prompt_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/file_columns_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/file_wrap_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/navigation_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/calculator_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/math_source_sdl.py" "$GUI_COMMANDER"

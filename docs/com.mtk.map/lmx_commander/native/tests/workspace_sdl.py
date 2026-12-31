@@ -26,6 +26,7 @@ def check(program, path):
         ui.event('Ctrl+C')
         assert clipboard(ui).endswith('/Left/Два слова.txt'), clipboard(ui)
         ui.send('echo .')
+        ui.event('tap 3 1')  # Give the prompt ownership of the caret.
         ui.event('Left')
         ui.event('Ctrl+Return')
         ui.wait('echo "Два слова.txt".', 4)

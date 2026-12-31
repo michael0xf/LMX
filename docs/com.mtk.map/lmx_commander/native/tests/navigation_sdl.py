@@ -186,6 +186,16 @@ def history(exe):
     print('PASS SDL HiDPI history, multi-level links, swap, rotation and search caret')
 
 
+def editor_keyboard(ui):
+    # The editor in this scenario is the second pane. The first pane
+    # keeps its own launcher in both landscape and portrait.
+    hits = [(m.start() + 2, y) for y, row in enumerate(ui.wait('[Kbd]', 5).splitlines())
+            for m in re.finditer(r'\[Kbd\]', cell_row(row))]
+    assert len(hits) == 2, ui.frame()
+    x, y = hits[1]
+    ui.event(f'tap {x} {y}')
+
+
 def laptop(ui):
     # No system override. Fn changes only the four arrow positions,
     # independently of the alphabet and without consuming Ctrl.
@@ -193,7 +203,7 @@ def laptop(ui):
         return [k.label for k in keycaps(ui) if k.row == 6 and k.index in (2, 3, 6, 7)]
 
     ui.event('layouts')
-    tap(ui, '[Kbd]')
+    editor_keyboard(ui)
     press(ui, 'US')
     ui.event('Ctrl+Home')
     plain = keycaps(ui)
@@ -224,7 +234,7 @@ def laptop(ui):
         after = ui.frame()
         ui.event(event)
         assert ui.frame() == after
-    tap(ui, '[Kbd]')
+    editor_keyboard(ui)
 
 
 def long_query(ui):
@@ -356,13 +366,13 @@ def exercise(exe):
             ui.event('portrait')
             ui.wait('Panel', 5)
             click(ui, 1, 'find')
-            tap(ui, '[Kbd]')
+            editor_keyboard(ui)
             press(ui, 'US', 'Fn', 'Hom', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del',
                   '1', '2', '0', '↵')
             ui.wait('row 120', 4)
             click(ui, 0, 'prev')
             assert 'Edit *' not in ui.frame()
-            tap(ui, '[Kbd]')
+            editor_keyboard(ui)
             ui.event('Escape')
             ui.wait('Left-00.txt', 4)
             assert document.read_bytes() == original.encode()

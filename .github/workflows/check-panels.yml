@@ -123,6 +123,14 @@ jobs:
             "$n/audio_edit/port_audio_edit.c" "$n/audio_edit/check.c" -lm -ldl -lpthread -o "$out/audio_check"
           mkdir "$out/waves"
           "$out/audio_check" "$out/waves"
+          if [ "$LMX_START" = full ]; then
+            for check in touch columns window; do
+              CC=gcc sh "$n/tests/$check.sh" "$out/tool/lmx"
+            done
+            gcc -std=c99 -D_GNU_SOURCE -I"$n" -I"$v/cjson" "$n/tests/roots_android.c" \
+              "$v/cjson/cJSON.c" -lm -pthread -o "$out/roots-android"
+            "$out/roots-android"
+          fi
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
           CC=gcc LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
           python3 - "$out/bin/lmx_commander.lmx" <<'PY'
@@ -133,4 +141,4 @@ jobs:
           if not kernel or not Path(sys.argv[1]).read_bytes().startswith(kernel):
               raise SystemExit('Commander must retain the complete kernel graph in both profiles')
           PY
-          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels audio_panels gps_panels extras
+          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal roots table_panels qr_panels rename_panels pdf_panels audio_panels gps_panels extras

@@ -473,7 +473,9 @@ CmdText:
             CmdText\io\abandon()
             CmdText\State\failed := -rc
             CmdText\State\saving := -1
-            if: rc = -c.ESTALE || rc = -c.EEXIST || rc = -c.ENOENT
+            # Access and sharing failures also leave the document editable.
+            # Reuse the conflict dialogue so the user can save a new file.
+            if: rc = -c.ESTALE || rc = -c.EEXIST || rc = -c.ENOENT || rc = -c.EACCES || rc = -c.EBUSY
                 CmdText\State\saving := 2
             return: CmdText\State\saving
     # A remote draft has no file descriptor. Its complete immutable

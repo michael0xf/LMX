@@ -296,6 +296,8 @@ NcDialog:
                 title := @titleBuffer[0]
                 paths := 2
                 if: phase = 1
+                    if: NcWindow\State\op = 4 && NcWindow\State\agent = 0 && c.nm_viewing() = 0
+                        body := "A Save as"
                     if: NcWindow\State\group
                         body := "Up/Down Inspect"
                     if: NcConsole.measure\length(NcWindow\State\source) > geometry\paths() || NcConsole.measure\length(NcWindow\State\target) > geometry\paths()
@@ -316,7 +318,9 @@ NcDialog:
                             c.snprintf(@status[0] 512U "%s   %s" c.strerror(CmdMarks.drive\error()) CmdMarks\State\source)
                             body := @status[0]
                         else:
-                            if: NcWindow\State\op != 4
+                            if: NcWindow\State\op = 4
+                                body := c.strerror(CmdText.view\error())
+                            else:
                                 c.snprintf(@status[0] 512U "%s   %s" c.strerror(CmdFiles.drive\error()) CmdFiles.report\name(-1))
                                 body := @status[0]
                 if: phase = 4

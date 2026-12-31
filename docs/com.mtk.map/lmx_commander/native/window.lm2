@@ -2193,11 +2193,14 @@ NcWindow:
                     else:
                         alternate :int CmdText\destination\choose(State\target)
                     return: manuscript\step()
-            if: State\phase = 3 && State\op = 4
-                if: (text[0] = 'a' || text[0] = 'A') && c.nm_viewing() = 0
+            if: (State\phase = 1 || State\phase = 3) && State\op = 4 && State\agent = 0 && c.nm_viewing() = 0
+                if: text[0] = 'a' || text[0] = 'A'
                     stopped :int CmdText\view\cancel()
                     State\phase := 0
+                    c.strcpy(State\line "")
                     State\inputMode := 4
+                    return: 1
+            if: State\phase = 3 && State\op = 4
                 if: text[0] = 'r' || text[0] = 'R'
                     retry :int CmdText\view\retry()
                     State\phase := 2

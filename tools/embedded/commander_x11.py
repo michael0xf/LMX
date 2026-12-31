@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 import subprocess
-import shutil
 import sys
 import time
 from tempfile import TemporaryDirectory
@@ -21,8 +20,8 @@ def check(root, exe, sysroot):
     # matching the isolated PTY and SDL fixtures. Do not inherit CI options.
     env = dict(PATH="/usr/bin:/bin", HOME=str(root), TMPDIR=str(root), LC_ALL="C.UTF-8",
                LMX_LEFT="Left", LMX_RIGHT="Right", LMX_APP_DIR=str(root), LMX_APPLICATIONS="",
-               DISPLAY=os.environ["DISPLAY"], SDL_VIDEO_DRIVER="x11", SDL_LOGGING="video=debug",
-               SDL_FRAMEBUFFER_ACCELERATION="0", SDL_X11_FORCE_OVERRIDE_REDIRECT="1")
+               DISPLAY=os.environ["DISPLAY"], SDL_VIDEO_DRIVER="x11", SDL_LOGGING="*=debug",
+               SDL_FRAMEBUFFER_ACCELERATION="0", XMODIFIERS="@im=none")
     if os.getenv("XAUTHORITY"):
         env["XAUTHORITY"] = os.environ["XAUTHORITY"]
     launch = [str(exe)]
@@ -53,26 +52,19 @@ def check(root, exe, sysroot):
                               timeout=10, check=check).stdout.strip()
 
     def window():
-        # On bare Xvfb, SDL can set _NET_WM_NAME before the legacy WM_NAME
-        # that xdotool search uses. Inspect mapped top-level windows directly.
-        ids = xdo("search", "--onlyvisible", "--maxdepth", "1", "--name", ".*", check=False)
-        for wid in ids.split():
-            name = xdo("getwindowname", wid, check=False)
-            if "LMX Commander" in name:
-                return wid
-            # Only our application runs on this private 1280 x 900 display.
-            # The root and SDL helper windows must never receive test input.
-            geometry = xdo("getwindowgeometry", "--shell", wid, check=False)
-            bounds = dict(line.split("=", 1) for line in geometry.splitlines() if "=" in line)
-            if 640 <= int(bounds.get("WIDTH", 0)) < 1280 and int(bounds.get("HEIGHT", 0)) >= 400:
-                print(f"SDL client {wid}, title {name!r}, geometry {bounds}")
-                return wid
+        # Query the window manager's client list directly. SDL uses UTF-8
+        # _NET_WM_NAME and Openbox reparents the client below a frame window.
+        clients = subprocess.check_output(["wmctrl", "-lp"], text=True, timeout=10)
+        for line in clients.splitlines():
+            fields = line.split(None, 4)
+            if len(fields) == 5 and ("LMX Commander" in fields[4] or fields[2] == str(app.pid)):
+                print("SDL client:", line)
+                return fields[0]
 
     try:
         print("Waiting for the packaged Commander to map its window")
         wid = wait(window, "visible SDL window", 180 if sysroot else 60)
-        # No window manager runs on Xvfb. Do not wait indefinitely on --sync.
-        xdo("windowfocus", wid)
+        xdo("windowactivate", wid)
         print(f"PASS: SDL window {wid} mapped on X11")
         time.sleep(2)
         for key in ("Tab", "Down", "Return", "F7", *"lmxcheck", "Return", "y"):
@@ -86,8 +78,8 @@ def check(root, exe, sysroot):
         print("PASS: F10 exited normally")
     except Exception:
         print("Visible X11 windows:", xdo("search", "--onlyvisible", "--name", ".*", check=False))
-        if shutil.which("xwininfo"):
-            subprocess.run(["xwininfo", "-root", "-tree"], timeout=10)
+        subprocess.run(["xwininfo", "-root", "-tree"], timeout=10)
+        subprocess.run(["wmctrl", "-lp"], timeout=10)
         if app.poll() is None:
             subprocess.run(["ps", "-p", str(app.pid), "-o", "pid,state,etime,time,wchan,comm"])
             print("Window libraries:", sorted({line.split("/")[-1].strip()
@@ -105,4 +97,17 @@ if __name__ == "__main__":
     exe = Path(sys.argv[1]).resolve(strict=True)
     rv_prefix = Path(sys.argv[2]).resolve(strict=True) if len(sys.argv) == 3 else None
     with TemporaryDirectory() as temp:
-        check(Path(temp), exe, rv_prefix)
+        # Use a desktop window manager for normal X11 mapping and focus events.
+        wm = subprocess.Popen(["openbox", "--sm-disable"], env=dict(os.environ, HOME=temp))
+        try:
+            for _ in range(50):
+                if subprocess.run(["wmctrl", "-m"], stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL, timeout=5).returncode == 0:
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError("Window manager did not start")
+            check(Path(temp), exe, rv_prefix)
+        finally:
+            wm.terminate()
+            wm.wait(timeout=10)

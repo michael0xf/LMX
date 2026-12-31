@@ -228,7 +228,12 @@ int nc_gui_open(int height) {
 #endif
     signal(SIGPIPE,SIG_IGN);
 #endif
-    ui.requested=ui.initial=height>=8 && height<=48?height:20;
+#ifdef NC_SDL_TEST
+    /* Some coordinate fixtures explicitly exercise a 10x20 cell grid. */
+    const char *test_height=getenv("LMX_SDL_TEST_FONT");
+    if (test_height && !strcmp(test_height,"20")) height=20;
+#endif
+    ui.requested=ui.initial=height>=8 && height<=48?height:16;
     SDL_SetMainReady();
     /* Touch is a first-class pointer on phones and on desktop touch screens.
        Finger events are translated below; do not also synthesize a second mouse. */

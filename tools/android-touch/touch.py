@@ -1,5 +1,6 @@
 """Capture real Android input on a disposable, named x86-64 emulator only."""
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -52,16 +53,55 @@ def snapshot(folder, name, tap=None):
     return struct.unpack_from(">II", frame, 16)
 
 
-def panel():
-    """Sample RGB bytes inside the panes, excluding status and navigation bars."""
+def screen():
+    """Android's raw RGBA / RGBX screen, without the versioned header."""
     frame = adb("exec-out", "screencap", binary=True)
     w, h, fmt = struct.unpack_from("<III", frame)
     start = len(frame) - w * h * 4
     if fmt not in (1, 2) or start not in (12, 16) or min(w, h) < 100:
         raise RuntimeError(f"Unexpected raw Android screen {w}x{h}, format {fmt}")
+    return w, h, frame[start:]
+
+
+def keyboard_keys(w, h, pixels):
+    """Find the two key centres in either keyboard layout from key_faces.h."""
+    # The ordinary cyan keys have green 170. Allow for colour conversion.
+    mask = pixels[1::4].translate(bytes(int(155 <= g <= 185) for g in range(256)))
+    rows = [mask[y:y + w] for y in range(0, len(mask), w)]
+    bands = {}
+    for top, line in enumerate(rows):
+        # At the very top of each disk there is one isolated pixel. Verify
+        # bottom, left and right edges too, so text doesn't look like a key.
+        tips = [m.start() + 1 for m in re.finditer(b"\0\1\0", line)]
+        if len(tips) < 7:
+            continue
+        for r in range(6, min(w // 24 + 1, (h - top + 1) // 2)):
+            mid = rows[top + r]
+            bottom = rows[top + 2 * r]
+            centres = [x for x in tips if r <= x < w - r
+                       and bottom[x-1:x+2] == b"\0\1\0"
+                       and mid[x-r:x-r+2] == mid[x+r-1:x+r+1] == b"\1\1"
+                       and not mid[x-r-1:x-r].count(1) and not mid[x+r+1:x+r+2].count(1)]
+            if len(centres) >= 7:
+                bands.setdefault(r, []).append((top + r, centres))
+    layouts = [lines for lines in bands.values() if len(lines) in (6, 7)]
+    if len(layouts) != 1:
+        return None
+    lines = layouts[0]
+    y, top = lines[0]
+    # F keys are either in a side block or a separate row above the numbers.
+    qy, letters = lines[-4]
+    if len(letters) < 12 or abs(top[0] - letters[0]) > 1:
+        return None
+    return (top[1], y), (letters[1], qy)  # Esc, ⇄ ... and Tab, Q ...
+
+
+def panel():
+    """Sample RGB bytes inside the panes, excluding status and navigation bars."""
+    w, h, frame = screen()
     return [frame[offset:offset + 3] for y in range(h // 6, h * 3 // 4, 3)
-            for offset in range(start + (y * w + w // 10) * 4,
-                                start + (y * w + w * 9 // 10) * 4, 12)]
+            for offset in range((y * w + w // 10) * 4,
+                                (y * w + w * 9 // 10) * 4, 12)]
 
 
 def launch(folder, package, activity):
@@ -148,6 +188,20 @@ def exercise(folder, package, activity):
         time.sleep(0.6)
         snapshot(folder, "07-keyboard")
         check_alive()
+        # Re-measure after every tap. Reconnecting changes pane size and can
+        # move the function keys from the side block to their own row.
+        for label, key in (("08-reconnect", 0), ("09-letter", 1), ("10-return", 0)):
+            keys = keyboard_keys(*screen())
+            if not keys:
+                record(f"::warning::{label}: keyboard disks not recognized, stopping taps")
+                snapshot(folder, label + "-unrecognized")
+                break
+            x, y = keys[key]
+            record(f"{label} tap {x} {y}")
+            snapshot(folder, label + "-pulse", (x, y))
+            time.sleep(0.8)
+            snapshot(folder, label)
+            check_alive()
 
 
 def main():

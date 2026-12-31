@@ -1,4 +1,8 @@
 {
+  "LMX-233-r17-freedos-x86.zip": {
+    "run": 52957654184,
+    "sha256": "6e3231d9ef76113e8f028bb960ec330cf067f053cbd2e4886d8aed8cdef1e1a6"
+  },
   "LMX-233-r17-macos-arm64.zip": {
     "run": 52956170118,
     "sha256": "f66549c463a4d9386a47243e9efcd00563553613d6835b909b27b925001b9796"
@@ -6,6 +10,14 @@
   "LMX-233-r17-windows-x64.zip": {
     "run": 52956170223,
     "sha256": "209939528aa9def956b4ed37c5b6b6faa7f41134e86161fdac21d2819a8a8139"
+  },
+  "LMX-Compact-233-r17-freedos-x86.zip": {
+    "run": 52957654184,
+    "sha256": "89efccfa8a3f15917254e9742c5caf2322c871e5b2f68cccbfde1c6b0a305764"
+  },
+  "LMX-Compact-Terminal-233-r17-freedos-x86.zip": {
+    "run": 52957654184,
+    "sha256": "b21fd2c011760fc111ae74b09bc58683d032ff8607cb8d4ed22484541f002d6b"
   },
   "LMX-Embedded-233-abi1-r5-android.zip": {
     "run": 52957122626,
@@ -19,6 +31,10 @@
     "run": 52956170223,
     "sha256": "4ceba0c8e2edfcefa46100ee2d1128bbedcad9e7d5369783a358ebe7b52c1f7a"
   },
+  "LMX-Embedded-233-abi1-r5-macos-arm64.zip": {
+    "run": 52956170118,
+    "sha256": "476649ed0af3f0513f2e0f480718c9433abcf80a887b0a8fb0b6bd482a8338cf"
+  },
   "LMX-Embedded-233-abi1-r5-windows-x64.zip": {
     "run": 52956170223,
     "sha256": "6fc8cff9b8751b3f79c98516bb83e58ffeb2f9a6e16575b1942770acf836c485"
@@ -31,8 +47,20 @@
     "run": 52956170172,
     "sha256": "6f7bf2e6b2291c1a2d4faa1321c18ce4df27190b35222ca6b137b7572372e045"
   },
+  "LMX-Terminal-233-r17-freedos-x86.zip": {
+    "run": 52957654184,
+    "sha256": "fbff07b7a44c0e5f83a6e9231c9ca9f31c6f0bd53819eba9c5ea6de303965c3b"
+  },
   "LMX-Terminal-233-r17-linux-riscv64-musl.zip": {
     "run": 52956170172,
     "sha256": "f4699171da1b829b1656bd85ca368604d4b57c7b0332d104d1cc8b02b1a66ffc"
+  },
+  "LMX-Terminal-233-r17-macos-arm64.zip": {
+    "run": 52958746887,
+    "sha256": "080732f9a7201534b7da64bbe47bc671544a687b6d57b35493418b206ee1a5ea"
+  },
+  "LMX-Terminal-233-r17-windows-x64.zip": {
+    "run": 52958746887,
+    "sha256": "8dc35cd1ba4bdbc866439c1585f7468631700284654a8da88997941b11b11f04"
   }
 }

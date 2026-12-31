@@ -19,8 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[arm-terminal]') && '["macos-arm64"]' || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       TARGET: ${{ matrix.target }}
     steps:
@@ -64,7 +65,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[arm-terminal]') && '["macos-arm64"]' || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+    timeout-minutes: 10
     runs-on: ${{ matrix.target == 'windows-x64' && 'windows-2025' || matrix.target == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
     steps:
       - uses: actions/download-artifact@v4

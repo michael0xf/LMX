@@ -20,6 +20,10 @@ source = change(source, '".busy"', '"BUSY"')
 # The permanent tag and its receipt remain compatible with existing installs.
 source = change(source, r'req\temp "module"', r'req\temp "M"')
 source = change(source, '".lmx-installed"', '"LMXINST.DAT"', 2)
+# DJGPP also creates the destination directories when moving across
+# parents. Reserve space for the whole path at install and removal time.
+source = change(source, r'req\temp "removed"', r'req\temp "R"')
+source = change(source, 'c.li_join(root @data[0] "modules")', 'c.li_dos_root(root @data[0])')
 # Keep the v2 cache separate on 8.3 FAT. The offline media file is still
 # MODULES.LMX and the HTTPS endpoint keeps its full name.
 source = change(source, '"modules.v2.lmx"', '"MODULES2.LMX"', 2)

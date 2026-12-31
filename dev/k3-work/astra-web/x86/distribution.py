@@ -28,11 +28,13 @@ def installers(dos):
             # Same unambiguous long-tag spelling as dos/compact/tags.h.
             digest = hashlib.sha256(tag.encode()).hexdigest().upper()
             tag = "M" + digest[:7] + "." + digest[7:10]
-        return "DATA\\MODULES\\" + tag
+        return ("%LMMODS%\\" if dos else "DATA\\MODULES\\") + tag
 
     suffix = ".BAT" if dos else ".CMD"
     base = (["@echo off", "set LFN=n", "set LMBASE=%_CWD%",
-             r"if exist COMPACT\LMX.EXE set LMBASE=%_CWD%\COMPACT"] if dos else
+             r"if exist COMPACT\LMX.EXE set LMBASE=%_CWD%\COMPACT",
+             r"set LMMODS=DATA\M",
+             r"if exist %LMBASE%\DATA\MODULES\NUL set LMMODS=DATA\MODULES"] if dos else
             ["@echo off", "setlocal", "set LMX_APP_DIR=",
              """for /f "delims=" %%d in ('cd') do set LMBASE=%%d""",
              r"if exist abi\lmx.dll set LMBASE=%LMBASE%\abi"])

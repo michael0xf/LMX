@@ -49,8 +49,9 @@ def tools(files, name, version, dos, asset, entry, license_name):
             # Test the staging directory in the nested Full loader too.
             if dos:
                 parent = leaf.rpartition('/')[0]
-                stage = 'C:/LMX/COMPACT/DATA/MODULES/BUSY/M'
-                if len(stage + '/' + parent) > 63:
+                root = 'C:/LMX/COMPACT/DATA/M/'
+                # The permanent version directory is longer than BUSY/M.
+                if len(root + 'M1234567.890/' + parent) > 63:
                     raise ValueError('FreeDOS staging path too long: ' + leaf)
             seen.add(leaf.lower())
             put(z, leaf, content)

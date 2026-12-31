@@ -1,6 +1,15 @@
 #ifndef LMX_DOS_MODULE_TAGS_H
 #define LMX_DOS_MODULE_TAGS_H
 
+/* New installs need a short parent for nested SDK directories. Never
+   shadow an existing installation, signed cache or lock. */
+static int li_dos_root(char *out,const char *data)
+{
+    if (!li_join(out,data,"modules")) return 0;
+    if (li_kind(out)) return 1;
+    return li_join(out,data,"M");
+}
+
 /* Keep unambiguous lower-case short tags such as toy@1 in place.
    No encoded directory ever contains '@'. Check the exact tag before
    using any existing encoded directory, even for remove or install run. */

@@ -28,7 +28,7 @@ run() {
 run "lmx check"
 grep -q 'OK: embedded graph, signed list .*target freedos-i386' "$work/log"
 # The guest stores the signed list under an unambiguous FAT filename.
-export DOS_RESULT=DATA/MODULES/MODULES2.LMX
+export DOS_RESULT=DATA/M/MODULES2.LMX
 run "lmx install list"
 tail -c "$(wc -c <"$lib/install/modules.v2.lmx")" "$work/log" >"$work/cache"
 cmp "$work/cache" "$lib/install/modules.v2.lmx"
@@ -40,7 +40,7 @@ grep -q '^toy 1  lmx  any  [0-9][0-9]* bytes  MIT' "$work/log"
 toy="$work/LMX-DEV/LIBRARIE/TOY"
 mkdir -p "$toy"
 cp "$lib/toy/toy.lm2" "$toy/TOY.LM2"
-export DOS_RESULT=DATA/MODULES/TOY@1/TOY.LM2
+export DOS_RESULT=DATA/M/TOY@1/TOY.LM2
 run "lmx install add toy 1 --from . --yes" "$work/LMX-DEV"
 grep -q '^Installed toy 1 at ' "$work/log"
 tail -c "$(wc -c <"$toy/TOY.LM2")" "$work/log" >"$work/installed"

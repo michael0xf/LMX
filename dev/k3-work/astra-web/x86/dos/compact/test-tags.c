@@ -20,9 +20,11 @@ int main(int argc,char **argv)
     const char *entry="LMX/LMX.EXE";
     char busy[LI_CAP],stage[LI_CAP],dest[4][LI_CAP];
     REQUIRE(li_join(dir,root,"DATA") && li_mkdir(dir));
+    REQUIRE(li_dos_root(root,dir) && li_join(test,dir,"M") && !strcmp(root,test));
     REQUIRE(li_join(root,dir,"MODULES") && li_mkdir(root));
+    REQUIRE(li_dos_root(test,dir) && !strcasecmp(test,root));
     REQUIRE(li_join(busy,root,"BUSY") && li_mkdir(busy));
-    REQUIRE(li_join(stage,busy,"module"));
+    REQUIRE(li_join(stage,busy,"M"));
     REQUIRE(li_dos_module(test,root,"toy@1") && strstr(test,"/toy@1"));
     for (int i=0;i<4;++i) {
         char tag[200];

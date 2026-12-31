@@ -16,6 +16,9 @@ unit = out / "src/install/install.lm2"
 source = unit.read_text()
 source = change(source, '".busy"', '"BUSY"')
 source = change(source, '".lmx-installed"', '"LMXINST.DAT"', 2)
+# Keep the v2 cache separate on 8.3 FAT. The offline media file is still
+# MODULES.LMX and the HTTPS endpoint keeps its full name.
+source = change(source, '"modules.v2.lmx"', '"MODULES2.LMX"', 2)
 # Identify module tags only at the loader's five module path joins. Ordinary
 # file names containing @ must keep their original meaning.
 for args in (r"@path[0] req\root one", r"req\dest req\root @toolLabel[0]",

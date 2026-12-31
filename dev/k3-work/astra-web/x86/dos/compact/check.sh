@@ -27,7 +27,12 @@ run() {
 }
 run "lmx check"
 grep -q 'OK: embedded graph, signed list .*target freedos-i386' "$work/log"
+# The guest stores the signed list under an unambiguous FAT filename.
+export DOS_RESULT=DATA/MODULES/MODULES2.LMX
 run "lmx install list"
+tail -c "$(wc -c <"$lib/install/modules.v2.lmx")" "$work/log" >"$work/cache"
+cmp "$work/cache" "$lib/install/modules.v2.lmx"
+unset DOS_RESULT
 grep -q '^toy 1  lmx  any  [0-9][0-9]* bytes  MIT' "$work/log"
 
 # FAT uses the first eight characters for the 'libraries' component of

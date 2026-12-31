@@ -109,7 +109,9 @@ exit "$rc"
 EOF
     chmod +x "$dest/lmx-gui" "$dest/compact/lmx"
     "$dest/compact/lmx" check
-    "$dest/lmx-cli" install list > "$base/list"
+    mkdir -m 700 "$base/test-profile"
+    LMX_APP_DIR="$base/test-profile" "$dest/lmx-cli" install list > "$base/list"
+    test ! -e "$dest/data"
     test -s "$base/list"
 fi
 cat > "$dest/README.md" <<'EOF'
@@ -129,3 +131,8 @@ EOF
 archive="$out/LMX-Embedded-${EMBEDDED_VERSION:-233-abi1-r6}-$os.zip"
 (cd "$root"; find LMX-Embedded -type f | LC_ALL=C sort | zip -q -X -9 "$archive" -@)
 unzip -tqq "$archive"
+if [[ $target != windows ]]; then
+    unzip -q "$archive" -d "$base/first-run"
+    (cd "$base/first-run/LMX-Embedded"; unset LMX_APP_DIR
+     ./lmx-cli install list > "$base/first-list"; test -s "$base/first-list")
+fi

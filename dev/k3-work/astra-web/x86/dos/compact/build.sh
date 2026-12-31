@@ -44,3 +44,4 @@ compile -I"$deps/net" $(cat "$deps/data/cflags" "$deps/libs/cflags" "$deps/net/c
 compile -c "$dos/threads/threads.c" -o "$out/threads.o"
 compile -c "$here/main.c" -o "$out/main.o"
 sh "$here/link.sh" "$deps" "$out" "$out/bin/LMX.EXE" "$out/main.o"
+sh "$here/abi.sh" "$tool" "$deps" "$out"

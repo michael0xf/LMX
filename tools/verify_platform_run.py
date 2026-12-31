@@ -11,7 +11,7 @@ def producer(workflow, name):
         raise ValueError('Unknown package name')
     product, platform = match.groups()
     if workflow == 'platforms':
-        if platform == 'freedos-x86' and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-'):
+        if platform == 'freedos-x86' and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-', 'Compact-', 'Compact-Terminal-'):
             return ['packages (freedos)']
         osname = {'windows-x64':'windows', 'linux-x86_64':'linux'}[platform]
         if product == 'Embedded-':

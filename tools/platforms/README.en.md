@@ -18,7 +18,7 @@ request all nine build jobs, including three macOS jobs, or select one target.
 | mac | Apple Silicon Full |
 | linux-sdk, windows-sdk, mac-sdk, mac-intel | Compact ABI 1 library, bindings and loader for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
 | android | Universal unsigned Full and Compact APKs plus Compact Terminal ZIPs for arm64 and x86-64 |
-| freedos | Full and Loader for x86, each in VGA/VESA and 80×25 editions |
+| freedos | Full and Compact for x86, each in VGA/VESA and 80×25 editions with LIBLMX.A and DJGPP C and C++ adapters |
 
 Download artifacts from the run within three days. The workflow uses read-only
 repository permissions and no signing credentials. It never publishes packages.

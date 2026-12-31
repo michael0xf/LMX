@@ -28,7 +28,7 @@
 | `mac` | macOS arm64 Full |
 | `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Compact с библиотекой ABI 1, адаптерами и загрузчиком для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
 | `android` | APK Full и Compact без подписи для обеих архитектур и ZIP Compact Terminal для arm64 и x86-64 |
-| `freedos` | Четыре ZIP для x86. Full и Loader в режимах VGA/VESA и 80×25 |
+| `freedos` | Четыре ZIP для x86. Full и Compact в режимах VGA/VESA и 80×25. В каждом ZIP есть LIBLMX.A и адаптеры для DJGPP C и C++ |
 | `all` | Все девять вариантов сборки параллельно, включая три задания на Mac |
 
 Архивы и SHA256SUMS доступны три дня в Artifacts выбранного запуска.

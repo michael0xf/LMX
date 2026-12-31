@@ -69,6 +69,22 @@ def extract(source, kit, system, suffix):
             dest = kit / name
             dest.parent.mkdir(exist_ok=True, parents=True)
             dest.write_bytes(data)
+        # Keep the exact ABI library and source adapters checked in the Full build.
+        prefix = "LMX/abi/" if suffix else "abi/"
+        for entry in archive.infolist():
+            if not entry.filename.startswith(prefix):
+                continue
+            leaf = entry.filename[len(prefix):]
+            require(re.fullmatch(r"[a-zA-Z0-9_./-]+", leaf) and ".." not in leaf
+                    and not leaf.startswith("/") and 0 < entry.file_size < 128 * 1024**2, leaf)
+            dest = kit / "abi" / leaf
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            dest.write_bytes(archive.read(entry))
+            required.add("abi/" + leaf)
+        for leaf in ("lmx.dll" if suffix else "liblmx.dylib", "lmx.h", "bindings/files.txt",
+                     "lmx/_api.py", "fortran/lmx.f90", "example.py"):
+            require("abi/" + leaf in required, "Missing " + leaf)
+        subprocess.run(["python3", "-B", kit / "abi/bindings/check_abi.py"], check=True)
     return required
 
 
@@ -162,6 +178,8 @@ def main():
         require(b"Terminal edition." in launcher and f"LMX {version}".encode() in launcher,
                 "Missing terminal-only launcher or incorrect version")
         for component in required:
+            if component.startswith("abi/"):
+                continue
             require(digest(kit / component).encode() in launcher, f"Missing launcher digest: {component}")
         guides(kit, version, system, suffix)
         pack(kit, stage / name, required, suffix)

@@ -55,10 +55,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          name=LMX-233-r17-$TARGET
+          name=LMX-233-r18-$TARGET
           mkdir input
-          if [[ -f html/downloads/233-r17/SHA256SUMS ]] && grep -Fq "  $name.zip" html/downloads/233-r17/SHA256SUMS; then
-            cp html/downloads/233-r17/SHA256SUMS input/
+          if [[ -f html/downloads/233-r18/SHA256SUMS ]] && grep -Fq "  $name.zip" html/downloads/233-r18/SHA256SUMS; then
+            cp html/downloads/233-r18/SHA256SUMS input/
             gh release download lmx-downloads --pattern "$name.zip" -D input
           else
             request=.github/terminal-inputs.json
@@ -75,10 +75,10 @@ jobs:
           echo 'ziglang==0.15.2 --hash=sha256:806316453d1ede7174ed3fefb8e5348154629089c3bb5fe812dfd0e172fac130' > "$RUNNER_TEMP/zig.txt"
           python3 -m pip install --no-deps --require-hashes --target "$RUNNER_TEMP/zig" -r "$RUNNER_TEMP/zig.txt"
           export PATH="$RUNNER_TEMP/zig/ziglang:$PATH"
-          python3 tools/platforms/terminal-desktop.py "input/LMX-233-r17-$TARGET.zip" dist
+          python3 tools/platforms/terminal-desktop.py "input/LMX-233-r18-$TARGET.zip" dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: LMX-Terminal-233-r17-${{ matrix.target }}
+          name: LMX-Terminal-233-r18-${{ matrix.target }}
           path: dist/
           if-no-files-found: error
           compression-level: 0
@@ -94,7 +94,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: LMX-Terminal-233-r17-${{ matrix.target }}
+          name: LMX-Terminal-233-r18-${{ matrix.target }}
       - name: Run without window files or a bundled SDL
         shell: bash
         run: |
@@ -103,6 +103,11 @@ jobs:
           if [[ "$RUNNER_OS" = Windows ]]; then python -m zipfile -e LMX-*.zip .; else unzip -q LMX-*.zip; fi
           cd LMX
           test ! -e window
+          if [[ "$RUNNER_OS" = Windows ]]; then
+            python -B abi/example.py abi/lmx.dll | grep -F 'count: 1'
+          else
+            python3 -B abi/example.py abi/liblmx.dylib | grep -F 'count: 1'
+          fi
           ./lmx help
           ./lmx 'install:' list
           if [[ "$RUNNER_OS" != Windows ]]; then ./lmx check; fi

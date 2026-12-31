@@ -1,4 +1,4 @@
-"""Make two standalone Commander archives and two standalone loader archives."""
+"""Package Commander and the loader with a shared, independent DJGPP SDK."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -21,12 +21,39 @@ for f in ("LMX.DB", "LMX.LMX"):
     if (args.full/"terminal"/f).read_bytes() != (args.full/"graphics"/f).read_bytes():
         raise SystemExit("Full editions disagree on "+f)
 
+# FreeDOS clients link a static COFF archive. Keep the complete tree 8.3
+# and ship the C and C++ sources cross-compiled against this exact archive.
+sdk = {"ABI/" + name: (args.compact/"djgpp"/name).read_bytes()
+       for name in ("LIBLMX.A", "LMX.H", "LOADER.H", "CHECK.C",
+                    "LMX.HPP", "CHECK.CPP", "EXPORTS.TXT")}
+if not sdk["ABI/LIBLMX.A"].startswith(b"!<arch>\n") or not all(sdk.values()):
+    raise SystemExit("Incomplete DJGPP SDK")
+sdk["ABI/README.TXT"] = f"""LMX {version} for DJGPP, i386, ABI 1
+
+LIBLMX.A is the static compact library. It includes document operations,
+in-memory tables and the signed module loader. It does not include
+Commander, MCP or SQLite. lmx_message reports LMX_UNAVAILABLE.
+Use a single caller at a time. Link the math library and 387 emulator.
+
+Run these commands in ABI with DJGPP GCC 12.2 or its Linux cross tools
+(prefix gcc and g++ with i586-pc-msdosdjgpp- when cross-compiling).
+
+gcc -march=i386 -Os -s -x c CHECK.C -x none LIBLMX.A -lm -lemu -o CHECK.EXE
+g++ -march=i386 -std=gnu++11 -Os -s -x c++ CHECK.CPP -x none LIBLMX.A -lm -lemu -o CHECKCPP.EXE
+
+On FreeDOS provide DPMI, e.g. CWSDPMI.EXE on PATH. Run CHECK to test
+the C API and verify the embedded catalogue offline. Run CHECKCPP to
+test the C++ wrapper. LMX.H and LOADER.H declare the C interface.
+LMX.HPP includes both. EXPORTS.TXT lists the public ABI functions.
+See ../LICENSE.TXT and ../NOTICES.TXT for licenses.
+""".replace("\n", "\r\n").encode("ascii")
+
 for compact, build in ((False, args.full), (True, args.compact)):
     kind = "loader" if compact else "lmx"
-    title = "LMX Loader" if compact else "LMX Commander"
+    title = "LMX Compact" if compact else "LMX Commander"
     notices = (args.full/"NOTICES.TXT").read_bytes()
     if compact:
-        notices = notices.replace(b"LMX Commander for FreeDOS", b"LMX Loader for FreeDOS", 1)
+        notices = notices.replace(b"LMX Commander for FreeDOS", b"LMX Compact for FreeDOS", 1)
         # Only the static dependencies used by the loader, including miniz.
         allowed = ("LMX.txt", "ca-roots.txt", "CWSDPMI.txt", "LMX-C99.txt", "NOTICES.txt", "DJGPP-", "GCC-", "GPL-",
                    "curl.txt", "mbedtls.txt", "libsodium.txt", "Watt-32.txt",
@@ -35,7 +62,7 @@ for compact, build in ((False, args.full), (True, args.compact)):
         notices = sections[0] + b"".join(s for s in sections[1:]
                   if s[6:].startswith(tuple(x.encode() for x in allowed)))
     for terminal, mode in ((True, "terminal"), (False, "graphics")):
-        stem = "LMX" + ("-Loader" if compact else "") + ("-Terminal" if terminal else "")
+        stem = "LMX" + ("-Compact" if compact else "") + ("-Terminal" if terminal else "")
         name = kind + ("-terminal" if terminal else "")
         outfile = args.output / f"{stem}-{version}-freedos-x86.zip"
         display = "80x25 text" if terminal else "VGA 640x480 or VESA 800x600"
@@ -68,6 +95,7 @@ For mouse input load a driver supporting INT 33h. Graphical canvases
 require the VGA/VESA edition. See the port notes for device support.
 """
         port = "compact" if compact else "full"
+        readme += "\nABI contains LIBLMX.A and DJGPP C and C++ adapters. See ABI/README.TXT.\n"
         readme += "\nhttps://github.com/michael0xf/LMX/tree/main/dev/k3-work/astra-web/x86/dos/" + port + "\n"
         description = f'''package:
     name: "{name}"
@@ -79,6 +107,7 @@ require the VGA/VESA edition. See the port notes for device support.
                  "PACKAGE.LMX": description.encode("ascii"),
                  "README.TXT": readme.replace("\n", "\r\n").encode("ascii"),
                  "LICENSE.TXT": (root/"LICENSE").read_bytes(), "NOTICES.TXT": notices}
+        files.update(sdk)
         if not compact:
             for f in ("LMX.LMX", "LMX.DB"):
                 files[f] = (build/mode/f).read_bytes()

@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/android-touch
-      - name: Fetch only the unsigned APK pair from this main build
+      - name: Fetch the unsigned APK pair and matching Compact CLI from this main build
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,6 +62,18 @@ jobs:
             [[ -f "$apk" && -s "$apk" && ! -L "$apk" ]]
           done
           sha256sum full.apk compact.apk > "$EVIDENCE/SHA256SUMS"
+          if unzip -Z1 compact.apk | grep -Fx 'lib/x86_64/liblmx.so'; then
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+              --pattern 'LMX-Compact-Terminal-*-android-x86_64' --dir "$RUNNER_TEMP/compact-cli"
+            cd "$RUNNER_TEMP/compact-cli"
+            shopt -s nullglob
+            set -- */LMX-Compact-Terminal-*-android-x86_64.zip LMX-Compact-Terminal-*-android-x86_64.zip
+            [[ $# == 1 && -f "$1" && ! -L "$1" ]]
+            sha256sum "$1" >> "$EVIDENCE/SHA256SUMS"
+            unzip -p "$1" LMX/liblmx.so > liblmx.so
+            unzip -p "$1" LMX/lmx > lmx
+            unzip -p "$RUNNER_TEMP/unsigned/compact.apk" lib/x86_64/liblmx.so | cmp - liblmx.so
+          fi
       - name: Check out optional ClearShell source at the tested revision
         if: env.REFERENCE == 'true'
         continue-on-error: true

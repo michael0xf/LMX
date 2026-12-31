@@ -491,6 +491,26 @@ def exercise(folder, package, activity):
         check_exit(folder, record)
 
 
+def check_compact_cli(folder):
+    cli = Path(os.environ["RUNNER_TEMP"]) / "compact-cli"
+    if not cli.exists():  # Old manual runs only supplied the two APKs.
+        return
+    target = shell("mktemp", "-d", "/data/local/tmp/lmx-cli.XXXXXXXX")
+    if not re.fullmatch(r"/data/local/tmp/lmx-cli\.[a-zA-Z0-9]{8}", target):
+        raise RuntimeError("Unexpected CLI test directory")
+    adb("push", str(cli / "liblmx.so"), str(cli / "lmx"), target + "/")
+    shell("chmod", "755", target + "/lmx")
+    prefix = f'cd {target} && export LMX_APP_DIR="$PWD" LD_LIBRARY_PATH="$PWD" && ./lmx '
+    result = shell(prefix + "check")
+    if "OK: embedded graph, signed list" not in result or "target android-x86_64." not in result:
+        raise RuntimeError(f"Compact CLI check failed: {result}")
+    about = shell(prefix + "about")
+    catalogue = shell(prefix + "install list")
+    if "MIT License" not in about or "target android-x86_64" not in catalogue:
+        raise RuntimeError("Compact CLI did not print the license and catalogue")
+    (folder / "terminal.txt").write_text(result + "\n" + about + "\n" + catalogue + "\n")
+
+
 def check_compact(folder):
     """Compact runs its offline graph and signed catalogue check on launch."""
     folder.mkdir()
@@ -548,6 +568,7 @@ def main():
         exercise(results / "commander", COMMANDER, "LmxCommanderActivity")
         adb("install", "-t", str(private / "compact.apk"))
         check_compact(results / "compact")
+        check_compact_cli(results / "compact")
     except Exception:
         snapshot(results, "failure")
         raise

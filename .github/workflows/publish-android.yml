@@ -1,4 +1,4 @@
-name: Publish verified Android Full (Compact ships inside Embedded)
+name: Publish verified Android Full and Compact
 on:
   workflow_dispatch:
   push:
@@ -53,8 +53,16 @@ jobs:
             echo "$digest  packages/$file" >> approved
           done
           sha256sum -c approved
-          # Validate the pair, but the Embedded build publishes the signed Compact copy.
-          grep -F "  packages/LMX-$version-android.apk" approved > standalone
+          # Each new version ships both APKs. The optional same-version Full
+          # refresh never changes an already released Compact or SDK.
+          if [[ "$request" == "$full" ]]; then
+            grep -F "  packages/LMX-$version-android.apk" approved > standalone
+          else
+            for abi in arm64-v8a x86_64; do
+              unzip -Z1 "packages/LMX-Compact-$version-android.apk" | grep -Fx "lib/$abi/liblmx.so"
+            done
+            cp approved standalone
+          fi
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
           next=
           upload=()
@@ -117,7 +125,9 @@ jobs:
             gh release upload lmx-downloads "${upload[@]}"
           fi
           mkdir downloaded
-          gh release download lmx-downloads -p "LMX-$version-android.apk" -D downloaded
+          while read -r digest path; do
+            gh release download lmx-downloads -p "${path##*/}" -D downloaded
+          done < standalone
           sed 's|  packages/|  downloaded/|' standalone | sha256sum -c -
           if [[ -n "${next:-}" ]]; then
             check_asset "$next" "$file" "$replacement"

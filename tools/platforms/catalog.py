@@ -16,8 +16,9 @@ views = ('window', 'terminal')
 words = {
     'window': ('графика', 'graphics'), 'terminal': ('терминал', 'terminal'),
     'pending': ('в подготовке', 'in preparation'),
-    'missing': ('нет сборки', 'no build'), 'panels': ('прототип панелей', 'panel prototype'),
-    'tests': ('только консольные тесты', 'console tests only'),
+    'missing': ('нет сборки', 'no build'),
+    'gdi': ('прототип Commander для GDI', 'GDI Commander prototype'),
+    'console': ('прототип Commander для Win32 Console', 'Win32 Console Commander prototype'),
     'kernel': ('работает ядро, Commander пока нет', 'kernel runs, no Commander yet'),
     'mir': ('прототип Compact с нативными библиотеками', 'Compact prototype with native libraries'),
     'none': ('нет Embedded', 'no Embedded'), 'trial': ('эксперимент', 'experimental'),
@@ -92,7 +93,10 @@ def rows(lang, compact, fallback=False):
                     if file == 'pending':
                         notes.append('Commander в подготовке' if ru else 'Commander in preparation')
                     file = t['sdk']
-                    notes.insert(0, ('Compact APK ' if t.get('note')=='ndk' else 'Compact ') + t['compact'])
+                    if t.get('note') == 'ndk' and view == 'terminal':
+                        notes.append('общий SDK, Terminal отдельно в Full' if ru else 'shared SDK, separate Terminal ZIP under Full')
+                    else:
+                        notes.insert(0, ('Compact APK ' if t.get('note')=='ndk' else 'Compact ') + t['compact'])
                 else:
                     file = t['port']
                     notes.append(word('none'))
@@ -142,7 +146,8 @@ def render(path, text):
         lines = []
         prefix = 'html/' if path.parent == ROOT else ''
         for compact, label in [(False,'Full'), (True,'Compact · Embedded')]:
-            lines.extend([f'      <h3>{label}</h3>', '      <ul>'])
+            anchor = 'compact' if compact else 'downloads'
+            lines.extend([f'      <h3 id="{anchor}">{label}</h3>', '      <ul>'])
             lines.extend(f'        <li>{r}</li>' for r in rows('en',compact,True))
             lines.append('      </ul>')
         lines.append(f'      <p><a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
@@ -154,8 +159,8 @@ def render(path, text):
     doc = f'read.html?doc=language&lang={lang}' if home else ''
     info = ('[19 языков и результаты проверок]' if ru else '[19 languages and test results]') + f'({doc}#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
-    intro = ('Для каждой системы один Embedded с Compact и исходниками адаптеров. Графика и терминал используют общий загрузчик. У FreeDOS два отдельных загрузчика.'
-             if ru else 'Each Embedded kit includes Compact and the adapter sources. Both interfaces share one loader. FreeDOS has two separate loaders.')
+    intro = ('В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. У FreeDOS два отдельных загрузчика.'
+             if ru else 'Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. FreeDOS has two separate loaders.')
     compact = [f'{"14" if home else "10"}. <a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#abi1)',
                '    '+intro] + ['    - '+s for s in rows(lang,True)]
     if home:

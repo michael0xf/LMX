@@ -4,25 +4,25 @@
 
 ## Скачать и запустить
 
-1. [Выберите полную сборку 233-r16](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На компьютере архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-233-r16` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
+1. [Выберите полную сборку 233-r17](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На компьютере архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-233-r17` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
 2. [Проверьте контрольную сумму ZIP или APK](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.ru.md&lang=ru#commander). Распакуйте каждый архив целиком в отдельную папку с правом записи.
 3. Для **Linux x86-64, Windows x64 и macOS** откройте терминал в папке `LMX`. В оконной сборке macOS откройте терминал рядом с `LMX Commander.app`.
 
 **Архив с окном**
 
-- **Linux x86-64 и macOS arm64.** Выполните `./lmx check`. Для окна запустите `./lmx`, для терминала — `./lmx terminal`. В macOS окно также открывается через `LMX Commander.app`.
+- **Linux x86-64 и macOS (arm64 и Intel).** Выполните `./lmx check`. Для окна запустите `./lmx`, для терминала — `./lmx terminal`. В macOS окно также открывается через `LMX Commander.app`.
 - **Windows x64.** В PowerShell выполните `.\lmx.exe check`. Для окна запустите `.\lmx.exe`, для терминала — `.\lmx.exe terminal`.
 
 **Отдельный архив Terminal**
 
-- **Linux x86-64 и macOS arm64.** Выполните `./lmx check`, затем `./lmx`.
+- **Linux x86-64 и macOS (arm64 и Intel).** Выполните `./lmx check`, затем `./lmx`.
 - **Windows x64.** В PowerShell выполните `.\lmx.exe check`, затем `.\lmx.exe`.
 
 В этих настольных архивах Terminal сохранены загрузчик модулей, служба общих документов, SQLite и клиенты MySQL, PostgreSQL и MongoDB.
 
 **Android и экспериментальные терминалы**
 
-- **Android с графикой.** Установите подписанный `LMX-233-r16-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=ru#compact).
+- **Android с графикой.** Установите подписанный `LMX-233-r17-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=ru#compact).
 - **Android Terminal, эксперимент.** Выберите ZIP для arm64 или x86-64. В Android 11 и новее откройте интерактивный терминал в папке `LMX` с правами записи и исполнения. Выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. [Проверка через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal, эксперимент.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
@@ -39,7 +39,7 @@
 
 В оконной сборке **Linux x86-64** есть musl и библиотеки для работы с системными моноширинными шрифтами. Окно работает через X11 или XWayland. При `TERM=dumb` терминальная версия печатает панели построчно.
 
-На **macOS 11 и новее** выберите архив для Apple silicon (arm64). Окно использует Cocoa. В архиве Terminal все программы лежат в папке `LMX`. У сборок нет подписи Apple Developer ID. Если система запрашивает подтверждение, выберите «Открыть» или разрешите запуск в разделе «Системные настройки → Конфиденциальность и безопасность».
+На **macOS 11 и новее** выберите архив для Apple silicon (arm64) или Intel (x86-64). Окно использует Cocoa. В архиве Terminal все программы лежат в папке `LMX`. У сборок нет подписи Apple Developer ID. Если система запрашивает подтверждение, выберите «Открыть» или разрешите запуск в разделе «Системные настройки → Конфиденциальность и безопасность».
 
 В терминале Linux или Windows нажмите **[Kbd]** в строке поиска. В терминале и в окне нажмите **Alt+K**, чтобы открыть [Клаву](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=ru). В окне изменить размер шрифта можно клавишей **Ctrl** с плюсом или минусом. **Ctrl+0** возвращает исходный размер.
 

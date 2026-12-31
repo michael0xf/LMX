@@ -10,23 +10,23 @@
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
 10. <a id="compact"></a>**Компактные сборки** · [19 языков и результаты проверок](#embedded) · [SHA-256](verify-downloads.ru.md#abi1)
-    Для каждой системы один Embedded с Compact и исходниками адаптеров. Графика и терминал используют общий загрузчик. У FreeDOS два отдельных загрузчика.
-    - [233-abi1-r4 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
-    - [233-abi1-r4 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
-    - [233-abi1-r4 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
-    - [233-abi1-r4 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
-    - [233-abi1-r4 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
-    - [233-abi1-r4 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
-    - [233-abi1-r4 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
-    - [233-abi1-r4 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
-    - [233-abi1-r4 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
-    - [233-abi1-r4 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
-    - [233-abi1-r4 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
-    - [233-abi1-r4 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
-    - [233-r16 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · нет Embedded
-    - [233-r16 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip) · нет Embedded
+    В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. У FreeDOS два отдельных загрузчика.
+    - [233-abi1-r5 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
+    - [233-abi1-r5 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · общий SDK, Terminal отдельно в Full
+    - [233-abi1-r5 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
+    - [233-abi1-r5 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · общий SDK, Terminal отдельно в Full
+    - [233-r17 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r17-freedos-x86.zip) · нет Embedded
+    - [233-r17 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r17-freedos-x86.zip) · нет Embedded
     - Linux RISC-V 64 musl · графика — нет оконного модуля
-    - [233-abi1-r4 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip) · Compact 233-r4 · эксперимент
+    - [233-abi1-r5 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5 · эксперимент
     - Windows NT 4.0 x86 · графика — нет сборки · нет Embedded
     - Windows NT 4.0 x86 · терминал — нет сборки · нет Embedded
     - MIR · c2m · Linux x86-64 · терминал — прототип Compact с нативными библиотеками · нет Embedded
@@ -35,11 +35,11 @@
 
 Compact — [загрузчик модулей](verify-downloads.ru.md#installer). Распакуйте Embedded и откройте каталог `LMX-Embedded/compact`. В Linux и macOS выполните `./lmx install list`, в Windows PowerShell — `.\lmx.exe install list`. На Android установите APK из той же папки. Оконный Commander для Android устанавливается через систему. Для терминального нужен доступ к оболочке Android.
 
-В **FreeDOS** нужен DPMI-хост, например CWSDPMI, чтобы запускать 32-битные программы. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули. Для FreeDOS в этом списке пока только учебный модуль `toy`.
+В **FreeDOS** нужен DPMI-хост, например CWSDPMI, чтобы запускать 32-битные программы. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули.
 
-Чтобы запустить [LMX Commander](commander.ru.md), скачайте [полную сборку LMX](index.html?lang=ru#downloads). В неё входят все модули, доступные для вашей системы.
+Чтобы запустить [LMX Commander](commander.ru.md), скачайте [полную сборку LMX](index.html?lang=ru#downloads). В Linux x86-64, Windows x64 и macOS можно также [установить Commander из Compact](verify-downloads.ru.md#commander-modules).
 
-Тот же установщик работает и в полной сборке. Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. Для [транслятора LMX](verify-downloads.ru.md#compiler) он сам подберёт подходящую версию GCC.
+Тот же установщик работает и в полной сборке. Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. [Как установить GCC в Linux x86-64](verify-downloads.ru.md#compiler).
 
 **Lingvamyxa (LMX)** — самоприменимый (написанный на самом себе) гомоиконный акторный язык парадигмы Live Programming с персистентным рантаймом.
 
@@ -140,9 +140,9 @@ LMX совмещает выразительность динамических �
 
 <a id="adapter-tests"></a>
 - **Linux x86-64** · запущены все 19 · библиотека для glibc, загрузчик также для musl
-- **Windows x64** · проверены C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, VB.NET
-- **macOS arm64** · проверены C, C++, Python
-- **macOS Intel** · проверены C, C++, Python
+- **Windows x64** · запущены все, кроме Swift
+- **macOS arm64** · запущены все 19
+- **macOS Intel** · запущены все 19
 - **Android 11+ arm64 / Android 11+ x86-64** · проверена линковка C, C++ · без запуска на устройстве
 - **Linux RISC-V 64 musl** · проверены C, C++, Python, Ruby, Zig, PHP · в QEMU
 

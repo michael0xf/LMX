@@ -7,8 +7,8 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У двух списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Полные сборки](index.html?lang=ru#downloads) 233-r16, включая отдельные ZIP Terminal и APK Android, а также Compact для FreeDOS 233-r16 — [контрольные суммы 233-r16](downloads/233-r16/SHA256SUMS).
-- [Компактные сборки в составе LMX Embedded](index.html?lang=ru#compact) — [контрольные суммы 233-abi1-r4](downloads/233-abi1-r4/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
+- [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal и APK Android, а также Compact для FreeDOS 233-r17 — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
+- [Компактные сборки в составе LMX Embedded](index.html?lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
 
 У ZIP нет отдельной подписи. Полный APK и APK Compact внутри Embedded подписаны одним ключом. Отпечаток сертификата SHA-256 — `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
@@ -32,21 +32,32 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r16 после проверки можно перенести на устройство и установить.
+Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r17 после проверки можно перенести на устройство и установить.
 
 [Запуск полной сборки](commander-download.ru.md) · [Выбор компактной сборки](index.html?lang=ru#compact)
 
 <a id="abi1"></a>
 ## Встраиваемая библиотека и Compact
 
-[LMX Embedded](read.html?doc=language&lang=ru#embedded) 233-abi1-r4 содержит библиотеку ABI 1 и загрузчик в папке `compact/`. Сверьте ZIP со [списком Embedded](downloads/233-abi1-r4/SHA256SUMS) по [инструкции выше](#commander). Откройте папку `LMX-Embedded`.
+[LMX Embedded](read.html?doc=language&lang=ru#embedded) 233-abi1-r5 содержит библиотеку ABI 1 и загрузчик в папке `compact/`. Сверьте ZIP со [списком Embedded](downloads/233-abi1-r5/SHA256SUMS) по [инструкции выше](#commander). Откройте папку `LMX-Embedded`.
 
-- **Linux x86-64 и macOS arm64 или Intel.** В Linux для библиотеки нужна glibc, а Compact запускается и без неё. Проверьте библиотеку командой `./check`, затем Compact 233-r4 командой `./compact/lmx check`.
-- **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\compact\lmx.exe check` для Compact 233-r4.
-- **Linux RISC-V 64 с musl, экспериментальная сборка.** Выполните `./check` и `./compact/lmx check`. Библиотеке нужна musl в системе, загрузчик Compact 233-r4 собран статически.
-- **Android.** Для установки Compact перенесите на устройство подписанный файл `compact/LMX-Compact-233-r16-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
+- **Linux x86-64 и macOS arm64 или Intel.** В Linux для библиотеки нужна glibc, а Compact запускается и без неё. Проверьте библиотеку командой `./check`, затем Compact 233-r5 командой `./compact/lmx check`.
+- **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\compact\lmx.exe check` для Compact 233-r5.
+- **Linux RISC-V 64 с musl, экспериментальная сборка.** Выполните `./check` и `./compact/lmx check`. Библиотеке нужна musl в системе, загрузчик Compact 233-r5 собран статически.
+- **Android.** Для установки Compact перенесите на устройство подписанный файл `compact/LMX-Compact-233-r17-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
 
 [Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)
+
+<a id="commander-modules"></a>
+## Выбор графики или терминала в Compact
+
+В Linux x86-64, Windows x64 и macOS откройте папку `LMX-Embedded/compact`. Обновите подписанный список командой `./lmx install list --online --yes`. В Windows используйте `.\lmx.exe` вместо `./lmx`. Загрузчик покажет модули для вашей системы. На настольных системах `lmx` запускает Commander с окном, `lmx-terminal` работает без графического окружения. Можно установить оба модуля.
+
+Для предварительного просмотра выполните `./lmx install add lmx-terminal 233-r17 --online`. Для установки добавьте `--yes`. Для запуска выполните `./lmx install run lmx-terminal 233-r17`. Для графической версии замените `lmx-terminal` на `lmx`.
+
+В Android кнопка `install list` в Compact APK показывает доступные модули. Установки модулей через эту кнопку нет. Для графики установите полный APK, для терминала скачайте [отдельный ZIP](commander-download.ru.md).
+
+Для каталога v2 нужен загрузчик из Embedded 233-abi1-r5 или полной сборки 233-r17. Старые загрузчики продолжают получать прежний список № 16.
 
 <a id="installer"></a>
 ## Как LMX сам устанавливает компиляторы и Python
@@ -70,26 +81,15 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 **FreeDOS x86.** Команда `LMX check` в компактной сборке проверяет подпись встроенного каталога. Компиляторов Си и Python для FreeDOS в каталоге пока нет. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
 <a id="compiler"></a>
-## Транслятор и GCC
+## Установка GCC в Linux x86-64
 
-GCC 15.2.0-1 распространяется отдельно по GPL-3.0-or-later. Размер загрузки GCC для Linux x86-64 составляет 172,16 МБ. Для запуска LMX компилятор не требуется.
+Для запуска LMX компилятор не требуется. Если в системе есть динамический загрузчик glibc, можно установить GCC 15.2.0-1 в папку LMX. Размер архива 172,16 МБ, лицензия GPL-3.0-or-later.
 
-При выборе транслятора `lmx-tool` установщик сам добавит в план совместимую версию GCC. Если она уже установлена через LMX, повторно скачивать её не придётся.
-
-Если в Linux x86-64 установлен динамический загрузчик glibc, откройте терминал в папке `LMX` и запросите подписанный список модулей.
+В папке `LMX` или `LMX-Embedded/compact` обновите список и проверьте план установки.
 
 ```sh
-./lmx install: list online yes
+./lmx install list --online --yes
+./lmx install add gcc 15.2.0-1 --online
 ```
 
-Вместо `VERSION` подставьте версию `lmx-tool` из списка и проверьте план установки.
-
-```sh
-./lmx install: add "lmx-tool" "VERSION" online
-```
-
-Для подтверждения повторите команду с тем же номером версии и ключом `yes`.
-
-```sh
-./lmx install: add "lmx-tool" "VERSION" online yes
-```
+Чтобы скачать и установить GCC, повторите вторую команду с `--yes`.

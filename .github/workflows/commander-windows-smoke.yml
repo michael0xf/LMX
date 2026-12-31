@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/commander-windows-smoke.yml'
-      - 'html/downloads/233-r16/SHA256SUMS'
+      - 'html/downloads/233-r17/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -18,16 +18,16 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /html/downloads/233-r16/SHA256SUMS
-            /html/downloads/233-abi1-r4/SHA256SUMS
+            /html/downloads/233-r17/SHA256SUMS
+            /html/downloads/233-abi1-r5/SHA256SUMS
             /docs/com.mtk.map/http/network/kit/check_window.py
       - name: Check both programs from GitHub Releases and verify self-test cleanup
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r16'
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r17'
           $sums = @(Get-Content -LiteralPath (Join-Path $dir 'SHA256SUMS'))
-          $sums += Get-Content -LiteralPath (Join-Path $dir '../233-abi1-r4/SHA256SUMS')
+          $sums += Get-Content -LiteralPath (Join-Path $dir '../233-abi1-r5/SHA256SUMS')
           function Expand-VerifiedPackage($name, $folder) {
             $zip = Join-Path $dir $name
             Invoke-WebRequest -Uri "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/$name" -OutFile $zip
@@ -36,8 +36,8 @@ jobs:
             Write-Host "$sha  $name"
             Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP $folder)
           }
-          Expand-VerifiedPackage 'LMX-Embedded-233-abi1-r4-windows-x64.zip' 'compact'
-          Expand-VerifiedPackage 'LMX-233-r16-windows-x64.zip' 'unpacked'
+          Expand-VerifiedPackage 'LMX-Embedded-233-abi1-r5-windows-x64.zip' 'compact'
+          Expand-VerifiedPackage 'LMX-233-r17-windows-x64.zip' 'unpacked'
           Set-Location (Join-Path $env:RUNNER_TEMP 'compact/LMX-Embedded/compact')
           & ..\check.exe
           if ($LASTEXITCODE -ne 0) { throw 'Embedded self-test failed' }

@@ -23,7 +23,11 @@ case "$TARGET" in
     *) exit 2 ;;
 esac
 sh "$here/licenses.sh" "$kit" "$TARGET"
-for lang in ru en; do cp "$root/html/commander-download.$lang.md" "$kit/README.$lang.md"; done
+# The site still advertises the previous release while these ZIPs are being tested.
+# Only the first step describes the desktop release. Android can ship separately.
+for lang in ru en; do
+    sed -E "/^1[.] /s/[0-9]+-r[0-9]+/$LMX_KIT_VERSION/g" "$root/html/commander-download.$lang.md" >"$kit/README.$lang.md"
+done
 # File names are fixed by pack.sh. Do not include settings, operator data,
 # developer tools, input paths, or anything left by an earlier installation.
 tmp=$(mktemp -d)

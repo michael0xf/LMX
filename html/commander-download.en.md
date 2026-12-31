@@ -4,25 +4,25 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Choose the full 233-r16 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The windowed desktop build also supports the terminal. The separate `LMX-Terminal-233-r16` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+1. [Choose the full 233-r17 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The windowed desktop build also supports the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
 2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
 3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
 **Windowed archive**
 
-- **Linux x86-64 and macOS arm64.** Run `./lmx check`. Use `./lmx` for a window or `./lmx terminal` for the terminal. On macOS you can also open `LMX Commander.app`.
+- **Linux x86-64 and macOS (arm64 and Intel).** Run `./lmx check`. Use `./lmx` for a window or `./lmx terminal` for the terminal. On macOS you can also open `LMX Commander.app`.
 - **Windows x64.** Run `.\lmx.exe check` in PowerShell. Use `.\lmx.exe` for a window or `.\lmx.exe terminal` for the terminal.
 
 **Standalone Terminal archive**
 
-- **Linux x86-64 and macOS arm64.** Run `./lmx check`, then `./lmx`.
+- **Linux x86-64 and macOS (arm64 and Intel).** Run `./lmx check`, then `./lmx`.
 - **Windows x64.** In PowerShell, run `.\lmx.exe check`, then `.\lmx.exe`.
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
 **Android and experimental terminals**
 
-- **Android graphical app.** Install the signed `LMX-233-r16-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=en#compact).
+- **Android graphical app.** Install the signed `LMX-233-r17-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=en#compact).
 - **Android Terminal, experimental.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal, experimental.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
@@ -39,7 +39,7 @@ The **Linux Terminal x86-64** programs are statically linked with musl and run w
 
 The windowed **Linux x86-64** archive includes musl and the libraries for displaying system monospace fonts. The window runs under X11 or XWayland. With `TERM=dumb`, the terminal edition prints the panels line by line.
 
-On **macOS 11 or later**, choose the Apple silicon (arm64) archive. The window uses Cocoa. The Terminal archive keeps all programs in the `LMX` folder. The builds have no Apple Developer ID signature. If macOS asks for confirmation, choose Open or allow the program in System Settings → Privacy & Security.
+On **macOS 11 or later**, choose the Apple silicon (arm64) or Intel (x86-64) archive. The window uses Cocoa. The Terminal archive keeps all programs in the `LMX` folder. The builds have no Apple Developer ID signature. If macOS asks for confirmation, choose Open or allow the program in System Settings → Privacy & Security.
 
 In a Linux or Windows terminal, click **[Kbd]** in the search bar. In either the terminal or the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). In the window, hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 

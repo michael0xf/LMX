@@ -25,6 +25,14 @@ repository permissions and no signing credentials. It never publishes packages.
 Use the commit SHA in the artifact name and the included SHA256SUMS to identify
 a test build. A release filename alone does not guarantee identical bytes.
 
+## Additional targets and publishing
+
+- [macOS](../../.github/workflows/embedded-desktop.yml) with `architecture=both` builds Full and Embedded on Intel and Apple silicon runners.
+- [Windows and Mac Terminal](../../.github/workflows/terminal-desktop.yml) uses a verified Full ZIP. Set `build` in [terminal-inputs.json](../../.github/terminal-inputs.json) and specify the source ZIP name, run ID and SHA-256. For an existing site release the job checks the published SHA256SUMS instead. Each native test runs without SDL or the window files.
+- [Android and RV64 Terminal](../../.github/workflows/terminal-cross.yml) and [Android and RV64 Embedded](../../.github/workflows/embedded-cross.yml) run separately. The Android SDK includes the signed Compact APK.
+- To publish a tested ZIP, add its filename, run ID and ZIP SHA-256 to [platform-publication.json](../../.github/platform-publication.json). The [publisher](../../.github/workflows/publish-platforms.yml) checks the specific job on main, the checksum and archive contents. Windows and Mac Terminal require both a successful build and a successful native test.
+- When all packages are published, update the registry, pages and SHA256SUMS in one commit. Pages invokes catalogue signing and checks the signed list against the release before retiring old downloads. The bundled list predates the package itself. Refresh it with `./lmx install list --online --yes`.
+
 ## Local checkout
 
 Run from the root of a full checkout. Choose a new output directory outside Git.

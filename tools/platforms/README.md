@@ -39,6 +39,14 @@
 из другого коммита может отличаться. Для сравнения используйте SHA коммита
 в названии артефакта и SHA256SUMS из самого запуска.
 
+### Другие цели и публикация
+
+- [macOS](../../.github/workflows/embedded-desktop.yml) с параметром `architecture=both` собирает Full и Embedded для Intel и Apple silicon на соответствующих машинах.
+- [Terminal для Windows и macOS](../../.github/workflows/terminal-desktop.yml) берёт проверенный Full. Для запуска из main укажите в [terminal-inputs.json](../../.github/terminal-inputs.json) список `build`, имя исходного ZIP, номер запуска и SHA-256. Если версия уже на сайте, задание проверяет её по опубликованному SHA256SUMS. Тест запускается на выбранной ОС без SDL и файлов оконного режима.
+- [Terminal Android и RV64](../../.github/workflows/terminal-cross.yml) и [Embedded Android и RV64](../../.github/workflows/embedded-cross.yml) используют отдельные задания. Android Compact входит в ZIP после подписи APK.
+- Для публикации проверенного ZIP добавьте имя, номер запуска и SHA-256 самого ZIP в [platform-publication.json](../../.github/platform-publication.json). [Задание выпуска](../../.github/workflows/publish-platforms.yml) сверяет конкретное задание в main, контрольную сумму и содержимое архива. Для Terminal на Mac и Windows должны пройти и сборка, и запуск.
+- После публикации всех файлов обновите реестр, страницы и SHA256SUMS одним коммитом. Pages запустит подпись. Прежде чем убрать старые файлы, задание проверит подпись и соответствие каталога новому выпуску. Встроенный список в архиве предшествует его публикации. Для получения нового списка выполните `./lmx install list --online --yes`.
+
 ## Локально
 
 Выполняйте команды из корня полного клона. Для каждого запуска выберите

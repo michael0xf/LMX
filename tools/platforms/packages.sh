@@ -69,7 +69,7 @@ if [[ $target != *-sdk ]]; then
             ln -s /usr/include/linux "$uapi/linux"
             ln -s /usr/include/asm-generic "$uapi/asm-generic"
             ln -s "/usr/include/$(gcc -print-multiarch)/asm" "$uapi/asm"
-            export CPATH="$uapi${CPATH:+:$CPATH}"
+            export C_INCLUDE_PATH="$uapi${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
             printf '%s\n' '#include <sys/mman.h>' '#include <linux/mman.h>' |
                 "${MUSL_CC:-musl-gcc}" -E -x c - >/dev/null
             sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME" ;;

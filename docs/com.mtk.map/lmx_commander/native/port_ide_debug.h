@@ -143,7 +143,7 @@ static char *nc_dbg_prepare(size_t n) {
         nc_dbg_reason = "Cannot create a private debugger directory";
         return NULL;
     }
-    snprintf(run->path, sizeof(run->path), "%s/api", run->dir);
+    snprintf(run->path, sizeof(run->path), "%.*s/api", (int)sizeof(run->dir) - 1, run->dir);
     /* AF_UNIX limits the name by byte count. FIFO paths may be longer. */
     if (strlen(run->path) >= sizeof(((NcApiAddress *)0)->sun_path)) run->pipes = 1;
     label[0] = run->pipes ? 'p' : 's';

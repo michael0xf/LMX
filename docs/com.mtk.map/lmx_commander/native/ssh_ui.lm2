@@ -191,7 +191,7 @@
                 while: i < count && i < first + span
                     if: c.nc_ssh_store(1 + 4 * trusted i item 0) != 1
                         break
-                    c.snprintf(@buf[0] 1059U "%s  %s" item\name item\address)
+                    c.snprintf(@buf[0] 1059U "%.544s  %.512s" item\name item\address)
                     NcDatabase.profileCell\draw(p (y + 1) height count (i - first) (40 + (i = Ssh\row)) @buf[0])
                     if: i = Ssh\row
                         NcConsole\line\put(y + rows - 1 x width 46 @buf[0])

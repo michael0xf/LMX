@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/233-abi1-r4/SHA256SUMS', 'html/downloads/233-abi1-r5/SHA256SUMS']
+    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS']
 permissions:
   contents: read
 jobs:
@@ -19,28 +19,15 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /.github/platform-publication.json
-            /html/downloads/233-abi1-r4/SHA256SUMS
-            /html/downloads/233-abi1-r5/SHA256SUMS
+            /.gitattributes
+            /html/downloads/*-abi1-r*/SHA256SUMS
       - name: Verify and expand the release
         id: release
         run: |
-          $sums = @(foreach ($rev in 'r5','r4') {
-            $path = "html/downloads/233-abi1-$rev/SHA256SUMS"
-            if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path }
-          })
-          # Exercise the published candidate before changing the site's links.
-          $approved = Get-Content .github/platform-publication.json -Raw | ConvertFrom-Json -AsHashtable
-          foreach ($rev in 'r5','r4') {
-            $file = "LMX-Embedded-233-abi1-$rev-windows-x64.zip"
-            $entries = @($sums | Where-Object { (-split $_)[-1] -ceq $file })
-            if ($entries.Count) { break }
-            if ($approved.ContainsKey($file)) {
-              $entries = @("$($approved[$file].sha256)  $file")
-              break
-            }
-          }
+          $entries = @(Get-Content -Path 'html/downloads/*-abi1-r*/SHA256SUMS' |
+            Where-Object { $_ -cmatch '^[0-9a-f]{64}  LMX-Embedded-[0-9]+-abi1-r[0-9]+-windows-x64\.zip$' })
           if ($entries.Count -ne 1) { throw 'Missing or duplicate Windows checksum' }
+          $file = (-split $entries[0])[-1]
           Write-Host "Testing $file"
           Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/lmx-downloads/$file" -OutFile $file
           $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()

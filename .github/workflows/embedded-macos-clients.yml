@@ -3,7 +3,7 @@ name: Published macOS Embedded clients
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-macos-clients.yml', 'html/downloads/233-abi1-r4/SHA256SUMS', 'html/downloads/233-abi1-r5/SHA256SUMS']
+    paths: ['.github/workflows/embedded-macos-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS']
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [arm64, x86_64]
-    runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 45
     defaults:
       run:
@@ -31,26 +31,18 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /.github/platform-publication.json
-            /html/downloads/233-abi1-r4/SHA256SUMS
-            /html/downloads/233-abi1-r5/SHA256SUMS
-
+            /.gitattributes
+            /html/downloads/*-abi1-r*/SHA256SUMS
       - name: Verify published ZIP and native architecture
         id: sdk
         run: |
           set -euo pipefail
           test "$(uname -m)" = "$ARCH"
-          # Select the newest listed package for this CPU. Never downgrade on a failed download or digest.
-          cat html/downloads/233-abi1-r[45]/SHA256SUMS > embedded.sha256
-          if [[ ! -e html/downloads/233-abi1-r5/SHA256SUMS ]]; then
-            jq -r 'to_entries[] | "\(.value.sha256)  \(.key)"' .github/platform-publication.json >> embedded.sha256
-          fi
-          for revision in r5 r4; do
-            zip="LMX-Embedded-233-abi1-$revision-macos-$ARCH.zip"
-            awk -v f="$zip" '$2 == f { print }' embedded.sha256 > selected.sha256
-            if test -s selected.sha256; then break; fi
-          done
+          # Exactly one SDK for this CPU must be linked by the published manifests.
+          awk -v arch="$ARCH" '$2 ~ ("^LMX-Embedded-[0-9]+-abi1-r[0-9]+-macos-" arch "[.]zip$") {print}' \
+            html/downloads/*-abi1-r*/SHA256SUMS > selected.sha256
           test "$(wc -l < selected.sha256)" -eq 1
+          zip=$(awk '{print $2}' selected.sha256)
           curl -fLsS --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$zip" -o "$zip"
           shasum -a 256 -c selected.sha256
           unzip -q "$zip"

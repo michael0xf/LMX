@@ -84,13 +84,13 @@ To install Python, repeat the second command with `--yes` at the end. To install
 
 With user consent, call `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` to refresh the catalogue. When it succeeds, choose a listed version. For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
 
-**FreeDOS x86.** Run `LMX check` in the Compact loader to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
+**FreeDOS x86.** Run `LMX check` in the Compact loader to verify the signature of the built-in catalog. The updated catalogue offers DJGPP GCC 9.3.0 and MicroPython 1.24.1 for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
 
 To compile the kernel in the guest, [prepare the compiler in WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). The `nt` profile uses MinGW GCC 4.7.2 and `dos` uses DJGPP GCC 9.3.0. The script verifies vendor archive SHA-256 hashes. Keep the resulting files in a private VM.
 
 Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Compact includes the language adapters alongside the library.
 
-Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The signed loader list does not yet offer them for either target.
+Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) lists separate GCC and Python packages for both platforms starting with catalogue 25.
 
 In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 

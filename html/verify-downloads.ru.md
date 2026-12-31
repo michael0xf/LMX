@@ -84,13 +84,13 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 С согласия пользователя вызовите `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` для обновления каталога. После успешного обновления выберите версию из списка. Например, вызов `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` покажет план установки Python без скачивания архива. После подтверждения замените последний аргумент на `1`.
 
-**FreeDOS x86.** Команда `LMX check` в загрузчике проверяет подпись встроенного каталога. Компиляторов Си и Python для FreeDOS в каталоге пока нет. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
+**FreeDOS x86.** Команда `LMX check` в загрузчике проверяет подпись встроенного каталога. В обновлённом каталоге для FreeDOS доступны DJGPP GCC 9.3.0 и MicroPython 1.24.1. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
 Для сборки ядра в гостевой ОС [подготовьте компилятор в WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). Профиль `nt` использует MinGW GCC 4.7.2, профиль `dos` — DJGPP GCC 9.3.0. Сценарий сверяет SHA-256 архивов поставщиков. Созданные файлы предназначены для локальной ВМ.
 
 В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В Compact адаптеры языков уже в архиве рядом с библиотекой.
 
-Full содержит также Commander, `TOOL/` с готовым Tool, `MODULES/` и `SOURCE.ZIP` с исходными именами и сценариями сборки. В NT Full загрузчик и комплект для встраивания находятся в `abi/`, в FreeDOS Full — в `COMPACT/` и `ABI/`. Для пересборки рабочего ядра запустите `REBUILD` из папки `LMX` с отдельно установленным GCC. Для NT 4.0 нужен MinGW GCC 4.7.2, для FreeDOS — DJGPP GCC 9.3. Компилятор C и Python в ZIP не входят. Для этих двух платформ их пока нет в подписанном списке загрузчика.
+Full содержит также Commander, `TOOL/` с готовым Tool, `MODULES/` и `SOURCE.ZIP` с исходными именами и сценариями сборки. В NT Full загрузчик и комплект для встраивания находятся в `abi/`, в FreeDOS Full — в `COMPACT/` и `ABI/`. Для пересборки рабочего ядра запустите `REBUILD` из папки `LMX` с отдельно установленным GCC. Для NT 4.0 нужен MinGW GCC 4.7.2, для FreeDOS — DJGPP GCC 9.3. Компилятор C и Python в ZIP не входят. В [подписанном каталоге](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) с выпуска №25 есть отдельные пакеты GCC и Python для обеих платформ.
 
 В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
 

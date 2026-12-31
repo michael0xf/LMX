@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         platform: ${{ fromJSON(contains(github.event.head_commit.message, '[test-windows]') && '["windows-x64"]' || '["linux-x86_64","windows-x64","macos-arm64","macos-x86_64"]') }}
-    runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-latest' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
+    runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-15' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     env:
       TARGET: ${{ matrix.platform }}
@@ -22,10 +22,13 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            /.gitattributes
             .github
             tools/platforms
             tools/verify_platform_run.py
             tools/embedded/test-compact
+            /html/downloads/*-abi1-r*/SHA256SUMS
+            /lmx-dev/libraries/install/modules.v2.lmx
           sparse-checkout-cone-mode: false
       - name: Fetch ABI kit from its verified build
         shell: bash
@@ -35,16 +38,37 @@ jobs:
           set -euo pipefail
           source=.github/compact-inputs.json
           name=$(jq -er --arg t "$TARGET" '.sdk+"-"+$t' "$source")
-          run=$(jq -er --arg f "$name.zip" '.packages[$f].run' "$source")
-          hash=$(jq -er --arg f "$name.zip" '.packages[$f].sha256' "$source")
+          # Once published, test the exact download rather than a pre-assembly artifact.
+          published=false
+          if grep -hFq "  $name.zip" html/downloads/*-abi1-r*/SHA256SUMS; then
+            published=true
+            source=.github/kit-publication.json
+            key='.[$f]'
+          else
+            key='.packages[$f]'
+          fi
+          run=$(jq -er --arg f "$name.zip" "$key.run" "$source")
+          hash=$(jq -er --arg f "$name.zip" "$key.sha256" "$source")
           [[ $name =~ ^LMX-Embedded-[0-9]+-abi1-r[0-9]+-[a-z0-9_-]+$ && $run =~ ^[0-9]+$ && $hash =~ ^[0-9a-f]{64}$ ]]
           if [[ $RUNNER_OS = Windows ]]; then py=python; else py=python3; fi
           "$py" -B tools/verify_platform_run.py "$run" "$name.zip"
-          gh run download "$run" -n "$name" -D input
+          if $published; then
+            grep -hFqx "$hash  $name.zip" html/downloads/*-abi1-r*/SHA256SUMS
+            gh release download lmx-downloads -p "$name.zip" -D input
+          else
+            gh run download "$run" -n "$name" -D input
+          fi
           if [[ $RUNNER_OS = macOS ]]; then echo "$hash  input/$name.zip" | shasum -a 256 -c -; else echo "$hash  input/$name.zip" | sha256sum -c -; fi
           if [[ $RUNNER_OS = Windows ]]; then "$py" -m zipfile -e "input/$name.zip" .; else unzip -q "input/$name.zip"; fi
           # Never carry test state over to the isolated installation.
           if [[ -d LMX-Embedded/data ]]; then mv LMX-Embedded/data input/initial-profile; fi
+          if $published; then
+            # A network failure can return an older embedded snapshot. Check the signed bytes as well.
+            export LMX_APP_DIR="$RUNNER_TEMP/refresh"
+            mkdir -p "$LMX_APP_DIR"
+            (cd LMX-Embedded && ./lmx-cli install list --online --yes)
+            cmp lmx-dev/libraries/install/modules.v2.lmx "$LMX_APP_DIR/data/modules/modules.v2.lmx"
+          fi
       - name: Install, embed and remove each tool on Windows
         env:
           LMX_INSTALL_REPORT: ${{ runner.temp }}/installed.json

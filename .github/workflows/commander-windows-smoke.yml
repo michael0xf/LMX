@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/commander-windows-smoke.yml'
-      - 'html/downloads/233-r17/SHA256SUMS'
+      - 'html/downloads/*/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -18,17 +18,22 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /html/downloads/233-r17/SHA256SUMS
-            /html/downloads/233-abi1-r5/SHA256SUMS
+            /.gitattributes
+            /html/downloads/*/SHA256SUMS
+            /lmx-dev/libraries/install/modules.v2.lmx
             /docs/com.mtk.map/http/network/kit/check_window.py
-      - name: Check both programs from GitHub Releases and verify self-test cleanup
+      - name: Check Full, Compact and SDK from GitHub Releases and verify self-test cleanup
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r17'
-          $sums = @(Get-Content -LiteralPath (Join-Path $dir 'SHA256SUMS'))
-          $sums += Get-Content -LiteralPath (Join-Path $dir '../233-abi1-r5/SHA256SUMS')
-          function Expand-VerifiedPackage($name, $folder) {
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads'
+          $sums = @(Get-Content -Path (Join-Path $dir '*/SHA256SUMS'))
+          $media = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'catalogue')).FullName
+          Copy-Item 'lmx-dev/libraries/install/modules.v2.lmx' (Join-Path $media 'modules.lmx')
+          function Expand-VerifiedPackage($pattern, $folder) {
+            $rows = @($sums | Where-Object { $_ -cmatch $pattern })
+            if ($rows.Count -ne 1) { throw "Missing or duplicate entry for $folder" }
+            $name = (-split $rows[0])[-1]
             $zip = Join-Path $dir $name
             Invoke-WebRequest -Uri "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/$name" -OutFile $zip
             $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
@@ -36,17 +41,23 @@ jobs:
             Write-Host "$sha  $name"
             Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP $folder)
           }
-          Expand-VerifiedPackage 'LMX-Embedded-233-abi1-r5-windows-x64.zip' 'compact'
-          Expand-VerifiedPackage 'LMX-233-r17-windows-x64.zip' 'unpacked'
-          Set-Location (Join-Path $env:RUNNER_TEMP 'compact/LMX-Embedded/compact')
-          & ..\check.exe
+          Expand-VerifiedPackage '^[0-9a-f]{64}  LMX-Embedded-[0-9]+-abi1-r[0-9]+-windows-x64\.zip$' 'sdk'
+          Expand-VerifiedPackage '^[0-9a-f]{64}  LMX-Compact-[0-9]+-r[0-9]+-windows-x64\.zip$' 'compact'
+          Expand-VerifiedPackage '^[0-9a-f]{64}  LMX-[0-9]+-r[0-9]+-windows-x64\.zip$' 'unpacked'
+          Set-Location (Join-Path $env:RUNNER_TEMP 'sdk/LMX-Embedded')
+          $sdkHash = (Get-FileHash .\lmx.dll -Algorithm SHA256).Hash
+          & .\check.exe
           if ($LASTEXITCODE -ne 0) { throw 'Embedded self-test failed' }
-          & .\lmx.exe check
+          Set-Location (Join-Path $env:RUNNER_TEMP 'compact/LMX')
+          if ((Get-FileHash .\lmx.dll -Algorithm SHA256).Hash -ne $sdkHash) { throw 'Compact DLL differs from SDK' }
+          & .\lmx-cli.exe check
           if ($LASTEXITCODE -ne 0) { throw 'Compact self-test failed' }
-          $compact = & .\lmx.exe install list
+          # The embedded snapshots predate the release. Compare both clients on the same signed list.
+          $compact = & .\lmx-cli.exe install list --from $media
           if ($LASTEXITCODE -ne 0 -or !($compact -match '^python ')) { throw 'Compact module list failed' }
           Set-Location (Join-Path $env:RUNNER_TEMP 'unpacked/LMX')
-          $full = & .\lmx.exe 'install:' list
+          if ((Get-FileHash .\abi\lmx.dll -Algorithm SHA256).Hash -ne $sdkHash) { throw 'Full DLL differs from SDK' }
+          $full = & .\lmx.exe 'install:' list from $media
           if ($LASTEXITCODE -ne 0 -or !($full -match '^python ')) { throw 'Commander module list failed' }
           if (Compare-Object $compact $full) { throw 'The two module lists differ' }
           $checker = Join-Path $env:GITHUB_WORKSPACE 'docs/com.mtk.map/http/network/kit/check_window.py'

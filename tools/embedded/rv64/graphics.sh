@@ -65,6 +65,8 @@ kit=docs/com.mtk.map/http/network/kit
 "$work/cc" -std=c99 -static "-DLMX_MUSL_LOADER=\"$loader\"" "$kit/window-musl.c" -o "$dest/lmx"
 cp "$sys/libc.so" "$dest/$loader"
 cp "$runtime"/*.so* "$dest/"
+cp -R "$runtime/alsa" "$dest/"
+test -s "$dest/alsa/alsa.conf"
 riscv64-linux-gnu-strip --strip-unneeded "$bin/lmx_commander" -o "$dest/lmx-gui"
 for lib in libncfont.so libnc_image.so; do
     riscv64-linux-gnu-strip --strip-unneeded "$bin/$lib" -o "$dest/$lib"

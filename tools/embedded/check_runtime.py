@@ -14,11 +14,6 @@ import subprocess
 import sys
 
 
-GLIBC = {'libc.so.6', 'libm.so.6', 'libpthread.so.0', 'libdl.so.2',
-         'librt.so.1', 'ld-linux-x86-64.so.2'}
-RV_LOADER = 'ld-musl-riscv64.so.1'
-
-
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -37,17 +32,19 @@ def files(root):
 def check_elf(profile, root):
     rv = profile == 'rv64'
     machine = 'RISC-V' if rv else 'Advanced Micro Devices X86-64'
-    system = set() if rv else GLIBC
+    arch = 'riscv64' if rv else 'x86_64'
+    loader = f'ld-musl-{arch}.so.1'
+    launcher = 'lmx' if rv else 'lmx_commander'
+    required_elf = [loader, launcher]
     if rv:
-        required_elf = ['lmx', 'lmx-gui', RV_LOADER]
+        required_elf.append('lmx-gui')
     else:
-        required_elf = ['c2m', 'liblmxlibraries.so']
-    data = [] if rv else ['commander.bmir', 'lmx_commander']
+        required_elf += ['c2m', 'liblmxlibraries.so', 'libxcb.so.1']
+    data = [] if rv else ['commander.bmir']
     for name in required_elf + data:
         require((root / name).is_file(), f'missing {root/name}')
 
     imports = {}
-    interpreters = set()
     for path in files(root):
         with path.open('rb') as stream:
             if stream.read(4) != b'\x7fELF':
@@ -58,29 +55,20 @@ def check_elf(profile, root):
         require(re.search(r'Class:\s+ELF64\b', info) and
                 re.search(r'Machine:\s+' + re.escape(machine) + r'\s*$', info, re.M)
                 and re.search(r'^\s*LOAD\s', info, re.M), f'wrong ELF target: {path}')
-        interp = re.findall(r'Requesting program interpreter: ([^\]]+)', info)
+        require(not re.search(r'^\s*INTERP\s', info, re.M) and 'GLIBC_' not in info,
+                f'expected {arch} without host interpreter or glibc: {path}')
         if rv:
-            require(not interp and not re.search(r'^\s*INTERP\s', info, re.M)
-                    and 'GLIBC_' not in info and 'double-float ABI' in info,
-                    f'expected RV64 LP64D without host interpreter or glibc: {path}')
-        else:
-            require(all(i == '/lib64/ld-linux-x86-64.so.2' for i in interp),
-                    f'unexpected interpreter {interp} in {path}')
-        interpreters.update(interp)
+            require('double-float ABI' in info, f'expected RV64 LP64D: {path}')
         imports[path.name] = set(re.findall(r'\(NEEDED\).*?\[([^\]]+)\]', info))
 
     require(set(required_elf) <= imports.keys(), f'missing ELF in {root}')
-    provided = imports.keys()
-    if rv:
-        require(not imports['lmx'] and not imports[RV_LOADER], 'launcher or loader not static')
-        # musl's loader doubles as libc for both compiler spellings.
-        provided = provided | {'libc.so', 'libc.musl-riscv64.so.1'}
-    unresolved = {name: sorted(libs - provided - system) for name, libs in imports.items()
-                  if libs - provided - system}
+    require(not imports[launcher] and not imports[loader], 'launcher or loader not static')
+    # The bundled musl loader doubles as libc for both compiler spellings.
+    provided = imports.keys() | {'libc.so', f'libc.musl-{arch}.so.1'}
+    unresolved = {name: sorted(libs - provided) for name, libs in imports.items()
+                  if libs - provided}
     require(not unresolved, f'{root.name}: external shared libraries: {unresolved}')
-    host = set.union(*imports.values()) & system
-    print(f'{root.name}: checked {len(imports)} ELF names, host imports '
-          f'{sorted(host | interpreters) or "none"}')
+    print(f'{root.name}: checked {len(imports)} ELF names, no host imports')
 
 
 def check_wasi(root):

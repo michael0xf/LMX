@@ -9,7 +9,7 @@ require_graphics
 export LC_ALL=C
 cc=${MUSL_CC:-musl-gcc}
 loader=${MUSL_LOADER:-/lib/ld-musl-x86_64.so.1}
-[ -x "$loader" ] || { echo "Set MUSL_LOADER to the musl interpreter for x86-64." >&2; exit 2; }
+[ "$loader" = bundled ] || [ -x "$loader" ] || { echo "Set MUSL_LOADER to bundled or the musl interpreter for x86-64." >&2; exit 2; }
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 [ -z "$(ls -A "$out")" ] || { echo "$out must be empty" >&2; exit 2; }
@@ -20,7 +20,16 @@ trap 'exit 1' HUP INT TERM
 python3 "$here/musl_runtime.py" "$work"
 rt=$work/runtime
 inc=$work/include
-"$cc" -std=c99 -Os -fPIC -shared -Wl,-z,defs -Wl,-soname,libncfont.so \
+# Use the same verified Alpine libc as the private runtime when requested.
+if [ "$loader" = bundled ]; then loader=$work/libc.so; fi
+# Keep Fontconfig, shaping and desktop font selection. An explicitly
+# provided face covers desktops without a usable monospace font.
+set --
+if [ -n "${NC_FONT_TTF:-}" ]; then
+    sh "$here/embed_font.sh" "$NC_FONT_TTF" "$work/nc_font_ttf.inc"
+    set -- -DNC_FONT_FALLBACK_TTF -I"$work"
+fi
+"$cc" "$@" -std=c99 -Os -fPIC -shared -Wl,-z,defs -Wl,-soname,libncfont.so \
     -I"$inc" -I"$inc/freetype2" -I"$inc/harfbuzz" "$here/font_linux.c" \
     -L"$rt" -L"$work" -l:libfontconfig.so.1 -l:libfreetype.so.6 -l:libharfbuzz.so.0 \
     -o "$rt/libncfont.so"

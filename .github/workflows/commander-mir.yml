@@ -7,6 +7,8 @@ on:
       - 'tools/embedded/mir/**'
       - 'tools/embedded/commander_x11.py'
       - 'tools/embedded/check_runtime.py'
+      - 'docs/com.mtk.map/http/network/kit/window-musl.c'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/*musl*'
       - '.github/workflows/commander-mir.yml'
 permissions:
   contents: read
@@ -23,18 +25,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install database build tools, XCB and graphics dependencies
+      - name: Install musl toolchain and test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake ninja-build libxcb1
+          sudo apt-get install -y --no-install-recommends cmake ninja-build musl-tools musl-dev linux-libc-dev
           if [[ '${{ matrix.mode }}' == terminal ]]; then exit 0; fi
-          sudo apt-get install -y --no-install-recommends bzip2 pkg-config fonts-dejavu-core libx11-xcb1 \
-            libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
-            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev xauth xvfb xdotool openbox wmctrl x11-utils
+          sudo apt-get install -y --no-install-recommends bzip2 fonts-dejavu-core \
+            xauth xvfb xdotool openbox wmctrl x11-utils
       - name: Build c2m and drive Commander
         env:
           MODE: ${{ matrix.mode }}
-          NC_SDL_WAYLAND: 'OFF'
         run: |
           set -euo pipefail
           bash tools/embedded/mir/commander.sh "$RUNNER_TEMP/dist" "$MODE"

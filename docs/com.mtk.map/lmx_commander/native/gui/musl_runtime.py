@@ -63,7 +63,7 @@ def copy_apk(archive, dest, libraries):
             (dest / name).chmod(0o755)
 
 
-def stage_runtime(work, cache, arch='x86_64', pins=None):
+def stage_runtime(work, cache, arch='x86_64', pins=None, *, xcb_only=False):
     """Share package versions, SONAMEs and notices across Alpine architectures.
 
     The main manifest pins x86_64 APKs. A second architecture supplies an
@@ -87,6 +87,9 @@ def stage_runtime(work, cache, arch='x86_64', pins=None):
             sources[origin] = (url, digest, names.split())
         else:
             repo, name, version = fields[:3]
+            # The terminal's task switcher uses XCB without SDL or a font stack.
+            if xcb_only and name not in {'musl', 'libxcb', 'libxau', 'libxdmcp', 'libbsd', 'libmd'}:
+                continue
             filename = f'{name}-{version}.apk'
             if selected is not None:
                 if (repo, filename) not in selected:
@@ -113,6 +116,16 @@ def stage_runtime(work, cache, arch='x86_64', pins=None):
             soname, filename = pair.split(':')
             libraries['usr/lib/' + filename] = soname
         copy_apk(archive, runtime, libraries)
+        if name == 'alsa-lib':
+            # Fallback settings for systems without /usr/share/alsa.
+            with tarfile.open(archive, 'r:gz') as tar:
+                for member in tar:
+                    path = Path(member.name)
+                    if (member.isfile() and path.parts[:3] == ('usr', 'share', 'alsa')
+                            and '..' not in path.parts and path.suffix == '.conf'):
+                        out = runtime / path.relative_to('usr/share')
+                        out.parent.mkdir(parents=True, exist_ok=True)
+                        out.write_bytes(tar.extractfile(member).read())
         return '\n'.join((f'{name} {version} ({license_id})', ', '.join(libraries.values()),
                           f'Notices: alpine-{origin}.txt', f'Source: {sources[origin][0]}',
                           f'Build: https://gitlab.alpinelinux.org/alpine/aports/-/tree/{revision}/{repo}/{origin}',
@@ -127,19 +140,20 @@ def stage_runtime(work, cache, arch='x86_64', pins=None):
         records = list(pool.map(prepare, packages))
         list(pool.map(notice, origins))
     label = {'x86_64': 'x86-64', 'riscv64': 'RISC-V 64'}.get(arch, arch)
-    intro = (f'Linux {label} graphical runtime\n\n'
+    profile = 'XCB' if xcb_only else 'graphical'
+    intro = (f'Linux {label} {profile} runtime\n\n'
              'The shared libraries below are distributed as built by Alpine Linux v3.24. '
              'The files in this directory contain the upstream license notices. Each entry '
              'lists the release archive and the corresponding Alpine build instructions, '
              'including downstream patches. The libraries are loaded dynamically and may be '
-             'replaced with ABI-compatible builds.\n\n'
-             'Portions of this software are copyright © 1996–2026 The FreeType Project '
-             '(www.freetype.org). All rights reserved.\n\n')
-    tail = ('libncfont.so and libnc_image.so were built from the LMX repository.\n'
+             'replaced with ABI-compatible builds.\n\n')
+    tail = ('Portions of this software are copyright © 1996–2026 The FreeType Project '
+            '(www.freetype.org). All rights reserved.\n\n'
+            'libncfont.so and libnc_image.so were built from the LMX repository.\n'
             'https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui\n'
             'The additional license files in this directory cover the image codecs.\n')
     (notices / 'linux-runtime.txt').write_text(
-        intro + '\n'.join(filter(None, records)) + '\n' + tail, encoding='utf-8')
+        intro + '\n'.join(filter(None, records)) + '\n' + ('' if xcb_only else tail), encoding='utf-8')
 
 
 def main(work):

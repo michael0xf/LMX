@@ -809,6 +809,10 @@ NcWindow:
                 suffix := n
             if: k = 1106
                 suffix := 0
+            # Only text editing may repeat erase keys. Stop at the edge so
+            # holding Backspace on a command never navigates to its parent.
+            if: (k = 8 && prev > 0) || (k = 1110 && next < n)
+                NcKeyPanel\control\repeatEdit()
             if: k = 8 && at > 0
                 c.memmove(line + prev line + at (cast: (size_t) (n - at + 1)))
             if: k = 1110 && next > at
@@ -2009,6 +2013,8 @@ NcWindow:
                 code := k - 1100
             if: k = 1103 || k = 1104
                 code := k - 1093
+            if: (k = 8 || k = 1110) && State\editable
+                NcKeyPanel\control\repeatEdit()
             if: k = 8 && State\editable
                 code := 7
             if: k = 1110 && State\editable

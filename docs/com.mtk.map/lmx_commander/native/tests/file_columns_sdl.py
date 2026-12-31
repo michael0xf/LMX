@@ -5,6 +5,7 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
+from keyboard_sdl import press
 from navigation_sdl import Sdl, buttons, click, grid_resizer, tap
 
 
@@ -148,6 +149,14 @@ def divider(ui, density, resize):
     check(54)
     ui.event('Ctrl+Right')
     check(55)
+    # One Ctrl activation on the on-screen keyboard must move the same
+    # divider in both directions, just like the physical shortcuts above.
+    ui.event('Alt+K')
+    press(ui, 'Ctrl', '←')
+    check(54)
+    press(ui, '→', 'Ctrl')
+    check(55)
+    ui.event('Alt+K')
     # A pending command takes precedence over resizing.
     ui.send('echo two words')
     ui.event('Ctrl+Left')
@@ -177,6 +186,20 @@ def divider(ui, density, resize):
     check(21, stacked=True)
     ui.event('Ctrl+Up')
     check(20, stacked=True)
+    # The keyboard can collapse its own search bar from two rows to one.
+    # Measure the actual pane titles, which stay above the search bars.
+    def title_gap():
+        titles = [n for n, row in enumerate(ui.frame().splitlines()) if '[+]' in row]
+        assert len(titles) == 2, ui.frame()
+        return titles[1] - titles[0] - 1
+
+    ui.event('Alt+K')
+    assert title_gap() == 20
+    press(ui, 'Ctrl', '↓')
+    assert title_gap() == 21
+    press(ui, '↑', 'Ctrl')
+    assert title_gap() == 20
+    ui.event('Alt+K')
     for cut in (30, 20):
         ui.event(f'divider {cut}')
         check(cut, stacked=True)

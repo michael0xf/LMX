@@ -230,9 +230,9 @@ def laptop(ui):
     press(ui, 'Fn')
     assert keycaps(ui) == plain
     press(ui, 'Fn', 'PgD')
-    assert arrows() == ['←', '→', '↑', '↓']
+    assert arrows() == ['Hom', 'End', 'PgU', 'PgD']
     paged = ui.frame()
-    press(ui, '#+=', 'Fn', 'PgU', 'US')
+    press(ui, '#+=', 'PgU', 'US')
     first = ui.frame()
     assert first != paged
     ui.event('PageDown')
@@ -242,15 +242,18 @@ def laptop(ui):
     for button, event in (('Hom', 'Home'), ('End', 'End')):
         ui.event('Right')
         before = ui.frame()
-        press(ui, 'Fn', button)
+        press(ui, button)
         after = ui.frame()
         ui.event(event)
         assert before != after and ui.frame() == after
+    press(ui, 'Ctrl')
     for button, event in (('End', 'Ctrl+End'), ('Hom', 'Ctrl+Home')):
-        press(ui, 'Ctrl', 'Fn', button)
+        press(ui, button)
         after = ui.frame()
         ui.event(event)
         assert ui.frame() == after
+    press(ui, 'Ctrl', 'Fn')
+    assert arrows() == ['←', '→', '↑', '↓']
     editor_keyboard(ui)
 
 

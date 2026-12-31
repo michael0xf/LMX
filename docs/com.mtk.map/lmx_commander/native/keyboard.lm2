@@ -64,7 +64,7 @@ NcKeyboard:
                 return: 0
             # Recognise navigation before Ctrl or Shift maps it to a shortcut.
             # Clipboard shortcuts can emit text too, but must not auto-repeat.
-            State\repeatable := code = 8 || code = 1110 || (code >= 1101 && code <= 1108)
+            State\repeatable := code >= 1101 && code <= 1108
             if: chord || (shifted && (code = 1010 || code = 9 || code = 1109 || code = 13 || (code >= 1101 && code <= 1108)))
                 return: c.nc_key_shortcut(code ascii shifted chord out)
             if: code != 2000
@@ -101,6 +101,9 @@ NcKeyPanel:
     ---
     control:
         return: int
+        repeatEdit:
+            NcKeyboard\State\repeatable := 1
+            return: 0
         available:
             return: c.nc_key_available()
         close:

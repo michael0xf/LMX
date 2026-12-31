@@ -238,15 +238,21 @@ def exercise(folder, package, activity):
     record(f"{package} {w}x{h}")
     check_alive()
     if package == COMMANDER:
-        for label, x in (("02-tap-right", 3 * w // 4), ("03-tap-left", w // 4)):
-            record(f"{label} tap {x} {h // 3}")
-            snapshot(folder, label + "-pulse", (x, h // 3))
+        # The two panels are stacked on this portrait display. Enter home
+        # from Roots and select a seeded file. A tap one third down the
+        # screen would launch a shortcut in the Applications panel.
+        for label, x, y in (("02-home", w // 4, h * 49 // 80),
+                            ("03-file", w // 4, h * 59 // 80)):
+            record(f"{label} tap {x} {y}")
+            snapshot(folder, label + "-pulse", (x, y))
             time.sleep(0.8)
             snapshot(folder, label)
             check_alive()
         before = panel()
 
     x, y1, y2 = w // 4, h * 2 // 3, h // 4
+    if package == COMMANDER:
+        y1, y2 = h * 4 // 5, h * 5 // 8
     record(f"04-swipe swipe {x} {y1} {x} {y2} 1500ms")
     shell("settings", "put", "system", "show_touches", "1")
     try:

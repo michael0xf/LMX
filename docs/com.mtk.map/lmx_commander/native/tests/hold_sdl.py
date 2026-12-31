@@ -55,6 +55,34 @@ def exercise(exe, scale):
             ui.close()
 
 
+def erase(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'Left').mkdir()
+        (root / 'Right').mkdir()
+        (root / 'Left' / 'inside.txt').write_text('file')
+        (root / 'outside.txt').write_text('file')
+        ui = Sdl(str(exe), root)
+        try:
+            ui.wait('inside.txt', 8)
+            ui.event('Alt+K')
+            ui.send('яaб')
+            cap = key(ui, '⌫')
+            finger(ui, 'down', cap)
+            sleep(.85)
+            finger(ui, 'up', cap)
+            frame = ui.frame()
+            assert 'inside.txt' in frame and 'outside.txt' not in frame, frame
+            ui.send('w')
+            assert line(ui) == 'w', ui.frame()
+            press(ui, '⌫', '⌫')
+            ui.wait('outside.txt', 5)
+            print('PASS held Backspace stops after erasing UTF-8, new tap opens parent')
+        finally:
+            ui.close()
+
+
 if __name__ == '__main__':
     for scale in (1, 2):
         exercise(Path(sys.argv[1]).resolve(), scale)
+    erase(Path(sys.argv[1]).resolve())

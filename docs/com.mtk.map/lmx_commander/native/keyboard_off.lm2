@@ -6,6 +6,8 @@ NcKeyPanel:
     ---
     control:
         return: int
+        repeatEdit:
+            return: 0
         available:
             return: 0
         update:

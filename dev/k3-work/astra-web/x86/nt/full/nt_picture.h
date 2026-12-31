@@ -12,6 +12,9 @@ void nc_picture_move(int key);
 int nc_picture_page(int step);
 void nc_picture_rect(int x,int y,int w,int h);
 char *nc_picture_status(void);
+int nt_gdi(void);
+int nt_picture_tick(int *wait);
+int nt_picture_mouse(UINT msg,int x,int y,WPARAM buttons);
 void nt_picture_draw(HDC dc,int cw,int ch);
 HWND nt_window(void);
 

@@ -53,10 +53,13 @@ static int nc_win_random16(void *bytes) {
     if (nt4_system()) return nt_random(bytes,16);''')
 (out / 'port_sessions.h').write_text(p)
 
+api = (native / 'gui/port_sdl.h').read_text()
+(out / 'nt_paint_api.h').write_text(api[api.index('int nc_paint_active('):api.index('int nc_math_begin(')])
+
 p = (win / 'port_console.h').read_text()
 p = p[:p.index('static HANDLE nc_in, nc_out;')] + '#include "display.h"\n' + p[p.index('static int nc_key('):]
 p = p[:p.index('    if (nc_stopped)')] + '''    int status=nt_input(timeout,&rec);
-    if (status<=0) return status;
+    if (status!=1) return status;
     if (rec.EventType==WINDOW_BUFFER_SIZE_EVENT) return 1201;
 ''' + p[p.index('    if (rec.EventType == MOUSE_EVENT)'):]
 p = p[:p.index('            CONSOLE_SCREEN_BUFFER_INFO info;')] + '''            *x = m->dwMousePosition.X;
@@ -78,7 +81,7 @@ p = (native / 'port_frame.h').read_text()
 p = replace(p, '    unsigned fg,bg;\n#endif\n    int trail;', '#endif\n    unsigned fg,bg;\n    int trail;')
 p = p[:p.index('#ifdef NC_COMPARE')] + '#include "present.h"' + p[p.index('\n#endif\nstatic void nc_frame_finish('):]
 p = replace(p, '    NcFrame *f=&nc_frame;\n    f->failed=1;', '    NcFrame *f=&nc_frame;\n    nc_picture_rect(0,0,0,0);\n    f->failed=1;')
-(out / 'port_frame.h').write_text('#include "nt_picture.h"\n' + p)
+(out / 'port_frame.h').write_text('#include "nt_picture.h"\n#include "nt_paint_api.h"\n' + p)
 (out / 'port_images.h').write_text('#include "nt_picture.h"\n')
 
 p = (win / 'port_files.h').read_text()

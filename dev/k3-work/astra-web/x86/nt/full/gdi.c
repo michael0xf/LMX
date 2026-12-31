@@ -10,7 +10,7 @@ static HFONT font;
 static int cw,ch,width,height,caret_x,caret_y;
 static NtCell *frame;
 static INPUT_RECORD event;
-static int resize,closing;
+static int resize,closing,paint_event;
 
 HWND nt_window(void){return window;}
 static COLORREF color(unsigned rgb){
@@ -116,14 +116,24 @@ static LRESULT CALLBACK proc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         if(w==VK_TAB && GetKeyState(VK_CONTROL)<0) return 0;
         key(w==9?VK_TAB:0,(WCHAR)w);
         return 0;
+    case WM_CAPTURECHANGED:
+        nt_picture_mouse(msg,0,0,0);
+        return 0;
     case WM_MOUSEMOVE:
-        if(!(w&MK_LBUTTON)) return 0;
+        if(!(w&(MK_LBUTTON|MK_MBUTTON))) return 0;
         /* fall through */
+    case WM_RBUTTONDOWN:case WM_MBUTTONDOWN:case WM_MBUTTONUP:
     case WM_LBUTTONDOWN:case WM_LBUTTONUP:case WM_MOUSEWHEEL:{
-        if(msg==WM_LBUTTONDOWN) SetCapture(hwnd);
-        if(msg==WM_LBUTTONUP) ReleaseCapture();
+        if(msg==WM_LBUTTONDOWN || msg==WM_MBUTTONDOWN) SetCapture(hwnd);
+        if(msg==WM_LBUTTONUP || msg==WM_MBUTTONUP) ReleaseCapture();
         POINT pt={(SHORT)LOWORD(l),(SHORT)HIWORD(l)};
         if(msg==WM_MOUSEWHEEL) ScreenToClient(hwnd,&pt);
+        int code=nt_picture_mouse(msg,pt.x,pt.y,w);
+        if(code>=0){
+            if(code) paint_event=code;
+            return 0;
+        }
+        if(msg==WM_RBUTTONDOWN || msg==WM_MBUTTONDOWN || msg==WM_MBUTTONUP) return 0;
         memset(&event,0,sizeof event);
         event.EventType=MOUSE_EVENT;
         MOUSE_EVENT_RECORD *m=&event.Event.MouseEvent;
@@ -166,7 +176,7 @@ int nc_capture(void){
     RECT r={0,0,80*cw,28*ch};
     DWORD style=WS_OVERLAPPEDWINDOW;
     AdjustWindowRect(&r,style,FALSE);
-    closing=resize=0;
+    closing=resize=paint_event=0;
     event.EventType=0;
     window=CreateWindowExW(0,wc.lpszClassName,L"LMX Commander",style,
         10,8,r.right-r.left,r.bottom-r.top,NULL,NULL,wc.hInstance,NULL);
@@ -200,6 +210,7 @@ int nt_input(int timeout,INPUT_RECORD *rec){
     for(;;){
         if(closing){closing=0;key(VK_F10,0);}
         if(event.EventType){*rec=event;event.EventType=0;return 1;}
+        if(paint_event){int code=paint_event; paint_event=0; return code;}
         if(resize){resize=0;rec->EventType=WINDOW_BUFFER_SIZE_EVENT;return 1;}
         MSG msg;
         if(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)){
@@ -209,10 +220,12 @@ int nt_input(int timeout,INPUT_RECORD *rec){
             continue;
         }
         DWORD elapsed=GetTickCount()-start;
-        if(timeout>=0 && elapsed>=(DWORD)timeout) return 0;
+        int wait=timeout<0?-1:elapsed>=(DWORD)timeout?0:timeout-(int)elapsed;
+        if(nt_picture_tick(&wait)) return 1205;
+        if(!wait) return 0;
         DWORD result=MsgWaitForMultipleObjects(0,NULL,FALSE,
-            timeout<0?INFINITE:(DWORD)timeout-elapsed,QS_ALLINPUT);
-        if(result==WAIT_TIMEOUT) return 0;
+            wait<0?INFINITE:(DWORD)wait,QS_ALLINPUT);
+        if(result==WAIT_TIMEOUT) continue;
         if(result==WAIT_FAILED) return -1;
     }
 }

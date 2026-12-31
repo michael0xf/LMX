@@ -1,86 +1,142 @@
-/* GDI uses the native, memory-only raster decoder. Never re-open a file
-   by name. Commander has already pinned and checked the input descriptor. */
+/* Commander Full for NT 4. Keep straight alpha in the immutable source.
+   The checkerboard is applied only when painting a GDI bitmap. */
 #include "nt_picture.h"
+#include "nt_paint_api.h"
 #include <image.h>
 #include <io.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-    int active,actual,dx,dy,page,pages;
-    int width,height,bytes;
-    unsigned char *source;
-    unsigned *pixels;
+/* NT 4 has only the 32-bit millisecond timer. Extend it on the UI thread. */
+static uint64_t nt_ticks(void){
+    static DWORD last;
+    static uint64_t elapsed;
+    DWORD now=GetTickCount();
+    elapsed+=(DWORD)(now-last);
+    last=now;
+    return elapsed;
+}
+#define NT_COUNT(a) (sizeof(a)/sizeof((a)[0]))
+#include "nt_gif.h"
+static int paint_start;
+#include "nt_brush.h"
+
+static struct {
+    int active,actual,dx,dy,index,paused,remaining,finished;
+    uint64_t deadline;
     RECT cells;
     char status[128];
-} Picture;
-static Picture pic;
+} viewer;
 
-int nc_picture_name(const char *name){
-    static const char *const suffix[]={
-        ".png",".jpg",".jpeg",".jpe",".bmp",".gif",".tif",".tiff",".ico",
-        ".qoi",".tga",".psd",".hdr",".pbm",".pgm",".ppm",".pnm",".pam",NULL
-    };
-    const char *ext=name?strrchr(name,'.'):NULL;
-    if(!nt_window() || !ext || ext==name) return 0;
-    for(int i=0;suffix[i];i++) if(!_stricmp(ext,suffix[i])) return 1;
+int nt_gdi(void){
+#ifdef NT_GDI
+    return 1;
+#else
     return 0;
+#endif
 }
-int nc_picture_active(void){return pic.active;}
+int nc_picture_name(const char *name){return nt_gdi() && nc_format(name)>=0;}
+int nc_picture_active(void){return viewer.active;}
 int nc_picture_ready(void){return pic.pixels!=NULL;}
-char *nc_picture_status(void){return pic.status;}
+char *nc_picture_status(void){return viewer.status;}
 void nc_picture_rect(int x,int y,int w,int h){
-    pic.cells=(RECT){x,y,x+w,y+h};
+    viewer.cells=(RECT){x,y,x+w,y+h};
 }
 void nc_picture_close(void){
-    if(pic.pixels) nc_image_free(pic.pixels);
-    free(pic.source);
+    /* Untouched timeline frames can still reference the viewer. */
+    if(nc_paint_active()) nc_paint_end();
+    if(pic.count){
+        for(int i=0;i<pic.count;i++) free(pic.frames[i]);
+        free(pic.frames);
+        free(pic.delays);
+    }else if(pic.pixels) nc_image_free(pic.pixels);
+    nc_image_release(pic.original.data);
+    free(pic.memory);
+    gif_repeats=paint_start=0;
     memset(&pic,0,sizeof pic);
+    memset(&viewer,0,sizeof viewer);
 }
 static void describe(void){
-    snprintf(pic.status,sizeof pic.status,"%dx%d  %s",pic.width,pic.height,pic.actual?"1:1":"Fit");
-    if(pic.pages>1){
-        size_t n=strlen(pic.status);
-        snprintf(pic.status+n,sizeof pic.status-n,"  %d/%d",pic.page+1,pic.pages);
+    char *s=viewer.status;
+    snprintf(s,sizeof viewer.status,"%dx%d  %s",pic.w,pic.h,viewer.actual?"1:1":"Fit");
+    size_t n=strlen(s);
+    if(pic.count>1)
+        snprintf(s+n,sizeof viewer.status-n,"  GIF %d/%d %d ms%s",viewer.index+1,pic.count,
+                 pic.delays[viewer.index]*10,viewer.finished?" done":viewer.paused?" paused":" Space");
+    else if(pic.pages>1)
+        snprintf(s+n,sizeof viewer.status-n,"  %d/%d",pic.page+1,pic.pages);
+}
+static void frame_at(int index,uint64_t now){
+    viewer.index=paint_start=index;
+    pic.pixels=pic.frames[index];
+    viewer.deadline=now+10*max(1,pic.delays[index]);
+    describe();
+}
+/* Called from nt_input. An animation can shorten the current wait, but
+   must never put the next key or a resize behind a sleeping UI thread. */
+int nt_picture_tick(int *wait){
+    if(nc_paint_active()) return nc_paint_tick(wait);
+    if(pic.count<2 || viewer.paused || IsRectEmpty(&viewer.cells)) return 0;
+    uint64_t now=nt_ticks();
+    if(now>=viewer.deadline){
+        if(viewer.index+1==pic.count && gif_repeats){
+            if(viewer.remaining<=0){
+                viewer.finished=viewer.paused=1;
+                describe();
+                return 1;
+            }
+            viewer.remaining--;
+        }
+        frame_at((viewer.index+1)%pic.count,now);
+        return 1;
     }
+    int left=(int)(viewer.deadline-now);
+    if(*wait<0 || *wait>left) *wait=left;
+    return 0;
 }
 static void decode(int page){
+    if(pic.bytes>=6 && (!memcmp(pic.memory,"GIF87a",6) || !memcmp(pic.memory,"GIF89a",6))){
+        pic.count=nc_gif_read(pic.memory,pic.bytes,&pic.w,&pic.h,&pic.frames,&pic.delays);
+        if(pic.count>1)
+            viewer.remaining=gif_repeats=nt_repeat_count(pic.memory,pic.bytes);
+        if(pic.count) frame_at(0,nt_ticks());
+        else strcpy(viewer.status,"Cannot decode GIF");
+        return;
+    }
     unsigned *pixels=NULL;
+    NcImageJpeg original={0};
     int w,h,pages;
-    if(nc_image_decode_page(pic.source,pic.bytes,page,&pages,&pixels,&w,&h)!=1){
-        strcpy(pic.status,"Cannot decode image");
+    if(nc_image_decode_source(pic.memory,pic.bytes,page,&pages,&pixels,&w,&h,&original)!=1){
+        strcpy(viewer.status,"Cannot decode image");
         return;
     }
     if(pic.pixels) nc_image_free(pic.pixels);
-    pic.width=w; pic.height=h;
+    nc_image_release(pic.original.data);
+    pic.original=original;
+    pic.w=w; pic.h=h;
     pic.pixels=pixels;
     pic.page=page; pic.pages=pages;
-    pic.dx=pic.dy=pic.actual=0;
-    /* Straight ARGB to opaque BGRX for a 32-bit BI_RGB bitmap. */
-    for(int i=0;i<w*h;i++){
-        unsigned c=pixels[i],a=c>>24;
-        if(a==255) continue;
-        unsigned gray=(((i%w)/8+(i/w)/8)&1)?170:215;
-        unsigned base=(255-a)*gray;
-        unsigned r=(((c>>16)&255)*a+base+127)/255;
-        unsigned g=(((c>>8)&255)*a+base+127)/255;
-        unsigned b=((c&255)*a+base+127)/255;
-        pixels[i]=(r<<16)|(g<<8)|b;
-    }
+    viewer.dx=viewer.dy=viewer.actual=0;
     describe();
 }
 static int begin(long long size){
     nc_picture_close();
-    pic.active=1;
+    viewer.active=1;
     if(size<=0 || size>NC_IMAGE_BYTES){
-        strcpy(pic.status,"Invalid image size");
+        strcpy(viewer.status,"Invalid image size");
         return 0;
     }
     pic.bytes=(int)size;
-    pic.source=malloc(pic.bytes);
-    if(!pic.source){strcpy(pic.status,"Not enough memory");return 0;}
+    pic.memory=malloc(pic.bytes);
+    if(!pic.memory){strcpy(viewer.status,"Not enough memory");return 0;}
     return 1;
+}
+static void loaded(int used){
+    if(used!=pic.bytes) strcpy(viewer.status,"Cannot read image");
+    else decode(0);
+    if(pic.pages<=1){free(pic.memory);pic.memory=NULL;}
 }
 void nc_picture_load(int fd,long long size){
     if(!begin(size)) return;
@@ -88,19 +144,18 @@ void nc_picture_load(int fd,long long size){
     int used=0;
     if(old>=0 && _lseeki64(fd,0,SEEK_SET)==0){
         while(used<pic.bytes){
-            int n=_read(fd,pic.source+used,min(pic.bytes-used,65536));
+            int n=_read(fd,pic.memory+used,min(pic.bytes-used,65536));
             if(n<=0) break;
             used+=n;
         }
         if(_lseeki64(fd,old,SEEK_SET)!=old) used=0;
     }
-    if(used!=pic.bytes){strcpy(pic.status,"Cannot read image");return;}
-    decode(0);
+    loaded(used);
 }
 void nc_picture_memory(void *data,int size){
     if(!begin(data?size:0)) return;
-    memcpy(pic.source,data,size);
-    decode(0);
+    memcpy(pic.memory,data,size);
+    loaded(size);
 }
 int nc_picture_page(int step){
     if(pic.pages<2) return 0;
@@ -110,46 +165,25 @@ int nc_picture_page(int step){
 }
 void nc_picture_move(int key){
     if(!pic.pixels) return;
+    if(pic.count>1 && key==32){
+        if(viewer.finished){
+            viewer.remaining=gif_repeats;
+            viewer.finished=viewer.index=0;
+        }
+        viewer.paused=!viewer.paused;
+        frame_at(viewer.index,nt_ticks());
+    }
     if(key==13){
-        pic.actual=!pic.actual;
-        pic.dx=pic.dy=0;
+        viewer.actual=!viewer.actual;
+        viewer.dx=viewer.dy=0;
         describe();
     }
-    if(!pic.actual) return;
-    if(key==1101 || key==1203) pic.dy=max(0,pic.dy-24);
-    if(key==1102 || key==1204) pic.dy=min(pic.height,pic.dy+24);
-    if(key==1107) pic.dx=max(0,pic.dx-24);
-    if(key==1108) pic.dx=min(pic.width,pic.dx+24);
+    if(!viewer.actual) return;
+    if(key==1101 || key==1203) viewer.dy=max(0,viewer.dy-24);
+    if(key==1102 || key==1204) viewer.dy=min(pic.h,viewer.dy+24);
+    if(key==1107) viewer.dx=max(0,viewer.dx-24);
+    if(key==1108) viewer.dx=min(pic.w,viewer.dx+24);
 }
 #ifdef NT_GDI
-void nt_picture_draw(HDC dc,int cw,int ch){
-    if(!pic.pixels) return;
-    RECT r=pic.cells;
-    int w=(r.right-r.left)*cw,h=(r.bottom-r.top)*ch;
-    if(w<1 || h<1) return;
-    int sw=pic.width,sh=pic.height,dx=0,dy=0,dw=w,dh=h;
-    if(pic.actual){
-        dw=sw=min(w,pic.width);
-        dh=sh=min(h,pic.height);
-        dx=pic.dx=min(pic.dx,pic.width-sw);
-        dy=pic.dy=min(pic.dy,pic.height-sh);
-    }else if((long long)w*sh>(long long)h*sw){
-        dw=max(1,(int)((long long)sw*h/sh));
-    }else{
-        dh=max(1,(int)((long long)sh*w/sw));
-    }
-    BITMAPINFO info={0};
-    info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
-    info.bmiHeader.biWidth=pic.width;
-    /* On NT 4 the vertical source origin flips for a nonzero crop
-       offset, even for a top-down DIB. Pass a complete band of rows. */
-    info.bmiHeader.biHeight=-sh;
-    info.bmiHeader.biPlanes=1;
-    info.bmiHeader.biBitCount=32;
-    info.bmiHeader.biCompression=BI_RGB;
-    int old=SetStretchBltMode(dc,COLORONCOLOR);
-    StretchDIBits(dc,r.left*cw+(w-dw)/2,r.top*ch+(h-dh)/2,dw,dh,dx,0,sw,sh,
-                  pic.pixels+(size_t)dy*pic.width,&info,DIB_RGB_COLORS,SRCCOPY);
-    if(old) SetStretchBltMode(dc,old);
-}
+#include "paint_gdi.h"
 #endif

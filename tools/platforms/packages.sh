@@ -61,7 +61,18 @@ if [[ $target != *-sdk ]]; then
     export LMX_VERSION="$version" LMX_KIT_WINDOW=1 LMX_DB_CLIENTS=1 LMX_DB_JOBS=3
     export LMX_DB_BUILD="$work/db" SDL_RUNTIME="$work/runtime"
     case $target in
-        linux) sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME" ;;
+        linux)
+            # musl-tools excludes glibc's include root. Expose only the
+            # kernel UAPI needed by the bundled OpenSSL and database clients.
+            uapi="$work/uapi"
+            mkdir "$uapi"
+            ln -s /usr/include/linux "$uapi/linux"
+            ln -s /usr/include/asm-generic "$uapi/asm-generic"
+            ln -s "/usr/include/$(gcc -print-multiarch)/asm" "$uapi/asm"
+            export CPATH="$uapi${CPATH:+:$CPATH}"
+            printf '%s\n' '#include <sys/mman.h>' '#include <linux/mman.h>' |
+                "${MUSL_CC:-musl-gcc}" -E -x c - >/dev/null
+            sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME" ;;
         windows) source tools/platforms/windows-runtime.sh ;;
         mac) export CC="$HOSTCC"; unset SDL_RUNTIME ;;
     esac

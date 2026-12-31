@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   prepare:
-    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[build-desktop]')) || inputs.target == 'prepare'
+    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[build-desktop]') && !contains(github.event.head_commit.message, '[build-linux]')) || inputs.target == 'prepare'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -45,13 +45,13 @@ jobs:
           test -s "$RUNNER_TEMP/watt/lib/libwatt.a"
 
   packages:
-    if: (github.event_name == 'workflow_dispatch' && inputs.target != 'prepare') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build-desktop]'))
+    if: (github.event_name == 'workflow_dispatch' && inputs.target != 'prepare') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[build-desktop]') || contains(github.event.head_commit.message, '[build-linux]')))
     runs-on: ${{ matrix.target == 'mac-intel' && 'macos-15-intel' || startsWith(matrix.target, 'mac') && 'macos-latest' || 'ubuntu-24.04' }}
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(github.event_name == 'push' && '["linux","windows","freedos","linux-sdk","windows-sdk"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[build-linux]') && '["linux"]' || github.event_name == 'push' && '["linux","windows","freedos","linux-sdk","windows-sdk"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

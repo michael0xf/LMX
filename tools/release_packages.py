@@ -77,8 +77,13 @@ def sync():
         # Never remove pending uploads, pinned CI fixtures or unrelated assets.
         diff = subprocess.check_output(['git', '-C', ROOT, 'diff', '--no-renames', '-U0',
                                         'HEAD^', 'HEAD', '--', 'html/downloads/*/SHA256SUMS'], text=True)
-        old = set(re.findall(r'^-[a-f0-9]{64}  (LMX-[\w.-]+\.(?:zip|apk))$', diff, re.M))
-        for name in sorted(old.intersection(assets).difference(expected)):
+        old = {name: sha for sha, name in re.findall(
+            r'^-([a-f0-9]{64})  (LMX-[\w.-]+\.(?:zip|apk))$', diff, re.M)}
+        candidates = sorted(old.keys() & (assets.keys() - expected.keys()))
+        for name in candidates:
+            if assets[name] != 'sha256:' + old[name]:
+                raise SystemExit(f'Refusing to retire a different file: {name}')
+        for name in candidates:
             print('Retiring', name)
             gh('release', 'delete-asset', TAG, name, '--yes')
         return

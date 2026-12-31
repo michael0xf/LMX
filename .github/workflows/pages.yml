@@ -7,6 +7,15 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    # Do not rebuild Pages just to start a package build or approve an artifact.
+    paths:
+      - '**'
+      - '!.github/terminal-inputs.json'
+      - '!.github/android-publication.json'
+      - '!.github/platform-publication.json'
+      - '!.github/workflows/*.yml'
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/module-catalogue.yml'
   workflow_dispatch:
 
 permissions:
@@ -68,8 +77,15 @@ jobs:
           # Max allowed by the action is 600000ms; larger values are clamped.
           timeout: 600000
 
-  retire-packages:
+  update-catalogue:
     needs: deploy
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/module-catalogue.yml
+
+  retire-packages:
+    needs: update-catalogue
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -81,6 +97,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/release_packages.py
+            /tools/platforms/catalogue-state.py
+            /tools/platforms/catalog.json
+            /lmx-dev/libraries/install/modules.v2.*
             /html/downloads/*/SHA256SUMS
             /index.html
             /html/index.html
@@ -92,12 +111,15 @@ jobs:
         run: |
           set -euo pipefail
           if git diff --quiet HEAD^ HEAD -- html/downloads; then exit 0; fi
-          test "$(git rev-parse HEAD^{tree})" = "$(gh api repos/michael0xf/LMX/commits/main --jq .commit.tree.sha)" || exit 0
+          # The catalogue publisher may have advanced main by one file.
+          # Preserve the old packages until both the site and signed list switched.
+          git fetch --no-tags --depth=2 origin refs/heads/main
+          git diff --quiet HEAD FETCH_HEAD -- . ':(exclude)lmx-dev/libraries/install/modules.v2.lmx' || exit 0
+          git show FETCH_HEAD:lmx-dev/libraries/install/modules.v2.lmx > lmx-dev/libraries/install/modules.v2.lmx
+          export PUBLISHER="$(cat lmx-dev/libraries/install/modules.v2.pub)"
+          state=$(python3 -B tools/platforms/catalogue-state.py)
+          if [[ "$state" != "changed=no" ]]; then
+            echo "::warning::Keeping the previous downloads until the signed catalogue is current."
+            exit 0
+          fi
           python3 tools/release_packages.py --retire
-
-  update-catalogue:
-    needs: retire-packages
-    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
-    uses: ./.github/workflows/module-catalogue.yml

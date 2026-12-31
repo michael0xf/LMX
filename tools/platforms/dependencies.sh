@@ -6,7 +6,7 @@ case ${1:-all} in
     linux|linux-sdk|windows|windows-sdk|freedos|all) ;;
     *) exit 2 ;;
 esac
-case ${1:-all} in linux|linux-sdk|all) packages+=(musl-tools fonts-dejavu-core) ;; esac
+case ${1:-all} in linux|linux-sdk|all) packages+=(musl-tools linux-libc-dev fonts-dejavu-core) ;; esac
 case ${1:-all} in windows|windows-sdk|all) packages+=(gcc-mingw-w64-x86-64-posix gcc-mingw-w64-x86-64-win32 binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev) ;; esac
 case ${1:-all} in freedos|all) packages+=(nasm dosbox mtools qemu-system-x86 seabios) ;; esac
 apt-get update

@@ -3,6 +3,10 @@
     "run": 53018829528,
     "sha256": "a72dd7a9b3418b62432583d7110b9c158d8bcfad193d92bdad841a23ee382376"
   },
+  "LMX-233-r18-macos-arm64.zip": {
+    "run": 53020886568,
+    "sha256": "736a1a69ab34c98e37586cf3d0498e7479cdac2709787670eb1a511bbbdb8372"
+  },
   "LMX-233-r18-macos-x86_64.zip": {
     "run": 53018485835,
     "sha256": "3fc8f231f62e24a78407d906e68983763cd45ace61539a703e0321bde4fa0f9f"
@@ -19,6 +23,10 @@
     "run": 53018829528,
     "sha256": "bcf2caaa580c57493e6fcf91bca8d5baca30f536c6badf51b9421c0848880cb0"
   },
+  "LMX-Compact-233-r18-macos-arm64.zip": {
+    "run": 53020886568,
+    "sha256": "bd7c9aa8888db4761a6e18c58e7512e33aa4e3fc206ab8a0307e0f0a6f6915d8"
+  },
   "LMX-Compact-233-r18-macos-x86_64.zip": {
     "run": 53018485835,
     "sha256": "9041a0fea2ea2c8437d3f90d2b710a4954988f4da400d97e097000d430fc0d90"
@@ -34,6 +42,10 @@
   "LMX-Compact-Terminal-233-r18-linux-x86_64.zip": {
     "run": 53018829528,
     "sha256": "c815ff21b09ef982586198b050b66b060e2b1989243a9a0b5476f4e687489479"
+  },
+  "LMX-Compact-Terminal-233-r18-macos-arm64.zip": {
+    "run": 53020886568,
+    "sha256": "5f408eb47178b967791fc8fd307093739fb3f601e0dd4ce92ddbbd8815553b39"
   },
   "LMX-Compact-Terminal-233-r18-macos-x86_64.zip": {
     "run": 53018485835,
@@ -63,6 +75,10 @@
     "run": 53018829528,
     "sha256": "0b5ad69665d2c05c50fdf744b7466f9fcc8e596e28c2b7477fb794843e7a9508"
   },
+  "LMX-Embedded-233-abi1-r6-macos-arm64.zip": {
+    "run": 53020886568,
+    "sha256": "888b9a09523601f06a37fae94da0643f9c0a60acd33ff19084f89b2f12d98692"
+  },
   "LMX-Embedded-233-abi1-r6-macos-x86_64.zip": {
     "run": 53018485835,
     "sha256": "e9b3641fa2b62475046db9740a696c0cb145110765f0efc4c20d1cd26d3f1fd9"
@@ -78,6 +94,10 @@
   "LMX-Terminal-233-r18-linux-x86_64.zip": {
     "run": 53018829528,
     "sha256": "d9e5347e32e9fab09a0780cf40e10d45eca4ccfab814c3bf042492d9966dfe24"
+  },
+  "LMX-Terminal-233-r18-macos-arm64.zip": {
+    "run": 53020886568,
+    "sha256": "2a59dbc3da99ffaded2f373b6523ab0e96f6a68bc1b728831ad7209f38b3b5c8"
   },
   "LMX-Terminal-233-r18-macos-x86_64.zip": {
     "run": 53018485835,

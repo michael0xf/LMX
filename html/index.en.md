@@ -47,8 +47,8 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-freedos-x86.zip)
     - Linux RISC-V 64 musl · graphics — no build
     - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip) · experimental
-    - Windows NT 4.0 x86 · graphics — GDI Commander prototype
-    - Windows NT 4.0 x86 · terminal — Win32 Console Commander prototype
+    - Windows NT 4.0 x86 · graphics — GDI panels tested on SP6a · i686
+    - Windows NT 4.0 x86 · terminal — Win32 Console panels tested on SP6a · i686
     - MIR · c2m · Linux x86-64 · terminal — kernel runs, no Commander yet
     - WASM · WASI · Node.js · terminal — kernel runs, no Commander yet
 14. <a id="compact"></a>**Compact builds** · [19 languages and test results](read.html?doc=language&lang=en#embedded) · [SHA-256](verify-downloads.en.md#abi1)

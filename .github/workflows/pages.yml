@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 32
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/release_packages.py
@@ -110,10 +110,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if git diff --quiet HEAD^ HEAD -- html/downloads; then exit 0; fi
           # The catalogue publisher may have advanced main by one file.
           # Preserve the old packages until both the site and signed list switched.
-          git fetch --no-tags --depth=2 origin refs/heads/main
+          git fetch --no-tags --filter=blob:none --depth=32 origin refs/heads/main
           git diff --quiet HEAD FETCH_HEAD -- . ':(exclude)lmx-dev/libraries/install/modules.v2.lmx' || exit 0
           git show FETCH_HEAD:lmx-dev/libraries/install/modules.v2.lmx > lmx-dev/libraries/install/modules.v2.lmx
           export PUBLISHER="$(cat lmx-dev/libraries/install/modules.v2.pub)"

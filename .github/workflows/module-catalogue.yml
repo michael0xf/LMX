@@ -108,6 +108,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # A newer Pages deployment will prepare its own catalogue. Never
+          # apply a pending signature to a different commit.
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          [[ $current =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "The branch advanced during verification. Keeping the active catalogue unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           [[ $SIGNATURE =~ ^[a-f0-9]{128}$ ]]
           printf %s "$BODY" | base64 -d > body
           printf %s "$SIGNATURE" | python3 -c 'import sys; sys.stdout.buffer.write(bytes.fromhex(sys.stdin.read()))' > signature

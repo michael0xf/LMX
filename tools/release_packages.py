@@ -75,8 +75,18 @@ def sync():
         if missing:
             raise SystemExit('New downloads are missing')
         # Never remove pending uploads, pinned CI fixtures or unrelated assets.
-        diff = subprocess.check_output(['git', '-C', ROOT, 'diff', '--no-renames', '-U0',
-                                        'HEAD^', 'HEAD', '--', 'html/downloads/*/SHA256SUMS'], text=True)
+        # A newer push can overtake the Pages job that first deployed this release.
+        # Compare only the last manifest change on main, never unrelated assets.
+        def git(*args):
+            return subprocess.check_output(['git', '-C', ROOT, *args], text=True)
+        manifest = 'html/downloads/*/SHA256SUMS'
+        release = git('log', '-1', '--first-parent', '--format=%H', 'HEAD', '--', manifest).strip()
+        if not release or not git('show', '-s', '--format=%P', release).strip():
+            print('No previous manifest in this checkout. Keeping older packages.')
+            return
+        if git('diff', '--name-only', release, 'HEAD', '--', manifest):
+            raise SystemExit('Inconsistent manifest history')
+        diff = git('diff', '--no-renames', '-U0', release+'^', release, '--', manifest)
         old = {name: sha for sha, name in re.findall(
             r'^-([a-f0-9]{64})  (LMX-[\w.-]+\.(?:zip|apk))$', diff, re.M)}
         candidates = sorted(old.keys() & (assets.keys() - expected.keys()))

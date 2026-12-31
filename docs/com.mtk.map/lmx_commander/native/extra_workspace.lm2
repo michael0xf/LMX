@@ -300,6 +300,10 @@ NcDesk:
                 return: 0
             return: p\toolKeys[i]
         candidate:
+            if: p\mode = 18
+                if: i = 0
+                    return: 1005
+                return: 27
             if: p\mode = 17
                 return: NcRights.tool\key(p i)
             if: NcWindow.sshToolbar\active(p)
@@ -363,6 +367,10 @@ NcDesk:
         return: @char
         text:
             k :int tool\key(p i)
+            if: p\mode = 18
+                if: k = 1005
+                    return: "F5 Обновить"
+                return: "Esc Назад"
             if: p\mode = 17
                 return: NcRights.caption\text(k)
             if: NcWindow.sshToolbar\active(p)
@@ -550,7 +558,7 @@ NcDesk:
             if: bottom = 0
                 return: 1
             owner :@NcWindow.Page pane\current()
-            if: owner != 0 && owner\mode = 17
+            if: owner != 0 && (owner\mode = 17 || owner\mode = 18)
                 return: i = 9
             if: c.nc_app_graphics = 0
                 if: NcIde\State\owner != 0 && NcIde\State\owner = pane\current()
@@ -631,6 +639,8 @@ NcDesk:
                 return: p\launcher
             if: id <= 20
                 return: (p\navMask & (1 << (id - 13))) != 0
+            if: id = 50 && NcWindow\State\full
+                return: NcWindow.softPrompt\shown()
             if: NcWindow\State\full || NcWindow\State\popup >= 3
                 return: 0
             if: id = 28
@@ -718,7 +728,8 @@ NcDesk:
                     State\focus := 50
                     return: 0
             else:
-                if: (NcWindow\State\line[0] != 0 || NcWindow.softPrompt\shown()) && y = NcConsole\device\height() - 1 && NcWindow\State\popup = 0
+                if: y = 0 && NcWindow.softPrompt\shown()
+                    NcNav\State\editing := 0
                     State\focus := 50
                     return: 0
             i :int 0
@@ -749,7 +760,8 @@ NcDesk:
                 return: k
             p :@NcWindow.Page pane\current()
             if: k = 1202 && c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0 || p = NcWindow\State\reader)
-                return: k
+                if: NcConsole\device\mouseY() != 0 || NcWindow.softPrompt\shown() = 0
+                    return: k
             if: k = 1202
                 if: NcWindow\State\popup >= 3
                     left :int frame\left(p)

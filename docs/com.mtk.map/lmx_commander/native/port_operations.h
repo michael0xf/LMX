@@ -4,6 +4,14 @@
 #define LMX_COMMANDER_PORT_OPERATIONS_H
 #include <sys/stat.h>
 #include <stdio.h>
+#include <fcntl.h>
+/* Ancestors may allow traversal without granting directory listings,
+ * e.g. /data/user/0 above an Android application's own storage. */
+#ifdef O_PATH
+#define NC_DIR_TRAVERSE O_PATH
+#else
+#define NC_DIR_TRAVERSE O_RDONLY
+#endif
 #if defined(__APPLE__)
 /* The same nanosecond checks cover file transfer, text editing and ZIP. */
 #ifndef st_ctim

@@ -74,7 +74,7 @@ class Terminal:
 
     def key(self, label):
         for y, x, text in self.cells:
-            if (y >= 6 or label == '[Kbd]') and text.strip() == label:
+            if (y >= 6 or label in ('[Kbd]', '[+]')) and text.strip() == label:
                 return x + len(text) // 2, y
         raise AssertionError((label, self.screen()))
 
@@ -85,6 +85,24 @@ class Terminal:
 
     def contains(self, text):
         return text in ''.join(c[2] for c in self.cells)
+
+
+def expanded(ui):
+    ui.send(expect='Left.txt', timeout=45)
+    ui.tap('[+]')
+    assert any(y == 1 and x == 1 and t.startswith('>') for y, x, t in ui.cells), ui.screen()
+    # In the viewer the first line belongs to Commander. A click there
+    # must focus the command editor before the reader handles the arrow.
+    ui.send('\x1b[B\x1bOR', 'View  ')
+    ui.send('xy')
+    ui.send('\x1b[<0;3;1M\x1b[<0;3;1m')
+    ui.send('\x1b[DK')
+    assert any(y == 1 and x == 3 and t.strip() == 'xKy' for y, x, t in ui.cells), ui.screen()
+    ui.send('\x1bOS', 'Edit  ')
+    assert not ui.contains('xKy') and not any(t.startswith('>') for _, _, t in ui.cells), ui.screen()
+    ui.send('\x1b', 'Left.txt')
+    assert ui.contains('xKy'), ui.screen()
+    print('PASS terminal expanded panel, viewer, command focus and editor draft restore')
 
 
 def exercise(ui):
@@ -98,9 +116,9 @@ def exercise(ui):
     original = ui.key('Ctrl')
     ui.tap('⇄')
     assert ui.contains('Right.txt') and not ui.contains('Left.txt'), ui.screen()
-    bottom = ui.key('Ctrl')[1]
+    assert any(y == 1 and x == 1 and t.startswith('>') for y, x, t in ui.cells), ui.screen()
     ui.tap('US', 'q')
-    assert any(y > bottom and 'q' in text for y, x, text in ui.cells), ui.screen()
+    assert any(y == 1 and x == 3 and t.strip() == 'q' for y, x, t in ui.cells), ui.screen()
     ui.tap('⌫')
     ui.tap('⇄')
     assert ui.contains('Left.txt') and ui.contains('Right.txt'), ui.screen()
@@ -165,9 +183,10 @@ def exercise(ui):
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         raise SystemExit('usage: python3 keyboard_terminal.py /path/to/terminal/lmx')
-    with tempfile.TemporaryDirectory() as temp:
-        ui = Terminal(Path(sys.argv[1]).resolve(), Path(temp))
-        try:
-            exercise(ui)
-        finally:
-            ui.close()
+    for check in (expanded, exercise):
+        with tempfile.TemporaryDirectory() as temp:
+            ui = Terminal(Path(sys.argv[1]).resolve(), Path(temp))
+            try:
+                check(ui)
+            finally:
+                ui.close()

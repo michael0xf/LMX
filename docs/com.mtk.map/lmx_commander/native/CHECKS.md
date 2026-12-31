@@ -104,6 +104,7 @@ sh "$N/tests/ide-thread/check.sh" "$COMMANDER"
 ```sh
 sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" typo
 python3 -B "$N/tests/keyboard_terminal.py" "$COMMANDER"
+python3 -B "$N/tests/busy_terminal.py" "$COMMANDER"
 python3 -B "$N/tests/navigation_pty.py" "$COMMANDER"
 ```
 
@@ -125,6 +126,8 @@ sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" roots
 python3 -B "$N/tests/keyboard_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/prompt_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/font_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/sysinfo_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/busy_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/hold_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/file_columns_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/file_wrap_sdl.py" "$GUI_COMMANDER"

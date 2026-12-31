@@ -112,9 +112,8 @@ static void nc_draw_captions(const NcFrame *f,int modal) {
         if (!nc_visible(x,y,w+nc_gui_pixels(1)*2,h)) continue;
         NcInk ink=nc_window_ink(f,b->pos);
         const char *meta=f->text+b->text;
-        /* File facts keep their own 14-unit face across changes to the
-           default text size. Shrink only when the actual cell requires it. */
-        int small=SDL_max(4,SDL_min(nc_gui_pixels(14),ui.ch-2)&~1);
+        /* Keep the size and date independent of the name and button face. */
+        int small=SDL_max(4,SDL_min(nc_gui_pixels(ui.details?ui.details:ui.initial/2),ui.ch-2)&~1);
         unsigned color=ink.bg==NC_BLUE?NC_GRAY:ink.fg;
         nc_fill(x,y,w+nc_gui_pixels(1)*2,h,nc_pixel(ink.bg));
         nc_metadata_label(meta,x,y,w,h,small,nc_pixel(color));

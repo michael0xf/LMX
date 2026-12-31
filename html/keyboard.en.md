@@ -19,6 +19,8 @@ In a portrait window, press **F3** to expand the editor, then open Klava. The do
 
 In a narrow panel, **F1** through **F9**, **Fα**, **Fβ**, **Fγ** and **⇪** (Caps Lock) sit above the numbers. In a wide panel, the function keys move to the right in four rows of three. **F1** through **F3** line up with **Esc**, with **F3** in the top right corner. The second and fourth rows shift half a key spacing to the left. **⇪** sits in the fifth row, centred below the gap between **Fβ** and **Fγ**.
 
+[![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)
+
 In both layouts, **Esc** is followed by **⇄**, **AI**, the layout keys and **Á**. **⌫** and **Del** end the top row of the main keyboard.
 
 **Fα**, **Fβ** and **Fγ** are the 10th, 11th and 12th function keys on a physical keyboard. All Klava implementations should try to forward these key presses using the mapping **Fα → F10**, **Fβ → F11**, **Fγ → F12**.
@@ -27,9 +29,11 @@ Drag the cyan divider to change how much space the keys take up. Double-click th
 
 **⇄** moves Klava and the input focus to the other panel. With both panels visible, that panel expands to fill the window with Klava. In full screen, **⇄** brings both panels back and puts Klava in the other one. Tap twice to return to the original layout.
 
-In an expanded file panel, the **>** prompt stays visible below Klava. Start typing immediately. Tap the prompt to use the arrows to move within the command.
+The **>** prompt stays at the top even when you expand a file panel or close Klava. Type `echo LMX`. While the file list has focus, the arrow keys move the selection. Tap the prompt to move the cursor within the command instead.
 
-[![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)
+[![After ⇄ the echo LMX command appears above the expanded file panel](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png) [![The command stays at the top when the screen rotates](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
+
+In an expanded **Ctrl+O** terminal, the keys go to the terminal itself. In the editor, spreadsheet and calculator, you type directly into the document. The separate command prompt is hidden in these views.
 
 Tap **⌨** again or press **Alt+K** to close Klava. Switching panels with **Tab** also closes the keyboard. Use the same shortcut in the other panel to open it there.
 
@@ -49,6 +53,8 @@ Press **F3** or **Alt+Enter** to expand the active terminal across both panels. 
 [![Expanded terminal with Klava](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png) [![Both sessions after leaving full screen](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)
 
 For example, open Klava in the lower terminal and tap **⇄**. You are now typing in the upper terminal. You get the same result by expanding the upper terminal first and tapping **⌨**.
+
+[![After ⇄ the upper terminal with numbered lines fills the window](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
 
 Drag the cyan **↕** handle up to make the top panel shallower. When the panel is wide and shallow, Klava moves to the right of the text. **Ctrl+U** swaps the panels along with their contents.
 

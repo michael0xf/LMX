@@ -26,6 +26,11 @@ static void nc_pill_draw(const NcFrame *f,unsigned id) {
        No glyph, including a multiline caption, is ever rescaled. */
     int cw=ui.cw,ch=ui.ch;
     void *font=ui.font;
+    /* A one-row button already reserves a full row of
+       cells. The painted inset must not make its text smaller at high DPI. */
+    if (p->lines==1) {
+        b=(NcPillBox){p->x*cw,p->y*ch,p->w*cw,p->h*ch};
+    }
     int room=b.w;
     if (p->widest*cw>room || p->lines*ch>b.h) {
         for (int px=SDL_min(ui.ch-1,b.h/p->lines)&~1;px>=4;px-=2) {

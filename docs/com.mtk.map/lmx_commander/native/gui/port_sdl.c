@@ -6,6 +6,7 @@
 #include <locale.h>
 #include <signal.h>
 #include "../port_frame.h"
+#include "../port_busy.h"
 #include "../port_keyboard.h"
 #include "font.h"
 
@@ -22,7 +23,7 @@ typedef struct {
     SDL_Window *window;
     SDL_Surface *canvas,*window_surface;
     void *font;
-    int requested,initial,height,cw,ch,px,py,cols,rows,logicalW,logicalH;
+    int requested,initial,height,details,cw,ch,px,py,cols,rows,logicalW,logicalH;
     const NcFrame *frame;
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
@@ -35,6 +36,7 @@ typedef struct {
     SDL_FingerID finger;
     int contact,contactX,contactY;
     SDL_Rect feedback;
+    int busy; /* zero when hidden, otherwise the requested phase + 1 */
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
     SDL_Rect clip;
     int clip_on,window_dirty,canvas_fresh;
@@ -129,6 +131,9 @@ static int nc_test_density(void) {
     return high && !strcmp(high,"1") && !strcmp(SDL_GetCurrentVideoDriver(),"dummy") ? 2 : 1;
 }
 #endif
+void nc_gui_details(int height) {
+    ui.details=SDL_clamp(height,4,48);
+}
 int nc_gui_pixels(int height) {
     if (!height) height=ui.requested;
     float scale=SDL_GetWindowDisplayScale(ui.window);
@@ -229,11 +234,12 @@ int nc_gui_open(int height) {
     signal(SIGPIPE,SIG_IGN);
 #endif
 #ifdef NC_SDL_TEST
-    /* Some coordinate fixtures explicitly exercise a 10x20 cell grid. */
+    /* Coordinate fixtures can request either of the two reference grids. */
     const char *test_height=getenv("LMX_SDL_TEST_FONT");
     if (test_height && !strcmp(test_height,"20")) height=20;
+    if (test_height && !strcmp(test_height,"16")) height=16;
 #endif
-    ui.requested=ui.initial=height>=8 && height<=48?height:16;
+    ui.requested=ui.initial=height>=8 && height<=48?height:20;
     SDL_SetMainReady();
     /* Touch is a first-class pointer on phones and on desktop touch screens.
        Finger events are translated below; do not also synthesize a second mouse. */
@@ -734,12 +740,38 @@ static void nc_feedback_draw(SDL_Surface *dest) {
         r.x+=line; r.y+=line; r.w-=2*line; r.h-=2*line;
     }
 }
+/* Both overlays belong to the presentation surface. The cached canvas
+   supplies the original pixels for every phase and for erasing the ring. */
+static int nc_busy_radius(void) { return SDL_clamp(3*ui.ch/4,10,48); }
+static void nc_busy_dot(SDL_Surface *dest,int x,int y,int r,Uint32 color) {
+    for (int dy=-r;dy<=r;++dy) {
+        int dx=r;
+        while (dx*dx+dy*dy>r*r) --dx;
+        SDL_Rect line={x-dx,y+dy,2*dx+1,1};
+        SDL_FillSurfaceRect(dest,&line,color);
+    }
+}
+static void nc_overlays(SDL_Surface *dest) {
+    nc_feedback_draw(dest);
+    if (!ui.busy) return;
+    int r=nc_busy_radius(),phase=ui.busy-1;
+    Uint32 edge=SDL_MapSurfaceRGB(dest,10,28,66);
+    for (int i=0;i<8;++i) {
+        int x=nc_busy_x(i),y=nc_busy_y(i),d=(x && y)?(707*r+500)/1000:r;
+        int px=ui.px/2+x*d,py=ui.py/2+y*d;
+        int age=(phase+8-i)%8,dot=SDL_max(2,r*(12-age)/48);
+        unsigned rgb=nc_busy_rgb(phase,i);
+        Uint32 ink=SDL_MapSurfaceRGB(dest,rgb>>16,(rgb>>8)&255,rgb&255);
+        nc_busy_dot(dest,px,py,dot+SDL_max(1,r/16),edge);
+        nc_busy_dot(dest,px,py,dot,ink);
+    }
+}
 static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count) {
     int i;
     if (!dest) return;
     if (!rects || count<1) {
         if (SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) {
-            nc_feedback_draw(dest);
+            nc_overlays(dest);
             SDL_UpdateWindowSurface(ui.window);
         }
         return;
@@ -748,8 +780,24 @@ static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count) {
         SDL_Rect r=rects[i];
         SDL_BlitSurface(ui.canvas,&r,dest,&r);
     }
-    nc_feedback_draw(dest);
+    nc_overlays(dest);
     SDL_UpdateWindowSurfaceRects(ui.window,rects,count);
+}
+int nc_gui_loading(void) { return photo.worker!=NULL; }
+void nc_gui_busy(int phase) {
+    int busy=phase<0?0:1+phase%8;
+    if (ui.busy==busy) return;
+    ui.busy=busy;
+    if (!ui.window || !ui.canvas || ui.canvas_fresh) return;
+    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+    if (!dest || dest!=ui.window_surface) {
+        ui.window_dirty=1;
+        return;
+    }
+    int r=nc_busy_radius(),half=r+r/4+SDL_max(1,r/16);
+    SDL_Rect box={ui.px/2-half,ui.py/2-half,2*half+1,2*half+1};
+    SDL_Rect bounds={0,0,ui.px,ui.py},dirty;
+    if (SDL_GetRectIntersection(&box,&bounds,&dirty)) nc_blit_window(dest,&dirty,1);
 }
 void nc_present(const NcFrame *f) {
     SDL_Surface *dest;

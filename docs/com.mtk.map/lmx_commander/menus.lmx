@@ -333,6 +333,9 @@ document:
                 action: "databases"
                 caption: "Базы данных"
             item:
+                key: "SYSINFO"
+                caption: "Информация по системе"
+            item:
                 key: "PERMISSIONS"
                 caption: "Права"
             item:

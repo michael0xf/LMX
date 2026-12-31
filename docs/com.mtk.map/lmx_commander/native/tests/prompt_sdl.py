@@ -3,13 +3,20 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from keyboard_sdl import Sdl, keycaps, press
+from keyboard_sdl import Sdl, keycaps, press, tap
 from panes_sdl import bounds
 
 
 def prompt(ui, text):
     frame = ui.wait('> ' + text, 5)
     assert any(row.rstrip() == '> ' + text for row in frame.splitlines()), frame
+
+
+def expanded(ui, text=''):
+    frame = ui.wait('[−]', 5)
+    rows = frame.splitlines()
+    assert rows[0] == ('> ' + text).rstrip(), frame
+    assert '[−]' in rows[1] and not rows[-1].startswith('>'), frame
 
 
 def exercise(exe):
@@ -22,7 +29,20 @@ def exercise(exe):
         ui = Sdl(str(exe), root)
         try:
             ui.wait('file00.txt', 6)
+            # Expanding a file panel keeps an empty, selectable prompt
+            # even with no software keyboard. Releasing it restores row 1.
             assert not keycaps(ui)
+            tap(ui, '[+]')
+            expanded(ui)
+            ui.event('Ctrl+Shift+Tab')
+            ui.send('aв')
+            ui.event('Left')
+            ui.send('б')
+            expanded(ui, 'aбв')
+            ui.event('Escape')
+            expanded(ui)
+            tap(ui, '[−]')
+            assert ui.frame().splitlines()[1].startswith('>'), ui.frame()
             ui.send('ab')
             ui.event('End')
             ui.wait('file59.txt', 5)
@@ -53,11 +73,11 @@ def exercise(exe):
             ui.event('Alt+K')
             press(ui, 'US', '⇄')
             box, _, rows, _, ch = bounds(ui)
-            assert box[1] + box[3] <= (rows - 1) * ch, box
-            assert ui.frame().splitlines()[-1] == '>'
+            assert box[1] >= ch and box[1] + box[3] == rows * ch, box
+            expanded(ui)
             press(ui, 'a')
             assert bounds(ui)[0] == box
-            prompt(ui, 'a')
+            expanded(ui, 'a')
             ui.event('Home')
             ui.send('б')
             prompt(ui, 'aб')
@@ -81,18 +101,86 @@ def exercise(exe):
             ui.event('Alt+K')
             press(ui, 'US', '⇄')
             box, _, rows, _, ch = bounds(ui)
-            assert box[1] + box[3] <= (rows - 1) * ch, box
+            assert box[1] >= ch and box[1] + box[3] == rows * ch, box
+            expanded(ui)
             # The prompt is selectable even before the first character.
-            ui.event(f'tap 3 {rows - 1}')
+            ui.event('tap 3 0')
             press(ui, 'a', 'b', '←', 'x')
-            prompt(ui, 'axb')
+            expanded(ui, 'axb')
             assert bounds(ui)[0] == box
             press(ui, '⇄')
-            prompt(ui, 'axb')
+            assert ui.frame().splitlines()[1] == '> axb'
+            press(ui, '⇄')
+            ui.event('Alt+K')
+            assert not keycaps(ui)
+            expanded(ui, 'axb')
         finally:
             ui.close()
     print('PASS SDL panel selection, Roots, ⇄, explicit prompt and UTF-8 caret')
 
 
+def app_focus(exe):
+    def owns_input(title):
+        frame = ui.wait(title, 5)
+        first = frame.splitlines()[0]
+        assert title in first and '[−]' in first, frame
+        assert not any(row.startswith('>') for row in frame.splitlines()), frame
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'Left').mkdir()
+        (root / 'Right').mkdir()
+        (root / 'Left/Notes.txt').write_text('Read only')
+        ui = Sdl(str(exe), root)
+        try:
+            ui.wait('Notes.txt', 8)
+            tap(ui, '[+]')
+            ui.event('Ctrl+O')
+            owns_input('Terminal   Ctrl+O')
+            ui.event('Ctrl+O')
+            ui.wait('Notes.txt', 5)
+            ui.event('Down')
+            ui.event('F3')
+            ui.wait('Read only', 5)
+            ui.event('F3')
+            ui.send('draft')
+            expanded(ui, 'draft')
+            ui.event('F4')
+            owns_input('Edit ')
+            ui.event('Escape')
+            ui.event('Escape')
+            prompt(ui, 'draft')
+        finally:
+            ui.close()
+
+    for app, title in [('CALC', 'Calculator.lmx'), ('TABLES', 'A1')]:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'Left').mkdir()
+            (root / 'Right').mkdir()
+            ui = Sdl(str(exe), root)
+            try:
+                ui.wait('Panel', 8)
+                ui.send(f'application: "{app}"\r')
+                if app == 'TABLES':
+                    ui.wait('Пустой лист', 5)
+                    ui.event('Return')
+                ui.wait(title, 5)
+                tap(ui, '[+]')
+                owns_input(title)
+                ui.send('23')
+                assert '23' in ui.frame().splitlines()[1]
+                owns_input(title)
+                if app == 'TABLES':
+                    ui.event('Escape')
+                tap(ui, '[−]')
+                assert ui.frame().splitlines()[1].startswith('>')
+            finally:
+                ui.close()
+    print('PASS SDL expanded terminal, read-only view, editor, calculator and table focus')
+
+
 if __name__ == '__main__':
-    exercise(Path(sys.argv[1]).resolve())
+    executable = Path(sys.argv[1]).resolve()
+    exercise(executable)
+    app_focus(executable)

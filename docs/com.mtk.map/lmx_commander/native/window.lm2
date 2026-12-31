@@ -74,6 +74,13 @@ NcWindow:
         splitId :int 2
         toolCount :int 0
         toolKeys :@int 0
+        sysMask :int 0
+        sysStarts :[6]int
+        sysFrom :int 0
+        sysCursor :int 0
+        sysTop :int 0
+        sysCount :int 0
+        sysCaption :@char 0
         navMask :int 0
         actionCount :int 0
         actionPositions :@int 0
@@ -1373,16 +1380,18 @@ NcWindow:
             if: beside() = 0
                 return: 0
             sourceSide :int State\side
+            expanded :int State\full
             State\side := 1 - sourceSide
             reader\close(side\get(State\side))
             State\side := sourceSide
+            State\full := expanded
             return: 1
         open:
-            if: c.nc_image_file(NcDirectory\row\name(p\folder p\focus)) = 0 || State\full || State\line[0] != 0
+            if: c.nc_image_file(NcDirectory\row\name(p\folder p\focus)) = 0
                 return: 0
+            # One tap always opens the image. Keep the file cursor only
+            # when the viewer actually occupies the other visible panel.
             peer :@Page side\get(1 - State\side)
-            if: beside() = 0 && viewerSlot\available(peer) = 0
-                return: 0
             sourceSide :int State\side
             document\open(p 0)
             if: State\reader = peer
@@ -1396,13 +1405,14 @@ NcWindow:
         return: int
         open:
             closed :int listing\close(p)
-            if: c.strlen(State\line) != 0U
-                State\note := "Clear the command line first"
-                return: 1
             if: p\focus < 0 || NcDirectory\info\folder(p\folder p\focus)
                 State\note := "Select a regular file"
                 return: 1
             path :@char NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus))
+            # A read-only picture does not borrow the command buffer.
+            if: State\line[0] != 0 && (edit || c.nc_image_file(path) = 0)
+                State\note := "Clear the command line first"
+                return: 1
             photoPreview\dismiss(p)
             if: State\reader != 0
                 if: NcOpen.page\isolate(side\get(1 - State\side)) = 0 || State\reader != 0
@@ -1419,7 +1429,7 @@ NcWindow:
             # Keep a neighbouring database or terminal visible. A keyboard
             # follows its owner when opening a file in place.
             opposite :@Page side\get(1 - State\side)
-            if: viewerSlot\available(opposite)
+            if: viewerSlot\available(opposite) && (State\full = 0 || c.nc_image_file(path) = 0)
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
             # The keyboard and peer session may close before Save As or Esc.
@@ -2693,6 +2703,8 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: c.strcmp(key "SYSINFO") = 0
+                return: NcSysInfo.panel\open(p)
             if: c.strcmp(key "PERMISSIONS") = 0
                 return: NcRights.panel\open(p)
             if: c.strcmp(key "IDE") = 0
@@ -3450,6 +3462,8 @@ NcWindow:
                 return: NcChild.pair\draw(p)
             if: NcPair\State\kind != 0 && p != State\overlay && c.nc_app_graphics = 0
                 return: NcPair.view\paint(p selected)
+            if: p\mode = 18
+                return: NcSysInfo.rows\paint(p selected)
             if: p\mode = 17
                 return: NcRights.surface\paint(p selected)
             if: sshPane\paint(p selected)
@@ -3643,17 +3657,27 @@ NcWindow:
                     NcConsole\line\put(y x endX - x role value)
                 i += 1
             return: 0
-    # The last row belongs to the command line, outside the keyboard.
-    # Reserve it before the first key so the keys cannot move mid-press.
+    # Paired tools occupy both terminal panels or one graphical host.
+    pair:
+        p :@Page
+        return: int
+        ownsInput:
+            return: NcPair\State\kind && (c.nc_app_graphics = 0 || NcChild.pair\hosted(p))
+    # A maximised panel keeps the command line above the title. Reserve
+    # it even before typing or opening Klava, unless the page owns input.
     softPrompt:
         return: int
         shown:
             if: State\full = 0 || State\shown = 0 || State\popup || State\phase || State\inputMode
                 return: 0
             p :@Page side\get(State\side)
-            if: NcKeyPanel\State\page != p || p = State\reader || p\terminalId || p\chat || p\tables || p\database
+            if: p\terminalId || p\mode = 13 || p\chat || p\tables || p\database
                 return: 0
-            return: (p\mode = 0 && p\menu = 0) || p\mode = 11 || p\mode = 12
+            if: (p = State\reader && State\editable) || p = NcIde\State\owner || p\mode = 14 || p\mode = 16
+                return: 0
+            if: p\mode = 7 || (p\mode = 6 && NcEmbed\owner\active(p\sample)) || pair\ownsInput(p) || p = NcChild\State\graphic
+                return: 0
+            return: 1
     surface:
         return: int
         draw:
@@ -3699,6 +3723,8 @@ NcWindow:
                     buttons\draw(State\bottom 1 -1 0)
                 else:
                     prompt := h - 1
+                    if: reserve
+                        prompt := 0
                     if: State\inputMode != 0
                         prompt := h - 2
                 if: c.nc_app_graphics = 0 && State\reader = side\get(State\side) && State\editable && NcIde\State\owner = 0 && NcDbEditor\State\prompt = 0
@@ -3717,7 +3743,7 @@ NcWindow:
                         p\h := NcDesk\State\peerH
                     if: State\full
                         p\x := 0
-                        p\y := 0
+                        p\y := reserve
                         p\w := w
                         p\h := h - reserve
                         if: c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0)
@@ -3776,7 +3802,12 @@ NcWindow:
                 return: sshDialog\draw(w h)
             if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
-            if: reserve || State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0 || NcDesk\State\focus = 50
+            # A draft survives a switch to an editor or PTY. It must not
+            # cover that application's last line. The Ctrl+O log still
+            # echoes its own input at the bottom while a command is typed.
+            panelOwner :@Page side\get(State\side)
+            pending :int panelOwner\terminalId < 0 && (State\line[0] != 0 || NcDesk\State\focus = 50)
+            if: reserve || State\full = 0 || State\shown = 0 || State\inputMode != 0 || pending
                 ink :int 3
                 if: NcDesk\State\focus = 50
                     ink := 4
@@ -3819,7 +3850,7 @@ NcWindow:
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
                 return: 1
-            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && NcDesk\State\focus != 50 && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 16 && focused\mode != 6 && focused\mode != 13)
+            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && reserve = 0 && NcDesk\State\focus != 50 && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 16 && focused\mode != 6 && focused\mode != 13)
                 NcConsole\cursor\finish(-1 0)
                 return: 1
             if: State\popup = 0 && State\shown && State\inputMode = 0 && focused\mode = 14
@@ -3831,7 +3862,7 @@ NcWindow:
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
-            if: focused = State\reader && State\inputMode = 0 && State\shown && focused\terminalId = 0
+            if: focused = State\reader && State\inputMode = 0 && State\shown && focused\terminalId = 0 && reserve = 0
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             n :int (cast: (int) c.strlen(State\line))
@@ -4295,6 +4326,8 @@ NcWindow:
                         return: NcTable.mouse\select(p x y)
                     if: p\database != 0
                         return: NcDatabase.mouse\select(p x y)
+                    if: p\mode = 18
+                        return: NcSysInfo.key\press(p 1202)
                     if: p\mode = 17
                         return: NcRights.key\press(p 1202)
                     if: p = State\reader || p\chat || p\mode = 13
@@ -4377,7 +4410,7 @@ NcWindow:
             if: k = 1202 && trailClick\follow()
                 return: 1
             if: k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
-                if: NcPair\State\kind != 0 && (c.nc_app_graphics = 0 || NcChild.pair\hosted(card) || k = 1010)
+                if: pair\ownsInput(card) || (NcPair\State\kind && k = 1010)
                     if: k != 1010
                         return: NcChild.key\press(card k)
                     if: NcPair\State\kind = 9 && NcRenameUi.session\guard()
@@ -4446,6 +4479,11 @@ NcWindow:
                     return: NcTable.keys\press(current peer k)
                 if: current\database != 0
                     return: NcDatabase.keys\press(current peer k)
+                if: current\mode = 18 && k != 1202 && (State\line[0] = 0 || k = 12 || k = 1005) && NcSysInfo.key\press(current k)
+                    return: 1
+                # Respect local Ctrl+L bindings in players, editors and tables.
+                if: k = 12 && current\terminalId = 0 && current\chat = 0 && current\menu = 0 && (current\mode = 0 || current\mode = 1 || current\mode = 11 || current\mode = 12)
+                    return: NcSysInfo.panel\open(current)
                 if: current\mode = 17 && k != 1202 && State\line[0] = 0 && NcRights.key\press(current k)
                     return: 1
                 if: (peer\database != 0 || peer\tables != 0) && current\chat = 0 && k = 1397
@@ -4558,6 +4596,11 @@ NcWindow:
             if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && current = State\reader && State\inputMode = 0
+                if: softPrompt\shown()
+                    if: k = 2000 || k = 8
+                        return: commandLine\edit(k)
+                    if: k = 13 && State\line[0] != 0 && c.nc_image_viewing() = 0
+                        return: console\submit()
                 if: NcIde\State\owner = 0
                     return: editing\press(k)
                 if: current = State\reader
@@ -4766,6 +4809,7 @@ NcWindow:
             NcTree\Scratch\peers := @peers[0]
             NcStudio\State\empty := (merge(@(CmdText\State) ()))
             NcIde\State\empty := (merge(NcStudio\State\empty ()))
+            NcActivity.work\begin()
             firstPath :@char c.getenv("LMX_LEFT")
             secondPath :@char c.getenv("LMX_RIGHT")
             resume :int (firstPath = 0 || firstPath[0] = 0) && (secondPath = 0 || secondPath[0] = 0)
@@ -4790,7 +4834,7 @@ NcWindow:
                 if: dirty
                     painted :int NcMachine.wait\draw()
                     dirty := 0
-                pause :int 60
+                pause :int -1
                 if: NcPair\State\kind = 9 && NcRenameUi\State\mode = 7
                     pause := 0
                 if: NcPair\State\kind = 13 && NcDuplicates.session\busy()
@@ -4821,8 +4865,6 @@ NcWindow:
                     pause := 0
                 if: NcTable.pending\any()
                     pause := 1
-                if: NcSessions\sshCount\live()
-                    pause := 12
                 if: (NcIde\State\sent < NcIde\State\size || NcIde\State\busy) && NcIde\runner\alive()
                     pause := 1
                 if: State\phase = 2
@@ -4833,9 +4875,13 @@ NcWindow:
                     pause := 1
                 if: State\results && NcFind\State\running
                     pause := 0
+                pause := NcActivity.scheduler\wait(pause)
                 k :int c.nm_take(NcConsole\Screen\keys @(NcConsole\Screen\mouseX) @(NcConsole\Screen\mouseY))
                 if: k = 0
                     k := NcConsole\event\read(pause)
+                # One work interval covers dispatch, background pumps and
+                # the resulting redraw. Never charge an idle input wait.
+                NcActivity.work\begin()
                 if: k = 1201
                     NcDesk.gridSize\refresh()
                 if: k != 0
@@ -4845,6 +4891,10 @@ NcWindow:
                     if: State\quit && (NcStudio.exit\guard() || NcTable.exit\guard(k) || NcOpen.list\guard())
                         State\quit := 0
                         dirty := 1
+                    # Do not start another round of panel jobs after the
+                    # guards have accepted exit.
+                    if: State\quit
+                        break
                     if: NcSessions\job\remote(State\active) = 0 && State\inputMode != 14
                         NcCorrection\drive\typed()
                     if: State\note != 0
@@ -4942,13 +4992,16 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
+            NcActivity.work\pulse()
             if: resume
                 NcState.session\save()
+            NcActivity.work\pulse()
             c.nc_ssh_discard()
             NcPair.session\close()
             NcKeyPanel\control\close()
             NcStudio.focus\bind(0)
             NcMore.screen\close()
+            c.nc_sys_close()
             NcRights.secrets\close()
             NcOpen.list\close()
             NcStudio.sheet\release(side\get(0))
@@ -4988,6 +5041,7 @@ NcWindow:
             c.free(State\filename)
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
+            NcActivity.work\finish()
             NcConsole\device\leave()
             return: 0
     app:

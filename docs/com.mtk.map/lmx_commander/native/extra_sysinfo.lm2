@@ -1,0 +1,166 @@
+include: "<port_sysinfo.h>"
+include: "<stdio.h>"
+
+# The snapshot is local to Commander. Each pane keeps its own expansion
+# state and cursor, including when it is parked in Open applications.
+NcSysInfo:
+    import: @layout
+    panel:
+        p :@NcWindow.Page
+        return: int
+        open:
+            if: p\mode = 18
+                return: close()
+            p := NcOpen.host\vacate(p)
+            if: p = 0
+                return: 1
+            p\sysFrom := 0
+            if: p\mode = 11 || p\mode = 12
+                p\sysFrom := p\mode
+                p\sysCursor := p\focus
+                p\sysTop := p\top
+                p\sysCount := p\count
+                p\sysCaption := p\caption
+            else:
+                NcWindow.listing\close(p)
+                p\saved := p\focus
+                p\oldTop := p\top
+            p\mode := 18
+            p\caption := "Информация по системе"
+            p\sysMask := 3
+            p\focus := 0
+            p\top := 0
+            return: refresh()
+        refresh:
+            if: c.nc_sys_refresh() = 0
+                NcWindow\State\note := "Не удалось обновить сведения"
+            return: 1
+        close:
+            if: p\sysFrom
+                p\mode := p\sysFrom
+                p\focus := p\sysCursor
+                p\top := p\sysTop
+                p\count := p\sysCount
+                p\caption := p\sysCaption
+                p\sysFrom := 0
+                return: 1
+            return: NcOpen.page\back(p)
+    section:
+        n :int
+        return: @char
+        title:
+            if: n = 0
+                return: "Диски"
+            if: n = 1
+                return: "Память"
+            if: n = 2
+                return: "Процессор"
+            if: n = 3
+                return: "Система"
+            if: n = 4
+                return: "Процесс LMX"
+            return: "Устройство"
+    # Layout and painting share the exact same word wrap. No row keeps a
+    # pointer into the live data after a refresh from either pane.
+    rows:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        flow:
+            row :int 0
+            n :int 0
+            width :int p\w - 2
+            if: width < 2
+                return: 0
+            while: n < 6
+                p\sysStarts[n] := row
+                opened :int p\sysMask & (1 << n)
+                y :int row - p\top + 1
+                if: selected >= 0 && y > 0 && y < p\h
+                    sign :@char "+"
+                    if: opened
+                        sign := "-"
+                    title :[128]char
+                    c.snprintf(@title[0] sizeof(title) "[%s] %s" sign section\title(n))
+                    NcConsole.line\put(p\y + y p\x p\w (4 + (selected && row = p\focus)) @title[0])
+                row += 1
+                if: opened
+                    index :int 0
+                    while: 1
+                        text :@char c.nc_sys_line(n index)
+                        if: text = 0
+                            if: index
+                                break
+                            text := "Нет доступных данных"
+                        while: text[0]
+                            y := row - p\top + 1
+                            draw :int selected >= 0 && y > 0 && y < p\h
+                            if: draw
+                                NcConsole.line\put(p\y + y (p\x + 1) width (40 + (selected && row = p\focus)) "")
+                            start :@char text
+                            used :int NcConsole.span\words(@text start width draw)
+                            row += 1
+                            if: text = start
+                                break
+                        index += 1
+                n += 1
+            return: row
+        paint:
+            i :int 0
+            while: i < p\h
+                NcConsole.line\put(p\y + i p\x p\w 0 "")
+                i += 1
+            if: p\h < 2 || p\w < 4
+                return: 1
+            p\count := rows\flow(p -1)
+            if: p\focus >= p\count
+                p\focus := p\count - 1
+            if: p\top > p\count - p\h + 1
+                p\top := p\count - p\h + 1
+            if: p\top < 0
+                p\top := 0
+            p\top := NcCells.track\follow(p\focus p\top (p\h - 1))
+            NcConsole.line\put(p\y p\x p\w selected "Информация по системе   Ctrl+L")
+            rows\flow(p selected)
+            return: 1
+    key:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            if: k = 12
+                return: panel\close(p)
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                return: panel\close(p)
+            if: k = 1005 || k = 18
+                return: panel\refresh(p)
+            if: k = 1202
+                index :int NcConsole.device\mouseY() - p\y - 1
+                if: index < 0 || index >= p\h - 1 || index + p\top >= p\count
+                    return: 1
+                p\focus := index + p\top
+            if: k = 1202 || k = 13 || k = 1107 || k = 1108
+                n :int 5
+                while: n > 0 && p\sysStarts[n] > p\focus
+                    n -= 1
+                if: k = 1202 && p\sysStarts[n] != p\focus
+                    return: 1
+                bit :int 1 << n
+                p\focus := p\sysStarts[n]
+                if: k = 1107 || (k != 1108 && (p\sysMask & bit))
+                    p\sysMask := p\sysMask & ~bit
+                else:
+                    p\sysMask := p\sysMask | bit
+                    # Reveal the contents even for the last visible header.
+                    if: p\focus - p\top > (p\h - 1) / 2
+                        p\top := p\focus - (p\h - 1) / 2
+                return: 1
+            if: (k >= 1101 && k <= 1106) || k = 1203 || k = 1204
+                p\focus := NcCells.motion\row(p\focus p\count (p\h - 1) k)
+                if: k = 1203 || k = 1204
+                    p\top += 1 - 2 * (k = 1203)
+                return: 1
+            return: (k >= 1003 && k <= 1008) || k = 1109 || k = 1110

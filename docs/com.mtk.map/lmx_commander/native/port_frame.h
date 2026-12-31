@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include "port_busy.h"
 
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
@@ -388,10 +389,41 @@ static void nc_present(const NcFrame *f) {
 #endif
 }
 #endif
+/* Busy is a presentation overlay, never a replacement for the frame's
+   text, cursor, colours or hit targets. Use two text columns per step. */
+#ifdef NC_GUI
+#define nc_busy_phase(phase) nc_gui_busy(phase)
+#define nc_busy_loading() nc_gui_loading()
+#else
+#define nc_busy_loading() 0
+static int nc_terminal_phase=-1;
+static void nc_busy_overlay(const NcFrame *f) {
+    if (nc_terminal_phase<0 || nc_plain || f->cols<7 || f->rows<5) return;
+    fputs("\0337",stdout);
+    for (int i=0;i<8;i++) {
+        unsigned ink=nc_busy_rgb(nc_terminal_phase,i);
+        fprintf(stdout,"\033[%d;%dH\033[44;38;2;%u;%u;%um●",
+                1+f->rows/2+nc_busy_y(i),1+f->cols/2+2*nc_busy_x(i),
+                ink>>16,(ink>>8)&255,ink&255);
+    }
+    fputs("\0338",stdout);
+    fflush(stdout);
+}
+static inline void nc_busy_phase(int phase) {
+    if (nc_terminal_phase==phase) return;
+    nc_terminal_phase=phase;
+    if (nc_plain || !nc_frame.cells || nc_frame.failed) return;
+    if (phase<0) nc_present(&nc_frame);
+    else nc_busy_overlay(&nc_frame);
+}
+#endif
 static void nc_frame_finish(int y,int x) {
     NcFrame *f=&nc_frame;
     if (f->failed || !f->cells) return;
     if (y>=0 && y<f->rows && x>=0 && x<f->cols) { f->y=y; f->x=x; }
     nc_present(f);
+#ifndef NC_GUI
+    nc_busy_overlay(f);
+#endif
 }
 #endif

@@ -19,6 +19,7 @@ static const struct { const char *id,*theme,*glyph; } nc_builtin_icons[]={
     {"JSON_TREE",NULL,"⇳"},{"DUPLICATES",NULL,"≡"},{"TRACK_GPS",NULL,"⌖"},
     {"EDIT_AUDIO",NULL,"♪"},{"MAKE_PDF",NULL,"P"},{"RENAME_GROUP",NULL,"→"},
     {"QR",NULL,"▩"},{"IDE","utilities-terminal",">_"},{"TABLES","x-office-spreadsheet","▦"},
+    {"SYSINFO","computer","ⓘ"},
     {"DATABASES",NULL,"⊕"},{"PERMISSIONS","preferences-desktop-security","⚿"},{"CHAT","internet-chat","@"}
 };
 #define NC_BUILTIN_ICON_COUNT (sizeof nc_builtin_icons / sizeof nc_builtin_icons[0])

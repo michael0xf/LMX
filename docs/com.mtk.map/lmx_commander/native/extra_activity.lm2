@@ -1,0 +1,54 @@
+include: "<port_frame.h>"
+
+# The foreground owns the screen. A command, its asynchronous continuation
+# and any nested waits share one clock. Neither the display nor a tool
+# decides when to start animating. Checkpoints do not dispatch new input.
+NcActivity:
+    Clock:
+        active :int 0
+        since :uint64_t 0U
+        phase :int -1
+    ---
+    work:
+        return: int
+        begin:
+            if: Clock\active = 0
+                Clock\since := sys.platform\uint64_t\read()
+                Clock\active := 1
+            return: 1
+        pulse:
+            if: Clock\active = 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now < Clock\since
+                Clock\since := now
+            elapsed :uint64_t now - Clock\since
+            if: elapsed < 200U
+                return: 0
+            phase :int (cast: (int) (((elapsed - 200U) / 75U) % 8U))
+            if: Clock\phase != phase
+                Clock\phase := phase
+                c.nc_busy_phase(phase)
+            return: 1
+        finish:
+            if: Clock\phase >= 0
+                c.nc_busy_phase(-1)
+            Clock\active := 0
+            Clock\phase := -1
+            return: 0
+    # A negative deadline means there is no runnable work. A terminal
+    # session or an idle network connection alone is not a busy operation.
+    scheduler:
+        delay :int
+        return: int
+        wait:
+            if: delay >= 0 || c.nc_busy_loading()
+                work\begin()
+                work\pulse()
+            else:
+                work\finish()
+            if: delay >= 0
+                return: delay
+            if: NcSessions\sshCount\live()
+                return: 12
+            return: 60

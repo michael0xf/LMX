@@ -7,7 +7,7 @@ To resume a program, choose **Processes** beside **Applications** or press **Alt
 
 In the [full LMX build](index.html?lang=en#downloads), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. Press **Ctrl+G** and type part of a name to search.
 
-[Applications](#applications) · [File manager](#commander) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes and terminals](#processes)
+[Applications](#applications) · [File manager](#commander) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes and terminals](#processes) · [System information](#sysinfo)
 
 [LMX Paint](#paint) · [SSH terminal](#ssh) · [LMX Math](#math) · [LMX IDE](#ide) · [Database navigator](#database) · [Permissions](#permissions) · [Agent chat](#chat) · [Klava](#keyboard)
 
@@ -65,6 +65,13 @@ Select a ZIP file and choose **Alt+Y → Архивы ZIP**. Compare the [archiv
 ### Processes and terminals
 
 [Processes and terminals](read.html?doc=processes&lang=en) let you start a command and return to its session with **Alt+T**. In the windowed edition you can open a terminal beside a document.
+
+<a id="sysinfo"></a>
+### System information
+
+Press **Ctrl+L** in a file panel or the roots list. Each accessible volume shows its size, used and available space, and the percentage used as in `df -h`. Memory and swap follow the disks.
+
+Tap a heading or press **Enter** to collapse or expand a section. Scroll down for the processor, operating system, LMX process and device details. **F5** refreshes the readings. **Ctrl+L** returns to the panel. Android may limit which readings the app can access.
 
 <a id="paint"></a>
 ### LMX Paint

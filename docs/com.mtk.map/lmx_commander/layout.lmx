@@ -38,7 +38,8 @@ document:
             kind: "button"
             caption: "⎘"
     font:
-        height: "16"
+        height: "20"
+        detailHeight: "10"
         item:
             caption: "monospace"
     item:

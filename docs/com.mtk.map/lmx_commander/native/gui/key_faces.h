@@ -174,6 +174,12 @@ static void nc_face_label(const NcFace *b,int r,unsigned fg) {
     void *face=ui.font;
     int cw=ui.cw,ch=ui.ch;
     int maxw=8*r/5,maxh=6*r/5; /* rectangle inscribed in the key */
+    /* Keep short labels at text size when their cell box
+       fits the key. Longer labels still need a smaller native face. */
+    if (cw*columns<=2*r && ch<=2*r+1) {
+        maxw=2*r;
+        maxh=2*r+1;
+    }
     if (cw*columns>maxw || ch>maxh) {
         NcLabelFont *f=&labels[columns];
         if (f->r!=r) {

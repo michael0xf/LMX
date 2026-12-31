@@ -266,9 +266,24 @@ def keyboard():
         snapshot(ui, 'keyboard')
         for name, labels in [('us', ['US']), ('el', ['αΩ']), ('pt', ['RU', 'RU', '~']),
                              ('accent', ['⌫', '´']), ('altgr', ['⌫', 'US', 'RU', 'Á']),
-                             ('fn', ['Á', 'Fn']), ('symbols', ['#+=']), ('symbols-more', ['…'])]:
+                             ('fn', ['Á', 'Fn']), ('symbols', ['Fn', '#+=']), ('symbols-more', ['…'])]:
             press(ui, *labels)
             snapshot(ui, 'keyboard-' + name)
+
+    # Open Klava on the right, then move it to the expanded file panel
+    # on the left. Rotate with an unfinished command in the top row.
+    with window() as ui:
+        (ui.tmp / 'Left' / 'Пример сообщения с подтверждением доставки.lmx').write_text(REPLY)
+        keys(ui, 'layouts ru pt', 'Ctrl+R')
+        select(ui, ui.tmp / 'Left', 'Notes.txt')
+        keys(ui, 'Tab', 'Alt+K')
+        press(ui, 'US', '⇄', 'e', 'c', 'h', 'o', '␣', '⇪', 'L', 'M', 'X', '⇪')
+        for name in ('keyboard-wide-flip', 'keyboard-side-flip'):
+            if name == 'keyboard-side-flip':
+                ui.event('portrait')
+            frame = ui.wait('> echo LMX', 5)
+            assert frame.splitlines()[0] == '> echo LMX', frame
+            snapshot(ui, name, 'Notes.txt', '[−]')
 
 
 def start(ui, command):
@@ -292,7 +307,7 @@ def panes():
         ui.event('portrait')
         snapshot(ui, 'terminal-portrait')
         press(ui, '⇄')
-        ui.wait('São Paulo', 5)
+        snapshot(ui, 'terminal-flip', 'São Paulo', '[−]')
         press(ui, '⇄')
         ui.wait('Санкт-Петербург', 5)
         ui.event('Alt+Return')

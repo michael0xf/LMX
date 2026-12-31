@@ -18,6 +18,45 @@ static void nc_test_editor_frame(void) {
     nc_test_assert(!ferror(out) && fclose(out)==0,"close Mix frame");
 }
 
+/* The presentation surface contains the overlay. The cached scene used
+   for ordinary snapshots must stay unchanged throughout the animation. */
+static unsigned nc_test_busy_pixel(SDL_Surface *surface,int i) {
+    int r=nc_busy_radius(),d=(i&1)?(707*r+500)/1000:r;
+    int x=ui.px/2+nc_busy_x(i)*d,y=ui.py/2+nc_busy_y(i)*d;
+    Uint8 red,green,blue;
+    nc_test_assert(surface && SDL_ReadSurfacePixel(surface,x,y,&red,&green,&blue,NULL),
+                   "read busy ring pixel");
+    return ((unsigned)red<<16)|((unsigned)green<<8)|blue;
+}
+static int nc_test_busy_phase(void) {
+    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+    unsigned pixels[8];
+    for (int i=0;i<8;++i) pixels[i]=nc_test_busy_pixel(dest,i);
+    for (int phase=0;phase<8;++phase) {
+        int i=0;
+        while (i<8 && pixels[i]==nc_busy_rgb(phase,i)) ++i;
+        if (i==8) return phase;
+    }
+    return -1;
+}
+static void nc_test_busy(void) {
+    unsigned before[8];
+    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+    nc_test_assert(ui.busy==0 && dest && ui.canvas,"idle before busy ring");
+    for (int i=0;i<8;++i) before[i]=nc_test_busy_pixel(dest,i);
+    for (int phase=0;phase<8;++phase) {
+        nc_gui_busy(phase);
+        if (phase==4) nc_blit_window(dest,NULL,0);
+        for (int i=0;i<8;++i) {
+            nc_test_assert(nc_test_busy_pixel(dest,i)==nc_busy_rgb(phase,i),"busy ring phase");
+            nc_test_assert(nc_test_busy_pixel(ui.canvas,i)==before[i],"busy ring changed scene");
+        }
+    }
+    nc_gui_busy(-1);
+    for (int i=0;i<8;++i)
+        nc_test_assert(nc_test_busy_pixel(dest,i)==before[i],"busy ring left pixels behind");
+}
+
 static void nc_test_shared(void) {
     if (!ui.frame || SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) return;
     FILE *in=fopen("sdl.event","rb");
@@ -27,6 +66,12 @@ static void nc_test_shared(void) {
     nc_test_assert(n && n<sizeof command && !ferror(in) && fclose(in)==0,"read SDL event");
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
+    else if (!strcmp(command,"busy")) nc_test_busy();
+    else if (!strcmp(command,"busy-phase")) {
+        FILE *out=fopen("sdl.busy","wb");
+        nc_test_assert(out && fprintf(out,"%d\n",nc_test_busy_phase())>0 && fclose(out)==0,
+                       "read busy ring phase");
+    }
     else if (!strcmp(command,"portrait") || !strncmp(command,"resize ",7)) {
         int scale=nc_test_density(),w=540,h=860;
         if (command[0]=='r') nc_test_assert(

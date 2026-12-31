@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 from zlib import compress, crc32
 
-from keyboard_sdl import Sdl
+from keyboard_sdl import Sdl, keycaps, tap
 
 
 IMAGES = (('a.png', 100, 60, b'\xd5\x27\x47'), ('b.png', 90, 80, b'\x37\xb4\x58'))
@@ -89,6 +89,55 @@ def press(ui, side, action):
 
 
 class PicturePreview(TestCase):
+    def test_portrait_touch(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            for folder in ('Left', 'Right'):
+                (root / folder).mkdir()
+            (root / 'Right/peer.txt').touch()
+            for item in IMAGES:
+                image(root / 'Left', *item)
+            ui = Sdl(exe, d)
+            try:
+                ui.event('portrait')
+                ui.wait('a.png', 8)
+                ui.event('snapshot')
+                with (ui.tmp / 'sdl.bmp').open('rb') as bmp:
+                    w, h = unpack_from('<ii', bmp.read(26), 18)
+                grid = (ui.tmp / 'sdl.frame').read_text(encoding='utf-8').splitlines()
+                cw, ch = w // len(grid[0]), abs(h) // len(grid)
+
+                def touch(name):
+                    y, row = next((i, row) for i, row in enumerate(ui.frame().splitlines())
+                                  if name in row)
+                    x = row.index(name) + 2
+                    for phase in ('down', 'up'):
+                        ui.event(f'finger {phase} {x*cw + cw//2} {y*ch + ch//2}')
+
+                # Replace an adjacent preview after expanding the file list.
+                touch('a.png')
+                ui.wait('100 x 60', 5)
+                tap(ui, '[+]')
+                touch('b.png')
+                frame = ui.wait('90 x 80', 5)
+                self.assertIn('[−]', frame)
+                self.assertNotIn('peer.txt', frame)
+                ui.event('Escape')
+                self.assertIn('90 x 80', ui.wait('peer.txt', 5))
+                ui.event('Escape')
+                ui.wait('b.png', 5, occurrences=2)
+                # Klava stays with its panel. The pending command survives.
+                ui.event('Alt+K')
+                ui.send('abc')
+                ui.wait('> abc', 5)
+                touch('a.png')
+                self.assertIn('peer.txt', ui.wait('100 x 60', 5))
+                self.assertTrue(keycaps(ui))
+                ui.event('Escape')
+                self.assertIn('> abc', ui.wait('a.png', 5, occurrences=2))
+            finally:
+                ui.close()
+
     def test_opposite_pane(self):
         for side in (0, 1):
             for action in ('mouse', 'Return', 'F3'):

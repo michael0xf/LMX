@@ -4,7 +4,7 @@ import re
 from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
-from unicodedata import east_asian_width
+from unicodedata import combining, east_asian_width
 
 from navigation_sdl import Sdl, grid_resizer, tap
 
@@ -16,7 +16,7 @@ CONTENTS = 'wrapped file contents'
 
 def cells(text):
     # A double-width CJK character has only one entry in sdl.frame.
-    return sum(2 if east_asian_width(c) in 'WF' else 1 for c in text)
+    return sum(2 if east_asian_width(c) in 'WF' else 1 for c in text if not combining(c))
 
 
 def snapshot(ui):
@@ -54,7 +54,9 @@ def layout(ui):
     x = column[short].index('00.txt')
     dots = column[short].index('…')
     zero = ink(x, short)
-    assert any(zero) and 1 <= len(column[short]) - dots <= 2, frame
+    # The last cell belongs to the double border. Both action cells
+    # must remain tappable, with the glyph in the inner one.
+    assert any(zero) and column[short][dots:] == '… ', frame
     assert row('03.txt') == row('02.txt') + 2 and row(NAME[:8]) == short + 2, frame
 
     def card(name, following, info):
@@ -73,7 +75,11 @@ def layout(ui):
         for i, part in enumerate(parts):
             assert any(ink(x, first + i, cells(part))), (part, 'blank line', frame)
             if i:
-                assert cells(parts[i - 1]) + cells(part[0]) > dots - x - 1, frame
+                # Each component of these hyphenated names fits. Break
+                # only after a separator and use the last one that fits.
+                previous = parts[i - 1]
+                word = re.match(r'[^-.]+[-.]?', part).group()
+                assert previous.endswith(('-', '.')) and cells(previous + word) > dots - x, frame
         return first, len(parts)
 
     directory = card(DIRECTORY, '00.txt', 'Folder')
@@ -140,7 +146,7 @@ def exercise(exe):
             # hit area both select the right item without changing its size.
             copy_name(ui, dots, folder, DIRECTORY)
             assert layout(ui) == wide
-            copy_name(ui, dots, first + 1, NAME)
+            copy_name(ui, dots + 1, first + 1, NAME)
             assert layout(ui) == wide
 
             # Coming back from the opposite column on a continuation
@@ -167,6 +173,42 @@ def exercise(exe):
         finally:
             ui.close()
     print('PASS SDL wrapped UTF-8 file and directory names, focus, reflow, actions and arrows')
+
+
+def words(exe):
+    # A 15-cell column exercises spaces, file separators and the fallback
+    # for an indivisible word with combining marks and double-width glyphs.
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        left = root / 'Left'
+        left.mkdir()
+        (root / 'Right').mkdir()
+        sentence = '00 Большая синяя машина фото.png'
+        archive = '01_архив_документов_2026.zip'
+        token = '02' + 'e\u0301' * 26 + '界' * 9
+        for name in (sentence, archive, token, '03.txt'):
+            (left / name).touch()
+        ui = Sdl(str(exe), root, LMX_SDL_TEST_FONT='20')
+        try:
+            grid_resizer(ui)(84, 38)
+            frame = ui.wait('03.txt', 5)
+            column = [row.partition('│')[0] for row in frame.splitlines()]
+            starts = [next(y for y, text in enumerate(column) if name in text)
+                      for name in ('00 Большая', '01_архив', '02e', '03.txt')]
+            x = column[starts[0]].index('00 Большая')
+            dots = column[starts[0]].index('…')
+            assert dots - x == 15, frame
+            lines = [[line[x:].partition('…')[0].rstrip() for line in column[start:stop - 1]]
+                     for start, stop in zip(starts, starts[1:])]
+            assert lines[0] == ['00 Большая', 'синяя машина', 'фото.png'], frame
+            assert lines[1] == ['01_архив_', 'документов_', '2026.zip'], frame
+            assert ''.join(lines[2]) == token, frame
+            assert [cells(s) for s in lines[2]] == [15, 15, 14, 2], frame
+            assert all(not combining(s[0]) for s in lines[2]), frame
+            copy_name(ui, dots, starts[0], sentence)
+        finally:
+            ui.close()
+    print('PASS SDL word breaks, file separators and long Unicode words')
 
 
 def overflow(exe):
@@ -213,4 +255,5 @@ if __name__ == '__main__':
     executable = Path(sys.argv[1]).resolve()
     fill_down(executable)
     exercise(executable)
+    words(executable)
     overflow(executable)

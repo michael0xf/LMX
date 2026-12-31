@@ -156,6 +156,7 @@ NcMachine:
                     State\note := "Waiting for machine   Tab Other panel   Esc Cancel"
                     wait\draw()
                     shown := 1
+                NcActivity.work\pulse()
                 k :int NcConsole.event\read(8)
                 if: k != 0 && waiting\press(k) && State\interrupted = 0
                     wait\draw()

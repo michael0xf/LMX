@@ -166,7 +166,9 @@ NcColumns:
             while: r < h
                 text :@char ""
                 if: r = 0
-                    text := " …"
+                    # Leave the outer cell clear of the border but keep
+                    # both cells as one action in the terminal and GUI.
+                    text := "…"
                 NcConsole.line\put((y + r) x 2 role text)
                 r += 1
     entry:

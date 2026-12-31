@@ -117,9 +117,10 @@ CmdFiles:
     directory:
         parent :int
         name :@char
+        access :int
         return: int
         open:
-            fd :int c.openat(parent name (c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW))
+            fd :int c.openat(parent name (access | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW))
             if: fd < 0
                 return: 0 - c.errno
             return: fd
@@ -135,7 +136,15 @@ CmdFiles:
             name :@char p\source
             if: dest != 0
                 name := p\target
-            fd :int directory\open(c.AT_FDCWD "/")
+            # Walk through ancestors without listing them. Keep the
+            # regular readable descriptor for the file's direct parent.
+            lastSlash :@char c.strrchr(path '/')
+            while: lastSlash != path && lastSlash[-1] = '/'
+                lastSlash -= 1
+            mode :int c.NC_DIR_TRAVERSE
+            if: path = lastSlash
+                mode := c.O_RDONLY
+            fd :int directory\open(c.AT_FDCWD "/" mode)
             if: fd < 0
                 return: fd
             while: path[0] != 0
@@ -152,7 +161,9 @@ CmdFiles:
                 name[n] := 0
                 path += n
                 if: path[0] != 0
-                    next :int directory\open(fd name)
+                    if: path = lastSlash
+                        mode := c.O_RDONLY
+                    next :int directory\open(fd name mode)
                     c.close(fd)
                     if: next < 0
                         return: next
@@ -200,7 +211,7 @@ CmdFiles:
                     if: cur != child
                         c.close(cur)
                     return: -c.EINVAL
-                next :int directory\open(cur "..")
+                next :int directory\open(cur ".." c.O_RDONLY)
                 if: cur != child
                     c.close(cur)
                 if: next < 0
@@ -278,7 +289,7 @@ CmdFiles:
         p :@Path
         return: int
         scan:
-            fd :int directory\open(p\src p\source)
+            fd :int directory\open(p\src p\source c.O_RDONLY)
             if: fd < 0
                 return: fd
             child\src := fd
@@ -292,7 +303,7 @@ CmdFiles:
                 return: 0 - c.errno
             return: 0
         output:
-            fd :int directory\open(p\dst p\target)
+            fd :int directory\open(p\dst p\target c.O_RDONLY)
             if: fd < 0
                 if: fd = -c.ENOTDIR || fd = -c.ELOOP
                     return: -c.EEXIST

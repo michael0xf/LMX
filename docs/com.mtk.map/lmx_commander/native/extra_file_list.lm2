@@ -80,7 +80,7 @@ NcFileList:
                 if: draw
                     NcConsole.line\put((y + row) x width role "")
                 start :@char rest
-                used := NcConsole.span\cells(@rest start width draw)
+                used := NcConsole.span\words(@rest start width draw)
                 rows += 1
                 if: rest = start
                     break

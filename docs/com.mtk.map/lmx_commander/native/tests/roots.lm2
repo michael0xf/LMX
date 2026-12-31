@@ -74,14 +74,14 @@ RootsCheck:
             check.screen\step("\033b" "Bookmark saved")
             earliest :size_t Clock\size_t\now() + 50000U
             # At 180 columns, the three-column left pane gives the label
-            # 26 cells. The final s of /tmp/lmx.XXXXXXXX/Documents wraps.
-            check.screen\step("\033[1;3P" "/demo/Document")
+            # 26 cells. Wrap after the slash so Documents stays together.
+            check.screen\step("\033[1;3P" " Documents ")
             ScreenRows.content\both(3 "Places" "Roots")
             Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a Roots header" "Name")
             ScreenRows.line\starts(6 " Local /")
             ScreenRows.line\starts(7 " /demo ")
-            ScreenRows.line\starts(8 " /demo/Document")
-            ScreenRows.line\starts(9 " s ")
+            ScreenRows.line\starts(8 " /demo/ ")
+            ScreenRows.line\starts(9 " Documents ")
             # One key per item, including a wrapped item, on the same snapshot.
             check.screen\step("\033[B\033[B\033[B" " 4 / ")
             ScreenRows.line\starts(39 " 4 / ")

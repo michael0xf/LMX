@@ -111,6 +111,10 @@
     "LMX-Terminal-233-r19-android-x86_64.zip": {
       "sha256": "46958e5e97b60dd65b7427d00b15dde9a44bd9138b2e753e8a46657ae493d3c3",
       "run": 53018240715
+    },
+    "LMX-Embedded-233-abi1-r6-android.zip": {
+      "sha256": "445add1d49b348d453d1761b8de2cc714f1f636d711c53470be376bdc8f4862c",
+      "run": 53019093060
     }
   },
   "previewVersion": "233-r19",
@@ -142,7 +146,7 @@
     }
   },
   "build": [
-    "linux-riscv64-musl",
-    "android-x86_64"
+    "android-arm64",
+    "macos-arm64"
   ]
 }

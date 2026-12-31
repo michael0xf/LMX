@@ -224,6 +224,14 @@ NcNav:
                     State\localSlot := -1
             # Reserve the end of the query field before sizing its neighbours.
             available :int width - State\launcher
+            # A graphical window can exchange its axes. Keep the button
+            # beside Klava even when this page has no editable search.
+            turn :int 0
+            if: c.nc_app_graphics && available >= 11
+                turn := 3
+                if: available >= 30
+                    turn := 5
+                available -= turn
             button :int available / 10
             if: button < 2 && available >= 17
                 button := 2
@@ -245,6 +253,18 @@ NcNav:
             mask :int pane\capabilities(p)
             if: mask = 0
                 return: 0
+            # If the user widens the text or narrows the split, keep both
+            # orientation and Klava reachable. Remove whole optional controls
+            # before losing the query or clipping an arrow / search lens.
+            if: turn && available < 18
+                edge := 1
+                button := 2
+                findWidth := 3
+                mask := mask & 23
+                if: available < 15
+                    mask := mask & 21
+                if: available < 11
+                    mask := mask & 17
             if: (mask & 1) = 0
                 edge := 0
             if: (mask & 2) = 0
@@ -283,10 +303,13 @@ NcNav:
                     if: mask & bit
                         p\navMask := p\navMask | (1 << (action - 1))
                     if: action = 5
-                        n := query + State\launcher
+                        n := query + turn + State\launcher
                         queryWidth :int query
                         if: mask & 4
                             field\draw(p x y queryWidth mask caption)
+                        if: turn
+                            NcConsole\line\put(y (x + queryWidth) turn (c.NC_NAV + c.NC_NAV_TURN) "↻")
+                            queryWidth += turn
                         if: State\launcher
                             NcConsole\line\put(y (x + queryWidth) State\launcher c.NC_KEY_BUTTON "[Kbd]")
                             if: p = NcDesk.pane\current() && NcDesk\State\focus = 12
@@ -524,6 +547,9 @@ NcNav:
         route:
             if: k = 0 || k = 1201 || k < 0
                 return: k
+            if: k = c.NC_NAV_TAP + c.NC_NAV_TURN
+                c.nc_gui_orient(NcConsole\device\pixelsX() >= NcConsole\device\pixelsY())
+                return: 0
             if: c.nc_app_graphics = 0 && k = 1202
                 k := c.nc_nav_hit(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
             if: NcDesk\State\focus

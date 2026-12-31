@@ -370,6 +370,12 @@ NcState:
         return: int
         open:
             return: file\read(NcDirectory\location\base(p\folder) NcDirectory\row\name(p\folder p\focus))
+    snapshot:
+        data :@
+        return: int
+        write:
+            text :@KernelLmx (cast: (@KernelLmx) data)
+            return: c.nc_state_write(text\storage length(text))
     session:
         return: int
         load:
@@ -391,7 +397,7 @@ NcState:
                     if: model\capture(root)
                         text :@KernelLmx sys.toLmx(a root)
                         if: text != 0
-                            ok := c.nc_state_write(text\storage length(text))
+                            ok := NcActivity.task\run(a @(snapshot\write) text)
             Arena\arena\release(a)
             Store\arena := 0
             return: ok

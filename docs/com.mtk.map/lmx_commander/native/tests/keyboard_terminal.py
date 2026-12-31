@@ -112,6 +112,16 @@ def exercise(ui):
                   '⇪', 'Tab', 'Ins', '⇧', 'Ctrl', 'Alt', 'Fn', '␣', '↵',
                   'Fα', 'Fβ', 'Fγ', *(f'F{i}' for i in range(1, 10))):
         ui.key(label)
+    # Preserve physical positions on the math and symbol layouts.
+    ui.tap('US')
+    keys = {k: ui.key(k) for k in "1234567890-=eyxc[];',./\\`"}
+    ui.tap('ƒx')
+    assert all(ui.key(k) == pos for k, pos in keys.items()), ui.screen()
+    ui.tap('2nd')
+    assert all(ui.key(k) == keys[k] for k in '1234567890'), ui.screen()
+    ui.tap('#+=')
+    assert all(ui.key(k) == pos for k, pos in keys.items() if k not in 'eyxc'), ui.screen()
+    ui.tap('US')
     # The same reconnect action is available through SGR mouse reports.
     original = ui.key('Ctrl')
     ui.tap('⇄')
@@ -167,13 +177,19 @@ def exercise(ui):
     ui.key('R20')
     ui.tap('2nd')
     ui.key('asin')
-    # A 23-cell panel must preserve whole UTF-8 captions across wrapped rows.
+    # On a 23-cell panel the labels can shrink. The first key after
+    # Tab must still execute asin, then sin at the same coordinates.
     fcntl.ioctl(ui.master, termios.TIOCSWINSZ, struct.pack('HHHH', 24, 48, 0, 0))
-    ui.send(expect='asin')
-    for key in ('Fα', 'Fβ', 'Fγ', 'asin', 'acos', 'atan'):
+    ui.send(expect='Fα')
+    for key in ('Fα', 'Fβ', 'Fγ'):
         ui.key(key)
-    ui.tap('2ⁿ' if ui.contains('2ⁿ') else '2nd', 'sin')
-    assert ui.contains('sin('), ui.screen()
+    y = next(y for y, x, t in ui.cells if t.strip() in ('Tab', '↹'))
+    row = [x for j, x, t in ui.cells if j == y and x <= 23 and t.strip()]
+    assert len(row) == 13, ui.screen()
+    x = row[1]
+    tap = f'\x1b[<0;{x};{y}M\x1b[<0;{x};{y}m'
+    ui.send(tap, 'asin(')
+    ui.send(tap, 'asin(sin(')
     ui.send('\x1bk')
     assert not ui.contains('αΩ'), ui.screen()
     print('PASS terminal keyboard: Alt+K, SGR clicks, function keys, layouts, '

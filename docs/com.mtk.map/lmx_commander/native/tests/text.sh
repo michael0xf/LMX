@@ -10,7 +10,7 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+trap 'chmod 0700 "$work/run/through" 2>/dev/null || :; rm -rf "$work"' EXIT
 trap 'exit 1' HUP TERM INT
 mkdir -p "$work/src/modules" "$work/bin" "$work/run"
 cp "$port/operations.lm2" "$port/text.lm2" "$work/src/modules/"
@@ -31,8 +31,13 @@ printf '%s\n' 'TextCheck.tests\run()' > "$work/src/program.lm2"
     printf busy >rescue
     touch empty
     ln -s empty link
+    mkdir -p through/home
+    touch through/leaf through/home/file
+    ln -s through alias
+    chmod 0111 through
     printf x | dd of=sparse bs=1 seek=5368709119 2>/dev/null
     "$work/bin/lmx" || { rc=$?; echo "failed text check $rc" >&2; exit "$rc"; }
+    chmod 0700 through
     cmp expected unicode
     case $(uname -s) in
         Darwin) test "$(stat -f %Lp unicode)" = 640 ;;

@@ -32,6 +32,16 @@ TextCheck:
         run:
             if: c.access(".test-created-here" 0) != 0
                 return: 90
+            # A search-only ancestor is common under an app's private storage.
+            # Its child must remain readable, and a symlink is never an ancestor.
+            if: c.NC_DIR_TRAVERSE != c.O_RDONLY
+                if: TextCheck\fixture\open("through//home///file" 0) != 0
+                    return: 42
+                CmdText\view\close()
+            if: c.access("through" 4) != 0 && TextCheck\fixture\open("through/leaf" 0) = 0
+                return: 43
+            if: TextCheck\fixture\open("alias/home/file" 0) = 0
+                return: 44
             if: TextCheck\fixture\open("unicode" 0) != 0
                 return: 1
             trimmed :[6]char

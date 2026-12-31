@@ -10,7 +10,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT HUP TERM
 mkdir -p "$tmp/src/modules" "$tmp/product" "$tmp/home"
-cp "$here/sessions.lm2" "$here/../ports/vterm.lm2" "$here/tests/sessions_check.lm2" "$tmp/src/modules/"
+cp "$here/sessions.lm2" "$here/extra_activity.lm2" "$here/../ports/vterm.lm2" "$here/tests/sessions_check.lm2" "$tmp/src/modules/"
 cat "$here/ssh.lm2" >> "$tmp/src/modules/sessions.lm2"
 printf '%s\n' 'SessionCheck.start\run()' > "$tmp/program.lm2"
 "$tool" "$here/../../validation/native/recipe.lm2" "$tmp/src" "$tmp/program.lm2" "$tmp/product"

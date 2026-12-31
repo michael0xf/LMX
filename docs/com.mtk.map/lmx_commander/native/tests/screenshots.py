@@ -269,21 +269,29 @@ def keyboard():
                              ('fn', ['Á', 'Fn']), ('symbols', ['Fn', '#+=']), ('symbols-more', ['…'])]:
             press(ui, *labels)
             snapshot(ui, 'keyboard-' + name)
+        press(ui, 'ƒx', 'sin', 'rad', '3', '0', ')', ')', '↵')
+        snapshot(ui, 'keyboard-fx', 'sin(toRadians(30))')
+        press(ui, 'F2')
+        tap(ui, 'Y Confirm')
+        ui.wait('Saved', 6)
 
     # Open Klava on the right, then move it to the expanded file panel
     # on the left. Rotate with an unfinished command in the top row.
     with window() as ui:
         (ui.tmp / 'Left' / 'Пример сообщения с подтверждением доставки.lmx').write_text(REPLY)
-        keys(ui, 'layouts ru pt', 'Ctrl+R')
+        keys(ui, 'resize 760 480', 'layouts ru pt', 'Ctrl+R')
         select(ui, ui.tmp / 'Left', 'Notes.txt')
         keys(ui, 'Tab', 'Alt+K')
         press(ui, 'US', '⇄', 'e', 'c', 'h', 'o', '␣', '⇪', 'L', 'M', 'X', '⇪')
         for name in ('keyboard-wide-flip', 'keyboard-side-flip'):
             if name == 'keyboard-side-flip':
-                ui.event('portrait')
+                tap(ui, '↻')
+                # Fill the portrait display after the dummy desktop has
+                # constrained the rotated window to its monitor height.
+                keys(ui, 'portrait', 'inner 1 17')
             frame = ui.wait('> echo LMX', 5)
             assert frame.splitlines()[0] == '> echo LMX', frame
-            snapshot(ui, name, 'Notes.txt', '[−]')
+            snapshot(ui, name, 'Notes.txt', '[−]', '↻')
 
 
 def start(ui, command):

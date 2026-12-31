@@ -4995,6 +4995,10 @@ NcWindow:
             NcActivity.work\pulse()
             if: resume
                 NcState.session\save()
+            # Discard a queued image. Leave an already displayed raster
+            # alive until Paint has released any borrowed animation frames.
+            if: c.nc_busy_loading()
+                c.nc_image_end()
             NcActivity.work\pulse()
             c.nc_ssh_discard()
             NcPair.session\close()
@@ -5041,6 +5045,8 @@ NcWindow:
             c.free(State\filename)
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
+            while: c.nc_image_draining()
+                NcActivity.work\wait()
             NcActivity.work\finish()
             NcConsole\device\leave()
             return: 0

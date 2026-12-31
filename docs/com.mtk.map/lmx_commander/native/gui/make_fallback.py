@@ -14,7 +14,7 @@ from PIL import ImageFont
 # Only controls and built-in tool captions. Keep arrows and key labels in
 # the current foreground; pictograms retain the font's original colours.
 MONO = ("ÁƒΣΩαβγπ¼½¾±¶•…°×÷−√∛∑∏∫∞≈≠≡≤≥⊕"
-        "←↑→↓↔↕↩↵⇄⇧⇪⇳⌖⌫⎗⎘␣■▣▤▥▦▧▩▭▶◀●★♪♫⚿✎✓")
+        "←↑→↓↔↕↩↵↻⇄⇧⇪⇳⌖⌫⎗⎘␣■▣▤▥▦▧▩▭▶◀●★♪♫⚿✎✓")
 COLOUR = "⌛⌨🔍🔎📁📄🖥"
 FACES = ("NotoSansMono-Regular", "NotoSansSymbols-Regular",
          "NotoSansSymbols2-Regular", "NotoSansMath-Regular")

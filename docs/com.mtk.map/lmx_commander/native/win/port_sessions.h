@@ -11,7 +11,7 @@
 /* System boundary for the L2 session book and its single trusted connector.
    Keep all Win32 handles pointer-sized, including HPCON on 64-bit systems. */
 typedef struct {
-    HANDLE process, job, input, output, console;
+    HANDLE process, job, input, output, console, closing;
     const char *io_call;
     DWORD io_error;
 } NcWinProcess;
@@ -65,10 +65,21 @@ static DWORD WINAPI nc_release_console(void *h) {
     NC_KERNEL(NcPtyClose, "ClosePseudoConsole")(h);
     return 0;
 }
+/* On older Windows ClosePseudoConsole can wait for the final output.
+   Transfer only HPCON to the helper. The book owns its completion handle. */
+static int nc_win_close_console(NcWinProcess *p) {
+    if (!p->console) return 1;
+    p->closing = CreateThread(NULL, 0, nc_release_console, p->console, 0, NULL);
+    if (!p->closing) return 0;
+    p->console = NULL;
+    return 1;
+}
 static void nc_win_dispose(NcWinProcess *p) {
     nc_win_drop(&p->job); /* kill the entire subtree, not just cmd.exe */
     nc_win_drop(&p->input);
     nc_win_drop(&p->output);
+    nc_win_drop(&p->closing);
+    /* Also covers creation failure after both pipe ends are closed. */
     if (p->console) nc_release_console(p->console);
     p->console = NULL;
     nc_win_drop(&p->process);
@@ -360,15 +371,8 @@ static int nc_win_read(int slot, char *data, int count) {
         nc_win_drop(&p->job);
         nc_win_drop(&p->input);
     }
-    if (!p->job && p->console) {
-        /* On older Windows ClosePseudoConsole blocks until the last output
-           has been read. Transfer only HPCON to a helper and keep draining. */
-        HANDLE thread = CreateThread(NULL, 0, nc_release_console, p->console, 0, NULL);
-        if (thread) {
-            p->console = NULL;
-            CloseHandle(thread);
-        } else return nc_win_failure(p,"CreateThread",GetLastError());
-    }
+    if (!p->job && !nc_win_close_console(p))
+        return nc_win_failure(p,"CreateThread",GetLastError());
     if (!PeekNamedPipe(p->output, NULL, 0, NULL, &ready, NULL))
         return nc_win_failure(p,"PeekNamedPipe",GetLastError());
     if (!ready) return 0;
@@ -393,8 +397,18 @@ static int nc_win_wait(int slot, int cancel) {
     p = &nc_processes[slot];
     if (cancel) {
         nc_win_drop(&p->job);
+        if (cancel == 2) {
+            /* Commander polls with mode 0 after requesting all stops.
+               No more output is wanted on this path. */
+            nc_win_drop(&p->input);
+            nc_win_drop(&p->output);
+            nc_win_close_console(p);
+            return -1;
+        }
+        /* The connector and standalone terminal use one-shot cancellation. */
         WaitForSingleObject(p->process, 2000);
-    } else if (WaitForSingleObject(p->process, 0) == WAIT_TIMEOUT) return -1;
+    } else if (WaitForSingleObject(p->process, 0) == WAIT_TIMEOUT ||
+               (p->closing && WaitForSingleObject(p->closing, 0) == WAIT_TIMEOUT)) return -1;
     if (!GetExitCodeProcess(p->process, &status) || status > 0x7fffffffU) status = 255;
     nc_win_dispose(p);
     return (int)status;

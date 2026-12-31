@@ -19,7 +19,7 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,side_block,rows,engineering;
+    int x,y,w,h,r,n,side_block,rows,shift;
     double gap_x,gap_y,group_gap;
     NcFace face[83];
 } pad;
@@ -85,6 +85,7 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y) {
         pad.group_gap=2*unit+spare/expanded;
         pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
     }
+    pad.shift=nc_key_stagger(diameter,pad.gap_x,pad.gap_y);
     memcpy(view,request,sizeof view);
     return 1;
 }
@@ -96,7 +97,6 @@ static double nc_row_top(int line) {
     return line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.group_gap;
 }
 
-void nc_key_grid(int engineering) { pad.engineering=engineering; }
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
@@ -112,7 +112,6 @@ static double nc_main_slot(int row,int col) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
     }
-    if (pad.engineering) return col; /* vertical columns 7410, 852., 963±, operators */
     return col+((row&1)?0:0.5);
 }
 
@@ -137,7 +136,10 @@ void nc_keycap(int row,int col,int role,const char *label) {
     }
     double x=slot*d+(slot+0.5+side)*pad.gap_x;
     b->x=pad.x+pad.r+(int)(x+0.5);
-    b->y=pad.y+pad.r+(int)(y+0.5);
+    /* Empty calculator commands keep their physical slots. Only the
+       optional language key and the side block change the column order. */
+    int column=side?col%3:col-(row==0 && col>5 && !*nc_key_title(2));
+    b->y=pad.y+pad.r+(int)(y+0.5)+nc_key_offset(column,pad.shift);
     snprintf(b->label,sizeof b->label,"%s",label);
 }
 static int nc_key_hit(float x,float y) {

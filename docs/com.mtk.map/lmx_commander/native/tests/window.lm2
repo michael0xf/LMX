@@ -58,7 +58,8 @@ WindowCheck:
                 return: 15
             term :@KernelLmx MixaData\lookup\get(arena box "terminal" 0U)
             heights\outer := MixaData\style\height(arena page 0)
-            if: heights\outer != 16 || MixaData\style\height(arena box heights\outer) != 16 || field\same(arena term "line" "") = 0
+            font :@KernelLmx MixaData\lookup\get(arena page "font" 0U)
+            if: heights\outer != 20 || MixaData\style\height(arena box heights\outer) != 20 || field\same(arena term "line" "") = 0 || field\same(arena font "detailHeight" "10") = 0
                 return: 16
             return: 0
         sample:
@@ -86,7 +87,7 @@ WindowCheck:
             if: field\same(arena term "line" "echo Микс") = 0
                 return: 26
             # Exercise an explicit 20-unit host too. The nested 16-unit
-            # workspace must override it even when the default is also 16.
+            # workspace must override it independently of the host default.
             outer :int MixaData\style\height(arena page 20)
             heights\inner := MixaData\style\height(arena box outer)
             heights\console := MixaData\style\height(arena term heights\inner)
@@ -272,5 +273,5 @@ WindowCheck:
             if: rc = 0
                 rc := checks\navigation()
             if: rc = 0
-                c.puts("PASS: layout, nested workspace, find controls, default 16, inherited fonts 20/16/18, metrics, command line and navigation")
+                c.puts("PASS: layout, nested workspace, find controls, default 20, detail 10, inherited fonts 20/16/18, metrics, command line and navigation")
             return: rc

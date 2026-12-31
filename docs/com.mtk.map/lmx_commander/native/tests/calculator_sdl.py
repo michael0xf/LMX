@@ -19,17 +19,15 @@ def button(ui, row_label, caption):
 
 
 def engineering(ui):
-    # Read the actual SDL hit map. Every numeric column shares one x
-    # coordinate, even though the ordinary US layout has staggered rows.
+    # The engineering layer keeps the ordinary digit row even on a sheet.
     caps = {b.label: b for b in keycaps(ui)}
     for label in ('⇄', 'ƒx', 'US', 'Tab', 'Ins', '⇧', '↵', 'Vars', 'sin', 'cos', 'tan',
                   '√', 'π', 'ln', 'lg', 'rad', 'deg', 'exp', 'R2', 'R20'):
         assert label in caps, caps
     assert caps['ƒx'].row == 0
-    for column in ('7410', '852.', '963±', '/*-+'):
-        buttons = [caps[c] for c in column]
-        assert len({b.x for b in buttons}) == 1, buttons
-        assert [b.row for b in buttons] == [2, 3, 4, 5], buttons
+    digits = [caps[c] for c in '1234567890']
+    assert [(k.row, k.index) for k in digits] == [(2, i) for i in range(10)], digits
+    assert all(a.x < b.x for a, b in zip(digits, digits[1:])), digits
     return caps
 
 

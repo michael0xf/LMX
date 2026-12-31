@@ -8,8 +8,46 @@ static int nc_mm_from_dpi(int pixels,double dpi) {
     return (int)(pixels*25.4/dpi+0.5);
 }
 
+#if !defined(SDL_PLATFORM_ANDROID)
+/* A resizable host exchanges its client axes, constrained by the current
+   monitor. Remember the unscaled pair so a return trip does not shrink it. */
+int nc_gui_orient(int portrait) {
+    int w,h;
+    if (!SDL_GetWindowSize(ui.window,&w,&h) || w<1 || h<1) return 0;
+    if (SDL_GetWindowFlags(ui.window)&SDL_WINDOW_MAXIMIZED) SDL_RestoreWindow(ui.window);
+    int turnW=h,turnH=w;
+    int restore=w==ui.lastW && h==ui.lastH && (ui.backH>ui.backW)==portrait;
+    if (restore) {
+        turnW=ui.backW;
+        turnH=ui.backH;
+    } else if (w==h) turnW=3*w/4;
+    SDL_Rect bounds;
+    if (!restore && SDL_GetDisplayUsableBounds(SDL_GetDisplayForWindow(ui.window),&bounds)) {
+        if (turnW>bounds.w) { turnH=turnH*bounds.w/turnW; turnW=bounds.w; }
+        if (turnH>bounds.h) { turnW=turnW*bounds.h/turnH; turnH=bounds.h; }
+    }
+    if (!SDL_SetWindowSize(ui.window,turnW,turnH)) return 0;
+    ui.backW=w; ui.backH=h;
+    ui.lastW=turnW; ui.lastH=turnH;
+    return 1;
+}
+#endif
+
 #if defined(SDL_PLATFORM_ANDROID)
 #include <jni.h>
+int nc_gui_orient(int portrait) {
+    JNIEnv *env=(JNIEnv *)SDL_GetAndroidJNIEnv();
+    if (!env || (*env)->ExceptionCheck(env)) return 0;
+    jobject activity=(jobject)SDL_GetAndroidActivity();
+    jclass cls=activity?(*env)->GetObjectClass(env,activity):NULL;
+    jmethodID set=cls?(*env)->GetMethodID(env,cls,"lmxSetPortrait","(Z)V"):NULL;
+    if (set) (*env)->CallVoidMethod(env,activity,set,portrait?JNI_TRUE:JNI_FALSE);
+    int ok=set && !(*env)->ExceptionCheck(env);
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    if (cls) (*env)->DeleteLocalRef(env,cls);
+    if (activity) (*env)->DeleteLocalRef(env,activity);
+    return ok;
+}
 static float nc_android_xdpi(void) {
     JNIEnv *env=(JNIEnv *)SDL_GetAndroidJNIEnv();
     if (!env || (*env)->ExceptionCheck(env)) return 0;

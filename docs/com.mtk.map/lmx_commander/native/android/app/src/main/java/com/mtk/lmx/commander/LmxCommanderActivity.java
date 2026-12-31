@@ -42,6 +42,13 @@ public class LmxCommanderActivity extends SDLActivity {
     private static boolean startupPermissionsChecked;
     private boolean movingToHomeTask;
 
+    // The window port requests a fixed axis. No sensor listener or restart.
+    public void lmxSetPortrait(boolean portrait) {
+        runOnUiThread(() -> setRequestedOrientation(portrait
+                ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
+    }
+
     // SDL supplies the current window width in pixels, including in split screen.
     // The logical density is only an estimate when the panel reports invalid DPI.
     public float lmxHorizontalDpi() {

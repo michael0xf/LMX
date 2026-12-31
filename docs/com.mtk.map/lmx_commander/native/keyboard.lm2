@@ -269,23 +269,26 @@ NcKeyPanel:
         return: int
         show:
             shift :int NcKeyboard\State\shift
-            label :@char c.nc_eng_label(row col shift)
-            text :@char c.nc_eng_text(row col shift)
+            label :@char c.nc_eng_label(row col shift State\calculator)
+            text :@char c.nc_eng_text(row col shift State\calculator)
             role :int 48
             if: text[0] = 0
                 p :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
                 if: p = 0 || p\mode != 14 || NcStudio.sheet\active(p) = 0
                     return: 0
-                if: col = 1 && p\answer = 0
+                command :int c.nc_eng_command(row col)
+                if: command < 0
                     return: 0
-                if: col = 2 && c.nc_var_used(NcEval.storage\get(p)) = 0
+                if: command = 1 && p\answer = 0
                     return: 0
-                if: (col = 3 || col = 6) && CmdText.progress\size() = 0
+                if: command = 2 && c.nc_var_used(NcEval.storage\get(p)) = 0
+                    return: 0
+                if: (command = 3 || command = 6) && CmdText.progress\size() = 0
                     return: 0
                 if: hit
-                    return: 1760 + col
+                    return: 1760 + command
                 role := 6
-                if: (col = 4 && p\calcRound = 2) || (col = 5 && p\calcRound = 20)
+                if: (command = 4 && p\calcRound = 2) || (command = 5 && p\calcRound = 20)
                     role := 4
             if: hit
                 # Reuse the same UTF-8 queue as SDL text input and paste.
@@ -313,7 +316,7 @@ NcKeyPanel:
             shift :int NcKeyboard\State\shift
             layoutId :int NcKeyboard\State\layout
             if: layoutId = 5 && row >= 2 && row <= 5
-                button :@char c.nc_eng_label(row col shift)
+                button :@char c.nc_eng_label(row col shift State\calculator)
                 if: button[0] != 0
                     return: engineering\show(row col hit)
             symbols :int layoutId = 4
@@ -409,7 +412,11 @@ NcKeyPanel:
             if: ascii != 0
                 role := 48
                 if: index < 0 || symbols = 0
-                    if: layoutId = 4
+                    if: layoutId = 4 || layoutId = 5
+                        # Both overlays inherit US punctuation in place.
+                        # 2nd changes functions while keeping the ten digits.
+                        if: layoutId = 5 && row = 2 && col < 10
+                            shift := 0
                         c.nc_key_letter(0 ascii shift 0 text)
                     else:
                         c.nc_key_letter(layoutId ascii shift NcKeyboard\State\altgr text)
@@ -440,7 +447,6 @@ NcKeyPanel:
                 NcKeyboard\State\layout := c.nc_key_default()
             State\visible := 1
             c.nc_key_frame()
-            c.nc_key_grid(NcKeyboard\State\layout = 5)
             row :int 0
             while: row < 7
                 col :int 0

@@ -256,8 +256,9 @@ NcSessions:
         cancel :int
         return: int
         wait:
-            flags :int c.WNOHANG
             pid :int record\pid
+            if: pid <= 0
+                return: 255
             if: cancel
                 # The handshake completed after setsid. Stop both the
                 # session leader's group and a distinct foreground job.
@@ -265,11 +266,11 @@ NcSessions:
                 if: fg > 0 && fg != c.getpgrp() && fg != pid
                     c.kill(0 - fg c.SIGKILL)
                 c.kill(0 - pid c.SIGKILL)
-                flags := 0
+                return: -1
             status :int 0
-            result :int c.waitpid(pid @status flags)
+            result :int c.waitpid(pid @status c.WNOHANG)
             while: result < 0 && c.errno = c.EINTR
-                result := c.waitpid(pid @status flags)
+                result := c.waitpid(pid @status c.WNOHANG)
             if: result = 0
                 return: -1
             NcSessions\pipe\eof(record)
@@ -615,6 +616,37 @@ NcSessions:
                 table[slot] := table[slot + 1]
                 slot += 1
             table[slot] := record
+    # Keep the book installed until all of its children have been reaped.
+    # A null target closes the whole book. Send the stop only once, to
+    # everyone before polling anyone. Mode 2 is request-only on both ports
+    # (Windows also has a synchronous mode 1 for non-Commander callers).
+    shutdown:
+        target :@Job
+        drain:
+            request :int 2
+            while: 1
+                pending :int 0
+                slot :int NcSessions\Book\count
+                # Retiring a record shifts only slots already visited.
+                while: slot > 0
+                    slot -= 1
+                    record :@Job NcSessions\slots\at(slot)
+                    if: target != 0 && record != target
+                        continue
+                    status :int record\exitCode
+                    if: record\ssh != 0
+                        status := 0
+                    if: status < 0
+                        status := NcSessions\process\wait(record request)
+                    if: status < 0
+                        pending := 1
+                    else:
+                        NcSessions\retire\finish(slot status)
+                if: pending = 0
+                    return
+                if: request = 0
+                    NcActivity.work\wait()
+                request := 0
     input:
         id :int
         bytes :@char
@@ -681,19 +713,11 @@ NcSessions:
             record\closing := 3
             return: 1
         stop:
-            slot :int 0
-            while: slot < NcSessions\Book\count
-                record :@Job NcSessions\slots\at(slot)
-                if: record\id = id
-                    status :int record\exitCode
-                    if: record\ssh != 0
-                        status := 0
-                    if: status < 0
-                        status := NcSessions\process\wait(record 1)
-                    NcSessions\retire\finish(slot status)
-                    return: 0
-                slot += 1
-            return: -1
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0
+                return: -1
+            NcSessions\shutdown\drain(record)
+            return: 0
         eof:
             record :@Job NcSessions\slots\find(id)
             if: record = 0
@@ -824,9 +848,7 @@ NcSessions:
                 slot += 1
             return: modified
         close:
-            while: NcSessions\Book\count > 0
-                record :@Job NcSessions\slots\at(0)
-                NcSessions\job\stop(record\id)
+            NcSessions\shutdown\drain(0)
             history :@@char NcSessions\Book\history
             if: history != 0
                 i :int 0

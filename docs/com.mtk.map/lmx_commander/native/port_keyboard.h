@@ -2,7 +2,19 @@
 #define NC_PORT_KEYBOARD_H
 #include "port_engineering.h"
 int nc_key_text(const char *value,char *out);
-void nc_key_grid(int engineering);
+/* Use the ordinary gaps inside the keyboard, regardless of window
+   orientation. Spend a quarter of the extra vertical space on either
+   side of the row axis, up to a tenth of a key. Even after rounding,
+   opposing shifts fit in the gap between adjacent rows. */
+static inline int nc_key_stagger(int size,double gap_x,double gap_y) {
+    if (gap_y<=gap_x) return 0;
+    int shift=(int)((gap_y-gap_x)/4+0.5);
+    int limit=(size+5)/10;
+    return shift<limit?shift:limit;
+}
+static inline int nc_key_offset(int column,int shift) {
+    return (column&1)?shift:-shift;
+}
 /* Logical rows and columns are independent of pixels or terminal cells. */
 void nc_keyboard_active(int on);
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y);

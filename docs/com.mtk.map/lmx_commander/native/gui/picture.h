@@ -115,9 +115,8 @@ static void nc_begin_task(void) {
         strcpy(photo.message,"Cannot start decoder");
     }
 }
-static int nc_collect_picture(int quit) {
-    if (quit) nc_picture_close();
-    if (!photo.worker || (!quit && SDL_GetThreadState(photo.worker)!=SDL_THREAD_COMPLETE)) return 0;
+static int nc_collect_picture(void) {
+    if (!photo.worker || SDL_GetThreadState(photo.worker)!=SDL_THREAD_COMPLETE) return 0;
     int ok=0;
     SDL_WaitThread(photo.worker,&ok);
     photo.worker=NULL;
@@ -138,6 +137,12 @@ static int nc_collect_picture(int quit) {
     }
     nc_begin_task();
     return photo.active;
+}
+/* Shutdown drops the queued request first. Poll the same completion path
+   as the event loop without dispatching any more user input. */
+int nc_picture_draining(void) {
+    nc_collect_picture();
+    return nc_gui_loading();
 }
 /* Take ownership of a complete, bounded Mix attachment. No filename is
    opened here. The same worker and decoder handle F3 for both sources. */

@@ -124,6 +124,7 @@ sh "$N/tests/pty.sh" "$TOOL" "$COMMANDER" roots
 
 ```sh
 python3 -B "$N/tests/keyboard_sdl.py" "$GUI_COMMANDER"
+python3 -B "$N/tests/orientation_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/prompt_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/font_sdl.py" "$GUI_COMMANDER"
 python3 -B "$N/tests/sysinfo_sdl.py" "$GUI_COMMANDER"

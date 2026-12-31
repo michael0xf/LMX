@@ -28,7 +28,6 @@ void nc_keyboard_active(int on) {
     if (on) nc_key_invalidate();
 }
 static inline void nc_key_frame(void) {}
-void nc_key_grid(int engineering) { (void)engineering; }
 
 int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y) {
     (void)page;
@@ -101,55 +100,68 @@ static const char *nc_term_compact(const char *label) {
         if (!strcmp(label,short_names[i][0])) return short_names[i][1];
     return label;
 }
-static int nc_term_natural(const char *text) {
-    return *text?nc_term_measure(text):1;
+/* Reserve each physical slot once for all its layers. A hidden command,
+   a modifier or a longer translation cannot move the neighbouring keys. */
+static int nc_term_slot(int row,int col) {
+    static unsigned char sizes[7][13]={
+        {3,1,3,2,2,3,2,3,3,1,3}, /* Esc, ⇄, AI+, languages, ƒx, #+=, 2nd, ⌫, Del */
+        {2,2,2,2,2,2,2,2,2,2,2,2,1},
+        {0},
+        {3}, /* Tab */
+        {[11]=3}, /* Ins */
+        {0},
+        {4,3,3,3,1,2,3,3,1} /* Ctrl, Alt and navigation with Fn */
+    };
+    if (!sizes[row][col]) {
+        int widest=1;
+        for (int sheet=0;sheet<2;sheet++) for (int level=0;level<2;level++) {
+            int n=nc_term_measure(nc_eng_label(row,col,level,sheet));
+            if (n>widest) widest=n;
+        }
+        sizes[row][col]=(unsigned char)widest;
+    }
+    return sizes[row][col];
 }
-/* Keep complete captions when possible. A wrapped group keeps its logical
-   row and column, so its second line still uses the same key dispatch. */
-static void nc_term_row(int row,int first,int end,int room,int y) {
+static void nc_term_row(int row,int n,int room,int y,int gap_y) {
     NcTermKey *keys=nc_pad.keys[row];
-    const char *labels[13];
-    int n=end-first,required=0;
-    for (int i=first;i<end;i++) {
-        labels[i]=keys[i].label;
-        keys[i].w=nc_term_natural(labels[i]);
+    int required=0;
+    for (int i=0;i<n;i++) {
+        keys[i].w=nc_term_slot(row,i);
         required+=keys[i].w;
     }
-    if (required>room) for (int i=first;i<end;i++) {
-        if (row==1) {
-            /* Preserve Fα, Fβ and Fγ before shortening other F captions. */
-            if (i<9 || (i<12 && room<16)) ++labels[i];
-        } else labels[i]=nc_term_compact(labels[i]);
-        required-=keys[i].w;
-        keys[i].w=nc_term_natural(labels[i]);
-        required+=keys[i].w;
-    }
+    /* Narrow panels shorten the widest slots first, from left to right
+       on ties. The same column boundaries apply to every layer. */
     while (required>room) {
-        int widest=first;
-        for (int i=first+1;i<end;i++) if (keys[i].w>keys[widest].w) widest=i;
-        if (keys[widest].w<=1) break;
+        int widest=0;
+        for (int i=1;i<n;i++) if (keys[i].w>keys[widest].w) widest=i;
         --keys[widest].w;
         --required;
     }
     int gap=room-required>=n-1;
+    /* Two columns approximate one line of height. */
+    int shift=nc_key_stagger(1+gap_y,0.5*gap,gap_y);
     int spare=room-required-gap*(n-1),x=nc_pad.x;
-    for (int i=first;i<end;i++) {
+    for (int i=0;i<n;i++) {
         NcTermKey *key=&keys[i];
-        key->x=x; key->y=y;
-        key->w+=(i-first+1)*spare/n-(i-first)*spare/n;
+        int column=i-(row==0 && i>5 && !keys[5].role);
+        key->x=x;
+        key->y=y+nc_key_offset(column,shift);
+        key->w+=(i+1)*spare/n-i*spare/n;
         if (key->role) {
+            const char *label=key->label;
+            if (nc_term_measure(label)>key->w)
+                label=row==1 && i<12?label+1:nc_term_compact(label);
             if (!gap && key->role!=4) key->role=(i&1)?32:30;
-            nc_term_key_draw(key,labels[i],key->w);
+            nc_term_key_draw(key,label,key->w);
         }
         x+=key->w+gap;
     }
 }
 static inline void nc_key_commit(int table,int editing) {
     static const int count[]={11,13,12,13,12,13,9};
-    static const int priority[]={1,3,4,0,5,2,6};
     nc_pad.table=table;
     nc_pad.editor=editing;
-    int side=nc_pad.h==6,rows=7-side,cut[7]={0};
+    int side=nc_pad.h==6,rows=7-side;
     int width=nc_pad.w-(side?10:0);
     /* In a shallow stacked panel, group F1..Fγ at the right. Caps sits
        between Fβ and Fγ. Leave the top corner for the panel expand button. */
@@ -160,24 +172,13 @@ static inline void nc_key_commit(int table,int editing) {
         key->w=2;
         nc_term_key_draw(key,key->label,2);
     }
-    for (int j=0;j<7 && rows<nc_pad.h;j++) {
-        int r=priority[j],need=0,n=count[r];
-        NcTermKey *keys=nc_pad.keys[r];
-        for (int i=0;i<n;i++) need+=nc_term_natural(keys[i].label);
-        if (need<=width) continue;
-        int left=0;
-        while (2*left<need && cut[r]<n-1) left+=nc_term_natural(keys[cut[r]++].label);
-        if (r==1) cut[r]=6;
-        ++rows;
-    }
+    int gap_y=(nc_pad.h-rows)/(rows+1);
     int line=0;
     for (int r=0;r<7;r++) {
         if (side && r==1) continue;
-        for (int part=0;part<=!!cut[r];part++) {
-            int y=nc_pad.y+line+((nc_pad.h-rows)*(line+1))/(rows+1);
-            nc_term_row(r,part?cut[r]:0,!part && cut[r]?cut[r]:count[r],width,y);
-            ++line;
-        }
+        int y=nc_pad.y+line+((nc_pad.h-rows)*(line+1))/(rows+1);
+        nc_term_row(r,count[r],width,y,gap_y);
+        ++line;
     }
     nc_pad.visible=1;
 }

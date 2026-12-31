@@ -12,6 +12,7 @@
 #define NC_NAV_SELECTED 8
 #define NC_NAV_TOP 90
 #define NC_NAV_TAP 1540
+#define NC_NAV_TURN 9
 static inline int nc_nav_field(int role) {
     return role==NC_NAV+5 || role==NC_NAV_HINT || role==NC_NAV_MISS ||
            role==NC_NAV_OFF+5 || role==NC_NAV_FOCUS;
@@ -146,6 +147,7 @@ static inline void nc_nav_lift(int x,int y,int w,int rows,int height,int active,
 #define nc_nav_paint() nc_paint_active()
 #define nc_nav_picture() nc_picture_active()
 #else
+#define nc_gui_orient(portrait) 0
 #define nc_nav_panels(shown) ((void)(shown))
 #define nc_nav_paint() 0
 #define nc_nav_picture() 0

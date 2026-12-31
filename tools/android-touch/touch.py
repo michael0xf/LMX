@@ -63,7 +63,7 @@ def screen():
     return w, h, frame[start:]
 
 
-def keyboard_keys(w, h, pixels):
+def keyboard_disks(w, h, pixels):
     """Find ⇄, Q and the bottom controls in either layout from key_faces.h."""
     # The ordinary cyan keys have green 170. Allow for colour conversion.
     mask = pixels[1::4].translate(bytes(int(155 <= g <= 185) for g in range(256)))
@@ -73,34 +73,59 @@ def keyboard_keys(w, h, pixels):
         # At the very top of each disk there is one isolated pixel. Verify
         # bottom, left and right edges too, so text doesn't look like a key.
         tips = [m.start() + 1 for m in re.finditer(b"\0\1\0", line)]
-        if len(tips) < 7:
+        if len(tips) < 3:
             continue
         for r in range(6, min(w // 24 + 1, (h - top + 1) // 2)):
             mid = rows[top + r]
             bottom = rows[top + 2 * r]
             centres = [x for x in tips if r <= x < w - r
                        and bottom[x-1:x+2] == b"\0\1\0"
-                       and mid[x-r:x-r+2] == mid[x+r-1:x+r+1] == b"\1\1"
+                       and mid[x-r] and mid[x+r]
                        and not mid[x-r-1:x-r].count(1) and not mid[x+r+1:x+r+2].count(1)]
-            if len(centres) >= 7:
+            if len(centres) >= 3:
                 bands.setdefault(r, []).append((top + r, centres))
-    layouts = [(r, lines) for r, lines in bands.items() if len(lines) in (6, 7)]
+    # Alternate keys can have different centre heights. Two tips in the
+    # same row are less than one radius apart vertically, whereas different
+    # rows are separated by a full diameter. Keep each measured y for taps.
+    layouts = []
+    for r, scans in bands.items():
+        groups = []
+        for y, centres in scans:
+            if not groups or y - groups[-1][0][1] >= r:
+                groups.append([])
+            groups[-1].extend((x, y) for x in centres)
+        lines = [sorted(group) for group in groups if len(group) >= 7]
+        if len(lines) in (6, 7):
+            layouts.append((r, lines))
     if len(layouts) != 1:
         return None
-    radius, lines = layouts[0]
-    y, top = lines[0]
-    # F keys are either in a side block or a separate row above the numbers.
-    qy, letters = lines[-4]
-    if len(letters) < 12 or abs(top[0] - letters[0]) > 1:
+    return layouts[0]
+
+
+def keyboard_keys(w, h, pixels, record=None):
+    grid = keyboard_disks(w, h, pixels)
+    if not grid:
         return None
+    radius, lines = grid
+    # F keys are either in a side block or a separate row above the numbers.
+    top, letters, bottom = lines[0], lines[-4], lines[-1]
+    if len(letters) < 12 or abs(top[0][0] - letters[0][0]) > 1:
+        return None
+    # A lit dead key near the end of the row can also be yellow.
+    odd, even = letters[0][1], letters[1][1]
+    if even < odd or any(y != (odd, even)[i % 2] for i, (_, y) in enumerate(letters[:8])):
+        return None
+    if record:
+        axis = (even + odd) // 2
+        record(f"Keyboard {w}x{h} diameter {2*radius+1}px, measured offsets "
+               f"odd {odd-axis:+d}px even {even-axis:+d}px")
     # Ctrl starts the final row, halfway between Tab and Q horizontally.
     # A latched (yellow) modifier is deliberately absent from the cyan mask.
-    cy, bottom = lines[-1]
     controls = {}
-    if len(bottom) == 9 and abs(2 * bottom[0] - letters[0] - letters[1]) <= 2:
+    if len(bottom) == 9 and abs(2 * bottom[0][0] - letters[0][0] - letters[1][0]) <= 2:
         for name, slot in (("Ctrl", 0), ("Left", 2), ("Right", 3), ("Fn", 5)):
-            controls[name] = (bottom[slot], cy, radius)
-    return (top[1], y), (letters[1], qy), controls
+            controls[name] = (*bottom[slot], radius)
+    return top[1], letters[1], controls
 
 
 def button_colour(frame, button):
@@ -186,6 +211,93 @@ def hold_and_modifiers(folder, record, check_alive):
             changed = [a != b for a, b in zip(plain, arrow_labels(frame, controls))]
             if changed != [expected == "Fn"] * 2:
                 record(f"::warning::{label}: unexpected arrow label changes {changed}")
+
+
+def turn_button(w, h, pixels):
+    """Locate the group ↻, Klava, search down, half page, next page.
+    Read the cyan, rounded button edges; the font and safe area can change."""
+    green = pixels[1::4].translate(bytes(int(154 <= g <= 186) for g in range(256)))
+    candidates = []
+    for y in range(h-8):
+        row = green[y*w:(y+1)*w]
+        edges = [(m.start(), m.end()) for m in re.finditer(b"\1{6,}", row)]
+        for i in range(4, len(edges)):
+            group = edges[i-4:i+1]
+            if any(b[0] - a[1] != 4 for a, b in zip(group, group[1:])):
+                continue
+            if any(not green[(y+3)*w+left-1] or not green[(y+3)*w+right]
+                   for left, right in group):
+                continue
+            left, right = group[0]
+            # Body edges continue for the entire height except rounded tips.
+            bottom = y+3
+            while bottom < h and green[bottom*w+left-1]:
+                bottom += 1
+            if bottom-y > 8:
+                candidates.append((y, group[-1][1], (left+right)//2, (y+bottom)//2))
+    if not candidates:
+        raise RuntimeError(f"No manual rotation control on {w}x{h}")
+    return max(candidates)[2:]
+
+
+def check_rotation(folder, record, check_alive):
+    for label, portrait in (("06-landscape", False), ("06-portrait", True)):
+        x, y = turn_button(*screen())
+        record(f"{label} tap ↻ at {x} {y}")
+        shell("input", "touchscreen", "tap", str(x), str(y))
+        for _ in range(20):
+            time.sleep(0.4)
+            w, h, _pixels = screen()
+            if (h > w) == portrait and w != h:
+                break
+        else:
+            raise RuntimeError(f"{label} failed, display stayed {w}x{h}")
+        time.sleep(1)
+        check_alive()
+        w, h = snapshot(folder, label)
+        if (h > w) != portrait or w == h:
+            raise RuntimeError(f"{label} did not hold")
+        record(f"{label} same process {w}x{h}")
+
+
+def check_engineering(folder, record, check_alive):
+    """Compare the ten digit keycaps before and after picking ƒx."""
+    before = screen()
+    grid = keyboard_disks(*before)
+    if not grid:
+        raise RuntimeError("Cannot locate the digit row before ƒx")
+    radius, rows = grid
+    # The current language key is highlighted, to the left of ƒx.
+    # Count back from Del, Backspace, AltGr and the symbol selector.
+    # F1–F3 can continue the row at the right of Del. Restrict the
+    # search to the twelve ordinary columns and half a key at either end.
+    band = rows[-5]
+    if len(band) < 12:
+        raise RuntimeError("Missing original digit keycaps")
+    right = band[11][0] + band[1][0] - band[0][0]
+    x, y = [key for key in rows[0] if key[0] < right][-5]
+    numbers = band[:10]
+    record(f"20-engineering tap ƒx at {x} {y}")
+    shell("input", "touchscreen", "tap", str(x), str(y))
+    time.sleep(0.9)
+    check_alive()
+    snapshot(folder, "20-engineering")
+    after = screen()
+    grid = keyboard_disks(*after)
+    if not grid or grid[0] != radius or grid[1][-5][:10] != numbers:
+        raise RuntimeError("The upper digit row moved in ƒx")
+    if button_colour(after, (x, y, radius)) != "yellow":
+        raise RuntimeError("ƒx did not activate")
+
+    def face(frame, cx, cy):
+        w, h, pixels = frame
+        half = radius // 2
+        return [pixels[(row*w+cx-half)*4:(row*w+cx+half+1)*4]
+                for row in range(cy-half, cy+half+1)]
+
+    if any(face(before, *pos) != face(after, *pos) for pos in numbers):
+        raise RuntimeError("The digit labels changed in ƒx")
+    record("20-engineering 1–0 stayed on the same keys")
 
 
 def panel():
@@ -282,6 +394,7 @@ def exercise(folder, package, activity):
         shell("input", "text", "abc")
         time.sleep(0.5)
         snapshot(folder, "06-prompt")
+        check_rotation(folder, record, check_alive)
         shell("input", "keycombination", "KEYCODE_ALT_LEFT", "KEYCODE_K")
         time.sleep(0.6)
         snapshot(folder, "07-keyboard")
@@ -289,7 +402,7 @@ def exercise(folder, package, activity):
         # Re-measure after every tap. Reconnecting changes pane size and can
         # move the function keys from the side block to their own row.
         for label, key in (("08-reconnect", 0), ("09-letter", 1), ("10-return", 0)):
-            keys = keyboard_keys(*screen())
+            keys = keyboard_keys(*screen(), record=record)
             if not keys:
                 record(f"::warning::{label}: keyboard disks not recognized, stopping taps")
                 snapshot(folder, label + "-unrecognized")
@@ -302,6 +415,7 @@ def exercise(folder, package, activity):
             check_alive()
         else:
             hold_and_modifiers(folder, record, check_alive)
+            check_engineering(folder, record, check_alive)
 
 
 def main():

@@ -88,10 +88,25 @@ def check_grid(ui, extra, side_block=False):
     d = 2*r + 1
     assert all(k.radius == r and x+r <= k.x < x+width-r and
                y+r <= k.y < y+height-r for k in caps)
+    # Both sides of the keyboard must have disjoint clickable disks.
+    assert all((a.x-b.x)**2 + (a.y-b.y)**2 >= d*d
+               for j, a in enumerate(caps) for b in caps[:j])
+    # Recover each row's axis from its first two visible keys and check
+    # the original spacing rules there. The side block has three keys per row.
+    rise = (rows[3][1].y - rows[3][0].y) // 2
+    for i, row in enumerate(rows):
+        for j, button in enumerate(row):
+            column = j % 3 if side_block and i == 1 else j
+            row[j] = button._replace(y=button.y + (-rise if column % 2 else rise))
     main = [row for i, row in enumerate(rows) if not side_block or i != 1]
     header = main[0]
     columns = 16.5 if side_block else 13
     gap = (width - columns*d) / (17.5 if side_block else 13)
+    free = height - len(main)*d
+    # Only single gaps count. Ignore the extra space between groups.
+    single = free/10 if side_block else free//12 + (free % 4)/4
+    expected = min((d+5)//10, int(max(0, single-gap)/4 + 0.5))
+    assert rise == expected, (d, gap, single, rise, expected)
     step = d + gap
     assert abs(main[1][1].x - main[1][0].x - step) <= 1.01
     assert abs(rows[3][0].x - r - x - gap/2) <= 0.51
@@ -120,7 +135,6 @@ def check_grid(ui, extra, side_block=False):
 
     # Check the visible gaps between disks, including both outside edges.
     tops = [row[0].y - r for row in main]
-    free = height - len(main)*d
     gaps = [tops[0] - y] + [b - a - d for a, b in zip(tops, tops[1:])]
     gaps.append(y + height - tops[-1] - d)
     # The number row has the same pitch to QWERTY as QWERTY to ASDF.
@@ -165,7 +179,7 @@ def check_circles(ui):
         caps = check_grid(ui, extra)
     a, s = key(ui, 'a'), key(ui, 's')
     assert a.radius > 3 and all(cap.radius == a.radius for cap in caps)
-    assert s.y == a.y and s.x > a.x
+    assert s.y >= a.y and s.x > a.x
     assert key(ui, 'Á').row == 0
     space = key(ui, '␣')
     gap = ((a.x + s.x) // 2, a.y)
@@ -432,7 +446,7 @@ def layouts(ui):
     tap(ui, 'F3 Expand')
     ui.wait('[−]', 5)
     wide = check_grid(ui, 2, side_block=True)
-    block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
+    block = sorted((k for k in wide if k.row == 2), key=lambda k: k.x)
     check_editor_bar(ui)
     assert keycaps(ui) == wide
     press(ui, 'a', '←', 'Del')
@@ -444,7 +458,7 @@ def layouts(ui):
     ui.wait('a1234567890-=хвост', 5)
     # The number row retains its shifted symbols and AltGr bindings.
     press(ui, '⇧')
-    shifted = sorted((k for k in keycaps(ui) if k.row == 2), key=lambda k: (k.y, k.x))
+    shifted = sorted((k for k in keycaps(ui) if k.row == 2), key=lambda k: k.x)
     assert ''.join(k.label for k in shifted) == '!@#$%^&*()_+'
     assert [(k.x, k.y) for k in shifted] == [(k.x, k.y) for k in block]
     press(ui, '!', 'RU', 'Á')
@@ -669,7 +683,83 @@ def exercise(exe, chat, keyboard=None):
             ui.close()
 
 
+def engineering_digits(ui):
+    # All slots stay put, including those whose caption changes. Tap
+    # the original US hit map after switching to the engineering layer.
+    def positions():
+        caps = keycaps(ui)
+        assert [(k.row, k.index, k.x, k.y, k.radius) for k in caps] == geometry
+        return {k.label: k for k in caps}
+
+    geometry = [(k.row, k.index, k.x, k.y, k.radius) for k in keycaps(ui)]
+    original = positions()
+    press(ui, 'ƒx')
+    math = positions()
+    assert set("1234567890-=eyxc[];',./\\`") <= math.keys()
+    for label in math.keys() & original.keys():
+        assert math[label] == original[label], (math[label], original[label])
+    press(ui, '#+=')
+    signs = positions()
+    for label in signs.keys() & original.keys():
+        assert signs[label] == original[label], (signs[label], original[label])
+    for label in '%*()':
+        assert signs[label] == math[label]
+    press(ui, 'ƒx', '2nd')
+    key(ui, 'asin')
+    alternate = positions()
+    expected = '1234567890'
+    for digit in expected:
+        assert alternate[digit] == original[digit]
+        button = original[digit]
+        ui.event(f'pixel {button.x} {button.y}')
+    assert ui.frame().splitlines()[0] == '> ' + expected, ui.frame()
+    press(ui, 'US')
+    assert positions() == original
+
+
+def key_stagger(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for side in ('Left', 'Right'):
+            (root / side).mkdir()
+        ui = Sdl(str(exe), root)
+        try:
+            ui.wait('Panel', 8)
+            tap(ui, '[+]')
+            ui.event('layouts us gr')  # No extra language key in the header
+            ui.event('Alt+K')
+            press(ui, 'US')
+            shifts = []
+            # Stretch just the keyboard in a square window. Then give
+            # it a shallow slot in a tall window and expand it again.
+            for command in ('resize 480 480', 'inner 1 4', 'inner 1 reset',
+                            'resize 480 640', 'resize 480 740', 'resize 480 1080',
+                            'inner 1 42', 'inner 1 reset'):
+                ui.event(command)
+                a, s = key(ui, 'a'), key(ui, 's')
+                shifts.append(s.y - a.y)
+                check_grid(ui, 1, side_block=key(ui, 'F1').x > key(ui, 'Del').x)
+            assert shifts[0] == shifts[2] == shifts[3] == shifts[6] == 0, shifts
+            assert 0 < shifts[1] == shifts[4] < shifts[5] == shifts[7], shifts
+            # The new outer tips used to miss. The first pixel beyond
+            # the opposite edge used to hit. Test both directions.
+            for button, direction in ((a, -1), (s, 1)):
+                ui.event(f'pixel {button.x} {button.y - direction*(button.radius + 1)}')
+            assert ui.frame().splitlines()[0] == '>'
+            for button, direction in ((a, -1), (s, 1)):
+                ui.event(f'pixel {button.x} {button.y + direction*button.radius}')
+            assert ui.frame().splitlines()[0] == '> as'
+            press(ui, '⌫', '⌫')
+            engineering_digits(ui)
+            ui.event('resize 720 480')
+            assert key(ui, 'a').y == key(ui, 's').y
+        finally:
+            ui.close()
+    print(f'PASS SDL alternating key offsets, hit boundaries, ƒx digits and resize, separations {shifts}')
+
+
 def run(exe):
+    key_stagger(exe)
     with endpoint(stream=True) as keyboard, endpoint(stream=False) as chat:
         exercise(exe, chat, keyboard)
         assert not chat.requests, chat.requests

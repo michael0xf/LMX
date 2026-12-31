@@ -24,6 +24,7 @@ typedef struct {
     SDL_Surface *canvas,*window_surface;
     void *font;
     int requested,initial,height,details,cw,ch,px,py,cols,rows,logicalW,logicalH;
+    int backW,backH,lastW,lastH;
     const NcFrame *frame;
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
@@ -208,7 +209,8 @@ static void nc_damage_close(void);
 void nc_gui_close(void) {
     nc_math_close();
     nc_paint_end();
-    nc_collect_picture(1);
+    SDL_assert(!nc_gui_loading());
+    nc_picture_close();
     nc_icons_close();
     nc_damage_close();
     if (ui.window) SDL_StopTextInput(ui.window);
@@ -245,6 +247,11 @@ int nc_gui_open(int height) {
        Finger events are translated below; do not also synthesize a second mouse. */
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS,"0");
     nc_block_screen_keyboard();
+#ifdef SDL_PLATFORM_ANDROID
+    /* SDL also chooses an orientation on window creation. A fixed hint
+       keeps the manifest's initial axis even with auto-rotate enabled. */
+    SDL_SetHintWithPriority(SDL_HINT_ORIENTATIONS,"Portrait",SDL_HINT_OVERRIDE);
+#endif
 #ifdef LMX_BUNDLED_MUSL
     /* Use the supplied X11 software path on desktops with XWayland.
        An explicit driver always wins, including the SDL test driver. */
@@ -1046,7 +1053,7 @@ static SDL_Cursor *nc_hover_cursor(int x,int y) {
         if (p->role==NC_NAV_TOP && y+1<f->rows) p+=f->cols;
         if (nc_nav_field(p->role) && p->role!=NC_NAV_OFF+5) return ui.ibeam;
         if (p->pill || p->trail || p->role==NC_KEY_BUTTON ||
-            (p->role>NC_NAV && p->role<=NC_NAV+8)) return ui.pointer;
+            (p->role>NC_NAV && p->role<=NC_NAV+NC_NAV_TURN)) return ui.pointer;
     }
     return SDL_GetDefaultCursor();
 }
@@ -1145,7 +1152,7 @@ int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
 }
 int nc_gui_event(int wait,char *out,int *x,int *y) {
     ui.contact=0;
-    if (nc_collect_picture(0)) return 1201;
+    if (nc_collect_picture()) return 1201;
     if (nc_paint_tick(&wait)) return 1205;
     int next=nc_next_text(out);
     if (next) return next;

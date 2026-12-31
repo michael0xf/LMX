@@ -41,6 +41,30 @@ static int expect(int slot, const char *token, int status) {
     nc_win_wait(slot, 1);
     return 0;
 }
+static int cancel_book(const char *root, int tty) {
+    int slots[3], i;
+    DWORD start;
+    for (i = 0; i < 3; ++i) {
+        int slot = nc_win_spawn(root, "cmd.exe /d /s /c \"set /p X=\"", tty, 24, 80);
+        if (slot <= 0) return 0;
+        slots[i] = slot;
+    }
+    for (i = 0; i < 3; ++i) {
+        NcWinProcess *p = &nc_processes[slots[i]];
+        if (nc_win_wait(slots[i], 2) != -1 || !p->process || p->job ||
+            p->input || p->output || p->console) return 0;
+    }
+    start = GetTickCount();
+    for (i = 0; i < 3; ++i) {
+        NcWinProcess *p = &nc_processes[slots[i]];
+        while (nc_win_wait(slots[i], 0) < 0) {
+            if (GetTickCount() - start > 10000) return 0;
+            Sleep(5);
+        }
+        if (p->process || p->closing) return 0;
+    }
+    return 1;
+}
 int main(void) {
     char root[] = "/C:/", path[4096];
     WCHAR exe[1024], absolute[1025];
@@ -83,6 +107,8 @@ int main(void) {
         if (!expect(slot, i ? "tree-ready" : "mix-ready", 0)) return 9;
     }
     puts("Private Mix and tree endpoints, stderr separation OK");
+    if (!cancel_book(root, 0)) return 13;
+    puts("Batched pipe cancellation and reaping OK");
     if (!nc_conpty_available()) {
         puts("SKIP ConPTY unavailable");
         return 0;
@@ -92,6 +118,7 @@ int main(void) {
         nc_win_write(slot, "continue\r", 9) != 9 || !expect(slot, "NCPTYOK", 0)) return 10;
     slot = nc_win_spawn(root, "cmd.exe /d /s /c \"set /p X=\"", 1, 24, 80);
     if (slot < 1 || nc_win_wait(slot, 0) >= 0 || nc_win_wait(slot, 1) < 0) return 11;
+    if (!cancel_book(root, 1)) return 14;
     puts("ConPTY input, output, resize, cancel OK");
     return 0;
 }

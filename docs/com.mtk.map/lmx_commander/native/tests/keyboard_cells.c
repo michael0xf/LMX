@@ -23,7 +23,13 @@ static void exercise(int width,int height,int slot) {
     assert(nc_pad.h==rows && nc_pad.y==2+height-rows);
     assert(slot ? h==height : h>=2 && h+rows+1==height);
     for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
-        const char *label=nc_eng_label(r,c,1);
+        const char *label=nc_eng_label(r,c,1,1);
+        char digit[2]={0};
+        if (r==2 && c<10) {
+            assert(!*label);
+            digit[0]="1234567890"[c];
+            label=digit;
+        }
         if (r==0) label=top[c];
         else if (r==1) label=fn[c];
         else if (r==6) label=bottom[c];
@@ -48,8 +54,34 @@ static void exercise(int width,int height,int slot) {
         }
         assert(len && text[strspn(text," ")]!=0);
         if (r==1 && c>=9 && c<12 && width>=16) assert(strstr(text,fn[c]));
+        if (r==2 && c<10) assert(strchr(text,"1234567890"[c]));
         const char *p=text;
         while (*p) assert(nc_map_step(&p)!=0xfffd);
+    }
+    if (height>=100 && width>=64) {
+        NcTermKey *row=nc_pad.keys[3];
+        int shift=row[1].y-row[0].y;
+        assert(shift==2);
+        for (int c=0;c<count[3];c++)
+            assert(row[c].y==row[0].y+(c%2)*shift);
+    }
+    /* Substitute single-letter captions everywhere and leave some of
+       the sheet commands vacant. Neither may move any other slot. */
+    NcTermKey previous[7][13];
+    memcpy(previous,nc_pad.keys,sizeof previous);
+    x=1; y=2; w=width; h=height;
+    nc_frame_begin(w+4,h+5,0);
+    assert(nc_keyboard_begin(0,&x,&y,&w,&h,slot?y+height-rows:0));
+    for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
+        if (nc_eng_command(r,c)>=0) continue;
+        nc_keycap(r,c,48,r==1?fn[c]:"x");
+    }
+    nc_key_commit(0,0);
+    for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
+        NcTermKey *saved=&previous[r][c],*current=&nc_pad.keys[r][c];
+        assert(current->x==saved->x && current->y==saved->y && current->w==saved->w);
+        int hit=nc_terminal_key_hit(current->x,current->y);
+        assert(hit==(current->role?1600+r*16+c:0));
     }
     nc_keyboard_active(0);
     assert(nc_terminal_key_hit(1,2)==1202);
@@ -65,7 +97,11 @@ int main(void) {
         for (int height=9;height<=24;height++)
             for (int slot=0;slot<2;slot++)
                 exercise(width,height,slot);
+    for (int slot=0;slot<2;slot++) {
+        exercise(64,100,slot);
+        exercise(16,100,slot); /* Tall and narrow, with compact captions. */
+    }
     nc_frame_close();
-    puts("PASS 2560 terminal keyboard geometries, UTF-8 labels and matching hit regions.");
+    puts("PASS 2564 terminal keyboard geometries, UTF-8 labels and matching hit regions.");
     return 0;
 }

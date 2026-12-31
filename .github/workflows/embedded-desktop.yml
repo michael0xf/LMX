@@ -19,17 +19,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON((github.event_name == 'push' || inputs.architecture == 'x86_64') && '["x86_64"]' || inputs.architecture != 'both' && '["arm64"]' || '["arm64","x86_64"]') }}
-        # Exercise the missing Intel Full package on changes to the build.
-        product: ${{ fromJSON(github.event_name == 'push' && '["commander"]' || '["libraries","commander"]') }}
+        arch: ${{ fromJSON(github.event_name == 'push' && '["x86_64","arm64"]' || inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'both' && '["arm64","x86_64"]' || '["arm64"]') }}
+        product: [commander, libraries]
     runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 100
     defaults:
       run:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 233-abi1-r4
+      LMX_VERSION: 233-abi1-r5
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -115,7 +114,7 @@ jobs:
       - name: Build and check the native Commander package
         if: matrix.product == 'commander'
         env:
-          LMX_VERSION: 233-r16
+          LMX_VERSION: 233-r17
           RELEASE_TARGET: mac
           LMX_KIT_WINDOW: "1"
           LMX_DB_CLIENTS: "1"
@@ -142,7 +141,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: matrix.product == 'commander'
         with:
-          name: LMX-233-r16-macos-${{ env.MAC_ARCH }}
+          name: LMX-233-r17-macos-${{ env.MAC_ARCH }}
           path: ${{ runner.temp }}/full/
           if-no-files-found: error
           compression-level: 0
@@ -158,10 +157,10 @@ jobs:
           exec "$HOSTCC" -Os "$@"
           CC
           chmod +x "$RUNNER_TEMP/sdk-gcc"
-          LMX_PRODUCT=loader LMX_VERSION=233-r4 CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
+          LMX_PRODUCT=loader LMX_VERSION=233-r5 CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
           cd "$dist"
           shasum -a 256 -c SHA256SUMS
-          unzip -q "LMX-Compact-233-r4-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/unpacked"
+          unzip -q "LMX-Compact-233-r5-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/unpacked"
           cd "$RUNNER_TEMP/unpacked/LMX"
           test ! -e TEST-ONLY.txt
           test "$(lipo -archs lmx)" = "$MAC_ARCH"

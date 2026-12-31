@@ -41,7 +41,26 @@ if [[ $mode == mir ]]; then
     gcc -shared -Wl,-z,defs -o "$out/liblmxlibraries.so" "$out"/obj/*.o \
         -Wl,--whole-archive "$out/https/https.a" -Wl,--no-whole-archive -lm -pthread
     ln -s "$(gcc -print-file-name=libatomic.so)" "$out/libatomic.so"
-    "$c2m" -w "${flags[@]}" -L"$out" -latomic -llmxlibraries "$stage/embedded.c" -ei check
+    # Compile once to binary MIR. Exercise the interpreter and lazy code
+    # generation against the same graph and the same native dependencies.
+    "$c2m" -w "${flags[@]}" -c -o "$out/loader.bmir" "$stage/embedded.c"
+    loader() {
+        "$c2m" -w -L"$out" -latomic -llmxlibraries "$out/loader.bmir" "$@"
+    }
+    # c2m is the host executable. Keep all loader state in the fresh output
+    # directory, even when the caller has an existing Commander installation.
+    export LMX_APP_DIR="$out/test app"
+    mkdir "$LMX_APP_DIR"
+    module=$LMX_APP_DIR/data/modules/toy@1
+    loader -ei check
+    loader -el install list | grep -E '^toy 1[[:space:]]+lmx[[:space:]]+any[[:space:]]'
+    loader -el install add toy 1 --from "$PWD" | grep -F 'Add --yes to install.'
+    [[ ! -e "$module" ]]
+    loader -el install add toy 1 --from "$PWD" --yes
+    cmp "$lib/toy/toy.lm2" "$module/toy.lm2"
+    loader -el install remove toy 1 --yes
+    [[ ! -e "$module" ]]
+    echo 'PASS: MIR offline toy 1 preview, verified install and removal.'
 else
     "$cc" -Os "${flags[@]}" -std=c99 -c -o "$out/embedded.o" "$stage/embedded.c"
     "$cc" -static -o "$out/lmx" "$out/embedded.o" "$out"/obj/*.o "$out/https/https.a" -lm

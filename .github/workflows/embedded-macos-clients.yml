@@ -3,7 +3,7 @@ name: Published macOS Embedded clients
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-macos-clients.yml']
+    paths: ['.github/workflows/embedded-macos-clients.yml', 'html/downloads/233-abi1-r4/SHA256SUMS', 'html/downloads/233-abi1-r5/SHA256SUMS']
 
 permissions:
   contents: read
@@ -32,15 +32,21 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /html/downloads/233-abi1-r4/SHA256SUMS
+            /html/downloads/233-abi1-r5/SHA256SUMS
 
       - name: Verify published ZIP and native architecture
         id: sdk
         run: |
           set -euo pipefail
           test "$(uname -m)" = "$ARCH"
-          zip="LMX-Embedded-233-abi1-r4-macos-$ARCH.zip"
-          awk -v f="$zip" '$2 == f { print; n++ } END { exit n != 1 }' \
-            html/downloads/233-abi1-r4/SHA256SUMS > selected.sha256
+          # Select the newest listed package for this CPU. Never downgrade on a failed download or digest.
+          cat html/downloads/233-abi1-r[45]/SHA256SUMS > embedded.sha256
+          for revision in r5 r4; do
+            zip="LMX-Embedded-233-abi1-$revision-macos-$ARCH.zip"
+            awk -v f="$zip" '$2 == f { print }' embedded.sha256 > selected.sha256
+            if test -s selected.sha256; then break; fi
+          done
+          test "$(wc -l < selected.sha256)" -eq 1
           curl -fLsS --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$zip" -o "$zip"
           shasum -a 256 -c selected.sha256
           unzip -q "$zip"
@@ -94,6 +100,13 @@ jobs:
           cd "$SDK"
           rustc --edition 2021 --test -L "native=$SDK" bindings/rust/src/lib.rs -o test-rust
           ./test-rust
+
+      - name: Go toolchain
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.x'
+          cache: false
 
       - name: Go
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -183,7 +196,13 @@ jobs:
         run: |
           python3 -m pip install --no-deps --target "$RUNNER_TEMP/zig" ziglang==0.15.2
           cd "$SDK/bindings/zig"
-          "$RUNNER_TEMP/zig/ziglang/zig" test check.zig -lc -I "$SDK" -L "$SDK" -llmx --test-no-exec -femit-bin="$SDK/test-zig"
+          cpu=$ARCH
+          if [[ "$ARCH" == arm64 ]]; then cpu=aarch64; fi
+          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          test -f "$SDKROOT/usr/lib/libSystem.tbd"
+          "$RUNNER_TEMP/zig/ziglang/zig" test check.zig -target "$cpu-macos.11.0" -fllvm \
+            --sysroot "$SDKROOT" -L "$SDKROOT/usr/lib" -lc -lSystem -I "$SDK" -L "$SDK" -llmx \
+            --test-no-exec -femit-bin="$SDK/test-zig"
           "$SDK/test-zig"
 
       - name: PHP with FFI

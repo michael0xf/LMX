@@ -21,11 +21,11 @@ for pkg in crypto install; do
     cp "$lib/$pkg/"*.lm2 "$out/src/$pkg/"
 done
 # Always use the repository's signed release list and publisher key.
-if [ "$(cat "$install/modules.pub")" = 7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81 ]; then
+if [ "$(cat "$install/modules.v2.pub")" = 7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81 ]; then
     echo "Refusing the test catalogue key." >&2
     exit 2
 fi
-sh "$install/embed.sh" "$out/install_list.h" "$install/modules.lmx" "$install/modules.pub"
+sh "$install/embed.sh" "$out/install_list.h" "$install/modules.v2.lmx" "$install/modules.v2.pub"
 sh tools/lmx_dev/about.sh "$out/lmx_about.h"
 cat "$install/compact/start.lm2" >>"$out/src/install/install.lm2"
 python3 "$here/stage.py" "$install" "$out"

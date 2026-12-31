@@ -43,10 +43,24 @@ reject() {
     grep -F "$1" "$work/result" >/dev/null || { cat "$work/result" >&2; exit 1; }
 }
 inspect
+# Replay exactly the decorated imports from Intel job 163933938485.
+printf '%s\n' '_lstat$INODE64' '_stat$INODE64' >> "$work/kit/mix"
+printf '%s\n' \
+    '_fdopendir$INODE64' '_fstat$INODE64' '_fstatat$INODE64' '_fstatfs$INODE64' \
+    '_getmntinfo_r_np$INODE64' '_lstat$INODE64' '_opendir$INODE64' '_readdir$INODE64' \
+    '_scandir$INODE64' '_stat$INODE64' '_statfs$INODE64' >> "$work/kit/terminal/lmx_commander"
+printf '%s\n' \
+    '_fdopendir$INODE64' '_fstat$INODE64' '_fstatat$INODE64' '_lstat$INODE64' \
+    '_opendir$INODE64' '_readdir$INODE64' '_stat$INODE64' >> "$work/kit/tree/lmx"
+printf '%s\n' '_fstat$INODE64' >> "$work/kit/client/lmx"
+printf '%s\n' '_fstat$INODE64' '_lstat$INODE64' >> "$work/kit/pair/mix-pair"
+printf '%s\n' '_lstat$INODE64' '_opendir$INODE64' '_readdir$INODE64' >> "$work/kit/check/lmx"
+inspect
 SYSTEM=/usr/lib/libOther.dylib reject "Forbidden dependency in mix: /usr/lib/libOther.dylib"
 framework=/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
 SYSTEM="$framework" reject "Forbidden dependency in mix: $framework"
-for symbol in _CFRelease _SCDynamicStoreCopyProxies _dlsym '_fopen$UNKNOWN' _not_in_the_kit; do
+for symbol in _CFRelease _SCDynamicStoreCopyProxies _dlsym '_fopen$UNKNOWN' _not_in_the_kit \
+    '_fstat$INODE64' '_stat$INODE64$INODE64' '_stat$UNKNOWN' '_malloc$INODE64'; do
     printf '%s\n' "$symbol" > "$work/kit/mix"
     reject "Forbidden dependency in mix: nm:$symbol"
 done

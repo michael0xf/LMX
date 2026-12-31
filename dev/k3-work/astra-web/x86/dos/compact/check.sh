@@ -16,7 +16,7 @@ from pathlib import Path
 import sys
 image, library = map(Path, sys.argv[1:])
 exe = image.read_bytes()
-if (library / "modules.lmx").read_bytes() not in exe or (library / "modules.pub").read_bytes().strip() not in exe:
+if (library / "modules.v2.lmx").read_bytes() not in exe or (library / "modules.v2.pub").read_bytes().strip() not in exe:
     raise SystemExit("Loader does not contain this release's signed catalogue and public key.")
 END
 run() {

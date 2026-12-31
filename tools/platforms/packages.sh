@@ -5,9 +5,9 @@ cd "$(dirname "$0")/../.."
 target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk or freedos}
 out=${2:?specify a new output directory}
 [[ $out == /* ]] || out=$PWD/$out
-version=${LMX_VERSION:-233-r16}
-compact=${COMPACT_VERSION:-233-r4}
-embedded=${EMBEDDED_VERSION:-233-abi1-r4}
+version=${LMX_VERSION:-233-r17}
+compact=${COMPACT_VERSION:-233-r5}
+embedded=${EMBEDDED_VERSION:-233-abi1-r5}
 [[ $version =~ ^[0-9]+-r[0-9]+$ && $compact =~ ^[0-9]+-r[0-9]+$ && $embedded =~ ^[0-9]+-abi1-r[0-9]+$ ]] || exit 2
 case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|freedos) ;; *) exit 2 ;; esac
 if [[ $target == mac* ]]; then

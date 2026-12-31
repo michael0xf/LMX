@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   prepare:
-    if: github.event_name == 'push' || inputs.target == 'prepare'
+    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[build-desktop]')) || inputs.target == 'prepare'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -45,13 +45,13 @@ jobs:
           test -s "$RUNNER_TEMP/watt/lib/libwatt.a"
 
   packages:
-    if: github.event_name == 'workflow_dispatch' && inputs.target != 'prepare'
+    if: (github.event_name == 'workflow_dispatch' && inputs.target != 'prepare') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build-desktop]'))
     runs-on: ${{ matrix.target == 'mac-intel' && 'macos-15-intel' || startsWith(matrix.target, 'mac') && 'macos-latest' || 'ubuntu-24.04' }}
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(github.event_name == 'push' && '["linux","windows","freedos","linux-sdk","windows-sdk"]' || inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,7 +70,57 @@ jobs:
             *) sudo bash tools/platforms/dependencies.sh "$TARGET_NAME" ;;
           esac
           bash tools/platforms/packages.sh "$TARGET_NAME" "$RUNNER_TEMP/dist"
+      - name: Separate verified archives for release
+        if: matrix.target != 'android'
+        id: files
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist"
+          i=0
+          for file in *.zip; do
+            i=$((i + 1))
+            stem=${file%.zip}
+            mkdir "$stem"
+            cp "$file" "$stem/"
+            awk -v file="$file" '$2==file {print; n++} END {exit n!=1}' SHA256SUMS >"$stem/SHA256SUMS"
+            (cd "$stem"; shasum -a 256 -c SHA256SUMS)
+            echo "zip$i=$stem" >>"$GITHUB_OUTPUT"
+          done
+          test "$i" -le 4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.files.outputs.zip1 != ''
+        with:
+          name: ${{ steps.files.outputs.zip1 }}
+          path: ${{ runner.temp }}/dist/${{ steps.files.outputs.zip1 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.files.outputs.zip2 != ''
+        with:
+          name: ${{ steps.files.outputs.zip2 }}
+          path: ${{ runner.temp }}/dist/${{ steps.files.outputs.zip2 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.files.outputs.zip3 != ''
+        with:
+          name: ${{ steps.files.outputs.zip3 }}
+          path: ${{ runner.temp }}/dist/${{ steps.files.outputs.zip3 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.files.outputs.zip4 != ''
+        with:
+          name: ${{ steps.files.outputs.zip4 }}
+          path: ${{ runner.temp }}/dist/${{ steps.files.outputs.zip4 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - if: matrix.target == 'android'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: LMX-${{ matrix.target }}-${{ github.sha }}
           path: ${{ runner.temp }}/dist/

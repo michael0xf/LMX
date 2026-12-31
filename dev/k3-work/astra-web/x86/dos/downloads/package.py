@@ -87,7 +87,7 @@ require the VGA/VESA edition. See the port notes for device support.
         if (not exe.startswith(b"MZ") or b"-----BEGIN CERTIFICATE-----" not in exe
                 or b"freedos-i386" not in exe or not all(files.values())):
             raise SystemExit("Incomplete release: " + str(outfile))
-        if compact and (root/"lmx-dev/libraries/install/modules.lmx").read_bytes() not in exe:
+        if compact and (root/"lmx-dev/libraries/install/modules.v2.lmx").read_bytes() not in exe:
             raise SystemExit("Embedded list differs from the publisher's copy")
         with ZipFile(outfile, "x") as archive:
             for leaf, content in files.items():

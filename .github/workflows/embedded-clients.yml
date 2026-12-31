@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/233-abi1-r4/SHA256SUMS']
+    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/233-abi1-r4/SHA256SUMS', 'html/downloads/233-abi1-r5/SHA256SUMS']
 permissions:
   contents: read
 jobs:
@@ -17,14 +17,27 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: html/downloads/233-abi1-r4
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /html/downloads/233-abi1-r4/SHA256SUMS
+            /html/downloads/233-abi1-r5/SHA256SUMS
       - name: Verify and expand the release
         id: release
         run: |
-          $file = 'LMX-Embedded-233-abi1-r4-windows-x64.zip'
+          $sums = @(foreach ($rev in 'r5','r4') {
+            $path = "html/downloads/233-abi1-$rev/SHA256SUMS"
+            if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path }
+          })
+          foreach ($rev in 'r5','r4') {
+            $file = "LMX-Embedded-233-abi1-$rev-windows-x64.zip"
+            $entries = @($sums | Where-Object { (-split $_)[-1] -ceq $file })
+            if ($entries.Count) { break }
+          }
+          if ($entries.Count -ne 1) { throw 'Missing or duplicate Windows checksum' }
+          Write-Host "Testing $file"
           Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/lmx-downloads/$file" -OutFile $file
           $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ((Get-Content html/downloads/233-abi1-r4/SHA256SUMS) -cnotcontains "$hash  $file") { throw 'Checksum mismatch' }
+          if ($entries -cnotcontains "$hash  $file") { throw 'Checksum mismatch' }
           Expand-Archive $file .
           "LMX_LIBRARY=$PWD\LMX-Embedded\lmx.dll" >> $env:GITHUB_ENV
           "$PWD\LMX-Embedded" >> $env:GITHUB_PATH
@@ -106,6 +119,7 @@ jobs:
           # Compile the Java adapter independently of the Java example above.
           Invoke-WebRequest https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar -OutFile kotlin-jna.jar
           if ((Get-FileHash kotlin-jna.jar).Hash -ne 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0') { throw 'Unexpected JNA' }
+          New-Item -ItemType Directory -Path classes -Force | Out-Null
           javac -encoding UTF-8 -cp kotlin-jna.jar -d classes (Get-ChildItem src/lmx/*.java).FullName
           kotlinc Example.kt -cp 'classes;kotlin-jna.jar' -include-runtime -d example.jar
           java -cp 'example.jar;classes;kotlin-jna.jar' ExampleKt 7200000

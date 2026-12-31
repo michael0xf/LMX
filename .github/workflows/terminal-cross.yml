@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      NAME: LMX-Terminal-233-r16-${{ matrix.target }}
+      NAME: LMX-Terminal-233-r17-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -50,7 +50,7 @@ jobs:
           cat > LMX/PACKAGE.LMX <<EOF
           package:
               name: "lmx-terminal"
-              version: "233-r16"
+              version: "233-r17"
               platform: "$PLATFORM"
               entry: "LMX/lmx_commander"
           EOF

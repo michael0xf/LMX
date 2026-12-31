@@ -1139,6 +1139,21 @@ int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
         return 0;
     }
     if (ui.px<=0 || ui.py<=0) return 0;
+    /* Route a completed finger tap on Quit through the normal close
+       request, including unsaved work and SSH guards. Some phone screens
+       leave a fraction of a grid cell after the bottom or right edge. */
+    const NcFrame *f=ui.frame;
+    if (action==1 && f && !f->failed && !f->dialog.w && !ui.keyboard &&
+        f->cols==ui.cols && f->rows==ui.rows && ui.cw>0 && ui.ch>0 &&
+        px>=0 && px<ui.px && py>=0 && py<ui.py) {
+        int col=SDL_min(px/ui.cw,f->cols-1);
+        int row=SDL_min(py/ui.ch,f->rows-1);
+        if (f->cells[row*f->cols+col].quit) {
+            ui.press=ui.select=0;
+            *x=col; *y=row;
+            return 1521;
+        }
+    }
     float fx=(px+0.5f)*ui.logicalW/ui.px, fy=(py+0.5f)*ui.logicalH/ui.py;
     SDL_Event e;
     SDL_zero(e);

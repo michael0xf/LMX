@@ -249,9 +249,11 @@ NcMachine:
                 if: p\mode = 11
                     top := p\top
             focus :int c.nm_selection(d old p\focus back)
+            NcWindow\trailPage\snapshot(p)
             view\show(p d 11)
             p\focus := focus
             p\top := top
+            NcWindow\trailStep\record(p "ROOTS" (back != 0))
             return: NcWindow.shift\move(p 9)
     places:
         p :@Page
@@ -322,6 +324,9 @@ NcMachine:
                         return: 1
                     c.free(p\rootPath)
                     p\rootPath := c.strdup(NcDirectory.location\base(p\folder))
+                    if: p\trailAt >= 0
+                        positions :@int p\trailPositions
+                        positions[p\trailAt * 4 + 2] := p\trailAt + 1
                     return: 1
                 return: folder\show(p c.nm_string(row "route") c.nm_string(row "name") "")
             if: p\focus = 0 && c.strlen(d\folder) = 0U
@@ -684,6 +689,9 @@ NcMachine:
             if: State\line[0] != 0 && k != 9 && k != 27 && (k < 1101 || k > 1108) && (k < 1202 || k > 1204)
                 State\note := "Esc clears the local command line"
                 return: 1
+            # Send history keys and pane swaps to the same handler as files.
+            if: p\mode = 11 && (k = 2 || k = 6 || k = 21)
+                return: 0
             if: p\mode = 12 && k = 1109
                 return: NcBatch.marks\toggle(p)
             if: p\mode = 12 && k = 21

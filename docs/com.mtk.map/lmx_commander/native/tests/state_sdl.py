@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from keyboard_sdl import Sdl, tap
-from navigation_sdl import buttons
+from navigation_sdl import buttons, follow
 
 
 def applications_highlight(ui, active):
@@ -60,6 +60,10 @@ def check(exe, root):
     finally:
         ui.close()
     first = auto.read_text()
+    assert first.count('visit(key("ROOTS")') == 1
+    left, right = [line for line in first.splitlines() if line.startswith('panel:')]
+    assert 'name("left")' in left and '/data/app")' in left
+    assert 'name("right")' in right and 'view("roots")' in right
     assert first.startswith(marker) and 'view("files")' in first and 'view("roots")' in first
     assert 'origin(' not in first and 'view("applications")' not in first
     ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='')
@@ -81,13 +85,78 @@ def check(exe, root):
         ui.wait('Roots', 10)
         ui.event('Tab')
         ui.event('Alt+Y')
-        assert 'Roots' not in ui.frame()
+        branch = 'Все корни > Приложения'
+        assert branch in ui.wait('Base64.link', 5, occurrences=2)
         applications_highlight(ui, True)
         ui.event('Escape')
-        ui.wait('Roots', 5)
+        assert branch in ui.wait('Local /', 5)
         applications_highlight(ui, False)
     finally:
         ui.close()
+    # A restored forward visit must keep both the target and the
+    # Applications shortcut's return point, even after a rotation.
+    saved_roots = auto.read_text()
+    assert 'current("0") visit(key("ROOTS")' in saved_roots, saved_roots
+    ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='')
+    try:
+        assert branch in ui.wait('Local /', 5)
+        ui.event('portrait')
+        follow(ui, 'Приложения')
+        ui.wait('Base64.link', 5, occurrences=2)
+        applications_highlight(ui, True)
+        follow(ui, 'Все корни')
+        assert branch in ui.wait('Local /', 5)
+        applications_highlight(ui, False)
+        # The local root is an actual row. Following a different entry
+        # from this point must replace just the old Applications suffix.
+        ui.event('Home')
+        ui.event('Return')
+        frame = ui.wait('Все корни > /', 5)
+        assert branch not in frame and 'Base64.link' in frame, frame
+        ui.event('Return')
+        assert 'Все корни > /' in ui.wait('Local /', 5)
+    finally:
+        ui.close()
+    right = auto.read_text().split('name("right")')[-1]
+    assert 'visit(key("ROOTS")' in right and '/data/app")' not in right, right
+
+    # A disappearing underlying volume must not hide Roots. An
+    # unavailable opposite directory falls back to its own default.
+    missing = root / 'removed-volume'
+    auto.write_text(f'{marker}panel: name("left") directory("{missing}") view("files")\n'
+                    f'panel: name("right") directory("{missing}") view("roots")\n')
+    ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='')
+    try:
+        frame = ui.wait('Local /', 8)
+        assert 'Base64.link' in frame and 'removed-volume' not in frame, frame
+    finally:
+        ui.close()
+
+    # Exercise the Android-only migration with an unavailable old
+    # Download path. A new workspace of the same shape is intentional.
+    legacy = (f'{marker}active: "1"\nexpanded: "1"\n'
+              'panel: name("left") directory("/storage/emulated/9090/Download") view("files")\n'
+              f'panel: name("right") directory("{root / "data/app"}") view("files")\n')
+    auto.write_text(legacy)
+    ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='', LMX_SDL_ANDROID_STATE='1')
+    try:
+        frame = ui.wait('Local /', 8)
+        assert 'Base64.link' in frame, frame
+        ui.event('portrait')
+        frame = ui.frame()
+        assert frame.index('Base64.link') < frame.index('Local /'), frame
+    finally:
+        ui.close()
+    recovered = auto.read_text()
+    assert 'trailVersion: "1"' in recovered and 'expanded: "0"' in recovered
+    assert 'name("right")' in recovered and 'view("roots")' in recovered
+    auto.write_text(legacy + 'trailVersion: "1"\n')
+    ui = Sdl(exe, root, startup=True, LMX_APPLICATIONS='', LMX_SDL_ANDROID_STATE='1')
+    try:
+        assert 'Local /' not in ui.wait('Base64.link', 8)
+    finally:
+        ui.close()
+    assert 'expanded: "1"' in auto.read_text()
 
     copy.write_text(document(root / 'Другая'))
     bad.write_text(marker + 'panel: name("left") directory("/this-directory-does-not-exist")\n')

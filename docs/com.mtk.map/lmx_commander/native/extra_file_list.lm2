@@ -23,6 +23,18 @@ NcFileList:
             if: p\mode = 11
                 return: p\machine != 0
             return: p\mode = 0 && p\menu = 0 && p\folder != 0
+        # The parent row scrolls with the list. Keep a separate way back
+        # in the heading, or in the status line for the compact layout.
+        upRow:
+            if: p\top <= 0 || p\menu != 0 || p\w < 4
+                return: -1
+            if: p\mode = 12
+                return: p\y + p\h - 1
+            if: p\mode != 0 || p\folder = 0
+                return: -1
+            if: enabled()
+                return: p\y + 1
+            return: p\y + p\h - 1
         columns:
             return: NcColumns.layout\columns(p\w (p\h - 4) p\count)
         width:
@@ -478,7 +490,12 @@ NcFileList:
             stop :int view\split(p)
             while: col < view\columns(p)
                 x :int p\x + col * (w + 1)
-                NcConsole\line\put((p\y + 1) (x + (w - 4) / 2) 4 44 "Name")
+                labelX :int (w - 4) / 2
+                if: col = 0 && view\upRow(p) >= 0
+                    NcConsole.line\put((p\y + 1) x 4 42 "[..]")
+                    if: labelX < 5
+                        labelX := 5
+                NcConsole\line\put((p\y + 1) (x + labelX) 4 44 "Name")
                 row :int 0
                 while: index < stop
                     h :int card\height(p index)

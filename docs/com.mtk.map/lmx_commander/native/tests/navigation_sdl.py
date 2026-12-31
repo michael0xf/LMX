@@ -147,7 +147,9 @@ def folder_actions(exe):
 
 def history(exe):
     with TemporaryDirectory() as tmp:
-        root = Path(tmp)
+        # An absolute prefix alone used to consume both neighbours.
+        root = Path(tmp) / ('длинное-название-' * 7)
+        root.mkdir()
         (root / 'Left').mkdir()
         (root / 'Left/fixed.txt').touch()
         (root / 'Right/Шаг/Два').mkdir(parents=True)
@@ -163,10 +165,15 @@ def history(exe):
             ui.event('Tab')
             # Skip an intermediate level while the opposite pane owns
             # focus. The retained forward branch must still be clickable.
+            trail = 'Right > Шаг > Два'
+            before = ui.wait(trail, 5).splitlines()
+            y = next(i for i, row in enumerate(before) if trail in row)
+            x = cell_row(before[y]).index('Два') + 1
             follow(ui, 'Right')
             frame = ui.wait('home.txt', 5)
-            assert ' > Шаг > Два' in frame and 'fixed.txt' in frame, frame
-            follow(ui, 'Два')
+            assert trail in frame and 'fixed.txt' in frame, frame
+            assert cell_row(frame.splitlines()[y]).index('Два') + 1 == x, frame
+            ui.event(f'tap {x} {y}')
             ui.wait('two.txt', 5)
             ui.event('Ctrl+U')
             ui.event('portrait')
@@ -178,12 +185,12 @@ def history(exe):
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
             ui.event('Alt+Y')
-            frame = ui.wait('data/app', 5)
-            assert ' > Шаг > Два' not in frame, frame
+            frame = ui.wait('Приложения', 5)
+            assert 'Right > Приложения' in frame and ' > Шаг' not in frame, frame
             follow(ui, 'Right')
             ui.wait('home.txt', 5)
-            follow(ui, 'app')
-            ui.wait('data/app', 5)
+            follow(ui, 'Приложения')
+            ui.wait('Приложения', 5)
             ui.event('Escape')
             ui.wait('home.txt', 5)
             # A second click in the field positions the UTF-8 caret.
@@ -297,12 +304,12 @@ def find_tool(ui):
     # A search result positions the cursor. Only the next Return opens it.
     ui.event('Tab')
     ui.event('Alt+Y')
-    ui.wait('data/app', 5)
+    ui.wait('Приложения', 5)
     ui.event('Ctrl+G')
     ui.wait('Find rows', 5)
     ui.send('кальк\t\r')
     menu = ui.wait('Калькулятор.link', 5)
-    assert 'data/app' in menu and 'Калькулятор.link' in menu, menu
+    assert 'Приложения' in menu and 'Калькулятор.link' in menu, menu
     assert 'Calculator.lmx' not in menu and 'Left-00.txt' in menu, menu
     ui.event('Return')
     ui.wait('Calculator.lmx', 5)

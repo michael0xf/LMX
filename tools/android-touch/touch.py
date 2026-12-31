@@ -354,14 +354,140 @@ def check_items(folder, record, check_alive):
     check_alive()
 
 
+def check_navigation(folder, record, check_alive):
+    """Inspect the real SDL cells on run.sh's 720x1280, 320 dpi portrait AVD."""
+    def frame():
+        w, h, pixels = screen()
+        if (w, h) != (720, 1280):
+            raise RuntimeError(f"Expected the portrait fixture, got {w}x{h}")
+        return pixels
+
+    def pixel(image, x, y):
+        offset = (720*y+x)*4
+        return image[offset:offset+3]
+
+    def label(image, y, count, start=3):
+        # Compare glyph shapes even as the selection changes black text on
+        # cyan to white on blue, or a future visit becomes grey on blue.
+        cells = []
+        for column in range(start, start+count):
+            x = 22*column
+            background = pixel(image, x, y-18)[1]
+            cells.append(bytes(abs(pixel(image, x+i, y+j)[1]-background) > 70
+                               for j in range(-15, 15) for i in range(22)))
+        return cells
+
+    def folders(image):
+        rows = []
+        for y in range(700, 1040, 40):
+            r, g, b = pixel(image, 44, y)
+            if r > 220 and g > 145 and b < 135:
+                rows.append(y)
+        return rows
+
+    def tap(name, x, y):
+        record(f"{name} tap {x} {y}")
+        snapshot(folder, name + "-pulse", (x, y))
+        time.sleep(0.6)
+        snapshot(folder, name)
+        check_alive()
+        return frame()
+
+    def require(ok, message):
+        if not ok:
+            raise RuntimeError(message)
+
+    initial = frame()
+    rows = folders(initial)
+    # AndroidRoots lists HOME, history, the emulator volume, Alarms, DCIM,
+    # Documents and Download. No entry is a synthetic test root.
+    require(len(rows) >= 5, f"Expected the Roots shortcuts below Applications: {rows}")
+    first = rows[0]
+    home = label(initial, first, 4)
+    require(all(any(c) for c in home) and home[0] == label(initial, rows[1], 1)[0],
+            "Missing home and history in the lower pane")
+    dots = label(initial, 260, 2)
+    require(dots[0] == dots[1] and 10 <= sum(dots[0]) <= 40, "Missing Apps parent row")
+    record(f"Applications previews above Roots, home at y={first}")
+    # Select a shortcut, then advance with a real D-pad until Download
+    # scrolls into view. Verify the selected name against its full path.
+    image = tap("01-roots", 120, rows[-1])
+    for _ in range(5):
+        for y in folders(image):
+            if pixel(image, 400, y)[1] < 130:
+                continue
+            name = label(image, y, 9)
+            if all(any(c) for c in name[:8]) and not any(name[8]) and name[1] == name[5] == home[1]:
+                break
+        else:
+            shell("input", "keyevent", "KEYCODE_DPAD_DOWN")
+            time.sleep(0.4)
+            image = frame()
+            continue
+        break
+    else:
+        raise RuntimeError("Cannot select Download in Roots")
+    download = name[:8]
+    # The selected path is /storage/emulated/0/Download, inset by one cell.
+    require(label(image, 1060, 8, 21) == download, "Download path not displayed")
+    snapshot(folder, "01-download-selected")
+
+    def opened(image):
+        require(first in folders(image) and label(image, first, 2) == dots,
+                "Download must show the parent entry on its first line")
+        require(label(image, 260, 2) == dots, "The Applications pane changed")
+
+    def returned(image):
+        require(any(pixel(image, 400, row)[1] >= 130 and label(image, row, 8) == download
+                    for row in folders(image)), "Expected Roots with Download still selected")
+
+    image = tap("01-download", 120, y)
+    opened(image)
+    # Find the Download label in the actual history, then reuse its position
+    # after '..'. A new caption that only shows the current folder must fail.
+    title = label(image, 660, 28, 0)
+    index = next((i for i in range(10, 21) if title[i:i+8] == download), None)
+    require(index is not None, "Expected Roots and Download in the title")
+    image = tap("01-dots", 87, first)
+    returned(image)
+    require(label(image, 660, 8, index) == download, "Forward history disappeared")
+    x = index*22
+    require(any(155 <= min(pixel(image, x+i, j)) <= 180
+                for i in range(22) for j in range(646, 674)), "Forward visit did not dim")
+    opened(tap("01-forward", x+66, 660))
+    returned(tap("01-back", 110, 660))
+    shell("input", "keyevent", "KEYCODE_MOVE_HOME")
+    time.sleep(0.5)
+    image = frame()
+    require(label(image, first, 4) == home, "Home did not restore the first shortcut")
+    image = tap("02-home", 100, first)
+    require(first in folders(image) and label(image, first, 2) == dots, "Home did not open")
+    title = label(image, 660, 28, 0)
+    require(not any(title[i:i+8] == download for i in range(21)), "New visit kept Download")
+    # Select a row in the seeded range without activating an app or folder.
+    shell("input", "keyevent", "KEYCODE_PAGE_DOWN", "KEYCODE_PAGE_DOWN")
+    time.sleep(0.5)
+    snapshot(folder, "03-file")
+    check_alive()
+    record("Download → .. → Roots → Download → Roots → home passed in the second pane")
+
+
 def check_exit(folder, record):
     # The application can finish before a second adb command reaches it.
     # onDraw also records the first actual frame on fast shutdown.
-    shot = adb("exec-out", "input keyevent KEYCODE_F10 && sleep 0.04 && screencap -p", binary=True)
+    shell("input", "keycombination", "KEYCODE_ALT_LEFT", "KEYCODE_K")
+    time.sleep(0.8)
+    snapshot(folder, "21-quit-button")
+    w, h, pixels = screen()
+    if (w, h) != (720, 1280) or keyboard_disks(w, h, pixels):
+        raise RuntimeError("Expected portrait with the keyboard closed before Quit")
+    record("21-exit tap Quit at 625 1260")
+    shot = adb("exec-out", "input touchscreen tap 625 1260 && sleep 0.04 && screencap -p", binary=True)
     if shot.startswith(b"\x89PNG"):
         (folder / "21-exit.png").write_bytes(shot)
     for _ in range(25):
-        if COMMANDER + "/" not in focus():
+        current = focus()
+        if current and COMMANDER + "/" not in current:
             break
         time.sleep(0.25)
     else:
@@ -422,16 +548,7 @@ def exercise(folder, package, activity):
     check_alive()
     if package == COMMANDER:
         check_items(folder, record, check_alive)
-        # The two panels are stacked on this portrait display. Enter home
-        # from Roots and select a seeded file. A tap one third down the
-        # screen would launch a shortcut in the Applications panel.
-        for label, x, y in (("02-home", w // 4, h * 49 // 80),
-                            ("03-file", w // 4, h * 59 // 80)):
-            record(f"{label} tap {x} {y}")
-            snapshot(folder, label + "-pulse", (x, y))
-            time.sleep(0.8)
-            snapshot(folder, label)
-            check_alive()
+        check_navigation(folder, record, check_alive)
         before = panel()
 
     x, y1, y2 = w // 4, h * 2 // 3, h // 4

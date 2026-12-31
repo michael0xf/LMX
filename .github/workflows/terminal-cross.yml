@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      VERSION: ${{ startsWith(matrix.target, 'android-') && '233-r19' || '233-r18' }}
-      NAME: LMX-Terminal-${{ startsWith(matrix.target, 'android-') && '233-r19' || '233-r18' }}-${{ matrix.target }}
+      VERSION: ${{ startsWith(matrix.target, 'android-') && '233-r26' || '233-r18' }}
+      NAME: LMX-Terminal-${{ startsWith(matrix.target, 'android-') && '233-r26' || '233-r18' }}-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:

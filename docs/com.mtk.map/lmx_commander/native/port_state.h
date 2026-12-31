@@ -71,6 +71,32 @@ static int nc_state_write(const void *bytes,size_t n) {
     close(dir);
     return ok;
 }
+/* Recognise the two old automatic Android panels, including profiles
+ * other than user 0. Never match a folder named Download further down. */
+static int nc_state_legacy_pair(const char *left,const char *right) {
+#if defined(__ANDROID__) || defined(NC_SDL_TEST)
+#ifndef __ANDROID__
+    if (!getenv("LMX_SDL_ANDROID_STATE")) return 0;
+#endif
+    const char prefix[]="/storage/emulated/";
+    const char *leaf;
+    if (!strncmp(left,prefix,sizeof prefix-1)) {
+        const char *id=left+sizeof prefix-1;
+        leaf=id+strspn(id,"0123456789");
+        if (leaf==id || *leaf!='/') return 0;
+        ++leaf;
+    } else if (!strncmp(left,"/sdcard/",8)) {
+        leaf=left+8;
+    } else return 0;
+    char path[8192];
+    return (!strcmp(leaf,"Download") || !strcmp(leaf,"Downloads")) &&
+           nc_link_path(path) && !strcmp(right,path);
+#else
+    (void)left;
+    (void)right;
+    return 0;
+#endif
+}
 static int nc_state_number(const char *s) {
     char *end;
     long i=strtol(s,&end,10);

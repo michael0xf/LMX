@@ -58,10 +58,10 @@ TrailCheck:
             PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;170;170;170mdir21")
             check.screen\step("\006" "old.txt")
             check.screen\step("\002\r" "old.txt")
-            check.screen\step("\002\033[B\r" "/demo/Left/dir22")
+            check.screen\step("\002\033[B\r" "Left > dir22")
             check.line\lacks(3 "dir21")
             # This is a fresh branch. There is no forward destination here.
-            check.line\has(3 "/demo/Left/dir22")
+            check.line\has(3 "Left > dir22")
             check.screen\step("\002" "dir00")
             check.line\has(18 "dir22")
             if: c.rmdir("Left/dir22") != 0
@@ -70,7 +70,7 @@ TrailCheck:
             check.line\has(18 "dir22")
             if: c.mkdir("Left/dir22" 448) != 0
                 PseudoTerminal.failure\report("Cannot restore directory" "dir22")
-            check.screen\step("\006" "/demo/Left/dir22")
+            check.screen\step("\006" "Left > dir22")
             check.screen\step("\033[20~\r" "По расширению")
             # Files is the second top-level menu. Its own history link
             # and the one to the left must work without dispatching a row.
@@ -83,21 +83,19 @@ TrailCheck:
             check.screen\step("\033[<0;26;3M" "Копировать   F5")
             check.screen\step("\033[<0;2;3M" "dir00")
             check.line\has(18 "dir22")
-            check.line\has(3 "/demo/Left > dir22 > Панель > Файлы")
-            # The PTY transcript shortens CHECK_WORK to /demo. Mouse
-            # coordinates still refer to the full path in the real screen.
-            prefix :int (cast: (int) c.strlen(c.getenv("CHECK_WORK")))
-            c.snprintf(@keys[0] 80U "\033[<0;%d;3M" (prefix + 27))
+            check.line\has(3 "Left > dir22 > Панель > Файлы")
+            # Click the same cell as before jumping back to Left.
+            c.strcpy(@keys[0] "\033[<0;26;3M")
             check.screen\step(@keys[0] "Копировать   F5")
             check.screen\step("\002\007выделения\r\r" "Панель > Выделения")
             ScreenRows.content\only(3 "Панель > Выделения" "Файлы")
             check.screen\step("\025\002" "По расширению")
             check.screen\step("\t\002" "other.txt")
             check.line\has(0 "Панель")
-            check.line\has(3 "/demo/Right > app")
+            check.line\has(3 "Right > Приложения")
             if: ScreenRows.portion\has(20 79 "Калькулятор")
                 PseudoTerminal.failure\report("Unexpected calculator in the first panel" "Калькулятор")
-            c.snprintf(@keys[0] 80U "\033[<0;%d;3M" (prefix + 11))
+            c.strcpy(@keys[0] "\033[<0;11;3M")
             check.screen\step(@keys[0] "Калькулятор")
             if: ScreenRows.portion\has(20 79 "Калькулятор") = 0
                 PseudoTerminal.failure\report("Missing calculator in the first panel" "Калькулятор")

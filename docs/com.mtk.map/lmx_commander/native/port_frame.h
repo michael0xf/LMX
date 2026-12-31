@@ -8,7 +8,7 @@
 
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
-typedef struct { unsigned off; unsigned short len; unsigned char width, role, start;
+typedef struct { unsigned off; unsigned short len; unsigned char width, role, start:1, quit:1;
     unsigned char attrs;
 #if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned short appIcon;
@@ -117,6 +117,14 @@ static inline void nc_frame_trail(int y,int x,int width,int side,int index) {
     if (width>f->cols-x) width=f->cols-x;
     NcCell *cell=f->cells+y*f->cols+x;
     for (int i=0;i<width;i++) cell[i].trail=1+2*index+side;
+}
+/* Mark the actual painted Quit button. Covering cells with a prompt
+   clears this flag through nc_frame_line just like history links. */
+static inline void nc_frame_quit(int y,int x,int width) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return;
+    if (width>f->cols-x) width=f->cols-x;
+    for (int i=0;i<width;i++) f->cells[y*f->cols+x+i].quit=1;
 }
 static inline int nc_frame_trail_at(int x,int y) {
     const NcFrame *f=&nc_frame;

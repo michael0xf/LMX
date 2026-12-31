@@ -8,6 +8,7 @@ NcState:
     Store:
         arena :@ 0
         failed :int 0
+        automatic :int 0
     ---
     group:
         owner :@KernelLmx
@@ -156,10 +157,14 @@ NcState:
             i :int 0
             positions :@int p\trailPositions
             while: i < p\trailCount
-                trail :@KernelLmx group\add(panel "visit" 3)
+                trail :@KernelLmx group\add(panel "visit" 5)
                 field\put(trail "key" p\trailKeys[i])
-                number\put(trail "focus" positions[2 * i])
-                number\put(trail "top" positions[2 * i + 1])
+                number\put(trail "focus" positions[4 * i])
+                number\put(trail "top" positions[4 * i + 1])
+                if: positions[4 * i + 2]
+                    number\put(trail "anchor" positions[4 * i + 2])
+                if: positions[4 * i + 3]
+                    number\put(trail "origin" positions[4 * i + 3])
                 i += 1
             i := 0
             while: i < marks
@@ -186,8 +191,10 @@ NcState:
                     key :@char attribute\get(visit "key")
                     if: key[0] != 0 && c.strlen(key) < 8192U && NcWindow\trail\visit(p key) && p\trailAt >= 0
                         pos :@int p\trailPositions
-                        pos[2 * p\trailAt] := index\get(visit "focus")
-                        pos[2 * p\trailAt + 1] := index\get(visit "top")
+                        pos[4 * p\trailAt] := index\get(visit "focus")
+                        pos[4 * p\trailAt + 1] := index\get(visit "top")
+                        pos[4 * p\trailAt + 2] := index\get(visit "anchor")
+                        pos[4 * p\trailAt + 3] := index\get(visit "origin")
                 mark :@char textRow\get(panel i "mark")
                 if: mark != 0 && (mark[0] = '+' || mark[0] = '-') && mark[1] = '/' && c.strlen(mark) < 8192U
                     if: CmdMarks\item\marked(side mark + 1) != (mark[0] = '+')
@@ -198,6 +205,9 @@ NcState:
                 p\trailAt := at
             if: p\trailAt < 0
                 NcWindow\trail\visit(p NcDirectory\location\base(p\folder))
+            if: p\mode = 11
+                NcWindow\trail\visit(p "ROOTS")
+            NcWindow\trailStore\restorePlace(p p\trailAt)
             p\appOrigin := index\get(panel "origin") - 1
             p\appRoots := index\get(panel "originRoot")
             if: p\appOrigin >= p\trailCount
@@ -215,8 +225,12 @@ NcState:
             apps :int 0
             if: c.strcmp(view "applications") = 0
                 apps := NcFileList.links\browse(p)
+            # Roots are a virtual view. They stay available when the
+            # directory previously beneath them has disappeared.
             if: NcWindow\directory\change(p path) = 0 && apps = 0
-                return: 0
+                if: c.strcmp(view "roots") != 0
+                    return: 0
+                NcWindow\State\note := 0
             at :int NcDirectory\rowByName\find(p\folder attribute\get(panel "file"))
             found :int at >= 0
             if: at < 0
@@ -248,7 +262,8 @@ NcState:
             if: c.strcmp(view "notes") = 0
                 NcWindow\notebook\show(p)
             if: c.strcmp(view "roots") = 0
-                NcMachine.places\show(p)
+                if: NcMachine.places\show(p) = 0 && NcMachine.rootsView\open(p 0) = 0
+                    return: 0
             if: found && c.strcmp(view "text") = 0 && p\focus >= 0 && p\focus < p\count && NcDirectory\info\folder(p\folder p\focus) = 0
                 NcDesk.book\open(p)
             if: c.strcmp(view "menu") = 0
@@ -273,20 +288,47 @@ NcState:
                 NcWindow\State\note := "Сначала закройте открытые приложения"
                 return: 1
             i :size_t 0U
-            left :int 0
-            right :int 0
+            left :@KernelLmx 0
+            right :@KernelLmx 0
             while: i < length(root)
                 panel :@KernelLmx row\get(root i "panel")
                 if: panel != 0
                     name :@char attribute\get(panel "name")
                     if: left = 0 && c.strcmp(name "left") = 0
-                        left := page\restore(panel 0)
+                        left := panel
                     if: right = 0 && c.strcmp(name "right") = 0
-                        right := page\restore(panel 1)
+                        right := panel
                 i += 1U
-            if: left = 0 && right = 0
-                NcWindow\State\note := "Не удалось открыть каталоги сеанса"
-                return: 0
+            # Old Android autosaves could start in Downloads opposite
+            # Applications. Move both complete visits, including marks.
+            # Never reinterpret an explicit document or a later user swap.
+            migrate :int 0
+            if: Store\automatic && left != 0 && right != 0 && index\get(root "trailVersion") = 0
+                if: c.strcmp(attribute\get(left "view") "files") = 0 && (c.strcmp(attribute\get(right "view") "applications") = 0 || c.strcmp(attribute\get(right "view") "files") = 0)
+                    migrate := c.nc_state_legacy_pair(attribute\get(left "directory") attribute\get(right "directory"))
+            if: migrate
+                (left right) := (right left)
+            a :int 0
+            b :int 0
+            if: left != 0
+                a := page\restore(left 0)
+            if: right != 0
+                b := page\restore(right 1)
+            if: Store\automatic
+                if: a = 0
+                    NcWindow.side\start(0)
+                if: b = 0
+                    NcWindow.side\start(1)
+                if: migrate && b
+                    # Keep the whole previous branch behind the new view.
+                    other :@NcWindow.Page NcWindow.side\get(1)
+                    other\trailAt := other\trailCount - 1
+                    if: NcMachine.places\show(other) = 0
+                        NcMachine.rootsView\open(other 0)
+            else:
+                if: a = 0 && b = 0
+                    NcWindow\State\note := "Не удалось открыть каталоги сеанса"
+                    return: 0
             # Preserve the in-memory notebook on repeated or manual opens.
             empty :int NcWindow\Pad\count = 0
             i := 0U
@@ -311,10 +353,14 @@ NcState:
             NcDesk.proportion\restore(index\get(root "split"))
             NcWindow\State\side := index\get(root "active") = 1
             NcWindow\State\full := index\get(root "expanded") = 1
+            if: migrate
+                NcWindow\State\side := 0
+                NcWindow\State\full := 0
             NcWindow\State\shown := 1
             return: 1
         capture:
             field\put(root "workspace" "LMX Commander")
+            number\put(root "trailVersion" 1)
             if: NcDesk\State\split != 5000
                 number\put(root "split" NcDesk\State\split)
             number\put(root "active" NcWindow\State\side)
@@ -379,7 +425,10 @@ NcState:
     session:
         return: int
         load:
-            return: file\read(0 0)
+            Store\automatic := 1
+            restored :int file\read(0 0)
+            Store\automatic := 0
+            return: restored
         save:
             if: c.getenv("LMX_LEFT") != 0 || c.getenv("LMX_RIGHT") != 0
                 return: 0
@@ -390,7 +439,7 @@ NcState:
             Store\arena := a
             Store\failed := 0
             if: Types\arena_to_int\start(a) = 0
-                room :int 6 + NcPins\Store\count + NcWindow\Pad\count
+                room :int 7 + NcPins\Store\count + NcWindow\Pad\count
                 root :@KernelLmx Graph\arena_parent_count\create(a 0 (cast: (size_t) room))
                 if: root != 0
                     root\length := 0U

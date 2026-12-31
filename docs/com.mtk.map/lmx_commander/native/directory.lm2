@@ -1,4 +1,5 @@
 include: "<dirent.h>"
+include: "<limits.h>"
 include: "<wchar.h>"
 include: "<stdlib.h>"
 include: "<stdio.h>"
@@ -127,17 +128,22 @@ NcDirectory:
             if: count < 0
                 NcDirectory\handle\close(d)
                 return: 0
-            # scandir owns one allocation per entry. Discard "." and
-            # compact the vector before publishing it to the panel.
+            # ".." is a navigation row even at a volume boundary, where
+            # it leads to Roots. Drivers need not enumerate the dot entries.
             d\items := items
             d\count := count
             i :int 0
             used :int 0
+            hasParent :int 0
             while: i < count
                 item :@c.dirent (cast: (@c.dirent) items[i])
-                if: c.strcmp(item\d_name ".") = 0
+                isParent :int c.strcmp(item\d_name "..") = 0
+                if: c.strcmp(item\d_name ".") = 0 || (isParent && hasParent)
                     c.free(item)
                 else:
+                    if: isParent
+                        hasParent := 1
+                        item\d_type := c.DT_DIR
                     # Some volumes give no type in readdir. Resolve folders
                     # once here so both comparators see the same groups.
                     if: item\d_type = c.DT_UNKNOWN && NcDirectory.info\folder(d i)
@@ -146,6 +152,26 @@ NcDirectory:
                     used += 1
                 i += 1
             d\count := used
+            if: hasParent = 0
+                if: used = c.INT_MAX
+                    NcDirectory\handle\close(d)
+                    return: 0
+                # Match scandir ownership, including a flexible d_name.
+                rows :@@ (cast: (@@) c.calloc((cast: (size_t) (used + 1)) sizeof(@)))
+                up :@c.dirent (cast: (@c.dirent) c.calloc(1U (sizeof(c.dirent) + 3U)))
+                if: rows = 0 || up = 0
+                    c.free(rows)
+                    c.free(up)
+                    NcDirectory\handle\close(d)
+                    return: 0
+                if: used > 0
+                    c.memcpy(rows items (cast: (size_t) used) * sizeof(@))
+                c.free(items)
+                up\d_type := c.DT_DIR
+                c.strcpy(up\d_name "..")
+                rows[used] := up
+                d\items := rows
+                d\count += 1
             prior :@Folder (cast: (@Folder) previous)
             mode :int c.NC_ORDER_NAME
             reverse :int 0

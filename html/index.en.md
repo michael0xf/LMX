@@ -38,7 +38,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r17 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
         - [233-r18 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-freedos-x86.zip)
         - [233-r17 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · includes musl and SDL3
-        - [233-r20 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r20-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r21 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r21-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
         - [233-r17 · MIR · c2m · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · bundled musl and libraries
         - [233-r17 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
     - <a id="full-terminal"></a>**Terminal builds**
@@ -50,7 +50,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r17 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-x86_64.zip) · requires a shell
         - [233-r18 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-freedos-x86.zip)
         - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
-        - [233-r20 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r20-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r21 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r21-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
         - [233-r17 · MIR · c2m · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · bundled musl and libraries
         - [233-r17 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact for embedding](read.html?doc=language&lang=en#compact)

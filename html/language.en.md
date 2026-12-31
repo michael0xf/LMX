@@ -9,7 +9,7 @@
 7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
-10. [LMX Embedded and adapters for 19 languages](#embedded)
+10. [LMX Embedded and adapters for 21 languages](#embedded)
 
 [Compact](#compact) includes an embeddable library and a [module loader](verify-downloads.en.md#installer). Extract Embedded and open `LMX-Embedded/compact`. Run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell. On Android, install the APK from the same folder. The Android windowed Commander uses the system package installer. Its terminal build requires a native shell.
 
@@ -110,22 +110,23 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 **Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
 <a id="embedded"></a>
-## LMX Embedded · adapters for 19 languages
+## LMX Embedded · adapters for 21 languages
 
 [Download Compact for embedding](#compact) · [Verify the archive](verify-downloads.en.md#abi1) · [Library API](read.html?doc=c-api&lang=en)
 
 Each kit includes the library, `lmx.h`, the Python package in `lmx/`, binding sources and examples in `bindings/`. Use a compiler or runtime for your system. JavaScript and TypeScript use Node.js, Kotlin uses the JVM and Dart uses native FFI.
 
-The checks below cover the listed targets. Other combinations remain untested. FreeDOS, MIR and WASM have no published ABI 1 library for any of the 19 languages.
+Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adapters. Four were tested on NT 4.0 SP6a and all 19 in 32-bit processes on Windows 11. Free Pascal on NT 4.0 requires a compatible RTL. See `pascal/README.md`.
 
 <a id="adapter-tests"></a>
-- **Linux x86-64** · all 19 tested · glibc library, loader also runs on musl
-- **Windows x64** · all tested except Swift
-- **macOS arm64** · all 19 tested
-- **macOS Intel** · all 19 tested
+- **Linux x86-64** · all tested except Free Pascal, Fortran · glibc library, loader also runs on musl
+- **Windows x64** · all tested except Swift, Free Pascal, Fortran
+- **macOS arm64** · all tested except Free Pascal, Fortran
+- **macOS Intel** · all tested except Free Pascal, Fortran
 - **Android 11+ arm64 / Android 11+ x86-64** · linked C, C++ · no device test
 - **Linux RISC-V 64 musl** · tested C, C++, Python, Ruby, Zig, PHP · under QEMU
-- **Windows NT x86** · tested C
+- **Windows NT x86 · NT 4.0 SP6a** · C, C++, Free Pascal, Fortran
+- **Windows 11 · WOW64 (x86)** · C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, PHP, Rust, Kotlin, LuaJIT, Ruby, VB.NET, Zig, Julia, Free Pascal, Fortran
 
 <a id="adapters"></a>
 ### Using LMX in your application
@@ -149,8 +150,10 @@ The checks below cover the listed targets. Other combinations remain untested. F
 - **Visual Basic .NET** · [Context.cs](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/Lmx/Context.cs) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/dotnet/VisualBasic/Program.vb)
 - **Zig** · [lmx.zig](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/lmx.zig) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/check.zig)
 - **Julia** · [LMX.jl](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/LMX.jl) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/test.jl)
+- **Free Pascal** · [lmx.pas](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/lmx.pas) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/checkpas.pas)
+- **Fortran** · [lmx.f90](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/lmx.f90) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/example.f90)
 
-<a id="compact"></a>**Compact builds** · [19 languages and test results](#embedded) · [SHA-256](verify-downloads.en.md#commander)
+<a id="compact"></a>**Compact builds** · [Adapters and test results](#embedded) · [SHA-256](verify-downloads.en.md#commander)
 
 Compact includes the LMX ABI 1 library, headers, adapter sources and module loader. Both Windows NT x86 ZIPs contain the same lmx.dll. Pick the loader interface. On other platforms the Embedded links point to a shared kit for both interfaces.
 
@@ -162,7 +165,7 @@ Compact includes the LMX ABI 1 library, headers, adapter sources and module load
     - [233-abi1-r5 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
     - [233-abi1-r5 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
     - Linux RISC-V 64 musl · graphics — no window module
-    - [233-r20 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r20-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r21 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r21-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
 - <a id="compact-terminal"></a>**Terminal builds**
     - [233-abi1-r5 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · ABI 1
@@ -171,7 +174,7 @@ Compact includes the LMX ABI 1 library, headers, adapter sources and module load
     - [233-abi1-r5 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
     - [233-abi1-r5 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
     - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · ABI 1
-    - [233-r20 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r20-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r21 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r21-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
     - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
     - WASM · WASI · Node.js · terminal — no build · no Embedded
 

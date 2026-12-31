@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- Windows NT x86, Full and Compact for GDI and Win32 Console — [233-r20 checksums](downloads/233-r20/SHA256SUMS).
+- Windows NT x86, Full and Compact for GDI and Win32 Console — [233-r21 checksums](downloads/233-r21/SHA256SUMS).
 - FreeDOS, Full and standalone loader graphical and terminal ZIPs — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
 - [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
 - [Compact for embedding in LMX Embedded archives](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
@@ -41,7 +41,7 @@ Verify a FreeDOS archive before copying it to a DOS disk, where the filename may
 <a id="abi1"></a>
 ## Compact for embedding
 
-On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py` and `bindings/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
+On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
 [LMX Embedded](read.html?doc=language&lang=en#embedded) 233-abi1-r5 includes the ABI 1 library and a loader in `compact/`. Check the ZIP against the [Embedded checksum list](downloads/233-abi1-r5/SHA256SUMS) using the [instructions above](#commander). Open the `LMX-Embedded` folder.
 

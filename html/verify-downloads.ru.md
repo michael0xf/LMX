@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- Windows NT x86, Full и Compact для GDI и Win32 Console — [контрольные суммы 233-r20](downloads/233-r20/SHA256SUMS).
+- Windows NT x86, Full и Compact для GDI и Win32 Console — [контрольные суммы 233-r21](downloads/233-r21/SHA256SUMS).
 - FreeDOS, Full и загрузчики для графики и терминала — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
 - [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal, APK Android и архивы `LMX-Preview` для RISC-V, MIR и WASM — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
 - [Compact для встраивания в архивах LMX Embedded](read.html?doc=language&lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
@@ -41,7 +41,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 <a id="abi1"></a>
 ## Compact для встраивания
 
-В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py` и `bindings/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
+В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` и `fortran/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
 
 [LMX Embedded](read.html?doc=language&lang=ru#embedded) 233-abi1-r5 содержит библиотеку ABI 1 и загрузчик в папке `compact/`. Сверьте ZIP со [списком Embedded](downloads/233-abi1-r5/SHA256SUMS) по [инструкции выше](#commander). Откройте папку `LMX-Embedded`.
 

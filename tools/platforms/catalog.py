@@ -43,7 +43,7 @@ def version(file):
 
 def validate():
     seen, files = set(), set()
-    check(len(set(adapters)) == len(adapters) == 19, 'Check adapter list')
+    check(len(set(adapters)) == len(adapters) > 0, 'Check adapter list')
     for t in targets:
         for key in t['loader']:
             check(key not in seen and not key.endswith(('-window','-terminal')), key)
@@ -110,7 +110,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
                     continue
                 if 'clients' in t:
                     file = t['clients'][view]
-                    notes.append('lmx.dll · ABI 1')
+                    notes.append('lmx.dll · ABI 1' if 'nt4' in t else 'ABI 1')
                 elif 'sdk' in t:
                     if file == 'pending':
                         notes.append('Commander в подготовке' if ru else 'Commander in preparation')
@@ -150,7 +150,12 @@ def languages(lang):
     seen = set()
     for t in targets:
         if 'clients' in t:
-            yield '- **' + t['name'] + '** · ' + ('проверены ' if ru else 'tested ') + ', '.join(t['tested'])
+            if 'nt4' in t:
+                check(set(t['nt4']) <= set(t['tested']), t)
+                yield '- **' + t['name'] + ' · NT 4.0 SP6a** · ' + ', '.join(t['nt4'])
+                yield '- **Windows 11 · WOW64 (x86)** · ' + ', '.join(t['tested'])
+            else:
+                yield '- **' + t['name'] + '** · ' + ', '.join(t['tested'])
             continue
         if 'sdk' not in t or t['sdk'] in seen:
             continue
@@ -159,7 +164,7 @@ def languages(lang):
         checked, linked = t['tested'], t.get('linked', [])
         other = [x for x in adapters if x not in checked]
         if not other:
-            note = 'запущены все 19' if ru else 'all 19 tested'
+            note = f'запущены все {len(checked)}' if ru else f'all {len(checked)} tested'
         elif len(other) <= 3:
             note = ('запущены все, кроме ' if ru else 'all tested except ') + ', '.join(other)
         elif checked:
@@ -190,7 +195,7 @@ def render(path, text):
             lines.append('      </ul>')
         lines.append(f'      <p><a id="compact" href="{prefix}language.en.md#compact">Compact · Embedded</a> · '
                      f'<a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
-                     f'<a href="{prefix}language.en.md#adapters">19 language adapters</a></p>')
+                     f'<a href="{prefix}language.en.md#adapters">{len(adapters)} language adapters</a></p>')
         return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
     lang = path.name.split('.')[1]
     ru = lang=='ru'
@@ -204,7 +209,7 @@ def render(path, text):
         link = 'Скачать LMX Compact для встраивания' if ru else 'Download LMX Compact for embedding'
         full.append(f'{number + 1}. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
-    info = '[19 языков и результаты проверок](#embedded)' if ru else '[19 languages and test results](#embedded)'
+    info = '[Адаптеры и результаты проверок](#embedded)' if ru else '[Adapters and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
     intro = ('Compact содержит библиотеку LMX с ABI 1, заголовки, исходники адаптеров и загрузчик модулей. На Windows NT x86 в обоих ZIP одна и та же lmx.dll. Выберите интерфейс загрузчика. На остальных платформах ссылки на Embedded ведут к общему комплекту для обоих интерфейсов.'
              if ru else 'Compact includes the LMX ABI 1 library, headers, adapter sources and module loader. Both Windows NT x86 ZIPs contain the same lmx.dll. Pick the loader interface. On other platforms the Embedded links point to a shared kit for both interfaces.')

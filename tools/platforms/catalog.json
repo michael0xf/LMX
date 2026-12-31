@@ -1,5 +1,5 @@
 {
-  "adapters": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"],
+  "adapters": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
   "targets": [
     {
       "name": "Linux x86-64", "loader": ["linux-x86_64-gnu", "linux-x86_64-musl"],
@@ -60,9 +60,10 @@
     {
       "name": "Windows NT x86", "verification": "nt32checks", "loader": ["windows-i686"],
       "display": {"window": "GDI · NT 4.0 SP6a · i686", "terminal": "Win32 Console · NT 4.0 SP6a · i686"},
-      "window": "LMX-233-r20-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r20-windows-nt4-x86.zip",
-      "tested": ["C"],
-      "clients": {"window":"LMX-Compact-233-r20-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r20-windows-nt4-x86.zip"}
+      "window": "LMX-233-r21-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r21-windows-nt4-x86.zip",
+      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Ruby", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
+      "nt4": ["C", "C++", "Free Pascal", "Fortran"],
+      "clients": {"window":"LMX-Compact-233-r21-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r21-windows-nt4-x86.zip"}
     },
     {
       "name": "MIR · c2m · Linux x86-64", "loader": [],

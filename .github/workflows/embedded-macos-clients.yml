@@ -1,0 +1,209 @@
+name: Published macOS Embedded clients
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/embedded-macos-clients.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  clients:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      ARCH: ${{ matrix.arch }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /html/downloads/233-abi1-r4/SHA256SUMS
+
+      - name: Verify published ZIP and native architecture
+        id: sdk
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$ARCH"
+          zip="LMX-Embedded-233-abi1-r4-macos-$ARCH.zip"
+          awk -v f="$zip" '$2 == f { print; n++ } END { exit n != 1 }' \
+            html/downloads/233-abi1-r4/SHA256SUMS > selected.sha256
+          curl -fLsS --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$zip" -o "$zip"
+          shasum -a 256 -c selected.sha256
+          unzip -q "$zip"
+          cd LMX-Embedded
+          test "$(lipo -archs liblmx.dylib)" = "$ARCH"
+          test "$(lipo -archs check)" = "$ARCH"
+          python3 -B bindings/check_abi.py
+          echo "SDK=$PWD" >> "$GITHUB_ENV"
+          echo "LMX_LIBRARY=$PWD/liblmx.dylib" >> "$GITHUB_ENV"
+
+      # Each step keeps its own failure. A failed client never skips the
+      # unrelated clients. A failed integrity check prevents all execution.
+      # Native binaries go next to the dylib, whose install name uses @loader_path.
+      - name: C
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK"
+          ./check
+          cc -std=c99 example.c -L. -llmx -o test-c
+          ./test-c > test-c.out
+          test "$(cat test-c.out)" = 'count: 1'
+
+      - name: C++
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK"
+          c++ -std=c++11 -I. bindings/cpp/check.cpp -L. -llmx -o test-cpp
+          ./test-cpp
+
+      - name: Python
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK"
+          python3 -B example.py "$LMX_LIBRARY" > test-python.out
+          test "$(cat test-python.out)" = 'count: 1'
+          python3 -B -c 'import lmx
+          with lmx.Context() as ctx, ctx.read(b"count: 0\n") as doc:
+              doc["count"] += 1
+              assert doc.dump_bytes().strip() == b"count: 1"'
+
+      - name: Swift
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/swift"
+          swiftc -I . -Xcc "-I$SDK" -L "$SDK" -llmx LMX.swift main.swift -o "$SDK/test-swift"
+          "$SDK/test-swift"
+
+      - name: Rust
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK"
+          rustc --edition 2021 --test -L "native=$SDK" bindings/rust/src/lib.rs -o test-rust
+          ./test-rust
+
+      - name: Go
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/go"
+          CGO_ENABLED=1 CGO_CFLAGS="-I$SDK" CGO_LDFLAGS="-L$SDK" go test -c -o "$SDK/test-go" .
+          "$SDK/test-go" -test.v
+
+      - name: Ruby
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          if ! ruby -rfiddle -e 'exit RUBY_VERSION.start_with?("3.")'; then
+            brew install ruby@3.3
+            export PATH="$(brew --prefix ruby@3.3)/bin:$PATH"
+          fi
+          ruby "$SDK/bindings/ruby/test.rb"
+
+      - name: Node dependencies
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/node"
+          npm install --no-save --no-audit --no-fund koffi@3.6.0 typescript@5.9.3 @types/node@22
+
+      - name: JavaScript
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: node "$SDK/bindings/node/test.js"
+
+      - name: TypeScript
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/node"
+          node_modules/.bin/tsc --strict --target es2022 --module node16 --types node --outDir dist test.ts
+          cp index.js abi.js dist/
+          node dist/test.js
+
+      - name: Java
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/jvm"
+          curl -fLsS --retry 3 https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar -o jna.jar
+          echo 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0  jna.jar' | shasum -a 256 -c -
+          javac -encoding UTF-8 -cp jna.jar -d classes src/lmx/*.java Example.java
+          java -cp classes:jna.jar Example 7200000
+
+      - name: Kotlin
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/jvm"
+          command -v kotlinc || brew install kotlin
+          kotlinc Example.kt -cp classes:jna.jar -d example.jar
+          kotlin -cp classes:jna.jar:example.jar ExampleKt 7200000
+
+      - name: .NET 8 SDK
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 'C#'
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/dotnet"
+          dotnet run --project CSharp -p:NuGetAudit=false -- 7200000
+
+      - name: Visual Basic .NET
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/dotnet"
+          dotnet run --project VisualBasic -p:NuGetAudit=false -- 7200000
+
+      - name: PowerShell
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          cd "$SDK/bindings/dotnet"
+          dotnet build Lmx -p:NuGetAudit=false
+          pwsh -NoProfile -File ./Example.ps1 7200000
+
+      - name: LuaJIT
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          command -v luajit || brew install luajit
+          cd "$SDK/bindings/luajit"
+          luajit test.lua
+
+      - name: Zig
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          python3 -m pip install --no-deps --target "$RUNNER_TEMP/zig" ziglang==0.15.2
+          cd "$SDK/bindings/zig"
+          "$RUNNER_TEMP/zig/ziglang/zig" test check.zig -lc -I "$SDK" -L "$SDK" -llmx --test-no-exec -femit-bin="$SDK/test-zig"
+          "$SDK/test-zig"
+
+      - name: PHP with FFI
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          command -v php || brew install php
+          php -d ffi.enable=true "$SDK/bindings/php/test.php"
+
+      - name: Dart SDK
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        uses: dart-lang/setup-dart@v1
+      - name: Dart
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: sh "$SDK/bindings/dart/check.sh" "$SDK"
+
+      - name: Julia runtime
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.10'
+      - name: Julia
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: julia --startup-file=no "$SDK/bindings/julia/test.jl"

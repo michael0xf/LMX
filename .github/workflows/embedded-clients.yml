@@ -9,7 +9,7 @@ permissions:
 jobs:
   clients:
     runs-on: windows-2022
-    timeout-minutes: 15
+    timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: html/downloads/233-abi1-r4
       - name: Verify and expand the release
+        id: release
         run: |
           $file = 'LMX-Embedded-233-abi1-r4-windows-x64.zip'
           Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/lmx-downloads/$file" -OutFile $file
@@ -38,14 +39,14 @@ jobs:
           if (!$c -or (Compare-Object $c $py)) { throw 'Different output' }
           $c
       - name: C++
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         working-directory: LMX-Embedded
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           g++ -std=c++11 -I. bindings/cpp/check.cpp liblmx.dll.a -o cpp.exe
           .\cpp.exe
       - name: .NET and PowerShell
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         working-directory: LMX-Embedded/bindings/dotnet
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
@@ -55,7 +56,7 @@ jobs:
           }
           pwsh -NoProfile -File ./Example.ps1 7200000
       - name: Java
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         working-directory: LMX-Embedded/bindings/jvm
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
@@ -64,7 +65,7 @@ jobs:
           javac -encoding UTF-8 -cp jna.jar -d . (Get-ChildItem src/lmx/*.java).FullName Example.java
           java -cp ".;jna.jar" Example 7200000
       - name: Go
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         working-directory: LMX-Embedded/bindings/go
         run: |
           $sdk = (Resolve-Path ../..).Path.Replace('\','/')
@@ -73,7 +74,7 @@ jobs:
           $env:CGO_LDFLAGS = "-L$sdk"
           go test -v -count=1 .
       - name: JavaScript and TypeScript
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         working-directory: LMX-Embedded/bindings/node
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
@@ -82,3 +83,89 @@ jobs:
           .\node_modules\.bin\tsc.cmd --strict --target es2022 --module node16 --types node --outDir compiled test.ts
           Copy-Item abi.js,index.js compiled
           node compiled/test.js
+      - name: Ruby
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/ruby
+        run: ruby test.rb
+      - name: PHP
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/php
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $phpDir = Split-Path (php -n -r 'echo PHP_BINARY;')
+          php -n -d "extension_dir=$phpDir\ext" -d extension=ffi -d ffi.enable=true test.php
+      - name: Julia
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/julia
+        run: julia --startup-file=no test.jl
+      - name: Kotlin
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/jvm
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          # Compile the Java adapter independently of the Java example above.
+          Invoke-WebRequest https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar -OutFile kotlin-jna.jar
+          if ((Get-FileHash kotlin-jna.jar).Hash -ne 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0') { throw 'Unexpected JNA' }
+          javac -encoding UTF-8 -cp kotlin-jna.jar -d classes (Get-ChildItem src/lmx/*.java).FullName
+          kotlinc Example.kt -cp 'classes;kotlin-jna.jar' -include-runtime -d example.jar
+          java -cp 'example.jar;classes;kotlin-jna.jar' ExampleKt 7200000
+      - name: Rust
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/rust
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          # The SDK ships a MinGW import library. Use the matching Rust target.
+          $sdk = (Resolve-Path ../..).Path
+          rustup target add x86_64-pc-windows-gnu
+          rustc --target x86_64-pc-windows-gnu -C linker=gcc.exe --edition 2021 --test -L "native=$sdk" src/lib.rs -o check.exe
+          .\check.exe
+      - name: Zig
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/zig
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $sdk = (Resolve-Path ../..).Path
+          $zig = 'zig-x86_64-windows-0.15.2'
+          Invoke-WebRequest "https://ziglang.org/download/0.15.2/$zig.zip" -OutFile zig.zip
+          if ((Get-FileHash zig.zip).Hash -ne '3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c') { throw 'Unexpected Zig SDK' }
+          tar.exe -xf zig.zip -C $env:RUNNER_TEMP
+          & "$env:RUNNER_TEMP\$zig\zig.exe" test check.zig -target x86_64-windows-gnu -lc -I "$sdk" "$sdk\liblmx.dll.a"
+      - name: Dart Native
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/dart
+        env:
+          DART_SUPPRESS_ANALYTICS: 'true'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Invoke-WebRequest https://storage.googleapis.com/dart-archive/channels/stable/release/3.7.2/sdk/dartsdk-windows-x64-release.zip -OutFile dart.zip
+          if ((Get-FileHash dart.zip).Hash -ne 'f08efe6c7a7c3f0476353a6bb31e875edc9612d00aaa60b43dd07291e31ceab7') { throw 'Unexpected Dart SDK' }
+          tar.exe -xf dart.zip -C $env:RUNNER_TEMP
+          $dart = "$env:RUNNER_TEMP\dart-sdk\bin\dart.exe"
+          Invoke-WebRequest https://pub.dev/api/archives/ffi-2.1.4.tar.gz -OutFile ffi.tar.gz
+          if ((Get-FileHash ffi.tar.gz).Hash -ne '289279317b4b16eb2bb7e271abccd4bf84ec9bdcbe999e278a94b804f5630418') { throw 'Unexpected Dart ffi' }
+          $ffi = (New-Item -ItemType Directory "$env:RUNNER_TEMP\dart-ffi").FullName.Replace('\','/')
+          tar.exe -xf ffi.tar.gz -C $ffi
+          "dependency_overrides:`n  ffi:`n    path: '$ffi'" | Set-Content pubspec_overrides.yaml
+          & $dart pub get --offline
+          & $dart analyze
+          & $dart run example/check.dart $env:LMX_LIBRARY
+      - name: LuaJIT
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        working-directory: LMX-Embedded/bindings/luajit
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $rev = 'b82d612fe6d4d9901e63cb9fb9d7ddd201b03180'
+          Invoke-WebRequest "https://codeload.github.com/LuaJIT/LuaJIT/tar.gz/$rev" -OutFile luajit.tgz
+          if ((Get-FileHash luajit.tgz).Hash -ne 'f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e') { throw 'Unexpected LuaJIT source' }
+          tar.exe -xf luajit.tgz -C $env:RUNNER_TEMP
+          $src = "$env:RUNNER_TEMP\LuaJIT-$rev\src"
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Missing Visual C++ x64 tools' }
+          Push-Location $src
+          try {
+            @("call `"$vs\VC\Auxiliary\Build\vcvars64.bat`"", 'if errorlevel 1 exit /b 1', 'call msvcbuild.bat static') | Set-Content -Encoding ascii build-x64.cmd
+            .\build-x64.cmd
+          } finally {
+            Pop-Location
+          }
+          & "$src\luajit.exe" test.lua

@@ -9,7 +9,7 @@ tools=$ANDROID_HOME/build-tools/35.0.0
 jar=$ANDROID_HOME/platforms/android-34/android.jar
 image='system-images;android-34;default;x86_64'
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-full=$RUNNER_TEMP/unsigned/full.apk
+apk=$RUNNER_TEMP/unsigned/full.apk
 compact=$RUNNER_TEMP/unsigned/compact.apk
 private=$(mktemp -d "$RUNNER_TEMP/touch.XXXXXXXX")
 cleanup() {
@@ -23,23 +23,19 @@ trap cleanup EXIT
 [[ -c /dev/kvm ]] || { echo 'The Android touch test requires KVM.' >&2; exit 1; }
 if [[ ! -w /dev/kvm ]]; then sudo chown "$(id -u)" /dev/kvm; fi
 sdkmanager 'platform-tools' 'platforms;android-34' 'build-tools;35.0.0' emulator "$image"
-check_commander() {
-    "$tools/aapt" dump badging "$1" > "$private/badging"
-    grep -F "package: name='$2'" "$private/badging" >> "$EVIDENCE/package.txt"
-    grep -F "launchable-activity: name='com.mtk.lmx.commander.LmxCommanderActivity'" "$private/badging"
-    for entry in assets/lmx.lmx lib/x86_64/{libmain,libSDL3,libnc_image,libc++_shared}.so; do
-        unzip -Z1 "$1" | grep -Fx "$entry"
-    done
-}
-check_commander "$full" com.mtk.lmx.commander
+"$tools/aapt" dump badging "$apk" > "$private/badging"
+grep -F "package: name='com.mtk.lmx.commander'" "$private/badging" > "$EVIDENCE/package.txt"
+for entry in assets/lmx.lmx lib/x86_64/{libmain,libSDL3,libnc_image,libc++_shared}.so; do
+    unzip -Z1 "$apk" | grep -Fx "$entry"
+done
 "$tools/aapt" dump badging "$compact" > "$private/compact.info"
-if grep -Eq "^package: name='com.mtk.lmx.compact' versionCode='([1-9]|1[0-7])'" "$private/compact.info"; then
-    # Older manual reruns include the module loader in this slot.
-    grep -F "launchable-activity: name='com.mtk.lmx.compact.LmxCompactActivity'" "$private/compact.info"
-    echo "Legacy Compact loader, skipping Commander panels" | tee -a "$EVIDENCE/package.txt"
-    compact=
-else
-    check_commander "$compact" com.mtk.lmx.commander.compact
+grep -F "package: name='com.mtk.lmx.compact'" "$private/compact.info" >> "$EVIDENCE/package.txt"
+grep -F "launchable-activity: name='com.mtk.lmx.compact.LmxCompactActivity'" "$private/compact.info"
+code=$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$private/compact.info")
+[[ "$code" =~ ^[0-9]+$ ]]
+unzip -Z1 "$compact" | grep -Fx lib/x86_64/libmain.so
+if (( code >= 18 )); then
+    unzip -Z1 "$compact" | grep -Fx lib/x86_64/liblmx.so
 fi
 
 # A small test-only instrumentation can populate files/data in a release
@@ -59,8 +55,8 @@ sign() {
         --v4-signing-enabled false --out "$2" "$1"
     "$tools/apksigner" verify "$2"
 }
-sign "$full" "$private/commander.apk"
-if [[ -n "$compact" ]]; then sign "$compact" "$private/compact.apk"; fi
+sign "$apk" "$private/commander.apk"
+sign "$compact" "$private/compact.apk"
 sign "$private/seed.apk" "$private/fixture.apk"
 rm "$private/test.p12"
 

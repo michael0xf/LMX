@@ -6,7 +6,7 @@
 #include <fcntl.h>
 #include "app_data.h"
 
-int lmx_loader_main(int argc, char **argv);
+int lmx_compact_run(int argc, char **argv);
 
 JNIEXPORT void JNICALL
 Java_com_mtk_lmx_compact_LmxCompactActivity_nativeHome(JNIEnv *env, jobject self, jstring home) {
@@ -46,7 +46,7 @@ Java_com_mtk_lmx_compact_LmxCompactActivity_nativeRun(JNIEnv *env, jobject self,
         dup2(fd, STDOUT_FILENO);
         dup2(fd, STDERR_FILENO);
     }
-    int status = lmx_loader_main(argc + 1, argv);
+    int status = lmx_compact_run(argc + 1, argv);
     fflush(stdout);
     fflush(stderr);
     if (saved_out >= 0) dup2(saved_out, STDOUT_FILENO);

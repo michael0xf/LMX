@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Experimental, unsigned Commander for a native Android terminal (no APK).
-# Usage: LMX_START=compact ANDROID_NDK=... bash tools/embedded/android/terminal.sh arm64-v8a NEW_DIR
+# Usage: ANDROID_NDK=... bash tools/embedded/android/terminal.sh arm64-v8a NEW_DIR
 set -eo pipefail
 export LC_ALL=C
-export LMX_START=${LMX_START:-full}
-case $LMX_START in
-    full|compact) ;;
-    *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
-esac
+# The library-based Compact CLI is packaged alongside the APK by pack-compact.sh.
+export LMX_START=full
 abi=${1:?expected arm64-v8a or x86_64}
 out=$(realpath -m "${2:?expected a new output directory}")
 case $abi in
@@ -49,8 +46,6 @@ grep -q '"/system/bin/sh"' "$src/$native/sessions.lm2"
 # Neither the app catalogue nor nc_item_action can use SDL/JNI in a terminal.
 "$ANDROID_REAL_CC" -std=c99 -x c -fsyntax-only "$src/$native/port_apps.h"
 
-# Both profiles use the full kernel graph. The native builder selects
-# script_compact.lm2 and links SQLite as needed for the local navigator.
 export ATOMIC=-latomic HOSTCC=gcc TARGET=linux LMX_DB_CLIENTS=0
 export CC=$work/android-cc
 cat > "$CC" <<'CC'
@@ -74,13 +69,5 @@ readelf -d "$exe" | awk '
     /[(]NEEDED[)]/ { print; if ($NF !~ /^\[lib(c|dl|m)\.so\]$/) exit 1 }'
 for file in lmx.sqlite lmx_commander.sqlite lmx_commander.lmx; do test -s "$out/$file"; done
 sh "$doc/http/network/kit/licenses.sh" "$out" linux
-guide=$root/tools/embedded/android/TERMINAL.md
-if [ "$LMX_START" = compact ]; then
-    # Compact still opens the panels, but has no script dispatcher.
-    sed -e 's/Включены панели Commander, интерпретатор LMX и загрузчик модулей\./В Compact включены панели Commander и загрузчик модулей. Интерпретатор LMX и сетевой MCP отключены./' \
-        -e 's/^bash tools\/embedded\/android\/terminal.sh /LMX_START=compact &/' \
-        -e '/\.\/lmx_commander --run help/d' "$guide" > "$out/README.md"
-else
-    cp "$guide" "$out/README.md"
-fi
-echo "Experimental Android Terminal ($abi, $LMX_START). Run on a device with LMX_APP_DIR set."
+cp "$root/tools/embedded/android/TERMINAL.md" "$out/README.md"
+echo "Experimental Android Terminal ($abi). Run on a device with LMX_APP_DIR set."

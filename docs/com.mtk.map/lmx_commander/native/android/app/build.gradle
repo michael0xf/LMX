@@ -35,14 +35,8 @@ android {
         full {
             dimension "edition"
             applicationId "com.mtk.lmx.commander"
-            manifestPlaceholders = [commanderLabel: "LMX Commander"]
         }
         compact {
-            dimension "edition"
-            applicationId "com.mtk.lmx.commander.compact"
-            manifestPlaceholders = [commanderLabel: "LMX Commander Compact"]
-        }
-        loader {
             dimension "edition"
             applicationId "com.mtk.lmx.compact"
         }
@@ -60,15 +54,10 @@ android {
             jniLibs.srcDirs = ["src/full/jniLibs"]
         }
         compact {
-            manifest.srcFile "src/main/AndroidManifest.xml"
-            java.srcDirs = ["src/main/java"]
-            assets.srcDirs = ["src/compact/assets"]
-            jniLibs.srcDirs = ["src/compact/jniLibs"]
-        }
-        loader {
             manifest.srcFile "src/compact/AndroidManifest.xml"
             java.srcDirs = ["src/compact/java"]
-            jniLibs.srcDirs = ["src/loader/jniLibs"]
+            jniLibs.srcDirs = ["src/compact/jniLibs"]
+            assets.srcDirs = ["src/compact/assets"]
         }
     }
     lint {
@@ -91,6 +80,8 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging true
+            // The SDK build already stripped and verified this exact library.
+            keepDebugSymbols += ["**/liblmx.so"]
         }
     }
 }

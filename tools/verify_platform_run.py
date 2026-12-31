@@ -27,8 +27,9 @@ def producer(workflow, name):
         return [f'build ({platform})', f'test ({platform})']
     if workflow == 'terminal-cross' and product == 'Terminal-' and platform in ('android-arm64','android-x86_64','linux-riscv64-musl'):
         return [f'terminal ({platform})']
-    if workflow == 'terminal-cross' and product == 'Compact-Terminal-' and platform in ('android-arm64','android-x86_64'):
-        return [f'terminal (compact-{platform})']
+    if workflow == 'android-release' and product == 'Compact-Terminal-' and platform in ('android-arm64','android-x86_64'):
+        abi = 'arm64-v8a' if platform == 'android-arm64' else 'x86_64'
+        return [f'native ({abi})']
     if workflow == 'embedded-cross' and product == 'Embedded-' and platform in ('android','linux-riscv64-musl'):
         return [f'package ({platform})']
     raise ValueError('Unexpected workflow for ' + name)

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Cross-compile the translated Full or Compact Commander or the SDK loader for one Android ABI.
+# Cross-compile the translated full Commander or compact loader for one Android ABI.
 set -eu
-[ "$#" = 3 ] || { echo "usage: sh build-native.sh full|compact|loader ABI WORK" >&2; exit 2; }
+[ "$#" = 3 ] || { echo "usage: sh build-native.sh full|compact ABI WORK" >&2; exit 2; }
 product=$1
 abi=$2
 work=$3
@@ -38,36 +38,38 @@ compile_sources() {
     done
 }
 
-if [ "$product" = loader ]; then
-    stage=${LOADER_STAGE:-/tmp/lmx-android-loader}
-    [ -s "$stage/embedded.c" ] || { echo "translate the compact loader first" >&2; exit 2; }
-    CC="$cc" TARGET=linux LMX_CHAT=0 sh "$lib/install/https/build.sh" "$out/https"
-    vf="-fPIC -Os -D_GNU_SOURCE -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -I$stage -I$android -I$out/https -I$lib/install -I$lib/install/https -I$lib/crypto/include -I$lib/crypto/include/sodium -I$vendor/libsodium/src/libsodium/include -I$vendor/libsodium/src/libsodium/include/sodium -I$vendor/curl/include -I$vendor/mbedtls/include -I$vendor/miniz -DCURL_STATICLIB -DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1"
-    set --
-    while IFS= read -r source; do
-        case $source in ''|\#*) continue ;; esac
-        set -- "$@" "$vendor/$source"
-    done <<EOF
-$(sed '/^#/d;/^$/d' "$lib/crypto/crypto.sources")
-$(sed '/^#/d;/^$/d' "$lib/install/install.sources")
-EOF
-    compile_sources "$out/obj" "$@" "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c"
-    cp "$stage/embedded.c" "$out/embedded.c"
-    "$cc" $vf -std=c99 -Dmain=lmx_loader_main -Dreadlink=nc_android_readlink -c -o "$out/embedded.o" "$out/embedded.c"
-    "$cc" $vf -std=c99 -c -o "$out/compact_jni.o" "$android/compact_jni.c"
-    "$cc" -shared -fPIC -o "$out/libmain.so" "$out/compact_jni.o" "$out/embedded.o" "$out"/obj/*.o "$out/https/https.a" -lm -ldl
-    dest=$android/app/src/loader/jniLibs/$abi
-    mkdir -p "$dest"
-    cp "$out/libmain.so" "$dest/libmain.so"
-    echo "built SDK loader $abi"
+if [ "$product" = compact ]; then
+    cd "$root"
+    # The APK and shell client use the exact same ABI 1 shared library.
+    # Neither Compact target translates or links Commander.
+    kit=$root/tools/embedded/android
+    cp "$kit/cc.sh" "$out/cc"
+    chmod +x "$out/cc"
+    ulimit -s 65536
+    CC="$out/cc" HOSTCC=gcc TARGET=linux sh "$lib/install/build.sh" "${TOOL:?set TOOL}" "$out/sdk" sdk
+    sdk=$out/sdk/product
+    "$cc" -std=c99 -Os -shared -D_GNU_SOURCE -DLMX_COMPACT_JNI -I"$sdk" \
+        "$android/compact_jni.c" "$kit/compact.c" -L"$sdk" -llmx \
+        -Wl,-z,defs -Wl,-z,max-page-size=16384 -o "$out/libmain.so"
+    "$cc" -std=c99 -Os -fPIE -pie -I"$sdk" "$kit/compact.c" -L"$sdk" -llmx \
+        '-Wl,-rpath,$ORIGIN' -Wl,-z,max-page-size=16384 -o "$out/lmx"
+    bin=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
+    "$bin/llvm-strip" --strip-unneeded "$sdk/liblmx.so" "$out/lmx" "$out/libmain.so"
+    for image in "$out/libmain.so" "$out/lmx"; do
+        readelf -d "$image" | grep -F '(NEEDED)' | grep -F '[liblmx.so]'
+    done
+    readelf -d "$sdk/liblmx.so" | grep -F '(SONAME)' | grep -F '[liblmx.so]'
+    nm -D -g --defined-only -P "$sdk/liblmx.so" | awk '{print $1}' | LC_ALL=C sort | cmp "$sdk/exports.txt" -
+    dest=$android/app/src/compact/jniLibs/$abi
+    mkdir -p "$dest" "$android/app/src/compact/assets"
+    cp "$out/libmain.so" "$sdk/liblmx.so" "$dest/"
+    cp "$sdk"/lmx*.h "$sdk/exports.txt" "$android/app/src/compact/assets/"
+    echo "built Compact ABI 1 $abi"
     exit 0
 fi
 
-case $product in
-    full) stage=${FULL_STAGE:-/tmp/lmx-android-full/stage} ;;
-    compact) stage=${COMPACT_STAGE:-/tmp/lmx-android-compact/stage} ;;
-    *) echo "product must be full, compact or loader" >&2; exit 2 ;;
-esac
+[ "$product" = full ] || { echo "product must be full or compact" >&2; exit 2; }
+stage=${FULL_STAGE:-/tmp/lmx-android-full/stage}
 [ -s "$stage/product/lmx.c" ] && [ -s "$stage/product/lmx.lmx" ] || { echo "translate Commander first" >&2; exit 2; }
 
 CC="$cc" TARGET=linux LMX_CHAT=1 sh "$lib/install/https/build.sh" "$out/https"
@@ -118,9 +120,6 @@ $(sed '/^#/d;/^$/d' "$lib/install/install.sources")
 EOF
 # HTTP sources after Dyad preparation.
 set -- "$@" "$vendor/llhttp/src/api.c" "$vendor/llhttp/src/http.c" "$vendor/llhttp/src/llhttp.c" "$out/prepared/dyad/dyad.c"
-if [ "$product" = compact ] && ! grep -Fq '#include <lmx_sqlite3.c>' "$stage/product/lmx.c"; then
-    set -- "$@" "$vendor/sqlite3/lmx_sqlite3.c"
-fi
 compile_sources "$out/obj" "$@"
 
 for source in "$vendor"/libvterm/src/*.c; do
@@ -133,15 +132,15 @@ done
     -Dmain=nc_commander_main -Dreadlink=nc_android_readlink -c "$stage/product/lmx.c" -o "$out/lmx.o"
 "$cc" $vf $inc -std=c99 -I"$vendor/sdl3/include" -c "$android/android_entry.c" -o "$out/android_entry.o"
 
-"$cc" -shared -fPIC -Wl,--no-undefined -o "$out/libmain.so" \
+"$cc" -shared -fPIC -o "$out/libmain.so" \
     "$out/android_entry.o" "$out/lmx.o" "$out/port_sdl.o" "$out/font_android.o" \
     "$out/audio_edit.o" "$out/kiss_fft.o" "$out/kiss_fftr.o" "$out/geodesic.o" \
     "$out/port_photo.o" "$out/port_photo_job.o" \
     "$out"/obj/*.o "$out"/ssh/*.o "$out"/tables/*.o "$out/https/https.a" \
     -L"$out" -L"$android/app/src/main/jniLibs/$abi" -lSDL3 -lnc_image -landroid -llog -lOpenSLES -lm -ldl
 
-jni=$android/app/src/$product/jniLibs/$abi
-assets=$android/app/src/$product/assets
+jni=$android/app/src/full/jniLibs/$abi
+assets=$android/app/src/full/assets
 mkdir -p "$jni" "$assets"
 cp "$out/libmain.so" "$jni/libmain.so"
 cp "$out/libnc_image.so" "$jni/libnc_image.so"
@@ -149,4 +148,4 @@ cp "$android/app/src/main/jniLibs/$abi/libSDL3.so" "$jni/libSDL3.so"
 cp "$android/app/src/main/jniLibs/$abi/libc++_shared.so" "$jni/libc++_shared.so"
 cp "$stage/product/lmx.lmx" "$assets/lmx.lmx"
 cp "$here/gui/GLYPHS-LICENSE.txt" "$assets/GLYPHS-LICENSE.txt"
-echo "built $product $abi"
+echo "built full $abi"

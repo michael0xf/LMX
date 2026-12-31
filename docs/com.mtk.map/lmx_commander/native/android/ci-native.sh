@@ -17,10 +17,9 @@ cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
 . tools/lmx_dev/target_row.sh
 lmx_target "$TOOL.build" ""
 gcc $CFLAGS -o "$TOOL" "$TOOL.c" $LIBS
-export FULL_STAGE="$work/full/stage" COMPACT_STAGE="$work/compact/stage" LOADER_STAGE="$work/loader"
+export FULL_STAGE="$work/full/stage"
 NC_SDL=1 LMX_START=full LMX_DB_CLIENTS=0 sh "$here/translate.sh" "$work/full"
-NC_SDL=1 LMX_START=compact LMX_DB_CLIENTS=0 sh "$here/translate.sh" "$work/compact"
-sh "$here/translate-loader.sh" "$LOADER_STAGE"
+
 
 # Build the same SDL revision as the bundled Java activity, without an old APK.
 cmake -S third_party/lmx_c99_compact/vendor/sdl3 -B "$work/sdl" -G Ninja \
@@ -35,10 +34,10 @@ cp "$work/sdl/libSDL3.so" "$libs/"
 cp "$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$triple/libc++_shared.so" "$libs/"
 sh "$here/build-native.sh" full "$abi" "$work/native"
 sh "$here/build-native.sh" compact "$abi" "$work/native"
-sh "$here/build-native.sh" loader "$abi" "$work/native"
+bash tools/embedded/android/pack-compact.sh "$abi" "$work/native/compact-$abi" "$RUNNER_TEMP/cli"
 cd "$here/app/src"
 mkdir -p "$RUNNER_TEMP/native"
-cp --parents full/jniLibs/"$abi"/*.so compact/jniLibs/"$abi"/*.so loader/jniLibs/"$abi"/libmain.so "$RUNNER_TEMP/native/"
+cp --parents full/jniLibs/"$abi"/*.so compact/jniLibs/"$abi"/*.so "$RUNNER_TEMP/native/"
 if [ "$abi" = arm64-v8a ]; then
-  cp --parents {full,compact}/assets/{lmx.lmx,GLYPHS-LICENSE.txt} "$RUNNER_TEMP/native/"
+  cp --parents full/assets/{lmx.lmx,GLYPHS-LICENSE.txt} compact/assets/{lmx*.h,exports.txt} "$RUNNER_TEMP/native/"
 fi

@@ -10,23 +10,15 @@ permissions:
   contents: read
 jobs:
   terminal:
-    name: terminal (${{ matrix.prefix }}${{ matrix.target }})
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {target: android-arm64, version: 233-r18}
-          - {target: android-x86_64, version: 233-r18}
-          - {target: android-arm64, version: 233-r18, prefix: compact-}
-          - {target: android-x86_64, version: 233-r18, prefix: compact-}
-          - {target: linux-riscv64-musl, version: 233-r17}
+        target: [android-arm64, android-x86_64, linux-riscv64-musl]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      VERSION: ${{ matrix.version }}
-      LMX_START: ${{ matrix.prefix && 'compact' || 'full' }}
-      PACKAGE: lmx-${{ matrix.prefix }}terminal
-      NAME: LMX-${{ matrix.prefix && 'Compact-' || '' }}Terminal-${{ matrix.version }}-${{ matrix.target }}
+      VERSION: ${{ startsWith(matrix.target, 'android-') && '233-r18' || '233-r17' }}
+      NAME: LMX-Terminal-${{ startsWith(matrix.target, 'android-') && '233-r18' || '233-r17' }}-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -58,7 +50,7 @@ jobs:
           test -s LMX/licenses/LMX.txt
           cat > LMX/PACKAGE.LMX <<EOF
           package:
-              name: "$PACKAGE"
+              name: "lmx-terminal"
               version: "$VERSION"
               platform: "$PLATFORM"
               entry: "LMX/lmx_commander"

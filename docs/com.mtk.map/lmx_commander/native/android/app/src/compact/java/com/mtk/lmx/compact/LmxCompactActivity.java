@@ -9,18 +9,22 @@ import android.widget.TextView;
 
 public class LmxCompactActivity extends Activity {
     static {
+        System.loadLibrary("lmx");
         System.loadLibrary("main");
     }
 
     private native void nativeHome(String home);
     private native String nativeRun(String[] args);
 
+    // Each loader call temporarily captures process-wide stdout and stderr.
+    private static final java.util.concurrent.ExecutorService worker =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
     private TextView output;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        nativeHome(getFilesDir().getAbsolutePath());
+        worker.execute(() -> nativeHome(getFilesDir().getAbsolutePath()));
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -54,9 +58,9 @@ public class LmxCompactActivity extends Activity {
 
     private void runCommand(String[] args) {
         output.setText("...");
-        new Thread(() -> {
+        worker.execute(() -> {
             String text = nativeRun(args);
             runOnUiThread(() -> output.setText(text));
-        }).start();
+        });
     }
 }

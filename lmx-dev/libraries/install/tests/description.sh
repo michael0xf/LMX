@@ -27,13 +27,50 @@ for name, desc in [('custom', description),
         z.writestr('LMX/LMX.EXE',b'fixture')
 with ZipFile('LMX-Compact-233-r4-windows-x64.zip','w') as z:
     z.writestr('LMX/lmx.exe',b'fixture')
+with ZipFile('LMX-Compact-233-r4-macos-arm64.zip','w') as z:
+    z.writestr('LMX/lmx',b'fixture')
+
+# macos_launch.sh places the CLI outside the application, while older kits
+# used a single LMX directory. Keep both layouts in the same release.
+bundle = 'LMX Commander.app/Contents/'
+parts = [c+s for c in ('terminal/lmx','client/lmx','tree/lmx','pair/lmx-pair',
+                       'check/lmx','window/lmx') for s in ('','.lmx')]
+with ZipFile('LMX-233-r15-macos-x86_64.zip','w') as z:
+    for f in ['lmx'] + parts:
+        z.writestr('LMX/'+f,b'fixture')
+files = ['lmx',bundle+'Info.plist',bundle+'MacOS/LMX Commander']
+files += [bundle+'Resources/'+f for f in ['lmx'] + parts]
+for revision, missing in [('r15',None), ('nostub','lmx'),
+                          ('noapp',bundle+'MacOS/LMX Commander'),
+                          ('nograph',bundle+'Resources/window/lmx.lmx')]:
+    with ZipFile('LMX-233-'+revision+'-macos-arm64.zip','w') as z:
+        for f in files:
+            if f != missing:
+                z.writestr(f,b'fixture')
 PY
-sh "$here/prepare.sh" published custom.zip LMX-Compact-*.zip
+sh "$here/prepare.sh" published custom.zip LMX-233-r15-macos-*.zip LMX-Compact-*.zip
 grep -Fxq '        platform: "freedos-i386"' published/modules.unsigned
 grep -Fxq '        entry: "LMX/LMX.EXE"' published/modules.unsigned
 grep -Fxq '        path: "apps/custom.zip"' published/modules.unsigned
 grep -Fxq '        entry: "LMX/lmx.exe"' published/modules.unsigned
-(cd published && sha256sum -c SHA256SUMS)
+awk -F '"' '
+    /^        path:/ { path=$2 }
+    /^        entry:/ {
+        if (path=="apps/LMX-233-r15-macos-arm64.zip" && $2=="lmx") bundle++
+        if (path=="apps/LMX-233-r15-macos-x86_64.zip" && $2=="LMX/lmx") flat++
+        if (path=="apps/LMX-Compact-233-r4-macos-arm64.zip" && $2=="LMX/lmx") compact++
+    }
+    END { exit !(bundle==1 && flat==1 && compact==1) }
+' published/modules.unsigned
+(cd published && if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi)
+for test in nostub noapp nograph; do
+    if sh "$here/prepare.sh" "$test" "LMX-233-$test-macos-arm64.zip" >log 2>&1; then
+        echo "Accepted incomplete Mac bundle: $test" >&2
+        exit 1
+    fi
+    grep -Fq 'Missing or duplicate' log
+    test ! -e "$test"
+done
 for test in missing badpath extra large; do
     if sh "$here/prepare.sh" "$test" "$test.zip" >log 2>&1; then
         echo "Accepted bad package $test" >&2

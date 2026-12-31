@@ -187,6 +187,9 @@ source_zip runtime-server docs/runtime_server/native/program.lm2 "commander-src@
 fi
 # Binaries are opt-in inputs. Do not claim that a particular OS or a
 # version is available just because the source for it is present.
+require_member() {
+    [ "$(grep -Fxc -- "$1" "$work/entries")" = 1 ] || fail "Missing or duplicate $1 in $base"
+}
 for file do
     case "$file" in /*) ;; *) file=$start/$file ;; esac
     [ -f "$file" ] && [ ! -L "$file" ] || fail "Missing release asset: $file"
@@ -248,18 +251,30 @@ for file do
     if grep -Eq '(^|/)TEST-ONLY[.]txt$' "$work/entries" && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then
         fail "Test archive in a production catalogue: $base"
     fi
-    [ "$(grep -Fxc -- "$entry$suffix" "$work/entries")" = 1 ] || fail "Missing or duplicate $entry$suffix in $base"
     if [ -n "$system" ] && { [ "$name" = lmx ] || [ "$name" = lmx-terminal ]; }; then
-        # Older Commander packages keep their own root, entry point and names.
+        kit=LMX
+        case "$system" in
+            macos-*)
+                # macos_launch.sh moves the kit into the application bundle.
+                # The executable next to the bundle implements the CLI.
+                if grep -Eq '^(lmx$|LMX Commander[.]app/)' "$work/entries"; then
+                    entry=lmx
+                    kit="LMX Commander.app/Contents/Resources"
+                    require_member "LMX Commander.app/Contents/Info.plist"
+                    require_member "LMX Commander.app/Contents/MacOS/LMX Commander"
+                    require_member "$kit/lmx"
+                fi ;;
+        esac
         for component in terminal/lmx client/lmx tree/lmx pair/lmx-pair check/lmx; do
-            grep -Fxq "LMX/$component$suffix" "$work/entries" || fail "Missing $component$suffix in $base"
-            grep -Fxq "LMX/$component.lmx" "$work/entries" || fail "Missing $component.lmx in $base"
+            require_member "$kit/$component$suffix"
+            require_member "$kit/$component.lmx"
         done
-        if grep -q '^LMX/window/' "$work/entries"; then
-            grep -Fxq "LMX/window/lmx$suffix" "$work/entries" || fail "Missing window/lmx$suffix in $base"
-            grep -Fxq "LMX/window/lmx.lmx" "$work/entries" || fail "Missing window/lmx.lmx in $base"
+        if grep -Fq "$kit/window/" "$work/entries"; then
+            require_member "$kit/window/lmx$suffix"
+            require_member "$kit/window/lmx.lmx"
         fi
     fi
+    require_member "$entry$suffix"
     if [ -n "$system" ] && [ "$name" = commander-window ]; then
         grep -Fxq "LMX-Commander/window/lmx_commander$suffix" "$work/entries" || fail "No window in $base"
     fi

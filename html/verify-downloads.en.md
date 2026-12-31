@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. Both lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs and the Android APK, plus Compact for FreeDOS 233-r17 — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
+- [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK, Compact for FreeDOS and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
 - [Compact builds bundled with LMX Embedded](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
 
 The ZIPs have no detached signatures. The full APK and the Compact APK inside Embedded use the same signing key. The certificate’s SHA-256 fingerprint is `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. A matching checksum verifies download integrity. It cannot authenticate the publisher.

@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У двух списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal и APK Android, а также Compact для FreeDOS 233-r17 — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
+- [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal, APK Android, Compact для FreeDOS и архивы `LMX-Preview` для RISC-V, MIR и WASM — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
 - [Компактные сборки в составе LMX Embedded](read.html?doc=language&lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
 
 У ZIP нет отдельной подписи. Полный APK и APK Compact внутри Embedded подписаны одним ключом. Отпечаток сертификата SHA-256 — `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.

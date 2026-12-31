@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from release_packages import BASE, REPO, inventory
+from release_packages import BASE, inventory
 
 catalog = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
 targets, adapters = catalog['targets'], catalog['adapters']
@@ -25,14 +25,10 @@ words = {
     'gnu': ('библиотека для glibc, загрузчик также для musl', 'glibc library, loader also runs on musl'),
     'ndk': ('без запуска на устройстве', 'no device test'),
     'qemu': ('в QEMU', 'under QEMU'),
-}
-
-# Actions artifacts expire. Link to the workflow, never to an individual
-# artifact or a release URL. No changes to the Compact or SDK inventory.
-trials = {
+    # Preview ZIPs are standalone downloads, outside the module loader catalogue.
     'rv64-graphics': ('SDL3 в QEMU', 'SDL3 under QEMU'),
     'commander-mir': ('Commander с нативными библиотеками', 'Commander with native libraries'),
-    'commander-wasi': ('только панели Commander', 'Commander panels only'),
+    'commander-wasi': ('панели Commander · общий ZIP', 'Commander panels · shared ZIP'),
 }
 
 def check(ok, message):
@@ -53,8 +49,11 @@ def validate():
             seen.add(key)
         check(sum(k in t for k in ('sdk','port','standalone')) == 1, t)
         check('terminal' in t or 'window' in t, t)
-        for view, workflow in t.get('trials', {}).items():
-            check(view in views and workflow in trials and t.get(view, 'missing') == 'missing', t)
+        for view, file in t.get('previews', {}).items():
+            check(view in views and t.get(view, 'missing') == 'missing', t)
+            check(t.get('previewNote') in words and
+                  re.fullmatch(r'LMX-Preview-\d+-r\d+-[a-z0-9_-]+\.zip', file), file)
+            files.add(file)
         if 'sdk' in t:
             check(t['sdk'].startswith('LMX-Embedded-') and t['loader'] and
                   re.fullmatch(r'\d+-r\d+', t['compact']), t)
@@ -83,20 +82,14 @@ def rows(lang, compact, fallback=False):
         return words[k][0 if ru else 1]
     for t in targets:
         for view in views:
-            workflow = None if compact else t.get('trials', {}).get(view)
-            if view not in t and not workflow:
+            preview = None if compact else t.get('previews', {}).get(view)
+            if view not in t and not preview:
                 continue
             title = t['name'] + ' · ' + word(view)
-            if workflow:
-                url = f'https://github.com/{REPO}/actions/workflows/{workflow}.yml'
-                label = 'тестовые сборки в Actions' if ru else 'test builds in Actions'
-                link = f'<a href="{url}">{label}</a>' if fallback else f'[{label}]({url})'
-                yield title + ' — ' + trials[workflow][0 if ru else 1] + ' · ' + link
-                continue
             if 'standalone' in t:
                 title += ' VGA/VESA' if view == 'window' else ' 80×25'
-            file = t[view]
-            notes = []
+            file = preview or t[view]
+            notes = [word(t['previewNote'])] if preview else []
             if compact:
                 if 'sdk' in t and file in words and file != 'pending':
                     yield title + (' — нет оконного модуля' if ru and view=='window' else

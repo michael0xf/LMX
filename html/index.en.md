@@ -43,14 +43,14 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - [233-r17 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-x86_64.zip) · requires a shell
     - [233-r17 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-freedos-x86.zip)
     - [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-freedos-x86.zip)
-    - Linux RISC-V 64 musl · graphics — SDL3 under QEMU · [test builds in Actions](https://github.com/michael0xf/LMX/actions/workflows/rv64-graphics.yml)
+    - [233-r17 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · SDL3 under QEMU
     - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
     - Windows NT 4.0 x86 · graphics — GDI panels tested on SP6a · i686
     - Windows NT 4.0 x86 · terminal — Win32 Console panels tested on SP6a · i686
-    - MIR · c2m · Linux x86-64 · graphics — Commander with native libraries · [test builds in Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-mir.yml)
-    - MIR · c2m · Linux x86-64 · terminal — Commander with native libraries · [test builds in Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-mir.yml)
-    - WASM · WASI · Node.js · graphics — Commander panels only · [test builds in Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-wasi.yml)
-    - WASM · WASI · Node.js · terminal — Commander panels only · [test builds in Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-wasi.yml)
+    - [233-r17 · MIR · c2m · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · Commander with native libraries
+    - [233-r17 · MIR · c2m · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · Commander with native libraries
+    - [233-r17 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
+    - [233-r17 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact and Embedded](read.html?doc=language&lang=en#compact)
 13. **Commander features**
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)

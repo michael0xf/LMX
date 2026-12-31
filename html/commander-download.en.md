@@ -1,10 +1,10 @@
 # LMX Commander in a terminal or window
 
-Open two folders side by side, copy a file or invite someone to work on a document with you. Commander runs LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
+Open two folders side by side, copy a file or invite someone to work on a document with you. Native builds of Commander run LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
 
 ## Download and start
 
-1. [Choose the full 233-r17 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The windowed desktop build also supports the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+1. [Choose the full 233-r17 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
 2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
 3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
@@ -27,6 +27,14 @@ These desktop Terminal archives include the module loader, shared document servi
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
 Both terminals run without audio playback or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
+
+**Experimental builds for 233-r17**
+
+- **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Install SDL3, Fontconfig, FreeType, HarfBuzz and a monospaced font. See `README.md` for the Alpine Linux package list. The X11 window was tested under QEMU.
+- **MIR · c2m · Linux x86-64 with glibc.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include c2m. The window requires X11 or XWayland.
+- **WASM · WASI · Node.js.** Both links download one ZIP with Commander panels, file viewing and copying. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. The window also requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
+
+The RISC-V graphical build and both MIR builds omit audio playback and external database clients.
 
 <a id="freedos"></a>
 On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.

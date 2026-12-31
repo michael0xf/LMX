@@ -126,13 +126,18 @@ test("both editions render a stable project list and the language page links bac
     const compactLink = `<span id="md-compact"></span><a href="read.html?doc=language&amp;lang=${lang}#compact">`;
     assert.ok(sections.includes(compactLink));
     assert.doesNotMatch(index, /lmx-downloads\/LMX-(?:Compact|Embedded)-/);
-    // Trial builds use the workflow page, outside the signed download inventory.
     const builds = index.split('id="md-downloads"')[1].split(compactLink)[0];
-    const trials = Array.from(builds.matchAll(
-      /href="https:\/\/github\.com\/michael0xf\/LMX\/actions\/workflows\/([a-z0-9-]+)\.yml"/g
-    ), match => match[1]);
-    assert.deepEqual(trials.sort(), [
-      "commander-mir", "commander-mir", "commander-wasi", "commander-wasi", "rv64-graphics"
+    assert.doesNotMatch(builds, /\/actions\/workflows\//);
+    // Each mode links directly to a release. Both WASI modes ship in one ZIP.
+    const previews = Array.from(builds.matchAll(
+      /href="https:\/\/github\.com\/michael0xf\/LMX\/releases\/download\/lmx-downloads\/LMX-Preview-\d+-r\d+-([a-z0-9_-]+)\.zip">([^<]+)<\/a>/g
+    ), ([, file, label]) => [file, label.split(" · ").at(-1)]);
+    const gui = lang === "ru" ? "графика" : "graphics";
+    const tty = lang === "ru" ? "терминал" : "terminal";
+    assert.deepEqual(previews, [
+      ["linux-riscv64-musl-graphics", gui],
+      ["mir-linux-x86_64-graphics", gui], ["mir-linux-x86_64-terminal", tty],
+      ["wasm-wasi-node", gui], ["wasm-wasi-node", tty]
     ]);
     const programs = new Set();
     const list = index.split(compactLink)[1].split("<ul>")[1].split("</ul>")[0];

@@ -52,7 +52,7 @@
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
       "window": "missing", "terminal": "LMX-Terminal-233-r17-linux-riscv64-musl.zip",
-      "trials": {"window": "rv64-graphics"},
+      "previewNote": "rv64-graphics", "previews": {"window": "LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip"},
       "sdk": "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip", "compact": "233-r5",
       "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
     },
@@ -63,12 +63,16 @@
     {
       "name": "MIR · c2m · Linux x86-64", "loader": [],
       "terminal": "missing", "port": "mir",
-      "trials": {"terminal": "commander-mir", "window": "commander-mir"}
+      "previewNote": "commander-mir",
+      "previews": {"terminal": "LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip",
+                   "window": "LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip"}
     },
     {
       "name": "WASM · WASI · Node.js", "loader": [],
       "terminal": "missing", "port": "missing",
-      "trials": {"terminal": "commander-wasi", "window": "commander-wasi"}
+      "previewNote": "commander-wasi",
+      "previews": {"terminal": "LMX-Preview-233-r17-wasm-wasi-node.zip",
+                   "window": "LMX-Preview-233-r17-wasm-wasi-node.zip"}
     }
   ]
 }

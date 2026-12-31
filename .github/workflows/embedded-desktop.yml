@@ -1,4 +1,4 @@
-name: LMX Embedded desktop SDK
+name: LMX macOS packages
 "on":
   workflow_dispatch:
     inputs:
@@ -20,6 +20,10 @@ jobs:
       fail-fast: false
       matrix:
         arch: ${{ fromJSON(inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'arm64' && '["arm64"]' || '["arm64","x86_64"]') }}
+        product: [libraries, commander]
+        exclude:
+          - arch: x86_64
+            product: commander
     runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 60
     defaults:
@@ -27,7 +31,7 @@ jobs:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 229-abi1-preview1
+      LMX_VERSION: 233-abi1-r4
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -37,6 +41,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /seed/linux/
+            /tools/
+            /third_party/lmx_c99_compact/
+            /third_party/sljit/
+            /docs/com.mtk.map/
+            /docs/core_catalog/tools/package_notation.py
+            /lmx-dev/libraries/
+            /lmx-dev/kernel-3/
+            /html/c-api/
+            /src/
+            /dev/mixa_sandbox/
+            /dev/commander/
 
       - name: Compile the host Tool from this revision's seed with GNU GCC
         run: |
@@ -61,39 +80,114 @@ jobs:
           # matching files, including lmx.build for the SDK target settings.
           tool="$RUNNER_TEMP/tool"
           mkdir "$tool"
-          # Accepted 229 seed from 2f05ec90 (kernel 96304a03b).
-          echo "69fe60c8b2aa15b895e861de5eed56417deb1d93d29efd5bde6d78ab3e45690c  seed/linux/lmx.c" | shasum -a 256 -c -
-          echo "0d009b4b8d83c44a519d1284194a94661dab2bcd118b1a9e3f28ccb060c941b5  seed/linux/lmx.lmx" | shasum -a 256 -c -
+          # The 233 translator and its target rows must travel together.
+          echo "a272d96968b2e228cd4d4b105b212e7ab0f71c9083c38eb2016e97553dbd4056  seed/linux/lmx.c" | shasum -a 256 -c -
+          echo "052c208f6ad497bbe53267f36bf8f989931b79f192b393882db8e78b37dc0c4f  seed/linux/lmx.lmx" | shasum -a 256 -c -
+          echo "556bb5a48174994f796b208a29421dbdcb024e72973313326fc935a8223e1a5b  seed/linux/lmx.build" | shasum -a 256 -c -
           cp seed/linux/lmx.{c,lmx,build} "$tool/"
           sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
           . tools/lmx_dev/target_row.sh
           lmx_target "$tool/lmx.build" ""
-          "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
+          "$cc" $CFLAGS -Wl,-stack_size,0x4000000 -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
           "$tool/lmx" about | cmp LICENSE -
+          # As in x86/core.sh, generate the current kernel twice, using
+          # the Darwin target row for each host compiler invocation.
+          src="$PWD/lmx-dev/kernel-3"
+          for name in first host; do
+            next="$RUNNER_TEMP/$name"
+            mkdir "$next"
+            "$tool/lmx" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$next"
+            lmx_target "$next/lmx.build" ""
+            "$cc" $CFLAGS -O0 -Wl,-stack_size,0x4000000 "$next/lmx.c" -o "$next/lmx" $LIBS
+            tool="$next"
+          done
+          cmp "$RUNNER_TEMP/first/lmx.lmx" "$tool/lmx.lmx"
+          cmp "$RUNNER_TEMP/first/lmx.build" "$tool/lmx.build"
           echo "TOOL=$tool/lmx" >>"$GITHUB_ENV"
           echo "CC=$cc" >>"$GITHUB_ENV"
           echo "HOSTCC=$cc" >>"$GITHUB_ENV"
 
-      - name: Package the embedded library with the signed module catalogue
+          echo "INSTALL_LIST=$PWD/$INSTALL/modules.lmx" >>"$GITHUB_ENV"
+          echo "INSTALL_PUB=$PWD/$INSTALL/modules.pub" >>"$GITHUB_ENV"
+
+      - name: Build and check the ARM64 Commander package
+        if: matrix.product == 'commander'
+        env:
+          LMX_VERSION: 233-r15
+          RELEASE_TARGET: mac
+          LMX_KIT_WINDOW: "1"
+          LMX_DB_CLIENTS: "1"
+          SDL_CC: clang
+          FONT_CC: clang
+          PLATFORM_CC: clang
         run: |
           set -euo pipefail
-          export INSTALL_LIST="$PWD/$INSTALL/modules.lmx" INSTALL_PUB="$PWD/$INSTALL/modules.pub"
-          dist="$RUNNER_TEMP/dist"
-          # Optimise the shipped library and check executable, not the host Tool.
+          sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
+          cd "$RUNNER_TEMP/full"
+          shasum -a 256 -c SHA256SUMS
+          unzip -q "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/commander"
+          cd "$RUNNER_TEMP/commander"
+          ./lmx check
+          ./lmx 'install:' list
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.product == 'commander'
+        with:
+          name: LMX-233-r15-macos-arm64
+          path: ${{ runner.temp }}/full/
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Build and check Compact with the signed module catalogue
+        if: matrix.product == 'libraries'
+        run: |
+          set -euo pipefail
+          dist="$RUNNER_TEMP/loader"
           cat >"$RUNNER_TEMP/sdk-gcc" <<'CC'
           #!/bin/sh
           exec "$HOSTCC" -Os "$@"
           CC
           chmod +x "$RUNNER_TEMP/sdk-gcc"
+          LMX_PRODUCT=loader LMX_VERSION=233-r4 CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
+          cd "$dist"
+          shasum -a 256 -c SHA256SUMS
+          unzip -q "LMX-Compact-233-r4-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP/unpacked/LMX"
+          test ! -e TEST-ONLY.txt
+          test "$(lipo -archs lmx)" = "$MAC_ARCH"
+          otool -L lmx | awk 'NR > 1 && $1 !~ /^\/(usr\/lib|System\/Library)\// {print; exit 1}'
+          ./lmx install list
+          ./lmx check
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.product == 'libraries'
+        with:
+          name: LMX-Compact-233-r4-macos-${{ env.MAC_ARCH }}
+          path: ${{ runner.temp }}/loader/
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Include the identical Compact installation in the SDK
+        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          dist="$RUNNER_TEMP/dist"
           CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
           cd "$dist"
           archive="LMX-Embedded-$LMX_VERSION-macos-$MAC_ARCH.zip"
           shasum -a 256 -c SHA256SUMS
-          shasum -a 256 "$archive" | cmp SHA256SUMS -
           unzip -q "$archive" -d "$RUNNER_TEMP/unpacked"
-          test ! -e "$RUNNER_TEMP/unpacked/LMX-Embedded/TEST-ONLY.txt"
+          cd "$RUNNER_TEMP/unpacked"
+          test ! -e LMX-Embedded/TEST-ONLY.txt
+          mv LMX LMX-Embedded/compact
+          find LMX-Embedded/compact -type f -print | LC_ALL=C sort | zip -q -X -9 "$dist/$archive" -@
+          cd "$dist"
+          unzip -tqq "$archive"
+          unzip -p "$archive" LMX-Embedded/compact/lmx | cmp - "$RUNNER_TEMP/unpacked/LMX-Embedded/compact/lmx"
+          shasum -a 256 "$archive" >SHA256SUMS
 
       - name: Verify both Mach-O files and run the unpacked SDK in an empty environment
+        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/unpacked/LMX-Embedded"
@@ -119,6 +213,7 @@ jobs:
           fi
 
       - name: Test ABI 1, C and C++ clients, Python bindings, tables and actors
+        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
         run: |
           set -euo pipefail
           sdk="$RUNNER_TEMP/unpacked/LMX-Embedded"
@@ -135,6 +230,7 @@ jobs:
           python3 "$api/tests/parallel.py" "$LMX_TEST_LIBRARY"
 
       - uses: actions/upload-artifact@v4
+        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
         with:
           name: LMX-Embedded-${{ env.LMX_VERSION }}-macos-${{ env.MAC_ARCH }}
           path: |

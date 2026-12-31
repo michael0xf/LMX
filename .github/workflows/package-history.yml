@@ -1,4 +1,4 @@
-name: Keep installers out of Git history
+name: Keep packages and stale indexes out of Git history
 on:
   workflow_dispatch:
   push:
@@ -6,7 +6,14 @@ on:
     paths:
       - 'html/downloads/**'
       - 'dev/commander/releases/**'
+      - 'html/search-index/**'
+      - 'docs/core_catalog/bindings/**/*.gz'
+      - 'docs/core_catalog/bindings/*.gz'
+      - 'dev/history_rewrite/drop_packages.py'
       - '.github/workflows/package-history.yml'
+  # Catch merges that bring back old objects without changing the final files.
+  schedule:
+    - cron: '23 5 * * *'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +23,7 @@ jobs:
   clean:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,18 +31,46 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /dev/history_rewrite/drop_packages.py
-      - name: Remove only package binaries and preserve the commit graph
+      - name: Protect live trees and replace verified histories atomically
         run: |
           set -euo pipefail
-          current=$(git ls-remote origin refs/heads/main | cut -f1)
-          if [[ "$current" != "$GITHUB_SHA" ]]; then
-            echo 'main moved. Re-run on its new head.'
-            exit 1
+          script=dev/history_rewrite/drop_packages.py
+          refs=(refs/heads/main)
+          old=("$GITHUB_SHA")
+          git ls-remote --refs --heads --tags origin > "$RUNNER_TEMP/refs"
+          while read -r sha ref; do
+            case "$ref" in
+              refs/heads/main) test "$sha" = "$GITHUB_SHA" ;;
+              refs/heads/claude/push-check-1798290968|refs/heads/claude/push-check-1798291903|refs/tags/lmx-downloads)
+                test "$(git cat-file -t "$sha")" = commit
+                refs+=("$ref")
+                old+=("$sha") ;;
+              *) echo "Unmanaged ref: $ref. Check its history separately." ;;
+            esac
+          done < "$RUNNER_TEMP/refs"
+          tips=("${old[@]}")
+          tips[0]=$(python3 "$script" "$GITHUB_SHA")
+          python3 "$script" --indexes "${tips[@]}" > "$RUNNER_TEMP/new"
+          mapfile -t new < "$RUNNER_TEMP/new"
+          test "${#new[@]}" = "${#old[@]}"
+          test "$(python3 "$script" "${new[0]}")" = "${new[0]}"
+          python3 "$script" --indexes "${new[@]}" > "$RUNNER_TEMP/check"
+          cmp "$RUNNER_TEMP/check" "$RUNNER_TEMP/new"
+          leases=()
+          updates=()
+          for i in "${!refs[@]}"; do
+            ref=${refs[i]}
+            test "$(git rev-parse "${tips[i]}^{tree}")" = "$(git rev-parse "${new[i]}^{tree}")"
+            echo "$ref ${old[i]} -> ${new[i]}"
+            if [[ "${old[i]}" != "${new[i]}" ]]; then
+              leases+=("--force-with-lease=$ref:${old[i]}")
+              updates+=("${new[i]}:$ref")
+            fi
+          done
+          if (( ${#updates[@]} )); then
+            git push --atomic "${leases[@]}" origin "${updates[@]}"
           fi
-          clean=$(python3 dev/history_rewrite/drop_packages.py "$GITHUB_SHA")
-          if [[ "$clean" == "$GITHUB_SHA" ]]; then exit 0; fi
-          echo "Candidate: $clean"
-          git diff-tree -r --no-renames --name-status "$GITHUB_SHA" "$clean"
-          test "$(python3 dev/history_rewrite/drop_packages.py "$clean")" = "$clean"
-          git push --force-with-lease="refs/heads/main:$GITHUB_SHA" origin "$clean:refs/heads/main"
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$clean"
+          git ls-remote --refs --heads --tags origin > "$RUNNER_TEMP/after"
+          for i in "${!refs[@]}"; do
+            grep -Fxq "${new[i]}"$'\t'"${refs[i]}" "$RUNNER_TEMP/after"
+          done

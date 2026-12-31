@@ -1,4 +1,4 @@
-"""Write a candidate commit without changing any ref. Only the two distribution directories are filtered."""
+"""Write candidate commits without moving refs. Index mode protects all supplied tip trees."""
 import functools
 import hashlib
 import os
@@ -12,9 +12,11 @@ def git(*args):
     return subprocess.check_output(['git', *args]).strip()
 
 
-if len(sys.argv) != 2 or git('rev-parse', '--is-shallow-repository') != b'false':
-    sys.exit('Usage: python3 drop_packages.py REVISION (full history required)')
-tip = git('rev-parse', '--verify', sys.argv[1]+'^{commit}')
+indexes = sys.argv[1:2] == ['--indexes']
+args = sys.argv[2:] if indexes else sys.argv[1:]
+if not args or (not indexes and len(args) != 1) or git('rev-parse', '--is-shallow-repository') != b'false':
+    sys.exit('Usage: drop_packages.py REVISION | --indexes TIP [TIP ...] (full history required)')
+tips = [git('rev-parse', '--verify', rev+'^{commit}') for rev in args]
 objects = Path(os.fsdecode(git('rev-parse', '--git-path', 'objects')))
 reader = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
@@ -60,7 +62,8 @@ def clean(oid, prefix):
             if not new:
                 continue
             child = bytes.fromhex(new.decode())
-        elif prefix.startswith(roots) and name.lower().endswith((b'.zip', b'.apk', b'.sig')):
+        elif (mode in (b'100644', b'100755') and prefix.startswith(roots)
+              and name.lower().endswith(suffixes) and child.hex().encode() not in protected):
             removed.add(child.hex())
             continue
         out.extend(mode+b' '+name+b'\0'+child)
@@ -69,9 +72,19 @@ def clean(oid, prefix):
     return write(b'tree', bytes(out)) if out else None
 
 
-roots = (b'html/downloads/', b'dev/commander/releases/')
+protected = set()
+if indexes:
+    roots = (b'html/search-index/', b'docs/core_catalog/bindings/')
+    suffixes = (b'.gz',)
+    for tip in tips:
+        for entry in git('ls-tree', '-rz', tip, '--', *roots).split(b'\0'):
+            if entry:
+                protected.add(entry.split(b'\t', 1)[0].split()[2])
+else:
+    roots = (b'html/downloads/', b'dev/commander/releases/')
+    suffixes = (b'.zip', b'.apk', b'.sig')
 mapping = {}
-for line in git('rev-list', '--reverse', '--topo-order', '--parents', tip).splitlines():
+for line in git('rev-list', '--reverse', '--topo-order', '--parents', *tips).splitlines():
     old, *parents = line.split()
     data = read(old, b'commit')
     header, message = data.split(b'\n\n', 1)
@@ -91,9 +104,15 @@ for line in git('rev-list', '--reverse', '--topo-order', '--parents', tip).split
     mapping[old] = write(b'commit', b'\n'.join(result)+b'\n\n'+message)
 reader.stdin.close()
 assert reader.wait() == 0
-candidate = mapping[tip]
-assert len(mapping) == int(git('rev-list', '--count', candidate))
-for line in git('diff-tree', '--no-renames', '--name-status', '-r', tip, candidate).splitlines():
-    assert line.startswith(tuple(b'D\t'+root for root in roots)) and line.lower().endswith((b'.zip', b'.apk', b'.sig')), line
+candidates = [mapping[tip] for tip in tips]
+assert len(mapping) == int(git('rev-list', '--count', *candidates))
+for tip, candidate in zip(tips, candidates):
+    if indexes:
+        assert git('rev-parse', tip+b'^{tree}') == git('rev-parse', candidate+b'^{tree}')
+        assert git('rev-list', '--count', tip) == git('rev-list', '--count', candidate)
+    else:
+        for line in git('diff-tree', '--no-renames', '--name-status', '-r', tip, candidate).splitlines():
+            assert line.startswith(tuple(b'D\t'+root for root in roots)) and line.lower().endswith(suffixes), line
 print('commits', len(mapping), 'rewritten', sum(a != b for a,b in mapping.items()), 'purged blobs', len(removed), file=sys.stderr)
-print(candidate.decode())
+for candidate in candidates:
+    print(candidate.decode())

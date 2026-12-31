@@ -144,9 +144,9 @@ In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/M
 
 <a id="adapter-tests"></a>
 - **Linux x86-64** · all 21 tested · glibc library and clients
-- **Windows x64** · tested C, Python
-- **macOS arm64** · tested C, Python
-- **macOS Intel** · tested C, Python
+- **Windows x64** · all tested except Swift, Free Pascal, Fortran
+- **macOS arm64** · all tested except Free Pascal, Fortran
+- **macOS Intel** · all tested except Free Pascal, Fortran
 - **Android 11+ arm64 / Android 11+ x86-64** · linked C, C++ · APK on the Android x86-64 emulator, command-line tests on both architectures
 - **FreeDOS x86** · C, C++, MicroPython 1.24.1
 - **Linux RISC-V 64 musl** · tested C · under QEMU

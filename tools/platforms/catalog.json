@@ -22,7 +22,7 @@
       "terminal": "LMX-Terminal-233-r18-windows-x64.zip",
       "sdk": "LMX-Embedded-233-abi1-r6-windows-x64.zip", "compact": "233-r18",
       "clients": {"window": "LMX-Compact-233-r18-windows-x64.zip", "terminal": "LMX-Compact-Terminal-233-r18-windows-x64.zip"},
-      "tested": ["C", "Python"]
+      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
     },
     {
       "name": "macOS arm64", "loader": ["macos-arm64"],
@@ -30,7 +30,7 @@
       "terminal": "LMX-Terminal-233-r18-macos-arm64.zip",
       "sdk": "LMX-Embedded-233-abi1-r6-macos-arm64.zip", "compact": "233-r18",
       "clients": {"window": "LMX-Compact-233-r18-macos-arm64.zip", "terminal": "LMX-Compact-Terminal-233-r18-macos-arm64.zip"},
-      "tested": ["C", "Python"]
+      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
     },
     {
       "name": "macOS Intel", "loader": ["macos-x86_64"],
@@ -38,7 +38,7 @@
       "terminal": "LMX-Terminal-233-r18-macos-x86_64.zip",
       "sdk": "LMX-Embedded-233-abi1-r6-macos-x86_64.zip", "compact": "233-r18",
       "clients": {"window": "LMX-Compact-233-r18-macos-x86_64.zip", "terminal": "LMX-Compact-Terminal-233-r18-macos-x86_64.zip"},
-      "tested": ["C", "Python"]
+      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
     },
     {
       "name": "Android 11+ arm64", "loader": ["android-arm64"],

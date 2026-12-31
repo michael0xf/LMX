@@ -144,9 +144,9 @@ Full содержит также Commander, `TOOL/` с готовым Tool, `MOD
 
 <a id="adapter-tests"></a>
 - **Linux x86-64** · проверено адаптеров — 21 · библиотека и клиенты для glibc
-- **Windows x64** · проверены C, Python
-- **macOS arm64** · проверены C, Python
-- **macOS Intel** · проверены C, Python
+- **Windows x64** · запущены все, кроме Swift, Free Pascal, Fortran
+- **macOS arm64** · запущены все, кроме Free Pascal, Fortran
+- **macOS Intel** · запущены все, кроме Free Pascal, Fortran
 - **Android 11+ arm64 / Android 11+ x86-64** · проверена линковка C, C++ · APK в эмуляторе Android x86-64, клиенты arm64 и x86-64 в QEMU
 - **FreeDOS x86** · C, C++, MicroPython 1.24.1
 - **Linux RISC-V 64 musl** · проверен C · в QEMU

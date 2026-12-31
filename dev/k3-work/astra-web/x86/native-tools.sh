@@ -4,8 +4,9 @@
 # NT needs 7zz (or SEVENZIP). Put guest/ on a Joliet CD at E: and run
 # E:\build.cmd on NT 4 SP6a with a writable C: and no C:\lmxsrc yet.
 # For FreeDOS copy guest/ contents to a fresh FAT C: including TEMP.
-# Use a Pentium III guest with 256 MiB for the compiler. At C:\ run
-# DJ\BIN\CWSDPMI -p -s- and then BUILD.BAT. After a fresh boot run
+# Use a Pentium III guest with 256 MiB for the compiler. Start with
+# DJ\BIN\CWSDPMI -p -s- and BUILD.BAT. After the scheduler is built,
+# reboot and run BUILD.BAT from C:\ again. Reboot once more and run
 # DJ\BIN\CWSDPMI -p -s- and C:\TOOL\LMX. The no-argument Tool reports
 # that it expects multiple launch values. The target EXE uses -march=i386.
 set -eu

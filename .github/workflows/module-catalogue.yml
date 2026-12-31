@@ -1,7 +1,10 @@
 name: Sign LMX module catalogue
 on:
   workflow_dispatch:
-  workflow_call:
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
+    branches: [main]
 permissions: {}
 concurrency:
   group: lmx-module-catalogue-main
@@ -11,12 +14,22 @@ env:
   PUBLISHER: 6cf970ae7feed9ab9cb4cb910f15fe75b52ac22abdda48e29537cc1da83960fb
 jobs:
   prepare:
-    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    # Only a deployment of this exact main revision may start automatic signing.
+    # Read the repository directly, never artifacts from another workflow.
+    if: >-
+      github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_sha == github.sha &&
+        (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
     outputs:
+      changed: ${{ steps.current.outputs.changed }}
       body: ${{ steps.prepare.outputs.body }}
       serial: ${{ steps.prepare.outputs.serial }}
     steps:
@@ -138,3 +151,45 @@ jobs:
           [[ $oid =~ ^[a-f0-9]{40}$ ]]
           gh api "repos/$GITHUB_REPOSITORY/contents/lmx-dev/libraries/install/modules.v2.lmx?ref=$oid" --jq .content | base64 -d | cmp - modules.lmx
           echo "Signed and verified catalogue $SERIAL in $oid." >> "$GITHUB_STEP_SUMMARY"
+
+  retire-packages:
+    needs: [prepare, publish]
+    if: >-
+      !cancelled() && github.event_name == 'workflow_run' &&
+      needs.prepare.result == 'success' &&
+      (needs.prepare.outputs.changed == 'no' || needs.publish.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/release_packages.py
+            /tools/platforms/catalogue-state.py
+            /tools/platforms/catalog.json
+            /lmx-dev/libraries/install/modules.v2.*
+            /html/downloads/*/SHA256SUMS
+            /index.html
+            /html/index.html
+            /html/index.*.md
+            /html/language.*.md
+      - name: Retire only replaced installers after a successful deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The catalogue publisher may have advanced main by one file.
+          # Preserve the old packages until both the site and signed list switched.
+          git fetch --no-tags --filter=blob:none --depth=32 origin refs/heads/main
+          git diff --quiet HEAD FETCH_HEAD -- . ':(exclude)lmx-dev/libraries/install/modules.v2.lmx' || exit 0
+          git show FETCH_HEAD:lmx-dev/libraries/install/modules.v2.lmx > lmx-dev/libraries/install/modules.v2.lmx
+          export PUBLISHER="$(cat lmx-dev/libraries/install/modules.v2.pub)"
+          state=$(python3 -B tools/platforms/catalogue-state.py)
+          if [[ "$state" != "changed=no" ]]; then
+            echo "::warning::Keeping the previous downloads until the signed catalogue is current."
+            exit 0
+          fi
+          python3 tools/release_packages.py --retire

@@ -9,7 +9,7 @@ name: LMX macOS packages
         default: arm64
   push:
     branches: [main]
-    paths: [".github/workflows/embedded-desktop.yml"]
+    paths: [".github/workflows/embedded-desktop.yml", "tools/platforms/mac-tool.sh"]
 
 permissions:
   contents: read
@@ -20,11 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         arch: ${{ fromJSON((github.event_name == 'push' || inputs.architecture == 'x86_64') && '["x86_64"]' || inputs.architecture != 'both' && '["arm64"]' || '["arm64","x86_64"]') }}
-        # Changes to this SDK workflow exercise the Intel library target.
-        product: ${{ fromJSON(github.event_name == 'push' && '["libraries"]' || '["libraries","commander"]') }}
-        exclude:
-          - arch: x86_64
-            product: commander
+        # Exercise the missing Intel Full package on changes to the build.
+        product: ${{ fromJSON(github.event_name == 'push' && '["commander"]' || '["libraries","commander"]') }}
     runs-on: ${{ matrix.arch == 'arm64' && 'macos-latest' || 'macos-15-intel' }}
     timeout-minutes: 60
     defaults:
@@ -115,7 +112,7 @@ jobs:
           echo "INSTALL_LIST=$PWD/$INSTALL/modules.lmx" >>"$GITHUB_ENV"
           echo "INSTALL_PUB=$PWD/$INSTALL/modules.pub" >>"$GITHUB_ENV"
 
-      - name: Build and check the ARM64 Commander package
+      - name: Build and check the native Commander package
         if: matrix.product == 'commander'
         env:
           LMX_VERSION: 233-r16
@@ -130,6 +127,7 @@ jobs:
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
           cd "$RUNNER_TEMP/full"
           shasum -a 256 -c SHA256SUMS
+          cat SHA256SUMS
           unzip -q "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/commander"
           cd "$RUNNER_TEMP/commander"
           test -x ./lmx
@@ -144,7 +142,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: matrix.product == 'commander'
         with:
-          name: LMX-233-r16-macos-arm64
+          name: LMX-233-r16-macos-${{ env.MAC_ARCH }}
           path: ${{ runner.temp }}/full/
           if-no-files-found: error
           compression-level: 0

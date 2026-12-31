@@ -149,6 +149,14 @@ def main():
         required = extract(source, kit, system, suffix)
         subprocess.run(["sh", "tools/platforms/terminal-desktop.sh", stage, system, version],
                        cwd=ROOT, check=True)
+        # The executable is copied intact. Preserve the exact public CA
+        # notice from its original release, including when repacking offline.
+        prefix = "LMX/" if suffix else "LMX Commander.app/Contents/Resources/"
+        with zipfile.ZipFile(source) as archive:
+            notice = prefix + "licenses/ca-roots.txt"
+            if notice in archive.namelist():
+                require(0 < archive.getinfo(notice).file_size <= 65536, "Invalid CA notice")
+                (kit / "licenses/ca-roots.txt").write_bytes(archive.read(notice))
         launcher = (kit / ("lmx" + suffix)).read_bytes()
         check_executable(launcher, system, "lmx" + suffix)
         require(b"Terminal edition." in launcher and f"LMX {version}".encode() in launcher,

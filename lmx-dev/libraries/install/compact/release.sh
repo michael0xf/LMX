@@ -113,6 +113,9 @@ select_cc() {
 }
 notices() {
     mkdir "$1/licenses"
+    if [ -s "$stage/source/licenses/ca-roots.txt" ]; then
+        cp "$stage/source/licenses/ca-roots.txt" "$1/licenses/"
+    fi
     if [ "$TARGET" = win ]; then cp "$stage/source/licenses/winpthreads.txt" "$1/licenses/"; fi
     for notice in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
         cp "$stage/source/licenses/$notice.txt" "$1/licenses/"
@@ -177,9 +180,6 @@ for item in $products; do
             notices "$loader"
             if [ "$loader_target" = static ]; then cp "$stage/source/licenses/musl.txt" "$loader/licenses/"; fi
             cp "$root/third_party/sljit/LICENSE" "$loader/licenses/sljit.txt"
-            if [ -n "${INSTALL_CA_FILE:-}" ] && [ -n "${INSTALL_CA_NOTICE:-}" ]; then
-                cp "$INSTALL_CA_NOTICE" "$loader/licenses/ca-roots.txt"
-            fi
             cp "$here/LOADER.md" "$loader/README.md"
             archive "$loader" "$loader/lmx$suffix"
             export LMX_KIT_TARGET=$native_target

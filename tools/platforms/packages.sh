@@ -2,14 +2,15 @@
 # Local builds only. No push, signing or publication.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
-target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk or freedos}
+target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk, nt4 or freedos}
 out=${2:?specify a new output directory}
 [[ $out == /* ]] || out=$PWD/$out
-version=${LMX_VERSION:-233-r17}
+case $target in nt4|freedos) default_version=233-r18 ;; *) default_version=233-r17 ;; esac
+version=${LMX_VERSION:-$default_version}
 compact=${COMPACT_VERSION:-233-r5}
 embedded=${EMBEDDED_VERSION:-233-abi1-r5}
 [[ $version =~ ^[0-9]+-r[0-9]+$ && $compact =~ ^[0-9]+-r[0-9]+$ && $embedded =~ ^[0-9]+-abi1-r[0-9]+$ ]] || exit 2
-case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|freedos) ;; *) exit 2 ;; esac
+case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|nt4|freedos) ;; *) exit 2 ;; esac
 if [[ $target == mac* ]]; then
     [[ $(uname) == Darwin && ( $(uname -m) == x86_64 || $(uname -m) == arm64 ) ]] || { echo "Use macOS arm64 or Intel"; exit 2; }
 else
@@ -20,6 +21,20 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 if [[ $(uname) == Linux ]]; then ulimit -s 65536; fi
 export LC_ALL=C
+if [[ $target != freedos ]]; then
+    sh lmx-dev/libraries/install/https/release-ca.sh "$work/ca"
+    export INSTALL_CA_FILE="$work/ca/mozilla.pem" INSTALL_CA_NOTICE="$work/ca/ca-roots.txt"
+fi
+if [[ $target == nt4 ]]; then
+    x=dev/k3-work/astra-web/x86
+    sh "$x/core.sh" "$work"
+    bash "$x/nt/full/build.sh" "$work/host/lmx" "$work/full"
+    bash "$x/nt/compact/build.sh" "$work/host/lmx" "$work/full" "$work/compact"
+    python3 "$x/nt/downloads.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
+    python3 -B tools/platforms/check-desktop.py "$out"/*.zip
+    (cd "$out" && sha256sum -c SHA256SUMS)
+    exit
+fi
 if [[ $target == freedos ]]; then
     x=dev/k3-work/astra-web/x86
     dos=$x/dos
@@ -36,7 +51,7 @@ if [[ $target == freedos ]]; then
     sh "$dos/full/build.sh" "$tool" "$WATT_TAR_GZ" "$work/full"
     sh "$dos/compact/build.sh" "$tool" "$deps" "$work/compact"
     sh "$dos/downloads/build.sh" "$deps" "$work/compact"
-    sh "$dos/compact/check.sh" "$work/compact/terminal/LMX.EXE"
+    DOS_STANDALONE=1 sh "$dos/compact/check.sh" "$work/compact/terminal/LMX.EXE"
     sh "$dos/compact/test-tags.sh" "$deps" "$work/compact"
     python3 "$dos/downloads/package.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
     (cd "$out" && sha256sum -c SHA256SUMS)
@@ -72,7 +87,9 @@ if [[ $target != *-sdk ]]; then
             export C_INCLUDE_PATH="$uapi${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
             printf '%s\n' '#include <sys/mman.h>' '#include <linux/mman.h>' |
                 "${MUSL_CC:-musl-gcc}" -E -x c - >/dev/null
-            sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME" ;;
+            NC_FONT_TTF=/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf MUSL_LOADER=bundled \
+                sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME"
+            cp /usr/share/doc/fonts-dejavu-core/copyright "$SDL_RUNTIME/licenses/DejaVuSansMono.txt" ;;
         windows) source tools/platforms/windows-runtime.sh ;;
         mac) export CC="$HOSTCC"; unset SDL_RUNTIME ;;
     esac
@@ -101,6 +118,7 @@ else
         find LMX-Embedded/compact -type f | sort | zip -q -X -9 "$archive" -@
     )
 fi
+python3 -B tools/platforms/check-desktop.py "$out"/*.zip
 cd "$out"
 for file in *.zip; do unzip -tqq "$file"; done
 if [[ $(uname) == Darwin ]]; then

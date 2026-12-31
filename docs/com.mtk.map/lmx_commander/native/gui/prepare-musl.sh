@@ -53,5 +53,11 @@ for test in font_check image_roundtrip; do
         -lncfont -lnc_image -o "$work/$test"
     "$loader" --library-path "$rt" "$work/$test"
 done
+if [ -n "${NC_FONT_TTF:-}" ]; then
+    # Test the real fallback with no fonts visible to Fontconfig.
+    printf '%s\n' '<fontconfig></fontconfig>' > "$work/empty.conf"
+    FONTCONFIG_FILE="$work/empty.conf" FONTCONFIG_PATH="$work" \
+        "$loader" --library-path "$rt" "$work/font_check"
+fi
 cp -a "$rt/." "$out/"
 echo "Prepared SDL_RUNTIME=$out"

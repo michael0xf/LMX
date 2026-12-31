@@ -18,3 +18,4 @@ for mode in terminal graphics; do
     if [ "$mode" = graphics ]; then set -- "$out/video.o"; fi
     sh "$here/../compact/link.sh" "$deps" "$out" "$out/$mode/LMX.EXE" "$out/menu.o" "$@"
 done
+python3 "$here/../full/standalone.py" "$out"

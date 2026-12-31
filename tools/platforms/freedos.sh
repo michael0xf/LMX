@@ -32,12 +32,12 @@ tar --no-same-owner -xjf "$cache/djgpp-linux64-gcc1220.tar.bz2" -C "$dest"
 unzip -p "$cache/csdpmi7b.zip" bin/CWSDPMI.EXE > "$dest/CWSDPMI.EXE"
 unzip -p "$cache/FD14-FloppyEdition.zip" 144m/x86BOOT.img > "$dest/boot.img"
 cp "$cache/$watt" "$dest/watt.tar.gz"
-cp "$cache/djdev205.zip" "$dest/"
-cat /usr/share/ca-certificates/mozilla/*.crt > "$dest/mozilla.pem"
+cp "$cache/djdev205.zip" "$cache/csdpmi7b.zip" "$dest/"
+sh lmx-dev/libraries/install/https/release-ca.sh "$dest"
 {
     printf 'export PATH=%q/djgpp/bin:$PATH\n' "$dest"
     printf 'export %s=%q\n' CWSDPMI "$dest/CWSDPMI.EXE" FREEDOS_BOOT "$dest/boot.img" \
-        WATT_TAR_GZ "$dest/watt.tar.gz" DJDEV_ZIP "$dest/djdev205.zip" INSTALL_CA_FILE "$dest/mozilla.pem"
+        WATT_TAR_GZ "$dest/watt.tar.gz" DJDEV_ZIP "$dest/djdev205.zip" INSTALL_CA_FILE "$dest/mozilla.pem" INSTALL_CA_NOTICE "$dest/ca-roots.txt"
     echo 'export DOS_CC=i586-pc-msdosdjgpp-gcc QEMU_I386=qemu-system-i386'
 } > "$dest/env.sh"
 source "$dest/env.sh"

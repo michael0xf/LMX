@@ -61,7 +61,24 @@ bash tools/platforms/packages.sh linux-sdk ../out-linux-sdk
 bash tools/platforms/packages.sh windows ../out-windows
 bash tools/platforms/packages.sh windows-sdk ../out-windows-sdk
 bash tools/platforms/packages.sh freedos ../out-freedos
+sudo bash tools/platforms/dependencies.sh nt4
+bash tools/platforms/packages.sh nt4 ../out-nt4
 ```
+
+Для NT 4.0 SP6a (i686) локальная цель `nt4` собирает четыре ZIP. Full и Compact
+используют общие объекты для работы с архивами, HTTPS и подписью.
+У каждого варианта отдельная точка входа GDI или Win32 Console. Переменная
+`NT4_DLLS` задаёт папку с системными DLL из ВМ для сверки импортов.
+Образы и DLL в Git не нужны. Для NT 4.0 и FreeDOS по умолчанию используется
+`233-r18`. В FreeDOS уже встроен CWSDPMI.
+
+В сборки рабочего стола, NT и FreeDOS входит [набор Mozilla](https://curl.se/docs/caextract.html)
+под MPL 2.0. [Сценарий](../../lmx-dev/libraries/install/https/release-ca.sh) проверяет SHA-256,
+готовит уведомление и принимает локальную копию того же файла через `LMX_CA_ARCHIVE`.
+Для повторной проверки импортов после упаковки выполните
+`python3 -B tools/platforms/check-desktop.py ../out-nt4/*.zip`.
+Проверка учитывает PE, ELF и Mach-O. Позднюю загрузку плагинов проверяйте
+при запуске соответствующей функции на целевой ОС.
 
 Это независимые команды для Ubuntu 24.04 x86-64. Вместо all при установке
 зависимостей можно указать одну из этих пяти целей. Windows собирается

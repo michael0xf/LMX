@@ -28,7 +28,7 @@ for compact, build in ((False, args.full), (True, args.compact)):
     if compact:
         notices = notices.replace(b"LMX Commander for FreeDOS", b"LMX Compact for FreeDOS", 1)
         # Only the static dependencies used by the loader, including miniz.
-        allowed = ("LMX.txt", "LMX-C99.txt", "NOTICES.txt", "DJGPP-", "GCC-", "GPL-",
+        allowed = ("LMX.txt", "ca-roots.txt", "CWSDPMI.txt", "LMX-C99.txt", "NOTICES.txt", "DJGPP-", "GCC-", "GPL-",
                    "curl.txt", "mbedtls.txt", "libsodium.txt", "Watt-32.txt",
                    "miniz.txt", "Info-Zip.txt", "zlib.txt", "cjson.txt")
         sections = re.split(rb"(?m)(?=^===== [^\n]+ =====$)", notices)
@@ -41,7 +41,7 @@ for compact, build in ((False, args.full), (True, args.compact)):
         display = "80x25 text" if terminal else "VGA 640x480 or VESA 800x600"
         readme = f"""{title} {version} for FreeDOS x86, {display}
 
-Use a writable FAT directory per edition and a DPMI host such as CWSDPMI.
+Use a writable FAT directory per edition. CWSDPMI is built into LMX.EXE.
 Use 8.3 names. For a virtual machine, start with 256 MiB of RAM.
 Enter the LMX directory and run LMX. Initial startup can take several
 minutes in an emulator. Files in DATA stay next to the application.

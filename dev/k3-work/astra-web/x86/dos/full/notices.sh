@@ -42,6 +42,7 @@ mv "$licenses/LMX.txt" "$tmp/"
       'Watt-32 TCP/IP, built by dos/full/watt.sh' \
       'https://github.com/gvanem/Watt-32/tree/9dab1c237f5e3b2c3139aaf4248236cb6dec570c'
     if grep -q '^#define LI_EMBED_CERTS 1$' "$deps/net/install_ca.h"; then
+        if [ -n "${INSTALL_CA_NOTICE:-}" ]; then cp "$INSTALL_CA_NOTICE" "$licenses/ca-roots.txt"; fi
         printf '%s\n' 'Mozilla CA Certificate Program' 'https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/'
     fi
     for file in "$tmp/LMX.txt" "$licenses/"*; do

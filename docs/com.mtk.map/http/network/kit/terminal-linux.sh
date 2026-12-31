@@ -65,6 +65,14 @@ done
     [ "$i" -gt 0 ]
 )
 sh "$here/finish.sh" "$kit" "$tmp/client"
+# When repacking outside packages.sh, use the notice from the source kit.
+if [ -d "$src" ]; then
+    if [ -f "$src/licenses/ca-roots.txt" ] && [ ! -L "$src/licenses/ca-roots.txt" ]; then
+        cp "$src/licenses/ca-roots.txt" "$kit/licenses/"
+    fi
+elif unzip -Z1 "$src" | grep -Fxq LMX/licenses/ca-roots.txt; then
+    unzip -p "$src" LMX/licenses/ca-roots.txt > "$kit/licenses/ca-roots.txt"
+fi
 for lang in ru en; do
     sed "s/@VERSION@/$LMX_VERSION/g" "$here/terminal/README.$lang.md.in" > "$kit/README.$lang.md"
 done

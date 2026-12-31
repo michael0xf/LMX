@@ -46,7 +46,22 @@ bash tools/platforms/packages.sh linux-sdk ../out-linux-sdk
 bash tools/platforms/packages.sh windows ../out-windows
 bash tools/platforms/packages.sh windows-sdk ../out-windows-sdk
 bash tools/platforms/packages.sh freedos ../out-freedos
+sudo bash tools/platforms/dependencies.sh nt4
+bash tools/platforms/packages.sh nt4 ../out-nt4
 ```
+
+The local `nt4` target builds four ZIPs for NT 4.0 SP6a (i686). Full and Compact
+reuse the same archive, HTTPS and signature libraries with GDI and Win32 Console
+front ends. Set `NT4_DLLS` to a local directory of system DLLs from the VM for
+an additional import check. Keep DLLs and VM images outside Git. NT 4.0 and
+FreeDOS default to `233-r18`. FreeDOS includes CWSDPMI.
+
+The desktop, NT and FreeDOS builds embed [Mozilla roots](https://curl.se/docs/caextract.html)
+under MPL 2.0. The [script](../../lmx-dev/libraries/install/https/release-ca.sh)
+checks the pinned digest and prepares attribution. For an offline build set
+`LMX_CA_ARCHIVE` to a local copy of the same PEM file. Recheck packaged imports
+with `python3 -B tools/platforms/check-desktop.py ../out-nt4/*.zip`. This covers
+declared PE, ELF and Mach-O imports. Test late-loaded plugins on the target OS.
 
 Windows cross-compilation uses MinGW and two verified DLLs from the pinned
 GitHub Releases fixture. The separate Windows workflow runs native checks.

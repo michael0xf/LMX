@@ -16,6 +16,9 @@ dest=$kit/licenses
 window=$kit/window
 if [ -f "$kit/lmx-gui" ]; then window=$kit; fi
 mkdir "$dest"
+if [ -n "${INSTALL_CA_FILE:-}" ] && [ -n "${INSTALL_CA_NOTICE:-}" ]; then
+    cp "$INSTALL_CA_NOTICE" "$dest/ca-roots.txt"
+fi
 cp "$root/LICENSE" "$dest/LMX.txt"
 if [ "${LMX_KIT_TARGET:-}" != dos ] && [ "${LMX_KIT_TARGET:-}" != portable ]; then
     cp "$root/third_party/sljit/LICENSE" "$dest/sljit.txt"

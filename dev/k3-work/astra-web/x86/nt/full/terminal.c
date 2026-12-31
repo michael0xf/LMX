@@ -166,6 +166,9 @@ int main(int argc,char **argv){
         UnmapViewOfFile(s);
         return code;
     }
+    /* An empty floppy or CD drive should report an I/O error to the panel.
+       Otherwise NT displays a system-modal retry dialog for the entire VM. */
+    SetErrorMode(SEM_FAILCRITICALERRORS);
     return nt_commander_main(argc,argv);
 }
 

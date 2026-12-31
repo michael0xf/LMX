@@ -15,6 +15,10 @@ def change(text, old, new, count=1):
 unit = out / "src/install/install.lm2"
 source = unit.read_text()
 source = change(source, '".busy"', '"BUSY"')
+# FreeDOS refuses mkdir for the 67-character directory containing DJGPP's
+# SSP headers in C:\LMX\COMPACT. Keep the private staging name short.
+# The permanent tag and its receipt remain compatible with existing installs.
+source = change(source, r'req\temp "module"', r'req\temp "M"')
 source = change(source, '".lmx-installed"', '"LMXINST.DAT"', 2)
 # Keep the v2 cache separate on 8.3 FAT. The offline media file is still
 # MODULES.LMX and the HTTPS endpoint keeps its full name.

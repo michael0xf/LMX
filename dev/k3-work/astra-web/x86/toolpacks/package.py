@@ -45,6 +45,13 @@ def tools(files, name, version, dos, asset, entry, license_name):
                 raise ValueError(leaf)
             if dos and any(not re.fullmatch(short, x) for x in leaf.split('/')):
                 raise ValueError(leaf)
+            # FreeDOS mkdir needs a short path even with valid 8.3 components.
+            # Test the staging directory in the nested Full loader too.
+            if dos:
+                parent = leaf.rpartition('/')[0]
+                stage = 'C:/LMX/COMPACT/DATA/MODULES/BUSY/M'
+                if len(stage + '/' + parent) > 63:
+                    raise ValueError('FreeDOS staging path too long: ' + leaf)
             seen.add(leaf.lower())
             put(z, leaf, content)
     with ZipFile(file) as z:

@@ -31,15 +31,18 @@ bash tools/embedded/android/terminal.sh arm64-v8a android-terminal
 
 На устройстве с включённой отладкой подтвердите подключение компьютера.
 Команда `adb shell getprop ro.product.cpu.abi` покажет нужную ABI.
-Из каталога, содержащего сборку `android-terminal`, выполните следующие
-команды в Bash.
+Для сборки из исходников выполняйте команды в Bash из каталога,
+содержащего `android-terminal`. Для архива GitHub Actions распакуйте ZIP,
+перейдите в каталог с папкой `LMX` и укажите `app=LMX` вместо
+`app=android-terminal`.
 
 ```bash
 set -eu
+app=android-terminal
 dir=$(adb shell mktemp -d /data/local/tmp/lmx.XXXXXXXX | tr -d '\r')
 [[ $dir =~ ^/data/local/tmp/lmx\.[A-Za-z0-9]+$ ]] || exit 1
-adb push android-terminal/. "$dir/"
-adb shell "cd '$dir' && chmod 755 lmx_commander && LMX_APP_DIR='$dir' ./lmx_commander about" | cmp android-terminal/licenses/LMX.txt -
+adb push "$app/." "$dir/"
+adb shell "cd '$dir' && chmod 755 lmx_commander && LMX_APP_DIR='$dir' ./lmx_commander about" | cmp "$app/licenses/LMX.txt" -
 adb shell "cd '$dir' && LMX_APP_DIR='$dir' ./lmx_commander --run help"
 adb shell -tt "cd '$dir' && TERM=xterm-256color LMX_APP_DIR='$dir' ./lmx_commander"
 ```

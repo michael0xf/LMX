@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$RUNNER_OS" = Windows ]]; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
-          unzip -q LMX-*.zip
+          if [[ "$RUNNER_OS" = Windows ]]; then python -m zipfile -e LMX-*.zip .; else unzip -q LMX-*.zip; fi
           cd LMX
           test ! -e window
           ./lmx help

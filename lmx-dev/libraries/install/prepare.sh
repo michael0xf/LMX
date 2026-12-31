@@ -46,7 +46,7 @@ mkdir -p "$out/lmx" "$out/apps"
 cd "$root"
 # Both services receive exactly the same files. GitHub release assets have
 # flat names. Offline paths keep the three groups in separate directories.
-# The site publishes app ZIPs directly in html/downloads/VERSION.
+# The site links to a single, flat release. No stale app rows survive a site update.
 case ${LMX_SITE_APPS:-0} in
     0) site_only=0 ;;
     1) site_only=1; [ "$#" -gt 0 ] || fail 'Supply the application ZIPs.' ;;
@@ -56,8 +56,8 @@ tag=lmx-$version
 primary=https://github.com/michael0xf/LMX/releases/download/$tag
 mirror=https://gitlab.com/michael0xf/lmx/-/releases/$tag/downloads
 if [ "$site_only" = 1 ]; then
-    primary=https://michael0xf.github.io/LMX/html/downloads/$version
-    mirror=https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/$version
+    primary=https://github.com/michael0xf/LMX/releases/download/lmx-downloads
+    mirror=-
 fi
 printf 'catalogue:\n    format: 1\n    serial: %s\n    date: "%s"\n' "$serial" "$day" >"$body"
 # Preserve external tools, their vendor URLs and hashes verbatim. No tool
@@ -66,7 +66,6 @@ awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; to
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
     site && /^        name: "toy"$/ {tool=1}
-    site && /^        kind: "app"$/ {tool=1}
     END {if(tool) printf "%s",row}' "$here/modules.lmx" >>"$body"
 if [ "$site_only" = 0 ]; then
 cmake -S third_party/lmx_c99_compact/portable -B "$work/portable" \
@@ -86,6 +85,8 @@ fi
 # name version kind platform needs relative-archive entry license
 row() {
     asset=${6##*/}
+    source2=$mirror/$asset
+    if [ "$mirror" = - ]; then source2=-; fi
     size=$(wc -c <"$out/$6" | tr -d ' ')
     [ "$size" -gt 0 ] && [ "$size" -lt 1000000000 ] || fail "Invalid size for $6"
     hash=$(digest "$out/$6")
@@ -100,7 +101,7 @@ row() {
         bytes: $size
         path: "$6"
         primary: "$primary/$asset"
-        mirror: "$mirror/$asset"
+        mirror: "$source2"
         sha256: "$hash"
         license: "$8"
         lmx: 226

@@ -43,12 +43,14 @@
     - [233-r17 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-x86_64.zip) · нужна оболочка
     - [233-r17 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-freedos-x86.zip)
     - [233-r17 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-freedos-x86.zip)
-    - Linux RISC-V 64 musl · графика — нет сборки
+    - Linux RISC-V 64 musl · графика — SDL3 в QEMU · [тестовые сборки в Actions](https://github.com/michael0xf/LMX/actions/workflows/rv64-graphics.yml)
     - [233-r17 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
     - Windows NT 4.0 x86 · графика — панели GDI проверены в SP6a · i686
     - Windows NT 4.0 x86 · терминал — панели Win32 Console проверены в SP6a · i686
-    - MIR · c2m · Linux x86-64 · терминал — работает ядро, Commander пока нет
-    - WASM · WASI · Node.js · терминал — работает ядро, Commander пока нет
+    - MIR · c2m · Linux x86-64 · графика — Commander с нативными библиотеками · [тестовые сборки в Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-mir.yml)
+    - MIR · c2m · Linux x86-64 · терминал — Commander с нативными библиотеками · [тестовые сборки в Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-mir.yml)
+    - WASM · WASI · Node.js · графика — только панели Commander · [тестовые сборки в Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-wasi.yml)
+    - WASM · WASI · Node.js · терминал — только панели Commander · [тестовые сборки в Actions](https://github.com/michael0xf/LMX/actions/workflows/commander-wasi.yml)
 12. <a id="compact"></a>[Скачать LMX Compact и Embedded](read.html?doc=language&lang=ru#compact)
 13. **Возможности Commander**
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)

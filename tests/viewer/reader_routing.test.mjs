@@ -126,6 +126,14 @@ test("both editions render a stable project list and the language page links bac
     const compactLink = `<span id="md-compact"></span><a href="read.html?doc=language&amp;lang=${lang}#compact">`;
     assert.ok(sections.includes(compactLink));
     assert.doesNotMatch(index, /lmx-downloads\/LMX-(?:Compact|Embedded)-/);
+    // Trial builds use the workflow page, outside the signed download inventory.
+    const builds = index.split('id="md-downloads"')[1].split(compactLink)[0];
+    const trials = Array.from(builds.matchAll(
+      /href="https:\/\/github\.com\/michael0xf\/LMX\/actions\/workflows\/([a-z0-9-]+)\.yml"/g
+    ), match => match[1]);
+    assert.deepEqual(trials.sort(), [
+      "commander-mir", "commander-mir", "commander-wasi", "commander-wasi", "rv64-graphics"
+    ]);
     const programs = new Set();
     const list = index.split(compactLink)[1].split("<ul>")[1].split("</ul>")[0];
     for (const [, href] of list.matchAll(/href="(read\.html\?doc=[^"]+)"/g)) {

@@ -52,6 +52,7 @@
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
       "window": "missing", "terminal": "LMX-Terminal-233-r17-linux-riscv64-musl.zip",
+      "trials": {"window": "rv64-graphics"},
       "sdk": "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip", "compact": "233-r5",
       "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
     },
@@ -61,11 +62,13 @@
     },
     {
       "name": "MIR · c2m · Linux x86-64", "loader": [],
-      "terminal": "kernel", "port": "mir"
+      "terminal": "missing", "port": "mir",
+      "trials": {"terminal": "commander-mir", "window": "commander-mir"}
     },
     {
       "name": "WASM · WASI · Node.js", "loader": [],
-      "terminal": "kernel", "port": "missing"
+      "terminal": "missing", "port": "missing",
+      "trials": {"terminal": "commander-wasi", "window": "commander-wasi"}
     }
   ]
 }

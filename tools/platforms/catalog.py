@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from release_packages import BASE, inventory
+from release_packages import BASE, REPO, inventory
 
 catalog = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
 targets, adapters = catalog['targets'], catalog['adapters']
@@ -19,7 +19,6 @@ words = {
     'missing': ('нет сборки', 'no build'),
     'gdi': ('панели GDI проверены в SP6a · i686', 'GDI panels tested on SP6a · i686'),
     'console': ('панели Win32 Console проверены в SP6a · i686', 'Win32 Console panels tested on SP6a · i686'),
-    'kernel': ('работает ядро, Commander пока нет', 'kernel runs, no Commander yet'),
     'mir': ('прототип Compact с нативными библиотеками', 'Compact prototype with native libraries'),
     'none': ('нет Embedded', 'no Embedded'),
     'notest': ('проверен состав архива', 'archive contents checked'),
@@ -27,6 +26,15 @@ words = {
     'ndk': ('без запуска на устройстве', 'no device test'),
     'qemu': ('в QEMU', 'under QEMU'),
 }
+
+# Actions artifacts expire. Link to the workflow, never to an individual
+# artifact or a release URL. No changes to the Compact or SDK inventory.
+trials = {
+    'rv64-graphics': ('SDL3 в QEMU', 'SDL3 under QEMU'),
+    'commander-mir': ('Commander с нативными библиотеками', 'Commander with native libraries'),
+    'commander-wasi': ('только панели Commander', 'Commander panels only'),
+}
+
 def check(ok, message):
     if not ok:
         raise SystemExit(message)
@@ -45,6 +53,8 @@ def validate():
             seen.add(key)
         check(sum(k in t for k in ('sdk','port','standalone')) == 1, t)
         check('terminal' in t or 'window' in t, t)
+        for view, workflow in t.get('trials', {}).items():
+            check(view in views and workflow in trials and t.get(view, 'missing') == 'missing', t)
         if 'sdk' in t:
             check(t['sdk'].startswith('LMX-Embedded-') and t['loader'] and
                   re.fullmatch(r'\d+-r\d+', t['compact']), t)
@@ -73,9 +83,16 @@ def rows(lang, compact, fallback=False):
         return words[k][0 if ru else 1]
     for t in targets:
         for view in views:
-            if view not in t:
+            workflow = None if compact else t.get('trials', {}).get(view)
+            if view not in t and not workflow:
                 continue
             title = t['name'] + ' · ' + word(view)
+            if workflow:
+                url = f'https://github.com/{REPO}/actions/workflows/{workflow}.yml'
+                label = 'тестовые сборки в Actions' if ru else 'test builds in Actions'
+                link = f'<a href="{url}">{label}</a>' if fallback else f'[{label}]({url})'
+                yield title + ' — ' + trials[workflow][0 if ru else 1] + ' · ' + link
+                continue
             if 'standalone' in t:
                 title += ' VGA/VESA' if view == 'window' else ' 80×25'
             file = t[view]
@@ -192,4 +209,4 @@ if __name__ == '__main__':
             path.write_text(new,encoding='utf8')
     if opts.check:
         check(set(inventory()) == files, 'Check the SHA256SUMS manifests')
-    print(f'{len(targets)} targets, {len(list(rows("en",False)))} rows each, {len(adapters)} languages, {len(files)} files')
+    print(f'{len(targets)} targets, {len(list(rows("en",False)))} Full rows, {len(list(rows("en",True)))} Compact rows, {len(adapters)} languages, {len(files)} files')

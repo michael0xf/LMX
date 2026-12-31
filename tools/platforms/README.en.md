@@ -1,4 +1,4 @@
-# Building LMX on five platforms
+# Building LMX packages
 
 [Русский](README.md)
 
@@ -16,7 +16,7 @@ request all nine build jobs, including three macOS jobs, or select one target.
 | linux | x86-64 Full and Terminal |
 | windows | x64 Full with both interfaces |
 | mac | Apple Silicon Full |
-| linux-sdk, windows-sdk, mac-sdk, mac-intel | Compact and Embedded including the same Compact for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
+| linux-sdk, windows-sdk, mac-sdk, mac-intel | Embedded including Compact for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
 | android | Unsigned Full and Compact APKs, each with arm64-v8a and x86_64 |
 | freedos | Full and Compact for x86, each in VGA/VESA and 80×25 editions |
 
@@ -67,3 +67,13 @@ and accept SDK licenses. Run `bash tools/platforms/android.sh ../out-android`.
 It builds from Git HEAD, installs NDK 28.2.13676358, SDK 34 and Build Tools
 34.0.0, and produces unsigned APKs. Sign before installation. Official
 Android signing stays in the separate protected android-release environment.
+
+## Release inventory
+
+The [registry](catalog.json) separates display modes from the loader target.
+Update it and SHA256SUMS, then run `python3 -B tools/platforms/catalog.py --write`
+followed by `--check`. Publish packages to GitHub Releases before updating
+the website. Keep binaries out of Git.
+
+- [Signing setup](SIGN.md) · [Android](../embedded/android/README.md) · [Android Terminal](../embedded/android/TERMINAL.md) · [RISC-V](../embedded/rv64/README.md) · [Experimental ports](../../dev/k3-work/astra-web/port-checks/README.md).
+- To build Windows and Mac terminals on Linux with Zig 0.15.2, run `python3 tools/platforms/terminal-desktop.py FULL.zip OUT`. Use the original release filename and keep SHA256SUMS next to it.

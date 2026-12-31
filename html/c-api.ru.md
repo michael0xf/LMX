@@ -19,9 +19,9 @@
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Для начала скачаем [компактную сборку LMX](read.html?doc=language&lang=ru#compact). Для Linux x86-64 это всего 2,80 МБ в ZIP-архиве и 10,34 МБ после распаковки. Сколько придётся получить сверх того, зависит от того, что вы собрались делать. Загрузчик покажет, какие модули нужны и сколько места они займут.
+Для начала скачаем [LMX Embedded для Linux x86-64](index.html?lang=ru#compact). Архив 233-abi1-r4 занимает 6,09 МБ, после распаковки — 21,86 МБ. Из них 10,34 МБ занимает компактная сборка 233-r4 в папке `LMX-Embedded/compact`. Загрузчик покажет, какие модули нужны для вашей задачи и сколько места они займут.
 
-[Полная сборка LMX](index.html?lang=ru#downloads) для той же системы занимает 28,81 МБ в ZIP-архиве и 86,80 МБ после распаковки. В одну эту библиотеку поместились, например, [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в эти мегабайты не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
+[Полная сборка LMX с окном](index.html?lang=ru#downloads) 233-r16 для той же системы занимает 28,81 МБ в ZIP-архиве и 86,80 МБ после распаковки. В одну эту библиотеку поместились, например, [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в эти мегабайты не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,9 +150,13 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Для Linux x86-64, Windows x64 и macOS arm64 [скачайте LMX Embedded](read.html?doc=language&lang=ru#embedded). В комплект входят библиотека, заголовки, компактная сборка и [адаптеры с примерами для 19 языков](read.html?doc=language&lang=ru#adapters). Для другой архитектуры [соберите библиотеку из исходников](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
+Выберите [LMX Embedded 233-abi1-r4](index.html?lang=ru#compact) для Linux x86-64, Windows x64, macOS arm64 или Intel, Android либо Linux RISC-V 64 с musl. В архиве есть библиотека, заголовки, Compact и [примеры для 19 языков](read.html?doc=language&lang=ru#adapters). Для запуска примера нужна подходящая среда языка. [Какие адаптеры проверены на вашей платформе](read.html?doc=language&lang=ru#embedded) · [Как проверить архив](verify-downloads.ru.md#abi1).
 
-В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
+В **Android 11 и новее** выберите `jniLibs/arm64-v8a/liblmx.so` или `jniLibs/x86_64/liblmx.so` по архитектуре приложения. Для подключения библиотеки через [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) устанавливать APK из `compact/` не требуется.
+
+В экспериментальной сборке **Linux RISC-V 64** для `liblmx.so` нужно приложение под RV64GC, LP64D и musl. Пример на C проверяется под QEMU. [Условия сборки и проверки](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
+
+В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux x86-64 для библиотеки нужна glibc. Соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
 
 ```sh
 cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example

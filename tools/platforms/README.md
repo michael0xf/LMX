@@ -1,6 +1,16 @@
-# Сборка LMX для пяти платформ
+# Сборка пакетов LMX
 
 [English](README.en.md)
+
+## Выпуск и учёт
+
+[Реестр](catalog.json) задаёт платформы и интерфейсы. Окно и терминал используют один идентификатор загрузчика, но разные имена модулей. После изменения реестра и SHA256SUMS запустите `python3 -B tools/platforms/catalog.py --write`, затем повторите с `--check`. В Git добавляйте только тексты. ZIP и APK публикуйте в GitHub Releases до обновления сайта.
+
+- [Подпись и настройка GitHub Actions](SIGN.md).
+- [Android Embedded и Compact](../embedded/android/README.md) и [Android Terminal](../embedded/android/TERMINAL.md).
+- [RISC-V 64 с musl](../embedded/rv64/README.md).
+- [MIR, WASM, RISC-V и Windows NT x86](../../dev/k3-work/astra-web/port-checks/README.md).
+- Для Terminal на Windows и Mac из Linux с Zig 0.15.2 запустите `python3 tools/platforms/terminal-desktop.py FULL.zip OUT`. Рядом с исходным ZIP нужен SHA256SUMS. Используйте настоящее имя архива выпуска.
 
 ## GitHub Actions
 
@@ -16,7 +26,7 @@
 | `linux` | Linux x86-64 Full и Terminal |
 | `windows` | Windows x64 Full с окном и терминалом |
 | `mac` | macOS arm64 Full |
-| `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Compact и Embedded с копией Compact для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
+| `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Embedded с Compact внутри для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
 | `android` | Full и Compact без подписи, в каждом APK есть arm64-v8a и x86_64 |
 | `freedos` | Четыре ZIP для x86. Full и Compact в режимах VGA/VESA и 80×25 |
 | `all` | Все девять вариантов сборки параллельно, включая три задания на Mac |
@@ -76,8 +86,7 @@ FREEDOS_SDK="$HOME/lmx-dos-sdk" bash tools/platforms/packages.sh freedos ../out-
 Нужны Xcode Command Line Tools, GNU GCC 15 (`gcc-15` и `g++-15`), CMake,
 Python 3.11 или новее, zip и unzip. На Mac с Homebrew можно установить
 компилятор и инструменты командой `brew install gcc@15 cmake python`.
-Собирайте в собственной архитектуре процессора. Full поддерживает arm64,
-а mac-sdk работает также на Intel. Подписка Apple для сборки не нужна.
+Собирайте в собственной архитектуре процессора. Full и Embedded поддерживают arm64 и Intel. Подписка Apple для сборки не нужна.
 Подписи Developer ID и нотариализации в тестовых архивах нет.
 
 ```sh

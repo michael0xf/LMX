@@ -11,7 +11,7 @@ embedded=${EMBEDDED_VERSION:-233-abi1-r4}
 [[ $version =~ ^[0-9]+-r[0-9]+$ && $compact =~ ^[0-9]+-r[0-9]+$ && $embedded =~ ^[0-9]+-abi1-r[0-9]+$ ]] || exit 2
 case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|freedos) ;; *) exit 2 ;; esac
 if [[ $target == mac* ]]; then
-    [[ $(uname) == Darwin && ( $target == mac-sdk || $(uname -m) == arm64 ) ]] || { echo "Use macOS, arm64 for Full"; exit 2; }
+    [[ $(uname) == Darwin && ( $(uname -m) == x86_64 || $(uname -m) == arm64 ) ]] || { echo "Use macOS arm64 or Intel"; exit 2; }
 else
     [[ $(uname -sm) == 'Linux x86_64' ]] || exit 2
 fi
@@ -79,11 +79,11 @@ else
     export INSTALL_LIST="$install/modules.lmx" INSTALL_PUB="$install/modules.pub" LMX_TEST_RELEASE=0
     LMX_PRODUCT=loader LMX_VERSION="$compact" sh "$install/compact/release.sh" "$tool" "$work/loader"
     LMX_PRODUCT=embedded LMX_VERSION="$embedded" sh "$install/compact/release.sh" "$tool" "$work/sdk"
-    mv "$work"/{loader,sdk}/*.zip "$out/"
+    mv "$work"/sdk/*.zip "$out/"
     # Include the exact standalone loader, as in the Mac SDK.
     (
         cd "$work"
-        unzip -q "$out"/LMX-Compact-*.zip
+        unzip -q loader/LMX-Compact-*.zip
         mkdir LMX-Embedded
         mv LMX LMX-Embedded/compact
         archive=("$out"/LMX-Embedded-*.zip)

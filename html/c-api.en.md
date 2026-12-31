@@ -19,9 +19,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading the [compact LMX build](read.html?doc=language&lang=en#compact). For Linux x86-64, that’s just 2.80 MB in a ZIP archive and 10.34 MB unpacked. What else you need to download depends on the job. The loader shows which modules you need and how much space they take.
+Let’s start by downloading [LMX Embedded for Linux x86-64](index.html?lang=en#compact). The 233-abi1-r4 ZIP is 6.09 MB and takes up 21.86 MB unpacked. Of that, Compact 233-r4 in `LMX-Embedded/compact` accounts for 10.34 MB. The loader shows which modules your task needs and how much space they take.
 
-The [full LMX build](index.html?lang=en#downloads) for the same system takes up 28.81 MB in a ZIP archive and 86.80 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full windowed LMX build](index.html?lang=en#downloads) 233-r16 for the same system takes up 28.81 MB in a ZIP archive and 86.80 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
@@ -150,9 +150,13 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-For Linux x86-64, Windows x64 and macOS arm64, [download LMX Embedded](read.html?doc=language&lang=en#embedded). The kit includes the library, headers, the compact build and [adapters and examples for 19 languages](read.html?doc=language&lang=en#adapters). For other targets, [build the library from source](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md).
+Choose [LMX Embedded 233-abi1-r4](index.html?lang=en#compact) for Linux x86-64, Windows x64, macOS arm64 or Intel, Android, or Linux RISC-V 64 with musl. The archive includes the library, headers, Compact and [examples for 19 languages](read.html?doc=language&lang=en#adapters). Each example requires a compatible language runtime or compiler. [Check which adapters have been tested on your platform](read.html?doc=language&lang=en#embedded) · [Verify the archive](verify-downloads.en.md#abi1).
 
-The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. To build and run the example on Linux, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
+On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86_64/liblmx.so` to match your application. You can link the library through the [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) without installing the APK in `compact/`.
+
+The experimental **Linux RISC-V 64** library `liblmx.so` requires an application built for RV64GC, LP64D and musl. The build runs the C example under QEMU. [Build and test instructions](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
+
+The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. The Linux x86-64 library requires glibc. To build and run the example, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
 
 ```sh
 cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example

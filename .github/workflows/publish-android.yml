@@ -1,4 +1,4 @@
-name: Publish verified Android APKs
+name: Publish verified Android Full (Compact ships inside Embedded)
 on:
   workflow_dispatch:
   push:
@@ -42,6 +42,8 @@ jobs:
             echo "$digest  packages/$file" >> approved
           done
           sha256sum -c approved
+          # Validate the pair, but the Embedded build publishes the signed Compact copy.
+          grep -F "  packages/LMX-$version-android.apk" approved > standalone
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
           upload=()
           while read -r digest path; do
@@ -52,10 +54,10 @@ jobs:
               echo "Version already exists with other bytes: $path"
               exit 1
             fi
-          done < approved
+          done < standalone
           if (( ${#upload[@]} )); then
             gh release upload lmx-downloads "${upload[@]}"
           fi
           mkdir downloaded
-          gh release download lmx-downloads -p "LMX-$version-android.apk" -p "LMX-Compact-$version-android.apk" -D downloaded
-          sed 's|  packages/|  downloaded/|' approved | sha256sum -c -
+          gh release download lmx-downloads -p "LMX-$version-android.apk" -D downloaded
+          sed 's|  packages/|  downloaded/|' standalone | sha256sum -c -

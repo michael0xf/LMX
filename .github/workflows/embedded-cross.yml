@@ -12,9 +12,10 @@ on:
       - 'tools/embedded/*/build.sh'
       - 'tools/embedded/*/package.sh'
       - 'tools/embedded/*/cc.sh'
-      - '.github/workflows/embedded-cross.yml'
+      - '.github/android-publication.json'
 permissions:
   contents: read
+  actions: read
 
 jobs:
   package:
@@ -33,6 +34,8 @@ jobs:
           persist-credentials: false
       - name: Build and link both Android ABIs and include the approved signed Compact APK
         if: matrix.target == 'android'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
@@ -41,15 +44,22 @@ jobs:
           fi
           dest="$RUNNER_TEMP/LMX-Embedded"
           bash tools/embedded/android/build.sh "$dest"
-          apk=LMX-Compact-233-r16-android.apk
-          digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' .github/android-publication.json)
-          base="https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads"
+          request=.github/android-publication.json
+          version=$(jq -er .version "$request")
+          id=$(jq -er .run "$request")
+          [[ "$version" =~ ^[0-9]+-r[0-9]+$ && "$id" =~ ^[0-9]+$ ]]
+          apk="LMX-Compact-$version-android.apk"
+          digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' "$request")
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
           mkdir "$dest/compact"
-          cd "$dest/compact"
-          if ! curl -fLsS --retry 3 "$base/$apk" -o "$apk"; then
-            curl -fLsS --retry 3 "$base/$NAME.zip" -o "$RUNNER_TEMP/prior.zip"
-            unzip -p "$RUNNER_TEMP/prior.zip" "LMX-Embedded/compact/$apk" > "$apk"
+          if gh run download "$id" --name "LMX-$version-android-signed" --dir "$RUNNER_TEMP/signed"; then
+            cp "$RUNNER_TEMP/signed/$apk" "$dest/compact/"
+          else
+            # Expired CI artifact: extract only the approved APK from the released SDK.
+            gh release download lmx-downloads --pattern "$NAME.zip" --dir "$RUNNER_TEMP"
+            unzip -p "$RUNNER_TEMP/$NAME.zip" "LMX-Embedded/compact/$apk" > "$dest/compact/$apk"
           fi
+          cd "$dest/compact"
           echo "$digest  $apk" | sha256sum -c -
       - name: Build and exercise the experimental musl SDK and Compact under QEMU
         if: matrix.target == 'linux-riscv64-musl'

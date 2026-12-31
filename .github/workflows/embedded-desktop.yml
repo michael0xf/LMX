@@ -20,7 +20,9 @@ jobs:
       fail-fast: false
       matrix:
         arch: ${{ fromJSON(inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture != 'both' && '["arm64"]' || '["arm64","x86_64"]') }}
-        product: [libraries, commander]
+        # An interface-only release reuses the verified Compact and SDK.
+        # Manual runs still build both product groups by default.
+        product: ${{ fromJSON(github.event_name == 'push' && '["commander"]' || '["libraries","commander"]') }}
         exclude:
           - arch: x86_64
             product: commander

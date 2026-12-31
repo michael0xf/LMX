@@ -50,25 +50,87 @@ NcFileList:
                 used += h
                 i += 1
             return: i
-    # Measurement and drawing use the console's UTF-8 decoder. A combining
-    # mark stays with its base even at the exact end of the line.
+    # One flow for files, folders and application links. Measuring (y < 0)
+    # and painting use exactly the same UTF-8 cells, including zero-width
+    # marks at the right edge. Only the file facts have a smaller face.
+    label:
+        p :@NcWindow.Page
+        index :int
+        x :int
+        y :int
+        role :int
+        return: int
+        flow:
+            width :int view\width(p) - view\inset(p) - NcColumns.more\space(p)
+            rest :@char NcDirectory.row\name(p\folder index)
+            skip :int 0
+            if: index = p\focus && index = p\nameRow
+                skip := p\nameOffset
+            rows :int 0
+            used :int 0
+            while: rest != 0 && rest[0] != 0
+                row :int rows - skip
+                draw :int y >= 0 && row >= 0 && row < p\h - 4
+                if: draw
+                    NcConsole.line\put((y + row) x width role "")
+                start :@char rest
+                used := NcConsole.span\cells(@rest start width draw)
+                rows += 1
+                if: rest = start
+                    break
+            if: rows < 1
+                return: 1
+            if: view\details(p)
+                info :@char c.nc_item_metadata(snapshot\get(p) index)
+                if: info != 0 && info[0] != 0
+                    offset :int used + 1
+                    if: offset + NcConsole.measure\length(info) > width
+                        offset := 0
+                        rows += 1
+                    line :int rows - 1 - skip
+                    if: y >= 0 && line >= 0 && line < p\h - 4
+                        NcConsole.line\put((y + line) (x + offset) (width - offset) role info)
+                        c.nc_metadata_caption((y + line) (x + offset) (width - offset) info)
+            return: rows
     card:
         p :@NcWindow.Page
         index :int
         return: int
         height:
-            width :int view\width(p) - view\inset(p) - NcColumns.more\space(p)
-            rest :@char NcDirectory.row\name(p\folder index)
-            h :int view\details(p)
-            while: rest != 0 && rest[0] != 0 && h < p\h - 4
-                start :@char rest
-                NcConsole.span\cells(@rest start width 0)
-                h += 1
-                if: rest = start
-                    break
-            if: h < 1
-                return: 1
+            h :int label\flow(p index 0 -1 0)
+            if: h > p\h - 4
+                return: p\h - 4
             return: h
+    # A single file can be taller than a whole column. Scroll the text at
+    # its normal size before moving to another item. Keep the buttons fixed.
+    overflow:
+        p :@NcWindow.Page
+        key :int
+        return: int
+        scroll:
+            if: key = 10 || key = 5 || p\nameRow != p\focus
+                p\nameRow := p\focus
+                p\nameOffset := 0
+            if: p\focus < 0 || p\focus >= p\count
+                return: 0
+            maxRow :int label\flow(p p\focus 0 -1 0) - (p\h - 4)
+            if: maxRow < 0
+                maxRow := 0
+            if: p\nameOffset > maxRow
+                p\nameOffset := maxRow
+            if: key = 6 && p\focus + 1 = p\count
+                p\nameOffset := maxRow
+            if: (key = 2 || key = 8 || key = 4) && p\nameOffset < maxRow
+                p\nameOffset += 1
+                if: key = 4
+                    p\nameOffset := maxRow
+                return: 1
+            if: (key = 1 || key = 7 || key = 3) && p\nameOffset > 0
+                p\nameOffset -= 1
+                if: key = 3
+                    p\nameOffset := 0
+                return: 1
+            return: 0
     extent:
         p :@NcWindow.Page
         first :int
@@ -113,6 +175,10 @@ NcFileList:
         key :int
         return: int
         move:
+            if: key != 9 || p\focus != p\acrossIndex
+                p\acrossIndex := -1
+            if: overflow\scroll(p key)
+                return: 1
             if: p\count = 0
                 p\focus := -1
                 p\top := 0
@@ -197,9 +263,16 @@ NcFileList:
         move:
             if: p\focus < p\top || (p\focus >= view\split(p)) = right
                 return: 1
-            target :int locate\index(p right position\row(p) 1)
+            # Keep the same visual row on the return trip, even when
+            # the opposite name spans multiple lines.
+            row :int position\row(p)
+            if: p\acrossIndex = p\focus && locate\index(p (1 - right) p\acrossRow 1) = p\focus
+                row := p\acrossRow
+            target :int locate\index(p right row 1)
             if: target >= 0
                 p\focus := target
+                p\acrossIndex := target
+                p\acrossRow := row
             return: 1
     hit:
         p :@NcWindow.Page
@@ -275,37 +348,21 @@ NcFileList:
                 role := 41
             w -= NcColumns.more\space(p)
             inset :int view\inset(p)
-            room :int w - inset
             NcColumns.dots\draw((x + w) y h role)
-            rest :@char name
             j :int 0
-            rows :int h - view\details(p)
-            while: j < rows
+            while: j < h
                 NcConsole.line\put((y + j) x w role "")
-                if: j = 0
-                    if: selected && index = p\focus && inset > 1 + 2 * c.nc_app_graphics
-                        c.nc_frame_glyph("▶" 3U 1)
-                    if: c.nc_app_graphics = 0 || marked
-                        at :int inset - 1
-                        if: c.nc_app_graphics && folder = 0 && c.nc_link_suffix(name)
-                            at -= 2
-                        NcConsole.line\put(y (x + at) 1 role prefix)
-                NcConsole.line\put((y + j) (x + inset) room role "")
-                start :@char rest
-                NcConsole.span\cells(@rest start room 1)
                 j += 1
+            if: selected && index = p\focus && inset > 1 + 2 * c.nc_app_graphics
+                NcConsole.line\put(y x 1 role "▶")
+            if: c.nc_app_graphics = 0 || marked
+                at :int inset - 1
+                if: c.nc_app_graphics && folder = 0 && c.nc_link_suffix(name)
+                    at -= 2
+                NcConsole.line\put(y (x + at) 1 role prefix)
+            label\flow(p index (x + inset) y role)
             if: c.nc_app_graphics
                 icon\draw(p name path folder x y catalogue)
-                info :@char 0
-                if: view\details(p)
-                    info := c.nc_item_metadata(snapshot\get(p) index)
-                    NcConsole.line\put((y + rows) x w role "")
-                    NcConsole.line\put((y + rows) (x + inset) room role info)
-                    c.nc_caption((y + rows) (x + inset) room 1 "" info)
-                # Only an individual name taller than the entire column
-                # needs a smaller face. Ordinary names are native cells.
-                if: rest != 0 && rest[0] != 0
-                    c.nc_caption(y (x + inset) room rows name 0)
     footer:
         p :@NcWindow.Page
         catalogue :@@
@@ -326,14 +383,14 @@ NcFileList:
                 if: width + 8 > p\w
                     width := 0
                 left :int 1 + 2 * c.nc_app_graphics
-                NcConsole\line\put(y (p\x + left) (p\w - left - width - 2) 40 name)
+                # Never squeeze or truncate a duplicate of the name. If the
+                # status line is too short, use it for the details alone.
+                if: NcConsole.measure\length(name) <= p\w - left - width - 2
+                    NcConsole.line\put(y (p\x + left) (p\w - left - width - 2) 40 name)
                 if: width
-                    NcConsole\line\put(y (p\x + p\w - width - 1) width 40 detail)
+                    NcConsole.line\put(y (p\x + p\w - width - 1) width 40 detail)
                 if: c.nc_app_graphics
                     icon\draw(p name path NcDirectory\info\folder(p\folder p\focus) p\x y catalogue)
-                    space :int p\w - left - width - 2
-                    if: NcConsole\measure\length(name) >= space
-                        c.nc_caption(y (p\x + left) space 1 name 0)
             summary :[160]char
             count :int CmdMarks\list\count((p = NcWindow\State\right))
             if: count

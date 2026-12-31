@@ -18,7 +18,7 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
 } NcCell;
 typedef struct { int x,y,w,h,active,firstRow,focusRow,files; } NcPaneRect;
 typedef struct { int x,y,w,h,first,lines,widest,role,focus; } NcPill;
-typedef struct { int pos,w,h; unsigned text,detail; } NcCaption;
+typedef struct { int pos,w; unsigned text; } NcCaption;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
     NcPaneRect panes[2],dialog;
@@ -126,9 +126,9 @@ static inline int nc_frame_trail_at(int x,int y) {
 #define nc_app_graphics 1
 /* Keep a full copy separate from the clipped terminal cells. A repaint may
    outlive the source directory. An overlay invalidates the covered cells. */
-static inline void nc_caption(int y,int x,int w,int h,const char *text,const char *detail) {
+static inline void nc_metadata_caption(int y,int x,int w,const char *text) {
     NcFrame *f=&nc_frame;
-    if (f->failed || x<0 || y<0 || w<1 || h<1 || w>f->cols-x || h>f->rows-y || !text) return;
+    if (f->failed || x<0 || y<0 || w<1 || w>f->cols-x || y>=f->rows || !text || !*text) return;
     if (f->captionCount==f->captionRoom) {
         if (f->captionRoom>=4194304U) return;
         unsigned room=f->captionRoom?f->captionRoom*2:64;
@@ -136,8 +136,8 @@ static inline void nc_caption(int y,int x,int w,int h,const char *text,const cha
         if (!items) return;
         f->captions=items; f->captionRoom=room;
     }
-    size_t len=strlen(text)+1,extra=detail?strlen(detail)+1:0;
-    size_t need=f->used+len+extra;
+    size_t len=strlen(text)+1;
+    size_t need=f->used+len;
     if (need>64u*1024*1024) return;
     if (need>f->room) {
         size_t room=f->room?f->room*2:8192;
@@ -149,11 +149,9 @@ static inline void nc_caption(int y,int x,int w,int h,const char *text,const cha
     int pos=y*f->cols+x;
     unsigned off=(unsigned)f->used;
     memcpy(f->text+off,text,len);
-    if (extra) memcpy(f->text+off+len,detail,extra);
     f->used=need;
-    f->captions[f->captionCount++]=(NcCaption){pos,w,h,off,extra?off+(unsigned)len:0};
-    for (int i=0;i<h;i++) for (int j=0;j<w;j++)
-        f->cells[pos+i*f->cols+j].caption=f->captionCount;
+    f->captions[f->captionCount++]=(NcCaption){pos,w,off};
+    for (int j=0;j<w;j++) f->cells[pos+j].caption=f->captionCount;
 }
 int nc_gui_cached_icon(NcFrame *f,int y,int x,const char *path);
 static inline int nc_cached_icon(int y,int x,const char *path) {
@@ -174,7 +172,7 @@ static inline void nc_file_icon(int y,int x,int width,const char *path,int folde
 }
 #else
 #define nc_app_graphics 0
-#define nc_caption(y,x,w,h,text,detail) ((void)0)
+#define nc_metadata_caption(y,x,w,text) ((void)0)
 #define nc_cached_icon(y,x,path) 0
 #define nc_builtin_icon(y,x,key) ((void)0)
 #define nc_app_icon(y,x,width,path,name) 1

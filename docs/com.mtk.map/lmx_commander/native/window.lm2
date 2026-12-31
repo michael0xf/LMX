@@ -57,6 +57,10 @@ NcWindow:
         count :int 0
         top :int 0
         focus :int -1
+        nameRow :int -1
+        nameOffset :int 0
+        acrossIndex :int -1
+        acrossRow :int 0
         mode :int 0
         terminalId :int 0
         readerHere :int 0

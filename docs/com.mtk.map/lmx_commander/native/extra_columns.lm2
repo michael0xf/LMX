@@ -139,8 +139,8 @@ NcColumns:
             r :int 0
             while: r < h
                 text :@char ""
-                if: r = (h - 1) / 2
-                    text := "…"
+                if: r = 0
+                    text := " …"
                 NcConsole.line\put((y + r) x 2 role text)
                 r += 1
     entry:

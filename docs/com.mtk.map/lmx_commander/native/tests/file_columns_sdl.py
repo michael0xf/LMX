@@ -81,10 +81,19 @@ def opposite(ui, prefix):
     frame = ui.frame()
     pattern = prefix + r'\d{3}\.txt'
     pairs = []
-    for y, line in enumerate(frame.splitlines()):
-        hits = list(re.finditer(pattern, line))
-        if len(hits) == 2:
-            pairs.append((y, line, *hits))
+    rows = frame.splitlines()
+    # The parent has no metadata. A title on the right may face the
+    # second line of the card on the left. Test both alignments.
+    for y, line in enumerate(rows):
+        for second in re.finditer(pattern, line):
+            sep = line.rfind('│', 0, second.start())
+            if sep < 0 or second.start() - sep > 6 or '…' not in line[second.end():]:
+                continue
+            for top in (y, y-1):
+                first = re.search(pattern, rows[top])
+                if first and first.end() < sep:
+                    pairs.append((y, line, first, second))
+                    break
     assert len(pairs) >= 4, frame
     # Open a text item in place and return to the same selection.
     y, line, first, second = next(pair for pair in pairs[2:] if frame.count(pair[3].group()) == 1)

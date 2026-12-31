@@ -4,7 +4,9 @@
 
 ## Скачать и запустить
 
-1. [Выберите полную сборку](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На Linux x86-64, Windows x64 и macOS стандартный архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-233-r17` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
+Для Linux x86-64, Windows x64, macOS arm64 и Intel, Android и Linux RISC-V 64 есть четыре варианта. **Full** открывает Commander в окне, **Full Terminal** — в терминале. [Compact и Compact Terminal](read.html?doc=language&lang=ru#compact) содержат библиотеку языка с загрузчиком, libcurl, их зависимостями и адаптерами. Оконный клиент показывает результат проверки библиотеки, терминальный даёт доступ к командам загрузчика. Для разработки можно взять отдельный [SDK LMX Embedded](verify-downloads.ru.md#abi1).
+
+1. [Выберите полную сборку](https://michael0xf.github.io/LMX/html/index.html?lang=ru#downloads) для своей системы. На Linux x86-64, Windows x64 и macOS стандартный архив с окном поддерживает и терминал. Отдельный архив `LMX-Terminal-233-r18` запускает Commander в текущем терминале без оконных библиотек. Для [FreeDOS](#freedos) выберите графический или текстовый режим.
 2. [Проверьте контрольную сумму ZIP или APK](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.ru.md&lang=ru#commander). Распакуйте каждый архив целиком в отдельную папку с правом записи.
 3. Для **Linux x86-64, Windows x64 и macOS** откройте терминал в папке `LMX`. В оконной сборке macOS откройте терминал рядом с `LMX Commander.app`.
 
@@ -20,19 +22,23 @@
 
 В этих настольных архивах Terminal сохранены загрузчик модулей, служба общих документов, SQLite и клиенты MySQL, PostgreSQL и MongoDB.
 
+В настольных архивах Full библиотека ABI 1 и исходники адаптеров лежат в папке `abi/`. Для встраивания в Linux x86-64 нужна glibc. Сам Commander использует musl.
+
 **Android и Linux RISC-V**
 
-- **Android с графикой.** Установите подписанный `LMX-233-r17-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru#compact).
-- **Android Terminal.** Выберите ZIP для arm64 или x86-64. В Android 11 и новее откройте интерактивный терминал в папке `LMX` с правами записи и исполнения. Выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. [Проверка через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
+- **Android с графикой.** Для Commander установите `LMX-233-r18-android.apk`. Для проверки библиотеки и просмотра списка модулей выберите `LMX-Compact-233-r18-android.apk`. В обоих APK есть `assets/adapters.zip` с исходниками и `liblmx.so` для arm64-v8a и x86_64.
+- **Android Terminal.** Есть четыре ZIP для Android 11 и новее. Выберите Full или Compact и архитектуру arm64 или x86-64. Распакуйте ZIP в каталог с правами записи и исполнения. В папке `LMX` из Full выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. Библиотека и адаптеры лежат в `abi/`. В Compact клиент `lmx` и `liblmx.so` лежат рядом. [Команды Compact](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Проверка Full через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
-Оба терминала работают без звука и внешних клиентов баз данных. Оставьте все файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
+В терминальных сборках Commander для Android и RISC-V нет звука и внешних клиентов баз данных. Оставьте файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
 
-**Экспериментальные сборки 233-r17**
+**Экспериментальные сборки 233-r18**
 
 - **Linux RISC-V 64 musl с графикой.** В папке `LMX` выполните `./lmx`. Нужен сеанс X11 или XWayland. В архив входят загрузчик musl, SDL3, Fontconfig, FreeType и HarfBuzz. Если в системе нет моноширинного шрифта, Commander откроет встроенный DejaVu Sans Mono. Окно X11 проверено под QEMU.
 - **MIR · c2m · Linux x86-64.** Для терминала и окна есть отдельные архивы. Из папки `LMX-MIR` запустите `./terminal/lmx_commander` или `./window/lmx_commander`. Обе версии запускаются со своим загрузчиком musl. В оба архива входят c2m и XCB. Устанавливать Bash и glibc для запуска не требуется. Для окна нужен сеанс X11 или XWayland. Клиентские библиотеки X11, SDL3, ALSA и PulseAudio уже в архиве.
 - **WASM · WASI · Node.js.** Обе ссылки ведут на один ZIP с панелями Commander, просмотром и копированием файлов. В папке с `commander.mjs` выполните `node commander.mjs` для терминала или `node commander.mjs --gui` для окна. На Linux с X11 или XWayland при глубине цвета 24 бита достаточно Node.js. Клиент X11 входит в ZIP, а шрифт и отрисовка текста встроены в модуль WASM. Для резервного режима `LMX_WASI_WINDOW=tk` нужны Python 3 и Tk. Проверено с Node.js 24 на Linux x86-64.
+
+Для встраивания в Linux RISC-V используйте `LMX/abi/` из графической или терминальной сборки. В архивах MIR и WASI каталог `abi/` содержит библиотеку для программ на хосте Linux x86-64 с glibc. Она работает отдельно от панелей MIR и `lmx.wasm`. [Выбрать адаптер](read.html?doc=language&lang=ru#embedded).
 
 В графической сборке RISC-V и обеих сборках MIR есть SQLite и встроенные клиенты MySQL, PostgreSQL и MongoDB. Для проверки без сервера добавьте к команде запуска `--db-clients`. В графическом режиме для воспроизведения звука нужен звуковой сервер или настроенное устройство ALSA.
 
@@ -43,7 +49,7 @@
 
 Нужен процессор i686 (Pentium Pro или новее). Для ВМ выделите 256 МиБ. Выберите GDI для окна или Win32 Console для терминала. Распакуйте каждый вариант в отдельную папку с правом записи и запустите `lmx.exe`. В Full оставьте рядом `lmx.exe`, `lmx.lmx` и `lmx.sqlite` из одного ZIP. Редактор изображений доступен в GDI. Звук и внешние клиенты баз данных отключены. Для установки нового Full из Compact сначала обновите подписанный список модулей.
 
-В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py` и `bindings/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
+В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` и `fortran/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
 
 <a id="freedos"></a>
 В **FreeDOS** CWSDPMI уже встроен в `LMX.EXE`. Распакуйте архив на диск FAT с правом записи. Оставьте `LMX.EXE`, `LMX.LMX` и `LMX.DB` вместе и выполните `LMX` в этой папке. Используйте короткие имена файлов (8.3). В виртуальной машине начните с 256 МиБ памяти. Первый запуск может занять несколько минут.
@@ -52,7 +58,7 @@
 
 В Linux и Windows при запуске окна команда `lmx` сразу возвращает управление терминалу или файловому менеджеру. Окно останется открытым, даже если закрыть терминал. Чтобы дождаться закрытия окна, задайте `LMX_KIT_FOREGROUND=1`. Команда `lmx terminal` и запуск скриптов всегда выполняются в текущем терминале.
 
-В сборке **Linux Terminal x86-64** все программы собраны статически с musl. Для запуска не нужны графический сервер и системная glibc. Целевая версия ядра — Linux 3.15 и новее.
+В сборке **Linux Terminal x86-64** Commander собран статически с musl. Для запуска Commander не нужны графический сервер и системная glibc. Целевая версия ядра — Linux 3.15 и новее.
 
 В оконной сборке **Linux x86-64** есть musl и библиотеки для работы с системными моноширинными шрифтами. Окно работает через X11 или XWayland. При `TERM=dumb` терминальная версия печатает панели построчно.
 

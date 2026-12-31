@@ -19,10 +19,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github
-            tools
-            lmx-dev/libraries/api
+            /.github/
+            /tools/
+            /lmx-dev/libraries/api/
+            /html/commander-download.*.md
       - name: Validate upstream library and split graphical and terminal kits
         id: package
         env:
@@ -57,6 +59,25 @@ jobs:
           echo "sdk=$name" >> "$GITHUB_OUTPUT"
           echo "gui=LMX-Compact-$version-$TARGET" >> "$GITHUB_OUTPUT"
           echo "tty=LMX-Compact-Terminal-$version-$TARGET" >> "$GITHUB_OUTPUT"
+          # Full and Compact use the exact same standalone ABI library.
+          if [[ "$TARGET" != linux-riscv64-musl ]] && jq -e '.full' "$file" >/dev/null; then
+            bundle() {
+              local stem=$1 key=$2 run digest
+              run=$(jq -er --arg f "$stem.zip" '.full[$f].run' "$file")
+              digest=$(jq -er --arg f "$stem.zip" '.full[$f].sha256' "$file")
+              [[ $run =~ ^[0-9]+$ && $digest =~ ^[0-9a-f]{64}$ ]]
+              python3 -B tools/verify_platform_run.py "$run" "$stem.zip"
+              gh run download "$run" -n "$stem" -D "source/$stem"
+              echo "$digest  source/$stem/$stem.zip" | sha256sum -c -
+              python3 -B tools/platforms/sync-full-kit.py "source/$stem/$stem.zip" "dist/$name/$name.zip" dist
+              python3 -B tools/platforms/check-desktop.py "dist/$stem/$stem.zip"
+              echo "$key=$stem" >> "$GITHUB_OUTPUT"
+            }
+            bundle "LMX-$version-$TARGET" full
+            if [[ "$TARGET" = linux-x86_64 ]]; then
+              bundle "LMX-Terminal-$version-$TARGET" terminal
+            fi
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ${{ steps.package.outputs.sdk }}
@@ -75,6 +96,22 @@ jobs:
         with:
           name: ${{ steps.package.outputs.tty }}
           path: dist/${{ steps.package.outputs.tty }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.package.outputs.full != ''
+        with:
+          name: ${{ steps.package.outputs.full }}
+          path: dist/${{ steps.package.outputs.full }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.package.outputs.terminal != ''
+        with:
+          name: ${{ steps.package.outputs.terminal }}
+          path: dist/${{ steps.package.outputs.terminal }}/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7

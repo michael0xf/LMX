@@ -4,7 +4,9 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Choose the full build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+Linux x86-64, Windows x64, macOS arm64 and Intel, Android and Linux RISC-V 64 have four editions. **Full** opens Commander in a window and **Full Terminal** opens it in a terminal. [Compact and Compact Terminal](read.html?doc=language&lang=en#compact) provide the language library with the loader, libcurl, their dependencies and adapters. The windowed client displays the library check result. The terminal client exposes loader commands. A separate [LMX Embedded SDK](verify-downloads.en.md#abi1) is available for development.
+
+1. [Choose the full build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-233-r18` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
 2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
 3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
@@ -20,19 +22,23 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
+Desktop Full archives include the ABI 1 library and adapter sources in the `abi/` folder. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
+
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install the signed `LMX-233-r17-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=en#compact).
-- **Android Terminal.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
+- **Android graphical app.** Install `LMX-233-r18-android.apk` for Commander. Choose `LMX-Compact-233-r18-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.
+- **Android Terminal.** Choose one of four ZIPs for Android 11 or later by edition (Full or Compact) and architecture (arm64 or x86-64). Extract it to a folder with write and execute permissions. In the Full `LMX` folder, run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. The library and adapters are in `abi/`. In Compact, the `lmx` client and `liblmx.so` are in the same folder. [Compact commands](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Test Full with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
-Both terminals run without audio playback or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
+The Android and RISC-V terminal builds of Commander run without audio or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
-**Experimental builds for 233-r17**
+**Experimental builds for 233-r18**
 
 - **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Use an X11 or XWayland session. The ZIP includes the musl loader, SDL3, Fontconfig, FreeType and HarfBuzz. Commander uses its embedded DejaVu Sans Mono if the desktop has no monospaced font. The X11 window was tested under QEMU.
 - **MIR · c2m · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, c2m and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
 - **WASM · WASI · Node.js.** Both links download one ZIP with Commander panels, file viewing and copying. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. On Linux with a 24-bit X11 or XWayland display, Node.js is enough. The ZIP includes the X11 client. The WASM module contains the font and renders text. The optional `LMX_WASI_WINDOW=tk` mode requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
+
+To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. The `abi/` directory in the MIR and WASI archives contains a library for Linux x86-64 host programs with glibc. It runs independently of the MIR panels and `lmx.wasm`. [Choose an adapter](read.html?doc=language&lang=en#embedded).
 
 The RISC-V graphical build and both MIR builds include SQLite and clients for MySQL, PostgreSQL and MongoDB. Add `--db-clients` to the launch command to check all three clients without a server. Audio playback in a window requires a sound server or a configured ALSA device.
 
@@ -43,7 +49,7 @@ The MIR and RISC-V window builds use the `alsa/` directory next to the program. 
 
 Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for a window or Win32 Console for a terminal. Extract each edition to a separate writable folder and start `lmx.exe`. For Full, keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Use GDI for the image editor. Sound and external database clients are disabled. Update the signed module list in Compact before installing the new Full.
 
-On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py` and `bindings/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
+On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
 <a id="freedos"></a>
 On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
@@ -52,7 +58,7 @@ For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA
 
 On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 
-The **Linux Terminal x86-64** programs are statically linked with musl and run without a display server or system glibc. The target is Linux 3.15 or later.
+Commander in **Linux Terminal x86-64** is statically linked with musl and runs without a display server or system glibc. The target is Linux 3.15 or later.
 
 The windowed **Linux x86-64** archive includes musl and the libraries for displaying system monospace fonts. The window runs under X11 or XWayland. With `TERM=dumb`, the terminal edition prints the panels line by line.
 

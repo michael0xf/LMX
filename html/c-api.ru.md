@@ -19,15 +19,15 @@
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Для начала скачаем [LMX Embedded для Linux x86-64](read.html?doc=language&lang=ru#compact). Архив 233-abi1-r5 занимает 6,14 МБ, после распаковки — 22,12 МБ. Из них 10,46 МБ занимает компактная сборка 233-r5 в папке `LMX-Embedded/compact`. Загрузчик покажет, какие модули нужны для вашей задачи и сколько места они займут.
+Для начала скачаем [LMX Embedded для Linux x86-64](read.html?doc=language&lang=ru#compact). В комплекте 233-abi1-r6 откроем папку `LMX-Embedded` и выполним `./lmx-cli install list --online --yes`. Загрузчик покажет доступные модули.
 
-[Полная сборка LMX с окном](index.html?lang=ru#downloads) 233-r17 для той же системы занимает 28,65 МБ в ZIP-архиве и 84,81 МБ после распаковки. В одну эту библиотеку поместились, например, [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в эти мегабайты не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
+В [полную сборку LMX с окном](index.html?lang=ru#downloads) 233-r18 для той же системы входят [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в архив не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
 ### Как открыть доступ к методам через сообщения
 
-Для таблиц LMX достаточно [функций ядра](#tables). В комплекте есть и SQLite. В ней хранится встроенный каталог действий MCP. Воспользуемся этим и узнаем у самой SQLite её версию и число ключевых слов.
+Для таблиц LMX достаточно [функций ядра](#tables). В демонстрационной сборке SDK каталог действий MCP хранится в SQLite. Воспользуемся этим и узнаем у самой SQLite её версию и число ключевых слов.
 
 В [отдельном примере на LMX](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) программа выбирает два метода из [адаптера SQLite](../docs/core_catalog/bindings/db.lm2).
 
@@ -150,7 +150,9 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Выберите [LMX Embedded 233-abi1-r5](read.html?doc=language&lang=ru#compact) для Linux x86-64, Windows x64, macOS arm64 или Intel, Android либо Linux RISC-V 64 с musl. В архиве есть библиотека, заголовки, Compact и [примеры для 19 языков](read.html?doc=language&lang=ru#adapters). Для запуска примера нужна подходящая среда языка. [Какие адаптеры проверены на вашей платформе](read.html?doc=language&lang=ru#embedded) · [Как проверить архив](verify-downloads.ru.md#abi1).
+Выберите [комплект для своей системы](read.html?doc=language&lang=ru#compact). В комплекты Embedded 233-abi1-r6 для Linux x86-64, Windows x64, macOS arm64 и Intel входят [модуль Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) и [модуль Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Состав конкретного архива смотрите в [списке адаптеров по платформам](read.html?doc=language&lang=ru#embedded). [Как проверить архив](verify-downloads.ru.md#abi1).
+
+Для счётчика достаточно библиотеки Compact. Примеры с `lmx_message` требуют приложения с обработчиком сообщений, например из [демонстрационной сборки SDK](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). В Compact без обработчика вызов с корректным сообщением возвращает `NULL` с кодом `LMX_UNAVAILABLE`.
 
 В **Android 11 и новее** выберите `jniLibs/arm64-v8a/liblmx.so` или `jniLibs/x86_64/liblmx.so` по архитектуре приложения. Для подключения библиотеки через [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) устанавливать APK из `compact/` не требуется.
 
@@ -166,7 +168,7 @@ cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
 <a id="messages"></a>
 ## Как обратиться к актору
 
-Сначала спросим у программы, что она умеет. [Пример на C](c-api/message.c) передаёт текст запроса в `lmx_message(c, request, sizeof request - 1)`. В Python запустите следующий пример из каталога с собранной библиотекой и пакетом `lmx`.
+Для этого примера нужна библиотека с обработчиками из [actions.lm2](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/actions.lm2). Сначала спросим у программы, что она умеет. [Пример на C](c-api/message.c) передаёт текст запроса в `lmx_message(c, request, sizeof request - 1)`. В Python запустите следующий пример из каталога с собранной библиотекой и пакетом `lmx`.
 
 ```python
 import lmx
@@ -185,7 +187,7 @@ with lmx.Context() as c:
 
 Функция `message_text` возвращает строку и освобождает временный документ. Чтобы работать с его полями, откройте документ через `with c.message(request) as reply:`. В C вызовите `lmx_release` для каждого полученного значения. Сборщик актора может запуститься, пока ваша программа ещё читает ответ.
 
-В ответ на `tools/list` программа из комплекта предложит четыре действия. С помощью `catalogue` можно найти действие по имени, а `about` вернёт сведения о программе. Два других действия позволяют поработать с дочерними акторами.
+В ответ на `tools/list` демонстрационная программа предложит четыре действия. С помощью `catalogue` можно найти действие по имени, а `about` вернёт сведения о программе. Два других действия позволяют поработать с дочерними акторами.
 
 Попросим дочернего актора прибавить семь к своему счётчику. Для этого отправим через тот же контекст сообщение `tools/call`.
 
@@ -689,7 +691,7 @@ with lmx.Context() as c:
 <a id="loader"></a>
 ## Встроенный загрузчик
 
-Во встраиваемую библиотеку входят ядро LMX, установщик модулей и [libcurl](operators/net.ru.md). Установщик проверяет и распаковывает загруженные файлы.
+Библиотека Compact содержит ядро LMX, загрузчик модулей, [libcurl](operators/net.ru.md) и их зависимости. Загрузчик проверяет и распаковывает скачанные файлы. Графический и терминальный клиенты вызывают функции этой библиотеки.
 
 <a id="loader-api"></a>
 ### Две функции загрузчика
@@ -708,7 +710,7 @@ with lmx.Context() as c:
 
 `int lmx_loader_apply(const char *action, const char *name, const char *version, const char *folder, int online, int consent)`
 
-Параметр `action` выбирает действие. Передавайте строки в UTF-8 с завершающим нулём. Например, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` выводит локальный список. Для сведений об авторе и текста лицензии замените `"list"` на `"about"`.
+Параметр `action` выбирает действие. Передавайте строки в UTF-8 с завершающим нулём. Например, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` выводит локальный список. Для сведений об авторе и текста лицензии замените `"list"` на `"about"`. Перед установкой из сети с согласия пользователя обновите локальную копию подписанного каталога вызовом `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` и проверьте код возврата.
 
 Для установки (`"add"`) и удаления (`"remove"`) укажите имя `name` и версию `version`. В `folder` можно передать путь к каталогу с файлами для установки. Если он не нужен, передайте `NULL`. Сначала запросите план с `consent = 0`. После согласия пользователя повторите вызов с `consent = 1`. Загрузчик обращается к сети только при `online = 1` и `consent = 1`. Отсутствие обязательного параметра приводит к отказу. Установка сама по себе не запускает модуль.
 

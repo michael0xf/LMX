@@ -89,6 +89,36 @@ def sync():
         diff = git('diff', '--no-renames', '-U0', release+'^', release, '--', manifest)
         old = {name: sha for sha, name in re.findall(
             r'^-([a-f0-9]{64})  (LMX-[\w.-]+\.(?:zip|apk))$', diff, re.M)}
+        # An approved pair of Android APKs or a set of previews can be
+        # superseded while staging, before the site ever links to them.
+        # Require both approvals from first-parent history and an exact
+        # installed replacement in the active, verified site inventory.
+        for source in ('android', 'commander'):
+            approval = f'.github/{source}-publication.json'
+            commit = git('log', '-1', '--first-parent', '--format=%H', release, '--', approval).strip()
+            if not commit or not git('show', '-s', '--format=%P', commit).strip():
+                continue
+            current = json.loads(git('show', f'{commit}:{approval}'))
+            previous = json.loads(git('show', f'{commit}^:{approval}'))
+            version, prior = current['version'], previous['version']
+            if not all(re.fullmatch(r'\d+-r\d+', v) for v in (version, prior)):
+                continue
+            if version.split('-')[0] != prior.split('-')[0] or int(version.split('r')[1]) <= int(prior.split('r')[1]):
+                continue
+            def approved(entry):
+                v = entry['version']
+                if source == 'android':
+                    return {n: h for n, h in entry['sha256'].items()
+                            if n in (f'LMX-{v}-android.apk', f'LMX-Compact-{v}-android.apk')}
+                return {f'LMX-Preview-{v}-{k}.zip': data['sha256']
+                        for k, data in entry['ports'].items() if 'sha256' in data and k in (
+                            'linux-riscv64-musl-graphics', 'mir-linux-x86_64-terminal',
+                            'mir-linux-x86_64-graphics', 'wasm-wasi-node')}
+            active = approved(current)
+            for name, digest in approved(previous).items():
+                successor = name.replace('-' + prior + '-', '-' + version + '-')
+                if successor in expected and active.get(successor) == expected[successor]:
+                    old.setdefault(name, digest)
         candidates = sorted(old.keys() & (assets.keys() - expected.keys()))
         for name in candidates:
             if assets[name] != 'sha256:' + old[name]:

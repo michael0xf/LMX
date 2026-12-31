@@ -24,18 +24,29 @@ These desktop Terminal archives include the module loader, shared document servi
 
 Full archives for Linux x86-64, Windows x64 and macOS include the ABI 1 library and adapter sources in `abi/`. On Windows NT x86, `abi/` also includes the matching module loader. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
 
+
+The Full, Compact and SDK packages for Linux, Windows x64, macOS and Android include the kernel sources in `core/src/kernel` and `core/lmx-dev/kernel-3/kernel`. Each tree has its own recipe. See `core/FILES.TSV` for filenames and checksums. Preserve the directory layout and all LMX texts when moving the program.
+
+Full also contains the translator in `LMX-Tool`, build scripts in `core/tools`, modules in `core/lmx-dev/libraries` and application sources in `core/docs`. The MIR and WASI kits use a Linux x86-64 host translator. Request a C compiler or Python interpreter separately through the loader if the catalogue lists one for your platform.
+
+### Verify a rebuild from Full
+
+On Linux x86-64, Windows x64 and macOS, open the directory containing `core`, `abi` and `LMX-Tool`. With Python 3.10 or later available, run `python3 rebuild-kit.py .` (on Windows, `python rebuild-kit.py .`). This requests a compiler from the signed catalogue, rebuilds Tool in a temporary profile, compares the generated text with the supplied one and runs an example from the `toy` module. The expected result is 42. The script removes the temporary profile and compiler when it finishes. To use a local compiler, add `--cc` and the full path to GCC or Clang.
+
+After the first Android launch, long-press the app icon and choose **Save sources** to export a ZIP. The APK contains the sources under `assets/core`.
+
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install `LMX-233-r18-android.apk` for Commander. Choose `LMX-Compact-233-r18-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.
+- **Android graphical app.** Install `LMX-233-r19-android.apk` for Commander. Choose `LMX-Compact-233-r19-android.apk` to check the library and list modules. Both APKs contain adapter sources in `assets/adapters.zip` and `liblmx.so` for arm64-v8a and x86_64.
 - **Android Terminal.** Choose one of four ZIPs for Android 11 or later by edition (Full or Compact) and architecture (arm64 or x86-64). Extract it to a folder with write and execute permissions. In the Full `LMX` folder, run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. The library and adapters are in `abi/`. In Compact, the `lmx` client and `liblmx.so` are in the same folder. [Compact commands](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Test Full with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
 The Android and RISC-V terminal builds of Commander run without audio or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
-**Experimental builds for 233-r18**
+**Experimental builds for 233-r19**
 
 - **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Use an X11 or XWayland session. The ZIP includes the musl loader, SDL3, Fontconfig, FreeType and HarfBuzz. Commander uses its embedded DejaVu Sans Mono if the desktop has no monospaced font. The X11 window was tested under QEMU.
-- **MIR · c2m · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, c2m and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
+- **MIR · mir-run · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, mir-run and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
 - **WASM · WASI · Node.js.** Both links download one ZIP with Commander panels, file viewing and copying. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. On Linux with a 24-bit X11 or XWayland display, Node.js is enough. The ZIP includes the X11 client. The WASM module contains the font and renders text. The optional `LMX_WASI_WINDOW=tk` mode requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
 
 To embed LMX on Linux RISC-V, use `LMX/abi/` from the graphical or terminal build. The `abi/` directory in the MIR and WASI archives contains a library for Linux x86-64 host programs with glibc. It runs independently of the MIR panels and `lmx.wasm`. [Choose an adapter](read.html?doc=language&lang=en#embedded).

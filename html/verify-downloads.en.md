@@ -8,10 +8,11 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
 - Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r24 checksums](downloads/233-r24/SHA256SUMS).
-- [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
-- [Compact for embedding in LMX Embedded archives](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
+- [Full and Compact](index.html?lang=en#downloads) for Linux x86-64, Windows x64, macOS and Linux RISC-V 64, excluding previews — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
+- Two APKs and four Android terminal ZIPs, plus the RISC-V, MIR and WASI previews — [233-r19 checksums](downloads/233-r19/SHA256SUMS).
+- [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r6 checksums](downloads/233-abi1-r6/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
 
-The ZIPs have no detached signatures. The full APK and the Compact APK inside Embedded use the same signing key. The certificate’s SHA-256 fingerprint is `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+The ZIPs have no detached signatures. The Full and Compact APKs use the same signing key. The certificate’s SHA-256 fingerprint is `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -33,7 +34,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r17, transfer it to the device and install it.
+Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory. Once you have verified the full Android APK 233-r19, transfer it to the device and install it.
 
 [Start the full build](commander-download.en.md) · [Choose a compact build](read.html?doc=language&lang=en#compact)
 
@@ -42,44 +43,46 @@ Verify a FreeDOS archive before copying it to a DOS disk, where the filename may
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
-[LMX Embedded](read.html?doc=language&lang=en#embedded) 233-abi1-r5 includes the ABI 1 library and a loader in `compact/`. Check the ZIP against the [Embedded checksum list](downloads/233-abi1-r5/SHA256SUMS) using the [instructions above](#commander). Open the `LMX-Embedded` folder.
+Compact provides the LMX language library with the kernel, module loader, libcurl and their dependencies, along with headers, adapters and library clients. Open `LMX` in a standalone Compact archive or `LMX-Embedded` in the [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) 233-abi1-r6. The graphics archive and SDK include the windowed client.
 
-- **Linux x86-64 and macOS arm64 or Intel.** On Linux, the library requires glibc. Compact also runs without it. Run `./check` to test the library, then `./compact/lmx check` for Compact 233-r5.
-- **Windows x64.** In PowerShell, run `.\check.exe`, then `.\compact\lmx.exe check` for Compact 233-r5.
-- **Linux RISC-V 64 with musl.** Run `./check` and `./compact/lmx check`. The library requires musl on the host. The Compact 233-r5 loader is statically linked.
-- **Android.** To install Compact, transfer the signed `compact/LMX-Compact-233-r17-android.apk` to the device. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
+- **Linux x86-64 and macOS arm64 or Intel.** Run `./check`, then `./lmx-cli check`. Use `./lmx-gui` for a graphical report. On Linux, the library needs glibc and the report window uses Zenity or xmessage. On macOS you can also open `LMX-Compact.command`.
+- **Windows x64.** In PowerShell, run `.\check.exe`, then `.\lmx-cli.exe check`. To see the result in a window, launch `.\lmx-gui.exe`.
+- **Linux RISC-V 64 with musl.** Run `./check` and `./compact/lmx check`. Both clients use the same `liblmx.so` for RV64GC with the LP64D ABI. Run `./lmx-gui` with Zenity or xmessage installed to open the window. Before installing online, run `./compact/lmx install list --online --yes`.
+- **Android.** Use the standalone Compact APK or the signed `compact/LMX-Compact-233-r19-android.apk` from the SDK. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
+- **Android Compact Terminal.** Choose the arm64 or x86-64 ZIP. [Set the directory and library path](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), then run `./lmx check`. Before installing online, refresh the catalogue with `./lmx install list --online --yes`.
 
 [Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)
 
 <a id="commander-modules"></a>
-## Choosing graphics or terminal in Compact
+## Installing Commander from Compact
 
-On Linux x86-64, Windows x64 and macOS, open `LMX-Embedded/compact` and refresh the signed list with `./lmx install list --online --yes`. On Windows use `.\lmx.exe` in place of `./lmx`. The loader lists modules for your system. On desktop systems `lmx` opens a Commander window and `lmx-terminal` runs without a graphical environment. Both can be installed together.
+On Linux x86-64, Windows x64 and macOS, open `LMX` in Compact or `LMX-Embedded` in the SDK and refresh the local copy of the signed catalogue with `./lmx-cli install list --online --yes`. In PowerShell use `.\lmx-cli.exe` in place of `./lmx-cli`. Choose `lmx` for a window or `lmx-terminal` for the terminal. You can install both.
 
-Preview the installation with `./lmx install add lmx-terminal 233-r17 --online`. Add `--yes` to install. Start it with `./lmx install run lmx-terminal 233-r17`. For graphics, replace `lmx-terminal` with `lmx`.
+Replace `VERSION` in `./lmx-cli install add lmx-terminal VERSION --online` with the version shown in the refreshed list. Review the plan, then repeat the command with `--yes` at the end to install. The client prints the installed program’s path. Start it separately.
 
-On Android, the `install list` button in the Compact APK only displays available modules. Install the Full APK for graphics or download the [separate ZIP](commander-download.en.md) for Terminal.
+On Android, the Compact APK’s `install list` button displays the modules. To run Commander, install the Full APK or download the [Full Terminal ZIP](commander-download.en.md). For loader commands in a terminal, choose [Compact Terminal](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md).
 
-Catalogue v2 requires a loader from Embedded 233-abi1-r5 or Full 233-r17. Earlier loaders continue to receive list 16.
+Current releases support the signed v2 catalogue.
 
 <a id="installer"></a>
 ## How LMX installs compilers and Python for you
 
-The [compact LMX build](read.html?doc=language&lang=en#compact) is the **automatic installer**. The same installer also runs in the full build. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `data/modules` beside the program and prints the path to the program. Your system `PATH` stays unchanged. Earlier builds, including 233-r2 for macOS, store modules in `~/.lmx-modules`. [Move existing data](commander-download.en.md#data).
+The [compact LMX build](read.html?doc=language&lang=en#compact) includes the **automatic installer**. The same installer also runs in the full build. It shows the download source, size and destination. Once you confirm, LMX downloads and verifies the archive, extracts it into `data/modules` beside the program and prints the path to the program. Your system `PATH` stays unchanged. Earlier builds, including 233-r2 for macOS, store modules in `~/.lmx-modules`. [Move existing data](commander-download.en.md#data).
 
-Windows x64 and macOS arm64 or Intel offer Python, TinyCC and Clang. Windows x64 also offers GCC. For Compact, open a terminal in `LMX-Embedded/compact`. For a full desktop build, use the directory containing the main `lmx` or `lmx.exe` launcher. To see the list for your system, run `.\lmx.exe install list` in Windows PowerShell or `./lmx install list` on macOS.
+Windows x64 and macOS offer Python, TinyCC and Clang. Windows x64 also offers GCC. Open `LMX` in Compact or `LMX-Embedded` in the SDK. On macOS replace `.\lmx-cli.exe` with `./lmx-cli` in both commands. In Full use `.\lmx.exe` or `./lmx` in the launch directory.
 
-For example, if Python version `3.14.11+20261215` appears in the list, preview the installation plan in PowerShell.
+First refresh the local copy of the signed catalogue. If Python version `3.14.11+20261215` appears in the list, use the second command to preview the installation plan.
 
 ```powershell
-.\lmx.exe install add python 3.14.11+20261215 --online
+.\lmx-cli.exe install list --online --yes
+.\lmx-cli.exe install add python 3.14.11+20261215 --online
 ```
 
-To install Python, repeat the command with `--yes` at the end. On macOS, replace `.\lmx.exe` with `./lmx`. To install a compiler, use its name and version from the list instead.
+To install Python, repeat the second command with `--yes` at the end. To install a compiler, use its name and version from the list.
 
-**Linux x86-64.** Run `./lmx install list` in `LMX` for the full build or `LMX-Embedded/compact` for Compact. If the system has the x86-64 GNU dynamic loader, the full and compact builds offer Python, GCC, Clang and TinyCC. LMX itself runs without glibc. You can also install packages for glibc through [LMX Embedded](c-api.en.md#lmx_loader_apply).
+**Linux x86-64.** Refresh the catalogue with `./lmx-cli install list --online --yes` in Compact or `./lmx install list --online --yes` in Full. The glibc loader for x86-64 is required for Python, GCC, Clang and TinyCC. In your own program, use the [loader API](c-api.en.md#lmx_loader_apply).
 
-For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
+With user consent, call `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` to refresh the catalogue. When it succeeds, choose a listed version. For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
 
 **FreeDOS x86.** Run `LMX check` in the Compact loader to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
 
@@ -96,11 +99,11 @@ In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/M
 
 LMX runs without a compiler. If your system has the glibc dynamic loader, you can install GCC 15.2.0-1 in your LMX directory. The archive is 172.16 MB and the license is GPL-3.0-or-later.
 
-In `LMX` or `LMX-Embedded/compact`, refresh the list and review the installation plan.
+Open `LMX` in Compact or `LMX-Embedded` in the SDK. For Full, use `./lmx` in place of `./lmx-cli`. Refresh the catalogue and, if the GCC version is listed, review the installation plan.
 
 ```sh
-./lmx install list --online --yes
-./lmx install add gcc 15.2.0-1 --online
+./lmx-cli install list --online --yes
+./lmx-cli install add gcc 15.2.0-1 --online
 ```
 
 To download and install GCC, run the second command again with `--yes`.

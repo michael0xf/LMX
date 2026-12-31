@@ -19,15 +19,15 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). The 233-abi1-r5 ZIP is 6.14 MB and takes up 22.12 MB unpacked. Of that, Compact 233-r5 in `LMX-Embedded/compact` accounts for 10.46 MB. The loader shows which modules your task needs and how much space they take.
+Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). Open the `LMX-Embedded` folder in the 233-abi1-r6 kit and run `./lmx-cli install list --online --yes` to see the available modules.
 
-The [full windowed LMX build](index.html?lang=en#downloads) 233-r17 for the same system takes up 28.65 MB in a ZIP archive and 84.81 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full windowed LMX build](index.html?lang=en#downloads) 233-r18 for the same system includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). The archive doesn’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>
 ### Making adapter methods available through messages
 
-The [kernel functions](#tables) handle LMX tables directly. The kit also includes SQLite for the built-in MCP action catalogue. Let’s ask SQLite for its version number and keyword count.
+The [kernel functions](#tables) handle LMX tables directly. The SDK demo application stores its MCP action catalogue in SQLite. Let’s ask SQLite for its version number and keyword count.
 
 This [separate LMX example](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) selects two methods from the [SQLite adapter](../docs/core_catalog/bindings/db.lm2).
 
@@ -150,7 +150,9 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Choose [LMX Embedded 233-abi1-r5](read.html?doc=language&lang=en#compact) for Linux x86-64, Windows x64, macOS arm64 or Intel, Android, or Linux RISC-V 64 with musl. The archive includes the library, headers, Compact and [examples for 19 languages](read.html?doc=language&lang=en#adapters). Each example requires a compatible language runtime or compiler. [Check which adapters have been tested on your platform](read.html?doc=language&lang=en#embedded) · [Verify the archive](verify-downloads.en.md#abi1).
+Choose a [kit for your system](read.html?doc=language&lang=en#compact). The Embedded 233-abi1-r6 kits for Linux x86-64, Windows x64 and macOS arm64 and Intel include modules for [Free Pascal](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/pascal/README.md) and [Fortran 2008](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/fortran/README.md). Check [adapter availability by platform](read.html?doc=language&lang=en#embedded) and [verify the archive](verify-downloads.en.md#abi1).
+
+The counter only needs the Compact library. The `lmx_message` examples require an application with a message handler, such as the [SDK demo application](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/README.md). In Compact without a handler, a valid message returns `NULL` with the error code `LMX_UNAVAILABLE`.
 
 On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86_64/liblmx.so` to match your application. You can link the library through the [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) without installing the APK in `compact/`.
 
@@ -166,7 +168,7 @@ cc example.c -L. -Wl,-rpath,'$ORIGIN' -llmx -o example
 <a id="messages"></a>
 ## Sending a message to an actor
 
-First ask the program what it can do. The [C example](c-api/message.c) sends the request with `lmx_message(c, request, sizeof request - 1)`. To try it in Python, run this example in the directory with the built library and the `lmx` package.
+This example requires a library with the handlers from [actions.lm2](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/actions.lm2). First ask the program what it can do. The [C example](c-api/message.c) sends the request with `lmx_message(c, request, sizeof request - 1)`. To try it in Python, run this example in the directory with the built library and the `lmx` package.
 
 ```python
 import lmx
@@ -185,7 +187,7 @@ The optional `limit` field in a local Embedded message raises the root actor’s
 
 `message_text` returns a string and releases the temporary document. For field access, use `with c.message(request) as reply:`. In C, call `lmx_release` on each value you own. The actor’s collector may run while your program is still reading the reply.
 
-The application in the kit lists four actions in response to `tools/list`. Use `catalogue` to look up an action by name and `about` to read information about the program. The other two actions let you work with child actors.
+The demo application lists four actions in response to `tools/list`. Use `catalogue` to look up an action by name and `about` to read information about the program. The other two actions let you work with child actors.
 
 Ask a child to add seven to its counter by sending this `tools/call` request in the same context.
 
@@ -689,7 +691,7 @@ Pass context `c`, the name `operation` and two values from that context, `input`
 <a id="loader"></a>
 ## Built-in loader
 
-The embedded library includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). The installer verifies and unpacks downloaded files.
+The Compact library contains the LMX kernel, the module loader, [libcurl](operators/net.en.md) and their dependencies. The loader verifies and extracts the downloaded files. The graphical and terminal clients call the same library functions.
 
 <a id="loader-api"></a>
 ### The two loader functions
@@ -708,7 +710,7 @@ This function takes no arguments and verifies the built-in signed module list. T
 
 `int lmx_loader_apply(const char *action, const char *name, const char *version, const char *folder, int online, int consent)`
 
-The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `"list"` with `"about"` to display the author information and license.
+The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `"list"` with `"about"` to display the author information and license.Before an online installation, obtain user consent, refresh the local copy of the signed catalogue with `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` and check the return code.
 
 For installation (`"add"`) and removal (`"remove"`), supply `name` and `version`. Use `folder` for a directory containing installation files, or `NULL` if no directory is needed. First preview the plan with `consent = 0`. Once the user agrees, repeat the call with `consent = 1`. Network access requires both `online = 1` and `consent = 1`. A missing required argument causes failure. Installing a module does not run it.
 

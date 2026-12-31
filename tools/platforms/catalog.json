@@ -3,45 +3,51 @@
   "targets": [
     {
       "name": "Linux x86-64", "loader": ["linux-x86_64-gnu", "linux-x86_64-musl"],
-      "window": "LMX-233-r17-linux-x86_64.zip",
-      "terminal": "LMX-Terminal-233-r17-linux-x86_64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-linux-x86_64.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"],
+      "window": "LMX-233-r18-linux-x86_64.zip",
+      "terminal": "LMX-Terminal-233-r18-linux-x86_64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-linux-x86_64.zip", "compact": "233-r18",
+      "clients": {"window": "LMX-Compact-233-r18-linux-x86_64.zip", "terminal": "LMX-Compact-Terminal-233-r18-linux-x86_64.zip"},
+      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
       "note": "gnu"
     },
     {
       "name": "Windows x64", "loader": ["windows-x86_64"],
-      "window": "LMX-233-r17-windows-x64.zip",
-      "terminal": "LMX-Terminal-233-r17-windows-x64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-windows-x64.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
+      "window": "LMX-233-r18-windows-x64.zip",
+      "terminal": "LMX-Terminal-233-r18-windows-x64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-windows-x64.zip", "compact": "233-r18",
+      "clients": {"window": "LMX-Compact-233-r18-windows-x64.zip", "terminal": "LMX-Compact-Terminal-233-r18-windows-x64.zip"},
+      "tested": ["C", "Python"]
     },
     {
       "name": "macOS arm64", "loader": ["macos-arm64"],
-      "window": "LMX-233-r17-macos-arm64.zip",
-      "terminal": "LMX-Terminal-233-r17-macos-arm64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-macos-arm64.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
+      "window": "LMX-233-r18-macos-arm64.zip",
+      "terminal": "LMX-Terminal-233-r18-macos-arm64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-macos-arm64.zip", "compact": "233-r18",
+      "clients": {"window": "LMX-Compact-233-r18-macos-arm64.zip", "terminal": "LMX-Compact-Terminal-233-r18-macos-arm64.zip"},
+      "tested": ["C", "Python"]
     },
     {
       "name": "macOS Intel", "loader": ["macos-x86_64"],
-      "window": "LMX-233-r17-macos-x86_64.zip",
-      "terminal": "LMX-Terminal-233-r17-macos-x86_64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-macos-x86_64.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia"]
+      "window": "LMX-233-r18-macos-x86_64.zip",
+      "terminal": "LMX-Terminal-233-r18-macos-x86_64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-macos-x86_64.zip", "compact": "233-r18",
+      "clients": {"window": "LMX-Compact-233-r18-macos-x86_64.zip", "terminal": "LMX-Compact-Terminal-233-r18-macos-x86_64.zip"},
+      "tested": ["C", "Python"]
     },
     {
       "name": "Android 11+ arm64", "loader": ["android-arm64"],
-      "window": "LMX-233-r17-android.apk",
-      "terminal": "LMX-Terminal-233-r17-android-arm64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-android.zip", "compact": "233-r17",
+      "window": "LMX-233-r19-android.apk",
+      "terminal": "LMX-Terminal-233-r19-android-arm64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-android.zip", "compact": "233-r19",
+      "clients": {"window": "LMX-Compact-233-r19-android.apk", "terminal": "LMX-Compact-Terminal-233-r19-android-arm64.zip"},
       "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
       "name": "Android 11+ x86-64", "loader": ["android-x86_64"],
-      "window": "LMX-233-r17-android.apk",
-      "terminal": "LMX-Terminal-233-r17-android-x86_64.zip",
-      "sdk": "LMX-Embedded-233-abi1-r5-android.zip", "compact": "233-r17",
+      "window": "LMX-233-r19-android.apk",
+      "terminal": "LMX-Terminal-233-r19-android-x86_64.zip",
+      "sdk": "LMX-Embedded-233-abi1-r6-android.zip", "compact": "233-r19",
+      "clients": {"window": "LMX-Compact-233-r19-android.apk", "terminal": "LMX-Compact-Terminal-233-r19-android-x86_64.zip"},
       "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
@@ -54,10 +60,11 @@
     },
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
-      "window": "missing", "terminal": "LMX-Terminal-233-r17-linux-riscv64-musl.zip",
-      "previewNote": "rv64-graphics", "previews": {"window": "LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip"},
-      "sdk": "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
+      "window": "missing", "terminal": "LMX-Terminal-233-r18-linux-riscv64-musl.zip",
+      "previewNote": "rv64-graphics", "previews": {"window": "LMX-Preview-233-r19-linux-riscv64-musl-graphics.zip"},
+      "sdk": "LMX-Embedded-233-abi1-r6-linux-riscv64-musl.zip", "compact": "233-r18",
+      "clients": {"window": "LMX-Compact-233-r18-linux-riscv64-musl.zip", "terminal": "LMX-Compact-Terminal-233-r18-linux-riscv64-musl.zip"},
+      "tested": ["C"], "note": "qemu"
     },
     {
       "name": "Windows NT x86", "verification": "nt32checks", "loader": ["windows-i686"],
@@ -68,18 +75,18 @@
       "clients": {"window":"LMX-Compact-233-r24-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r24-windows-nt4-x86.zip"}
     },
     {
-      "name": "MIR · c2m · Linux x86-64", "loader": [],
+      "name": "MIR · Linux x86-64", "loader": [],
       "terminal": "missing", "port": "mir",
       "previewNote": "commander-mir",
-      "previews": {"terminal": "LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip",
-                   "window": "LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip"}
+      "previews": {"terminal": "LMX-Preview-233-r19-mir-linux-x86_64-terminal.zip",
+                   "window": "LMX-Preview-233-r19-mir-linux-x86_64-graphics.zip"}
     },
     {
       "name": "WASM · WASI · Node.js", "loader": [],
       "terminal": "missing", "port": "missing",
       "previewNote": "commander-wasi",
-      "previews": {"terminal": "LMX-Preview-233-r17-wasm-wasi-node.zip",
-                   "window": "LMX-Preview-233-r17-wasm-wasi-node.zip"}
+      "previews": {"terminal": "LMX-Preview-233-r19-wasm-wasi-node.zip",
+                   "window": "LMX-Preview-233-r19-wasm-wasi-node.zip"}
     }
   ]
 }

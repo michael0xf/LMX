@@ -19,11 +19,9 @@ words = {
     'missing': ('нет сборки', 'no build'),
     'gdi': ('панели GDI проверены в SP6a · i686', 'GDI panels tested on SP6a · i686'),
     'console': ('панели Win32 Console проверены в SP6a · i686', 'Win32 Console panels tested on SP6a · i686'),
-    'mir': ('прототип Compact с нативными библиотеками', 'Compact prototype with native libraries'),
-    'none': ('нет Embedded', 'no Embedded'),
     'notest': ('проверен состав архива', 'archive contents checked'),
-    'gnu': ('библиотека для glibc, загрузчик также для musl', 'glibc library, loader also runs on musl'),
-    'ndk': ('без запуска на устройстве', 'no device test'),
+    'gnu': ('библиотека и клиенты для glibc', 'glibc library and clients'),
+    'ndk': ('APK в эмуляторе Android x86-64, клиенты arm64 и x86-64 в QEMU', 'APK on the Android x86-64 emulator, command-line tests on both architectures'),
     'nt32checks': ('XP SP3 и Windows 7 SP1 в ВМ не проверены', 'XP SP3 and Windows 7 SP1 have not been tested in VMs'),
     'qemu': ('в QEMU', 'under QEMU'),
     # Preview ZIPs are standalone downloads, outside the module loader catalogue.
@@ -48,7 +46,10 @@ def validate():
         for key in t['loader']:
             check(key not in seen and not key.endswith(('-window','-terminal')), key)
             seen.add(key)
-        check(sum(k in t for k in ('sdk','port','standalone','clients')) == 1, t)
+        check(sum(k in t for k in ('port', 'standalone', 'clients')) == 1, t)
+        if 'clients' in t:
+            check(set(t['clients']) == set(views) and all(view in t for view in views), t)
+            check('display' not in t or set(t['display']) == set(views), t)
         check('terminal' in t or 'window' in t, t)
         for view, file in t.get('previews', {}).items():
             check(view in views and t.get(view, 'missing') == 'missing', t)
@@ -57,7 +58,8 @@ def validate():
             files.add(file)
         if 'sdk' in t:
             check(t['sdk'].startswith('LMX-Embedded-') and t['loader'] and
-                  re.fullmatch(r'\d+-r\d+', t['compact']), t)
+                  'clients' in t and re.fullmatch(r'\d+-r\d+', t['compact']) and
+                  all(version(c) == t['compact'] for c in t['clients'].values()), t)
             files.add(t['sdk'])
         if 'sdk' in t or 'clients' in t:
             for k in ('tested', 'linked', 'unavailable'):
@@ -73,9 +75,11 @@ def validate():
                       file.endswith(('.zip','.apk')) and t['loader'], file)
                 files.add(file)
             if 'clients' in t:
-                check(set(t['display']) == set(t['clients']) == set(views), t)
                 client = t['clients'][view]
-                check(client == file.replace('LMX-', 'LMX-Compact-', 1), client)
+                full = file
+                if file == 'missing' and view == 'window' and view in t.get('previews', {}):
+                    full = t['terminal'].replace('LMX-Terminal-', 'LMX-', 1)
+                check(client == full.replace('LMX-', 'LMX-Compact-', 1), client)
                 files.add(client)
             if 'standalone' in t:
                 loader = t['standalone'][view]
@@ -100,29 +104,13 @@ def rows(lang, compact, fallback=False, *, interface=None):
             file = preview or t[view]
             notes = [word(t['previewNote'])] if preview else []
             if compact:
-                if 'sdk' in t and file in words and file != 'pending':
-                    yield title + (' — нет оконного модуля' if ru and view=='window' else
-                                   ' — нет терминального модуля' if ru else
-                                   ' — no window module' if view=='window' else ' — no terminal module')
+                if 'clients' not in t:
                     continue
-                if 'standalone' in t:
-                    continue
-                if 'clients' in t:
-                    file = t['clients'][view]
-                    library = {'windows-i686': 'lmx.dll', 'freedos-i386': 'LIBLMX.A'}.get(t['loader'][0])
-                    notes.append(library + ' · ABI 1' if library else 'ABI 1')
-                elif 'sdk' in t:
-                    if file == 'pending':
-                        notes.append('Commander в подготовке' if ru else 'Commander in preparation')
-                    file = t['sdk']
-                    if t.get('note') == 'ndk' and view == 'terminal':
-                        notes.append('общий SDK, Terminal отдельно в Full' if ru else 'shared SDK, separate Terminal ZIP under Full')
-                    else:
-                        notes.append('Compact APK ' + t['compact'] if t.get('note')=='ndk' else 'ABI 1')
-                else:
-                    file = t['port']
-                    notes.append(word('none'))
-            if not compact and view == 'terminal' and t.get('note') == 'ndk':
+                file = t['clients'][view]
+                library = {'windows-i686': 'lmx.dll', 'freedos-i386': 'LIBLMX.A'}.get(t['loader'][0])
+                if library:
+                    notes.append(library + ' · ABI 1')
+            if view == 'terminal' and t.get('note') == 'ndk':
                 notes.append('нужна оболочка' if ru else 'requires a shell')
             if t.get('verification'):
                 notes.append(word(t['verification']))
@@ -149,7 +137,7 @@ def languages(lang):
     ru = lang == 'ru'
     seen = set()
     for t in targets:
-        if 'clients' in t:
+        if 'clients' in t and 'sdk' not in t:
             def native(names):
                 return ', '.join(t.get('python', name) if name == 'Python' else name for name in names)
             if 'nt4' in t:
@@ -166,11 +154,11 @@ def languages(lang):
         checked, linked = t['tested'], t.get('linked', [])
         other = [x for x in adapters if x not in checked]
         if not other:
-            note = f'запущены все {len(checked)}' if ru else f'all {len(checked)} tested'
+            note = f'проверено адаптеров — {len(checked)}' if ru else f'all {len(checked)} tested'
         elif len(other) <= 3:
             note = ('запущены все, кроме ' if ru else 'all tested except ') + ', '.join(other)
         elif checked:
-            note = ('проверены ' if ru else 'tested ') + ', '.join(checked)
+            note = (('проверен ' if len(checked) == 1 else 'проверены ') if ru else 'tested ') + ', '.join(checked)
         elif linked:
             note = ('проверена линковка ' if ru else 'linked ') + ', '.join(linked)
         else:
@@ -213,10 +201,16 @@ def render(path, text):
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
     info = '[Адаптеры и результаты проверок](#embedded)' if ru else '[Adapters and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
-    intro = ('Compact содержит библиотеку LMX с ABI 1, заголовки, исходники адаптеров и загрузчик модулей. В обоих вариантах Windows NT x86 используется одна и та же `lmx.dll`, в обоих вариантах FreeDOS — одна и та же `LIBLMX.A`. Выберите интерфейс загрузчика. На остальных платформах ссылки на Embedded ведут к общему комплекту для обоих интерфейсов.'
-             if ru else 'Compact includes the LMX ABI 1 library, headers, adapter sources and module loader. Both Windows NT x86 ZIPs share `lmx.dll`. Both FreeDOS ZIPs share `LIBLMX.A`. Pick the loader interface. On other platforms the Embedded links point to a shared kit for both interfaces.')
+    intro = ('Compact — библиотека языка LMX с ABI 1 и загрузчиком модулей. Графический и терминальный клиенты используют одну и ту же библиотеку. В Windows NT x86 это `lmx.dll`, в FreeDOS — `LIBLMX.A`. Для встраивания в свою программу выберите комплект SDK с заголовками, адаптерами и примерами.'
+             if ru else 'Compact is the LMX language library with ABI 1 and the module loader. Both clients use the same library, `lmx.dll` on Windows NT x86 and `LIBLMX.A` on FreeDOS. To embed LMX in a program, choose the SDK with headers, adapters and examples.')
     compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#commander)',
                '', intro, ''] + list(download_list(lang,True))
+    sdk_title = 'SDK для встраивания' if ru else 'SDKs for embedding'
+    compact.extend(['', f'<a id="compact-sdk"></a>**{sdk_title}**', ''])
+    for file in dict.fromkeys(t['sdk'] for t in targets if 'sdk' in t):
+        labels = [t['name'] for t in targets if t.get('sdk') == file]
+        label = version(file) + ' · ' + ' / '.join(labels)
+        compact.append(f'- [{label}]({BASE}{file})')
     for t in targets:
         if 'standalone' not in t:
             continue

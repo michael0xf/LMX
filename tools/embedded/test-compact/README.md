@@ -6,17 +6,17 @@
 bash tools/embedded/test-compact/check.sh /path/to/LMX-Embedded c cpp python fortran
 ```
 
-Без списка запускаются все 20 проверок. Допустимые имена
+Без списка запускается 21 проверка. Допустимые имена
 
 ```
-c cpp fortran python ruby php luajit javascript typescript julia
+c cpp pascal fortran python ruby php luajit javascript typescript julia
 zig go rust java kotlin csharp vb powershell dart swift
 ```
 
 Сценарий копирует библиотеку, заголовки и исходники адаптеров во временный
 каталог, сверяет объявления ABI и запускает штатный `check`. Каждый клиент
 читает документ `pages: 41`, увеличивает поле и должен вернуть `pages: 42`.
-Тест Fortran читает обновлённое поле через ABI. Для C и Fortran входной
+Тест Fortran читает обновлённое поле через ABI. Для C, Free Pascal и Fortran входной
 документ меняется в копии соответствующего примера из SDK.
 Вызовы прикладных обработчиков MCP в эту проверку не входят.
 

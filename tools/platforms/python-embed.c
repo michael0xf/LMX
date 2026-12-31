@@ -22,9 +22,9 @@ int main(int argc, char **argv)
     int (*run)(const char *, void *);
     int (*finish)(void);
     int rc;
-    if (argc != 4) return 2;
+    if (argc != 5) return 2;
     if (ENV("PYTHONHOME", argv[2]) || ENV("LMX_EXPECTED_HOME", argv[2]) ||
-        ENV("PYTHONPATH", "") || ENV("PYTHONNOUSERSITE", "1") ||
+        ENV("LMX_TEST_KIT", argv[4]) || ENV("PYTHONPATH", "") || ENV("PYTHONNOUSERSITE", "1") ||
         ENV("PYTHONDONTWRITEBYTECODE", "1")) return 3;
 #ifdef _WIN32
     HMODULE lib = LoadLibraryExA(argv[1], NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
@@ -57,6 +57,15 @@ int main(int argc, char **argv)
              "assert home == Path(sys.base_prefix).resolve(), (sys.base_prefix, home)\n"
              "assert Path(json.__file__).resolve().is_relative_to(home), json.__file__\n"
              "assert json.loads('{\"n\":41}')['n'] + int(math.sqrt(1)) == 42\n"
+             "kit = Path(os.environ['LMX_TEST_KIT']).resolve()\n"
+             "sys.path.insert(0, str(kit))\n"
+             "import lmx\n"
+             "assert Path(lmx.__file__).resolve().parent == kit / 'lmx'\n"
+             "with lmx.Context(os.environ['LMX_LIBRARY']) as ctx:\n"
+             "    with ctx.read('pages: 41\\n') as doc:\n"
+             "        doc['pages'] = doc['pages'] + 1\n"
+             "        assert doc.dumps().strip() == 'pages: 42'\n"
+             "        print('Embedded LMX', doc.dumps().strip())\n"
              "print('Embedded CPython', sys.version.split()[0], home, 'OK')\n", NULL);
     if (finish() != 0) return 7;
     return rc == 0 ? 0 : 8;

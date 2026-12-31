@@ -167,6 +167,8 @@ jobs:
           done
           env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./check about | cmp "$GITHUB_WORKSPACE/LICENSE" -
           env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./lmx-cli check
+          env -i HOME="$RUNNER_TEMP/empty-home" LMX_APP_DIR="$RUNNER_TEMP/empty-home" PATH='' ./lmx-cli install list > "$RUNNER_TEMP/list"
+          cmp "$GITHUB_WORKSPACE/lmx-dev/libraries/install/modules.v2.lmx" "$RUNNER_TEMP/empty-home/data/modules/modules.v2.lmx"
           "$CC" -std=c90 -pedantic-errors -I. table.c -L. -llmx -o table
           ./table
           python3 -B bindings/check_abi.py

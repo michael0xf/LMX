@@ -7,6 +7,7 @@ shift
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -R "$kit"/{lmx,bindings,fortran,liblmx.so,lmx.h,lmx_loader.h,lmx_module.h,exports.txt,example.c,check} "$tmp"
+if [[ -d $kit/pascal ]]; then cp -R "$kit/pascal" "$tmp"; fi
 cd "$tmp"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$tmp LMX_APP_DIR=$tmp/profile
 export LMX_LIBRARY=$tmp/liblmx.so LD_LIBRARY_PATH="$tmp${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -36,6 +37,10 @@ int main() {
 CPP
         c++ -std=c++11 pages.cpp -I. -L. -llmx -o run
         ./run ;;
+    pascal)
+        sed -e 's/count/pages/g' -e 's/Free Pascal ABI 1 OK, //' pascal/checkpas.pas > pages.pas
+        fpc -Fupascal -Fl. -FE. pages.pas >&2
+        ./pages ;;
     fortran)
         sed -e 's/count: 0/pages: 41/' -e "s/'count'/'pages'/g" -e "s/'count: '/'pages: '/" \
             -e 's/n \/= 1_c_long/n \/= 42_c_long/' fortran/example.f90 > pages.f90
@@ -286,7 +291,7 @@ SWIFT
     esac
 )
 if (($# == 0)); then
-    set -- c cpp fortran python ruby php luajit javascript typescript julia zig go rust java kotlin csharp vb powershell dart swift
+    set -- c cpp pascal fortran python ruby php luajit javascript typescript julia zig go rust java kotlin csharp vb powershell dart swift
 fi
 for name in "$@"; do
     value=$(probe "$name")

@@ -65,7 +65,8 @@ def test_python(entry, version, kit, probe, cwd, env):
     library = library.resolve(strict=True)
     require(library.is_relative_to(home), f"CPython library outside {home}")
     env = dict(env, PATH=str(entry.parent) + os.pathsep + env["PATH"])
-    result = run([probe, library, home, minor], cwd, env)
+    result = run([probe, library, home, minor, kit], cwd, env)
+    require("Embedded LMX pages: 42" in result, "Embedded LMX update failed")
     require(f"Embedded CPython {exact} " in result, "The C host did not load the requested CPython")
     example = cwd / "check_lmx.py"
     example.write_text(PYTHON_CHECK, encoding="utf-8")

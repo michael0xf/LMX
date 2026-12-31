@@ -25,6 +25,7 @@ jobs:
             .github
             tools/platforms
             tools/verify_platform_run.py
+            tools/embedded/test-compact
           sparse-checkout-cone-mode: false
       - name: Fetch ABI kit from its verified build
         shell: bash
@@ -66,6 +67,18 @@ jobs:
           export LMX_PYTHON_PROBE="$RUNNER_TEMP/probe"
           cc -std=c99 tools/platforms/python-embed.c -ldl -o "$LMX_PYTHON_PROBE"
           python3 -B tools/platforms/check-installed-tools.py "$PWD/LMX-Embedded"
+      - name: Compile the packaged Swift, Pascal, Fortran, C and C++ adapters
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          languages=(swift c cpp fortran python)
+          if [[ -f LMX-Embedded/pascal/lmx.pas ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fp-compiler
+            languages+=(pascal)
+          fi
+          bash tools/embedded/test-compact/check.sh "$PWD/LMX-Embedded" "${languages[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

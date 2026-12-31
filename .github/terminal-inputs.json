@@ -1,16 +1,8 @@
 {
   "packages": {
-    "LMX-233-r18-windows-x64.zip": {
-      "run": 53016265245,
-      "sha256": "5a5a0943cf3b8ff562e2f110bc65ceffd76731050bc5e8c99a02e37d022d6b51"
-    },
     "LMX-233-r18-macos-arm64.zip": {
       "run": 53016265245,
       "sha256": "d24485a69312c909bf9b4daf23c39743b7a170841053235c643a16c6c783ff1f"
-    },
-    "LMX-233-r18-macos-x86_64.zip": {
-      "run": 53016265245,
-      "sha256": "bc79204ff1d170f1af1e071575d59524445c5ac6816eb519ca1be382460aa31f"
     }
   },
   "build": [

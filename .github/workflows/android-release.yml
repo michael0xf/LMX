@@ -11,6 +11,8 @@ on:
       - 'docs/com.mtk.map/lmx_commander/native/**.c'
       - 'docs/com.mtk.map/lmx_commander/*.lm*'
       - 'lmx-dev/libraries/install/**'
+      - '!lmx-dev/libraries/install/prepare.sh'
+      - '!lmx-dev/libraries/install/**/*.md'
       - 'tools/embedded/android/compact.c'
       - 'tools/embedded/android/pack-compact.sh'
       - 'tools/embedded/android/COMPACT.md'

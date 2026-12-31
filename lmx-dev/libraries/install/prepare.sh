@@ -60,9 +60,15 @@ if [ "$site_only" = 1 ]; then
     mirror=-
 fi
 printf 'catalogue:\n    format: 1\n    serial: %s\n    date: "%s"\n' "$serial" "$day" >"$body"
-# Preserve external tools, their vendor URLs and hashes verbatim. No tool
+# Keep vendor URLs and hashes. tccbox wheels place the binaries under
+# .data/purelib before a Python wheel installer relocates them. No tool
 # is required for Embedded or Commander. Only the optional translator pulls GCC.
 awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; tool=0}
+    /^    module:$/ {wheel=0}
+    /^        path: "tools\/tccbox-2025[.]10[.]27-.*[.]whl"$/ {wheel=1}
+    wheel && /^        entry: "tccbox\/tcc_dist\// {
+        sub(/"tccbox\//, "\"tccbox-2025.10.27.data/purelib/tccbox/")
+    }
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
     site && /^        name: "toy"$/ {tool=1}

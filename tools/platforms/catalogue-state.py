@@ -38,8 +38,12 @@ for t in json.loads(Path('tools/platforms/catalog.json').read_text('utf8'))['tar
 if not expected:
     raise SystemExit('Expected at least one Commander module')
 real = set()
+update_tools = False
 for row in body.decode().split('    module:\n')[1:]:
     fields = dict(re.findall(r'^        (\w+): "([^"]*)"$', row, re.M))
+    if (fields.get('path', '').startswith('tools/tccbox-2025.10.27-')
+            and fields.get('entry', '').startswith('tccbox/tcc_dist/')):
+        update_tools = True
     if fields.get('kind') == 'app':
         real.add((fields['path'].removeprefix('apps/'), fields['sha256'], fields['platform'], fields['name']))
-print('changed=' + ('yes' if expected != real else 'no'))
+print('changed=' + ('yes' if update_tools or expected != real else 'no'))

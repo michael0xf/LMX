@@ -1,0 +1,65 @@
+name: Commander · WASI · Node.js
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/commander-wasi.yml"
+      - "dev/k3-work/astra-web/wasm/**"
+      - "dev/k3-work/astra-web/x86/panels/**"
+      - "dev/k3-work/astra-web/x86/targets.lm2"
+      - "dev/k3-work/cloud-opus-2/wasm/**"
+      - "docs/com.mtk.map/lmx_commander/list.lm2"
+      - "docs/com.mtk.map/lmx_commander/shell.lm2"
+      - "seed/linux/**"
+permissions:
+  contents: read
+jobs:
+  panels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PORT: dev/k3-work/astra-web/wasm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            LICENSE
+            seed/linux
+            dev/k3-work/astra-web/wasm
+            dev/k3-work/astra-web/x86/panels
+            dev/k3-work/astra-web/x86/targets.lm2
+            dev/k3-work/cloud-opus-2/wasm
+            docs/com.mtk.map/lmx_commander/list.lm2
+            docs/com.mtk.map/lmx_commander/shell.lm2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Zig, Tk and a virtual display
+        run: |
+          echo "DIST=$RUNNER_TEMP/LMX-Commander-WASI" >> "$GITHUB_ENV"
+          python3 -m pip install --target "$RUNNER_TEMP/compiler" --no-deps ziglang==0.17.1
+          echo "ZIG=$RUNNER_TEMP/compiler/ziglang/zig" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb xauth xdotool
+          echo 'PYTHON=/usr/bin/python3' >> "$GITHUB_ENV"
+      - name: Compile the seed and translate the shared panel graph
+        run: |
+          ulimit -s 65536
+          tool="$RUNNER_TEMP/host"
+          mkdir -p "$tool"
+          cp seed/linux/lmx.{c,build,lmx} "$tool/"
+          gcc -O0 -w $(sed -n 's/^default\.switches=//p' "$tool/lmx.build") "$tool/lmx.c" -lm -latomic -o "$tool/lmx"
+          sh "$PORT/build.sh" "$tool/lmx" "$DIST"
+      - name: Check WASI, a real pseudo-terminal and a Tk window
+        run: |
+          node "$PORT/check.mjs" "$DIST"
+          python3 "$PORT/check-terminal.py" "$DIST"
+          timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Commander-WASI-Node
+          path: ${{ runner.temp }}/LMX-Commander-WASI
+          if-no-files-found: error

@@ -55,53 +55,14 @@ jobs:
           # Validate the pair, but the Embedded build publishes the signed Compact copy.
           grep -F "  packages/LMX-$version-android.apk" approved > standalone
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
-          next=
           upload=()
           while read -r digest path; do
             old=$(jq -r --arg file "${path##*/}" '.assets[] | select(.name==$file) | .digest' release.json)
             if [[ -z "$old" ]]; then
               upload+=("$path")
             elif [[ "$old" != "sha256:$digest" ]]; then
-              # Only the exact, approved Full #7 -> #14 transition is allowed.
-              [[ "$id" == 52970712642 && "$path" == packages/LMX-233-r17-android.apk ]]
-              [[ "$digest" == 2c9915828d584084ceb37c7876b8ad11416d4e957263d73b124146547d6b712c ]]
-              [[ "$old" == sha256:c61a74808ba7752b60ef8b464db4c2b7ae2364587c54b2af1f3f370afbc8282b ]]
-              jq -e '.run_number == 14 and .head_sha == "6ae2e291bf8029777c7c0551ec80591d145c6297"' run.json
-              replacement="sha256:$digest"
-              file=$(basename "$path")
-              original=977690250
-              api="repos/$GITHUB_REPOSITORY/releases/assets"
-              jq -e --arg file "$file" '.id == 505006648 and any(.assets[]; .id == 977690250 and .name == $file)' release.json
-              check_asset() {
-                gh api "$api/$1" | jq -e --arg n "$2" --arg d "$3" \
-                  '.name == $n and .digest == $d and .state == "uploaded"' >/dev/null
-              }
-              rename_asset() {
-                gh api --method PATCH "$api/$1" -f name="$2" --silent
-              }
-              stage="pending-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
-              backup="previous-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
-              cp "$path" "$stage"
-              gh release upload lmx-downloads "$stage"
-              next=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" \
-                | jq -er --arg n "$stage" '.assets[] | select(.name == $n) | .id')
-              check_asset "$next" "$stage" "$replacement"
-              check_asset "$original" "$file" "$old"
-              rollback() {
-                if check_asset "$next" "$file" "$replacement"; then
-                  rename_asset "$next" "$stage"
-                fi
-                if check_asset "$original" "$backup" "$old"; then
-                  rename_asset "$original" "$file"
-                fi
-                if check_asset "$original" "$file" "$old" && check_asset "$next" "$stage" "$replacement"; then
-                  gh api --method DELETE "$api/$next" --silent
-                fi
-              }
-              trap rollback EXIT
-              rename_asset "$original" "$backup"
-              rename_asset "$next" "$file"
-              check_asset "$next" "$file" "$replacement"
+              echo "Version already exists with other bytes: $path"
+              exit 1
             fi
           done < standalone
           if (( ${#upload[@]} )); then
@@ -110,19 +71,3 @@ jobs:
           mkdir downloaded
           gh release download lmx-downloads -p "LMX-$version-android.apk" -D downloaded
           sed 's|  packages/|  downloaded/|' standalone | sha256sum -c -
-          if [[ -n "${next:-}" ]]; then
-            check_asset "$next" "$file" "$replacement"
-            check_asset "$original" "$backup" "$old"
-            url="https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$file"
-            for delay in 0 3 8 15; do
-              sleep "$delay"
-              if curl -fsSL --max-time 50 -o public.apk "$url" && cmp -s public.apk "downloaded/$file"; then
-                break
-              fi
-            done
-            cmp public.apk "downloaded/$file"
-            sha256sum public.apk
-            trap - EXIT
-            gh api --method DELETE "$api/$original" --silent
-            echo "Published $file asset $next"
-          fi

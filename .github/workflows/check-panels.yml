@@ -67,6 +67,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      # Cone checkout of html/downloads also fetches html/reader.js for window.sh.
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -76,6 +77,7 @@ jobs:
             lmx-dev/libraries
             docs/com.mtk.map/lmx_commander
             docs/com.mtk.map/validation/native
+            html/downloads
             docs/com.mtk.map/http/app
             docs/com.mtk.map/http/network/kit
             third_party/lmx_c99_compact/extensions/systems

@@ -56,9 +56,9 @@ TablePanels:
                 return: 1
             check.screen\step("\033[B\033OS" "UTF-8")
             check.screen\step("\r" "A1")
-            # The right list fills its first column downwards, with actions before the divider.
-            ScreenRows.line\words(7 "2 00123 Чай; зелёный 2 12,50 │ order.tsv …│")
-            ScreenRows.line\words(8 "3 00124 Чашка \"Море\" 3 7,00 │ │")
+            # At 164 cells each 82-cell list has three columns, filled down first.
+            ScreenRows.line\words(7 "2 00123 Чай; зелёный 2 12,50 │ order.tsv …│ │")
+            ScreenRows.line\words(8 "3 00124 Чашка \"Море\" 3 7,00 │ │ │")
             check.screen\step("\00600123\r" "A2")
             check.screen\step("\033[C\033[C\033[C" "D2")
             check.screen\step("\033[1;2B" "Σ 19,50")
@@ -87,7 +87,7 @@ TablePanels:
             check.screen\step("\033OQ" "Сохранено и проверено")
             disk\expect("Left/price.csv" sample\price())
             check.screen\step("\033" "/demo/Left")
-            ScreenRows.line\words(8 "│ │2 00123 Чай; зелёный 2 12,50")
+            ScreenRows.line\words(8 "│ │ │2 00123 Чай; зелёный 2 12,50")
             check.screen\step("\t\033" "order.tsv")
             check.line\lacks(0 "00123")
             check.screen\step("\t\033OS" "UTF-8")
@@ -99,7 +99,7 @@ TablePanels:
             check.screen\step("\033" "/demo/Left")
             check.screen\step("\033OR" "UTF-8")
             check.screen\step("\r" "A1")
-            ScreenRows.line\words(7 "2 00123 Чай; зелёный 4 12,50 │ order.tsv …│")
+            ScreenRows.line\words(7 "2 00123 Чай; зелёный 4 12,50 │ order.tsv …│ │")
             check.screen\step("\033" "/demo/Left")
             disk\expect("Right/order.tsv" sample\order())
             return: check.terminal\close()

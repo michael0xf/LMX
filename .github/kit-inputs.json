@@ -99,9 +99,27 @@
   },
   "previewVersion": "233-r19",
   "previewInput": "233-r18",
-  "ports": {},
+  "ports": {
+    "mir-linux-x86_64-terminal": {
+      "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+      "run": 53017908095,
+      "artifact": 18352251045,
+      "input": "c282b28e198c9ea3b6d9dd10dc5beb398bf7b7e273b4fcd0f92a196b129c8339"
+    },
+    "mir-linux-x86_64-graphics": {
+      "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+      "run": 53017908095,
+      "artifact": 18351159925,
+      "input": "8bb1ac1aeb91880270226174a7ea37c420fdbcce596d10f075ee9ac0d4694d07"
+    },
+    "wasm-wasi-node": {
+      "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+      "run": 53017908121,
+      "artifact": 18352510079,
+      "input": "c54af1b497770ac86507666fe496ead393daf99c532a75b6f3b8b6ce3e500e4b"
+    }
+  },
   "build": [
-    "windows-x64",
-    "macos-x86_64"
+    "linux-x86_64"
   ]
 }

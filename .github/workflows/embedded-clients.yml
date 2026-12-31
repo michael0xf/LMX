@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/platform-publication.json
             /html/downloads/233-abi1-r4/SHA256SUMS
             /html/downloads/233-abi1-r5/SHA256SUMS
       - name: Verify and expand the release
@@ -28,10 +29,16 @@ jobs:
             $path = "html/downloads/233-abi1-$rev/SHA256SUMS"
             if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path }
           })
+          # Exercise the published candidate before changing the site's links.
+          $approved = Get-Content .github/platform-publication.json -Raw | ConvertFrom-Json -AsHashtable
           foreach ($rev in 'r5','r4') {
             $file = "LMX-Embedded-233-abi1-$rev-windows-x64.zip"
             $entries = @($sums | Where-Object { (-split $_)[-1] -ceq $file })
             if ($entries.Count) { break }
+            if ($approved.ContainsKey($file)) {
+              $entries = @("$($approved[$file].sha256)  $file")
+              break
+            }
           }
           if ($entries.Count -ne 1) { throw 'Missing or duplicate Windows checksum' }
           Write-Host "Testing $file"
@@ -121,7 +128,11 @@ jobs:
           if ((Get-FileHash kotlin-jna.jar).Hash -ne 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0') { throw 'Unexpected JNA' }
           New-Item -ItemType Directory -Path classes -Force | Out-Null
           javac -encoding UTF-8 -cp kotlin-jna.jar -d classes (Get-ChildItem src/lmx/*.java).FullName
-          kotlinc Example.kt -cp 'classes;kotlin-jna.jar' -include-runtime -d example.jar
+          # kotlinc.bat splits the semicolon in a Windows classpath. Pass it
+          # inside Kotlin's argument file instead of through cmd.exe.
+          @('Example.kt','-cp','classes;kotlin-jna.jar','-include-runtime','-d','example.jar') |
+            Set-Content -Encoding ascii kotlin.args
+          kotlinc '@kotlin.args'
           java -cp 'example.jar;classes;kotlin-jna.jar' ExampleKt 7200000
       - name: Rust
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}

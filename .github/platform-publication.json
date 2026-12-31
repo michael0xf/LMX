@@ -1,4 +1,12 @@
 {
+  "LMX-Embedded-233-abi1-r5-android.zip": {
+    "run": 52957122626,
+    "sha256": "6329b2502ffb50832452041147b9b35715938b4031152b2c9a738cc2a84525fe"
+  },
+  "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip": {
+    "run": 52957122626,
+    "sha256": "864e5efecc01a81caf4bf5bbdb330046b8a5fc5f1a2db89ea705608ad6fb2ea1"
+  },
   "LMX-Embedded-233-abi1-r5-linux-x86_64.zip": {
     "run": 52956170223,
     "sha256": "4ceba0c8e2edfcefa46100ee2d1128bbedcad9e7d5369783a358ebe7b52c1f7a"

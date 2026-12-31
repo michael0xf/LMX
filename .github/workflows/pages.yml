@@ -95,9 +95,11 @@ jobs:
           test "$(git rev-parse HEAD^{tree})" = "$(gh api repos/michael0xf/LMX/commits/main --jq .commit.tree.sha)" || exit 0
           python3 tools/release_packages.py --retire
 
-  update-catalogue:
-    needs: retire-packages
-    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
-    uses: ./.github/workflows/module-catalogue.yml
+  # Development builds use the last signed catalogue. The publisher remains
+  # available as a separate, explicitly dispatched workflow.
+  # update-catalogue:
+  #   needs: retire-packages
+  #   if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+  #   permissions:
+  #     contents: write
+  #   uses: ./.github/workflows/module-catalogue.yml

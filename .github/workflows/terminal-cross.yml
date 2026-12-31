@@ -1,0 +1,68 @@
+name: Experimental Android and RV64 terminals
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/embedded/*/terminal*'
+      - '.github/workflows/terminal-cross.yml'
+permissions:
+  contents: read
+jobs:
+  terminal:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [android-arm64, android-x86_64, linux-riscv64-musl]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NAME: LMX-Terminal-233-r16-${{ matrix.target }}
+      PLATFORM: ${{ matrix.target }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the native terminal, without graphical libraries
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/term"
+          if [[ $PLATFORM = linux-riscv64-musl ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu
+            bash tools/embedded/rv64/terminal.sh "$out"
+          else
+            export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
+            if [[ ! -d "$ANDROID_NDK" ]]; then
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+            fi
+            abi=x86_64
+            if [[ $PLATFORM = android-arm64 ]]; then abi=arm64-v8a; fi
+            bash tools/embedded/android/terminal.sh "$abi" "$RUNNER_TEMP/android-terminal"
+            cd "$RUNNER_TEMP/android-terminal"
+            mkdir -p "$out/LMX"
+            cp -R licenses README.md lmx_commander lmx_commander.lmx lmx_commander.sqlite lmx.sqlite "$out/LMX/"
+          fi
+          cd "$out"
+          test -x LMX/lmx_commander
+          test -s LMX/licenses/LMX.txt
+          cat > LMX/PACKAGE.LMX <<EOF
+          package:
+              name: "lmx-terminal"
+              version: "233-r16"
+              platform: "$PLATFORM"
+              entry: "LMX/lmx_commander"
+          EOF
+          mkdir dist
+          find LMX -type f | LC_ALL=C sort | zip -q -9 -X "dist/$NAME.zip" -@
+          cd dist
+          unzip -tqq "$NAME.zip"
+          sha256sum "$NAME.zip" | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ runner.temp }}/term/dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

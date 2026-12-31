@@ -84,8 +84,26 @@ static ULONGLONG WINAPI mask(ULONGLONG m,DWORD type,BYTE op){
 }
 IAT(VerSetConditionMask,"@16",mask);
 
+#ifdef LMX_EMBEDDED
+/* lmx_app_root asks only for the containing image of its static anchor.
+   VirtualQuery also works before XP. No module reference is acquired. */
+static BOOL WINAPI containing_image(DWORD flags,LPCWSTR address,HMODULE *module) {
+    MEMORY_BASIC_INFORMATION info;
+    if (flags!=(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT) ||
+        !address || !module || !VirtualQuery(address,&info,sizeof info) || info.Type!=MEM_IMAGE) {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return FALSE;
+    }
+    *module=(HMODULE)info.AllocationBase;
+    return TRUE;
+}
+IAT(GetModuleHandleExW,"@12",containing_image);
+/* The embedding process owns its UI. The library has no Commander window. */
+static HWND WINAPI owner(void){return NULL;}
+#else
 extern HWND nt_window(void);
 static HWND WINAPI owner(void){return nt_window();}
+#endif
 IAT(GetConsoleWindow,"@0",owner);
 
 static int nt__wfopen_s(FILE **dst,const WCHAR *file,const WCHAR *mode) {

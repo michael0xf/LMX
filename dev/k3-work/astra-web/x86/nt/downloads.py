@@ -15,18 +15,61 @@ if not re.fullmatch(r"[0-9]+-r[0-9]+", args.version):
     parser.error("Expected a release version such as 233-r18")
 args.output.mkdir(parents=True, exist_ok=True)
 catalogue = (root/"lmx-dev/libraries/install/modules.v2.lmx").read_bytes()
+sdk = root/"lmx-dev/libraries/install/compact"
+api = root/"lmx-dev/libraries/api"
+bindings = api/"bindings"
+dll = (args.compact/"lmx.dll").read_bytes()
+if not catalogue or catalogue not in dll or b"windows-i686" not in dll:
+    raise SystemExit("Wrong embedded catalogue or platform")
+if len((args.compact/"exports.txt").read_text().splitlines()) != 34:
+    raise SystemExit("Incomplete ABI 1 library")
+
+
+def compact_files():
+    # Ship the same binding manifest as the desktop ABI kits.
+    names = ("lmx.dll", "lmx.def", "liblmx.dll.a", "lmx.h", "lmx_module.h",
+             "lmx_loader.h", "check.exe", "check.c", "exports.txt")
+    files = {name: (args.compact/name).read_bytes() for name in names}
+    files["SDK.md"] = (sdk/"SDK.md").read_bytes()
+    for name in ("actors.c", "message.c", "example.c", "example.py"):
+        files[name] = (root/"html/c-api"/name).read_bytes()
+    files["table.c"] = (api/"tests/table.c").read_bytes()
+    for path in sorted((api/"python/lmx").glob("*.py")):
+        files["lmx/"+path.name] = path.read_bytes()
+    for name in ["files.txt", *(bindings/"files.txt").read_text().splitlines()]:
+        if not name or "\\" in name or ".." in Path(name).parts or Path(name).is_absolute():
+            raise SystemExit("Invalid binding manifest entry")
+        files["bindings/"+name] = (bindings/name).read_bytes()
+    return files
+
+
+def compact_notices(data):
+    # Keep the runtime, API catalogue and transport dependencies, without
+    # attributing Commander viewers, graphics or audio libraries to the DLL.
+    names = {"LMX.txt", "LMX-C99.txt", "NOTICES.txt", "CC0-1.0.txt", "curl.txt",
+             "libsodium.txt", "mbedtls.txt", "zlib.txt", "miniz.txt", "cjson.txt",
+             "sqlite3.txt", "MINGW_W64_COPYRIGHT.txt", "GCC_RUNTIME_AND_EXCEPTION.txt",
+             "GPL-3.txt", "CA.txt", "ca-roots.txt"}
+    rows = re.split(br"(?m)^===== ([^=\r\n]+) =====\r\n", data)
+    parts = dict(zip(rows[1::2], rows[2::2]))
+    return b"".join(b"===== "+name.encode()+b" =====\r\n"+parts[name.encode()]
+                    for name in sorted(names))
+
+
 for compact, build in ((False, args.full), (True, args.compact)):
     title = "Compact" if compact else "Commander Full"
-    kind = "loader" if compact else "lmx"
+    kind = "compact" if compact else "lmx"
     for mode, display in (("gdi", "GDI"), ("console", "Win32 Console")):
         name = kind + ("-terminal" if mode == "console" else "")
         stem = "LMX" + ("-Compact" if compact else "") + ("-Terminal" if mode == "console" else "")
         outfile = args.output/f"{stem}-{args.version}-windows-nt4-x86.zip"
         exe = (build/mode/"lmx.exe").read_bytes()
-        if not exe.startswith(b"MZ") or b"-----BEGIN CERTIFICATE-----" not in exe:
+        image = dll if compact else exe
+        if not exe.startswith(b"MZ") or b"-----BEGIN CERTIFICATE-----" not in image:
             raise SystemExit(f"Missing PE or CA bundle in {mode} {title}")
-        if compact and (not catalogue or catalogue not in exe or b"windows-i686" not in exe):
-            raise SystemExit("Wrong embedded catalogue or platform")
+        if compact and ((build/mode/"lmx.dll").read_bytes() != dll or
+                        b"lmx.dll" not in exe.lower() or catalogue in exe):
+            raise SystemExit("Expected a client of the common lmx.dll")
         readme = f"""LMX {title} {args.version} for Windows NT x86 / {display}
 
 Single nt32 target, PE minimum NT 4.0. No separate XP or Windows 7
@@ -37,6 +80,14 @@ Use an i686 (Pentium Pro or newer), a writable directory and a separate
 folder for each edition. For a VM allow 256 MiB RAM. Run LMX\\lmx.exe.
 """
         if compact:
+            readme += """
+Embed lmx.dll in a 32-bit process. Both clients use the same ABI 1 DLL.
+See lmx.h, lmx_loader.h, SDK.md, example.c, example.py and bindings/.
+Run check.exe to read a document through the C API and verify the signed
+module list. Compile check.c with a 32-bit MinGW compiler and liblmx.dll.a.
+Use a compatible language runtime. The adapter sources do not bundle
+runtimes or imply they run on NT 4.0.
+"""
             if mode == "gdi":
                 readme += """
 Choose Check for an offline self-test. Use Update list online to refresh
@@ -71,13 +122,15 @@ F6 moves and F10 exits. Graphical canvases require the GDI edition.
     platform: "windows-i686"
     entry: "LMX/lmx.exe"
 '''
-        # Compact uses a subset of the same objects. Keep all attribution.
         notices = (args.full/mode/"NOTICES.TXT").read_bytes().split(b"\n", 1)[1]
         files = {"lmx.exe": exe, "PACKAGE.LMX": descriptor.encode("ascii"),
                  "LICENSE.TXT": (root/"LICENSE").read_bytes(),
                  "README.TXT": readme.replace("\n", "\r\n").encode("ascii"),
                  "NOTICES.TXT": b"LMX NT 4.0 build components\r\n" + notices}
-        if not compact:
+        if compact:
+            files["NOTICES.TXT"] = b"LMX Compact ABI 1 for NT x86\r\n"+compact_notices(notices)
+            files.update(compact_files())
+        else:
             for leaf in ("lmx.lmx", "lmx.sqlite"):
                 files[leaf] = (build/mode/leaf).read_bytes()
         if not all(files.values()) or not notices:

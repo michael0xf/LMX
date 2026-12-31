@@ -3,11 +3,9 @@
 #include <windows.h>
 #include <string.h>
 
-int lmx_loader_main(int argc, char **argv);
-static HWND window;
-HWND nt_window(void) { return window; }
-
+int lmx_compact_run(int argc, char **argv);
 #ifdef NT_GDI
+static HWND window;
 enum { CHECK = 101, LIST, UPDATE, ABOUT, PREVIEW, INSTALL };
 static HWND output, module, version;
 static HANDLE child, reader;
@@ -202,7 +200,7 @@ int main(int argc, char **argv)
     if (argc == 1) return graphical();
 #else
     char *help[] = { argv[0], "install", "--help", NULL };
-    if (argc == 1) return lmx_loader_main(3, help);
+    if (argc == 1) return lmx_compact_run(3, help);
 #endif
-    return lmx_loader_main(argc, argv);
+    return lmx_compact_run(argc, argv);
 }

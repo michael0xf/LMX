@@ -44,7 +44,7 @@ static void __attribute__((constructor)) li_init(void)
 
 static void __attribute__((destructor)) li_fini(void)
 {
-#if defined(_WIN32) && defined(__x86_64__)
+#if defined(_WIN32)
     if (lm_env_vector) {
         char **slot;
         for (slot = lm_env_vector; *slot; ++slot) free(*slot);

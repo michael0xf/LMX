@@ -41,7 +41,14 @@ for key, suffix in variants.items():
         names = ["lmx.exe", "PACKAGE.LMX", "LICENSE.TXT", "NOTICES.TXT", "README.TXT"]
         if key in "gt":
             names.extend(["lmx.lmx", "lmx.sqlite"])
-        if sorted(archive.namelist()) != sorted("LMX/" + name for name in names):
+        else:
+            names.extend(["lmx.dll", "check.exe"])
+            if not {"LMX/lmx.h", "LMX/lmx_loader.h", "LMX/bindings/files.txt",
+                    "LMX/lmx/__init__.py"}.issubset(archive.namelist()):
+                sys.exit("Missing Compact API or bindings")
+            if archive.testzip():
+                sys.exit("Damaged SDK payload")
+        if key in "gt" and sorted(archive.namelist()) != sorted("LMX/" + name for name in names):
             sys.exit("Unexpected ZIP layout: " + filename)
         for name in names:
             (folder / name).write_bytes(archive.read("LMX/" + name))
@@ -51,8 +58,11 @@ for name in ["lmx.lmx", "lmx.sqlite"]:
     if (out/"g"/name).read_bytes() != (out/"t"/name).read_bytes():
         sys.exit("Mismatched Full data: " + name)
 (out/"probe.exe").write_bytes(args.probe.read_bytes())
+if (out/"w/lmx.dll").read_bytes() != (out/"c/lmx.dll").read_bytes():
+    sys.exit("Different client DLLs")
 for directory in args.dlls:
     subprocess.run([sys.executable, nt/"check-exports.py", directory,
+                    out/"c/lmx.dll", out/"c/check.exe",
                     *(out/key/"lmx.exe" for key in variants), out/"probe.exe"], check=True)
 
 # Keep the signed publication unchanged. The candidate is not yet in it.
@@ -91,7 +101,7 @@ batch("start.cmd", prep + ["probe.exe >probe.txt", "type probe.txt", "goto done"
                            ":busy", "echo Use a new scratch disk", ":done"])
 compact = ["d:"]
 for key, name in (("c", "lmx-terminal"), ("w", "lmx")):
-    compact += [f"cd \\nt32\\{key}"]
+    compact += [f"cd \\nt32\\{key}", "check.exe", "if errorlevel 1 goto fail"]
     for log, command in (("check", "check"), ("list", "install list --from E:\\ --yes"),
                          ("add", f"install add {name} 233-r18 --from E:\\ --yes")):
         launch = "start /wait " if key=="w" else ""

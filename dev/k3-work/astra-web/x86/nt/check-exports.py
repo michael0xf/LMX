@@ -13,6 +13,13 @@ def dump(file):
 
 def main(folder, programs):
     dlls = {p.name.lower(): p for p in Path(folder).iterdir() if p.is_file()}
+    for program in programs:
+        image = Path(program)
+        if image.suffix.lower() == '.dll':
+            key = image.name.lower()
+            if key in dlls:
+                sys.exit('Ambiguous local DLL: ' + key)
+            dlls[key] = image
     symbols = {}
     errors = []
     for program in programs:

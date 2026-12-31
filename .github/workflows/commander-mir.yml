@@ -1,0 +1,44 @@
+name: MIR Commander on Linux x86-64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/embedded/mir/**'
+      - '.github/workflows/commander-mir.yml'
+permissions:
+  contents: read
+
+jobs:
+  commander:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [terminal, graphics]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install SDL3 X11 and font dependencies
+        if: matrix.mode == 'graphics'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake pkg-config fonts-dejavu-core \
+            libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
+            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev
+      - name: Build c2m and drive Commander
+        env:
+          MODE: ${{ matrix.mode }}
+          NC_SDL_WAYLAND: 'OFF'
+        run: |
+          set -euo pipefail
+          bash tools/embedded/mir/commander.sh "$RUNNER_TEMP/dist" "$MODE"
+          tar czf "$RUNNER_TEMP/LMX-MIR-$MODE.tar.gz" -C "$RUNNER_TEMP/dist" LMX-MIR
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-MIR-${{ matrix.mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/LMX-MIR-${{ matrix.mode }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0

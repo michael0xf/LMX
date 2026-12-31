@@ -1,7 +1,7 @@
-# ed25519 b8c1a47038d4759ad349392cde20a1809a3db0a343092b55fe701c17eeabe3b8c183ec2452a4234c995e4232a1451e3bdc07fb2308426611e3f82dacd0999a0e
+# ed25519 d15af987c6623b4b21e346f6fde1a1694e24d7210a71ee66f2655036562c3ac221a878c57b104de05f8291eeaf71bc7e4682a3cf8bf80705d2b52edff2fd800c
 catalogue:
     format: 1
-    serial: 18
+    serial: 19
     date: "2026-12-31"
     module:
         name: "toy"
@@ -397,21 +397,6 @@ catalogue:
         name: "lmx"
         version: "233-r17"
         kind: "app"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 6704233
-        path: "apps/LMX-233-r17-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-freedos-x86.zip"
-        mirror: "-"
-        sha256: "6e3231d9ef76113e8f028bb960ec330cf067f053cbd2e4886d8aed8cdef1e1a6"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/LMX.EXE"
-    module:
-        name: "lmx"
-        version: "233-r17"
-        kind: "app"
         platform: "linux-x86_64-gnu"
         needs: "-"
         bytes: 28646955
@@ -517,21 +502,6 @@ catalogue:
         name: "lmx-terminal"
         version: "233-r17"
         kind: "app"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 6701479
-        path: "apps/LMX-Terminal-233-r17-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-freedos-x86.zip"
-        mirror: "-"
-        sha256: "fbff07b7a44c0e5f83a6e9231c9ca9f31c6f0bd53819eba9c5ea6de303965c3b"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/LMX.EXE"
-    module:
-        name: "lmx-terminal"
-        version: "233-r17"
-        kind: "app"
         platform: "linux-riscv64-musl"
         needs: "-"
         bytes: 17879969
@@ -614,6 +584,66 @@ catalogue:
         primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-windows-x64.zip"
         mirror: "-"
         sha256: "8dc35cd1ba4bdbc866439c1585f7468631700284654a8da88997941b11b11f04"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx.exe"
+    module:
+        name: "lmx"
+        version: "233-r18"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 6747270
+        path: "apps/LMX-233-r18-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-freedos-x86.zip"
+        mirror: "-"
+        sha256: "236bf3c9259e30d7302af8681518f98caa3d2da0baf9312b5a5044b0e3845d4c"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx"
+        version: "233-r18"
+        kind: "app"
+        platform: "windows-i686"
+        needs: "-"
+        bytes: 6272547
+        path: "apps/LMX-233-r18-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-windows-nt4-x86.zip"
+        mirror: "-"
+        sha256: "926d44ffeca682d1e88d2bd420a456505e64fb050e695bd293dc9d9050777953"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx.exe"
+    module:
+        name: "lmx-terminal"
+        version: "233-r18"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 6745078
+        path: "apps/LMX-Terminal-233-r18-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-freedos-x86.zip"
+        mirror: "-"
+        sha256: "20249ad07c12df89e94873fde37278cf5b700fc1bd89a45379796b87570f87dd"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx-terminal"
+        version: "233-r18"
+        kind: "app"
+        platform: "windows-i686"
+        needs: "-"
+        bytes: 6256320
+        path: "apps/LMX-Terminal-233-r18-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-windows-nt4-x86.zip"
+        mirror: "-"
+        sha256: "c6a4f98fea7649ec8dac3672100ac0c2b91564f4c14c1dbb9066c7ad13f63bca"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

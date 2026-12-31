@@ -42,12 +42,14 @@ int main(int argc,char **argv) {
     args[count++]=local(dir,LMX_MUSL_LOADER);
     args[count++]="--library-path";
     args[count++]=dir;
-    /* Respect desktop and user configuration. On minimal hosts prefer the
-       presets included with the bundled ALSA library, if present. */
+    /* The bundled client has its own plugin ABI. Keep explicit user paths. */
     const char *root=getenv("ALSA_CONFIG_DIR"),*file=getenv("ALSA_CONFIG_PATH");
-    if ((!root || !*root) && (!file || !*file) && access("/usr/share/alsa/alsa.conf",R_OK)
-        && !access(local(dir,"alsa/alsa.conf"),R_OK))
-        setenv("ALSA_CONFIG_DIR",local(dir,"alsa"),1);
+    if ((!root || !*root) && (!file || !*file)
+        && !access(local(dir,"alsa/alsa.conf"),R_OK)
+        && setenv("ALSA_CONFIG_DIR",local(dir,"alsa"),1)) {
+        perror("LMX: ALSA configuration");
+        return 2;
+    }
 #ifdef LMX_MIR
     /* Eager code generation needs a larger stack. Keep the hard limit and
        any larger soft limit already selected by the caller. */

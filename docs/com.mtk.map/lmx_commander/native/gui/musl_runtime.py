@@ -63,6 +63,21 @@ def copy_apk(archive, dest, libraries):
             (dest / name).chmod(0o755)
 
 
+def private_alsa(data):
+    # Host conf.d hooks can require external binary plugins built for another
+    # libc. Keep user files, /etc/asound.conf and card-specific configuration.
+    paths = {b'"/var/lib/alsa/conf.d"', b'"/usr/etc/alsa/conf.d"', b'"/etc/alsa/conf.d"'}
+    result = []
+    for line in data.splitlines(keepends=True):
+        if line.strip() in paths:
+            paths.remove(line.strip())
+        else:
+            result.append(line)
+    if paths:
+        raise ValueError(f'Review ALSA plugin paths in the new package: {paths}')
+    return b'# LMX: use packaged plugins and user configuration.\n' + b''.join(result)
+
+
 def stage_runtime(work, cache, arch='x86_64', pins=None, *, xcb_only=False):
     """Share package versions, SONAMEs and notices across Alpine architectures.
 
@@ -117,7 +132,7 @@ def stage_runtime(work, cache, arch='x86_64', pins=None, *, xcb_only=False):
             libraries['usr/lib/' + filename] = soname
         copy_apk(archive, runtime, libraries)
         if name == 'alsa-lib':
-            # Fallback settings for systems without /usr/share/alsa.
+            # Ship the presets from the same package as the loaded client.
             with tarfile.open(archive, 'r:gz') as tar:
                 for member in tar:
                     path = Path(member.name)
@@ -125,7 +140,10 @@ def stage_runtime(work, cache, arch='x86_64', pins=None, *, xcb_only=False):
                             and '..' not in path.parts and path.suffix == '.conf'):
                         out = runtime / path.relative_to('usr/share')
                         out.parent.mkdir(parents=True, exist_ok=True)
-                        out.write_bytes(tar.extractfile(member).read())
+                        data = tar.extractfile(member).read()
+                        if out == runtime / 'alsa/alsa.conf':
+                            data = private_alsa(data)
+                        out.write_bytes(data)
         return '\n'.join((f'{name} {version} ({license_id})', ', '.join(libraries.values()),
                           f'Notices: alpine-{origin}.txt', f'Source: {sources[origin][0]}',
                           f'Build: https://gitlab.alpinelinux.org/alpine/aports/-/tree/{revision}/{repo}/{origin}',

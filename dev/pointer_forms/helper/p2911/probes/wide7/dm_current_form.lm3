@@ -1,0 +1,6 @@
+# dm_current_form: the current pointer spelling for the same requirement and candidate
+FactModel(char: missing)
+FactValue(int: x 11)
+@FactModel: held @FactValue
+int: done 1
+int: probe 1

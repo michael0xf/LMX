@@ -1,0 +1,14 @@
+# «"callable" это просто структура, чем она в данном случае отличается от другой структуры?» (LMX_blog/2026-11-16.md, #callable-is-structure; вопрос автора до ответа)
+# «для функции — `fncall(A s\data s\return s\code)`» (docs/LMX_semantics.ru.md, #call-receivers)
+# Migration (K4, coder 4 Dec 2026): fncall is removed (removed-builtins :1308-1310); the call goes through
+# the call receiver: call(@(Self\code)) with parent(Self\code) = Self (the migration note :1310, C14 :1634).
+(
+    Observed:
+        int: seen 0
+)
+fn: Self () int
+    return: 7
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := call(@(Self\code))
+main()

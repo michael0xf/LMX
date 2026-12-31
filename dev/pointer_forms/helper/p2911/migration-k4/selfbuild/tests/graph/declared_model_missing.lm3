@@ -1,0 +1,8 @@
+# A required named place is absent: construction refuses before execution.
+# Migration (K4, coder 4 Dec 2026): the three-argument pointer form is removed (book :774); the program is rewritten
+# into the typed pointer form @FactModel: held @FactValue (TYPE_DECLARATION_FORMS); the absence of the required place
+# of the model is an admission refusal before execution (book :1588 п. 5).
+FactModel(char: missing)
+FactValue(int: x 11)
+@FactModel: held @FactValue
+int: done 1

@@ -1,0 +1,11 @@
+# Z3c probe (helper, 5 Dec 2026): do raw control bytes pass through a raw series?
+# Expect (the one-series rule, K16): the triple fence 3, the body is the value:
+# body x<SOH>y<ESC>z = 5 bytes, length 5.
+(
+    Observed:
+        int: len_raw 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\len_raw := length("""xyz""")
+main()

@@ -1,0 +1,6 @@
+# ctrl_h: a bare unknown-name statement + marker
+Case:
+    int: seen 0
+    run:
+        zzz
+        data\seen := 42

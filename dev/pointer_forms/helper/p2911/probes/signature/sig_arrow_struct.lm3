@@ -1,0 +1,8 @@
+# sig_arrow_struct: the pointer signature through `::`, the book wording
+# Form: g :: @Struct -> @Struct
+# Norm: LMX_semantics.ru.md:774 («В `f :: @Struct -> @Struct` операнд `::` объявляет имя `f`, а вход и результат имеют тип „адрес Struct“»); :1315 (потребляет только DATA, слева идентификатор объявления).
+Case:
+    int: seen 0
+    run:
+        g :: @Struct -> @Struct
+        data\seen := 42

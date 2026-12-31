@@ -1,0 +1,6 @@
+# A5-08: const: int: c 5 -- the const Frame head with a declaration as its body
+Case:
+    int: seen 0
+    run:
+        const: int: c 5
+        data\seen := 42

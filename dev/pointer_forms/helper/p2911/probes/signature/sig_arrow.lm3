@@ -1,0 +1,8 @@
+# sig_arrow: the arrow signature through `::`, the grammar priority pair
+# Form: f :: int -> (int int)
+# Norm: LMX_grammar.ru.md:853 («`::` — один токен… объявляет левое имя и принимает одно правое DATA-описание»; «Приоритет `->` равен `+`, а `::` — `:=`, поэтому `f :: int -> (int int)` … описывают одну сигнатуру»); LMX_semantics.ru.md:774 («операнд `::` объявляет имя `f`»).
+Case:
+    int: seen 0
+    run:
+        f :: int -> (int int)
+        data\seen := 7

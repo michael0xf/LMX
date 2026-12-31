@@ -1,0 +1,130 @@
+diff --git a/dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2 b/dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2
+index 0e4936702..661a6cd65 100644
+--- a/dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2
++++ b/dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2
+@@ -2069,10 +2069,16 @@ fn: lm_p0_fence_scan_run (c.LmP0Document@: document; const: (char@: source); siz
+                 next_line[0] := scan\scan_line
+             ---
+             if: (scan\kind = c.LM_P0_FENCE_BLOCK_STRING)
++                # strings-2: the event carries the whole literal as written, the opening fence's first
++                # equals sign through the closing fence's last one. The opener line is skipped whole --
++                # the signs after its fence run stand between the fences and stay inside the atom; the
++                # atom ends at the closer's last equals sign, so the closer line's trailing spaces and
++                # tabs are layout, not literal. The mark window reads the body span from the atom bytes
++                # alone, through lm_p0_block_atom_body_span.
+                 c.memset(event, 0, c.sizeof(event[0]))
+                 event\kind := c.LM_P0_STREAM_EVENT_BLOCK_STRING
+-                event\text := (source + scan\content_start)
+-                event\text_length := (scan\content_end - scan\content_start)
++                event\text := (source + scan\line_start)
++                event\text_length := ((scan\scan_start + scan\fence_count) - scan\line_start)
+                 event\line := scan\line
+                 event\column := 1U
+                 event\offset := scan\line_start
+@@ -2721,6 +2727,67 @@ fn: lm_p0_scan_string_marks (c.LmP0Document@: document; c.LmP0Node@: atom_node;
+     return: status
+ end: lm_p0_scan_string_marks
+ 
++# The body span of a block text atom (strings-2): the atom bytes are the whole literal, the opening run
++# of equals signs, the rest of its line, the body lines and the closing run of equals signs. The span
++# starts after the opening run, after the spaces and tabs that follow it on the fence line, and after
++# the break that ends the fence line; it ends before the break that stands before the closing run. The
++# closing run must carry the opening run's length -- the matched fence guarantees it; bytes that name no
++# block literal, and a body that holds no byte, answer an empty span. The span is computed from the atom
++# bytes alone, so no field of the stream event record and no header entry is needed for it.
++sub: lm_p0_block_atom_body_span (const: (char@: data); size_t: byte_count; size_t@: body_start; size_t@: body_end)
++    size_t: opener_run
++    size_t: fence_index
++    size_t: open_break
++    size_t: closer_run
++    size_t: closer_start
++    size_t: close_break
++    opener_run := 0U
++    fence_index := 0U
++    open_break := 0U
++    closer_run := 0U
++    closer_start := 0U
++    close_break := 0U
++    body_start[0] := 0U
++    body_end[0] := 0U
++    if: data = 0
++        return
++    while: ((opener_run < byte_count) && (data[opener_run] = '='))
++        opener_run := (opener_run + 1U)
++    ---
++    if: ((opener_run < 3U) || (opener_run >= byte_count))
++        return
++    fence_index := opener_run
++    while: ((fence_index < byte_count) && (c.lm_p0_is_horizontal_space(data[fence_index]) != 0))
++        fence_index := (fence_index + 1U)
++    ---
++    open_break := c.lm_p0_line_break_width_at(data, byte_count, fence_index)
++    if: (open_break = 0U)
++        return
++    while: ((closer_run < byte_count) && (data[(byte_count - 1U) - closer_run] = '='))
++        closer_run := (closer_run + 1U)
++    ---
++    if: (closer_run != opener_run)
++        return
++    closer_start := (byte_count - closer_run)
++    if: (data[(closer_start - 1U)] = '\n')
++        close_break := 1U
++        if: ((closer_start >= 2U) && (data[(closer_start - 2U)] = '\r'))
++            close_break := 2U
++        ---
++    else:
++        if: (data[(closer_start - 1U)] = '\r')
++            close_break := 1U
++        ---
++    if: (close_break = 0U)
++        return
++    body_start[0] := (fence_index + open_break)
++    body_end[0] := (closer_start - close_break)
++    if: (body_end[0] < body_start[0])
++        # The two fence lines share their one break: the body holds no byte, the span is empty.
++        body_end[0] := body_start[0]
++    ---
++end: lm_p0_block_atom_body_span
++
+ # The marks of a quoted atom text[start] .. text[end_index - 1], by the kind of its token. A string in double quotes,
+ # with a C prefix or without, and a string in triple quotes are scanned; a character literal and an exact identifier in
+ # backquotes are not -- they are no strings. A quoted token in the position of a name is a head, not an atom, and does
+@@ -4311,11 +4378,21 @@ fn: lm_p0_parse_fields_until_with_layout (c.LmP0Document@: document; c.LmP0Inden
+                     p0_node\span\line := field_line
+                     p0_node\span\column := field_column
+                     p0_node\span\offset := (offset + i)
+-                    p0_node\span\length := (next_offset - i)
++                    # strings-2, П2: both routes carry the atom length, the opener's first equals sign
++                    # through the closer's last one. The old field-loop length named opener..closer
++                    # plus the break after the closer; the streaming route takes event\text_length
++                    # verbatim, and this route now names the same bytes.
++                    p0_node\span\length := block_event\text_length
+                     if: (lm_p0_document_register_lazy_text(document, (cast: (const: char@) p0_node\as\atom\data), (cast: (size_t) p0_node\as\atom\length), (cast: (const: char@@) (@ p0_node\as\atom\data)), (cast: (size_t) p0_node\span\line), (cast: (size_t) p0_node\span\column)) = 0)
+                         lm_p0_stream_event_delete(block_event)
+                         return: lm_p0_field_parse_fail(@ parse_stack, @ indent_stack, @ indent_stack_owned)
+-                    if: (lm_p0_scan_string_marks(document, p0_node, (cast: (const: char@) block_event\text), 0U, (cast: (size_t) block_event\text_length), 0U, (field_line + 1U), 1U) = 0)
++                    size_t: mark_body_start
++                    size_t: mark_body_end
++                    # strings-2: the window is the body span read from the atom bytes -- the atom now
++                    # carries the fences; atom_char counts from the atom's first byte, the first equals
++                    # sign of the opener, the same rule the quoted raw series applies.
++                    lm_p0_block_atom_body_span((cast: (const: char@) block_event\text), (cast: (size_t) block_event\text_length), @ mark_body_start, @ mark_body_end)
++                    if: (lm_p0_scan_string_marks(document, p0_node, (cast: (const: char@) block_event\text), mark_body_start, mark_body_end, 0U, (field_line + 1U), 1U) = 0)
+                         lm_p0_stream_event_delete(block_event)
+                         return: lm_p0_field_parse_fail(@ parse_stack, @ indent_stack, @ indent_stack_owned)
+                     if: (lm_p0_append_field(document, structure, p0_node) = 0)
+@@ -5889,7 +5966,13 @@ fn: lm_p0_stream_apply_item_event (c.LmP0Document@: document; c.LmP0Stack@: stac
+         p0_node\span\length := event\text_length
+         if: (lm_p0_document_register_lazy_text(document, (cast: (const: char@) p0_node\as\atom\data), (cast: (size_t) p0_node\as\atom\length), (cast: (const: char@@) (@ p0_node\as\atom\data)), (cast: (size_t) p0_node\span\line), (cast: (size_t) p0_node\span\column)) = 0)
+             return: 0
+-        if: (lm_p0_scan_string_marks(document, p0_node, (cast: (const: char@) event\text), 0U, (cast: (size_t) event\text_length), 0U, ((cast: (size_t) event\line) + 1U), 1U) = 0)
++        size_t: mark_body_start
++        size_t: mark_body_end
++        # strings-2: the window is the body span read from the atom bytes -- the atom now carries the
++        # fences; atom_char counts from the atom's first byte, the first equals sign of the opener, the
++        # same rule the quoted raw series applies.
++        lm_p0_block_atom_body_span((cast: (const: char@) event\text), (cast: (size_t) event\text_length), @ mark_body_start, @ mark_body_end)
++        if: (lm_p0_scan_string_marks(document, p0_node, (cast: (const: char@) event\text), mark_body_start, mark_body_end, 0U, ((cast: (size_t) event\line) + 1U), 1U) = 0)
+             return: 0
+         ---
+     p0_node\flags := p0_node\flags | event\node_flags

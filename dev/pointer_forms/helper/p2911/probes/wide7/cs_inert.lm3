@@ -1,0 +1,9 @@
+# cs_inert: the dead named-group call statement
+int: effects 0
+fn: touch () int
+    nodeffects := nodeffects + 1
+    return: 1
+fn: take (int: value; int: other 2) int
+    return: value + other
+(take(unknown := touch()))
+int: probe 1

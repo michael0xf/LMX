@@ -1,0 +1,192 @@
+# docs-examples/other=4; patterns-lm3(extra)/other=4; probes-p2911/other=5; selfbuild-tests-graph/other=2; tests-lm3(extra)/other=15; tests-lmx/expected-refusal-fixture=54; tests-lmx/other=106
+row	file	exit	n_atom_::	n_atom_->	reason_kind	reason
+selfbuild-tests-graph	selfbuild/tests/graph/selector_glued.lm3	1	0	0	other	P0 parse error 18 at 2:18: missing separator after quoted token
+selfbuild-tests-graph	selfbuild/tests/graph/selector_unclosed.lm3	1	0	0	other	P0 parse error 4 at 2:15: unterminated quoted token
+tests-lmx	tests/parser/current/assign_colon_space_equal_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:9: unexpected character in field list
+tests-lmx	tests/parser/current/blank_09a_blank_with_open_paren_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 2:1: blank line inside an unclosed form (the opening delimiter is at 1:4)
+tests-lmx	tests/parser/current/blank_09b_blank_with_open_bracket_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 2:1: blank line inside an unclosed form (the opening delimiter is at 1:4)
+tests-lmx	tests/parser/current/blank_16_level_jump_without_blank_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 13 at 5:1: source level decrease must be one step unless a tail cutter is used
+tests-lmx	tests/parser/current/call_line_bracket_inside_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/call_line_bracket_no_close_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/call_line_bracket_only_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:6: unmatched closing bracket
+tests-lmx	tests/parser/current/call_line_comment_swallows_close_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 1:5: unclosed parenthesized form
+tests-lmx	tests/parser/current/call_line_group_bad_paren_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:9: unmatched closing parenthesis
+tests-lmx	tests/parser/current/call_line_inner_bad_bracket_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:9: unmatched closing bracket
+tests-lmx	tests/parser/current/call_line_inner_unclosed_bracket_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 1:8: unclosed index bracket form
+tests-lmx	tests/parser/current/call_line_nested_bracket_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:10: unmatched closing bracket
+tests-lmx	tests/parser/current/call_line_unclosed_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 1:5: unclosed parenthesized form
+tests-lmx	tests/parser/current/catch_then_bare_return_is_item.lmx	1	0	0	other	P0 parse error 13 at 4:1: tail-cutter target is not valid for this receiver
+tests-lmx	tests/parser/current/conditional_missing_colon.lmx	1	0	0	other	P0 parse error 6 at 1:11: conditional question without its colon
+tests-lmx	tests/parser/current/conditional_missing_else.lmx	1	0	0	other	P0 parse error 6 at 1:15: conditional colon without an else arm
+tests-lmx	tests/parser/current/conditional_missing_then.lmx	1	0	0	other	P0 parse error 6 at 1:13: empty conditional then-arm
+tests-lmx	tests/parser/current/depth_dotted_head_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:2: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_call_head_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_call_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:8: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_double_colon_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_group_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:9: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_hex_tail_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:9: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_index_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:8: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_left_space_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:6: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_lib_path_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_name_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_number_tail_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:7: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_operator_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_joined_path_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_line_bracket_group_kept.lmx	1	0	0	other	P0 parse error 6 at 1:10: depth decorator without an operation designator
+tests-lmx	tests/parser/current/depth_line_bracket_then_close_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/depth_line_bracket_unclosed_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/depth_line_unclosed_kept.lmx	1	0	0	other	P0 parse error 5 at 1:7: unclosed parenthesized form
+tests-lmx	tests/parser/current/depth_mix_mark_dotted_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:6: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_root_joined_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:2: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_after_indent_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 3:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_double_colon_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_equal_glued_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:2: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_equal_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_field_start_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:4: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_path_exact_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_path_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_plus_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_power_assign_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_power_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:3: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/depth_short_square_group_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:9: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/disabled_lost_brace.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing brace
+tests-lmx	tests/parser/current/disabled_lost_bracket.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/disabled_lost_bracket_in_call.lmx	1	0	0	other	P0 parse error 33 at 1:10: unmatched closing bracket
+tests-lmx	tests/parser/current/disabled_lost_paren.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing parenthesis
+tests-lmx	tests/parser/current/disabled_lost_paren_in_bracket_form.lmx	1	0	0	other	P0 parse error 33 at 1:9: unmatched closing parenthesis
+tests-lmx	tests/parser/current/double_colon_three_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 6 at 1:6: unexpected character in field list
+tests-lmx	tests/parser/current/foreign_ab.lmx	1	0	0	other	P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/foreign_empty_eof_c.lmx	1	0	0	other	P0 parse error 6 at 1:6: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_eof_py.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_group_c.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_group_py.lmx	1	0	0	other	P0 parse error 6 at 1:8: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_head_c.lmx	1	0	0	other	P0 parse error 6 at 1:3: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_head_py.lmx	1	0	0	other	P0 parse error 6 at 1:4: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_index_c.lmx	1	0	0	other	P0 parse error 6 at 1:6: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_index_py.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_paren_c.lmx	1	0	0	other	P0 parse error 6 at 1:6: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_paren_py.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_space_c.lmx	1	0	0	other	P0 parse error 6 at 1:6: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_space_dot_c.lmx	1	0	0	other	P0 parse error 6 at 1:6: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_space_dot_py.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_empty_space_py.lmx	1	0	0	other	P0 parse error 6 at 1:7: surface head without a name after its prefix
+tests-lmx	tests/parser/current/foreign_not_prefix.lmx	1	0	0	other	P0 parse error 6 at 1:7: unexpected dot before a designator; write .(expression)op for depth
+tests-lmx	tests/parser/current/graph_refused_unclosed.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 2:5: unclosed parenthesized form
+tests-lmx	tests/parser/current/group_bracket_two_level_drop_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 13 at 5:5: source level decrease must be one step unless a tail cutter is used
+tests-lmx	tests/parser/current/group_line_in_index_unclosed_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 5 at 1:5: unclosed index bracket form
+tests-lmx	tests/parser/current/group_lost_paren_after.lmx	1	0	0	other	P0 parse error 33 at 3:1: unmatched closing parenthesis
+tests-lmx	tests/parser/current/group_shallow_line_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 13 at 3:5: bounded form continuation must stay inside the form
+tests-lmx	tests/parser/current/group_two_level_drop_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 13 at 5:5: source level decrease must be one step unless a tail cutter is used
+tests-lmx	tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx	1	0	0	other	P0 parse error 17 at 91:5: unindent does not match any outer indentation level
+tests-lmx	tests/parser/current/lost_brace_after_mark.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_alone.lmx	1	0	0	other	P0 parse error 33 at 1:1: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_c_surface.lmx	1	0	0	other	P0 parse error 33 at 1:10: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_call.lmx	1	0	0	other	P0 parse error 33 at 1:5: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_group.lmx	1	0	0	other	P0 parse error 33 at 2:7: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_index.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_item.lmx	1	0	0	other	P0 parse error 33 at 1:6: unmatched closing brace
+tests-lmx	tests/parser/current/lost_brace_in_word.lmx	1	0	0	other	P0 parse error 33 at 1:5: unmatched closing brace
+tests-lmx	tests/parser/current/lost_bracket_in_call.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing bracket
+tests-lmx	tests/parser/current/lost_bracket_in_item.lmx	1	0	0	other	P0 parse error 33 at 1:6: unmatched closing bracket
+tests-lmx	tests/parser/current/lost_bracket_in_mark.lmx	1	0	0	other	P0 parse error 33 at 1:7: unmatched closing bracket
+tests-lmx	tests/parser/current/lost_paren_after_group.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_alone.lmx	1	0	0	other	P0 parse error 33 at 1:1: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_bracket_form.lmx	1	0	0	other	P0 parse error 33 at 1:7: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_index.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_item.lmx	1	0	0	other	P0 parse error 33 at 1:6: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_mark.lmx	1	0	0	other	P0 parse error 33 at 1:7: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_mark_in_call.lmx	1	0	0	other	P0 parse error 33 at 1:9: unmatched closing parenthesis
+tests-lmx	tests/parser/current/lost_paren_in_plain_end.lmx	1	0	0	other	P0 parse error 33 at 1:8: unmatched closing parenthesis
+tests-lmx	tests/parser/current/operand_depth_missing_designator.lmx	1	0	0	other	P0 parse error 6 at 1:7: depth decorator without an operation designator
+tests-lmx	tests/parser/current/parenthesis_fence_trailing_text_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 26 at 4:5: dash delimiter line must contain only the dash fence, whitespace, or a line comment
+tests-lmx	tests/parser/current/parts_newline_in_string.lmx	1	0	0	other	P0 parse error 19 at 2:8: unescaped newline in string literal
+tests-lmx	tests/parser/current/parts_split_dotted_prefix.lmx	1	0	0	other	P0 parse error 5 at 2:1: unclosed parenthesized form
+tests-lmx	tests/parser/current/parts_unclosed_paren.lmx	1	0	0	other	P0 parse error 5 at 2:12: unclosed parenthesized form
+tests-lmx	tests/parser/current/parts_unterminated_disabled.lmx	1	0	0	other	P0 parse error 22 at 2:3: unterminated disabled block
+tests-lmx	tests/parser/current/parts_unterminated_fence.lmx	1	0	0	other	P0 parse error 24 at 2:1: unterminated raw comment block
+tests-lmx	tests/parser/current/quotes_81_double_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_81_single_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_dash_81_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 25 at 2:1: dash delimiter fence length exceeds 80 characters
+tests-lmx	tests/parser/current/quotes_inner_n4.lmx	1	0	0	other	P0 parse error 18 at 1:12: missing separator after quoted token
+tests-lmx	tests/parser/current/quotes_inner_n80.lmx	1	0	0	other	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_n4.lmx	1	0	0	other	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_n80.lmx	1	0	0	other	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_unclosed_double_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_unclosed_n80_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/quotes_unclosed_single_refused.lmx	1	0	0	expected-refusal-fixture	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/current/slice_cannot_close_inner_conditional.lmx	1	0	0	other	P0 parse error 6 at 1:22: conditional question without its colon
+tests-lmx	tests/parser/current/slice_cannot_close_outer_conditional.lmx	1	0	0	other	P0 parse error 6 at 1:9: conditional question without its colon
+tests-lmx	tests/parser/current/slice_cannot_supply_conditional_else.lmx	1	0	0	other	P0 parse error 6 at 1:22: empty conditional else-arm
+tests-lmx	tests/parser/current/slice_double_separator_cannot_close_conditional.lmx	1	0	0	other	P0 parse error 6 at 1:16: conditional question without its colon
+tests-lmx	tests/parser/current/slice_too_many_separators.lmx	1	0	0	other	P0 parse error 6 at 1:16: a third slice separator in an index
+tests-lmx	tests/parser/current/t233_b14_space_before_colon.lmx	1	0	0	other	P0 parse error 6 at 1:9: unexpected character in field list
+tests-lmx	tests/parser/current/t233_b19_multiline_head_body_error_inline.lmx	1	0	0	other	P0 parse error 33 at 1:11: unmatched closing bracket
+tests-lmx	tests/parser/current/t233_b20_multiline_head_body_error_vertical.lmx	1	0	0	other	P0 parse error 33 at 2:7: unmatched closing bracket
+tests-lmx	tests/parser/current/t236_q09_string_postfix.lmx	1	0	0	other	P0 parse error 18 at 1:9: missing separator after quoted token
+tests-lmx	tests/parser/current/value_return_two_level_drop.lmx	1	0	0	other	P0 parse error 13 at 6:5: tail-cutter target is not valid for this receiver
+tests-lmx	tests/parser/current/value_return_two_level_while.lmx	1	0	0	other	P0 parse error 13 at 6:5: tail-cutter target is not valid for this receiver
+tests-lmx	tests/parser/imported/01-old-worked/tests/if_else_dotted_nested_empty_body_gap_probe.lmx	1	0	0	other	P0 parse error 13 at 7:7: source level jumps too deep
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_fence_too_long.lmx	1	0	0	other	P0 parse error 23 at 1:1: block string fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_hash.lmx	1	0	0	other	P0 parse error 29 at 1:1: block string fence line must contain only the equals fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_trailing_text.lmx	1	0	0	other	P0 parse error 29 at 1:1: block string fence line must contain only the equals fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_unclosed.lmx	1	0	0	other	P0 parse error 20 at 2:1: unterminated block string literal
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_brace_mark_unclosed.lmx	1	0	0	other	P0 parse error 31 at 2:1: unterminated brace mark
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_too_long.lmx	1	0	0	other	P0 parse error 25 at 3:1: dash delimiter fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailer_word.lmx	1	0	0	other	P0 parse error 26 at 5:3: dash delimiter line must contain only the dash fence, whitespace, or a line comment
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailing_text.lmx	1	0	0	other	P0 parse error 26 at 3:1: dash delimiter line must contain only the dash fence, whitespace, or a line comment
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_fence_too_long.lmx	1	0	0	other	P0 parse error 23 at 2:1: block string fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_hash.lmx	1	0	0	other	P0 parse error 29 at 2:1: block string fence line must contain only the equals fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_dash_fence_too_long.lmx	1	0	0	other	P0 parse error 25 at 3:1: dash delimiter fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_marker_empty.lmx	1	0	0	other	P0 parse error 21 at 1:1: disabled marker must be followed by a source item
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmx	1	0	0	other	P0 parse error 23 at 2:1: raw comment fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmx	1	0	0	other	P0 parse error 27 at 2:1: raw comment fence line must contain only the star fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_block.lmx	1	0	0	other	P0 parse error 22 at 1:2: unterminated disabled block
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_paren.lmx	1	0	0	other	P0 parse error 5 at 1:9: unclosed parenthesized form
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_string.lmx	1	0	0	other	P0 parse error 19 at 1:15: unescaped newline in string literal
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_index_bracket_unclosed.lmx	1	0	0	other	P0 parse error 5 at 1:13: unclosed index bracket form
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_missing_quote_separator.lmx	1	0	0	other	P0 parse error 18 at 1:14: missing separator after quoted token
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_multilevel_plain_cut.lmx	1	0	0	other	P0 parse error 13 at 4:1: source level decrease must be one step unless a tail cutter is used
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_multilevel_plain_open.lmx	1	0	0	other	P0 parse error 13 at 2:5: source level increase must be one step
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_paren_bounded_level_return.lmx	1	0	0	other	P0 parse error 5 at 2:7: unclosed parenthesized form
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_missing_separator.lmx	1	0	0	other	P0 parse error 18 at 1:18: missing separator after quoted token
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_double.lmx	1	0	0	other	P0 parse error 4 at 1:7: unterminated python-like string literal
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_single.lmx	1	0	0	other	P0 parse error 4 at 1:7: unterminated python-like string literal
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmx	1	0	0	other	P0 parse error 23 at 1:1: raw comment fence length exceeds 80 characters
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmx	1	0	0	other	P0 parse error 27 at 1:1: raw comment fence line must contain only the star fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmx	1	0	0	other	P0 parse error 27 at 1:1: raw comment fence line must contain only the star fence and whitespace
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmx	1	0	0	other	P0 parse error 24 at 1:1: unterminated raw comment block
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_string_newline.lmx	1	0	0	other	P0 parse error 19 at 2:17: unescaped newline in string literal
+tests-lmx	tests/parser/imported/01-old-worked/tests/invalid_tail_cutter_does_not_close_parenthesis.lmx	1	0	0	other	P0 parse error 5 at 1:2: unclosed parenthesized form
+tests-lmx	tests/parser/imported/01-old-worked/tests/p0_tree_contract/C_nested_short.lmx	1	0	0	other	P0 parse error 13 at 2:5: source level increase must be one step
+tests-lmx	tests/parser/imported/01-old-worked/tests/test3.lmx	1	0	0	other	P0 parse error 13 at 26:3: source level decrease must be one step unless a tail cutter is used
+tests-lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_eq_unclosed.lmx	1	0	0	other	P0 parse error 20 at 2:1: unterminated block string literal
+tests-lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmx	1	0	0	other	P0 parse error 4 at 1:4: unterminated python-like string literal
+tests-lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/C_nested_short.lmx	1	0	0	other	P0 parse error 13 at 2:5: source level increase must be one step
+tests-lm3(extra)	tests/doc_examples/retired/src/06_async_and_messages__109_request_response_ask_comparision.b01.lm3	1	0	0	other	P0 parse error 13 at 33:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/06_async_and_messages__109_request_response_ask_comparision.b02.lm3	1	0	0	other	P0 parse error 13 at 33:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/09_functional_computation__083_trampoline_comparision.b03.lm3	1	0	0	other	P0 parse error 13 at 14:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/09_functional_computation__083_trampoline_comparision.b04.lm3	1	0	0	other	P0 parse error 13 at 14:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__julia_comparison__J10_comparision.b06.lm3	1	0	0	other	P0 parse error 6 at 10:26: unexpected dot before a designator; write .(expression)op for depth
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__julia_comparison__J25_comparision.b02.lm3	1	0	0	other	P0 parse error 6 at 9:33: unexpected dot before a designator; write .(expression)op for depth
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__julia_comparison__J27_comparision.b02.lm3	1	0	0	other	P0 parse error 6 at 11:24: unexpected dot before a designator; write .(expression)op for depth
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__JI03_comparision.b04.lm3	1	0	0	other	P0 parse error 13 at 56:9: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__PI02_comparision.b05.lm3	1	0	0	other	P0 parse error 13 at 123:9: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/retired/src/examples__SBCL_comparison__library_comparisons__SI04_comparision.b05.lm3	1	0	0	other	P0 parse error 13 at 56:9: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/src/06_async_and_messages__109_request_response_ask_comparision.b03.lm3	1	0	0	other	P0 parse error 13 at 33:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/src/06_async_and_messages__110_become_selective_stash_comparision.b01.lm3	1	0	0	other	P0 parse error 13 at 31:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/src/06_async_and_messages__111_phased_message_lifecycle_comparision.b01.lm3	1	0	0	other	P0 parse error 13 at 25:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/src/06_async_and_messages__112_external_blocking_adapter_comparision.b01.lm3	1	0	0	other	P0 parse error 13 at 28:5: source level decrease must be one step unless a tail cutter is used
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__PUBLICATION_CONTRACT.b04.lm3	1	0	0	other	P0 parse error 6 at 5:7: depth decorator without an operation designator
+probes-p2911	dev/pointer_forms/helper/p2911/probes/wide7/dm_min.lm3	1	0	0	other	P0 parse error 13 at 8:1: source level decrease must be one step unless a tail cutter is used
+probes-p2911	dev/pointer_forms/helper/p2911/probes/wide7/wm_line1.lm3	1	0	0	other	P0 parse error 17 at 8:2: unindent does not match any outer indentation level
+probes-p2911	dev/pointer_forms/helper/p2911/probes/wide7/wm_line2.lm3	1	0	0	other	P0 parse error 17 at 8:2: unindent does not match any outer indentation level
+probes-p2911	dev/pointer_forms/helper/p2911/probes/wide7/wm_line3.lm3	1	0	0	other	P0 parse error 17 at 8:2: unindent does not match any outer indentation level
+probes-p2911	dev/pointer_forms/helper/p2911/probes/wide7/wm_line4.lm3	1	0	0	other	P0 parse error 17 at 10:2: unindent does not match any outer indentation level
+docs-examples	docs/spec/examples/array_expressions/doc_examples/src/array_expressions__004_flat_depth.lm3	1	0	0	other	P0 parse error 6 at 7:33: depth decorator without an operation designator
+docs-examples	docs/spec/examples/array_expressions/flat_depth.lm3	1	0	0	other	P0 parse error 6 at 7:33: depth decorator without an operation designator
+docs-examples	docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__019_depth_mismatch.lm3	1	0	0	other	P0 parse error 6 at 7:23: depth decorator without an operation designator
+docs-examples	docs/spec/examples/assignment_forms/negative/019_frame_mismatch.lm3	1	0	0	other	P0 parse error 6 at 7:23: depth decorator without an operation designator
+patterns-lm3(extra)	docs/spec/patterns/06_async_and_messages/examples/lmx/109_request_response_ask.lm3	1	0	0	other	P0 parse error 13 at 33:5: source level decrease must be one step unless a tail cutter is used
+patterns-lm3(extra)	docs/spec/patterns/06_async_and_messages/examples/lmx/110_become_selective_stash.lm3	1	0	0	other	P0 parse error 13 at 31:5: source level decrease must be one step unless a tail cutter is used
+patterns-lm3(extra)	docs/spec/patterns/06_async_and_messages/examples/lmx/111_phased_message_lifecycle.lm3	1	0	0	other	P0 parse error 13 at 25:5: source level decrease must be one step unless a tail cutter is used
+patterns-lm3(extra)	docs/spec/patterns/06_async_and_messages/examples/lmx/112_external_blocking_adapter.lm3	1	0	0	other	P0 parse error 13 at 28:5: source level decrease must be one step unless a tail cutter is used

@@ -1,0 +1,159 @@
+# place_spec_controls: K1–K4 — статический place_spec у выбранного машинного варианта.
+# Norm: next_core_tasks_v3.md:6910–6915 (удерживать static place_spec выбранного варианта и передавать
+# его явно в LmxCallPlaces.requirements до DATA admission; null spec выбранного native не означает
+# live fallback; SourceName.place_spec по одному адресу code не представляет несколько вариантов).
+# Shape: selfbuild/tests/dyn/native_descriptor_storage.lm2 (fn returns status; 0 = pass).
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_call.h.lm1"
+predef: "l2src/lmx_implements.h.lm1"
+predef: "l2src/lmx_source_names.h.lm1"
+predef: "l2src/lmx_ids.h.lm1"
+include: "<string.h>" "<stdlib.h>" "<stdio.h>"
+
+int: ps_entries 0
+
+fn: ps_entry_k1 (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    ps_entries := ps_entries + 1
+    if: out != 0
+        result\kind := 1
+        result\present := 1
+        result\type := c.LMX_TYPE_INT
+        result\v_int := 77
+    return: 0
+
+# One DATA Structure with the named int places `a` and `b`, one callable X bound to it.
+fn: ps_world_open (@: arena c.LmxArena; @@: code; @@: data) int
+    @: g c.LmxGraph c.lmx_graph_open(arena)
+    @: x c.Lmx 0
+    @: d c.Lmx 0
+    @: spot c.Lmx 0
+    if: g = 0
+        return: 1
+    d := c.lmx_graph_lmx(g, 0, 2U)
+    if: d = 0
+        return: 1
+    spot := c.lmx_graph_lmx(g, d, 1U)
+    if: spot = 0 || c.lmx_graph_put_in(g, d, 0U, (cast: (@) c.lmx_graph_word(g, "a", 1U))) != 0
+        return: 1
+    if: c.lmx_graph_put_in(g, spot, 0U, (cast: (@) c.lmx_graph_int(arena, 11))) != 0
+        return: 1
+    spot := c.lmx_graph_lmx(g, d, 1U)
+    if: spot = 0 || c.lmx_graph_put_in(g, d, 1U, (cast: (@) c.lmx_graph_word(g, "b", 1U))) != 0
+        return: 1
+    if: c.lmx_graph_put_in(g, spot, 0U, (cast: (@) c.lmx_graph_int(arena, 22))) != 0
+        return: 1
+    x := c.lmx_graph_lmx(g, 0, 1U)
+    if: x = 0 || c.lmx_graph_put_in(g, x, 0U, (cast: (@) d)) != 0
+        return: 1
+    code[0] := x
+    data[0] := d
+    return: 0
+end: ps_world_open
+
+# spec of two int places: [2, SIZE_MAX, code(a), INT, code(b), INT]
+fn: ps_spec_ab (@: buf size_t) void
+    buf[0] := 2U
+    buf[1] := (cast: (size_t) -1)
+    buf[2] := c.lmx_ids_code("a", 1U)
+    buf[3] := (cast: (size_t) c.LMX_TYPE_INT)
+    buf[4] := c.lmx_ids_code("b", 1U)
+    buf[5] := (cast: (size_t) c.LMX_TYPE_INT)
+end: ps_spec_ab
+
+# spec of one int place `c`: [1, SIZE_MAX, code(c), INT]
+fn: ps_spec_c (@: buf size_t) void
+    buf[0] := 1U
+    buf[1] := (cast: (size_t) -1)
+    buf[2] := c.lmx_ids_code("c", 1U)
+    buf[3] := (cast: (size_t) c.LMX_TYPE_INT)
+end: ps_spec_c
+
+# K1: variant A with spec {a,b} admits; after the SourceName row holds A's spec, variant B with
+# spec {a,c} refuses on `c` -- the chosen variant's spec decides, not the first-written row.
+fn: ps_k1 () int
+    c.LmxArena: arena
+    @: code c.Lmx 0
+    @: data c.Lmx 0
+    []: size_t spec_a 6
+    []: size_t spec_b 6
+    c.LmxWalkValue: out
+    int: status 0
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 101
+    status := ps_world_open(@ arena, @ code, @ data)
+    if: status != 0
+        return: 102
+    ps_spec_ab(@ spec_a[0])
+    ps_spec_c(@ spec_b[0])
+    if: c.lmx_native_install(@ arena, code[0], (cast: (c.LmxPrimitiveEntry) c.ps_entry_k1), 0, 0, "ps_k1a", 0, 0, @ spec_a[0]) != 0
+        return: 103
+    ps_entries := 0
+    c.lmx_walk_value_clear(@ out)
+    if: c.lmx_call_launch(@ arena, code[0], 0, code[0], data[0], 0, 0U, 0, 0, @ out) != 0
+        return: 104
+    if: ps_entries != 1
+        return: 105
+    # The generated code writes the row of variant A (first writer); then variant B is installed.
+    if: c.lmx_source_places_set(@ arena, code[0], @ spec_a[0]) != 0
+        return: 106
+    if: c.lmx_native_install(@ arena, code[0], (cast: (c.LmxPrimitiveEntry) c.ps_entry_k1), 0, 0, "ps_k1b", 0, 0, @ spec_b[0]) != 0
+        return: 107
+    ps_entries := 0
+    c.lmx_walk_value_clear(@ out)
+    if: c.lmx_call_launch(@ arena, code[0], 0, code[0], data[0], 0, 0U, 0, 0, @ out) = 0
+        return: 108
+    if: ps_entries != 0
+        return: 109
+    return: 0
+end: ps_k1
+
+# K2: a chosen variant with spec 0 admits although the SourceName row (and the live graph) demand
+# a place the DATA lacks: no requirements, the row and the live graph are not read.
+fn: ps_k2 () int
+    c.LmxArena: arena
+    @: code c.Lmx 0
+    @: data c.Lmx 0
+    []: size_t spec_c 6
+    []: size_t spec_ab 6
+    c.LmxWalkValue: out
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 201
+    if: ps_world_open(@ arena, @ code, @ data) != 0
+        return: 202
+    ps_spec_c(@ spec_c[0])
+    ps_spec_ab(@ spec_ab[0])
+    # The row demands `c` (first writer), the chosen variant carries no spec: admitted.
+    if: c.lmx_source_places_set(@ arena, code[0], @ spec_c[0]) != 0
+        return: 203
+    if: c.lmx_native_install(@ arena, code[0], (cast: (c.LmxPrimitiveEntry) c.ps_entry_k1), 0, 0, "ps_k2", 0, 0, 0) != 0
+        return: 204
+    ps_entries := 0
+    c.lmx_walk_value_clear(@ out)
+    if: c.lmx_call_launch(@ arena, code[0], 0, code[0], data[0], 0, 0U, 0, 0, @ out) != 0
+        return: 205
+    if: ps_entries != 1
+        return: 206
+    return: 0
+end: ps_k2
+
+# K3: on the spec refusal the entry never runs -- no effects, no result written (the refusal
+# happens before the rows are formed, as the scope refusal does today).
+fn: ps_k3 () int
+    int: status ps_k1()
+    # ps_k1 already asserts ps_entries == 0 after the refused launch (109) and == 1 after the
+    # admitted one (105): the entry effect marker is the observable of this control.
+    return: status
+end: ps_k3
+
+sub: main () (
+    int: k1 0
+    int: k2 0
+    int: k3 0
+)
+    k1 := ps_k1()
+    k2 := ps_k2()
+    k3 := ps_k3()
+    node\r := k1
+    node\n := k2
+    node\q := k3

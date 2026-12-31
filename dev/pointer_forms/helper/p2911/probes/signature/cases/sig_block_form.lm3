@@ -1,0 +1,16 @@
+# S2/a probe (coder, 4 Dec): the declaration spelling `S ::` with the type group on the NEXT line
+# (indented). P0 shape only: the right-side recursion must take the next-line group as its operand --
+# ONE chain [S, ::, (int int)], no extra record. Coder reads the tree; nothing executes here.
+(
+    Observed:
+        int: seen 0
+)
+int: seen 0
+S ::
+    (int int)
+int: done 1
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := done
+main()

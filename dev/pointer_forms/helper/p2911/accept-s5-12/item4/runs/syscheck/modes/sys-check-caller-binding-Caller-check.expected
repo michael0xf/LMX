@@ -1,0 +1,13 @@
+Observed:
+    int: diagnostics 0
+    int: effects 0
+end: Observed
+Cases: (chosen (int value (outside)))
+Caller:
+    fn: outside () int
+        :=: (Observed \ effects) ((Observed \ effects) + 1)
+        return: 7
+    end: outside
+    check: (:= (Observed \ diagnostics) (length sys\check((@ (Cases \ chosen)))))
+    run: Cases\chosen()
+end: Caller

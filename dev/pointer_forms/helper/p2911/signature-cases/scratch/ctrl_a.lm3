@@ -1,0 +1,5 @@
+# ctrl_a: control — no :: at all, only the observed marker (R1 form)
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

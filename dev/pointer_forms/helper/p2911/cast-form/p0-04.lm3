@@ -1,0 +1,8 @@
+# A5-04: cast: @T x -- the pointer type without brackets; the Model wrapper declares the Structure
+Model:
+    int: held 0
+Case:
+    int: seen 0
+    run:
+        cast: @T x
+        data\seen := 42

@@ -1,0 +1,9 @@
+# cs_named: only the named-actual line
+int: effects 0
+fn: touch () int
+    nodeffects := nodeffects + 1
+    return: 1
+fn: take (int: value; int: other 2) int
+    return: value + other
+int: named take(other := 4; value := 3)
+int: probe 1

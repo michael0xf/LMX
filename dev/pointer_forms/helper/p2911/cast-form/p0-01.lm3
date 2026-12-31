@@ -1,0 +1,7 @@
+# A5-01: cast: (int) (x) -- the bracheted type and the bracheted value (the kernel's written form)
+Case:
+    int: seen 0
+    run:
+        int: x 7
+        cast: (int) (x)
+        data\seen := 42

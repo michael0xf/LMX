@@ -1,0 +1,14 @@
+# ctrl_e: bare statement call tick() without the outer group, marker after
+Case:
+    int: seen 0
+    int: ticks 0
+    tick:
+        return: int
+        run:
+            node\ticks += 1
+            return: 1
+        end: run
+    end: tick
+    run:
+        tick()
+        data\seen := 42

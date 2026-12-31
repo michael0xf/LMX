@@ -1,0 +1,9 @@
+# cs_positional: only the positional call line
+int: effects 0
+fn: touch () int
+    nodeffects := nodeffects + 1
+    return: 1
+fn: take (int: value; int: other 2) int
+    return: value + other
+int: positional take(5)
+int: probe 1

@@ -1,0 +1,9 @@
+# dm_min: the pointer declaration with requirement only (no candidate value)
+# Norm: the fact model requires char: missing; the held place declares the requirement
+Model:
+    char: missing
+    return: int
+    fact:
+        return: 1
+int: done 1
+int: probe 1

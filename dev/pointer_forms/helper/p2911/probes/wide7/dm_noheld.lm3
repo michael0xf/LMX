@@ -1,0 +1,5 @@
+# dm_noheld: the same without the held declaration line
+FactModel(char: missing)
+FactValue(int: x 11)
+int: done 1
+int: probe 1

@@ -1,0 +1,7 @@
+# gw_throws: head = the gate word `throws` in a head position of a statement in CODE
+Case:
+    int: seen 0
+    run:
+        throws: probe
+        int: probe2 8
+        data\seen := 42

@@ -1,0 +1,6 @@
+# gw_dynamic: head = the gate word `dynamic` in a head position of a statement in CODE
+Case:
+    int: seen 0
+    run:
+        dynamic: probe 7
+        data\seen := 42

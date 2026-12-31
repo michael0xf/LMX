@@ -1,0 +1,148 @@
+--- a/dev/linux_bootstrap/sonnet/astra_port/tools/lmxtool_methods.lm2
++++ b/dev/linux_bootstrap/sonnet/astra_port/tools/lmxtool_methods.lm2
+@@ -89,6 +89,15 @@
+                 return: 0
+             return: s
+         end: os_from_native
++        # К27b (coder, 5 Dec 2026): the tool tells its children the stage root it was given.
++        # The frontend names units relative to it; the unit paths are built from the same
++        # text, so the prefix compare is form-independent. The value is harmless for every
++        # other child: gcc ignores L2_* variables, and a value that is not the stage never
++        # prefixes a unit path, so the frontend falls back to the path as given.
++        fn: os_env_set_stage (const: (char@: stage)) int
++            if: stage = 0
++                return: 0
++            return: (cast: (int) (c.SetEnvironmentVariableW(os_native("L2_STAGE_ROOT"), os_native(stage)) != 0))
+         # The process contract: exe (a path, no search) runs with argv[0 .. argc - 1] (argv[0] the name the
+         # child sees), no shell, in cwd (0: this process's), stdin from the null device, stdout and stderr to
+         # the files out_path and err_path (0: the null device; one path for both: one file), within timeout_ms
+@@ -578,6 +587,10 @@
+         fn: os_from_native (c.void@: p) char@
+             return: txt_dup((cast: (char@) p))
+         end: os_from_native
++        fn: os_env_set_stage (const: (char@: stage)) int
++            if: stage = 0
++                return: 0
++            return: c.setenv("L2_STAGE_ROOT", stage, 1)
+         # The process contract of the win branch, by fork and execv: the child joins a process group of its
+         # own (the whole tree is stopped at the timeout) and reports a failed start through a close-on-exec
+         # pipe, so a start that failed is kind 1, not an exit code.
+@@ -1625,6 +1638,11 @@
+     int: r 0
+     if: hex = 0
+         return: 2
++    # К27b: args[3] is the stage for every build command; a value that is not a stage
++    # never prefixes a unit path and changes nothing.
++    if: n >= 4
++        os_env_set_stage(args[3])
++    ---
+     if: n >= 3 && c.strcmp(args[1], "checks") = 0
+         return: checks_run(args[0], args[2], 0)
+     if: n >= 3 && c.strcmp(args[1], "steps") = 0
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_emit.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_emit.lm2
+@@ -1633,6 +1633,47 @@
+     c.lm_compiler_xfree((cast: (@) header_path))
+     return: status
+ 
++# К27b (coder, 5 Dec 2026): the name of the unit WITHIN the stage. The tool sets
++# L2_STAGE_ROOT for its children -- the stage text it was given; the unit paths are built
++# from the same text, so a byte-wise prefix compare is form-independent on both hosts.
++# The root names the unit: the remainder after the prefix, forward slashes, no leading
++# "./". Unset, empty, or a path outside the root: 0 -- the callers fall back to the path as
++# given (today's behavior; user programs keep their own names). The variable asks for no
++# file and injects no fault, so it stays outside the --check-only list (:19409). No cell:
++# getenv here is enough -- three calls per module.
++fn: lm_compiler_unit_stage_rel (const: (char@: in_path)) char@
++    const: (char@: root c.getenv("L2_STAGE_ROOT"))
++    char@: out 0
++    size_t: len_root 0U
++    size_t: len_path 0U
++    size_t: i 0U
++    if: in_path = 0 || root = 0 || root[0] = 0
++        return: (cast: (char@) (0))
++    ---
++    len_root := c.strlen(root)
++    len_path := c.strlen(in_path)
++    if: len_path <= len_root
++        return: (cast: (char@) (0))
++    ---
++    if: c.memcmp((cast: (@: void) root), (cast: (@: void) in_path), len_root) != 0 || (in_path[len_root] != 47 && in_path[len_root] != 92)
++        return: (cast: (char@) (0))
++    ---
++    out := (cast: (char@) c.lm_compiler_xmalloc(len_path - len_root))
++    if: out = 0
++        return: (cast: (char@) (0))
++    ---
++    i := 0U
++    while: i < len_path - len_root - 1U
++        out[i] := in_path[len_root + 1U + i]
++        if: out[i] = 92
++            out[i] := (cast: (char) 47)
++        ---
++        i := i + 1U
++    ---
++    out[len_path - len_root - 1U] := 0
++    return: out
++end: lm_compiler_unit_stage_rel
++
+ # Project the existing source primitive table into generated data for the clean graph. Parsing, source-table
+ # loading, snapshots and publication are the normal translation's; no table parser or runtime frontend is added.
+ # Names are canonical payloads, separated by NUL; the parallel bytes retain the cell flag of every source row.
+@@ -1818,6 +1859,7 @@
+     const: (c.LmP0Diagnostic@: diagnostic)
+     const: (c.LmP0Node@: root)
+     c.LmP0Structure@: unit 0
++    char@: unit_name 0
+     int: status
+     size_t: path_i 0U
+     c.L2Tx: tok_root
+@@ -1857,11 +1899,17 @@
+         lm_compiler_emit_doc_destroy((cast: (c.LmP0Document@) (document)))
+         tok_cell[0] := 0
+         return: (cast: (int) (1))
++    # К27b: the identifiers come from the unit's name WITHIN the stage, not from the
++    # absolute argv path -- builds of one tree in different directories give equal products.
++    unit_name := lm_compiler_unit_stage_rel(in_path)
++    if: unit_name = 0
++        unit_name := (cast: (char@) in_path)
++    ---
+     module_hash_a_cell[0] := 2166136261U
+     module_hash_b_cell[0] := 5381U
+-    while: in_path[path_i] != 0
+-        module_hash_a_cell[0] := module_hash_a_cell[0] * 16777619U + (cast: (unsigned) (cast: (uchar) in_path[path_i]))
+-        module_hash_b_cell[0] := module_hash_b_cell[0] * 65599U + (cast: (unsigned) (cast: (uchar) in_path[path_i])) + 1U
++    while: unit_name[path_i] != 0
++        module_hash_a_cell[0] := module_hash_a_cell[0] * 16777619U + (cast: (unsigned) (cast: (uchar) unit_name[path_i]))
++        module_hash_b_cell[0] := module_hash_b_cell[0] * 65599U + (cast: (unsigned) (cast: (uchar) unit_name[path_i])) + 1U
+         path_i := path_i + 1U
+     ---
+     status := lm_compiler_snap_parse(in_path, @ document)
+@@ -18022,6 +18070,7 @@
+ 
+ # Original: l2src/l2trans.lm1:37335
+ fn: lm_compiler_emit_unit (const: (char@: out_path)) int
++    char@: file_name 0
+     int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+     int@: e_cell (cast: (int@) (@ c.l2_e))
+     int@: merge_max_cell (cast: (int@) (@ c.l2_merge_max))
+@@ -19193,10 +19242,17 @@
+             bline := ebr_at_cell[0][k]\span\line
+             bcol := ebr_at_cell[0][k]\span\column
+         ---
+-        if: c.fprintf(out_cell[0], "        l2_qual_status: lmx_qualify_tree_preflight_full(l2_program_arena, l2_ebr%u, l2_qual_prior, %uU, l2_qual_methods, %uU, l2_qual_opaque, %uU)\n        if: l2_qual_status = c.LMX_QUALIFY_NOMEM\n            c.fprintf(c.stderr, \"lmx: %%s:%zu:%zu: qualification of the branch failed: out of memory\\n\", ", (cast: (unsigned) k), (cast: (unsigned) k), (cast: (unsigned) qn), (cast: (unsigned) on), bline, bcol) < 0 || c.lm_compiler_emit_cstr_chars(c.lm_compiler_node_file(src_cell[0], ebr_at_cell[0][k])) != 0
++        # К27b: the diagnostic names the part the branch was read from (or the source), as
++        # before -- but relative to the stage root when the root prefixes it; the absolute
++        # spelling stays the fallback when the root does not (checks, user programs).
++        file_name := lm_compiler_unit_stage_rel(c.lm_compiler_node_file(src_cell[0], ebr_at_cell[0][k]))
++        if: file_name = 0
++            file_name := (cast: (char@) (c.lm_compiler_node_file(src_cell[0], ebr_at_cell[0][k])))
++        ---
++        if: c.fprintf(out_cell[0], "        l2_qual_status: lmx_qualify_tree_preflight_full(l2_program_arena, l2_ebr%u, l2_qual_prior, %uU, l2_qual_methods, %uU, l2_qual_opaque, %uU)\n        if: l2_qual_status = c.LMX_QUALIFY_NOMEM\n            c.fprintf(c.stderr, \"lmx: %%s:%zu:%zu: qualification of the branch failed: out of memory\\n\", ", (cast: (unsigned) k), (cast: (unsigned) k), (cast: (unsigned) qn), (cast: (unsigned) on), bline, bcol) < 0 || c.lm_compiler_emit_cstr_chars(file_name) != 0
+             c.fclose(out_cell[0])
+             return: (cast: (int) (1))
+-        if: c.fprintf(out_cell[0], ")\n            return: 1\n        if: l2_qual_status != c.LMX_QUALIFY_OK\n            c.fprintf(c.stderr, \"lmx: %%s:%zu:%zu: qualification of the branch failed: a retained data reference is not admitted (branch %u)\\n\", ", bline, bcol, (cast: (unsigned) k)) < 0 || c.lm_compiler_emit_cstr_chars(c.lm_compiler_node_file(src_cell[0], ebr_at_cell[0][k])) != 0
++        if: c.fprintf(out_cell[0], ")\n            return: 1\n        if: l2_qual_status != c.LMX_QUALIFY_OK\n            c.fprintf(c.stderr, \"lmx: %%s:%zu:%zu: qualification of the branch failed: a retained data reference is not admitted (branch %u)\\n\", ", bline, bcol, (cast: (unsigned) k)) < 0 || c.lm_compiler_emit_cstr_chars(file_name) != 0
+             c.fclose(out_cell[0])
+             return: (cast: (int) (1))
+         if: c.fputs(")\n            return: 1\n", out_cell[0]) < 0

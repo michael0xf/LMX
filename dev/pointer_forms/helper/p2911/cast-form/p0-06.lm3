@@ -1,0 +1,6 @@
+# A5-06: cast: (c.Lmx@) (p) -- the C-side pointer type and the value, both in brackets
+Case:
+    int: seen 0
+    run:
+        cast: (c.Lmx@) (p)
+        data\seen := 42

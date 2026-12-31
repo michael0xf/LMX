@@ -1,0 +1,6 @@
+fn: go () int
+    int: n length("""x""")
+    return: n
+end: go
+sendMessage: exit(exit_code: go(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,9 @@
+S1: 3 +
+S2: 5
+Observed:
+    int: value 0
+Trial:
+    independent:
+        Observed\value := 42
+    end: independent
+end: Trial

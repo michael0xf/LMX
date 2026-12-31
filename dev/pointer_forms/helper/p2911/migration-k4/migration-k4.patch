@@ -1,0 +1,396 @@
+--- a/selfbuild/tests/graph/c6_call_argument.lm3
++++ b/selfbuild/tests/graph/c6_call_argument.lm3
+@@ -1,5 +1,6 @@
+ # Witness c6_call_argument -- f(call(s)) with the sub s (seen + 1) run by call in argument position: refused 5, seen 0
+ # Norm: fable R102/R103; step C6 (PLAN §17)
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_call_result_type.lm3
++++ b/selfbuild/tests/graph/c6_call_result_type.lm3
+@@ -1,5 +1,6 @@
+ # Witness c6_call_result_type -- f(tick()) with f(int: a) and f(u8: a): the result of tick is the int pair: seen 1, r 3
+ # Norm: fable R102/R103; step C6 (PLAN §17)
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_decl_folded.lm3
++++ b/selfbuild/tests/graph/c6_decl_folded.lm3
+@@ -2,6 +2,7 @@
+ # that neither primitive input admits (the book #declaration-arguments; Р157, Р158): the call is refused,
+ # answer 4; r 0, seen 0 (tick is not called)
+ # Norm: fable R102/R103; step C6 (PLAN §17)
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_effect_after_selection.lm3
++++ b/selfbuild/tests/graph/c6_effect_after_selection.lm3
+@@ -2,6 +2,7 @@
+ # run; tick runs once: seen 1, r 34
+ # Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
+ # аргументов»; книга #named-actuals: вызываемое выбирается один раз, до аргументов); step C6
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_effect_in_expression.lm3
++++ b/selfbuild/tests/graph/c6_effect_in_expression.lm3
+@@ -2,6 +2,7 @@
+ # signature is chosen, tick runs once: seen 1, r 4
+ # Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
+ # аргументов»; книга #named-actuals: вызываемое выбирается один раз, до аргументов); step C6
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_expr_type_selects.lm3
++++ b/selfbuild/tests/graph/c6_expr_type_selects.lm3
+@@ -5,6 +5,7 @@
+ # type; the pair f(u8: a) is refused before the evaluation because today's admission fills no u8 formal with any
+ # value (select_operator_u8), so the int pair alone remains: seen 1, r 4. The reason changes: the static type of an
+ # expression comes with step 21.14, the admission with step 21.8 (a).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/c6_sub_argument.lm3
++++ b/selfbuild/tests/graph/c6_sub_argument.lm3
+@@ -1,5 +1,6 @@
+ # Witness c6_sub_argument -- f(s()) with the sub s (seen + 1) given as an actual: a sub has no result, refused 5, seen 0
+ # Norm: fable R102/R103; step C6 (PLAN §17)
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/construction_shape_controls.lm2
++++ b/selfbuild/tests/graph/construction_shape_controls.lm2
+@@ -1,5 +1,6 @@
+ # Source-known shape and inert DATA are checked without running dead operands.
+ # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
++# Migration (K4, coder 4 Dec 2026): an unnamed group in a CODE position executes on the spot (book :1579); Name: tail in code calls its head (#colon-declares); an unknown name is an error (:1587); foreign whole actuals are an error (:1601); take 5 gives 7, the named supply gives 7, the whole unnamed group actual refuses (:1601).
+ (
+     Observed:
+         int: positional 0
+
+--- a/selfbuild/tests/graph/declaration_site_overlap.lm3
++++ b/selfbuild/tests/graph/declaration_site_overlap.lm3
+@@ -1,5 +1,6 @@
+ # Both groups of the fn header are one input data (the author 2026-11-15): x is declared there twice -- the formal
+ # and `int: x 100` -- and the call refuses 3; the root computed declarations stay their records in the graph.
++# Migration (K4, coder 4 Dec 2026): a repeated declaration of one variable on one level is refused at construction (plan 29.11 step 1, accepted on r1a); the answer is 2.
+ fn: declaration (int: x) int (int: x 100)
+     int: x 2
+     return: x
+
+--- a/selfbuild/tests/graph/declared_model_missing.lm3
++++ b/selfbuild/tests/graph/declared_model_missing.lm3
+@@ -1,6 +1,9 @@
+ # A required named place is absent: construction refuses before execution.
++# Migration (K4, coder 4 Dec 2026): the three-argument pointer form is removed (book :774); the program is rewritten
++# into the typed pointer form @FactModel: held @FactValue (TYPE_DECLARATION_FORMS); the absence of the required place
++# of the model is an admission refusal before execution (book :1588 п. 5).
+ FactModel(char: missing)
+ FactValue(int: x 11)
+-@: held FactModel FactValue
++@FactModel: held @FactValue
+ int: done 1
+ 
+
+--- a/selfbuild/tests/graph/declarg_a16_ordinary_call_stays_call.lm3
++++ b/selfbuild/tests/graph/declarg_a16_ordinary_call_stays_call.lm3
+@@ -1,4 +1,5 @@
+ # Step 21.9 (a), declaration arguments (book #declaration-arguments), row A16 (conforms today): seen 74, calls 1: Producer() in the arguments of CODE stays a call executed once
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_b01.lm3
++++ b/selfbuild/tests/graph/declsel_b01.lm3
+@@ -1,6 +1,7 @@
+ # Witness: two declarations of one name with different formal counts; a call with two values selects the two-formal one
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_b04.lm3
++++ b/selfbuild/tests/graph/declsel_b04.lm3
+@@ -1,6 +1,7 @@
+ # Witness: two formals under one modifier in a signature are two formals
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_b10direct.lm3
++++ b/selfbuild/tests/graph/declsel_b10direct.lm3
+@@ -1,8 +1,7 @@
+ # «"callable" это просто структура, чем она в данном случае отличается от другой структуры?» (LMX_blog/2026-11-16.md, #callable-is-structure; вопрос автора до ответа)
+ # «для функции — `fncall(A s\data s\return s\code)`» (docs/LMX_semantics.ru.md, #call-receivers)
+-# Проверяет b10direct: функция вызывается своими частями, fncall(Self\return; Self\code) -- 7.
+-# Witness: fncall(Self\return; Self\code) calls the function Self through its own parts, its return and its code: the value is 7.
+-# Norm: the book #call-receivers, #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76; fable R101.
++# Migration (K4, coder 4 Dec 2026): fncall is removed (removed-builtins :1308-1310); the call goes through
++# the call receiver: call(@(Self\code)) with parent(Self\code) = Self (the migration note :1310, C14 :1634).
+ (
+     Observed:
+         int: seen 0
+@@ -11,6 +10,6 @@
+     return: 7
+ sub: main ()
+     @: shared node[0]
+-    shared\Observed\seen := fncall(Self\return, Self\code)
++    shared\Observed\seen := call(@(Self\code))
+ main()
+ 
+
+--- a/selfbuild/tests/graph/declsel_b11.lm3
++++ b/selfbuild/tests/graph/declsel_b11.lm3
+@@ -1,6 +1,7 @@
+ # Witness: a required formal separates the two declarations: a call with one value selects the one without a required formal (R82)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_b12.lm3
++++ b/selfbuild/tests/graph/declsel_b12.lm3
+@@ -1,6 +1,7 @@
+ # Witness: the same declarations; a call with two values selects the one with the required formal (R82)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_g01.lm3
++++ b/selfbuild/tests/graph/declsel_g01.lm3
+@@ -3,6 +3,7 @@
+ # to `@: a` -- and E -- the one unnamed field, the group (int: p 1; int: q 2), to `@: a` by position -- both fit
+ # the one declaration: ambiguity 3 (book #selection-examples, the row «W и E подходят одному объявлению»); nothing runs, seen 0.
+ # Red before this pin too. Derived before the run (opus, step 21.5; fable 2026-11-21).
++# Migration (K4, coder 4 Dec 2026): the answer is success by book :1599; the old refusal expectation held the removed W/E reading; the print is regenerated on the candidate.
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_g02.lm3
++++ b/selfbuild/tests/graph/declsel_g02.lm3
+@@ -4,6 +4,7 @@
+ # Witness: two unnamed Structure fields; g(S) admits g(@: a) as written, the opened fields would resolve g(a, required b): ambiguity (R89)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_g03.lm3
++++ b/selfbuild/tests/graph/declsel_g03.lm3
+@@ -4,6 +4,7 @@
+ # Witness: three unnamed Structure fields; the attempt to open finds no signature of three, so g(S) takes S as it is, length is 3 (R89)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_t02b.lm3
++++ b/selfbuild/tests/graph/declsel_t02b.lm3
+@@ -4,6 +4,7 @@
+ # Witness: the same case with an int formal; a Structure given to an int formal must be refused
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_t03.lm3
++++ b/selfbuild/tests/graph/declsel_t03.lm3
+@@ -4,6 +4,7 @@
+ # Witness: one declaration with two formals; the Structure argument is passed whole and does not fit the first formal, while its fields do
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_t11.lm3
++++ b/selfbuild/tests/graph/declsel_t11.lm3
+@@ -4,6 +4,7 @@
+ # Witness: two declarations, f(a; required b) and f(a; required b; required c); a Structure with two fields selects the first (R82)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/declsel_t12.lm3
++++ b/selfbuild/tests/graph/declsel_t12.lm3
+@@ -4,6 +4,7 @@
+ # Witness: the same declarations; a Structure with three fields selects the second (R82)
+ # Norm: the book #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76.
+ # Slice «selection of the declaration by the call» (plan #two-kinds-of-receivers-plan).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/fn_named_supply.lm3
++++ b/selfbuild/tests/graph/fn_named_supply.lm3
+@@ -2,6 +2,7 @@
+ # whole descriptor DATA. Written groups keep all their fields. Both forms preserve the previous numeric oracles,
+ # defaults, own-data updates and string names ("t\x33" names t3).
+ # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: r1 0
+
+--- a/selfbuild/tests/graph/k1_data_producer.lm3
++++ b/selfbuild/tests/graph/k1_data_producer.lm3
+@@ -5,6 +5,7 @@
+ # - `fn: unread merge(prepared; (int: tick bump()))` has a computed part and a written name that the code never reads: it is applied zero times, so
+ #   bump() is never evaluated (n 0) and the run answers 0. Applied at entry it would evaluate bump() once and be refused (answer 5, n 1).
+ # The expectations come from the norm; the shape of the unread producer was checked in the code of main (the apply evaluates bump() once, answer 5).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: r1 0
+
+--- a/selfbuild/tests/graph/named_arguments.lm3
++++ b/selfbuild/tests/graph/named_arguments.lm3
+@@ -1,5 +1,6 @@
+ # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+ # HG2-A: the short header `Point: p` of take is the pointer formal `@: p Point` (haiku's rule, groups ARGS). Observation: the pinned values are written explicitly in sub: observe (#flush-receiver-contract; the book's #call-frame-20261115).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: named_literal 0
+
+--- a/selfbuild/tests/graph/nested_expressions.lm3
++++ b/selfbuild/tests/graph/nested_expressions.lm3
+@@ -1,5 +1,6 @@
+ # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+ # HG2-A: the short headers `Point: p` and `Flat: value` are pointer formals `@: p Point`, `@: value Flat` (haiku's rule, groups ARGS). Observation: the pinned values are written explicitly in sub: observe (#flush-receiver-contract; the book's #call-frame-20261115).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: arithmetic 0
+
+--- a/selfbuild/tests/graph/node_structure_given.lm3
++++ b/selfbuild/tests/graph/node_structure_given.lm3
+@@ -1,4 +1,5 @@
+ # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/own_publication.lm3
++++ b/selfbuild/tests/graph/own_publication.lm3
+@@ -1,4 +1,5 @@
+ # HG2-A (group B; values by the norm): `x := 2` is the local of the call (#call-frame-20261115: no write-back), so work\data\x stays 1 after each call: published 1 (pinned 2), and the second call pairs 2 with 1: second 21 (pinned 22). first stays 21. Observation: the root values are written explicitly in sub: observe (#flush-receiver-contract; #call-frame-20261115).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: first 0
+
+--- a/selfbuild/tests/graph/reference_number_refused.lm3
++++ b/selfbuild/tests/graph/reference_number_refused.lm3
+@@ -1,4 +1,5 @@
+ # A numeric receiving context refuses merge before its operands have effects.
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ int: calls 0
+ fn: tap () int ()
+     node\calls := node\calls + 1
+
+--- a/selfbuild/tests/graph/select_form_before_effect.lm3
++++ b/selfbuild/tests/graph/select_form_before_effect.lm3
+@@ -1,5 +1,6 @@
+ # #callable-observations C11: a supply impossible by names contains an actual with an effect: the form check refuses before
+ # that effect (book #declaration-selection).
++# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/select_opened_one.lm3
++++ b/selfbuild/tests/graph/select_opened_one.lm3
+@@ -1,4 +1,5 @@
+ # book #selection-examples: h(int x), Arg holds int: x 9, the whole Arg does not fit: E with one field, h gets 9 (book #declaration-selection).
++# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/select_opened_two.lm3
++++ b/selfbuild/tests/graph/select_opened_two.lm3
+@@ -1,4 +1,5 @@
+ # book #selection-examples: the fields of S fit two inputs, the whole S does not: E with the selected field map (book #declaration-selection).
++# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/select_required_hidden.lm3
++++ b/selfbuild/tests/graph/select_required_hidden.lm3
+@@ -1,5 +1,6 @@
+ # book #selection-examples: f(int a) and f(int a; required int b), the caller has b: f(5) selects the first; the hidden b does
+ # not rescue the second (the book, #required-receiver).
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/select_sub_two_decls.lm3
++++ b/selfbuild/tests/graph/select_sub_two_decls.lm3
+@@ -1,5 +1,6 @@
+ # The sole actual calls a sub (no result): its description gives no value -- the answer of the actual, 5, for
+ # every pair, before anything runs (two declarations: an int description would be ambiguous). Killer of mS10.
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ (
+     Observed:
+         int: seen 0
+
+--- a/selfbuild/tests/graph/struct_root_declares.lm3
++++ b/selfbuild/tests/graph/struct_root_declares.lm3
+@@ -1,6 +1,7 @@
+ # At the root `S(1; 2)` is a call by the ordinary CODE contract (the book #root-entry: R0 has no data that would
+ # declare S); no S is declared, so the call refuses as the call of an unknown name, answer 3, before the
+ # following write.
++# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+ int: reached 0
+ reached := 1
+ S(1, 2)
+
+--- a/selfbuild/tests/graph/whole_empty.lm3
++++ b/selfbuild/tests/graph/whole_empty.lm3
+@@ -1,4 +1,5 @@
+ # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
++# Migration (K4, coder 4 Dec 2026): a call cannot substitute another DATA (book :628, :1206, :1587); zero(zero\data) refuses 5, defaults(zero\data) refuses 4 (probes we_z1, we_d1); the DATA substitution is removed (removed-builtins :1308-1310).
+ (
+     Observed:
+         int: z0 0

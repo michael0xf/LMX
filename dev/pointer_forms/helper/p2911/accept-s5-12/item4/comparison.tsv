@@ -1,0 +1,21 @@
+# By-name comparison of the linux-s5-12 controls against the accepted ninth set (Request CODER-HELPER-CORPUS-MIGRATION-20261204-13, helper, 5 Dec 2026).
+# Linux s5-12: the eight sets through run_all_posix.sh's twin (run_all_s512.sh) with the s5-12 Graph
+# (sha256 329a36cc4fd9367aed4721bd59872ce99e36253e3e0f81f3d9e253fffd7bb46e), DIRECT calls, no sandbox slot, no
+# machine.lock.d; receipts in runs/. compiled_return: the original check_compiled_return_contract.py on the
+# linux-s5-12 stage, direct (stage gcc). The ninth-set reference: helper/p2911/controls-posix/runs/ (4 Dec).
+# declaration: the whole 238-row declaration.out is line-for-line identical to the ninth set's (0 diffs),
+#   so the 41 reds carry the same names and the same observed answers.
+# scope/sources/chain/preflight/syscheck/admission/emit: the per-row lines of the .out files are identical; the
+#   only differing lines are the summary's graph sha256 and the receipts path.
+# compiled_return: the .out is byte-identical to the ninth set's (0 diffs).
+| set | s5-12 total/green | ninth set total/green | differences by name |
+| --- | --- | --- | --- |
+| declaration | 197/238 | 197/238 | none |
+| scope | 85/85 | 85/85 | none |
+| sources | 52/52 | 52/52 | none |
+| chain | 20/20 | 20/20 | none |
+| preflight | 40/40 | 40/40 | none |
+| syscheck | 69/69 | 69/69 | none |
+| admission | 64/64 | 64/64 | none |
+| emit | 6/6 | 6/6 | none |
+| compiled_return | 22/22 | 22/22 | none |

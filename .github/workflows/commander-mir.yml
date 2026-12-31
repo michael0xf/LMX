@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'tools/embedded/mir/**'
+      - 'tools/embedded/commander_x11.py'
       - '.github/workflows/commander-mir.yml'
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends cmake pkg-config fonts-dejavu-core \
             libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
-            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev
+            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev xauth xvfb xdotool
       - name: Build c2m and drive Commander
         env:
           MODE: ${{ matrix.mode }}
@@ -36,6 +37,11 @@ jobs:
           set -euo pipefail
           bash tools/embedded/mir/commander.sh "$RUNNER_TEMP/dist" "$MODE"
           tar czf "$RUNNER_TEMP/LMX-MIR-$MODE.tar.gz" -C "$RUNNER_TEMP/dist" LMX-MIR
+      - name: Drive the packaged SDL window on X11
+        if: matrix.mode == 'graphics'
+        run: |
+          xvfb-run -a -s '-screen 0 1280x900x24' python3 -Bu tools/embedded/commander_x11.py \
+            "$RUNNER_TEMP/dist/LMX-MIR/window/lmx_commander"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: LMX-MIR-${{ matrix.mode }}-${{ github.sha }}

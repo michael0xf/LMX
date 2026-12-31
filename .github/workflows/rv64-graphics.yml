@@ -1,0 +1,54 @@
+name: RV64 Commander graphics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rv64-graphics.yml'
+      - 'tools/embedded/commander_x11.py'
+      - 'tools/embedded/rv64/graphics*'
+      - 'tools/embedded/rv64/prepare.sh'
+      - 'dev/k3-work/astra-web/port-checks/rv64-cc.sh'
+permissions:
+  contents: read
+
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NAME: LMX-Graphics-233-r17-linux-riscv64-musl
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install cross utilities and the test display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu xvfb xauth xdotool fonts-dejavu-core
+      - name: Build the SDL edition and exercise it under RV64 QEMU
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/gui"
+          bash tools/embedded/rv64/graphics.sh "$out"
+          cd "$out"
+          test -s LMX/licenses/LMX.txt
+          test ! -e LMX/lmx_commander.sqlite
+          cat > LMX/PACKAGE.LMX <<EOF
+          package:
+              name: "lmx-graphics"
+              version: "233-r17"
+              platform: "linux-riscv64-musl"
+              entry: "LMX/lmx"
+          EOF
+          mkdir dist
+          find LMX -type f | LC_ALL=C sort | zip -q -9 -X "dist/$NAME.zip" -@
+          cd dist
+          unzip -tqq "$NAME.zip"
+          sha256sum "$NAME.zip" | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ runner.temp }}/gui/dist/
+          if-no-files-found: error
+          compression-level: 0

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS']
+    paths: ['.github/workflows/embedded-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS', 'tools/embedded/test-compact/clients/**', 'tools/embedded/test-compact/stage.py']
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.gitattributes
+            /tools/embedded/test-compact/
             /html/downloads/*-abi1-r*/SHA256SUMS
       - name: Verify and expand the release
         id: release
@@ -33,81 +34,86 @@ jobs:
           $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($entries -cnotcontains "$hash  $file") { throw 'Checksum mismatch' }
           Expand-Archive $file .
-          "LMX_LIBRARY=$PWD\LMX-Embedded\lmx.dll" >> $env:GITHUB_ENV
-          "$PWD\LMX-Embedded" >> $env:GITHUB_PATH
-          python -B LMX-Embedded/bindings/check_abi.py
+          python -B tools/embedded/test-compact/stage.py LMX-Embedded SDK
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot stage Compact client checks' }
+          "LMX_LIBRARY=$PWD\SDK\lmx.dll" >> $env:GITHUB_ENV
+          "$PWD\SDK" >> $env:GITHUB_PATH
+          python -B SDK/bindings/check_abi.py
       - name: C and Python
-        working-directory: LMX-Embedded
+        working-directory: SDK
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           gcc -std=c99 example.c liblmx.dll.a -o sample.exe
+          gcc -std=c99 pages.c liblmx.dll.a -o pages.exe
+          .\pages.exe
+          python -B pages.py
           $c = .\sample.exe
           $py = python -I -S -B example.py $env:LMX_LIBRARY
           if (!$c -or (Compare-Object $c $py)) { throw 'Different output' }
           $c
       - name: C++
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded
+        working-directory: SDK
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          g++ -std=c++11 -I. bindings/cpp/check.cpp liblmx.dll.a -o cpp.exe
+          g++ -std=c++11 -I. cpp.cpp liblmx.dll.a -o cpp.exe
           .\cpp.exe
       - name: .NET and PowerShell
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/dotnet
+        working-directory: SDK/bindings/dotnet
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           foreach ($project in 'CSharp','VisualBasic') {
             dotnet build $project -p:NuGetAudit=false
-            dotnet run --project $project --no-build -- 7200000
+            dotnet run --project $project --no-build
           }
-          pwsh -NoProfile -File ./Example.ps1 7200000
+          pwsh -NoProfile -File ./Pages.ps1
       - name: Java
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/jvm
+        working-directory: SDK/bindings/jvm
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           Invoke-WebRequest https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar -OutFile jna.jar
           if ((Get-FileHash jna.jar).Hash -ne 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0') { throw 'Unexpected JNA' }
-          javac -encoding UTF-8 -cp jna.jar -d . (Get-ChildItem src/lmx/*.java).FullName Example.java
-          java -cp ".;jna.jar" Example 7200000
+          javac -encoding UTF-8 -cp jna.jar -d . (Get-ChildItem src/lmx/*.java).FullName Pages.java
+          java -cp ".;jna.jar" Pages
       - name: Go
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/go
+        working-directory: SDK/bindings/go
         run: |
           $sdk = (Resolve-Path ../..).Path.Replace('\','/')
           $env:CGO_ENABLED = '1'
           $env:CGO_CFLAGS = "-I$sdk"
           $env:CGO_LDFLAGS = "-L$sdk"
-          go test -v -count=1 .
+          go run ./pages
       - name: JavaScript and TypeScript
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/node
+        working-directory: SDK/bindings/node
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           npm.cmd install --ignore-scripts --no-audit --no-fund
-          node test.js
-          .\node_modules\.bin\tsc.cmd --strict --target es2022 --module node16 --types node --outDir compiled test.ts
+          node pages.js
+          .\node_modules\.bin\tsc.cmd --strict --target es2022 --module node16 --types node --outDir compiled pages.ts
           Copy-Item abi.js,index.js compiled
-          node compiled/test.js
+          node compiled/pages.js
       - name: Ruby
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/ruby
-        run: ruby test.rb
+        working-directory: SDK/bindings/ruby
+        run: ruby pages.rb
       - name: PHP
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/php
+        working-directory: SDK/bindings/php
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $phpDir = Split-Path (php -n -r 'echo PHP_BINARY;')
-          php -n -d "extension_dir=$phpDir\ext" -d extension=ffi -d ffi.enable=true test.php
+          php -n -d "extension_dir=$phpDir\ext" -d extension=ffi -d ffi.enable=true pages.php
       - name: Julia
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/julia
-        run: julia --startup-file=no test.jl
+        working-directory: SDK/bindings/julia
+        run: julia --startup-file=no pages.jl
       - name: Kotlin
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/jvm
+        working-directory: SDK/bindings/jvm
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           # Compile the Java adapter independently of the Java example above.
@@ -117,23 +123,24 @@ jobs:
           javac -encoding UTF-8 -cp kotlin-jna.jar -d classes (Get-ChildItem src/lmx/*.java).FullName
           # kotlinc.bat splits the semicolon in a Windows classpath. Pass it
           # inside Kotlin's argument file instead of through cmd.exe.
-          @('Example.kt','-cp','classes;kotlin-jna.jar','-include-runtime','-d','example.jar') |
+          @('Pages.kt','-cp','classes;kotlin-jna.jar','-include-runtime','-d','example.jar') |
             Set-Content -Encoding ascii kotlin.args
           kotlinc '@kotlin.args'
-          java -cp 'example.jar;classes;kotlin-jna.jar' ExampleKt 7200000
+          java -cp 'example.jar;classes;kotlin-jna.jar' PagesKt
       - name: Rust
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/rust
+        working-directory: SDK/bindings/rust
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           # The SDK ships a MinGW import library. Use the matching Rust target.
           $sdk = (Resolve-Path ../..).Path
           rustup target add x86_64-pc-windows-gnu
-          rustc --target x86_64-pc-windows-gnu -C linker=gcc.exe --edition 2021 --test -L "native=$sdk" src/lib.rs -o check.exe
+          rustc --target x86_64-pc-windows-gnu --edition 2021 --crate-type rlib --crate-name lmx src/lib.rs -o libhost.rlib
+          rustc --target x86_64-pc-windows-gnu -C linker=gcc.exe --edition 2021 --extern lmx=libhost.rlib -L "native=$sdk" -l lmx ../../pages.rs -o check.exe
           .\check.exe
       - name: Zig
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/zig
+        working-directory: SDK/bindings/zig
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $sdk = (Resolve-Path ../..).Path
@@ -141,10 +148,10 @@ jobs:
           Invoke-WebRequest "https://ziglang.org/download/0.15.2/$zig.zip" -OutFile zig.zip
           if ((Get-FileHash zig.zip).Hash -ne '3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c') { throw 'Unexpected Zig SDK' }
           tar.exe -xf zig.zip -C $env:RUNNER_TEMP
-          & "$env:RUNNER_TEMP\$zig\zig.exe" test check.zig -target x86_64-windows-gnu -lc -I "$sdk" "$sdk\liblmx.dll.a"
+          & "$env:RUNNER_TEMP\$zig\zig.exe" test pages.zig -target x86_64-windows-gnu -lc -I "$sdk" "$sdk\liblmx.dll.a"
       - name: Dart Native
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/dart
+        working-directory: SDK/bindings/dart
         env:
           DART_SUPPRESS_ANALYTICS: 'true'
         run: |
@@ -160,10 +167,10 @@ jobs:
           "dependency_overrides:`n  ffi:`n    path: '$ffi'" | Set-Content pubspec_overrides.yaml
           & $dart pub get --offline
           & $dart analyze
-          & $dart run example/check.dart $env:LMX_LIBRARY
+          & $dart run example/pages.dart $env:LMX_LIBRARY
       - name: LuaJIT
         if: ${{ !cancelled() && steps.release.outcome == 'success' }}
-        working-directory: LMX-Embedded/bindings/luajit
+        working-directory: SDK/bindings/luajit
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $rev = 'b82d612fe6d4d9901e63cb9fb9d7ddd201b03180'
@@ -180,4 +187,4 @@ jobs:
           } finally {
             Pop-Location
           }
-          & "$src\luajit.exe" test.lua
+          & "$src\luajit.exe" pages.lua

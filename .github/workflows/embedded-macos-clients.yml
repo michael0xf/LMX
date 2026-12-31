@@ -3,7 +3,7 @@ name: Published macOS Embedded clients
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/embedded-macos-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS']
+    paths: ['.github/workflows/embedded-macos-clients.yml', 'html/downloads/*-abi1-r*/SHA256SUMS', 'tools/embedded/test-compact/clients/**', 'tools/embedded/test-compact/stage.py']
 
 permissions:
   contents: read
@@ -32,6 +32,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.gitattributes
+            /tools/embedded/test-compact/
             /html/downloads/*-abi1-r*/SHA256SUMS
       - name: Verify published ZIP and native architecture
         id: sdk
@@ -46,7 +47,8 @@ jobs:
           curl -fLsS --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$zip" -o "$zip"
           shasum -a 256 -c selected.sha256
           unzip -q "$zip"
-          cd LMX-Embedded
+          python3 -B tools/embedded/test-compact/stage.py LMX-Embedded SDK
+          cd SDK
           test "$(lipo -archs liblmx.dylib)" = "$ARCH"
           test "$(lipo -archs check)" = "$ARCH"
           python3 -B bindings/check_abi.py
@@ -61,6 +63,8 @@ jobs:
         run: |
           cd "$SDK"
           ./check
+          cc -std=c99 pages.c -L. -llmx -o pages-c
+          ./pages-c
           cc -std=c99 example.c -L. -llmx -o test-c
           ./test-c > test-c.out
           test "$(cat test-c.out)" = 'count: 1'
@@ -69,13 +73,14 @@ jobs:
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK"
-          c++ -std=c++11 -I. bindings/cpp/check.cpp -L. -llmx -o test-cpp
+          c++ -std=c++11 -I. cpp.cpp -L. -llmx -o test-cpp
           ./test-cpp
 
       - name: Python
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK"
+          python3 -B pages.py
           python3 -B example.py "$LMX_LIBRARY" > test-python.out
           test "$(cat test-python.out)" = 'count: 1'
           python3 -B -c 'import lmx
@@ -87,14 +92,15 @@ jobs:
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/swift"
-          swiftc -I . -Xcc "-I$SDK" -L "$SDK" -llmx LMX.swift main.swift -o "$SDK/test-swift"
+          swiftc -I . -Xcc "-I$SDK" -L "$SDK" -llmx LMX.swift standalone/main.swift -o "$SDK/test-swift"
           "$SDK/test-swift"
 
       - name: Rust
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK"
-          rustc --edition 2021 --test -L "native=$SDK" bindings/rust/src/lib.rs -o test-rust
+          rustc --edition 2021 --crate-type rlib --crate-name lmx bindings/rust/src/lib.rs -o libhost.rlib
+          rustc --edition 2021 --extern lmx=libhost.rlib pages.rs -L "native=$SDK" -l lmx -o test-rust
           ./test-rust
 
       - name: Go toolchain
@@ -108,8 +114,8 @@ jobs:
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/go"
-          CGO_ENABLED=1 CGO_CFLAGS="-I$SDK" CGO_LDFLAGS="-L$SDK" go test -c -o "$SDK/test-go" .
-          "$SDK/test-go" -test.v
+          CGO_ENABLED=1 CGO_CFLAGS="-I$SDK" CGO_LDFLAGS="-L$SDK" go build -o "$SDK/test-go" ./pages
+          "$SDK/test-go"
 
       - name: Ruby
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -118,7 +124,7 @@ jobs:
             brew install ruby@3.3
             export PATH="$(brew --prefix ruby@3.3)/bin:$PATH"
           fi
-          ruby "$SDK/bindings/ruby/test.rb"
+          ruby "$SDK/bindings/ruby/pages.rb"
 
       - name: Node dependencies
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -128,15 +134,15 @@ jobs:
 
       - name: JavaScript
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
-        run: node "$SDK/bindings/node/test.js"
+        run: node "$SDK/bindings/node/pages.js"
 
       - name: TypeScript
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/node"
-          node_modules/.bin/tsc --strict --target es2022 --module node16 --types node --outDir dist test.ts
+          node_modules/.bin/tsc --strict --target es2022 --module node16 --types node --outDir dist pages.ts
           cp index.js abi.js dist/
-          node dist/test.js
+          node dist/pages.js
 
       - name: Java
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -144,16 +150,16 @@ jobs:
           cd "$SDK/bindings/jvm"
           curl -fLsS --retry 3 https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar -o jna.jar
           echo 'b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0  jna.jar' | shasum -a 256 -c -
-          javac -encoding UTF-8 -cp jna.jar -d classes src/lmx/*.java Example.java
-          java -cp classes:jna.jar Example 7200000
+          javac -encoding UTF-8 -cp jna.jar -d classes src/lmx/*.java Pages.java
+          java -cp classes:jna.jar Pages
 
       - name: Kotlin
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/jvm"
           command -v kotlinc || brew install kotlin
-          kotlinc Example.kt -cp classes:jna.jar -d example.jar
-          kotlin -cp classes:jna.jar:example.jar ExampleKt 7200000
+          kotlinc Pages.kt -cp classes:jna.jar -d example.jar
+          kotlin -cp classes:jna.jar:example.jar PagesKt
 
       - name: .NET 8 SDK
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -165,27 +171,27 @@ jobs:
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/dotnet"
-          dotnet run --project CSharp -p:NuGetAudit=false -- 7200000
+          dotnet run --project CSharp -p:NuGetAudit=false
 
       - name: Visual Basic .NET
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/dotnet"
-          dotnet run --project VisualBasic -p:NuGetAudit=false -- 7200000
+          dotnet run --project VisualBasic -p:NuGetAudit=false
 
       - name: PowerShell
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           cd "$SDK/bindings/dotnet"
           dotnet build Lmx -p:NuGetAudit=false
-          pwsh -NoProfile -File ./Example.ps1 7200000
+          pwsh -NoProfile -File ./Pages.ps1
 
       - name: LuaJIT
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           command -v luajit || brew install luajit
           cd "$SDK/bindings/luajit"
-          luajit test.lua
+          luajit pages.lua
 
       - name: Zig
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -198,7 +204,7 @@ jobs:
           export SDKROOT
           test -f "$SDKROOT/usr/lib/libSystem.tbd"
           # Zig prefixes -L paths with --sysroot. Pass the external SDK dylib by filename.
-          "$RUNNER_TEMP/zig/ziglang/zig" test check.zig -target "$cpu-macos.11.0" -fllvm \
+          "$RUNNER_TEMP/zig/ziglang/zig" test pages.zig -target "$cpu-macos.11.0" -fllvm \
             --sysroot "$SDKROOT" -L /usr/lib -lc -lSystem -I "$SDK" "$LMX_LIBRARY" \
             --test-no-exec -femit-bin="$SDK/test-zig"
           "$SDK/test-zig"
@@ -207,14 +213,18 @@ jobs:
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         run: |
           command -v php || brew install php
-          php -d ffi.enable=true "$SDK/bindings/php/test.php"
+          php -d ffi.enable=true "$SDK/bindings/php/pages.php"
 
       - name: Dart SDK
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
         uses: dart-lang/setup-dart@v1
       - name: Dart
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
-        run: sh "$SDK/bindings/dart/check.sh" "$SDK"
+        run: |
+          cd "$SDK/bindings/dart"
+          dart pub get
+          dart analyze
+          dart run example/pages.dart "$LMX_LIBRARY"
 
       - name: Julia runtime
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
@@ -223,4 +233,4 @@ jobs:
           version: '1.10'
       - name: Julia
         if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
-        run: julia --startup-file=no "$SDK/bindings/julia/test.jl"
+        run: julia --startup-file=no "$SDK/bindings/julia/pages.jl"

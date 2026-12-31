@@ -132,7 +132,7 @@ In the extracted kit, open the folder containing `lmx.h`. The file `bindings/fil
 | Linux RISC-V 64 with musl | 15 languages, including Fortran. Julia, LuaJIT, Free Pascal, C#, Visual Basic .NET and PowerShell are excluded. Build your client for RV64GC with the LP64D ABI. The JVM needs JNA for musl. |
 | MIR and WASI · Preview | The `abi/liblmx.so` library is for host applications running on Linux x86-64 with glibc. The MIR panels and `lmx.wasm` run independently of this library. |
 
-JavaScript and TypeScript use Node.js with Koffi, Java and Kotlin use the JVM with JNA, and C#, Visual Basic and PowerShell use .NET 8. Dart needs native FFI and Go needs cgo. Try the [C](c-api/example.c) or [Python](c-api/example.py) counter with Compact. Examples using `lmx_message` require an application with a message handler.
+JavaScript and TypeScript use Node.js with Koffi, Java and Kotlin use the JVM with JNA, and C#, Visual Basic and PowerShell use .NET 8. Dart needs native FFI and Go needs cgo. Try the [C](c-api/example.c) or [Python](c-api/example.py) counter with Compact. [Standalone Compact examples](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) show how to update a document field and check for `LMX_UNAVAILABLE` when calling `tools/list` without an application handler. To receive a list of methods through `lmx_message`, supply an application handler.
 
 Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adapters. Five were tested on NT 4.0 SP6a and all 19 in 32-bit processes on Windows 11. Free Pascal on NT 4.0 requires a compatible RTL. See `pascal/README.md`.
 

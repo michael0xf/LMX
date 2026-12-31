@@ -1,0 +1,21 @@
+import { strict as assert } from 'node:assert';
+import { Context, LmxError } from './index';
+
+const request = `message:
+    id: "compact"
+    limit: 7200000
+    expression:
+        invoke:
+            method: "tools/list"
+`;
+const c = new Context();
+try {
+    const doc = c.read('pages: 41\n');
+    doc.putLong('pages', BigInt(doc.get('pages').asLong()) + 1n);
+    const result = doc.dumps().trim();
+    assert.equal(result, 'pages: 42');
+    assert.throws(() => c.messageText(request), (e: unknown) => e instanceof LmxError && e.code === 12);
+    console.log(result);
+} finally {
+    c.close();
+}

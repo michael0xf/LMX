@@ -33,3 +33,22 @@ zig go rust java kotlin csharp vb powershell dart swift
 - Для .NET нужен SDK 8, для PowerShell также нужен `pwsh` 7.4 или новее.
 - Для Go нужен cgo. В PHP включите расширение FFI. Имена команд интерпретаторов
   можно задать через `PHP` и `RUBY`.
+
+## Самостоятельные клиенты Compact для Windows x64 и macOS
+
+В [clients](clients/) собраны примеры работы с библиотекой без запущенного приложения.
+Каждый клиент меняет значение `pages` с 41 на 42. Затем он проверяет, что
+вызов `tools/list` без обработчика приложения возвращает `LMX_UNAVAILABLE`
+(код 12). Примеры в `bindings`, которые ожидают список методов в ответе,
+предназначены для библиотеки с обработчиком сообщений.
+
+Для запуска из корня репозитория создайте копию SDK в новом каталоге.
+
+```sh
+python3 -B tools/embedded/test-compact/stage.py /path/to/LMX-Embedded SDK
+```
+
+В Windows можно использовать `python` вместо `python3`. Исходный SDK останется
+без изменений. Команды сборки и запуска для каждого языка приведены в заданиях
+[Windows](../../../.github/workflows/embedded-clients.yml) и
+[macOS](../../../.github/workflows/embedded-macos-clients.yml).

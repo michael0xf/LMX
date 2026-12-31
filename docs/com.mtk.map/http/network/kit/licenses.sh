@@ -13,12 +13,14 @@ esac
 root=$(cd "$(dirname "$0")/../../../../.." && pwd -P)
 kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
+window=$kit/window
+if [ -f "$kit/lmx-gui" ]; then window=$kit; fi
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
 if [ "${LMX_KIT_TARGET:-}" != dos ] && [ "${LMX_KIT_TARGET:-}" != portable ]; then
     cp "$root/third_party/sljit/LICENSE" "$dest/sljit.txt"
 fi
-if [ -d "$kit/window" ]; then
+if [ -d "$window" ]; then
     cp "$root/docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt" "$dest/GLYPHS-LICENSE.txt"
 fi
 if [ "$target" = win ]; then
@@ -27,7 +29,7 @@ fi
 if [ "$target" = linux ] && { [ "${LMX_KIT_TARGET:-}" = static ] || [ "${LMX_KIT_TARGET:-}" = linux ]; }; then
     musl_notice=${MUSL_COPYRIGHT:-"$root/docs/com.mtk.map/http/network/kit/portability/musl-COPYRIGHT.txt"}
     cp "$musl_notice" "$dest/musl.txt"
-    if [ -d "$kit/window" ] && [ -n "${SDL_RUNTIME:-}" ] && [ -d "$SDL_RUNTIME/licenses" ]; then
+    if [ -d "$window" ] && [ -n "${SDL_RUNTIME:-}" ] && [ -d "$SDL_RUNTIME/licenses" ]; then
         cp -R "$SDL_RUNTIME/licenses" "$dest/window"
     fi
 fi
@@ -98,7 +100,9 @@ db_licenses() {
     set --
     suffix=
     if [ "$target" = win ]; then suffix=.exe; fi
-    for app in "$kit/window/lmx-gui" "$kit/terminal/lmx$suffix" "$kit/window/lmx$suffix" "$kit/terminal/lmx_commander$suffix" "$kit/window/lmx_commander$suffix"; do
+    for app in "$window/lmx-gui" "$kit/terminal/lmx$suffix" "$window/lmx$suffix" \
+        "$kit/terminal/lmx_commander$suffix" "$window/lmx_commander$suffix" \
+        "$kit/terminal/liblmxlibraries.so" "$window/liblmxlibraries.so"; do
         if [ -f "$app" ]; then set -- "$@" "$app"; fi
     done
     [ "$#" -gt 0 ] || return 0
@@ -138,13 +142,13 @@ db_licenses
 
 # Use the notice in the actual miniaudio header. The terminal uses its
 # converter independently of the optional window's playback configuration.
-for edition in "$kit/terminal" "$kit/window"; do
+for edition in "$kit/terminal" "$window"; do
     if [ -d "$edition" ] && ! window_without_audio "$edition"; then
         notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
         break
     fi
 done
-if [ -d "$kit/window" ]; then
+if [ -d "$window" ]; then
     cp sdl3/LICENSE.txt "$dest/SDL3.txt"
     cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
     cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"

@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/rv64-graphics.yml'
       - 'tools/embedded/commander_x11.py'
+      - 'tools/embedded/check_runtime.py'
+      - 'docs/com.mtk.map/http/network/kit/window-musl.c'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/musl-runtime.tsv'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/musl_runtime.py'
       - 'tools/embedded/rv64/graphics*'
       - 'tools/embedded/rv64/prepare.sh'
       - 'dev/k3-work/astra-web/port-checks/rv64-cc.sh'
@@ -31,6 +35,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/gui"
           bash tools/embedded/rv64/graphics.sh "$out"
+          python3 -B tools/embedded/check_runtime.py rv64 "$out/LMX"
           cd "$out"
           test -s LMX/licenses/LMX.txt
           test ! -e LMX/lmx_commander.sqlite

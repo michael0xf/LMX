@@ -21,6 +21,15 @@ def prepare(source, vendor, native, inc):
         (inc / path.name).write_text(
             f"#ifndef {guard}\n#define {guard}\n{data}\n#endif\n", encoding="utf-8")
 
+    # The matching implementation is built once with the native audio editor.
+    replace(native / "port_apps.h", inc / "port_apps.h",
+            "#define MINIAUDIO_IMPLEMENTATION", "")
+
+    # Use miniaudio's C99 declarations. c2m advertises C11 but rejects
+    # _Alignas on structure fields. x86-64 uses natural alignment here.
+    replace(vendor / "miniaudio/miniaudio.h", inc / "miniaudio.h",
+            "(__STDC_VERSION__ >= 201112L)", "0")
+
     # Select SDL's portable C byte swaps instead of its GCC inline assembly.
     (inc / "SDL3").mkdir()
     replace(vendor / "sdl3/include/SDL3/SDL_endian.h", inc / "SDL3/SDL_endian.h",

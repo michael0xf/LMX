@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isMainThread, parentPort, receiveMessageOnPort, workerData } from 'node:worker_threads';
+import { screen } from './screen.mjs';
 import { System } from './wasi.mjs';
 
 const clean = text => text.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, '?');
@@ -10,7 +11,7 @@ const local = name => fs.readFileSync(new URL(name, import.meta.url));
 const label = e => clean(e.name) + (e.isDirectory() ? '/' : e.isSymbolicLink() ? '@' : '');
 const byName = (a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name);
 
-export async function run(roots, receive, display) {
+export async function run(roots, receive, display, mode) {
     const pages = roots.map(root => {
         const dir = fs.realpathSync(root);
         if (!fs.statSync(dir).isDirectory()) throw Error('Not a directory: ' + clean(root));
@@ -71,8 +72,10 @@ export async function run(roots, receive, display) {
         return 0;
     }
     function event(sidePtr, indexPtr) {
-        const {key, side = -1, index = -1, height} = receive();
-        if (height) rows = Math.min(200, Math.max(1, height));
+        let command = receive();
+        if (output && command.x !== undefined) command = output.click(command, panels, rows, viewer);
+        const {key, side = -1, index = -1, width, height} = command;
+        if (height) rows = output ? output.resize(width, height) : Math.min(200, Math.max(1, height));
         if (key === 18) return 18;
         if (pending) {
             if (key === 0) return 0;
@@ -119,23 +122,26 @@ export async function run(roots, receive, display) {
         end() {
             const view = viewer && {title: viewer.title, top: viewer.top,
                 lines: viewer.lines.slice(viewer.top, viewer.top + rows)};
-            display({active, panels: [...panels], rows, view, note});
+            const frame = {active, panels: [...panels], rows, view, note};
+            display(output ? output.draw(frame) : frame);
         },
         list: protect(list, -1), action: protect(action, 0), event: protect(event, 0)
     };
     const {instance} = await WebAssembly.instantiate(local('lmx.wasm'), {...system.imports, panels: device});
+    const output = mode && screen(instance.exports, mode === 'gui');
     return system.start(instance);
 }
 
 // WASI imports are synchronous. Only the worker running the module blocks.
 // A counter lets the parent queue more than one keystroke before a redraw.
 if (!isMainThread) {
-    const {roots, count} = workerData;
+    const {roots, count, mode} = workerData;
     function receive() {
         while (!Atomics.load(count, 0)) Atomics.wait(count, 0, 0);
         Atomics.sub(count, 0, 1);
         return receiveMessageOnPort(parentPort).message;
     }
-    process.exitCode = await run(roots, receive, frame => parentPort.postMessage(frame));
+    process.exitCode = await run(roots, receive, frame =>
+        parentPort.postMessage(frame, frame.pixels ? [frame.pixels.buffer] : []), mode);
     parentPort.close();
 }

@@ -63,11 +63,18 @@ def copy_apk(archive, dest, libraries):
             (dest / name).chmod(0o755)
 
 
-def main(work):
+def stage_runtime(work, cache, arch='x86_64', pins=None):
+    """Share package versions, SONAMEs and notices across Alpine architectures.
+
+    The main manifest pins x86_64 APKs. A second architecture supplies an
+    explicit subset of (repository, versioned filename) -> SHA-256 pins.
+    """
+    if pins is None and arch != 'x86_64':
+        raise ValueError(f'No APK pins for {arch}')
+    selected = dict(pins) if pins is not None else None
     runtime = work / 'runtime'
     notices = runtime / 'licenses'
     notices.mkdir(parents=True)
-    cache = Path(os.getenv('LMX_MUSL_CACHE') or work / 'cache')
     cache.mkdir(parents=True, exist_ok=True)
     packages, sources = [], {}
     for line in Path(__file__).with_name('musl-runtime.tsv').read_text().splitlines():
@@ -80,15 +87,24 @@ def main(work):
             sources[origin] = (url, digest, names.split())
         else:
             repo, name, version = fields[:3]
-            url = f'https://dl-cdn.alpinelinux.org/alpine/v3.24/{repo}/x86_64/{name}-{version}.apk'
+            filename = f'{name}-{version}.apk'
+            if selected is not None:
+                if (repo, filename) not in selected:
+                    continue
+                digest = selected.pop((repo, filename))
+            url = f'https://dl-cdn.alpinelinux.org/alpine/v3.24/{repo}/{arch}/{filename}'
             packages.append((kind, digest, url, fields))
+
+    if selected:
+        raise ValueError(f'No matching Alpine package in musl-runtime.tsv: {sorted(selected)}')
+    origins = sorted({fields[3] for kind, _, _, fields in packages if kind == 'apk'})
 
     def prepare(item):
         kind, digest, url, fields = item
         repo, name, version = fields[:3]
         archive = checked_file(url, digest, cache)
         if kind == 'build':
-            files = {'lib/ld-musl-x86_64.so.1': 'libc.so'} if name == 'musl' else {}
+            files = {f'lib/ld-musl-{arch}.so.1': 'libc.so'} if name == 'musl' else {}
             copy_apk(archive, work, files)
             return ''
         origin, revision, license_id, exports = fields[3:]
@@ -109,8 +125,9 @@ def main(work):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         records = list(pool.map(prepare, packages))
-        list(pool.map(notice, sources))
-    intro = ('Linux x86-64 graphical runtime\n\n'
+        list(pool.map(notice, origins))
+    label = {'x86_64': 'x86-64', 'riscv64': 'RISC-V 64'}.get(arch, arch)
+    intro = (f'Linux {label} graphical runtime\n\n'
              'The shared libraries below are distributed as built by Alpine Linux v3.24. '
              'The files in this directory contain the upstream license notices. Each entry '
              'lists the release archive and the corresponding Alpine build instructions, '
@@ -123,6 +140,10 @@ def main(work):
             'The additional license files in this directory cover the image codecs.\n')
     (notices / 'linux-runtime.txt').write_text(
         intro + '\n'.join(filter(None, records)) + '\n' + tail, encoding='utf-8')
+
+
+def main(work):
+    stage_runtime(work, Path(os.getenv('LMX_MUSL_CACHE') or work / 'cache'))
 
 
 if __name__ == '__main__':

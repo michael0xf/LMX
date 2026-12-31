@@ -1,3 +1,4 @@
+import {keys} from './screen.mjs';
 import {Worker} from 'node:worker_threads';
 import {createInterface, emitKeypressEvents} from 'node:readline';
 import {spawn} from 'node:child_process';
@@ -12,7 +13,9 @@ if (args.length > 2 || (!gui && (!process.stdin.isTTY || !process.stdout.isTTY))
     process.exit(2);
 }
 const count = new Int32Array(new SharedArrayBuffer(4));
-const worker = new Worker(new URL('device.mjs', import.meta.url), {workerData: {roots: [left, right], count}});
+const useX11 = gui && process.platform === 'linux' && process.env.DISPLAY && process.env.LMX_WASI_WINDOW !== 'tk';
+const native = useX11 && await (await import('./x11.mjs')).open(send);
+const worker = new Worker(new URL('device.mjs', import.meta.url), {workerData: {roots: [left, right], count, mode: gui ? 'gui' : 'tty'}});
 function send(command) {
     worker.postMessage(command);
     Atomics.add(count, 0, 1);
@@ -21,12 +24,7 @@ function send(command) {
 
 function terminal() {
     const input = process.stdin, output = process.stdout;
-    const keys = {up: 1, down: 2, pageup: 3, pagedown: 4, home: 5, end: 6, tab: 9,
-        return: 10, enter: 10, backspace: 11, r: 12, left: 13, right: 14, f2: 17,
-        q: 18, f10: 18, escape: 'esc', f3: 19, f5: 20, y: 'yes'};
-    const blue = '\x1b[0;37;44m', title = '\x1b[0;30;47m', focus = '\x1b[0;30;46m';
-    const fit = (text, size) => Array.from(text).slice(0, size).join('').padEnd(size);
-    const resize = () => send({key: 0, height: Math.max(1, output.rows - 3)});
+    const resize = () => send({key: 0, width: output.columns, height: output.rows});
     const oldRaw = input.isRaw;
     input.setRawMode(true);
     emitKeypressEvents(input);
@@ -38,32 +36,7 @@ function terminal() {
     output.on('resize', resize);
     output.write('\x1b[?1049h\x1b[?25l\x1b[?7l');
     resize();
-    worker.on('message', ({active, panels, rows, note, view}) => {
-        const col = Math.max(1, Math.floor(output.columns / 4)), width = col * 4;
-        const lines = [];
-        if (view) {
-            lines.push(title + fit(view.title, width));
-            for (let n = 0; n < rows; n++) lines.push(blue + fit(view.lines[n] || '', width));
-            lines.push(title + fit('Line ' + (view.top + 1), width), focus + fit('Esc Close', width));
-        } else {
-            lines.push(panels.map((p, side) =>
-                (active === side ? focus : title) + fit(' ' + p.dir, col * 2)).join(''));
-            for (let n = 0; n < rows; n++) {
-                let line = '';
-                for (const [side, p] of panels.entries()) {
-                    for (const i of [n, n + rows]) {
-                        const selected = active === side && p.focus === p.top + i;
-                        line += (selected ? focus : blue) + fit((i === n ? '│' : '┊') + (p.visible[i] || ''), col);
-                    }
-                }
-                lines.push(line);
-            }
-            lines.push(title + fit(note || panels.map(p =>
-                ' ' + (p.focus + 1) + '/' + p.count + ' ' + (p.visible[p.focus - p.top] || '')).join('    '), width));
-            lines.push(focus + fit(' Tab Panel  Enter Open  F2 Root  F3 View  F5 Copy  R Refresh  Esc Quit', width));
-        }
-        output.write('\x1b[H' + lines.slice(0, output.rows).map(line => line + '\x1b[0m\x1b[K').join('\r\n'));
-    });
+    worker.on('message', ({ansi}) => output.write(ansi));
     return () => {
         input.pause();
         input.setRawMode(oldRaw);
@@ -73,6 +46,11 @@ function terminal() {
 }
 
 function window() {
+    if (native) {
+        worker.on('message', native.draw);
+        native.start();
+        return native.close;
+    }
     const file = fileURLToPath(new URL('window.py', import.meta.url));
     const child = spawn(process.env.PYTHON || 'python3', ['-u', file], {stdio: ['pipe', 'pipe', 'inherit']});
     child.on('error', error => { console.error(error.message); process.exitCode = 1; });
@@ -81,9 +59,17 @@ function window() {
         send({key: 18});
     });
     child.stdin.on('error', error => { if (error.code !== 'EPIPE') throw error; });
-    createInterface({input: child.stdout}).on('line', line => send(JSON.parse(line)));
+    createInterface({input: child.stdout}).on('line', line => {
+        const event = JSON.parse(line);
+        if (event.name === undefined) return send(event);
+        const key = keys[{prior: 'pageup', next: 'pagedown'}[event.name] || event.name];
+        if (key !== undefined) send({key});
+    });
     worker.on('message', frame => {
-        if (child.stdin.writable) child.stdin.write(JSON.stringify(frame) + '\n');
+        if (child.stdin.writable) {
+            frame.pixels = Buffer.from(frame.pixels.buffer).toString('base64');
+            child.stdin.write(JSON.stringify(frame) + '\n');
+        }
     });
     return () => child.stdin.end();
 }

@@ -49,6 +49,27 @@ try {
     assert.equal(frames[20].panels[0].dir, fs.realpathSync(left));
     assert.equal(frames[21].panels[0].dir, fs.realpathSync(left));
     assert.match(frames[23].note, /regular file/);
+    // Exercise the compiled renderer directly without a font server or a GUI.
+    fs.writeFileSync(copied, 'ПР界a\n' + 'a'.repeat(7) + '界\nе\u0301X');
+    const gui = [], events = [{key: 0, width: 880, height: 550}, {key: 16, x: 30, y: 33}, {key: 18}];
+    await run([right, left], () => events.shift() || {key: 18}, f => gui.push(f), 'gui');
+    assert.equal(gui[2].title, 'LMX Commander | ' + name);
+    const {width, height, pixels} = gui[2];
+    assert.equal(width, 880);
+    assert.equal(height, 550);
+    assert.equal(pixels.length, width * height * 4);
+    const glyph = col => Array.from({length: 22}, (_, row) => {
+        const offset = ((row + 22) * width + col * 10) * 4;
+        return pixels.slice(offset, offset + 40);
+    });
+    assert.notDeepEqual(glyph(0), glyph(1)); // Distinct Cyrillic letters
+    assert.notDeepEqual(glyph(0), glyph(5)); // Blank cell
+    const tty = [], resized = [{key: 0, width: 8, height: 6}, {key: 10}, {key: 18}];
+    await run([right, left], () => resized.shift() || {key: 18}, f => tty.push(f), 'tty');
+    assert.match(tty[2].ansi, /ПР界a   /);
+    assert.match(tty[2].ansi, /aaaaaaa /); // Wide character does not fit
+    assert.match(tty[2].ansi, /е\u0301X      /); // Combining mark occupies zero columns
+    console.log('WASM: shared hit testing, resize, Cyrillic bitmaps and UTF-8 cell widths passed');
     console.log('WASI: scrolling, columns, click, roots, viewer, safe copy, Tab and exit passed');
 } finally {
     fs.rmSync(temp, {recursive: true, force: true});

@@ -26,13 +26,17 @@ echo "9f269410e135ac91554b7d97a3457c94aebcd77a5da6687385a56417b5fab768  $archive
 tar xzf "$archive" --strip-components=1 -C "$work/mir"
 # The release tarball has no .git directory for c2m's version query.
 sed -i 's/^GITCOMMIT:=.*/GITCOMMIT:= b1360f38e4e041b3f79a34e4ddee965214b5eace/' "$work/mir/GNUmakefile"
-make -C "$work/mir" -j"${JOBS:-2}" CC=gcc c2m
+# Let the loader find private X11 clients and their dependencies even when
+# dlopen is called from JIT code or SDL. Do not export paths to child commands.
+make -C "$work/mir" -j"${JOBS:-2}" CC=gcc \
+    'LDFLAGS=-Wl,--disable-new-dtags,-rpath,\$$ORIGIN' c2m
 cd "$MIR_ROOT"
 native=$PWD/docs/com.mtk.map/lmx_commander/native
 cp seed/linux/lmx.{build,c,lmx} "$work/tool/"
 gcc -std=c99 -D_GNU_SOURCE -pthread "$work/tool/lmx.c" -o "$work/tool/lmx" -latomic -lm
 
-export TARGET=linux HOSTCC=gcc LMX_START=full LMX_DB_CLIENTS=0 LMX_NO_AUDIO=1
+export TARGET=linux HOSTCC=gcc LMX_START=full LMX_DB_CLIENTS=1 LMX_NO_AUDIO=${LMX_NO_AUDIO:-0}
+export LMX_DB_BUILD=$work/db LMX_DB_JOBS=${JOBS:-2} LMX_DB_CARES=ON
 export MIR_TEST_PORT=$work/test-sdl.bmir
 build_commander() {
     local target=$1 bin=$dest/$2 test=$work/test-$1
@@ -43,6 +47,8 @@ build_commander() {
     rm "$bin/lmx_commander.sqlite"
     strip --strip-unneeded "$bin/c2m" "$bin/liblmxlibraries.so"
     cp -a "$bin" "$test"
+    # Run the existing offline checks through the real launcher and JIT.
+    timeout 180 "$test/lmx_commander" --db-clients
     if [[ $target == graphics ]]; then cp "$MIR_TEST_PORT" "$test/sdl.bmir"; fi
     PYTHONPATH="$native/tests:$native/gui" python3 -Bu "$here/test.py" "$target" "$test/lmx_commander"
     rm -rf "$test"
@@ -59,7 +65,11 @@ if [[ $mode != terminal ]]; then
     build_commander graphics window 1
 fi
 LMX_KIT_TARGET=glibc sh docs/com.mtk.map/http/network/kit/licenses.sh "$dest" linux
+grep -Fq 'c-ares' "$dest/licenses/DB-NOTICES.txt"
 cp "$work/mir/LICENSE" "$dest/licenses/MIR.txt"
+cp /usr/share/doc/libatomic1/copyright "$dest/licenses/libatomic.txt"
+cp /usr/share/common-licenses/GPL-3 "$dest/licenses/GPL-3.txt"
+python3 -B "$here/x11.py" "$dest"
 if [[ -d $dest/window ]]; then
     cp /usr/share/doc/fonts-dejavu-core/copyright "$dest/licenses/DejaVu.txt"
 fi

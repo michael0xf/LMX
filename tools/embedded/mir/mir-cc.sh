@@ -2,6 +2,11 @@
 # Reuse the native build's complete source, feature and dependency lists.
 # Compile vendor libraries as PIC. Split only its final link into .so and MIR.
 set -euo pipefail
+# The audio editor already includes miniaudio with the shared device and codec
+# configuration. Build its implementation here for GCC and leave the API to MIR.
+if [[ " $* " == *"/audio_edit/port_audio_edit.c "* && " $* " == *" -DNC_AUDIO "* ]]; then
+    exec gcc -fPIC -DMINIAUDIO_IMPLEMENTATION "$@"
+fi
 if [[ " $* " != *"/lmx_commander "* ]]; then exec gcc -fPIC "$@"; fi
 here=$(cd "$(dirname "$0")" && pwd -P)
 vendor=$MIR_ROOT/third_party/lmx_c99_compact/vendor
@@ -16,7 +21,10 @@ while (( $# )); do
         */gui/port_sdl.c) sdl=$1; shift; continue ;;
         -D__builtin_unreachable*) ;; # GCC-only function-like macro
         -I*|-D*|-U*) headers+=("$1") ;;
-        */https.a)
+        -latomic|*/libatomic.so|*/libatomic.so.*) shift; continue ;;
+        */https.a|*/liblmx_server_clients.a)
+            # Public entry points referenced from MIR are not in GCC's link
+            # graph. Keep both adapters, then use normal archive resolution.
             libs+=(-Wl,--whole-archive "$1" -Wl,--no-whole-archive)
             shift; continue ;;
     esac
@@ -30,9 +38,10 @@ mkdir "$inc"
 python3 -B "$here/prepare.py" "$stage/product/lmx.c" "$vendor" "$native" "$inc"
 
 # c2m resolves each external symbol by dlsym. The MIR objects use
-# libatomic directly and call the bundled SQLite through sqlite3.h.
+# atomic entry points that the linker cannot see in the native objects.
 gcc -fPIC -shared -Wl,-z,defs -Wl,--no-as-needed -o "$out/liblmxlibraries.so" \
-    "$here/bridge.c" "$vendor/sqlite3/lmx_sqlite3.c" "${libs[@]}" -latomic
+    "$here/bridge.c" "$vendor/sqlite3/lmx_sqlite3.c" "${libs[@]}" \
+    -Wl,--whole-archive "$(gcc -print-file-name=libatomic.a)" -Wl,--no-whole-archive
 compiler=("$out/c2m" -w -I"$inc" "${headers[@]}")
 "${compiler[@]}" -c -o "$out/commander.bmir" "$here/entry.c"
 if [[ -n $sdl ]]; then

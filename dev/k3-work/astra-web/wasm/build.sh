@@ -13,8 +13,10 @@ trap 'exit 1' INT TERM HUP
 sh "$here/../x86/panels/generate.sh" "$1" "$tmp"
 # generate.sh emits switches for NT and DOS only. Use the seed's default row.
 cp "$root/seed/linux/lmx.build" "$tmp/lmx.build"
+vendor="$root/third_party/lmx_c99_compact/vendor"
+sh "$here/assets.sh" "$tmp" "$out" "$vendor"
 cd "$here"
 ZIG=${ZIG:-zig} \
-    OPT="${OPT:--O1} -I. -D_WASI_EMULATED_MMAN" sh "$wasi/build.sh" "$tmp" "$tmp/lmx.wasm"
+    OPT="${OPT:--O1} -I. -I$tmp -I$vendor screen.c -D_WASI_EMULATED_MMAN" sh "$wasi/build.sh" "$tmp" "$tmp/lmx.wasm"
 cp "$tmp/lmx.wasm" "$tmp/lmx.lmx" "$wasi/wasi.mjs" "$here/device.mjs" \
-    "$here/commander.mjs" "$here/window.py" "$here/README.md" "$root/LICENSE" "$out/"
+    "$here/commander.mjs" "$here/screen.mjs" "$here/x11.mjs" "$here/window.py" "$here/README.md" "$root/LICENSE" "$out/"

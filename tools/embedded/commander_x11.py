@@ -31,9 +31,14 @@ def check(root, exe, sysroot):
         conf = root / "fonts.conf"
         conf.write_text(f"<fontconfig><dir>{root}/fonts</dir>"
                         f"<cachedir>{root}</cachedir></fontconfig>\n")
-        env.update(FONTCONFIG_FILE=str(conf), LMX_LEFT="/Left", LMX_RIGHT="/Right")
+        # Prove that the window also starts with no sound server present.
+        env.update(FONTCONFIG_FILE=str(conf), LMX_LEFT="/Left", LMX_RIGHT="/Right",
+                   PULSE_SERVER=f"unix:{root}/no-pulse-server")
+        # Invoke exactly the loader and arguments used by the static launcher.
+        # A second RV64 execve would require host binfmt registration.
         launch = [os.environ["QEMU_RV"], "-s", "67108864", "-L", str(sysroot),
-                  "-E", f"LD_LIBRARY_PATH={sysroot}/lib", str(exe)]
+                  str(exe.with_name("ld-musl-riscv64.so.1")), "--library-path",
+                  str(exe.parent), str(exe.with_name("lmx-gui"))]
     app = subprocess.Popen(launch, cwd=root, env=env, stdin=subprocess.DEVNULL)
 
     def wait(probe, what, timeout=90):

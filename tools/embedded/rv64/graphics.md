@@ -1,22 +1,25 @@
 # LMX Commander · Linux RV64GC · musl · SDL3
 
-This experimental window edition runs on a 64-bit RISC-V Linux desktop
-with the LP64D ABI. Keep all files together in a writable directory.
-Start the graphical session and run `./lmx` from the extracted LMX directory.
+Extract the whole LMX directory on 64-bit RISC-V Linux (LP64D). Keep the
+files together and run `./lmx` from a graphical session. The desktop must
+provide an X11 or XWayland display and a fixed-pitch font such as DejaVu
+Sans Mono. Fontconfig reads the desktop's font configuration.
 
-On Alpine Linux 3.24 with the community repository enabled, install the
-desktop libraries and a fixed-pitch font, for example with:
+The static launcher locates the packaged musl loader next to itself and
+starts `lmx-gui` with the package as its library path. The archive includes
+SDL3, X11 and Wayland client libraries, Fontconfig, FreeType, HarfBuzz,
+image codecs, the Commander graph and the local SQLite catalogue. Installing
+musl or the corresponding desktop libraries separately is unnecessary.
+See `licenses/linux-runtime.txt` for sources and replacement of shared
+libraries.
 
-```sh
-apk add sdl3 fontconfig freetype harfbuzz font-dejavu libx11 libxext libxrender \
-    libxcursor libxfixes libxi libxrandr libxscrnsaver libxtst libxkbcommon
-```
+Sound playback uses the built-in miniaudio engine and bundled PulseAudio
+and ALSA client libraries. Audio output requires a compatible sound server
+or ALSA device and configuration. The GUI can start without a sound server.
+Native remote database clients remain disabled.
 
-The desktop supplies musl, SDL3, the font stack and X11 libraries. The
-package includes the Commander graph, local SQLite catalogue, font adapter
-and image codecs. Sound playback and native remote database clients are
-disabled. Press Tab to switch panes, Enter to open a directory, F7 to
-create a directory and F10 to exit.
+Press Tab to switch panes, Enter to open a directory, F7 to create a
+directory and F10 to exit.
 
 ## Rebuilding and testing
 
@@ -24,11 +27,13 @@ Run `bash tools/embedded/rv64/graphics.sh OUTPUT_DIRECTORY` from the source
 tree on x86-64 Linux. The **RV64 Commander graphics** workflow lists the
 host packages. The build uses the same pinned Zig compiler as the RV64
 terminal. To reuse local inputs, set ZIG_RV to the absolute path of Zig
-0.15.2 and RV_APK_CACHE to an absolute directory of Alpine packages.
-Each Alpine archive is checked against graphics-apks.txt before extraction.
-These files are for linking and QEMU tests only.
+0.15.2 and RV_APK_CACHE to a directory for Alpine packages and sources.
+The RV64 package checksums in `graphics-apks.txt` select a subset of the
+shared `native/gui/musl-runtime.tsv` manifest. Both binary packages and
+source archives for license notices are verified before extraction.
 
-The test launches the packaged executable under qemu-riscv64 on a private
-X11 display, navigates to a nested directory and creates a folder with F7.
-The test runs without a special SDL test driver. Physical hardware and
-native Wayland sessions have not been tested.
+The test runs the packaged loader and GUI under qemu-riscv64 with an empty
+prefix on a private X11 display without a sound server. It navigates to a nested directory,
+creates a folder with F7 and exits with F10. The workflow also checks the
+ELF dependency graph before archiving. Physical hardware and native Wayland
+sessions have not been tested.

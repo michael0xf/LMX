@@ -12,6 +12,11 @@ on:
       - "docs/com.mtk.map/lmx_commander/list.lm2"
       - "docs/com.mtk.map/lmx_commander/shell.lm2"
       - "seed/linux/**"
+      - "third_party/lmx_c99_compact/vendor/stb/stb_truetype.h"
+      - "third_party/lmx_c99_compact/vendor/stb/LICENSE"
+      - "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+      - "third_party/lmx_c99_compact/vendor/utf8/LICENSE"
+      - "tools/embedded/check_runtime.py"
 permissions:
   contents: read
 jobs:
@@ -21,13 +26,18 @@ jobs:
     env:
       PORT: dev/k3-work/astra-web/wasm
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             LICENSE
             seed/linux
+            third_party/lmx_c99_compact/vendor/stb/stb_truetype.h
+            third_party/lmx_c99_compact/vendor/stb/LICENSE
+            third_party/lmx_c99_compact/vendor/utf8/utf8.h
+            third_party/lmx_c99_compact/vendor/utf8/LICENSE
+            tools/embedded/check_runtime.py
             dev/k3-work/astra-web/wasm
             dev/k3-work/astra-web/x86/panels
             dev/k3-work/astra-web/x86/targets.lm2
@@ -53,12 +63,14 @@ jobs:
           cp seed/linux/lmx.{c,build,lmx} "$tool/"
           gcc -O0 -w $(sed -n 's/^default\.switches=//p' "$tool/lmx.build") "$tool/lmx.c" -lm -latomic -o "$tool/lmx"
           sh "$PORT/build.sh" "$tool/lmx" "$DIST"
-      - name: Check WASI, a real pseudo-terminal and a Tk window
+      - name: Check WASI, a real pseudo-terminal, standalone X11 and optional Tk
         run: |
           node "$PORT/check.mjs" "$DIST"
           python3 "$PORT/check-terminal.py" "$DIST"
-          timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          PYTHON=/missing timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
+          LMX_WASI_WINDOW=tk timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
+          python3 -B tools/embedded/check_runtime.py wasi "$DIST"
+      - uses: actions/upload-artifact@v4
         with:
           name: LMX-Commander-WASI-Node
           path: ${{ runner.temp }}/LMX-Commander-WASI

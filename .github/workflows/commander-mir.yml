@@ -6,6 +6,7 @@ on:
     paths:
       - 'tools/embedded/mir/**'
       - 'tools/embedded/commander_x11.py'
+      - 'tools/embedded/check_runtime.py'
       - '.github/workflows/commander-mir.yml'
 permissions:
   contents: read
@@ -22,13 +23,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install SDL3 X11 and font dependencies
-        if: matrix.mode == 'graphics'
+      - name: Install database build tools, XCB and graphics dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake pkg-config fonts-dejavu-core \
+          sudo apt-get install -y --no-install-recommends cmake ninja-build libxcb1
+          if [[ '${{ matrix.mode }}' == terminal ]]; then exit 0; fi
+          sudo apt-get install -y --no-install-recommends pkg-config fonts-dejavu-core libx11-xcb1 \
             libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
-            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev xauth xvfb xdotool openbox wmctrl x11-utils
+            libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev xauth xvfb xdotool
       - name: Build c2m and drive Commander
         env:
           MODE: ${{ matrix.mode }}
@@ -36,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           bash tools/embedded/mir/commander.sh "$RUNNER_TEMP/dist" "$MODE"
+          python3 -B tools/embedded/check_runtime.py mir "$RUNNER_TEMP/dist/LMX-MIR"
           tar czf "$RUNNER_TEMP/LMX-MIR-$MODE.tar.gz" -C "$RUNNER_TEMP/dist" LMX-MIR
       - name: Drive the packaged SDL window on X11
         if: matrix.mode == 'graphics'

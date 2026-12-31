@@ -13,7 +13,9 @@
 
 [Compact](#compact) is the [module loader](verify-downloads.en.md#installer). Extract Embedded and open `LMX-Embedded/compact`. Run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell. On Android, install the APK from the same folder. The Android windowed Commander uses the system package installer. Its terminal build requires a native shell.
 
-On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Run `LMX` to open the loader’s graphical or text menu. Use `LMX check` to verify the signature of the built-in catalog and `LMX install list` to list available modules.
+On **Windows NT 4.0 SP6a x86**, run `lmx.exe` from the standalone Compact ZIP. Select Check in GDI or run `lmx check` in Win32 Console. To install Commander, first refresh the signed list using Update list online or `lmx install list --online --yes`. The embedded list predates these ZIPs.
+
+On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Run `LMX` to open the loader’s graphical or text menu. Use `LMX check` to verify the signature of the built-in catalog and `LMX install list` to list available modules.
 
 To run [LMX Commander](commander.en.md), download the [full LMX build](index.html?lang=en#downloads). On Linux x86-64, Windows x64 and macOS you can also [install Commander from Compact](verify-downloads.en.md#commander-modules).
 
@@ -147,29 +149,31 @@ The checks below cover the listed targets. Other combinations remain untested. F
 - **Zig** · [lmx.zig](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/lmx.zig) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/zig/check.zig)
 - **Julia** · [LMX.jl](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/LMX.jl) · [Setup](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/README.md) · [Example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/julia/test.jl)
 
-<a id="compact"></a>**Compact builds** · [19 languages and test results](#embedded) · [SHA-256](verify-downloads.en.md#abi1)
+<a id="compact"></a>**Compact builds** · [19 languages and test results](#embedded) · [SHA-256](verify-downloads.en.md#commander)
 
-Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. FreeDOS has two separate loaders.
+Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. For FreeDOS and Windows NT 4.0, choose the ZIP for your interface.
 
-- [233-abi1-r5 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
-- [233-abi1-r5 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
-- [233-abi1-r5 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
-- [233-abi1-r5 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
-- [233-abi1-r5 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
-- [233-abi1-r5 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
-- [233-abi1-r5 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
-- [233-abi1-r5 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
-- [233-abi1-r5 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-- [233-abi1-r5 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
-- [233-abi1-r5 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-- [233-abi1-r5 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
-- [233-r17 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r17-freedos-x86.zip) · no Embedded
-- [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r17-freedos-x86.zip) · no Embedded
-- Linux RISC-V 64 musl · graphics — no window module
-- [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5
-- Windows NT 4.0 x86 · graphics — no build · no Embedded
-- Windows NT 4.0 x86 · terminal — no build · no Embedded
-- MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
-- WASM · WASI · Node.js · terminal — no build · no Embedded
+- <a id="compact-window"></a>**Graphical builds**
+    - [233-abi1-r5 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
+    - [233-abi1-r5 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
+    - [233-r18 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r18-freedos-x86.zip) · no Embedded
+    - Linux RISC-V 64 musl · graphics — no window module
+    - [233-r18 · Windows NT 4.0 x86 · graphics GDI · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r18-windows-nt4-x86.zip) · no Embedded
+- <a id="compact-terminal"></a>**Terminal builds**
+    - [233-abi1-r5 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
+    - [233-abi1-r5 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
+    - [233-abi1-r5 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
+    - [233-abi1-r5 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
+    - [233-r18 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-freedos-x86.zip) · no Embedded
+    - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5
+    - [233-r18 · Windows NT 4.0 x86 · terminal Win32 Console · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-windows-nt4-x86.zip) · no Embedded
+    - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
+    - WASM · WASI · Node.js · terminal — no build · no Embedded
 
 <a id="author"></a>[Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

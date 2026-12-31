@@ -71,23 +71,26 @@ def validate():
                       file.endswith(('.zip','.apk')) and t['loader'], file)
                 files.add(file)
             if 'standalone' in t:
+                check(set(t['display']) == set(t['standalone']) == set(views), t)
                 solo = t['standalone'][view]
                 check(solo.startswith('LMX-Compact-') and ('-Terminal-' in solo)==(view=='terminal'), solo)
                 files.add(solo)
     return files
 
-def rows(lang, compact, fallback=False):
+def rows(lang, compact, fallback=False, *, interface=None):
     ru = lang == 'ru'
     def word(k):
         return words[k][0 if ru else 1]
     for t in targets:
         for view in views:
+            if interface is not None and interface != view:
+                continue
             preview = None if compact else t.get('previews', {}).get(view)
             if view not in t and not preview:
                 continue
             title = t['name'] + ' · ' + word(view)
-            if 'standalone' in t:
-                title += ' VGA/VESA' if view == 'window' else ' 80×25'
+            if t.get("display"):
+                title += " " + t["display"][view]
             file = preview or t[view]
             notes = [word(t['previewNote'])] if preview else []
             if compact:
@@ -119,6 +122,17 @@ def rows(lang, compact, fallback=False):
                 row = (f'<a download href="{BASE}{file}">{html.escape(label)}</a>' if fallback
                        else f'[{label}]({BASE}{file})')
             yield row + ''.join(' · '+n for n in notes)
+
+def groups(lang, compact):
+    labels = ('Графические сборки', 'Терминальные сборки') if lang == 'ru' else ('Graphical builds', 'Terminal builds')
+    for view, title in zip(views, labels):
+        yield view, ('compact' if compact else 'full') + '-' + view, title
+
+def download_list(lang, compact, indent=''):
+    for view, anchor, title in groups(lang, compact):
+        yield f'{indent}- <a id="{anchor}"></a>**{title}**'
+        for item in rows(lang, compact, interface=view):
+            yield f'{indent}    - {item}'
 
 def languages(lang):
     ru = lang == 'ru'
@@ -154,9 +168,12 @@ def section(text, start, end, lines):
 def render(path, text):
     if path.suffix == '.html':
         prefix = 'html/' if path.parent == ROOT else ''
-        lines = ['      <h3 id="downloads">Full</h3>', '      <ul>']
-        lines.extend(f'        <li>{r}</li>' for r in rows('en',False,True))
-        lines.append('      </ul>')
+        lines = ['      <h3 id="downloads">Full</h3>']
+        for view, anchor, title in groups('en', False):
+            lines.append(f'      <h4 id="{anchor}">{title}</h4>')
+            lines.append('      <ul>')
+            lines.extend(f'        <li>{r}</li>' for r in rows('en',False,True,interface=view))
+            lines.append('      </ul>')
         lines.append(f'      <p><a id="compact" href="{prefix}language.en.md#compact">Compact · Embedded</a> · '
                      f'<a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
                      f'<a href="{prefix}language.en.md#adapters">19 language adapters</a></p>')
@@ -165,20 +182,20 @@ def render(path, text):
     ru = lang=='ru'
     if path.name.startswith('index.'):
         title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
-        block = re.search(r'^(\d+)\. <a id="downloads"></a>.*\n(?:    - .*\n)*'
+        block = re.search(r'^(\d+)\. <a id="downloads"></a>.*\n(?:    (?:    )?- .*\n)*'
                           r'\d+\. <a id="compact"></a>.*$', text, re.M)
         check(block, f'Missing download list in {path}')
         number = int(block[1])
-        full = [f'{number}. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
+        full = [f'{number}. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + list(download_list(lang,False,'    '))
         link = 'Скачать LMX Compact и Embedded' if ru else 'Download LMX Compact and Embedded'
         full.append(f'{number + 1}. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
     info = '[19 языков и результаты проверок](#embedded)' if ru else '[19 languages and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
-    intro = ('В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. У FreeDOS два отдельных загрузчика.'
-             if ru else 'Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. FreeDOS has two separate loaders.')
-    compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#abi1)',
-               '', intro, ''] + ['- '+s for s in rows(lang,True)]
+    intro = ('В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. Для FreeDOS и Windows NT 4.0 выберите отдельный ZIP с нужным интерфейсом.'
+             if ru else 'Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. For FreeDOS and Windows NT 4.0, choose the ZIP for your interface.')
+    compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#commander)',
+               '', intro, ''] + list(download_list(lang,True))
     text = section(text, '<a id="compact"></a>', '<a id="author"></a>', compact + [''])
     adapter_list = text.split('<a id="adapters"></a>')[1].split('<a id="compact"></a>')[0]
     labels = re.findall(r'^- \*\*(.+?)\*\* · ', adapter_list, re.M)

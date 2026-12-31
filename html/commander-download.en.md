@@ -4,7 +4,7 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Choose the full 233-r17 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+1. [Choose the full build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The standard windowed builds for Linux x86-64, Windows x64 and macOS also support the terminal. The separate `LMX-Terminal-233-r17` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
 2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
 3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
@@ -36,8 +36,11 @@ Both terminals run without audio playback or external database clients. Keep all
 
 The RISC-V graphical build and both MIR builds omit audio playback and external database clients.
 
+<a id="nt4"></a>
+**Windows NT 4.0 SP6a x86** requires an i686 CPU (Pentium Pro or later). Choose GDI for a window or Win32 Console for a terminal. Keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Run `lmx.exe`. Allow 256 MiB in a VM. Use GDI for the image editor. Both editions omit sound and external database clients.
+
 <a id="freedos"></a>
-On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
+On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
 
 For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA 800×600). The terminal build uses 80×25 text mode. Mouse support requires a DOS driver. Both builds support SQLite. Neither includes clients for PostgreSQL, MySQL or MongoDB.
 

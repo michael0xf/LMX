@@ -146,6 +146,22 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 /* EGA channel values (00/55/AA/FF), shared by the roles in LMX and Prism.
    Structural heads and foreign names keep LMX's existing lexical categories.
    Each recognized role within a language has its own colour. */
+/* Download groups inherit the reader's plain-code green. The links and
+   numbered gutter keep their normal colours. */
+#full-terminal, #full-terminal + ul { color: var(--terminal-green); }
+.doc-page li:has(> :is(#md-full-terminal, #md-compact-terminal),
+                 > .line-row > .line-content > :is(#md-full-terminal, #md-compact-terminal)),
+.doc-page li:has(> .line-row > .line-content > :is(#md-full-terminal, #md-compact-terminal)) .line-content {
+  color: var(--terminal-green);
+}
+.doc-page li:has(> .line-row > .line-content > :is(#md-full-window, #md-compact-window)) {
+  margin-bottom: .8em;
+}
+@media (max-width: 520px) {
+  .doc-page li:has(#md-full-terminal, #md-full-window, #md-compact-terminal, #md-compact-window) ul {
+    padding-inline-start: 1.25em;
+  }
+}
 .doc-page pre.terminal-source .line-content { color: var(--terminal-green); }
 .doc-page pre.lmx-highlight .line-content,
 .doc-page pre.c-highlight .line-content,

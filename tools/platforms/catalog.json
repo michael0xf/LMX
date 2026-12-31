@@ -46,8 +46,9 @@
     },
     {
       "name": "FreeDOS x86", "loader": ["freedos-i386"],
-      "window": "LMX-233-r17-freedos-x86.zip", "terminal": "LMX-Terminal-233-r17-freedos-x86.zip",
-      "standalone": {"window":"LMX-Compact-233-r17-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r17-freedos-x86.zip"}
+      "display": {"window": "VGA/VESA", "terminal": "80×25"},
+      "window": "LMX-233-r18-freedos-x86.zip", "terminal": "LMX-Terminal-233-r18-freedos-x86.zip",
+      "standalone": {"window":"LMX-Compact-233-r18-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r18-freedos-x86.zip"}
     },
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
@@ -57,8 +58,10 @@
       "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
     },
     {
-      "name": "Windows NT 4.0 x86", "loader": [],
-      "window": "gdi", "terminal": "console", "port": "missing"
+      "name": "Windows NT 4.0 x86", "loader": ["windows-i686"],
+      "display": {"window": "GDI · SP6a · i686", "terminal": "Win32 Console · SP6a · i686"},
+      "window": "LMX-233-r18-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r18-windows-nt4-x86.zip",
+      "standalone": {"window":"LMX-Compact-233-r18-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r18-windows-nt4-x86.zip"}
     },
     {
       "name": "MIR · c2m · Linux x86-64", "loader": [],

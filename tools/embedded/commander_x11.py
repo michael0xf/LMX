@@ -59,8 +59,15 @@ def check(root, exe, sysroot):
     def window():
         # Query the window manager's client list directly. SDL uses UTF-8
         # _NET_WM_NAME and Openbox reparents the client below a frame window.
-        clients = subprocess.check_output(["wmctrl", "-lp"], text=True, timeout=10)
-        for line in clients.splitlines():
+        # Openbox reports its name before publishing the first client list.
+        # The list may still be absent while SDL is starting under QEMU.
+        clients = subprocess.run(["wmctrl", "-lp"], text=True, timeout=10,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if clients.returncode:
+            if "Cannot get client list properties" in clients.stderr:
+                return None
+            clients.check_returncode()
+        for line in clients.stdout.splitlines():
             fields = line.split(None, 4)
             if len(fields) == 5 and ("LMX Commander" in fields[4] or fields[2] == str(app.pid)):
                 print("SDL client:", line)
@@ -69,7 +76,7 @@ def check(root, exe, sysroot):
     try:
         print("Waiting for the packaged Commander to map its window")
         wid = wait(window, "visible SDL window", 180 if sysroot else 60)
-        xdo("windowactivate", wid)
+        xdo("windowactivate", "--sync", wid)
         print(f"PASS: SDL window {wid} mapped on X11")
         time.sleep(2)
         for key in ("Tab", "Down", "Return", "F7", *"lmxcheck", "Return", "y"):

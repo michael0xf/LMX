@@ -75,6 +75,10 @@
     "run": 52958746887,
     "sha256": "080732f9a7201534b7da64bbe47bc671544a687b6d57b35493418b206ee1a5ea"
   },
+  "LMX-Terminal-233-r17-macos-x86_64.zip": {
+    "run": 52960105063,
+    "sha256": "72215d7d99cb295183baef11ae7fbfc6ca229b0a418882e99f442d21dad0bcf2"
+  },
   "LMX-Terminal-233-r17-windows-x64.zip": {
     "run": 52958746887,
     "sha256": "8dc35cd1ba4bdbc866439c1585f7468631700284654a8da88997941b11b11f04"

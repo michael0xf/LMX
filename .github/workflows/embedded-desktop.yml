@@ -19,10 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture != 'both' && '["arm64"]' || '["arm64","x86_64"]') }}
-        # An interface-only release reuses the verified Compact and SDK.
-        # Manual runs still build both product groups by default.
-        product: ${{ fromJSON(github.event_name == 'push' && '["commander"]' || '["libraries","commander"]') }}
+        arch: ${{ fromJSON((github.event_name == 'push' || inputs.architecture == 'x86_64') && '["x86_64"]' || inputs.architecture != 'both' && '["arm64"]' || '["arm64","x86_64"]') }}
+        # Changes to this SDK workflow exercise the Intel library target.
+        product: ${{ fromJSON(github.event_name == 'push' && '["libraries"]' || '["libraries","commander"]') }}
         exclude:
           - arch: x86_64
             product: commander
@@ -149,6 +148,7 @@ jobs:
           path: ${{ runner.temp }}/full/
           if-no-files-found: error
           compression-level: 0
+          retention-days: 3
 
       - name: Build and check Compact with the signed module catalogue
         if: matrix.product == 'libraries'
@@ -171,16 +171,8 @@ jobs:
           ./lmx install list
           ./lmx check
 
-      - uses: actions/upload-artifact@v4
-        if: matrix.product == 'libraries'
-        with:
-          name: LMX-Compact-233-r4-macos-${{ env.MAC_ARCH }}
-          path: ${{ runner.temp }}/loader/
-          if-no-files-found: error
-          compression-level: 0
-
       - name: Include the identical Compact installation in the SDK
-        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
+        if: matrix.product == 'libraries'
         run: |
           set -euo pipefail
           dist="$RUNNER_TEMP/dist"
@@ -199,7 +191,7 @@ jobs:
           shasum -a 256 "$archive" >SHA256SUMS
 
       - name: Verify both Mach-O files and run the unpacked SDK in an empty environment
-        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
+        if: matrix.product == 'libraries'
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/unpacked/LMX-Embedded"
@@ -225,7 +217,7 @@ jobs:
           fi
 
       - name: Test ABI 1, C and C++ clients, Python bindings, tables and actors
-        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
+        if: matrix.product == 'libraries'
         run: |
           set -euo pipefail
           sdk="$RUNNER_TEMP/unpacked/LMX-Embedded"
@@ -242,7 +234,7 @@ jobs:
           python3 "$api/tests/parallel.py" "$LMX_TEST_LIBRARY"
 
       - uses: actions/upload-artifact@v4
-        if: matrix.product == 'libraries' && (matrix.arch == 'arm64' || github.event_name == 'workflow_dispatch')
+        if: matrix.product == 'libraries'
         with:
           name: LMX-Embedded-${{ env.LMX_VERSION }}-macos-${{ env.MAC_ARCH }}
           path: |
@@ -250,3 +242,4 @@ jobs:
             ${{ runner.temp }}/dist/SHA256SUMS
           if-no-files-found: error
           compression-level: 0
+          retention-days: 3

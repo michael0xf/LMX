@@ -1,0 +1,83 @@
+name: Terminal desktop packages
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [windows-x64, macos-arm64, macos-x86_64]
+  push:
+    branches: [main]
+    paths:
+      - 'tools/platforms/terminal-desktop.*'
+      - '.github/workflows/terminal-desktop.yml'
+      - '.github/terminal-intel.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+    runs-on: ubuntu-24.04
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch verified Full input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=LMX-233-r16-$TARGET
+          mkdir input
+          if grep -Fq "  $name.zip" html/downloads/233-r16/SHA256SUMS; then
+            cp html/downloads/233-r16/SHA256SUMS input/
+            gh release download lmx-downloads --pattern "$name.zip" -D input
+          else
+            test "$TARGET" = macos-x86_64
+            id=$(jq -er .run .github/terminal-intel.json)
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" | jq -e '
+              .path==".github/workflows/embedded-desktop.yml" and .conclusion=="success"
+              and .head_branch=="main" and .repository.id==.head_repository.id'
+            gh run download "$id" --name "$name" --dir input
+          fi
+      - name: Build the terminal launcher, verify all component hashes and create the ZIP
+        run: |
+          set -euo pipefail
+          echo 'ziglang==0.15.2 --hash=sha256:806316453d1ede7174ed3fefb8e5348154629089c3bb5fe812dfd0e172fac130' > "$RUNNER_TEMP/zig.txt"
+          python3 -m pip install --no-deps --require-hashes --target "$RUNNER_TEMP/zig" -r "$RUNNER_TEMP/zig.txt"
+          export PATH="$RUNNER_TEMP/zig/ziglang:$PATH"
+          python3 tools/platforms/terminal-desktop.py "input/LMX-233-r16-$TARGET.zip" dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-Terminal-233-r16-${{ matrix.target }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+    runs-on: ${{ matrix.target == 'windows-x64' && 'windows-2022' || matrix.target == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LMX-Terminal-233-r16-${{ matrix.target }}
+      - name: Run without window files or a bundled SDL
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" = Windows ]]; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
+          unzip -q LMX-*.zip
+          cd LMX
+          test ! -e window
+          ./lmx help
+          ./lmx 'install:' list
+          ./lmx check

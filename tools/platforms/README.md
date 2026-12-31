@@ -27,7 +27,7 @@
 | `windows` | Windows x64 Full с окном и терминалом |
 | `mac` | macOS arm64 Full |
 | `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Embedded с Compact внутри для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
-| `android` | Full и Compact без подписи, в каждом APK есть arm64-v8a и x86_64 |
+| `android` | APK Full и Compact без подписи для обеих архитектур и ZIP Compact Terminal для arm64 и x86-64 |
 | `freedos` | Четыре ZIP для x86. Full и Compact в режимах VGA/VESA и 80×25 |
 | `all` | Все девять вариантов сборки параллельно, включая три задания на Mac |
 
@@ -43,7 +43,7 @@
 
 - [macOS](../../.github/workflows/embedded-desktop.yml) с параметром `architecture=both` собирает Full и Embedded для Intel и Apple silicon на соответствующих машинах.
 - [Terminal для Windows и macOS](../../.github/workflows/terminal-desktop.yml) берёт проверенный Full. Для запуска из main укажите в [terminal-inputs.json](../../.github/terminal-inputs.json) список `build`, имя исходного ZIP, номер запуска и SHA-256. Если версия уже на сайте, задание проверяет её по опубликованному SHA256SUMS. Тест запускается на выбранной ОС без SDL и файлов оконного режима.
-- [Terminal Android и RV64](../../.github/workflows/terminal-cross.yml) и [Embedded Android и RV64](../../.github/workflows/embedded-cross.yml) используют отдельные задания. Android Compact входит в ZIP после подписи APK.
+- [Terminal Android и RV64](../../.github/workflows/terminal-cross.yml) и [Embedded Android и RV64](../../.github/workflows/embedded-cross.yml) используют отдельные задания. В Full входит Commander. В Android Compact одна и та же библиотека `liblmx.so` используется из APK и [терминального клиента](../embedded/android/COMPACT.md). В SDK Embedded по-прежнему входит подписанный APK Compact.
 - Для публикации проверенного ZIP добавьте имя, номер запуска и SHA-256 самого ZIP в [platform-publication.json](../../.github/platform-publication.json). [Задание выпуска](../../.github/workflows/publish-platforms.yml) сверяет конкретное задание в main, контрольную сумму и содержимое архива. Для Terminal на Mac и Windows должны пройти и сборка, и запуск.
 - После публикации всех файлов обновите реестр, страницы и SHA256SUMS одним коммитом. Pages запустит подпись. Прежде чем убрать старые файлы, задание проверит подпись и соответствие каталога новому выпуску. Встроенный список в архиве предшествует его публикации. Для получения нового списка выполните `./lmx install list --online --yes`.
 

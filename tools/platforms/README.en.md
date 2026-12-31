@@ -17,7 +17,7 @@ request all nine build jobs, including three macOS jobs, or select one target.
 | windows | x64 Full with both interfaces |
 | mac | Apple Silicon Full |
 | linux-sdk, windows-sdk, mac-sdk, mac-intel | Embedded including Compact for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
-| android | Unsigned Full and Compact APKs, each with arm64-v8a and x86_64 |
+| android | Universal unsigned Full and Compact APKs plus Compact Terminal ZIPs for arm64 and x86-64 |
 | freedos | Full and Compact for x86, each in VGA/VESA and 80×25 editions |
 
 Download artifacts from the run within three days. The workflow uses read-only
@@ -29,7 +29,7 @@ a test build. A release filename alone does not guarantee identical bytes.
 
 - [macOS](../../.github/workflows/embedded-desktop.yml) with `architecture=both` builds Full and Embedded on Intel and Apple silicon runners.
 - [Windows and Mac Terminal](../../.github/workflows/terminal-desktop.yml) uses a verified Full ZIP. Set `build` in [terminal-inputs.json](../../.github/terminal-inputs.json) and specify the source ZIP name, run ID and SHA-256. For an existing site release the job checks the published SHA256SUMS instead. Each native test runs without SDL or the window files.
-- [Android and RV64 Terminal](../../.github/workflows/terminal-cross.yml) and [Android and RV64 Embedded](../../.github/workflows/embedded-cross.yml) run separately. The Android SDK includes the signed Compact APK.
+- [Android and RV64 Terminal](../../.github/workflows/terminal-cross.yml) and [Android and RV64 Embedded](../../.github/workflows/embedded-cross.yml) run separately. Full provides Commander. Android Compact ships the same `liblmx.so` in its APK and [terminal client](../embedded/android/COMPACT.md). The Android SDK also includes the signed Compact APK.
 - To publish a tested ZIP, add its filename, run ID and ZIP SHA-256 to [platform-publication.json](../../.github/platform-publication.json). The [publisher](../../.github/workflows/publish-platforms.yml) checks the specific job on main, the checksum and archive contents. Windows and Mac Terminal require both a successful build and a successful native test.
 - When all packages are published, update the registry, pages and SHA256SUMS in one commit. Pages invokes catalogue signing and checks the signed list against the release before retiring old downloads. The bundled list predates the package itself. Refresh it with `./lmx install list --online --yes`.
 

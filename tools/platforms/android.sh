@@ -10,12 +10,13 @@ sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 mkdir "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-export RUNNER_TEMP="$work"
 app=docs/com.mtk.map/lmx_commander/native/android
-git archive HEAD LICENSE seed/linux tools/lmx_dev docs/com.mtk.map lmx-dev/libraries third_party/lmx_c99_compact | tar -x -C "$work"
+git archive HEAD LICENSE seed/linux tools/lmx_dev tools/embedded/android html/c-api third_party/sljit docs/com.mtk.map lmx-dev/libraries third_party/lmx_c99_compact | tar -x -C "$work"
 cd "$work"
 for abi in arm64-v8a x86_64; do
-    bash "$app/ci-native.sh" "$abi"
+    mkdir "$work/$abi"
+    RUNNER_TEMP="$work/$abi" bash "$app/ci-native.sh" "$abi"
+    cp "$work/$abi/cli/dist/"*.zip "$out/"
 done
 cd "$app"
 sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
@@ -25,4 +26,14 @@ for flavor in full compact; do
     unzip -tqq "$out/$apk"
 done
 cd "$out"
-sha256sum *.apk > SHA256SUMS
+for zip in LMX-Compact-Terminal-*.zip; do
+    unzip -tqq "$zip"
+    case $zip in
+        *-arm64.zip) abi=arm64-v8a ;;
+        *-x86_64.zip) abi=x86_64 ;;
+        *) exit 2 ;;
+    esac
+    unzip -p app-compact-release-unsigned.apk "lib/$abi/liblmx.so" > "$work/packaged.so"
+    unzip -p "$zip" LMX/liblmx.so | cmp - "$work/packaged.so"
+done
+sha256sum *.apk *.zip > SHA256SUMS

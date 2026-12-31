@@ -24,8 +24,8 @@ android {
     defaultConfig {
         minSdk 30
         targetSdk 34
-        versionCode 16
-        versionName "233-r16"
+        versionCode 17
+        versionName "233-r17"
         ndk {
             abiFilters "x86_64", "arm64-v8a"
         }

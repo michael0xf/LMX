@@ -25,6 +25,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/platforms
+            lmx-dev/libraries/install/https
             dev/k3-work/astra-web/x86/dos/threads
             dev/k3-work/astra-web/x86/dos/full
       - name: Check host and cross compilers
@@ -32,7 +33,7 @@ jobs:
           set -euo pipefail
           for script in tools/platforms/*.sh; do bash -n "$script"; done
           sudo bash tools/platforms/dependencies.sh all
-          for cc in gcc musl-gcc x86_64-w64-mingw32-gcc-posix x86_64-w64-mingw32-gcc-win32; do
+          for cc in gcc musl-gcc i686-w64-mingw32-gcc-win32 x86_64-w64-mingw32-gcc-posix x86_64-w64-mingw32-gcc-win32; do
             echo 'int main(void){return 0;}' | "$cc" -x c - -o "$RUNNER_TEMP/$cc.exe"
             file "$RUNNER_TEMP/$cc.exe"
           done

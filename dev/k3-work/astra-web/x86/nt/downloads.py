@@ -31,6 +31,10 @@ def compact_files():
              "lmx_loader.h", "check.exe", "check.c", "exports.txt")
     files = {name: (args.compact/name).read_bytes() for name in names}
     files["SDK.md"] = (sdk/"SDK.md").read_bytes()
+    port = Path(__file__).resolve().parent
+    files["python24/pyabi.h"] = (port.parent/"pyabi.h").read_bytes()
+    for name in ("build.sh", "lmx24.c", "check.py", "README.TXT"):
+        files["python24/" + name] = (port/"python24"/name).read_bytes()
     for name in ("actors.c", "message.c", "example.c", "example.py"):
         files[name] = (root/"html/c-api"/name).read_bytes()
     files["table.c"] = (api/"tests/table.c").read_bytes()
@@ -99,6 +103,7 @@ folder for each edition. For a VM allow 256 MiB RAM. Run LMX\\lmx.exe.
 Embed lmx.dll in a 32-bit process. Both clients use the same ABI 1 DLL.
 See lmx.h, lmx_loader.h, SDK.md, example.c, example.py and bindings/.
 For Free Pascal use pascal/lmx.pas. For Fortran use fortran/lmx.f90.
+See python24/README.TXT for CPython 2.4 on NT 4.0.
 On NT 4.0 see pascal/README.md for the compatible Win32 RTL.
 For C++ use a static MinGW runtime, an 8 MiB stack and liblmx.dll.a.
 For 32-bit Node.js use TypeScript 5.9.3 for the TypeScript example.

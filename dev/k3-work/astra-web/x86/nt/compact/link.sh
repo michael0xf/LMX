@@ -10,6 +10,9 @@ out=$2
 cc=$full/cc.sh
 . "$dir/params"
 cd "$out"
+# The Full work tree can predate a catalogue update. Embed the current
+# signed bytes in the SDK using its own first include directory.
+sh "$lib/install/embed.sh" "$out/install_list.h"
 cp "$root/html/c-api/lmx.h" "$lib/api/lmx_module.h" "$sdk/lmx_loader.h" "$sdk/check.c" .
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$sdk/exports.map" >exports.txt
 { printf '%s\n' 'LIBRARY lmx.dll' EXPORTS; cat exports.txt; } >lmx.def

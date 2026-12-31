@@ -26,6 +26,9 @@ for f in ("LMX.DB", "LMX.LMX"):
 sdk = {"ABI/" + name: (args.compact/"djgpp"/name).read_bytes()
        for name in ("LIBLMX.A", "LMX.H", "LOADER.H", "CHECK.C",
                     "LMX.HPP", "CHECK.CPP", "EXPORTS.TXT")}
+sdk["ABI/MPY/PYABI.H"] = (here.parents[1]/"pyabi.h").read_bytes()
+for name in ("LMXMP.C", "HOST.C", "BUILD.SH", "ALLOCA.H", "CHECK.PY", "README.TXT"):
+    sdk["ABI/MPY/" + name] = (here.parent/"mpy"/name).read_bytes()
 if not sdk["ABI/LIBLMX.A"].startswith(b"!<arch>\n") or not all(sdk.values()):
     raise SystemExit("Incomplete DJGPP SDK")
 sdk["ABI/README.TXT"] = f"""LMX {version} for DJGPP, i386, ABI 1
@@ -45,6 +48,7 @@ On FreeDOS provide DPMI, e.g. CWSDPMI.EXE on PATH. Run CHECK to test
 the C API and verify the embedded catalogue offline. Run CHECKCPP to
 test the C++ wrapper. LMX.H and LOADER.H declare the C interface.
 LMX.HPP includes both. EXPORTS.TXT lists the public ABI functions.
+See MPY/README.TXT to embed MicroPython and access LMX documents.
 See ../LICENSE.TXT and ../NOTICES.TXT for licenses.
 """.replace("\n", "\r\n").encode("ascii")
 
@@ -95,7 +99,7 @@ For mouse input load a driver supporting INT 33h. Graphical canvases
 require the VGA/VESA edition. See the port notes for device support.
 """
         port = "compact" if compact else "full"
-        readme += "\nABI contains LIBLMX.A and DJGPP C and C++ adapters. See ABI/README.TXT.\n"
+        readme += "\nABI contains LIBLMX.A and C, C++ and MicroPython adapters. See ABI/README.TXT.\n"
         readme += "\nhttps://github.com/michael0xf/LMX/tree/main/dev/k3-work/astra-web/x86/dos/" + port + "\n"
         description = f'''package:
     name: "{name}"

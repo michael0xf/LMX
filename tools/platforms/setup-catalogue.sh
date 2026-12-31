@@ -48,6 +48,7 @@ if ! grep -Fxq "$secret" <<<"$names"; then
 else
     echo 'Existing secret preserved. The signing job will verify its public key.'
 fi
-gh variable set LMX_CATALOGUE_AUTO --repo "$repo" --body 1
+# Keep catalogue publishing manual during development.
+# gh variable set LMX_CATALOGUE_AUTO --repo "$repo" --body 1
 gh workflow run module-catalogue.yml --repo "$repo" --ref main
 echo 'Started module-catalogue.yml. Verify the resulting public signature and commit.'

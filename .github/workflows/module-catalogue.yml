@@ -1,7 +1,8 @@
 name: Sign LMX module catalogue
 on:
   workflow_dispatch:
-  workflow_call:
+  # Development builds must not request the catalogue signing key.
+  # workflow_call:
 permissions: {}
 concurrency:
   group: lmx-module-catalogue-main

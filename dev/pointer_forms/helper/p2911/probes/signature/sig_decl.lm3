@@ -1,0 +1,10 @@
+# sig_decl: a `::` signature requirement declared in CODE, the book's own table shape
+# Form: SelectSignature :: (int: count; []char: text; return: int) — then the run proceeds
+# Norm: LMX_semantics.ru.md:1315 («`::` объявляет константную именованную позиционную сигнатуру. Он потребляет
+# только DATA: слева идентификатор объявления, справа одно описание»); :632 («`if`, `::`, `const` и `dynamic`
+# сохраняют собственные контракты» — системный ресивер, не пользовательский вызов); :1390 (тот же вид таблицы).
+Case:
+    int: seen 0
+    run:
+        SelectSignature :: (int: count; []char: text; return: int)
+        data\seen := 42

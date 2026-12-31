@@ -1,0 +1,14 @@
+# book #selection-examples: h(int x), Arg holds int: x 9, the whole Arg does not fit: E with one field, h gets 9 (book #declaration-selection).
+# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+(
+    Observed:
+        int: seen 0
+)
+fn: h (int: x) int
+    return: x
+sub: main () (
+    Arg(int: x 9)
+)
+    @: shared node[0]
+    shared\Observed\seen := h(Arg)
+main()

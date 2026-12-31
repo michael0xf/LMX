@@ -1,0 +1,11 @@
+l2src/l1src/libc_abi.lm1
+l2src/l1src/own.h.lm1
+l2src/l1src/own.lm1
+l2src/l1src/p0.h
+l2src/l1src/p0.h.lm1
+l2src/l1src/parser.lm1
+l2src/l1src/parser_text.lm1
+l2src/parser_alloc_port_l2.h.lm1
+l2src/parser_scan_port_l2.h.lm1
+l2src/parser_text_port_l2.h.lm1
+l2src/tests/l2_foreign_alloc_selftest.lm1

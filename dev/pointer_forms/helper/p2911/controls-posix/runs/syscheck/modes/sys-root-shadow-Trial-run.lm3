@@ -1,0 +1,15 @@
+Observed:
+    int: root_shadow 91
+end: Observed
+
+sys:
+    fn: check () int
+        return: 33
+    end: check
+end: sys
+
+Trial:
+    run:
+        Observed\root_shadow := sys\check()
+    end: run
+end: Trial

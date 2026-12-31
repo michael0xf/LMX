@@ -1,0 +1,24 @@
+## chunk divergence, quotes_81_double_refused
+--- whole:
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+--- chunk (one append + zero-byte end):
+graph_trans: PARTS differ: the reading whole answers 18, the reading in parts 23
+graph_trans: PARTS differ: the reading whole says 18 at 1:6 (missing separator after quoted token), the reading in parts 23 at 1:4 (raw quote fence length exceeds 80 characters)
+PARTS parts 1 need-more 0 readings 1 equal 0 moves 1
+--- offsets:3,4,80 (agrees):
+PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+--- each:offsets:6 (break after the 3rd quote sign; agrees):
+PARTS parts 2 need-more 1 readings 1 equal 1 moves 2
+--- each:offsets:84 (diverges):
+graph_trans: PARTS differ: the reading whole answers 18, the reading in parts 23
+graph_trans: PARTS differ: the reading whole says 18 at 1:6 (missing separator after quoted token), the reading in parts 23 at 1:4 (raw quote fence length exceeds 80 characters)
+PARTS parts 2 need-more 0 readings 1 equal 0 moves 2
+## quotes_nul (13 bytes, holds a NUL in the atom) offsets:3,4,12
+  frame head="x" body=structure fields=1
+    atom """"aPARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+l2_eternal_driver: 42 checks, 0 roots
+## quotes_nul whole
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom """"al2_eternal_driver: 42 checks, 0 roots

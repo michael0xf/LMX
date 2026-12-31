@@ -1,0 +1,132 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -7722,7 +7722,10 @@
+                 stable := lmx_graph_call_unchanged(g, body, current, actuals)
+             if: named_call != 0
+                 target := lmx_graph_preflight_target(g, @ frame, head, stable)
+-                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
++                # A written declaration (the s5 record or the computed-head carrier, the same test as the
++                # block_body dispatch) is never a call: its head is a TYPE word, and preflight_name must
++                # not answer missing for it (S4/C15: `@int: p @j` answered 3 at the entry graph).
++                if: entry_graph != 0 && (target != 0 || c.lmx_copy_map_get(@ demanded, (cast: (@) current)) != 0) && c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_graph_type_form(g, (cast: (@) current)) != 3 && c.lmx_graph_record_class(g, (cast: (@) current)) != c.LMX_TYPE_CTOR_DECLARATION && c.lmx_expr_update_form(g, (cast: (@) current), 0) = 0 && lmx_graph_call_unchanged(g, body, current, 0) != 0
+                     c.Lmx@: owner 0
+                     c.Lmx@: chosen 0
+                     int: issue 0
+@@ -12671,35 +12674,76 @@
+     return: 0
+ end: lmx_graph_pair_structural_opened
+ 
+-# Resolve a unique declaration before binding its actuals. The same binding and
+-# admission check returns a runtime answer or a proven diagnostic for preflight.
++# Resolve the declaration the call selects: every candidate whose formals bind the written actuals, one
++# admitted choice (the book #declaration-selection); several admitted or none give the issue. The same
++# binding and admission check returns a runtime answer or a proven diagnostic for preflight.
+ fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; size_t: n; c.Lmx@: expression; c.Lmx@@: chosen; c.LmxGraphCarriedCall@: carry; c.LmxGraphFrame@: proof; int@: diagnostic; c.Lmx@: variant) int
+     c.LmxWalkValue@: values 0
+     size_t@: bindings 0
+     size_t: count c.lmx_graph_count(expression)
++    size_t: k 0U
++    size_t: admitted 0U
+     int: stage 0
++    int: reached 0
+     int: status 0
+     int: issue 0
++    c.Lmx@: held_variant (cast: (c.Lmx@) variant)
++    @: kept_record void 0
+     chosen[0] := 0
+-    if: n != 1U
+-        issue := 3
+-    else:
+-        values := (cast: (c.LmxWalkValue@) c.calloc(count + 1U, c.sizeof(c.LmxWalkValue)))
+-        bindings := (cast: (size_t@) c.calloc(count + 1U, sizeof(size_t)))
+-        if: values = 0 || bindings = 0
+-            status := 4
+-        else:
+-            status := lmx_graph_pair_written(g, scope, candidates[0], expression, values, bindings, @ stage, 0, carry, proof, variant)
++    if: diagnostic != 0
++        diagnostic[0] := 0
++    ---
++    if: carry != 0
++        kept_record := (cast: (@) carry\record)
++    ---
++    values := (cast: (c.LmxWalkValue@) c.calloc(count + 1U, c.sizeof(c.LmxWalkValue)))
++    bindings := (cast: (size_t@) c.calloc(count + 1U, sizeof(size_t)))
++    if: values = 0 || bindings = 0
++        status := 4
++    while: k < n && status = 0
++        if: carry != 0
++            # One carried call per candidate: its variant and children belong to the candidate being tried.
++            lmx_graph_carry_release(carry)
++            lmx_graph_carry_prepare(g, carry, candidates[k], kept_record)
++            held_variant := (cast: (c.Lmx@) carry\variant)
++            if: lmx_graph_carry_needed(g, expression) != 0
++                status := lmx_graph_carry_children(carry, count)
++            ---
+         ---
+-        c.free((cast: (@) values))
+-        c.free((cast: (@) bindings))
+-        if: status != 0
+-            return: status
+-        if: stage = 0
+-            chosen[0] := candidates[0]
+-        if: stage = 1 || stage = 2
+-            issue := 6 - stage
++        if: status = 0
++            stage := 0
++            status := lmx_graph_pair_written(g, scope, candidates[k], expression, values, bindings, @ stage, 0, carry, proof, held_variant)
+         ---
++        if: status = 0
++            if: stage = 2
++                reached := 1
++            ---
++            if: stage = 0
++                admitted := admitted + 1U
++                chosen[0] := candidates[k]
++            ---
++        ---
++        k := k + 1U
++    ---
++    c.free((cast: (@) values))
++    c.free((cast: (@) bindings))
++    if: status != 0
++        return: status
++    if: admitted > 1U
++        issue := 3
++    if: admitted = 0U && reached != 0
++        issue := 4
++    if: admitted = 0U && reached = 0
++        issue := 5
++    if: status = 0 && admitted = 1U && carry != 0 && (cast: (c.Lmx@) carry\code) != chosen[0]
++        # Leave the carried call of the chosen candidate, not of the last one tried.
++        lmx_graph_carry_release(carry)
++        lmx_graph_carry_prepare(g, carry, chosen[0], kept_record)
++        held_variant := (cast: (c.Lmx@) carry\variant)
++        if: lmx_graph_carry_needed(g, expression) != 0
++            status := lmx_graph_carry_children(carry, count)
++        ---
++    ---
+     if: diagnostic != 0
+         diagnostic[0] := issue
+         return: 0
+@@ -12799,6 +12843,10 @@
+     if: status = 0
+         status := lmx_graph_select_call(g, scope, candidates, n, args, @ chosen, choice, 0, 0, variant)
+     ---
++    if: status = 0 && choice != 0
++        # The selection prepared the carry of the chosen candidate; its variant decides the result check.
++        variant := (cast: (c.Lmx@) choice\variant)
++    ---
+     if: status = 0 && want_result != 0 && lmx_graph_variant_result(g, chosen, variant) = 0 && c.lmx_graph_has_result(g, chosen) = 0
+         status := 5
+     if: status = 0
+@@ -18292,6 +18340,10 @@
+     if: status = 0
+         status := lmx_graph_select_call(g, scope, candidates, n, args, @ chosen, pending, 0, 0, variant)
+     ---
++    if: status = 0 && pending != 0
++        # The selection prepared the carry of the chosen candidate; its variant decides the result check.
++        variant := (cast: (c.Lmx@) pending\variant)
++    ---
+     if: status = 0 && lmx_graph_variant_result(g, chosen, variant) = 0 && c.lmx_graph_has_result(g, chosen) = 0
+         status := 5
+     if: status = 0

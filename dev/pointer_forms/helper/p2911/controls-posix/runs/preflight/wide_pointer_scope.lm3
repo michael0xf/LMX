@@ -1,0 +1,39 @@
+Observed:
+    int: entered 0
+
+Good:
+    int: n 1
+    Run:
+        Observed\entered := n
+
+Use:
+    run:
+        @: ptr0 @Good\Run
+        @: ptr1 @Good\Run
+        @: ptr2 @Good\Run
+        @: ptr3 @Good\Run
+        @: ptr4 @Good\Run
+        @: ptr5 @Good\Run
+        @: ptr6 @Good\Run
+        @: ptr7 @Good\Run
+        @: ptr8 @Good\Run
+        @: ptr9 @Good\Run
+        @: ptr10 @Good\Run
+        @: ptr11 @Good\Run
+        @: ptr12 @Good\Run
+        @: ptr13 @Good\Run
+        @: ptr14 @Good\Run
+        @: ptr15 @Good\Run
+        @: ptr16 @Good\Run
+        @: ptr17 @Good\Run
+        @: ptr18 @Good\Run
+        @: ptr19 @Good\Run
+        @: ptr20 @Good\Run
+        @: ptr21 @Good\Run
+        @: ptr22 @Good\Run
+        @: ptr23 @Good\Run
+        @: ptr24 @Good\Run
+        @: ptr25 @Good\Run
+        @: ptr26 @Good\Run
+        @: ptr27 @Good\Run
+        call(code := ptr27)

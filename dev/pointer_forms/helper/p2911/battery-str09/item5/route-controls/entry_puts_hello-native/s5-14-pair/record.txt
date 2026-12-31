@@ -1,0 +1,8 @@
+helper, 5 Dec 2026, 03:1x: the s5-14 pair for the plain control, same invocation:
+/opt/apps/LMX/build2/opus-lw/stage-linux-s5-14/opus-linux-s5-14-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2 1
+exe f66f5e455c3a00ea3b142d0b5b0641e776e0376bbdc16301d77d83ce5888a543
+rc 1; interp.log: FAIL [exit] ... l2_eternal_driver: exit 3, expected 0; 1 failed of 42 -- IDENTICAL to the str09 run above. The door refusal predates strings-2.
+entry-variant probes, same stage s5-14 (helper, 03:2x):
+  [7 entry 0] rc 1 -- exit 3, expected 0; 2 failed of 41
+  [0 entry 7] rc 1 -- exit 3, expected 7; 1 failed of 42
+  no Hello print in either (grep hits are the GRAPH source echoes only). The door refusal is invariant to the entry args.

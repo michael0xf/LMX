@@ -1,0 +1,95 @@
+Observed:
+    @: issues ((5 pair))
+    int: effects 0
+    int: written 99
+    int: result 0
+end: Observed
+Box:
+    int: label 7
+end: Box
+Indexed:
+    return: int
+    choose:
+        return: 11
+    end: choose
+    choose:
+        return: 22
+    end: choose
+end: Indexed
+fn: need ((required (int value))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: value
+end: need
+fn: measure () int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: 4
+end: measure
+fn: pair ((required (int a) (required (int b)))) int
+    return: (a + b)
+end: pair
+fn: group_length ((required (@ group))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: (length group)
+end: group_length
+fn: choose ((required (int value))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: value
+end: choose
+fn: choose ((required (int value))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: (value + 1)
+end: choose
+fn: pick ((required (int value))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: value
+end: pick
+fn: pick ((required (@ value))) int
+    :=: (Observed \ effects) ((Observed \ effects) + 1)
+    return: 100
+end: pick
+fn: missing_in_method () int
+    return: (missing)
+end: missing_in_method
+Cases:
+    unknown_head: (int value (missing))
+    wrapped_head: (int value (((missing))))
+    wrong_type: (int value (need (@ Box)))
+    ambiguous: (int value (choose 7))
+    written:
+        @: saved ((missing))
+        :=: (Observed \ written) (length saved)
+    end: written
+    computed: (int value (need (measure)))
+    known_prefix: (int value (pair (@ Box) (measure)))
+    int_variant: (int value (pick 7))
+    address_variant: (int value (pick (@ Box)))
+    computed_variant: (int value (pick (measure)))
+    group_to_pair: (:= (Observed \ result) (pair (1 2)))
+    whole_group: (:= (Observed \ result) (group_length (((1 2)))))
+    separate_arguments: (:= (Observed \ result) (pair 1 2))
+    indexed_first: (:= (Observed \ result) Indexed\[0]choose())
+    indexed_second: (:= (Observed \ result) Indexed\[1]choose())
+    Owner:
+        fn: need ((required (int a) (required (int b)))) int
+            return: (a + b)
+        end: need
+        shadow: (int value (need 5 7))
+    end: Owner
+end: Cases
+Trial:
+    unknown_head: (:= (Observed \ issues) sys\check((@ (Cases \ unknown_head))))
+    wrapped_head: (:= (Observed \ issues) sys\check((@ (Cases \ wrapped_head))))
+    wrong_type: (:= (Observed \ issues) sys\check((@ (Cases \ wrong_type))))
+    ambiguous: (:= (Observed \ issues) sys\check((@ (Cases \ ambiguous))))
+    written: (:= (Observed \ issues) sys\check((@ (Cases \ written))))
+    computed: (:= (Observed \ issues) sys\check((@ (Cases \ computed))))
+    known_prefix: (:= (Observed \ issues) sys\check((@ (Cases \ known_prefix))))
+    int_variant: (:= (Observed \ issues) sys\check((@ (Cases \ int_variant))))
+    address_variant: (:= (Observed \ issues) sys\check((@ (Cases \ address_variant))))
+    computed_variant: (:= (Observed \ issues) sys\check((@ (Cases \ computed_variant))))
+    group_to_pair: (:= (Observed \ issues) sys\check((@ (Cases \ group_to_pair))))
+    whole_group: (:= (Observed \ issues) sys\check((@ (Cases \ whole_group))))
+    separate_arguments: (:= (Observed \ issues) sys\check((@ (Cases \ separate_arguments))))
+    shadow: (:= (Observed \ issues) sys\check((@ ((Cases \ Owner) \ shadow))))
+    method: (:= (Observed \ issues) sys\check((@ missing_in_method)))
+end: Trial

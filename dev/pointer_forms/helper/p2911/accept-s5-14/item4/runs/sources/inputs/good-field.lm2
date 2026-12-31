@@ -1,0 +1,26 @@
+@: Good (
+    return: int
+    int: v 7
+    Run(
+        return: v
+    )
+)
+@: Bad (
+    return: int
+    int: v 1
+    int: v 2
+    Run(
+        return: v
+    )
+)
+@: D (
+    return: int
+    int: v 8
+    Run(
+        return: v
+    )
+)
+@: Observed (int: seen 0)
+D := Good
+Observed\seen := D\Run()
+return

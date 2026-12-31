@@ -1,0 +1,14 @@
+# book #selection-examples: the fields of S fit two inputs, the whole S does not: E with the selected field map (book #declaration-selection).
+# Migration (K4, coder 4 Dec 2026): one actual by the contract of the chosen place (book :1599); the fields of the group do not become outer actuals (:1601); a Structure is not admitted to an int formal - the admission refusal 4 (:1588 п. 5).
+(
+    Observed:
+        int: seen 0
+)
+fn: f (int: a; int: b) int
+    return: a * 10 + b
+sub: main () (
+    S(int: a 1; int: b 2)
+)
+    @: shared node[0]
+    shared\Observed\seen := f(S)
+main()

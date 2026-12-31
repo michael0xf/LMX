@@ -1,0 +1,37 @@
+name	mode	answer_or_stop	AFTER_value	AFTER_calls	AFTER_seen	AFTER_marker	AFTER_addressed	AFTER_after
+prec_subtract	interp	ok	    int: value 3	-	-	-	-	-
+prec_subtract	native	ok	    int: value 3	-	-	-	-	-
+prec_subtract	forced	ok	    int: value 3	-	-	-	-	-
+prec_shift_add	interp	ok	    int: value 4	-	-	-	-	-
+prec_shift_add	native	ok	    int: value 4	-	-	-	-	-
+prec_shift_add	forced	ok	    int: value 4	-	-	-	-	-
+prec_lt_eq	interp	ok	    int: value 1	-	-	-	-	-
+prec_lt_eq	native	ok	    int: value 1	-	-	-	-	-
+prec_lt_eq	forced	ok	    int: value 1	-	-	-	-	-
+prec_bit_eq	interp	ok	    int: value 0	-	-	-	-	-
+prec_bit_eq	native	ok	    int: value 0	-	-	-	-	-
+prec_bit_eq	forced	ok	    int: value 0	-	-	-	-	-
+prec_xor_and	interp	ok	    int: value 5	-	-	-	-	-
+prec_xor_and	native	ok	    int: value 5	-	-	-	-	-
+prec_xor_and	forced	ok	    int: value 5	-	-	-	-	-
+prec_or_xor	interp	ok	    int: value 1	-	-	-	-	-
+prec_or_xor	native	ok	    int: value 1	-	-	-	-	-
+prec_or_xor	forced	ok	    int: value 1	-	-	-	-	-
+prec_or_and	interp	ok	    int: value 1	-	-	-	-	-
+prec_or_and	native	ok	    int: value 1	-	-	-	-	-
+prec_or_and	forced	ok	    int: value 1	-	-	-	-	-
+index_call	interp	graph: run answered 3	    int: value 0	    int: calls 0	-	-	-	-
+index_call	native	lmx: R0 was stopped: its turn failed	    int: value 0	    int: calls 0	-	-	-	-
+index_call	forced	lmx: R0 was stopped: its turn failed	    int: value 0	    int: calls 0	-	-	-	-
+sys_probe	interp	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_probe	native	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_probe	forced	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_pointer_probe	interp	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_pointer_probe	native	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_pointer_probe	forced	ok	-	-	    int: seen 117	        int: marker 117	-	-
+sys_trial	interp	graph: run answered 3	-	-	-	        int: marker 17	    int: addressed 0	    int: after 0
+sys_trial	native	lmx: R0 was stopped: its turn failed	-	-	-	        int: marker 17	    int: addressed 0	    int: after 0
+sys_trial	forced	lmx: R0 was stopped: its turn failed	-	-	-	        int: marker 17	    int: addressed 0	    int: after 0
+sys_pointer_trial	interp	graph: run answered 3	-	-	-	        int: marker 17	    int: addressed 17	    int: after 0
+sys_pointer_trial	native	lmx: R0 was stopped: its turn failed	-	-	-	        int: marker 17	    int: addressed 17	    int: after 0
+sys_pointer_trial	forced	lmx: R0 was stopped: its turn failed	-	-	-	        int: marker 17	    int: addressed 17	    int: after 0

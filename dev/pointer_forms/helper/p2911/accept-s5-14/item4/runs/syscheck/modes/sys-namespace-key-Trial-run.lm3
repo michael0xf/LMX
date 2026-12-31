@@ -1,0 +1,23 @@
+fn: `()system` () int
+    return: 31
+end: `()system`
+
+Observed:
+    int: user 99
+    int: issues 99
+    int: called 0
+end: Observed
+
+Case:
+    keep:
+        Observed\called := 1
+    end: keep
+end: Case
+
+Trial:
+    run:
+        @: errors sys\check(@Case\keep)
+        Observed\issues := length(errors)
+        Observed\user := `()system`()
+    end: run
+end: Trial

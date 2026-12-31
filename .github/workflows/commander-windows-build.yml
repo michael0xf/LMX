@@ -110,7 +110,7 @@ jobs:
           sh "$K/release.sh" "$RUNNER_TEMP/tool/lmx" "$RUNNER_TEMP/dist"
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS
-          zip="LMX-Commander-Window-$LMX_VERSION-windows-x64.zip"
+          zip="LMX-$LMX_VERSION-windows-x64.zip"
           unzip -tq "$zip"
           "$WINDOWS_CC" -std=c99 -static-libgcc -o image_roundtrip.exe \
             "$GITHUB_WORKSPACE/docs/com.mtk.map/lmx_commander/native/gui/image_roundtrip.c" "$SDL_RUNTIME/nc_image.dll"
@@ -118,23 +118,25 @@ jobs:
           from zipfile import ZipFile
           from pathlib import Path
           import sys, os
+          from collections import Counter
           kernel = Path(os.environ['GITHUB_WORKSPACE'], 'seed/linux/lmx.lmx').read_bytes()
           kernel = kernel[:kernel.rindex(b'# The PROGRAM FILE of the build tool')]
           with ZipFile(sys.argv[1]) as z:
               for mode in ('window','terminal'):
-                  base = f'LMX-Commander/{mode}/lmx_commander'
+                  base = f'LMX/{mode}/lmx'
                   exe = z.read(base + '.exe')
                   graph = z.read(base + '.lmx')
-                  if not graph.startswith(kernel):
+                  # The translator can reorder modules. Check the full input with multiplicities.
+                  if Counter(kernel.splitlines()) - Counter(graph.splitlines()):
                       raise SystemExit(f'Missing full kernel graph in {mode}')
                   for key in ('TABLES','QR','RENAME_GROUP','MAKE_PDF','EDIT_AUDIO','TRACK_GPS',
                               'DUPLICATES','MARKDOWN','JSON_TREE','PHOTO_BATCH','SSH','DATABASES','CHAT'):
-                      if exe.count(f'key: "{key}"'.encode()) < 2:
-                          raise SystemExit(f'{mode} is missing {key} in one of the menus')
+                      if exe.count(f'key: "{key}"'.encode()) != 1:
+                          raise SystemExit(f'{mode} expected one entry for {key}')
                   for key in ('PAINT', 'MATH'):
-                      if exe.count(f'key: "{key}"'.encode()) != (2 if mode=='window' else 0):
+                      if exe.count(f'key: "{key}"'.encode()) != (1 if mode=='window' else 0):
                           raise SystemExit(f'{mode} has the wrong menu entries for {key}')
-                  print(mode, len(graph), 'graph bytes, both menus OK')
+                  print(mode, len(graph), 'graph bytes, menu OK')
           PY
       - uses: actions/cache/save@v4
         if: always() && hashFiles('seed/linux/lmx.build') != ''
@@ -143,7 +145,7 @@ jobs:
           key: mingw-ubuntu24-${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
-          name: LMX-Commander-Window-${{ env.LMX_VERSION }}-windows-x64
+          name: LMX-${{ env.LMX_VERSION }}-windows-x64
           path: ${{ runner.temp }}/dist/
           if-no-files-found: error
           compression-level: 0
@@ -163,14 +165,14 @@ jobs:
           architecture: x64
       - uses: actions/download-artifact@v4
         with:
-          name: LMX-Commander-Window-${{ env.LMX_VERSION }}-windows-x64
+          name: LMX-${{ env.LMX_VERSION }}-windows-x64
           path: ${{ runner.temp }}/dist/
       - name: Verify ZIP hash and run the installed Commander on Windows
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $dist = Join-Path $env:RUNNER_TEMP 'dist'
-          $zip = "LMX-Commander-Window-$env:LMX_VERSION-windows-x64.zip"
+          $zip = "LMX-$env:LMX_VERSION-windows-x64.zip"
           $file = Join-Path $dist $zip
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()
           $manifest = (Get-Content -Raw -LiteralPath (Join-Path $dist 'SHA256SUMS')).Trim()
@@ -180,14 +182,14 @@ jobs:
           Expand-Archive -LiteralPath $file -DestinationPath $out
           $env:LMX_KIT_HOME = Join-Path $env:RUNNER_TEMP 'profile'
           $checker = Join-Path $env:GITHUB_WORKSPACE "$env:K/check_window.py"
-          Set-Location (Join-Path $out 'LMX-Commander')
-          $version = & .\mix.exe --version
-          if ($LASTEXITCODE -ne 0 -or $version -ne "LMX Commander $env:LMX_VERSION") { throw 'Wrong version' }
-          & .\mix.exe check
+          Set-Location (Join-Path $out 'LMX')
+          $version = & .\lmx.exe --version
+          if ($LASTEXITCODE -ne 0 -or $version -ne "LMX $env:LMX_VERSION") { throw 'Wrong version' }
+          & .\lmx.exe check
           $checkExit = $LASTEXITCODE
           foreach ($mode in 'terminal','window') {
             $output = Join-Path $env:RUNNER_TEMP "$mode-db.txt"
-            $app = Resolve-Path ".\$mode\lmx_commander.exe"
+            $app = Resolve-Path ".\$mode\lmx.exe"
             $p = Start-Process -FilePath $app.Path -ArgumentList '--db-clients' -Wait -PassThru -NoNewWindow -RedirectStandardOutput $output
             $clients = Get-Content -Raw -LiteralPath $output
             Write-Host "$mode $clients"
@@ -201,4 +203,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Packaged image codecs failed round-trip checks' }
           python -B $checker .\window --open
           if ($LASTEXITCODE -ne 0) { throw 'Opening a desktop SDL window failed' }
-          if ($checkExit -ne 0) { throw "mix check failed with $checkExit" }
+          if ($checkExit -ne 0) { throw "lmx check failed with $checkExit" }

@@ -15,7 +15,7 @@ sql = replace(sql, '#include "sqlite3.c"', '''#define SetFilePointerEx nt_seek
 #undef SetFilePointerEx''')
 (out / 'lmx_sqlite3.c').write_text(sql)
 p = (win / 'port_sessions.h').read_text()
-p = replace(p,'HANDLE process, job, input, output, console;', 'HANDLE process, job, input, output, console;\n    DWORD pid;')
+p = replace(p,'HANDLE process, job, input, output, console, closing;', 'HANDLE process, job, input, output, console, closing;\n    DWORD pid;')
 p = replace(p,'GetProcessId(nc_processes[slot].process)', 'nc_processes[slot].pid')
 p = replace(p,'p->process = pi.hProcess;', 'p->process = pi.hProcess;\n    p->pid = pi.dwProcessId;')
 p = replace(p, 'static int nc_win_create(', '#include "child.h"\n#include "terminal.h"\nstatic int nc_win_create(')
@@ -82,7 +82,6 @@ p = replace(p, '    unsigned fg,bg;\n#endif\n    int trail;', '#endif\n    unsig
 p = '#define NC_FRAME_OUTPUT "present.h"\n' + p
 p = replace(p, '    NcFrame *f=&nc_frame;\n    f->failed=1;', '    NcFrame *f=&nc_frame;\n    nc_picture_rect(0,0,0,0);\n    f->failed=1;')
 (out / 'port_frame.h').write_text('#include "nt_picture.h"\n#include "nt_paint_api.h"\n' + p)
-(out / 'port_images.h').write_text('#include "nt_picture.h"\n')
 
 p = (win / 'port_files.h').read_text()
 p = replace(p,'kind|0x200020','kind|(nt4_system()?0x20:0x200020)')

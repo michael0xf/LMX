@@ -4,6 +4,7 @@
 #include <wchar.h>
 #include <wctype.h>
 #include <pthread.h>
+#define NC_SYNC_IMAGES 1
 #define NC_FRAME_OUTPUT "dos_present.h"
 #include <port_frame.h>
 #include <port_wheel.h>

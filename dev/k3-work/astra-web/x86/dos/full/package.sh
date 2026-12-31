@@ -26,7 +26,10 @@ with ZipFile(archive, "x", ZIP_DEFLATED, compresslevel=9) as package:
             def link(m):
                 target=(here/m.group(1)).resolve().relative_to(here.parents[5])
                 return "](https://github.com/michael0xf/LMX/blob/main/"+target.as_posix()+")"
-            package.writestr(member,re.sub(r"\]\(([^:()]+)\)",link,source.read_text()))
+            text = source.read_text().replace(
+                "Установите DPMI-хост,\n   например CWSDPMI.",
+                "CWSDPMI уже встроен в LMX.EXE.")
+            package.writestr(member,re.sub(r"\]\(([^:()]+)\)",link,text))
         else:
             package.write(source, member)
 with ZipFile(archive) as package:

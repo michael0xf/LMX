@@ -18,11 +18,5 @@ int nt_picture_mouse(UINT msg,int x,int y,WPARAM buttons);
 void nt_picture_draw(HDC dc,int cw,int ch);
 HWND nt_window(void);
 
-#define nc_image_window() (nt_window()!=NULL)
-#define nc_image_file(path) nc_picture_name(path)
-#define nc_image_viewing() nc_picture_active()
-#define nc_image_begin(data,size) nc_picture_memory(data,size)
-#define nc_image_end() nc_picture_close()
-#define nc_image_place(x,y,w,h) nc_picture_rect(x,y,w,h)
-#define nc_image_state() nc_picture_status()
+#define NC_SYNC_IMAGES (nt_window()!=NULL)
 #endif

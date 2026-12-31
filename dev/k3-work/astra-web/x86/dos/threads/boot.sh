@@ -3,7 +3,9 @@
 # Usage: boot.sh "lmx arguments" path/to/lmx.exe path/to/lmx.lmx ...
 set -eu
 : "${FREEDOS_BOOT:?set FREEDOS_BOOT to the FreeDOS 1.4 144m/x86BOOT.img}"
-: "${CWSDPMI:?set CWSDPMI to CWSDPMI.EXE from csdpmi7b.zip}"
+if [ "${DOS_STANDALONE:-0}" != 1 ]; then
+    : "${CWSDPMI:?set CWSDPMI to CWSDPMI.EXE from csdpmi7b.zip}"
+fi
 : "${DOSBOX:=dosbox}"
 [ "$#" -ge 2 ] || { echo "usage: boot.sh COMMAND FILE..." >&2; exit 2; }
 tmp=$(mktemp -d)
@@ -36,7 +38,10 @@ fi
 {
     printf '%s\r\n' '@echo off' 'ver /r > a:\ver.txt'
     if [ "${DOS_NO_387:-0}" = 1 ]; then printf '%s\r\n' 'set 387=N'; fi
-    printf '%s\r\n' 'a:\cwsdpmi -p -s-' 'if errorlevel 1 goto finish' 'c:'
+    if [ "${DOS_STANDALONE:-0}" != 1 ]; then
+        printf '%s\r\n' 'a:\cwsdpmi -p -s-' 'if errorlevel 1 goto finish'
+    fi
+    printf '%s\r\n' 'c:'
     if [ -n "${NE2000_COM:-}" ]; then
         printf '%s\r\n' 'ne2000 0x60 9 0x300 >a:\nic.txt' 'if errorlevel 1 goto finish'
     fi
@@ -45,7 +50,9 @@ fi
         ':finish' 'a:\freedos\bin\fdapm warmboot'
 } | mcopy -o -i "$tmp/fd.img" - ::FDAUTO.BAT
 shift
-mcopy -i "$tmp/fd.img" "$CWSDPMI" ::CWSDPMI.EXE
+if [ "${DOS_STANDALONE:-0}" != 1 ]; then
+    mcopy -i "$tmp/fd.img" "$CWSDPMI" ::CWSDPMI.EXE
+fi
 
 # FAT16 disk C: for the kernel executable, graph and application data.
 # DOSBox and mtools must use the same CHS geometry, with track zero

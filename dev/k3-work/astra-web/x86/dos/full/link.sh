@@ -33,7 +33,7 @@ compile -c "$dos/video/video.c" -o "$work/video.o"
 for display in terminal graphics; do
     set --
     if [ "$display" = graphics ]; then set -- -DLMX_DOS_VIDEO; fi
-    compile "$@" -I"$native" -c "$here/screen/screen.c" -o "$work/screen.o"
+    compile "$@" -I"$here/screen" -I"$native" -c "$here/screen/screen.c" -o "$work/screen.o"
     set --
     if [ "$display" = graphics ]; then set -- "$work/video.o"; fi
     compile -s -o "$work/lmx.exe" "$work/lmx.o" "$work/threads.o" "$work/screen.o" "$@" \
@@ -44,3 +44,4 @@ for display in terminal graphics; do
     cp "$stage/LMX.DB" "$out/$display/LMX.DB"
     mv "$work/lmx.exe" "$out/$display/LMX.EXE"
 done
+python3 "$here/standalone.py" "$out"

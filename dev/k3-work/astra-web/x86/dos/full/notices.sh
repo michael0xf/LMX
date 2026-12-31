@@ -21,6 +21,7 @@ trap 'exit 1' INT TERM HUP
 # Extend the same portable notice set as NT, without modifying a cached library.
 licenses=$tmp/licenses
 cp -R "$deps/libs/licenses" "$licenses"
+cp "$(dirname "$target")/CWSDPMI.txt" "$licenses/CWSDPMI.txt"
 cmp "$deps/data/libsodium-LICENSE.txt" "$licenses/libsodium.txt"
 cmp "$deps/data/sqlite3-PUBLIC-DOMAIN.txt" "$licenses/sqlite3.txt"
 cp "$here/screen/FONT.TXT" "$licenses/DejaVu.txt"

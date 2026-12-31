@@ -39,19 +39,24 @@ def control(args):
         while time.monotonic() < end:
             text = screen()
             if all(part in text for part in parts):
-                return
+                return text
             time.sleep(.5)
         raise RuntimeError(f"Expected {parts!r}\n{text}")
 
+    def launch(name, timeout=12):
+        # App shortcuts can be added or renamed without changing the test.
+        lines = expect(name, "C:/", "Ctrl+Tab", timeout=timeout).split("\n")
+        start = next(i for i,line in enumerate(lines) if line.startswith("/.."))
+        target = next(i for i,line in enumerate(lines) if line.lstrip().startswith(name))
+        keys("home", *(["down"] * (target - start)), "ret")
+
     try:
-        expect("calc.lnk", "database.lnk", "C:/", "Ctrl+Tab", timeout=500)
-        keys("down", "down", "down", "down", "ret")
+        launch("calc.lnk", timeout=500)
         expect("Calculator.lmx")
         keys("2", "spc", "shift-equal", "spc", "3", "ret")
         expect("2 + 3", "5.00")
         keys("esc", "esc")
-        expect("calc.lnk", "5 / 36")
-        keys("down", "down", "down", "ret")
+        launch("database.lnk")
         expect("SQLite Demo")
         keys("ret")
         expect("Books", "Sales", "Stock")
@@ -73,6 +78,8 @@ def control(args):
 
 def check(out):
     env = os.environ.copy()
+    # Exercise the actual package with no DPMI program on the test floppy.
+    env["DOS_STANDALONE"] = "1"
     env["REAL_QEMU"] = env.get("QEMU_I386", "qemu-system-i386")
     env.setdefault("MEM", "256")
     env.setdefault("TIMEOUT", "600")

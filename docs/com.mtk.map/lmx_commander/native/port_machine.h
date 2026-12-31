@@ -122,6 +122,7 @@ static int nm_peers(cJSON *reply) {
 static NmDir *nm_places(void) {
     NmDir *d=nm_new("","local","",1);
     if (!d) return NULL;
+    if (!nr_initial(d->list)) { nm_drop(d); return NULL; }
     cJSON *sources[]={nr_local,nr_peers},*v;
     for (int i=0;i<2;i++) {
         cJSON_ArrayForEach(v,sources[i]) {
@@ -152,7 +153,10 @@ static int nm_page(NmDir *d,cJSON *reply,int offset) {
     return next->valueint;
 }
 static cJSON *nm_item(NmDir *d,int i) {
-    return d && i>0 ? cJSON_GetArrayItem(d->list,i-1):NULL;
+    /* Only a remote directory has an implicit ".." entry. All places,
+     * including the local filesystem root, are real selectable rows. */
+    if (!d || i<0 || (!d->places && !i)) return NULL;
+    return cJSON_GetArrayItem(d->list,d->places?i:i-1);
 }
 /* Rows move when a device appears or disappears. Match by local path or
  * remote route, never by display label or by a stale row number. */
@@ -169,9 +173,9 @@ static int nm_selection(NmDir *d,NmDir *old,int focus,const char *back) {
     int i=0;
     cJSON *row;
     cJSON_ArrayForEach(row,d->list) {
-        ++i;
         const char *s=nm_string(row,local?"local":"route");
         if (s && (local?nr_equal(local,s):!strcmp(route,s))) return i;
+        ++i;
     }
     return 0;
 }
@@ -195,7 +199,7 @@ static int nm_folder(NmDir *d,int i) {
     return i==0 || cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(nm_item(d,i),"dir"));
 }
 static int nm_row(NmDir *d,int i,char *out) {
-    const char *name=i?nm_string(nm_item(d,i),"name"):(d->places?"Local /":"..");
+    const char *name=(i || d->places)?nm_string(nm_item(d,i),"name"):"..";
     return snprintf(out,4128,"%3d %s%s",i+1,d->places?"":nm_folder(d,i)?"/":" ",name?name:"");
 }
 static char *nm_join(const char *dir,const char *name) {

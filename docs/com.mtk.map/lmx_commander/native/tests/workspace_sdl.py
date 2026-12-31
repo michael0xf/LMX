@@ -75,6 +75,8 @@ def check(program, path):
         # Moving the caret into a line and alternating layout, orientation
         # and panel size must not change the active line or insertion point.
         ui.event('Left')
+        assert not keycaps(ui)
+        ui.event('Alt+K')
         key(ui, 'ƒx')
         key(ui, 'sin')
         key(ui, 'US')

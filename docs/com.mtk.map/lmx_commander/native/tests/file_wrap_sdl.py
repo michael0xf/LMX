@@ -129,7 +129,7 @@ def exercise(exe):
             (left / name).write_text(CONTENTS if i == 1 else 'short', encoding='utf-8')
         ui = Sdl(str(exe), root)
         try:
-            ui.event('resize 800 760')
+            ui.event('resize 840 760')
             narrow = layout(ui)
             ui.event('resize 1200 760')
             wide = layout(ui)
@@ -181,7 +181,7 @@ def overflow(exe):
         (left / 'b.txt').write_text('no')
         ui = Sdl(str(exe), root)
         try:
-            ui.event('resize 640 400')
+            ui.event('resize 460 340')
             ui.event('Down')
             rows = ui.wait('AAA', 5).splitlines()
             top = next(i for i, line in enumerate(rows) if 'AAA' in line)

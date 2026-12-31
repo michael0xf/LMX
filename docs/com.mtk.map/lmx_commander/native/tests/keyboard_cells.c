@@ -6,7 +6,7 @@
 #include <locale.h>
 #include "port_keyboard.h"
 
-static void exercise(int width,int height,int flipped) {
+static void exercise(int width,int height,int slot) {
     static const int count[]={11,13,12,13,12,13,9};
     static const char *const top[]={"Esc","⇄","AI+","US","αΩ","RU","ƒx","#+=","2nd","⌫","Del"};
     static const char *const fn[]={"F1","F2","F3","F4","F5","F6","F7","F8","F9","Fα","Fβ","Fγ","⇪"};
@@ -14,12 +14,14 @@ static void exercise(int width,int height,int flipped) {
     int x=1,y=2,w=width,h=height;
     nc_frame_begin(w+4,h+5,0);
     nc_keyboard_active(1);
-    if (!nc_keyboard_begin(0,&x,&y,&w,&h,flipped,0)) {
+    int rows=height/2;
+    if (rows<7) rows=height==9?6:7;
+    if (!nc_keyboard_begin(0,&x,&y,&w,&h,slot?y+height-rows:0)) {
         assert(height==9 && width<32);
         return;
     }
-    assert(h>=2 && nc_pad.h+h+1==height);
-    assert(flipped?nc_pad.y+nc_pad.h<y:y+h<nc_pad.y);
+    assert(nc_pad.h==rows && nc_pad.y==2+height-rows);
+    assert(slot ? h==height : h>=2 && h+rows+1==height);
     for (int r=0;r<7;r++) for (int c=0;c<count[r];c++) {
         const char *label=nc_eng_label(r,c,1);
         if (r==0) label=top[c];
@@ -61,8 +63,8 @@ int main(void) {
     assert(nc_key_available());
     for (int width=13;width<=92;width++)
         for (int height=9;height<=24;height++)
-            for (int flipped=0;flipped<2;flipped++)
-                exercise(width,height,flipped);
+            for (int slot=0;slot<2;slot++)
+                exercise(width,height,slot);
     nc_frame_close();
     puts("PASS 2560 terminal keyboard geometries, UTF-8 labels and matching hit regions.");
     return 0;

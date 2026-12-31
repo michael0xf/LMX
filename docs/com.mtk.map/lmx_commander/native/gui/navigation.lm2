@@ -80,8 +80,14 @@ NcNav:
                 c.nc_nav_lift(p\x p\y p\w 0 p\h (p = NcWindow\side\get(NcWindow\State\side)) -1 0)
             return: 0
         fileList:
-            if: p\terminalId != 0 || p = NcWindow\State\reader || p\mode || p\menu != 0 || p\folder = 0
+            if: p\terminalId != 0 || p = NcWindow\State\reader || p\menu != 0
                 return: 0
+            if: p\mode = 11
+                if: NcFileList.view\enabled(p) = 0
+                    return: 0
+            else:
+                if: p\mode || p\folder = 0
+                    return: 0
             if: p\chat || p\database != 0 || p\tables != 0 || NcPair\State\kind
                 return: 0
             return: NcWindow\Names\shown = 0 || p != NcWindow\Names\owner

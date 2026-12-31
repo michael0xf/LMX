@@ -22,7 +22,7 @@ NcCalculator:
             p\oldTop := p\top
             p\calcButton := 0
             p\mode := 14
-            p\calcResume := 1
+            p\calcResume := 0
             p\count := 0
             p\focus := -1
             p\top := 0
@@ -171,8 +171,8 @@ NcCalculator:
             # Its printable keys use normal editor input, including selection.
             if: k >= 1760 && k <= 1766
                 if: k = 1760
+                    p\calcResume := NcKeyPanel\State\page = p
                     NcKeyPanel.control\close()
-                    p\calcResume := 1
                     return: action\run(p "Show")
                 if: k = 1761
                     return: action\run(p "Result")

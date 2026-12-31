@@ -42,6 +42,14 @@ public class LmxCommanderActivity extends SDLActivity {
     private static boolean startupPermissionsChecked;
     private boolean movingToHomeTask;
 
+    // SDL supplies the current window width in pixels, including in split screen.
+    // The logical density is only an estimate when the panel reports invalid DPI.
+    public float lmxHorizontalDpi() {
+        android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float dpi = metrics.xdpi;
+        return dpi >= 30 && dpi <= 1600 ? dpi : metrics.densityDpi;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         copyProgramGraph();
@@ -194,5 +202,10 @@ public class LmxCommanderActivity extends SDLActivity {
             movingToHomeTask = false;
             return false;
         }
+    }
+
+    // Called from the Roots worker through SDL's JNI activity reference.
+    public byte[][] lmxStorageRoots() {
+        return AndroidRoots.snapshot(this);
     }
 }

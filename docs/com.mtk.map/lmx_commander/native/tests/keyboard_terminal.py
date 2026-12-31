@@ -94,6 +94,13 @@ def exercise(ui):
                   '⇪', 'Tab', 'Ins', '⇧', 'Ctrl', 'Alt', 'Fn', '␣', '↵',
                   'Fα', 'Fβ', 'Fγ', *(f'F{i}' for i in range(1, 10))):
         ui.key(label)
+    # The same reconnect action is available through SGR mouse reports.
+    original = ui.key('Ctrl')
+    ui.tap('⇄')
+    assert ui.contains('Right.txt') and not ui.contains('Left.txt'), ui.screen()
+    ui.tap('⇄')
+    assert ui.contains('Left.txt') and ui.contains('Right.txt'), ui.screen()
+    assert ui.key('Ctrl') == original
     ui.tap('Fn')
     for key in ('Hom', 'End', 'PgU', 'PgD'):
         ui.key(key)
@@ -119,7 +126,9 @@ def exercise(ui):
     ui.key('αΩ')
     ui.send('\x1bk')
     assert not ui.contains('αΩ'), ui.screen()
-    ui.send('application: "CALC"\r', 'sin')
+    ui.send('application: "CALC"\r', 'Calculator.lmx')
+    assert not ui.contains('αΩ'), ui.screen()
+    ui.send('\x1bk', 'sin')
     ui.key('ƒx')
     ui.key('R20')
     ui.tap('2nd')
@@ -134,7 +143,7 @@ def exercise(ui):
     ui.send('\x1bk')
     assert not ui.contains('αΩ'), ui.screen()
     print('PASS terminal keyboard: Alt+K, SGR clicks, function keys, layouts, '
-          'composition, modifiers, AI configuration and automatic calculator pad.')
+          'composition, modifiers, AI configuration and manual calculator pad.')
 
 
 if __name__ == '__main__':

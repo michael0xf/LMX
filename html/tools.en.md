@@ -44,7 +44,7 @@ Press **Enter** on an installed application to see its name and path. If **Enter
 <a id="calculator"></a>
 ### Calculator
 
-The [calculator](read.html?doc=calculator&lang=en) opens an IDE sheet. In the windowed edition the **ƒx** engineering layout appears automatically. Enter `sqrt(9)`. After a brief pause `# → 3.00` appears on the same line. **Enter** starts a new line, **Ans** inserts the last answer and **Eval** recalculates the sheet. Press **Alt+K** or tap **Скр** (Hide) to give the editor more room.
+The [calculator](read.html?doc=calculator&lang=en) opens an IDE sheet. Tap **⌨** or press **Alt+K** to open the **ƒx** engineering layout. Enter `sqrt(9)`. After a brief pause `# → 3.00` appears on the same line. **Enter** starts a new line, **Ans** inserts the last answer and **Eval** recalculates the sheet. Press **Alt+K** or tap **⌨** to give the editor more room.
 
 <a id="player"></a>
 ### MP3 player

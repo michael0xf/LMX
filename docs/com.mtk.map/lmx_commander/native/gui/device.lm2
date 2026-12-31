@@ -13,12 +13,16 @@
             NcConsole\device\geometry()
             return: 1
         leave:
+            Touch\count := 0
+            Touch\capture := 0
+            Touch\untilMs := 0U
             c.nc_gui_close()
             c.nc_frame_close()
             c.free(Screen\keys)
             Screen\keys := 0
             return: 0
         geometry:
+            Screen\widthMm := c.nc_gui_width_mm()
             return: c.nc_gui_geometry(@(Screen\cols) @(Screen\rows) @(Screen\px) @(Screen\py))
         # Probe each family in document order. The platform rejects faces
         # with unequal AiW.0 advances before returning their pixel metrics.

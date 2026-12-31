@@ -26,7 +26,7 @@ static int nr_add(cJSON *list,const char *path,const char *label,int volume) {
     }
     if (n>1 && key[n-1]=='/') n--;
     key[n]=0;
-    if (n<2) return 1; /* Local / is always available at index zero. */
+    if (n<2 && !label) return 1; /* Only an explicit root may add "/". */
     cJSON *row;
     cJSON_ArrayForEach(row,list) {
         if (nr_equal(nm_string(row,"local"),key)) {
@@ -45,10 +45,21 @@ static int nr_add(cJSON *list,const char *path,const char *label,int volume) {
     return 1;
 }
 
+#if defined(__ANDROID__)
+#include "port_roots_android.h"
+#else
 #ifdef _WIN32
 #include "win/port_roots.h"
 #else
 #include "port_roots_posix.h"
+#endif
+static int nr_initial(cJSON *list) {
+    return nr_add(list,"/","Local /",1);
+}
+static int nr_bookmark(cJSON *list,const char *path) {
+    CmdFsStat st;
+    return stat(path,&st) || !S_ISDIR(st.st_mode) || nr_add(list,path,NULL,0);
+}
 #endif
 
 static cJSON *nr_local,*nr_peers;
@@ -64,9 +75,7 @@ static void nr_scan(void) {
     cJSON *list=cJSON_CreateArray(),*path;
     int ok=list && nr_discover(list);
     cJSON_ArrayForEach(path,nr_job.paths) {
-        CmdFsStat st;
-        const char *s=path->valuestring;
-        if (ok && !stat(s,&st) && S_ISDIR(st.st_mode)) ok=nr_add(list,s,NULL,0);
+        if (ok) ok=nr_bookmark(list,path->valuestring);
     }
     cJSON_Delete(nr_job.paths);
     nr_job.paths=NULL;

@@ -223,10 +223,10 @@ def exercise(exe, density):
             assert 'L000.txt' not in ui.frame()
             click(ui, 0, 'prev')
             ui.wait('L000.txt', 5)
-            # Narrow the whole window. Both halves keep two columns.
+            # Below 40 cells per pane the unmeasured display uses one column.
             ui.event('resize 640 580')
             frame = ui.frame()
-            assert frame.count('Name') == 4, frame
+            assert frame.count('Name') == 2, frame
             assert frame.count('↑🔍') == frame.count('🔎↓') == frame.count('all') == 2, frame
             click(ui, 0, 'find', upper=True)
             ui.send('L071\r')

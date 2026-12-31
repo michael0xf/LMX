@@ -1,5 +1,5 @@
 # List coordinates exclude the title, toolbar and status line. Fill down
-# the left column first. Balance short lists, keep full pages scrollable.
+# each column before the next. Balance short lists, keep full pages scrollable.
 NcColumns:
     layout:
         w :int
@@ -7,7 +7,28 @@ NcColumns:
         count :int
         return: int
         columns:
-            return: 1 + (w >= 8)
+            # A pane gets the same fraction of the physical window as of its
+            # text grid. A terminal with no measurement uses 40 cells per 10 cm.
+            screen :int NcConsole\Screen\cols
+            mm :int NcConsole\Screen\widthMm
+            if: w < 1
+                return: 1
+            if: mm > 0 && screen > 0
+                mm := (cast: (int) ((cast: (longlong) mm) * w / screen))
+            else:
+                mm := w * 5 / 2
+            if: mm < 100
+                return: 1
+            # Leave space for a marker, an icon, text and the action strip.
+            fit :int (w + 1) / 11
+            if: fit < 2
+                return: 1
+            wanted :int 2
+            if: mm > 200
+                wanted := 1 + (mm - 1) / 100
+            if: wanted > fit
+                return: fit
+            return: wanted
         width:
             if: w < 1
                 return: 1
@@ -19,8 +40,9 @@ NcColumns:
         rows:
             if: h < 1
                 return: 1
-            if: columns() = 2 && count > 1 && count < capacity()
-                return: (count + 1) / 2
+            n :int columns()
+            if: n > 1 && count > 0 && count < h * n
+                return: (count + n - 1) / n
             return: h
     hit:
         w :int
@@ -44,12 +66,16 @@ NcColumns:
         w :int
         h :int
         rule:
-            if: layout\columns(w h 0) = 2
-                middle :int x + layout\width(w h 0)
+            n :int layout\columns(w h 0)
+            pitch :int layout\width(w h 0) + 1
+            col :int 1
+            while: col < n
+                middle :int x + col * pitch - 1
                 i :int 0
                 while: i < h
                     NcConsole.line\put((y + i) middle 1 40 "│")
                     i += 1
+                col += 1
     item:
         x :int
         y :int
@@ -92,7 +118,7 @@ NcColumns:
         key :int
         return: int
         move:
-            if: (key = 1107 || key = 1108) && layout\columns(w h count) = 2
+            if: (key = 1107 || key = 1108) && layout\columns(w h count) > 1
                 focus += layout\rows(w h count) * (1 - 2 * (key = 1107))
             return: NcCells.motion\row(focus count layout\capacity(w h count) key)
     pointer:

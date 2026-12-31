@@ -1,6 +1,6 @@
 # Calculator
 
-In the graphical version of Commander, choose **Alt+Y → Калькулятор** (Calculator). An IDE sheet opens with [Klava](read.html?doc=keyboard&lang=en#engineering) below it in the **ƒx** engineering layout. Tap **√**, **9**, then **)**. The line reads `sqrt(9)`. After a brief pause the answer `# → 3.00` appears.
+In the graphical version of Commander, choose **Alt+Y → Калькулятор** (Calculator). An IDE sheet opens. Tap **⌨** or press **Alt+K** to open [Klava](read.html?doc=keyboard&lang=en#engineering) in the **ƒx** engineering layout. Tap **√**, **9**, then **)**. The line reads `sqrt(9)`. After a brief pause the answer `# → 3.00` appears.
 
 **Enter** or **↵** starts a new line. Tap **Ans** to insert the last answer. Enter one LMX expression per line. The calculator works through the sheet from top to bottom. Tap **Eval** to recalculate immediately.
 
@@ -22,7 +22,7 @@ Change the price and the total updates. The answers are part of the document. Th
 
 In the **ƒx** layout, **π** types `pi`. The calculator defines `pi`, the base of the natural logarithm `e` and the speed of light in a vacuum `c` (299,792,458 m/s). Tap **2nd** or **⇧** to reveal [additional functions](read.html?doc=keyboard&lang=en#engineering). For instance, **√** changes to **∛**.
 
-Switch to **US**, Greek **αΩ** or a system layout to type variable names. Tap **ƒx** to return to the functions. Tap **Скр** (Hide) or press **Alt+K** to give the editor the entire panel. Press **Alt+K** again to reopen Klava in the **ƒx** layout. Drag the cyan divider to resize the two areas. Double-click it to restore the initial split.
+Switch to **US**, Greek **αΩ** or a system layout to type variable names. Tap **ƒx** to return to the functions. Tap **⌨** or press **Alt+K** to give the editor the entire panel. Press **Alt+K** again to reopen Klava in the **ƒx** layout. Drag the cyan divider to resize the two areas. Double-click it to restore the initial split.
 
 [![Typing variable names with Klava below the sheet](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator-keyboard.png)
 

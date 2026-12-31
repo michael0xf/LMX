@@ -55,7 +55,9 @@ The top line contains the menu. The current terminal line appears immediately be
 
 The current row is highlighted in turquoise. Each panel keeps its own cursor position. Press **Tab** to return to the file selected on the other side.
 
-Commander fills the left column from top to bottom. When the next file or folder no longer fits in full, it starts the right column. Press **←** or **→** to move between columns. Long names wrap at the usual font size. The file size and modification date appear in smaller type below the name.
+A panel narrower than 10 cm shows one column, a panel between 10 and 20 cm shows two, and one wider than 20 cm shows three. Wider panels can fit more columns. When physical dimensions are unavailable, Commander estimates the width from the display scale or the number of character cells. Larger text may reduce the column count.
+
+Commander fills each column from top to bottom. When the next file or folder no longer fits in full, the list continues in the next column. Press **←** or **→** to move between columns. Long names wrap at the usual font size. The file size and modification date appear in smaller type below the name.
 
 Select a panel with the mouse or **Tab**, then open **Panel**. Sort by name, extension, size (largest first) or modification date (newest first). Choose **Обратный порядок** to reverse the order. Folders stay ahead of files. Each panel keeps its own sort order.
 
@@ -279,6 +281,8 @@ In the Commander window, switch to the right panel, type `ls` and press **Enter*
 [![After Ctrl+O, the right panel shows the output of ls. The echo LMX input line remains below the menu.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)
 
 **In the text edition**, a single [terminal](reading/terminal.en.md#reading-content) line appears below the top menu. Press **Ctrl+O** to hide both panels. The line and cursor return to their position in the command log. Press **Ctrl+O** again to restore the panels.
+
+In the file list or Roots, start typing on a physical keyboard or [Klava](read.html?doc=keyboard&lang=en). The command appears at the **>** prompt. The arrow keys, **Home** and **End** still move the selection in the list. To move the caret within the command, tap the **>** line or select it with **Ctrl+Tab**.
 
 In command-line mode **Enter** submits the text from the beginning of the line to the cursor. You can continue editing the rest of the line. The first command starts a program. Subsequent lines go to its standard input while it runs. Output and error messages appear in the common log.
 

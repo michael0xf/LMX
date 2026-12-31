@@ -1,0 +1,48 @@
+TouchCheck:
+    start:
+        return: int
+        run:
+            # A one-pixel move into a neighbour must tap the original target once.
+            if: NcConsole.gesture\step(1 0U 19 39 20 0 100U) != 0
+                return: 1
+            if: NcConsole.pulse\remaining(100U) != 330 || NcConsole.pulse\remaining(429U) != 1 || NcConsole.pulse\remaining(430U) != 0
+                return: 2
+            if: NcConsole.gesture\step(2 0U 20 40 20 0 110U) != 0
+                return: 3
+            if: NcConsole.gesture\step(3 0U 20 40 20 0 120U) != 1
+                return: 4
+            if: NcConsole\Touch\startX != 19 || NcConsole\Touch\startY != 39 || NcConsole.gesture\step(3 0U 20 40 20 0 121U) != 0
+                return: 5
+            # Scroll, cancellation, a coalesced swipe and a second finger cannot click.
+            k :int NcConsole.gesture\step(1 3U 8 70 20 0 500U)
+            if: NcConsole.gesture\step(2 3U 8 45 20 0 501U) != 3 || NcConsole.pulse\remaining(502U)
+                return: 6
+            if: NcConsole.gesture\step(3 3U 8 45 20 0 503U)
+                return: 7
+            k := NcConsole.gesture\step(1 3U 8 70 20 0 510U)
+            if: NcConsole.gesture\step(4 3U 8 70 20 0 511U) || NcConsole\Touch\count
+                return: 8
+            k := NcConsole.gesture\step(1 3U 8 70 20 0 520U)
+            if: NcConsole.gesture\step(3 3U 58 70 20 0 521U)
+                return: 9
+            k := NcConsole.gesture\step(1 5U 8 70 20 0 530U)
+            k := NcConsole.gesture\step(1 6U 8 75 20 0 531U)
+            if: NcConsole.gesture\step(2 6U 8 101 20 0 532U) != 2
+                return: 10
+            k := NcConsole.gesture\step(3 5U 8 70 20 0 533U)
+            if: NcConsole.gesture\step(3 6U 8 101 20 0 534U) || NcConsole\Touch\count
+                return: 11
+            # Splitters and paint keep motion and release even across many rows.
+            if: NcConsole.gesture\step(1 1U 10 30 20 1 540U) != 4
+                return: 12
+            if: NcConsole.gesture\step(2 1U 10 140 20 0 541U) != 5
+                return: 13
+            if: NcConsole.gesture\step(3 1U 10 140 20 0 542U) != 6
+                return: 14
+            k := NcConsole.gesture\step(1 1U 10 30 20 1 550U)
+            if: NcConsole.gesture\step(5 0U 0 0 20 0 551U) != 7 || NcConsole\Touch\count
+                return: 15
+            k := NcConsole.gesture\step(1 2U 10 30 20 0 552U)
+            if: NcConsole.gesture\step(3 2U 10 30 20 0 553U) != 1
+                return: 16
+            return: 0

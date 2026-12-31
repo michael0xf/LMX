@@ -17,7 +17,7 @@ typedef struct {
 } NcTermKey;
 static struct {
     NcTermKey keys[7][13];
-    int x,y,w,h,flipped,visible,table,editor;
+    int x,y,w,h,visible,table,editor;
     char queue[64];
     unsigned offset;
 } nc_pad;
@@ -27,12 +27,10 @@ void nc_keyboard_active(int on) {
     memset(&nc_pad,0,sizeof nc_pad);
     if (on) nc_key_invalidate();
 }
-void nc_keyboard_whole(int on) { (void)on; }
-int nc_key_touch(void) { return 0; }
 static inline void nc_key_frame(void) {}
 void nc_key_grid(int engineering) { (void)engineering; }
 
-int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y) {
+int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y) {
     (void)page;
     nc_pad.visible=0;
     if (nc_frame.failed || *w<13 || *h<9 || (*h==9 && *w<32) || *x<0 || *y<0 ||
@@ -43,18 +41,15 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_
         top=slot_y;
         rows=*y+*h-top;
         if (rows<6 || (rows==6 && *w<32)) return 0;
-        flipped=0;
     } else {
         rows=*h/2;
         if (rows<7) rows=*h==9?6:7;
         *h-=rows+1;
-        top=flipped?*y:*y+*h+1;
-        if (flipped) *y+=rows+1;
+        top=*y+*h+1;
     }
     nc_pad.x=*x; nc_pad.y=top; nc_pad.w=*w; nc_pad.h=rows;
-    nc_pad.flipped=flipped;
     memset(nc_pad.keys,0,sizeof nc_pad.keys);
-    if (nc_frame_line(flipped?top+rows:top-1,*x,*w,0))
+    if (nc_frame_line(top-1,*x,*w,0))
         for (int j=0;j<*w;j++) nc_frame_glyph("─",3,1);
     return 1;
 }
@@ -94,7 +89,7 @@ static void nc_term_key_draw(NcTermKey *key,const char *label,int width) {
 }
 static const char *nc_term_compact(const char *label) {
     static const char *const short_names[][2]={
-        {"Esc","⎋"},{"Del","⌦"},{"Скр","↓"},{"Tab","↹"},{"Ins","I"},
+        {"Esc","⎋"},{"Del","⌦"},{"Tab","↹"},{"Ins","I"},
         {"Ctrl","^"},{"Alt","A"},{"#+=","#"},{"2nd","2ⁿ"},{"AI+","AI"},
         {"Vars","V"},{"ClrV","V×"},{"Ans","A"},{"Eval","↵"},
         {"asin","as"},{"acos","ac"},{"atan","at"},{"ln1p","l1"},{"eˣ-1","e1"},
@@ -180,9 +175,7 @@ static inline void nc_key_commit(int table,int editing) {
         if (side && r==1) continue;
         for (int part=0;part<=!!cut[r];part++) {
             int y=nc_pad.y+line+((nc_pad.h-rows)*(line+1))/(rows+1);
-            int room=width;
-            if (nc_pad.flipped && y==nc_pad.y && room>=count[r]+4) room-=4;
-            nc_term_row(r,part?cut[r]:0,!part && cut[r]?cut[r]:count[r],room,y);
+            nc_term_row(r,part?cut[r]:0,!part && cut[r]?cut[r]:count[r],width,y);
             ++line;
         }
     }

@@ -490,7 +490,7 @@ NcWindow:
             room :int p\w - 2 * inset
             if: c.nc_app_graphics = 0 && p\w >= 12
                 room -= 4
-                if: p\y = p\outerY && p\w >= 16 && State\phase = 0 && State\reader = 0 && NcKeyPanel\control\available()
+                if: p\y = p\outerY && State\phase = 0 && NcKeyPanel\control\available()
                     room -= c.NC_KEY_BUTTON_WIDTH
             width :int NcConsole\measure\length(title)
             # A long common path prefix would hide both the working folder
@@ -3718,20 +3718,11 @@ NcWindow:
                                 NcKeyPanel.calculator\show(p)
                             if: NcKeyPanel\State\page = p || p\calcVarsTop || NcKeyPanel.control\available() = 0
                                 NcControls.keyArea\reserve(p)
-                        if: p = NcKeyPanel\State\page && NcKeyPanel\State\whole
-                            NcNav\pane\prepare(p)
-                            NcKeyPanel\panel\paint(p)
-                            NcNav\pane\paint(p)
-                            NcDesk.frame\paint(p)
-                            NcStudio.focus\bind(side\get(State\side))
-                            i += 1
-                            continue
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         NcNav\pane\prepare(p)
                         result :int panel\paint(p (i = State\side))
-                        if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p\mode = 13)
-                            NcKeyPanel\panel\toggle(p)
+                        NcKeyPanel\panel\toggle(p)
                         NcNav\pane\paint(p)
                         NcDesk.frame\paint(p)
                         NcStudio.focus\bind(side\get(State\side))
@@ -3767,7 +3758,7 @@ NcWindow:
                 return: sshDialog\draw(w h)
             if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
-            if: State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0
+            if: State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0 || NcDesk\State\focus = 50
                 ink :int 3
                 if: NcDesk\State\focus = 50
                     ink := 4
@@ -3810,7 +3801,7 @@ NcWindow:
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
                 return: 1
-            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 16 && focused\mode != 6 && focused\mode != 13)
+            if: NcDesk\State\focus != 0 && NcDesk\State\focus != 50 || (State\full && NcDesk\State\focus != 50 && State\line[0] = 0 && State\inputMode = 0 && focused != State\reader && focused\mode != 14 && focused\mode != 16 && focused\mode != 6 && focused\mode != 13)
                 NcConsole\cursor\finish(-1 0)
                 return: 1
             if: State\popup = 0 && State\shown && State\inputMode = 0 && focused\mode = 14
@@ -4595,7 +4586,9 @@ NcWindow:
                 return: collection\toggle(p)
             if: route = 3
                 return: child\forward(k)
-            if: c.strlen(State\line) > 0U && (k = 1105 || k = 1106 || k = 1107 || k = 1108 || k = 1110)
+            # With panels visible, only an explicitly focused prompt owns
+            # the navigation keys (NcDesk.route). Ctrl+O leaves just the console.
+            if: State\shown = 0 && c.strlen(State\line) > 0U && (k = 1105 || k = 1106 || k = 1107 || k = 1108 || k = 1110)
                 return: commandLine\edit(k)
             if: p\mode = 1 && State\shown && (k = 1005 || k = 18)
                 return: NcTask.list\refresh(p)
@@ -4622,7 +4615,7 @@ NcWindow:
                 return: shift\move(p k - 1196)
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
-            if: (k = 1107 || k = 1108) && NcFileList\view\enabled(p) && NcFileList\view\columns(p) = 2
+            if: (k = 1107 || k = 1108) && NcFileList\view\enabled(p) && NcFileList\view\columns(p) > 1
                 return: NcFileList.horizontal\move(p (k = 1108))
             if: k = 27
                 if: c.strlen(State\line) != 0U

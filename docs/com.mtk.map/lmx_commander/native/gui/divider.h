@@ -122,6 +122,16 @@ static void nc_grip_draw(void) {
     if (front) nc_grip_paint(front);
 }
 
+static int nc_grip_at(int x,int y) {
+    int hit=0;
+    for (int i=NC_OUTER;i<NC_TRACKS;i++) {
+        NcGrip *g=&ui.tracks[i];
+        if (g->visible && x>=g->box.x && x<g->box.x+g->box.w &&
+            y>=g->box.y && y<g->box.y+g->box.h) { hit=i; break; }
+    }
+    return hit;
+}
+
 /* Hit unadjusted pixels before text selection, painting or keycaps. During
    capture the pointer may leave the pane. Clamp the share, never the app. */
 static int nc_grip_event(const SDL_Event *e,int *col,int *row) {
@@ -153,12 +163,7 @@ static int nc_grip_event(const SDL_Event *e,int *col,int *row) {
         if (release) nc_grip_release(0);
         return 1219;
     }
-    int hit=0;
-    for (int i=NC_OUTER;i<NC_TRACKS;i++) {
-        NcGrip *g=&ui.tracks[i];
-        if (g->visible && x>=g->box.x && x<g->box.x+g->box.w &&
-            y>=g->box.y && y<g->box.y+g->box.h) { hit=i; break; }
-    }
+    int hit=nc_grip_at(x,y);
     NcGrip *target=&ui.tracks[hit];
     if (motion && !e->motion.state && !ui.press && ui.select!=1) {
         if (ui.hot!=hit) {

@@ -1,0 +1,66 @@
+NcConsole:
+    Screen:
+        cols :int 120
+        widthMm :int 99
+    ---
+NcWindow:
+    Page:
+        x :int 0
+        y :int 0
+        w :int 120
+        h :int 8
+        count :int 60
+        top :int 0
+        focus :int 0
+        acrossIndex :int -1
+        acrossRow :int 0
+    ---
+ColumnCheck:
+    start:
+        return: int
+        run:
+            if: NcColumns.layout\columns(120 4 60) != 1
+                return: 1
+            NcConsole\Screen\widthMm := 100
+            if: NcColumns.layout\columns(120 4 60) != 2
+                return: 2
+            NcConsole\Screen\widthMm := 200
+            if: NcColumns.layout\columns(120 4 60) != 2 || NcColumns.layout\columns(59 4 60) != 1
+                return: 3
+            NcConsole\Screen\widthMm := 201
+            if: NcColumns.layout\columns(120 4 60) != 3 || NcColumns.layout\columns(60 4 60) != 2
+                return: 4
+            if: NcColumns.layout\rows(120 4 8) != 3 || NcColumns.layout\capacity(120 4 8) != 12
+                return: 5
+            if: NcColumns.hit\index(120 4 8 80 1) != 7 || NcColumns.hit\index(120 4 8 80 2) != -1
+                return: 6
+            p :@NcWindow.Page (merge(@NcWindow.Page ()))
+            p\w := 120
+            p\h := 8
+            p\count := 60
+            p\top := 0
+            p\focus := 1
+            p\acrossIndex := -1
+            if: NcFileList.page\after(p 0) != 9 || NcFileList.page\before(p 9) != 0
+                return: 7
+            if: NcFileList.hit\index(p 39 3) != -1 || NcFileList.hit\index(p 80 4) != 7
+                return: 8
+            k :int NcFileList.horizontal\move(p 1)
+            if: p\focus != 4
+                return: 9
+            k := NcFileList.horizontal\move(p 1)
+            if: p\focus != 7 || NcFileList.position\row(p) != 1
+                return: 10
+            k := NcFileList.horizontal\move(p 1)
+            if: p\focus != 7
+                return: 11
+            k := NcFileList.horizontal\move(p 0)
+            if: p\focus != 4
+                return: 12
+            NcConsole\Screen\widthMm := 360
+            if: NcFileList.page\after(p 0) != 12 || NcFileList.hit\index(p 90 2) != 9
+                return: 13
+            NcConsole\Screen\widthMm := 75
+            if: NcFileList.page\after(p 0) != 3 || NcFileList.page\before(p 3) != 0
+                return: 14
+            return: 0

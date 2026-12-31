@@ -16,6 +16,10 @@ int nc_panel_split(int page,int kind,int x,int y,int w,int h,int stacked,int min
 void nc_panel_grip(int shown,int focused,int dragging);
 #define nc_panel_press(x,y) 1210
 int nc_gui_geometry(int *w,int *h,int *px,int *py);
+int nc_gui_width_mm(void);
+int nc_gui_contact(int *x,int *y,uint64_t *id,int *line,int *direct);
+int nc_gui_pointer(int action,int px,int py,int *x,int *y);
+void nc_gui_feedback(int x,int y);
 int nc_gui_event(int wait,char *text,int *x,int *y);
 int nc_picture_active(void);
 int nc_picture_name(const char *path);

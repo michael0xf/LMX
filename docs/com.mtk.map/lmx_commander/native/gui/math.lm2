@@ -323,7 +323,7 @@ NcMath:
                     return: 1013
             if: info\menu
                 cols :int NcColumns.layout\columns(w (h - 1) 8)
-                rows :int 8 / cols
+                rows :int (8 + cols - 1) / cols
                 first :int 0
                 if: h - 1 < rows
                     first := info\choice % rows - h + 2
@@ -430,7 +430,14 @@ NcMath:
                 if: k = 1102 || k = 1204 || k = 9
                     info\choice := (info\choice + 1) % 8
                 if: k = 1107 || k = 1108
-                    info\choice := (info\choice + 4) % 8
+                    cols :int NcColumns.layout\columns(info\width (info\height - 1) 8)
+                    rows :int (8 + cols - 1) / cols
+                    next :int info\choice + rows * (1 - 2 * (k = 1107))
+                    if: next >= 8
+                        next := info\choice % rows
+                    if: next < 0
+                        next := info\choice + ((7 - info\choice) / rows) * rows
+                    info\choice := next
                 if: k = 2000
                     key :@char NcConsole.text\key()
                     if: key[0] >= '1' && key[0] <= '8'

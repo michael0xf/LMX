@@ -49,7 +49,7 @@ WindowCheck:
                 return: 12
             if: field\same(arena menu "target" "root") = 0 || field\same(arena keys "target" "root") = 0
                 return: 13
-            if: items\count(arena MixaData\lookup\get(arena menu "payload" 0U)) != 7 || items\count(arena MixaData\lookup\get(arena keys "payload" 0U)) != 10
+            if: items\count(arena MixaData\lookup\get(arena menu "payload" 0U)) != 6 || items\count(arena MixaData\lookup\get(arena keys "payload" 0U)) != 10
                 return: 14
             box :@KernelLmx MixaData\lookup\get(arena frame "payload" 0U)
             left :@KernelLmx MixaData\lookup\get(arena box "left" 0U)

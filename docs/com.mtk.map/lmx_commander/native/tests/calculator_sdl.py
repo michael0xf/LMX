@@ -22,7 +22,7 @@ def engineering(ui):
     # Read the actual SDL hit map. Every numeric column shares one x
     # coordinate, even though the ordinary US layout has staggered rows.
     caps = {b.label: b for b in keycaps(ui)}
-    for label in ('ƒx', 'US', 'Tab', 'Ins', '⇧', '↵', 'Vars', 'sin', 'cos', 'tan',
+    for label in ('⇄', 'ƒx', 'US', 'Tab', 'Ins', '⇧', '↵', 'Vars', 'sin', 'cos', 'tan',
                   '√', 'π', 'ln', 'lg', 'rad', 'deg', 'exp', 'R2', 'R20'):
         assert label in caps, caps
     assert caps['ƒx'].row == 0
@@ -61,9 +61,11 @@ def round_hit(ui, frame):
 def open_panel(ui):
     ui.send('application: "CALC"\r')
     frame = ui.wait('Calculator.lmx', 6)
+    assert not keycaps(ui) and '[Kbd]' in frame, frame
+    ui.event('Alt+K')
     key(ui, 'ƒx')
     key(ui, 'sin')
-    return frame
+    return ui.frame()
 
 
 def setup(root):
@@ -97,6 +99,12 @@ def exercise(exe):
             assert 'Right.txt' in frame and 'Left.txt' not in frame, frame
             assert 'IDE Edit' in frame, frame
             caps = engineering(ui)
+            press(ui, '⇄')
+            peer = ui.wait('[−]', 5)
+            assert 'Right.txt' in peer and 'Calculator.lmx' not in peer, peer
+            press(ui, '⇄')
+            frame = ui.wait('Calculator.lmx', 5)
+            assert 'Right.txt' in frame and engineering(ui) == caps, frame
             for caption in ('Ans', 'ClrV', 'AC', 'Eval'):
                 assert caption not in caps, caps
             round_hit(ui, frame)
@@ -259,8 +267,8 @@ def exercise(exe):
             replace(ui, '0.1 + 0.2')
             press(ui, 'Eval')
             frame = ui.wait('0.1 + 0.2 # → 0.30', 6)
-            # Two columns and the row menu fit next to the calculator.
-            assert 'Right.tx' in frame and frame.count('Name') == 2, frame
+            # The peer and both keyboard launchers still fit at this width.
+            assert 'Right.tx' in frame and frame.count('[Kbd]') == 2, frame
             ui.event('Escape')
             ui.wait('Left.txt', 6)
         finally:

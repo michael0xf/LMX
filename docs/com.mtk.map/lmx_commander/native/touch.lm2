@@ -1,0 +1,121 @@
+    # Common pointer policy. All dimensions are in drawable pixels.
+    # A contact ID is opaque. Zero is a valid ID, not a released finger.
+    Touch:
+        count :int 0
+        first :uint64_t 0U
+        second :uint64_t 0U
+        startX :int 0
+        startY :int 0
+        lastY :int 0
+        otherY :int 0
+        scroll :int 0
+        moved :int 0
+        capture :int 0
+        untilMs :uint64_t 0U
+    ---
+    pulse:
+        now :uint64_t
+        return: int
+        remaining:
+            if: now >= Touch\untilMs
+                return: 0
+            return: (cast: (int) (Touch\untilMs - now))
+    gesture:
+        phase :int
+        finger :uint64_t
+        x :int
+        y :int
+        line :int
+        direct :int
+        now :uint64_t
+        return: int
+        step:
+            # Input phases 1 down, 2 motion, 3 up, 4 cancel, 5 reset.
+            # Results 0 idle, 1 tap, 2/3 scroll, 4/5/6 drag, 7 abort drag.
+            if: phase = 5 || (phase = 4 && Touch\count && (finger = Touch\first || (Touch\count = 2 && finger = Touch\second)))
+                abortDrag :int Touch\capture
+                Touch\count := 0
+                Touch\capture := 0
+                Touch\untilMs := 0U
+                if: abortDrag
+                    return: 7
+                return: 0
+            if: phase = 1
+                if: Touch\count = 0
+                    Touch\first := finger
+                    Touch\count := 1
+                    Touch\startX := x
+                    Touch\startY := y
+                    Touch\lastY := y
+                    Touch\moved := 0
+                    Touch\scroll := 0
+                    Touch\capture := direct
+                    Touch\untilMs := now + 330U
+                    if: direct
+                        return: 4
+                    return: 0
+                if: Touch\count = 1 && finger != Touch\first
+                    Touch\second := finger
+                    Touch\count := 2
+                    Touch\otherY := y
+                    Touch\moved := 1
+                    Touch\scroll := 0
+                    Touch\untilMs := 0U
+                    if: Touch\capture
+                        Touch\capture := 0
+                        return: 7
+                return: 0
+            if: Touch\count = 0 || (finger != Touch\first && (Touch\count != 2 || finger != Touch\second))
+                return: 0
+            if: phase = 3 && Touch\count = 2
+                if: finger = Touch\first
+                    Touch\first := Touch\second
+                    Touch\lastY := Touch\otherY
+                Touch\count := 1
+                Touch\scroll := 0
+                return: 0
+            if: phase != 2 && phase != 3
+                return: 0
+            if: Touch\capture
+                if: phase = 3
+                    Touch\count := 0
+                    Touch\capture := 0
+                    return: 6
+                Touch\untilMs := 0U
+                return: 5
+            # Crossing a character boundary during a tap is not a drag.
+            # Check the release too. Some devices coalesce the preceding move.
+            dx :int x - Touch\startX
+            dy :int y - Touch\startY
+            if: dx < 0
+                dx := 0 - dx
+            if: dy < 0
+                dy := 0 - dy
+            limit :int line
+            if: limit < 8
+                limit := 8
+            if: Touch\moved = 0 && (dx > limit || dy > limit)
+                Touch\moved := 1
+                if: dx > dy
+                    Touch\moved := 2
+                Touch\untilMs := 0U
+            if: phase = 3
+                Touch\count := 0
+                if: Touch\moved = 0
+                    return: 1
+                return: 0
+            if: Touch\moved != 1
+                return: 0
+            if: finger = Touch\first
+                Touch\scroll := Touch\scroll + y - Touch\lastY
+                Touch\lastY := y
+            else:
+                Touch\scroll := Touch\scroll + y - Touch\otherY
+                Touch\otherY := y
+            if: Touch\scroll >= limit
+                Touch\scroll := Touch\scroll % limit
+                return: 2
+            if: Touch\scroll <= 0 - limit
+                Touch\scroll := Touch\scroll % limit
+                return: 3
+            return: 0

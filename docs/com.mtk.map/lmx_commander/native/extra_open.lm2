@@ -75,8 +75,6 @@ NcOpen:
                     c.nc_panel_zoom := p\pairKind
                 p\pairKind := 0
             NcStudio.focus\bind(p)
-            if: p\mode = 14
-                NcKeyPanel.calculator\show(p)
             return: 1
         release:
             NcStudio.sheet\release(p)

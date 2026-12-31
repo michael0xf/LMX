@@ -19,6 +19,7 @@ NcConsole:
         large :int 0
         rows :int 24
         cols :int 80
+        widthMm :int 0
         px :int 0
         py :int 0
         mouseX :int 0

@@ -1,6 +1,6 @@
 # Klava
 
-Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
+Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the cyan **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text. Klava opens only when you ask for it.
 
 In Linux and Windows terminals, press **Alt+K** or click **[Kbd]** next to the search field. Clicking keys requires a terminal that reports mouse coordinates. The terminal font draws the labels. With `TERM=dumb`, use the physical keyboard.
 
@@ -23,13 +23,13 @@ In both layouts, **Esc** is followed by **⇄**, **AI**, the layout keys and **�
 
 **Fα**, **Fβ** and **Fγ** are the 10th, 11th and 12th function keys on a physical keyboard. All Klava implementations should try to forward these key presses using the mapping **Fα → F10**, **Fβ → F11**, **Fγ → F12**.
 
-Drag the cyan divider between the text and keys. Klava keeps its size when you swap it with the text. Double-click the divider to return to equal halves.
+Drag the cyan divider to change how much space the keys take up. Double-click the divider to return to equal halves.
 
-If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
+**⇄** moves Klava and the input focus to the other panel. With both panels visible, that panel expands to fill the window with Klava. In full screen, **⇄** brings both panels back and puts Klava in the other one. Tap twice to return to the original layout.
 
-[![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
+[![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)
 
-Tap **⌨** again or press **Alt+K** to close Klava. If the top row shows **Скр** (Hide), you can use that key too. Switching panels also closes the keyboard. Use the same shortcut in the other panel to open it there.
+Tap **⌨** again or press **Alt+K** to close Klava. Switching panels with **Tab** also closes the keyboard. Use the same shortcut in the other panel to open it there.
 
 <a id="terminal"></a>
 ## Typing commands while watching the output
@@ -46,13 +46,11 @@ Press **F3** or **Alt+Enter** to expand the active terminal across both panels. 
 
 [![Expanded terminal with Klava](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png) [![Both sessions after leaving full screen](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)
 
-When the terminals are stacked, open Klava in the lower one and tap **⇄**. The keyboard moves between the two sessions, leaving the input line at the bottom of the window.
+For example, open Klava in the lower terminal and tap **⇄**. You are now typing in the upper terminal. You get the same result by expanding the upper terminal first and tapping **⌨**.
 
-[![Klava between two terminal sessions](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
+Drag the cyan **↕** handle up to make the top panel shallower. When the panel is wide and shallow, Klava moves to the right of the text. **Ctrl+U** swaps the panels along with their contents.
 
-Drag the cyan **↕** handle up to make the top panel shallower. Once the panel is wide enough relative to its height, Klava moves to the right of the text. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
-
-[![Keys to the right of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png) [![Keys to the left of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
+[![Keys to the right of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)
 
 To finish the example, press **Ctrl+D** on an empty line in each terminal to stop `cat`.
 
@@ -87,7 +85,7 @@ Tap **2nd** or **⇧** to select an alternate function for your next entry.
 
 Tap **±** before the digits to type a negative number. Use **-** for subtraction. **E** and **E-** help you type numbers in scientific notation such as `1.5e-3`.
 
-The [calculator](read.html?doc=calculator&lang=en) opens directly in **ƒx**. Only its sheet offers the **Vars**, **Ans**, **ClrV**, **AC**, **R2**, **R20** and **Eval** commands. Tap **Скр** or press **Alt+K** to give the entire panel to the editor.
+In the [calculator](read.html?doc=calculator&lang=en), tap **⌨** to open Klava in **ƒx**. Only its sheet offers the **Vars**, **Ans**, **ClrV**, **AC**, **R2**, **R20** and **Eval** commands. Tap **⌨** or press **Alt+K** to give the entire panel to the editor.
 
 <a id="symbols"></a>
 ## Symbols and numbers

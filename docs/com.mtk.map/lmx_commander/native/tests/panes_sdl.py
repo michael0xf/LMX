@@ -117,11 +117,7 @@ def geometry(exe):
             width, half = cols*cw, rows//2*ch
             assert box == (0, rows*ch-half, width, half), box
             assert 'Right.txt' not in ui.frame()
-            press(ui, '⇄')
-            assert bounds(ui)[0] == (0, 0, width, half)
-            ui.event('inner 1 12')
-            assert bounds(ui)[0] == (0, 0, width, 12*ch)
-            press(ui, '⇄')
+            ui.event(f'inner 1 {rows - 13}')
             assert bounds(ui)[0] == (0, (rows-12)*ch, width, 12*ch)
             ui.event('inner 1 reset')
             assert bounds(ui)[0] == box
@@ -221,6 +217,9 @@ def exercise(exe):
             pair(ui, 'beta', 'alpha')
             left = key(ui, 'US')
             assert left.x < right.x
+            press(ui, '⇄')
+            frame = ui.wait('[−]', 5)
+            assert 'alpha' in frame and 'beta' not in frame, frame
             press(ui, '⇄', 'o', 'n', 'e', '↵')
             tap(ui, '[Kbd]')
             pair(ui, 'one', 'alpha')

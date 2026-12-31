@@ -216,10 +216,11 @@ def calculator():
         ui.wait('Calculator.lmx', 5)
         ui.send('price := 120\rdelivery := 80\r(price + delivery) * 1.15\r')
         ui.wait('230.00', 6)
+        ui.event('Alt+K')
         snapshot(ui, 'calculator', '230.00', 'delivery := 80', 'Calculator.lmx')
         press(ui, 'US')
         snapshot(ui, 'calculator-keyboard', '230.00', 'delivery := 80', 'Calculator.lmx')
-        press(ui, 'Скр')
+        ui.event('Alt+K')
         ui.wait('Calculator.lmx', 5)
 
 
@@ -261,9 +262,6 @@ def keyboard():
         ui.wait('Санкт-Петербург', 5)
         press(ui, 'US', 'RU')
         snapshot(ui, 'keyboard-wide')
-        press(ui, '⇄')
-        snapshot(ui, 'keyboard-wide-flip')
-        press(ui, '⇄')
         ui.event('portrait')
         snapshot(ui, 'keyboard')
         for name, labels in [('us', ['US']), ('el', ['αΩ']), ('pt', ['RU', 'RU', '~']),
@@ -294,8 +292,9 @@ def panes():
         ui.event('portrait')
         snapshot(ui, 'terminal-portrait')
         press(ui, '⇄')
-        snapshot(ui, 'terminal-flip')
+        ui.wait('São Paulo', 5)
         press(ui, '⇄')
+        ui.wait('Санкт-Петербург', 5)
         ui.event('Alt+Return')
         snapshot(ui, 'terminal-full')
     with window() as ui:
@@ -318,9 +317,6 @@ def panes():
         snapshot(ui, 'keyboard-side', 'echo LMX', 'reply.lmx')
         ui.event('divider release 12')
         assert keypad() == (x, y, width, height)
-        press(ui, '⇄')
-        assert keypad() == (0, y, width, height)
-        snapshot(ui, 'keyboard-side-flip', 'echo LMX', 'reply.lmx')
 
 
 def processes():

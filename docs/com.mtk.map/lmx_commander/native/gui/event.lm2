@@ -13,7 +13,36 @@
             if: NcNav\State\editing != 0 || NcDesk\State\focus = 50
                 editing := 0
             c.nc_gui_editor(editing)
-            k :int c.nc_gui_event(wait keys @(Screen\mouseX) @(Screen\mouseY))
+            timeout :int wait
+            if: Touch\untilMs
+                left :int pulse\remaining(sys.platform\uint64_t\read())
+                if: timeout < 0 || timeout > left
+                    timeout := left
+            k :int c.nc_gui_event(timeout keys @(Screen\mouseX) @(Screen\mouseY))
+            if: Touch\untilMs && pulse\remaining(sys.platform\uint64_t\read()) = 0
+                Touch\untilMs := 0U
+                c.nc_gui_feedback(-1 -1)
+            x :int 0
+            y :int 0
+            id :uint64_t 0U
+            lineHeight :int 0
+            direct :int 0
+            phase :int c.nc_gui_contact(@x @y @id @lineHeight @direct)
+            if: phase
+                before :int Touch\count
+                visible :uint64_t Touch\untilMs
+                action :int gesture\step(phase id x y lineHeight direct sys.platform\uint64_t\read())
+                if: phase = 1 && before = 0
+                    c.nc_gui_feedback(x y)
+                if: visible && Touch\untilMs = 0U
+                    c.nc_gui_feedback(-1 -1)
+                if: action
+                    if: action <= 3
+                        x := Touch\startX
+                        y := Touch\startY
+                    pointer :int c.nc_gui_pointer(action x y @(Screen\mouseX) @(Screen\mouseY))
+                    if: k = 0
+                        k := pointer
             if: k = c.NC_GUI_FONT
                 if: NcConsole\device\typeface() = 0
                     return: 0

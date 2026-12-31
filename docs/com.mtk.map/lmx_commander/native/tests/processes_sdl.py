@@ -42,6 +42,8 @@ def check(exe, root):
         ui.wait('Calculator.lmx', 5)
         ui.send('25 * 4')
         ui.wait('100.00', 6)
+        assert not keycaps(ui)
+        ui.event('Alt+K')
         assert {'Fα', 'Fβ', 'Fγ'} <= {cap.label for cap in keycaps(ui)}
         assert {'F1', 'F2'} <= {cap.label for cap in keycaps(ui)}
         press(ui, 'Tab')
@@ -55,6 +57,7 @@ def check(exe, root):
         ui.wait('Калькулятор', 5)
         events(ui, 'Home', 'Down', 'Down', 'Down', 'Return')
         ui.wait('25 * 4 # → 100.00', 5)
+        assert not keycaps(ui)
         ui.event('Alt+T')
         frame = ui.wait('PID ', 5)
         # Four internal entries precede the first OS task. The last PID

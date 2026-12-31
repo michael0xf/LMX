@@ -24,11 +24,8 @@ static struct {
     NcFace face[83];
 } pad;
 
-/* Register the band on every frame, including cached key layouts.
-   Flipping moves the keypad without changing either part's size. */
-static int nc_pad_whole;
-void nc_keyboard_whole(int on) { nc_pad_whole=!!on; }
-int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_y) {
+/* Register the band on every frame, including cached key layouts. */
+int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int slot_y) {
     static int view[4];
     pad.n=0;
     int left=*x,top=*y,width=*w,height=*h;
@@ -36,22 +33,18 @@ int nc_keyboard_begin(int page,int *x,int *y,int *w,int *h,int flipped,int slot_
         /* The calculator already placed its own band above this slot. */
         top=slot_y;
         height=*y+*h-slot_y;
-    } else if (nc_pad_whole) {
-        if (*w<13 || *h<6) return 0;
     } else {
         int stacked=*h>=6 && (*w*ui.cw*7<=*h*ui.ch*13 || *w<24);
         if (!stacked && (*w<24 || *h<3)) return 0;
-        int first=nc_panel_split(page,1,*x,*y,*w,*h,stacked,stacked?3:12,stacked?2:10,flipped);
+        int first=nc_panel_split(page,1,*x,*y,*w,*h,stacked,stacked?3:12,stacked?2:10,0);
         if (!first) return 0;
         if (stacked) {
             height=*h-first-1;
-            if (flipped) *y+=height+1;
-            else top+=first+1;
+            top+=first+1;
             *h=first;
         } else {
             width=*w-first-1;
-            if (flipped) *x+=width+1;
-            else left+=first+1;
+            left+=first+1;
             *w=first;
         }
     }
@@ -107,7 +100,7 @@ void nc_key_grid(int engineering) { pad.engineering=engineering; }
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
-        if (col==1) return pad.side_block?1:1.5; /* Flip */
+        if (col==1) return pad.side_block?1:1.5; /* Reconnect */
         if (col>=9) return col+2; /* Backspace, Delete */
         /* AI, layouts and AltGr form
            one uninterrupted group even without a local layout. */

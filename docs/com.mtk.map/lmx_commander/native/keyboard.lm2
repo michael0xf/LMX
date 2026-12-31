@@ -75,21 +75,17 @@ NcKeyboard:
             c.strcpy(out label)
             return: 2000
 
-# The keyboard belongs to the page that requested it. Each frame starts
-# with that page's normal bounds, even when expanded or after a swap.
+# The keyboard belongs to one page. Reconnect uses the same focus and
+# split as expanding the opposite panel and opening its keyboard.
 NcKeyPanel:
     import: @layout
     State:
         page :@ 0
         visible :int 0
-        flipped :int 0
         calculator :int 0
         savedLayout :int 0
         savedPage :int 0
         savedManual :int 0
-        whole :int 0
-        auto :int 0
-        hold :int 0
     ---
     control:
         return: int
@@ -107,54 +103,23 @@ NcKeyPanel:
                 State\visible := 0
                 NcKeyboard\keys\reset()
                 c.nc_keyboard_active(0)
-                c.nc_keyboard_whole(0)
-                State\flipped := 0
-                State\whole := 0
-                State\auto := 0
-            if: control\typing()
-                State\hold := 1
-            return: 0
-        typing:
-            return: NcWindow\State\editable || NcWindow\State\inputMode || NcNav\State\editing != 0 || NcIde\State\prompt || NcDbEditor\State\prompt
-        beside:
-            if: control\available() = 0 || NcWindow\State\shown = 0 || NcWindow\State\popup != 0 || State\hold
-                return: 0
-            if: State\page != 0
-                return: 0
-            index :int NcWindow\State\side
-            if: NcWindow\State\full = 0
-                index := 1 - index
-            owner :@NcWindow.Page NcWindow\side\get(index)
-            if: owner\terminalId || owner\mode = 13 || owner\database != 0 || owner\tables != 0
-                owner := NcWindow\side\get(NcWindow\State\side)
-            State\page := owner
-            State\whole := 1
-            State\auto := 1
-            NcKeyboard\keys\reset()
-            c.nc_keyboard_whole(1)
-            c.nc_keyboard_active(1)
             return: 0
         update:
             State\visible := 0
-            if: control\typing() = 0
-                State\hold := 0
-            if: c.nc_key_touch() && control\typing()
-                control\beside()
-            else:
-                if: State\auto
-                    control\close()
-            if: State\page != 0
-                current :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
-                other :@NcWindow.Page NcWindow\side\get(1 - NcWindow\State\side)
-                if: NcWindow\State\shown = 0 || NcWindow\State\popup != 0
-                    control\close()
-                else:
-                    if: State\whole = 0 && State\page != current
-                        control\close()
-                    else:
-                        if: State\whole && State\page != current && State\page != other
-                            control\close()
+            if: State\page = 0
+                return: 0
+            current :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+            if: NcWindow\State\shown = 0 || NcWindow\State\popup != 0 || State\page != current
+                return: control\close()
             return: 0
+        reconnect:
+            if: State\page = 0
+                return: 0
+            # Both pages stay in their slots. From the split view expand
+            # the peer. From full screen restore both and type in the peer.
+            target :int 1 - NcWindow\State\side
+            NcWindow\State\full := 1 - NcWindow\State\full
+            return: pane\open(target)
     calculator:
         p :@NcWindow.Page
         return: int
@@ -174,7 +139,10 @@ NcKeyPanel:
             control\close()
             if: NcNav\State\editing != owner
                 NcNav\State\editing := 0
-            NcWindow\State\side := index
+            # Showing Klava for this same pane must not drop an explicit
+            # selection of the command line. Reconnecting does change focus.
+            if: index != NcWindow\State\side || NcDesk\State\focus != 50
+                NcDesk.focus\select(index)
             State\page := owner
             if: owner\mode = 14
                 State\calculator := 1
@@ -266,14 +234,8 @@ NcKeyPanel:
                     role := 4
             if: row = 0 && col = 1
                 label := "⇄"
-                owner :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
-                if: owner != 0 && owner\padY
-                    label := "Скр"
-                    if: hit
-                        return: control\close()
                 if: hit
-                    State\flipped := 1 - State\flipped
-                    return: 0
+                    return: control\reconnect()
             if: hit
                 return: 0
             c.nc_keycap(row col role label)
@@ -449,8 +411,7 @@ NcKeyPanel:
             if: p\y = 2 && NcWindow\State\inputMode != 0
                 p\y += 1
                 p\h -= 1
-            c.nc_keyboard_whole(State\whole)
-            if: c.nc_keyboard_begin(p\splitId @(p\x) @(p\y) @(p\w) @(p\h) State\flipped p\padY) = 0
+            if: c.nc_keyboard_begin(p\splitId @(p\x) @(p\y) @(p\w) @(p\h) p\padY) = 0
                 return: control\close()
             selected :@char c.nc_key_title(NcKeyboard\State\layout)
             if: NcKeyboard\State\manual = 0 || (NcKeyboard\State\layout < 4 && selected[0] = 0)
@@ -475,7 +436,7 @@ NcKeyPanel:
         toggle:
             if: control\available() = 0
                 return: 0
-            if: (p\w >= 16 || (p = State\page && p\w >= 5)) && NcWindow\State\phase = 0
+            if: p\w >= c.NC_KEY_BUTTON_WIDTH && NcWindow\State\phase = 0
                 p\launcher := 1
                 if: NcNav\State\raised
                     NcNav\State\launcher := c.NC_KEY_BUTTON_WIDTH

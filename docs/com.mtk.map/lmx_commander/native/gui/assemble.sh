@@ -14,7 +14,7 @@ src=$1
         keep && $0=="            return: Screen\\rows" {print "            return: Screen\\rows - NcNav\\screen\\extra()"; next}
         keep && $1=="c.nc_frame_finish(row" {print "            NcNav\\screenEnd\\finish(row col)"; next}
         keep'  "$src/console.lm2"
-    cat "$here/event.lm2"
+    cat "$here/../touch.lm2" "$here/event.lm2"
 } > "$src/console.new"
 mv "$src/console.new" "$src/console.lm2"
 audio_note='Audio playback requires the window edition'

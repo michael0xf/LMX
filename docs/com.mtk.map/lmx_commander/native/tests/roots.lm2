@@ -22,7 +22,7 @@ RootsCheck:
             keys :[128]char
             c.strcpy(@keys[0] "\033[H")
             while: row < 39 && check.terminal\failed() = 0
-                ScreenRows.prefix\read(row 89 @line[0])
+                ScreenRows.prefix\read(row 109 @line[0])
                 if: c.strstr(@line[0] name) != 0
                     check.screen\step(@keys[0] name)
                     return
@@ -39,8 +39,8 @@ RootsCheck:
             check.screen\step("\177" "/demo/Documents")
             ScreenRows.line\starts(39 " 1 / ")
             check.screen\step("\033[B\r" "at-home.txt")
-            # Below the navigation strip the folder view has a Name row. Places has none.
-            Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a file header" "Name")
+            # The folder and Roots views share the Name row and item layout.
+            Panels.expect\that(ScreenRows.portion\has(5 109 "Name") "Expected a file header" "Name")
             entry\choose("/Left" 6)
             check.screen\step("\r" "in-left.txt")
             check.screen\step("\177" "at-home.txt")
@@ -54,7 +54,7 @@ RootsCheck:
             # Both panels enter the same place. Backspace after Tab affects only the left.
             check.screen\step("\033[1;3Q" "/demo/Documents")
             check.line\has(3 "Places")
-            Panels.expect\that((ScreenRows.portion\has(3 89 "Places") = 0) "Alt+F2 replaced the left panel" "Places")
+            Panels.expect\that((ScreenRows.portion\has(3 109 "Places") = 0) "Alt+F2 replaced the left panel" "Places")
             PseudoTerminal.repeated\wait("\033[B\r" "at-home.txt" 2)
             check.screen\step("\t\177" "/demo/Documents")
             ScreenRows.line\starts(3 "Places")
@@ -73,15 +73,28 @@ RootsCheck:
             check.screen\step("" "in-left.txt")
             check.screen\step("\033b" "Bookmark saved")
             earliest :size_t Clock\size_t\now() + 50000U
-            check.screen\step("\033[1;3P" "/demo/Documents")
+            # At 180 columns, the three-column left pane gives the label
+            # 26 cells. The final s of /tmp/lmx.XXXXXXXX/Documents wraps.
+            check.screen\step("\033[1;3P" "/demo/Document")
             ScreenRows.content\both(3 "Places" "Roots")
-            ScreenRows.line\starts(5 "  1 Local /")
-            ScreenRows.line\starts(6 "  2 /demo ")
+            Panels.expect\that(ScreenRows.portion\has(5 89 "Name") "Expected a Roots header" "Name")
+            ScreenRows.line\starts(6 " Local /")
+            ScreenRows.line\starts(7 " /demo ")
+            ScreenRows.line\starts(8 " /demo/Document")
+            ScreenRows.line\starts(9 " s ")
+            # One key per item, including a wrapped item, on the same snapshot.
+            check.screen\step("\033[B\033[B\033[B" " 4 / ")
+            ScreenRows.line\starts(39 " 4 / ")
+            # A click on the continuation row belongs to Documents too.
+            check.screen\step("\033[<0;8;9M" " 3 / ")
+            ScreenRows.line\starts(39 " 3 / ")
+            check.window\resize(220 40)
+            check.screen\step("\033[H" "/demo/Documents")
             ScreenRows.content\both(0 "/demo/Left" "in-right.txt")
             if: timer = 0
                 navigation\visit()
             # Inserting Desktop moves Documents down. Enter must follow the same path.
-            entry\choose("/demo/Documents" 5)
+            entry\choose("/demo/Documents" 6)
             check.line\lacks(0 "/demo/Desktop")
             if: c.mkdir("Desktop" 448) != 0
                 PseudoTerminal.failure\report("Cannot create directory" "Desktop")

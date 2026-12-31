@@ -190,7 +190,7 @@ NcMachine:
             p\top := 0
             p\focus := 0
             p\caption := d\title
-            p\count := 1 + c.cJSON_GetArraySize(d\list)
+            p\count := c.cJSON_GetArraySize(d\list) + (mode = 12)
             return: 1
     Roots:
         due :uint64_t 0U
@@ -310,12 +310,14 @@ NcMachine:
         enter:
             d :@c.NmDir (cast: (@c.NmDir) p\machine)
             if: p\mode = 11
-                if: p\focus = 0
-                    return: NcWindow\directory\change(p "/")
                 row :@c.cJSON c.nm_item(d p\focus)
+                if: row = 0
+                    return: 1
                 local :@char c.nm_string(row "local")
                 if: local != 0
                     if: NcWindow\directory\change(p local) = 0
+                        # A volume may have gone away or lost access since the scan.
+                        scan\start()
                         return: 1
                     c.free(p\rootPath)
                     p\rootPath := c.strdup(NcDirectory.location\base(p\folder))
@@ -673,7 +675,12 @@ NcMachine:
                 if: NcRemoteTerm.key\press(k) = 0
                     return: terminal\detach(p)
                 return: 1
-            if: c.strlen(State\line) > 0U && k != 9 && k != 27
+            # Places and directory lists use the same local prompt as a
+            # file panel. Let the window deliver text and edit the pending
+            # command. A connected terminal has already consumed its keys.
+            if: k = 2000 || (State\line[0] != 0 && (k = 8 || k = 13))
+                return: 0
+            if: State\line[0] != 0 && k != 9 && k != 27 && (k < 1101 || k > 1108) && (k < 1202 || k > 1204)
                 State\note := "Esc clears the local command line"
                 return: 1
             if: p\mode = 12 && k = 1109
@@ -690,6 +697,8 @@ NcMachine:
             if: k = 8
                 p\focus := 0
                 return: NcMachine\panel\enter(p)
+            if: (k = 1107 || k = 1108) && NcFileList.view\enabled(p)
+                return: 0
             if: k = 13 || k = 9 || k = 27 || k = 15 || k = 1501 || k = 1502 || (k >= 1101 && k <= 1106) || (k >= 1202 && k <= 1204) || (k >= 1003 && k <= 1008)
                 return: 0
             return: 1

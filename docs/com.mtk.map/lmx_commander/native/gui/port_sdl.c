@@ -32,9 +32,9 @@ typedef struct {
     int divider,reclaimed,stacked,panels,grip,focused,drag,hot;
     NcGrip tracks[NC_TRACKS];
     int held,savedShare;
-    SDL_FingerID finger,finger2;
-    int fingers,touchUsed,touchMoved,touchScroll;
-    float scroll,touchX,touchY,touchStartX,touchStartY;
+    SDL_FingerID finger;
+    int contact,contactX,contactY;
+    SDL_Rect feedback;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
     SDL_Rect clip;
     int clip_on,window_dirty,canvas_fresh;
@@ -110,13 +110,6 @@ static void nc_hide_keyboard(void) {
     SDL_ResetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD);
 #endif
 }
-int nc_key_touch(void) {
-#ifdef SDL_PLATFORM_ANDROID
-    return 1;
-#else
-    return ui.touchUsed;
-#endif
-}
 void nc_keyboard_active(int on) {
     if (!ui.window || ui.keyboard==!!on) return;
     ui.keyboard=!!on;
@@ -184,6 +177,25 @@ int nc_gui_use_font(void *face,int w,int h) {
 int nc_gui_geometry(int *w,int *h,int *px,int *py) {
     *w=ui.cols; *h=ui.rows; *px=ui.px; *py=ui.py;
     return 1;
+}
+#include "display_size.h"
+int nc_gui_width_mm(void) {
+    if (!ui.window || ui.px<=0 || ui.logicalW<=0) return 0;
+#ifdef SDL_PLATFORM_ANDROID
+    return nc_mm_from_dpi(ui.px,nc_android_xdpi());
+#else
+    const char *driver=SDL_GetCurrentVideoDriver();
+    if (!driver || !strcmp(driver,"dummy") || !strcmp(driver,"offscreen")) return 0;
+    SDL_Rect bounds;
+    SDL_DisplayID id=SDL_GetDisplayForWindow(ui.window);
+    if (id && SDL_GetDisplayBounds(id,&bounds) && bounds.w>0 && bounds.h>0) {
+        /* Window and monitor bounds use the same units, including Retina points. */
+        double mm=nc_monitor_mm(&bounds);
+        if (mm>=10 && mm<=10000) return (int)(mm*ui.logicalW/bounds.w+0.5);
+    }
+    /* No physical dimensions. Approximate a desktop inch by 96 scaled pixels. */
+    return nc_mm_from_dpi(ui.px,96.0*SDL_GetWindowDisplayScale(ui.window));
+#endif
 }
 void nc_math_close(void);
 static void nc_icons_close(void);
@@ -702,17 +714,36 @@ static void nc_paint_scene(const NcFrame *f) {
     if (f->dialog.w) nc_present_dialog(f);
     else nc_caret(f);
 }
+/* Draw on the presentation surface only. The cached scene and its damage
+   history stay intact, including when the tapped control opens a new view. */
+static void nc_feedback_draw(SDL_Surface *dest) {
+    SDL_Rect r=ui.feedback;
+    if (!r.w || !r.h) return;
+    int line=SDL_clamp(ui.ch/12,1,4);
+    for (int i=0;i<2;i++) {
+        if (r.w<2*line || r.h<2*line) break;
+        Uint32 ink=i?SDL_MapSurfaceRGB(dest,255,235,92):SDL_MapSurfaceRGB(dest,10,28,66);
+        SDL_Rect sides[]={{r.x,r.y,r.w,line},{r.x,r.y+r.h-line,r.w,line},
+                          {r.x,r.y,line,r.h},{r.x+r.w-line,r.y,line,r.h}};
+        SDL_FillSurfaceRects(dest,sides,4,ink);
+        r.x+=line; r.y+=line; r.w-=2*line; r.h-=2*line;
+    }
+}
 static void nc_blit_window(SDL_Surface *dest,const SDL_Rect *rects,int count) {
     int i;
     if (!dest) return;
     if (!rects || count<1) {
-        if (SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
+        if (SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) {
+            nc_feedback_draw(dest);
+            SDL_UpdateWindowSurface(ui.window);
+        }
         return;
     }
     for (i=0;i<count;i++) {
         SDL_Rect r=rects[i];
         SDL_BlitSurface(ui.canvas,&r,dest,&r);
     }
+    nc_feedback_draw(dest);
     SDL_UpdateWindowSurfaceRects(ui.window,rects,count);
 }
 void nc_present(const NcFrame *f) {
@@ -967,103 +998,89 @@ static void nc_repaint(void) {
 #include "../tests/sdl_drive.h"
 #include "editor_test.h"
 #endif
-static float nc_touch_x(float nx) { return nx*(float)ui.logicalW; }
-static float nc_touch_y(float ny) { return ny*(float)ui.logicalH; }
-static void nc_touch_mouse(SDL_Event *e,SDL_EventType type,float nx,float ny,int down) {
-    float px=nc_touch_x(nx), py=nc_touch_y(ny);
-    SDL_MouseButtonFlags buttons=down?SDL_BUTTON_LMASK:0;
-    memset(e,0,sizeof *e);
-    e->type=type;
-    if (type==SDL_EVENT_MOUSE_MOTION) {
-        e->motion.x=px; e->motion.y=py; e->motion.state=buttons;
-    } else if (type==SDL_EVENT_MOUSE_WHEEL) {
-        e->wheel.mouse_x=px; e->wheel.mouse_y=py; e->wheel.y=ny; e->wheel.direction=SDL_MOUSEWHEEL_NORMAL;
-    } else {
-        e->button.button=SDL_BUTTON_LEFT; e->button.down=down;
-        e->button.clicks=1; e->button.x=px; e->button.y=py;
-    }
+/* SDL supplies normalized contacts. Keep one drawable-pixel coordinate
+   system for hit testing, tap tolerance, scroll distance and the outline. */
+static int nc_finger_pixel(float value,int size) {
+    if (size<=1 || !(value>0)) return 0;
+    if (value>=1) return size-1;
+    return (int)(value*(size-1)+0.5f);
 }
-/* One finger uses the same press, drag and click path as the left mouse button.
-   Two fingers scroll the pane under the first finger. */
-static int nc_touch_event(SDL_Event *e,int *x,int *y) {
-    if (e->type!=SDL_EVENT_FINGER_DOWN && e->type!=SDL_EVENT_FINGER_UP &&
-        e->type!=SDL_EVENT_FINGER_MOTION && e->type!=SDL_EVENT_FINGER_CANCELED)
-        return 0;
-    float nx=e->tfinger.x, ny=e->tfinger.y, dy=e->tfinger.dy;
-    SDL_FingerID id=e->tfinger.fingerID;
-    float px=nc_touch_x(nx), py=nc_touch_y(ny);
-    float slop=ui.ch>8?(float)ui.ch:8.f;
-    ui.touchUsed=1;
-    if (e->type==SDL_EVENT_FINGER_DOWN) {
-        if (!ui.fingers) {
-            ui.finger=id; ui.fingers=1; ui.scroll=0;
-            ui.touchMoved=ui.touchScroll=0;
-            ui.touchX=ui.touchStartX=px; ui.touchY=ui.touchStartY=py;
-            nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_DOWN,nx,ny,1);
-            return 0;
-        }
-        if (ui.fingers==1 && id!=ui.finger) {
-            ui.finger2=id; ui.fingers=2; ui.scroll=0;
-            ui.touchMoved=ui.touchScroll=1;
-            ui.press=ui.select=0;
-        }
-        return 0;
-    }
-    if (e->type==SDL_EVENT_FINGER_MOTION) {
-        if (ui.fingers>=2) {
-            ui.scroll+=dy*(float)ui.logicalH;
-            if (ui.scroll<=-(float)ui.ch || ui.scroll>=(float)ui.ch) {
-                float steps=ui.scroll/(float)ui.ch;
-                ui.scroll-=steps*(float)ui.ch;
-                nc_touch_mouse(e,SDL_EVENT_MOUSE_WHEEL,nx,ny,0);
-                e->wheel.y=steps>0?1.f:-1.f;
-                if (nc_hit(e->wheel.mouse_x,e->wheel.mouse_y,x,y)) return steps>0?1203:1204;
+static int nc_direct_at(int x,int y) {
+    const NcFrame *f=ui.frame;
+    if (!f || f->failed || f->dialog.w) return 0;
+    if (nc_window_chrome && nc_grip_at(x,y)) return 1;
+    if (brush.active && f->imageHeight && x>=f->imageX*ui.cw && y>=f->imageY*ui.ch &&
+        x<(f->imageX+f->imageWidth)*ui.cw && y<(f->imageY+f->imageHeight)*ui.ch) return 1;
+    return nc_table_active && nc_panel_zoom>=11;
+}
+int nc_gui_contact(int *x,int *y,uint64_t *id,int *line,int *direct) {
+    if (!ui.contact) return 0;
+    *x=ui.contactX; *y=ui.contactY; *id=ui.finger; *line=ui.ch;
+    *direct=ui.contact==1 && nc_direct_at(*x,*y);
+    return ui.contact;
+}
+void nc_gui_feedback(int x,int y) {
+    SDL_Rect dirty[2];
+    int n=0;
+    if (ui.feedback.w) dirty[n++]=ui.feedback;
+    ui.feedback=(SDL_Rect){0,0,0,0};
+    if (x>=0 && y>=0 && ui.cw>0 && ui.ch>0) {
+        int col=x/ui.cw, row=y/ui.ch;
+        const NcFrame *f=ui.frame;
+        int r=SDL_max(9,ui.ch);
+        SDL_Rect box={x-r,y-r,2*r+1,2*r+1};
+        if (f && !f->failed && col<f->cols && row<f->rows) {
+            unsigned pill=f->cells[row*f->cols+col].pill;
+            if (pill && pill<=f->pillCount) {
+                NcPillBox b=nc_pill_box(f->pills+pill-1);
+                box=(SDL_Rect){b.x,b.y,b.w,b.h};
             }
-            return 0;
         }
-        if (ui.fingers==1 && id==ui.finger) {
-            float dx=px-ui.touchStartX, adx=dx<0?-dx:dx, ady=py-ui.touchStartY;
-            if (ady<0) ady=-ady;
-            ui.touchX=px; ui.touchY=py;
-            if (!ui.touchMoved && (adx>slop || ady>slop)) {
-                ui.touchMoved=1;
-                ui.press=ui.select=0;
-                ui.touchScroll=ady>=adx;
-            }
-            if (ui.touchScroll) {
-                ui.scroll+=dy*(float)ui.logicalH;
-                if (ui.scroll<=-(float)ui.ch || ui.scroll>=(float)ui.ch) {
-                    float steps=ui.scroll/(float)ui.ch;
-                    ui.scroll-=steps*(float)ui.ch;
-                    nc_touch_mouse(e,SDL_EVENT_MOUSE_WHEEL,nx,ny,0);
-                    e->wheel.y=steps>0?1.f:-1.f;
-                    if (nc_hit(e->wheel.mouse_x,e->wheel.mouse_y,x,y)) return steps>0?1203:1204;
-                }
-                return 0;
-            }
-            nc_touch_mouse(e,SDL_EVENT_MOUSE_MOTION,nx,ny,1);
-            return 0;
-        }
+        SDL_Rect bounds={0,0,ui.px,ui.py};
+        if (SDL_GetRectIntersection(&box,&bounds,&ui.feedback)) dirty[n++]=ui.feedback;
+    }
+    if (!n || !ui.window || !ui.canvas) return;
+    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+    if (dest && dest==ui.window_surface) nc_blit_window(dest,dirty,n);
+    else ui.window_dirty=1;
+}
+static int nc_dispatch(SDL_Event e,char *out,int *x,int *y);
+int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
+    if (action==7) {
+        ui.press=ui.select=brush.stroke=brush.pan=0;
+        if (ui.drag) return 1214;
+        if (ui.held) { nc_grip_release(1); return 1219; }
         return 0;
     }
-    if (ui.fingers>=2 && (id==ui.finger || id==ui.finger2)) {
-        if (id==ui.finger) ui.finger=ui.finger2;
-        ui.fingers=1; ui.scroll=0;
-        return 0;
+    if (ui.px<=0 || ui.py<=0) return 0;
+    float fx=(px+0.5f)*ui.logicalW/ui.px, fy=(py+0.5f)*ui.logicalH/ui.py;
+    SDL_Event e;
+    SDL_zero(e);
+    if (action==2 || action==3) {
+        e.type=SDL_EVENT_MOUSE_WHEEL;
+        e.wheel.mouse_x=fx; e.wheel.mouse_y=fy;
+        e.wheel.y=action==2?1.f:-1.f;
+    } else if (action==5) {
+        e.type=SDL_EVENT_MOUSE_MOTION;
+        e.motion.x=fx; e.motion.y=fy; e.motion.state=SDL_BUTTON_LMASK;
+    } else {
+        e.type=action==6?SDL_EVENT_MOUSE_BUTTON_UP:SDL_EVENT_MOUSE_BUTTON_DOWN;
+        e.button.button=SDL_BUTTON_LEFT; e.button.down=action!=6;
+        e.button.clicks=1; e.button.x=fx; e.button.y=fy;
     }
-    if (ui.fingers==1 && id==ui.finger) {
-        int scrolled=ui.touchMoved && ui.touchScroll;
-        ui.fingers=0; ui.scroll=0; ui.touchMoved=ui.touchScroll=0;
-        if (scrolled) {
-            ui.press=ui.select=0;
-            return 0;
-        }
-        nc_touch_mouse(e,SDL_EVENT_MOUSE_BUTTON_UP,nx,ny,0);
-        return 0;
+    char unused[8]={0};
+    int key=nc_dispatch(e,unused,x,y);
+    /* A confirmed tap goes through the same handlers as one mouse click.
+       Cells activate on release, while buttons already consumed the press. */
+    if (action==1 && !key && ui.press) {
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP;
+        e.button.down=false;
+        key=nc_dispatch(e,unused,x,y);
     }
-    return 0;
+    return key;
 }
 int nc_gui_event(int wait,char *out,int *x,int *y) {
+    ui.contact=0;
     if (nc_collect_picture(0)) return 1201;
     if (nc_paint_tick(&wait)) return 1205;
     int next=nc_next_text(out);
@@ -1074,8 +1091,25 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
-    int touch=nc_touch_event(&e,x,y);
-    if (touch) return touch;
+    switch (e.type) {
+    case SDL_EVENT_FINGER_DOWN: ui.contact=1; break;
+    case SDL_EVENT_FINGER_MOTION: ui.contact=2; break;
+    case SDL_EVENT_FINGER_UP: ui.contact=3; break;
+    case SDL_EVENT_FINGER_CANCELED: ui.contact=4; break;
+    case SDL_EVENT_WINDOW_FOCUS_LOST:
+    case SDL_EVENT_WINDOW_RESIZED:
+    case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+        ui.contact=5; break;
+    }
+    if (ui.contact>0 && ui.contact<5) {
+        ui.finger=e.tfinger.fingerID;
+        ui.contactX=nc_finger_pixel(e.tfinger.x,ui.px);
+        ui.contactY=nc_finger_pixel(e.tfinger.y,ui.py);
+        return 0;
+    }
+    return nc_dispatch(e,out,x,y);
+}
+static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
     /* A dialog owns pointer input, even if a calculator key or a
        draggable splitter lies under it. Outside clicks are inert. */
     const NcFrame *modal=ui.frame;
@@ -1120,6 +1154,9 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         nc_hide_keyboard(); break;
     case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
         return nc_zoom(ui.height);
+    case SDL_EVENT_DISPLAY_ORIENTATION: case SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED:
+        return e.display.displayID==SDL_GetDisplayForWindow(ui.window)?1201:0;
+    case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
     case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         return nc_size()?1201:0;
     case SDL_EVENT_WINDOW_EXPOSED:

@@ -209,8 +209,54 @@ def launcher(ui):
         assert not keycaps(ui)
 
 
+def reconnect(ui):
+    # Expanding either pane and opening its keyboard must give exactly the
+    # same result as reconnecting the keyboard from the opposite pane.
+    def button(label, side):
+        frame = ui.wait(label, 5)
+        buttons = [(x, y) for y, line in enumerate(map(cell_row, frame.splitlines()))
+                   for x in range(len(line)) if line.startswith(label, x)]
+        assert len(buttons) == 2, frame
+        x, y = buttons[side]
+        ui.event(f'tap {x + len(label) // 2} {y}')
+
+    def expanded(side):
+        key(ui, 'US')
+        frame = ui.wait('[−]', 5)
+        assert frame.count('[Kbd]') == 1, frame
+        assert ('demo.txt' in frame) == (side == 0), frame
+        assert ('other.txt' in frame) == (side == 1), frame
+        return keycaps(ui)
+
+    def split():
+        key(ui, 'US')
+        frame = ui.wait('[+]', 5)
+        assert frame.count('[Kbd]') == 2, frame
+        assert 'demo.txt' in frame and 'other.txt' in frame, frame
+        return keycaps(ui)
+
+    for side in (0, 1):
+        button('[Kbd]', 1 - side)
+        original = split()
+        ui.event('Alt+K')
+        button('[+]', side)
+        ui.wait('[−]', 5)
+        tap(ui, '[Kbd]')
+        expected = expanded(side)
+        # Full screen opened independently, then reconnect to the peer.
+        press(ui, '⇄')
+        assert split() == original
+        # Reconnect twice from a split view, without losing either page.
+        press(ui, '⇄')
+        assert expanded(side) == expected
+        press(ui, '⇄')
+        assert split() == original
+        ui.event('Alt+K')
+        assert not keycaps(ui)
+
+
 def panels(ui):
-    # Ctrl+U moves the page and its keys. ⇄ swaps just the two halves.
+    # Ctrl+U moves the page and its keys.
     ui.event('text prefix-')
     ui.event('Alt+K')
     right = key(ui, 'US')
@@ -218,9 +264,7 @@ def panels(ui):
     press(ui, 'US', 'a', 'Ctrl', 'u')
     left = key(ui, 'US')
     assert left.x < right.x
-    press(ui, 'a', '⇄')
-    flipped = key(ui, 'US')
-    assert flipped.x == left.x and flipped.y < left.y
+    press(ui, 'a')
     press(ui, 'a', '⇧', '⇧', 'A', 'A', '⇪', 'a')
     ui.event('Alt+K')
     frame = ui.wait('other.txt', 5)
@@ -408,7 +452,7 @@ def layouts(ui):
     press(ui, '←', '␣', '→', '´', 'e', 'PT', 'ё')
     symbols(ui)
     ui.wait('aB яжЖ αβ çéё@хвост', 5)
-    press(ui, '⇄', '↵')
+    press(ui, '↵')
     ui.wait('  2:1  ', 5)
 
 
@@ -549,12 +593,16 @@ def exercise(exe, chat, keyboard=None):
             # the shared language slot. Non-English layouts take priority.
             ui.event('layouts' if keyboard else 'layouts gb ru us gr')
             if keyboard:
+                reconnect(ui)
                 launcher(ui)
                 panels(ui)
             ui.event('Down')
             ui.event('F4')
             ui.wait('хвост', 5)
-            tap(ui, '[Kbd]')
+            assert not keycaps(ui)
+            # Both buttons remain visible. Target the focused editor,
+            # which may be on either side after a panel exchange.
+            ui.event('Alt+K')
             press(ui, 'US')
             header = [cap.label for cap in keycaps(ui) if cap.row == 0]
             assert header[3:8] == ['US', 'αΩ', 'RU', 'ƒx', '#+='], header

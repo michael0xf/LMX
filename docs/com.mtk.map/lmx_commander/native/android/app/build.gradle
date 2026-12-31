@@ -69,7 +69,7 @@ android {
         }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            if (!project.hasProperty("unsignedForCI")) { signingConfig signingConfigs.release }
         }
     }
     compileOptions {

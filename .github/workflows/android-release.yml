@@ -1,0 +1,171 @@
+name: Android Full and Compact
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-release.yml'
+      - 'docs/com.mtk.map/lmx_commander/native/android/**'
+      - 'docs/com.mtk.map/lmx_commander/native/**.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/**.h'
+      - 'docs/com.mtk.map/lmx_commander/native/**.c'
+      - 'docs/com.mtk.map/lmx_commander/*.lm*'
+      - 'lmx-dev/libraries/install/**'
+      - 'seed/linux/**'
+permissions:
+  contents: read
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  APP: docs/com.mtk.map/lmx_commander/native/android
+  NDK_VERSION: 28.2.13676358
+  BUILD_TOOLS: 35.0.0
+
+jobs:
+  native:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            docs/com.mtk.map
+            lmx-dev/libraries
+            third_party/lmx_c99_compact
+      - name: Compile both editions from fresh translations
+        run: |
+          set -euo pipefail
+          export ANDROID_NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [[ ! -d "$ANDROID_NDK" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          fi
+          bash "$APP/ci-native.sh" "${{ matrix.abi }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-${{ matrix.abi }}
+          path: ${{ runner.temp }}/native/
+          if-no-files-found: error
+          retention-days: 1
+
+  package:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/com.mtk.map/lmx_commander/native/android
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: native-*
+          merge-multiple: true
+          path: ${{ env.APP }}/app/src
+      - name: Assemble unsigned release APKs without signing credentials
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          cd "$APP"
+          sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
+          mkdir "$RUNNER_TEMP/unsigned"
+          for flavor in full compact; do
+            cp "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "$RUNNER_TEMP/unsigned/$flavor.apk"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: unsigned-apks
+          path: ${{ runner.temp }}/unsigned/*.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: package
+    runs-on: ubuntu-24.04
+    environment: android-release
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: unsigned-apks
+          path: unsigned
+      - name: Check package IDs, version and native libraries
+        id: inspect
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          if [[ ! -x "$tools/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS"
+          fi
+          mkdir signed
+          for flavor in full compact; do
+            apk="unsigned/$flavor.apk"
+            "$tools/zipalign" -c 4 "$apk"
+            "$tools/aapt" dump badging "$apk" > "$flavor.info"
+            head -1 "$flavor.info"
+            pkg=com.mtk.lmx.compact
+            libs=(libmain.so)
+            if [[ $flavor == full ]]; then
+              pkg=com.mtk.lmx.commander
+              libs+=(libSDL3.so libnc_image.so libc++_shared.so)
+              unzip -Z1 "$apk" | grep -Fx 'assets/lmx.lmx'
+            fi
+            grep -F "package: name='$pkg'" "$flavor.info"
+            for abi in arm64-v8a x86_64; do
+              for lib in "${libs[@]}"; do
+                unzip -Z1 "$apk" | grep -Fx "lib/$abi/$lib"
+              done
+            done
+            v=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$flavor.info")
+            code=$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$flavor.info")
+            [[ "$v" =~ ^[0-9]+-r[0-9]+$ && "$code" =~ ^[0-9]+$ ]]
+            if [[ $flavor == full ]]; then version=$v; number=$code; fi
+            [[ "$v" == "$version" && "$number" == "$code" ]]
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Sign both packages and verify the original release certificate
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION: ${{ steps.inspect.outputs.version }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ks=$(mktemp "$RUNNER_TEMP/signing.XXXXXXXX")
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ks"
+          unset ANDROID_KEYSTORE_BASE64
+          signer="$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner"
+          expected=963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b
+          for flavor in full compact; do
+            prefix=LMX
+            if [[ $flavor == compact ]]; then prefix=LMX-Compact; fi
+            apk="signed/$prefix-$VERSION-android.apk"
+            "$signer" sign --ks "$ks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+              --ks-pass env:ANDROID_STORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
+              --v4-signing-enabled false --out "$apk" "unsigned/$flavor.apk"
+            "$signer" verify --verbose --print-certs "$apk" > "$flavor.cert"
+            grep -Fx "Signer #1 certificate SHA-256 digest: $expected" "$flavor.cert"
+          done
+          cd signed
+          sha256sum *.apk > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: LMX-${{ steps.inspect.outputs.version }}-android-signed
+          path: signed/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

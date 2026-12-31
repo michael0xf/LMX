@@ -116,6 +116,20 @@ static void nc_test_shared(void) {
         }
         nc_test_assert(fclose(keys)==0,"close key list");
     }
+    else if (!strncmp(command,"finger ",7)) {
+        int x,y;
+        char op[12];
+        nc_test_assert(sscanf(command+7,"%11s %d %d",op,&x,&y)==3 &&
+                       x>=0 && x<ui.px && y>=0 && y<ui.py,"finger position");
+        SDL_Event e={0};
+        if (!strcmp(op,"down")) e.type=SDL_EVENT_FINGER_DOWN;
+        if (!strcmp(op,"move")) e.type=SDL_EVENT_FINGER_MOTION;
+        if (!strcmp(op,"up")) e.type=SDL_EVENT_FINGER_UP;
+        if (!strcmp(op,"cancel")) e.type=SDL_EVENT_FINGER_CANCELED;
+        e.tfinger.touchID=1; e.tfinger.fingerID=1;
+        e.tfinger.x=(float)x/(ui.px-1); e.tfinger.y=(float)y/(ui.py-1);
+        nc_test_assert(e.type && SDL_PushEvent(&e),"send finger event");
+    }
     else if (!strncmp(command,"tap ",4) || !strncmp(command,"tapkey ",7) ||
              !strncmp(command,"pixel ",6)) {
         int x=-1,y=-1;

@@ -103,7 +103,11 @@ The row directly below **1** through **0** always reads `!@#$%^&*()`. All ASCII 
 <a id="shortcuts"></a>
 ## Shortcuts with one finger
 
-To jump to the start of the file, tap **Ctrl**, **Fn** and **Hom** in sequence. **Fn** replaces the arrow keys with **Hom**, **End**, **PgU** and **PgD** for one navigation action. Klava shows your own assignments if you have changed them in the system settings.
+To jump to the start of the file, tap **Ctrl**, **Fn** and **Hom** in sequence. **Fn** replaces the arrow keys with **Hom**, **End**, **PgU** and **PgD** until you tap **Fn** again. Klava shows your own assignments if you have changed them in the system settings.
+
+**Ctrl** and **Fn** can be active together. Each stays highlighted until you tap it again or close Klava. Switching layouts or tapping **⇄** keeps both settings. **Alt** applies to one shortcut and leaves the arrows unchanged.
+
+In the graphical window, hold a letter, space, **⌫**, **Del** or a navigation key. The first press takes effect immediately. After 0.36 seconds the key starts repeating about 15 times a second. Lift your finger or slide off the key to stop.
 
 [![Line and page navigation with Fn active](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)
 

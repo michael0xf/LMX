@@ -7,22 +7,23 @@ NcKeyboard:
     import: @layout
     State:
         layout :int 0
+        repeatable :int 0
         page :int 0
         manual :int 0
         altgr :int 0
         fnMode :int 0
         shift :int 0
-        chord :int 0
+        ctrl :int 0
+        alt :int 0
         dead :int 0
     ---
     keys:
         return: int
         reset:
             State\shift := 0
-            State\chord := 0
+            State\alt := 0
             State\dead := 0
             State\altgr := 0
-            State\fnMode := 0
             return: 0
     send:
         code :int
@@ -33,28 +34,37 @@ NcKeyboard:
         return: int
         press:
             if: code = 3001
-                State\shift := (State\shift + 1) % 3
+                # A second Shift cancels it. Only Caps Lock sets mode 2.
+                State\shift := State\shift = 0
                 return: 0
             if: code = 3004
                 State\fnMode := 1 - State\fnMode
                 return: 0
-            if: code = 3002 || code = 3003
-                if: State\chord = code
-                    State\chord := 0
-                else:
-                    State\chord := code
+            if: code = 3002
+                State\ctrl := 1 - State\ctrl
+                State\alt := 0
+                return: 0
+            if: code = 3003
+                State\alt := 1 - State\alt
                 return: 0
             pending :int State\dead
             State\dead := 0
             State\altgr := 0
-            State\fnMode := 0
             shifted :int State\shift = 1
             if: shifted
                 State\shift := 0
-            chord :int State\chord
-            State\chord := 0
+            # Alt applies to one shortcut without releasing latched Ctrl.
+            chord :int 0
+            if: State\ctrl
+                chord := 3002
+            if: State\alt
+                chord := 3003
+                State\alt := 0
             if: pending && (code = 8 || code = 27)
                 return: 0
+            # Recognise navigation before Ctrl or Shift maps it to a shortcut.
+            # Clipboard shortcuts can emit text too, but must not auto-repeat.
+            State\repeatable := code = 8 || code = 1110 || (code >= 1101 && code <= 1108)
             if: chord || (shifted && (code = 1010 || code = 9 || code = 1109 || code = 13 || (code >= 1101 && code <= 1108)))
                 return: c.nc_key_shortcut(code ascii shifted chord out)
             if: code != 2000
@@ -64,6 +74,7 @@ NcKeyboard:
             if: pending
                 c.strcpy(out label)
                 if: c.nc_key_compose(pending out)
+                    State\repeatable := 1
                     return: 2000
                 State\dead := dead
                 # Emit two scalar events on a miss. A second dead key
@@ -73,6 +84,7 @@ NcKeyboard:
                 State\dead := dead
                 return: 0
             c.strcpy(out label)
+            State\repeatable := 1
             return: 2000
 
 # The keyboard belongs to one page. Reconnect uses the same focus and
@@ -101,6 +113,8 @@ NcKeyPanel:
                     State\calculator := 0
                 State\page := 0
                 State\visible := 0
+                NcKeyboard\State\ctrl := 0
+                NcKeyboard\State\fnMode := 0
                 NcKeyboard\keys\reset()
                 c.nc_keyboard_active(0)
             return: 0
@@ -136,7 +150,12 @@ NcKeyPanel:
             owner :@NcWindow.Page NcWindow\side\get(index)
             if: State\page = owner
                 return: control\close()
+            # Moving a visible keyboard keeps Ctrl and Fn latched.
+            heldCtrl :int NcKeyboard\State\ctrl
+            heldFn :int NcKeyboard\State\fnMode
             control\close()
+            NcKeyboard\State\ctrl := heldCtrl
+            NcKeyboard\State\fnMode := heldFn
             if: NcNav\State\editing != owner
                 NcNav\State\editing := 0
             # Showing Klava for this same pane must not drop an explicit
@@ -218,7 +237,7 @@ NcKeyPanel:
                         return: 0
                 if: hit
                     NcKeyboard\State\altgr := 1 - NcKeyboard\State\altgr
-                    NcKeyboard\State\chord := 0
+                    NcKeyboard\State\alt := 0
                     return: 0
                 if: NcKeyboard\State\altgr
                     role := 4
@@ -268,11 +287,11 @@ NcKeyPanel:
             if: hit
                 # Reuse the same UTF-8 queue as SDL text input and paste.
                 NcKeyboard\State\dead := 0
-                NcKeyboard\State\chord := 0
+                NcKeyboard\State\alt := 0
                 NcKeyboard\State\altgr := 0
-                NcKeyboard\State\fnMode := 0
                 if: shift = 1
                     NcKeyboard\State\shift := 0
+                NcKeyboard\State\repeatable := 1
                 return: c.nc_key_text(text NcConsole\Screen\keys)
             c.nc_keycap(row col role label)
             return: 0
@@ -398,7 +417,7 @@ NcKeyPanel:
                 return: 0
             if: hit
                 return: NcKeyboard\send\press(code ascii dead text NcConsole\Screen\keys)
-            if: code = NcKeyboard\State\chord
+            if: (code = 3002 && NcKeyboard\State\ctrl) || (code = 3003 && NcKeyboard\State\alt)
                 role := 4
             c.nc_keycap(row col role text)
             return: 0
@@ -454,9 +473,10 @@ NcKeyPanel:
                 return: k
             if: k >= 1600 && k < 1712
                 if: State\page != 0 && State\visible && NcWindow\State\phase = 0
+                    NcKeyboard\State\repeatable := 0
                     sent :int key\show((k - 1600) / 16 (k - 1600) % 16 1)
                     # A software chord bypasses the second hardware routing pass.
-                    if: c.nc_app_graphics = 0 && sent = 1407
+                    if: sent = 1407
                         return: control\close()
                     return: sent
                 return: 0

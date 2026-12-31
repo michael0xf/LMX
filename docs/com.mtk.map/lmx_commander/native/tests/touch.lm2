@@ -45,4 +45,14 @@ TouchCheck:
             k := NcConsole.gesture\step(1 2U 10 30 20 0 552U)
             if: NcConsole.gesture\step(3 2U 10 30 20 0 553U) != 1
                 return: 16
+            k := NcConsole.heldKey\begin(1650 70 50 0 1000U)
+            if: k != 1650 || NcConsole.hold\remaining(1001U) != 359 || NcConsole.hold\next(1359U)
+                return: 17
+            if: NcConsole.hold\next(1360U) != 1650 || NcConsole.hold\next(1424U) || NcConsole.hold\next(1425U) != 1650
+                return: 18
+            if: NcConsole.hold\next(2400U) != 1650 || NcConsole.hold\next(2401U)
+                return: 19
+            NcConsole\Held\key := 0
+            if: NcConsole.hold\next(2500U)
+                return: 20
             return: 0

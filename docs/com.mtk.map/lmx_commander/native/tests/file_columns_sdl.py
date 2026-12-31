@@ -5,7 +5,7 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
-from navigation_sdl import Sdl, buttons, click, tap
+from navigation_sdl import Sdl, buttons, click, grid_resizer, tap
 
 
 def frames(ui, density, focused=None):
@@ -131,7 +131,7 @@ def opposite(ui, prefix):
     selected(ui, second.group())
 
 
-def divider(ui, density):
+def divider(ui, density, resize):
     # Measure the two rendered navigation bars. A half-width first panel
     # ends just before column cut, a stacked panel has a dedicated gap row.
     def check(cut, stacked=False):
@@ -142,7 +142,7 @@ def divider(ui, density):
         frame = ui.frame()
         assert 'L000.txt' in frame and 'R000.txt' in frame, frame
 
-    ui.event('resize 1100 760')
+    resize(110, 38)
     check(55)
     ui.event('Ctrl+Left')
     check(54)
@@ -169,9 +169,9 @@ def divider(ui, density):
     tap(ui, '[−]')
     check(44)
     # Keep the 40/60 division when resizing and turning to portrait.
-    ui.event('resize 1200 780')
+    resize(120, 39)
     check(48)
-    ui.event('resize 620 1100')
+    resize(62, 55)
     check(20, stacked=True)
     ui.event('Ctrl+Down')
     check(21, stacked=True)
@@ -184,7 +184,7 @@ def divider(ui, density):
     ui.event('divider reset')
     check(25, stacked=True)
     ui.event('divider 30')
-    ui.event('resize 1100 760')
+    resize(110, 38)
     check(66)
     ui.event('divider reset')
     check(55)
@@ -197,7 +197,7 @@ def divider(ui, density):
     check(55)
     ui.event('Escape')
     ui.event('Tab')
-    ui.event('resize 1024 720')
+    resize(102, 36)
 
 
 def exercise(exe, density):
@@ -215,7 +215,8 @@ def exercise(exe, density):
             assert frame.count('Name') == 4, frame
             frames(ui, density)
             header_focus(ui, density)
-            divider(ui, density)
+            resize = grid_resizer(ui, density)
+            divider(ui, density, resize)
             opposite(ui, 'R')
             opposite(ui, 'L')
             ui.event('Home')
@@ -224,7 +225,7 @@ def exercise(exe, density):
             click(ui, 0, 'prev')
             ui.wait('L000.txt', 5)
             # Below 40 cells per pane the unmeasured display uses one column.
-            ui.event('resize 640 580')
+            resize(64, 29)
             frame = ui.frame()
             assert frame.count('Name') == 2, frame
             assert frame.count('↑🔍') == frame.count('🔎↓') == frame.count('all') == 2, frame
@@ -234,7 +235,7 @@ def exercise(exe, density):
             # itself has to be displayed in the list and in the field.
             ui.wait('L071.txt', 5)
             assert ui.frame().count('L071') >= 2
-            ui.event('resize 1024 720')
+            resize(102, 36)
             assert ui.frame().count('Name') == 4
             opposite(ui, 'R')
             ui.event('portrait')

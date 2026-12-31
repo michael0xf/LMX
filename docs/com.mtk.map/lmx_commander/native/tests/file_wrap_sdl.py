@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unicodedata import east_asian_width
 
-from navigation_sdl import Sdl, tap
+from navigation_sdl import Sdl, grid_resizer, tap
 
 
 DIRECTORY = '00-Каталог-資料保存用-длинное-название-папки-с-кириллицей'
@@ -129,9 +129,10 @@ def exercise(exe):
             (left / name).write_text(CONTENTS if i == 1 else 'short', encoding='utf-8')
         ui = Sdl(str(exe), root)
         try:
-            ui.event('resize 840 760')
+            resize = grid_resizer(ui)
+            resize(84, 38)
             narrow = layout(ui)
-            ui.event('resize 1200 760')
+            resize(120, 38)
             wide = layout(ui)
             x, dots, (folder, folder_lines), (first, lines) = wide
             assert narrow[2][1] > folder_lines and narrow[3][1] > lines, (narrow, wide)
@@ -181,7 +182,8 @@ def overflow(exe):
         (left / 'b.txt').write_text('no')
         ui = Sdl(str(exe), root)
         try:
-            ui.event('resize 460 340')
+            resize = grid_resizer(ui)
+            resize(46, 17)
             ui.event('Down')
             rows = ui.wait('AAA', 5).splitlines()
             top = next(i for i, line in enumerate(rows) if 'AAA' in line)

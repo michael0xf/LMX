@@ -957,6 +957,12 @@ int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
     switch (code) {
     case 9: key.key=SDLK_TAB; break;
     case 13: key.key=SDLK_RETURN; break;
+    case 1101: key.key=SDLK_UP; break;
+    case 1102: key.key=SDLK_DOWN; break;
+    case 1103: key.key=SDLK_PAGEUP; break;
+    case 1104: key.key=SDLK_PAGEDOWN; break;
+    case 1107: key.key=SDLK_LEFT; break;
+    case 1108: key.key=SDLK_RIGHT; break;
     case 1105: key.key=SDLK_HOME; break;
     case 1106: key.key=SDLK_END; break;
     case 1109: key.key=SDLK_INSERT; break;
@@ -1009,6 +1015,11 @@ static int nc_finger_pixel(float value,int size) {
     if (size<=1 || !(value>0)) return 0;
     if (value>=1) return size-1;
     return (int)(value*(size-1)+0.5f);
+}
+int nc_gui_key_at(int x,int y) {
+    if (!ui.frame || ui.frame->failed || ui.frame->dialog.w ||
+        x<0 || y<0 || x>=ui.px || y>=ui.py) return 0;
+    return nc_key_hit((x+0.5f)*ui.logicalW/ui.px,(y+0.5f)*ui.logicalH/ui.py);
 }
 static int nc_direct_at(int x,int y) {
     const NcFrame *f=ui.frame;
@@ -1106,6 +1117,18 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         ui.contact=5; break;
     }
+    /* Physical mouse events still go through nc_dispatch. Expose only
+       their hold/release state to the same LMX key timer as finger input. */
+    if (e.type==SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button==SDL_BUTTON_LEFT) {
+        ui.contact=6;
+        ui.contactX=(int)(e.button.x*ui.px/ui.logicalW);
+        ui.contactY=(int)(e.button.y*ui.py/ui.logicalH);
+    } else if (e.type==SDL_EVENT_MOUSE_MOTION) {
+        ui.contact=(e.motion.state&SDL_BUTTON_LMASK)?7:8;
+        ui.contactX=(int)(e.motion.x*ui.px/ui.logicalW);
+        ui.contactY=(int)(e.motion.y*ui.py/ui.logicalH);
+    } else if ((e.type==SDL_EVENT_MOUSE_BUTTON_UP && e.button.button==SDL_BUTTON_LEFT) ||
+               e.type==SDL_EVENT_WINDOW_MOUSE_LEAVE) ui.contact=8;
     if (ui.contact>0 && ui.contact<5) {
         ui.finger=e.tfinger.fingerID;
         ui.contactX=nc_finger_pixel(e.tfinger.x,ui.px);

@@ -13,6 +13,7 @@
             NcConsole\device\geometry()
             return: 1
         leave:
+            Held\key := 0
             Touch\count := 0
             Touch\capture := 0
             Touch\untilMs := 0U

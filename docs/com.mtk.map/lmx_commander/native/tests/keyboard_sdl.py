@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 from string import digits, punctuation
+from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 from threading import Event, Thread
@@ -255,18 +256,49 @@ def reconnect(ui):
         assert not keycaps(ui)
 
 
+def button_color(ui, label):
+    # Sample the rendered disk above the label, not the text or its hit map.
+    button = key(ui, label)
+    ui.event('snapshot')
+    bmp = (ui.tmp / 'sdl.bmp').read_bytes()
+    start, = unpack_from('<I', bmp, 10)
+    width, height, _, bits = unpack_from('<iiHH', bmp, 18)
+    y = button.y - button.radius + 1
+    stride = (width * bits + 31) // 32 * 4
+    at = start + (height - y - 1 if height > 0 else y) * stride + button.x * (bits // 8)
+    return bmp[at:at + 3]
+
+
 def panels(ui):
     # Ctrl+U moves the page and its keys.
     ui.event('text prefix-')
     ui.event('Alt+K')
     right = key(ui, 'US')
     assert 'other.txt' in ui.frame()
-    press(ui, 'US', 'a', 'Ctrl', 'u')
+    press(ui, 'US', 'a')
+    normal = button_color(ui, 'Ctrl')
+    press(ui, 'Ctrl', 'Fn')
+    active = button_color(ui, 'Ctrl')
+    assert active != normal and button_color(ui, 'Fn') == active
+    press(ui, 'u')
     left = key(ui, 'US')
-    assert left.x < right.x
-    press(ui, 'a')
-    press(ui, 'a', '⇧', '⇧', 'A', 'A', '⇪', 'a')
-    ui.event('Alt+K')
+    assert left.x < right.x and button_color(ui, 'Ctrl') == active
+    press(ui, 'RU', 'US', 'u')
+    assert key(ui, 'US') == right and button_color(ui, 'Ctrl') == active
+    press(ui, '⇄', '⇄')
+    assert button_color(ui, 'Ctrl') == button_color(ui, 'Fn') == active
+    press(ui, 'u', 'Ctrl')
+    assert key(ui, 'US') == left and button_color(ui, 'Ctrl') == normal
+    # Several navigation keys work on one Fn activation.
+    press(ui, 'End', 'Hom', 'a')
+    key(ui, 'PgU')
+    press(ui, 'Fn')
+    assert button_color(ui, 'Fn') == normal
+    key(ui, '←')
+    # A second Shift cancels the first. Caps Lock alone latches upper case.
+    press(ui, '⇧', '⇧', 'a', '⇪', 'A', 'A', '⇪', 'a')
+    press(ui, 'Ctrl', 'Fn', 'Alt', 'k')
+    assert not keycaps(ui)
     frame = ui.wait('other.txt', 5)
     assert 'prefix-aaaAAa' in frame, frame
     ui.event('Escape')
@@ -274,6 +306,8 @@ def panels(ui):
     # Keys act on the owner, with the neighbouring listing still visible.
     ui.event('Alt+K')
     key(ui, 'RU')
+    assert button_color(ui, 'Ctrl') == button_color(ui, 'Fn') == normal
+    key(ui, '←')
     assert 'demo.txt' in ui.frame()
     ui.event('Down')
     press(ui, 'Ins')
@@ -553,7 +587,7 @@ def delayed(ui, server):
     ui.wait('пирвет спасиибо првиет хвост', 5)
     server.proceed.set()
     ui.wait('пирвет спасибо привет хвост', 5)
-    press(ui, 'Ctrl', 'z')
+    press(ui, 'Ctrl', 'z', 'Ctrl')
     ui.wait('пирвет спасибо првиет хвост', 5)
     ui.event('Return')
 

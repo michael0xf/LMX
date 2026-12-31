@@ -13,6 +13,40 @@
         capture :int 0
         untilMs :uint64_t 0U
     ---
+    # Keep one held key. Never replay a backlog after a slow repaint.
+    Held:
+        key :int 0
+        mouse :int 0
+        x :int 0
+        y :int 0
+        due :uint64_t 0U
+    ---
+    hold:
+        now :uint64_t
+        return: int
+        remaining:
+            if: now >= Held\due
+                return: 0
+            return: (cast: (int) (Held\due - now))
+        next:
+            if: Held\key = 0 || now < Held\due
+                return: 0
+            Held\due := now + 65U
+            return: Held\key
+    heldKey:
+        key :int
+        x :int
+        y :int
+        mouse :int
+        now :uint64_t
+        return: int
+        begin:
+            Held\key := key
+            Held\x := x
+            Held\y := y
+            Held\mouse := mouse
+            Held\due := now + 360U
+            return: key
     pulse:
         now :uint64_t
         return: int

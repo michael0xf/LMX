@@ -2,10 +2,27 @@
 import os
 import re
 from pathlib import Path
+from struct import unpack_from
 import sys
 from tempfile import TemporaryDirectory
 
 from keyboard_sdl import Sdl, cell_row, keycaps, press, tap
+
+
+def grid_resizer(ui, density=1):
+    # Divider ratios and line wrapping depend on the available cells. Read
+    # the initial ASCII menu row and actual canvas instead of assuming 10x20.
+    ui.event('snapshot')
+    with (ui.tmp / 'sdl.bmp').open('rb') as bmp:
+        width, height = unpack_from('<ii', bmp.read(26), 18)
+    ui.event('frame')
+    frame = (ui.tmp / 'sdl.frame').read_text(encoding='utf-8').splitlines()
+    cw, ch = width // len(frame[0]), abs(height) // len(frame)
+
+    def resize(cols, rows):
+        ui.event(f'resize {cols * cw // density} {rows * ch // density}')
+
+    return resize
 
 
 def buttons(ui, side=0):

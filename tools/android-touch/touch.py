@@ -64,7 +64,7 @@ def screen():
 
 
 def keyboard_keys(w, h, pixels):
-    """Find the two key centres in either keyboard layout from key_faces.h."""
+    """Find ⇄, Q and the bottom controls in either layout from key_faces.h."""
     # The ordinary cyan keys have green 170. Allow for colour conversion.
     mask = pixels[1::4].translate(bytes(int(155 <= g <= 185) for g in range(256)))
     rows = [mask[y:y + w] for y in range(0, len(mask), w)]
@@ -84,16 +84,108 @@ def keyboard_keys(w, h, pixels):
                        and not mid[x-r-1:x-r].count(1) and not mid[x+r+1:x+r+2].count(1)]
             if len(centres) >= 7:
                 bands.setdefault(r, []).append((top + r, centres))
-    layouts = [lines for lines in bands.values() if len(lines) in (6, 7)]
+    layouts = [(r, lines) for r, lines in bands.items() if len(lines) in (6, 7)]
     if len(layouts) != 1:
         return None
-    lines = layouts[0]
+    radius, lines = layouts[0]
     y, top = lines[0]
     # F keys are either in a side block or a separate row above the numbers.
     qy, letters = lines[-4]
     if len(letters) < 12 or abs(top[0] - letters[0]) > 1:
         return None
-    return (top[1], y), (letters[1], qy)  # Esc, ⇄ ... and Tab, Q ...
+    # Ctrl starts the final row, halfway between Tab and Q horizontally.
+    # A latched (yellow) modifier is deliberately absent from the cyan mask.
+    cy, bottom = lines[-1]
+    controls = {}
+    if len(bottom) == 9 and abs(2 * bottom[0] - letters[0] - letters[1]) <= 2:
+        for name, slot in (("Ctrl", 0), ("Left", 2), ("Right", 3), ("Fn", 5)):
+            controls[name] = (bottom[slot], cy, radius)
+    return (top[1], y), (letters[1], qy), controls
+
+
+def button_colour(frame, button):
+    """Sample the disk inside the edge and outside the black key glyph."""
+    w, h, pixels = frame
+    x, y, r = button
+    if not (r <= x < w - r and r <= y < h - r):
+        return "unknown"
+    cyan = yellow = total = 0
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            if 55 * r * r <= 100 * (dx * dx + dy * dy) <= 86 * r * r:
+                at = 4 * ((y + dy) * w + x + dx)
+                red, green, blue = pixels[at:at + 3]
+                cyan += red < 30 and 145 < green < 195 and 145 < blue < 195
+                yellow += red > 225 and green > 225 and blue < 120
+                total += 1
+    if cyan * 2 > total:
+        return "cyan"
+    if yellow * 2 > total:
+        return "yellow"
+    return "unknown"
+
+
+def arrow_labels(frame, controls):
+    """Black glyph masks, insensitive to a few levels of RGB conversion."""
+    w, _, pixels = frame
+    labels = []
+    for name in ("Left", "Right"):
+        x, y, r = controls[name]
+        labels.append(bytes(pixels[4 * (j * w + i) + 1] < 85
+                            for j in range(y - r, y + r + 1)
+                            for i in range(x - r, x + r + 1)))
+    return labels
+
+
+def hold_and_modifiers(folder, record, check_alive):
+    keys = keyboard_keys(*screen())
+    if not keys or not keys[2]:
+        record("::warning::Cannot identify Q and Ctrl after reconnect, skipping hold")
+        return
+    x, y = map(str, keys[1])
+    record(f"11-repeat hold Q at {x} {y} for 800ms")
+    shell("input", "touchscreen", "swipe", x, y, x, y, "800")
+    released = time.monotonic()
+    for label, delay in (("11-repeat-250ms", 0.25), ("12-repeat-900ms", 0.90)):
+        time.sleep(max(0, released + delay - time.monotonic()))
+        snapshot(folder, label)
+    check_alive()
+    frame = screen()
+    controls = keys[2]
+    if keyboard_keys(*frame) != keys or any(
+            button_colour(frame, controls[k]) != "cyan" for k in ("Ctrl", "Fn")):
+        record("::warning::Keyboard moved or a modifier is not idle, skipping taps")
+        return
+    plain = arrow_labels(frame, controls)
+    # Navigation only. One-shot modifiers would clear on the first arrow.
+    # Fn changes Left/Right to Home/End on the emulator's US layout.
+    for label, key, expected in (
+            ("13-ctrl-on", "Ctrl", "Ctrl"), ("14-ctrl-still-on", "Left", "Ctrl"),
+            ("15-ctrl-off", "Ctrl", None), ("16-fn-on", "Fn", "Fn"),
+            ("17-fn-home", "Left", "Fn"), ("18-fn-end", "Right", "Fn"),
+            ("19-fn-off", "Fn", None)):
+        x, y, _ = controls[key]
+        record(f"{label} tap {key} {x} {y}")
+        shell("input", "touchscreen", "tap", str(x), str(y))
+        time.sleep(1.0 if label == "14-ctrl-still-on" else 0.55)
+        snapshot(folder, label)
+        check_alive()
+        frame = screen()
+        visible = keyboard_keys(*frame)
+        if not visible or visible[:2] != keys[:2]:
+            record(f"::warning::{label}: keyboard moved, stopping taps")
+            return
+        for modifier in ("Ctrl", "Fn"):
+            colour = button_colour(frame, controls[modifier])
+            record(f"{label} {modifier} disk {colour}")
+            want = "yellow" if expected == modifier else "cyan"
+            if colour != want:
+                record(f"::warning::{label}: expected {want} {modifier}")
+                return
+        if expected == "Fn" or label == "19-fn-off":
+            changed = [a != b for a, b in zip(plain, arrow_labels(frame, controls))]
+            if changed != [expected == "Fn"] * 2:
+                record(f"::warning::{label}: unexpected arrow label changes {changed}")
 
 
 def panel():
@@ -202,6 +294,8 @@ def exercise(folder, package, activity):
             time.sleep(0.8)
             snapshot(folder, label)
             check_alive()
+        else:
+            hold_and_modifiers(folder, record, check_alive)
 
 
 def main():

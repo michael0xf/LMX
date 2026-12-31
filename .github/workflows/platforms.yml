@@ -1,0 +1,70 @@
+name: LMX Linux, Windows SDK and FreeDOS
+on:
+  push:
+    branches: [main]
+    paths: ['tools/platforms/*.sh', '.github/workflows/platforms.yml']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Verify tools only, or build test artifacts
+        type: choice
+        options: [prepare, linux, linux-sdk, windows-sdk, freedos, all]
+        default: prepare
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.event_name == 'push' || inputs.target == 'prepare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/platforms
+            dev/k3-work/astra-web/x86/dos/threads
+            dev/k3-work/astra-web/x86/dos/full
+      - name: Check host and cross compilers
+        run: |
+          set -euo pipefail
+          sudo bash tools/platforms/dependencies.sh all
+          for cc in gcc musl-gcc x86_64-w64-mingw32-gcc-posix x86_64-w64-mingw32-gcc-win32; do
+            echo 'int main(void){return 0;}' | "$cc" -x c - -o "$RUNNER_TEMP/$cc.exe"
+            file "$RUNNER_TEMP/$cc.exe"
+          done
+      - name: Boot FreeDOS, run a DJGPP probe and verify Watt-32
+        run: |
+          set -euo pipefail
+          bash tools/platforms/freedos.sh "$RUNNER_TEMP/sdk"
+          source "$RUNNER_TEMP/sdk/env.sh"
+          sh dev/k3-work/astra-web/x86/dos/full/watt.sh "$WATT_TAR_GZ" "$RUNNER_TEMP/watt"
+          test -s "$RUNNER_TEMP/watt/lib/libwatt.a"
+
+  packages:
+    if: github.event_name == 'workflow_dispatch' && inputs.target != 'prepare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'all' && '["linux","linux-sdk","windows-sdk","freedos"]' || format('["{0}"]', inputs.target)) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build test packages
+        env:
+          TARGET_NAME: ${{ matrix.target }}
+        run: |
+          sudo bash tools/platforms/dependencies.sh "$TARGET_NAME"
+          bash tools/platforms/packages.sh "$TARGET_NAME" "$RUNNER_TEMP/dist"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LMX-${{ matrix.target }}-${{ github.sha }}
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

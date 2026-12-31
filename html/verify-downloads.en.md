@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r23 checksums](downloads/233-r23/SHA256SUMS).
+- Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r24 checksums](downloads/233-r24/SHA256SUMS).
 - [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
 - [Compact for embedding in LMX Embedded archives](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
 
@@ -85,7 +85,9 @@ For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)`
 
 To compile the kernel in the guest, [prepare the compiler in WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). The `nt` profile uses MinGW GCC 4.7.2 and `dos` uses DJGPP GCC 9.3.0. The script verifies vendor archive SHA-256 hashes. Keep the resulting files in a private VM.
 
-Every Windows NT x86 and FreeDOS ZIP contains the kernel sources, recipe and Tool program under `SRC/`. Compact includes adapters alongside the library. Full also includes a native LMX translator and rebuildable C code in `TOOL/`, modules in `MODULES/`, and original filenames and build scripts in `SOURCE.ZIP`. Find the loader and SDK in `abi/` on NT Full. FreeDOS Full puts the loader in `COMPACT/` and the library and adapters in `ABI/`. Install a C compiler or Python runtime separately when needed.
+Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Compact includes the language adapters alongside the library.
+
+Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The signed loader list does not yet offer them for either target.
 
 In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 

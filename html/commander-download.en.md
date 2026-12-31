@@ -51,7 +51,9 @@ Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
-Every Windows NT x86 and FreeDOS ZIP contains the kernel sources, recipe and Tool program under `SRC/`. Compact includes adapters alongside the library. Full also includes a native LMX translator and rebuildable C code in `TOOL/`, modules in `MODULES/`, and original filenames and build scripts in `SOURCE.ZIP`. Find the loader and SDK in `abi/` on NT Full. FreeDOS Full puts the loader in `COMPACT/` and the library and adapters in `ABI/`. Install a C compiler or Python runtime separately when needed.
+Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Compact includes the language adapters alongside the library.
+
+Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The signed loader list does not yet offer them for either target.
 
 In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 

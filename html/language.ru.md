@@ -118,7 +118,9 @@ LMX совмещает выразительность динамических �
 
 Состав зависит от платформы. Для Windows NT x86 в ZIP включены 19 адаптеров. Пять из них проверены в NT 4.0 SP6a, все 19 — в 32-разрядных процессах Windows 11. Для Free Pascal на NT 4.0 нужна совместимая RTL, см. `pascal/README.md`.
 
-В каждом ZIP Windows NT x86 и FreeDOS папка `SRC/` содержит исходники ядра, рецепт и программу Tool. В Compact адаптеры лежат рядом с библиотекой. В Full также входят `TOOL/` с готовым переводчиком LMX и кодом C для пересборки, `MODULES/` с модулями и `SOURCE.ZIP` с исходными именами файлов и сценариями сборки. В NT Full загрузчик и комплект для встраивания лежат в `abi/`. В FreeDOS Full загрузчик находится в `COMPACT/`, библиотека и адаптеры — в `ABI/`. Компилятор C и интерпретатор Python в ZIP не входят. Их устанавливают отдельно при необходимости.
+В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В Compact адаптеры языков уже в архиве рядом с библиотекой.
+
+Full содержит также Commander, `TOOL/` с готовым Tool, `MODULES/` и `SOURCE.ZIP` с исходными именами и сценариями сборки. В NT Full загрузчик и комплект для встраивания находятся в `abi/`, в FreeDOS Full — в `COMPACT/` и `ABI/`. Для пересборки рабочего ядра запустите `REBUILD` из папки `LMX` с отдельно установленным GCC. Для NT 4.0 нужен MinGW GCC 4.7.2, для FreeDOS — DJGPP GCC 9.3. Компилятор C и Python в ZIP не входят. Для этих двух платформ их пока нет в подписанном списке загрузчика.
 
 В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
 
@@ -169,9 +171,9 @@ Compact содержит библиотеку LMX с ABI 1, заголовки, 
     - [233-abi1-r5 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
     - [233-abi1-r5 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-    - [233-r23 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r23-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r24 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r24-freedos-x86.zip) · LIBLMX.A · ABI 1
     - Linux RISC-V 64 musl · графика — нет оконного модуля
-    - [233-r23 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r23-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r24 · Windows NT x86 · графика GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r24-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
 - <a id="compact-terminal"></a>**Терминальные сборки**
     - [233-abi1-r5 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · ABI 1
@@ -179,9 +181,9 @@ Compact содержит библиотеку LMX с ABI 1, заголовки, 
     - [233-abi1-r5 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · общий SDK, Terminal отдельно в Full
     - [233-abi1-r5 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · общий SDK, Terminal отдельно в Full
-    - [233-r23 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r23-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r24 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r24-freedos-x86.zip) · LIBLMX.A · ABI 1
     - [233-abi1-r5 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · ABI 1
-    - [233-r23 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r23-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
+    - [233-r24 · Windows NT x86 · терминал Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r24-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 и Windows 7 SP1 в ВМ не проверены
     - MIR · c2m · Linux x86-64 · терминал — прототип Compact с нативными библиотеками · нет Embedded
     - WASM · WASI · Node.js · терминал — нет сборки · нет Embedded
 

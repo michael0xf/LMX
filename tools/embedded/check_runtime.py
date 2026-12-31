@@ -39,7 +39,8 @@ def check_elf(profile, root):
     if rv:
         required_elf.append('lmx-gui')
     else:
-        required_elf += ['c2m', 'liblmxlibraries.so', 'libxcb.so.1']
+        require(not (root / 'c2m').exists(), 'C compiler in runtime')
+        required_elf += ['mir-run', 'liblmxlibraries.so', 'libxcb.so.1']
     data = [] if rv else ['commander.bmir']
     for name in required_elf + data:
         require((root / name).is_file(), f'missing {root/name}')

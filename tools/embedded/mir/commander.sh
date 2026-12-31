@@ -39,6 +39,8 @@ sed -i 's/^GITCOMMIT:=.*/GITCOMMIT:= b1360f38e4e041b3f79a34e4ddee965214b5eace/' 
 sed -i -e 's|{{"/lib/ld-musl-" MUSL_LIB_ARCH ".so.1", NULL}, {"/usr/lib/libc.so", NULL}}|{{"libc.so", NULL}}|' \
     -e 's|std_lib_dirs\[\] = {"/lib", "/usr/lib"}|std_lib_dirs[] = {}|' "$work/mir/c2mir/c2mir-driver.c"
 make -C "$work/mir" -j"${JOBS:-2}" CC="$MUSL_CC" LDFLAGS=-Wl,--no-dynamic-linker c2m
+"$MUSL_CC" -O2 -I"$work/mir" "$here/run.c" "$work/mir/mir.o" "$work/mir/mir-gen.o" \
+    -Wl,--no-dynamic-linker -ldl -pthread -lm -o "$work/mir/mir-run"
 cd "$MIR_ROOT"
 native=$PWD/docs/com.mtk.map/lmx_commander/native
 cp seed/linux/lmx.{build,c,lmx} "$work/tool/"
@@ -55,7 +57,9 @@ build_commander() {
     LMX_BUNDLED_MUSL=1 NC_SDL="$3" NC_SDL_CHECK=0 CC="$here/mir-cc.sh" sh "$native/build.sh" "$work/tool/lmx" "$bin"
     [[ $(dd if="$bin/lmx.sqlite" bs=1 skip=68 count=4 status=none) == LMXD ]]
     rm "$bin/lmx_commander.sqlite"
-    strip --strip-unneeded "$bin/c2m" "$bin/liblmxlibraries.so"
+    rm "$bin/c2m"
+    install -m 755 "$work/mir/mir-run" "$bin/mir-run"
+    strip --strip-unneeded "$bin/mir-run" "$bin/liblmxlibraries.so"
     cp -a "$bin" "$test"
     # Run the existing offline checks through the real launcher and JIT.
     timeout 180 "$test/lmx_commander" --db-clients

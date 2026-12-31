@@ -108,7 +108,7 @@ def unpack(port, name, raw, dest, *, require_abi=False):
             mode = port.rsplit("-", 1)[1]
             mir_zip(z.read(f"LMX-MIR-{mode}.tar.gz"), dest)
             prefix = "LMX-MIR/" + ("window/" if mode == "graphics" else "terminal/")
-            executables = [prefix + "c2m", prefix + "lmx_commander", prefix + "ld-musl-x86_64.so.1"]
+            executables = [prefix + "mir-run", prefix + "lmx_commander", prefix + "ld-musl-x86_64.so.1"]
             required = [prefix + item for item in ("liblmxlibraries.so", "commander.bmir",
                                                      "lmx_commander.lmx", "lmx.sqlite", "libxcb.so.1")]
             required.append("LMX-MIR/licenses/DB-NOTICES.txt")

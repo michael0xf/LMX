@@ -78,21 +78,11 @@ int main(int argc,char **argv) {
         stack.rlim_cur=needed;
         if (setrlimit(RLIMIT_STACK,&stack)) { perror("LMX: stack"); return 2; }
     }
-    args[count++]=local(dir,"c2m");
-    args[count++]="-w";
-    args[count++]="-L";
-    args[count++]=(char *)base;
-    args[count++]="-llmxlibraries";
+    args[count++]=local(dir,"mir-run");
     args[count++]=local(dir,"commander.bmir");
     char *gui=local(dir,"sdl.bmir");
-    if (!access(gui,R_OK)) {
-        args[count++]="-lSDL3";
-        args[count++]="-lncfont";
-        args[count++]="-lnc_image";
-        args[count++]=gui;
-    }
-    args[count++]="-O0";
-    args[count++]="-eg";
+    args[count++]=access(gui,R_OK) ? "" : gui;
+    args[count++]=local(dir,"lmx_commander");
 #else
     args[count++]=local(dir,"lmx-gui");
 #endif

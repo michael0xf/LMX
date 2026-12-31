@@ -2,7 +2,7 @@ name: Test installed compilers and embedded CPython
 on:
   push:
     branches: [main]
-    paths: ['.github/compact-inputs.json', '.github/installer-tests.json']
+    paths: ['.github/compact-inputs.json', '.github/workflows/test-installed-tools.yml', 'tools/platforms/check-installed-tools.py', 'tools/platforms/python-embed.c']
   workflow_dispatch:
 permissions:
   actions: read
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [linux-x86_64, windows-x64, macos-arm64, macos-x86_64]
+        platform: ${{ fromJSON(contains(github.event.head_commit.message, '[test-windows]') && '["windows-x64"]' || '["linux-x86_64","windows-x64","macos-arm64","macos-x86_64"]') }}
     runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-latest' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     env:
@@ -50,7 +50,9 @@ jobs:
         if: runner.os == 'Windows'
         shell: cmd
         run: |
-          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath > "%RUNNER_TEMP%\vspath.txt"
+          set /p "VSROOT="<"%RUNNER_TEMP%\vspath.txt"
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
           set "LMX_PYTHON_PROBE=%RUNNER_TEMP%\probe.exe"
           cl /nologo /std:c11 /D_CRT_SECURE_NO_WARNINGS /Fe:"%LMX_PYTHON_PROBE%" tools\platforms\python-embed.c || exit /b 1
           python -B tools\platforms\check-installed-tools.py "%GITHUB_WORKSPACE%\LMX-Embedded"

@@ -41,7 +41,8 @@ jobs:
           sparse-checkout: |
             seed/linux
             tools/lmx_dev
-            tools/embedded/android
+            tools/embedded
+            tools/platforms
             html/c-api
             third_party/sljit
             docs/com.mtk.map
@@ -109,6 +110,11 @@ jobs:
           sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
           mkdir "$RUNNER_TEMP/unsigned"
           for flavor in full compact; do
+            unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" assets/adapters.zip > "$RUNNER_TEMP/$flavor-adapters.zip"
+            unzip -tqq "$RUNNER_TEMP/$flavor-adapters.zip"
+            for abi in x86_64 arm64-v8a; do
+              unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "lib/$abi/liblmx.so" | cmp - "app/src/compact/jniLibs/$abi/liblmx.so"
+            done
             cp "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "$RUNNER_TEMP/unsigned/$flavor.apk"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

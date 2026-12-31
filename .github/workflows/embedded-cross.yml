@@ -9,6 +9,10 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tools/embedded/rv64/abi.sh'
+      - 'tools/platforms/attach-abi.sh'
+      - 'lmx-dev/libraries/install/compact/**'
+      - '.github/workflows/embedded-cross.yml'
       - 'tools/embedded/*/build.sh'
       - 'tools/embedded/*/package.sh'
       - 'tools/embedded/*/cc.sh'
@@ -22,12 +26,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target == 'android' && '["android"]' || inputs.target == 'linux-riscv64-musl' && '["linux-riscv64-musl"]' || '["android","linux-riscv64-musl"]') }}
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[rv64-sdk]') && '["linux-riscv64-musl"]' || contains(github.event.head_commit.message, '[android-sdk]') && '["android"]' || inputs.target == 'android' && '["android"]' || inputs.target == 'linux-riscv64-musl' && '["linux-riscv64-musl"]' || '["android","linux-riscv64-musl"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      COMPACT_VERSION: 233-r5
-      NAME: LMX-Embedded-233-abi1-r5-${{ matrix.target }}
+      COMPACT_VERSION: 233-r6
+      NAME: LMX-Embedded-233-abi1-r6-${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -82,7 +86,7 @@ jobs:
               platform: "linux-riscv64-musl"
               entry: "LMX-Embedded/compact/lmx"
           EOF
-      - name: Verify the v2 catalogue in each packaged library and loader
+      - name: Verify the v2 catalogue in each packaged runtime
         run: |
           python3 - "$RUNNER_TEMP/LMX-Embedded" "${{ matrix.target }}" <<'PY'
           import sys
@@ -103,12 +107,12 @@ jobs:
                       lib = root / 'jniLibs' / abi / 'liblmx.so'
                       check(lib.read_bytes(), lib)
                       entry = f'lib/{abi}/liblmx.so'
-                      if entry not in package.namelist():  # legacy standalone loader
-                          entry = f'lib/{abi}/libmain.so'
+                      if package.read(entry) != lib.read_bytes():
+                          raise SystemExit(f'Inconsistent library in SDK and signed APK for {abi}')
                       check(package.read(entry), entry)
           else:
-              for path in ('liblmx.so', 'compact/lmx'):
-                  check((root / path).read_bytes(), path)
+              # The RV64 client loads this library through DT_NEEDED.
+              check((root / 'liblmx.so').read_bytes(), 'liblmx.so')
           PY
       - name: Verify package layout and produce one archive
         run: |

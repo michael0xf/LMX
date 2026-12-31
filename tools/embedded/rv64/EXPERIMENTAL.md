@@ -1,10 +1,31 @@
-# Experimental RISC-V 64 build
+# LMX Compact · ABI 1 · Linux RV64GC
 
-This SDK targets Linux RV64GC, LP64D and musl. Use a musl host application
-with `liblmx.so`. The standalone Compact program in `compact/lmx` is static.
-Both use the `linux-riscv64-musl` module catalogue target.
+Use this SDK on Linux with the LP64D ABI and musl. The language core,
+module loader and HTTPS client are in `liblmx.so`. Link a musl host to this
+library. The `check` and `compact/lmx` clients load the same library using
+paths relative to their executables. Keep the extracted directory intact.
 
-The build runs the C example, the SDK self-test and Compact under QEMU.
-The binding sources are included for porting. Their ABI declarations are
-checked during packaging. Other host runtimes and physical RISC-V hardware
-remain untested. The examples below are shared across platforms.
+```sh
+export LMX_APP_DIR="$HOME/.lmx"
+mkdir -p "$LMX_APP_DIR"
+./check
+./compact/lmx check
+./compact/lmx about
+./compact/lmx install list
+./compact/lmx --help
+```
+
+The catalogue target is `linux-riscv64-musl`. Module operations stay offline
+unless you specify `--online --yes`. Add and remove print a plan until you
+specify `--yes`.
+
+See `ABI.md` for the headers and language adapters. To test a C host, run
+
+```sh
+cc -std=c99 example.c -L. '-Wl,-rpath,$ORIGIN' -llmx -o example
+./example
+```
+
+The expected output is `count: 1`. The build runs the C examples, SDK
+self-test and console client under QEMU. Packaging checks the adapter
+declarations. Other host runtimes and physical hardware remain untested.

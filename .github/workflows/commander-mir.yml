@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tools/embedded/preview-abi.sh'
+      - 'tools/platforms/attach-abi.sh'
+      - 'lmx-dev/libraries/api/**'
+      - 'lmx-dev/libraries/install/build.sh'
+      - 'lmx-dev/libraries/install/compact/**'
+      - 'html/c-api/lmx.h'
       - 'tools/embedded/mir/**'
       - 'tools/embedded/commander_x11.py'
       - 'tools/embedded/check_runtime.py'
@@ -38,6 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           bash tools/embedded/mir/commander.sh "$RUNNER_TEMP/dist" "$MODE"
+          test -s "$RUNNER_TEMP/dist/LMX-MIR/abi/liblmx.so"
           python3 -B tools/embedded/check_runtime.py mir "$RUNNER_TEMP/dist/LMX-MIR"
           tar czf "$RUNNER_TEMP/LMX-MIR-$MODE.tar.gz" -C "$RUNNER_TEMP/dist" LMX-MIR
       - name: Drive the packaged SDL window on X11

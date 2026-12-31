@@ -10,11 +10,12 @@ bash tools/embedded/rv64/terminal.sh /tmp/rv-terminal
 ```
 
 - `/tmp/rv-sdk/LMX-Embedded` includes the shared musl library, C examples,
-  binding sources and static loader at `compact/lmx`. Build clients against
-  musl. The shared library requires that libc in the host process.
+  adapter sources and the `compact/lmx` client. Build clients against
+  musl. Both `compact/lmx` and `check` use the same Compact shared library.
 - `/tmp/rv-terminal/LMX` contains a standalone static Commander for a Linux
   terminal. Launch `./lmx_commander` there. Its first run under emulation can
-  take several minutes.
+  take several minutes. The `abi/` directory in both Terminal and Graphics
+  contains the Compact library and adapters. See `graphics.md` for the GUI.
 
 Both use RV64GC and LP64D. A private build tree selects the module target
 `linux-riscv64-musl` without touching shared platform headers in the checkout.

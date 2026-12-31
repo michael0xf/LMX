@@ -11,7 +11,7 @@ mkdir "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 app=docs/com.mtk.map/lmx_commander/native/android
-git archive HEAD LICENSE seed/linux tools/lmx_dev tools/embedded/android html/c-api third_party/sljit docs/com.mtk.map lmx-dev/libraries third_party/lmx_c99_compact | tar -x -C "$work"
+git archive HEAD LICENSE seed/linux tools/lmx_dev tools/embedded tools/platforms html/c-api third_party/sljit docs/com.mtk.map lmx-dev/libraries third_party/lmx_c99_compact | tar -x -C "$work"
 cd "$work"
 for abi in arm64-v8a x86_64; do
     mkdir "$work/$abi"

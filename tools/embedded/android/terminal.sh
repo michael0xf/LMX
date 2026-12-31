@@ -69,5 +69,11 @@ readelf -d "$exe" | awk '
     /[(]NEEDED[)]/ { print; if ($NF !~ /^\[lib(c|dl|m)\.so\]$/) exit 1 }'
 for file in lmx.sqlite lmx_commander.sqlite lmx_commander.lmx; do test -s "$out/$file"; done
 sh "$doc/http/network/kit/licenses.sh" "$out" linux
+cd "$root"
+install -m 755 tools/embedded/android/cc.sh "$work/sdk-cc"
+CC="$work/sdk-cc" sh lmx-dev/libraries/install/build.sh "$tool" "$work/sdk" compact-sdk
+bash tools/platforms/attach-abi.sh "$out" "$work/sdk/product"
+"$bin/llvm-strip" --strip-unneeded "$out/abi/liblmx.so"
+python3 -B tools/embedded/select-adapters.py "$out/abi" android
 cp "$root/tools/embedded/android/TERMINAL.md" "$out/README.md"
 echo "Experimental Android Terminal ($abi). Run on a device with LMX_APP_DIR set."

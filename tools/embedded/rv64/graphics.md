@@ -41,3 +41,9 @@ sound server. It navigates to a nested directory, creates a folder with
 F7 and exits with F10. The workflow also checks the
 ELF dependency graph before archiving. Physical hardware and native Wayland
 sessions have not been tested.
+
+## Embedding the language
+
+The independent `abi/` directory contains `liblmx.so`, ABI 1 headers,
+adapter sources and examples for a Linux RV64GC musl host. See `abi/ABI.md`.
+Commander itself does not require a separate installation of this library.

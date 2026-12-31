@@ -87,5 +87,8 @@ mkdir "$work/empty-root"
 "$QEMU_RV" -s 67108864 -L "$work/empty-root" "$work/test/$loader" \
     --library-path "$work/test" "$work/test/lmx-gui" --db-clients
 xvfb-run -a -s '-screen 0 1280x900x24' python3 -Bu "$here/../commander_x11.py" "$work/test/lmx" "$work/empty-root"
+# Verify the complete GUI closure before staging the independent ABI library.
+python3 -B "$here/../check_runtime.py" rv64 "$dest"
+source "$here/abi.sh" nested
 mkdir -p "$out"
 mv -T "$dest" "$out/LMX"

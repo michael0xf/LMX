@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tools/embedded/preview-abi.sh'
+      - 'tools/platforms/attach-abi.sh'
+      - 'lmx-dev/libraries/api/**'
+      - 'lmx-dev/libraries/install/build.sh'
+      - 'lmx-dev/libraries/install/compact/**'
+      - 'html/c-api/lmx.h'
       - ".github/workflows/commander-wasi.yml"
       - "dev/k3-work/astra-web/wasm/**"
       - "dev/k3-work/astra-web/x86/panels/**"
@@ -28,7 +34,7 @@ permissions:
 jobs:
   panels:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       PORT: dev/k3-work/astra-web/wasm
     steps:
@@ -45,11 +51,18 @@ jobs:
             docs/com.mtk.map/lmx_commander/native/gui/fallback_data.h
             docs/com.mtk.map/lmx_commander/native/gui/fallback_glyphs.h
             docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt
-            third_party/lmx_c99_compact/vendor/stb/stb_truetype.h
-            third_party/lmx_c99_compact/vendor/stb/LICENSE
-            third_party/lmx_c99_compact/vendor/utf8/utf8.h
-            third_party/lmx_c99_compact/vendor/utf8/LICENSE
             tools/embedded/check_runtime.py
+            tools/embedded/preview-abi.sh
+            tools/platforms/attach-abi.sh
+            tools/lmx_dev
+            html/c-api
+            lmx-dev/libraries/api
+            lmx-dev/libraries/install
+            lmx-dev/libraries/crypto
+            docs/com.mtk.map/http/network/kit
+            docs/com.mtk.map/lmx_commander/native/build_options.sh
+            third_party/sljit/LICENSE
+            third_party/lmx_c99_compact/vendor
             dev/k3-work/astra-web/wasm
             dev/k3-work/astra-web/x86/panels
             dev/k3-work/astra-web/x86/targets.lm2
@@ -77,6 +90,7 @@ jobs:
           sh "$PORT/build.sh" "$tool/lmx" "$DIST"
       - name: Check WASI, a real pseudo-terminal, standalone X11 and optional Tk
         run: |
+          test -s "$DIST/abi/liblmx.so"
           node "$PORT/check.mjs" "$DIST"
           python3 "$PORT/check-terminal.py" "$DIST"
           PYTHON=/missing timeout 60 xvfb-run -a sh "$PORT/check-window.sh" "$DIST"
@@ -86,4 +100,6 @@ jobs:
         with:
           name: LMX-Commander-WASI-Node
           path: ${{ runner.temp }}/LMX-Commander-WASI
+          # The explicit binding manifest includes JVM and .NET .gitignore files.
+          include-hidden-files: true
           if-no-files-found: error

@@ -23,5 +23,6 @@ cp "$here/TERMINAL.md" "$dest/README.md"
 mkdir "$work/test"
 cp "$dest"/{lmx_commander,lmx_commander.lmx,lmx.sqlite} "$work/test/"
 PYTHONPATH="$native/tests" python3 -Bu "$here/terminal_test.py" "$work/test"
+source "$here/abi.sh" nested
 mkdir -p "$out"
 mv -T "$dest" "$out/LMX"

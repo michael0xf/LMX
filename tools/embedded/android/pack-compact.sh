@@ -15,20 +15,12 @@ version=$(awk -F'"' '/^ *versionName / {print $2}' "$app/build.gradle")
 name=LMX-Compact-Terminal-$version-android-$arch
 out=$target/LMX
 mkdir -p "$out/licenses" "$target/dist"
-cp "$build/lmx" "$build/sdk/product"/{liblmx.so,lmx.h,lmx_module.h,lmx_loader.h,exports.txt,check.c} "$out/"
+cp "$build/lmx" "$out/"
+bash tools/platforms/attach-abi.sh "$out" "$build/sdk/product" flat
+python3 -B tools/embedded/select-adapters.py "$out" android
 # Keep the source example self-contained even though NT and Android share the client.
-api=lmx-dev/libraries/api
 cp lmx-dev/libraries/install/compact/client.c "$out/"
 sed 's|^#include ".*client.c"$|#include "client.c"|' tools/embedded/android/compact.c > "$out/compact.c"
-mkdir -p "$out/bindings" "$out/python/lmx"
-cp "$api"/python/lmx/*.py "$out/python/lmx/"
-cp "$api/bindings/files.txt" "$out/bindings/"
-while IFS= read -r file; do
-    case $file in ""|/*|*..*) exit 2 ;; esac
-    mkdir -p "$out/bindings/$(dirname "$file")"
-    cp "$api/bindings/$file" "$out/bindings/$file"
-done < "$api/bindings/files.txt"
-python3 -B "$out/bindings/check_abi.py"
 cc -std=c99 -Wall -Werror -fsyntax-only -I"$out" "$out/compact.c"
 cp tools/embedded/android/COMPACT.md "$out/README.md"
 cmp "$out/liblmx.so" "$app/src/compact/jniLibs/$abi/liblmx.so"

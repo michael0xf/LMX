@@ -33,7 +33,7 @@ for abi in arm64-v8a x86_64; do
     esac
     echo "Building Android Embedded ($abi)"
     CC="$work/android-cc" HOSTCC=gcc TARGET=linux ANDROID_REAL_CC="$bin/${triple}30-clang" \
-        sh "$install/build.sh" "$tool" "$work/$abi" sdk
+        sh "$install/build.sh" "$tool" "$work/$abi" compact-sdk
     sdk=$work/$abi/product
     lib=$out/jniLibs/$abi
     tests=$out/tests/$abi
@@ -53,26 +53,21 @@ for abi in arm64-v8a x86_64; do
     readelf -d "$tests/check" | grep -F '(NEEDED)' | grep -F '[liblmx.so]'
     nm -D -g --defined-only -P "$lib/liblmx.so" | awk '{print $1}' | sort | cmp "$sdk/exports.txt" -
 
-    # Build both clients against the actual target ABI. Only the standalone
-    # C client is distributed. The C++ example also needs the host's libc++.
-    "$bin/clang" --driver-mode=g++ --target="${triple}30" -std=c++11 -I"$sdk" \
-        "$sdk/bindings/cpp/check.cpp" -L"$lib" -llmx -o "$work/$abi/check-cpp"
     if [[ $abi == arm64-v8a ]]; then
-        cp -R "$sdk/bindings" "$sdk/lmx" "$out/"
-        cp "$sdk"/{check.c,lmx_loader.h,lmx.h,lmx_module.h,message.c,actors.c,example.c,example.py,table.c,exports.txt} "$out/"
-    else
-        diff -r "$sdk/bindings" "$out/bindings"
-        diff -r "$sdk/lmx" "$out/lmx"
-        for file in lmx_loader.h lmx.h lmx_module.h exports.txt; do
-            cmp "$sdk/$file" "$out/$file"
-        done
+        bash tools/platforms/attach-abi.sh "$out" "" flat
+        python3 -B tools/embedded/select-adapters.py "$out" android
     fi
+    for file in lmx_loader.h lmx.h lmx_module.h exports.txt; do
+        cmp "$sdk/$file" "$out/$file"
+    done
+    "$bin/clang" --driver-mode=g++ --target="${triple}30" -std=c++11 -I"$out" \
+        "$out/bindings/cpp/check.cpp" -L"$lib" -llmx -o "$work/$abi/check-cpp"
 done
 
 python3 -B "$out/bindings/check_abi.py"
 sh docs/com.mtk.map/http/network/kit/licenses.sh "$work" linux
 mkdir "$out/licenses"
-for name in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES cjson sqlite3; do
+for name in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
     cp "$work/licenses/$name.txt" "$out/licenses/"
 done
 cp "$here/README.md" "$out/"

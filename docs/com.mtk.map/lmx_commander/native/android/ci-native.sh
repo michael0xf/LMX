@@ -38,6 +38,14 @@ bash tools/embedded/android/pack-compact.sh "$abi" "$work/native/compact-$abi" "
 cd "$here/app/src"
 mkdir -p "$RUNNER_TEMP/native"
 cp --parents full/jniLibs/"$abi"/*.so compact/jniLibs/"$abi"/*.so "$RUNNER_TEMP/native/"
+cp "compact/jniLibs/$abi/liblmx.so" "$RUNNER_TEMP/native/full/jniLibs/$abi/"
 if [ "$abi" = arm64-v8a ]; then
+  # A nested source archive preserves .gitignore and language-specific filenames.
+  (cd "$RUNNER_TEMP/cli/LMX"; find bindings python licenses -type f | LC_ALL=C sort | zip -q -X -9 "$RUNNER_TEMP/adapters.zip" -@
+   zip -q -X -9 "$RUNNER_TEMP/adapters.zip" *.h *.c *.py ABI.md exports.txt)
+  for flavor in full compact; do
+    mkdir -p "$RUNNER_TEMP/native/$flavor/assets"
+    cp "$RUNNER_TEMP/adapters.zip" "$RUNNER_TEMP/native/$flavor/assets/"
+  done
   cp --parents full/assets/{lmx.lmx,GLYPHS-LICENSE.txt} compact/assets/{lmx*.h,exports.txt} "$RUNNER_TEMP/native/"
 fi

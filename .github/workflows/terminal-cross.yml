@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tools/embedded/rv64/abi.sh'
+      - 'tools/platforms/attach-abi.sh'
+      - 'lmx-dev/libraries/install/compact/**'
       - 'tools/embedded/*/terminal*'
       - '.github/workflows/terminal-cross.yml'
 permissions:
@@ -17,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      VERSION: ${{ startsWith(matrix.target, 'android-') && '233-r18' || '233-r17' }}
-      NAME: LMX-Terminal-${{ startsWith(matrix.target, 'android-') && '233-r18' || '233-r17' }}-${{ matrix.target }}
+      VERSION: 233-r18
+      NAME: LMX-Terminal-233-r18-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -33,6 +36,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu
             bash tools/embedded/rv64/terminal.sh "$out"
+            test -s "$out/LMX/abi/liblmx.so"
           else
             export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
             if [[ ! -d "$ANDROID_NDK" ]]; then
@@ -43,7 +47,7 @@ jobs:
             bash tools/embedded/android/terminal.sh "$abi" "$RUNNER_TEMP/android-terminal"
             cd "$RUNNER_TEMP/android-terminal"
             mkdir -p "$out/LMX"
-            cp -R licenses README.md lmx_commander lmx_commander.lmx lmx_commander.sqlite lmx.sqlite "$out/LMX/"
+            cp -R abi licenses README.md lmx_commander lmx_commander.lmx lmx_commander.sqlite lmx.sqlite "$out/LMX/"
           fi
           cd "$out"
           test -x LMX/lmx_commander

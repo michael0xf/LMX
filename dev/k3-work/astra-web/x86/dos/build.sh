@@ -13,7 +13,9 @@ trap 'exit 1' INT TERM HUP
 compile() {
     "$cc" -march=i386 -std=gnu99 -Os -Werror -I"$here/threads" -I"$here" -I"$here/device" "$@"
 }
-compile -include "$here/platform.h" -fsanitize-coverage=trace-pc -c "$product/lmx.c" -o "$work/lmx.o"
+set --
+if [ "${LMX_DOS_TOOL:-0}" = 1 ]; then set -- -include "$here/toolio.h"; fi
+compile -include "$here/platform.h" "$@" -fsanitize-coverage=trace-pc -c "$product/lmx.c" -o "$work/lmx.o"
 compile -Wall -Wextra -c "$here/threads/threads.c" -o "$work/threads.o"
 link() {
     name=$1

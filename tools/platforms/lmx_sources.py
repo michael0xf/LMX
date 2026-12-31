@@ -4,6 +4,7 @@ from io import BytesIO
 from pathlib import Path
 import re
 import subprocess
+import runpy
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +42,39 @@ def source_files(*, full, dos=False, recipe=None):
     def index(entries):
         return ("SHA256\tfile\tsource\r\n" + "\r\n".join(entries) + "\r\n").encode()
 
+    def include(original, dest):
+        if dest in files:
+            raise ValueError("Duplicate source " + dest)
+        data = files[dest] = (ROOT / original).read_bytes()
+        rows.append(f"{sha256(data).hexdigest()}\t{dest}\t{original}")
+
+    # Keep the verified bootstrap tree distinct from the working kernel.
+    # On plain FAT both the folder names and the component order matter.
+    include(KERNEL + "/recipe.lm2", "SRC/native.lm2")
+    rows.append(f"{sha256(files['SRC/tool.lm2']).hexdigest()}\tSRC/tool.lm2\t{KERNEL}/tool-program.lm2")
+    prefix = "SRC/verified/"
+    recipe_path = "src/tool/recipe.lm2"
+    original = (ROOT / recipe_path).read_text()
+    dirs = re.search(r"^    components: (.+)$", original, re.M).group(1).split()
+    aliases = {name: f"part{i:04d}" for i, name in enumerate(dirs)}
+    verified = list(tracked("src/kernel"))
+    if set(path.parent.name for _, path in verified) != set(dirs):
+        raise ValueError("Bootstrap recipe and kernel folders differ")
+    for i, (name, path) in enumerate(verified):
+        if path.suffix not in (".lm2", ".lm3", ".lmx") or len(Path(name).parts) != 4:
+            raise ValueError("Review verified kernel component " + name)
+        group = path.parent.name
+        leaf = (aliases[group] + f"/s{i:07d}{path.suffix}" if dos
+                else group + "/" + path.name)
+        include(name, prefix + "kernel/" + leaf)
+    include("src/tool/tool-program.lm2", prefix + "tool/" + ("tool.lm2" if dos else "tool-program.lm2"))
+    if dos:
+        include(recipe_path, prefix + "tool/origin.lm2")
+        files[prefix + "tool/recipe.lm2"] = re.sub(
+            r"^    components: .+$", "    components: " + " ".join(aliases.values()),
+            original, flags=re.M).encode()
+    else:
+        include(recipe_path, prefix + "tool/recipe.lm2")
     files["SRC/FILES.TSV"] = index(rows)
     if full:
         rows = []
@@ -73,13 +107,21 @@ def developer_sources():
                       ".sh .cmd .bat .py .md .txt .pub .exports .map .tsv .sql "
                       ".pas .f90 .js .ts .java .kt .rs .go .php .rb .lua .cs .vb "
                       ".csproj .vbproj .ps1 .jl .zig .asm .s .mk .cmake").split())
+    # Use the same bootstrap input list as the other platforms. Include
+    # wrappers, ports and x86 build recipes in addition to the common set.
+    kit = runpy.run_path(str(ROOT / "tools/platforms/source-kit.py"))
+    roots = [*roots, *kit["KERNEL"], *kit["FULL"], *kit["MODULES"]]
+    extensions.update(kit["TEXT"])
     data = BytesIO()
     with ZipFile(data, "w") as archive:
         for name, path in tracked(*roots):
             if (path.suffix.lower() not in extensions
                     and path.name not in ("LICENSE", "Makefile", "CMakeLists.txt")):
                 continue
-            if "android" in name.split("/") or re.search(r"/(?:build|__pycache__|node_modules)/", name):
+            if any(p.startswith(".") or p in {"build", "__pycache__", "node_modules", "assets", "jniLibs", "android"}
+                   for p in Path(name).parts):
+                continue
+            if path.stat().st_size == 0:
                 continue
             info = ZipInfo(name)
             info.external_attr = (0o100755 if path.suffix == ".sh" else 0o100644) << 16

@@ -12,6 +12,40 @@ def batch(lines):
     return ("\r\n".join(lines) + "\r\n").encode("ascii")
 
 
+def rebuild(dos):
+    # Run in the extracted LMX directory. Never compile the canned C unit or
+    # overwrite an earlier product if translation failed.
+    common = ["@echo off", "if exist OUT\\NUL goto busy", "md OUT",
+              "if errorlevel 1 goto fail",
+              r"TOOL\LMX SRC\recipe.lm2 SRC SRC\tool.lm2 OUT",
+              "if errorlevel 1 goto fail", r"if not exist OUT\lmx.c goto fail",
+              r"if not exist OUT\lmx.lmx goto fail"]
+    if dos:
+        return batch(["@echo off", "set LFN=n", "if exist OUT\\T.O goto link",
+                      "if exist OUT\\READY goto threads"] + common[1:] + [
+            r"echo translated >OUT\READY", "goto reboot", ":threads",
+            r"gcc -march=i386 -O0 -Itool -c tool\threads.c -o OUT\T.TMP",
+            "if errorlevel 1 goto fail", r"ren OUT\T.TMP T.O", "if errorlevel 1 goto fail",
+            "goto reboot", ":link", r"if exist OUT\LMX.EXE goto busy",
+            "cd OUT", r"gcc -I..\TOOL -march=i386 -O0 -std=gnu99 -fsanitize-coverage=trace-pc -include platform.h lmx.c t.o -s -o lmx.exe -lemu",
+            "if errorlevel 1 goto linkfail", "cd ..",
+            r"echo Reboot and run OUT\LMX with CWSDPMI.", "goto end",
+            ":linkfail", "cd ..", "goto fail", ":reboot",
+            "echo Reboot and run REBUILD again in this folder.", "goto end",
+            ":busy", "echo Use a fresh OUT folder.", "goto end",
+            ":fail", "echo Rebuild failed", ":end"])
+    return batch(common + [
+        "cd OUT", r"gcc -O2 -static-libgcc -o adapt.exe ..\TOOL\adapt.c",
+        "if errorlevel 1 goto localfail", "adapt.exe", "if errorlevel 1 goto localfail",
+        r"gcc -std=c99 -march=i686 -O0 -static-libgcc -include abi.h -include files.h "
+        r"-D_WIN32_WINNT=0x0400 -DWINVER=0x0400 -I..\TOOL -Wl,--major-os-version,4,"
+        "--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0 "
+        "-Wl,--stack,8388608 -s -o lmx.exe nt.c -mconsole",
+        "if errorlevel 1 goto localfail", "cd ..", r"echo Built OUT\LMX.EXE", "goto end",
+        ":localfail", "cd ..", "goto fail", ":busy", "echo Use a fresh OUT folder.",
+        ":fail", "echo Rebuild failed", "exit /b 1", ":end"])
+
+
 def native_files(folder, dos):
     product = folder / "product"
     build = folder / ("dos/tool" if dos else "nt")
@@ -21,6 +55,7 @@ def native_files(folder, dos):
     files = {"TOOL/LMX.LMX": graph, "TOOL/LMX.EXE": (build / "lmx.exe").read_bytes(),
              "TOOL/abi.h": (HERE / "abi.h").read_bytes()}
     if dos:
+        files["REBUILD.BAT"] = rebuild(True)
         from dos.full.standalone import distribution, standalone
         stub, _ = distribution(folder)
         with TemporaryDirectory() as temp:
@@ -32,6 +67,8 @@ def native_files(folder, dos):
         files["TOOL/lmx.c"] = (product / "lmx.c").read_bytes()
         files["TOOL/platform.h"] = (src / "platform.h").read_bytes().replace(
             b'#include "../abi.h"', b'#include "abi.h"')
+        files["TOOL/platform.h"] += b'\n#include "toolio.h"\n'
+        files["TOOL/toolio.h"] = (src / "toolio.h").read_bytes()
         for name in ["threads.c", "sched.h", "pthread.h"]:
             files["TOOL/"+name] = (src / "threads" / name).read_bytes()
         files["TOOL/sys/mman.h"] = (src / "sys/mman.h").read_bytes()
@@ -46,6 +83,8 @@ def native_files(folder, dos):
             "echo Reboot before starting LOCAL with a DPMI provider.",
             "goto end", ":fail", "echo Compilation failed", ":end"])
     else:
+        files["REBUILD.CMD"] = rebuild(False)
+        files["TOOL/adapt.c"] = (HERE / "nt/adapt.c").read_bytes()
         from nt.adapt import adapt
         files["TOOL/lmx.c"] = adapt((product / "lmx.c").read_text()).encode()
         files["TOOL/files.h"] = (HERE / "nt/files.h").read_bytes()
@@ -84,21 +123,31 @@ def include_kit(files, compact, *, dos=False):
 
 def guide(full, dos):
     lines = ["", "SRC contains the LMX kernel sources, recipe and Tool program.",
+             "SRC/verified holds the verified src/kernel and src/tool tree.",
+             "SRC/native.lm2 is the original development recipe for reference.",
              "SRC/FILES.TSV maps the shipped names to the original source files.",
              "Install a C compiler and a Python runtime separately when needed."]
     if full:
         lines += ["", "TOOL/LMX.EXE is the native LMX translator. Keep its own LMX.LMX",
-                  "beside it. To translate the kernel, create a new directory OUT",
+                  "beside it. Install GCC separately, then run REBUILD from this",
+                  "directory. This translates SRC and compiles OUT/lmx.c with",
+                  "the platform adapter to produce OUT/LMX.EXE and OUT/LMX.LMX.",
+                  "Use a fresh directory. To translate only, create directory OUT",
                   "under LMX and run this command from the LMX directory.",
                   "", r"  TOOL\LMX SRC\recipe.lm2 SRC SRC\tool.lm2 OUT", "",
                   "To compile the supplied C translation separately, put GCC on PATH,",
                   "change to TOOL and run BUILD. The output is LOCAL.EXE and LOCAL.LMX.",
                   "MODULES contains LMX library sources. SOURCE.ZIP preserves original",
                   "paths, project sources and host build scripts for extraction on the",
-                  "development computer. External build dependencies are separate."]
+                  "development computer. In a fresh WSL directory, extract SOURCE.ZIP,",
+                  "run ulimit -s 65536 and CC=gcc sh tools/build_from_seed.sh.",
+                  "External build dependencies are separate."]
         if dos:
             lines += ["Use COMPACT/LMX.EXE for the loader and ABI/ for its SDK.",
-                      "Use DJGPP 9.3 for BUILD and provide CWSDPMI for LOCAL.EXE."]
+                      "Use DJGPP 9.3, DJGPP and PATH set, a writable TEMP and CWSDPMI.",
+                      "The native Tool writes LMX.BLD instead of LMX.BUILD on FAT.",
+                      "REBUILD needs three passes. Reboot when prompted and restore",
+                      "DJGPP and PATH after every reboot. Use the same working folder."]
         else:
             lines += ["Use abi/lmx.exe for the loader and abi/lmx.dll for embedding.",
                       "See abi/README.TXT. BUILD was prepared for MinGW GCC 4.7.2."]

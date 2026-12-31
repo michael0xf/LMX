@@ -17,6 +17,6 @@ ulimit -s 65536
 "$tool" "$out/recipe.lm2" "$src" "$src/tool-program.lm2" "$out/product"
 case "$1" in
     nt) sh "$here/nt/build.sh" "$out/product/lmx.c" "$out/nt" ;;
-    dos) sh "$here/dos/build.sh" "$out/product" "$out/dos" ;;
+    dos) LMX_DOS_TOOL=1 sh "$here/dos/build.sh" "$out/product" "$out/dos" ;;
     *) exit 2 ;;
 esac

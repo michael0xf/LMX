@@ -37,9 +37,9 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r17 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
         - [233-r17 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
         - [233-r18 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-freedos-x86.zip)
-        - [233-r17 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · SDL3 under QEMU
+        - [233-r17 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · includes musl and SDL3
         - [233-r18 · Windows NT 4.0 x86 · graphics GDI · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-windows-nt4-x86.zip)
-        - [233-r17 · MIR · c2m · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · Commander with native libraries
+        - [233-r17 · MIR · c2m · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · bundled musl and libraries
         - [233-r17 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
     - <a id="full-terminal"></a>**Terminal builds**
         - [233-r17 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-x86_64.zip)
@@ -51,7 +51,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r18 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-freedos-x86.zip)
         - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
         - [233-r18 · Windows NT 4.0 x86 · terminal Win32 Console · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-windows-nt4-x86.zip)
-        - [233-r17 · MIR · c2m · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · Commander with native libraries
+        - [233-r17 · MIR · c2m · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · bundled musl and libraries
         - [233-r17 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact and Embedded](read.html?doc=language&lang=en#compact)
 13. **Commander features**

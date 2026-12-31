@@ -37,9 +37,9 @@
         - [233-r17 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
         - [233-r17 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
         - [233-r18 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-freedos-x86.zip)
-        - [233-r17 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · SDL3 в QEMU
+        - [233-r17 · Linux RISC-V 64 musl · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-linux-riscv64-musl-graphics.zip) · musl и SDL3 в архиве
         - [233-r18 · Windows NT 4.0 x86 · графика GDI · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-windows-nt4-x86.zip)
-        - [233-r17 · MIR · c2m · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · Commander с нативными библиотеками
+        - [233-r17 · MIR · c2m · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-graphics.zip) · musl и библиотеки в архиве
         - [233-r17 · WASM · WASI · Node.js · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · панели Commander · общий ZIP
     - <a id="full-terminal"></a>**Терминальные сборки**
         - [233-r17 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-x86_64.zip)
@@ -51,7 +51,7 @@
         - [233-r18 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-freedos-x86.zip)
         - [233-r17 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
         - [233-r18 · Windows NT 4.0 x86 · терминал Win32 Console · SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-windows-nt4-x86.zip)
-        - [233-r17 · MIR · c2m · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · Commander с нативными библиотеками
+        - [233-r17 · MIR · c2m · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-mir-linux-x86_64-terminal.zip) · musl и библиотеки в архиве
         - [233-r17 · WASM · WASI · Node.js · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r17-wasm-wasi-node.zip) · панели Commander · общий ZIP
 12. <a id="compact"></a>[Скачать LMX Compact и Embedded](read.html?doc=language&lang=ru#compact)
 13. **Возможности Commander**

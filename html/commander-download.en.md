@@ -30,11 +30,13 @@ Both terminals run without audio playback or external database clients. Keep all
 
 **Experimental builds for 233-r17**
 
-- **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Install SDL3, Fontconfig, FreeType, HarfBuzz and a monospaced font. See `README.md` for the Alpine Linux package list. The X11 window was tested under QEMU.
-- **MIR · c2m · Linux x86-64 with glibc.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include c2m. The window requires X11 or XWayland.
-- **WASM · WASI · Node.js.** Both links download one ZIP with Commander panels, file viewing and copying. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. The window also requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
+- **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Use an X11 or XWayland session. The ZIP includes the musl loader, SDL3, Fontconfig, FreeType and HarfBuzz. Commander uses its embedded DejaVu Sans Mono if the desktop has no monospaced font. The X11 window was tested under QEMU.
+- **MIR · c2m · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, c2m and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
+- **WASM · WASI · Node.js.** Both links download one ZIP with Commander panels, file viewing and copying. In the folder containing `commander.mjs`, run `node commander.mjs` for the terminal or `node commander.mjs --gui` for a window. On Linux with a 24-bit X11 or XWayland display, Node.js is enough. The ZIP includes the X11 client. The WASM module contains the font and renders text. The optional `LMX_WASI_WINDOW=tk` mode requires Python 3 with Tk. Tested with Node.js 24 on Linux x86-64.
 
-The RISC-V graphical build and both MIR builds omit audio playback and external database clients.
+The RISC-V graphical build and both MIR builds include SQLite and clients for MySQL, PostgreSQL and MongoDB. Add `--db-clients` to the launch command to check all three clients without a server. Audio playback in a window requires a sound server or a configured ALSA device.
+
+The MIR and RISC-V window builds use the `alsa/` directory next to the program. They read user settings from `~/.asoundrc` and `$XDG_CONFIG_HOME/alsa/asoundrc`. You can override the defaults with `ALSA_CONFIG_DIR` or `ALSA_CONFIG_PATH`. System plugins built for glibc may be incompatible with musl.
 
 <a id="nt4"></a>
 **Windows NT 4.0 SP6a x86** requires an i686 CPU (Pentium Pro or later). Choose GDI for a window or Win32 Console for a terminal. Keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Run `lmx.exe`. Allow 256 MiB in a VM. Use GDI for the image editor. Both editions omit sound and external database clients.

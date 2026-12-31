@@ -26,8 +26,8 @@ words = {
     'ndk': ('без запуска на устройстве', 'no device test'),
     'qemu': ('в QEMU', 'under QEMU'),
     # Preview ZIPs are standalone downloads, outside the module loader catalogue.
-    'rv64-graphics': ('SDL3 в QEMU', 'SDL3 under QEMU'),
-    'commander-mir': ('Commander с нативными библиотеками', 'Commander with native libraries'),
+    'rv64-graphics': ('musl и SDL3 в архиве', 'includes musl and SDL3'),
+    'commander-mir': ('musl и библиотеки в архиве', 'bundled musl and libraries'),
     'commander-wasi': ('панели Commander · общий ZIP', 'Commander panels · shared ZIP'),
 }
 

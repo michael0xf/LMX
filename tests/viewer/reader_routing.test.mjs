@@ -114,9 +114,11 @@ test("both editions render a stable project list and the language page links bac
   for (const lang of ["ru", "en"]) {
     const index = render("index", lang);
     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
-    // The full builds and Commander features each have their own nested list.
-    const sections = index.split('id="md-project-documents"')[1].split("</ol>")[0]
-      .replace(/<ul>[\s\S]*?<\/ul>/g, "");
+    // Discard nested lists from the inside out. The download modes now
+    // contain separate lists of graphical builds and terminal builds.
+    let sections = index.split('id="md-project-documents"')[1].split("</ol>")[0];
+    const innerList = /<ul>(?:(?!<\/?ul>)[\s\S])*<\/ul>/g;
+    while (sections.match(innerList)) sections = sections.replace(innerList, "");
     const items = sections.match(/<li>[\s\S]*?<\/li>/g);
     assert.equal(items.length, 16);
     assert.deepEqual(links(items.slice(-3).join("")).map(route), [
@@ -136,8 +138,8 @@ test("both editions render a stable project list and the language page links bac
     const tty = lang === "ru" ? "терминал" : "terminal";
     assert.deepEqual(previews, [
       ["linux-riscv64-musl-graphics", gui],
-      ["mir-linux-x86_64-graphics", gui], ["mir-linux-x86_64-terminal", tty],
-      ["wasm-wasi-node", gui], ["wasm-wasi-node", tty]
+      ["mir-linux-x86_64-graphics", gui], ["wasm-wasi-node", gui],
+      ["mir-linux-x86_64-terminal", tty], ["wasm-wasi-node", tty]
     ]);
     const programs = new Set();
     const list = index.split(compactLink)[1].split("<ul>")[1].split("</ul>")[0];

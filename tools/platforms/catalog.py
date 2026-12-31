@@ -79,8 +79,7 @@ def validate():
                 files.add(client)
             if 'standalone' in t:
                 loader = t['standalone'][view]
-                legacy = file.endswith('233-r18-freedos-x86.zip')
-                check(loader == file.replace('LMX-', 'LMX-Compact-' if legacy else 'LMX-Loader-', 1), loader)
+                check(loader == file.replace('LMX-', 'LMX-Loader-', 1), loader)
                 files.add(loader)
     return files
 
@@ -110,7 +109,8 @@ def rows(lang, compact, fallback=False, *, interface=None):
                     continue
                 if 'clients' in t:
                     file = t['clients'][view]
-                    notes.append('lmx.dll · ABI 1' if 'nt4' in t else 'ABI 1')
+                    library = {'windows-i686': 'lmx.dll', 'freedos-i386': 'LIBLMX.A'}.get(t['loader'][0])
+                    notes.append(library + ' · ABI 1' if library else 'ABI 1')
                 elif 'sdk' in t:
                     if file == 'pending':
                         notes.append('Commander в подготовке' if ru else 'Commander in preparation')
@@ -150,12 +150,14 @@ def languages(lang):
     seen = set()
     for t in targets:
         if 'clients' in t:
+            def native(names):
+                return ', '.join(t.get('python', name) if name == 'Python' else name for name in names)
             if 'nt4' in t:
                 check(set(t['nt4']) <= set(t['tested']), t)
-                yield '- **' + t['name'] + ' · NT 4.0 SP6a** · ' + ', '.join(t['nt4'])
+                yield '- **' + t['name'] + ' · NT 4.0 SP6a** · ' + native(t['nt4'])
                 yield '- **Windows 11 · WOW64 (x86)** · ' + ', '.join(t['tested'])
             else:
-                yield '- **' + t['name'] + '** · ' + ', '.join(t['tested'])
+                yield '- **' + t['name'] + '** · ' + native(t['tested'])
             continue
         if 'sdk' not in t or t['sdk'] in seen:
             continue
@@ -211,8 +213,8 @@ def render(path, text):
         return text[:block.start()] + '\n'.join(full) + text[block.end():]
     info = '[Адаптеры и результаты проверок](#embedded)' if ru else '[Adapters and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
-    intro = ('Compact содержит библиотеку LMX с ABI 1, заголовки, исходники адаптеров и загрузчик модулей. На Windows NT x86 в обоих ZIP одна и та же lmx.dll. Выберите интерфейс загрузчика. На остальных платформах ссылки на Embedded ведут к общему комплекту для обоих интерфейсов.'
-             if ru else 'Compact includes the LMX ABI 1 library, headers, adapter sources and module loader. Both Windows NT x86 ZIPs contain the same lmx.dll. Pick the loader interface. On other platforms the Embedded links point to a shared kit for both interfaces.')
+    intro = ('Compact содержит библиотеку LMX с ABI 1, заголовки, исходники адаптеров и загрузчик модулей. В обоих вариантах Windows NT x86 используется одна и та же `lmx.dll`, в обоих вариантах FreeDOS — одна и та же `LIBLMX.A`. Выберите интерфейс загрузчика. На остальных платформах ссылки на Embedded ведут к общему комплекту для обоих интерфейсов.'
+             if ru else 'Compact includes the LMX ABI 1 library, headers, adapter sources and module loader. Both Windows NT x86 ZIPs share `lmx.dll`. Both FreeDOS ZIPs share `LIBLMX.A`. Pick the loader interface. On other platforms the Embedded links point to a shared kit for both interfaces.')
     compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#commander)',
                '', intro, ''] + list(download_list(lang,True))
     for t in targets:

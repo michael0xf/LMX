@@ -51,7 +51,11 @@ Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
+For NT 4.0 use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
+
 <a id="freedos"></a>
+For embedding on FreeDOS see `ABI/README.TXT`. All four ZIPs include `ABI/LIBLMX.A`, C and C++ bindings and an embedded MicroPython example.
+
 On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
 
 For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA 800×600). The terminal build uses 80×25 text mode. Mouse support requires a DOS driver. Both builds support SQLite. Neither includes clients for PostgreSQL, MySQL or MongoDB.

@@ -7,8 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- Windows NT x86, Full and Compact for GDI and Win32 Console — [233-r21 checksums](downloads/233-r21/SHA256SUMS).
-- FreeDOS, Full and standalone loader graphical and terminal ZIPs — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
+- Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r22 checksums](downloads/233-r22/SHA256SUMS).
 - [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
 - [Compact for embedding in LMX Embedded archives](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
 
@@ -82,7 +81,11 @@ To install Python, repeat the command with `--yes` at the end. On macOS, replace
 
 For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
 
-**FreeDOS x86.** Run `LMX check` in the standalone loader to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
+**FreeDOS x86.** Run `LMX check` in the Compact loader to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
+
+To compile the kernel in the guest, [prepare the compiler in WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). The `nt` profile uses MinGW GCC 4.7.2 and `dos` uses DJGPP GCC 9.3.0. The script verifies vendor archive SHA-256 hashes. Keep the resulting files in a private VM.
+
+For NT 4.0 use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 
 <a id="compiler"></a>
 ## Installing GCC on Linux x86-64

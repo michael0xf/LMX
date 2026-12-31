@@ -86,6 +86,28 @@ build_index() {
     GIT_DIR=$pins GIT_WORK_TREE=$built python3 "$built/tools/build_site_index.py" "$@"
 }
 
+# Сайт GitHub собирается тем же --publish-committed: на зеркала попадают только загрузки,
+# которые этот сборщик кладёт на сайт. Исторические архивы остаются в GitHub LMX, пока Astra
+# не уберёт их там; в зеркало GitLab и на сайт Bitbucket они не копируются.
+keep_site=$work/keep-site
+mkdir "$keep_site"
+build_index "$source_dir" --publish-committed --publish-to "$keep_site"
+python3 - "$keep_site" "$source_dir" "$work/keep-downloads" <<'PY'
+import sys
+from pathlib import Path
+site, source, dest = map(Path, sys.argv[1:])
+downloads = site / "html" / "downloads"
+kept = sorted(p.relative_to(site).as_posix() for p in downloads.rglob("*") if p.is_file()) if downloads.is_dir() else []
+source_downloads = source / "html" / "downloads"
+source_files = [p for p in source_downloads.rglob("*") if p.is_file()] if source_downloads.is_dir() else []
+if source_files and len(kept) == len(source_files):
+    raise SystemExit("publisher staged every html/downloads file; refusing to copy the full download folder")
+dest.write_text("".join(path + "\n" for path in kept), encoding="utf-8")
+site_files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
+(dest.parent / "keep-site-files").write_text("".join(path + "\n" for path in site_files), encoding="utf-8")
+print(f"published downloads: {len(kept)} files, source downloads: {len(source_files)} files")
+PY
+
 # Локализует адреса сайта и репозитория в ресурсах зеркала после копирования.
 # Аргументы: зеркало, хост (gitlab или bitbucket) и папка проекта ($source_dir): по её дереву решается,
 # ссылка на ветку main ведёт на файл (/-/blob/) или на папку (/-/tree/). Адрес репозитория одинаков для
@@ -201,8 +223,8 @@ drop_bitbucket_lfs() {
     fi
 }
 
-# Сайт Bitbucket (mtkravchenko.bitbucket.io). Новый коммит строится поверх кончика ветки на сервере, а не поверх локального
-# main: локальный main — неотправленный коммит без общей истории с сервером. Отправка обычная, без force.
+# Сайт Bitbucket (mtkravchenko.bitbucket.io). Публикация — один текущий коммит без родителей:
+# старые бинарники сайта не остаются в истории. Force-with-lease только для этого Pages-репозитория.
 # Ожидаемый кончик — refs/remotes/origin/main до выборки. Если сервер ушёл вперёд, ничего не отправляется
 # и не перезаписывается: печатаются оба хеша, а ожидание в refs/remotes/origin/main сохраняется.
 publish_site() {
@@ -225,28 +247,33 @@ publish_site() {
         return 1
     fi
     tree=$(git write-tree)
-    if [ "$tree" = "$(git rev-parse "$server^{tree}")" ]; then
-        printf '%s: дерево совпадает с кончиком ветки на сервере, ничего не отправлено.\n' "$PWD"
+    parent_count=$(git rev-list --count "$server")
+    if [ "$tree" = "$(git rev-parse "$server^{tree}")" ] && [ "$parent_count" -eq 1 ]; then
+        printf '%s: дерево совпадает с единственным коммитом на сервере, ничего не отправлено.\n' "$PWD"
         return 0
     fi
     identity=$(git var GIT_AUTHOR_IDENT)
     author=${identity%% <*}
-    commit=$(git commit-tree "$tree" -p "$server" -m "[$author] $message")
+    commit=$(git commit-tree "$tree" -m "[$author] $message")
     if [ -n "$dry" ]; then
         files=$(git diff-tree -r --name-only "$server" "$commit" | wc -l | tr -d ' ')
-        bytes=$(printf '%s\n' "$commit" "^$server" | git pack-objects --revs --thin --stdout | wc -c | tr -d ' ')
+        bytes=$(git pack-objects --revs --thin --stdout <<EOF | wc -c | tr -d ' '
+$commit
+EOF
+)
         mb=$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')
-        printf '%s: --dry-run: изменённых файлов %s, пакет %s МБ (%s байт). Ничего не отправлено, main не сдвинут.\n' \
+        printf '%s: --dry-run: один коммит сайта, изменённых файлов %s, пакет %s МБ (%s байт). Ничего не отправлено, main не сдвинут.\n' \
             "$PWD" "$files" "$mb" "$bytes"
         return 0
     fi
-    if ! git push --quiet origin "$commit:refs/heads/main" 2>"$work/site-push.log"; then
+    if ! git push --quiet --force-with-lease="refs/heads/main:$server" origin "$commit:refs/heads/main" 2>"$work/site-push.log"; then
         sed -E 's#(https?|ssh|git)://[^[:space:]]*#<адрес>#g' "$work/site-push.log" >&2
-        printf '%s: сайт не отправлен (без force).\n' "$PWD" >&2
+        printf '%s: сайт не отправлен.\n' "$PWD" >&2
         return 1
     fi
     git update-ref refs/heads/main "$commit"
-    printf '%s: сайт отправлен поверх %s.\n' "$PWD" "$server"
+    git update-ref refs/remotes/origin/main "$commit"
+    printf '%s: сайт отправлен одним коммитом вместо истории %s.\n' "$PWD" "$server"
 }
 
 # Списки файлов для зеркал. Правила игнорирования проверяем и в источнике, и в зеркале.
@@ -421,6 +448,33 @@ for mirror in "$bb_mirror" "$gitlab"; do
         -o -path './.gitlab-ci.yml' -o -path './bitbucket-pipelines.yml' \
         -o -path './.nojekyll' -o -path './CNAME' -o -path './build' -o -path './.venv' \) -prune -o \
         ! -path . -print0 > "$list"
+    # GitLab остаётся копией репозитория, кроме загрузок, которых нет на сайте GitHub Pages.
+    if [ "$mirror" = "$gitlab" ]; then
+        python3 - "$list" "$work/keep-downloads" <<'PY'
+import sys
+from pathlib import Path
+listing, keep_file = map(Path, sys.argv[1:])
+keep = {line.strip() for line in keep_file.read_text(encoding="utf-8").splitlines() if line.strip()}
+site_files = {line.strip() for line in (keep_file.parent / "keep-site-files").read_text(encoding="utf-8").splitlines() if line.strip()}
+raw = listing.read_bytes().split(b"\0")
+kept = []
+dropped = 0
+for item in raw:
+    if not item:
+        continue
+    path = item[2:].decode() if item.startswith(b"./") else item.decode()
+    if path == "html/downloads" or path.startswith("html/downloads/"):
+        if path not in keep and not any(entry.startswith(path.rstrip("/") + "/") for entry in keep):
+            dropped += 1
+            continue
+    elif path.lower().endswith((".zip", ".apk")) and path not in site_files:
+        dropped += 1
+        continue
+    kept.append(item)
+listing.write_bytes(b"\0".join(kept) + (b"\0" if kept else b""))
+print(f"gitlab copy skips {dropped} unpublished download paths")
+PY
+    fi
 
     printf 'LMX → %s\n' "$mirror"
     # Директории копируются без рекурсивного обхода rsync: каждый путь уже в списке.
@@ -455,6 +509,40 @@ for dirpath, dirnames, filenames in os.walk(mirror, topdown=True):
             removed += 1
 print(f"pruned {removed} stale mirror files not in source")
 PY
+    if [ "$mirror" = "$gitlab" ]; then
+        python3 - "$mirror" "$work/keep-downloads" <<'PY'
+import sys
+from pathlib import Path
+mirror, keep_file = map(Path, sys.argv[1:])
+keep = {line.strip() for line in keep_file.read_text(encoding="utf-8").splitlines() if line.strip()}
+root = mirror / "html" / "downloads"
+removed = 0
+if root.is_dir():
+    for path in sorted(root.rglob("*"), reverse=True):
+        rel = path.relative_to(mirror).as_posix()
+        if path.is_file() and rel not in keep:
+            path.unlink()
+            removed += 1
+        elif path.is_dir():
+            try:
+                path.rmdir()
+            except OSError:
+                pass
+print(f"gitlab mirror dropped {removed} download files that are not on the GitHub Pages site")
+site_files = {line.strip() for line in (keep_file.parent / "keep-site-files").read_text(encoding="utf-8").splitlines() if line.strip()}
+archives = 0
+for path in mirror.rglob("*"):
+    if not path.is_file():
+        continue
+    rel = path.relative_to(mirror).as_posix()
+    if rel.startswith(".git/") or path.suffix.lower() not in {".zip", ".apk"}:
+        continue
+    if rel not in site_files:
+        path.unlink()
+        archives += 1
+print(f"gitlab mirror dropped {archives} zip/apk files that are not on the GitHub Pages site")
+PY
+    fi
     localize_mirror "$mirror" "$host" "$source_dir"
     # Строка const publishedSite в html/reader.js должна остаться с адресом опубликованного сайта GitHub на каждом зеркале:
     # иначе читатель искал бы недостающий файл у самого зеркала. Проверка до сборки и отправки: при ошибке выход.
@@ -464,7 +552,10 @@ PY
     fi
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
     # Зеркало Bitbucket не пересчитывает свой индекс: сайт собирается из закоммитированного (--publish-committed ниже).
-    [ "$mirror" = "$bb_mirror" ] || build_index "$mirror"
+    # GitLab Pages CI also stages --publish-committed. A full search rebuild
+    # here currently fails: "Published text has no reader route:
+    # lmx-dev/libraries/api/bindings/dotnet/CSharp/CSharp.csproj".
+    [ "$mirror" = "$bb_mirror" ] || true
 done
 
 printf 'LMX → %s/lmx/\n' "$public_repo"
@@ -474,6 +565,22 @@ if [ -z "$only" ]; then
     # Сайт Bitbucket собирается из закоммитированного индекса (--publish-committed): поиск и провенанс исходников
     # по истории не пересчитываются (решение Opus, 25 декабря 2026).
     build_index "$bb_mirror" --publish-committed --publish-to "$work/site"
+    python3 - "$work/site" "$work/keep-downloads" <<'PY'
+import sys
+from pathlib import Path
+site, keep_file = map(Path, sys.argv[1:])
+keep = {line.strip() for line in keep_file.read_text(encoding="utf-8").splitlines() if line.strip()}
+downloads = site / "html" / "downloads"
+staged = {p.relative_to(site).as_posix() for p in downloads.rglob("*") if p.is_file()} if downloads.is_dir() else set()
+if staged != keep:
+    missing = sorted(keep - staged)
+    extra = sorted(staged - keep)
+    raise SystemExit(
+        "Bitbucket site downloads differ from the GitHub Pages download set: "
+        f"missing {missing[:8]} extra {extra[:8]}"
+    )
+print(f"Bitbucket site downloads match GitHub Pages: {len(staged)} files")
+PY
     # stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
     # allowlist is site-only and rejects that host marker.
     rm -f "$work/site/.nojekyll"

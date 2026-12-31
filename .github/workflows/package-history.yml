@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'html/downloads/**'
+      - 'dev/commander/releases/**'
       - '.github/workflows/package-history.yml'
 permissions:
   contents: write

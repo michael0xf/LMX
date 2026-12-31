@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  LMX_VERSION: '230-r1'
+  LMX_VERSION: '233-r16'
   K: docs/com.mtk.map/http/network/kit
 
 jobs:
@@ -57,8 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum --check - <<'SUMS'
-          b1da5c2934d9418626b7cb8604f06cf8ba8298e23c2cb558a81f26e6017bc8e3  seed/linux/lmx.c
-          6df9674c27dafca88701ee7fb6362df1d40877a31ecea2913626de569c8fcf7b  seed/linux/lmx.lmx
+          a272d96968b2e228cd4d4b105b212e7ab0f71c9083c38eb2016e97553dbd4056  seed/linux/lmx.c
+          052c208f6ad497bbe53267f36bf8f989931b79f192b393882db8e78b37dc0c4f  seed/linux/lmx.lmx
           556bb5a48174994f796b208a29421dbdcb024e72973313326fc935a8223e1a5b  seed/linux/lmx.build
           SUMS
           tool="$RUNNER_TEMP/tool"

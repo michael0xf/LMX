@@ -1,15 +1,7 @@
 # LMX Commander 230-r1
 
-Это кандидат для проверки. У архивов нет подписи издателя. Подписанный [229-r3](../../../../html/downloads/229-r3/) и список модулей остаются без изменений. [SHA256SUMS](SHA256SUMS) позволяет проверить, что при копировании файл сохранился целиком.
-
-| Система | Архив с обеими версиями Commander | Проверка после распаковки |
-| --- | --- | --- |
-| Linux x86-64, glibc 2.35 и новее | [LMX-Commander-Window-230-r1-linux-x86_64.zip](LMX-Commander-Window-230-r1-linux-x86_64.zip) | `./mix check` |
-| Windows x64 | [LMX-Commander-Window-230-r1-windows-x64.zip](LMX-Commander-Window-230-r1-windows-x64.zip) | `.\mix.exe check` |
-
-Распакуйте папку `LMX-Commander` целиком в новый каталог. Выполните проверку из этой папки. Запустите `./mix` в Linux или `.\mix.exe` в Windows. Для просмотра анимации GIF нужен оконный режим.
-
-В каталоге нажмите **Alt+Y**. В [LMX Tools](../../../../html/tools.ru.md) описаны Таблицы, QR-код, Переименование, Сборка PDF, Редактор звука, GPS-треки, Дубликаты, Markdown, Навигатор JSON и Пакетная обработка фото. Для [правки GIF в Paint](../../../../html/paint.ru.md#gif) нажмите **F4** на изображении, затем **F3**.
+Архивы этого кандидата сняты с публикации. В [SHA256SUMS](SHA256SUMS) сохранены их контрольные суммы.
+Актуальные сборки доступны в [GitHub Releases](https://github.com/michael0xf/LMX/releases/tag/lmx-downloads).
 
 ## Проверки
 

@@ -1,4 +1,4 @@
-"""Write a candidate commit without changing any ref. Only html/downloads is filtered."""
+"""Write a candidate commit without changing any ref. Only the two distribution directories are filtered."""
 import functools
 import hashlib
 import os
@@ -45,7 +45,7 @@ removed = set()
 
 
 @functools.lru_cache(None)
-def clean(oid, depth):
+def clean(oid, prefix):
     data = read(oid, b'tree')
     out = bytearray()
     at = 0
@@ -54,25 +54,22 @@ def clean(oid, depth):
         mode, name = data[at:end].split(b' ', 1)
         child = data[end+1:end+21]
         at = end+21
-        if depth < 2:
-            selected = name == (b'html', b'downloads')[depth]
-        else:
-            selected = True
-        if selected:
-            if mode == b'40000':
-                new = clean(child.hex().encode(), depth+1)
-                if not new:
-                    continue
-                child = bytes.fromhex(new.decode())
-            elif depth >= 2 and name.lower().endswith((b'.zip', b'.apk', b'.sig')):
-                removed.add(child.hex())
+        path = prefix+name+b'/'
+        if mode == b'40000' and any(root.startswith(path) or path.startswith(root) for root in roots):
+            new = clean(child.hex().encode(), path)
+            if not new:
                 continue
+            child = bytes.fromhex(new.decode())
+        elif prefix.startswith(roots) and name.lower().endswith((b'.zip', b'.apk', b'.sig')):
+            removed.add(child.hex())
+            continue
         out.extend(mode+b' '+name+b'\0'+child)
     if data == out:
         return oid
     return write(b'tree', bytes(out)) if out else None
 
 
+roots = (b'html/downloads/', b'dev/commander/releases/')
 mapping = {}
 for line in git('rev-list', '--reverse', '--topo-order', '--parents', tip).splitlines():
     old, *parents = line.split()
@@ -80,7 +77,7 @@ for line in git('rev-list', '--reverse', '--topo-order', '--parents', tip).split
     header, message = data.split(b'\n\n', 1)
     fields = header.split(b'\n')
     tree = fields[0].split()[1]
-    after = clean(tree, 0)
+    after = clean(tree, b'')
     if tree == after and all(mapping[p] == p for p in parents):
         mapping[old] = old
         continue
@@ -97,6 +94,6 @@ assert reader.wait() == 0
 candidate = mapping[tip]
 assert len(mapping) == int(git('rev-list', '--count', candidate))
 for line in git('diff-tree', '--no-renames', '--name-status', '-r', tip, candidate).splitlines():
-    assert line.startswith(b'D\thtml/downloads/') and line.lower().endswith((b'.zip', b'.apk', b'.sig')), line
+    assert line.startswith(tuple(b'D\t'+root for root in roots)) and line.lower().endswith((b'.zip', b'.apk', b'.sig')), line
 print('commits', len(mapping), 'rewritten', sum(a != b for a,b in mapping.items()), 'purged blobs', len(removed), file=sys.stderr)
 print(candidate.decode())

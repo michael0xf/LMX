@@ -8,8 +8,13 @@ on:
       - 'tools/embedded/commander_x11.py'
       - 'tools/embedded/check_runtime.py'
       - 'docs/com.mtk.map/http/network/kit/window-musl.c'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/embed_font.sh'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/font_linux.c'
       - 'docs/com.mtk.map/lmx_commander/native/gui/musl-runtime.tsv'
       - 'docs/com.mtk.map/lmx_commander/native/gui/musl_runtime.py'
+      - 'lmx-dev/libraries/db/clients/CMakeLists.txt'
+      - 'third_party/lmx_c99_compact/cmake/BundledOpenSSL.cmake'
+      - 'third_party/lmx_c99_compact/extensions/postgresql/cmake/build_libpq.py'
       - 'tools/embedded/rv64/graphics*'
       - 'tools/embedded/rv64/prepare.sh'
       - 'dev/k3-work/astra-web/port-checks/rv64-cc.sh'
@@ -29,7 +34,7 @@ jobs:
       - name: Install cross utilities and the test display
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu xvfb xauth xdotool openbox wmctrl x11-utils fonts-dejavu-core
+          sudo apt-get install -y cmake ninja-build qemu-user binutils-riscv64-linux-gnu xvfb xauth xdotool openbox wmctrl x11-utils fonts-dejavu-core
       - name: Build the SDL edition and exercise it under RV64 QEMU
         run: |
           set -euo pipefail

@@ -99,8 +99,19 @@ void *nc_font_open(const char *family, int requested_px, int *cell_width, int *c
     // The picker tries odd heights too. Fit the outline to the actual cell.
     requested_px = (requested_px+1)&~1;
     font->pixels = requested_px;
-    FT_Face face = font->primary.face = match_face(font,family,NULL);
+    FT_Face face = match_face(font,family,NULL);
+#ifdef NC_FONT_FALLBACK_TTF
+    // Preserve the document's family order. Only the last, generic
+    // request may use the embedded font when Fontconfig has no match.
+    if (!face && !strcmp(family,"monospace")) {
+        static const unsigned char mono[] = {
+#include <nc_font_ttf.inc>
+        };
+        if (FT_New_Memory_Face(font->library,mono,sizeof mono,0,&face)) goto fail;
+    }
+#endif
     if (!face) goto fail;
+    font->primary.face = face;
     // requested_px measures a whole line, whereas FT measures the em square.
     int px = requested_px;
     if (face->height>0 && face->units_per_EM)

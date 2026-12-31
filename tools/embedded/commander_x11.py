@@ -26,8 +26,8 @@ def check(root, exe, sysroot):
         env["XAUTHORITY"] = os.environ["XAUTHORITY"]
     launch = [str(exe)]
     if sysroot:
+        # An empty font directory exercises the face built into libncfont.
         (root / "fonts").mkdir()
-        (root / "fonts/mono.ttf").symlink_to("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
         conf = root / "fonts.conf"
         conf.write_text(f"<fontconfig><dir>{root}/fonts</dir>"
                         f"<cachedir>{root}</cachedir></fontconfig>\n")

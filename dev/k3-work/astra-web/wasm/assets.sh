@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build-time inputs only. A populated LMX_WASI_CACHE also works offline.
 set -eu
-tmp=$1 out=$2 vendor=$3
+tmp=$1 out=$2 vendor=$3 gui=$4
 cache=${LMX_WASI_CACHE:-$tmp}
 mkdir -p "$cache" "$out/licenses" "$out/host/x11/node_modules/os-homedir"
 asset() {
@@ -20,16 +20,8 @@ asset home.tgz 0ee885c8afec352b70b7b65f7ab8e54a912f8ba4c309ae1c106aa4b67cb24475 
     https://registry.npmjs.org/os-homedir/-/os-homedir-1.0.2.tgz
 
 dpkg-deb -x "$cache/fonts.deb" "$tmp/font"
-python3 - "$tmp/font/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf" "$tmp/mono.h" <<'PY'
-from pathlib import Path
-import sys
-font = Path(sys.argv[1]).read_bytes()
-with open(sys.argv[2], 'w') as header:
-    print('static const unsigned char mono[] = {', file=header)
-    for pos in range(0, len(font), 32):
-        print(','.join(map(str, font[pos:pos+32])) + ',', file=header)
-    print('};', file=header)
-PY
+sh "$gui/embed_font.sh" "$tmp/font/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf" "$tmp/nc_font_ttf.inc"
+cp "$gui/GLYPHS-LICENSE.txt" "$out/licenses/"
 cp "$tmp/font/usr/share/doc/fonts-dejavu-core/copyright" "$out/licenses/DejaVu.txt"
 cp "$vendor/stb/LICENSE" "$out/licenses/stb.txt"
 cp "$vendor/utf8/LICENSE" "$out/licenses/utf8.txt"

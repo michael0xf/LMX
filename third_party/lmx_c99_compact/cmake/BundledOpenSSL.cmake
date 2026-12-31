@@ -4,8 +4,8 @@
 include_guard(GLOBAL)
 
 function(_lmx_db_openssl)
-    if(CMAKE_CROSSCOMPILING OR NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$")
-        message(FATAL_ERROR "Bundled TLS for database clients requires native Linux or macOS")
+    if((CMAKE_CROSSCOMPILING AND NOT LMX_DB_POSIX_HOST) OR NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$")
+        message(FATAL_ERROR "Bundled TLS for database clients requires a supported Linux or macOS toolchain")
     endif()
     set(source "${LMX_VENDOR_DIR}/openssl")
     set(build "${CMAKE_BINARY_DIR}/lmx-openssl")
@@ -17,6 +17,9 @@ function(_lmx_db_openssl)
         "-DCMAKE_INSTALL_PREFIX:PATH=${prefix}" -DCMAKE_INSTALL_LIBDIR=lib
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_TESTING=OFF)
     list(APPEND args "-DLMX_C99_PREINCLUDE:FILEPATH=${LMX_C99_PREINCLUDE}")
+    if(CMAKE_CROSSCOMPILING)
+        list(APPEND args "-DCMAKE_TOOLCHAIN_FILE:FILEPATH=${CMAKE_TOOLCHAIN_FILE}")
+    endif()
     foreach(key CMAKE_C_COMPILER CMAKE_C_COMPILER_ARG1 CMAKE_C_COMPILER_TARGET
                 CMAKE_AR CMAKE_RANLIB CMAKE_MAKE_PROGRAM CMAKE_SYSROOT
                 CMAKE_OSX_SYSROOT CMAKE_OSX_DEPLOYMENT_TARGET CMAKE_OSX_ARCHITECTURES)

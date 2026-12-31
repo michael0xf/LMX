@@ -25,13 +25,13 @@ endif()
 
 # AUTO must also skip targets for which the bundled kit has no ABI profile.
 string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _mysql_cpu)
-if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" OR CMAKE_CROSSCOMPILING
+if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" OR (CMAKE_CROSSCOMPILING AND NOT LMX_DB_POSIX_HOST)
    OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR NOT CMAKE_C_BYTE_ORDER STREQUAL "LITTLE_ENDIAN"
    OR (LINUX AND NOT _mysql_cpu MATCHES "^(x86_64|amd64|aarch64|arm64|riscv64)$"))
     if(LMX_WITH_MYSQL STREQUAL "ON")
-        message(FATAL_ERROR "LMX::mysql requires a native Linux or macOS OpenSSL profile")
+        message(FATAL_ERROR "LMX::mysql requires a supported Linux or macOS OpenSSL profile")
     endif()
-    message(STATUS "LMX::mysql skipped: no native bundled TLS profile for this target")
+    message(STATUS "LMX::mysql skipped: no bundled TLS profile for this target")
     return()
 endif()
 

@@ -29,13 +29,7 @@ case $1 in
         esac ;;
     *) exit 2 ;;
 esac
-# Same byte array format as native/build.sh. A signature check catches a
-# wrong file type, but only the builder can vouch for the font itself.
-od -An -v -tu1 < "$NC_FONT_TTF" > "$dir/bytes"
-awk 'NR == 1 {if ($1 != 0 || $2 != 1 || $3 != 0 || $4 != 0) exit 1; tables=$5*256+$6}
-     {for (i=1;i<=NF;i++) printf "%d,",$i; print ""; n+=NF}
-     END {if (!tables || n<12+16*tables) exit 1}' "$dir/bytes" > "$dir/nc_font_ttf.inc" ||
-    { echo "Expected a single TrueType font: $NC_FONT_TTF" >&2; exit 2; }
+sh "$here/embed_font.sh" "$NC_FONT_TTF" "$dir/nc_font_ttf.inc"
 "${FONT_CC:-$cc}" -std=c99 -Os -Wall -Wextra -DNDEBUG "$@" ${FONT_CFLAGS:-} \
     -I"$dir" -isystem "$stb" "$here/font_stb.c" $math -o "$dir/$name"
 cp "$stb/LICENSE" "$out/stb-LICENSE.txt"

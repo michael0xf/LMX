@@ -1,7 +1,20 @@
 cmake_minimum_required(VERSION 3.26)
 project(LMXServerClients LANGUAGES C)
-if(NOT UNIX OR CMAKE_CROSSCOMPILING)
-    message(FATAL_ERROR "Server clients require a native desktop POSIX toolchain")
+# Cross builds use the same C compiler wrapper for CMake and configure.
+# A target runner is required for feature checks. Never infer the ABI from uname.
+set(LMX_DB_POSIX_HOST "")
+if(CMAKE_CROSSCOMPILING)
+    if(NOT LINUX OR NOT CMAKE_CROSSCOMPILING_EMULATOR OR NOT CMAKE_TOOLCHAIN_FILE)
+        message(FATAL_ERROR "Cross builds of the database clients require a Linux toolchain and emulator")
+    endif()
+    execute_process(COMMAND "${CMAKE_C_COMPILER}" -dumpmachine
+        OUTPUT_VARIABLE LMX_DB_POSIX_HOST OUTPUT_STRIP_TRAILING_WHITESPACE
+        COMMAND_ERROR_IS_FATAL ANY)
+    if(NOT LMX_DB_POSIX_HOST MATCHES "^${CMAKE_SYSTEM_PROCESSOR}(-[^-]+)?-linux-(musl|gnu)$")
+        message(FATAL_ERROR "Unexpected Linux database compiler target: ${LMX_DB_POSIX_HOST}")
+    endif()
+elseif(NOT UNIX)
+    message(FATAL_ERROR "The POSIX clients require Linux or macOS")
 endif()
 get_filename_component(compact "${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/lmx_c99_compact" ABSOLUTE)
 set(LMX_VENDOR_DIR "${compact}/vendor")

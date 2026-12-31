@@ -12,6 +12,12 @@ on:
       - "docs/com.mtk.map/lmx_commander/list.lm2"
       - "docs/com.mtk.map/lmx_commander/shell.lm2"
       - "seed/linux/**"
+      - "docs/com.mtk.map/lmx_commander/native/gui/embed_font.sh"
+      - "docs/com.mtk.map/lmx_commander/native/gui/font.h"
+      - "docs/com.mtk.map/lmx_commander/native/gui/font_stb.c"
+      - "docs/com.mtk.map/lmx_commander/native/gui/fallback_data.h"
+      - "docs/com.mtk.map/lmx_commander/native/gui/fallback_glyphs.h"
+      - "docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt"
       - "third_party/lmx_c99_compact/vendor/stb/stb_truetype.h"
       - "third_party/lmx_c99_compact/vendor/stb/LICENSE"
       - "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
@@ -33,6 +39,12 @@ jobs:
           sparse-checkout: |
             LICENSE
             seed/linux
+            docs/com.mtk.map/lmx_commander/native/gui/embed_font.sh
+            docs/com.mtk.map/lmx_commander/native/gui/font.h
+            docs/com.mtk.map/lmx_commander/native/gui/font_stb.c
+            docs/com.mtk.map/lmx_commander/native/gui/fallback_data.h
+            docs/com.mtk.map/lmx_commander/native/gui/fallback_glyphs.h
+            docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt
             third_party/lmx_c99_compact/vendor/stb/stb_truetype.h
             third_party/lmx_c99_compact/vendor/stb/LICENSE
             third_party/lmx_c99_compact/vendor/utf8/utf8.h

@@ -159,14 +159,13 @@ def configure(args):
                "--without-ldap", "--without-pam", "--without-bonjour",
                "--without-llvm", "--without-python", "--without-perl",
                "--without-tcl"]
-    if args.host:
-        # MSYS's own host is not the MinGW target. Pass both triplets so
-        # configure selects the existing win32 implementation, also for cross
-        # compilation from a Linux build host.
+    if args.host or args.posix_host:
+        # Pass both triplets so configure probes the target ABI and never
+        # tries to run a foreign test executable directly on the build host.
         build_triplet = subprocess.check_output(
             [args.shell, (source / "config/config.guess").as_posix()],
             cwd=build, env=env, text=True).strip()
-        command += ["--build=" + build_triplet, "--host=" + args.host]
+        command += ["--build=" + build_triplet, "--host=" + (args.host or args.posix_host)]
     # Preserve the offline collection profile. The server-client package
     # explicitly requests the same OpenSSL installation as MongoDB and MySQL.
     if args.openssl_include:
@@ -182,7 +181,7 @@ def configure(args):
     (build / "lmx-configure.json").write_text(json.dumps({
         "compiler": args.cc, "cflags": cflags, "configure": command,
         "with_ssl": "openssl" if args.openssl_include else "no", "server_binaries": False,
-        "host_triplet": args.host,
+        "host_triplet": args.host or args.posix_host,
     }, indent=2) + "\n")
 
 
@@ -364,6 +363,7 @@ def main():
     parser.add_argument("--cc")
     parser.add_argument("--cflags")
     parser.add_argument("--host", help="MinGW compiler target triplet")
+    parser.add_argument("--posix-host", help="Linux cross compiler target triplet")
     parser.add_argument("--windres", help="MinGW resource compiler")
     parser.add_argument("--windows-dll", type=Path,
                         help="Stage upstream DLL here; --archive becomes its import library")

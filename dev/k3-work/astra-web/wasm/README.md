@@ -76,9 +76,10 @@ python3 -B tools/embedded/check_runtime.py wasi "$build/dist"
 каталога `dist`, отдельный WASI-рантайм не требуется.
 
 Внутри `lmx.wasm` работают `utf8.h` (Unlicense), `wcwidth` из wasi-libc
-и `stb_truetype` (MIT или общественное достояние). Растеризатор использует
-только встроенный DejaVu Sans Mono 2.37 (Bitstream Vera и общественное
-достояние). Тексты лицензий входят в каталог `licenses`. Клиент `x11`
+и `stb_truetype` (MIT или общественное достояние). Окно использует
+общий модуль Commander `native/gui/font_stb.c`, встроенный DejaVu Sans
+Mono 2.37 (Bitstream Vera и общественное достояние) и резервные знаки
+Noto (SIL OFL 1.1). Тексты лицензий входят в каталог `licenses`. Клиент `x11`
 2.3.0 и `os-homedir` 1.0.2 работают на стороне Node.js и поставляются в
 `host/x11` вместе с лицензиями MIT.
 

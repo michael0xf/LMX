@@ -1,0 +1,129 @@
+diff --git a/.gitignore b/.gitignore
+index bf66bf287..4e0adc2e3 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -55,3 +55,6 @@ fable_chat/profiles/
+ /dev/commander/releases/**/*.[zZ][iI][pP]
+ /dev/commander/releases/**/*.[aA][pP][kK]
+ /dev/commander/releases/**/*.[sS][iI][gG]
++
++# Generated GitLab Pages deployment, including its site-only search shards.
++/public/
+diff --git a/html/navigation.js b/html/navigation.js
+index 15a20d84a..453ede427 100644
+--- a/html/navigation.js
++++ b/html/navigation.js
+@@ -47,8 +47,10 @@ function startNavigation(root) {
+       const value = pages[0]?.dataset.githubSourceUrl;
+       if (value) {
+         const candidate = new URL(value);
+-        if (candidate.origin === "https://github.com"
+-            && candidate.pathname.startsWith("/michael0xf/LMX/blob/")) url = candidate;
++        if ((candidate.origin === "https://github.com" && candidate.pathname.startsWith("/michael0xf/LMX/blob/"))
++            || (candidate.origin === "https://gitlab.com" && candidate.pathname.startsWith("/michael0xf/lmx/-/blob/"))) {
++          url = candidate;
++        }
+       }
+     } catch {}
+     if (url && Number.isInteger(lineNumber) && lineNumber > 0) url.hash = "L" + lineNumber;
+@@ -57,8 +59,8 @@ function startNavigation(root) {
+       const row = link.closest(".github-source-row");
+       if (url) {
+         link.href = url.href;
+-        link.title = document.documentElement.lang === "ru"
+-          ? "Открыть эту строку на GitHub" : "Open this line on GitHub";
++        const host = url.hostname === "gitlab.com" ? "GitLab" : "GitHub";
++        link.title = (document.documentElement.lang === "ru" ? "Открыть эту строку на " : "Open this line on ") + host;
+       } else link.removeAttribute("href");
+       if (row) row.hidden = !url;
+     }
+diff --git a/html/source-links.mjs b/html/source-links.mjs
+index 795092d00..217cc7feb 100644
+--- a/html/source-links.mjs
++++ b/html/source-links.mjs
+@@ -122,13 +122,15 @@ export function sourceReaderUrl(reference, {htmlUrl, language = "en"}) {
+   return url;
+ }
+
+-/** Link back to the loaded file's known ref; an unproven local file has no GitHub URL. */
++/** Use the verified mirror revision when available. Keep the original ref for retrieval. */
+ export function sourceGitHubUrl(reference, {line} = {}) {
+   const ref = checkedReference(reference);
+   if (!ref.revision) return null;
+   const selected = line ?? ref.line ?? /^#line-([1-9]\d*)$/.exec(ref.hash)?.[1];
+-  const url = fileUrl(ref.path,
+-    new URL("https://github.com/" + REPOSITORY + "/blob/" + encodeURIComponent(ref.revision) + "/"));
++  const root = COMMIT.test(ref.gitlabRevision || "")
++    ? "https://gitlab.com/michael0xf/lmx/-/blob/" + ref.gitlabRevision + "/"
++    : "https://github.com/" + REPOSITORY + "/blob/" + encodeURIComponent(ref.revision) + "/";
++  const url = fileUrl(ref.path, new URL(root));
+   if (selected !== undefined) {
+     const number = typeof selected === "number" ? selected : /^[1-9]\d*$/.test(selected) ? Number(selected) : NaN;
+     if (!Number.isSafeInteger(number) || number < 1) throw new TypeError("Invalid source line number");
+@@ -152,6 +154,7 @@ function indexEntry(index, path) {
+   const item = index.files[path];
+   if (!item || !SHA256.test(item.sha256) || !COMMIT.test(item.revision)) return null;
+   return {sha256: item.sha256.toLowerCase(), revision: item.revision.toLowerCase(),
++    gitlabRevision: COMMIT.test(item.gitlabRevision || "") ? item.gitlabRevision : null,
+     revisions: new Set([item.revision, ...(Array.isArray(item.revisions) ? item.revisions : [])]
+       .filter(value => typeof value === "string" && COMMIT.test(value)).map(value => value.toLowerCase()))};
+ }
+@@ -241,7 +244,9 @@ export async function loadRepositorySource(reference, {
+       const response = await fetcher(url, {cache: "no-cache", credentials: "omit", redirect: "error", signal});
+       if (response.url && response.url !== url.href) throw new Error("Source redirected outside the requested URL");
+       const text = await responseText(response, expectedSha256, ref.path);
+-      return {text, url, modified: response.headers.get("last-modified"), reference: selected, origin,
++      const mirror = expectedSha256 && indexEntry(index, selected.path)?.gitlabRevision;
++      const source = mirror ? {...selected, gitlabRevision: mirror} : selected;
++      return {text, url, modified: response.headers.get("last-modified"), reference: source, origin,
+         verified: Boolean(expectedSha256), verification: expectedSha256 ? "sha256" : selected.revision ? "requested-ref-url" : "site-url"};
+     } catch (error) {
+       if (aborted(error, signal)) throw error;
+diff --git a/tests/viewer/source_links.test.mjs b/tests/viewer/source_links.test.mjs
+index 3796a697c..2d07c0e61 100644
+--- a/tests/viewer/source_links.test.mjs
++++ b/tests/viewer/source_links.test.mjs
+@@ -304,3 +304,21 @@ test("aborted retrieval does not start a fallback request", async () => {
+   await assert.rejects(loadRepositorySource(ref(BODY, REV), {siteUrl: SITE, fetch: fetcher, sourceIndex: index(), signal: controller.signal}), {name: "AbortError"});
+   assert.deepEqual(fetcher.calls.map(x => x.url), [raw(BODY)]);
+ });
++
++test("verified GitLab copy opens at the mirror revision and preserves the original source pin", async () => {
++  const data = index(BODY, REV);
++  data.files[BODY].gitlabRevision = OTHER_REV;
++  const fetcher = fakeFetch({[local(BODY)]: {body: TEXT}});
++  const loaded = await loadRepositorySource(ref(), {siteUrl: SITE, fetch: fetcher, sourceIndex: data});
++  assert.equal(loaded.reference.revision, REV);
++  assert.equal(sourceGitHubUrl(loaded.reference, {line: 7}).href,
++    `https://gitlab.com/michael0xf/lmx/-/blob/${OTHER_REV}/${BODY}#L7`);
++});
++
++test("a different requested revision does not use the GitLab link from the current index", async () => {
++  const data = index(BODY, OTHER_REV);
++  data.files[BODY].gitlabRevision = OTHER_REV;
++  const fetcher = fakeFetch({[raw(BODY)]: {body: TEXT}});
++  const loaded = await loadRepositorySource(ref(BODY, REV), {siteUrl: SITE, fetch: fetcher, sourceIndex: data});
++  assert.equal(sourceGitHubUrl(loaded.reference).hostname, "github.com");
++});
+diff --git a/tools/build_site_index.py b/tools/build_site_index.py
+index e85c88600..1aca14013 100644
+--- a/tools/build_site_index.py
++++ b/tools/build_site_index.py
+@@ -1480,7 +1480,7 @@ def version_screenshot_links(target, base):
+             page.write_bytes(text.encode("utf-8", errors="surrogateescape"))
+
+
+-def stage_site(target, docs, search_inputs):
++def stage_site(target, docs, search_inputs, *, prepare=None):
+     """Copy the site-only tree (docs/ + html/ + reader modules) for public Pages."""
+     target = Path(target)
+     if target.exists():
+@@ -1558,6 +1558,8 @@ def stage_site(target, docs, search_inputs):
+                     ignore=skip_generated)
+     refresh_c_api_catalog(ROOT, destination=target)
+     version_screenshot_links(target, base)
++    if prepare is not None:
++        prepare(target)
+     search_report = rebuild_staged_search_index(target)
+     # Actions Pages deploys the artifact as static files; keep Jekyll off.
+     (target / ".nojekyll").write_text("", encoding="utf-8", newline="\n")

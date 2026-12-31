@@ -95,6 +95,22 @@
     "LMX-Terminal-233-r18-windows-x64.zip": {
       "run": 53016810204,
       "sha256": "8d67f2090cd907e7bf286e946de0d18901f252cb283c066dafc9f5305d3daff3"
+    },
+    "LMX-Compact-Terminal-233-r19-android-arm64.zip": {
+      "sha256": "0ac79d6d13afa2ab24b5aa0f3493eab1ed0b377a1e87882133b2f8b5c126fac7",
+      "run": 53018240675
+    },
+    "LMX-Terminal-233-r19-android-arm64.zip": {
+      "sha256": "6865a042272d4407ec6e5064349da795ec9dc8581ccb6ea7ff4cb1a28e21149a",
+      "run": 53018240715
+    },
+    "LMX-Compact-Terminal-233-r19-android-x86_64.zip": {
+      "sha256": "5b42ee3c86819be93a389107dd9741b4517f33f3d181f51250fd5875bb1ae084",
+      "run": 53018240675
+    },
+    "LMX-Terminal-233-r19-android-x86_64.zip": {
+      "sha256": "46958e5e97b60dd65b7427d00b15dde9a44bd9138b2e753e8a46657ae493d3c3",
+      "run": 53018240715
     }
   },
   "previewVersion": "233-r19",
@@ -117,9 +133,16 @@
       "run": 53017908121,
       "artifact": 18352510079,
       "input": "c54af1b497770ac86507666fe496ead393daf99c532a75b6f3b8b6ce3e500e4b"
+    },
+    "linux-riscv64-musl-graphics": {
+      "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+      "run": 53017908079,
+      "artifact": 18350923452,
+      "input": "06a96f4319af669e39fcdcb9659b337d10d77d3c623dc5b1fc2a962c8e1cf34d"
     }
   },
   "build": [
-    "linux-x86_64"
+    "linux-riscv64-musl",
+    "android-x86_64"
   ]
 }

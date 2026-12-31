@@ -30,13 +30,54 @@
 10. [Чат с агентом](read.html?doc=chat&lang=ru). Поручите ИИ сверить содержимое двух панелей, найти нужный файл и [предложить его скопировать](read.html?doc=chat&lang=ru#proposals). Подтверждаете операцию вы.
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-13. <a id="downloads"></a>**Скачать LMX · полная сборка** · [Как проверить архив](verify-downloads.ru.md#commander)
-    - [Linux x86-64 · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-linux-x86_64.zip) · [Linux Terminal x86-64 · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-x86_64.zip) · [Windows x64 · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-windows-x64.zip) · [macOS arm64 · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-macos-arm64.zip) · [Android · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-android.apk) · APK подписан, ZIP без подписи · [SHA-256](downloads/233-r16/SHA256SUMS) · [Как запустить](commander-download.ru.md)
-    - [FreeDOS x86 графика VGA/VESA · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-freedos-x86.zip) · [FreeDOS x86 терминал 80×25 · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-freedos-x86.zip) · [Запуск в FreeDOS](commander-download.ru.md#freedos)
+13. <a id="downloads"></a>**Скачать LMX · полные сборки** · [Как проверить архив](verify-downloads.ru.md#commander)
+    - [233-r16 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-linux-x86_64.zip)
+    - [233-r16 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-x86_64.zip)
+    - [233-r16 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-windows-x64.zip)
+    - [233-r16 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-windows-x64.zip)
+    - [233-r16 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-macos-arm64.zip)
+    - [233-r16 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-macos-arm64.zip)
+    - macOS Intel · графика — в подготовке
+    - macOS Intel · терминал — в подготовке
+    - [233-r16 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-android.apk)
+    - [233-r16 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-android-arm64.zip) · эксперимент
+    - [233-r16 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-android.apk)
+    - [233-r16 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-android-x86_64.zip) · эксперимент
+    - [233-r16 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r16-freedos-x86.zip)
+    - [233-r16 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-freedos-x86.zip)
+    - Linux RISC-V 64 musl · графика — нет сборки
+    - [233-r16 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r16-linux-riscv64-musl.zip) · эксперимент
+    - Windows NT 4.0 x86 · графика — прототип панелей
+    - Windows NT 4.0 x86 · терминал — только консольные тесты
+    - MIR · c2m · Linux x86-64 · терминал — работает ядро, Commander пока нет
+    - WASM · WASI · Node.js · терминал — работает ядро, Commander пока нет
+14. <a id="compact"></a>**Компактные сборки** · [19 языков и результаты проверок](read.html?doc=language&lang=ru#embedded) · [SHA-256](verify-downloads.ru.md#abi1)
+    Для каждой системы один Embedded с Compact и исходниками адаптеров. Графика и терминал используют общий загрузчик. У FreeDOS два отдельных загрузчика.
+    - [233-abi1-r4 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
+    - [233-abi1-r4 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
+    - [233-abi1-r4 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-r16 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · нет Embedded
+    - [233-r16 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip) · нет Embedded
+    - Linux RISC-V 64 musl · графика — нет оконного модуля
+    - [233-abi1-r4 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip) · Compact 233-r4 · эксперимент
+    - Windows NT 4.0 x86 · графика — нет сборки · нет Embedded
+    - Windows NT 4.0 x86 · терминал — нет сборки · нет Embedded
+    - MIR · c2m · Linux x86-64 · терминал — прототип Compact с нативными библиотеками · нет Embedded
+    - WASM · WASI · Node.js · терминал — нет сборки · нет Embedded
+15. **Возможности Commander**
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)
     - [ИИ-чат](read.html?doc=chat&lang=ru) · [Локальный API](read.html?doc=agents&lang=ru) · [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) · [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru)
     - [Калькулятор](read.html?doc=calculator&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru) · [LMX Tools](read.html?doc=tools&lang=ru#applications)
     - [Таблицы](read.html?doc=tools&lang=ru#tables) · [QR-код](read.html?doc=tools&lang=ru#qr) · [Переименование](read.html?doc=tools&lang=ru#rename) · [Собрать PDF](read.html?doc=tools&lang=ru#pdf) · [Редактор звука](read.html?doc=tools&lang=ru#audio) · [GPS-треки](read.html?doc=tools&lang=ru#gps)
     - [Дубликаты](read.html?doc=tools&lang=ru#duplicates) · [Markdown](read.html?doc=tools&lang=ru#markdown) · [Навигатор JSON](read.html?doc=tools&lang=ru#json) · [Обработка фото](read.html?doc=tools&lang=ru#photos) · [GIF в Paint](read.html?doc=tools&lang=ru#gif)
-14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
+16. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

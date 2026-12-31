@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "20"
       - name: Check download labels and checksum inventory
-        run: python3 -B -c 'from tools.release_packages import inventory; inventory()'
+        run: python3 -B tools/platforms/catalog.py --check
       - name: Stage committed site tree
         run: python3 tools/build_site_index.py --publish-to _site --publish-committed
       - name: Report staged size
@@ -94,3 +94,10 @@ jobs:
           if git diff --quiet HEAD^ HEAD -- html/downloads; then exit 0; fi
           test "$(git rev-parse HEAD^{tree})" = "$(gh api repos/michael0xf/LMX/commits/main --jq .commit.tree.sha)" || exit 0
           python3 tools/release_packages.py --retire
+
+  update-catalogue:
+    needs: retire-packages
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/module-catalogue.yml

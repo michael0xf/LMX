@@ -1,0 +1,132 @@
+name: Sign LMX module catalogue
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions: {}
+concurrency:
+  group: lmx-module-catalogue-main
+  cancel-in-progress: false
+env:
+  # Pin the publisher trusted by already distributed clients.
+  PUBLISHER: ac51a78ead6e5c8cd45366c95fdc9da6e7f3526bbdeea9abf03d3de379eaefae
+jobs:
+  prepare:
+    if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      body: ${{ steps.prepare.outputs.body }}
+      serial: ${{ steps.prepare.outputs.serial }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/platforms/
+            /html/downloads/*/SHA256SUMS
+            /lmx-dev/libraries/install/modules.*
+            /lmx-dev/libraries/install/prepare.sh
+            /docs/com.mtk.map/http/network/kit/digest.sh
+      - name: Check the active signature and compare the registered ZIPs
+        id: current
+        run: |
+          set -euo pipefail
+          python3 -B tools/platforms/catalogue-state.py >> "$GITHUB_OUTPUT"
+      - name: Verify every Full ZIP and prepare the next serial without signing credentials
+        if: steps.current.outputs.changed == 'yes'
+        id: prepare
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/modules.unsigned"
+          bash tools/platforms/sign-catalogue.sh --prepare "$body"
+          serial=$(awk '$1=="serial:" {print $2}' "$body")
+          [[ $serial =~ ^[1-9][0-9]{0,8}$ ]]
+          test "$(wc -c < "$body")" -lt 90000
+          echo "serial=$serial" >> "$GITHUB_OUTPUT"
+          echo "body=$(base64 -w0 "$body")" >> "$GITHUB_OUTPUT"
+          echo "Validated catalogue $serial. Only the signed catalogue can be published." >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.current.outputs.changed == 'yes' && github.event_name != 'workflow_dispatch' && vars.LMX_CATALOGUE_AUTO != '1'
+        run: echo '::notice::Catalogue validated. Publisher setup is pending. See tools/platforms/SIGN.md.'
+      - if: steps.current.outputs.changed == 'no'
+        run: echo 'The signed catalogue already covers these releases. Keeping its serial.' >> "$GITHUB_STEP_SUMMARY"
+  sign:
+    needs: prepare
+    if: needs.prepare.outputs.serial != '' && (github.event_name == 'workflow_dispatch' || vars.LMX_CATALOGUE_AUTO == '1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    environment: catalogue-release
+    permissions: {}
+    outputs:
+      signature: ${{ steps.sign.outputs.signature }}
+    steps:
+      # No checkout, artifact execution, package downloads or write token here.
+      - name: Check publisher identity and sign the exact validated bytes
+        id: sign
+        env:
+          LMX_KEY: ${{ secrets.LMX_CATALOGUE_ED25519_PEM }}
+          BODY: ${{ needs.prepare.outputs.body }}
+          SERIAL: ${{ needs.prepare.outputs.serial }}
+        run: |
+          set +x
+          set -euo pipefail
+          if [[ -z "$LMX_KEY" ]]; then
+            echo '::warning::Missing catalogue-release signing secret. The current signed list remains in place.'
+            echo 'No new signature. Follow tools/platforms/SIGN.md and run this workflow manually.' >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+            exit 0
+          fi
+          umask 077
+          key="$RUNNER_TEMP/publisher.pem"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$LMX_KEY" > "$key"
+          unset LMX_KEY
+          printf %s "$BODY" | base64 -d > body
+          grep -Fxq "    serial: $SERIAL" body
+          openssl pkey -in "$key" -passin pass: -pubout -outform DER -out public.der
+          test "$(od -An -tx1 -v public.der | tr -d ' \n')" = "302a300506032b6570032100$PUBLISHER"
+          openssl pkeyutl -sign -rawin -inkey "$key" -passin pass: -in body -out signature
+          rm -f "$key"
+          test "$(wc -c <signature)" -eq 64
+          openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey public.der -in body -sigfile signature
+          echo "signature=$(od -An -tx1 -v signature | tr -d ' \n')" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: [prepare, sign]
+    if: needs.sign.outputs.signature != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Reverify and commit only modules.lmx if main still points at the validated revision
+        env:
+          BODY: ${{ needs.prepare.outputs.body }}
+          SERIAL: ${{ needs.prepare.outputs.serial }}
+          SIGNATURE: ${{ needs.sign.outputs.signature }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $SIGNATURE =~ ^[a-f0-9]{128}$ ]]
+          printf %s "$BODY" | base64 -d > body
+          printf %s "$SIGNATURE" | python3 -c 'import sys; sys.stdout.buffer.write(bytes.fromhex(sys.stdin.read()))' > signature
+          printf %s "302a300506032b6570032100$PUBLISHER" | python3 -c 'import sys; sys.stdout.buffer.write(bytes.fromhex(sys.stdin.read()))' > public.der
+          openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey public.der -in body -sigfile signature
+          { printf '# ed25519 %s\n' "$SIGNATURE"; cat body; } > modules.lmx
+          python3 - <<'PY' | gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid' > commit
+          import base64, json, os
+          from pathlib import Path
+          target = 'lmx-dev/libraries/install/modules.lmx'
+          content = base64.b64encode(Path('modules.lmx').read_bytes()).decode()
+          data = dict(branch=dict(repositoryNameWithOwner=os.environ['GITHUB_REPOSITORY'], branchName='main'),
+                      expectedHeadOid=os.environ['GITHUB_SHA'],
+                      message=dict(headline='Sign LMX module catalogue ' + os.environ['SERIAL']),
+                      fileChanges=dict(additions=[dict(path=target, contents=content)]))
+          print(json.dumps(dict(query='mutation($in: CreateCommitOnBranchInput!){createCommitOnBranch(input:$in){commit{oid}}}',
+                                variables={'in':data})))
+          PY
+          oid=$(cat commit)
+          [[ $oid =~ ^[a-f0-9]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/contents/lmx-dev/libraries/install/modules.lmx?ref=$oid" --jq .content | base64 -d | cmp - modules.lmx
+          echo "Signed and verified catalogue $SERIAL in $oid." >> "$GITHUB_STEP_SUMMARY"

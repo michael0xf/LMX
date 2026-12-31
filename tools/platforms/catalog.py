@@ -1,0 +1,188 @@
+"""Generate the two download lists without making the UI part of a loader target."""
+import argparse
+import html
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from release_packages import BASE, inventory
+
+catalog = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
+targets, adapters = catalog['targets'], catalog['adapters']
+views = ('window', 'terminal')
+words = {
+    'window': ('графика', 'graphics'), 'terminal': ('терминал', 'terminal'),
+    'pending': ('в подготовке', 'in preparation'),
+    'missing': ('нет сборки', 'no build'), 'panels': ('прототип панелей', 'panel prototype'),
+    'tests': ('только консольные тесты', 'console tests only'),
+    'kernel': ('работает ядро, Commander пока нет', 'kernel runs, no Commander yet'),
+    'mir': ('прототип Compact с нативными библиотеками', 'Compact prototype with native libraries'),
+    'none': ('нет Embedded', 'no Embedded'), 'trial': ('эксперимент', 'experimental'),
+    'notest': ('проверен состав архива', 'archive contents checked'),
+    'gnu': ('библиотека для glibc, загрузчик также для musl', 'glibc library, loader also runs on musl'),
+    'ndk': ('без запуска на устройстве', 'no device test'),
+    'qemu': ('в QEMU', 'under QEMU'),
+}
+def check(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+def version(file):
+    found = re.search(r'-(\d+(?:-abi1)?-r\d+)-', file)
+    check(found, f'Missing version in {file}')
+    return found[1]
+
+def validate():
+    seen, files = set(), set()
+    check(len(set(adapters)) == len(adapters) == 19, 'Check adapter list')
+    for t in targets:
+        for key in t['loader']:
+            check(key not in seen and not key.endswith(('-window','-terminal')), key)
+            seen.add(key)
+        check(sum(k in t for k in ('sdk','port','standalone')) == 1, t)
+        check('terminal' in t or 'window' in t, t)
+        if 'sdk' in t:
+            check(t['sdk'].startswith('LMX-Embedded-') and t['loader'] and
+                  re.fullmatch(r'\d+-r\d+', t['compact']), t)
+            files.add(t['sdk'])
+            for k in ('tested', 'linked', 'unavailable'):
+                a = t.get(k, [])
+                check(len(a) == len(set(a)) and set(a) <= set(adapters), t)
+            check(not set(t['tested']).intersection(t.get('unavailable', [])), t)
+        for view in views:
+            if view not in t:
+                continue
+            file = t[view]
+            if file not in words:
+                check(file.startswith('LMX-Terminal-' if view=='terminal' else 'LMX-'+version(file)) and
+                      file.endswith(('.zip','.apk')) and t['loader'], file)
+                files.add(file)
+            if 'standalone' in t:
+                solo = t['standalone'][view]
+                check(solo.startswith('LMX-Compact-') and ('-Terminal-' in solo)==(view=='terminal'), solo)
+                files.add(solo)
+    return files
+
+def rows(lang, compact, fallback=False):
+    ru = lang == 'ru'
+    def word(k):
+        return words[k][0 if ru else 1]
+    for t in targets:
+        for view in views:
+            if view not in t:
+                continue
+            title = t['name'] + ' · ' + word(view)
+            if 'standalone' in t:
+                title += ' VGA/VESA' if view == 'window' else ' 80×25'
+            file = t[view]
+            notes = []
+            if compact:
+                if 'sdk' in t and file in words and file != 'pending':
+                    yield title + (' — нет оконного модуля' if ru and view=='window' else
+                                   ' — нет терминального модуля' if ru else
+                                   ' — no window module' if view=='window' else ' — no terminal module')
+                    continue
+                if 'standalone' in t:
+                    file = t['standalone'][view]
+                    notes.append(word('none'))
+                elif 'sdk' in t:
+                    if file == 'pending':
+                        notes.append('Commander в подготовке' if ru else 'Commander in preparation')
+                    file = t['sdk']
+                    notes.insert(0, ('Compact APK ' if t.get('note')=='ndk' else 'Compact ') + t['compact'])
+                else:
+                    file = t['port']
+                    notes.append(word('none'))
+            if ('sdk' if compact else view) in t.get('experimental', []):
+                notes.append(word('trial'))
+            if file in words:
+                row = title + ' — ' + word(file)
+            else:
+                label = version(file) + ' · ' + title
+                row = (f'<a download href="{BASE}{file}">{html.escape(label)}</a>' if fallback
+                       else f'[{label}]({BASE}{file})')
+            yield row + ''.join(' · '+n for n in notes)
+
+def languages(lang):
+    ru = lang == 'ru'
+    seen = set()
+    for t in targets:
+        if 'sdk' not in t or t['sdk'] in seen:
+            continue
+        seen.add(t['sdk'])
+        name = ' / '.join(x['name'] for x in targets if x.get('sdk')==t['sdk'])
+        checked, linked = t['tested'], t.get('linked', [])
+        other = [x for x in adapters if x not in checked]
+        if not other:
+            note = 'запущены все 19' if ru else 'all 19 tested'
+        elif len(other) <= 3:
+            note = ('запущены все, кроме ' if ru else 'all tested except ') + ', '.join(other)
+        elif checked:
+            note = ('проверены ' if ru else 'tested ') + ', '.join(checked)
+        elif linked:
+            note = ('проверена линковка ' if ru else 'linked ') + ', '.join(linked)
+        else:
+            note = words['notest'][0 if ru else 1]
+        if 'note' in t:
+            note += ' · ' + words[t['note']][0 if ru else 1]
+        if t.get('unavailable'):
+            note += (' · недоступны ' if ru else ' · unavailable ') + ', '.join(t['unavailable'])
+        yield f'- **{name}** · {note}'
+
+def section(text, start, end, lines):
+    i = text.index(start)
+    j = text.index(end, i+len(start))
+    return text[:i] + '\n'.join(lines) + '\n' + text[j:]
+
+def render(path, text):
+    if path.suffix == '.html':
+        lines = []
+        prefix = 'html/' if path.parent == ROOT else ''
+        for compact, label in [(False,'Full'), (True,'Compact · Embedded')]:
+            lines.extend([f'      <h3>{label}</h3>', '      <ul>'])
+            lines.extend(f'        <li>{r}</li>' for r in rows('en',compact,True))
+            lines.append('      </ul>')
+        lines.append(f'      <p><a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
+                     f'<a href="{prefix}language.en.md#adapters">19 language adapters</a></p>')
+        return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
+    lang = path.name.split('.')[1]
+    ru = lang=='ru'
+    home = path.name.startswith('index.')
+    doc = f'read.html?doc=language&lang={lang}' if home else ''
+    info = ('[19 языков и результаты проверок]' if ru else '[19 languages and test results]') + f'({doc}#embedded)'
+    heading = ('**Компактные сборки**' if ru else '**Compact builds**')
+    intro = ('Для каждой системы один Embedded с Compact и исходниками адаптеров. Графика и терминал используют общий загрузчик. У FreeDOS два отдельных загрузчика.'
+             if ru else 'Each Embedded kit includes Compact and the adapter sources. Both interfaces share one loader. FreeDOS has two separate loaders.')
+    compact = [f'{"14" if home else "10"}. <a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#abi1)',
+               '    '+intro] + ['    - '+s for s in rows(lang,True)]
+    if home:
+        title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
+        full = [f'13. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
+        apps = '15. **Возможности Commander**' if ru else '15. **Commander features**'
+        return section(text, '13. <a id="downloads">', '    - [Файловый менеджер]' if ru else '    - [File manager]', full + compact + [apps])
+    text = section(text, '10. <a id="compact">', '11. [LMX Embedded', compact)
+    labels = re.findall(r'^- \*\*(.+?)\*\* · ', text.split('<a id="adapters"></a>')[1], re.M)
+    labels = [name.split(' · ')[0].replace('Visual Basic .NET','VB.NET') for name in labels]
+    check(labels==adapters, f'Check language index in {path}: {labels}')
+    return section(text, '<a id="adapter-tests"></a>', '<a id="adapters"></a>', ['<a id="adapter-tests"></a>', *languages(lang), ''])
+
+if __name__ == '__main__':
+    args = argparse.ArgumentParser(description=__doc__)
+    mode = args.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--write',action='store_true')
+    mode.add_argument('--check',action='store_true')
+    opts = args.parse_args()
+    files = validate()
+    for name in ('index.html','html/index.html','html/index.ru.md','html/index.en.md','html/language.ru.md','html/language.en.md'):
+        path = ROOT / name
+        old = path.read_text(encoding='utf8')
+        new = render(path,old)
+        if new != old:
+            check(opts.write, f'Stale {name}. Run python3 tools/platforms/catalog.py --write')
+            path.write_text(new,encoding='utf8')
+    if opts.check:
+        check(set(inventory()) == files, 'Check the SHA256SUMS manifests')
+    print(f'{len(targets)} targets, {len(list(rows("en",False)))} rows each, {len(adapters)} languages, {len(files)} files')

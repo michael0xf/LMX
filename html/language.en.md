@@ -9,12 +9,31 @@
 7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
-10. <a id="compact"></a>**Download LMX · compact build**
-    - [Linux x86-64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-arm64.zip) · [macOS x86_64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-x86_64.zip) · [Android · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-android.apk) · Signed APK, unsigned ZIP · [SHA-256](downloads/233-r16/SHA256SUMS)
-    - [FreeDOS x86 Graphics · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · [FreeDOS x86 Terminal · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip)
+10. <a id="compact"></a>**Compact builds** · [19 languages and test results](#embedded) · [SHA-256](verify-downloads.en.md#abi1)
+    Each Embedded kit includes Compact and the adapter sources. Both interfaces share one loader. FreeDOS has two separate loaders.
+    - [233-abi1-r4 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander in preparation
+    - [233-abi1-r4 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander in preparation
+    - [233-abi1-r4 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-r16 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · no Embedded
+    - [233-r16 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip) · no Embedded
+    - Linux RISC-V 64 musl · graphics — no window module
+    - [233-abi1-r4 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip) · Compact 233-r4 · experimental
+    - Windows NT 4.0 x86 · graphics — no build · no Embedded
+    - Windows NT 4.0 x86 · terminal — no build · no Embedded
+    - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
+    - WASM · WASI · Node.js · terminal — no build · no Embedded
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
-The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
+Compact is the [module loader](verify-downloads.en.md#installer). Extract Embedded and open `LMX-Embedded/compact`. Run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell. On Android, install the APK from the same folder. The Android windowed Commander uses the system package installer. Its terminal build requires a native shell.
 
 On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Run `LMX` to open the loader’s graphical or text menu. Use `LMX check` to verify the signature of the built-in catalog and `LMX install list` to list available modules. The current FreeDOS list contains only the sample module `toy`.
 
@@ -111,13 +130,21 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 **Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
 <a id="embedded"></a>
-## Download LMX Embedded 233-abi1-r4
+## LMX Embedded · adapters for 19 languages
 
-Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build](#compact) for the selected system.
+[Download Embedded with Compact](#compact) · [Verify the archive](verify-downloads.en.md#abi1) · [Library API](read.html?doc=c-api&lang=en)
 
-[Linux x86-64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
+Each kit includes the library, `lmx.h`, the Python package in `lmx/`, binding sources and examples in `bindings/`. Use a compiler or runtime for your system. JavaScript and TypeScript use Node.js, Kotlin uses the JVM and Dart uses native FFI.
 
-Extract `LMX-Embedded`. The root contains `lmx.h` and the Python package `lmx`. The other adapters and their examples are in `bindings/`. [Embeddable library API](read.html?doc=c-api&lang=en)
+The checks below cover the listed targets. Other combinations remain untested. FreeDOS, Windows NT 4.0 x86, MIR and WASM have no published ABI 1 library for any of the 19 languages.
+
+<a id="adapter-tests"></a>
+- **Linux x86-64** · all 19 tested · glibc library, loader also runs on musl
+- **Windows x64** · tested C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, VB.NET
+- **macOS arm64** · tested C, C++, Python
+- **macOS Intel** · tested C, C++, Python
+- **Android 11+ arm64 / Android 11+ x86-64** · linked C, C++ · no device test
+- **Linux RISC-V 64 musl** · tested C, C++, Python, Ruby, Zig, PHP · under QEMU
 
 <a id="adapters"></a>
 ### Using LMX in your application

@@ -4,18 +4,29 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It comes with the LMX modules for your system, including the loader, network services and database drivers. For [FreeDOS](#freedos), choose the graphical or terminal build.
-2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
-3. Extract the entire archive into a folder where you can create files. On **macOS**, open `LMX Commander.app`. On Linux and Windows, open a terminal in the `LMX` folder, run the file check and choose how to start Commander.
+1. [Choose the full 233-r16 build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. The windowed desktop build also supports the terminal. The separate `LMX-Terminal-233-r16` archive opens Commander in the current terminal without window libraries. For [FreeDOS](#freedos), choose graphics or text mode.
+2. [Verify the ZIP or APK checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). Extract each ZIP in full into a separate writable directory.
+3. On **Linux x86-64, Windows x64 and macOS**, open a terminal in the `LMX` folder. For the windowed macOS build, open a terminal beside `LMX Commander.app`.
 
-| System | Check files | Graphical mode | Run in a terminal |
-| --- | --- | --- | --- |
-| Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
-| Linux Terminal x86-64 | `./lmx check` | — | `./lmx` |
-| Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
-| macOS arm64 | `./lmx check` | `LMX Commander.app` or `./lmx` | `./lmx terminal` |
-| FreeDOS x86 VGA/VESA | — | `LMX` | — |
-| FreeDOS Terminal x86 | — | — | `LMX` |
+**Windowed archive**
+
+- **Linux x86-64 and macOS arm64.** Run `./lmx check`. Use `./lmx` for a window or `./lmx terminal` for the terminal. On macOS you can also open `LMX Commander.app`.
+- **Windows x64.** Run `.\lmx.exe check` in PowerShell. Use `.\lmx.exe` for a window or `.\lmx.exe terminal` for the terminal.
+
+**Standalone Terminal archive**
+
+- **Linux x86-64 and macOS arm64.** Run `./lmx check`, then `./lmx`.
+- **Windows x64.** In PowerShell, run `.\lmx.exe check`, then `.\lmx.exe`.
+
+These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
+
+**Android and experimental terminals**
+
+- **Android graphical app.** Install the signed `LMX-233-r16-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=en#compact).
+- **Android Terminal, experimental.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
+- **Linux RISC-V 64 Terminal, experimental.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
+
+Both experimental terminals run without audio playback or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
 <a id="freedos"></a>
 On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
@@ -24,11 +35,11 @@ For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA
 
 On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 
-The separate **Linux Terminal** build for x86-64 opens Commander in the current terminal. It includes the same loader, SQLite and clients for MySQL, PostgreSQL and MongoDB. All six programs are statically linked with musl and run without a display server or system glibc. The target is Linux 3.15 or later.
+The **Linux Terminal x86-64** programs are statically linked with musl and run without a display server or system glibc. The target is Linux 3.15 or later.
 
-On **Linux**, the archive includes musl and the libraries for displaying system monospace fonts. You do not need glibc. The window runs under X11 or XWayland. Without a graphical desktop, use the terminal edition. With `TERM=dumb`, it prints the panels line by line.
+The windowed **Linux x86-64** archive includes musl and the libraries for displaying system monospace fonts. The window runs under X11 or XWayland. With `TERM=dumb`, the terminal edition prints the panels line by line.
 
-On **macOS**, the archive is for Apple silicon (arm64) and targets macOS 11 or later. The window uses Cocoa. The archive contains the `LMX Commander.app` application, not a folder of loose programs, so Finder can offer to allow it like other applications. The archives have no Apple Developer ID signature. If the system still asks, choose Open, or allow the program in System Settings → Privacy & Security. The same `./lmx` commands remain next to the application for a terminal.
+On **macOS 11 or later**, choose the Apple silicon (arm64) archive. The window uses Cocoa. The Terminal archive keeps all programs in the `LMX` folder. The builds have no Apple Developer ID signature. If macOS asks for confirmation, choose Open or allow the program in System Settings → Privacy & Security.
 
 In a Linux or Windows terminal, click **[Kbd]** in the search bar. In either the terminal or the window, press **Alt+K** to open [Klava](https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&lang=en). In the window, hold **Ctrl** and press plus or minus to change the font size. **Ctrl+0** restores the original size.
 
@@ -84,7 +95,7 @@ Paint, Math, the on-screen keyboard and MP3 playback are available in the window
 <a id="pair"></a>
 ## Work with someone on another computer
 
-Run these shared Mix document commands from the `LMX` folder of the full build.
+For shared Mix documents, open the `LMX` folder of the full desktop build. In the windowed macOS build, run the commands beside `LMX Commander.app`.
 
 Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\lmx.exe` wherever you see `./lmx`.
 
@@ -94,7 +105,7 @@ Replace `192.168.1.20` with the owner's address on your local network. On Window
 4. The owner presses **Alt+N**, then **F7**, types a name and presses **Enter**. Press **F4** to edit, **F2** to save and **Esc** to return.
 5. Select the document, press **F8**, then **1**, and choose a permission. Use **1** for reading, **2** for suggesting changes or **3** for editing. Give the guest the complete single-use code, including the digits before the hyphen. It expires in ten minutes. The guest presses **Alt+N**, **F8**, **2**, types the code and presses **Enter**. To remove access, the owner presses **F9**, selects the guest and presses **Enter**, then **0**.
 
-To connect at startup, the owner runs `./lmx hostWindow: "192.168.1.20"` and the guest runs `./lmx window: "192.168.1.20"`. For a terminal use `hostPanel` and `panel` respectively.
+To connect at startup in a terminal, the owner runs `./lmx hostPanel: "192.168.1.20"` and the guest runs `./lmx panel: "192.168.1.20"`. To connect in a window, use `hostWindow:` and `window:` respectively in the windowed build.
 
 **Bulk editing.** Open a shared document with **F4** and save your draft. Press **Ctrl+F**, type the search text and press **Enter**. Press **Tab** and type the replacement. **F4** replaces one match and **F7** replaces all matches, skipping text another editor has already changed. Press **Esc** to close the search and **Ctrl+Z** to undo the entire replacement.
 
@@ -103,7 +114,7 @@ Next time, repeat only step 3. To work alone, run `./lmx init` once and use the 
 <a id="data"></a>
 ## Keys and LMX updates
 
-Starting with 233-r12, LMX stores its data in the `data` folder beside the top-level `lmx` or `lmx.exe` launcher. On macOS the folder sits beside `LMX Commander.app`. On Android each app uses its own `filesDir/data`. If you move the program to another folder, move `data` with it.
+Starting with 233-r12, desktop Commander stores its data in the `data` folder beside the main `lmx` or `lmx.exe` launcher. In the windowed macOS build, this folder sits beside `LMX Commander.app`. In Terminal, it sits inside `LMX`. Each Android APK uses its own `filesDir/data`. If you move the desktop program to another folder, move `data` with it.
 
 Your sharing profile lives in `data/machines`. If you set `LMX_KIT_HOME`, that folder takes precedence. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
 

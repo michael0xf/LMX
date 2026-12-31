@@ -9,12 +9,31 @@
 7. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
-10. <a id="compact"></a>**Скачать LMX · компактная сборка**
-    - [Linux x86-64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-arm64.zip) · [macOS x86_64 · 233-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-x86_64.zip) · [Android · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-android.apk) · APK подписан, ZIP без подписи · [SHA-256](downloads/233-r16/SHA256SUMS)
-    - [FreeDOS x86 графика · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · [FreeDOS x86 терминал · 233-r16](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip)
+10. <a id="compact"></a>**Компактные сборки** · [19 языков и результаты проверок](#embedded) · [SHA-256](verify-downloads.ru.md#abi1)
+    Для каждой системы один Embedded с Compact и исходниками адаптеров. Графика и терминал используют общий загрузчик. У FreeDOS два отдельных загрузчика.
+    - [233-abi1-r4 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · Windows x64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Compact 233-r4
+    - [233-abi1-r4 · macOS Intel · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
+    - [233-abi1-r4 · macOS Intel · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-x86_64.zip) · Compact 233-r4 · Commander в подготовке
+    - [233-abi1-r4 · Android 11+ arm64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ arm64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-abi1-r4 · Android 11+ x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-android.zip) · Compact APK 233-r16
+    - [233-r16 · FreeDOS x86 · графика VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · нет Embedded
+    - [233-r16 · FreeDOS x86 · терминал 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip) · нет Embedded
+    - Linux RISC-V 64 musl · графика — нет оконного модуля
+    - [233-abi1-r4 · Linux RISC-V 64 musl · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip) · Compact 233-r4 · эксперимент
+    - Windows NT 4.0 x86 · графика — нет сборки · нет Embedded
+    - Windows NT 4.0 x86 · терминал — нет сборки · нет Embedded
+    - MIR · c2m · Linux x86-64 · терминал — прототип Compact с нативными библиотеками · нет Embedded
+    - WASM · WASI · Node.js · терминал — нет сборки · нет Embedded
 11. [LMX Embedded и адаптеры для 19 языков](#embedded)
 
-Компактная сборка LMX — это [автоматический установщик](verify-downloads.ru.md#installer). В неё входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
+Compact — [загрузчик модулей](verify-downloads.ru.md#installer). Распакуйте Embedded и откройте каталог `LMX-Embedded/compact`. В Linux и macOS выполните `./lmx install list`, в Windows PowerShell — `.\lmx.exe install list`. На Android установите APK из той же папки. Оконный Commander для Android устанавливается через систему. Для терминального нужен доступ к оболочке Android.
 
 В **FreeDOS** нужен DPMI-хост, например CWSDPMI, чтобы запускать 32-битные программы. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули. Для FreeDOS в этом списке пока только учебный модуль `toy`.
 
@@ -111,13 +130,21 @@ LMX совмещает выразительность динамических �
 **Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
 
 <a id="embedded"></a>
-## Скачать LMX Embedded 233-abi1-r4
+## LMX Embedded · адаптеры для 19 языков
 
-Каждый архив содержит библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка](#compact) для выбранной системы.
+[Скачать Embedded с Compact](#compact) · [Проверить архив](verify-downloads.ru.md#abi1) · [API библиотеки](read.html?doc=c-api&lang=ru)
 
-[Linux x86-64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64 · 233-abi1-r4](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
+Каждый комплект содержит библиотеку, `lmx.h`, пакет Python `lmx/`, исходники адаптеров и примеры в `bindings/`. Для запуска нужны компилятор или среда языка под вашу ОС. JavaScript и TypeScript используют Node.js, Kotlin — JVM, Dart — нативный FFI.
 
-Распакуйте `LMX-Embedded`. В корне находятся `lmx.h` и пакет `lmx` для Python. Остальные адаптеры и примеры лежат в `bindings/`. [API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
+Ниже перечислены проверки на каждой платформе. Остальные сочетания пока не проверены. На FreeDOS, Windows NT 4.0 x86, MIR и WASM нет готовой библиотеки ABI 1 ни для одного из 19 языков.
+
+<a id="adapter-tests"></a>
+- **Linux x86-64** · запущены все 19 · библиотека для glibc, загрузчик также для musl
+- **Windows x64** · проверены C, C++, Python, C#, JavaScript, TypeScript, Java, PowerShell, Go, VB.NET
+- **macOS arm64** · проверены C, C++, Python
+- **macOS Intel** · проверены C, C++, Python
+- **Android 11+ arm64 / Android 11+ x86-64** · проверена линковка C, C++ · без запуска на устройстве
+- **Linux RISC-V 64 musl** · проверены C, C++, Python, Ruby, Zig, PHP · в QEMU
 
 <a id="adapters"></a>
 ### Как подключить LMX к своему приложению

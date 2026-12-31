@@ -7,6 +7,10 @@
     "run": 52949229512,
     "sha256": "d306ea4ab9a38bd9306d6fff6e037a306ea2ffd28051e38ae8609065639435d6"
   },
+  "LMX-Embedded-233-abi1-r4-macos-x86_64.zip": {
+    "run": 52948561164,
+    "sha256": "a19ad50757a37c316c601e3c09689a114ff787b7526f200e4fa0ee5dfdaee158"
+  },
   "LMX-Terminal-233-r16-android-arm64.zip": {
     "run": 52949670936,
     "sha256": "dc7c0a6e8c27724de6df46b3e983f96c69ed60a946fd8c4ecad1f152698d5e7c"
@@ -18,5 +22,13 @@
   "LMX-Terminal-233-r16-linux-riscv64-musl.zip": {
     "run": 52949670936,
     "sha256": "8f23488c93028051b96c063001a791b07aeb83111de4ce1002bf99ad3e5df9a2"
+  },
+  "LMX-Terminal-233-r16-macos-arm64.zip": {
+    "run": 52950954181,
+    "sha256": "93aa7262770a7f1db04e774a575c059dc9e608c3d5d3664cd3a065dd504f70f9"
+  },
+  "LMX-Terminal-233-r16-windows-x64.zip": {
+    "run": 52950691300,
+    "sha256": "11f6da59b4002bc226a6c77370e83e26b95b103698f5b8d67c70f6492293ba05"
   }
 }

@@ -26,7 +26,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      NAME: LMX-Embedded-233-abi1-r4-${{ matrix.target }}
+      COMPACT_VERSION: 233-r5
+      NAME: LMX-Embedded-233-abi1-r5-${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -48,11 +49,17 @@ jobs:
           version=$(jq -er .version "$request")
           id=$(jq -er .run "$request")
           [[ "$version" =~ ^[0-9]+-r[0-9]+$ && "$id" =~ ^[0-9]+$ ]]
+          gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
+          [[ "$version" == "$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")" ]] || {
+            echo "The approved Compact APK does not match this checkout" >&2
+            exit 1
+          }
           apk="LMX-Compact-$version-android.apk"
           digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' "$request")
           [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
           mkdir "$dest/compact"
           if gh run download "$id" --name "LMX-$version-android-signed" --dir "$RUNNER_TEMP/signed"; then
+            jq -e --slurpfile approval "$request" '. == $approval[0]' "$RUNNER_TEMP/signed/android-publication.json"
             cp "$RUNNER_TEMP/signed/$apk" "$dest/compact/"
           else
             # Expired CI artifact: extract only the approved APK from the released SDK.
@@ -67,6 +74,40 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu
           bash tools/embedded/rv64/build.sh "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/LMX-Embedded/compact/lmx"
+          cat > "$RUNNER_TEMP/LMX-Embedded/compact/PACKAGE.LMX" <<EOF
+          package:
+              name: "lmx-compact"
+              version: "$COMPACT_VERSION"
+              platform: "linux-riscv64-musl"
+              entry: "LMX-Embedded/compact/lmx"
+          EOF
+      - name: Verify the v2 catalogue in each packaged library and loader
+        run: |
+          python3 - "$RUNNER_TEMP/LMX-Embedded" "${{ matrix.target }}" <<'PY'
+          import sys
+          from pathlib import Path
+          from zipfile import ZipFile
+          root, target = Path(sys.argv[1]), sys.argv[2]
+          source = Path('lmx-dev/libraries/install')
+          catalogue = (source / 'modules.v2.lmx').read_bytes()
+          key = (source / 'modules.v2.pub').read_bytes().strip()
+          def check(data, label):
+              if not catalogue or len(key) != 64 or catalogue not in data or key not in data:
+                  raise SystemExit(f'Missing v2 catalogue or key in {label}')
+              print(f'Checked v2 catalogue and key in {label}')
+          if target == 'android':
+              apk, = (root / 'compact').glob('LMX-Compact-*-android.apk')
+              with ZipFile(apk) as package:
+                  for abi in ('arm64-v8a', 'x86_64'):
+                      lib = root / 'jniLibs' / abi / 'liblmx.so'
+                      check(lib.read_bytes(), lib)
+                      entry = f'lib/{abi}/libmain.so'
+                      check(package.read(entry), entry)
+          else:
+              for path in ('liblmx.so', 'compact/lmx'):
+                  check((root / path).read_bytes(), path)
+          PY
       - name: Verify package layout and produce one archive
         run: |
           set -euo pipefail

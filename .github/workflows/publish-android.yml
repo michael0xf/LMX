@@ -35,6 +35,8 @@ jobs:
             (.event == "push" or .event == "workflow_dispatch") and .conclusion == "success"
             and .repository.id == .head_repository.id' run.json
           gh run download "$id" --name "LMX-$version-android-signed" --dir packages
+          # The approved run and both APK hashes must match the signing job exactly.
+          jq -e --slurpfile approval "$request" '. == $approval[0]' packages/android-publication.json
           for prefix in LMX LMX-Compact; do
             file="$prefix-$version-android.apk"
             digest=$(jq -er --arg file "$file" '.sha256[$file]' "$request")

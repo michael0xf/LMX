@@ -1,8 +1,8 @@
 {
-  "version": "233-r16",
-  "run": 52935947464,
+  "version": "233-r17",
+  "run": 52956240640,
   "sha256": {
-    "LMX-233-r16-android.apk": "760d1ef3b804f77e6b1c642665595be8d932a2ca6336a773d8a76323f679eb58",
-    "LMX-Compact-233-r16-android.apk": "7faf0d3010b5662fc8bf4f0ea079a68b06d59a41b0f0cfdf242d85233d57e0ce"
+    "LMX-233-r17-android.apk": "c61a74808ba7752b60ef8b464db4c2b7ae2364587c54b2af1f3f370afbc8282b",
+    "LMX-Compact-233-r17-android.apk": "661dd2cc7d71181589b3bbe0e8b932191803da8e0a1ff54c2eee02d5a39feff9"
   }
 }

@@ -24,6 +24,7 @@ public class LmxCompactActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        com.mtk.lmx.commander.ExportSourcesActivity.addShortcut(this);
         worker.execute(() -> nativeHome(getFilesDir().getAbsolutePath()));
 
         LinearLayout root = new LinearLayout(this);

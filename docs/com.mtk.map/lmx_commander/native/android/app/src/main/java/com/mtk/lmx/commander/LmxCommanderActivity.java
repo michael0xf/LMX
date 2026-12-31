@@ -167,6 +167,7 @@ public class LmxCommanderActivity extends SDLActivity {
     protected void onCreate(Bundle savedInstanceState) {
         copyProgramGraph();
         super.onCreate(savedInstanceState);
+        ExportSourcesActivity.addShortcut(this);
         hideSystemKeyboard();
         if (moveToHomeTaskIfNeeded()) {
             return;

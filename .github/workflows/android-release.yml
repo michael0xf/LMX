@@ -16,6 +16,8 @@ on:
       - 'tools/embedded/android/compact.c'
       - 'tools/embedded/android/pack-compact.sh'
       - 'tools/embedded/android/COMPACT.md'
+      - 'tools/platforms/source-kit.py'
+      - 'tools/platforms/kit-tool.sh'
       - 'seed/linux/**'
 permissions:
   contents: read
@@ -41,14 +43,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            seed/linux
-            tools/lmx_dev
-            tools/embedded
-            tools/platforms
+            src
+            seed
+            tools
             html/c-api
             third_party/sljit
             docs/com.mtk.map
+            docs/runtime_server
             lmx-dev/libraries
+            lmx-dev/kernel-3/kernel
             third_party/lmx_c99_compact
       - name: Compile Full and the shared Compact library and clients
         id: build
@@ -97,7 +100,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          sparse-checkout: docs/com.mtk.map/lmx_commander/native/android
+          sparse-checkout: |
+            docs/com.mtk.map/lmx_commander/native/android
+            tools/platforms
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: native-*
@@ -118,6 +123,7 @@ jobs:
               unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "lib/$abi/liblmx.so" | cmp - "app/src/compact/jniLibs/$abi/liblmx.so"
             done
             cp "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "$RUNNER_TEMP/unsigned/$flavor.apk"
+            python3 "$GITHUB_WORKSPACE/tools/platforms/check-android-kit.py" "$flavor" "$RUNNER_TEMP/unsigned/$flavor.apk"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

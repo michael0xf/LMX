@@ -24,8 +24,8 @@ android {
     defaultConfig {
         minSdk 30
         targetSdk 34
-        versionCode 18
-        versionName "233-r18"
+        versionCode 19
+        versionName "233-r19"
         ndk {
             abiFilters "x86_64", "arm64-v8a"
         }
@@ -44,7 +44,7 @@ android {
     sourceSets {
         main {
             manifest.srcFile "src/common/AndroidManifest.xml"
-            java.srcDirs = []
+            java.srcDirs = ["src/common/java"]
             jniLibs.srcDirs = []
         }
         full {

@@ -16,12 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [android-arm64, android-x86_64, linux-riscv64-musl]
+        target: ${{ fromJSON(contains(github.event.head_commit.message, '[android-terminal]') && '["android-arm64","android-x86_64"]' || '["android-arm64","android-x86_64","linux-riscv64-musl"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      VERSION: 233-r18
-      NAME: LMX-Terminal-233-r18-${{ matrix.target }}
+      VERSION: ${{ startsWith(matrix.target, 'android-') && '233-r19' || '233-r18' }}
+      NAME: LMX-Terminal-${{ startsWith(matrix.target, 'android-') && '233-r19' || '233-r18' }}-${{ matrix.target }}
       PLATFORM: ${{ matrix.target }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:

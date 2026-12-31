@@ -3,14 +3,23 @@
 set -eo pipefail
 abi=$1
 case $abi in
-  arm64-v8a) triple=aarch64-linux-android ;;
-  x86_64) triple=x86_64-linux-android ;;
+  arm64-v8a) triple=aarch64-linux-android; arch=arm64 ;;
+  x86_64) triple=x86_64-linux-android; arch=x86_64 ;;
   *) exit 2 ;;
 esac
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export ANDROID_API=30
+# Stage the shared sources once, before this checkout acquires generated
+# files. The two runners supply distinct native Tools to the merged APK.
+assets=$RUNNER_TEMP/native/full/assets
+mkdir -p "$assets/LMX-Tool"
+if [ "$abi" = arm64-v8a ]; then
+  python3 tools/platforms/source-kit.py "$assets/core" --full
+  python3 tools/platforms/source-kit.py "$RUNNER_TEMP/native/compact/assets/core"
+fi
+bash tools/platforms/kit-tool.sh "android-$arch" "$assets/LMX-Tool/$abi"
 export TOOL="$work/tool/lmx"
 mkdir -p "$work/tool"
 cp seed/linux/lmx.{c,lmx,build} "$work/tool/"

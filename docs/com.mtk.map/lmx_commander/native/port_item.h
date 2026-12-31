@@ -18,7 +18,7 @@
 
 typedef struct {
     char total[96], detail[256], short_detail[96];
-    int current,count,widest;
+    int current,count;
     char lines[][64];
 } NcFileCard;
 
@@ -112,10 +112,6 @@ static NcFileCard *nc_item_card(const char *dir,void *items,int count) {
         const struct dirent *entry=entries[i];
         if (!strcmp(entry->d_name,"..")) continue;
         if (!rows && entry->d_type==DT_DIR) continue;
-        int width=0;
-        for (const unsigned char *s=(const unsigned char *)entry->d_name;*s;s++)
-            if ((*s&192)!=128) width+=*s>=228?2:1;
-        if (width>card->widest) card->widest=width;
         int n=snprintf(path,sizeof path,"%s%s%s",dir,dir[strlen(dir)-1]=='/'?"":"/",entry->d_name);
         unsigned long long size;
         int kind=n<0 || (size_t)n>=sizeof path ? -1 : nc_item_stat(path,&size,NULL,rows?card->lines[i]:NULL);

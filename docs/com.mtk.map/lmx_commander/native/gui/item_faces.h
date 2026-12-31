@@ -92,9 +92,9 @@ static void nc_draw_captions(const NcFrame *f,int modal) {
         const char *title=f->text+b->text;
         const char *meta=b->detail?f->text+b->detail:NULL;
         int small=meta && *meta?SDL_max(4,(ui.ch*7/10)&~1):0;
-        int footer=small?SDL_min(ui.ch,h/2):0;
+        int footer=small?SDL_min(ui.ch,*title?h/2:h):0;
         nc_fill(x,y,w+nc_gui_pixels(1)*2,h,nc_pixel(ink.bg));
-        if (!nc_item_label(title,x,y,w,h-footer,ui.ch,nc_pixel(ink.fg))) {
+        if (*title && !nc_item_label(title,x,y,w,h-footer,ui.ch,nc_pixel(ink.fg))) {
             /* At tiny sizes the full item can exceed even a 4px face.
                Preserve the normal leading text. The status line also has
                the full name and fitting uses the entire panel there. */

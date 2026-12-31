@@ -73,7 +73,7 @@ NcNav:
                 if: files
                     focusRow := p\focus - p\top
                     if: focusRow >= 0 && NcFileList.view\enabled(p)
-                        focusRow := 1 + (focusRow % NcFileList.view\rows(p)) * NcFileList.view\stride(p)
+                        focusRow := 1 + NcFileList.position\row(p)
                 c.nc_nav_lift(p\x p\y p\w State\raised p\h (p = NcWindow\side\get(NcWindow\State\side)) focusRow files)
                 return: bar\draw(p (p\x + files) p\y (p\w - 2 * files))
             if: (p\mode = 14 || NcChild.inset\special(p) || NcChild.pair\hosted(p)) && p\terminalId = 0

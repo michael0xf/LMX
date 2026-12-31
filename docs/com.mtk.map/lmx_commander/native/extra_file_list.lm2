@@ -19,25 +19,188 @@ NcFileList:
         return: int
         enabled:
             return: p\mode = 0 && p\menu = 0 && p\folder != 0 && p\h >= 7 && p\w >= 16
-        stride:
-            if: c.nc_app_graphics = 0 || p\h < 10 || p\mode != 0 || p\menu != 0
-                return: 1
-            # Leave room for the date. Long UTF-8 names can use more than
-            # one line. All items in the directory share the same pitch.
-            width :int NcColumns.layout\width(p\w (p\h - 4) p\count) - 3 - NcColumns.more\space(p)
-            card :@c.NcFileCard snapshot\get(p)
-            if: card = 0 || width < 1
-                return: 2
-            step :int 2 + card\widest / (width * 3)
-            if: step > p\h - 4
-                return: p\h - 4
-            return: step
-        rows:
-            return: NcColumns.layout\rows(p\w ((p\h - 4) / stride()) p\count)
         columns:
             return: NcColumns.layout\columns(p\w (p\h - 4) p\count)
+        width:
+            return: NcColumns.layout\width(p\w (p\h - 4) p\count)
+        inset:
+            left :int 1 + 2 * c.nc_app_graphics
+            if: NcConsole.Screen\large && width() - NcColumns.more\space(p) >= left + 4
+                left += 2
+            return: left
+        details:
+            return: c.nc_app_graphics && p\h >= 10
         capacity:
-            return: NcColumns.layout\capacity(p\w ((p\h - 4) / stride()) p\count)
+            return: page\after(p p\top) - p\top
+        split:
+            # Fill downwards. Balance short directories by occupied lines,
+            # keeping complete cards together on both sides of the rule.
+            first :int p\top
+            middle :int column\after(p first)
+            if: middle = first || p\top > 0 || column\after(p middle) < p\count
+                return: middle
+            last :int column\before(p p\count)
+            total :int extent\lines(p first p\count)
+            used :int 0
+            i :int first
+            while: i < middle
+                h :int card\height(p i)
+                if: i > first && i >= last && 2 * used + h > total
+                    break
+                used += h
+                i += 1
+            return: i
+    # Measurement and drawing use the console's UTF-8 decoder. A combining
+    # mark stays with its base even at the exact end of the line.
+    card:
+        p :@NcWindow.Page
+        index :int
+        return: int
+        height:
+            width :int view\width(p) - view\inset(p) - NcColumns.more\space(p)
+            rest :@char NcDirectory.row\name(p\folder index)
+            h :int view\details(p)
+            while: rest != 0 && rest[0] != 0 && h < p\h - 4
+                start :@char rest
+                NcConsole.span\cells(@rest start width 0)
+                h += 1
+                if: rest = start
+                    break
+            if: h < 1
+                return: 1
+            return: h
+    extent:
+        p :@NcWindow.Page
+        first :int
+        stop :int
+        return: int
+        lines:
+            used :int 0
+            while: first < stop
+                used += card\height(p first)
+                first += 1
+            return: used
+    column:
+        p :@NcWindow.Page
+        edge :int
+        return: int
+        after:
+            space :int p\h - 4
+            while: edge < p\count && space > 0
+                space -= card\height(p edge)
+                if: space < 0
+                    break
+                edge += 1
+            return: edge
+        before:
+            space :int p\h - 4
+            while: edge > 0 && space > 0
+                space -= card\height(p (edge - 1))
+                if: space < 0
+                    break
+                edge -= 1
+            return: edge
+    page:
+        p :@NcWindow.Page
+        edge :int
+        return: int
+        after:
+            return: column\after(p column\after(p edge))
+        before:
+            return: column\before(p column\before(p edge))
+    motion:
+        p :@NcWindow.Page
+        key :int
+        return: int
+        move:
+            if: p\count = 0
+                p\focus := -1
+                p\top := 0
+                return: 1
+            if: p\top < 0
+                p\top := 0
+            if: p\top >= p\count
+                p\top := p\count - 1
+            if: key = 10 || key = 5
+                p\focus := 0
+                p\top := 0
+            if: key = 6
+                p\focus := p\count - 1
+            if: key = 1 || key = 2
+                p\focus += 2 * key - 3
+            if: key = 3 || key = 4
+                next :int page\after(p p\top)
+                if: key = 3
+                    next := page\before(p p\top)
+                if: next = p\top
+                    p\focus := 0
+                else:
+                    p\focus += next - p\top
+                p\top := next
+            if: key = 7 || key = 8
+                p\top += 6 * key - 45
+            if: p\top < 0
+                p\top := 0
+            if: p\top >= p\count
+                p\top := p\count - 1
+            if: p\focus < 0
+                p\focus := 0
+            if: p\focus >= p\count
+                p\focus := p\count - 1
+            stop :int page\after(p p\top)
+            if: stop = p\count
+                p\top := page\before(p stop)
+            if: key = 7 || key = 8
+                if: p\focus < p\top
+                    p\focus := p\top
+                if: p\focus >= stop
+                    p\focus := stop - 1
+            if: p\focus < p\top
+                p\top := p\focus
+            if: p\focus >= stop
+                p\top := page\before(p (p\focus + 1))
+            return: 1
+    position:
+        p :@NcWindow.Page
+        return: int
+        row:
+            first :int p\top
+            middle :int view\split(p)
+            if: p\focus >= middle
+                first := middle
+            return: extent\lines(p first p\focus)
+    locate:
+        p :@NcWindow.Page
+        col :int
+        row :int
+        clamp :int
+        return: int
+        index:
+            first :int p\top
+            stop :int view\split(p)
+            if: col
+                first := stop
+                stop := column\after(p first)
+            i :int first
+            while: i < stop
+                row -= card\height(p i)
+                if: row < 0
+                    return: i
+                i += 1
+            if: clamp && stop > first
+                return: stop - 1
+            return: -1
+    horizontal:
+        p :@NcWindow.Page
+        right :int
+        return: int
+        move:
+            if: p\focus < p\top || (p\focus >= view\split(p)) = right
+                return: 1
+            target :int locate\index(p right position\row(p) 1)
+            if: target >= 0
+                p\focus := target
+            return: 1
     hit:
         p :@NcWindow.Page
         x :int
@@ -45,13 +208,11 @@ NcFileList:
         return: int
         index:
             row :int y - p\y - 2
-            if: row < 0
+            pitch :int view\width(p) + 1
+            x -= p\x
+            if: row < 0 || row >= p\h - 4 || x < 0 || x >= p\w || x % pitch = pitch - 1 || x / pitch >= view\columns(p)
                 return: -1
-            step :int view\stride(p)
-            pos :int NcColumns.hit\index(p\w ((p\h - 4) / step) p\count (x - p\x) (row / step))
-            if: pos < 0 || p\top + pos >= p\count
-                return: -1
-            return: p\top + pos
+            return: locate\index(p (x / pitch) row 0)
     # Resolve each desktop link against a known catalogue before requesting
     # a native icon. Share the scan on cache misses in the current frame.
     icon:
@@ -92,6 +253,7 @@ NcFileList:
         x :int
         y :int
         w :int
+        h :int
         selected :int
         catalogue :@@
         draw:
@@ -111,29 +273,39 @@ NcFileList:
                 role := 44
             if: selected && index = p\focus
                 role := 41
-            text :[4128]char
-            if: c.nc_app_graphics
-                if: folder = 0 && c.nc_link_suffix(name)
-                    c.snprintf(@text[0] 4128U "%s  %s" prefix name)
-                else:
-                    c.snprintf(@text[0] 4128U "  %s%s" prefix name)
-            else:
-                c.snprintf(@text[0] 4128U "%s%s" prefix name)
             w -= NcColumns.more\space(p)
-            NcColumns.dots\draw((x + w) y view\stride(p) role)
-            NcConsole\line\put(y x w role @text[0])
+            inset :int view\inset(p)
+            room :int w - inset
+            NcColumns.dots\draw((x + w) y h role)
+            rest :@char name
+            j :int 0
+            rows :int h - view\details(p)
+            while: j < rows
+                NcConsole.line\put((y + j) x w role "")
+                if: j = 0
+                    if: selected && index = p\focus && inset > 1 + 2 * c.nc_app_graphics
+                        c.nc_frame_glyph("▶" 3U 1)
+                    if: c.nc_app_graphics = 0 || marked
+                        at :int inset - 1
+                        if: c.nc_app_graphics && folder = 0 && c.nc_link_suffix(name)
+                            at -= 2
+                        NcConsole.line\put(y (x + at) 1 role prefix)
+                NcConsole.line\put((y + j) (x + inset) room role "")
+                start :@char rest
+                NcConsole.span\cells(@rest start room 1)
+                j += 1
             if: c.nc_app_graphics
                 icon\draw(p name path folder x y catalogue)
-                h :int view\stride(p)
                 info :@char 0
-                if: h > 1
+                if: view\details(p)
                     info := c.nc_item_metadata(snapshot\get(p) index)
-                    j :int 1
-                    while: j < h
-                        NcConsole\line\put((y + j) x w role "")
-                        j += 1
-                    NcConsole\line\put((y + h - 1) (x + 3) (w - 3) role info)
-                c.nc_caption(y (x + 3) (w - 3) h name info)
+                    NcConsole.line\put((y + rows) x w role "")
+                    NcConsole.line\put((y + rows) (x + inset) room role info)
+                    c.nc_caption((y + rows) (x + inset) room 1 "" info)
+                # Only an individual name taller than the entire column
+                # needs a smaller face. Ordinary names are native cells.
+                if: rest != 0 && rest[0] != 0
+                    c.nc_caption(y (x + inset) room rows name 0)
     footer:
         p :@NcWindow.Page
         catalogue :@@
@@ -181,22 +353,22 @@ NcFileList:
         return: int
         draw:
             catalogue :@ 0
-            h :int view\rows(p)
-            cols :int view\columns(p)
+            w :int view\width(p)
             NcColumns.box\rule(p\x (p\y + 1) p\w (p\h - 3))
             col :int 0
-            w :int NcColumns.layout\width(p\w h p\count)
-            while: col < cols
+            index :int p\top
+            stop :int view\split(p)
+            while: col < view\columns(p)
                 x :int p\x + col * (w + 1)
                 NcConsole\line\put((p\y + 1) (x + (w - 4) / 2) 4 44 "Name")
                 row :int 0
-                while: row < h
-                    index :int p\top + col * h + row
-                    if: index >= p\count
-                        break
-                    item\draw(p index x (p\y + row * view\stride(p) + 2) w selected @catalogue)
-                    row += 1
+                while: index < stop
+                    h :int card\height(p index)
+                    item\draw(p index x (p\y + row + 2) w h selected @catalogue)
+                    row += h
+                    index += 1
                 col += 1
+                stop := column\after(p index)
             footer\draw(p @catalogue)
             if: catalogue != 0
                 CommanderTools\rows\close(catalogue)

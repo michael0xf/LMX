@@ -650,7 +650,7 @@ NcWindow:
             if: NcDesk.grid\enabled(p)
                 MixaList\View\height := NcDesk.grid\capacity(p)
             if: NcFileList\view\enabled(p)
-                MixaList\View\height := NcFileList\view\capacity(p)
+                return: NcFileList.motion\move(p key)
             if: p\h < 3
                 MixaList\View\height := 1
             # Keep the selected row at the same screen position on a
@@ -2968,6 +2968,8 @@ NcWindow:
                 at := p\top - 1
                 if: direction < 0
                     at := p\top + p\h - 2
+                    if: NcFileList.view\enabled(p)
+                        at := NcFileList.page\after(p p\top)
                     if: at > p\count
                         at := p\count
             remaining :int p\count
@@ -4616,11 +4618,7 @@ NcWindow:
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
             if: (k = 1107 || k = 1108) && NcFileList\view\enabled(p) && NcFileList\view\columns(p) = 2
-                step :int NcFileList\view\rows(p)
-                if: k = 1107
-                    step := 0 - step
-                p\focus += step
-                return: shift\move(p 9)
+                return: NcFileList.horizontal\move(p (k = 1108))
             if: k = 27
                 if: c.strlen(State\line) != 0U
                     c.strcpy(State\line "")

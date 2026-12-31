@@ -82,6 +82,8 @@ NcMachine:
                         c.nm_discard_keys()
                         State\waitSide := other
                         n :int y - peer\y - 1 + peer\top
+                        if: NcFileList.view\enabled(peer)
+                            n := NcFileList.hit\index(peer x y)
                         if: peer\mode != 13 && peer\terminalId = 0 && n >= peer\top && n < peer\count && y < peer\y + peer\h - 1
                             peer\focus := n
                     return: 1

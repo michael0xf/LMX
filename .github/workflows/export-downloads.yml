@@ -1,0 +1,47 @@
+name: Export current LMX packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/export-downloads.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /html/downloads/233-r16/
+            /html/downloads/233-abi1-r4/
+            /html/downloads/233-r12/*.apk
+            /html/downloads/229-r3/
+            /html/downloads/229-abi1-preview1/
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52913435304
+          name: LMX-233-r16-macos-arm64
+          github-token: ${{ github.token }}
+          path: mac
+      - name: Verify, export and download again before retiring Git copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cp html/downloads/{233-r16,233-abi1-r4}/*.zip html/downloads/233-r12/*.apk mac/*.zip dist/
+          sed '/233-r13-macos/d' html/downloads/{233-r16,233-abi1-r4}/SHA256SUMS > sums
+          echo '86aa735437e842d57143c49011a5e071a00608c20f218a67650e4e856586e93c  LMX-233-r16-macos-arm64.zip' >> sums
+          (cd dist && sha256sum -c ../sums)
+          test "$(ls dist | wc -l)" = 17
+          for v in 229-r3 229-abi1-preview1; do
+            (cd html/downloads/$v && sha256sum -c SHA256SUMS)
+            tar -C html/downloads -cf "dist/ci-$v.tar" "$v"
+          done
+          (cd dist && sha256sum ci-*.tar) >> sums
+          gh release create lmx-downloads dist/* --target 932e0442f6d7a056cc4e4adac414b9ca460a7370 --title 'LMX downloads' --notes 'Current installers and SDKs. The two ci-*.tar files are fixed Windows build and test inputs. Use the versioned packages below for installation.' --latest=false
+          gh release download lmx-downloads -D verify
+          (cd verify && sha256sum -c ../sums)

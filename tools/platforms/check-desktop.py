@@ -74,7 +74,14 @@ def check_kit(path, archive):
         sys.exit(f"{path.name}: Commander payload in Compact kit")
     files = archive.read(root + "bindings/files.txt").decode().splitlines()
     reference = Path(__file__).resolve().parents[2] / "lmx-dev/libraries/api/bindings/files.txt"
-    if files != reference.read_text().splitlines():
+    expected = reference.read_text().splitlines()
+    if nt32:
+        expected = [s for s in expected if not s.startswith(("swift/", "dart/"))]
+        required_hosts = {"pascal/lmx.pas", "pascal/checkpas.pas", "pascal/nt4rtl.py",
+                          "fortran/lmx.f90", "fortran/example.f90"}
+        if not required_hosts <= names:
+            sys.exit(f"{path.name}: missing {sorted(required_hosts - names)}")
+    if files != expected:
         sys.exit(f"{path.name}: unexpected binding manifest")
     for file in files:
         if "bindings/" + file not in names:

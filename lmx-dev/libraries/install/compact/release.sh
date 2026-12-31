@@ -218,6 +218,9 @@ for item in $products; do
                 cp "$stage/sdk/product/$file" "$sdk/"
             done
             cp -R "$stage/sdk/product/bindings" "$sdk/"
+            mkdir "$sdk/pascal" "$sdk/fortran"
+            cp "$here/../../api/pascal/"*.pas "$here/../../api/pascal/README.md" "$here/../../api/pascal/nt4rtl.py" "$sdk/pascal/"
+            cp "$here/../../api/fortran/"*.f90 "$here/../../api/fortran/generate.py" "$here/../../api/fortran/README.md" "$sdk/fortran/"
             mkdir "$sdk/lmx"
             cp "$stage/sdk/product/lmx/"*.py "$sdk/lmx/"
             notices "$sdk"

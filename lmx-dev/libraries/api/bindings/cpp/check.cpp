@@ -1,6 +1,6 @@
 #include "lmx.hpp"
 #include <cassert>
-#include <iostream>
+#include <cstdio>
 
 int main() {
     using namespace lmx;
@@ -30,5 +30,5 @@ int main() {
     c.close();
     assert(reply.find("cpp") != std::string::npos && reply.find("spawn") != std::string::npos);
     assert(loader_check() == 0);
-    std::cout << "C++ OK\n";
+    std::puts("C++ OK");
 }

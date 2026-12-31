@@ -39,6 +39,8 @@ else
 fi
 bash tools/platforms/attach-abi.sh "$dest" "$product" flat
 cp -R lmx-dev/libraries/api/fortran "$dest/fortran"
+mkdir -p "$dest/pascal"
+cp lmx-dev/libraries/api/pascal/{lmx.pas,checkpas.pas,nt4rtl.py,README.md} "$dest/pascal/"
 if [[ $target != windows ]]; then
     "$product/check" about | cmp LICENSE -
     "$product/check"
@@ -118,14 +120,14 @@ cat > "$dest/README.md" <<'EOF'
 # LMX Compact · ABI 1
 
 Use the shared library directly from your host language. Start with ABI.md,
-example.c or example.py. See bindings/, lmx/ (Python) and fortran/.
+example.c or example.py. See bindings/, lmx/ (Python), fortran/ and pascal/.
 Run lmx-cli check, lmx-cli install list or lmx-cli --help from this folder.
 Use ./ on Unix, .exe on Windows. lmx-gui displays an offline check result
 (Linux uses zenity or xmessage). The two clients share one library.
 
 В этом каталоге лежит библиотека языка и два клиента. Запустите lmx-gui
 для проверки или lmx-cli --help для команд загрузчика. См. ABI.md,
-исходники адаптеров в bindings/, lmx/ и fortran/. Для графического
+исходники адаптеров в bindings/, lmx/, fortran/ и pascal/. Для графического
 отчёта в Linux понадобится zenity или xmessage.
 EOF
 archive="$out/LMX-Embedded-${EMBEDDED_VERSION:-233-abi1-r6}-$os.zip"

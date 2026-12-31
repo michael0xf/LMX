@@ -26,7 +26,7 @@ if len((args.compact/"exports.txt").read_text().splitlines()) != 34:
 
 
 def compact_files():
-    # Ship the same binding manifest as the desktop ABI kits.
+    # Only ship bindings with a matching Windows i686 host.
     names = ("lmx.dll", "lmx.def", "liblmx.dll.a", "lmx.h", "lmx_module.h",
              "lmx_loader.h", "check.exe", "check.c", "exports.txt")
     files = {name: (args.compact/name).read_bytes() for name in names}
@@ -36,10 +36,25 @@ def compact_files():
     files["table.c"] = (api/"tests/table.c").read_bytes()
     for path in sorted((api/"python/lmx").glob("*.py")):
         files["lmx/"+path.name] = path.read_bytes()
-    for name in ["files.txt", *(bindings/"files.txt").read_text().splitlines()]:
+    for folder, sources in {
+        "pascal": ("lmx.pas", "checkpas.pas", "nt4rtl.py", "README.md"),
+        "fortran": ("lmx.f90", "example.f90", "generate.py", "README.md"),
+    }.items():
+        for source in sources:
+            files[folder+"/"+source] = (api/folder/source).read_bytes()
+    manifest = [name for name in (bindings/"files.txt").read_text().splitlines()
+                if not name.startswith(("swift/", "dart/"))]
+    files["bindings/files.txt"] = ("\n".join(manifest)+"\n").encode()
+    for name in manifest:
         if not name or "\\" in name or ".." in Path(name).parts or Path(name).is_absolute():
             raise SystemExit("Invalid binding manifest entry")
         files["bindings/"+name] = (bindings/name).read_bytes()
+    index = files["bindings/README.md"].decode().splitlines()
+    index = [line for line in index if not line.startswith(("- **Swift**", "- **Dart "))]
+    pos = index.index("## One request from any host")
+    index[pos:pos] = ["- **Free Pascal** · [Unit and example](../pascal/README.md)",
+                      "- **Fortran** · [ISO_C_BINDING](../fortran/README.md)", ""]
+    files["bindings/README.md"] = ("\n".join(index)+"\n").encode()
     return files
 
 
@@ -83,6 +98,11 @@ folder for each edition. For a VM allow 256 MiB RAM. Run LMX\\lmx.exe.
             readme += """
 Embed lmx.dll in a 32-bit process. Both clients use the same ABI 1 DLL.
 See lmx.h, lmx_loader.h, SDK.md, example.c, example.py and bindings/.
+For Free Pascal use pascal/lmx.pas. For Fortran use fortran/lmx.f90.
+On NT 4.0 see pascal/README.md for the compatible Win32 RTL.
+For C++ use a static MinGW runtime, an 8 MiB stack and liblmx.dll.a.
+For 32-bit Node.js use TypeScript 5.9.3 for the TypeScript example.
+Modern language runtimes may require newer Windows than the DLL.
 Run check.exe to read a document through the C API and verify the signed
 module list. Compile check.c with a 32-bit MinGW compiler and liblmx.dll.a.
 Use a compatible language runtime. The adapter sources do not bundle

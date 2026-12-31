@@ -6,7 +6,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 export LMX_SITE_APPS=1 LMX_VERSION=233-r15
-LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$here/modules.lmx")
+LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$here/modules.v2.lmx")
 export LMX_SERIAL
 cd "$work"
 python3 - <<'PY'

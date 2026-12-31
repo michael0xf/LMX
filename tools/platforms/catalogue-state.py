@@ -7,10 +7,10 @@ import subprocess
 import tempfile
 
 install = Path('lmx-dev/libraries/install')
-key = (install/'modules.pub').read_text('ascii').strip()
+key = (install/'modules.v2.pub').read_text('ascii').strip()
 if key != os.environ['PUBLISHER'] or not re.fullmatch('[a-f0-9]{64}', key):
     raise SystemExit('Publisher does not match the deployed clients')
-header, body = (install/'modules.lmx').read_bytes().split(b'\n', 1)
+header, body = (install/'modules.v2.lmx').read_bytes().split(b'\n', 1)
 if not re.fullmatch(b'# ed25519 [a-f0-9]{128}', header):
     raise SystemExit('Invalid catalogue header')
 with tempfile.TemporaryDirectory() as folder:

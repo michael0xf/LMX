@@ -320,7 +320,7 @@ loader:
                 return: 0
             root :[4096]char
             cache :[4096]char
-            if: directory\resolve(@root[0] 0) = 0 || c.li_join(@cache[0] @root[0] "modules.lmx") = 0
+            if: directory\resolve(@root[0] 0) = 0 || c.li_join(@cache[0] @root[0] "modules.v2.lmx") = 0
                 return: 0
             book :@Index accepted\read(@cache[0])
             if: book = 0
@@ -704,7 +704,7 @@ loader:
             if: directory\resolve(req\root 1) = 0
                 c.fputs("Cannot open the private data/modules directory in this installation.\n" c.stderr)
                 return: 0
-            if: c.li_join(req\temp req\root ".busy") = 0 || c.li_join(req\cache req\root "modules.lmx") = 0 || c.li_mkdir(req\temp) = 0
+            if: c.li_join(req\temp req\root ".busy") = 0 || c.li_join(req\cache req\root "modules.v2.lmx") = 0 || c.li_mkdir(req\temp) = 0
                 c.fputs("Another installation is in progress or the working folder is unavailable.\n" c.stderr)
                 return: 0
             if: req\online && req\yes = 0 && req\name = 0

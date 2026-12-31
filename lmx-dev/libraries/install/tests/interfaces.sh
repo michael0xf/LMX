@@ -10,7 +10,7 @@ pkg=$PWD/lmx-dev/libraries/install
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export CC=gcc HOSTCC=gcc LMX_SITE_APPS=1
-export LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$pkg/modules.lmx")
+export LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$pkg/modules.v2.lmx")
 version=${full##*/LMX-}
 export LMX_VERSION=${version%-linux-x86_64.zip}
 sh "$pkg/prepare.sh" "$work/media" "$full" "$term"

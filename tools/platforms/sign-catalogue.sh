@@ -32,7 +32,7 @@ case ${1:-} in
 esac
 cd "$root"
 install=lmx-dev/libraries/install
-catalogue=$install/modules.lmx
+catalogue=$install/modules.v2.lmx
 base=https://github.com/michael0xf/LMX/releases/download/lmx-downloads
 clean() {
     local status
@@ -54,7 +54,7 @@ next=
 trap 'rm -rf "$work"; if [[ -n $next ]]; then rm -f -- "$next"; fi' EXIT
 trap 'exit 1' INT TERM HUP
 mkdir "$work/files"
-sha256sum tools/platforms/catalog.json "$catalogue" "$install/modules.pub" >"$work/inputs"
+sha256sum tools/platforms/catalog.json "$catalogue" "$install/modules.v2.pub" >"$work/inputs"
 files=()
 collect() {
     local manifest=$1 source=$2 sha name extra file
@@ -150,7 +150,7 @@ if (( check )); then exit 0; fi
 clean
 sh "$install/sign-site.sh" "$key" "$work/signed" "${files[@]}"
 (cd "$work/signed"; sha256sum --strict --quiet -c SHA256SUMS)
-cmp "$install/modules.pub" "$work/signed/modules.pub"
+cmp "$install/modules.v2.pub" "$work/signed/modules.pub"
 tail -n +2 "$work/signed/modules.lmx" | cmp "$body" -
 clean
 next=$(mktemp "$install/.modules.lmx.XXXXXXXX")

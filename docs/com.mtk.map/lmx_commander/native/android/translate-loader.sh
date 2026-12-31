@@ -12,7 +12,7 @@ for pkg in crypto install; do
     mkdir -p "$out/src/$pkg"
     cp "$lib/$pkg/"*.lm2 "$out/src/$pkg/"
 done
-sh "$here/embed.sh" "$out/install_list.h" "${INSTALL_LIST:-$here/modules.lmx}" "${INSTALL_PUB:-$here/modules.pub}"
+sh "$here/embed.sh" "$out/install_list.h" "${INSTALL_LIST:-$here/modules.v2.lmx}" "${INSTALL_PUB:-$here/modules.v2.pub}"
 sh "$root/tools/lmx_dev/about.sh" "$out/lmx_about.h"
 cat "$here/compact/start.lm2" >>"$out/src/install/install.lm2"
 printf '%s\n' 'install.standalone\run()' > "$out/program.lm2"

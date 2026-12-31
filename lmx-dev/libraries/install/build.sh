@@ -51,7 +51,7 @@ for pkg in $pkgs; do
     mkdir "$out/src/$pkg"
     cp "$lib/$pkg/"*.lm2 "$out/src/$pkg/"
 done
-sh "$here/embed.sh" "$out/install_list.h" "${INSTALL_LIST:-$here/modules.lmx}" "${INSTALL_PUB:-$here/modules.pub}"
+sh "$here/embed.sh" "$out/install_list.h" "${INSTALL_LIST:-$here/modules.v2.lmx}" "${INSTALL_PUB:-$here/modules.v2.pub}"
 CC="$cc" TARGET="$target" sh "$here/https/build.sh" "$out/https"
 # The CLI fixture only needs the installer. Published Commander builds stay full.
 start=${LMX_INSTALL_TEST_START:-full}

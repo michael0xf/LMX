@@ -28,7 +28,7 @@ update=$version.1
 second="LMX-Player-$update-$platform"
 cp "$3" "$work/$second"
 (cd "$work"; echo test >revision.txt; zip -q -X "$second" revision.txt)
-next=$(awk '$1=="serial:" {print $2+1; exit}' "$pkg/modules.lmx")
+next=$(awk '$1=="serial:" {print $2+1; exit}' "$pkg/modules.v2.lmx")
 LMX_SERIAL=${LMX_SERIAL:-$next} LMX_TEST_RELEASE=1 \
     sh "$pkg/prepare.sh" "$work/media" "$2" "$3" "$work/$second"
 cp "$work/media/modules.unsigned" "$work/body"
@@ -73,7 +73,7 @@ PATH='' "$CHECK_LOADER" check
 verify_clean() {
     test ! -e "$HOME/.lmx-modules"
     test ! -e "$work/only the loader/data"
-    cmp "$work/modules.lmx" "$1/data/modules/modules.lmx"
+    cmp "$work/modules.lmx" "$1/data/modules/modules.v2.lmx"
     [ "$(find "$1/data/modules" -mindepth 1 | wc -l)" -eq 1 ]
 }
 CHECK_FOLDER="$work/media" LMX_APP_DIR="$work/from disk" PATH='' "$work/driver/product/lmx"

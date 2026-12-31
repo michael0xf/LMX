@@ -90,8 +90,8 @@ trap 'exit 1' INT TERM HUP
 mkdir "$stage/zips" "$stage/home"
 if [ "$product" != tool ]; then
     # Freeze the pair before compiling either product.
-    cp "${INSTALL_LIST:-$here/../modules.lmx}" "$stage/modules.lmx"
-    cp "${INSTALL_PUB:-$here/../modules.pub}" "$stage/modules.pub"
+    cp "${INSTALL_LIST:-$here/../modules.v2.lmx}" "$stage/modules.lmx"
+    cp "${INSTALL_PUB:-$here/../modules.v2.pub}" "$stage/modules.pub"
     export INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/modules.pub"
     # Identify the test public key even if modules.pub now contains the
     # publisher's key. Never inspect a private key or sign an artifact.

@@ -53,7 +53,7 @@ mkdir "$stage/only/window"
 bin="$stage/only/window/renamed$suffix"
 mv "$stage/only/renamed$suffix" "$bin"
 PATH='' "$bin" install list >/dev/null
-test -s "$stage/only/window/data/modules/modules.lmx"
+test -s "$stage/only/window/data/modules/modules.v2.lmx"
 test ! -e "$stage/only/data"
 test ! -e data
 test ! -e "$HOME/data"

@@ -76,7 +76,7 @@ else
         export RELEASE_TARGET=win WINDOWS_CC=x86_64-w64-mingw32-gcc-posix
     fi
     install=$PWD/lmx-dev/libraries/install
-    export INSTALL_LIST="$install/modules.lmx" INSTALL_PUB="$install/modules.pub" LMX_TEST_RELEASE=0
+    export INSTALL_LIST="$install/modules.v2.lmx" INSTALL_PUB="$install/modules.v2.pub" LMX_TEST_RELEASE=0
     LMX_PRODUCT=loader LMX_VERSION="$compact" sh "$install/compact/release.sh" "$tool" "$work/loader"
     LMX_PRODUCT=embedded LMX_VERSION="$embedded" sh "$install/compact/release.sh" "$tool" "$work/sdk"
     mv "$work"/sdk/*.zip "$out/"

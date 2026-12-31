@@ -91,7 +91,7 @@ os.chdir(sdk.parent)
 assert loader.check() == 0
 assert not (sdk / 'data').exists()
 assert loader.apply('list') == 0
-assert (sdk / 'data/modules/modules.lmx').is_file()
+assert (sdk / 'data/modules/modules.v2.lmx').is_file()
 assert not (sdk / 'data/modules/.busy').exists()
 assert not Path('data').exists()
 assert not (Path.home() / '.lmx-modules').exists()

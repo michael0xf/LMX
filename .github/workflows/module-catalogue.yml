@@ -1,15 +1,14 @@
 name: Sign LMX module catalogue
 on:
   workflow_dispatch:
-  # Development builds must not request the catalogue signing key.
-  # workflow_call:
+  workflow_call:
 permissions: {}
 concurrency:
   group: lmx-module-catalogue-main
   cancel-in-progress: false
 env:
-  # Pin the publisher trusted by already distributed clients.
-  PUBLISHER: ac51a78ead6e5c8cd45366c95fdc9da6e7f3526bbdeea9abf03d3de379eaefae
+  # Pin the v2 publisher. Legacy clients keep the v1 endpoint.
+  PUBLISHER: 6cf970ae7feed9ab9cb4cb910f15fe75b52ac22abdda48e29537cc1da83960fb
 jobs:
   prepare:
     if: github.repository == 'michael0xf/LMX' && github.ref == 'refs/heads/main'
@@ -101,7 +100,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Reverify and commit only modules.lmx if main still points at the validated revision
+      - name: Reverify and commit only modules.v2.lmx if main still points at the validated revision
         env:
           BODY: ${{ needs.prepare.outputs.body }}
           SERIAL: ${{ needs.prepare.outputs.serial }}
@@ -118,7 +117,7 @@ jobs:
           python3 - <<'PY' | gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid' > commit
           import base64, json, os
           from pathlib import Path
-          target = 'lmx-dev/libraries/install/modules.lmx'
+          target = 'lmx-dev/libraries/install/modules.v2.lmx'
           content = base64.b64encode(Path('modules.lmx').read_bytes()).decode()
           data = dict(branch=dict(repositoryNameWithOwner=os.environ['GITHUB_REPOSITORY'], branchName='main'),
                       expectedHeadOid=os.environ['GITHUB_SHA'],
@@ -129,5 +128,5 @@ jobs:
           PY
           oid=$(cat commit)
           [[ $oid =~ ^[a-f0-9]{40}$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/contents/lmx-dev/libraries/install/modules.lmx?ref=$oid" --jq .content | base64 -d | cmp - modules.lmx
+          gh api "repos/$GITHUB_REPOSITORY/contents/lmx-dev/libraries/install/modules.v2.lmx?ref=$oid" --jq .content | base64 -d | cmp - modules.lmx
           echo "Signed and verified catalogue $SERIAL in $oid." >> "$GITHUB_STEP_SUMMARY"

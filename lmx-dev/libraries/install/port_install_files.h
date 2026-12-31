@@ -13,10 +13,10 @@
 #define LI_CAP 4096
 #define LI_MAX 1048576
 #ifndef LI_GITHUB
-#define LI_GITHUB "https://raw.githubusercontent.com/michael0xf/LMX/main/lmx-dev/libraries/install/modules.lmx"
+#define LI_GITHUB "https://raw.githubusercontent.com/michael0xf/LMX/main/lmx-dev/libraries/install/modules.v2.lmx"
 #endif
 #ifndef LI_GITLAB
-#define LI_GITLAB "https://gitlab.com/api/v4/projects/michael0xf%2Flmx/repository/files/lmx-dev%2Flibraries%2Finstall%2Fmodules.lmx/raw?ref=main"
+#define LI_GITLAB "https://gitlab.com/api/v4/projects/michael0xf%2Flmx/repository/files/lmx-dev%2Flibraries%2Finstall%2Fmodules.v2.lmx/raw?ref=main"
 #endif
 static int li_join(char *out, const char *base, const char *name) {
     size_t a=strlen(base), b=strlen(name);

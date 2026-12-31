@@ -21,7 +21,7 @@ gcc $CFLAGS -I"$work/tool" -o "$tool" tools/lmx_dev/tool_main.c $LIBS
 
 install -m 755 "$here/cc.sh" "$work/android-cc"
 install=$PWD/lmx-dev/libraries/install
-export INSTALL_LIST="$install/modules.lmx" INSTALL_PUB="$install/modules.pub"
+export INSTALL_LIST="$install/modules.v2.lmx" INSTALL_PUB="$install/modules.v2.pub"
 if [[ $(cat "$INSTALL_PUB") == 7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81 ]]; then
     echo "Refusing to package the test catalogue key." >&2
     exit 2

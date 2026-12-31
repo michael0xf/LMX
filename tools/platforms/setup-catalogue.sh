@@ -11,13 +11,13 @@ api="repos/$repo/environments/$envname"
 root=$(cd "$(dirname "$0")/../.." && pwd -P)
 cd "$root"
 die() { printf '%s\n' "$*" >&2; exit 1; }
-key=${1:-$HOME/.config/lmx/LMX-Ed25519-private.pem}
+key=${1:-/opt/apps/SIGN/LMX-Ed25519-private.pem}
 [[ $# -le 1 && $key = /* && -f $key && ! -L $key ]] ||
     die 'Provide the absolute path of the LMX release PEM outside the checkout.'
 key=$(realpath -e -- "$key")
 [[ $key != "$root/"* ]] || die 'Do not put a publisher key in the checkout.'
-publisher=ac51a78ead6e5c8cd45366c95fdc9da6e7f3526bbdeea9abf03d3de379eaefae
-[[ $(cat lmx-dev/libraries/install/modules.pub) == "$publisher" ]] || die 'Unexpected project public key.'
+publisher=6cf970ae7feed9ab9cb4cb910f15fe75b52ac22abdda48e29537cc1da83960fb
+[[ $(cat lmx-dev/libraries/install/modules.v2.pub) == "$publisher" ]] || die 'Unexpected project public key.'
 # Compare the complete Ed25519 SubjectPublicKeyInfo. Never print private bytes.
 actual=$(openssl pkey -in "$key" -passin pass: -pubout -outform DER | od -An -tx1 -v | tr -d ' \n') ||
     die 'Cannot use this PEM noninteractively. Do not supply a password in chat.'
@@ -26,7 +26,7 @@ echo 'Public key matches the LMX release key.'
 gh auth status --hostname github.com >/dev/null 2>&1 || die 'Sign in to GitHub CLI on this host first.'
 remote=$(gh api "repos/$repo/commits/main" --jq .sha)
 [[ $(git rev-parse HEAD) == "$remote" ]] || die 'Update to the reviewed main revision before setup.'
-git diff --quiet HEAD -- tools/platforms/setup-catalogue.sh .github/workflows/ lmx-dev/libraries/install/modules.pub ||
+git diff --quiet HEAD -- tools/platforms/setup-catalogue.sh .github/workflows/ lmx-dev/libraries/install/modules.v2.pub ||
     die 'Unexpected local workflow or setup changes.'
 # Never broaden an existing protection policy or silently replace a secret.
 envs=$(gh api --paginate "repos/$repo/environments?per_page=100" --jq '.environments[].name')
@@ -48,7 +48,6 @@ if ! grep -Fxq "$secret" <<<"$names"; then
 else
     echo 'Existing secret preserved. The signing job will verify its public key.'
 fi
-# Keep catalogue publishing manual during development.
-# gh variable set LMX_CATALOGUE_AUTO --repo "$repo" --body 1
+gh variable set LMX_CATALOGUE_AUTO --repo "$repo" --body 1
 gh workflow run module-catalogue.yml --repo "$repo" --ref main
 echo 'Started module-catalogue.yml. Verify the resulting public signature and commit.'

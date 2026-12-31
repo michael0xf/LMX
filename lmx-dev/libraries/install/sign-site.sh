@@ -30,7 +30,7 @@ hex() { od -An -v -tx1 | tr -d ' \n'; }
 case "$(hex < "$work/public.der")" in 302a300506032b6570032100*) ;; *) fail 'Expected Ed25519.' ;; esac
 tail -c 32 "$work/public.der" | hex > "$out/modules.pub"
 printf '\n' >> "$out/modules.pub"
-cmp "$out/modules.pub" "${INSTALL_PUB:-$here/modules.pub}" || fail 'Signing key does not match the public key used for this build.'
+cmp "$out/modules.pub" "${INSTALL_PUB:-$here/modules.v2.pub}" || fail 'Signing key does not match the public key used for this build.'
 sign() {
     openssl pkeyutl -sign -rawin -inkey "$key" -in "$1" -out "$2"
     [ "$(wc -c < "$2")" -eq 64 ] || fail 'Unexpected signature length.'

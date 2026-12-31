@@ -109,8 +109,8 @@ jobs:
           echo "CC=$cc" >>"$GITHUB_ENV"
           echo "HOSTCC=$cc" >>"$GITHUB_ENV"
 
-          echo "INSTALL_LIST=$PWD/$INSTALL/modules.lmx" >>"$GITHUB_ENV"
-          echo "INSTALL_PUB=$PWD/$INSTALL/modules.pub" >>"$GITHUB_ENV"
+          echo "INSTALL_LIST=$PWD/$INSTALL/modules.v2.lmx" >>"$GITHUB_ENV"
+          echo "INSTALL_PUB=$PWD/$INSTALL/modules.v2.pub" >>"$GITHUB_ENV"
 
       - name: Build and check the native Commander package
         if: matrix.product == 'commander'

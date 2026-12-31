@@ -30,7 +30,7 @@ lib=lmx-dev/libraries
 net=docs/com.mtk.map/http/network
 cmd=docs/com.mtk.map/lmx_commander
 . "$root/$net/kit/digest.sh"
-old=$(awk '$1=="serial:" {print $2; exit}' "$here/modules.lmx")
+old=$(awk '$1=="serial:" {print $2; exit}' "$here/modules.v2.lmx")
 [ "$serial" -gt "$old" ] || fail "Choose a serial newer than the checked-in list ($old)."
 start=$(pwd -P)
 parent=$(cd "$(dirname "$1")" && pwd -P)
@@ -66,7 +66,7 @@ awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; to
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
     site && /^        name: "toy"$/ {tool=1}
-    END {if(tool) printf "%s",row}' "$here/modules.lmx" >>"$body"
+    END {if(tool) printf "%s",row}' "$here/modules.v2.lmx" >>"$body"
 if [ "$site_only" = 0 ]; then
 cmake -S third_party/lmx_c99_compact/portable -B "$work/portable" \
     -DLMX_ARCHIVES_ONLY=ON -DLMX_NO_GRAPHICS=OFF -DLMX_NO_AUDIO=OFF

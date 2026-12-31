@@ -26,6 +26,7 @@ jobs:
       - name: Match the approved hashes to the successful main build
         env:
           GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           request=.github/android-publication.json
@@ -55,14 +56,61 @@ jobs:
           # Validate the pair, but the Embedded build publishes the signed Compact copy.
           grep -F "  packages/LMX-$version-android.apk" approved > standalone
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
+          next=
           upload=()
           while read -r digest path; do
             old=$(jq -r --arg file "${path##*/}" '.assets[] | select(.name==$file) | .digest' release.json)
             if [[ -z "$old" ]]; then
               upload+=("$path")
             elif [[ "$old" != "sha256:$digest" ]]; then
-              echo "Version already exists with other bytes: $path"
-              exit 1
+              # Only a new Full approval on main may replace a published file.
+              # Compare both ends against the repository before changing names.
+              [[ "$request" == "$full" && "$GITHUB_EVENT_NAME" == push ]]
+              [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+              file=$(basename "$path")
+              [[ "$file" == "LMX-$version-android.apk" ]]
+              gh api "repos/$GITHUB_REPOSITORY/contents/$full?ref=$BEFORE" --jq .content \
+                | base64 --decode > prior.json
+              jq -e --arg v "$version" --argjson run "$id" --arg name "$file" --arg old "$old" '
+                .version == $v and (.run | type) == "number" and .run < $run and
+                (.sha256[$name] | test("^[0-9a-f]{64}$")) and
+                ("sha256:" + .sha256[$name] == $old)' prior.json
+              # An older, queued approval must not undo a newer one.
+              gh api "repos/$GITHUB_REPOSITORY/contents/$full?ref=main" --jq .content \
+                | base64 --decode | cmp - "$full"
+              original=$(jq -er --arg file "$file" '.assets[] | select(.name==$file) | .id' release.json)
+              replacement="sha256:$digest"
+              api="repos/$GITHUB_REPOSITORY/releases/assets"
+              check_asset() {
+                gh api "$api/$1" | jq -e --arg n "$2" --arg d "$3" \
+                  '.name == $n and .digest == $d and .state == "uploaded"' >/dev/null
+              }
+              rename_asset() {
+                gh api --method PATCH "$api/$1" -f name="$2" --silent
+              }
+              stage="pending-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
+              retired="retired-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.apk"
+              cp "$path" "$stage"
+              gh release upload lmx-downloads "$stage"
+              next=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" \
+                | jq -er --arg n "$stage" '.assets[] | select(.name == $n) | .id')
+              check_asset "$next" "$stage" "$replacement"
+              check_asset "$original" "$file" "$old"
+              rollback() {
+                if check_asset "$next" "$file" "$replacement"; then
+                  rename_asset "$next" "$stage"
+                fi
+                if check_asset "$original" "$retired" "$old"; then
+                  rename_asset "$original" "$file"
+                fi
+                if check_asset "$original" "$file" "$old" && check_asset "$next" "$stage" "$replacement"; then
+                  gh api --method DELETE "$api/$next" --silent
+                fi
+              }
+              trap rollback EXIT
+              rename_asset "$original" "$retired"
+              rename_asset "$next" "$file"
+              check_asset "$next" "$file" "$replacement"
             fi
           done < standalone
           if (( ${#upload[@]} )); then
@@ -71,3 +119,19 @@ jobs:
           mkdir downloaded
           gh release download lmx-downloads -p "LMX-$version-android.apk" -D downloaded
           sed 's|  packages/|  downloaded/|' standalone | sha256sum -c -
+          if [[ -n "${next:-}" ]]; then
+            check_asset "$next" "$file" "$replacement"
+            check_asset "$original" "$retired" "$old"
+            url="https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads/$file"
+            for delay in 0 3 8 15; do
+              sleep "$delay"
+              if curl -fsSL --max-time 50 -o public.apk "$url" && cmp -s public.apk "downloaded/$file"; then
+                break
+              fi
+            done
+            cmp public.apk "downloaded/$file"
+            sha256sum public.apk
+            trap - EXIT
+            gh api --method DELETE "$api/$original" --silent
+            echo "Published $file asset $next"
+          fi

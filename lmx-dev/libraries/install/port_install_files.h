@@ -30,6 +30,8 @@ static int li_join(char *out, const char *base, const char *name) {
 #define LI_CPU "arm64"
 #elif defined(__x86_64__) || defined(_M_X64)
 #define LI_CPU "x86_64"
+#elif defined(__riscv) && __riscv_xlen == 64
+#define LI_CPU "riscv64"
 #else
 #define LI_CPU "other"
 #endif

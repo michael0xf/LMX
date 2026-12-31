@@ -1,0 +1,77 @@
+name: Android and RV64 Embedded
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [android, linux-riscv64-musl, both]
+        default: both
+  push:
+    branches: [main]
+    paths:
+      - 'tools/embedded/*/build.sh'
+      - 'tools/embedded/*/package.sh'
+      - 'tools/embedded/*/cc.sh'
+      - '.github/workflows/embedded-cross.yml'
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'android' && '["android"]' || inputs.target == 'linux-riscv64-musl' && '["linux-riscv64-musl"]' || '["android","linux-riscv64-musl"]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NAME: LMX-Embedded-233-abi1-r4-${{ matrix.target }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and link both Android ABIs and include the approved signed Compact APK
+        if: matrix.target == 'android'
+        run: |
+          set -euo pipefail
+          export ANDROID_NDK="$ANDROID_HOME/ndk/28.2.13676358"
+          if [[ ! -d "$ANDROID_NDK" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+          fi
+          dest="$RUNNER_TEMP/LMX-Embedded"
+          bash tools/embedded/android/build.sh "$dest"
+          apk=LMX-Compact-233-r16-android.apk
+          digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' .github/android-publication.json)
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/lmx-downloads"
+          mkdir "$dest/compact"
+          cd "$dest/compact"
+          if ! curl -fLsS --retry 3 "$base/$apk" -o "$apk"; then
+            curl -fLsS --retry 3 "$base/$NAME.zip" -o "$RUNNER_TEMP/prior.zip"
+            unzip -p "$RUNNER_TEMP/prior.zip" "LMX-Embedded/compact/$apk" > "$apk"
+          fi
+          echo "$digest  $apk" | sha256sum -c -
+      - name: Build and exercise the experimental musl SDK and Compact under QEMU
+        if: matrix.target == 'linux-riscv64-musl'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y qemu-user binutils-riscv64-linux-gnu
+          bash tools/embedded/rv64/build.sh "$RUNNER_TEMP"
+      - name: Verify package layout and produce one archive
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test -s LMX-Embedded/lmx.h
+          python3 -B LMX-Embedded/bindings/check_abi.py
+          mkdir dist
+          find LMX-Embedded -type f | LC_ALL=C sort | zip -q -9 -X "dist/$NAME.zip" -@
+          cd dist
+          unzip -tqq "$NAME.zip"
+          sha256sum "$NAME.zip" | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

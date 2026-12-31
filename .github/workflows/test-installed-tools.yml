@@ -1,0 +1,72 @@
+name: Test installed compilers and embedded CPython
+on:
+  push:
+    branches: [main]
+    paths: ['.github/compact-inputs.json', '.github/installer-tests.json']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux-x86_64, windows-x64, macos-arm64, macos-x86_64]
+    runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-latest' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    env:
+      TARGET: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/platforms
+            tools/verify_platform_run.py
+          sparse-checkout-cone-mode: false
+      - name: Fetch ABI kit from its verified build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source=.github/compact-inputs.json
+          name=$(jq -er --arg t "$TARGET" '.sdk+"-"+$t' "$source")
+          run=$(jq -er --arg f "$name.zip" '.packages[$f].run' "$source")
+          hash=$(jq -er --arg f "$name.zip" '.packages[$f].sha256' "$source")
+          [[ $name =~ ^LMX-Embedded-[0-9]+-abi1-r[0-9]+-[a-z0-9_-]+$ && $run =~ ^[0-9]+$ && $hash =~ ^[0-9a-f]{64}$ ]]
+          if [[ $RUNNER_OS = Windows ]]; then py=python; else py=python3; fi
+          "$py" -B tools/verify_platform_run.py "$run" "$name.zip"
+          gh run download "$run" -n "$name" -D input
+          if [[ $RUNNER_OS = macOS ]]; then echo "$hash  input/$name.zip" | shasum -a 256 -c -; else echo "$hash  input/$name.zip" | sha256sum -c -; fi
+          if [[ $RUNNER_OS = Windows ]]; then "$py" -m zipfile -e "input/$name.zip" .; else unzip -q "input/$name.zip"; fi
+          # Never carry test state over to the isolated installation.
+          if [[ -d LMX-Embedded/data ]]; then mv LMX-Embedded/data input/initial-profile; fi
+      - name: Install, embed and remove each tool on Windows
+        env:
+          LMX_INSTALL_REPORT: ${{ runner.temp }}/installed.json
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          set "LMX_PYTHON_PROBE=%RUNNER_TEMP%\probe.exe"
+          cl /nologo /std:c11 /D_CRT_SECURE_NO_WARNINGS /Fe:"%LMX_PYTHON_PROBE%" tools\platforms\python-embed.c || exit /b 1
+          python -B tools\platforms\check-installed-tools.py "%GITHUB_WORKSPACE%\LMX-Embedded"
+      - name: Install, embed and remove each tool on Unix
+        env:
+          LMX_INSTALL_REPORT: ${{ runner.temp }}/installed.json
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LMX_PYTHON_PROBE="$RUNNER_TEMP/probe"
+          cc -std=c99 tools/platforms/python-embed.c -ldl -o "$LMX_PYTHON_PROBE"
+          python3 -B tools/platforms/check-installed-tools.py "$PWD/LMX-Embedded"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: installed-${{ matrix.platform }}
+          path: ${{ runner.temp }}/installed.json
+          retention-days: 5

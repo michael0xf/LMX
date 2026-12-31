@@ -50,6 +50,12 @@ def package(path, version, out):
                 continue
             check(not name.lower().endswith(('.sqlite', '.db', 'lmx.lmx')), name)
             source[name] = (archive.read(item), (item.external_attr >> 16) & 0o111)
+    api = Path(__file__).resolve().parents[2] / 'lmx-dev/libraries/api'
+    if not rv:
+        for leaf in ('lmx.pas', 'checkpas.pas', 'nt4rtl.py', 'README.md'):
+            source['pascal/' + leaf] = (api.joinpath('pascal', leaf).read_bytes(), False)
+        for leaf in ('check_abi.py', 'cpp/check.cpp'):
+            source['bindings/' + leaf] = (api.joinpath('bindings', leaf).read_bytes(), False)
     if rv:
         source[gui] = GUI, True
     if mac:
@@ -66,6 +72,10 @@ def package(path, version, out):
             '`message.c` and `actors.c`', '`example.c` and `check.c`')
         guide += '\nCompact supplies the document API and module loader. Message examples need an application handler.\n'
     source['bindings/README.md'] = (guide.encode(), False)
+    source['ABI.md'] = source['ABI.md'][0] + (
+        b'\nFortran: fortran/lmx.f90. ' + (b'' if rv else b'Free Pascal: pascal/lmx.pas. ') +
+        b'Before an online installation, refresh the signed catalogue with '
+        + cli.encode() + b' install list --online --yes.\n'), False
     for product in ('sdk', 'graphics', 'terminal'):
         both = product == 'sdk'
         root = 'LMX-Embedded/' if both else 'LMX/'

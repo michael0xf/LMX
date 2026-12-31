@@ -41,7 +41,7 @@ jobs:
           echo "$hash  input/$name.zip" | sha256sum -c -
           python3 -B tools/platforms/compact-clients.py "input/$name.zip" "$version" dist
           for zip in dist/*/*.zip; do
-            dir=${zip%.zip}
+            dir="$RUNNER_TEMP/test-$(basename "$zip" .zip)"
             (cd "$(dirname "$zip")"; sha256sum -c SHA256SUMS)
             unzip -q "$zip" -d "$dir"
             root="$dir/LMX"

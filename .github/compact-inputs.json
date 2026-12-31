@@ -1,0 +1,26 @@
+{
+  "sdk": "LMX-Embedded-233-abi1-r6",
+  "version": "233-r18",
+  "packages": {
+    "LMX-Embedded-233-abi1-r6-linux-x86_64.zip": {
+      "sha256": "fe9f7ff72748ce5592aa548804f8f9f8d0fbfb797da8950a92dae797920c7674",
+      "run": 53008981152
+    },
+    "LMX-Embedded-233-abi1-r6-windows-x64.zip": {
+      "sha256": "9b28ce684d4868dea2eb6e10930edfe7f5bfac9e43b77ce6ab8d3260da0cfcba",
+      "run": 53008981152
+    },
+    "LMX-Embedded-233-abi1-r6-linux-riscv64-musl.zip": {
+      "sha256": "da86fdbedc418b4f9532228bcfdafca3686e25b390042d7036692cbbabace56a",
+      "run": 53009202323
+    },
+    "LMX-Embedded-233-abi1-r6-macos-arm64.zip": {
+      "sha256": "1f850913e5213a6eda6cf610cc32b009796f47ae669671912f5bb55c2dacb540",
+      "run": 53009994965
+    },
+    "LMX-Embedded-233-abi1-r6-macos-x86_64.zip": {
+      "sha256": "a8228a21dd4cde98bbbe37572913a585e4448b7e6287a10b3a504959af8bc628",
+      "run": 53009994965
+    }
+  }
+}

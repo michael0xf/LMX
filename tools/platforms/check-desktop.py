@@ -52,7 +52,7 @@ def check_kit(path, archive):
     """Require a working host interface, even when the loader runs by itself."""
     nt32 = path.name.endswith("-windows-nt4-x86.zip")
     win = "-windows-" in path.name
-    root = "LMX/" if nt32 else "LMX-Embedded/"
+    root = "LMX/" if nt32 or "LMX/lmx-cli" in archive.namelist() or "LMX/lmx-cli.exe" in archive.namelist() else "LMX-Embedded/"
     dll = "lmx.dll" if win else "liblmx.dylib" if "-macos-" in path.name else "liblmx.so"
     exe = ".exe" if win else ""
     launcher = ("lmx" if nt32 else "compact/lmx") + exe
@@ -60,7 +60,9 @@ def check_kit(path, archive):
                 "lmx.h", "lmx_loader.h", "lmx_module.h", "exports.txt",
                 "lmx/__init__.py", "lmx/_api.py", "lmx/_abi.py", "bindings/files.txt"}
     if not nt32 and root + "lmx-cli" + exe in archive.namelist():
-        required.update(("lmx-cli" + exe, "lmx-gui" + exe))
+        required.add("lmx-cli" + exe)
+        if not path.name.startswith("LMX-Compact-Terminal-"):
+            required.add("lmx-gui" + exe)
     else:
         required.add(launcher)
     if win:
@@ -131,7 +133,7 @@ def check(path):
                 elif elf:
                     if local in members or (name in MUSL and str(parent/"ld-musl-x86_64.so.1") in members):
                         continue
-                    if (path.name.startswith("LMX-Embedded-") or parent.name == "abi") and name in GLIBC:
+                    if (kit or parent.name == "abi") and name in GLIBC:
                         continue
                 elif (name.startswith(("/usr/lib/", "/System/Library/"))
                       or (name.startswith("@loader_path/") and local in members)):

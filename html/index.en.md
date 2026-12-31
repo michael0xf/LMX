@@ -40,13 +40,13 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - [233-r17 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-macos-x86_64.zip)
     - [233-r17 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-macos-x86_64.zip)
     - [233-r17 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
-    - [233-r17 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-arm64.zip) · experimental
+    - [233-r17 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-arm64.zip) · requires a shell
     - [233-r17 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-android.apk)
-    - [233-r17 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-x86_64.zip) · experimental
+    - [233-r17 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-android-x86_64.zip) · requires a shell
     - [233-r17 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-freedos-x86.zip)
     - [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-freedos-x86.zip)
     - Linux RISC-V 64 musl · graphics — no build
-    - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip) · experimental
+    - [233-r17 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-riscv64-musl.zip)
     - Windows NT 4.0 x86 · graphics — GDI panels tested on SP6a · i686
     - Windows NT 4.0 x86 · terminal — Win32 Console panels tested on SP6a · i686
     - MIR · c2m · Linux x86-64 · terminal — kernel runs, no Commander yet
@@ -68,7 +68,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - [233-r17 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r17-freedos-x86.zip) · no Embedded
     - [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r17-freedos-x86.zip) · no Embedded
     - Linux RISC-V 64 musl · graphics — no window module
-    - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5 · experimental
+    - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5
     - Windows NT 4.0 x86 · graphics — no build · no Embedded
     - Windows NT 4.0 x86 · terminal — no build · no Embedded
     - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded

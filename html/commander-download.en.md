@@ -20,13 +20,13 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
-**Android and experimental terminals**
+**Android and Linux RISC-V**
 
 - **Android graphical app.** Install the signed `LMX-233-r17-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=en#compact).
-- **Android Terminal, experimental.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
-- **Linux RISC-V 64 Terminal, experimental.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
+- **Android Terminal.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
+- **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
-Both experimental terminals run without audio playback or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
+Both terminals run without audio playback or external database clients. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
 <a id="freedos"></a>
 On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.

@@ -20,13 +20,13 @@
 
 В этих настольных архивах Terminal сохранены загрузчик модулей, служба общих документов, SQLite и клиенты MySQL, PostgreSQL и MongoDB.
 
-**Android и экспериментальные терминалы**
+**Android и Linux RISC-V**
 
 - **Android с графикой.** Установите подписанный `LMX-233-r17-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=ru#compact).
-- **Android Terminal, эксперимент.** Выберите ZIP для arm64 или x86-64. В Android 11 и новее откройте интерактивный терминал в папке `LMX` с правами записи и исполнения. Выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. [Проверка через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
-- **Linux RISC-V 64 Terminal, эксперимент.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
+- **Android Terminal.** Выберите ZIP для arm64 или x86-64. В Android 11 и новее откройте интерактивный терминал в папке `LMX` с правами записи и исполнения. Выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. [Проверка через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
+- **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
-Оба экспериментальных терминала работают без звука и внешних клиентов баз данных. Оставьте все файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
+Оба терминала работают без звука и внешних клиентов баз данных. Оставьте все файлы `.lmx` и `.sqlite` рядом с `lmx_commander`.
 
 <a id="freedos"></a>
 В **FreeDOS** для запуска 32-битных программ нужен DPMI-хост, например CWSDPMI. Распакуйте архив на диск FAT с правом записи. Оставьте `LMX.EXE`, `LMX.LMX` и `LMX.DB` вместе и выполните `LMX` в этой папке. Используйте короткие имена файлов (8.3). В виртуальной машине начните с 256 МиБ памяти. Первый запуск может занять несколько минут.

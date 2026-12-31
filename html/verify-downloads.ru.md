@@ -43,7 +43,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 - **Linux x86-64 и macOS arm64 или Intel.** В Linux для библиотеки нужна glibc, а Compact запускается и без неё. Проверьте библиотеку командой `./check`, затем Compact 233-r5 командой `./compact/lmx check`.
 - **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\compact\lmx.exe check` для Compact 233-r5.
-- **Linux RISC-V 64 с musl, экспериментальная сборка.** Выполните `./check` и `./compact/lmx check`. Библиотеке нужна musl в системе, загрузчик Compact 233-r5 собран статически.
+- **Linux RISC-V 64 с musl.** Выполните `./check` и `./compact/lmx check`. Библиотеке нужна musl в системе, загрузчик Compact 233-r5 собран статически.
 - **Android.** Для установки Compact перенесите на устройство подписанный файл `compact/LMX-Compact-233-r17-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
 
 [Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)

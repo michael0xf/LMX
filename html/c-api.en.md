@@ -154,7 +154,7 @@ Choose [LMX Embedded 233-abi1-r5](index.html?lang=en#compact) for Linux x86-64, 
 
 On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86_64/liblmx.so` to match your application. You can link the library through the [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) without installing the APK in `compact/`.
 
-The experimental **Linux RISC-V 64** library `liblmx.so` requires an application built for RV64GC, LP64D and musl. The build runs the C example under QEMU. [Build and test instructions](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
+The **Linux RISC-V 64** library `liblmx.so` requires an application built for RV64GC, LP64D and musl. The build runs the C example under QEMU. [Build and test instructions](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
 The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. The Linux x86-64 library requires glibc. To build and run the example, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
 

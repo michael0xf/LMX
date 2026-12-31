@@ -21,7 +21,7 @@ words = {
     'console': ('панели Win32 Console проверены в SP6a · i686', 'Win32 Console panels tested on SP6a · i686'),
     'kernel': ('работает ядро, Commander пока нет', 'kernel runs, no Commander yet'),
     'mir': ('прототип Compact с нативными библиотеками', 'Compact prototype with native libraries'),
-    'none': ('нет Embedded', 'no Embedded'), 'trial': ('эксперимент', 'experimental'),
+    'none': ('нет Embedded', 'no Embedded'),
     'notest': ('проверен состав архива', 'archive contents checked'),
     'gnu': ('библиотека для glibc, загрузчик также для musl', 'glibc library, loader also runs on musl'),
     'ndk': ('без запуска на устройстве', 'no device test'),
@@ -100,8 +100,8 @@ def rows(lang, compact, fallback=False):
                 else:
                     file = t['port']
                     notes.append(word('none'))
-            if ('sdk' if compact else view) in t.get('experimental', []):
-                notes.append(word('trial'))
+            if not compact and view == 'terminal' and t.get('note') == 'ndk':
+                notes.append('нужна оболочка' if ru else 'requires a shell')
             if file in words:
                 row = title + ' — ' + word(file)
             else:

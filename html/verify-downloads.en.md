@@ -43,7 +43,7 @@ Verify a FreeDOS archive before copying it to a DOS disk, where the filename may
 
 - **Linux x86-64 and macOS arm64 or Intel.** On Linux, the library requires glibc. Compact also runs without it. Run `./check` to test the library, then `./compact/lmx check` for Compact 233-r5.
 - **Windows x64.** In PowerShell, run `.\check.exe`, then `.\compact\lmx.exe check` for Compact 233-r5.
-- **Linux RISC-V 64 with musl, experimental.** Run `./check` and `./compact/lmx check`. The library requires musl on the host. The Compact 233-r5 loader is statically linked.
+- **Linux RISC-V 64 with musl.** Run `./check` and `./compact/lmx check`. The library requires musl on the host. The Compact 233-r5 loader is statically linked.
 - **Android.** To install Compact, transfer the signed `compact/LMX-Compact-233-r17-android.apk` to the device. To [test the library with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md), use `tests/arm64-v8a/check` or `tests/x86_64/check` and the corresponding library from `jniLibs/`.
 
 [Using the library](c-api.en.md#availability) · [Examples by language](read.html?doc=language&lang=en#adapters)

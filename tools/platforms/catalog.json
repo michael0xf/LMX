@@ -35,14 +35,14 @@
       "window": "LMX-233-r17-android.apk",
       "terminal": "LMX-Terminal-233-r17-android-arm64.zip",
       "sdk": "LMX-Embedded-233-abi1-r5-android.zip", "compact": "233-r17",
-      "tested": [], "linked": ["C", "C++"], "note": "ndk", "experimental": ["terminal"]
+      "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
       "name": "Android 11+ x86-64", "loader": ["android-x86_64"],
       "window": "LMX-233-r17-android.apk",
       "terminal": "LMX-Terminal-233-r17-android-x86_64.zip",
       "sdk": "LMX-Embedded-233-abi1-r5-android.zip", "compact": "233-r17",
-      "tested": [], "linked": ["C", "C++"], "note": "ndk", "experimental": ["terminal"]
+      "tested": [], "linked": ["C", "C++"], "note": "ndk"
     },
     {
       "name": "FreeDOS x86", "loader": ["freedos-i386"],
@@ -53,7 +53,7 @@
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
       "window": "missing", "terminal": "LMX-Terminal-233-r17-linux-riscv64-musl.zip",
       "sdk": "LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip", "compact": "233-r5",
-      "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu", "experimental": ["terminal", "sdk"]
+      "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
     },
     {
       "name": "Windows NT 4.0 x86", "loader": [],

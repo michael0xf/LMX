@@ -154,7 +154,7 @@ if (!five) goto error;
 
 В **Android 11 и новее** выберите `jniLibs/arm64-v8a/liblmx.so` или `jniLibs/x86_64/liblmx.so` по архитектуре приложения. Для подключения библиотеки через [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) устанавливать APK из `compact/` не требуется.
 
-В экспериментальной сборке **Linux RISC-V 64** для `liblmx.so` нужно приложение под RV64GC, LP64D и musl. Пример на C проверяется под QEMU. [Условия сборки и проверки](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
+В сборке **Linux RISC-V 64** для `liblmx.so` нужно приложение под RV64GC, LP64D и musl. Пример на C проверяется под QEMU. [Условия сборки и проверки](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
 В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Подключите в C заголовок `#include "lmx.h"` из того же комплекта. В Linux x86-64 для библиотеки нужна glibc. Соберите и запустите пример из папки `LMX-Embedded`. В macOS вместо `$ORIGIN` укажите `@loader_path`.
 

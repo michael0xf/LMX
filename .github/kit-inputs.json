@@ -85,7 +85,7 @@
       "sha256": "396e6ef11c42efd4748efe44829053411d3f7d12c2c40b515969ffbe38231675"
     },
     "LMX-Terminal-233-r18-macos-arm64.zip": {
-      "run": 53017647823,
+      "run": 53019728684,
       "sha256": "5e4215bff71ed7546032360d6408a01707d72448f6336446044117d5dd73406a"
     },
     "LMX-Terminal-233-r18-macos-x86_64.zip": {
@@ -146,7 +146,6 @@
     }
   },
   "build": [
-    "android-arm64",
     "macos-arm64"
   ]
 }

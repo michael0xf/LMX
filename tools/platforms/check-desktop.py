@@ -78,7 +78,7 @@ def check(path):
                 elif elf:
                     if local in members or (name in MUSL and str(parent/"ld-musl-x86_64.so.1") in members):
                         continue
-                    if path.name.startswith("LMX-Embedded-") and name in GLIBC:
+                    if (path.name.startswith("LMX-Embedded-") or parent.name == "abi") and name in GLIBC:
                         continue
                 elif (name.startswith(("/usr/lib/", "/System/Library/"))
                       or (name.startswith("@loader_path/") and local in members)):

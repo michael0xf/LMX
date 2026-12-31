@@ -5,10 +5,10 @@ cd "$(dirname "$0")/../.."
 target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk, nt4 or freedos}
 out=${2:?specify a new output directory}
 [[ $out == /* ]] || out=$PWD/$out
-case $target in nt4|freedos) default_version=233-r18 ;; *) default_version=233-r17 ;; esac
+case $target in freedos) default_version=233-r19 ;; *) default_version=233-r18 ;; esac
 version=${LMX_VERSION:-$default_version}
-compact=${COMPACT_VERSION:-233-r5}
-embedded=${EMBEDDED_VERSION:-233-abi1-r5}
+compact=${COMPACT_VERSION:-233-r6}
+embedded=${EMBEDDED_VERSION:-233-abi1-r6}
 [[ $version =~ ^[0-9]+-r[0-9]+$ && $compact =~ ^[0-9]+-r[0-9]+$ && $embedded =~ ^[0-9]+-abi1-r[0-9]+$ ]] || exit 2
 case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|nt4|freedos) ;; *) exit 2 ;; esac
 if [[ $target == mac* ]]; then
@@ -99,24 +99,9 @@ if [[ $target != *-sdk ]]; then
         mv "$work"/terminal/*.zip "$out/"
     fi
     mv "$work"/full/*.zip "$out/"
+    bash tools/platforms/desktop-abi.sh "$tool" "$target" "$out" "$out"/*.zip
 else
-    if [[ $target == windows-sdk ]]; then
-        export RELEASE_TARGET=win WINDOWS_CC=x86_64-w64-mingw32-gcc-posix
-    fi
-    install=$PWD/lmx-dev/libraries/install
-    export INSTALL_LIST="$install/modules.v2.lmx" INSTALL_PUB="$install/modules.v2.pub" LMX_TEST_RELEASE=0
-    LMX_PRODUCT=loader LMX_VERSION="$compact" sh "$install/compact/release.sh" "$tool" "$work/loader"
-    LMX_PRODUCT=embedded LMX_VERSION="$embedded" sh "$install/compact/release.sh" "$tool" "$work/sdk"
-    mv "$work"/sdk/*.zip "$out/"
-    # Include the exact standalone loader, as in the Mac SDK.
-    (
-        cd "$work"
-        unzip -q loader/LMX-Compact-*.zip
-        mkdir LMX-Embedded
-        mv LMX LMX-Embedded/compact
-        archive=("$out"/LMX-Embedded-*.zip)
-        find LMX-Embedded/compact -type f | sort | zip -q -X -9 "$archive" -@
-    )
+    EMBEDDED_VERSION="$embedded" bash tools/platforms/desktop-abi.sh "$tool" "${target%-sdk}" "$out"
 fi
 python3 -B tools/platforms/check-desktop.py "$out"/*.zip
 cd "$out"

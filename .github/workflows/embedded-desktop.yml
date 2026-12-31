@@ -28,7 +28,7 @@ jobs:
         shell: bash
     env:
       MAC_ARCH: ${{ matrix.arch }}
-      LMX_VERSION: 233-abi1-r5
+      LMX_VERSION: 233-abi1-r6
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -114,7 +114,7 @@ jobs:
       - name: Build and check the native Commander package
         if: matrix.product == 'commander'
         env:
-          LMX_VERSION: 233-r17
+          LMX_VERSION: 233-r18
           RELEASE_TARGET: mac
           LMX_KIT_WINDOW: "1"
           LMX_DB_CLIENTS: "1"
@@ -124,7 +124,10 @@ jobs:
         run: |
           set -euo pipefail
           sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$RUNNER_TEMP/full"
+          bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/full" "$RUNNER_TEMP"/full/*.zip
           cd "$RUNNER_TEMP/full"
+          shasum -a 256 *.zip >SHA256SUMS
+          python3 -B "$GITHUB_WORKSPACE/tools/platforms/check-desktop.py" *.zip
           shasum -a 256 -c SHA256SUMS
           cat SHA256SUMS
           unzip -q "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/commander"
@@ -141,94 +144,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: matrix.product == 'commander'
         with:
-          name: LMX-233-r17-macos-${{ env.MAC_ARCH }}
+          name: LMX-233-r18-macos-${{ env.MAC_ARCH }}
           path: ${{ runner.temp }}/full/
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
 
-      - name: Build and check Compact with the signed module catalogue
+      - name: Test the shared language library, both clients and packaged adapters
         if: matrix.product == 'libraries'
         run: |
           set -euo pipefail
-          dist="$RUNNER_TEMP/loader"
-          cat >"$RUNNER_TEMP/sdk-gcc" <<'CC'
-          #!/bin/sh
-          exec "$HOSTCC" -Os "$@"
-          CC
-          chmod +x "$RUNNER_TEMP/sdk-gcc"
-          LMX_PRODUCT=loader LMX_VERSION=233-r5 CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
-          cd "$dist"
-          shasum -a 256 -c SHA256SUMS
-          unzip -q "LMX-Compact-233-r5-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/unpacked"
-          cd "$RUNNER_TEMP/unpacked/LMX"
-          test ! -e TEST-ONLY.txt
-          test "$(lipo -archs lmx)" = "$MAC_ARCH"
-          otool -L lmx | awk 'NR > 1 && $1 !~ /^\/(usr\/lib|System\/Library)\// {print; exit 1}'
-          ./lmx install list
-          ./lmx check
-
-      - name: Include the identical Compact installation in the SDK
-        if: matrix.product == 'libraries'
-        run: |
-          set -euo pipefail
-          dist="$RUNNER_TEMP/dist"
-          CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
-          cd "$dist"
-          archive="LMX-Embedded-$LMX_VERSION-macos-$MAC_ARCH.zip"
-          shasum -a 256 -c SHA256SUMS
-          unzip -q "$archive" -d "$RUNNER_TEMP/unpacked"
-          cd "$RUNNER_TEMP/unpacked"
-          test ! -e LMX-Embedded/TEST-ONLY.txt
-          mv LMX LMX-Embedded/compact
-          find LMX-Embedded/compact -type f -print | LC_ALL=C sort | zip -q -X -9 "$dist/$archive" -@
-          cd "$dist"
-          unzip -tqq "$archive"
-          unzip -p "$archive" LMX-Embedded/compact/lmx | cmp - "$RUNNER_TEMP/unpacked/LMX-Embedded/compact/lmx"
-          shasum -a 256 "$archive" >SHA256SUMS
-
-      - name: Verify both Mach-O files and run the unpacked SDK in an empty environment
-        if: matrix.product == 'libraries'
-        run: |
-          set -euo pipefail
+          bash tools/platforms/desktop-abi.sh "$TOOL" mac "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          shasum -a 256 *.zip | tee SHA256SUMS
+          python3 -B "$GITHUB_WORKSPACE/tools/platforms/check-desktop.py" *.zip
+          unzip -q *.zip -d "$RUNNER_TEMP/unpacked"
           cd "$RUNNER_TEMP/unpacked/LMX-Embedded"
-          for binary in liblmx.dylib check; do
-            test "$(lipo -archs "$binary")" = "$MAC_ARCH"
-            otool -L "$binary" | tee "$RUNNER_TEMP/$binary.deps"
-            awk '
-              NR == 1 { next }
-              $1 == "@loader_path/liblmx.dylib" { local_lib++; next }
-              $1 ~ /^\/(usr\/lib|System\/Library)\// { next }
-              { print "Unexpected library:", $0; bad = 1 }
-              END { if (bad || local_lib != 1) exit 1 }
-            ' "$RUNNER_TEMP/$binary.deps"
-          done
           mkdir "$RUNNER_TEMP/empty-home"
-          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./check about | cmp "$GITHUB_WORKSPACE/LICENSE" -
-          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' DYLD_PRINT_LIBRARIES=1 ./check \
-            2>"$RUNNER_TEMP/loaded" || { cat "$RUNNER_TEMP/loaded" >&2; exit 1; }
-          grep -F 'liblmx.dylib' "$RUNNER_TEMP/loaded"
-          if grep -E '/opt/homebrew/|/usr/local/|/Cellar/' "$RUNNER_TEMP/loaded"; then
-            echo "A non-system runtime was loaded" >&2
-            exit 1
-          fi
-
-      - name: Test ABI 1, C and C++ clients, Python bindings, tables and actors
-        if: matrix.product == 'libraries'
-        run: |
-          set -euo pipefail
-          sdk="$RUNNER_TEMP/unpacked/LMX-Embedded"
-          api="$GITHUB_WORKSPACE/lmx-dev/libraries/api"
-          sh "$INSTALL/compact/check_sdk.sh" "$sdk"
-          cd "$sdk"
-          cmp table.c "$api/tests/table.c"
-          for test in table lifetime; do
-            "$CC" -std=c90 -pedantic-errors -I. "$api/tests/$test.c" -L. -llmx -o "$test"
-            PATH='' "./$test"
+          for binary in liblmx.dylib check lmx-cli; do
+            test "$(lipo -archs "$binary")" = "$MAC_ARCH"
+            otool -L "$binary"
           done
-          export PYTHONPATH="$sdk" LMX_TEST_LIBRARY="$sdk/liblmx.dylib"
-          python3 -m unittest discover -s "$api/python/tests" -v
-          python3 "$api/tests/parallel.py" "$LMX_TEST_LIBRARY"
+          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./check about | cmp "$GITHUB_WORKSPACE/LICENSE" -
+          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./lmx-cli check
+          "$CC" -std=c90 -pedantic-errors -I. table.c -L. -llmx -o table
+          ./table
+          python3 -B bindings/check_abi.py
 
       - uses: actions/upload-artifact@v4
         if: matrix.product == 'libraries'

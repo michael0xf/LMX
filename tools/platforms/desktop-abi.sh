@@ -81,9 +81,9 @@ EOF
     "$CC" -std=c99 -Os -static -s -mwindows "$dest/gui.c" "$dest/liblmx.dll.a" -luser32 -o "$dest/lmx-gui.exe"
     printf '%s\r\n' '@"%~dp0..\lmx-cli.exe" %*' > "$dest/compact/lmx.cmd"
 else
-    flags=()
+    flags=(-std=c99 -Os)
     if [[ $target = linux ]]; then flags+=('-Wl,-rpath,$ORIGIN'); fi
-    "$CC" -std=c99 -Os "$dest/cli.c" -L"$dest" -llmx "${flags[@]}" -o "$dest/lmx-cli"
+    "$CC" "$dest/cli.c" -L"$dest" -llmx "${flags[@]}" -o "$dest/lmx-cli"
     cp "$product/check" "$dest/"
     cat > "$dest/compact/lmx" <<'EOF'
 #!/bin/sh

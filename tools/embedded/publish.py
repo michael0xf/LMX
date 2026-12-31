@@ -60,7 +60,47 @@ def mir_zip(data, dest):
             out.writestr(z, body, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
-def unpack(port, name, raw, dest):
+def check_abi(z, port):
+    rv = port == "linux-riscv64-musl-graphics"
+    base = "LMX/" if rv else ("LMX-MIR/" if port.startswith("mir-") else "")
+    root = base + "abi/"
+    required = ["liblmx.so", "lmx.h", "lmx_module.h", "lmx_loader.h", "check.c",
+                "example.c", "example.py", "lmx/_abi.py", "lmx/_api.py", "lmx/__init__.py",
+                "fortran/lmx.f90", "fortran/example.f90", "fortran/README.md", "ABI.md"]
+    files = z.read(root + "bindings/files.txt").decode().splitlines()
+    check(files == sorted(set(files)), f"Bad binding manifest in {port}")
+    expected = {"cpp/lmx.hpp", "go/lmx.go", "rust/src/lib.rs", "jvm/src/lmx/Lmx.java",
+                "node/index.js", "node/index.d.ts", "dart/lib/lmx.dart", "ruby/lmx.rb",
+                "swift/LMX.swift", "php/Lmx.php", "zig/lmx.zig", "check_abi.py"}
+    if not rv:
+        expected.update(("dotnet/Lmx/Native.cs", "dotnet/Example.ps1", "luajit/lmx.lua", "julia/LMX.jl"))
+    check(expected <= set(files), f"Missing adapters in {port}: {expected - set(files)}")
+    for name in files:
+        path = PurePosixPath(name)
+        check(not path.is_absolute() and ".." not in path.parts, name)
+        required.append("bindings/" + name)
+    for name in required:
+        info = z.getinfo(root + name)
+        check(info.file_size and not stat.S_ISLNK(info.external_attr >> 16), info.filename)
+
+    # Validate the shipped ELF without executing code from a CI archive.
+    image = z.read(root + "liblmx.so")
+    check(image[:6] == bytes.fromhex("7f454c460201") and image[16:18] == b"\x03\x00"
+          and int.from_bytes(image[18:20], "little") == (243 if rv else 62), port)
+    exports = z.read(root + "exports.txt").decode().splitlines()
+    check(len(exports) == 34 and exports == sorted(set(exports))
+          and {"lmx_abi", "lmx_open", "lmx_loader_check", "lmx_loader_apply"} <= set(exports), port)
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(image)
+        f.flush()
+        rows = subprocess.check_output(["readelf", "--wide", "--dyn-syms", f.name],
+                                       env={**os.environ, "LC_ALL": "C"}, text=True)
+    names = [row[7] for row in map(str.split, rows.splitlines())
+             if len(row) >= 8 and row[4] == "GLOBAL" and row[6] != "UND"]
+    check(sorted(names) == exports, f"Wrong ABI 1 exports in {port}")
+
+
+def unpack(port, name, raw, dest, *, require_abi=False):
     # Preserve the WASI artifact itself. RV64 already has an inner distribution ZIP.
     with zipfile.ZipFile(BytesIO(raw)) as z:
         check(z.testzip() is None, name)
@@ -90,6 +130,8 @@ def unpack(port, name, raw, dest):
                         "licenses/DB-NOTICES.txt", "libasound.so.2", "alsa/alsa.conf")]
     with zipfile.ZipFile(dest) as z:
         check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), dest)
+        if require_abi:
+            check_abi(z, port)
         for part in required + executables:
             check(z.getinfo(part).file_size, part)
         for part in executables:
@@ -97,7 +139,7 @@ def unpack(port, name, raw, dest):
     return digest(dest.read_bytes())
 
 
-def prepare(version, port, pin, dest):
+def prepare(version, port, pin, dest, *, require_abi=False):
     workflow, template = PORTS[port]
     run = metadata(f"actions/runs/{pin['run']}")
     check(run["head_branch"] == "main" and run["conclusion"] == "success"
@@ -111,8 +153,10 @@ def prepare(version, port, pin, dest):
           and info["digest"] == "sha256:" + pin["input"], name)
     raw = api(path + "/zip")
     check(digest(raw) == pin["input"], name)
-    check(unpack(port, name, raw, dest) == pin["sha256"], dest)
-    print(pin["sha256"], dest.name, flush=True)
+    result = unpack(port, name, raw, dest, require_abi=require_abi)
+    if not require_abi or "sha256" in pin:
+        check(result == pin["sha256"], f"Output SHA-256 mismatch for {dest.name}")
+    return result
 
 
 def verify_public(name, expected):
@@ -123,7 +167,7 @@ def verify_public(name, expected):
                                 stdout=subprocess.PIPE)
         if not result.returncode and digest(result.stdout) == expected:
             print("Verified", url, flush=True)
-            return
+            return result.stdout
     raise ValueError(url)
 
 
@@ -164,10 +208,9 @@ def replace(file, old, expected):
     api(f"releases/assets/{old['id']}", "--method", "DELETE")
 
 
-def publish(directory):
-    request = json.loads(Path(".github/commander-publication.json").read_text())
+def replace_legacy(directory, request):
+    # Only the legacy reissue of r17 used the existing website sums as pins.
     version = request["version"]
-    check(re.fullmatch(r"[0-9]+-r[0-9]+", version), version)
     sums = Path(f"html/downloads/{version}/SHA256SUMS").read_text()
     prior = {name: value for value, name in (line.split() for line in sums.splitlines() if line)}
     current = assets()
@@ -184,6 +227,59 @@ def publish(directory):
         jobs.append((directory / name, old, pin["sha256"]))
     for job in jobs:
         replace(*job)
+
+
+def report(name, result):
+    line = f"{result}  {name}"
+    print(line, flush=True)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::notice title=Preview SHA-256::{line}", flush=True)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf8") as stream:
+            stream.write(f"    {line}\n")
+
+
+def publish(directory):
+    request = json.loads(Path(".github/commander-publication.json").read_text())
+    version = request["version"]
+    check(re.fullmatch(r"[0-9]+-r[0-9]+", version), version)
+    if version == "233-r17" and "mode" not in request:
+        return replace_legacy(directory, request)
+    # New filenames may be staged before any website changes. The artifact
+    # digest always pins the input. An optional output pin also checks the
+    # MIR tar-to-ZIP conversion. "inspect" computes all sums without uploads.
+    mode = request.get("mode", "stage")
+    check(mode in ("inspect", "stage") and request["ports"], "Expected inspect or stage with ports")
+    current = assets() if mode == "stage" else {}
+    jobs = []
+    for port, pin in request["ports"].items():
+        check(port in PORTS and re.fullmatch("[0-9a-f]{64}", pin["input"]), port)
+        name = f"LMX-Preview-{version}-{port}.zip"
+        file = directory / name
+        old = current.get(name)
+        if old and "sha256" in pin:
+            # A retry also works after the original Actions artifact expires.
+            result = pin["sha256"]
+            check(old["digest"] == "sha256:" + result, f"Use a new version for changed bytes: {name}")
+            with zipfile.ZipFile(BytesIO(verify_public(name, result))) as z:
+                check(z.testzip() is None, name)
+                check_abi(z, port)
+        else:
+            result = prepare(version, port, pin, file, require_abi=True)
+            if old:
+                check(old["digest"] == "sha256:" + result, f"Use a new version for changed bytes: {name}")
+                verify_public(name, result)
+            elif mode == "stage":
+                jobs.append((file, result))
+        report(name, result)
+
+    # All requested archives passed inspection. Never rename or remove an
+    # existing asset here. The site's normal retirement step runs after Pages.
+    for file, result in jobs:
+        subprocess.run(["gh", "release", "upload", TAG, "--repo", REPO, file], check=True)
+        item = assets()[file.name]
+        check(item["state"] == "uploaded" and item["digest"] == "sha256:" + result, file.name)
+        verify_public(file.name, result)
 
 
 if __name__ == "__main__":

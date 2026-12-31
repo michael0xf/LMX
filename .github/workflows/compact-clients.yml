@@ -1,0 +1,111 @@
+name: Compact client editions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/compact-inputs.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  clients:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux-x86_64, windows-x64, macos-arm64, macos-x86_64, linux-riscv64-musl]
+    runs-on: ubuntu-24.04
+    env:
+      TARGET: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools
+            lmx-dev/libraries/api
+      - name: Validate upstream library and split graphical and terminal kits
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=.github/compact-inputs.json
+          name=$(jq -er --arg target "$TARGET" '.sdk + "-" + $target' "$file")
+          version=$(jq -er .version "$file")
+          [[ $name =~ ^LMX-Embedded-[0-9]+-abi1-r[0-9]+-[a-z0-9_-]+$ ]]
+          id=$(jq -er --arg name "$name.zip" '.packages[$name].run' "$file")
+          hash=$(jq -er --arg name "$name.zip" '.packages[$name].sha256' "$file")
+          [[ $id =~ ^[0-9]+$ && $hash =~ ^[0-9a-f]{64}$ ]]
+          python3 -B tools/verify_platform_run.py "$id" "$name.zip"
+          gh run download "$id" -n "$name" -D input
+          echo "$hash  input/$name.zip" | sha256sum -c -
+          python3 -B tools/platforms/compact-clients.py "input/$name.zip" "$version" dist
+          for zip in dist/*/*.zip; do
+            dir=${zip%.zip}
+            (cd "$(dirname "$zip")"; sha256sum -c SHA256SUMS)
+            unzip -q "$zip" -d "$dir"
+            root="$dir/LMX"
+            if [[ -d "$dir/LMX-Embedded" ]]; then root="$dir/LMX-Embedded"; fi
+            test ! -e "$root/data"
+            python3 -B "$root/bindings/check_abi.py"
+            if [[ $TARGET = linux-x86_64 ]]; then
+              "$root/lmx-cli" check
+              "$root/lmx-cli" install list > "$dir/modules"
+              test -s "$dir/modules"
+            fi
+          done
+          echo "sdk=$name" >> "$GITHUB_OUTPUT"
+          echo "gui=LMX-Compact-$version-$TARGET" >> "$GITHUB_OUTPUT"
+          echo "tty=LMX-Compact-Terminal-$version-$TARGET" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.package.outputs.sdk }}
+          path: dist/${{ steps.package.outputs.sdk }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.package.outputs.gui }}
+          path: dist/${{ steps.package.outputs.gui }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.package.outputs.tty }}
+          path: dist/${{ steps.package.outputs.tty }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  test:
+    needs: clients
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows-x64, macos-arm64, macos-x86_64]
+    runs-on: ${{ matrix.platform == 'windows-x64' && 'windows-2025' || matrix.platform == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: LMX-Compact-Terminal-*-${{ matrix.platform }}
+          merge-multiple: true
+      - name: Run the unpacked terminal client and Python with the local library
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" = Windows ]]; then
+            sha256sum -c SHA256SUMS
+            python -m zipfile -e LMX-*.zip .
+            cd LMX
+            ./lmx-cli.exe check
+            ./lmx-cli.exe install list
+            python -B example.py lmx.dll | grep -F 'count: 1'
+          else
+            shasum -a 256 -c SHA256SUMS
+            unzip -q LMX-*.zip
+            cd LMX
+            ./lmx-cli check
+            ./lmx-cli install list
+            python3 -B example.py liblmx.dylib | grep -F 'count: 1'
+          fi

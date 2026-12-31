@@ -10,6 +10,12 @@ def producer(workflow, name):
     if not match:
         raise ValueError('Unknown package name')
     product, platform = match.groups()
+    if (workflow == 'compact-clients' and product in ('Embedded-', 'Compact-', 'Compact-Terminal-')
+            and platform in ('linux-x86_64', 'windows-x64', 'macos-arm64', 'macos-x86_64', 'linux-riscv64-musl')):
+        jobs = [f'clients ({platform})']
+        if platform.startswith(('macos-', 'windows-')):
+            jobs.append(f'test ({platform})')
+        return jobs
     if workflow == 'platforms':
         if platform == 'freedos-x86' and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-', 'Compact-', 'Compact-Terminal-'):
             return ['packages (freedos)']

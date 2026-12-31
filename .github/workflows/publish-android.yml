@@ -1,0 +1,61 @@
+name: Publish verified Android APKs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/android-publication.json']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publish-lmx-android
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/android-publication.json
+      - name: Match the approved hashes to the successful main build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=.github/android-publication.json
+          id=$(jq -er .run "$request")
+          version=$(jq -er .version "$request")
+          [[ "$id" =~ ^[0-9]+$ && "$version" =~ ^[0-9]+-r[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > run.json
+          jq -e '.head_branch == "main" and .path == ".github/workflows/android-release.yml" and
+            (.event == "push" or .event == "workflow_dispatch") and .conclusion == "success"
+            and .repository.id == .head_repository.id' run.json
+          gh run download "$id" --name "LMX-$version-android-signed" --dir packages
+          for prefix in LMX LMX-Compact; do
+            file="$prefix-$version-android.apk"
+            digest=$(jq -er --arg file "$file" '.sha256[$file]' "$request")
+            [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+            echo "$digest  packages/$file" >> approved
+          done
+          sha256sum -c approved
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
+          upload=()
+          while read -r digest path; do
+            old=$(jq -r --arg file "${path##*/}" '.assets[] | select(.name==$file) | .digest' release.json)
+            if [[ -z "$old" ]]; then
+              upload+=("$path")
+            elif [[ "$old" != "sha256:$digest" ]]; then
+              echo "Version already exists with other bytes: $path"
+              exit 1
+            fi
+          done < approved
+          if (( ${#upload[@]} )); then
+            gh release upload lmx-downloads "${upload[@]}"
+          fi
+          mkdir downloaded
+          gh release download lmx-downloads -p "LMX-$version-android.apk" -p "LMX-Compact-$version-android.apk" -D downloaded
+          sed 's|  packages/|  downloaded/|' approved | sha256sum -c -

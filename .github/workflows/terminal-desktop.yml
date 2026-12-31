@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
     runs-on: ubuntu-24.04
     env:
       TARGET: ${{ matrix.target }}
@@ -64,8 +64,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
-    runs-on: ${{ matrix.target == 'windows-x64' && 'windows-2022' || matrix.target == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
+        target: ${{ fromJSON(inputs.target && format('["{0}"]', inputs.target) || contains(github.event.head_commit.message, '[win-terminal]') && '["windows-x64"]' || contains(github.event.head_commit.message, '[intel-terminal]') && '["macos-x86_64"]' || '["windows-x64","macos-arm64"]') }}
+    runs-on: ${{ matrix.target == 'windows-x64' && 'windows-2025' || matrix.target == 'macos-arm64' && 'macos-latest' || 'macos-15-intel' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -80,4 +80,25 @@ jobs:
           test ! -e window
           ./lmx help
           ./lmx 'install:' list
-          ./lmx check
+          if [[ "$RUNNER_OS" != Windows ]]; then ./lmx check; fi
+      - name: Check the Windows kit and observe the actual copied file during the ConPTY test
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: LMX
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $process = Start-Process -FilePath .\lmx.exe -ArgumentList check -NoNewWindow -PassThru
+          $copied = $false
+          do {
+            if (!$copied) {
+              foreach ($file in (Get-Item -Path '.\data\mix-check-*\Right\first.txt' -ErrorAction SilentlyContinue)) {
+                try {
+                  if ([IO.File]::ReadAllText($file.FullName) -ceq "Two panels`n") {
+                    $copied = $true
+                    Write-Host 'Copy confirmed from the destination bytes'
+                  }
+                } catch [IO.IOException] {}
+              }
+            }
+          } until ($process.WaitForExit(100))
+          if ($process.ExitCode -ne 0) { throw "Self-test exit $($process.ExitCode), destination confirmed $copied" }

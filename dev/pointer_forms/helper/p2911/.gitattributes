@@ -1,0 +1,6 @@
+# Preserve original line endings in Helper fixtures and measurements.
+battery-str09/item5/logs/str2_block_crlf_bare_ends/forced_p.lm1 -text
+battery-str09/item5/logs/str2_block_crlf_bare_ends/native_p.lm1 -text
+battery-str09/item5/logs/str2_block_crlf_first_empty/forced_p.lm1 -text
+battery-str09/item5/logs/str2_block_crlf_first_empty/native_p.lm1 -text
+signature-cases/scan_refusals.tsv -text

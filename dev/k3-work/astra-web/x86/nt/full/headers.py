@@ -18,13 +18,36 @@ p = (win / 'port_sessions.h').read_text()
 p = replace(p,'HANDLE process, job, input, output, console;', 'HANDLE process, job, input, output, console;\n    DWORD pid;')
 p = replace(p,'GetProcessId(nc_processes[slot].process)', 'nc_processes[slot].pid')
 p = replace(p,'p->process = pi.hProcess;', 'p->process = pi.hProcess;\n    p->pid = pi.dwProcessId;')
-p = replace(p, 'static int nc_win_create(', '#include "child.h"\nstatic int nc_win_create(')
-p = replace(p, '    if (p->process || !init', '''    if (nt4_system())
-        return tty || kind ? -1 : nt_child(slot,exe,line,cwd);
+p = replace(p, 'static int nc_win_create(', '#include "child.h"\n#include "terminal.h"\nstatic int nc_win_create(')
+# nc_conpty_available is also the upstream capability query for the cmd menu.
+p = replace(p, 'static int nc_conpty_available(void) {', '''static int nc_conpty_available(void) {
+    if (nt4_system()) return 1; /* local console host */''')
+p = replace(p, '    if (p->process || !init', '''    if (nt4_system()) {
+        if (kind || p->process) return -1;
+        if (!tty) return nt_child(slot,exe,line,cwd);
+        WCHAR *private_env=nc_win_environment(0);
+        if (!private_env) return -1;
+        int result=nt_tty_open(slot,cwd,private_env,rows,cols,&p->process,&p->pid);
+        free(private_env);
+        return result;
+    }
     if (p->process || !init''')
+# Only local cmd sessions use the NT host. Do not start a different program
+# in place of an installed application which requires an actual ConPTY.
+i=p.index('{', p.index('static int nc_win_application('))+1
+p=p[:i]+'\n    if (nt4_system()) return -1;'+p[i:]
+p = replace(p, '    if (slot < 1 || slot > 17 || !nc_processes[slot].console)',
+            '''    if (nt_tty_active(slot)) return nt_tty_size(slot,rows,cols);
+    if (slot < 1 || slot > 17 || !nc_processes[slot].console)''')
+for op, args in [('read','char *data'),('write','const char *data')]:
+    header = f'static int nc_win_{op}(int slot, {args}, int count) {{'
+    p = replace(p, header, header + f'\n    if (nt_tty_active(slot)) return nt_tty_{op}(slot,data,count);')
 p = replace(p, '    if (cancel) {', '''    if (cancel) {
-        if (nt4_system() && WaitForSingleObject(p->process,0)==WAIT_TIMEOUT)
+        if (nt_tty_active(slot)) nt_tty_stop(slot);
+        else if (nt4_system() && WaitForSingleObject(p->process,0)==WAIT_TIMEOUT)
             TerminateProcess(p->process,255);''')
+p = replace(p, '    nc_win_dispose(p);\n    return (int)status;',
+            '    nt_tty_drop(slot);\n    nc_win_dispose(p);\n    return (int)status;')
 p = replace(p, 'static int nc_win_random16(void *bytes) {', '''BOOLEAN WINAPI nt_random(void *,ULONG) __asm__("_SystemFunction036@8");
 static int nc_win_random16(void *bytes) {
     if (nt4_system()) return nt_random(bytes,16);''')

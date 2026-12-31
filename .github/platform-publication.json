@@ -1,0 +1,22 @@
+{
+  "LMX-Embedded-233-abi1-r4-android.zip": {
+    "run": 52949229512,
+    "sha256": "78815bb0baec77eecb1a6dc720a016223e6198f0380571366b6449f4525b80cc"
+  },
+  "LMX-Embedded-233-abi1-r4-linux-riscv64-musl.zip": {
+    "run": 52949229512,
+    "sha256": "d306ea4ab9a38bd9306d6fff6e037a306ea2ffd28051e38ae8609065639435d6"
+  },
+  "LMX-Terminal-233-r16-android-arm64.zip": {
+    "run": 52949670936,
+    "sha256": "dc7c0a6e8c27724de6df46b3e983f96c69ed60a946fd8c4ecad1f152698d5e7c"
+  },
+  "LMX-Terminal-233-r16-android-x86_64.zip": {
+    "run": 52949670936,
+    "sha256": "8cb218a0e534329ed3f0a3497376c72e0ad1587f52a2c7577bd3c1861731a1a0"
+  },
+  "LMX-Terminal-233-r16-linux-riscv64-musl.zip": {
+    "run": 52949670936,
+    "sha256": "8f23488c93028051b96c063001a791b07aeb83111de4ce1002bf99ad3e5df9a2"
+  }
+}

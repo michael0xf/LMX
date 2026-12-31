@@ -290,8 +290,10 @@ loader:
                 return: 1
             if: c.strcmp(r\platform c.LI_PLATFORM) != 0
                 return: 0
-            # Windows compilers use the Universal CRT. Check for the
-            # dependency itself, independently of the host version.
+            # The i686 MinGW package imports the system MSVCRT on NT 4.
+            # Modern Windows compilers still require Universal CRT.
+            if: c.strcmp(r\platform "windows-i686") = 0 && c.strcmp(r\name "gcc") = 0 && c.strcmp(r\version "4.7.2") = 0
+                return: 1
             if: c.strcmp(r\kind "tool") = 0 && c.strncmp(r\platform "windows-" 8U) = 0 && c.strcmp(r\name "python") != 0
                 return: c.li_ucrt()
             return: 1

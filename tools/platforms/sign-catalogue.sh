@@ -97,6 +97,7 @@ done <"$work/manifests"
 (( ${#files[@]} )) || fail 'No registered Full ZIPs.'
 LMX_SITE_APPS=1 sh "$install/prepare.sh" "$work/check" "${files[@]}"
 body=$work/check/modules.unsigned
+python3 -B tools/platforms/x86_tools.py "$body" "$cache"
 python3 - "$body" "${files[@]}" <<'PY'
 import json, re, sys
 from pathlib import Path

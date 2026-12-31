@@ -1,5 +1,11 @@
 {
   "adapters": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Swift", "Ruby", "Dart", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
+  "x86_tools": [
+    {"platform": "windows-i686", "name": "gcc", "version": "4.7.2", "path": "tools/gcc472n1.zip", "bytes": 22113770, "sha256": "022d6b1986811aa404904b10d40a8c5d3efacdda65274a44b93fcbbe0c525ff0", "entry": "bin/gcc.exe", "license": "GPL-3.0-or-later + notices"},
+    {"platform": "freedos-i386", "name": "gcc", "version": "9.3.0", "path": "tools/gcc930d1.zip", "bytes": 15033673, "sha256": "6995ca6b3d20fb6d9b9a743f8180bbb9646915af5b5fd89ed27d123be4a2793e", "entry": "BIN/GCC.EXE", "license": "GPL-3.0-or-later + notices"},
+    {"platform": "windows-i686", "name": "python", "version": "2.4.4", "path": "tools/py244nt1.zip", "bytes": 2900091, "sha256": "34697015f4ac933350c76075295f641f05d580b1c56e90c76d1bd9a8834e5941", "entry": "python.exe", "license": "PSF-2.0 + notices"},
+    {"platform": "freedos-i386", "name": "python", "version": "1.24.1", "path": "tools/py1241d1.zip", "bytes": 3497378, "sha256": "934a8e12b8e18751f4d6b271ea46af6c37bb352c0d999fa0df774834e17041cc", "entry": "PYTHON.EXE", "license": "MIT + notices"}
+  ],
   "targets": [
     {
       "name": "Linux x86-64", "loader": ["linux-x86_64-gnu", "linux-x86_64-musl"],

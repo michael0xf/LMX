@@ -29,7 +29,8 @@ for manifest in subprocess.check_output(['git','ls-files','--','html/downloads/*
             raise SystemExit('Invalid or repeated digest for ' + name)
         hashes[name] = digest
 expected = set()
-for t in json.loads(Path('tools/platforms/catalog.json').read_text('utf8'))['targets']:
+catalog = json.loads(Path('tools/platforms/catalog.json').read_text('utf8'))
+for t in catalog['targets']:
     for view, module in [('window','lmx'),('terminal','lmx-terminal')]:
         file = t.get(view, '')
         if file.endswith('.zip'):
@@ -38,6 +39,11 @@ for t in json.loads(Path('tools/platforms/catalog.json').read_text('utf8'))['tar
 if not expected:
     raise SystemExit('Expected at least one Commander module')
 real = set()
+# The cleanup job checks out only this script, catalog.json and the digests.
+def identity(row):
+    return tuple(str(row[k]) for k in ('platform','name','version','path','sha256','bytes','entry','license'))
+
+pending = {identity(row) for row in catalog['x86_tools']}
 update_tools = False
 for row in body.decode().split('    module:\n')[1:]:
     fields = dict(re.findall(r'^        (\w+): "([^"]*)"$', row, re.M))
@@ -46,6 +52,12 @@ for row in body.decode().split('    module:\n')[1:]:
         update_tools = True
     if re.fullmatch(r'tools/xpack-clang-21\.1\.8-1-(darwin|linux)-(arm64|x64)\.tar\.gz', fields.get('path', '')):
         update_tools = True
+    if (fields.get('kind') == 'tool' and fields['platform'] in ('freedos-i386', 'windows-i686')
+            and fields['name'] in ('gcc', 'python')):
+        fields['bytes'] = re.search(r'^        bytes: ([0-9]+)$', row, re.M).group(1)
+        if identity(fields) not in pending:
+            update_tools = True
+        pending.discard(identity(fields))
     if fields.get('kind') == 'app':
         real.add((fields['path'].removeprefix('apps/'), fields['sha256'], fields['platform'], fields['name']))
-print('changed=' + ('yes' if update_tools or expected != real else 'no'))
+print('changed=' + ('yes' if pending or update_tools or expected != real else 'no'))

@@ -1,0 +1,107 @@
+{
+  "packages": {
+    "LMX-233-r18-linux-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "bbe5f5a4fe38f03253ac328ac6a344f0511fee9ed66ec795090e8b391aa5f713"
+    },
+    "LMX-233-r18-macos-arm64.zip": {
+      "run": 53016265245,
+      "sha256": "d24485a69312c909bf9b4daf23c39743b7a170841053235c643a16c6c783ff1f"
+    },
+    "LMX-233-r18-macos-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "bc79204ff1d170f1af1e071575d59524445c5ac6816eb519ca1be382460aa31f"
+    },
+    "LMX-233-r18-windows-x64.zip": {
+      "run": 53016265245,
+      "sha256": "5a5a0943cf3b8ff562e2f110bc65ceffd76731050bc5e8c99a02e37d022d6b51"
+    },
+    "LMX-Compact-233-r18-linux-riscv64-musl.zip": {
+      "run": 53016265245,
+      "sha256": "d431ec81321e4a9b5e76a7d14330b67ed5f76b692be260027448218ece4288e1"
+    },
+    "LMX-Compact-233-r18-linux-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "bc4f507082aa5c538ecb1765d244cad12ac03a8c8c6a132ea7243a05824b71c5"
+    },
+    "LMX-Compact-233-r18-macos-arm64.zip": {
+      "run": 53016265245,
+      "sha256": "227074d3c3197a0318656c4d32b7f15c5f3c9e246e9b958c562d189ee0af9b69"
+    },
+    "LMX-Compact-233-r18-macos-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "b8fcff587fac60a9b496e83183693a6d608301c5406f3ca89f4dff749ba54e80"
+    },
+    "LMX-Compact-233-r18-windows-x64.zip": {
+      "run": 53016265245,
+      "sha256": "378000319affb3b01ef7cf28fbc7aae6b1cc63063d32b2e847ff1e422d270016"
+    },
+    "LMX-Compact-Terminal-233-r18-linux-riscv64-musl.zip": {
+      "run": 53016265245,
+      "sha256": "f9beea872e0a9ba95945612e541c8725560c6ecf3e225d3de4e8fd2449c042c1"
+    },
+    "LMX-Compact-Terminal-233-r18-linux-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "328edab4b30e3c50683184fd3725cbc7526bd533c54bee7f59f58a7bb160cd30"
+    },
+    "LMX-Compact-Terminal-233-r18-macos-arm64.zip": {
+      "run": 53016265245,
+      "sha256": "79d0bb8a4080417f04f50a69954210aa8f61ae5f53e9ba9b9b51b4d5f3f2e0ea"
+    },
+    "LMX-Compact-Terminal-233-r18-macos-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "cdd26e021681333740f63db050c6d1c2506e0779a2ee1ee8ed21c8464bbda9cb"
+    },
+    "LMX-Compact-Terminal-233-r18-windows-x64.zip": {
+      "run": 53016265245,
+      "sha256": "d7e369c7642180e7232817cbee98904e3479fd6f7aea84b48b18afe6c029ae82"
+    },
+    "LMX-Embedded-233-abi1-r6-linux-riscv64-musl.zip": {
+      "run": 53016265245,
+      "sha256": "7fb556053f41bd5e9441298cc500b5e46bceb12853cfc767cca1d54ced243a5a"
+    },
+    "LMX-Embedded-233-abi1-r6-linux-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "85d6c651aa56fa06ee96cc46162dfc5f3849cca1703b93138852b248f909e589"
+    },
+    "LMX-Embedded-233-abi1-r6-macos-arm64.zip": {
+      "run": 53016265245,
+      "sha256": "c495ccc38f97b13c66ed05747a75143bd5ab34c58c572fc5c34dfbeb10db3914"
+    },
+    "LMX-Embedded-233-abi1-r6-macos-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "82980140d440429f79eaa56693414272f9befb8eba3c8e86b5126203d7409f6f"
+    },
+    "LMX-Embedded-233-abi1-r6-windows-x64.zip": {
+      "run": 53016265245,
+      "sha256": "d7e062a41e8f4ca690ace3779e840161fefcd3a2a1b2020f77f302327843f87b"
+    },
+    "LMX-Terminal-233-r18-linux-riscv64-musl.zip": {
+      "sha256": "a286efc6ce60a78c26e09f71ba17f58bcad1ba22ce9bfd333b7bd3ddc72facd3",
+      "run": 53009202509
+    },
+    "LMX-Terminal-233-r18-linux-x86_64.zip": {
+      "run": 53016265245,
+      "sha256": "396e6ef11c42efd4748efe44829053411d3f7d12c2c40b515969ffbe38231675"
+    },
+    "LMX-Terminal-233-r18-macos-arm64.zip": {
+      "run": 53017647823,
+      "sha256": "5e4215bff71ed7546032360d6408a01707d72448f6336446044117d5dd73406a"
+    },
+    "LMX-Terminal-233-r18-macos-x86_64.zip": {
+      "run": 53016810204,
+      "sha256": "f8c53e03d37f271b4cdb47c1e6e8c8963563a9bd4205ff627a614641fafd7e69"
+    },
+    "LMX-Terminal-233-r18-windows-x64.zip": {
+      "run": 53016810204,
+      "sha256": "8d67f2090cd907e7bf286e946de0d18901f252cb283c066dafc9f5305d3daff3"
+    }
+  },
+  "previewVersion": "233-r19",
+  "previewInput": "233-r18",
+  "ports": {},
+  "build": [
+    "windows-x64",
+    "macos-x86_64"
+  ]
+}

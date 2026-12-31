@@ -6,6 +6,15 @@ import subprocess
 import sys
 
 def producer(workflow, name):
+    if workflow == 'release-kits':
+        preview = re.fullmatch(r'LMX-Preview-\d+-r\d+-(linux-riscv64-musl-graphics|mir-linux-x86_64-(?:terminal|graphics)|wasm-wasi-node)\.zip', name)
+        if preview:
+            return ['bundle (linux-riscv64-musl)' if preview[1].startswith('linux-riscv64') else 'bundle (linux-x86_64)']
+        m = re.fullmatch(r'LMX-(?:(?:Compact-)?Terminal-|Compact-|Embedded-)?\d+-(?:abi1-)?r\d+-(linux-x86_64|linux-riscv64-musl|windows-x64|macos-arm64|macos-x86_64|android(?:-arm64|-x86_64)?)\.zip', name)
+        if not m:
+            raise ValueError(name)
+        platform = 'android-arm64' if m[1] == 'android' else m[1]
+        return [f'bundle ({platform})'] + (['windows'] if platform == 'windows-x64' else [])
     match = re.fullmatch(r'LMX-(Embedded-|Terminal-|(?:Loader|Compact)-(?:Terminal-)?)?\d+-(?:abi1-)?r\d+-([a-z0-9_-]+)\.zip', name)
     if not match:
         raise ValueError('Unknown package name')

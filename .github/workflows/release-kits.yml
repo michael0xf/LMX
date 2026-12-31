@@ -1,0 +1,169 @@
+name: Assemble and rebuild LMX distributions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/kit-inputs.json']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    outputs:
+      platforms: ${{ steps.plan.outputs.platforms }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - id: plan
+        run: |
+          set -euo pipefail
+          jq -e '.build|type=="array" and length>0 and all(.[];test("^(linux-x86_64|linux-riscv64-musl|macos-(arm64|x86_64)|windows-x64|android-(arm64|x86_64))$"))' .github/kit-inputs.json
+          echo "platforms=$(jq -c '.build' .github/kit-inputs.json)" >> "$GITHUB_OUTPUT"
+  bundle:
+    needs: inputs
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(needs.inputs.outputs.platforms) }}
+    runs-on: ${{ matrix.platform == 'macos-arm64' && 'macos-latest' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    env:
+      TARGET: ${{ matrix.platform }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src/kernel
+            src/tool
+            seed/linux
+            tools
+            html/c-api
+            lmx-dev/kernel-3/kernel
+            lmx-dev/libraries
+            docs/com.mtk.map
+            docs/runtime_server
+            third_party/lmx_c99_compact/vendor/cjson
+            dev/k3-work/astra-web/port-checks
+      - name: Select the native or cross toolchain
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            linux-x86_64) deps=musl-tools ;;
+            windows-x64) deps=gcc-mingw-w64-x86-64-posix ;;
+            linux-riscv64-musl) deps=qemu-user ;;
+            android-*)
+              ndk="$ANDROID_HOME/ndk/28.2.13676358"
+              if [[ ! -d "$ndk" ]]; then
+                "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
+              fi
+              echo "ANDROID_NDK=$ndk" >> "$GITHUB_ENV"
+              exit 0 ;;
+            *) exit 2 ;;
+          esac
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends "$deps"
+      - name: Verify source builds, build Tool and compare packaged files
+        id: kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/platforms/release-kits.py "$TARGET"
+      - name: Install a compiler, rebuild Tool and run LMX from the unpacked Full kit
+        if: runner.os == 'macOS' || matrix.platform == 'linux-x86_64'
+        run: |
+          set -euo pipefail
+          found=(dist/LMX-[0-9]*-"$TARGET"/*.zip)
+          test "${#found[@]}" -eq 1
+          dir="$RUNNER_TEMP/unpacked"
+          unzip -q "${found[0]}" -d "$dir"
+          if [[ -d "$dir/LMX" ]]; then dir="$dir/LMX"; fi
+          cd "$RUNNER_TEMP"
+          python3 -B "$dir/rebuild-kit.py" "$dir"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file0 != ''
+        with:
+          name: ${{ steps.kit.outputs.file0 }}
+          path: dist/${{ steps.kit.outputs.file0 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file1 != ''
+        with:
+          name: ${{ steps.kit.outputs.file1 }}
+          path: dist/${{ steps.kit.outputs.file1 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file2 != ''
+        with:
+          name: ${{ steps.kit.outputs.file2 }}
+          path: dist/${{ steps.kit.outputs.file2 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file3 != ''
+        with:
+          name: ${{ steps.kit.outputs.file3 }}
+          path: dist/${{ steps.kit.outputs.file3 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file4 != ''
+        with:
+          name: ${{ steps.kit.outputs.file4 }}
+          path: dist/${{ steps.kit.outputs.file4 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file5 != ''
+        with:
+          name: ${{ steps.kit.outputs.file5 }}
+          path: dist/${{ steps.kit.outputs.file5 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file6 != ''
+        with:
+          name: ${{ steps.kit.outputs.file6 }}
+          path: dist/${{ steps.kit.outputs.file6 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.kit.outputs.file7 != ''
+        with:
+          name: ${{ steps.kit.outputs.file7 }}
+          path: dist/${{ steps.kit.outputs.file7 }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  windows:
+    needs: [inputs, bundle]
+    if: "!cancelled() && contains(needs.inputs.outputs.platforms, 'windows-x64')"
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: LMX-[0-9]*-windows-x64
+          merge-multiple: true
+          path: input
+      - name: Install GCC, rebuild Tool and run LMX from the unpacked Windows kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd input
+          sha256sum -c SHA256SUMS
+          python -m zipfile -e LMX-*.zip out
+          python -B out/LMX/rebuild-kit.py out/LMX

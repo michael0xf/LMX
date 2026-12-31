@@ -1,5 +1,6 @@
 #ifndef LMX_FULL_NT_PREFIX
 #define LMX_FULL_NT_PREFIX
+#define NC_NT32 1
 #include <winsock2.h>
 #include <windows.h>
 #include <stdlib.h>

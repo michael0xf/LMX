@@ -13,12 +13,15 @@
 typedef struct {
     HANDLE process, job, input, output, console, closing;
     const char *io_call;
-    DWORD io_error;
+    DWORD io_error, pid;
+#ifdef NC_NT32
+    int redirected;
+#endif
 } NcWinProcess;
 static NcWinProcess nc_processes[19];
 static int nc_child_pid(int slot) {
     if (slot < 1 || slot > 18 || !nc_processes[slot].process) return 0;
-    return (int)GetProcessId(nc_processes[slot].process);
+    return (int)nc_processes[slot].pid;
 }
 
 typedef struct { STARTUPINFOW si; void *attributes; } NcWinStartup;
@@ -40,6 +43,10 @@ static int nc_conpty_available(void) {
            NC_KERNEL(NcPtySize, "ResizePseudoConsole") &&
            NC_KERNEL(NcPtyClose, "ClosePseudoConsole");
 }
+#ifdef NC_NT32
+#include "terminal.h"
+BOOLEAN WINAPI nt_random(void *,ULONG) __asm__("_SystemFunction036@8");
+#endif
 static int nc_win_random16(void *bytes) {
     typedef LONG (WINAPI *RandomBytes)(void *, unsigned char *, ULONG, ULONG);
     WCHAR path[MAX_PATH + 16];
@@ -50,9 +57,16 @@ static int nc_win_random16(void *bytes) {
     if (!n || n >= MAX_PATH) return 0;
     wcscpy(path + n, L"\\bcrypt.dll");
     module = LoadLibraryW(path);
-    if (!module) return 0;
-    random = (RandomBytes)GetProcAddress(module, "BCryptGenRandom");
-    ok = random && random(NULL, bytes, 16, 2 /* system preferred RNG */) == 0;
+    random = module ? (RandomBytes)GetProcAddress(module, "BCryptGenRandom") : NULL;
+    if (!random) {
+        if (module) FreeLibrary(module);
+#ifdef NC_NT32
+        return nt_random(bytes,16);
+#else
+        return 0;
+#endif
+    }
+    ok = random(NULL, bytes, 16, 2 /* system preferred RNG */) == 0;
     FreeLibrary(module);
     return ok;
 }
@@ -83,6 +97,9 @@ static void nc_win_dispose(NcWinProcess *p) {
     if (p->console) nc_release_console(p->console);
     p->console = NULL;
     nc_win_drop(&p->process);
+#ifdef NC_NT32
+    p->redirected=0;
+#endif
 }
 
 #ifdef NC_OWNER_TERMINAL
@@ -135,6 +152,9 @@ static WCHAR *nc_win_environment(int kind) {
 }
 
 #endif
+#ifdef NC_NT32
+#include "child.h"
+#endif
 static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *cwd,
                          int kind, int tty, int rows, int cols) {
     NcAttrInit init = NC_KERNEL(NcAttrInit, "InitializeProcThreadAttributeList");
@@ -153,8 +173,13 @@ static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *c
     DWORD mode = PIPE_NOWAIT;
     DWORD flags = CREATE_SUSPENDED | CREATE_UNICODE_ENVIRONMENT | 0x00080000;
     int initialized = 0, ok = 0, i;
-    if (p->process || !init || !update || !release || !create || !set || !assign ||
-        (tty && !nc_conpty_available())) return -1;
+    if (p->process || (tty && !nc_conpty_available())) return -1;
+    if (!init || !update || !release || !create || !set || !assign) {
+#ifdef NC_NT32
+        if (!kind && !tty) return nt_child(slot,exe,line,cwd);
+#endif
+        return -1;
+    }
     env = nc_win_environment(kind);
     if (!env) return -1;
     startup.si.cb = sizeof(startup);
@@ -200,6 +225,7 @@ static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *c
     if (!CreateProcessW(exe, line, NULL, NULL, !tty, flags, env, cwd, &startup.si, &pi))
         goto done;
     p->process = pi.hProcess;
+    p->pid = pi.dwProcessId;
     if (!assign(p->job, p->process) || ResumeThread(pi.hThread) == (DWORD)-1) {
         TerminateProcess(p->process, 255);
         goto done;
@@ -286,6 +312,27 @@ static int nc_win_application(const char *cwd, const char *path, int rows, int c
     free(exe);
     return result;
 }
+/* Only the bare local command has an alternate terminal. Never substitute
+   cmd for an installed program or for an arbitrary interactive command. */
+static int nc_win_local_shell(const char *cwd,const char *cmd,int rows,int cols) {
+#ifdef NC_NT32
+    int slot, result = -1;
+    WCHAR *folder, *env;
+    if (_stricmp(cmd,"cmd") && _stricmp(cmd,"cmd.exe")) return -1;
+    for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
+    if (slot > 17 || !(folder=nc_win_path(cwd))) return -1;
+    env=nc_win_environment(0);
+    if (env) {
+        NcWinProcess *p=&nc_processes[slot];
+        result=nt_tty_open(slot,folder+4,env,rows,cols,&p->process,&p->pid);
+        free(env);
+    }
+    free(folder);
+    return result;
+#else
+    return -1;
+#endif
+}
 static int nc_win_spawn(const char *cwd, const char *cmd, int tty, int rows, int cols) {
     WCHAR exe[MAX_PATH + 16], line[4160], *folder;
     UINT n = GetSystemDirectoryW(exe, MAX_PATH);
@@ -344,6 +391,9 @@ static int nc_win_client(const char *path, int tree) {
 }
 #endif
 static int nc_win_size(int slot, int rows, int cols) {
+#ifdef NC_NT32
+    if (nt_tty_active(slot)) return nt_tty_size(slot,rows,cols);
+#endif
     COORD size;
     if (slot < 1 || slot > 17 || !nc_processes[slot].console) return -1;
     size.X = (SHORT)cols;
@@ -362,6 +412,9 @@ static int nc_win_failure(NcWinProcess *p, const char *call, DWORD error) {
     return -1;
 }
 static int nc_win_read(int slot, char *data, int count) {
+#ifdef NC_NT32
+    if (nt_tty_active(slot)) return nt_tty_read(slot,data,count);
+#endif
     NcWinProcess *p;
     DWORD ready = 0, n = 0;
     if (slot <= 0 || slot > 18 || count <= 0) return -1;
@@ -382,6 +435,9 @@ static int nc_win_read(int slot, char *data, int count) {
     return n ? (int)n : nc_win_failure(p,"EOF",0);
 }
 static int nc_win_write(int slot, const char *data, int count) {
+#ifdef NC_NT32
+    if (nt_tty_active(slot)) return nt_tty_write(slot,data,count);
+#endif
     DWORD n = 0;
     if (slot <= 0 || slot > 18 || count <= 0) return -1;
     NcWinProcess *p = &nc_processes[slot];
@@ -396,6 +452,11 @@ static int nc_win_wait(int slot, int cancel) {
     if (slot <= 0 || slot > 18 || !nc_processes[slot].process) return 255;
     p = &nc_processes[slot];
     if (cancel) {
+#ifdef NC_NT32
+        if (nt_tty_active(slot)) nt_tty_stop(slot);
+        else if (p->redirected && WaitForSingleObject(p->process,0)==WAIT_TIMEOUT)
+            TerminateProcess(p->process,255);
+#endif
         nc_win_drop(&p->job);
         if (cancel == 2) {
             /* Commander polls with mode 0 after requesting all stops.
@@ -406,10 +467,13 @@ static int nc_win_wait(int slot, int cancel) {
             return -1;
         }
         /* The connector and standalone terminal use one-shot cancellation. */
-        WaitForSingleObject(p->process, 2000);
+        if (WaitForSingleObject(p->process, 2000)==WAIT_TIMEOUT) return -1;
     } else if (WaitForSingleObject(p->process, 0) == WAIT_TIMEOUT ||
                (p->closing && WaitForSingleObject(p->closing, 0) == WAIT_TIMEOUT)) return -1;
     if (!GetExitCodeProcess(p->process, &status) || status > 0x7fffffffU) status = 255;
+#ifdef NC_NT32
+    nt_tty_drop(slot);
+#endif
     nc_win_dispose(p);
     return (int)status;
 }

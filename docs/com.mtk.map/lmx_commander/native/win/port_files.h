@@ -395,6 +395,16 @@ static int nc_set(HANDLE h,ULONG kind,void *data,ULONG size) {
     LONG status;
     if (!set) return nc_fail(ENOSYS);
     status=set(h,&io,data,size,kind);
+    /* Older kernels reject class 65. Retry only an unsupported operation,
+       using the same source handle, parent and leaf. Never retry a sharing
+       or access error. Class 10 uses a BOOLEAN instead of the flags word. */
+    if (kind==NC_FILE_RENAME_EX &&
+        (status==(LONG)0xc0000003 /* INVALID_INFO_CLASS */ ||
+         status==(LONG)0xc0000002 /* NOT_IMPLEMENTED */ ||
+         status==(LONG)0xc00000bb /* NOT_SUPPORTED */)) {
+        ((NcRename *)data)->flags=1;
+        status=set(h,&io,data,size,NC_FILE_RENAME);
+    }
     return status<0?nc_nt_fail(status):0;
 }
 static int nc_mode(int fd,unsigned mode) {
@@ -440,7 +450,7 @@ static int nc_move(int src,const char *from,int dst,const char *to,int replace) 
     info.root=nc_handle(dst);
     info.length=(ULONG)wcslen(info.name)*sizeof(WCHAR);
     /* Only the editor explicitly requests replacement. Require a regular
-     * target and POSIX replacement semantics for an open text document.
+     * target and prefer POSIX semantics for an open text document.
      * Never emulate a rename by deleting the destination. */
     if (replace) {
         CmdFsStat existing;

@@ -1,4 +1,4 @@
-/* Included after the native port's NT declarations. NT 4 has no
+/* Included after the native port's NT declarations. NT 4 and XP lack
    GetFinalPathNameByHandleW. Query the relative name of a pinned directory.
    nc_parent still re-opens its child and checks the volume and file ID. */
 typedef struct { ULONG bytes; WCHAR name[32768]; } NtPath;

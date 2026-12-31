@@ -27,7 +27,11 @@ for compact, build in ((False, args.full), (True, args.compact)):
             raise SystemExit(f"Missing PE or CA bundle in {mode} {title}")
         if compact and (not catalogue or catalogue not in exe or b"windows-i686" not in exe):
             raise SystemExit("Wrong embedded catalogue or platform")
-        readme = f"""LMX {title} {args.version} for Windows NT 4.0 SP6a x86 / {display}
+        readme = f"""LMX {title} {args.version} for Windows NT x86 / {display}
+
+Single nt32 target, PE minimum NT 4.0. No separate XP or Windows 7
+package or manual compatibility switch. Consult the test results for
+verified systems.
 
 Use an i686 (Pentium Pro or newer), a writable directory and a separate
 folder for each edition. For a VM allow 256 MiB RAM. Run LMX\\lmx.exe.

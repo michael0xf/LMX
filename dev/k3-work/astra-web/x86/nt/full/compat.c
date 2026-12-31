@@ -5,7 +5,6 @@
 #include <wspiapi.h>
 #include <windows.h>
 #include <wincrypt.h>
-#include <tlhelp32.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -85,19 +84,6 @@ static ULONGLONG WINAPI mask(ULONGLONG m,DWORD type,BYTE op){
 }
 IAT(VerSetConditionMask,"@16",mask);
 
-/* Toolhelp appeared on Windows 2000 in the NT family. */
-HANDLE WINAPI CreateToolhelp32Snapshot(DWORD flags,DWORD pid){
-    SetLastError(ERROR_CALL_NOT_IMPLEMENTED);
-    return INVALID_HANDLE_VALUE;
-}
-BOOL WINAPI Process32FirstW(HANDLE h,LPPROCESSENTRY32W row){
-    SetLastError(ERROR_CALL_NOT_IMPLEMENTED);
-    return FALSE;
-}
-BOOL WINAPI Process32NextW(HANDLE h,LPPROCESSENTRY32W row){
-    SetLastError(ERROR_CALL_NOT_IMPLEMENTED);
-    return FALSE;
-}
 extern HWND nt_window(void);
 static HWND WINAPI owner(void){return nt_window();}
 IAT(GetConsoleWindow,"@0",owner);

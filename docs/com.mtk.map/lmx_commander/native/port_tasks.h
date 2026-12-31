@@ -99,34 +99,58 @@ static uint64_t nc_task_birth(HANDLE handle) {
     if (!GetProcessTimes(handle,&created,&exited,&kernel,&user)) return 0;
     return ((uint64_t)created.dwHighDateTime<<32)|created.dwLowDateTime;
 }
+static HANDLE nc_task_open(DWORD pid) {
+    /* QUERY_LIMITED_INFORMATION was introduced with Vista. */
+    DWORD access=GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"QueryFullProcessImageNameW")
+        ? PROCESS_QUERY_LIMITED_INFORMATION : PROCESS_QUERY_INFORMATION;
+    return OpenProcess(access,FALSE,pid);
+}
+static int nc_task_record(DWORD pid,const WCHAR *exe,int chars,NcTaskImage image) {
+    if (!pid || pid>INT_MAX) return 1;
+    char name[4*MAX_PATH+1],path[8192]={0};
+    int length=chars ? WideCharToMultiByte(CP_UTF8,0,exe,chars,name,sizeof name-1,NULL,NULL) : 0;
+    name[length]=0;
+    HANDLE handle=nc_task_open(pid);
+    uint64_t start=0;
+    if (handle) {
+        WCHAR buf[8192];
+        DWORD size=8192;
+        start=nc_task_birth(handle);
+        if (image && image(handle,0,buf,&size) && size>2 && buf[1]==':'
+            && WideCharToMultiByte(CP_UTF8,0,buf,-1,path+1,sizeof path-1,NULL,NULL)) {
+            path[0]='/';
+            for (char *s=path;*s;s++) if (*s=='\\') *s='/';
+        }
+        CloseHandle(handle);
+    }
+    return nc_task_append((int)pid,start,name,path);
+}
+#ifdef NC_NT32
+#include "nt_tasks.h"
+#endif
 static void nc_task_list(void) {
-    HANDLE snapshot=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
-    if (snapshot==INVALID_HANDLE_VALUE) return;
-    NcTaskImage image=(NcTaskImage)(void *)GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"QueryFullProcessImageNameW");
+    typedef HANDLE (WINAPI *Snapshot)(DWORD,DWORD);
+    typedef BOOL (WINAPI *Step)(HANDLE,LPPROCESSENTRY32W);
+    HMODULE kernel=GetModuleHandleW(L"kernel32.dll");
+    Snapshot snapshot=(Snapshot)(void *)GetProcAddress(kernel,"CreateToolhelp32Snapshot");
+    Step first=(Step)(void *)GetProcAddress(kernel,"Process32FirstW");
+    Step next=(Step)(void *)GetProcAddress(kernel,"Process32NextW");
+    NcTaskImage image=(NcTaskImage)(void *)GetProcAddress(kernel,"QueryFullProcessImageNameW");
+    if (!snapshot || !first || !next) {
+#ifdef NC_NT32
+        nt_task_list();
+#endif
+        return;
+    }
+    HANDLE h=snapshot(TH32CS_SNAPPROCESS,0);
+    if (h==INVALID_HANDLE_VALUE) return;
     PROCESSENTRY32W proc;
     proc.dwSize=sizeof proc;
-    for (BOOL ok=Process32FirstW(snapshot,&proc);ok;ok=Process32NextW(snapshot,&proc)) {
-        if (!proc.th32ProcessID || proc.th32ProcessID>INT_MAX) continue;
-        char name[4*MAX_PATH],path[8192]={0};
-        if (!WideCharToMultiByte(CP_UTF8,0,proc.szExeFile,-1,name,sizeof name,NULL,NULL)) name[0]=0;
-        HANDLE handle=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,FALSE,proc.th32ProcessID);
-        uint64_t start=0;
-        if (handle) {
-            WCHAR buf[8192];
-            DWORD size=8192;
-            start=nc_task_birth(handle);
-            if (image && image(handle,0,buf,&size) && size>2 && buf[1]==':'
-                && WideCharToMultiByte(CP_UTF8,0,buf,-1,path+1,sizeof path-1,NULL,NULL)) {
-                path[0]='/';
-                for (char *s=path;*s;s++) if (*s=='\\') *s='/';
-            }
-            CloseHandle(handle);
-        }
-        if (!nc_task_append((int)proc.th32ProcessID,start,name,path)) break;
-    }
-    CloseHandle(snapshot);
+    for (BOOL ok=first(h,&proc);ok;ok=next(h,&proc))
+        if (!nc_task_record(proc.th32ProcessID,proc.szExeFile,-1,image)) break;
+    CloseHandle(h);
 }
-#if defined(NC_GUI) && !defined(NC_SDL_TEST)
+#if (defined(NC_GUI) || defined(NC_NT32)) && !defined(NC_SDL_TEST)
 typedef struct { DWORD pid; HWND window; } NcTaskSearch;
 static BOOL CALLBACK nc_task_window(HWND w,LPARAM data) {
     NcTaskSearch *find=(NcTaskSearch *)data;
@@ -140,7 +164,7 @@ static BOOL CALLBACK nc_task_window(HWND w,LPARAM data) {
 }
 #endif
 static int nc_task_raise(const NcTaskInfo *task) {
-    HANDLE h=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,FALSE,(DWORD)task->pid);
+    HANDLE h=nc_task_open((DWORD)task->pid);
     if (!h) return GetLastError()==ERROR_INVALID_PARAMETER ? -2 : -1;
     int result=-1;
     DWORD code;
@@ -148,7 +172,7 @@ static int nc_task_raise(const NcTaskInfo *task) {
     else if (task->start) {
         uint64_t start=nc_task_birth(h);
         if (start && start!=task->start) result=-2;
-#if defined(NC_GUI) && !defined(NC_SDL_TEST)
+#if (defined(NC_GUI) || defined(NC_NT32)) && !defined(NC_SDL_TEST)
         else if (start) {
             NcTaskSearch find={(DWORD)task->pid,NULL};
             EnumWindows(nc_task_window,(LPARAM)&find);

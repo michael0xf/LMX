@@ -1,4 +1,4 @@
-/* NT 4 lacks job objects and STARTUPINFOEX. Local, redirected commands
+/* XP lacks STARTUPINFOEX. NT 4 also lacks job objects. Local, redirected commands
    and --run use this path. Never request a PTY or a connector via pipes.
    On cancellation the direct child is the only process we can wait for. */
 static int nt_child(int slot,const WCHAR *exe,WCHAR *line,const WCHAR *cwd){
@@ -26,6 +26,7 @@ static int nt_child(int slot,const WCHAR *exe,WCHAR *line,const WCHAR *cwd){
     if(ok){
         p->process=pi.hProcess;
         p->pid=pi.dwProcessId;
+        p->redirected=1;
         p->io_call=NULL;
         p->io_error=0;
         CloseHandle(pi.hThread);

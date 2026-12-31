@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <wchar.h>
 #include "assets.h"
+#include <port_wheel.h>
 #define nc_drives 1
 
 /* The CRT's multibyte functions use the ANSI code page on older systems.
@@ -128,7 +129,7 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
     if (!ReadConsoleInputW(nc_in,&rec,1,&got) || !got) return -1;
     if (rec.EventType == MOUSE_EVENT) {
         MOUSE_EVENT_RECORD *m = &rec.Event.MouseEvent;
-        if (m->dwEventFlags == MOUSE_WHEELED) return (SHORT)HIWORD(m->dwButtonState)>0 ? 1203 : 1204;
+        if (m->dwEventFlags == MOUSE_WHEELED) return nc_wheel_key((SHORT)HIWORD(m->dwButtonState));
         if ((m->dwButtonState & 1) || !m->dwEventFlags) {
             CONSOLE_SCREEN_BUFFER_INFO info;
             if (!GetConsoleScreenBufferInfo(nc_out,&info)) return 0;

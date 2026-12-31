@@ -8,7 +8,6 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../../../.." && pwd)
 deps=$(cd "$1" && pwd)
 target=$2
-kit=$root/docs/com.mtk.map/http/network/kit
 bundle=$root/third_party/lmx_c99_compact
 gcc=$bundle/prebuilt/windows-x86_64/licenses
 dj=${DJDEV_ZIP:-$deps/djdev205.zip}
@@ -19,20 +18,12 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT TERM HUP
 
-# Reuse the standard terminal set, including source-level attributions,
-# without the musl, SDL, native DB clients or Win32 platform conditions.
-mkdir "$tmp/terminal"
-LMX_KIT_TARGET=dos sh "$kit/licenses.sh" "$tmp" linux
+# Extend the same portable notice set as NT, without modifying a cached library.
 licenses=$tmp/licenses
+cp -R "$deps/libs/licenses" "$licenses"
 cmp "$deps/data/libsodium-LICENSE.txt" "$licenses/libsodium.txt"
 cmp "$deps/data/sqlite3-PUBLIC-DOMAIN.txt" "$licenses/sqlite3.txt"
 cp "$here/screen/FONT.TXT" "$licenses/DejaVu.txt"
-cp "$bundle/LICENSE.integration" "$licenses/LMX-C99.txt"
-for file in msf_gif-LICENSE.txt libwebp-COPYING.txt libwebp-PATENTS.txt yxml-COPYING.txt; do
-    cp "$deps/libs/$file" "$licenses/"
-done
-sed -n '/^<pre>/,/^<\/pre>/{ /^</!p; }' "$licenses/ICU-license.html" > "$licenses/ICU-license.txt"
-rm "$licenses/ICU-license.html"
 for file in copying.dj copying copying.lib; do
     unzip -p "$dj" "$file" > "$licenses/DJGPP-$file.txt"
 done

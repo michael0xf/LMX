@@ -28,17 +28,16 @@ compile() {
     "$cc" -std=c99 -Os -DNDEBUG -D_GNU_SOURCE -D_DARWIN_C_SOURCE -I"$here" -Imbedtls/include -Imbedtls/library \
         '-DMBEDTLS_USER_CONFIG_FILE="tls.h"' -Izlib "$@" -c "$src" -o "$dir/$object.o"
 }
-for src in mbedtls/library/*.c; do compile "$src"; done
-for name in adler32 crc32 inffast inflate inftrees zutil; do compile "zlib/$name.c"; done
+. "$here/sources.sh"
+https_tls compile
+https_inflate compile
 # The chat panel drives a multi handle from the UI thread. Keep DNS
 # off that thread without changing the standalone installer or SDK.
 set --
 if [ "${LMX_CHAT:-0}" = 1 ]; then
     set -- -DHAVE_THREADS_POSIX=1 -DUSE_RESOLV_THREADED=1
 fi
-for src in $(awk '/^LIB_.*CFILES =/ { inlist=1; next } inlist && /\.c( |$)/ {print $1} !/\\$/ { inlist=0 }' curl/lib/Makefile.inc); do
-    compile "curl/lib/$src" -Icurl/include -Icurl/lib -DCURL_STATICLIB -DBUILDING_LIBCURL -DHAVE_CONFIG_H "$@"
-done
+https_curl compile "$@"
 ar rcs "$dir/https.a" "$dir"/*.o
 printf '%s\n' "$dir/https.a" > "$dir/libs"
 if [ "$target" = mac ]; then

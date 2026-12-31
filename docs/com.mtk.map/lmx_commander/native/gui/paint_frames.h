@@ -107,20 +107,20 @@ int nc_paint_remove(void) {
     nc_strip_select(at==brush.count?at-1:at,1);
     return 1;
 }
-static Uint64 nc_strip_interval(void) {
+static uint64_t nc_strip_interval(void) {
     int delay=nc_paint_delay(-1);
-    return (Uint64)(delay?delay:1)*10;
+    return (uint64_t)(delay?delay:1)*10;
 }
 int nc_paint_play(int on) {
     if(on<0) on=!brush.playing;
     brush.playing=on && brush.strip && brush.count>1;
-    if(brush.playing) brush.deadline=SDL_GetTicks()+nc_strip_interval();
+    if(brush.playing) brush.deadline=NC_PAINT_TICKS()+nc_strip_interval();
     return brush.playing;
 }
 /* Shorten only the current poll. At most one new frame per event turn. */
 static int nc_paint_tick(int *wait) {
     if(!brush.playing) return 0;
-    Uint64 now=SDL_GetTicks();
+    uint64_t now=NC_PAINT_TICKS();
     if(now>=brush.deadline) {
         nc_paint_seek((brush.index+1)%brush.count,0);
         brush.deadline=now+nc_strip_interval();
@@ -138,6 +138,6 @@ static int nc_strip_encode(void) {
         data[i]=brush.cells[i].pixels;
         delays[i]=brush.cells[i].delay;
     }
-    return nc_gif_write(data,delays,brush.count,brush.image.w,brush.image.h,&brush.encoded);
+    return NC_PAINT_GIF(data,delays,brush.count,brush.image.w,brush.image.h,&brush.encoded);
 }
 #endif

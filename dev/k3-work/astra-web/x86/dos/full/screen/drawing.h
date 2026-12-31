@@ -21,20 +21,21 @@ static struct DosPlot { int w,h,pitch; unsigned char *pixels; } *nc_plot;
 static uint64_t dos_millis(void) {
     return (uint64_t)uclock()*1000/UCLOCKS_PER_SEC;
 }
-static const char *const nc_formats[]={
-    ".png",".jpg",".webp",".gif",".bmp",".tiff",".pdf",".svg",".ico",
-    ".qoi",".tga",".psd",".hdr",".pbm",".pgm",".ppm",".pnm",".pam"
-};
-static int nc_format(const char *path) {
-    const char *s=path?strrchr(path,'.'):NULL;
-    if (!s || s==path) return -1;
-    if (!strcasecmp(s,".jpeg") || !strcasecmp(s,".jpe")) s=".jpg";
-    if (!strcasecmp(s,".tif")) s=".tiff";
-    for (int i=0;i<(int)(sizeof nc_formats/sizeof *nc_formats);++i)
-        if (!strcasecmp(s,nc_formats[i])) return i;
-    return -1;
-}
+#include <gui/picture_core.h>
+static struct { NcRaster shown; int active,actual,dx,dy; char message[112]; } photo;
+#define NC_CELL_WIDTH DOS_CW
+#define NC_CELL_HEIGHT DOS_CH
+#include <gui/picture_controls.h>
+#undef NC_CELL_WIDTH
+#undef NC_CELL_HEIGHT
 int nc_picture_name(const char *path) { return nc_format(path)>=0; }
+static void nc_paint_reset_input(void) {}
+#define NC_PAINT_SOURCE photo.shown
+#define NC_PAINT_START 0
+#define NC_PAINT_PLAY "   Play"
+#define NC_PAINT_TICKS() dos_millis()
+#define NC_PAINT_GIF nc_gif_write
+#include <gui/paint_core.h>
 #include <dos_canvas.inc>
 
 static DosRect area(int x,int y,int w,int h) {
@@ -174,60 +175,8 @@ static inline void pixel(int x,int y,Byte color) {
     else p->ink=(p->ink&240)|color;
 #endif
 }
-static void picture_blit(DosRect r) {
-    NcRaster *src=&photo.shown;
-    int dw=r.w,dh=r.h;
-    if (photo.actual) {
-        if (dw>src->w) dw=src->w;
-        if (dh>src->h) dh=src->h;
-    } else if ((int64_t)dw*src->h>(int64_t)dh*src->w)
-        dw=(int)((int64_t)dh*src->w/src->h);
-    else dh=(int)((int64_t)dw*src->h/src->w);
-    if (!dw) dw=1;
-    if (!dh) dh=1;
-    photo.dx=nc_pan(photo.dx,src->w,dw);
-    photo.dy=nc_pan(photo.dy,src->h,dh);
-    int left=r.x+(r.w-dw)/2,top=r.y+(r.h-dh)/2;
-    int columns[256*DOS_CW];
-    for (int x=0;x<dw;x++)
-        columns[x]=photo.actual?x+photo.dx:(int)((int64_t)x*src->w/dw);
-    for (int y=0;y<dh;y++) {
-        int sy=photo.actual?y+photo.dy:(int)((int64_t)y*src->h/dh);
-        unsigned *row=src->pixels+sy*src->w;
-        for (int x=0;x<dw;x++)
-            pixel(left+x,top+y,quantise(nc_picture_colour(row[columns[x]],x,y)));
-    }
-}
-static void paint_view(int lens,DosRect r) {
-    NcBitmap b=brush.image;
-    int z=lens?brush.zoom:1;
-    NcPaintView *v=&brush.view[lens];
-    *v=(NcPaintView){r.x,r.y,r.w,r.h,0,0,z};
-    if (lens) {
-        v->left=r.x+(r.w-z)/2-brush.cx*z;
-        v->top=r.y+(r.h-z)/2-brush.cy*z;
-    } else {
-        brush.panX=nc_pan(brush.panX,b.w,r.w);
-        brush.panY=nc_pan(brush.panY,b.h,r.h);
-        v->left=r.x+(r.w>b.w?(r.w-b.w)/2:-brush.panX);
-        v->top=r.y+(r.h>b.h?(r.h-b.h)/2:-brush.panY);
-    }
-    int gap=lens?0:2;
-    int ax=v->left+brush.x*z-gap,ay=v->top+brush.y*z-gap;
-    int bx=ax+2*gap+z-1,by=ay+2*gap+z-1;
-    for (int y=r.y;y<r.y+r.h;y++) for (int x=r.x;x<r.x+r.w;x++) {
-        int dx=x-v->left,dy=y-v->top;
-        Byte ink=1;
-        if (dx>=0 && dy>=0 && dx<b.w*z && dy<b.h*z) {
-            unsigned rgba=b.data[dy/z*b.w+dx/z];
-            unsigned rgb=nc_picture_colour(rgba,x-r.x,y-r.y);
-            if (z>=8 && (!(dx%z) || !(dy%z))) rgb=(rgb&0xfefefe)>>1;
-            ink=quantise(rgb);
-        }
-        if (x>=ax && x<=bx && y>=ay && y<=by && (x==ax || x==bx || y==ay || y==by))
-            ink=ink==14?0:14;
-        pixel(x,y,ink);
-    }
+static void dos_pixel(int x,int y,unsigned argb) {
+    pixel(x,y,quantise(argb));
 }
 static void overlays(void) {
     DosRect g=drawn.graph,r=drawn.image;
@@ -243,11 +192,10 @@ static void overlays(void) {
             pixel(g.x+x,g.y+y,ink==0xff08162a?1:quantise(ink));
         }
     }
-    if (r.w>3 && brush.active && brush.image.data) {
-        int mid=r.w/2;
-        paint_view(0,(DosRect){r.x,r.y,mid-1,r.h});
-        paint_view(1,(DosRect){r.x+mid+1,r.y,r.w-mid-1,r.h});
-    } else if (r.w && photo.shown.pixels) picture_blit(r);
+    NcViewport view={r.x,r.y,r.w,r.h};
+    NcSurface surface={NULL,0,view,dos_pixel};
+    if (brush.active) nc_draw_paint(surface,view);
+    else nc_draw_picture(surface,view,&photo.shown,photo.actual,&photo.dx,&photo.dy);
 #ifdef LMX_DOS_VIDEO
     if (dos.mouse.shown) {
         int x=dos.mouse.rawx,y=dos.mouse.rawy;
@@ -262,40 +210,17 @@ static void overlays(void) {
     }
 #endif
 }
-/* Real pixel coordinates are needed for brush strokes, even for motion
-   which would not ordinarily change the Commander's text cell. */
-static int paint_event(int x,int y,int down,int prev,int moved) {
-    if (!brush.active || brush.strip || !brush.image.data || !drawn.image.w) return 0;
-    if (!down && prev) { brush.stroke=brush.pan=0; return 0; }
-    if (!moved && prev==down) return 0;
-    if (brush.pan && (down&4)) {
-        brush.panX+=brush.dragX-x;
-        brush.panY+=brush.dragY-y;
-        brush.dragX=x; brush.dragY=y;
-        return 1205;
-    }
-    for (int i=0;i<2;i++) {
-        NcPaintView v=brush.view[i];
-        if (x<v.x || y<v.y || x>=v.x+v.w || y>=v.y+v.h) continue;
-        if (!i && (down&4) && !(prev&4)) {
-            brush.pan=1; brush.dragX=x; brush.dragY=y; brush.stroke=0;
-            return 1205;
-        }
-        if (x<v.left || y<v.top) break;
-        int px=(x-v.left)/v.zoom,py=(y-v.top)/v.zoom;
-        if (px>=brush.image.w || py>=brush.image.h) break;
-        int ox=brush.x,oy=brush.y;
-        nc_paint_mark(px,py,!i);
-        if ((down&2) && !(prev&2)) nc_paint_pick();
-        if ((down&1) && !(prev&1)) {
-            brush.stroke=i+1;
-            if (!nc_paint_put()) return 1206;
-        } else if ((down&1) && brush.stroke==i+1) {
-            if (!nc_paint_stroke(ox,oy,0)) return 1206;
-        } else brush.stroke=0;
-        return 1205;
-    }
-    brush.stroke=0;
-    return 0;
+/* Convert button transitions from INT 33h to device-independent actions. */
+static int paint_event(int x,int y,int down,int prev,int moved,int wheel) {
+    if (!brush.active || !drawn.image.w) return -1;
+    int action;
+    if (prev&~down) action=NC_POINT_RELEASE;
+    else if (wheel) action=NC_POINT_WHEEL;
+    else if ((down&4) && !(prev&4)) action=NC_POINT_PAN;
+    else if ((down&2) && !(prev&2)) action=NC_POINT_PICK;
+    else if ((down&1) && !(prev&1)) action=NC_POINT_DRAW;
+    else if (moved && down) action=NC_POINT_MOVE;
+    else return -1;
+    return nc_paint_pointer(x,y,action,down&1,wheel);
 }
 #endif

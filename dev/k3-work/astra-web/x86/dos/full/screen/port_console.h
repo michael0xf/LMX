@@ -5,6 +5,7 @@
 #include <wctype.h>
 #include <pthread.h>
 #include <port_frame.h>
+#include <port_wheel.h>
 #include "canvas.h"
 #include "audio/api.h"
 

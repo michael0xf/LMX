@@ -18,15 +18,13 @@ win_compile() {
         "$cfg_include$cfg" -Imbedtls/include -Imbedtls/library '-DMBEDTLS_USER_CONFIG_FILE="win_mbedtls.h"' \
         -Izlib "$@" -c "$file" -o "$objects/$family-${unit%.c}.o"
 }
+. "$here/sources.sh"
 family=tls
-for src in mbedtls/library/*.c; do win_compile "$src"; done
+https_tls win_compile
 family=z
-for name in adler32 crc32 inffast inflate inftrees zutil; do win_compile "zlib/$name.c"; done
+https_inflate win_compile
 family=curl
-for src in $(awk '/^LIB_.*CFILES =/ { inlist=1; next } inlist && /\.c( |$)/ {print $1} !/\\$/ { inlist=0 }' curl/lib/Makefile.inc); do
-    win_compile "curl/lib/$src" -Icurl/include -Icurl/lib -include "$cfg/platform.h" \
-        -DCURL_STATICLIB -DBUILDING_LIBCURL -DHAVE_CONFIG_H
-done
+https_curl win_compile -include "$cfg/platform.h"
 # MinGW-w64 supplies the Win32 declarations, intrinsics and import archives.
 # Older TinyCC developer builds use the local shims and built-in archiver.
 if "$cc" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then

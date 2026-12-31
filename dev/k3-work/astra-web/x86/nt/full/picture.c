@@ -21,7 +21,15 @@ static uint64_t nt_ticks(void){
 #define NT_COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #include "nt_gif.h"
 static int paint_start;
-#include "nt_brush.h"
+#include "picture_core.h"
+static NcRaster pic;
+static void nc_paint_reset_input(void) {}
+#define NC_PAINT_SOURCE pic
+#define NC_PAINT_START paint_start
+#define NC_PAINT_PLAY "   Play"
+#define NC_PAINT_TICKS() nt_ticks()
+#define NC_PAINT_GIF nt_gif_write
+#include "paint_core.h"
 
 static struct {
     int active,actual,rendered,dx,dy,index,paused,remaining,finished;
@@ -57,11 +65,8 @@ static void drop_page(void){
 void nc_picture_close(void){
     /* Untouched timeline frames can still reference the viewer. */
     if(nc_paint_active()) nc_paint_end();
-    if(pic.count){
-        for(int i=0;i<pic.count;i++) free(pic.frames[i]);
-        free(pic.frames);
-        free(pic.delays);
-    }else drop_page();
+    if(pic.count) nc_drop_gif(&pic);
+    else drop_page();
     free(pic.memory);
     gif_repeats=paint_start=0;
     memset(&pic,0,sizeof pic);
@@ -192,16 +197,8 @@ void nc_picture_move(int key){
         viewer.paused=!viewer.paused;
         frame_at(viewer.index,nt_ticks());
     }
-    if(key==13){
-        viewer.actual=!viewer.actual;
-        viewer.dx=viewer.dy=0;
-        describe();
-    }
-    if(!viewer.actual) return;
-    if(key==1101 || key==1203) viewer.dy=max(0,viewer.dy-24);
-    if(key==1102 || key==1204) viewer.dy=min(pic.h,viewer.dy+24);
-    if(key==1107) viewer.dx=max(0,viewer.dx-24);
-    if(key==1108) viewer.dx=min(pic.w,viewer.dx+24);
+    nc_pan_key(key,&viewer.actual,&viewer.dx,&viewer.dy,24,24);
+    if(key==13) describe();
 }
 #ifdef NT_GDI
 #include "paint_gdi.h"

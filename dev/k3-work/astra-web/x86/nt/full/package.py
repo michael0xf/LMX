@@ -1,15 +1,10 @@
 """Bundle the two NT Full hosts with their graph, database and notices."""
 from hashlib import sha256
-import os
 from pathlib import Path
-import re
-import subprocess
 import sys
-import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[6]
-kit = root / "docs/com.mtk.map/http/network/kit"
 bundle = root / "third_party/lmx_c99_compact"
 vendor = bundle / "vendor"
 toolchain = bundle / "prebuilt/windows-x86_64/licenses"
@@ -24,24 +19,9 @@ def read(path):
     return data
 
 
-def notices(stage):
-    # FreeDOS uses the same terminal manifest. The NT graphics backend
-    # uses neither SDL nor SDL's font set. Both hosts have the codecs.
-    (stage / "terminal").mkdir()
-    subprocess.run(["sh", kit / "licenses.sh", stage, "win"], check=True,
-                   env=dict(os.environ, LMX_KIT_TARGET="nt4"))
-    files = {p.name: read(p) for p in (stage / "licenses").iterdir()}
-    # The i686 Win32 build uses the Windows thread adapter and no JIT.
-    for name in ("sljit.txt", "winpthreads.txt"):
-        files.pop(name, None)
-    icu = re.search(rb"<pre>(.*?)</pre>", files.pop("ICU-license.html"), re.S)
-    if not icu or b"COPYRIGHT AND PERMISSION NOTICE" not in icu[1]:
-        raise SystemExit("Check the decNumber notice")
-    files["ICU-license.txt"] = icu[1].strip()
-    files["LMX-C99.txt"] = read(bundle / "LICENSE.integration")
-    for name in ("libwebp-COPYING.txt", "libwebp-PATENTS.txt", "yxml-COPYING.txt"):
-        files[name] = read(work / "pdf" / name)
-    files["msf_gif.txt"] = read(vendor / "msf_gif/LICENSE_NOTICE.txt")
+def notices():
+    shared = work / "libs/licenses"
+    files = {p.name: read(p) for p in shared.iterdir()}
     files["GPL-3.txt"] = read(toolchain / "GPL-3.txt")
     # Prefer the actual cross-toolchain notices on the WSL build host.
     for name, package in (("MINGW_W64_COPYRIGHT.txt", "mingw-w64-i686-dev"),
@@ -88,8 +68,7 @@ def package(folder):
     return sha256(target.read_bytes()).hexdigest() + "  " + target.name + "\n"
 
 
-with tempfile.TemporaryDirectory(dir=work) as temp:
-    common = notices(Path(temp))
+common = notices()
 checks = []
 for variant in ("console", "gdi"):
     write_notices(out / variant, common)

@@ -29,13 +29,11 @@ compile() {
 }
 compile -Wall -Wextra -Werror -c "$here/sqlite_dos.c" -o "$work/vfs.o"
 compile -Wall -Wextra -Werror -c "$here/random_dos.c" -o "$work/entropy.o"
-for name in page navigator rows transfer; do
-    case "$name" in
-        page|navigator) file=$out/$name.c ;;
-        *) file=$lib/db/$name.c ;;
-    esac
-    compile -c "$file" -o "$work/$name.o"
-done
+. "$lib/commander/database.sh"
+db_object() {
+    compile -c "$1" -o "$work/${1##*/}.o"
+}
+compile_db_sources "$lib/db" db_object "$out"
 # This archive and DJGPP libc are called synchronously, with no scheduler
 # probes. SQLite does not call the scheduler from inside a transaction.
 compile -DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_DQS=0 -DSQLITE_DISABLE_INTRINSIC=1 \

@@ -45,15 +45,15 @@ build() {
     "$cc" -std=gnu99 -Os -march=i386 -DNDEBUG -ffunction-sections -fdata-sections \
         -I"$dir" $flags "$tls" "$@" -c "$src" -o "$dir/obj/$name.o"
 }
-for file in mbedtls/library/*.c "$here/random.c" llhttp/src/*.c; do build "$file"; done
+. "$https/sources.sh"
+https_tls build
+for file in "$here/random.c" llhttp/src/*.c; do build "$file"; done
 printf 'source\t%s/dyad/src/dyad.c\n' "$vendor" > "$dir/rows"
 sh "$app/prepare.sh" "$vendor" "$dir/dyad" "$dir/rows"
 sed -i '/^static void stream_setSocketNonBlocking/,/^}/s/^#ifdef _WIN32$/#if defined(_WIN32) || defined(__DJGPP__)/' "$dir/dyad/dyad.c"
 grep -q 'defined(__DJGPP__)' "$dir/dyad/dyad.c"
 build "$dir/dyad/dyad.c" -include sys/ioctl.h
-for src in $(awk '/^LIB_.*CFILES =/ { inlist=1; next } inlist && /\.c( |$)/ {print $1} !/\\$/ { inlist=0 }' curl/lib/Makefile.inc); do
-    build "curl/lib/$src" -Icurl/lib -DCURL_STATICLIB -DBUILDING_LIBCURL -DHAVE_CONFIG_H
-done
+https_curl build
 # Keep the catalogue's checked libssh2 security backports.
 sed -e "s|^security=.*|security=$vendor/../extensions/systems/cmake/LibSSH2Security.cmake|" \
     -e "s|^\\. .*digest.sh.*|. $app/../network/kit/digest.sh|" \

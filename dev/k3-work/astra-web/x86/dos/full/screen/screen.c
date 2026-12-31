@@ -30,7 +30,7 @@ static struct {
     unsigned char blue[3];
 #endif
     struct {
-        int found,sel,seg,bytes,x,y,rawx,rawy,down,shown;
+        int found,sel,seg,bytes,x,y,rawx,rawy,down,shown,wheel;
     } mouse;
 } dos;
 #include "drawing.h"
@@ -204,6 +204,9 @@ static void start_mouse(void) {
     dos.mouse.x=dos.mouse.y=-1;
     if (!dos.mouse.found) return;
     if (__dpmi_int(0x33,&r) || r.x.ax!=0xffff) { dos.mouse.found=0; return; }
+    /* CuteMouse WheelAPI: only interpret BH after a positive capability check. */
+    r.x.ax=0x11;
+    dos.mouse.wheel=!__dpmi_int(0x33,&r) && r.x.ax==0x574d && (r.x.cx&1);
     for (int axis=0;axis<2;axis++) {
         r.x.ax=7+axis;
         r.x.cx=0;
@@ -398,8 +401,10 @@ static int pointer(int *x,int *y) {
     int motion=dos.mouse.rawx!=rawx || dos.mouse.rawy!=rawy;
     dos.mouse.x=px; dos.mouse.y=py;
     dos.mouse.rawx=rawx; dos.mouse.rawy=rawy;
-    int paint=paint_event(rawx,rawy,down,prev,motion);
-    if (paint) { *x=px; *y=py; return paint; }
+    int wheel=dos.mouse.wheel?-(signed char)r.h.bh:0;
+    int paint=paint_event(rawx,rawy,down,prev,motion,wheel);
+    if (paint>=0) { *x=px; *y=py; return paint; }
+    if (wheel) { *x=px; *y=py; return nc_wheel_key(wheel); }
     if (drawn.image.w || drawn.graph.w) moved=motion;
     if (!down && !prev) {
         if (moved && dos.mouse.shown) show();

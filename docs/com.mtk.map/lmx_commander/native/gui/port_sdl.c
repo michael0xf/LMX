@@ -7,6 +7,7 @@
 #include <signal.h>
 #include "../port_frame.h"
 #include "../port_busy.h"
+#include "../port_wheel.h"
 #include "../port_keyboard.h"
 #include "font.h"
 
@@ -1202,7 +1203,7 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
             ui.select=ui.press=0;
             if (e.type==SDL_EVENT_MOUSE_WHEEL && e.wheel.y) {
                 float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
-                return dy>0?1203:1204;
+                return nc_wheel_key((dy>0)-(dy<0));
             }
             if (e.type!=SDL_EVENT_MOUSE_BUTTON_DOWN || e.button.button!=SDL_BUTTON_LEFT ||
                 !nc_hit(e.button.x,e.button.y,x,y) || *x>=modal->cols || *y>=modal->rows) return 0;
@@ -1275,7 +1276,7 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
             if (nc_panel_zoom && nc_table_active) return dy>0 ? 1821 : 1822;
             return nc_zoom(ui.height+(dy>0?1:-1));
         }
-        if (nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y)) return dy>0?1203:1204;
+        if (nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y)) return nc_wheel_key((dy>0)-(dy<0));
         break;
     }
     case SDL_EVENT_MOUSE_BUTTON_DOWN:

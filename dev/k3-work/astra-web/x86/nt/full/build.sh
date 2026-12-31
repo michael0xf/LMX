@@ -45,8 +45,7 @@ jobs=()
 job stage stage
 job https env LMX_CHAT=1 sh "$lib/install/https/build.sh" "$dir/https"
 job ssh sh "$here/ssh_build.sh" "$vendor" "$dir/ssh" win "$lib/install/https"
-job tables sh "$here/tables/build.sh" "$vendor" "$dir/tables" win
-job pdf bash "$full/pdf.sh" "$here" "$vendor" "$dir/pdf" win
+job libs sh "$lib/commander/build.sh" "$full/libs.sh" "$dir/libs"
 failed=0
 for j in "${jobs[@]}"; do wait "$j" || failed=1; done
 if [ "$failed" != 0 ]; then echo "See $dir/*.log" >&2; exit 1; fi

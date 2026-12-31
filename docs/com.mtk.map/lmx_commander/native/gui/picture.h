@@ -14,22 +14,7 @@
 /* The UI owns the displayed raster and one pending request. Only the
    worker touches its own duplicate of the open input and the new pixels.
    It cannot address the LMX graph. Reap before accepting any result. */
-typedef struct {
-    int fd,bytes,w,h,page,pages;
-    unsigned *pixels;
-    unsigned char *memory;
-    NcImageJpeg original;
-    int count, *delays;
-    unsigned **frames;
-} NcRaster;
-static void nc_drop_gif(NcRaster *r) {
-    for(int i=0;i<r->count;i++) free(r->frames[i]);
-    free(r->frames);
-    free(r->delays);
-    r->frames=NULL;
-    r->delays=NULL;
-    r->count=0;
-}
+#include "picture_core.h"
 static struct {
     SDL_Thread *worker;
     NcRaster running,queued,shown;
@@ -37,21 +22,6 @@ static struct {
     char message[112];
 } photo;
 
-/* Canonical extensions first. Aliases open and save with the same codec
-   without duplicating steps in the format selector. */
-static const char *const nc_formats[]={
-    ".png",".jpg",".webp",".gif",".bmp",".tiff",".pdf",".svg",".ico",
-    ".qoi",".tga",".psd",".hdr",".pbm",".pgm",".ppm",".pnm",".pam"
-};
-static int nc_format(const char *path) {
-    const char *s=path?strrchr(path,'.'):NULL;
-    if (!s || s==path) return -1;
-    if (!SDL_strcasecmp(s,".jpeg") || !SDL_strcasecmp(s,".jpe")) s=".jpg";
-    if (!SDL_strcasecmp(s,".tif")) s=".tiff";
-    for (int i=0;i<(int)SDL_arraysize(nc_formats);++i)
-        if (!SDL_strcasecmp(s,nc_formats[i])) return i;
-    return -1;
-}
 int nc_picture_name(const char *path) { return nc_format(path)>=0; }
 int nc_picture_ready(void) { return photo.shown.pixels!=NULL; }
 int nc_picture_active(void) { return photo.active; }
@@ -189,35 +159,16 @@ int nc_picture_page(int step) {
     nc_begin_task();
     return 1;
 }
-char *nc_picture_status(void) {
-    if (!photo.shown.pixels) return photo.message;
-    int n=0;
-    if (photo.shown.pages>1)
-        n=snprintf(photo.message,sizeof photo.message,"Page %d/%d   ",photo.shown.page+1,photo.shown.pages);
-    snprintf(photo.message+n,sizeof photo.message-n,"%d x %d   %s",photo.shown.w,photo.shown.h,
-             photo.actual?"1:1":"Fit");
-    return photo.message;
-}
-void nc_picture_move(int key) {
-    if (key==13) { photo.actual=!photo.actual; photo.dx=photo.dy=0; }
-    if (!photo.actual || !photo.shown.pixels) return;
-    if (key==1107) photo.dx-=ui.cw*2;
-    if (key==1108) photo.dx+=ui.cw*2;
-    if (key==1101 || key==1203) photo.dy-=ui.ch;
-    if (key==1102 || key==1204) photo.dy+=ui.ch;
-}
-static int nc_pan(int pos,int dim,int room) {
-    return dim<=room || pos<0?0:pos>dim-room?dim-room:pos;
-}
-static unsigned nc_picture_colour(unsigned c,int x,int y) {
-    unsigned a=c>>24;
-    if (a==255) return c;
-    unsigned gray=((x/8+y/8)&1)?170:215;
-    unsigned back=gray*(255-a)+127;
-    unsigned red=(((c>>16)&255)*a+back)/255;
-    unsigned green=(((c>>8)&255)*a+back)/255;
-    unsigned blue=((c&255)*a+back)/255;
-    return 0xff000000|(red<<16)|(green<<8)|blue;
+#define NC_CELL_WIDTH ui.cw
+#define NC_CELL_HEIGHT ui.ch
+#include "picture_controls.h"
+#undef NC_CELL_WIDTH
+#undef NC_CELL_HEIGHT
+
+static NcSurface nc_sdl_pixels(void) {
+    NcViewport clip={0,0,ui.px,ui.py};
+    nc_clip_span(&clip.x,&clip.y,&clip.w,&clip.h);
+    return (NcSurface){(unsigned *)ui.canvas->pixels,ui.canvas->pitch/4,clip,NULL};
 }
 static void nc_blit_picture(const NcFrame *f) {
     const NcRaster *r=&photo.shown;
@@ -228,31 +179,6 @@ static void nc_blit_picture(const NcFrame *f) {
     if (w>ui.px-x) w=ui.px-x;
     if (h>ui.py-y) h=ui.py-y;
     if (w<=0 || h<=0) return;
-    int dw=w,dh=h;
-    if (photo.actual) {
-        if (dw>r->w) dw=r->w;
-        if (dh>r->h) dh=r->h;
-    } else if ((int64_t)w*r->h>(int64_t)h*r->w)
-        dw=(int)((int64_t)h*r->w/r->h);
-    else dh=(int)((int64_t)w*r->h/r->w);
-    if (dw<1) dw=1;
-    if (dh<1) dh=1;
-    photo.dx=nc_pan(photo.dx,r->w,dw);
-    photo.dy=nc_pan(photo.dy,r->h,dh);
-    x+=(w-dw)/2; y+=(h-dh)/2;
-    int x0=x,y0=y,cw=dw,ch=dh;
-    nc_clip_span(&x0,&y0,&cw,&ch);
-    if (cw<=0 || ch<=0) return;
-    for (int j=0;j<ch;++j) {
-        int py=y0+j, local=py-y;
-        int sy=photo.actual?photo.dy+local:(int)((int64_t)local*r->h/dh);
-        const unsigned *src=r->pixels+sy*r->w;
-        unsigned *dst=(unsigned *)ui.canvas->pixels+py*(ui.canvas->pitch/4);
-        for (int i=0;i<cw;++i) {
-            int px=x0+i, localx=px-x;
-            int sx=photo.actual?photo.dx+localx:(int)((int64_t)localx*r->w/dw);
-            dst[px]=nc_picture_colour(src[sx],localx,local);
-        }
-    }
+    nc_draw_picture(nc_sdl_pixels(),(NcViewport){x,y,w,h},r,photo.actual,&photo.dx,&photo.dy);
 }
 #endif

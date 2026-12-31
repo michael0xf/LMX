@@ -15,7 +15,7 @@ kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
-if [ "${LMX_KIT_TARGET:-}" != dos ]; then
+if [ "${LMX_KIT_TARGET:-}" != dos ] && [ "${LMX_KIT_TARGET:-}" != portable ]; then
     cp "$root/third_party/sljit/LICENSE" "$dest/sljit.txt"
 fi
 if [ -d "$kit/window" ]; then
@@ -31,7 +31,11 @@ if [ "$target" = linux ] && { [ "${LMX_KIT_TARGET:-}" = static ] || [ "${LMX_KIT
         cp -R "$SDL_RUNTIME/licenses" "$dest/window"
     fi
 fi
-cd "$root/third_party/lmx_c99_compact/vendor"
+if [ "${LMX_KIT_TARGET:-}" = portable ] && [ -n "${LMX_LIBRARIES:-}" ]; then
+    cd "$LMX_LIBRARIES"
+else
+    cd "$root/third_party/lmx_c99_compact/vendor"
+fi
 for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc dr_libs xxhash jsmn; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done

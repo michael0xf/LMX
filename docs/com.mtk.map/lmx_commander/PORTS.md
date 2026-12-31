@@ -11,7 +11,7 @@
 | `backend_ctors_headless`, `backend_ctors_win32`, `backend_headless`, `backend_table`, `backend_win32` | Options → Шрифт | Алгоритм выбора перенесён. Реальные метрики сообщает порт окна. |
 | `composite`, `composite_glyphs`, `draw`, `highlight`, `overlay`, `palette`, `pointer`, `text_rect`, `tiles` | Options → Палитра и указатель | Шрифт задаёт документ. Смена палитры и указателя относится к области. Рисование выполняет порт. |
 | `help` | Help, Options → Клавиши | Справка на всю область, возврат к паре. |
-| `app_fmpanel`, `app_path`, `dir_win32`, `file_manager`, `file_win32`, `fileio_win32`, `files`, `shell_files` | Left или Right → Каталог, Том и папки, Поиск имён, Файлы | На стенде только дерево примера. Переходы, чтение, поиск, правка абзаца в памяти, просмотр имён в ZIP. |
+| `app_fmpanel`, `app_path`, `dir_win32`, `file_manager`, `file_win32`, `fileio_win32`, `files`, `shell_files` | Panel → Каталог, Том и папки, Поиск имён. Операции с файлами в меню Files | На стенде только дерево примера. Переходы, чтение, поиск, правка абзаца в памяти, просмотр имён в ZIP. |
 | `selection`, `selection_walk`, `copy`, `fm_copy` | Выделения, Файлы → Копировать, Копировать сюда | Первые три модуля собираются из оригиналов. План, подтверждение и правило пути описаны ниже. |
 | `fm_remove`, `remove`, `remove_confirm` | Файлы → Удалить | Общая коллекция, отдельное подтверждение. На стенде F6, F7 и F8 дают план. |
 | `app_panel`, `app_win32` | Applications | Встроенные команды и ярлыки рабочего стола. Порт Linux читает названия и значки, открывает карточки. Исходный порт Win32 хранит ссылки на значки. |

@@ -15,7 +15,8 @@ def window_check(e, root):
     app, child = session.app, session.targets['0/0.2']
     assert app.page.items[0].payload['book']['chapter'] == '11'
     assert app.page.items[1].kind == 'buttons' and len(state['rows'][2]['buttons']) == 10
-    assert len(state['rows'][0]['buttons']) == 7
+    assert [key for key, _ in state['rows'][0]['buttons']] == [
+        'SIDE', 'FILES', 'COMMANDS', 'APPS', 'TERMINALS', 'OPTIONS']
     assert [x['height'] for x in state['styles'].values()] == ['20', '16', '18']
     duplicate = doc.external(e, (doc.DRAFT / 'layout.lmx').read_bytes())
     assert duplicate.items[1].kind == 'workspace'
@@ -236,18 +237,22 @@ def screens(e, root):
     for w,h in [(900,500), (500,900), (500,500)]:
         rows = state(w,h)
         ws = rows[1]['child']
-        assert len(rows[0]['buttons']) == 7 and len(rows[2]['buttons']) == 10
+        assert [label for _, label in rows[0]['buttons']] == [
+            'Panel', 'Files', 'Commands', 'Applications', 'Processes', 'Options']
+        assert len(rows[2]['buttons']) == 10
         assert [k for k, _ in rows[2]['buttons']] == list(doc.FUNCTION_KEYS[:10])
         assert rows[2]['leading'] == int(h > w) and rows[0]['leading'] == 0
         assert rows[2]['columns'] == (5 if h > w else 10)
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
         assert session.targets['0/0.2'].side == 0 and app.trail.at == 2
-    turn('RIGHTMENU')
+    assert turn('TAB')['active'] == 1
     assert turn('FILES')['active'] == 1 and not app.full and app.page.title == 'Файлы'
-    turn('LEFTMENU')
+    assert turn('TAB')['active'] == 0
     assert turn('COMMANDS')['active'] == 0 and not app.full and app.page.title == 'Команды'
     for side in (0,1):
-        turn(('LEFTMENU','RIGHTMENU')[side])
+        if side != app.side:
+            turn('TAB')
+        assert turn('SIDE')['active'] == side and app.page.title == 'Панель'
         ws = turn('APPS')
         assert ws['active'] == side and not ws['full']
         assert {row['detail'] for row in ws['panels'][side]['rows']} >= {'CALC','PLAYER'}
@@ -271,7 +276,7 @@ def screens(e, root):
     assert len(turn('ESC')['panels']) == 2 and app.side == 0
     turn('ESC')
     assert app.side == 1
-    print('orientation, explicit sides, settings, MP3 controls and full preview OK')
+    print('orientation, active panel menu, settings, MP3 controls and full preview OK')
 
 
 if __name__ == '__main__':

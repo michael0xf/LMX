@@ -89,7 +89,7 @@ CanvasProbe:
                 c.free(reply)
                 c.cJSON_free(event)
                 c.cJSON_Delete(fixture)
-            if: c.ferror(stream) || c.fclose(stream) || n != 34
+            if: c.ferror(stream) || c.fclose(stream) || n != 35
                 return: 1
-            c.puts("orientation, explicit sides, settings, MP3 controls and full preview OK")
+            c.puts("orientation, active panel menu, settings, MP3 controls and full preview OK")
             return: 0

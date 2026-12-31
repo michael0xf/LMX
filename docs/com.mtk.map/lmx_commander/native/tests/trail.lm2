@@ -71,12 +71,12 @@ TrailCheck:
             if: c.mkdir("Left/dir22" 448) != 0
                 PseudoTerminal.failure\report("Cannot restore directory" "dir22")
             check.screen\step("\006" "/demo/Left/dir22")
-            check.screen\step("\033[20~\r" "Сортировка")
+            check.screen\step("\033[20~\r" "По расширению")
             # Files is the second top-level menu. Its own history link
             # and the one to the left must work without dispatching a row.
             check.screen\step("\033[<0;35;1M" "Копировать   F5")
             check.line\has(3 "Панель > Файлы")
-            check.screen\step("\033[<0;18;3M" "Сортировка закладок")
+            check.screen\step("\033[<0;18;3M" "По расширению")
             check.line\has(3 "Панель > Файлы")
             PseudoTerminal.style\has("\033[48;2;1;1;128;38;2;170;170;170mФайлы")
             PseudoTerminal.picture\save("trail.txt")
@@ -89,9 +89,9 @@ TrailCheck:
             prefix :int (cast: (int) c.strlen(c.getenv("CHECK_WORK")))
             c.snprintf(@keys[0] 80U "\033[<0;%d;3M" (prefix + 27))
             check.screen\step(@keys[0] "Копировать   F5")
-            check.screen\step("\002\007сортировка\r\r" "Исходный порядок")
-            ScreenRows.content\only(3 "Панель > Сортировка" "Файлы")
-            check.screen\step("\025\002" "Сортировка")
+            check.screen\step("\002\007выделения\r\r" "Панель > Выделения")
+            ScreenRows.content\only(3 "Панель > Выделения" "Файлы")
+            check.screen\step("\025\002" "По расширению")
             check.screen\step("\t\002" "other.txt")
             check.line\has(0 "Панель")
             check.line\has(3 "/demo/Right > app")

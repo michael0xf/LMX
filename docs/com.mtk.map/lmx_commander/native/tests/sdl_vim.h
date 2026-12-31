@@ -57,7 +57,7 @@ static int nc_test_vim(void) {
         SDL_SyncWindow(ui.window);
         break;
     case 11:
-        if (!nc_test_has("Bottom") || !nc_test_has("mix-probe")) return 1;
+        if (!ui.stacked || !nc_test_has("Panel") || !nc_test_has("mix-probe")) return 1;
         nc_test_text(":set lines? columns?"); break;
     case 12:
         nc_test_key(SDLK_RETURN,0); break;

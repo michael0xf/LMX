@@ -21,7 +21,7 @@ For the first time the agent and I consult the same [book](#catalog). We read th
 
 Let’s start by downloading the [compact LMX build](read.html?doc=language&lang=en#compact). For Linux x86-64, that’s just 2.80 MB in a ZIP archive and 10.34 MB unpacked. What else you need to download depends on the job. The loader shows which modules you need and how much space they take.
 
-The [full LMX build](index.html?lang=en#downloads) for the same system takes up 28.79 MB in a ZIP archive and 86.72 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
+The [full LMX build](index.html?lang=en#downloads) for the same system takes up 28.81 MB in a ZIP archive and 86.80 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

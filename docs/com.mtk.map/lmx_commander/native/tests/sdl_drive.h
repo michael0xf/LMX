@@ -222,7 +222,7 @@ static void nc_test_drive(void) {
                 nc_window_ink(&sample,2).fg==0x123456 &&
                 nc_window_ink(&sample,2).bg==0x654321,"Commander palette and independent child terminal colours");
         }
-        nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Applications"),"landscape");
+        nc_test_assert(nc_test_has("Panel") && nc_test_has("Files") && nc_test_has("Applications"),"landscape");
         nc_test_assert(!ui.stacked && ui.divider==ui.cols/2,"equal horizontal panels");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");
         nc_test_key(SDLK_F9,0); break;
@@ -270,7 +270,7 @@ static void nc_test_drive(void) {
         e.type=SDL_EVENT_WINDOW_RESIZED;
         nc_test_assert(SDL_PushEvent(&e),"resize event"); break;
     case 9:
-        nc_test_assert(nc_test_has("Top") && nc_test_has("Bottom"),"portrait");
+        nc_test_assert(ui.stacked && nc_test_has("Panel") && nc_test_has("Files"),"portrait");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"portrait.bmp"),"portrait snapshot");
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
         e.button.x=2; e.button.y=3;
@@ -278,7 +278,7 @@ static void nc_test_drive(void) {
         e.type=SDL_EVENT_MOUSE_BUTTON_UP;
         nc_test_assert(SDL_PushEvent(&e),"release panel menu"); break;
     case 10:
-        nc_test_assert(nc_test_has("Сортировка"),"panel menu");
+        nc_test_assert(nc_test_has("По имени") && nc_test_has("По расширению"),"panel menu");
         nc_test_key(SDLK_ESCAPE,0); break;
     case 11:
         nc_test_assert(ui.panels && ui.stacked && ui.divider==(ui.rows-5)/2,"equal vertical panels");

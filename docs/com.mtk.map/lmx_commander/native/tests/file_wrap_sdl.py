@@ -89,6 +89,35 @@ def copy_name(ui, x, y, expected):
     assert copied == expected, (copied, expected, ui.frame())
 
 
+def fill_down(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'Left').mkdir()
+        (root / 'Right').mkdir()
+        names = [f'item{i}.txt' for i in range(9)]
+        for name in names:
+            (root / 'Left' / name).touch()
+        ui = Sdl(str(exe), root)
+        try:
+            for height in (800, 430, 800):
+                ui.event(f'resize 1060 {height}')
+                frame = ui.wait(names[-1], 5)
+                rows = frame.splitlines()
+                split = next(row.index('│') for row in rows if 'Name' in row)
+                first = [m for row in rows for m in re.findall(r'item\d\.txt', row[:split])]
+                second = [m for row in rows for m in re.findall(r'item\d\.txt', row[split:])]
+                assert first + second == names, frame
+                if height == 800:
+                    assert not second, frame
+                else:
+                    assert first and second, frame
+                    # The first item of the second column starts alongside "..".
+                    assert any('..' in row[:split] and second[0] in row[split:] for row in rows), frame
+        finally:
+            ui.close()
+    print('PASS SDL short directories fill down, overflow right, then reflow on resize')
+
+
 def exercise(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -180,5 +209,6 @@ def overflow(exe):
 
 if __name__ == '__main__':
     executable = Path(sys.argv[1]).resolve()
+    fill_down(executable)
     exercise(executable)
     overflow(executable)

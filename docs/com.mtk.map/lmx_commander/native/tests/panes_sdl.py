@@ -53,11 +53,20 @@ def geometry(exe):
             (root / name / f'{name}.txt').touch()
         ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
         try:
-            ui.wait('Left.txt', 8)
-            tap(ui, 'Right')
+            frame = ui.wait('Left.txt', 8)
+            assert frame.splitlines()[0].split() == [
+                'Panel', 'Files', 'Commands', 'Applications', 'Processes', 'Options'], frame
+            tap(ui, 'Panel')
+            frame = ui.wait('Left > Панель', 5)
+            assert 'Right.txt' in frame and 'Left.txt' not in frame, frame
+            tap(ui, 'Panel')
+            ui.wait('Left.txt', 5)
+            ui.event('Tab')
+            tap(ui, 'Panel')
             ui.event('End')
             frame = ui.wait('Обновить   Ctrl+R', 5)
-            assert '13  Обновить' in frame and 'Right > Панель' in frame, frame
+            assert '17  Обновить' in frame and 'Right > Панель' in frame, frame
+            assert 'По расширению' in frame and 'Сортировка закладок' not in frame, frame
             # Refresh now ends the menu. Select the terminal by its label.
             tap(ui, 'Терминал   Ctrl+O')
             frame = ui.wait('Terminal   Ctrl+O', 5)
@@ -99,7 +108,8 @@ def geometry(exe):
             frame = ui.wait('pane-log', 5)
             assert 'Right.txt' in frame and 'Left.txt' not in frame
             ui.event('portrait')
-            ui.wait('Bottom', 5)
+            assert ui.wait('Panel', 5).splitlines()[0].split() == [
+                'Panel', 'Files', 'Cmd', 'Apps', 'Proc', 'Opts']
             tap(ui, '[+]')
             ui.wait('[−]', 5)
             ui.event('Alt+K')

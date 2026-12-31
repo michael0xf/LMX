@@ -55,9 +55,13 @@ The top line contains the menu. The current terminal line appears immediately be
 
 The current row is highlighted in turquoise. Each panel keeps its own cursor position. Press **Tab** to return to the file selected on the other side.
 
-Lists and menus fill two columns, down the left column first and then down the right. Press **←** or **→** to move between columns. In a window, long names wrap and use a smaller font. The size and modification date appear below each filename. Click a text file to read it in the same panel. **F3** opens the regular viewer and **F4** opens the editor.
+Commander fills the left column from top to bottom. When the next file or folder no longer fits in full, it starts the right column. Press **←** or **→** to move between columns. Long names wrap at the usual font size. The file size and modification date appear in smaller type below the name.
 
-To see actions for a file, folder or program, click **…** at the right of its row or select the row and press **Shift+Fα**.
+Select a panel with the mouse or **Tab**, then open **Panel**. Sort by name, extension, size (largest first) or modification date (newest first). Choose **Обратный порядок** to reverse the order. Folders stay ahead of files. Each panel keeps its own sort order.
+
+Click a text file to read it in the same panel. **F3** opens the regular viewer and **F4** opens the editor.
+
+To see actions for a file, folder or program, click **…** at the right of the first line of its name or select the row and press **Shift+Fα**.
 
 The second-to-last row shows the file size or item type and the modification date. On Unix it also shows the owner and group when space permits. The bottom row gives the total size of the files in the current directory.
 
@@ -258,7 +262,7 @@ If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blo
 <a id="terminal"></a>
 ## Command line and terminals
 
-**In graphical Commander**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
+**In graphical Commander**, select a panel and choose **Panel → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
 
 You can enter LMX commands on the Commander command line. For example, `application: "CALC"` opens the calculator, `menu: "FILES"` opens the file menu and `command: "F3"` shows the selected file. Use `run: "example.lmx"` to run an LMX program. Enter system commands such as `ls` or `dir` as usual.
 
@@ -303,7 +307,7 @@ You can also choose a terminal or bookmark in **Processes**. Selecting a bookmar
 
 [![The cat terminal followed by the MIX and LMX bookmarks.](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)
 
-Choose **Сортировка закладок** (Sort bookmarks) from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
+To sort bookmarks by name, open **Processes**, click **…** next to a bookmark and choose **Сортировка закладок → По имени**. Choose **Исходный порядок** to restore the original sequence. The file order in both panels stays the same.
 
 <a id="tools"></a>
 [Applications](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=calculator&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) · [Agent chat](read.html?doc=chat&lang=en) · [Klava](read.html?doc=keyboard&lang=en).
@@ -311,7 +315,7 @@ Choose **Сортировка закладок** (Sort bookmarks) from the panel
 <a id="portrait"></a>
 ## Panels in portrait orientation
 
-When the window is taller than it is wide, the left panel moves to the top and the right panel to the bottom. The menu labels change from **Left** and **Right** to **Top** and **Bottom**. The keys retain their functions. For instance, viewing a file from the top directory displays its contents in the bottom panel.
+When the window is taller than it is wide, the left panel moves to the top and the right panel to the bottom. The **Panel** menu still applies to the selected panel. The keys retain their functions. For instance, viewing a file from the top directory displays its contents in the bottom panel.
 
 [![The same MIX and LMX directories in portrait orientation, with two rows of five keys.](../docs/com.mtk.map/lmx_commander/lmx-commander-portrait.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-portrait.png)
 

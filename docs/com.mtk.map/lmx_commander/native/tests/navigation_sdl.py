@@ -46,12 +46,21 @@ def follow(ui, label):
     raise AssertionError((label, frame))
 
 
+def selected_path(ui, suffix):
+    tap(ui, 'Files')
+    tap(ui, 'Скопировать путь')
+    ui.event('clipboard')
+    path = (ui.tmp / 'sdl.clipboard').read_text()
+    assert path.endswith(suffix), (path, suffix, ui.frame())
+
+
 def folder_actions(exe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'Left').mkdir()
-        (root / 'Right').mkdir()
-        (root / 'Right/right.txt').touch()
+        (root / 'Right/zz.dir').mkdir(parents=True)
+        for name in ('a.zzz', 'right.txt', 'x.aaa'):
+            (root / 'Right' / name).touch()
         for name, size, date in [('aa.txt', 3, 100), ('bb.txt', 8, 200), ('cc.txt', 1, 300)]:
             file = root / 'Left' / name
             file.write_text('x' * size)
@@ -74,22 +83,43 @@ def folder_actions(exe):
             ui.wait('Просмотр', 5, occurrences=2)
             tap(ui, 'Files')
             assert 'По размеру' not in ui.frame()
-            for caption, first in [('По размеру', 'bb.txt'), ('По дате', 'cc.txt'),
-                                   ('По имени', 'aa.txt')]:
+            for caption, expected in [('По размеру', ['bb.txt', 'aa.txt', 'cc.txt']),
+                                      ('По дате', ['cc.txt', 'bb.txt', 'aa.txt']),
+                                      ('По имени', ['aa.txt', 'bb.txt', 'cc.txt'])]:
                 tap(ui, 'Files')
                 tap(ui, caption)
                 frame = ui.wait('aa.txt', 4)
-                # Read down the first column, then down the second. The
-                # first item on the right shares its screen row with '..'.
+                # A short directory fills the first column before the second.
                 rows = [row.split('│', 1) for row in frame.splitlines() if '│' in row]
                 files = [re.findall(r'[abc]{2}\.txt', '\n'.join(col)) for col in zip(*rows)]
-                assert len(files) == 2 and files[0] == [first] and len(files[1]) == 2, frame
-            tap(ui, 'Files')
-            tap(ui, 'Скопировать путь')
-            ui.event('clipboard')
+                assert files == [expected, []], frame
             # Reordering a snapshot keeps the selected path, including the extension.
-            assert (root / 'sdl.clipboard').read_text().endswith('/Left/aa.txt')
-            tap(ui, 'Left')
+            selected_path(ui, '/Left/aa.txt')
+            ui.event('Tab')
+            ui.event('Down')
+            ui.event('Down')
+            tap(ui, 'Panel')
+            assert 'aa.txt' in ui.wait('По расширению', 5)
+            tap(ui, 'По расширению')
+            selected_path(ui, '/Right/a.zzz')
+            tap(ui, 'Panel')
+            tap(ui, 'Обновить')
+            ui.event('Home')
+            ui.event('Down')
+            selected_path(ui, '/Right/zz.dir')
+            ui.event('Down')
+            selected_path(ui, '/Right/x.aaa')
+            tap(ui, 'Panel')
+            tap(ui, 'Обратный порядок')
+            selected_path(ui, '/Right/x.aaa')
+            ui.event('Home')
+            ui.event('Down')
+            selected_path(ui, '/Right/zz.dir')
+            ui.event('Down')
+            selected_path(ui, '/Right/a.zzz')
+            ui.event('Tab')
+            selected_path(ui, '/Left/aa.txt')
+            tap(ui, 'Panel')
             tap(ui, 'Этот каталог')
             frame = ui.wait('aa.txt', 5, occurrences=2)
             assert 'right.txt' not in frame, frame
@@ -123,7 +153,7 @@ def history(exe):
             ui.wait('two.txt', 5)
             ui.event('Ctrl+U')
             ui.event('portrait')
-            ui.wait('Bottom', 5)
+            ui.wait('Panel', 5)
             follow(ui, 'Шаг')
             ui.wait('one.txt', 5)
             ui.event('Ctrl+F')
@@ -324,7 +354,7 @@ def exercise(exe):
             ui.wait('F2 Save', 4)
             laptop(ui)
             ui.event('portrait')
-            ui.wait('Bottom', 5)
+            ui.wait('Panel', 5)
             click(ui, 1, 'find')
             tap(ui, '[Kbd]')
             press(ui, 'US', 'Fn', 'Hom', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del',

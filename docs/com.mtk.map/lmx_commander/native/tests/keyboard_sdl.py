@@ -382,7 +382,8 @@ def layouts(ui):
     press(ui, '⌫', '⇧', 'B', '␣', 'RU', 'я')
     ui.wait('aB яхвост', 5)
     ui.event('portrait')
-    ui.wait('Bottom', 5)
+    assert ui.wait('Panel', 5).splitlines()[0].split() == [
+        'Panel', 'Files', 'Cmd', 'Apps', 'Proc', 'Opts']
     small = check_grid(ui, 2, side_block=True)
     press(ui, 'F3')
     large = check_grid(ui, 2)

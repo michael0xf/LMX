@@ -80,9 +80,8 @@ TerminalEdgesCheck:
             ScreenRows.order\check(24 right left 0)
             original :int 0
             while: original <= 1
-                check.screen\step("\033[20~" "Меню")
-                check.screen\step("\033[F\r" "Сортировка")
-                check.screen\step("\033[B\033[B\033[B\r" "Исходный порядок")
+                check.screen\step("\033[H\033[B\033[B\033[21;2~" "Сортировка закладок")
+                check.screen\step("\033[B\033[B\r" "Исходный порядок")
                 if: original
                     check.screen\step("\033[B\r" left)
                     ScreenRows.order\check(24 right left 0)

@@ -238,7 +238,7 @@ def exercise(exe, density):
             assert ui.frame().count('Name') == 4
             opposite(ui, 'R')
             ui.event('portrait')
-            assert ui.wait('Bottom', 5).count('Name') == 4
+            assert ui.wait('Panel', 5).count('Name') == 4
             opposite(ui, 'R')
         finally:
             ui.close()

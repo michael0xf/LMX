@@ -86,7 +86,7 @@ def function_keys(program, root):
     (root / 'Right').mkdir()
     ui = Sdl(str(program), root, XKB_DEFAULT_LAYOUT='us')
     try:
-        ui.wait('Left', 20)
+        ui.wait('Panel', 20)
         ui.send('application: "MATH"\r')
         ui.wait('import: @Plot', 20)
         ui.event('Alt+K')

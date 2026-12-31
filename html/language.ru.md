@@ -10,8 +10,8 @@
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
 10. <a id="compact"></a>**Скачать LMX · компактная сборка**
-    - 233-r4 · [Linux x86-64](downloads/233-r15/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r15/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r15/SHA256SUMS)
-    - FreeDOS x86 · 233-r15 · [Графическая](downloads/233-r15/LMX-Compact-233-r15-freedos-x86.zip) · [Терминальная](downloads/233-r15/LMX-Compact-Terminal-233-r15-freedos-x86.zip)
+    - 233-r4 · [Linux x86-64](downloads/233-r16/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r16/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64](downloads/233-r16/LMX-Compact-233-r4-macos-arm64.zip) · [macOS x86_64](downloads/233-r16/LMX-Compact-233-r4-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r16/SHA256SUMS)
+    - FreeDOS x86 · 233-r16 · [Графическая](downloads/233-r16/LMX-Compact-233-r16-freedos-x86.zip) · [Терминальная](downloads/233-r16/LMX-Compact-Terminal-233-r16-freedos-x86.zip)
 11. [LMX Embedded и адаптеры для 19 языков](#embedded)
 
 Компактная сборка LMX — это [автоматический установщик](verify-downloads.ru.md#installer). В неё входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
@@ -115,7 +115,7 @@ LMX совмещает выразительность динамических �
 
 Каждый архив содержит библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка](#compact) для выбранной системы.
 
-[Linux x86-64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
+[Linux x86-64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
 
 Распакуйте `LMX-Embedded`. В корне находятся `lmx.h` и пакет `lmx` для Python. Остальные адаптеры и примеры лежат в `bindings/`. [API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
 

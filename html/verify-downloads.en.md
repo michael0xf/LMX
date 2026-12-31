@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-The full build is 233-r15 on Linux (graphical and terminal) and Windows, 233-r13 on macOS and 233-r12 on Android. The compact build is 233-r4 on Linux and Windows, 233-r3 on macOS and 233-r12 on Android. Both FreeDOS x86 builds are 233-r15, each with a graphical and a terminal edition. The shared checksum file covers all 14 downloads.
+The full build is 233-r16 on Linux (graphical and terminal) and Windows, 233-r13 on macOS and 233-r12 on Android. The compact build is 233-r4 on Linux, Windows and macOS and 233-r12 on Android. Both FreeDOS x86 builds are 233-r16, each with a graphical and a terminal edition. The shared checksum file covers all 14 downloads.
 
-Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r15/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r16/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 

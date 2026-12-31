@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/commander-windows-smoke.yml'
-      - 'html/downloads/233-r15/LMX-233-r15-windows-x64.zip'
-      - 'html/downloads/233-r15/LMX-Compact-233-r4-windows-x64.zip'
-      - 'html/downloads/233-r15/SHA256SUMS'
+      - 'html/downloads/233-r16/LMX-233-r16-windows-x64.zip'
+      - 'html/downloads/233-r16/LMX-Compact-233-r4-windows-x64.zip'
+      - 'html/downloads/233-r16/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -20,15 +20,15 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /html/downloads/233-r15/SHA256SUMS
-            /html/downloads/233-r15/LMX-233-r15-windows-x64.zip
-            /html/downloads/233-r15/LMX-Compact-233-r4-windows-x64.zip
+            /html/downloads/233-r16/SHA256SUMS
+            /html/downloads/233-r16/LMX-233-r16-windows-x64.zip
+            /html/downloads/233-r16/LMX-Compact-233-r4-windows-x64.zip
             /docs/com.mtk.map/http/network/kit/check_window.py
       - name: Check both programs in the committed archive and verify self-test cleanup
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r15'
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'html/downloads/233-r16'
           $sums = Get-Content -LiteralPath (Join-Path $dir 'SHA256SUMS')
           function Expand-VerifiedPackage($name, $folder) {
             $zip = Join-Path $dir $name
@@ -38,7 +38,7 @@ jobs:
             Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP $folder)
           }
           Expand-VerifiedPackage 'LMX-Compact-233-r4-windows-x64.zip' 'compact'
-          Expand-VerifiedPackage 'LMX-233-r15-windows-x64.zip' 'unpacked'
+          Expand-VerifiedPackage 'LMX-233-r16-windows-x64.zip' 'unpacked'
           Set-Location (Join-Path $env:RUNNER_TEMP 'compact/LMX')
           & .\lmx.exe check
           if ($LASTEXITCODE -ne 0) { throw 'Compact self-test failed' }

@@ -106,7 +106,7 @@ def window(setup=project, **env):
         ui = Sdl(str(options.test_gui), root, LMX_SDL_HIDPI='1', SDL_AUDIO_DRIVER='dummy',
                  XKB_DEFAULT_LAYOUT='us', **env)
         try:
-            ui.wait('Right', 30)
+            ui.wait('Panel', 30)
             yield ui
         except BaseException:
             if ui.app.poll() is None:
@@ -153,7 +153,10 @@ def desktop():
 
 
 def files():
-    with window(source) as ui:
+    def example(left, right):
+        source(left, right)
+        (right / 'Пример сообщения с подтверждением доставки.lmx').write_text(REPLY, encoding='utf-8')
+    with window(example, LMX_LEFT='MIX', LMX_RIGHT='LMX') as ui:
         left = ui.tmp / 'MIX'
         select(ui, left, 'layout.lmx')
         snapshot(ui, 'files', 'layout.lmx', 'reply.lmx')

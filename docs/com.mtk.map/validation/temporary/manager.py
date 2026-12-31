@@ -293,7 +293,7 @@ class Manager:
         line = data['terminal']['line']
         self.console = Console(text=line, pos=len(line))
         self.transcript = Transcript(engine, self.console) if self.root else None
-        self.vertical = {'LEFTMENU': data_menu['top'], 'RIGHTMENU': data_menu['bottom']}
+        self.vertical = {'PANE0': data_menu.get('top', 'Top'), 'PANE1': data_menu.get('bottom', 'Bottom')}
         self.vertical.update(LEFTFILES='Сверху', LEFTCOMMANDS='Сверху', RIGHTFILES='Снизу', RIGHTCOMMANDS='Снизу')
         self.title = data_menu['terminalsTitle']
         self.hotkeys = {k: data_menu[k] for k in ('bookmark', 'bookmarkKey', 'terminalsKey', 'toolsKey')}
@@ -478,11 +478,6 @@ class Manager:
         self.push(page)
 
     def menu(self, key):
-        if key in ('LEFTMENU', 'RIGHTMENU'):
-            self.full = 0
-            self.side = int(key == 'RIGHTMENU')
-            self.pending = 'Right' if self.side else 'Left'
-            key = 'SIDE'
         title, entries = self.menus[key]
         if key == 'F9' and self.upper:
             entries = self.upper
@@ -496,8 +491,6 @@ class Manager:
             else:
                 rows.append(Item(k, label, k, action, k))
         page = Page(title, rows, menu=True)
-        if key == 'SIDE':
-            page.panel_key = 'RIGHTMENU' if self.side else 'LEFTMENU'
         if key in self.independent_keys:
             self.independent(page)
         else:
@@ -823,7 +816,7 @@ class Manager:
             self.sync_switchers()
 
     def switch_rows(self):
-        labels = self.oriented([('LEFTMENU', 'Left'), ('RIGHTMENU', 'Right')])
+        labels = self.oriented([('PANE0', 'Left'), ('PANE1', 'Right')])
         pins = [Item(key, caption, (i, None), 'switch') for i, (key, caption) in enumerate(labels)]
         rows = [Item(f'app-{i}', job.name + f'  #{i}', (2, i), 'switch', 'PTY')
                 for i, job in self.children.items()]
@@ -1030,14 +1023,11 @@ class Manager:
                 return
             if self.full and key in ('TAB', 'SWAP'):
                 return
-            if key in ('APPS', 'FILES', 'COMMANDS'):
+            if key in ('SIDE', 'APPS', 'FILES', 'COMMANDS'):
                 # Leave the independent F9 trail. The caller's side owns both
                 # the tools list and any documents launched from it.
                 self.side = self.target(4)
                 self.full = 0
-                self.menu(key)
-                return
-            if key in ('LEFTMENU', 'RIGHTMENU'):
                 self.menu(key)
                 return
             if self.full == 1 and key not in self.independent_keys and key not in MOVE and key not in (

@@ -1,7 +1,7 @@
-# ed25519 52693e9e8d068d3f1e0b9e626db360abbe13c70151f3b14478360548ab60c6b957d5574205cd207a1ea52b421ff141cdb407a79ee037243736279b64c848ea07
+# ed25519 bd1aea9816049d4e822468374054e3950db5d27390719965545bffd2559aeaa7c688b8c5963da3e16ee3c44a1244ce4c8e607196ee5204e7ffc6f04de01d0a02
 catalogue:
     format: 1
-    serial: 21
+    serial: 22
     date: "2026-12-31"
     module:
         name: "toy"
@@ -590,60 +590,60 @@ catalogue:
         entry: "LMX/lmx.exe"
     module:
         name: "lmx"
-        version: "233-r18"
+        version: "233-r22"
         kind: "app"
         platform: "freedos-i386"
         needs: "-"
-        bytes: 6747270
-        path: "apps/LMX-233-r18-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-freedos-x86.zip"
+        bytes: 10569838
+        path: "apps/LMX-233-r22-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r22-freedos-x86.zip"
         mirror: "-"
-        sha256: "236bf3c9259e30d7302af8681518f98caa3d2da0baf9312b5a5044b0e3845d4c"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/LMX.EXE"
-    module:
-        name: "lmx-terminal"
-        version: "233-r18"
-        kind: "app"
-        platform: "freedos-i386"
-        needs: "-"
-        bytes: 6745078
-        path: "apps/LMX-Terminal-233-r18-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-freedos-x86.zip"
-        mirror: "-"
-        sha256: "20249ad07c12df89e94873fde37278cf5b700fc1bd89a45379796b87570f87dd"
+        sha256: "c1914797f99b31ce3318d455ebce5244c22d2bf4b60b177661dc2dceddd28b5b"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
         entry: "LMX/LMX.EXE"
     module:
         name: "lmx"
-        version: "233-r21"
+        version: "233-r22"
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 6279894
-        path: "apps/LMX-233-r21-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r21-windows-nt4-x86.zip"
+        bytes: 6279960
+        path: "apps/LMX-233-r22-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r22-windows-nt4-x86.zip"
         mirror: "-"
-        sha256: "b2ec7541319e621d02df30f8eb45cf49a8a3d1dcdcd2e60f53fab43b8121392d"
+        sha256: "89c9365c9530df5379151c53fd859bd737dbf078301572827572e6c1a83dfd3e"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
         entry: "LMX/lmx.exe"
     module:
         name: "lmx-terminal"
-        version: "233-r21"
+        version: "233-r22"
+        kind: "app"
+        platform: "freedos-i386"
+        needs: "-"
+        bytes: 10568270
+        path: "apps/LMX-Terminal-233-r22-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r22-freedos-x86.zip"
+        mirror: "-"
+        sha256: "c79c1c505a699c8a3b60dba9ac693efc326a52e4f7fec5b39ade0762b69f8c40"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/LMX.EXE"
+    module:
+        name: "lmx-terminal"
+        version: "233-r22"
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 6262216
-        path: "apps/LMX-Terminal-233-r21-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r21-windows-nt4-x86.zip"
+        bytes: 6262257
+        path: "apps/LMX-Terminal-233-r22-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r22-windows-nt4-x86.zip"
         mirror: "-"
-        sha256: "e9700ce28be23f471e012b955f0a3495c95809f04cdd0f3419c9d1ae9f3049ba"
+        sha256: "530a77f7a361c43994eb8a372a28d9bae6b2cb23b80062232d82b7e3175f71f2"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

@@ -58,10 +58,11 @@
       "tested": ["C", "C++", "Python", "Ruby", "Zig", "PHP"], "note": "qemu"
     },
     {
-      "name": "Windows NT 4.0 x86", "loader": ["windows-i686"],
-      "display": {"window": "GDI · SP6a · i686", "terminal": "Win32 Console · SP6a · i686"},
-      "window": "LMX-233-r18-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r18-windows-nt4-x86.zip",
-      "standalone": {"window":"LMX-Compact-233-r18-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r18-windows-nt4-x86.zip"}
+      "name": "Windows NT x86", "verification": "nt32checks", "loader": ["windows-i686"],
+      "display": {"window": "GDI · NT 4.0 SP6a · i686", "terminal": "Win32 Console · NT 4.0 SP6a · i686"},
+      "window": "LMX-233-r20-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r20-windows-nt4-x86.zip",
+      "tested": ["C"],
+      "clients": {"window":"LMX-Compact-233-r20-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r20-windows-nt4-x86.zip"}
     },
     {
       "name": "MIR · c2m · Linux x86-64", "loader": [],

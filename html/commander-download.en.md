@@ -39,7 +39,11 @@ The RISC-V graphical build and both MIR builds include SQLite and clients for My
 The MIR and RISC-V window builds use the `alsa/` directory next to the program. They read user settings from `~/.asoundrc` and `$XDG_CONFIG_HOME/alsa/asoundrc`. You can override the defaults with `ALSA_CONFIG_DIR` or `ALSA_CONFIG_PATH`. System plugins built for glibc may be incompatible with musl.
 
 <a id="nt4"></a>
-**Windows NT 4.0 SP6a x86** requires an i686 CPU (Pentium Pro or later). Choose GDI for a window or Win32 Console for a terminal. Keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Run `lmx.exe`. Allow 256 MiB in a VM. Use GDI for the image editor. Both editions omit sound and external database clients.
+**Windows NT x86**. Each edition uses the same ZIP for NT 4.0 SP6a, XP SP3 and Windows 7 SP1. The program detects the available Windows functions at runtime. VM testing covered NT 4.0 SP6a. XP and Windows 7 VM tests are pending.
+
+Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for a window or Win32 Console for a terminal. Extract each edition to a separate writable folder and start `lmx.exe`. For Full, keep `lmx.exe`, `lmx.lmx` and `lmx.sqlite` from the same ZIP together. Use GDI for the image editor. Sound and external database clients are disabled. Update the signed module list in Compact before installing the new Full.
+
+On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py` and `bindings/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
 <a id="freedos"></a>
 On **FreeDOS**, `LMX.EXE` includes CWSDPMI. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.

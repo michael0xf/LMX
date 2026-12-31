@@ -7,9 +7,10 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- Full и Compact для Windows NT 4.0 SP6a x86 и FreeDOS, графические и терминальные ZIP — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
+- Windows NT x86, Full и Compact для GDI и Win32 Console — [контрольные суммы 233-r20](downloads/233-r20/SHA256SUMS).
+- FreeDOS, Full и загрузчики для графики и терминала — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
 - [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal, APK Android и архивы `LMX-Preview` для RISC-V, MIR и WASM — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
-- [Компактные сборки в составе LMX Embedded](read.html?doc=language&lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
+- [Compact для встраивания в архивах LMX Embedded](read.html?doc=language&lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
 
 У ZIP нет отдельной подписи. Полный APK и APK Compact внутри Embedded подписаны одним ключом. Отпечаток сертификата SHA-256 — `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
@@ -38,11 +39,13 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 [Запуск полной сборки](commander-download.ru.md) · [Выбор компактной сборки](read.html?doc=language&lang=ru#compact)
 
 <a id="abi1"></a>
-## Встраиваемая библиотека и Compact
+## Compact для встраивания
+
+В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. См. `lmx.h`, `example.c`, `example.py` и `bindings/`. Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
 
 [LMX Embedded](read.html?doc=language&lang=ru#embedded) 233-abi1-r5 содержит библиотеку ABI 1 и загрузчик в папке `compact/`. Сверьте ZIP со [списком Embedded](downloads/233-abi1-r5/SHA256SUMS) по [инструкции выше](#commander). Откройте папку `LMX-Embedded`.
 
-- **Linux x86-64 и macOS arm64 или Intel.** В Linux для библиотеки нужна glibc, а Compact запускается и без неё. Проверьте библиотеку командой `./check`, затем Compact 233-r5 командой `./compact/lmx check`.
+- **Linux x86-64 и macOS arm64 или Intel.** В Linux для библиотеки нужна glibc, а загрузчик запускается и без неё. Проверьте библиотеку командой `./check`, затем Compact 233-r5 командой `./compact/lmx check`.
 - **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\compact\lmx.exe check` для Compact 233-r5.
 - **Linux RISC-V 64 с musl.** Выполните `./check` и `./compact/lmx check`. Библиотеке нужна musl в системе, загрузчик Compact 233-r5 собран статически.
 - **Android.** Для установки Compact перенесите на устройство подписанный файл `compact/LMX-Compact-233-r17-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
@@ -79,7 +82,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 Например, вызов `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` покажет план установки Python без скачивания архива. После подтверждения замените последний аргумент на `1`.
 
-**FreeDOS x86.** Команда `LMX check` в компактной сборке проверяет подпись встроенного каталога. Компиляторов Си и Python для FreeDOS в каталоге пока нет. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
+**FreeDOS x86.** Команда `LMX check` в загрузчике проверяет подпись встроенного каталога. Компиляторов Си и Python для FreeDOS в каталоге пока нет. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
 <a id="compiler"></a>
 ## Установка GCC в Linux x86-64

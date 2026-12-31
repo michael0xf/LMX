@@ -7,9 +7,10 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- Full and Compact graphical and terminal ZIPs for Windows NT 4.0 SP6a x86 and FreeDOS — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
+- Windows NT x86, Full and Compact for GDI and Win32 Console — [233-r20 checksums](downloads/233-r20/SHA256SUMS).
+- FreeDOS, Full and standalone loader graphical and terminal ZIPs — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
 - [Full builds](index.html?lang=en#downloads) 233-r17, including standalone Terminal ZIPs, the Android APK and the `LMX-Preview` archives for RISC-V, MIR and WASM — [233-r17 checksums](downloads/233-r17/SHA256SUMS).
-- [Compact builds bundled with LMX Embedded](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
+- [Compact for embedding in LMX Embedded archives](read.html?doc=language&lang=en#compact) — [233-abi1-r5 checksums](downloads/233-abi1-r5/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
 
 The ZIPs have no detached signatures. The full APK and the Compact APK inside Embedded use the same signing key. The certificate’s SHA-256 fingerprint is `963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b`. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
@@ -38,7 +39,9 @@ Verify a FreeDOS archive before copying it to a DOS disk, where the filename may
 [Start the full build](commander-download.en.md) · [Choose a compact build](read.html?doc=language&lang=en#compact)
 
 <a id="abi1"></a>
-## Embeddable library and Compact
+## Compact for embedding
+
+On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py` and `bindings/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
 [LMX Embedded](read.html?doc=language&lang=en#embedded) 233-abi1-r5 includes the ABI 1 library and a loader in `compact/`. Check the ZIP against the [Embedded checksum list](downloads/233-abi1-r5/SHA256SUMS) using the [instructions above](#commander). Open the `LMX-Embedded` folder.
 
@@ -79,7 +82,7 @@ To install Python, repeat the command with `--yes` at the end. On macOS, replace
 
 For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
 
-**FreeDOS x86.** Run `LMX check` in the compact build to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
+**FreeDOS x86.** Run `LMX check` in the standalone loader to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
 
 <a id="compiler"></a>
 ## Installing GCC on Linux x86-64

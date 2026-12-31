@@ -143,33 +143,31 @@ def section(text, start, end, lines):
 
 def render(path, text):
     if path.suffix == '.html':
-        lines = []
         prefix = 'html/' if path.parent == ROOT else ''
-        for compact, label in [(False,'Full'), (True,'Compact · Embedded')]:
-            anchor = 'compact' if compact else 'downloads'
-            lines.extend([f'      <h3 id="{anchor}">{label}</h3>', '      <ul>'])
-            lines.extend(f'        <li>{r}</li>' for r in rows('en',compact,True))
-            lines.append('      </ul>')
-        lines.append(f'      <p><a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
+        lines = ['      <h3 id="downloads">Full</h3>', '      <ul>']
+        lines.extend(f'        <li>{r}</li>' for r in rows('en',False,True))
+        lines.append('      </ul>')
+        lines.append(f'      <p><a id="compact" href="{prefix}language.en.md#compact">Compact · Embedded</a> · '
+                     f'<a href="{prefix}verify-downloads.en.md">Verify downloads</a> · '
                      f'<a href="{prefix}language.en.md#adapters">19 language adapters</a></p>')
         return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
     lang = path.name.split('.')[1]
     ru = lang=='ru'
-    home = path.name.startswith('index.')
-    doc = f'read.html?doc=language&lang={lang}' if home else ''
-    info = ('[19 языков и результаты проверок]' if ru else '[19 languages and test results]') + f'({doc}#embedded)'
+    if path.name.startswith('index.'):
+        title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
+        full = [f'13. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
+        link = 'Скачать LMX Compact и Embedded' if ru else 'Download LMX Compact and Embedded'
+        full.append(f'14. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
+        return section(text, '13. <a id="downloads">', '15. **', full)
+    info = '[19 языков и результаты проверок](#embedded)' if ru else '[19 languages and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
     intro = ('В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. У FreeDOS два отдельных загрузчика.'
              if ru else 'Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. FreeDOS has two separate loaders.')
-    compact = [f'{"14" if home else "10"}. <a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#abi1)',
-               '    '+intro] + ['    - '+s for s in rows(lang,True)]
-    if home:
-        title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
-        full = [f'13. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
-        apps = '15. **Возможности Commander**' if ru else '15. **Commander features**'
-        return section(text, '13. <a id="downloads">', '    - [Файловый менеджер]' if ru else '    - [File manager]', full + compact + [apps])
-    text = section(text, '10. <a id="compact">', '11. [LMX Embedded', compact)
-    labels = re.findall(r'^- \*\*(.+?)\*\* · ', text.split('<a id="adapters"></a>')[1], re.M)
+    compact = [f'<a id="compact"></a>{heading} · {info} · [SHA-256](verify-downloads.{lang}.md#abi1)',
+               '', intro, ''] + ['- '+s for s in rows(lang,True)]
+    text = section(text, '<a id="compact"></a>', '<a id="author"></a>', compact + [''])
+    adapter_list = text.split('<a id="adapters"></a>')[1].split('<a id="compact"></a>')[0]
+    labels = re.findall(r'^- \*\*(.+?)\*\* · ', adapter_list, re.M)
     labels = [name.split(' · ')[0].replace('Visual Basic .NET','VB.NET') for name in labels]
     check(labels==adapters, f'Check language index in {path}: {labels}')
     return section(text, '<a id="adapter-tests"></a>', '<a id="adapters"></a>', ['<a id="adapter-tests"></a>', *languages(lang), ''])

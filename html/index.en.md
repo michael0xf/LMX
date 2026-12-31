@@ -51,28 +51,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - Windows NT 4.0 x86 · terminal — Win32 Console panels tested on SP6a · i686
     - MIR · c2m · Linux x86-64 · terminal — kernel runs, no Commander yet
     - WASM · WASI · Node.js · terminal — kernel runs, no Commander yet
-14. <a id="compact"></a>**Compact builds** · [19 languages and test results](read.html?doc=language&lang=en#embedded) · [SHA-256](verify-downloads.en.md#abi1)
-    Embedded includes Compact and the adapter sources. On Linux x86-64, Windows x64 and macOS, one loader installs both interfaces. FreeDOS has two separate loaders.
-    - [233-abi1-r5 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
-    - [233-abi1-r5 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · Compact 233-r5
-    - [233-abi1-r5 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
-    - [233-abi1-r5 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · Compact 233-r5
-    - [233-abi1-r5 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
-    - [233-abi1-r5 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-arm64.zip) · Compact 233-r5
-    - [233-abi1-r5 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
-    - [233-abi1-r5 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · Compact 233-r5
-    - [233-abi1-r5 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-    - [233-abi1-r5 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
-    - [233-abi1-r5 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-    - [233-abi1-r5 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
-    - [233-r17 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r17-freedos-x86.zip) · no Embedded
-    - [233-r17 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r17-freedos-x86.zip) · no Embedded
-    - Linux RISC-V 64 musl · graphics — no window module
-    - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · Compact 233-r5
-    - Windows NT 4.0 x86 · graphics — no build · no Embedded
-    - Windows NT 4.0 x86 · terminal — no build · no Embedded
-    - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
-    - WASM · WASI · Node.js · terminal — no build · no Embedded
+14. <a id="compact"></a>[Download LMX Compact and Embedded](read.html?doc=language&lang=en#compact)
 15. **Commander features**
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)

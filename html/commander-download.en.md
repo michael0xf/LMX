@@ -22,7 +22,7 @@ These desktop Terminal archives include the module loader, shared document servi
 
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install the signed `LMX-233-r17-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=en#compact).
+- **Android graphical app.** Install the signed `LMX-233-r17-android.apk`. The Compact loader comes [with Embedded](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=en#compact).
 - **Android Terminal.** Choose the arm64 or x86-64 ZIP. On Android 11 or later, open an interactive terminal in the `LMX` folder with write and execute permissions. Run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. [Test with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 

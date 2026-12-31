@@ -19,7 +19,7 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Let’s start by downloading [LMX Embedded for Linux x86-64](index.html?lang=en#compact). The 233-abi1-r5 ZIP is 6.14 MB and takes up 22.12 MB unpacked. Of that, Compact 233-r5 in `LMX-Embedded/compact` accounts for 10.46 MB. The loader shows which modules your task needs and how much space they take.
+Let’s start by downloading [LMX Embedded for Linux x86-64](read.html?doc=language&lang=en#compact). The 233-abi1-r5 ZIP is 6.14 MB and takes up 22.12 MB unpacked. Of that, Compact 233-r5 in `LMX-Embedded/compact` accounts for 10.46 MB. The loader shows which modules your task needs and how much space they take.
 
 The [full windowed LMX build](index.html?lang=en#downloads) 233-r17 for the same system takes up 28.65 MB in a ZIP archive and 84.81 MB unpacked. This one library includes [spreadsheets](operators/document-sheet.en.md), [satellite orbit calculations](operators/orbit.en.md) and even [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Those megabytes don’t include C compilers or embeddable Python. If you need them, the same [automatic installer](verify-downloads.en.md#installer) will download and install them for you.
 
@@ -150,7 +150,7 @@ The LMX program determines which actions are available. In the [adapter example]
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
-Choose [LMX Embedded 233-abi1-r5](index.html?lang=en#compact) for Linux x86-64, Windows x64, macOS arm64 or Intel, Android, or Linux RISC-V 64 with musl. The archive includes the library, headers, Compact and [examples for 19 languages](read.html?doc=language&lang=en#adapters). Each example requires a compatible language runtime or compiler. [Check which adapters have been tested on your platform](read.html?doc=language&lang=en#embedded) · [Verify the archive](verify-downloads.en.md#abi1).
+Choose [LMX Embedded 233-abi1-r5](read.html?doc=language&lang=en#compact) for Linux x86-64, Windows x64, macOS arm64 or Intel, Android, or Linux RISC-V 64 with musl. The archive includes the library, headers, Compact and [examples for 19 languages](read.html?doc=language&lang=en#adapters). Each example requires a compatible language runtime or compiler. [Check which adapters have been tested on your platform](read.html?doc=language&lang=en#embedded) · [Verify the archive](verify-downloads.en.md#abi1).
 
 On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86_64/liblmx.so` to match your application. You can link the library through the [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) without installing the APK in `compact/`.
 

@@ -22,7 +22,7 @@
 
 **Android и Linux RISC-V**
 
-- **Android с графикой.** Установите подписанный `LMX-233-r17-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/index.html?lang=ru#compact).
+- **Android с графикой.** Установите подписанный `LMX-233-r17-android.apk`. Загрузчик Compact доступен [в составе Embedded](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru#compact).
 - **Android Terminal.** Выберите ZIP для arm64 или x86-64. В Android 11 и новее откройте интерактивный терминал в папке `LMX` с правами записи и исполнения. Выполните `chmod +x lmx_commander`, затем `LMX_APP_DIR="$PWD" ./lmx_commander`. [Проверка через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** На RV64GC с ABI LP64D выполните `./lmx_commander` в папке `LMX`. Программа собрана статически с musl. [Проверка под QEMU](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 

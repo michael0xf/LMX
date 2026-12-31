@@ -19,7 +19,7 @@
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Для начала скачаем [LMX Embedded для Linux x86-64](index.html?lang=ru#compact). Архив 233-abi1-r5 занимает 6,14 МБ, после распаковки — 22,12 МБ. Из них 10,46 МБ занимает компактная сборка 233-r5 в папке `LMX-Embedded/compact`. Загрузчик покажет, какие модули нужны для вашей задачи и сколько места они займут.
+Для начала скачаем [LMX Embedded для Linux x86-64](read.html?doc=language&lang=ru#compact). Архив 233-abi1-r5 занимает 6,14 МБ, после распаковки — 22,12 МБ. Из них 10,46 МБ занимает компактная сборка 233-r5 в папке `LMX-Embedded/compact`. Загрузчик покажет, какие модули нужны для вашей задачи и сколько места они займут.
 
 [Полная сборка LMX с окном](index.html?lang=ru#downloads) 233-r17 для той же системы занимает 28,65 МБ в ZIP-архиве и 84,81 МБ после распаковки. В одну эту библиотеку поместились, например, [электронные таблицы](operators/document-sheet.ru.md), [расчёт орбит искусственных спутников](operators/orbit.ru.md) и даже [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы Си и встраиваемый Python в эти мегабайты не входят. Их по вашему желанию скачает и установит тот же [автоматический установщик](verify-downloads.ru.md#installer).
 
@@ -150,7 +150,7 @@ if (!five) goto error;
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
-Выберите [LMX Embedded 233-abi1-r5](index.html?lang=ru#compact) для Linux x86-64, Windows x64, macOS arm64 или Intel, Android либо Linux RISC-V 64 с musl. В архиве есть библиотека, заголовки, Compact и [примеры для 19 языков](read.html?doc=language&lang=ru#adapters). Для запуска примера нужна подходящая среда языка. [Какие адаптеры проверены на вашей платформе](read.html?doc=language&lang=ru#embedded) · [Как проверить архив](verify-downloads.ru.md#abi1).
+Выберите [LMX Embedded 233-abi1-r5](read.html?doc=language&lang=ru#compact) для Linux x86-64, Windows x64, macOS arm64 или Intel, Android либо Linux RISC-V 64 с musl. В архиве есть библиотека, заголовки, Compact и [примеры для 19 языков](read.html?doc=language&lang=ru#adapters). Для запуска примера нужна подходящая среда языка. [Какие адаптеры проверены на вашей платформе](read.html?doc=language&lang=ru#embedded) · [Как проверить архив](verify-downloads.ru.md#abi1).
 
 В **Android 11 и новее** выберите `jniLibs/arm64-v8a/liblmx.so` или `jniLibs/x86_64/liblmx.so` по архитектуре приложения. Для подключения библиотеки через [Android NDK](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) устанавливать APK из `compact/` не требуется.
 

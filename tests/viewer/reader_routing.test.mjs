@@ -114,15 +114,16 @@ test("both editions render a stable project list and the language page links bac
   for (const lang of ["ru", "en"]) {
     const index = render("index", lang);
     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
-    // Downloads is one section. Links to individual builds and older
-    // releases inside its nested list do not add project documents.
+    // The full builds and Commander features each have their own nested list.
     const sections = index.split('id="md-project-documents"')[1].split("</ol>")[0]
       .replace(/<ul>[\s\S]*?<\/ul>/g, "");
-    assert.equal(sections.match(/<li>/g).length, 14);
+    assert.equal(sections.match(/<li>/g).length, 16);
     assert.ok(sections.includes('<li><span id="md-downloads">'));
-    const download = index.split('id="md-downloads"')[1].split("</ol>")[0];
+    const compactLink = `<span id="md-compact"></span><a href="read.html?doc=language&amp;lang=${lang}#compact">`;
+    assert.ok(sections.includes(compactLink));
+    assert.doesNotMatch(index, /lmx-downloads\/LMX-(?:Compact|Embedded)-/);
     const programs = new Set();
-    const list = download.split("</ul>")[0];
+    const list = index.split(compactLink)[1].split("<ul>")[1].split("</ul>")[0];
     for (const [, href] of list.matchAll(/href="(read\.html\?doc=[^"]+)"/g)) {
       const target = new URL(href.replaceAll("&amp;", "&"), htmlDir);
       assert.equal(target.searchParams.get("lang"), lang);
@@ -174,6 +175,12 @@ test("both editions render a stable project list and the language page links bac
     }
     assert.ok(!contents.some(link => route(link) === "c-api"));
     const page = render("language", lang);
+    const [before, compact, ...copies] = page.split('id="md-compact"');
+    assert.ok(compact && !copies.length && before.includes('id="md-adapters"'));
+    assert.doesNotMatch(before, /lmx-downloads\/LMX-(?:Compact|Embedded)-/);
+    assert.match(compact, /href="#embedded"/);
+    assert.match(compact, /lmx-downloads\/LMX-Embedded-/);
+    assert.match(compact, /<\/ul>\s*<p><span id="md-author"><\/span><a href="https:\/\/michael0xf\.github\.io\/lastcontact\/michael0xf\.html">[^<]+<\/a><\/p>\s*$/);
     const contentsList = page.split("<ol>")[1].split("</ol>")[0];
     const language = links(contentsList.replace(/<ul>[\s\S]*?<\/ul>/g, ""));
     assert.equal(language.pop().hash, "#embedded");

@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- Windows NT x86 и FreeDOS, Full и Compact для графики и терминала — [контрольные суммы 233-r24](downloads/233-r24/SHA256SUMS).
+- Windows NT x86 и FreeDOS, Full и Compact для графики и терминала — [контрольные суммы 233-r25](downloads/233-r25/SHA256SUMS).
 - [Full и Compact](index.html?lang=ru#downloads) для Linux x86-64, Windows x64, macOS и Linux RISC-V 64, кроме Preview — [контрольные суммы 233-r18](downloads/233-r18/SHA256SUMS).
 - Два APK и четыре терминальных ZIP для Android, а также Preview для RISC-V, MIR и WASI — [контрольные суммы 233-r19](downloads/233-r19/SHA256SUMS).
 - [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r6](downloads/233-abi1-r6/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
@@ -86,11 +86,13 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 **FreeDOS x86.** Команда `LMX check` в загрузчике проверяет подпись встроенного каталога. В обновлённом каталоге для FreeDOS доступны DJGPP GCC 9.3.0 и MicroPython 1.24.1. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
-Для сборки ядра в гостевой ОС [подготовьте компилятор в WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). Профиль `nt` использует MinGW GCC 4.7.2, профиль `dos` — DJGPP GCC 9.3.0. Сценарий сверяет SHA-256 архивов поставщиков. Созданные файлы предназначены для локальной ВМ.
-
 В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В Compact адаптеры языков уже в архиве рядом с библиотекой.
 
-Full содержит также Commander, `TOOL/` с готовым Tool, `MODULES/` и `SOURCE.ZIP` с исходными именами и сценариями сборки. В NT Full загрузчик и комплект для встраивания находятся в `abi/`, в FreeDOS Full — в `COMPACT/` и `ABI/`. Для пересборки рабочего ядра запустите `REBUILD` из папки `LMX` с отдельно установленным GCC. Для NT 4.0 нужен MinGW GCC 4.7.2, для FreeDOS — DJGPP GCC 9.3. Компилятор C и Python в ZIP не входят. В [подписанном каталоге](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) с выпуска №25 есть отдельные пакеты GCC и Python для обеих платформ.
+Full также содержит Commander, переводчик в `TOOL/`, модули в `MODULES/` и архив `SOURCE.ZIP` с полными именами файлов и сценариями сборки. На Windows NT x86 загрузчик и комплект для встраивания находятся в `abi/`, на FreeDOS — в `COMPACT/` и `ABI/`.
+
+**Установка по требованию в Full и Compact 233-r25.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
+
+В Full после установки GCC запустите `REBUILD` из `LMX`. На FreeDOS после каждой из двух перезагрузок вернитесь в `LMX` и повторите `REBUILD`. Перед запуском результата в FreeDOS перезагрузитесь и выполните `GCCENV`. Пересобранное ядро и его граф находятся в `OUT/`.
 
 В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
 

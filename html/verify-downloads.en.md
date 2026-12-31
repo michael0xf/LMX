@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Download the checksums for your build. All lists have the same filename, `SHA256SUMS`. Keep each list in a separate folder alongside the files it covers.
 
-- Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r24 checksums](downloads/233-r24/SHA256SUMS).
+- Windows NT x86 and FreeDOS, Full and Compact graphical and terminal ZIPs — [233-r25 checksums](downloads/233-r25/SHA256SUMS).
 - [Full and Compact](index.html?lang=en#downloads) for Linux x86-64, Windows x64, macOS and Linux RISC-V 64, excluding previews — [233-r18 checksums](downloads/233-r18/SHA256SUMS).
 - Two APKs and four Android terminal ZIPs, plus the RISC-V, MIR and WASI previews — [233-r19 checksums](downloads/233-r19/SHA256SUMS).
 - [LMX Embedded SDK](read.html?doc=language&lang=en#compact-sdk) — [233-abi1-r6 checksums](downloads/233-abi1-r6/SHA256SUMS). Verify the entire ZIP before extracting it, including on Android.
@@ -86,11 +86,13 @@ With user consent, call `lmx_loader_apply("list", NULL, NULL, NULL, 1, 1)` to re
 
 **FreeDOS x86.** Run `LMX check` in the Compact loader to verify the signature of the built-in catalog. The updated catalogue offers DJGPP GCC 9.3.0 and MicroPython 1.24.1 for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
 
-To compile the kernel in the guest, [prepare the compiler in WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). The `nt` profile uses MinGW GCC 4.7.2 and `dos` uses DJGPP GCC 9.3.0. The script verifies vendor archive SHA-256 hashes. Keep the resulting files in a private VM.
-
 Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Compact includes the language adapters alongside the library.
 
-Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) lists separate GCC and Python packages for both platforms starting with catalogue 25.
+Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.
+
+**On-demand installation in Full and Compact 233-r25.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
+
+To rebuild from Full, install GCC and run `REBUILD` in `LMX`. On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`. The rebuilt kernel and graph are in `OUT/`.
 
 In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 

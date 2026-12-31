@@ -138,7 +138,11 @@ Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adap
 
 Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Compact includes the language adapters alongside the library.
 
-Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and the original sources and build scripts in `SOURCE.ZIP`. NT Full puts the loader and SDK in `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`. Run `REBUILD` from `LMX` with a separately installed GCC to rebuild the working kernel. Use MinGW GCC 4.7.2 on NT 4.0 and DJGPP GCC 9.3 on FreeDOS. These ZIPs do not bundle a C compiler or Python. The [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) lists separate GCC and Python packages for both platforms starting with catalogue 25.
+Full also contains Commander, a native Tool in `TOOL/`, modules in `MODULES/` and `SOURCE.ZIP` with original filenames and build scripts. NT Full keeps the loader and SDK under `abi/`. FreeDOS Full uses `COMPACT/` and `ABI/`.
+
+**On-demand installation in Full and Compact 233-r25.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md).
+
+To rebuild from Full, install GCC and run `REBUILD` in `LMX`. On FreeDOS return to `LMX` and repeat `REBUILD` after each of two reboots. Before starting the result on FreeDOS, reboot once more and run `GCCENV`. The rebuilt kernel and graph are in `OUT/`.
 
 In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 
@@ -189,9 +193,9 @@ Compact is the LMX language library with ABI 1 and the module loader. Both clien
     - [233-r18 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r18-macos-x86_64.zip)
     - [233-r19 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r19-android.apk)
     - [233-r19 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r19-android.apk)
-    - [233-r24 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r24-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r25 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r25-freedos-x86.zip) · LIBLMX.A · ABI 1
     - [233-r18 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r18-linux-riscv64-musl.zip)
-    - [233-r24 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r24-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r25 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r25-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
 - <a id="compact-terminal"></a>**Terminal builds**
     - [233-r18 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-linux-x86_64.zip)
     - [233-r18 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-windows-x64.zip)
@@ -199,9 +203,9 @@ Compact is the LMX language library with ABI 1 and the module loader. Both clien
     - [233-r18 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-macos-x86_64.zip)
     - [233-r19 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r19-android-arm64.zip) · requires a shell
     - [233-r19 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r19-android-x86_64.zip) · requires a shell
-    - [233-r24 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r24-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r25 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r25-freedos-x86.zip) · LIBLMX.A · ABI 1
     - [233-r18 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r18-linux-riscv64-musl.zip)
-    - [233-r24 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r24-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r25 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r25-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
 
 <a id="compact-sdk"></a>**SDKs for embedding**
 

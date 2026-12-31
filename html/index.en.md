@@ -36,9 +36,9 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r18 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-macos-x86_64.zip)
         - [233-r19 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r19-android.apk)
         - [233-r19 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r19-android.apk)
-        - [233-r24 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r24-freedos-x86.zip)
+        - [233-r25 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r25-freedos-x86.zip)
         - [233-r19 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-linux-riscv64-musl-graphics.zip) · includes musl and SDL3
-        - [233-r24 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r24-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r25 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r25-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
         - [233-r19 · MIR · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-mir-linux-x86_64-graphics.zip) · bundled musl and libraries
         - [233-r19 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-wasm-wasi-node.zip) · Commander panels · shared ZIP
     - <a id="full-terminal"></a>**Terminal builds**
@@ -48,9 +48,9 @@ For example, in a folder of drawings it helps to see the price of each part alon
         - [233-r18 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-macos-x86_64.zip)
         - [233-r19 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r19-android-arm64.zip) · requires a shell
         - [233-r19 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r19-android-x86_64.zip) · requires a shell
-        - [233-r24 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r24-freedos-x86.zip)
+        - [233-r25 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r25-freedos-x86.zip)
         - [233-r18 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-linux-riscv64-musl.zip)
-        - [233-r24 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r24-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r25 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r25-windows-nt4-x86.zip) · XP SP3 and Windows 7 SP1 have not been tested in VMs
         - [233-r19 · MIR · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-mir-linux-x86_64-terminal.zip) · bundled musl and libraries
         - [233-r19 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r19-wasm-wasi-node.zip) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact for embedding](read.html?doc=language&lang=en#compact)

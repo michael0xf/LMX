@@ -59,10 +59,10 @@
     {
       "name": "FreeDOS x86", "loader": ["freedos-i386"],
       "display": {"window": "VGA/VESA", "terminal": "80×25"},
-      "window": "LMX-233-r24-freedos-x86.zip", "terminal": "LMX-Terminal-233-r24-freedos-x86.zip",
+      "window": "LMX-233-r25-freedos-x86.zip", "terminal": "LMX-Terminal-233-r25-freedos-x86.zip",
       "tested": ["C", "C++", "Python"],
       "python": "MicroPython 1.24.1",
-      "clients": {"window":"LMX-Compact-233-r24-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r24-freedos-x86.zip"}
+      "clients": {"window":"LMX-Compact-233-r25-freedos-x86.zip", "terminal":"LMX-Compact-Terminal-233-r25-freedos-x86.zip"}
     },
     {
       "name": "Linux RISC-V 64 musl", "loader": ["linux-riscv64-musl"],
@@ -75,10 +75,10 @@
     {
       "name": "Windows NT x86", "verification": "nt32checks", "loader": ["windows-i686"],
       "display": {"window": "GDI · NT 4.0 SP6a · i686", "terminal": "Win32 Console · NT 4.0 SP6a · i686"},
-      "window": "LMX-233-r24-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r24-windows-nt4-x86.zip",
+      "window": "LMX-233-r25-windows-nt4-x86.zip", "terminal": "LMX-Terminal-233-r25-windows-nt4-x86.zip",
       "tested": ["C", "C++", "Python", "C#", "JavaScript", "TypeScript", "Java", "PowerShell", "Go", "PHP", "Rust", "Kotlin", "LuaJIT", "Ruby", "VB.NET", "Zig", "Julia", "Free Pascal", "Fortran"],
       "nt4": ["C", "C++", "Python", "Free Pascal", "Fortran"], "python": "CPython 2.4.4",
-      "clients": {"window":"LMX-Compact-233-r24-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r24-windows-nt4-x86.zip"}
+      "clients": {"window":"LMX-Compact-233-r25-windows-nt4-x86.zip", "terminal":"LMX-Compact-Terminal-233-r25-windows-nt4-x86.zip"}
     },
     {
       "name": "MIR · Linux x86-64", "loader": [],

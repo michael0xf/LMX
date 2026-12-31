@@ -24,7 +24,7 @@ static int paint_start;
 #include "nt_brush.h"
 
 static struct {
-    int active,actual,dx,dy,index,paused,remaining,finished;
+    int active,actual,rendered,dx,dy,index,paused,remaining,finished;
     uint64_t deadline;
     RECT cells;
     char status[128];
@@ -44,6 +44,16 @@ char *nc_picture_status(void){return viewer.status;}
 void nc_picture_rect(int x,int y,int w,int h){
     viewer.cells=(RECT){x,y,x+w,y+h};
 }
+/* Document previews are malloc-owned. Codec rasters have a private header. */
+static void drop_page(void){
+    if(viewer.rendered) free(pic.pixels);
+    else nc_image_free(pic.pixels);
+    nc_image_release(pic.original.data);
+    viewer.rendered=0;
+    pic.original=(NcImageJpeg){0};
+    pic.pixels=NULL;
+    pic.w=pic.h=0;
+}
 void nc_picture_close(void){
     /* Untouched timeline frames can still reference the viewer. */
     if(nc_paint_active()) nc_paint_end();
@@ -51,8 +61,7 @@ void nc_picture_close(void){
         for(int i=0;i<pic.count;i++) free(pic.frames[i]);
         free(pic.frames);
         free(pic.delays);
-    }else if(pic.pixels) nc_image_free(pic.pixels);
-    nc_image_release(pic.original.data);
+    }else drop_page();
     free(pic.memory);
     gif_repeats=paint_start=0;
     memset(&pic,0,sizeof pic);
@@ -96,6 +105,9 @@ int nt_picture_tick(int *wait){
     if(*wait<0 || *wait>left) *wait=left;
     return 0;
 }
+#ifdef NT_GDI
+unsigned *nt_document(const unsigned char *,int,int,int,int *,int *);
+#endif
 static void decode(int page){
     if(pic.bytes>=6 && (!memcmp(pic.memory,"GIF87a",6) || !memcmp(pic.memory,"GIF89a",6))){
         pic.count=nc_gif_read(pic.memory,pic.bytes,&pic.w,&pic.h,&pic.frames,&pic.delays);
@@ -105,20 +117,27 @@ static void decode(int page){
         else strcpy(viewer.status,"Cannot decode GIF");
         return;
     }
-    unsigned *pixels=NULL;
-    NcImageJpeg original={0};
-    int w,h,pages;
-    if(nc_image_decode_source(pic.memory,pic.bytes,page,&pages,&pixels,&w,&h,&original)!=1){
-        strcpy(viewer.status,"Cannot decode image");
+    drop_page();
+    pic.page=page;
+    int pages;
+    int status=nc_image_decode_source(pic.memory,pic.bytes,page,&pages,
+                                      &pic.pixels,&pic.w,&pic.h,&pic.original);
+    if(pages>0) pic.pages=pages;
+    viewer.dx=viewer.dy=viewer.actual=0;
+#ifdef NT_GDI
+    if(status==-1 || status==-2){
+        pic.pixels=nt_document(pic.memory,pic.bytes,status,page,&pic.w,&pic.h);
+        viewer.rendered=pic.pixels!=NULL;
+    }
+#endif
+    if(!pic.pixels){
+        if(pic.pages>1)
+            snprintf(viewer.status,sizeof viewer.status,
+                     "Cannot render page %d/%d  PgUp/PgDn",page+1,pic.pages);
+        else strcpy(viewer.status,status==-1?"Cannot render PDF page":
+                    status==-2?"Cannot render SVG":"Cannot decode image");
         return;
     }
-    if(pic.pixels) nc_image_free(pic.pixels);
-    nc_image_release(pic.original.data);
-    pic.original=original;
-    pic.w=w; pic.h=h;
-    pic.pixels=pixels;
-    pic.page=page; pic.pages=pages;
-    viewer.dx=viewer.dy=viewer.actual=0;
     describe();
 }
 static int begin(long long size){

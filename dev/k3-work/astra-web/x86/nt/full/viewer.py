@@ -46,8 +46,6 @@ viewer = viewer.replace(move, """                if: k = 2000
                 c.nc_picture_move(k)""")
 window.write_text(code + viewer)
 paint = (gui / 'paint.lm2').read_text()
-paint = paint.replace('PNG  JPG  WebP  GIF  BMP  TIFF  PDF  SVG  ICO',
-                      'PNG  JPG  GIF  BMP  TIFF  ICO')
 # The NT toolbar uses the editor's own cell hit testing, not SDL buttons.
 button = next(line for line in paint.splitlines() if r'role :int NcChild.button\register' in line)
 (modules / 'paint.lm2').write_text(paint.replace(button, '                role :int 31'))

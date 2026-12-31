@@ -8,8 +8,6 @@ paint = (gui / 'paint.h').read_text()
 # The input file, clock, event routing and canvas are owned by NT.
 raster = picture[picture.index('typedef struct {'):picture.index('} NcRaster;') + len('} NcRaster;')]
 formats = picture[picture.index('static const char *const nc_formats'):picture.index('int nc_picture_name(')]
-for extension in ('.webp', '.pdf', '.svg'):
-    formats = formats.replace(f'"{extension}",', '')
 formats = formats.replace('SDL_strcasecmp', '_stricmp')
 colour = picture[picture.index('static int nc_pan('):picture.index('static void nc_blit_picture(')]
 tools = paint[:paint.index('static void nc_paint_view(')] + '\n#endif\n'

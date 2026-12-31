@@ -27,4 +27,8 @@ for source in "$vendor/cjson/cJSON.c" "$vendor"/miniz/{miniz,miniz_tinfl,miniz_z
     "$CC" $CFLAGS -std=c99 -c "$source" -o "$obj"
     objects="$objects $obj"
 done
-declare -p CFLAGS LIBS objects > "$dir/params"
+# Like FreeDOS local.a, keep the application dependencies in a single
+# target archive. Each front end selects its own transitive dependencies.
+# The platform adapters, generated LMX host and subsystem stay outside.
+"$WINDOWS_AR" rcs "$dir/commander.a" $objects
+declare -p CFLAGS LIBS > "$dir/params"

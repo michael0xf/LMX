@@ -13,7 +13,8 @@ out = Path(sys.argv[1]).resolve()
 executables = []
 for device, kind, calls in (
         ("console", 3, {"ReadConsoleInputW", "WriteConsoleOutputW"}),
-        ("gdi", 2, {"CreateWindowExW", "ExtTextOutW", "PeekMessageW", "BitBlt", "StretchDIBits"})):
+        ("gdi", 2, {"CreateWindowExW", "ExtTextOutW", "PeekMessageW", "BitBlt", "StretchDIBits",
+                    "CreateDIBSection", "PolyBezierTo", "FillPath", "TextOutW"})):
     folder = out / device
     exe = folder / "lmx.exe"
     executables.append(exe)

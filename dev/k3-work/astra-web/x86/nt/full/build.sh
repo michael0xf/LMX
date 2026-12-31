@@ -62,3 +62,4 @@ if [ -n "${NT4_DLLS:-}" ]; then
 else
     python3 "$full/check.py" "$out"
 fi
+python3 "$full/package.py" "$out"

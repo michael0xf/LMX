@@ -31,6 +31,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/platform-publication.json
             /html/downloads/233-abi1-r4/SHA256SUMS
             /html/downloads/233-abi1-r5/SHA256SUMS
 
@@ -41,6 +42,9 @@ jobs:
           test "$(uname -m)" = "$ARCH"
           # Select the newest listed package for this CPU. Never downgrade on a failed download or digest.
           cat html/downloads/233-abi1-r[45]/SHA256SUMS > embedded.sha256
+          if [[ ! -e html/downloads/233-abi1-r5/SHA256SUMS ]]; then
+            jq -r 'to_entries[] | "\(.value.sha256)  \(.key)"' .github/platform-publication.json >> embedded.sha256
+          fi
           for revision in r5 r4; do
             zip="LMX-Embedded-233-abi1-$revision-macos-$ARCH.zip"
             awk -v f="$zip" '$2 == f { print }' embedded.sha256 > selected.sha256
@@ -198,10 +202,12 @@ jobs:
           cd "$SDK/bindings/zig"
           cpu=$ARCH
           if [[ "$ARCH" == arm64 ]]; then cpu=aarch64; fi
-          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          export SDKROOT
           test -f "$SDKROOT/usr/lib/libSystem.tbd"
+          # Zig prefixes -L paths with --sysroot. Pass the external SDK dylib by filename.
           "$RUNNER_TEMP/zig/ziglang/zig" test check.zig -target "$cpu-macos.11.0" -fllvm \
-            --sysroot "$SDKROOT" -L "$SDKROOT/usr/lib" -lc -lSystem -I "$SDK" -L "$SDK" -llmx \
+            --sysroot "$SDKROOT" -L /usr/lib -lc -lSystem -I "$SDK" "$LMX_LIBRARY" \
             --test-no-exec -femit-bin="$SDK/test-zig"
           "$SDK/test-zig"
 

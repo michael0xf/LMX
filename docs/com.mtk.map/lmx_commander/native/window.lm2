@@ -611,7 +611,7 @@ NcWindow:
         up :int
         return: int
         open:
-            d :@ NcDirectory\path\open(path)
+            d :@ NcDirectory\ordered\open(path p\folder)
             if: d = 0
                 State\note := "Cannot open directory"
                 return: 0
@@ -2760,9 +2760,17 @@ NcWindow:
                 p\count := NcDirectory\count\size(p\folder)
             return: shift\move(p 9)
         refresh:
+            if: p\menu != 0
+                listing\close(p)
             name :@char NcDirectory\location\base(p\folder)
             pos :int p\focus
+            selected :@char c.strdup(NcDirectory\row\name(p\folder pos))
             ok :int directory\change(p name)
+            if: ok && selected != 0
+                found :int NcDirectory\rowByName\find(p\folder selected)
+                if: found > 0 || c.strcmp(NcDirectory\row\name(p\folder 0) selected) = 0
+                    pos := found
+            c.free(selected)
             p\focus := pos
             return: shift\move(p 9)
     menuOpen:
@@ -2807,13 +2815,8 @@ NcWindow:
                     return: "Apps"
                 if: c.strcmp(key "OPTIONS") = 0
                     return: "Opts"
-            if: State\stacked
-                if: c.strcmp(key "LEFTMENU") = 0
-                    return: "Top"
-                if: c.strcmp(key "RIGHTMENU") = 0
-                    return: "Bottom"
             return: literal\read(row "caption")
-    # Use the current label, including portrait and compact menu aliases.
+    # Use the current label, including compact menu aliases.
     caption:
         p :@Page
         i :int
@@ -4114,14 +4117,14 @@ NcWindow:
                     return: NcMachine.action\start(p (key[1] - '0'))
             if: p\mode = 11 && c.strcmp(key "APPS") = 0
                 return: provider\applications(p)
-            if: p\mode = 11 && (c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0)
+            if: p\mode = 11 && c.strcmp(key "SIDE") = 0
                 listing\close(p)
             if: p\mode >= 11 && p\mode <= 13
                 State\note := "Esc returns to local files"
                 return: 1
             if: p\mode = 1 && c.strcmp(key "F9") = 0
                 p\backToTerms := 1
-            if: p\backToTerms && c.strcmp(key "F9") != 0 && c.strcmp(key "LEFTMENU") != 0 && c.strcmp(key "RIGHTMENU") != 0 && c.strcmp(key "SORT") != 0 && c.strcmp(key "SORTNAME") != 0 && c.strcmp(key "SORTORIGINAL") != 0
+            if: p\backToTerms && c.strcmp(key "F9") != 0 && c.strcmp(key "SIDE") != 0 && c.strcmp(key "SORT") != 0 && c.strcmp(key "SORTNAME") != 0 && c.strcmp(key "SORTORIGINAL") != 0
                 p\backToTerms := 0
             if: NcRemoteTerm\State\mode && c.strcmp(key "SHARED") = 0
                 State\note := "Detach the remote terminal with Alt+D first"
@@ -4160,11 +4163,9 @@ NcWindow:
                 return: 1
             if: tool\choose(p key)
                 return: 1
-            if: c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0
-                State\side := (c.strcmp(key "RIGHTMENU") = 0)
-                target :@Page side\get(State\side)
-                target\backToTerms := (target\mode = 1 || target\backToTerms)
-                return: menuOpen\show(target "SIDE")
+            if: c.strcmp(key "SIDE") = 0
+                p\backToTerms := (p\mode = 1 || p\backToTerms)
+                return: menuOpen\show(p key)
             if: c.strcmp(key "SORTNAME") = 0 || c.strcmp(key "SORTORIGINAL") = 0
                 if: p\backToTerms
                     sorted :int NcPins\key\sort((c.strcmp(key "SORTNAME") = 0))

@@ -5,6 +5,7 @@ include: "<stdio.h>"
 include: "<unistd.h>"
 include: "<string.h>"
 include: "<port_directory.h>"
+include: "<port_controls.h>"
 
 # A directory snapshot belongs to one panel. The working directory of the
 # process never changes. Navigation first opens the next snapshot and only
@@ -16,6 +17,8 @@ NcDirectory:
         items :@ 0
         card :@ 0
         count :int 0
+        sortBy :int 0
+        reverse :int 0
         paths :@char 0
         slot :int 0
         next :@ 0
@@ -71,6 +74,24 @@ NcDirectory:
                 items[0] := items[count]
                 items[count] := high
                 NcDirectory\heap\restore(items 0 count)
+    # Reordering invalidates the index-based metadata but never the entries.
+    # Keep the default name order allocation-free on the smallest targets.
+    sorting:
+        d :@Folder
+        mode :int
+        reverse :int
+        return: int
+        apply:
+            if: mode = c.NC_ORDER_NAME && reverse = 0
+                order\sort((cast: (@@) d\items) d\count)
+            else:
+                if: c.nc_control_sort(d\directory d\items d\count mode reverse) = 0
+                    return: 0
+            d\sortBy := mode
+            d\reverse := reverse
+            c.free(d\card)
+            d\card := 0
+            return: 1
     storage:
         return: @Folder
         take:
@@ -82,6 +103,14 @@ NcDirectory:
             return: (merge(@Folder ()))
     path:
         path :@char
+        return: @
+        open:
+            return: ordered\open(path 0)
+    # The sort belongs to this pane. Inherit it before resolving the
+    # focused file on refresh, on returning to a parent or after a rename.
+    ordered:
+        path :@char
+        previous :@
         return: @
         open:
             if: path = 0
@@ -100,6 +129,8 @@ NcDirectory:
                 return: 0
             # scandir owns one allocation per entry. Discard "." and
             # compact the vector before publishing it to the panel.
+            d\items := items
+            d\count := count
             i :int 0
             used :int 0
             while: i < count
@@ -107,12 +138,23 @@ NcDirectory:
                 if: c.strcmp(item\d_name ".") = 0
                     c.free(item)
                 else:
+                    # Some volumes give no type in readdir. Resolve folders
+                    # once here so both comparators see the same groups.
+                    if: item\d_type = c.DT_UNKNOWN && NcDirectory.info\folder(d i)
+                        item\d_type := c.DT_DIR
                     items[used] := item
                     used += 1
                 i += 1
-            NcDirectory\order\sort(items used)
-            d\items := items
             d\count := used
+            prior :@Folder (cast: (@Folder) previous)
+            mode :int c.NC_ORDER_NAME
+            reverse :int 0
+            if: prior != 0
+                mode := prior\sortBy
+                reverse := prior\reverse
+            if: sorting\apply(d mode reverse) = 0
+                NcDirectory\handle\close(d)
+                return: 0
             return: d
     check:
         path :@char

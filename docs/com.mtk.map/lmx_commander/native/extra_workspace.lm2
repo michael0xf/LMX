@@ -578,10 +578,6 @@ NcDesk:
                 return: 0
             item :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
             key :@char NcWindow.literal\read(item "key")
-            if: i = 0 || i = 6
-                if: NcWindow\State\side != (i = 6)
-                    return: 0
-                key := "SIDE"
             return: p\menu = NcWindow.data\payload(NcWindow\State\menus key)
         active:
             if: State\focus = 21 + 9 * bottom + i
@@ -606,8 +602,6 @@ NcDesk:
                 return: 0
             row :@KernelLmx NcWindow.rows\at(NcWindow\State\top i)
             key :@char NcWindow.literal\read(row "key")
-            if: i = 0 || i = 6
-                NcWindow\State\side := i = 6
             p :@NcWindow.Page pane\current()
             if: i = 4
                 NcWindow.terminals\show(p)
@@ -616,8 +610,6 @@ NcDesk:
                 NcWindow.provider\applications(p)
                 return: 0
             if: p = NcWindow\State\reader || p\mode >= 3 || p\tables != 0 || p\database != 0 || p\chat || p\terminalId != 0
-                if: i = 0 || i = 6
-                    key := "SIDE"
                 NcWindow.shared\open(key)
                 return: 0
             NcWindow.action\choose(p key)
@@ -641,7 +633,9 @@ NcDesk:
                 return: 0
             if: id = 28
                 return: divider\visible()
-            return: id <= 27 || (id >= 30 && id <= 39 && bar\allows(1 (id - 30))) || (id = 50 && NcWindow\State\popup = 0)
+            if: id < 28
+                return: NcWindow.rows\at(NcWindow\State\top (id - 21)) != 0
+            return: (id >= 30 && id <= 39 && bar\allows(1 (id - 30))) || (id = 50 && NcWindow\State\popup = 0)
         activate:
             if: id >= 51
                 pos :@int p\actionPositions

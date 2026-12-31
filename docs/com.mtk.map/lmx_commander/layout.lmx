@@ -48,8 +48,8 @@ document:
         target: "root"
         payload:
             item:
-                key: "LEFTMENU"
-                caption: "Left"
+                key: "SIDE"
+                caption: "Panel"
             item:
                 key: "FILES"
                 caption: "Files"
@@ -65,9 +65,6 @@ document:
             item:
                 key: "OPTIONS"
                 caption: "Options"
-            item:
-                key: "RIGHTMENU"
-                caption: "Right"
     item:
         key: "root"
         caption: "LMX Commander"
@@ -378,6 +375,7 @@ document:
         remove: "Удалить   F8"
         mark: "Выделить / снять   Ins"
         bookmark: "В закладки"
+        sortBookmarks: "Сортировка закладок"
         forget: "Удалить закладку   Del"
         refresh: "Обновить   F5"
         create: "Создать папку   F7"

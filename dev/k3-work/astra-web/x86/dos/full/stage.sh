@@ -25,7 +25,7 @@ awk '
         print
     }
 ' "$here/build.sh" > "$dir/stage.inc"
-# Fit all seven menus and all ten key hints on an 80-column EGA.
+# Fit all six menus and all ten key hints on an 80-column EGA.
 sed -e 's/caption: "Applications"/caption: "Apps"/' \
     -e 's/caption: "RenMov"/caption: "Move"/' -e 's/caption: "Delete"/caption: "Del"/' \
     -e 's/caption: "PullDn"/caption: "Menu"/' "$docs/layout.lmx" > "$dir/layout.lmx"

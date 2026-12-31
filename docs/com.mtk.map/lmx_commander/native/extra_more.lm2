@@ -72,6 +72,7 @@ NcMore:
                     command\add("open")
                     if: key <= -2 && key > -600000000
                         command\add("copyPath")
+                        command\add("sortBookmarks")
                         command\add("forget")
                     if: key > 0 || key <= -600000000
                         command\add("copyTitle")
@@ -139,6 +140,9 @@ NcMore:
                     return: NcClip.text\copy(NcPins.label\name(key))
                 if: c.strcmp(action "forget") = 0
                     return: NcWindow.terminals\remove(p)
+                if: c.strcmp(action "sortBookmarks") = 0
+                    p\backToTerms := 1
+                    return: NcWindow.menuOpen\show(p "SORT")
                 if: key <= -1100000000
                     i :int -1100000000 - key
                     if: c.strcmp(action "details") = 0

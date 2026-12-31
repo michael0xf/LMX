@@ -33,23 +33,8 @@ NcFileList:
         capacity:
             return: page\after(p p\top) - p\top
         split:
-            # Fill downwards. Balance short directories by occupied lines,
-            # keeping complete cards together on both sides of the rule.
-            first :int p\top
-            middle :int column\after(p first)
-            if: middle = first || p\top > 0 || column\after(p middle) < p\count
-                return: middle
-            last :int column\before(p p\count)
-            total :int extent\lines(p first p\count)
-            used :int 0
-            i :int first
-            while: i < middle
-                h :int card\height(p i)
-                if: i > first && i >= last && 2 * used + h > total
-                    break
-                used += h
-                i += 1
-            return: i
+            # Start the right column only when the next whole item cannot fit.
+            return: column\after(p p\top)
     # One flow for files, folders and application links. Measuring (y < 0)
     # and painting use exactly the same UTF-8 cells, including zero-width
     # marks at the right edge. Only the file facts have a smaller face.

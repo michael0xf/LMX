@@ -351,7 +351,7 @@ NcIde:
                 return: 1
             name[0] := 0
             opened :int document\open(path)
-            fresh :@ NcDirectory\path\open(NcDirectory\location\base(p\folder))
+            fresh :@ NcDirectory\ordered\open(NcDirectory\location\base(p\folder) p\folder)
             if: fresh != 0
                 NcDirectory\handle\close(p\folder)
                 p\folder := fresh

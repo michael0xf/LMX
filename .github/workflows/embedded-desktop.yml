@@ -129,6 +129,9 @@ jobs:
           shasum -a 256 -c SHA256SUMS
           unzip -q "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/commander"
           cd "$RUNNER_TEMP/commander"
+          test -x ./lmx
+          test -x "./LMX Commander.app/Contents/MacOS/LMX Commander"
+          test -x "./LMX Commander.app/Contents/Resources/window/lmx"
           ./lmx check
           ./lmx 'install:' list
 

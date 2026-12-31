@@ -249,14 +249,24 @@ NcControls:
                 else:
                     NcWindow.selectedPath\insert(p)
                 return: 1
+            mode :int -1
+            reverse :int 0
             if: c.strcmp(key "SHELL_NAME") = 0
-                NcDirectory.order\sort((cast: (@@) d\items) d\count)
-            else:
-                if: c.nc_control_sort(d\directory d\items d\count (c.strcmp(key "SHELL_TIME") = 0)) = 0
-                    NcWindow\State\note := "Недостаточно памяти"
-                    return: 1
-            c.free(d\card)
-            d\card := 0
+                mode := c.NC_ORDER_NAME
+            if: c.strcmp(key "SHELL_EXT") = 0
+                mode := c.NC_ORDER_EXT
+            if: c.strcmp(key "SHELL_SIZE") = 0
+                mode := c.NC_ORDER_SIZE
+            if: c.strcmp(key "SHELL_TIME") = 0
+                mode := c.NC_ORDER_TIME
+            if: c.strcmp(key "SHELL_REVERSE") = 0
+                mode := d\sortBy
+                reverse := 1 - d\reverse
+            if: mode < 0
+                return: 0
+            if: NcDirectory.sorting\apply(d mode reverse) = 0
+                NcWindow\State\note := "Недостаточно памяти"
+                return: 1
             p\focus := NcDirectory.rowByName\find(p\folder name)
             NcWindow.shift\move(p 9)
             return: 1

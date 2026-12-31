@@ -1,7 +1,5 @@
 document:
     title: "LMX Commander"
-    top: "Top"
-    bottom: "Bottom"
     bookmark: "Закладка"
     bookmarkKey: "Alt+B"
     terminalsKey: "Alt+T"
@@ -25,8 +23,20 @@ document:
                 key: "TERMPANE"
                 caption: "Терминал   Ctrl+O"
             item:
-                key: "SORT"
-                caption: "Сортировка закладок"
+                key: "SHELL_NAME"
+                caption: "По имени"
+            item:
+                key: "SHELL_EXT"
+                caption: "По расширению"
+            item:
+                key: "SHELL_SIZE"
+                caption: "По размеру"
+            item:
+                key: "SHELL_TIME"
+                caption: "По дате изменения"
+            item:
+                key: "SHELL_REVERSE"
+                caption: "Обратный порядок"
             item:
                 key: "FIND"
                 caption: "Поиск имён"
@@ -477,8 +487,8 @@ document:
         caption: "Меню"
         payload:
             item:
-                key: "LEFTMENU"
-                caption: "Left"
+                key: "SIDE"
+                caption: "Panel"
             item:
                 key: "FILES"
                 caption: "Files"
@@ -494,9 +504,6 @@ document:
             item:
                 key: "OPTIONS"
                 caption: "Options"
-            item:
-                key: "RIGHTMENU"
-                caption: "Right"
     item:
         key: "SORT"
         caption: "Сортировка"

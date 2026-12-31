@@ -508,7 +508,7 @@ NcRenamePlan:
                 row += 1
             if: row = d\rows
                 return: 1
-            next :@ NcDirectory\path\open(name)
+            next :@ NcDirectory\ordered\open(name p\folder)
             if: next = 0
                 return: 0
             active :int p\mode = 0 && p\menu = 0

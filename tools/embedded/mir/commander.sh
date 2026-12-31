@@ -71,6 +71,7 @@ cp /usr/share/doc/libatomic1/copyright "$dest/licenses/libatomic.txt"
 cp /usr/share/common-licenses/GPL-3 "$dest/licenses/GPL-3.txt"
 python3 -B "$here/x11.py" "$dest"
 if [[ -d $dest/window ]]; then
+    if [[ $LMX_NO_AUDIO == 0 ]]; then bash "$here/alsa.sh" "$dest"; fi
     cp /usr/share/doc/fonts-dejavu-core/copyright "$dest/licenses/DejaVu.txt"
 fi
 cp "$here/README.md" "$dest/"

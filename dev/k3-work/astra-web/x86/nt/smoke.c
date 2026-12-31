@@ -3,10 +3,10 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <string.h>
-static int expected_collision, reported;
+static int allow_test_operation, reported;
 static int WINAPI test_box(HWND h, LPCWSTR text, LPCWSTR title, UINT flags)
 {
-    if ((flags & MB_TYPEMASK) == MB_YESNO) return expected_collision ? IDYES : IDNO;
+    if ((flags & MB_TYPEMASK) == MB_YESNO) return allow_test_operation ? IDYES : IDNO;
     ++reported;
     return IDOK;
 }
@@ -20,6 +20,22 @@ static int version(void)
     CHECK(GetVersionExA(&os));
     printf("Windows %lu.%lu build %lu %s\n",os.dwMajorVersion,os.dwMinorVersion,
            os.dwBuildNumber,os.szCSDVersion);
+    /* GetVersionEx reports "Service Pack 6" for both releases. */
+    if (os.dwPlatformId==VER_PLATFORM_WIN32_NT && os.dwMajorVersion==4) {
+        HKEY key;
+        DWORD type=0, installed=0, n=sizeof(installed);
+        LONG status=RegOpenKeyExA(HKEY_LOCAL_MACHINE,
+            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Hotfix\\Q246009",
+            0,KEY_QUERY_VALUE,&key);
+        if (status==ERROR_SUCCESS) {
+            status=RegQueryValueExA(key,"Installed",NULL,&type,(BYTE *)&installed,&n);
+            RegCloseKey(key);
+        }
+        if (status==ERROR_SUCCESS && type==REG_DWORD && n==sizeof(installed) && installed==1)
+            puts("NT 4.0 SP6a (Q246009): installed");
+        else
+            puts("NT 4.0 SP6a (Q246009): not confirmed");
+    }
     char file[MAX_PATH];
     CHECK(GetModuleFileNameA(GetModuleHandleA("msvcrt.dll"),file,sizeof(file)));
     DWORD unused, size=GetFileVersionInfoSizeA(file,&unused);
@@ -62,6 +78,11 @@ static int graph_test(void)
 static int viewer_test(void)
 {
     CHECK(panel_open());
+    RECT work, window;
+    CHECK(SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0) && GetWindowRect(nt.hwnd,&window));
+    CHECK(window.left>=work.left && window.top>=work.top &&
+          window.right<=work.right && window.bottom<=work.bottom);
+    puts("GDI window inside desktop work area: PASS");
     CHECK(panel_list(0,-1)>0 && panel_list(1,-3)>0);
     panel_begin(0);
     panel_draw(0,0,0);
@@ -73,9 +94,20 @@ static int viewer_test(void)
         CHECK(GetClientRect(nt.hwnd,&rc) && rc.right==nt.width && rc.bottom==nt.height);
         HDC dc=GetDC(nt.hwnd);
         CHECK(dc && GetPixel(dc,5,nt.row+1)!=CLR_INVALID);
+        HFONT old = SelectObject(dc,nt.font);
+        int keys[] = {9,17,19,20,21,12,18};
+        int width = nt.width/7 - 1;
+        for (int j=0;j<7;j++) {
+            const WCHAR *label = nt_label(dc,keys[j],width);
+            SIZE size;
+            CHECK(GetTextExtentPoint32W(dc,label,(int)wcslen(label),&size));
+            CHECK(size.cx+6 <= width);
+        }
+        SelectObject(dc,old);
         ReleaseDC(nt.hwnd,dc);
     }
     puts("GDI resize and paint: PASS");
+    puts("GDI button labels fit: PASS");
     CHECK(panel_list(0,-2)>0);
     wcscpy(nt.pane[1].path,nt.pane[0].path);
     for (int side=0;side<2;side++) {
@@ -92,7 +124,7 @@ static int viewer_test(void)
     nt_queue(11,-1,-1);
     CHECK(!nt.viewer && !reported);
     puts("UTF-8 F3: PASS");
-    expected_collision=1;
+    allow_test_operation=1;
     for (int key=20;key<=21;key++) {
         CHECK(!panel_action(key,0,1) && reported==key-19);
         FILE *fp=fopen("..\\DST\\VIEW.TXT","rb");
@@ -102,6 +134,19 @@ static int viewer_test(void)
         CHECK(GetFileAttributesW(L"..\\SRC\\VIEW.TXT")!=INVALID_FILE_ATTRIBUTES);
         printf("F%d no overwrite: PASS\n",key-15);
     }
+    /* Only move our new copy. Neither existing fixture is a move source. */
+    CHECK(CreateDirectoryW(L"COPY.TMP",NULL));
+    CHECK(CreateDirectoryW(L"MOVE.TMP",NULL));
+    wcscpy(nt.pane[1].path,L"COPY.TMP");
+    CHECK(panel_action(20,0,1)==1);
+    CHECK(panel_list(1,-1)==2 && !_wcsicmp(nt.pane[1].entry[1].name,L"VIEW.TXT"));
+    wcscpy(nt.pane[0].path,L"MOVE.TMP");
+    CHECK(panel_action(21,1,1)==1);
+    CHECK(RemoveDirectoryW(L"COPY.TMP"));
+    CHECK(panel_list(0,-1)==2 && panel_action(19,0,1)==0 && nt.viewer);
+    CHECK(wcsstr(nt.viewer,L"\u041f\u0440\u0438\u0432\u0435\u0442"));
+    CHECK(DeleteFileW(L"MOVE.TMP\\VIEW.TXT") && RemoveDirectoryW(L"MOVE.TMP"));
+    puts("F5 copy, F6 move and UTF-8 readback: PASS");
     panel_close();
     return 0;
 }

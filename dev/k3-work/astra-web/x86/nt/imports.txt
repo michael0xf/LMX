@@ -2,6 +2,7 @@ GDI32.dll CreateFontW
 GDI32.dll CreateSolidBrush
 GDI32.dll DeleteObject
 GDI32.dll ExtTextOutW
+GDI32.dll GetTextExtentPoint32W
 GDI32.dll GetTextMetricsW
 GDI32.dll SelectObject
 GDI32.dll SetBkColor
@@ -79,6 +80,7 @@ USER32.dll MessageBoxW
 USER32.dll RegisterClassW
 USER32.dll ReleaseDC
 USER32.dll ShowWindow
+USER32.dll SystemParametersInfoW
 USER32.dll TranslateMessage
 USER32.dll UpdateWindow
 USER32.dll wsprintfW

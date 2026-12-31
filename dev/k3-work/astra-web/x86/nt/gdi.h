@@ -31,6 +31,25 @@ static void nt_cell(HDC dc, int x, int y, int w, COLORREF fg, COLORREF bg, const
     ExtTextOutW(dc, x + 3, y, ETO_OPAQUE | ETO_CLIPPED, &r, s, (UINT)wcslen(s), NULL);
 }
 
+/* Match the visible label to the actual NT font and button hit box. */
+static const WCHAR *nt_label(HDC dc, int key, int width)
+{
+    static const WCHAR *full[] = {
+        [9] = L"Tab", [17] = L"F2 Drives", [19] = L"F3 View", [20] = L"F5 Copy",
+        [21] = L"F6 Move", [12] = L"Ctrl+R Refresh", [18] = L"F\u03b1 Exit"
+    };
+    static const WCHAR *short_label[] = {
+        [9] = L"Tab", [17] = L"F2", [19] = L"F3", [20] = L"F5",
+        [21] = L"F6", [12] = L"Ctrl+R", [18] = L"F\u03b1"
+    };
+    SIZE size;
+    if (GetTextExtentPoint32W(dc,full[key],(int)wcslen(full[key]),&size) &&
+        size.cx + 6 <= width) return full[key];
+    if (key == 12 && (!GetTextExtentPoint32W(dc,L"Ctrl+R",6,&size) ||
+                      size.cx + 6 > width)) return L"^R";
+    return short_label[key];
+}
+
 static void nt_paint(HDC dc)
 {
     HFONT saved = SelectObject(dc, nt.font);
@@ -80,14 +99,10 @@ static void nt_paint(HDC dc)
             }
         }
         DeleteObject(rule);
-        static const WCHAR *labels[] = {
-            [9] = L"Tab", [17] = L"F2 Drives", [19] = L"F3 View", [20] = L"F5 Copy",
-            [21] = L"F6 Move", [12] = L"Ctrl+R Refresh", [18] = L"F\u03b1 Exit"
-        };
         int buttons[7], total = nt_buttons(buttons);
         for (int i = 0; i < total; i++) {
             int a = i * nt.width / total, b = (i+1) * nt.width / total;
-            nt_cell(dc, a, (rows+2)*nt.row, b-a-1, NT_BLACK, NT_CYAN, labels[buttons[i]]);
+            nt_cell(dc, a, (rows+2)*nt.row, b-a-1, NT_BLACK, NT_CYAN, nt_label(dc, buttons[i], b-a-1));
         }
     }
     SelectObject(dc, saved);
@@ -158,10 +173,10 @@ static int panel_open(void)
     wc.hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512));
     wc.lpszClassName = L"LmxCommanderNT";
     if (!RegisterClassW(&wc)) return 0;
-    nt.row = 16;
+    nt.row = 14;
     nt.font = CreateFontW(-nt.row,0,0,0,FW_NORMAL,0,0,0,DEFAULT_CHARSET,
                           OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,NONANTIALIASED_QUALITY,
-                          FIXED_PITCH | FF_MODERN,L"");
+                          FIXED_PITCH | FF_MODERN,L"Lucida Console");
     if (!nt.font) return 0;
     HDC dc = GetDC(NULL);
     HFONT old = SelectObject(dc, nt.font);
@@ -170,8 +185,13 @@ static int panel_open(void)
     SelectObject(dc, old);
     ReleaseDC(NULL, dc);
     if (!nt_start_path()) { DeleteObject(nt.font); return 0; }
+    /* CW_USEDEFAULT may cascade the bottom row behind the NT taskbar. */
+    RECT work;
+    if (!SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0))
+        work = (RECT){0,0,GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN)};
+    int w = work.right - work.left, h = work.bottom - work.top;
     nt.hwnd = CreateWindowExW(0,wc.lpszClassName,L"LMX Commander  /  NT x86",WS_OVERLAPPEDWINDOW,
-        CW_USEDEFAULT,CW_USEDEFAULT,GetSystemMetrics(SM_CXSCREEN)*9/10,GetSystemMetrics(SM_CYSCREEN)*9/10,
+        work.left+w/20,work.top+h/20,w*9/10,h*9/10,
         NULL,NULL,wc.hInstance,NULL);
     if (!nt.hwnd) { DeleteObject(nt.font); return 0; }
     ShowWindow(nt.hwnd,SW_SHOW);

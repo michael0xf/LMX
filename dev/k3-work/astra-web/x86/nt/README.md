@@ -14,12 +14,21 @@ out="$PWD/build/nt32"
 sh "$x/core.sh" "$out"
 ulimit -s 65536
 export CC=i686-w64-mingw32-gcc
-sh "$x/nt/gui.sh" "$out/host/lmx" "$out/gui"
+sh "$x/panels/generate.sh" "$out/host/lmx" "$out/panel-src"
+NT_FRONTEND=gui sh "$x/nt/build.sh" "$out/panel-src/lmx.c" "$out/gui"
+NT_FRONTEND=terminal sh "$x/nt/build.sh" "$out/panel-src/lmx.c" "$out/terminal"
 sh "$x/generate-checks.sh" "$out/host/lmx" "$out/test-src"
 sh "$x/nt/build.sh" "$out/test-src/lmx.c" "$out/test"
 ```
 
 Два файла в каждом каталоге образуют пару. `gui/lmx.exe` открывает графическое окно и читает свой `gui/lmx.lmx`. В каталоге `test` лежит отдельная консольная программа и её собственный граф с проверками ядра. В командной строке Windows запустите `test\lmx.exe` и проверьте код возврата. Ноль означает, что прошли все группы из [checks.lm2](../checks.lm2). Затем запустите `gui\lmx.exe`.
+
+В каталоге `terminal` находится самостоятельный Commander для Win32 Console.
+Он работает через ReadConsoleInputW и WriteConsoleOutputW, не загружая USER32 или GDI32.
+Терминал использует отдельный экран и при выходе восстанавливает прежний режим ввода.
+Клавиши навигации, просмотр и файловые операции общие с графической версией.
+Мышь и кнопки на нижней панели доступны в GDI. Это порт панелей, без дополнительных
+приложений настольного Commander.
 
 ## Реализованные команды
 

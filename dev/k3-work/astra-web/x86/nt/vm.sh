@@ -3,7 +3,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 usage() {
-    echo "usage: vm.sh create DIR GUI_DIR TEST_DIR | probe DIR | init DIR | install DIR BOOTABLE_ISO | run DIR" >&2
+    echo "usage: vm.sh create DIR GUI_DIR TEST_DIR [TERMINAL_DIR] | probe DIR | init DIR | install DIR BOOTABLE_ISO | run DIR" >&2
     exit 2
 }
 [ "$#" -ge 2 ] || usage
@@ -19,7 +19,13 @@ if [ "$mode" = init ]; then
     exit 0
 fi
 if [ "$mode" = create ]; then
-    [ "$#" = 4 ] || usage
+    [ "$#" = 4 ] || [ "$#" = 5 ] || usage
+    terminal=
+    if [ "$#" = 5 ]; then
+        terminal=$(cd "$5" && pwd)
+        sh "$here/check.sh" "$terminal/lmx.exe" terminal
+        test -s "$terminal/lmx.lmx"
+    fi
     gui=$(cd "$3" && pwd)
     testdir=$(cd "$4" && pwd)
     sh "$here/check.sh" "$gui/lmx.exe" gui
@@ -38,9 +44,28 @@ if [ "$mode" = create ]; then
     mmd -i "$disk" ::GUI ::TEST
     mcopy -i "$disk" "$gui/lmx.exe" "$gui/lmx.lmx" ::GUI/
     mcopy -i "$disk" "$testdir/lmx.exe" "$testdir/lmx.lmx" ::TEST/
-    printf '%s\r\n' '@echo off' 'cd \TEST' 'LMX.EXE >RESULT.TXT 2>&1' \
-        'if errorlevel 1 goto failed' 'echo PASS>>RESULT.TXT' 'type RESULT.TXT' \
-        'cd ..\GUI' 'LMX.EXE' 'goto done' ':failed' 'echo FAIL>>RESULT.TXT' \
+    if [ -s "$testdir/smoke.exe" ]; then
+        mcopy -i "$disk" "$testdir/smoke.exe" ::TEST/SMOKE.EXE
+    fi
+    if [ -n "$terminal" ]; then
+        mmd -i "$disk" ::TERM
+        mcopy -i "$disk" "$terminal/lmx.exe" "$terminal/lmx.lmx" ::TERM/
+        if [ -s "$terminal/check.exe" ]; then
+            mcopy -i "$disk" "$terminal/check.exe" ::TERM/CHECK.EXE
+        fi
+        printf '%s\r\n' '@echo off' 'cd \TERM' 'LMX.EXE' | mcopy -i "$disk" - ::TERM.CMD
+    fi
+    mmd -i "$disk" ::SRC ::DST
+    printf '%s\r\n' 'LMX UTF-8: Привет, мир!' | mcopy -i "$disk" - ::SRC/VIEW.TXT
+    printf '%s\r\n' 'KEEP' | mcopy -i "$disk" - ::DST/VIEW.TXT
+    printf '%s\r\n' '@echo off' 'cd \TEST' 'ver >RESULT.TXT' 'LMX.EXE >>RESULT.TXT 2>&1' \
+        'if errorlevel 1 goto failed' 'if not exist SMOKE.EXE goto kernelonly' \
+        'SMOKE.EXE >>RESULT.TXT 2>&1' 'if errorlevel 1 goto failed' 'goto terminal' \
+        ':kernelonly' 'echo SMOKE SKIPPED>>RESULT.TXT' ':terminal' \
+        'if not exist \TERM\CHECK.EXE goto passed' 'cd \TERM' 'CHECK.EXE' \
+        'if errorlevel 1 goto termfail' 'cd \TEST' 'echo TERMINAL PASS>>RESULT.TXT' \
+        ':passed' 'echo PASS>>RESULT.TXT' 'type RESULT.TXT' \
+        'cd ..\GUI' 'LMX.EXE' 'goto done' ':termfail' 'cd \TEST' 'echo TERMINAL FAIL>>RESULT.TXT' ':failed' 'echo FAIL>>RESULT.TXT' \
         'type RESULT.TXT' ':done' > run.cmd
     mcopy -i "$disk" run.cmd ::RUN.CMD
     rm mtools.conf run.cmd
@@ -69,7 +94,9 @@ case "$mode" in
         printf '%s\r\n' '@echo off' 'for %%D in (C D E) do if exist %%D:\RUN.CMD set D=%%D:' \
             'if not exist %D%\GUI\LMX.EXE goto end' 'if not exist %D%\GUI\LMX.LMX goto end' \
             'if not exist %D%\TEST\LMX.EXE goto end' 'if not exist %D%\TEST\LMX.LMX goto end' \
-            'echo Found %D% GUI and TEST pairs >A:\OK.TXT' ':end' 'A:\FREEDOS\BIN\FDAPM WARMBOOT' |
+            'if exist %D%\TERM.CMD if not exist %D%\TERM\LMX.EXE goto end' \
+            'if exist %D%\TERM.CMD if not exist %D%\TERM\LMX.LMX goto end' \
+            'echo Found %D% Commander and TEST pairs >A:\OK.TXT' ':end' 'A:\FREEDOS\BIN\FDAPM WARMBOOT' |
             mcopy -o -i "$tmp/boot.img" - ::FDAUTO.BAT
         set -- -boot order=a -no-reboot -display none -monitor none -serial none \
             -drive "file=$tmp/boot.img,if=floppy,format=raw" ;;

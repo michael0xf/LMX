@@ -11,11 +11,17 @@ else
     build=$dir/build
     sh "$x/core.sh" "$build"
     export CC=${NT_CC:-i686-w64-mingw32-gcc-win32}
-    sh "$x/nt/gui.sh" "$build/host/lmx" "$build/gui"
+    sh "$x/panels/generate.sh" "$build/host/lmx" "$build/panel-src"
+    for kind in gui terminal; do
+        NT_FRONTEND=$kind sh "$x/nt/build.sh" "$build/panel-src/lmx.c" "$build/$kind"
+    done
     sh "$x/generate-checks.sh" "$build/host/lmx" "$build/test-src"
     sh "$x/nt/build.sh" "$build/test-src/lmx.c" "$build/test"
+    sh "$x/nt/smoke.sh" "$build/test/smoke.exe" "$build/terminal/check.exe"
 fi
-sh "$x/nt/vm.sh" create "$dir/vm" "$build/gui" "$build/test"
+set -- "$build/gui" "$build/test"
+if [[ -d $build/terminal ]]; then set -- "$@" "$build/terminal"; fi
+sh "$x/nt/vm.sh" create "$dir/vm" "$@"
 if [[ -n ${FREEDOS_BOOT:-} ]]; then
     sh "$x/nt/vm.sh" probe "$dir/vm"
 fi

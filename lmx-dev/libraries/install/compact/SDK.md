@@ -1,4 +1,4 @@
-# Embedded LMX
+# LMX Compact · Embedded ABI 1
 
 Keep the shared library, the three headers and the licenses together. The same
 library supplies the 32 functions in `lmx.h` (ABI 1) and the two loader

@@ -6,12 +6,12 @@ import subprocess
 import sys
 
 def producer(workflow, name):
-    match = re.fullmatch(r'LMX-(Embedded-|Terminal-|Compact-(?:Terminal-)?)?\d+-(?:abi1-)?r\d+-([a-z0-9_-]+)\.zip', name)
+    match = re.fullmatch(r'LMX-(Embedded-|Terminal-|(?:Loader|Compact)-(?:Terminal-)?)?\d+-(?:abi1-)?r\d+-([a-z0-9_-]+)\.zip', name)
     if not match:
         raise ValueError('Unknown package name')
     product, platform = match.groups()
     if workflow == 'platforms':
-        if platform == 'freedos-x86' and product != 'Embedded-':
+        if platform == 'freedos-x86' and product in (None, 'Terminal-', 'Loader-', 'Loader-Terminal-'):
             return ['packages (freedos)']
         osname = {'windows-x64':'windows', 'linux-x86_64':'linux'}[platform]
         if product == 'Embedded-':

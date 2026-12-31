@@ -23,10 +23,10 @@ for f in ("LMX.DB", "LMX.LMX"):
 
 for compact, build in ((False, args.full), (True, args.compact)):
     kind = "loader" if compact else "lmx"
-    title = "LMX Compact" if compact else "LMX Commander"
+    title = "LMX Loader" if compact else "LMX Commander"
     notices = (args.full/"NOTICES.TXT").read_bytes()
     if compact:
-        notices = notices.replace(b"LMX Commander for FreeDOS", b"LMX Compact for FreeDOS", 1)
+        notices = notices.replace(b"LMX Commander for FreeDOS", b"LMX Loader for FreeDOS", 1)
         # Only the static dependencies used by the loader, including miniz.
         allowed = ("LMX.txt", "ca-roots.txt", "CWSDPMI.txt", "LMX-C99.txt", "NOTICES.txt", "DJGPP-", "GCC-", "GPL-",
                    "curl.txt", "mbedtls.txt", "libsodium.txt", "Watt-32.txt",
@@ -35,7 +35,7 @@ for compact, build in ((False, args.full), (True, args.compact)):
         notices = sections[0] + b"".join(s for s in sections[1:]
                   if s[6:].startswith(tuple(x.encode() for x in allowed)))
     for terminal, mode in ((True, "terminal"), (False, "graphics")):
-        stem = "LMX" + ("-Compact" if compact else "") + ("-Terminal" if terminal else "")
+        stem = "LMX" + ("-Loader" if compact else "") + ("-Terminal" if terminal else "")
         name = kind + ("-terminal" if terminal else "")
         outfile = args.output / f"{stem}-{version}-freedos-x86.zip"
         display = "80x25 text" if terminal else "VGA 640x480 or VESA 800x600"

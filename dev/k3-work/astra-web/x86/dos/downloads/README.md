@@ -8,7 +8,7 @@
 
 Для сборки всех четырёх ZIP из корня репозитория выполните
 `bash tools/platforms/packages.sh freedos ../out-freedos`. Оба режима Full
-и Compact включают CWSDPMI. Источник и условия распространения указаны
+и Loader включают CWSDPMI. Источник и условия распространения указаны
 в `NOTICES.TXT` каждого архива.
 
 Для ручной сборки сначала соберите [полный Commander](../full/README.md) с комплектом

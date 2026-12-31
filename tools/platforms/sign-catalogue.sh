@@ -61,7 +61,7 @@ collect() {
     while read -r sha name extra || [[ -n $sha ]]; do
         [[ $sha =~ ^[a-f0-9]{64}$ && $name =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ && -z $extra ]] ||
             fail "Invalid row in $manifest."
-        case $name in *.apk|LMX-Compact-*.zip|LMX-Embedded-*.zip|LMX-Preview-*.zip) continue ;; esac
+        case $name in *.apk|LMX-Loader-*.zip|LMX-Compact-*.zip|LMX-Embedded-*.zip|LMX-Preview-*.zip) continue ;; esac
         [[ $name =~ ^LMX-(Terminal-)?([0-9]+-r[0-9]+)-.+[.]zip$ ]] || fail "Unknown entry in $manifest: $name"
         # prepare.sh requires a release label even in site mode. Individual
         # records use each ZIP's own revision, checked below against its name.

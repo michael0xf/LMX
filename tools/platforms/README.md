@@ -26,9 +26,9 @@
 | `linux` | Linux x86-64 Full и Terminal |
 | `windows` | Windows x64 Full с окном и терминалом |
 | `mac` | macOS arm64 Full |
-| `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Embedded с Compact внутри для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
+| `linux-sdk`, `windows-sdk`, `mac-sdk`, `mac-intel` | Compact с библиотекой ABI 1, адаптерами и загрузчиком для Linux x86-64, Windows x64, Mac arm64 или Mac Intel соответственно |
 | `android` | APK Full и Compact без подписи для обеих архитектур и ZIP Compact Terminal для arm64 и x86-64 |
-| `freedos` | Четыре ZIP для x86. Full и Compact в режимах VGA/VESA и 80×25 |
+| `freedos` | Четыре ZIP для x86. Full и Loader в режимах VGA/VESA и 80×25 |
 | `all` | Все девять вариантов сборки параллельно, включая три задания на Mac |
 
 Архивы и SHA256SUMS доступны три дня в Artifacts выбранного запуска.
@@ -69,8 +69,9 @@ bash tools/platforms/packages.sh nt4 ../out-nt4
 используют общие объекты для работы с архивами, HTTPS и подписью.
 У каждого варианта отдельная точка входа GDI или Win32 Console. Переменная
 `NT4_DLLS` задаёт папку с системными DLL из ВМ для сверки импортов.
-Образы и DLL в Git не нужны. Для NT 4.0 и FreeDOS по умолчанию используется
-`233-r18`. В FreeDOS уже встроен CWSDPMI.
+Образы и DLL в Git не нужны. Оба Compact для NT содержат одну и ту же lmx.dll ABI 1,
+заголовки, адаптеры и примеры. Версия NT по умолчанию 233-r21.
+В FreeDOS встроен CWSDPMI. Отдельный Loader для DOS предназначен для установки модулей.
 
 В сборки рабочего стола, NT и FreeDOS входит [набор Mozilla](https://curl.se/docs/caextract.html)
 под MPL 2.0. [Сценарий](../../lmx-dev/libraries/install/https/release-ca.sh) проверяет SHA-256,

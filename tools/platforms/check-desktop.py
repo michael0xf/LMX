@@ -48,11 +48,48 @@ def imports(file, pe):
     return re.findall(r"DLL Name:\s+(\S+)" if pe else r"\(NEEDED\).*\[([^\]]+)\]", output)
 
 
+def check_kit(path, archive):
+    """Require a working host interface, even when the loader runs by itself."""
+    nt32 = path.name.endswith("-windows-nt4-x86.zip")
+    win = "-windows-" in path.name
+    root = "LMX/" if nt32 else "LMX-Embedded/"
+    dll = "lmx.dll" if win else "liblmx.dylib" if "-macos-" in path.name else "liblmx.so"
+    exe = ".exe" if win else ""
+    launcher = ("lmx" if nt32 else "compact/lmx") + exe
+    required = {dll, "check" + exe, "check.c", "example.c", "example.py",
+                "lmx.h", "lmx_loader.h", "lmx_module.h", "exports.txt",
+                "lmx/__init__.py", "lmx/_api.py", "lmx/_abi.py", "bindings/files.txt"}
+    if not nt32 and root + "lmx-cli" + exe in archive.namelist():
+        required.update(("lmx-cli" + exe, "lmx-gui" + exe))
+    else:
+        required.add(launcher)
+    if win:
+        required.update(("liblmx.dll.a", "lmx.def"))
+    names = {i.filename[len(root):] for i in archive.infolist()
+             if i.filename.startswith(root) and i.file_size}
+    if not required <= names:
+        sys.exit(f"{path.name}: incomplete Compact kit, missing {sorted(required - names)}")
+    if any(PurePosixPath(i).name.lower() in ("lmx.lmx", "lmx.sqlite", "lmx_commander.exe",
+                                             "lmx_commander") for i in archive.namelist()):
+        sys.exit(f"{path.name}: Commander payload in Compact kit")
+    files = archive.read(root + "bindings/files.txt").decode().splitlines()
+    reference = Path(__file__).resolve().parents[2] / "lmx-dev/libraries/api/bindings/files.txt"
+    if files != reference.read_text().splitlines():
+        sys.exit(f"{path.name}: unexpected binding manifest")
+    for file in files:
+        if "bindings/" + file not in names:
+            sys.exit(f"{path.name}: missing adapter file {file}")
+    return root + dll, {root + "check" + exe, root + launcher} if nt32 else set()
+
+
 def check(path):
     count = 0
     missing = []
     with ZipFile(path) as archive, TemporaryDirectory() as work:
         members = set(archive.namelist())
+        kit = path.name.startswith(("LMX-Embedded-", "LMX-Compact-"))
+        library, clients = check_kit(path, archive) if kit else (None, set())
+        binaries = set()
         for item in archive.infolist():
             with archive.open(item) as source:
                 magic = source.read(4)
@@ -68,6 +105,15 @@ def check(path):
             else:
                 continue
             count += 1
+            binaries.add(item.filename)
+            if item.filename in clients and "lmx.dll" not in {name.lower() for name in needs}:
+                missing.append(f"{item.filename} must load lmx.dll")
+            if item.filename == library and pe:
+                public = archive.read(str(parent/"exports.txt")).decode().splitlines()
+                output = subprocess.check_output(["objdump", "-p", file], text=True, errors="replace")
+                exports = set(re.findall(r"\[\s*\d+\]\s+(lmx_\w+)\s*$", output, re.M))
+                if len(exports) != 34 or exports != set(public):
+                    missing.append(f"{library} does not export the ABI 1 interface")
             for name in needs:
                 local = (parent / name.removeprefix("@loader_path/")).as_posix()
                 if pe:
@@ -84,6 +130,8 @@ def check(path):
                       or (name.startswith("@loader_path/") and local in members)):
                     continue
                 missing.append(f"{item.filename} requires {name}")
+        if kit and not ({library} | clients) <= binaries:
+            missing.append("invalid Compact library or client image")
     if missing or not count:
         raise SystemExit(f"{path.name}: " + ("\n".join(missing) or "no desktop binaries"))
     print(f"{path.name}: checked {count} executable images and their declared imports")

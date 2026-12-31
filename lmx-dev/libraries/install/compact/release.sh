@@ -4,7 +4,7 @@ set -eu
 export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=946684800 COPYFILE_DISABLE=1
 unset ZIP ZIPOPT UNZIP UNZIPOPT ZIPINFO ZIPINFOOPT
 umask 022
-[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=... LMX_PRODUCT=embedded|tool|loader|all sh compact/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=... LMX_PRODUCT=compact|embedded|tool|loader|all sh compact/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../.." && pwd -P)
 kit=$root/docs/com.mtk.map/http/network/kit
@@ -12,11 +12,12 @@ tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
 [ -x "$tool" ] && [ -s "$tool.c" ] && [ -s "$tool.lmx" ] && [ -s "$tool.build" ] || exit 2
 out=$(cd "$(dirname "$2")" && pwd -P)/$(basename "$2")
 [ ! -e "$out" ] && [ ! -L "$out" ] || { echo 'Use a new output folder.' >&2; exit 2; }
-product=${LMX_PRODUCT:-embedded}
+product=${LMX_PRODUCT:-compact}
 case "$product" in
+    compact) products="loader embedded" ;;
     embedded|tool|loader) products=$product ;;
     all) products="loader tool embedded" ;;
-    *) echo 'LMX_PRODUCT must be embedded, tool, loader or all.' >&2; exit 2 ;;
+    *) echo 'LMX_PRODUCT must be compact, embedded, tool, loader or all.' >&2; exit 2 ;;
 esac
 version=$LMX_VERSION
 case "$version" in ''|[!A-Za-z0-9]*|*[!a-zA-Z0-9._-]*) echo 'Invalid LMX_VERSION' >&2; exit 2 ;; esac
@@ -67,13 +68,13 @@ native_target=$TARGET
 if [ "$TARGET" = linux ]; then native_target=host; fi
 loader_compiler=$compiler
 loader_target=$native_target
-if [ "$system" = linux-x86_64 ] && { [ "$product" = loader ] || [ "$product" = all ]; }; then
+if [ "$system" = linux-x86_64 ] && { [ "$product" = loader ] || [ "$product" = compact ] || [ "$product" = all ]; }; then
     loader_compiler=${MUSL_CC:-musl-gcc}
     loader_target=static
 fi
-if [ "$product" = loader ] || [ "$product" = all ]; then require_release_gcc "$loader_compiler" || exit 2; fi
+if [ "$product" = loader ] || [ "$product" = compact ] || [ "$product" = all ]; then require_release_gcc "$loader_compiler" || exit 2; fi
 if [ "$product" = tool ] || [ "$product" = all ]; then require_release_gcc "$compiler" || exit 2; fi
-if [ "$product" = embedded ] || [ "$product" = all ]; then require_release_gcc "$sdk_compiler" || exit 2; fi
+if [ "$product" = embedded ] || [ "$product" = compact ] || [ "$product" = all ]; then require_release_gcc "$sdk_compiler" || exit 2; fi
 if [ "$system" = macos-x86_64 ]; then
     case "$("$compiler" -dumpmachine)" in
         x86_64-apple-darwin*) ;;
@@ -143,7 +144,13 @@ archive() {
     find "$pkg" -type f -exec chmod 644 {} +
     chmod 755 "$@"
     label=$(basename "$pkg")
-    if [ "$label" = LMX ]; then label=LMX-Compact; fi
+    if [ "$label" = LMX ]; then
+        # Only publish the combined kit for a Compact build.
+        if [ "$product" = compact ]; then return 0; fi
+        label=LMX-Loader
+    elif [ "$label" = LMX-Embedded ] && [ "$product" = compact ]; then
+        chmod 755 "$pkg/compact/lmx$suffix"
+    fi
     name="$label-$version-$system.zip"
     (
         cd "$stage"
@@ -216,6 +223,9 @@ for item in $products; do
             notices "$sdk"
             cp "$stage/source/licenses/cjson.txt" "$stage/source/licenses/sqlite3.txt" "$sdk/licenses/"
             cp "$here/SDK.md" "$sdk/README.md"
+            if [ "$product" = compact ]; then
+                cp -R "$stage/LMX" "$sdk/compact"
+            fi
             archive "$sdk" "$sdk/$dll" "$sdk/check$suffix"
             exe=$sdk/check$suffix
             check=$exe ;;

@@ -1,4 +1,4 @@
-# LMX Compact
+# LMX Loader
 
 ## Запуск
 

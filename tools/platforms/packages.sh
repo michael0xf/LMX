@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.."
 target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk, nt4 or freedos}
 out=${2:?specify a new output directory}
 [[ $out == /* ]] || out=$PWD/$out
-case $target in freedos) default_version=233-r19 ;; *) default_version=233-r18 ;; esac
+case $target in nt4) default_version=233-r21 ;; freedos) default_version=233-r19 ;; *) default_version=233-r18 ;; esac
 version=${LMX_VERSION:-$default_version}
 compact=${COMPACT_VERSION:-233-r6}
 embedded=${EMBEDDED_VERSION:-233-abi1-r6}

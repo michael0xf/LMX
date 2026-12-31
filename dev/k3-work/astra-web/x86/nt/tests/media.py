@@ -65,12 +65,14 @@ for directory in args.dlls:
                     out/"c/lmx.dll", out/"c/check.exe",
                     *(out/key/"lmx.exe" for key in variants), out/"probe.exe"], check=True)
 
-# Keep the signed publication unchanged. The candidate is not yet in it.
+# Use the published version in the signed mirror, even for candidate ZIPs.
 catalogue = (args.mirror/"modules.lmx").read_bytes()
 (out/"modules.lmx").write_bytes(catalogue)
 (out/"apps").mkdir()
+[reference] = re.findall(rb'path: "apps/LMX-(\d+-r\d+)-windows-nt4-x86\.zip"', catalogue)
+version = reference.decode("ascii")
 for suffix in ["", "-Terminal"]:
-    name = f"LMX{suffix}-233-r18-windows-nt4-x86.zip"
+    name = f"LMX{suffix}-{version}-windows-nt4-x86.zip"
     data = (args.mirror/"apps"/name).read_bytes()
     if name.encode() not in catalogue or hashlib.sha256(data).hexdigest().encode() not in catalogue:
         sys.exit("Unexpected offline reference " + name)
@@ -103,7 +105,7 @@ compact = ["d:"]
 for key, name in (("c", "lmx-terminal"), ("w", "lmx")):
     compact += [f"cd \\nt32\\{key}", "check.exe", "if errorlevel 1 goto fail"]
     for log, command in (("check", "check"), ("list", "install list --from E:\\ --yes"),
-                         ("add", f"install add {name} 233-r18 --from E:\\ --yes")):
+                         ("add", f"install add {name} {version} --from E:\\ --yes")):
         launch = "start /wait " if key=="w" else ""
         compact += [f"{launch}lmx.exe {command} >{log}.txt 2>&1", "if errorlevel 1 goto fail",
                     f"type {log}.txt"]

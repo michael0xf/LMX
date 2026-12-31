@@ -14,7 +14,7 @@ unset UNZIP UNZIPOPT ZIPINFO ZIPINFOOPT
 mkdir "$stage/Test kit" "$stage/only" "$stage/home"
 cd "$stage/Test kit"
 . "$root/docs/com.mtk.map/http/network/kit/digest.sh"
-for kind in Compact Tool Embedded; do
+for kind in Loader Tool Embedded; do
     set -- "$zips"/LMX-"$kind"-*.zip
     [ "$#" = 1 ] && [ -f "$1" ] || exit 2
     sum=$(digest "$1")
@@ -48,7 +48,7 @@ tr -d '\r' <"$stage/only/notice" >"$stage/notice"
 tr -d '\r' <LMX/licenses/LMX.txt >"$stage/license"
 cmp "$stage/license" "$stage/notice"
 # Running from another directory must not redirect data to the host profile
-# or CWD. A directory named window has no special meaning for Compact.
+# or CWD. A directory named window has no special meaning for the loader.
 mkdir "$stage/only/window"
 bin="$stage/only/window/renamed$suffix"
 mv "$stage/only/renamed$suffix" "$bin"

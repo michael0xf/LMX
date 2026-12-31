@@ -16,9 +16,9 @@ request all nine build jobs, including three macOS jobs, or select one target.
 | linux | x86-64 Full and Terminal |
 | windows | x64 Full with both interfaces |
 | mac | Apple Silicon Full |
-| linux-sdk, windows-sdk, mac-sdk, mac-intel | Embedded including Compact for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
+| linux-sdk, windows-sdk, mac-sdk, mac-intel | Compact ABI 1 library, bindings and loader for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
 | android | Universal unsigned Full and Compact APKs plus Compact Terminal ZIPs for arm64 and x86-64 |
-| freedos | Full and Compact for x86, each in VGA/VESA and 80×25 editions |
+| freedos | Full and Loader for x86, each in VGA/VESA and 80×25 editions |
 
 Download artifacts from the run within three days. The workflow uses read-only
 repository permissions and no signing credentials. It never publishes packages.
@@ -53,8 +53,9 @@ bash tools/platforms/packages.sh nt4 ../out-nt4
 The local `nt4` target builds four ZIPs for NT 4.0 SP6a (i686). Full and Compact
 reuse the same archive, HTTPS and signature libraries with GDI and Win32 Console
 front ends. Set `NT4_DLLS` to a local directory of system DLLs from the VM for
-an additional import check. Keep DLLs and VM images outside Git. NT 4.0 and
-FreeDOS default to `233-r18`. FreeDOS includes CWSDPMI.
+an additional import check. Keep DLLs and VM images outside Git. Both NT Compact ZIPs include
+the same ABI 1 lmx.dll with headers, adapters and examples. NT defaults to 233-r21.
+FreeDOS includes CWSDPMI and offers separate module loaders.
 
 The desktop, NT and FreeDOS builds embed [Mozilla roots](https://curl.se/docs/caextract.html)
 under MPL 2.0. The [script](../../lmx-dev/libraries/install/https/release-ca.sh)

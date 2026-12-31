@@ -7,7 +7,7 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- Windows NT x86 и FreeDOS, Full и Compact для графики и терминала — [контрольные суммы 233-r22](downloads/233-r22/SHA256SUMS).
+- Windows NT x86 и FreeDOS, Full и Compact для графики и терминала — [контрольные суммы 233-r23](downloads/233-r23/SHA256SUMS).
 - [Полные сборки](index.html?lang=ru#downloads) 233-r17, включая отдельные ZIP Terminal, APK Android и архивы `LMX-Preview` для RISC-V, MIR и WASM — [контрольные суммы 233-r17](downloads/233-r17/SHA256SUMS).
 - [Compact для встраивания в архивах LMX Embedded](read.html?doc=language&lang=ru#compact) — [контрольные суммы 233-abi1-r5](downloads/233-abi1-r5/SHA256SUMS). Проверяйте ZIP целиком до распаковки, в том числе для Android.
 
@@ -85,7 +85,9 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 Для сборки ядра в гостевой ОС [подготовьте компилятор в WSL](https://github.com/michael0xf/LMX/blob/main/dev/k3-work/astra-web/x86/native-tools.sh). Профиль `nt` использует MinGW GCC 4.7.2, профиль `dos` — DJGPP GCC 9.3.0. Сценарий сверяет SHA-256 архивов поставщиков. Созданные файлы предназначены для локальной ВМ.
 
-Для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
+В каждом ZIP Windows NT x86 и FreeDOS папка `SRC/` содержит исходники ядра, рецепт и программу Tool. В Compact адаптеры лежат рядом с библиотекой. В Full также входят `TOOL/` с готовым переводчиком LMX и кодом C для пересборки, `MODULES/` с модулями и `SOURCE.ZIP` с исходными именами файлов и сценариями сборки. В NT Full загрузчик и комплект для встраивания лежат в `abi/`. В FreeDOS Full загрузчик находится в `COMPACT/`, библиотека и адаптеры — в `ABI/`. Компилятор C и интерпретатор Python в ZIP не входят. Их устанавливают отдельно при необходимости.
+
+В Compact для NT 4.0 используйте `python24/` с CPython 2.4.4 x86. В FreeDOS для MicroPython 1.24.1 предназначен `ABI/MPY/`. Оба адаптера читают и изменяют целые поля документа. Интерпретаторы устанавливаются отдельно.
 
 <a id="compiler"></a>
 ## Установка GCC в Linux x86-64

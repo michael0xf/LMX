@@ -118,7 +118,9 @@ Each kit includes the library, `lmx.h`, the Python package in `lmx/`, binding so
 
 Adapter availability varies by platform. The Windows NT x86 ZIP includes 19 adapters. Five were tested on NT 4.0 SP6a and all 19 in 32-bit processes on Windows 11. Free Pascal on NT 4.0 requires a compatible RTL. See `pascal/README.md`.
 
-For NT 4.0 use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
+Every Windows NT x86 and FreeDOS ZIP contains the kernel sources, recipe and Tool program under `SRC/`. Compact includes adapters alongside the library. Full also includes a native LMX translator and rebuildable C code in `TOOL/`, modules in `MODULES/`, and original filenames and build scripts in `SOURCE.ZIP`. Find the loader and SDK in `abi/` on NT Full. FreeDOS Full puts the loader in `COMPACT/` and the library and adapters in `ABI/`. Install a C compiler or Python runtime separately when needed.
+
+In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 
 <a id="adapter-tests"></a>
 - **Linux x86-64** · all tested except Free Pascal, Fortran · glibc library, loader also runs on musl
@@ -167,9 +169,9 @@ Compact includes the LMX ABI 1 library, headers, adapter sources and module load
     - [233-abi1-r5 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
     - [233-abi1-r5 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · Compact APK 233-r17
-    - [233-r22 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r22-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r23 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r23-freedos-x86.zip) · LIBLMX.A · ABI 1
     - Linux RISC-V 64 musl · graphics — no window module
-    - [233-r22 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r22-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r23 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r23-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
 - <a id="compact-terminal"></a>**Terminal builds**
     - [233-abi1-r5 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-windows-x64.zip) · ABI 1
@@ -177,9 +179,9 @@ Compact includes the LMX ABI 1 library, headers, adapter sources and module load
     - [233-abi1-r5 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-macos-x86_64.zip) · ABI 1
     - [233-abi1-r5 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
     - [233-abi1-r5 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-android.zip) · shared SDK, separate Terminal ZIP under Full
-    - [233-r22 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r22-freedos-x86.zip) · LIBLMX.A · ABI 1
+    - [233-r23 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r23-freedos-x86.zip) · LIBLMX.A · ABI 1
     - [233-abi1-r5 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r5-linux-riscv64-musl.zip) · ABI 1
-    - [233-r22 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r22-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
+    - [233-r23 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r23-windows-nt4-x86.zip) · lmx.dll · ABI 1 · XP SP3 and Windows 7 SP1 have not been tested in VMs
     - MIR · c2m · Linux x86-64 · terminal — Compact prototype with native libraries · no Embedded
     - WASM · WASI · Node.js · terminal — no build · no Embedded
 

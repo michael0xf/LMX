@@ -22,7 +22,7 @@ Linux x86-64, Windows x64, macOS arm64 and Intel, Android and Linux RISC-V 64 ha
 
 These desktop Terminal archives include the module loader, shared document service, SQLite and clients for MySQL, PostgreSQL and MongoDB.
 
-Full archives for Linux x86-64, Windows x64 and macOS include the ABI 1 library and adapter sources in `abi/`. For Windows NT x86, use the library and adapters from Compact. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
+Full archives for Linux x86-64, Windows x64 and macOS include the ABI 1 library and adapter sources in `abi/`. On Windows NT x86, `abi/` also includes the matching module loader. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
 
 **Android and Linux RISC-V**
 
@@ -51,7 +51,9 @@ Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See `lmx.h`, `example.c`, `example.py`, `bindings/`, `pascal/` and `fortran/`. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
-For NT 4.0 use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
+Every Windows NT x86 and FreeDOS ZIP contains the kernel sources, recipe and Tool program under `SRC/`. Compact includes adapters alongside the library. Full also includes a native LMX translator and rebuildable C code in `TOOL/`, modules in `MODULES/`, and original filenames and build scripts in `SOURCE.ZIP`. Find the loader and SDK in `abi/` on NT Full. FreeDOS Full puts the loader in `COMPACT/` and the library and adapters in `ABI/`. Install a C compiler or Python runtime separately when needed.
+
+In NT 4.0 Compact use `python24/` with CPython 2.4.4 x86. For FreeDOS use `ABI/MPY/` with MicroPython 1.24.1. Both adapters read and update integer fields in LMX documents. Supply the runtimes separately.
 
 <a id="freedos"></a>
 For embedding on FreeDOS see `ABI/README.TXT`. All four ZIPs include `ABI/LIBLMX.A`, C and C++ bindings and an embedded MicroPython example.

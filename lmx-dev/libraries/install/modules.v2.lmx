@@ -1,7 +1,7 @@
-# ed25519 d15af987c6623b4b21e346f6fde1a1694e24d7210a71ee66f2655036562c3ac221a878c57b104de05f8291eeaf71bc7e4682a3cf8bf80705d2b52edff2fd800c
+# ed25519 68655c46c8948438f8fe430b3430fe17294fbea9e37b15ba1d8fdc6ec19c99a6990d1aef0ee5b549ce27bdc4186ca24a14901765a50ee27c016a800182350e00
 catalogue:
     format: 1
-    serial: 19
+    serial: 20
     date: "2026-12-31"
     module:
         name: "toy"
@@ -332,7 +332,7 @@ catalogue:
         license: "LGPL-2.1-or-later"
         lmx: 225
         archive: "zip"
-        entry: "tccbox/tcc_dist/bin/tcc"
+        entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc"
     module:
         name: "tcc"
         version: "2025.10.27"
@@ -347,7 +347,7 @@ catalogue:
         license: "LGPL-2.1-or-later"
         lmx: 225
         archive: "zip"
-        entry: "tccbox/tcc_dist/bin/tcc"
+        entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc"
     module:
         name: "tcc"
         version: "2025.10.27"
@@ -362,7 +362,7 @@ catalogue:
         license: "LGPL-2.1-or-later"
         lmx: 225
         archive: "zip"
-        entry: "tccbox/tcc_dist/bin/tcc"
+        entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc"
     module:
         name: "tcc"
         version: "2025.10.27"
@@ -377,7 +377,7 @@ catalogue:
         license: "LGPL-2.1-or-later"
         lmx: 225
         archive: "zip"
-        entry: "tccbox/tcc_dist/bin/tcc"
+        entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc"
     module:
         name: "tcc"
         version: "2025.10.27"
@@ -392,7 +392,7 @@ catalogue:
         license: "LGPL-2.1-or-later"
         lmx: 225
         archive: "zip"
-        entry: "tccbox/tcc_dist/tcc.exe"
+        entry: "tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/tcc.exe"
     module:
         name: "lmx"
         version: "233-r17"
@@ -604,21 +604,6 @@ catalogue:
         archive: "zip"
         entry: "LMX/LMX.EXE"
     module:
-        name: "lmx"
-        version: "233-r18"
-        kind: "app"
-        platform: "windows-i686"
-        needs: "-"
-        bytes: 6272547
-        path: "apps/LMX-233-r18-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r18-windows-nt4-x86.zip"
-        mirror: "-"
-        sha256: "926d44ffeca682d1e88d2bd420a456505e64fb050e695bd293dc9d9050777953"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX/lmx.exe"
-    module:
         name: "lmx-terminal"
         version: "233-r18"
         kind: "app"
@@ -634,16 +619,31 @@ catalogue:
         archive: "zip"
         entry: "LMX/LMX.EXE"
     module:
-        name: "lmx-terminal"
-        version: "233-r18"
+        name: "lmx"
+        version: "233-r21"
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 6256320
-        path: "apps/LMX-Terminal-233-r18-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r18-windows-nt4-x86.zip"
+        bytes: 6279894
+        path: "apps/LMX-233-r21-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r21-windows-nt4-x86.zip"
         mirror: "-"
-        sha256: "c6a4f98fea7649ec8dac3672100ac0c2b91564f4c14c1dbb9066c7ad13f63bca"
+        sha256: "b2ec7541319e621d02df30f8eb45cf49a8a3d1dcdcd2e60f53fab43b8121392d"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX/lmx.exe"
+    module:
+        name: "lmx-terminal"
+        version: "233-r21"
+        kind: "app"
+        platform: "windows-i686"
+        needs: "-"
+        bytes: 6262216
+        path: "apps/LMX-Terminal-233-r21-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r21-windows-nt4-x86.zip"
+        mirror: "-"
+        sha256: "e9700ce28be23f471e012b955f0a3495c95809f04cdd0f3419c9d1ae9f3049ba"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

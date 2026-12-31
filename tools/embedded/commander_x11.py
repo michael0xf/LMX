@@ -42,26 +42,46 @@ def check(root, exe, sysroot):
             time.sleep(.3)
         raise TimeoutError(what)
 
+    def xdo(*args, check=True):
+        return subprocess.run(["xdotool", *args], text=True, stdout=subprocess.PIPE,
+                              timeout=10, check=check).stdout.strip()
+
     def window():
-        return subprocess.run(["xdotool", "search", "--onlyvisible", "--name",
-                               "^LMX Commander$"], text=True, stdout=subprocess.PIPE,
-                              check=False).stdout.strip()
+        # On bare Xvfb, SDL can set _NET_WM_NAME before the legacy WM_NAME
+        # that xdotool search uses. Inspect mapped top-level windows directly.
+        ids = xdo("search", "--onlyvisible", "--maxdepth", "1", "--name", ".*", check=False)
+        for wid in ids.split():
+            name = xdo("getwindowname", wid, check=False)
+            if "LMX Commander" in name:
+                return wid
+            # Only our application runs on this private 1280 x 900 display.
+            # The root and SDL helper windows must never receive test input.
+            geometry = xdo("getwindowgeometry", "--shell", wid, check=False)
+            bounds = dict(line.split("=", 1) for line in geometry.splitlines() if "=" in line)
+            if 640 <= int(bounds.get("WIDTH", 0)) < 1280 and int(bounds.get("HEIGHT", 0)) >= 400:
+                print(f"SDL client {wid}, title {name!r}, geometry {bounds}")
+                return wid
 
     try:
-        wid = wait(window, "visible SDL window", 600)
-        subprocess.run(["xdotool", "windowfocus", "--sync", wid], check=True)
-        print("PASS: SDL window mapped on X11", flush=True)
-        # Do not depend on a particular font size or the coordinates of a row.
+        print("Waiting for the packaged Commander to map its window")
+        wid = wait(window, "visible SDL window", 300 if sysroot else 90)
+        # No window manager runs on Xvfb. Do not wait indefinitely on --sync.
+        xdo("windowfocus", wid)
+        print(f"PASS: SDL window {wid} mapped on X11")
         time.sleep(2)
         for key in ("Tab", "Down", "Return", "F7", *"lmxcheck", "Return", "y"):
-            subprocess.run(["xdotool", "key", key], check=True)
+            xdo("key", key)
             time.sleep(.25)
-        wait((target / "lmxcheck").is_dir, "F7 in the selected right subdirectory")
-        print("PASS: Tab, Down, Enter, F7 and text input in the right pane", flush=True)
-        subprocess.run(["xdotool", "key", "F10"], check=True)
-        if app.wait(timeout=90):
+        wait((target / "lmxcheck").is_dir, "F7 in the selected right subdirectory", 30)
+        print("PASS: Tab, Down, Enter, F7 and text input in the right pane")
+        xdo("key", "F10")
+        if app.wait(timeout=45):
             raise RuntimeError(f"F10 failed ({app.returncode})")
         print("PASS: F10 exited normally")
+    except Exception:
+        print("Visible X11 windows:", xdo("search", "--onlyvisible", "--name", ".*", check=False))
+        print("Panel contents:", list((tree / "Right").rglob("*")))
+        raise
     finally:
         if app.poll() is None:
             app.kill()

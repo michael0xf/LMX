@@ -111,7 +111,7 @@ static int serve(Shared *s){
     HANDLE out=CreateFileW(L"CONOUT$",GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,
                           NULL,OPEN_EXISTING,0,NULL);
     if(in==INVALID_HANDLE_VALUE || out==INVALID_HANDLE_VALUE) return 3;
-    WCHAR cmd[MAX_PATH+16],line[]=L"cmd.exe";
+    WCHAR cmd[MAX_PATH+16],line[]=L"cmd.exe /d";
     UINT len=GetSystemDirectoryW(cmd,MAX_PATH);
     if(!len || len>=MAX_PATH) return 4;
     wcscpy(cmd+len,L"\\cmd.exe");
@@ -229,31 +229,46 @@ done:
 
 /* Translate a changed screen, never a command's bytes, to VT. Filter
    control cells and position rows explicitly to avoid wrapping at column N. */
+static int sgr(int color,int base){
+    /* The console orders the primary bits BGR and ANSI uses RGB. */
+    return base+(color&8?60:0)+((color&1)<<2)+(color&2)+((color&4)>>2);
+}
 static void render(Terminal *t){
     Shared *s=t->sh;
     if(!s->changed || InterlockedExchange(&s->lock,1)) return;
     int cols=s->width,rows=s->height;
     if(cols>0 && cols<=COLS && rows>0 && rows<=ROWS){
-        char *buf=realloc(t->bytes,(size_t)(cols*3+24)*rows+64);
+        /* Allow a separate SGR (at most 9 bytes) and UTF-8 per cell. */
+        char *buf=realloc(t->bytes,(size_t)(cols*12+24)*rows+64);
         if(buf){
             t->bytes=buf;
             char *p=buf;
-            p+=sprintf(p,"\033[2J");
+            int ink=7;
+            p+=sprintf(p,"\033[0;37;40m\033[2J");
             for(int y=0;y<rows;y++){
+                CHAR_INFO *row=s->cells+y*cols;
                 WCHAR line[COLS];
                 int n=0;
                 for(int x=0;x<cols;x++){
-                    WCHAR c=s->cells[y*cols+x].Char.UnicodeChar;
+                    WCHAR c=row[x].Char.UnicodeChar;
                     if(c<32 || (c>=127 && c<160)) c=' ';
                     line[x]=c;
-                    if(c!=' ') n=x+1;
+                    if(c!=' ' || (row[x].Attributes&0xf0)) n=x+1;
                 }
-                if(n){
-                    p+=sprintf(p,"\033[%d;1H",y+1);
-                    p+=WideCharToMultiByte(CP_UTF8,0,line,n,p,3*n,NULL,NULL);
+                if(!n) continue;
+                p+=sprintf(p,"\033[%d;1H",y+1);
+                for(int x=0;x<n;){
+                    int attr=row[x].Attributes&255;
+                    if(attr!=ink){
+                        p+=sprintf(p,"\033[%d;%dm",sgr(attr&15,30),sgr(attr>>4,40));
+                        ink=attr;
+                    }
+                    int start=x++;
+                    while(x<n && (row[x].Attributes&255)==attr) x++;
+                    p+=WideCharToMultiByte(CP_UTF8,0,line+start,x-start,p,3*(x-start),NULL,NULL);
                 }
             }
-            p+=sprintf(p,"\033[%d;%dH",s->y+1,s->x+1);
+            p+=sprintf(p,"\033[0m\033[%d;%dH",s->y+1,s->x+1);
             t->used=(int)(p-buf);
             t->pos=0;
             s->changed=0;

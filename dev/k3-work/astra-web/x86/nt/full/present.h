@@ -1,3 +1,4 @@
+#include "gui/port_vterm.h"
 #include "display.h"
 static void nc_present(const NcFrame *frame) {
     size_t count=(size_t)frame->cols*frame->rows;
@@ -5,7 +6,8 @@ static void nc_present(const NcFrame *frame) {
     if(!cells) return;
     for(size_t i=0;i<count;i++){
         const NcCell *src=frame->cells+i;
-        NcInk ink=nc_ink(nc_nav_ink(src),frame->light);
+        int role=nc_nav_ink(src);
+        NcInk ink=role==NC_VT ? nc_cell_ink(src,frame->light) : nc_ink(role,frame->light);
         WCHAR text[16];
         WCHAR ch=L' ';
         if(src->len && src->width){

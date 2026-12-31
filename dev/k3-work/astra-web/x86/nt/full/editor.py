@@ -27,13 +27,3 @@ replacement = r'''                # NT cannot replace a target while our reader 
 if source.count(original) != 1:
     raise SystemExit('Unexpected Commander editor publication path')
 path.write_text(source.replace(original, replacement))
-
-# A bare cmd selects a persistent terminal. Keep cmd /c and other commands
-# on the existing non-interactive path. Do not route arbitrary text to a shell.
-path = Path(sys.argv[1]) / 'window.lm2'
-source = path.read_text()
-original = r'launched :int program\start(p s 0)'
-if source.count(original) != 1:
-    raise SystemExit('Unexpected Commander command entry point')
-path.write_text(source.replace(original, r'''interactive :int c.strcasecmp(s "cmd") = 0 || c.strcasecmp(s "cmd.exe") = 0
-                    launched :int program\start(p s interactive)'''))

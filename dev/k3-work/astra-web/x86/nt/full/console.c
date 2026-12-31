@@ -61,9 +61,11 @@ static WORD color(unsigned rgb) {
         unsigned i=rgb&15;
         return (i&10)|((i&1)<<2)|((i&4)>>2);
     }
+    /* libvterm uses 224 for normal and 255 for bright ANSI colours. */
+    if(rgb==0x808080) return 8;
     unsigned r=rgb>>16,g=rgb>>8&255,b=rgb&255;
     return (r>=128?4:0)|(g>=128?2:0)|(b>=128?1:0)|
-           (r>=224 || g>=224 || b>=224 ? 8:0);
+           (r>224 || g>224 || b>224 ? 8:0);
 }
 void nt_show(const NtCell *cells,int cols,int rows,int cx,int cy) {
     CHAR_INFO *buffer=malloc((size_t)rows*cols*sizeof(*buffer));

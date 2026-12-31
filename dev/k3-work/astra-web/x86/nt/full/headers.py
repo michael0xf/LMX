@@ -69,7 +69,13 @@ p = replace(p, 'WCHAR w = (WCHAR)ch, result;', '''WCHAR w = (WCHAR)ch, result;
         return ((ch-0x410)%32)+(flag==LCMAP_UPPERCASE ? 0x410 : 0x430);''')
 (out / 'port_console.h').write_text(p)
 
+# Use the same libvterm cell renderer as the desktop GUI, without SDL.
+p = (native / 'port_machine_term.h').read_text()
+p = replace(p, '#ifdef NC_GUI\n#include "port_frame.h"', '#ifdef NC_PORT_FRAME_H\n#include "port_frame.h"')
+(out / 'port_machine_term.h').write_text(p)
+
 p = (native / 'port_frame.h').read_text()
+p = replace(p, '    unsigned fg,bg;\n#endif\n    int trail;', '#endif\n    unsigned fg,bg;\n    int trail;')
 p = p[:p.index('#ifdef NC_COMPARE')] + '#include "present.h"' + p[p.index('\n#endif\nstatic void nc_frame_finish('):]
 p = replace(p, '    NcFrame *f=&nc_frame;\n    f->failed=1;', '    NcFrame *f=&nc_frame;\n    nc_picture_rect(0,0,0,0);\n    f->failed=1;')
 (out / 'port_frame.h').write_text('#include "nt_picture.h"\n' + p)

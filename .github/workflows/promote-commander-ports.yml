@@ -23,6 +23,7 @@ jobs:
             /.github/commander-publication.json
             /html/downloads/*/SHA256SUMS
             /tools/embedded/publish.py
+            /tools/verify_platform_run.py
       - name: Verify the tested builds and replace the approved ZIPs
         env:
           GH_TOKEN: ${{ github.token }}

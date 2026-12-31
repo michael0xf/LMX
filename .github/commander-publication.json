@@ -1,34 +1,62 @@
 {
-  "version": "233-r18",
+  "version": "233-r19",
   "mode": "stage",
   "ports": {
-    "linux-riscv64-musl-graphics": {
-      "commit": "a53ed4214ccc60a78aeb68212ae430a1a7941c67",
-      "run": 53009202270,
-      "artifact": 18346709943,
-      "input": "b9b7f6f049081106a592bbdbef91841275ee77c77d5b4e19d0c6542c80304f82",
-      "sha256": "ab683d312d60cb823bb7899134c96340c82c8b89f2dd567f583fc8a20d83953f"
-    },
     "mir-linux-x86_64-terminal": {
-      "commit": "a53ed4214ccc60a78aeb68212ae430a1a7941c67",
-      "run": 53009202405,
-      "artifact": 18348282839,
-      "input": "fa91f3bcf3d580cfc2a6a42ee5aff2ec9edeba0c9b2f487d85fb0c34d2020906",
-      "sha256": "3d4eed611392ef202ee1236e9aba88d31c17b229035af6f55103558c54fbd09b"
+      "commit": "c153f5ce6bddfb24555a98d6b86d286e35047a41",
+      "run": 53018829528,
+      "artifact": 18352451089,
+      "input": "7fa2bf68887928b4eacdb2401067f4b6bc11ffd8d9196f92f9dfcc31849e603e",
+      "sha256": "bdb2434700a3b2184093add1575570eeaaf50422d6d8bc4926c4d429bc05adcf",
+      "sourceVersion": "233-r18",
+      "source": {
+        "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+        "run": 53017908095,
+        "artifact": 18352251045,
+        "input": "c282b28e198c9ea3b6d9dd10dc5beb398bf7b7e273b4fcd0f92a196b129c8339"
+      }
     },
     "mir-linux-x86_64-graphics": {
-      "commit": "a53ed4214ccc60a78aeb68212ae430a1a7941c67",
-      "run": 53009202405,
-      "artifact": 18347129231,
-      "input": "ad9c3b1d670918b7380aa77b7442ae99da9b071a466284c3eba89cdb08039ba2",
-      "sha256": "13be156e6b8078993055f9c1470f3a01d81591dfb96ab91460e636270dd4aa79"
+      "commit": "c153f5ce6bddfb24555a98d6b86d286e35047a41",
+      "run": 53018829528,
+      "artifact": 18351902472,
+      "input": "f2ae763764d18829f7afe4f9920d6104988ff7f3d1594bdd93ac0d331e6b7612",
+      "sha256": "d2500f48508a38aa012c95bed4a2ec89f19944380cb8e7b5417b6a91138a5644",
+      "sourceVersion": "233-r18",
+      "source": {
+        "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+        "run": 53017908095,
+        "artifact": 18351159925,
+        "input": "8bb1ac1aeb91880270226174a7ea37c420fdbcce596d10f075ee9ac0d4694d07"
+      }
     },
     "wasm-wasi-node": {
-      "commit": "a53ed4214ccc60a78aeb68212ae430a1a7941c67",
-      "run": 53009202324,
-      "artifact": 18348890057,
-      "input": "6591edc0787d2c9737992f9f51817bd0b35af88e19a49998c9ca33e6e8ca6ecb",
-      "sha256": "6591edc0787d2c9737992f9f51817bd0b35af88e19a49998c9ca33e6e8ca6ecb"
+      "commit": "c153f5ce6bddfb24555a98d6b86d286e35047a41",
+      "run": 53018829528,
+      "artifact": 18352715515,
+      "input": "f65101c92fd11e5988c5283c579f12562148c941510845b845aba3a881d862f8",
+      "sha256": "c617c594381610c05c892ce635a3e6aedfed751d781511c142d2e2aaeb79f740",
+      "sourceVersion": "233-r18",
+      "source": {
+        "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+        "run": 53017908121,
+        "artifact": 18352510079,
+        "input": "c54af1b497770ac86507666fe496ead393daf99c532a75b6f3b8b6ce3e500e4b"
+      }
+    },
+    "linux-riscv64-musl-graphics": {
+      "commit": "e0efca6f399fad168cb2a679fcb5b51eeb71fa9c",
+      "run": 53019179487,
+      "artifact": 18352217133,
+      "input": "489a80b375cbd2fb3eff47992cdcb1b8e8212c673f460b89588920713e6ed10a",
+      "sha256": "893d412c9204119ea14e632d2450676a2f0aa6ae8b88430d2c8c5ff36af8cb67",
+      "sourceVersion": "233-r18",
+      "source": {
+        "commit": "245658f9562031f9f58444076f1cf569a9e2f6fe",
+        "run": 53017908079,
+        "artifact": 18350923452,
+        "input": "06a96f4319af669e39fcdcb9659b337d10d77d3c623dc5b1fc2a962c8e1cf34d"
+      }
     }
   }
 }

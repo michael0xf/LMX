@@ -159,6 +159,47 @@ def prepare(version, port, pin, dest, *, require_abi=False):
     return result
 
 
+def checked_kit(version, port, pin, dest):
+    # Verify both the original native build and the final source-inclusive kit.
+    name = f"LMX-Preview-{version}-{port}"
+    check(dest.name == name + ".zip", name)
+    original = dest.with_suffix(".source")
+    prepare(pin["sourceVersion"], port, pin["source"], original, require_abi=True)
+    subprocess.run(["python3", "-B", "tools/verify_platform_run.py", str(pin["run"]), dest.name], check=True)
+    run = metadata(f"actions/runs/{pin['run']}")
+    check(run["head_sha"] == pin["commit"] and run["path"] == ".github/workflows/release-kits.yml", name)
+    path = f"actions/artifacts/{pin['artifact']}"
+    info = metadata(path)
+    check(info["name"] == name and not info["expired"] and info["workflow_run"]["id"] == run["id"]
+          and info["digest"] == "sha256:" + pin["input"], name)
+    raw = api(path + "/zip")
+    check(digest(raw) == pin["input"], name)
+    with zipfile.ZipFile(BytesIO(raw)) as artifact:
+        data = artifact.read(dest.name)
+        result = digest(data)
+        check(result == pin["sha256"] and artifact.read("SHA256SUMS") ==
+              f"{result}  {dest.name}\n".encode("ascii"), name)
+    with zipfile.ZipFile(original) as before, zipfile.ZipFile(BytesIO(data)) as after:
+        check(after.testzip() is None and len(after.namelist()) == len(set(after.namelist())), name)
+        check_abi(after, port)
+        for item in before.infolist():
+            file = item.filename
+            expected = before.read(item)
+            if file == "LMX/PACKAGE.LMX":
+                expected = expected.replace(pin["sourceVersion"].encode(), version.encode())
+            check(after.read(file) == expected and after.getinfo(file).external_attr == item.external_attr, file)
+        prefix = "LMX/" if port.startswith("linux-") else "LMX-MIR/" if port.startswith("mir-") else ""
+        rows = after.read(prefix + "core/FILES.TSV").decode().splitlines()
+        check(len(rows) > 200 and rows[0] == "SHA256\tfile", name)
+        for row in rows[1:]:
+            expected, file = row.split("\t")
+            check(digest(after.read(prefix + "core/" + file)) == expected, file)
+        for item in ("LMX-Tool/lmx", "core/lmx-dev/libraries/api/table.lm2", "core/tools/build_from_seed.sh"):
+            check(after.getinfo(prefix + item).file_size > 0, item)
+    dest.write_bytes(data)
+    return result
+
+
 def verify_public(name, expected):
     url = f"https://github.com/{REPO}/releases/download/{TAG}/{name}"
     for delay in (0, 3, 8, 15):
@@ -265,7 +306,8 @@ def publish(directory):
                 check(z.testzip() is None, name)
                 check_abi(z, port)
         else:
-            result = prepare(version, port, pin, file, require_abi=True)
+            result = (checked_kit(version, port, pin, file) if "source" in pin
+                      else prepare(version, port, pin, file, require_abi=True))
             if old:
                 check(old["digest"] == "sha256:" + result, f"Use a new version for changed bytes: {name}")
                 verify_public(name, result)

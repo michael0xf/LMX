@@ -9,6 +9,7 @@ GDI32.dll SetTextColor
 GDI32.dll TextOutW
 KERNEL32.dll CloseHandle
 KERNEL32.dll CopyFileW
+KERNEL32.dll CreateConsoleScreenBuffer
 KERNEL32.dll CreateEventA
 KERNEL32.dll CreateFileW
 KERNEL32.dll CreateThread
@@ -21,6 +22,8 @@ KERNEL32.dll FormatMessageW
 KERNEL32.dll FreeEnvironmentStringsW
 KERNEL32.dll FreeLibrary
 KERNEL32.dll GetCommandLineW
+KERNEL32.dll GetConsoleMode
+KERNEL32.dll GetConsoleScreenBufferInfo
 KERNEL32.dll GetCurrentDirectoryW
 KERNEL32.dll GetCurrentThreadId
 KERNEL32.dll GetEnvironmentStringsW
@@ -30,6 +33,7 @@ KERNEL32.dll GetModuleFileNameW
 KERNEL32.dll GetModuleHandleA
 KERNEL32.dll GetModuleHandleW
 KERNEL32.dll GetProcAddress
+KERNEL32.dll GetStartupInfoA
 KERNEL32.dll GetStdHandle
 KERNEL32.dll InitializeCriticalSection
 KERNEL32.dll IsDBCSLeadByteEx
@@ -40,7 +44,11 @@ KERNEL32.dll MoveFileW
 KERNEL32.dll MultiByteToWideChar
 KERNEL32.dll QueryPerformanceCounter
 KERNEL32.dll QueryPerformanceFrequency
+KERNEL32.dll ReadConsoleInputW
 KERNEL32.dll ReadFile
+KERNEL32.dll SetConsoleActiveScreenBuffer
+KERNEL32.dll SetConsoleCursorInfo
+KERNEL32.dll SetConsoleMode
 KERNEL32.dll SetEvent
 KERNEL32.dll SetUnhandledExceptionFilter
 KERNEL32.dll Sleep
@@ -53,6 +61,7 @@ KERNEL32.dll VirtualProtect
 KERNEL32.dll VirtualQuery
 KERNEL32.dll WaitForSingleObject
 KERNEL32.dll WideCharToMultiByte
+KERNEL32.dll WriteConsoleOutputW
 USER32.dll BeginPaint
 USER32.dll CreateWindowExW
 USER32.dll DefWindowProcW
@@ -75,7 +84,9 @@ USER32.dll UpdateWindow
 USER32.dll wsprintfW
 msvcrt.dll __getmainargs
 msvcrt.dll __initenv
+msvcrt.dll __lconv_init
 msvcrt.dll __mb_cur_max
+msvcrt.dll __p__acmdln
 msvcrt.dll __p__commode
 msvcrt.dll __p__fmode
 msvcrt.dll __set_app_type

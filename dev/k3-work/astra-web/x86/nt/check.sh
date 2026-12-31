@@ -1,15 +1,15 @@
 #!/bin/sh
 # Early detection of ABI regressions, not a substitute for an NT boot.
 set -eu
-[ "$#" = 2 ] || { echo 'usage: check.sh LMX_EXE gui|console' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: check.sh LMX_EXE gui|terminal|console' >&2; exit 2; }
 case $2 in
     gui) subsystem=00000002 ;;
-    console) subsystem=00000003 ;;
+    terminal|console) subsystem=00000003 ;;
     *) exit 2 ;;
 esac
 export LC_ALL=C
 here=$(cd "$(dirname "$0")" && pwd)
-"${OBJDUMP:-objdump}" -p "$1" | awk -v subsystem="$subsystem" '
+"${OBJDUMP:-objdump}" -p "$1" | awk -v target="$2" -v subsystem="$subsystem" '
 NR==FNR {reviewed[tolower($1),$2]=1; next}
 /file format pei-i386$/ {arch=1}
 $1=="MajorOSystemVersion" && $2==4 {os=1}
@@ -36,9 +36,12 @@ $NF=="CreateThread" {carrier=1}
 $NF=="TlsAlloc" {tls=1}
 $NF=="WaitForSingleObject" {waiter=1}
 $NF=="SetEvent" {wake=1}
+$NF=="ReadConsoleInputW" {input=1}
+$NF=="WriteConsoleOutputW" {output=1}
 $NF=="TextOutW" {text=1}
 END {
     if (bad || !imports || !arch || !os || !osmin || !major || !minor || !kind || !stack || !carrier || !tls || !waiter || !wake) exit 1
+    if (target=="terminal" && (!input || !output)) exit 1
     if (subsystem==2 && (!seen["user32.dll"] || !seen["gdi32.dll"] || !text)) exit 1
     print "PE32 x86, subsystem " subsystem ", NT 4.0 header, " imports " imports, Win32 threads/events/TLS: OK"
 }' "$here/imports.txt" -

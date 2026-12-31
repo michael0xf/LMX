@@ -36,15 +36,8 @@ static void nt_clear(NtPane *p)
     *p = (NtPane){0};
 }
 
-static int nt_error(const WCHAR *operation, DWORD code)
-{
-    WCHAR message[384] = L"";
-    if (!FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
-                        NULL, code, 0, message, 384, NULL))
-        wsprintfW(message, L"Win32 %lu", code);
-    MessageBoxW(nt.hwnd, message, operation, MB_ICONEXCLAMATION | MB_OK);
-    return -1;
-}
+static int nt_error(const WCHAR *, DWORD);
+static int nt_confirm(int, const WCHAR *, const WCHAR *);
 
 static int nt_add(NtPane *p, const WCHAR *name, DWORD attrs, DWORD size, DWORD high)
 {
@@ -190,27 +183,10 @@ static int panel_action(int key, int side, int index)
     if (key == 19) { nt_view(from); return 0; }
     if ((key != 20 && key != 21) || !*dst->path || (entry->attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return 0;
     if (!nt_join(to, dst->path, entry->name)) { nt_error(L"Path", ERROR_FILENAME_EXCED_RANGE); return 0; }
-    WCHAR prompt[2 * MAX_PATH + 16];
-    const WCHAR *title = key == 20 ? L"Copy file?" : L"Move file?";
-    wsprintfW(prompt, L"%s\n\n%s", from, to);
-    if (MessageBoxW(nt.hwnd, prompt, title, MB_ICONQUESTION | MB_YESNO | MB_DEFBUTTON2) != IDYES) return 0;
+    if (!nt_confirm(key, from, to)) return 0;
     if (key == 20 ? CopyFileW(from, to, TRUE) : MoveFileW(from, to)) return 1;
-    nt_error(title, GetLastError());
+    nt_error(key == 20 ? L"Copy" : L"Move", GetLastError());
     return 0;
-}
-
-#define NT_BLUE RGB(1,1,128)
-#define NT_CYAN RGB(0,170,170)
-#define NT_BRIGHT RGB(85,255,255)
-#define NT_WHITE RGB(255,255,255)
-#define NT_BLACK RGB(0,0,0)
-
-static void nt_cell(HDC dc, int x, int y, int w, COLORREF fg, COLORREF bg, const WCHAR *s)
-{
-    RECT r = {x, y, x + w, y + nt.row};
-    SetTextColor(dc, fg);
-    SetBkColor(dc, bg);
-    ExtTextOutW(dc, x + 3, y, ETO_OPAQUE | ETO_CLIPPED, &r, s, (UINT)wcslen(s), NULL);
 }
 
 static const WCHAR *nt_next_line(const WCHAR *s)
@@ -242,68 +218,6 @@ static int nt_buttons(int *buttons)
     return n;
 }
 
-static void nt_paint(HDC dc)
-{
-    HFONT saved = SelectObject(dc, nt.font);
-    RECT area = {0, 0, nt.width, nt.height};
-    HBRUSH fill = CreateSolidBrush(NT_BLUE);
-    FillRect(dc, &area, fill);
-    DeleteObject(fill);
-    int rows = panel_rows();
-    if (nt.viewer) {
-        const WCHAR *s = nt.viewer + nt.first;
-        nt_cell(dc, 0, 0, nt.width, NT_BLACK, NT_CYAN, L"F3  UTF-8  (first 64 KiB)    PgUp  PgDn    Esc");
-        SetTextColor(dc, NT_WHITE);
-        SetBkColor(dc, NT_BLUE);
-        for (int i = 1; i <= rows + 2 && *s; i++) {
-            const WCHAR *end = nt_next_line(s);
-            int len = (int)(end - s);
-            while (len && (s[len-1] == L'\r' || s[len-1] == L'\n')) len--;
-            if (len) TextOutW(dc, 4, i*nt.row, s, len > 2048 ? 2048 : len);
-            s = end;
-        }
-    } else {
-        HBRUSH rule = CreateSolidBrush(NT_BRIGHT);
-        for (int side = 0; side < 2; side++) {
-            NtPane *p = &nt.pane[side];
-            int half = nt.width / 2, x = side * half;
-            nt_cell(dc, x, 0, half, side == nt.active ? NT_BLACK : NT_BRIGHT,
-                    side == nt.active ? NT_CYAN : NT_BLUE, *p->path ? p->path : L"Drives");
-            for (int i = 0; i < rows * 2 && p->top + i < p->count; i++) {
-                const NtEntry *e = &p->entry[p->top + i];
-                int active = (side == nt.active && p->focus == p->top + i);
-                COLORREF fg = (e->attrs & FILE_ATTRIBUTE_DIRECTORY) ? NT_WHITE : NT_BRIGHT;
-                nt_cell(dc, x + (i / rows) * (half / 2), (1 + i % rows) * nt.row, half / 2,
-                        active ? NT_BLACK : fg, active ? NT_CYAN : NT_BLUE, e->name);
-            }
-            if (p->focus >= 0 && p->focus < p->count) {
-                const NtEntry *e = &p->entry[p->focus];
-                WCHAR text[MAX_PATH + 40];
-                if (e->attrs & FILE_ATTRIBUTE_DIRECTORY) wsprintfW(text, L"<DIR> %s", e->name);
-                else if (e->high) wsprintfW(text, L">4 GiB  %s", e->name);
-                else wsprintfW(text, L"%lu B  %s", e->size, e->name);
-                nt_cell(dc, x, (rows+1)*nt.row, half, NT_BRIGHT, NT_BLUE, text);
-            }
-            for (int col = 0; col < 2; col++) {
-                int line = x + col * (half/2);
-                RECT r = {line, col ? nt.row : 0, line + (col ? 1 : 2), (rows + 1) * nt.row};
-                FillRect(dc, &r, rule);
-            }
-        }
-        DeleteObject(rule);
-        static const WCHAR *labels[] = {
-            [9] = L"Tab", [17] = L"F2 Drives", [19] = L"F3 View", [20] = L"F5 Copy",
-            [21] = L"F6 Move", [12] = L"Ctrl+R Refresh", [18] = L"F\u03b1 Exit"
-        };
-        int buttons[7], total = nt_buttons(buttons);
-        for (int i = 0; i < total; i++) {
-            int a = i * nt.width / total, b = (i+1) * nt.width / total;
-            nt_cell(dc, a, (rows+2)*nt.row, b-a-1, NT_BLACK, NT_CYAN, labels[buttons[i]]);
-        }
-    }
-    SelectObject(dc, saved);
-}
-
 static void nt_queue(int key, int side, int index)
 {
     if (nt.viewer && key != 18) {
@@ -332,149 +246,64 @@ static void nt_queue(int key, int side, int index)
     nt.hit = index;
 }
 
-static LRESULT CALLBACK nt_proc(HWND h, UINT msg, WPARAM w, LPARAM l)
-{
-    switch (msg) {
-    case WM_CLOSE: nt_queue(18, -1, -1); return 0;
-    case WM_ERASEBKGND: return 1;
-    case WM_PAINT: {
-        PAINTSTRUCT ps;
-        HDC dc = BeginPaint(h, &ps);
-        nt_paint(dc);
-        EndPaint(h, &ps);
-        return 0;
-    }
-    case WM_SIZE:
-        nt.width = LOWORD(l);
-        nt.height = HIWORD(l);
-        nt_queue(0,-1,-1);
-        return 0;
-    case WM_GETMINMAXINFO:
-        ((MINMAXINFO *)l)->ptMinTrackSize.x = 400;
-        ((MINMAXINFO *)l)->ptMinTrackSize.y = 200;
-        return 0;
-    case WM_MOUSEWHEEL:
-        nt_queue((short)HIWORD(w) > 0 ? 7 : 8, -1, -1);
-        return 0;
-    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: {
-        int x = LOWORD(l), y = HIWORD(l)/nt.row, rows = panel_rows();
-        if (nt.viewer || nt.width < 4 || x >= nt.width) return 0;
-        if (y == rows+2) {
-            int buttons[7], total = nt_buttons(buttons);
-            for (int i = 0; i < total; i++) {
-                if (x >= i*nt.width/total && x < (i+1)*nt.width/total-1) {
-                    nt_queue(buttons[i], -1, -1);
-                    break;
-                }
-            }
-        } else {
-            int side = x >= nt.width/2;
-            int col = x - side*(nt.width/2) >= nt.width/4;
-            int index = (y > 0 && y <= rows) ? nt.pane[side].top + col*rows + y-1 : -1;
-            nt_queue(msg == WM_LBUTTONDBLCLK ? 16 : 15, side, index);
-        }
-        return 0;
-    }
-    case WM_SYSKEYDOWN:
-        if (w == VK_F10) { nt_queue(18,-1,-1); return 0; }
-        if (w == VK_F1 || w == VK_F2) { nt_queue(17, w == VK_F2, -1); return 0; }
-        break;
-    case WM_KEYDOWN: {
-        int key = 0;
-        switch (w) {
-        case VK_UP: key=1; break;
-        case VK_DOWN: key=2; break;
-        case VK_PRIOR: key=3; break;
-        case VK_NEXT: key=4; break;
-        case VK_HOME: key=5; break;
-        case VK_END: key=6; break;
-        case VK_TAB: key=9; break;
-        case VK_RETURN: key=10; break;
-        case VK_BACK: key=11; break;
-        case 'R': if (GetKeyState(VK_CONTROL)<0) key=12; break;
-        case VK_LEFT: key=13; break;
-        case VK_RIGHT: key=14; break;
-        case VK_ESCAPE: key=nt.viewer?11:18; break;
-        case VK_F10: key=18; break;
-        case VK_F2: key=17; break;
-        case VK_F3: key=19; break;
-        case VK_F5: key=20; break;
-        case VK_F6: key=21; break;
-        }
-        if (key >= 19 && key <= 21) {
-            int buttons[7], n = nt_buttons(buttons), available = 0;
-            for (int i = 0; i < n; i++) if (buttons[i] == key) available = 1;
-            if (!available) key = 0;
-        }
-        if (key) nt_queue(key,-1,-1);
-        return 0;
-    }
-    }
-    return DefWindowProcW(h,msg,w,l);
-}
-
-static int panel_open(void)
-{
-    WNDCLASSW wc = {0};
-    wc.style = CS_DBLCLKS;
-    wc.lpfnWndProc = nt_proc;
-    wc.hInstance = GetModuleHandleW(NULL);
-    wc.hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512));
-    wc.lpszClassName = L"LmxCommanderNT";
-    if (!RegisterClassW(&wc)) return 0;
-    nt.row = 16;
-    nt.font = CreateFontW(-nt.row,0,0,0,FW_NORMAL,0,0,0,DEFAULT_CHARSET,
-                          OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,NONANTIALIASED_QUALITY,
-                          FIXED_PITCH | FF_MODERN,L"");
-    if (!nt.font) return 0;
-    HDC dc = GetDC(NULL);
-    HFONT old = SelectObject(dc, nt.font);
-    TEXTMETRICW tm;
-    if (GetTextMetricsW(dc, &tm) && tm.tmHeight > 0) nt.row = tm.tmHeight;
-    SelectObject(dc, old);
-    ReleaseDC(NULL, dc);
-    DWORD size = GetModuleFileNameW(NULL, nt.pane[0].path, MAX_PATH);
-    if (!size || size >= MAX_PATH) { DeleteObject(nt.font); return 0; }
-    WCHAR *slash = wcsrchr(nt.pane[0].path, L'\\');
-    if (!slash) { DeleteObject(nt.font); return 0; }
-    if (slash == nt.pane[0].path + 2 && nt.pane[0].path[1] == L':') slash++;
-    *slash = 0;
-    nt.hwnd = CreateWindowExW(0,wc.lpszClassName,L"LMX Commander  /  NT x86",WS_OVERLAPPEDWINDOW,
-        CW_USEDEFAULT,CW_USEDEFAULT,GetSystemMetrics(SM_CXSCREEN)*9/10,GetSystemMetrics(SM_CYSCREEN)*9/10,
-        NULL,NULL,wc.hInstance,NULL);
-    if (!nt.hwnd) { DeleteObject(nt.font); return 0; }
-    ShowWindow(nt.hwnd,SW_SHOW);
-    return 1;
-}
-
 static void panel_begin(int active) { nt.active = active; }
 static void panel_draw(int side, int top, int focus)
 {
     nt.pane[side].top = top;
     nt.pane[side].focus = focus;
 }
-static void panel_end(void)
+
+static int nt_start_path(void)
 {
-    InvalidateRect(nt.hwnd, NULL, FALSE);
-    UpdateWindow(nt.hwnd);
+    DWORD size = GetModuleFileNameW(NULL, nt.pane[0].path, MAX_PATH);
+    if (!size || size >= MAX_PATH) return 0;
+    WCHAR *slash = wcsrchr(nt.pane[0].path, L'\\');
+    if (!slash) return 0;
+    if (slash == nt.pane[0].path + 2 && nt.pane[0].path[1] == L':') slash++;
+    *slash = 0;
+    return 1;
 }
-static int panel_event(int *side, int *index)
+
+static int nt_key(int w, int ctrl)
 {
-    MSG msg;
-    while (!nt.pending) {
-        if (GetMessageW(&msg,NULL,0,0) <= 0) return 18;
-        TranslateMessage(&msg);
-        DispatchMessageW(&msg);
+    int key = 0;
+    switch (w) {
+    case VK_UP: key=1; break;
+    case VK_DOWN: key=2; break;
+    case VK_PRIOR: key=3; break;
+    case VK_NEXT: key=4; break;
+    case VK_HOME: key=5; break;
+    case VK_END: key=6; break;
+    case VK_TAB: key=9; break;
+    case VK_RETURN: key=10; break;
+    case VK_BACK: key=11; break;
+    case 'R': if (ctrl) key=12; break;
+    case VK_LEFT: key=13; break;
+    case VK_RIGHT: key=14; break;
+    case VK_ESCAPE: key=nt.viewer?11:18; break;
+    case VK_F10: key=18; break;
+    case VK_F2: key=17; break;
+    case VK_F3: key=19; break;
+    case VK_F5: key=20; break;
+    case VK_F6: key=21; break;
     }
-    nt.pending = 0;
-    *side = nt.side;
-    *index = nt.hit;
-    return nt.key;
+    if (key >= 19 && key <= 21) {
+        int buttons[7], n = nt_buttons(buttons), available = 0;
+        for (int i = 0; i < n; i++) if (buttons[i] == key) available = 1;
+        if (!available) key = 0;
+    }
+    return key;
 }
+
+#ifdef LMX_NT_TERMINAL
+#include "terminal.h"
+#else
+#include "gdi.h"
+#endif
+
 static void panel_close(void)
 {
-    DestroyWindow(nt.hwnd);
-    DeleteObject(nt.font);
+    nt_close_device();
     free(nt.viewer);
     nt_clear(&nt.pane[0]);
     nt_clear(&nt.pane[1]);

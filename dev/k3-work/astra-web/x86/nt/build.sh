@@ -13,8 +13,11 @@ trap 'exit 1' INT TERM HUP
 python3 "$here/adapt.py" "$1" "$dir/lmx.c"
 cc=${CC:-i686-w64-mingw32-gcc}
 if grep -Fq '#include <panel_device.h>' "$dir/lmx.c"; then
-    set -- -mwindows -luser32 -lgdi32
-    kind=gui
+    case ${NT_FRONTEND:-gui} in
+        gui) set -- -mwindows -luser32 -lgdi32; kind=gui ;;
+        terminal) set -- -mconsole -DLMX_NT_TERMINAL; kind=terminal ;;
+        *) echo 'Expected gui or terminal' >&2; exit 2 ;;
+    esac
 else
     set -- -mconsole
     kind=console

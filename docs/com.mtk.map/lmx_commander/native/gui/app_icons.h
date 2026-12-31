@@ -219,7 +219,7 @@ void nc_app_png(const char *data,size_t size) {
 void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder,unsigned revision) {
     if (!path || !*path || photo.worker) return;
     int kind=folder?NC_FOLDER_ICON:NC_FILE_ICON;
-    if (!folder && (nc_is_image(path) || nc_file_symbol(path))) {
+    if (!folder && nc_is_image(path)) {
         nc_icon_slot_rev(f,y,x,width,kind,path,revision);
         return;
     }

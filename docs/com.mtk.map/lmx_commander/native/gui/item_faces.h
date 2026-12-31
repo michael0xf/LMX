@@ -56,6 +56,10 @@ int nc_metadata_piece(char *out,const char *s,int width,int offset) {
     const NcSmallFace *face=nc_detail_face();
     if (face->cw<1) return 0;
     int left=(width-offset)*ui.cw/face->cw;
+    /* Thousands separators and the byte unit belong to one number.
+       NcFileCard separates that value from the timestamp with two spaces. */
+    const char *stamp=strstr(s,"  ");
+    if (offset && stamp && stamp-s>left && stamp-s<=width*ui.cw/face->cw) return 0;
     const char *end=s,*space=NULL;
     while (*end) {
         const char *next=end;

@@ -414,7 +414,7 @@ NcFileList:
                 NcConsole.line\put(y (x + at) 1 role prefix)
             label\flow(p index (x + inset) y role)
             if: c.nc_app_graphics
-                icon\draw(p name path folder x y catalogue)
+                icon\draw(p name path folder (x + inset - 3) y catalogue)
     footer:
         p :@NcWindow.Page
         catalogue :@@

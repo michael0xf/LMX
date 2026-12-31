@@ -173,6 +173,7 @@ done
 CFLAGS="$CFLAGS -I$lib/db"
 if [ "$with_db" = 1 ]; then CFLAGS="$CFLAGS -DLMX_NAV_SERVERS"; fi
 LMX_CSOURCES=
+if [ "$target" = mac ]; then LMX_CSOURCES="$here/mac/strchrnul.c"; fi
 sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
 packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
 # The navigator calls SQLite from C even if no interpreted db.sqlite

@@ -134,6 +134,9 @@ jobs:
           unzip -q "LMX-$LMX_VERSION-macos-$MAC_ARCH.zip" -d "$RUNNER_TEMP/commander"
           cd "$RUNNER_TEMP/commander"
           test -x ./lmx
+          # Keep the terminal build usable without a system strchrnul.
+          nm -u -j "./LMX Commander.app/Contents/Resources/terminal/lmx" > "$RUNNER_TEMP/terminal-imports"
+          if grep -Fxq _strchrnul "$RUNNER_TEMP/terminal-imports"; then exit 1; fi
           test -x "./LMX Commander.app/Contents/MacOS/LMX Commander"
           test -x "./LMX Commander.app/Contents/Resources/window/lmx"
           ./lmx check

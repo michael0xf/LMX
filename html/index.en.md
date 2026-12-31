@@ -28,9 +28,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
 8. [LMX Math](read.html?doc=math&lang=en) — change parameters and watch the plot update. Set the angle between successive seeds in the [sunflower model](read.html?doc=math&lang=en#sunflower) to 135° and the spirals turn into eight rays. [Ideas for your own programs](read.html?doc=math&lang=en#experiments) range from plotting a signal’s spectrum to tracing a satellite’s orbit.
 9. [LMX IDE](read.html?doc=ide&lang=en) — check the source, [run a draft](read.html?doc=ide&lang=en#values) and return to the snapshot you ran.
 10. [Agent chat](read.html?doc=chat&lang=en). Ask the agent to compare two panes, locate a file and [propose a copy](read.html?doc=chat&lang=en#proposals). You confirm the operation.
-11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
-12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. <a id="downloads"></a>**Download LMX · full builds** · [Verify downloads](verify-downloads.en.md#commander)
+11. <a id="downloads"></a>**Download LMX · full builds** · [Verify downloads](verify-downloads.en.md#commander)
     - [233-r17 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-linux-x86_64.zip)
     - [233-r17 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-x86_64.zip)
     - [233-r17 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-windows-x64.zip)
@@ -51,12 +49,14 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - Windows NT 4.0 x86 · terminal — Win32 Console panels tested on SP6a · i686
     - MIR · c2m · Linux x86-64 · terminal — kernel runs, no Commander yet
     - WASM · WASI · Node.js · terminal — kernel runs, no Commander yet
-14. <a id="compact"></a>[Download LMX Compact and Embedded](read.html?doc=language&lang=en#compact)
-15. **Commander features**
+12. <a id="compact"></a>[Download LMX Compact and Embedded](read.html?doc=language&lang=en#compact)
+13. **Commander features**
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Klava](read.html?doc=keyboard&lang=en)
     - [Calculator](read.html?doc=calculator&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en) · [LMX Tools](read.html?doc=tools&lang=en#applications)
     - [Tables](read.html?doc=tools&lang=en#tables) · [QR code](read.html?doc=tools&lang=en#qr) · [Batch rename](read.html?doc=tools&lang=en#rename) · [Assemble PDF](read.html?doc=tools&lang=en#pdf) · [Audio editor](read.html?doc=tools&lang=en#audio) · [GPS tracks](read.html?doc=tools&lang=en#gps)
     - [Duplicates](read.html?doc=tools&lang=en#duplicates) · [Markdown](read.html?doc=tools&lang=en#markdown) · [JSON navigator](read.html?doc=tools&lang=en#json) · [Batch photos](read.html?doc=tools&lang=en#photos) · [GIF in Paint](read.html?doc=tools&lang=en#gif)
+14. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+15. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 16. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

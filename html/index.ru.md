@@ -28,9 +28,7 @@
 8. [LMX Math](read.html?doc=math&lang=ru) — меняйте параметры на ходу и сразу наблюдайте результат на графике. Задайте в [модели подсолнуха](read.html?doc=math&lang=ru#sunflower) угол поворота 135° — спирали превратятся в восемь лучей. [Идеи для своих программ](read.html?doc=math&lang=ru#experiments) — от спектра сигнала до орбиты спутника.
 9. [LMX IDE](read.html?doc=ide&lang=ru) — проверьте исходник, [запустите черновик](read.html?doc=ide&lang=ru#values) и вернитесь к сохранённому снимку программы.
 10. [Чат с агентом](read.html?doc=chat&lang=ru). Поручите ИИ сверить содержимое двух панелей, найти нужный файл и [предложить его скопировать](read.html?doc=chat&lang=ru#proposals). Подтверждаете операцию вы.
-11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
-12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-13. <a id="downloads"></a>**Скачать LMX · полные сборки** · [Как проверить архив](verify-downloads.ru.md#commander)
+11. <a id="downloads"></a>**Скачать LMX · полные сборки** · [Как проверить архив](verify-downloads.ru.md#commander)
     - [233-r17 · Linux x86-64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-linux-x86_64.zip)
     - [233-r17 · Linux x86-64 · терминал](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r17-linux-x86_64.zip)
     - [233-r17 · Windows x64 · графика](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r17-windows-x64.zip)
@@ -51,12 +49,14 @@
     - Windows NT 4.0 x86 · терминал — панели Win32 Console проверены в SP6a · i686
     - MIR · c2m · Linux x86-64 · терминал — работает ядро, Commander пока нет
     - WASM · WASI · Node.js · терминал — работает ядро, Commander пока нет
-14. <a id="compact"></a>[Скачать LMX Compact и Embedded](read.html?doc=language&lang=ru#compact)
-15. **Возможности Commander**
+12. <a id="compact"></a>[Скачать LMX Compact и Embedded](read.html?doc=language&lang=ru#compact)
+13. **Возможности Commander**
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)
     - [ИИ-чат](read.html?doc=chat&lang=ru) · [Локальный API](read.html?doc=agents&lang=ru) · [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) · [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru)
     - [Калькулятор](read.html?doc=calculator&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru) · [LMX Tools](read.html?doc=tools&lang=ru#applications)
     - [Таблицы](read.html?doc=tools&lang=ru#tables) · [QR-код](read.html?doc=tools&lang=ru#qr) · [Переименование](read.html?doc=tools&lang=ru#rename) · [Собрать PDF](read.html?doc=tools&lang=ru#pdf) · [Редактор звука](read.html?doc=tools&lang=ru#audio) · [GPS-треки](read.html?doc=tools&lang=ru#gps)
     - [Дубликаты](read.html?doc=tools&lang=ru#duplicates) · [Markdown](read.html?doc=tools&lang=ru#markdown) · [Навигатор JSON](read.html?doc=tools&lang=ru#json) · [Обработка фото](read.html?doc=tools&lang=ru#photos) · [GIF в Paint](read.html?doc=tools&lang=ru#gif)
+14. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
+15. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
 16. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

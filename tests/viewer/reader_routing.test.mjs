@@ -117,7 +117,11 @@ test("both editions render a stable project list and the language page links bac
     // The full builds and Commander features each have their own nested list.
     const sections = index.split('id="md-project-documents"')[1].split("</ol>")[0]
       .replace(/<ul>[\s\S]*?<\/ul>/g, "");
-    assert.equal(sections.match(/<li>/g).length, 16);
+    const items = sections.match(/<li>[\s\S]*?<\/li>/g);
+    assert.equal(items.length, 16);
+    assert.deepEqual(links(items.slice(-3).join("")).map(route), [
+      `html/reading/index.${lang}.md`, "html/textbook/textbook.ru.md", "michael0xf.html"
+    ]);
     assert.ok(sections.includes('<li><span id="md-downloads">'));
     const compactLink = `<span id="md-compact"></span><a href="read.html?doc=language&amp;lang=${lang}#compact">`;
     assert.ok(sections.includes(compactLink));

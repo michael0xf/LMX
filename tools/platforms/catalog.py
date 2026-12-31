@@ -155,10 +155,14 @@ def render(path, text):
     ru = lang=='ru'
     if path.name.startswith('index.'):
         title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
-        full = [f'13. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
+        block = re.search(r'^(\d+)\. <a id="downloads"></a>.*\n(?:    - .*\n)*'
+                          r'\d+\. <a id="compact"></a>.*$', text, re.M)
+        check(block, f'Missing download list in {path}')
+        number = int(block[1])
+        full = [f'{number}. <a id="downloads"></a>{title}(verify-downloads.{lang}.md#commander)'] + ['    - '+s for s in rows(lang,False)]
         link = 'Скачать LMX Compact и Embedded' if ru else 'Download LMX Compact and Embedded'
-        full.append(f'14. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
-        return section(text, '13. <a id="downloads">', '15. **', full)
+        full.append(f'{number + 1}. <a id="compact"></a>[{link}](read.html?doc=language&lang={lang}#compact)')
+        return text[:block.start()] + '\n'.join(full) + text[block.end():]
     info = '[19 языков и результаты проверок](#embedded)' if ru else '[19 languages and test results](#embedded)'
     heading = ('**Компактные сборки**' if ru else '**Compact builds**')
     intro = ('В Embedded уже есть Compact и исходники адаптеров. В Linux x86-64, Windows x64 и macOS один загрузчик устанавливает и графику, и терминал. У FreeDOS два отдельных загрузчика.'

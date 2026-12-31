@@ -52,6 +52,9 @@ def verify(folder, dos):
                                  "bindings/files.txt", "fortran/lmx.f90", "pascal/lmx.pas"})
         check(required <= set(kit), compact)
         rebuild = "REBUILD.BAT" if dos else "REBUILD.CMD"
+        for command in ("GET", "PYTEST", "GCCENV"):
+            script = command + (".BAT" if dos else ".CMD")
+            check(app[script] == kit[script], script)
         check(rebuild in app and b"TOOL\\LMX SRC\\recipe.lm2" in app[rebuild], rebuild)
         check("TOOL/toolio.h" in app if dos else "TOOL/adapt.c" in app, full)
         for filename in app:

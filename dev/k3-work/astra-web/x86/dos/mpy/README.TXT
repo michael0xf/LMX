@@ -3,7 +3,9 @@ LMX ABI 1 for embedded MicroPython on FreeDOS
 This example embeds MicroPython v1.24.1 in a DJGPP program, linked to
 the adjacent LIBLMX.A. It provides a limited Python dialect and an LMX
 data adapter. It does not require a system Python on the DOS machine.
-Use a private copy of the upstream MIT-licensed sources on Linux.
+In the LMX directory use GET PYTHON and PYTEST to install and run
+the prebuilt interpreter and adapter. To build your own version on
+Linux, use a private copy of the upstream MIT-licensed sources.
 
 https://github.com/micropython/micropython/archive/refs/tags/v1.24.1.tar.gz
 SHA-256 a291173de1d680786a66dd2381805b6d134defaecea670a560dc7e7d8de540ad

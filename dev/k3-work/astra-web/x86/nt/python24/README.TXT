@@ -1,9 +1,10 @@
 LMX ABI 1 for 32-bit CPython 2.4 on Windows NT 4.0
 
 This is a data adapter for a legacy, isolated machine. Use the regular
-lmx/ package with supported Python 3 installations instead. No interpreter
-is redistributed. The tested installer from the Python Software Foundation
-is https://www.python.org/ftp/python/2.4.4/python-2.4.4.msi
+lmx/ package with supported Python 3 installations instead. The LMX archive
+does not contain Python. In the LMX directory run GET PYTHON and PYTEST
+to install and check the signed NT package with its prebuilt adapter.
+The separate upstream installer used for the original build is https://www.python.org/ftp/python/2.4.4/python-2.4.4.msi
 SHA-256 93efed0587db9d9930199e02a458612de7240ea78423462fcdba84f262e12699
 
 On a Linux build host with msitools and i686-w64-mingw32-gcc, extract

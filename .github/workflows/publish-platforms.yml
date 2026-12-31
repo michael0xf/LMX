@@ -1,9 +1,14 @@
 name: Publish verified platform packages
 on:
   workflow_dispatch:
+    inputs:
+      request:
+        type: choice
+        options: [kit-publication, platform-publication]
+        default: kit-publication
   push:
     branches: [main]
-    paths: ['.github/platform-publication.json']
+    paths: ['.github/kit-publication.json', '.github/platform-publication.json']
 permissions:
   actions: read
   contents: write
@@ -22,13 +27,26 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/platform-publication.json
+            /.github/kit-publication.json
             /tools/verify_platform_run.py
       - name: Check successful main builds, approved SHA-256 and archive integrity
         env:
+          INPUT: ${{ inputs.request }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          request=.github/platform-publication.json
+          if [[ $GITHUB_EVENT_NAME == push ]]; then
+            request=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename' |
+              grep -Ex '\.github/(kit|platform)-publication\.json')
+          else
+            request=.github/$INPUT.json
+          fi
+          case "$request" in
+            .github/kit-publication.json)
+              jq -e 'keys|all(test("-(freedos|windows-nt4)-x86[.]zip$") | not)' "$request" ;;
+            .github/platform-publication.json) ;;
+            *) exit 2 ;;
+          esac
           jq -e 'type=="object" and length>0' "$request"
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" > release.json
           mkdir packages

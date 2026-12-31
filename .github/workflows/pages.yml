@@ -11,10 +11,12 @@ on:
     paths:
       - '**'
       - '!.github/terminal-inputs.json'
+      - '!.github/kit-inputs.json'
       - '!.github/android-publication.json'
       - '!.github/android-full-publication.json'
       - '!.github/commander-publication.json'
       - '!.github/platform-publication.json'
+      - '!.github/kit-publication.json'
       - '!.github/workflows/*.yml'
       - '.github/workflows/pages.yml'
       - '.github/workflows/module-catalogue.yml'

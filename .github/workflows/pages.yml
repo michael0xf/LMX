@@ -12,6 +12,8 @@ on:
       - '**'
       - '!.github/terminal-inputs.json'
       - '!.github/android-publication.json'
+      - '!.github/android-full-publication.json'
+      - '!.github/commander-publication.json'
       - '!.github/platform-publication.json'
       - '!.github/workflows/*.yml'
       - '.github/workflows/pages.yml'

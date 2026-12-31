@@ -62,10 +62,14 @@ if [ "$mode" = create ]; then
         'if errorlevel 1 goto failed' 'if not exist SMOKE.EXE goto kernelonly' \
         'SMOKE.EXE >>RESULT.TXT 2>&1' 'if errorlevel 1 goto failed' 'goto terminal' \
         ':kernelonly' 'echo SMOKE SKIPPED>>RESULT.TXT' ':terminal' \
-        'if not exist \TERM\CHECK.EXE goto passed' 'cd \TERM' 'CHECK.EXE' \
-        'if errorlevel 1 goto termfail' 'cd \TEST' 'echo TERMINAL PASS>>RESULT.TXT' \
+        'if exist \TERM\CHECK.EXE goto checkterm' 'echo TERMINAL SKIPPED>>RESULT.TXT' \
+        'goto passed' ':checkterm' 'cd \TERM' 'CHECK.EXE' \
+        'if errorlevel 1 goto termfail' 'cd \TEST' \
+        'echo Terminal UTF-8 readback: PASS>>RESULT.TXT' 'echo TERMINAL PASS>>RESULT.TXT' \
         ':passed' 'echo PASS>>RESULT.TXT' 'type RESULT.TXT' \
-        'cd ..\GUI' 'LMX.EXE' 'goto done' ':termfail' 'cd \TEST' 'echo TERMINAL FAIL>>RESULT.TXT' ':failed' 'echo FAIL>>RESULT.TXT' \
+        'cd ..\GUI' 'LMX.EXE' 'goto done' ':termfail' 'cd \TEST' \
+        'echo TERMINAL FAIL - check Lucida Console font and SRC\VIEW.TXT>>RESULT.TXT' \
+        ':failed' 'echo FAIL>>RESULT.TXT' \
         'type RESULT.TXT' ':done' > run.cmd
     mcopy -i "$disk" run.cmd ::RUN.CMD
     rm mtools.conf run.cmd

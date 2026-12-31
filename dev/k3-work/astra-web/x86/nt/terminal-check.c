@@ -37,6 +37,18 @@ static int exercise(void)
         fprintf(stderr,"read screen %d x %d, n=%lu, err=%lu",nt.width,nt.height,n,GetLastError());
         return 0;
     }
+    /* Exercise the real F3 text path and read back the console cells. */
+    if (nt_read_view(L"..\\SRC\\VIEW.TXT") || !nt.viewer) return 0;
+    panel_end();
+    pos.X = term.area.Left + 11; /* "LMX UTF-8: " */
+    pos.Y = term.area.Top + 1;
+    if (!ReadConsoleOutputCharacterW(term.screen,buf,6,pos,&n) || n!=6 ||
+        memcmp(buf,L"\u041f\u0440\u0438\u0432\u0435\u0442",sizeof(buf))) {
+        fputs("Cyrillic console output failed. Select Lucida Console and retry.\n",stderr);
+        return 0;
+    }
+    nt_queue(11,-1,-1);
+    panel_end();
     return event(VK_TAB,0,9,-1) && event(VK_RIGHT,0,14,-1) &&
            event(VK_F2,LEFT_ALT_PRESSED,17,1) && event('R',LEFT_CTRL_PRESSED,12,-1) &&
            event(VK_F10,0,18,-1);

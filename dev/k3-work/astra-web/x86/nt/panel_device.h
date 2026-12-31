@@ -116,11 +116,11 @@ static int panel_rows(void)
     return rows < 1 ? 1 : rows;
 }
 
-static void nt_view(const WCHAR *file)
+static DWORD nt_read_view(const WCHAR *file)
 {
     HANDLE h = CreateFileW(file, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
                            OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (h == INVALID_HANDLE_VALUE) { nt_error(L"View", GetLastError()); return; }
+    if (h == INVALID_HANDLE_VALUE) return GetLastError();
     enum { limit = 65536 };
     char *buf = malloc(limit + 1);
     DWORD got = 0;
@@ -143,7 +143,13 @@ static void nt_view(const WCHAR *file)
         nt.first = 0;
     }
     free(buf);
-    if (err) nt_error(L"UTF-8", err);
+    return err;
+}
+
+static void nt_view(const WCHAR *file)
+{
+    DWORD err = nt_read_view(file);
+    if (err) nt_error(L"View", err);
 }
 
 static int panel_list(int side, int index)

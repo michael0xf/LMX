@@ -120,7 +120,9 @@ def check(path):
             if item.filename == library and pe:
                 public = archive.read(str(parent/"exports.txt")).decode().splitlines()
                 output = subprocess.check_output(["objdump", "-p", file], text=True, errors="replace")
-                exports = set(re.findall(r"\[\s*\d+\]\s+(lmx_\w+)\s*$", output, re.M))
+                # Binutils 2.44 also prints the base ordinal and a hexadecimal hint.
+                row = r"^\s*\[\s*\d+\]\s+(?:\+base\[\s*\d+\]\s+[0-9a-fA-F]+\s+)?(lmx_\w+)\s*$"
+                exports = set(re.findall(row, output, re.M))
                 if len(exports) != 34 or exports != set(public):
                     missing.append(f"{library} does not export the ABI 1 interface")
             for name in needs:

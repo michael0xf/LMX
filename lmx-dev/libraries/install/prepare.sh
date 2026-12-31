@@ -60,10 +60,28 @@ if [ "$site_only" = 1 ]; then
     mirror=-
 fi
 printf 'catalogue:\n    format: 1\n    serial: %s\n    date: "%s"\n' "$serial" "$day" >"$body"
-# Keep vendor URLs and hashes. tccbox wheels place the binaries under
-# .data/purelib before a Python wheel installer relocates them. No tool
-# is required for Embedded or Commander. Only the optional translator pulls GCC.
-awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; tool=0}
+# Preserve vendor metadata except for the pinned Clang packages below.
+# The Unix archives have one dangling llvm-ml64 symlink. Only this alias is
+# omitted by tools/platforms/clang/repack.sh. The Windows ZIP is unchanged.
+# tccbox wheels keep their binaries in .data/purelib until installed by pip.
+awk -v site="$site_only" -v url="https://github.com/michael0xf/LMX/releases/download/lmx-downloads" '
+    BEGIN {
+        bytes["darwin-arm64"]=112144447; hash["darwin-arm64"]="a3a2845465c13cbcff28848740742761c7282e69e4ea1d5010e144bd62a7f2c0"
+        bytes["darwin-x64"]=118194476; hash["darwin-x64"]="99aad7cfbc59417012c558e19eea8477f51b18f60d3c60eb58707607ce6b337b"
+        bytes["linux-arm64"]=228780235; hash["linux-arm64"]="8c00add3c36f506b0b75f53201de3d7d5dfda03657a08ffa298cb2ac5e92711f"
+        bytes["linux-x64"]=251382848; hash["linux-x64"]="be9b5ad08b00345b193ce5b6002eda6de333794dde0edc36e40d844ee2b15b4b"
+    }
+    /^    module:$/ {if (tool) printf "%s",row; row=""; tool=0; clang=""}
+    /^        path: "tools\/xpack-clang-21[.]1[.]8-1-(darwin|linux)-(arm64|x64)[.]tar[.]gz"$/ {
+        clang=$2
+        sub(/^.*-1-/,"",clang); sub(/[.]tar[.]gz"$/,"",clang)
+        if (!(clang in hash)) exit 2
+        asset="xpack-clang-21.1.8-1-" clang "-lmx1.tar.gz"
+        if (!sub(/bytes: [0-9]+\n$/, "bytes: " bytes[clang] "\n", row)) exit 2
+        $0="        path: \"tools/" asset "\""
+    }
+    clang && /^        primary:/ {$0="        primary: \"" url "/" asset "\""}
+    clang && /^        sha256:/ {$0="        sha256: \"" hash[clang] "\""}
     /^    module:$/ {wheel=0}
     /^        path: "tools\/tccbox-2025[.]10[.]27-.*[.]whl"$/ {wheel=1}
     wheel && /^        entry: "tccbox\/tcc_dist\// {

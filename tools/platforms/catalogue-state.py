@@ -44,6 +44,8 @@ for row in body.decode().split('    module:\n')[1:]:
     if (fields.get('path', '').startswith('tools/tccbox-2025.10.27-')
             and fields.get('entry', '').startswith('tccbox/tcc_dist/')):
         update_tools = True
+    if re.fullmatch(r'tools/xpack-clang-21\.1\.8-1-(darwin|linux)-(arm64|x64)\.tar\.gz', fields.get('path', '')):
+        update_tools = True
     if fields.get('kind') == 'app':
         real.add((fields['path'].removeprefix('apps/'), fields['sha256'], fields['platform'], fields['name']))
 print('changed=' + ('yes' if update_tools or expected != real else 'no'))

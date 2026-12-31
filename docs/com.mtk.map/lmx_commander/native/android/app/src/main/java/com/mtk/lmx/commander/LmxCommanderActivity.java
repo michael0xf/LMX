@@ -6,11 +6,17 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.AtomicFile;
 import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
@@ -21,6 +27,8 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import com.mtk.shell.AppPermissionsActivity;
 
@@ -41,6 +49,104 @@ public class LmxCommanderActivity extends SDLActivity {
     private static final int REQUEST_HOME_ROLE = 103;
     private static boolean startupPermissionsChecked;
     private boolean movingToHomeTask;
+    private volatile boolean foreground;
+    private volatile CountDownLatch exitFrame;
+
+    // SDL's item worker only needs the application context.
+    public int[] lmxItemIcon(byte[] key, int kind, int side) {
+        return ItemIcons.load(getApplicationContext(), key, kind, side);
+    }
+
+    public boolean lmxItemAction(byte[] value, int action) {
+        if (action == 0) return SystemOpen.open(this, value);
+        String pack = new String(value, java.nio.charset.StandardCharsets.UTF_8);
+        try {
+            if (getPackageManager().getLaunchIntentForPackage(pack) == null) return false;
+            if (action == 1) {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", pack, null)));
+            } else if (action == 2) {
+                startActivity(new Intent(this, AppPermissionsActivity.class)
+                        .putExtra(AppPermissionsActivity.EXTRA_PACKAGE_NAME, pack));
+            } else return false;
+            return true;
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            return false;
+        }
+    }
+
+    // Called once, on the native SDL thread, after unsaved-work guards.
+    // Wait only for the first draw. A paused Activity must never need a
+    // frame from its own event loop in order to finish native shutdown.
+    public boolean lmxShowExit(int[] colors) {
+        if (!foreground || Looper.myLooper() == Looper.getMainLooper()) return false;
+        CountDownLatch frame = new CountDownLatch(1);
+        exitFrame = frame;
+        try {
+            if (!foreground) return false;
+            runOnUiThread(() -> {
+                if (!foreground || isFinishing() || isDestroyed() || exitFrame != frame) {
+                    frame.countDown();
+                    return;
+                }
+                int fill = ViewGroup.LayoutParams.MATCH_PARENT;
+                addContentView(new ExitOverlay(colors, frame), new ViewGroup.LayoutParams(fill, fill));
+            });
+            // Bound the wait if a surface disappears between posting and drawing.
+            return frame.await(250, TimeUnit.MILLISECONDS) && foreground;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return false;
+        } finally {
+            exitFrame = null;
+        }
+    }
+
+    private final class ExitOverlay extends View {
+        private static final String LABEL = "Завершение работы…";
+        private final Paint ink = new Paint();
+        private final int[] colors;
+        private final CountDownLatch frame;
+        private long start = -1;
+
+        ExitOverlay(int[] colors, CountDownLatch frame) {
+            super(LmxCommanderActivity.this);
+            this.colors = colors;
+            this.frame = frame;
+            setClickable(true);
+            setContentDescription(LABEL);
+            ink.setTextAlign(Paint.Align.CENTER);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            long now = SystemClock.uptimeMillis();
+            boolean first = start < 0;
+            if (first) start = now;
+            int phase = (int)(((now - start) / 75) % 8);
+            float unit = Math.min(getResources().getDisplayMetrics().density,
+                    Math.min(getWidth() / 240f, getHeight() / 132f));
+            float cx = getWidth() / 2f, cy = getHeight() / 2f;
+            canvas.drawColor(0x88000c27);
+            ink.setColor(0xff001764);
+            canvas.drawRect(cx - 116*unit, cy - 60*unit, cx + 116*unit, cy + 60*unit, ink);
+            for (int i = 0; i < 8; ++i) {
+                int age = (phase + 8 - i) % 8;
+                double angle = i * Math.PI / 4;
+                ink.setColor(colors[age]);
+                canvas.drawCircle(cx + 23*unit*(float)Math.sin(angle),
+                        cy - 14*unit - 23*unit*(float)Math.cos(angle), (6 - .5f*age)*unit, ink);
+            }
+            ink.setColor(colors[0]);
+            ink.setTextSize(17*unit);
+            canvas.drawText(LABEL, cx, cy + 40*unit, ink);
+            if (first) {
+                Log.i("LMX", "Exit overlay: first frame");
+                post(frame::countDown);
+            }
+            postInvalidateDelayed(75);
+        }
+    }
 
     // The window port requests a fixed axis. No sensor listener or restart.
     public void lmxSetPortrait(boolean portrait) {
@@ -103,8 +209,17 @@ public class LmxCommanderActivity extends SDLActivity {
     }
 
     @Override
+    protected void onPause() {
+        foreground = false;
+        CountDownLatch frame = exitFrame;
+        if (frame != null) frame.countDown();
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
+        foreground = true;
         hideSystemKeyboard();
         moveToHomeTaskIfNeeded();
     }

@@ -1,4 +1,5 @@
 include: "<port_item.h>"
+include: "<port_apps.h>"
 include: "<port_tasks.h>"
 include: "<stdlib.h>"
 include: "<stdio.h>"
@@ -26,8 +27,35 @@ NcMore:
     command:
         key :@char
         add:
-            State\actions[State\count] := key
-            State\count += 1
+            if: State\count < 32
+                State\actions[State\count] := key
+                State\count += 1
+    # Use the same tools as Applications, with the pointed card as input.
+    tools:
+        leaf :@char
+        peer :@NcWindow.Page
+        add:
+            command\add("CHECKSUMS")
+            command\add("HEX_DUMP")
+            if: peer\mode = 0 && peer\menu = 0 && peer\folder != 0 && peer\focus >= 0 && peer\focus < peer\count && NcDirectory.info\folder(peer\folder peer\focus) = 0
+                command\add("BYTE_DIFF")
+            ext :@char c.strrchr(leaf 46)
+            if: ext != 0
+                if: NcQrUi.type\picture(leaf)
+                    command\add("IMAGE_STATS")
+                    command\add("HISTOGRAM")
+                if: c.strcasecmp(ext ".zip") = 0 || c.strcasecmp(ext ".apk") = 0 || c.strcasecmp(ext ".jar") = 0
+                    command\add("ZIP_CHECK")
+                if: c.strcasecmp(ext ".md") = 0 || c.strcasecmp(ext ".markdown") = 0
+                    command\add("MARKDOWN")
+                if: c.strcasecmp(ext ".json") = 0
+                    command\add("JSON_TREE")
+                if: c.strcasecmp(ext ".xml") = 0
+                    command\add("XML_TREE")
+                if: c.strcasecmp(ext ".txt") = 0 || c.strcasecmp(ext ".md") = 0 || c.strcasecmp(ext ".csv") = 0
+                    command\add("TEXT_STATS")
+                if: c.strcasecmp(ext ".wav") = 0 || c.strcasecmp(ext ".mp3") = 0 || c.strcasecmp(ext ".flac") = 0
+                    command\add("EDIT_AUDIO")
     row:
         p :@NcWindow.Page
         return: int
@@ -83,30 +111,50 @@ NcMore:
                 folder :int NcDirectory.info\folder(p\folder p\focus)
                 kind :[16]char
                 link :int folder = 0 && c.nc_link_read(NcDirectory.location\base(p\folder) leaf @kind[0] State\target)
+                parent :int c.strcmp(leaf "..") = 0
+                peer :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)
+                # The ClearShell file and folder commands stay together.
+                if: folder = 0
+                    command\add("systemOpen")
+                    command\add("textEdit")
+                if: parent = 0
+                    command\add("rename")
+                command\add("insert")
+                command\add("copyPath")
+                if: parent = 0
+                    command\add("remove")
                 if: link
                     command\add("launch")
                     command\add("configure")
                     if: c.strcmp(@kind[0] "desktop") = 0
-                        command\add("target")
+                        if: c.nc_apps_android
+                            command\add("appInfo")
+                            command\add("appRights")
+                        else:
+                            command\add("target")
                 else:
                     command\add("open")
-                    if: folder = 0
-                        command\add("edit")
                 if: folder = 0
                     command\add("view")
+                    if: NcTable.file\kind(p)
+                        command\add("edit")
+                else:
+                    if: c.nc_apps_android = 0
+                        command\add("systemFolder")
+                    if: peer\mode = 0 && peer\menu = 0 && peer\terminalId = 0 && NcOpen.page\active(peer) = 0
+                        command\add("otherPane")
                 command\add("details")
                 command\add("copyName")
-                command\add("copyPath")
-                command\add("insert")
-                if: c.strcmp(leaf "..") != 0
+                command\add("insertName")
+                command\add("parentPath")
+                if: parent = 0
                     command\add("bookmark")
                     command\add("mark")
-                    peer :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)
                     if: NcOpen.page\active(peer) = 0 && peer\terminalId = 0 && peer\mode != 11
                         command\add("copy")
                         command\add("move")
-                    command\add("rename")
-                    command\add("remove")
+                if: folder = 0
+                    tools\add(leaf peer)
                 command\add("create")
                 return: 1
             if: p\mode = 7
@@ -186,7 +234,11 @@ NcMore:
                     return: NcClip.event\press(p 1531)
                 return: NcClip.text\copy(NcWindow.caption\text(p p\focus))
             if: c.strcmp(action "insert") = 0
+                return: NcClip.path\insert(p 0)
+            if: c.strcmp(action "insertName") = 0
                 return: NcClip.path\insert(p 1533)
+            if: c.strcmp(action "textEdit") = 0
+                return: NcWindow.document\open(p 1)
             if: c.strcmp(action "edit") = 0 || c.strcmp(action "configure") = 0
                 return: NcWindow.action\choose(p "F4")
             if: c.strcmp(action "view") = 0
@@ -197,8 +249,26 @@ NcMore:
                 return: NcWindow.action\choose(p "F7")
             leaf :@char NcDirectory.row\name(p\folder p\focus)
             path :@char NcDirectory.child\join(p\folder leaf)
+            if: c.strcmp(action "systemOpen") = 0 || c.strcmp(action "systemFolder") = 0
+                if: NcDirectory.check\safe(path) = 0 || c.nc_item_action(path 0) = 0
+                    return: NcDialog.message\open("Система не смогла открыть этот объект.")
+                return: 1
+            if: c.strcmp(action "appInfo") = 0 || c.strcmp(action "appRights") = 0
+                if: c.nc_item_action(State\target (1 + (c.strcmp(action "appRights") = 0))) = 0
+                    return: NcDialog.message\open("Приложение недоступно.")
+                return: 1
+            if: c.strcmp(action "otherPane") = 0
+                return: NcWindow.directory\change(NcWindow.side\get(1 - NcWindow\State\side) path)
+            if: c.strcmp(action "parentPath") = 0
+                return: NcClip.text\copy(NcDirectory.location\base(p\folder))
+            if: action[0] >= 'A' && action[0] <= 'Z'
+                return: NcWindow.action\choose(p action)
             if: c.strcmp(action "details") = 0
-                c.snprintf(State\info 16384U "%s\n%s\n%s" path c.nc_item_metadata(NcFileList.snapshot\get(p) p\focus) State\target)
+                card :@c.NcFileCard NcFileList.snapshot\get(p)
+                if: card = 0
+                    return: NcDialog.message\open(path)
+                c.nc_item_select(card path p\focus)
+                c.snprintf(State\info 16384U "%s\n%s\n%s" path card\detail State\target)
                 return: NcDialog.message\open(State\info)
             if: c.strcmp(action "copyPath") = 0
                 return: NcClip.text\copy(path)
@@ -210,8 +280,10 @@ NcMore:
                     NcWindow\State\note := "Закладка добавлена"
                 return: 1
             if: c.strcmp(action "rename") = 0
+                if: NcWindow\State\line[0] != 0
+                    return: NcDialog.message\open("Сначала освободите командную строку.")
                 NcWindow\State\inputMode := 15
-                NcWindow\State\line[0] := 0
+                c.snprintf(NcWindow\State\line 4096U "%s" leaf)
                 NcWindow\State\suffix := 0
                 return: 1
             if: c.strcmp(action "remove") = 0
@@ -235,7 +307,8 @@ NcMore:
             w :int NcConsole.device\width() - 6
             if: w > 68
                 w := 68
-            h :int (State\count + 1) / 2
+            cols :int NcColumns.layout\columns(w NcConsole.device\height() State\count)
+            h :int (State\count + cols - 1) / cols
             if: h > NcConsole.device\height() - 4
                 h := NcConsole.device\height() - 4
             x :int (NcConsole.device\width() - w) / 2
@@ -271,6 +344,19 @@ NcMore:
             if: k <= 0 || k = 1201
                 return: 0
             if: State\owner = 0
+                if: k = 1568
+                    if: NcWindow\State\shown && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\results = 0 && NcWindow\State\inputMode = 0
+                        i :int 0
+                        while: i < 2
+                            page :@NcWindow.Page NcWindow.side\get(i)
+                            if: (NcWindow\State\full = 0 || NcWindow\State\side = i) && NcFileList.view\enabled(page) && page\terminalId = 0 && page\database = 0 && page\tables = 0 && page\chat = 0 && NcChild.pair\hosted(page) = 0
+                                hit :int NcFileList.hit\index(page NcConsole.device\mouseX() NcConsole.device\mouseY())
+                                if: hit >= 0 && hit < page\count
+                                    NcWindow\State\side := i
+                                    page\focus := hit
+                                    return: row\open(page)
+                            i += 1
+                    return: 1
                 if: k = 1513 && NcWindow\State\shown && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\results = 0
                     p :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
                     if: NcWindow\State\inputMode = 0 || NcDatabase.more\active(p)

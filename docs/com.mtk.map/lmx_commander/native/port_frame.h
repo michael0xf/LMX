@@ -123,8 +123,14 @@ static inline int nc_frame_trail_at(int x,int y) {
     if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return -1;
     return f->cells[y*f->cols+x].trail-1;
 }
+#if defined(NC_GUI) && defined(__ANDROID__)
+#define nc_android_icons 1
+#else
+#define nc_android_icons 0
+#endif
 #ifdef NC_GUI
 #define nc_app_graphics 1
+int nc_metadata_piece(char *out,const char *s,int width,int offset);
 /* Keep a full copy separate from the clipped terminal cells. A repaint may
    outlive the source directory. An overlay invalidates the covered cells. */
 static inline void nc_metadata_caption(int y,int x,int w,const char *text) {
@@ -163,22 +169,23 @@ static inline void nc_builtin_icon(int y,int x,const char *key) {
     nc_gui_builtin_icon(&nc_frame,y,x,key);
 }
 int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char *name);
-void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder);
+void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder,unsigned revision);
 void nc_app_png(const char *data,size_t size);
 static inline int nc_app_icon(int y,int x,int width,const char *path,const char *name) {
     return nc_gui_app_icon(&nc_frame,y,x,width,path,name);
 }
-static inline void nc_file_icon(int y,int x,int width,const char *path,int folder) {
-    nc_gui_file_icon(&nc_frame,y,x,width,path,folder);
+static inline void nc_file_icon(int y,int x,int width,const char *path,int folder,unsigned revision) {
+    nc_gui_file_icon(&nc_frame,y,x,width,path,folder,revision);
 }
 #else
 #define nc_app_graphics 0
+#define nc_metadata_piece(out,s,width,offset) 0
 #define nc_metadata_caption(y,x,w,text) ((void)0)
 #define nc_cached_icon(y,x,path) 0
 #define nc_builtin_icon(y,x,key) ((void)0)
 #define nc_app_icon(y,x,width,path,name) 1
 #define nc_app_png(data,size) ((void)0)
-#define nc_file_icon(y,x,width,path,folder) ((void)0)
+#define nc_file_icon(y,x,width,path,folder,revision) ((void)0)
 #endif
 static int nc_frame_line(int y,int x,int width,int role) {
     NcFrame *f=&nc_frame;
@@ -392,6 +399,13 @@ static void nc_present(const NcFrame *f) {
 #endif
 }
 #endif
+#endif
+/* Android can take over animation. Other windows prepare the backdrop
+   and keep the native clock for the first frame and subsequent ticks. */
+#ifdef NC_GUI
+int nc_busy_exit(void);
+#else
+#define nc_busy_exit() 0
 #endif
 /* Busy is a presentation overlay, never a replacement for the frame's
    text, cursor, colours or hit targets. Use two text columns per step. */

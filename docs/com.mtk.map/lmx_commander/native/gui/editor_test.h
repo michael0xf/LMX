@@ -175,12 +175,13 @@ static void nc_test_shared(void) {
         e.tfinger.x=(float)x/(ui.px-1); e.tfinger.y=(float)y/(ui.py-1);
         nc_test_assert(e.type && SDL_PushEvent(&e),"send finger event");
     }
-    else if (!strncmp(command,"tap ",4) || !strncmp(command,"tapkey ",7) ||
+    else if (!strncmp(command,"tap ",4) || !strncmp(command,"righttap ",9) || !strncmp(command,"tapkey ",7) ||
              !strncmp(command,"pixel ",6)) {
         int x=-1,y=-1;
-        if (!strncmp(command,"tap ",4)) {
+        int right=!strncmp(command,"righttap ",9);
+        if (right || !strncmp(command,"tap ",4)) {
             int col,row;
-            nc_test_assert(sscanf(command+4,"%d %d",&col,&row)==2 && col>=0 && col<ui.cols &&
+            nc_test_assert(sscanf(command+(right?9:4),"%d %d",&col,&row)==2 && col>=0 && col<ui.cols &&
                            row>=0 && row<ui.rows,"tap inside a visible cell");
             x=col*ui.cw+ui.cw/2; y=row*ui.ch+ui.ch/2;
         } else if (!strncmp(command,"tapkey ",7)) {
@@ -193,7 +194,7 @@ static void nc_test_shared(void) {
         nc_test_assert(x>=0 && x<ui.px && y>=0 && y<ui.py,"tap inside window");
         SDL_Event e={0};
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
-        e.button.button=SDL_BUTTON_LEFT;
+        e.button.button=right?SDL_BUTTON_RIGHT:SDL_BUTTON_LEFT;
         e.button.x=(x+0.5f)*ui.logicalW/ui.px;
         e.button.y=(y+0.5f)*ui.logicalH/ui.py;
         nc_test_assert(SDL_PushEvent(&e),"tap key");

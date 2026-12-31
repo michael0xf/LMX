@@ -105,8 +105,12 @@ def opposite(ui, prefix):
     more = line.index('…', second.end())
     ui.event(f'tap {more} {y}')
     actions = ui.wait('Копировать имя', 5)
-    assert any('Открыть' in row and '│' in row and 'В закладки' in row
-               for row in actions.splitlines()), actions
+    assert all(label in actions for label in ('Открыть в системе', 'Текстовый редактор',
+               'Вставить путь в строку', 'В закладки', 'Контрольные суммы', 'Байты файла')), actions
+    assert any('│' in row and 'Копировать имя' in row for row in actions.splitlines()), actions
+    ui.event('Escape')
+    ui.event(f'righttap {x} {y}')
+    ui.wait('Копировать имя', 5)
     tap(ui, 'Копировать имя')
     ui.event('clipboard')
     copied = (ui.tmp / 'sdl.clipboard').read_text()

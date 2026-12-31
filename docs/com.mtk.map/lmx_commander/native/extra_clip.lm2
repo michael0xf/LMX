@@ -131,7 +131,7 @@ NcClip:
             if: p\mode != 0 || p\menu != 0 || p\folder = 0 || p\focus < 0 || p\focus >= p\count
                 return: 0
             name :@char NcDirectory.row\name(p\folder p\focus)
-            if: k = 6 || k = 1535
+            if: k = 6 || k = 1535 || k = 0
                 name := NcDirectory.child\join(p\folder name)
             if: k = 1536 || k = 1537
                 name := NcDirectory.location\base(p\folder)
@@ -144,9 +144,12 @@ NcClip:
             buf :[4096]char
             i :int 0
             j :int 0
-            if: quote
-                buf[0] := 34
+            if: k = 0 && at > 0 && line[at - 1] != 32 && line[at - 1] != 9
+                buf[0] := 32
                 j := 1
+            if: quote
+                buf[j] := 34
+                j += 1
             while: name[i] != 0 && j < 4091
                 if: name[i] = 34 || name[i] = 92 || (quote && c.nc_drives = 0 && (name[i] = '$' || name[i] = 96))
                     buf[j] := 92

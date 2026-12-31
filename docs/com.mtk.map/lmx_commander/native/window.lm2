@@ -4992,7 +4992,7 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
-            NcActivity.work\pulse()
+            NcActivity.work\shutdown()
             if: resume
                 NcState.session\save()
             # Discard a queued image. Leave an already displayed raster
@@ -5008,6 +5008,7 @@ NcWindow:
             c.nc_sys_close()
             NcRights.secrets\close()
             NcOpen.list\close()
+            NcActivity.work\pulse()
             NcStudio.sheet\release(side\get(0))
             NcStudio.sheet\release(side\get(1))
             while: NcIde\State\owner != 0
@@ -5019,6 +5020,7 @@ NcWindow:
             if: State\phase != 0
                 aborted :int CmdFiles\drive\cancel()
             NcRemoteTerm.view\close()
+            NcActivity.work\pulse()
             c.nb_clear()
             c.nm_release()
             first :@Page side\get(0)
@@ -5031,6 +5033,7 @@ NcWindow:
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             NcTree\panel\close()
+            NcActivity.work\pulse()
             if: network > 0
                 NcNetwork.loop\close()
             endpoint :int NcApi\tick\close()
@@ -5047,8 +5050,7 @@ NcWindow:
             stopped :int NcSessions\tick\close()
             while: c.nc_image_draining()
                 NcActivity.work\wait()
-            NcActivity.work\finish()
-            NcConsole\device\leave()
+            NcActivity.work\pulse()
             return: 0
     app:
         return: int
@@ -5110,6 +5112,7 @@ NcWindow:
             chat\release(l)
             trailPage\release(l)
             NcDirectory\handle\close(l\folder)
+            NcActivity.work\pulse()
             r :@Page (cast: (@Page) State\right)
             NcEmbed\owner\close(r\sample)
             provider\close(r)
@@ -5123,5 +5126,11 @@ NcWindow:
             chat\release(r)
             trailPage\release(r)
             NcDirectory\handle\close(r\folder)
+            # Only a successful loop owns a display here. Do not erase
+            # the final overlay between resource cleanup and device close.
+            if: status = 0
+                NcActivity.work\pulse()
+                NcConsole\device\leave()
+                NcActivity.work\finish()
             Arena\arena\release(a)
             return: status

@@ -39,6 +39,7 @@ typedef struct {
     int contact,contactX,contactY;
     SDL_Rect feedback;
     int busy; /* zero when hidden, otherwise the requested phase + 1 */
+    int exiting;
     SDL_Cursor *pointer,*ibeam,*ew,*ns;
     SDL_Rect clip;
     int clip_on,window_dirty,canvas_fresh;
@@ -751,6 +752,16 @@ static void nc_feedback_draw(SDL_Surface *dest) {
 /* Both overlays belong to the presentation surface. The cached canvas
    supplies the original pixels for every phase and for erasing the ring. */
 static int nc_busy_radius(void) { return SDL_clamp(3*ui.ch/4,10,48); }
+static int nc_busy_extent(int r) {
+    return ui.exiting ? 3*r/2 : r+r/4+SDL_max(1,r/16);
+}
+#if defined(NC_GUI) && !defined(__ANDROID__)
+int nc_busy_exit(void) {
+    ui.exiting=1;
+    ui.busy=0; /* Redraw even if a previous operation was also at phase 0. */
+    return 0;
+}
+#endif
 static void nc_busy_dot(SDL_Surface *dest,int x,int y,int r,Uint32 color) {
     for (int dy=-r;dy<=r;++dy) {
         int dx=r;
@@ -764,6 +775,8 @@ static void nc_overlays(SDL_Surface *dest) {
     if (!ui.busy) return;
     int r=nc_busy_radius(),phase=ui.busy-1;
     Uint32 edge=SDL_MapSurfaceRGB(dest,10,28,66);
+    /* Keep the centre divider and its bright grip out of the exit ring. */
+    if (ui.exiting) nc_busy_dot(dest,ui.px/2,ui.py/2,nc_busy_extent(r),edge);
     for (int i=0;i<8;++i) {
         int x=nc_busy_x(i),y=nc_busy_y(i),d=(x && y)?(707*r+500)/1000:r;
         int px=ui.px/2+x*d,py=ui.py/2+y*d;
@@ -802,7 +815,7 @@ void nc_gui_busy(int phase) {
         ui.window_dirty=1;
         return;
     }
-    int r=nc_busy_radius(),half=r+r/4+SDL_max(1,r/16);
+    int half=nc_busy_extent(nc_busy_radius());
     SDL_Rect box={ui.px/2-half,ui.py/2-half,2*half+1,2*half+1};
     SDL_Rect bounds={0,0,ui.px,ui.py},dirty;
     if (SDL_GetRectIntersection(&box,&bounds,&dirty)) nc_blit_window(dest,&dirty,1);
@@ -821,6 +834,7 @@ void nc_present(const NcFrame *f) {
         ui.window_surface=dest;
         ui.canvas_fresh=ui.window_dirty=1;
     }
+    nc_preview_schedule(f);
     nc_damage_collect(f);
     if (!nc_damage_n && nc_seen.valid && !ui.canvas_fresh) {
         if (ui.window_dirty) nc_blit_window(dest,NULL,0);
@@ -1153,6 +1167,15 @@ int nc_gui_pointer(int action,int px,int py,int *x,int *y) {
 }
 int nc_gui_event(int wait,char *out,int *x,int *y) {
     ui.contact=0;
+    if (SDL_GetAtomicInt(&nc_preview.ready)) {
+        unsigned id=nc_preview_collect();
+        if (id && ui.frame && nc_seen.valid) {
+            /* Both cells can occur in either pane. Repaint only these. */
+            for (int i=0;i<nc_seen.rows*nc_seen.cols;i++)
+                if (nc_seen.cells[i].appIcon==id) nc_seen.cells[i].appIcon=0;
+            nc_present(ui.frame);
+        } else nc_preview_schedule(ui.frame);
+    }
     if (nc_collect_picture()) return 1201;
     if (nc_paint_tick(&wait)) return 1205;
     int next=nc_next_text(out);
@@ -1280,6 +1303,11 @@ static int nc_dispatch(SDL_Event e,char *out,int *x,int *y) {
         break;
     }
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        if (e.button.button==SDL_BUTTON_RIGHT && ui.panels && !ui.editor &&
+            !nc_key_hit(e.button.x,e.button.y) && nc_hit(e.button.x,e.button.y,x,y)) {
+            ui.press=ui.select=0;
+            return 1568; /* row menu at the pointer, without activating the file */
+        }
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
             ui.press=ui.select=0;
             if ((SDL_GetModState()&SDL_KMOD_SHIFT) && ui.frame && !ui.frame->failed && ui.frame->cols==ui.cols && *y<ui.frame->rows) {

@@ -94,7 +94,7 @@ static int nc_apps_can_start(void) {
     return !getenv("LMX_APPLICATIONS") && access(NC_APP_HELPER,X_OK)==0;
 #endif
 }
-static int nc_apps_start(const char *path) {
+static int nc_apps_handler(const char *path,int file) {
 #ifdef __ANDROID__
     if (!nc_apps_can_start() || !path || !*path) return 0;
     return nc_apps_android_launch(path);
@@ -111,9 +111,10 @@ static int nc_apps_start(const char *path) {
         if (fd>2) close(fd);
         if (setsid()<0) _exit(127);
 #ifdef __APPLE__
-        execl(NC_APP_HELPER,"open","-a",path,(char *)NULL);
+        if (file) execl(NC_APP_HELPER,"open",path,(char *)NULL);
+        else execl(NC_APP_HELPER,"open","-a",path,(char *)NULL);
 #else
-        execl(NC_APP_HELPER,"gio","launch",path,(char *)NULL);
+        execl(NC_APP_HELPER,"gio",file?"open":"launch",path,(char *)NULL);
 #endif
         _exit(127);
     }
@@ -122,7 +123,41 @@ static int nc_apps_start(const char *path) {
     do got=waitpid(pid,&status,0); while (got<0 && errno==EINTR);
     return got==pid && WIFEXITED(status) && WEXITSTATUS(status)==0;
 }
+static int nc_apps_start(const char *path) { return nc_apps_handler(path,0); }
 #endif
+
+/* Only an explicit row action opens an external viewer. An absolute path
+   is one argument, not a command. Package actions are Android-only. */
+static int nc_item_action(const char *path,int action) {
+    if (!path || !*path || !nc_apps_can_start()) return 0;
+#if defined(NC_SDL_TEST)
+    (void)action;
+    return 0;
+#elif defined(__ANDROID__)
+    JNIEnv *env=(JNIEnv *)SDL_GetAndroidJNIEnv();
+    if (!env || (*env)->ExceptionCheck(env)) return 0;
+    jobject activity=(jobject)SDL_GetAndroidActivity();
+    jclass cls=activity?(*env)->GetObjectClass(env,activity):NULL;
+    jmethodID call=cls?(*env)->GetMethodID(env,cls,"lmxItemAction","([BI)Z"):NULL;
+    jsize length=(jsize)strlen(path);
+    jbyteArray value=call?(*env)->NewByteArray(env,length):NULL;
+    jboolean ok=JNI_FALSE;
+    if (value) {
+        (*env)->SetByteArrayRegion(env,value,0,length,(const jbyte *)path);
+        if (!(*env)->ExceptionCheck(env))
+            ok=(*env)->CallBooleanMethod(env,activity,call,value,action);
+        (*env)->DeleteLocalRef(env,value);
+    }
+    if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionClear(env); ok=JNI_FALSE; }
+    if (cls) (*env)->DeleteLocalRef(env,cls);
+    if (activity) (*env)->DeleteLocalRef(env,activity);
+    return ok==JNI_TRUE;
+#elif defined(_WIN32)
+    return !action && nc_apps_start(path);
+#else
+    return !action && nc_apps_handler(path,1);
+#endif
+}
 
 #if defined(NC_NO_AUDIO) || defined(NC_GUI)
 #define NC_EXTERNAL_PLAYER 0

@@ -141,6 +141,27 @@ static unsigned *photo_orient(unsigned *pixels, int w, int h, int o) {
     return out;
 }
 
+/* Same source decoder, alpha-aware sRGB filter and EXIF handling as the
+   photo tool. Crop using the original stride, without a second full raster. */
+unsigned *nc_photo_thumbnail(const unsigned char *input, int bytes, int side) {
+    unsigned *src = NULL;
+    int w, h;
+    if (side < 1 || side > 512 || !nc_image_decode(input, bytes, &src, &w, &h)) return NULL;
+    int edge = w < h ? w : h;
+    unsigned *center = src + (h - edge) / 2 * w + (w - edge) / 2;
+    const unsigned one = 1;
+    stbir_pixel_layout layout = *(const unsigned char *)&one ? STBIR_BGRA : STBIR_ARGB;
+    unsigned *small = (unsigned *)stbir_resize_uint8_srgb((const unsigned char *)center,
+        edge, edge, w * 4, NULL, side, side, 0, layout);
+    nc_image_free(src);
+    if (!small) return NULL;
+    int orientation = photo_orientation(input, (size_t)bytes);
+    if (orientation == 1) return small;
+    unsigned *upright = photo_orient(small, side, side, orientation);
+    if (upright != small) free(small);
+    return upright;
+}
+
 void nc_photo_free(NcPhoto *photo) {
     if (photo) {
         nc_image_release(photo->data);

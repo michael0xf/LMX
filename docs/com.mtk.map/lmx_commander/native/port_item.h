@@ -19,6 +19,7 @@
 typedef struct {
     char total[96], detail[256], short_detail[96];
     int current,count;
+    unsigned revision;
     char lines[][64];
 } NcFileCard;
 
@@ -91,6 +92,9 @@ static int nc_item_stat(const char *path, unsigned long long *size, NcFileCard *
 }
 
 /* Count this level only, once. Never recurse or add directory sizes. */
+static inline unsigned nc_item_revision(const NcFileCard *card) {
+    return card?card->revision:0;
+}
 static char *nc_item_metadata(NcFileCard *card,int index) {
     return card && index>=0 && index<card->count?card->lines[index]:"";
 }
@@ -103,6 +107,9 @@ static NcFileCard *nc_item_card(const char *dir,void *items,int count) {
     NcFileCard *card=calloc(1,sizeof *card+(size_t)rows*64);
     if (!card && rows) { rows=0; card=calloc(1,sizeof *card); }
     if (!card) return NULL;
+    /* A refresh invalidates previews even when names and sizes did not change. */
+    static unsigned revision;
+    card->revision=++revision;
     card->current=-1;
     card->count=rows;
     unsigned long long bytes=0;

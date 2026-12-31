@@ -8,19 +8,23 @@ typedef struct {
     char *key;
     int kind;
     unsigned long long seen;
+    unsigned revision;
+    int loaded;
     SDL_Surface *surface;
 } NcCachedIcon;
 static NcCachedIcon nc_icons[256], *nc_pending_icon;
+#include "item_previews.h"
 static void nc_icon_clear(NcCachedIcon *icon) {
     free(icon->key);
     if (icon->surface) SDL_DestroySurface(icon->surface);
     *icon=(NcCachedIcon){0};
 }
 static void nc_icons_close(void) {
+    nc_preview_close();
     for (size_t i=0;i<SDL_arraysize(nc_icons);i++) nc_icon_clear(nc_icons+i);
     nc_pending_icon=NULL;
 }
-static NcCachedIcon *nc_icon_slot(NcFrame *f,int y,int x,int width,int kind,const char *key) {
+static NcCachedIcon *nc_icon_slot_rev(NcFrame *f,int y,int x,int width,int kind,const char *key,unsigned revision) {
     if (f->failed || x<0 || y<0 || width!=2 || y>=f->rows || x>f->cols-2 || !key) return NULL;
     NcCachedIcon *slot=NULL;
     NcCell *row=f->cells+y*f->cols+x;
@@ -29,6 +33,15 @@ static NcCachedIcon *nc_icon_slot(NcFrame *f,int y,int x,int width,int kind,cons
         if (entry->key && entry->kind==kind && !strcmp(entry->key,key)) {
             row[0].appIcon=row[1].appIcon=(unsigned short)(i+1);
             entry->seen=f->serial;
+            if (revision>entry->revision) {
+                if (entry->surface) {
+                    SDL_DestroySurface(entry->surface);
+                    entry->surface=NULL;
+                    ui.canvas_fresh=1;
+                }
+                entry->revision=revision;
+                entry->loaded=0;
+            }
             return NULL;
         }
         if (entry->seen!=f->serial && (!slot || entry->seen<slot->seen)) slot=entry;
@@ -38,9 +51,13 @@ static NcCachedIcon *nc_icon_slot(NcFrame *f,int y,int x,int width,int kind,cons
     slot->key=strdup(key);
     if (!slot->key) return NULL;
     slot->kind=kind;
+    slot->revision=revision;
     slot->seen=f->serial;
     row[0].appIcon=row[1].appIcon=(unsigned short)(slot-nc_icons+1);
     return slot;
+}
+static NcCachedIcon *nc_icon_slot(NcFrame *f,int y,int x,int width,int kind,const char *key) {
+    return nc_icon_slot_rev(f,y,x,width,kind,key,0);
 }
 
 #if defined(NC_MAC_APPS)
@@ -97,7 +114,7 @@ static SDL_Surface *nc_shell_icon(const char *path,int kind) {
     DestroyIcon(info.hIcon);
     return out;
 }
-#else
+#elif !defined(SDL_PLATFORM_ANDROID)
 /* Only small, ordinary PNGs from a known theme. Never decode file
    contents while the user moves through a directory. */
 static SDL_Surface *nc_icon_png(const unsigned char *data,size_t size) {
@@ -153,7 +170,7 @@ static SDL_Surface *nc_theme_icon(const char *name,const char *group) {
 void nc_gui_builtin_icon(NcFrame *f,int y,int x,const char *key) {
     if (photo.worker) return;
     NcCachedIcon *slot=nc_icon_slot(f,y,x,2,NC_BUILTIN_ICON,key);
-#if !defined(_WIN32) && !defined(NC_MAC_APPS)
+#if !defined(_WIN32) && !defined(NC_MAC_APPS) && !defined(SDL_PLATFORM_ANDROID)
     size_t i=nc_builtin_index(key);
     if (slot && i<NC_BUILTIN_ICON_COUNT && nc_builtin_icons[i].theme)
         slot->surface=nc_theme_icon(nc_builtin_icons[i].theme,"apps");
@@ -180,6 +197,10 @@ int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char
     NcCachedIcon *slot=nc_icon_slot(f,y,x,width,NC_APP_ICON,path);
     if (slot) slot->surface=nc_shell_icon(path,NC_APP_ICON);
     return 1;
+#elif defined(SDL_PLATFORM_ANDROID)
+    (void)name;
+    nc_icon_slot(f,y,x,width,NC_APP_ICON,path);
+    return 1;
 #else
     (void)name;
     if (photo.worker) return 1;
@@ -188,18 +209,25 @@ int nc_gui_app_icon(NcFrame *f,int y,int x,int width,const char *path,const char
 #endif
 }
 void nc_app_png(const char *data,size_t size) {
-#if defined(_WIN32) || defined(NC_MAC_APPS)
+#if defined(_WIN32) || defined(NC_MAC_APPS) || defined(SDL_PLATFORM_ANDROID)
     (void)data; (void)size;
 #else
     if (nc_pending_icon) nc_pending_icon->surface=nc_icon_png((const unsigned char *)data,size);
     nc_pending_icon=NULL;
 #endif
 }
-void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder) {
+void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int folder,unsigned revision) {
     if (!path || !*path || photo.worker) return;
+    int kind=folder?NC_FOLDER_ICON:NC_FILE_ICON;
+    if (!folder && (nc_is_image(path) || nc_file_symbol(path))) {
+        nc_icon_slot_rev(f,y,x,width,kind,path,revision);
+        return;
+    }
+#if defined(SDL_PLATFORM_ANDROID)
+    nc_icon_slot_rev(f,y,x,width,kind,folder?"folder":path,revision);
+#else
     const char *file=strrchr(path,'/');
     const char *ext=strrchr(file?file+1:path,'.');
-    int kind=folder?NC_FOLDER_ICON:NC_FILE_ICON;
 #if defined(_WIN32) || defined(NC_MAC_APPS)
     const char *key=folder?"folder":(ext?ext:"");
     NcCachedIcon *slot=nc_icon_slot(f,y,x,width,kind,key);
@@ -209,22 +237,15 @@ void nc_gui_file_icon(NcFrame *f,int y,int x,int width,const char *path,int fold
     NcCachedIcon *slot=nc_icon_slot(f,y,x,width,kind,key);
     if (slot) slot->surface=nc_theme_icon(key,folder?"places":"mimetypes");
 #endif
+#endif
 }
 static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
     NcCachedIcon *icon=nc_icons+slot-1;
     int side=SDL_min(2*ui.cw,ui.ch);
-    /* The left edge of a file column can be the panel's double frame.
-       Leave its two strokes, the gap, and one pixel of breathing room. */
     int width=2*ui.cw;
-    if (icon->kind!=NC_APP_ICON && icon->kind!=NC_BUILTIN_ICON) {
-        int margin=SDL_min(width/3,4*nc_gui_pixels(1));
-        x+=margin;
-        width-=margin;
-        side=SDL_min(side,width);
-    }
     if (icon->surface) {
         SDL_Surface *s=icon->surface;
-        int size=SDL_max(1,SDL_min(side,ui.ch*9/10)),longer=SDL_max(s->w,s->h);
+        int size=SDL_max(1,side),longer=SDL_max(s->w,s->h);
         int w=SDL_max(1,s->w*size/longer),h=SDL_max(1,s->h*size/longer);
         SDL_Rect dst={x+(width-w)/2,y+(ui.ch-h)/2,w,h};
         SDL_BlitSurfaceScaled(s,NULL,ui.canvas,&dst,SDL_SCALEMODE_NEAREST);
@@ -234,6 +255,10 @@ static void nc_draw_icon(unsigned slot,int x,int y,unsigned ink) {
        A missing theme icon and a missing font glyph are different cases. */
     const char *s=icon->kind==NC_BUILTIN_ICON?nc_builtin_glyph(icon->key):
                   icon->kind==NC_FOLDER_ICON?"📁":icon->kind==NC_FILE_ICON?"📄":"🖥";
+    if (icon->kind==NC_FILE_ICON && strchr(icon->key,'/')) {
+        const char *symbol=nc_file_symbol(icon->key);
+        if (symbol) s=symbol;
+    }
     if (x<0 || y<0 || x+width>ui.px || y+ui.ch>ui.py) return;
     int bytes=(int)strlen(s),stride=ui.canvas->pitch/4;
     unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;

@@ -14,5 +14,7 @@ typedef struct {
    with nc_photo_free. */
 NcPhoto *nc_photo_convert(unsigned char *input, int bytes, int edge, int format);
 void nc_photo_free(NcPhoto *photo);
+/* Return a square, upright AARRGGBB preview. The caller frees it with free. */
+unsigned *nc_photo_thumbnail(const unsigned char *input, int bytes, int side);
 
 #endif

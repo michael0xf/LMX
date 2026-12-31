@@ -8,6 +8,7 @@ NcActivity:
     Clock:
         active :int 0
         since :uint64_t 0U
+        delay :uint64_t 200U
         phase :int -1
     ---
     work:
@@ -24,13 +25,21 @@ NcActivity:
             if: now < Clock\since
                 Clock\since := now
             elapsed :uint64_t now - Clock\since
-            if: elapsed < 200U
+            if: elapsed < Clock\delay
                 return: 0
-            phase :int (cast: (int) (((elapsed - 200U) / 75U) % 8U))
+            phase :int (cast: (int) (((elapsed - Clock\delay) / 75U) % 8U))
             if: Clock\phase != phase
                 Clock\phase := phase
                 c.nc_busy_phase(phase)
             return: 1
+        # All exit guards have agreed. Android can animate independently
+        # while the native thread saves state and destroys its SDL surface.
+        shutdown:
+            Clock\since := sys.platform\uint64_t\read()
+            Clock\delay := 0U
+            Clock\phase := -1
+            Clock\active := (c.nc_busy_exit() = 0)
+            return: pulse()
         wait:
             pulse()
             Platform\ms\milliseconds(12U)
@@ -39,6 +48,7 @@ NcActivity:
             if: Clock\phase >= 0
                 c.nc_busy_phase(-1)
             Clock\active := 0
+            Clock\delay := 200U
             Clock\phase := -1
             return: 0
     # The caller owns the argument until the packet is joined. Work on

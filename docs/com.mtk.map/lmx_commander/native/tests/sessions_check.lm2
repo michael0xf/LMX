@@ -227,7 +227,9 @@ SessionCheck:
                 record :@NcSessions.Job NcSessions\slots\find(id)
                 c.watch_session(record\pid record\input record\output)
                 i += 1
-            NcActivity.work\begin()
+            NcActivity.work\shutdown()
+            if: NcActivity\Clock\phase != 0
+                return: 65
             NcSessions\tick\close()
             NcActivity.work\finish()
             if: NcSessions\Book\count != 0 || c.sessions_stopped() = 0

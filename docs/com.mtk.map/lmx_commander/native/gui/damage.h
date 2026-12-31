@@ -17,6 +17,8 @@ static struct {
     unsigned dialogPills,pillCount,captionCount;
     NcPaneRect dialog,panes[2];
     NcCell *cells;
+    NcCaption *captions;
+    unsigned captionRoom;
     char *text;
     size_t cell_n,text_n,used;
     const unsigned *qr,*photo,*paint;
@@ -40,6 +42,7 @@ static void nc_damage_reset(void) {
 
 static void nc_damage_close(void) {
     free(nc_seen.cells);
+    free(nc_seen.captions);
     free(nc_seen.text);
     free(nc_seen.editing);
     memset(&nc_seen,0,sizeof nc_seen);
@@ -185,6 +188,23 @@ static void nc_damage_collect(const NcFrame *f) {
         int was=nc_seen_contains(i,f->cols);
         if (!nc_cell_same(f,i) || now!=was) nc_damage_cell(f,i);
     }
+    /* A small run can show more characters than its backing cells.
+       A changed suffix (e.g. minutes) must repaint the entire run. */
+    if (f->captionCount==nc_seen.captionCount) {
+        for (unsigned j=0;j<f->captionCount;j++) {
+            const NcCaption *a=f->captions+j,*b=nc_seen.captions+j;
+            if (a->pos==b->pos && a->w==b->w && ui.select==nc_seen.select &&
+                !strcmp(f->text+a->text,nc_seen.text+b->text)) {
+                int k=0;
+                while (k<a->w && nc_caption_visible(f->cells+a->pos+k,j+1)==
+                                 nc_caption_visible(nc_seen.cells+b->pos+k,j+1)) k++;
+                if (k==a->w) continue;
+            }
+            nc_damage_add((a->pos%f->cols)*ui.cw,(a->pos/f->cols)*ui.ch,a->w*ui.cw,ui.ch);
+            if (a->pos!=b->pos || a->w!=b->w)
+                nc_damage_add((b->pos%f->cols)*ui.cw,(b->pos/f->cols)*ui.ch,b->w*ui.cw,ui.ch);
+        }
+    }
     if (f->x!=nc_seen.x || f->y!=nc_seen.y ||
         ui.editStart!=nc_seen.editStart || ui.editLength!=nc_seen.editLength ||
         ((ui.editing==NULL)!=(nc_seen.editing==NULL)) ||
@@ -321,6 +341,13 @@ static int nc_damage_save(const NcFrame *f) {
     nc_seen.imageX=f->imageX; nc_seen.imageY=f->imageY;
     nc_seen.imageWidth=f->imageWidth; nc_seen.imageHeight=f->imageHeight;
     nc_seen.dialogPills=f->dialogPills; nc_seen.pillCount=f->pillCount;
+    if (f->captionCount>nc_seen.captionRoom) {
+        NcCaption *next=realloc(nc_seen.captions,f->captionRoom*sizeof *next);
+        if (!next) { nc_seen.valid=0; return 0; }
+        nc_seen.captions=next; nc_seen.captionRoom=f->captionRoom;
+    }
+    if (f->captionCount)
+        memcpy(nc_seen.captions,f->captions,f->captionCount*sizeof *f->captions);
     nc_seen.captionCount=f->captionCount;
     nc_seen.dialog=f->dialog;
     memcpy(nc_seen.panes,f->panes,sizeof nc_seen.panes);

@@ -300,6 +300,75 @@ def check_engineering(folder, record, check_alive):
     record("20-engineering 1–0 stayed on the same keys")
 
 
+def check_items(folder, record, check_alive):
+    """Find the fixture colours in the first pane, independently of the font."""
+    colors = [(56, 237, 134), (243, 40, 175), (255, 121, 25)]
+    def near(rgb, color):
+        return all(abs(a-b) <= 5 for a, b in zip(rgb, color))
+
+    for _ in range(12):
+        w, h, pixels = screen()
+        boxes = [[], [], []]
+        for y in range(h//6, h*2//5):
+            for x in range(0, w//9):
+                rgb = pixels[4*(w*y+x):4*(w*y+x)+3]
+                for color, box in zip(colors, boxes):
+                    if near(rgb, color):
+                        box.append((x, y))
+        if boxes[0] and boxes[1]:
+            break
+        time.sleep(0.3)
+    snapshot(folder, "01-items")
+    if min(map(len, boxes[:2])) < 100 or len(boxes[2]) > 8:
+        raise RuntimeError(f"Incorrect centre crops: pixel counts {list(map(len, boxes))}")
+    prev = 0
+    for box in boxes[:2]:
+        xs, ys = zip(*box)
+        top, bottom = min(ys), max(ys)
+        width, height = max(xs)-min(xs)+1, bottom-top+1
+        if top <= prev or abs(width-height) > 2 or len(box) < width*height*0.92:
+            raise RuntimeError("Expected two separate square previews in filename order")
+        prev = bottom
+        # On the same line, the small grey facts start after the cyan name.
+        bands = [set(), set()]
+        for y in range(top, bottom+1):
+            for x in range(max(xs)+3, w*9//10):
+                rgb = pixels[4*(w*y+x):4*(w*y+x)+3]
+                if x < w//3 and near(rgb, (85, 255, 255)):
+                    bands[0].add(y)
+                if x > w//4 and near(rgb, (170, 170, 170)):
+                    bands[1].add(y)
+        if not bands[0] & bands[1] or len(bands[1]) >= len(bands[0]):
+            raise RuntimeError(f"Name and small caption do not share a line: {bands}")
+        record(f"Preview {width}x{height} at y={top}, name and details {list(map(len,bands))} px")
+    # Touch the actual dots on the first file. Close the menu before testing other panes.
+    y = sum((min(y for _, y in boxes[0]), max(y for _, y in boxes[0]))) // 2
+    shell("input", "tap", str(w*15//16), str(y))
+    time.sleep(0.5)
+    snapshot(folder, "01-actions")
+    check_alive()
+    shell("input", "keyevent", "KEYCODE_ESCAPE")
+    time.sleep(0.4)
+    check_alive()
+
+
+def check_exit(folder, record):
+    # The application can finish before a second adb command reaches it.
+    # onDraw also records the first actual frame on fast shutdown.
+    shot = adb("exec-out", "input keyevent KEYCODE_F10 && sleep 0.04 && screencap -p", binary=True)
+    if shot.startswith(b"\x89PNG"):
+        (folder / "21-exit.png").write_bytes(shot)
+    for _ in range(25):
+        if COMMANDER + "/" not in focus():
+            break
+        time.sleep(0.25)
+    else:
+        raise RuntimeError("Commander remained in front after Exit")
+    if "Exit overlay: first frame" not in shell("logcat", "-d", "-s", "LMX:I"):
+        raise RuntimeError("No Android exit frame drawn")
+    record("Android exit overlay drawn, Commander left foreground")
+
+
 def panel():
     """Sample RGB bytes inside the panes, excluding status and navigation bars."""
     w, h, frame = screen()
@@ -350,6 +419,7 @@ def exercise(folder, package, activity):
     record(f"{package} {w}x{h}")
     check_alive()
     if package == COMMANDER:
+        check_items(folder, record, check_alive)
         # The two panels are stacked on this portrait display. Enter home
         # from Roots and select a seeded file. A tap one third down the
         # screen would launch a shortcut in the Applications panel.
@@ -416,6 +486,7 @@ def exercise(folder, package, activity):
         else:
             hold_and_modifiers(folder, record, check_alive)
             check_engineering(folder, record, check_alive)
+        check_exit(folder, record)
 
 
 def main():

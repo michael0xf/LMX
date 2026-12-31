@@ -9,6 +9,11 @@
 #include <string.h>
 #ifdef _WIN32
 #include <windows.h>
+/* Some MinGW headers default to WINVER 0x0502 and hide this flag.
+   Keep strict UTF-16 conversion even when building with that SDK. */
+#ifndef WC_ERR_INVALID_CHARS
+#define WC_ERR_INVALID_CHARS 0x00000080
+#endif
 #elif defined(LMX_LOADER_EXPORT)
 #include <dlfcn.h>
 /* dladdr can give a relative path. Resolve it when the library loads,

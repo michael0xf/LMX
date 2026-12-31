@@ -1,5 +1,7 @@
 # LMX
 
+[Сборка для пяти платформ](tools/platforms/README.md) · [Build for five platforms](tools/platforms/README.en.md)
+
 [Русский](README.ru.md) · [English](README.en.md)
 
 **Правило допуска типов**

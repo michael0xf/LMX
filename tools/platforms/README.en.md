@@ -1,0 +1,69 @@
+# Building LMX on five platforms
+
+[Русский](README.md)
+
+In the Actions tab of your fork, enable workflows and select
+[LMX platform preparation and test packages](../../.github/workflows/platforms.yml).
+Choose Run workflow or use `gh workflow run platforms.yml --ref main -f target=prepare`
+in a clone of a repository where you can run Actions.
+
+The default `prepare` checks GCC, musl and MinGW, boots FreeDOS, executes
+a DJGPP probe and builds Watt-32. It does not build LMX. Use `all` to
+request all nine build jobs, including three macOS jobs, or select one target.
+
+| Target | Output |
+| --- | --- |
+| linux | x86-64 Full and Terminal |
+| windows | x64 Full with both interfaces |
+| mac | Apple Silicon Full |
+| linux-sdk, windows-sdk, mac-sdk, mac-intel | Compact and Embedded including the same Compact for Linux x86-64, Windows x64, macOS arm64 or macOS x86-64, respectively |
+| android | Unsigned Full and Compact APKs, each with arm64-v8a and x86_64 |
+| freedos | Full and Compact for x86, each in VGA/VESA and 80×25 editions |
+
+Download artifacts from the run within three days. The workflow uses read-only
+repository permissions and no signing credentials. It never publishes packages.
+Use the commit SHA in the artifact name and the included SHA256SUMS to identify
+a test build. A release filename alone does not guarantee identical bytes.
+
+## Local checkout
+
+Run from the root of a full checkout. Choose a new output directory outside Git.
+On Ubuntu 24.04 x86-64, install dependencies for all targets or replace
+`all` with the individual Linux, Windows or FreeDOS target. Run only the commands you need.
+
+```sh
+sudo bash tools/platforms/dependencies.sh all
+bash tools/platforms/packages.sh linux ../out-linux
+bash tools/platforms/packages.sh linux-sdk ../out-linux-sdk
+bash tools/platforms/packages.sh windows ../out-windows
+bash tools/platforms/packages.sh windows-sdk ../out-windows-sdk
+bash tools/platforms/packages.sh freedos ../out-freedos
+```
+
+Windows cross-compilation uses MinGW and two verified DLLs from the pinned
+GitHub Releases fixture. The separate Windows workflow runs native checks.
+Set LMX_VERSION, COMPACT_VERSION or EMBEDDED_VERSION to override the Full
+(including all DOS packages), desktop Compact or ABI 1 package version.
+
+To prepare FreeDOS only, run `bash tools/platforms/freedos.sh "$HOME/lmx-dos-sdk"`
+after installing dependencies. It verifies SHA-256 on five downloads, prepares
+DJGPP 12.2, CWSDPMI, FreeDOS 1.4 and Watt-32 sources, then runs READY.EXE in QEMU.
+DOSBox generates tables for Watt-32 during the build. Set FREEDOS_SDK to this
+absolute directory when invoking packages.sh to reuse the SDK. Downloads are
+cached in LMX_DOWNLOADS or the user's cache under lmx/freedos.
+
+On macOS install Xcode Command Line Tools, GNU GCC 15, CMake and Python 3.11+
+(`brew install gcc@15 cmake python`). Run natively. No Apple membership is
+needed. These test builds have no Developer ID signature or notarization.
+
+```sh
+bash tools/platforms/packages.sh mac ../out-mac
+bash tools/platforms/packages.sh mac-sdk ../out-mac-sdk
+```
+
+For Android on Linux x86-64 install GCC, CMake, Ninja, JDK 17 and Android
+SDK command-line tools in cmdline-tools/latest. Set JAVA_HOME and ANDROID_HOME
+and accept SDK licenses. Run `bash tools/platforms/android.sh ../out-android`.
+It builds from Git HEAD, installs NDK 28.2.13676358, SDK 34 and Build Tools
+34.0.0, and produces unsigned APKs. Sign before installation. Official
+Android signing stays in the separate protected android-release environment.

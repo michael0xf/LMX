@@ -2,17 +2,23 @@
 # Local builds only. No push, signing or publication.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
-target=${1:?expected linux, linux-sdk, windows-sdk or freedos}
-out=$(realpath -m "${2:?specify a new output directory}")
+target=${1:?expected linux, windows, mac, linux-sdk, windows-sdk, mac-sdk or freedos}
+out=${2:?specify a new output directory}
+[[ $out == /* ]] || out=$PWD/$out
 version=${LMX_VERSION:-233-r16}
 compact=${COMPACT_VERSION:-233-r4}
 embedded=${EMBEDDED_VERSION:-233-abi1-r4}
 [[ $version =~ ^[0-9]+-r[0-9]+$ && $compact =~ ^[0-9]+-r[0-9]+$ && $embedded =~ ^[0-9]+-abi1-r[0-9]+$ ]] || exit 2
-case $target in linux|linux-sdk|windows-sdk|freedos) ;; *) exit 2 ;; esac
+case $target in linux|windows|mac|linux-sdk|windows-sdk|mac-sdk|freedos) ;; *) exit 2 ;; esac
+if [[ $target == mac* ]]; then
+    [[ $(uname) == Darwin && ( $target == mac-sdk || $(uname -m) == arm64 ) ]] || { echo "Use macOS, arm64 for Full"; exit 2; }
+else
+    [[ $(uname -sm) == 'Linux x86_64' ]] || exit 2
+fi
 mkdir "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-ulimit -s 65536
+if [[ $(uname) == Linux ]]; then ulimit -s 65536; fi
 export LC_ALL=C
 if [[ $target == freedos ]]; then
     x=dev/k3-work/astra-web/x86
@@ -43,17 +49,28 @@ cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
 sh tools/lmx_dev/about.sh "$work/tool/lmx_about.h"
 source tools/lmx_dev/target_row.sh
 lmx_target "$tool.build" ""
-gcc $CFLAGS -I"$work/tool" -o "$tool" tools/lmx_dev/tool_main.c $LIBS
-"$tool" about | cmp LICENSE -
-export HOSTCC=gcc CC=gcc RELEASE_TARGET=linux
+if [[ $target == mac* ]]; then
+    source tools/platforms/mac-tool.sh
+else
+    gcc $CFLAGS -I"$work/tool" -o "$tool" tools/lmx_dev/tool_main.c $LIBS
+    "$tool" about | cmp LICENSE -
+    export HOSTCC=gcc CC=gcc RELEASE_TARGET=linux
+fi
 kit=docs/com.mtk.map/http/network/kit
-if [[ $target == linux ]]; then
+if [[ $target != *-sdk ]]; then
     export LMX_VERSION="$version" LMX_KIT_WINDOW=1 LMX_DB_CLIENTS=1 LMX_DB_JOBS=3
     export LMX_DB_BUILD="$work/db" SDL_RUNTIME="$work/runtime"
-    sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME"
+    case $target in
+        linux) sh docs/com.mtk.map/lmx_commander/native/gui/prepare-musl.sh "$SDL_RUNTIME" ;;
+        windows) source tools/platforms/windows-runtime.sh ;;
+        mac) export CC="$HOSTCC"; unset SDL_RUNTIME ;;
+    esac
     sh "$kit/release.sh" "$tool" "$work/full"
-    sh "$kit/terminal-linux.sh" "$work/full/LMX-$version-linux-x86_64.zip" "$work/terminal"
-    mv "$work"/{full,terminal}/*.zip "$out/"
+    if [[ $target == linux ]]; then
+        sh "$kit/terminal-linux.sh" "$work/full/LMX-$version-linux-x86_64.zip" "$work/terminal"
+        mv "$work"/terminal/*.zip "$out/"
+    fi
+    mv "$work"/full/*.zip "$out/"
 else
     if [[ $target == windows-sdk ]]; then
         export RELEASE_TARGET=win WINDOWS_CC=x86_64-w64-mingw32-gcc-posix
@@ -75,5 +92,10 @@ else
 fi
 cd "$out"
 for file in *.zip; do unzip -tqq "$file"; done
-sha256sum *.zip > SHA256SUMS
-sha256sum -c SHA256SUMS
+if [[ $(uname) == Darwin ]]; then
+    shasum -a 256 *.zip > SHA256SUMS
+    shasum -a 256 -c SHA256SUMS
+else
+    sha256sum *.zip > SHA256SUMS
+    sha256sum -c SHA256SUMS
+fi

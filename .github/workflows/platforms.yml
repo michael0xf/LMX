@@ -1,4 +1,4 @@
-name: LMX Linux, Windows SDK and FreeDOS
+name: LMX platform preparation and test packages
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
       target:
         description: Verify tools only, or build test artifacts
         type: choice
-        options: [prepare, linux, linux-sdk, windows-sdk, freedos, all]
+        options: [prepare, linux, linux-sdk, windows, windows-sdk, mac, mac-sdk, mac-intel, android, freedos, all]
         default: prepare
 
 permissions:
@@ -30,6 +30,7 @@ jobs:
       - name: Check host and cross compilers
         run: |
           set -euo pipefail
+          for script in tools/platforms/*.sh; do bash -n "$script"; done
           sudo bash tools/platforms/dependencies.sh all
           for cc in gcc musl-gcc x86_64-w64-mingw32-gcc-posix x86_64-w64-mingw32-gcc-win32; do
             echo 'int main(void){return 0;}' | "$cc" -x c - -o "$RUNNER_TEMP/$cc.exe"
@@ -45,12 +46,12 @@ jobs:
 
   packages:
     if: github.event_name == 'workflow_dispatch' && inputs.target != 'prepare'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.target == 'mac-intel' && 'macos-15-intel' || startsWith(matrix.target, 'mac') && 'macos-latest' || 'ubuntu-24.04' }}
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(inputs.target == 'all' && '["linux","linux-sdk","windows-sdk","freedos"]' || format('["{0}"]', inputs.target)) }}
+        target: ${{ fromJSON(inputs.target == 'all' && '["linux","linux-sdk","windows","windows-sdk","mac","mac-sdk","mac-intel","android","freedos"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -59,7 +60,15 @@ jobs:
         env:
           TARGET_NAME: ${{ matrix.target }}
         run: |
-          sudo bash tools/platforms/dependencies.sh "$TARGET_NAME"
+          set -euo pipefail
+          case "$TARGET_NAME" in
+            mac-intel) test "$(uname -m)" = x86_64; TARGET_NAME=mac-sdk ;;
+            mac|mac-sdk) test "$(uname -m)" = arm64 ;;
+            android)
+              export JAVA_HOME="$JAVA_HOME_17_X64"
+              exec bash tools/platforms/android.sh "$RUNNER_TEMP/dist" ;;
+            *) sudo bash tools/platforms/dependencies.sh "$TARGET_NAME" ;;
+          esac
           bash tools/platforms/packages.sh "$TARGET_NAME" "$RUNNER_TEMP/dist"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

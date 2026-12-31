@@ -1,5 +1,7 @@
 # LMX
 
+[Build for Linux, Windows, macOS, Android and FreeDOS](tools/platforms/README.en.md)
+
 LMX is an active language and kernel project. Its current goal is the [v3 plan](work_plan.md): a unified L3 graph, kernel migration, and self-build from L3 with L2 inserts; L1 remains a generated intermediate level. The [current work status](steps/current.md) distinguishes approved semantics from the ABI not yet implemented.
 
 - [Semantics](docs/spec/LMX_semantics.en.md): current rules and the approved migration target.

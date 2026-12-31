@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  LMX_VERSION: '233-r16'
+  LMX_VERSION: '233-r17'
   K: docs/com.mtk.map/http/network/kit
 
 jobs:
@@ -148,6 +148,7 @@ jobs:
           name: LMX-${{ env.LMX_VERSION }}-windows-x64
           path: ${{ runner.temp }}/dist/
           if-no-files-found: error
+          retention-days: 3
           compression-level: 0
 
   check-windows:

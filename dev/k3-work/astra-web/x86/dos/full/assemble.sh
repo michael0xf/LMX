@@ -32,7 +32,7 @@ done
 sh "$dos/session/assemble.sh" "$m"
 sed -i 's/\.lmx-part-%d-%lld" c.getpid()/C%07llx.tmp"/' "$m/operations.lm2"
 sed -i 's/\.lmx-rename.pending/RENAME.LOG/g' "$m/rename_io.lm2"
-sed -i 's@fd :int directory\\open(c.AT_FDCWD "/")@fd :int c.nc_dos_root(path)\n            path += c.nc_dos_prefix(path)@' "$m/operations.lm2"
+sed -i 's@fd :int directory\\open(c.AT_FDCWD "/" mode)@fd :int c.nc_dos_root(path)\n            path += c.nc_dos_prefix(path)@' "$m/operations.lm2"
 grep -q nc_dos_root "$m/operations.lm2"
 # An app shortcut contains a launcher, never use its LMX field as QR data.
 sed -i '/^    session:$/,/^        release:$/s/if: p\\focus >= 0 \&\& NcDirectory/if: p\\focus >= 0 \&\& NcFileList.links\\here(p) = 0 \&\& NcDirectory/' "$m/qr_ui.lm2"

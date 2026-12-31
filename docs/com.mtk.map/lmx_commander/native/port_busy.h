@@ -16,4 +16,12 @@ static inline unsigned nc_busy_rgb(int phase,int i) {
                                    0x2692ca,0x1a72b8,0x1659a8,0x10409b};
     return tail[(phase+8-i)&7];
 }
+/* Map the common ring to terminal coordinates without changing NcFrame. */
+typedef struct { int x,y; unsigned ink; } NcBusyCell;
+static inline int nc_busy_cells(int phase,int cols,int rows,NcBusyCell cells[8]) {
+    if (phase<0 || cols<7 || rows<5) return 0;
+    for (int i=0;i<8;i++)
+        cells[i]=(NcBusyCell){cols/2+2*nc_busy_x(i),rows/2+nc_busy_y(i),nc_busy_rgb(phase,i)};
+    return 8;
+}
 #endif

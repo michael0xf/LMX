@@ -392,7 +392,9 @@ static void nc_sys_win(void) {
     typedef ULONGLONG (WINAPI *Ticks)(void);
     typedef LONG (WINAPI *Version)(OSVERSIONINFOW *);
     typedef BOOL (WINAPI *Counters)(HANDLE,PPROCESS_MEMORY_COUNTERS,DWORD);
-    typedef BOOL (WINAPI *PageFiles)(PENUM_PAGE_FILE_CALLBACKW,LPVOID);
+    /* Some 32-bit MinGW headers omit CALLBACK on the PSAPI typedef. */
+    typedef BOOL (CALLBACK *PageCallback)(LPVOID,PENUM_PAGE_FILE_INFORMATION,LPCWSTR);
+    typedef BOOL (WINAPI *PageFiles)(PageCallback,LPVOID);
     typedef BOOL (WINAPI *Power)(LPSYSTEM_POWER_STATUS);
     HMODULE kernel=GetModuleHandleW(L"kernel32.dll");
     Memory memory=(Memory)(void *)GetProcAddress(kernel,"GlobalMemoryStatusEx");

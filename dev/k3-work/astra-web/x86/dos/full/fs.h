@@ -25,6 +25,7 @@
    path, including the drive. Never change the process cwd to open a file. */
 typedef struct stat CmdFsStat;
 #define O_DIRECTORY 0x40000
+#define NC_DIR_TRAVERSE O_RDONLY
 #define O_CLOEXEC O_NOINHERIT
 #define AT_FDCWD (-100)
 #define AT_SYMLINK_NOFOLLOW 256

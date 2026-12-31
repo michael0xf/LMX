@@ -27,14 +27,13 @@ awk -f "$gui/picture.awk" "$src/window.lm2" > "$src/window.new"
 cat "$gui/picture.lm2" >> "$src/window.new"
 mv "$src/window.new" "$src/window.lm2"
 sh "$gui/math_prebuild.sh" "$src"
-sh "$(dirname "$0")/render.sh" "$src/../.."
 sh "$(dirname "$0")/audio/assemble.sh" "$src" "$native"
 for source in "$src"/*.lm2; do
     sed -e 's/include: "<port_linux.h>"/include: "<port_console.h>"/g' \
         -e 's/c\.wchar_t/c.NcRune/g' \
         -e 's/c\.mbrtowc/c.nc_decode/g' -e 's/c\.wcrtomb/c.nc_encode/g' \
         -e 's/c\.wcwidth/c.nc_width/g' -e 's/c\.towlower/c.nc_lower/g' \
-        -e 's/c\.towupper/c.nc_upper/g' -e 's/c\.nc_frame_finish(/c.nc_dos_finish(/g' \
+        -e 's/c\.towupper/c.nc_upper/g' \
         "$source" > "$source.new"
     mv "$source.new" "$source"
 done

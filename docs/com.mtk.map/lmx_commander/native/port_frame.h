@@ -310,6 +310,9 @@ static inline int nc_panel_press(int x,int y) {
     last_x=x; last_y=y; last=at;
     return 1210;
 }
+#ifdef NC_FRAME_OUTPUT
+#include NC_FRAME_OUTPUT
+#else
 #ifdef NC_COMPARE
 #include "tests/compare_frame.h"
 #else
@@ -389,6 +392,7 @@ static void nc_present(const NcFrame *f) {
 #endif
 }
 #endif
+#endif
 /* Busy is a presentation overlay, never a replacement for the frame's
    text, cursor, colours or hit targets. Use two text columns per step. */
 #ifdef NC_GUI
@@ -397,24 +401,32 @@ static void nc_present(const NcFrame *f) {
 #else
 #define nc_busy_loading() 0
 static int nc_terminal_phase=-1;
+#ifndef NC_FRAME_OUTPUT
 static void nc_busy_overlay(const NcFrame *f) {
-    if (nc_terminal_phase<0 || nc_plain || f->cols<7 || f->rows<5) return;
+    NcBusyCell cells[8];
+    int count=nc_busy_cells(nc_terminal_phase,f->cols,f->rows,cells);
+    if (nc_plain || !count) return;
     fputs("\0337",stdout);
-    for (int i=0;i<8;i++) {
-        unsigned ink=nc_busy_rgb(nc_terminal_phase,i);
+    for (int i=0;i<count;i++) {
+        unsigned ink=cells[i].ink;
         fprintf(stdout,"\033[%d;%dH\033[44;38;2;%u;%u;%um●",
-                1+f->rows/2+nc_busy_y(i),1+f->cols/2+2*nc_busy_x(i),
+                1+cells[i].y,1+cells[i].x,
                 ink>>16,(ink>>8)&255,ink&255);
     }
     fputs("\0338",stdout);
     fflush(stdout);
 }
+#endif
 static inline void nc_busy_phase(int phase) {
     if (nc_terminal_phase==phase) return;
     nc_terminal_phase=phase;
     if (nc_plain || !nc_frame.cells || nc_frame.failed) return;
+#ifdef NC_FRAME_OUTPUT
+    nc_device_busy(phase);
+#else
     if (phase<0) nc_present(&nc_frame);
     else nc_busy_overlay(&nc_frame);
+#endif
 }
 #endif
 static void nc_frame_finish(int y,int x) {
@@ -422,7 +434,7 @@ static void nc_frame_finish(int y,int x) {
     if (f->failed || !f->cells) return;
     if (y>=0 && y<f->rows && x>=0 && x<f->cols) { f->y=y; f->x=x; }
     nc_present(f);
-#ifndef NC_GUI
+#if !defined(NC_GUI) && !defined(NC_FRAME_OUTPUT)
     nc_busy_overlay(f);
 #endif
 }

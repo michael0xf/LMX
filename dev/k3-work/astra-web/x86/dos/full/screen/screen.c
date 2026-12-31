@@ -227,7 +227,18 @@ static void restore_mouse(void) {
         __dpmi_free_dos_memory(dos.mouse.sel);
     } else if (dos.mouse.found) __dpmi_int(0x33,&r);
 }
+static int dos_phase=-1;
 static void show(void) {
+    NcBusyCell dots[8];
+    int count=nc_busy_cells(dos_phase,dos.w,dos.h,dots);
+#ifndef LMX_DOS_VIDEO
+    Cell save[8];
+    for (int i=0;i<count;i++) {
+        int at=dots[i].y*dos.w+dots[i].x;
+        save[i]=dos.frame[at];
+        dos.frame[at]=(Cell){7,0x10|colour(dots[i].ink)};
+    }
+#endif
     Cell *p=dos.mouse.shown ? dos.frame+dos.mouse.y*dos.w+dos.mouse.x : NULL;
     if (p) p->ink^=0x77;
 #ifdef LMX_DOS_VIDEO
@@ -236,11 +247,20 @@ static void show(void) {
         lmx_video_cell(x,y,cell.glyph,cell.ink);
     }
     overlays();
+    for (int i=0;i<count;i++)
+        lmx_video_cell(dots[i].x,dots[i].y,7,0x10|colour(dots[i].ink));
     if (!lmx_video_present()) dos.failed=1;
 #else
     ScreenUpdate(dos.frame);
 #endif
     if (p) p->ink^=0x77;
+#ifndef LMX_DOS_VIDEO
+    for (int i=0;i<count;i++) dos.frame[dots[i].y*dos.w+dots[i].x]=save[i];
+#endif
+}
+void nc_dos_busy(int phase) {
+    dos_phase=phase;
+    if (nc_raw && dos.frame) show();
 }
 void nc_dos_present(const NcFrame *f) {
     if (!nc_raw || f->failed || !f->cells || f->cols!=dos.w || f->rows!=dos.h) return;

@@ -14,7 +14,6 @@ else
     libs=$tmp/libs
     sh "$here/../libs/build.sh" "$libs"
 fi
-sh "$here/render.sh" "$tmp"
 cc() {
     "$DOS_CC" -march=i386 -std=gnu99 -Os -Werror \
         -I"$dos/threads" -I"$here" -I"$tmp" -I"$native" "$@"

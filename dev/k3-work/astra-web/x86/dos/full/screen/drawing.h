@@ -36,7 +36,7 @@ static void nc_paint_reset_input(void) {}
 #define NC_PAINT_TICKS() dos_millis()
 #define NC_PAINT_GIF nc_gif_write
 #include <gui/paint_core.h>
-#include <dos_canvas.inc>
+#include <gui/math_raster.h>
 
 static DosRect area(int x,int y,int w,int h) {
     if (x<0 || y<0 || x>=dos.w || y>=dos.h || w<=0 || h<=0)

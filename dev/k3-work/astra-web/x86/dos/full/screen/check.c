@@ -101,7 +101,7 @@ int main(int argc,char **argv) {
     TEST(nc_paint_frames()==2 && nc_paint_seek(1,0) && nc_paint_delay(-1)==25);
     TEST(nc_paint_remove());
     nc_picture_rect(3,14,24,h-16);
-    nc_dos_finish(1,3);
+    nc_frame_finish(1,3);
     bytes=nc_paint_encode("t.png");
     TEST(bytes>8);
     image=malloc(bytes);
@@ -112,8 +112,18 @@ int main(int argc,char **argv) {
     TEST(nc_picture_ready() && strstr(nc_picture_status(),"16 x 16"));
     TEST(nc_math_region(31,3,w-32,h-6,0)==0);
     nc_picture_rect(3,14,24,h-16);
-    nc_dos_finish(1,3);
+    nc_frame_finish(1,3);
     TEST(!nc_frame.failed);
+    TEST(nc_wheel_key(120)==1203 && nc_wheel_key(-1)==1204 && !nc_wheel_key(0));
+    NcBusyCell dots[8];
+    TEST(nc_busy_cells(2,w,h,dots)==8 && dots[2].ink==0xffffff);
+    TEST(dots[2].x==w/2+2 && dots[2].y==h/2);
+    TEST(!nc_busy_cells(-1,w,h,dots) && !nc_busy_cells(1,5,3,dots));
+    NcCell middle=nc_frame.cells[(h/2)*w+w/2+2];
+    nc_busy_phase(2);
+    nc_busy_phase(3);
+    nc_busy_phase(-1);
+    TEST(!memcmp(&middle,&nc_frame.cells[(h/2)*w+w/2+2],sizeof middle));
     if (argc>1) {
         char text[8]; int x,y,k;
         do { k=nc_event(50,text,&x,&y); } while (k!=27 && k!=-1);
@@ -138,7 +148,7 @@ int main(int argc,char **argv) {
     TEST(nc_paint_undo());
     TEST(nc_math_region(31,3,w-32,h-6,0)==0);
     nc_picture_rect(3,14,24,h-16);
-    nc_dos_finish(-1,-1);
+    nc_frame_finish(-1,-1);
     nc_paint_end();
     nc_picture_close();
     nc_math_close();

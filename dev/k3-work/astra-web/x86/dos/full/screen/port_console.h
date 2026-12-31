@@ -4,6 +4,7 @@
 #include <wchar.h>
 #include <wctype.h>
 #include <pthread.h>
+#define NC_FRAME_OUTPUT "dos_present.h"
 #include <port_frame.h>
 #include <port_wheel.h>
 #include "canvas.h"
@@ -27,18 +28,11 @@ extern int nc_raw;
 int nc_capture(void);
 void nc_restore(void);
 int nc_geometry(int *width,int *height);
-void nc_dos_present(const NcFrame *frame);
 int nc_dos_event(int wait,char *text,int *x,int *y);
 
 #ifndef LMX_DOS_BACKEND
 #include <assets.h>
 #include "port_table_input.h"
-static inline void nc_dos_finish(int y,int x) {
-    NcFrame *f=&nc_frame;
-    if (f->failed || !f->cells) return;
-    if (y>=0 && y<f->rows && x>=0 && x<f->cols) { f->y=y; f->x=x; }
-    nc_dos_present(f);
-}
 static inline int nc_event(int wait,char *text,int *x,int *y) {
     int k=nc_dos_event(wait,text,x,y);
     if (k==1533 && nc_table_active) return 1814;

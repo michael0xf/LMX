@@ -79,7 +79,7 @@ p = replace(p, '#ifdef NC_GUI\n#include "port_frame.h"', '#ifdef NC_PORT_FRAME_H
 
 p = (native / 'port_frame.h').read_text()
 p = replace(p, '    unsigned fg,bg;\n#endif\n    int trail;', '#endif\n    unsigned fg,bg;\n    int trail;')
-p = p[:p.index('#ifdef NC_COMPARE')] + '#include "present.h"' + p[p.index('\n#endif\nstatic void nc_frame_finish('):]
+p = '#define NC_FRAME_OUTPUT "present.h"\n' + p
 p = replace(p, '    NcFrame *f=&nc_frame;\n    f->failed=1;', '    NcFrame *f=&nc_frame;\n    nc_picture_rect(0,0,0,0);\n    f->failed=1;')
 (out / 'port_frame.h').write_text('#include "nt_picture.h"\n#include "nt_paint_api.h"\n' + p)
 (out / 'port_images.h').write_text('#include "nt_picture.h"\n')

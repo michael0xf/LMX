@@ -1,7 +1,7 @@
-# ed25519 119f930a0a4f0b1bd5fa3918f532f5cdcfb8c63ee93dba6503df789c2ad9325629b36989f96900252b27923a26c5eeff473195b003513a81c67276ffbbc68005
+# ed25519 fd576a3ecc1660348deaae60f10c99416eb1adf84fef3ea54e9de91f99bc47d9e1e54fe273ddeb4c3818676f755e3792d41daca6bcb21746bfa2a45f13cdc00b
 catalogue:
     format: 1
-    serial: 23
+    serial: 24
     date: "2026-12-31"
     module:
         name: "toy"
@@ -590,60 +590,60 @@ catalogue:
         entry: "LMX/lmx.exe"
     module:
         name: "lmx"
-        version: "233-r23"
+        version: "233-r24"
         kind: "app"
         platform: "freedos-i386"
         needs: "-"
-        bytes: 23807259
-        path: "apps/LMX-233-r23-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r23-freedos-x86.zip"
+        bytes: 29355210
+        path: "apps/LMX-233-r24-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r24-freedos-x86.zip"
         mirror: "-"
-        sha256: "a6a73143195c35d435e00f120bc0d6cdf9e0a7db63613ff05d8f78e797b21a98"
+        sha256: "3ba23f4aada3b58e4ae346050c4359d79a227defae0a4463cced354e8726c03a"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
         entry: "LMX/LMX.EXE"
     module:
         name: "lmx"
-        version: "233-r23"
+        version: "233-r24"
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 19613116
-        path: "apps/LMX-233-r23-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r23-windows-nt4-x86.zip"
+        bytes: 25159308
+        path: "apps/LMX-233-r24-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r24-windows-nt4-x86.zip"
         mirror: "-"
-        sha256: "985f245736ca783db32d218b5d0eccb4e3b310b8234528d8ce68d8b3221a1b24"
+        sha256: "3b8da2eb52661f31be008f887ef4494b7095efbda2e6db2c4e1b827034f0f3b7"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
         entry: "LMX/lmx.exe"
     module:
         name: "lmx-terminal"
-        version: "233-r23"
+        version: "233-r24"
         kind: "app"
         platform: "freedos-i386"
         needs: "-"
-        bytes: 23801853
-        path: "apps/LMX-Terminal-233-r23-freedos-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r23-freedos-x86.zip"
+        bytes: 29349805
+        path: "apps/LMX-Terminal-233-r24-freedos-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r24-freedos-x86.zip"
         mirror: "-"
-        sha256: "c949aaf1601de8845550758b678763c5ac3f0f6ab3f045ce03ac10790f37406d"
+        sha256: "67f838a40a7a1a5fc65a5ba457f59752a274ab72621614b5ea9b5e2879656507"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"
         entry: "LMX/LMX.EXE"
     module:
         name: "lmx-terminal"
-        version: "233-r23"
+        version: "233-r24"
         kind: "app"
         platform: "windows-i686"
         needs: "-"
-        bytes: 19592066
-        path: "apps/LMX-Terminal-233-r23-windows-nt4-x86.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r23-windows-nt4-x86.zip"
+        bytes: 25138257
+        path: "apps/LMX-Terminal-233-r24-windows-nt4-x86.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r24-windows-nt4-x86.zip"
         mirror: "-"
-        sha256: "badd389d2c0b79f72989b63958b8c04f09053db8657d68b874c791c2e35a0510"
+        sha256: "5e6bb78f3e57fb29d4bbace84c98b3f2a6b703947cab4fd2e753b45f4bebe38d"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import time
 from tempfile import TemporaryDirectory
@@ -16,9 +17,14 @@ def check(root, exe, sysroot):
     target = tree / "Right/subdir"
     target.mkdir(parents=True)
     (target / "inside.txt").touch()
-    env = dict(os.environ, HOME=str(root), LMX_APP_DIR=str(root),
-               LMX_LEFT="Left", LMX_RIGHT="Right", LMX_APPLICATIONS="",
-               SDL_VIDEO_DRIVER="x11")
+    # Give the package a fresh desktop profile and the private display only,
+    # matching the isolated PTY and SDL fixtures. Do not inherit CI options.
+    env = dict(PATH="/usr/bin:/bin", HOME=str(root), TMPDIR=str(root), LC_ALL="C.UTF-8",
+               LMX_LEFT="Left", LMX_RIGHT="Right", LMX_APP_DIR=str(root), LMX_APPLICATIONS="",
+               DISPLAY=os.environ["DISPLAY"], SDL_VIDEO_DRIVER="x11", SDL_LOGGING="video=debug",
+               SDL_FRAMEBUFFER_ACCELERATION="0", SDL_X11_FORCE_OVERRIDE_REDIRECT="1")
+    if os.getenv("XAUTHORITY"):
+        env["XAUTHORITY"] = os.environ["XAUTHORITY"]
     launch = [str(exe)]
     if sysroot:
         (root / "fonts").mkdir()
@@ -64,7 +70,7 @@ def check(root, exe, sysroot):
 
     try:
         print("Waiting for the packaged Commander to map its window")
-        wid = wait(window, "visible SDL window", 300 if sysroot else 90)
+        wid = wait(window, "visible SDL window", 180 if sysroot else 60)
         # No window manager runs on Xvfb. Do not wait indefinitely on --sync.
         xdo("windowfocus", wid)
         print(f"PASS: SDL window {wid} mapped on X11")
@@ -80,6 +86,13 @@ def check(root, exe, sysroot):
         print("PASS: F10 exited normally")
     except Exception:
         print("Visible X11 windows:", xdo("search", "--onlyvisible", "--name", ".*", check=False))
+        if shutil.which("xwininfo"):
+            subprocess.run(["xwininfo", "-root", "-tree"], timeout=10)
+        if app.poll() is None:
+            subprocess.run(["ps", "-p", str(app.pid), "-o", "pid,state,etime,time,wchan,comm"])
+            print("Window libraries:", sorted({line.split("/")[-1].strip()
+                  for line in Path(f"/proc/{app.pid}/maps").read_text().splitlines()
+                  if "/libSDL" in line or "/libX" in line or "/libxcb" in line}))
         print("Panel contents:", list((tree / "Right").rglob("*")))
         raise
     finally:

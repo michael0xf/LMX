@@ -28,7 +28,13 @@ source = source[:i] + r'''            while: i < 64
 p.write_text(source.replace('c.nc_apps_windows', 'c.nc_apps_dos'))
 p = modules / 'sessions.lm2'
 # DOS lends the full screen to interactive programs while they run.
-source = p.read_text().replace('            if: tty && c.nc_conpty_available() = 0\n                return: -1\n', '')
+source = p.read_text()
+# The Win32 child now supplies its own non-ConPTY fallback. DOS hands the
+# screen to COMMAND.COM and restores it in nc_dos_run for every tty job.
+begin = source.index('            if: tty && c.nc_conpty_available() = 0\n')
+end = source.index('            if: direct = 2\n', begin)
+source = source[:begin] + source[end:]
+assert 'nc_dos_local_shell(' not in source and 'c.nc_dos_spawn(' in source
 p.write_text(source)
 p = modules / 'script.lm2'
 # Child DJGPP startup may reopen descriptor 0 in DOS text mode.

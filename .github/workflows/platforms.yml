@@ -2,7 +2,7 @@ name: LMX platform preparation and test packages
 on:
   push:
     branches: [main]
-    paths: ['tools/platforms/*.sh', '.github/workflows/platforms.yml']
+    paths: ['dev/k3-work/astra-web/x86/dos/full/session/**', 'tools/platforms/*.sh', '.github/workflows/platforms.yml']
   workflow_dispatch:
     inputs:
       target:

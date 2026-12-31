@@ -6,6 +6,9 @@ extern void nc_restore(void);
 extern int nc_capture(void);
 
 #define nc_apps_dos 1
+#define nc_apps_android 0
+/* No file associations or folder shell. Retain executable launch via PATH. */
+#define nc_item_system 0
 #define nc_apps_android_refresh() 0
 #define nc_apps_android_count() 0
 #define nc_apps_android_label(index,out,cap) 0
@@ -53,5 +56,8 @@ static int nc_apps_start(const char *path) {
     int rc=nc_dos_exec_path(path,1);
     if (active) nc_capture();
     return rc>=0;
+}
+static int nc_item_action(const char *path,int action) {
+    return action==0 && nc_apps_start(path);
 }
 #endif

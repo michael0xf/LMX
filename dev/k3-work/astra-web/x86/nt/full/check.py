@@ -13,7 +13,7 @@ out = Path(sys.argv[1]).resolve()
 executables = []
 for device, kind, calls in (
         ("console", 3, {"ReadConsoleInputW", "WriteConsoleOutputW"}),
-        ("gdi", 2, {"CreateWindowExW", "ExtTextOutW", "PeekMessageW"})):
+        ("gdi", 2, {"CreateWindowExW", "ExtTextOutW", "PeekMessageW", "BitBlt", "StretchDIBits"})):
     folder = out / device
     exe = folder / "lmx.exe"
     executables.append(exe)
@@ -32,7 +32,8 @@ for device, kind, calls in (
         supported.add("gdi32.dll")
     if "file format pei-i386" not in dump or libs - supported:
         sys.exit(f"{device}: check PE32 architecture and DLLs {libs}")
-    for name in calls | {"CreateThread", "TlsAlloc", "SetEvent", "WaitForSingleObject"}:
+    terminal = {"ReadConsoleOutputW", "WriteConsoleInputW", "CreateFileMappingW"}
+    for name in calls | terminal | {"CreateThread", "TlsAlloc", "SetEvent", "WaitForSingleObject"}:
         if not re.search(r"\s" + name + r"$", dump, re.M):
             sys.exit(f"{device}: missing {name}")
     for name, source in [("lmx.lmx", out / "work/product/lmx.lmx"),

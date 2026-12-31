@@ -1,6 +1,7 @@
 /* Commander Full: Windows NT Unicode window backed by the shared NcFrame.
    Keep the last complete frame for WM_PAINT, even while no key is pressed. */
 #include "display.h"
+#include "nt_picture.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -15,15 +16,23 @@ HWND nt_window(void){return window;}
 static COLORREF color(unsigned rgb){
     return RGB(rgb>>16,(rgb>>8)&255,rgb&255);
 }
-static void paint(HWND hwnd){
-    PAINTSTRUCT ps;
-    HDC dc=BeginPaint(hwnd,&ps);
+/* Keep the backing bitmap between paint events. Exposing a window should
+   neither rescale the original raster nor reveal individual text draws. */
+static HDC backing;
+static HBITMAP bitmap,previous;
+static int buffer_w,buffer_h,dirty;
+static void release_bitmap(void){
+    if(backing && previous) SelectObject(backing,previous);
+    if(bitmap) DeleteObject(bitmap);
+    if(backing) DeleteDC(backing);
+    backing=NULL;
+    bitmap=previous=NULL;
+    buffer_w=buffer_h=0;
+}
+static void draw(HDC dc,RECT client){
     HFONT old=SelectObject(dc,font);
-    RECT client;
-    GetClientRect(hwnd,&client);
-    if(!frame) FillRect(dc,&client,GetStockObject(BLACK_BRUSH));
+    FillRect(dc,&client,GetStockObject(BLACK_BRUSH));
     for(int y=0;y<height;y++){
-        if((y+1)*ch<=ps.rcPaint.top || y*ch>=ps.rcPaint.bottom) continue;
         for(int x=0;x<width;){
             WCHAR line[128];
             int advance[128],count=0;
@@ -42,11 +51,37 @@ static void paint(HWND hwnd){
             x+=count;
         }
     }
+    nt_picture_draw(dc,cw,ch);
+    SelectObject(dc,old);
+}
+static void paint(HWND hwnd){
+    PAINTSTRUCT ps;
+    HDC dc=BeginPaint(hwnd,&ps);
+    RECT client;
+    GetClientRect(hwnd,&client);
+    if(client.right!=buffer_w || client.bottom!=buffer_h){
+        release_bitmap();
+        if(client.right && client.bottom){
+            backing=CreateCompatibleDC(dc);
+            bitmap=CreateCompatibleBitmap(dc,client.right,client.bottom);
+            if(backing && bitmap) previous=SelectObject(backing,bitmap);
+            if(!previous) release_bitmap();
+            else{
+                buffer_w=client.right;
+                buffer_h=client.bottom;
+                dirty=1;
+            }
+        }
+    }
+    if(backing){
+        if(dirty){draw(backing,client); dirty=0;}
+        RECT r=ps.rcPaint;
+        BitBlt(dc,r.left,r.top,r.right-r.left,r.bottom-r.top,backing,r.left,r.top,SRCCOPY);
+    }else draw(dc,client);
     if(caret_x>=0 && caret_y>=0 && GetFocus()==hwnd){
         RECT r={caret_x*cw,(caret_y+1)*ch-2,(caret_x+1)*cw,(caret_y+1)*ch};
         InvertRect(dc,&r);
     }
-    SelectObject(dc,old);
     EndPaint(hwnd,&ps);
 }
 static void key(WORD vk,WCHAR c){
@@ -102,6 +137,8 @@ static LRESULT CALLBACK proc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
 void nc_restore(void){
     if(window) DestroyWindow(window);
     window=NULL;
+    release_bitmap();
+    nc_picture_close();
     if(font) DeleteObject(font);
     font=NULL;
     free(frame);
@@ -154,6 +191,7 @@ void nt_show(const NtCell *cells,int cols,int rows,int cx,int cy){
     memcpy(frame,cells,bytes);
     width=cols;height=rows;
     caret_x=cx;caret_y=cy;
+    dirty=1;
     InvalidateRect(window,NULL,FALSE);
     UpdateWindow(window);
 }

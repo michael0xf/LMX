@@ -25,6 +25,7 @@ stage() {
          take' "$here/build.sh" > "$dir/stage.inc"
     . "$dir/stage.inc"
     python3 "$full/editor.py" "$dir/src/modules"
+    python3 "$full/viewer.py" "$here/gui" "$dir/src/modules"
     sed -i '/^    checks:/d' "$dir/src/recipe.lm2"
     sed '/^        dos:/,$d' "$full/../../targets.lm2" >> "$dir/src/recipe.lm2"
     echo '    checks:' >> "$dir/src/recipe.lm2"

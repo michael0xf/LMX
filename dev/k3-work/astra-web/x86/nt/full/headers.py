@@ -71,7 +71,9 @@ p = replace(p, 'WCHAR w = (WCHAR)ch, result;', '''WCHAR w = (WCHAR)ch, result;
 
 p = (native / 'port_frame.h').read_text()
 p = p[:p.index('#ifdef NC_COMPARE')] + '#include "present.h"' + p[p.index('\n#endif\nstatic void nc_frame_finish('):]
-(out / 'port_frame.h').write_text(p)
+p = replace(p, '    NcFrame *f=&nc_frame;\n    f->failed=1;', '    NcFrame *f=&nc_frame;\n    nc_picture_rect(0,0,0,0);\n    f->failed=1;')
+(out / 'port_frame.h').write_text('#include "nt_picture.h"\n' + p)
+(out / 'port_images.h').write_text('#include "nt_picture.h"\n')
 
 p = (win / 'port_files.h').read_text()
 p = replace(p,'kind|0x200020','kind|(nt4_system()?0x20:0x200020)')
@@ -89,4 +91,5 @@ p = replace(p,'if (!out->st_ino) return nc_fail(ENOTSUP);','''/* FAT on NT 4 has
 # Use the upstream short captions for fonts missing page arrows/search symbols.
 p = (native / 'port_navigation.h').read_text()
 p = replace(p, 'static int basic=-1;', 'static int basic=1;')
+p = replace(p, '#define nc_nav_picture() 0', '#define nc_nav_picture() nc_picture_active()')
 (out / 'port_navigation.h').write_text(p)

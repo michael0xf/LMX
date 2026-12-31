@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "LMX-233-r17-macos-arm64.zip": {
+      "run": 52956170118,
+      "sha256": "f66549c463a4d9386a47243e9efcd00563553613d6835b909b27b925001b9796"
+    },
+    "LMX-233-r17-windows-x64.zip": {
+      "run": 52956170223,
+      "sha256": "209939528aa9def956b4ed37c5b6b6faa7f41134e86161fdac21d2819a8a8139"
+    }
+  },
+  "build": [
+    "macos-arm64",
+    "windows-x64"
+  ]
+}

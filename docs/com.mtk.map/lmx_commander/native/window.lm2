@@ -3643,6 +3643,17 @@ NcWindow:
                     NcConsole\line\put(y x endX - x role value)
                 i += 1
             return: 0
+    # The last row belongs to the command line, outside the keyboard.
+    # Reserve it before the first key so the keys cannot move mid-press.
+    softPrompt:
+        return: int
+        shown:
+            if: State\full = 0 || State\shown = 0 || State\popup || State\phase || State\inputMode
+                return: 0
+            p :@Page side\get(State\side)
+            if: NcKeyPanel\State\page != p || p = State\reader || p\terminalId || p\chat || p\tables || p\database
+                return: 0
+            return: (p\mode = 0 && p\menu = 0) || p\mode = 11 || p\mode = 12
     surface:
         return: int
         draw:
@@ -3680,6 +3691,7 @@ NcWindow:
             if: c.nc_app_graphics = 0 && State\popup = 3
                 return: NcShared\screen\draw(w h)
             prompt :int h - 1
+            reserve :int softPrompt\shown()
             if: State\shown
                 prompt := 1
                 if: State\full = 0
@@ -3707,7 +3719,7 @@ NcWindow:
                         p\x := 0
                         p\y := 0
                         p\w := w
-                        p\h := h
+                        p\h := h - reserve
                         if: c.nc_app_graphics = 0 && (NcPair\State\kind || p\tables != 0 || p\database != 0)
                             p\h -= 2
                             prompt := h - 2
@@ -3764,7 +3776,7 @@ NcWindow:
                 return: sshDialog\draw(w h)
             if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
-            if: State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0 || NcDesk\State\focus = 50
+            if: reserve || State\full = 0 || State\shown = 0 || State\inputMode != 0 || State\line[0] != 0 || NcDesk\State\focus = 50
                 ink :int 3
                 if: NcDesk\State\focus = 50
                     ink := 4

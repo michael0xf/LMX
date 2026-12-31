@@ -27,6 +27,8 @@ Drag the cyan divider to change how much space the keys take up. Double-click th
 
 **⇄** moves Klava and the input focus to the other panel. With both panels visible, that panel expands to fill the window with Klava. In full screen, **⇄** brings both panels back and puts Klava in the other one. Tap twice to return to the original layout.
 
+In an expanded file panel, the **>** prompt stays visible below Klava. Start typing immediately. Tap the prompt to use the arrows to move within the command.
+
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)
 
 Tap **⌨** again or press **Alt+K** to close Klava. Switching panels with **Tab** also closes the keyboard. Use the same shortcut in the other panel to open it there.

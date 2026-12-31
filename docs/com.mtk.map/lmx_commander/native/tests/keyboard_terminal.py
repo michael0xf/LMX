@@ -98,6 +98,10 @@ def exercise(ui):
     original = ui.key('Ctrl')
     ui.tap('⇄')
     assert ui.contains('Right.txt') and not ui.contains('Left.txt'), ui.screen()
+    bottom = ui.key('Ctrl')[1]
+    ui.tap('US', 'q')
+    assert any(y > bottom and 'q' in text for y, x, text in ui.cells), ui.screen()
+    ui.tap('⌫')
     ui.tap('⇄')
     assert ui.contains('Left.txt') and ui.contains('Right.txt'), ui.screen()
     assert ui.key('Ctrl') == original

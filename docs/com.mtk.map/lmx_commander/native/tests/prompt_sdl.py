@@ -4,6 +4,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from keyboard_sdl import Sdl, keycaps, press
+from panes_sdl import bounds
 
 
 def prompt(ui, text):
@@ -50,7 +51,12 @@ def exercise(exe):
         try:
             ui.wait('Roots', 6)
             ui.event('Alt+K')
-            press(ui, 'US', '⇄', 'a')
+            press(ui, 'US', '⇄')
+            box, _, rows, _, ch = bounds(ui)
+            assert box[1] + box[3] <= (rows - 1) * ch, box
+            assert ui.frame().splitlines()[-1] == '>'
+            press(ui, 'a')
+            assert bounds(ui)[0] == box
             prompt(ui, 'a')
             ui.event('Home')
             ui.send('б')
@@ -65,6 +71,24 @@ def exercise(exe):
             ui.event('Alt+K')
             press(ui, '←', 'w')
             prompt(ui, 'wq')
+        finally:
+            ui.close()
+    with TemporaryDirectory() as tmp:
+        ui = Sdl(str(exe), Path(tmp), startup=True, LMX_SDL_HIDPI='1')
+        try:
+            ui.wait('Roots', 8)
+            ui.event('portrait')
+            ui.event('Alt+K')
+            press(ui, 'US', '⇄')
+            box, _, rows, _, ch = bounds(ui)
+            assert box[1] + box[3] <= (rows - 1) * ch, box
+            # The prompt is selectable even before the first character.
+            ui.event(f'tap 3 {rows - 1}')
+            press(ui, 'a', 'b', '←', 'x')
+            prompt(ui, 'axb')
+            assert bounds(ui)[0] == box
+            press(ui, '⇄')
+            prompt(ui, 'axb')
         finally:
             ui.close()
     print('PASS SDL panel selection, Roots, ⇄, explicit prompt and UTF-8 caret')

@@ -718,7 +718,7 @@ NcDesk:
                     State\focus := 50
                     return: 0
             else:
-                if: NcWindow\State\line[0] != 0 && y = NcConsole\device\height() - 1 && NcWindow\State\popup = 0
+                if: (NcWindow\State\line[0] != 0 || NcWindow.softPrompt\shown()) && y = NcConsole\device\height() - 1 && NcWindow\State\popup = 0
                     State\focus := 50
                     return: 0
             i :int 0

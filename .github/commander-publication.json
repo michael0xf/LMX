@@ -1,0 +1,33 @@
+{
+  "version": "233-r17",
+  "ports": {
+    "linux-riscv64-musl-graphics": {
+      "run": 52998695610,
+      "commit": "50a864ba75c2c6e16fb0d69c43efaf1e3d82e683",
+      "artifact": 18342989384,
+      "input": "e3354a2980690842fb0b074a387b376f57dd300b64daf17f92b17857c7a7cf54",
+      "sha256": "41a3827766dfaf2e108c9011aad66920ad0d44f18472d975555cb9acf068925c"
+    },
+    "mir-linux-x86_64-terminal": {
+      "run": 52998695606,
+      "commit": "50a864ba75c2c6e16fb0d69c43efaf1e3d82e683",
+      "artifact": 18344560306,
+      "input": "b3b04102aae7076e7b92afd2196157ae52932d5f9df9f93aea80cc416ba40c9e",
+      "sha256": "ac542506532a484b62ab15d0b13bfdb2ac5e4ee2f24b8e65061ff4da5d5f7489"
+    },
+    "mir-linux-x86_64-graphics": {
+      "run": 52998695606,
+      "commit": "50a864ba75c2c6e16fb0d69c43efaf1e3d82e683",
+      "artifact": 18343767362,
+      "input": "5b3f6e1930a54bbce322a953c48cec5ccff3c33748e8956ad9e0fe04ce9ce37d",
+      "sha256": "6599feb162f344ecad032ea2c70d03e203218d57a26e58c5eab415abdf585955"
+    },
+    "wasm-wasi-node": {
+      "run": 52996676064,
+      "commit": "55dbdac91901004ee6b10b7845349ee2a8483d7b",
+      "artifact": 18343425976,
+      "input": "c486bfc5f89759740e20b6bf87dda9ba2a000a16dfc0d3b5fb1dbe2510f32ed1",
+      "sha256": "c486bfc5f89759740e20b6bf87dda9ba2a000a16dfc0d3b5fb1dbe2510f32ed1"
+    }
+  }
+}

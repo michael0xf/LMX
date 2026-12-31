@@ -46,8 +46,13 @@ if [ "$product" = compact ]; then
     cp "$kit/cc.sh" "$out/cc"
     chmod +x "$out/cc"
     ulimit -s 65536
-    CC="$out/cc" HOSTCC=gcc TARGET=linux sh "$lib/install/build.sh" "${TOOL:?set TOOL}" "$out/sdk" sdk
+    CC="$out/cc" HOSTCC=gcc TARGET=linux sh "$lib/install/build.sh" "${TOOL:?set TOOL}" "$out/sdk" compact-sdk
     sdk=$out/sdk/product
+    test ! -f "$out/sdk/lmx_mcp_catalogue.h"
+    if grep -Ei 'sqlite|cjson|libvterm|lmx_commander|[/]mcp[/]' "$out/sdk/rows"; then
+        echo "Unexpected package in Compact" >&2
+        exit 1
+    fi
     "$cc" -std=c99 -Os -shared -D_GNU_SOURCE -DLMX_COMPACT_JNI -I"$sdk" \
         "$android/compact_jni.c" "$kit/compact.c" -L"$sdk" -llmx \
         -Wl,-z,defs -Wl,-z,max-page-size=16384 -o "$out/libmain.so"

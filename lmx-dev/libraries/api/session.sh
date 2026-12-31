@@ -4,7 +4,8 @@
 # Fail closed if the generated ABI changes. The CLI never uses this step.
 set -eu
 export LC_ALL=C
-awk '
+# Only the application SDK embeds an MCP catalogue through SQLite.
+awk -v compact="${LMX_COMPACT_SDK:-0}" '
 /^#include <lmx_sqlite3.c>$/ {
     print
     print "#include \"lmx_mcp_catalogue.h\""
@@ -82,7 +83,7 @@ entry && /^    return l_Stub_finish_run_/ {
     finish++
 }
 { print }
-END { if (start!=1 || begin!=1 || landing!=1 || finish!=1 || database!=1 || key!=1 ||
+END { if (start!=1 || begin!=1 || landing!=1 || finish!=1 || (database+0)!=(compact ? 0 : 1) || key!=1 ||
           env!=1 || path!=1 || args!=1 || guard!=1 || notified!=1 || leave!=3 || retry!=1 || settled!=1) exit 2 }
 ' "$1" > "$1.tmp" || { echo "Unsupported SDK entry in generated kernel." >&2; exit 2; }
 mv "$1.tmp" "$1"

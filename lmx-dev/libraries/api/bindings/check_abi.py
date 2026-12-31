@@ -22,7 +22,7 @@ def check():
                 "zig/lmx.zig", "dart/lib/abi.dart", "node/abi.js", "ruby/abi.rb",
                 "php/abi.h", "luajit/lmx_abi.lua", "julia/abi.jl"]
     paths = {name: [HERE / name] for name in packages}
-    python = HERE.parent / ("lmx" if (HERE.parent / "lmx.h").exists() else "python/lmx")
+    python = HERE.parent / ("lmx" if (HERE.parent / "lmx").is_dir() else "python/lmx")
     paths["python"] = [python / "_abi.py", python / "_api.py"]
     for name, files in paths.items():
         text = '\n'.join(f.read_text(encoding="utf8") for f in files)

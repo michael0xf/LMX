@@ -3,21 +3,22 @@
 # against both public headers before compiling the shared object.
 sdk=$out/product
 api=$here/../../../html/c-api
-cp "$api/lmx.h" "$api/message.c" "$api/actors.c" "$api/example.c" "$api/example.py" \
-    "$here/compact/lmx_loader.h" "$here/compact/check.c" "$sdk/"
-cp "$here/../api/lmx_module.h" "$here/../api/tests/table.c" "$sdk/"
-mkdir -p "$sdk/lmx"
-cp "$here/../api/python/lmx/"*.py "$sdk/lmx/"
-# Use an explicit source list. Keep local runtimes, caches and compiled
-# examples out of release archives, even after in-tree client builds.
-bindings=$here/../api/bindings
-mkdir -p "$sdk/bindings"
-cp "$bindings/files.txt" "$sdk/bindings/"
-while IFS= read -r file; do
-    case "$file" in ""|/*|*..*) exit 2 ;; esac
-    mkdir -p "$sdk/bindings/$(dirname "$file")"
-    cp "$bindings/$file" "$sdk/bindings/$file"
-done <"$bindings/files.txt"
+cp "$api/lmx.h" "$here/../api/lmx_module.h" "$here/compact/lmx_loader.h" "$here/compact/check.c" "$sdk/"
+if [ "$mode" = sdk ]; then
+    cp "$api/message.c" "$api/actors.c" "$api/example.c" "$api/example.py" "$here/../api/tests/table.c" "$sdk/"
+    mkdir -p "$sdk/lmx"
+    cp "$here/../api/python/lmx/"*.py "$sdk/lmx/"
+    # Use an explicit source list. Keep local runtimes, caches and compiled
+    # examples out of release archives, even after in-tree client builds.
+    bindings=$here/../api/bindings
+    mkdir -p "$sdk/bindings"
+    cp "$bindings/files.txt" "$sdk/bindings/"
+    while IFS= read -r file; do
+        case "$file" in ""|/*|*..*) exit 2 ;; esac
+        mkdir -p "$sdk/bindings/$(dirname "$file")"
+        cp "$bindings/$file" "$sdk/bindings/$file"
+    done <"$bindings/files.txt"
+fi
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/exports.txt"
 {
     sed -n 's/^LMX_API .*LMX_CALL \(lmx_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx.h"
@@ -50,11 +51,19 @@ case "$target" in
 esac
 set -- -I"$sdk" "$@"
 binary=$sdk/$dll
-vf="$vf -DSODIUM_STATIC -I$PWD/docs/com.mtk.map/http/app -I$LMX_LIBRARIES/llhttp/include -I$LMX_LIBRARIES/dyad/src"
+vf="$vf -DSODIUM_STATIC"
+if [ "$mode" = compact-sdk ]; then
+    vf="$vf -DLMX_COMPACT_SDK=1 -Os -ffunction-sections -fdata-sections"
+    if [ "$target" != mac ]; then set -- "$@" -Wl,--gc-sections; fi
+    if [ "$target" = linux ]; then set -- "$@" "-Wl,-soname,$dll"; fi
+else
+    vf="$vf -I$PWD/docs/com.mtk.map/http/app -I$LMX_LIBRARIES/llhttp/include -I$LMX_LIBRARIES/dyad/src"
+fi
 if [ "$target" = win ]; then
     # Match the Win64 HTTPS objects. Older MinGW headers otherwise hide
     # GetTickCount64 and the SRW lock functions used by bundled SQLite.
-    vf="$vf -D_WIN32_WINNT=0x0601 -DCJSON_HIDE_SYMBOLS -I$PWD/docs/com.mtk.map/http/app/win"
+    vf="$vf -D_WIN32_WINNT=0x0601"
+    if [ "$mode" = sdk ]; then vf="$vf -DCJSON_HIDE_SYMBOLS -I$PWD/docs/com.mtk.map/http/app/win"; fi
 fi
 sdk_exports() {
     # Inspect the linked binary, including cross-built DLLs. A linker can
@@ -62,7 +71,7 @@ sdk_exports() {
     export LC_ALL=C
     case "$target" in
         linux)
-            nm -D -g --defined-only -P "$binary" >"$out/symbols"
+            "${NM:-nm}" -D -g --defined-only -P "$binary" >"$out/symbols"
             awk '{print $1}' "$out/symbols" >"$out/exported" ;;
         mac)
             # dyld resolves the Mach-O export trie. The object symbol table

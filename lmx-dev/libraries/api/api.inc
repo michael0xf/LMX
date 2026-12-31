@@ -345,7 +345,6 @@ lmx_val *LMX_CALL lmx_read(lmx_ctx *c, const void *p, size_t n)
    documents. The request arena and transport buffer never escape. */
 lmx_val *LMX_CALL lmx_message(lmx_ctx *c, const void *p, size_t n)
 {
-    api_doc *d;
     lmx_val *v = NULL;
     if (api_enter(c, "lmx_message")) return NULL;
     if (c->port.settling) api_error_code(c, LMX_BUSY);
@@ -353,7 +352,13 @@ lmx_val *LMX_CALL lmx_message(lmx_ctx *c, const void *p, size_t n)
     else if (!p && n) api_error_code(c, LMX_ARGUMENT);
     else if (!n || memchr(p, 0, n) || !api_utf8(p, n))
         api_fail(c, LMX_PARSE, "Expected one UTF-8 message");
+#if defined(LMX_COMPACT_SDK)
+    /* No host application is registered in the standalone language library.
+       Never send a message to the installer's command-line entry point. */
+    else api_fail(c, LMX_UNAVAILABLE, "No application message handler in Compact");
+#else
     else {
+        api_doc *d;
         int rc = api_turn(c, p, n, 0);
         char *reply = c->port.reply;
         c->port.reply = NULL;
@@ -366,6 +371,7 @@ lmx_val *LMX_CALL lmx_message(lmx_ctx *c, const void *p, size_t n)
         }
         free(reply);
     }
+#endif
     api_leave(c);
     return v;
 }

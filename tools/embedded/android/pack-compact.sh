@@ -16,7 +16,20 @@ name=LMX-Compact-Terminal-$version-android-$arch
 out=$target/LMX
 mkdir -p "$out/licenses" "$target/dist"
 cp "$build/lmx" "$build/sdk/product"/{liblmx.so,lmx.h,lmx_module.h,lmx_loader.h,exports.txt,check.c} "$out/"
-cp tools/embedded/android/compact.c "$out/"
+# Keep the source example self-contained even though NT and Android share the client.
+api=lmx-dev/libraries/api
+cp lmx-dev/libraries/install/compact/client.c "$out/"
+sed 's|^#include ".*client.c"$|#include "client.c"|' tools/embedded/android/compact.c > "$out/compact.c"
+mkdir -p "$out/bindings" "$out/python/lmx"
+cp "$api"/python/lmx/*.py "$out/python/lmx/"
+cp "$api/bindings/files.txt" "$out/bindings/"
+while IFS= read -r file; do
+    case $file in ""|/*|*..*) exit 2 ;; esac
+    mkdir -p "$out/bindings/$(dirname "$file")"
+    cp "$api/bindings/$file" "$out/bindings/$file"
+done < "$api/bindings/files.txt"
+python3 -B "$out/bindings/check_abi.py"
+cc -std=c99 -Wall -Werror -fsyntax-only -I"$out" "$out/compact.c"
 cp tools/embedded/android/COMPACT.md "$out/README.md"
 cmp "$out/liblmx.so" "$app/src/compact/jniLibs/$abi/liblmx.so"
 for image in "$out/lmx" "$out/liblmx.so"; do
@@ -25,7 +38,7 @@ for image in "$out/lmx" "$out/liblmx.so"; do
 done
 readelf -l "$out/lmx" | grep -F '/system/bin/linker64'
 sh docs/com.mtk.map/http/network/kit/licenses.sh "$target" linux
-for license in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES cjson sqlite3; do
+for license in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
     cp "$target/licenses/$license.txt" "$out/licenses/"
 done
 cat > "$out/PACKAGE.LMX" <<END

@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 [Полная сборка LMX](index.html?lang=ru#downloads) открывает LMX Commander. [Компактная сборка LMX](read.html?doc=language&lang=ru#compact) содержит только загрузчик модулей и libcurl.
 
-Полная сборка для Linux (оконная и терминальная) и Windows — 233-r14, для macOS — 233-r13, для Android — 233-r12. Компактная версия для Linux, Windows и macOS — 233-r3, для Android — 233-r12. Список контрольных сумм охватывает все десять файлов.
+Полная сборка для Linux (оконная и терминальная) и Windows — 233-r15, для macOS — 233-r13, для Android — 233-r12. Компактная версия для Linux и Windows — 233-r4, для macOS — 233-r3, для Android — 233-r12. Для FreeDOS x86 обе сборки вышли в версии 233-r15, каждая в графическом и терминальном вариантах. В общем списке 14 контрольных сумм.
 
-Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r14/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
+Сохраните ZIP или APK и общий [список контрольных сумм SHA-256](downloads/233-r15/SHA256SUMS) в одной папке. Архивы выпущены без подписи. Контрольная сумма позволяет проверить целостность загрузки. Личность издателя она не подтверждает.
 
 **Linux** · В папке с архивом выполните команду и убедитесь, что рядом с именем вашего файла стоит `OK`.
 
@@ -26,21 +26,21 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · В папке с архивом выполните команду и сравните значение `Hash` со строкой для того же файла в `SHA256SUMS`. Регистр букв не имеет значения.
 
 ```powershell
-$archives = 'LMX-233-r14-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
+$archives = (Get-Content .\SHA256SUMS) -replace '^\S+\s+', ''
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-После проверки APK перенесите его на устройство Android. Если вы скачали ZIP, распакуйте папку `LMX` целиком. Если вы скачали обе сборки, распакуйте их в разные каталоги.
+После проверки APK перенесите его на устройство Android. Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог.
 
 [Запуск полной сборки](commander-download.ru.md) · [Запуск компактной сборки](read.html?doc=language&lang=ru#compact)
 
 <a id="abi1"></a>
 ## Встраиваемая библиотека
 
-На странице [«Язык LMX»](read.html?doc=language&lang=ru#embedded) скачайте архив LMX Embedded для своей системы и [контрольные суммы Embedded](downloads/233-abi1-r3/SHA256SUMS). Этот список относится к трём архивам с библиотекой. Все три архива без подписи.
+На странице [«Язык LMX»](read.html?doc=language&lang=ru#embedded) скачайте архив LMX Embedded для своей системы и [контрольные суммы Embedded](downloads/233-abi1-r4/SHA256SUMS). Этот список относится к трём архивам с библиотекой. Все три архива без подписи.
 
-В Linux выполните `sha256sum --check --ignore-missing SHA256SUMS`. В macOS — `shasum -a 256 --ignore-missing -c SHA256SUMS`. В Windows PowerShell выполните `Get-FileHash .\LMX-Embedded-233-abi1-r3-windows-x64.zip -Algorithm SHA256` и сравните результат со строкой для этого файла в `SHA256SUMS`.
+В Linux выполните `sha256sum --check --ignore-missing SHA256SUMS`. В macOS — `shasum -a 256 --ignore-missing -c SHA256SUMS`. В Windows PowerShell выполните `Get-FileHash .\LMX-Embedded-233-abi1-r4-windows-x64.zip -Algorithm SHA256` и сравните результат со строкой для этого файла в `SHA256SUMS`.
 
 Распакуйте архив. В папке `LMX-Embedded` запустите `./check` в Linux или macOS или `.\check.exe` в Windows. Чтобы проверить загрузчик, выполните `./compact/lmx check` в Linux или macOS или `.\compact\lmx.exe check` в Windows.
 
@@ -61,9 +61,11 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 Чтобы установить Python, повторите команду с `--yes` в конце. В macOS замените `.\lmx.exe` на `./lmx`. Так же можно выбрать компилятор, подставив его имя и версию из списка.
 
-**Linux x86-64.** Для Python и компиляторов в каталоге есть пакеты под glibc. Их предлагает [установщик из библиотеки LMX Embedded](c-api.ru.md#lmx_loader_apply). В полной и компактной сборках 233 для Linux используется musl. Для них этих пакетов в списке пока нет.
+**Linux x86-64.** Выполните `./lmx install list`. Если в системе есть загрузчик GNU для x86-64, полная и компактная сборки предлагают Python, GCC, Clang и TinyCC. Сам LMX работает и без glibc. Пакеты для glibc можно установить и через [LMX Embedded](c-api.ru.md#lmx_loader_apply).
 
 Например, вызов `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` покажет план установки Python без скачивания архива. После подтверждения замените последний аргумент на `1`.
+
+**FreeDOS x86.** Команда `LMX check` в компактной сборке проверяет подпись встроенного каталога. Компиляторов Си и Python для FreeDOS в каталоге пока нет. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
 <a id="compiler"></a>
 ## Транслятор и GCC

@@ -101,6 +101,11 @@ static int li_remove(const char *p) {
 #define LI_PLATFORM "android-" LI_CPU
 #elif defined(__linux__) && defined(__GLIBC__)
 #define LI_PLATFORM "linux-" LI_CPU "-gnu"
+#elif defined(__linux__) && defined(__x86_64__)
+/* A static musl launcher also runs on GNU systems. Select the catalogue
+   for the programs the host can start, without linking to the host libc. */
+#define LI_PLATFORM (access("/lib64/ld-linux-x86-64.so.2",X_OK)==0 ? \
+                     "linux-x86_64-gnu" : "linux-x86_64-musl")
 #elif defined(__linux__)
 #define LI_PLATFORM "linux-" LI_CPU "-musl"
 #elif defined(__DJGPP__)

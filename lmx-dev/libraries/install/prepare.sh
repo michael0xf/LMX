@@ -66,6 +66,7 @@ awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; to
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
     site && /^        name: "toy"$/ {tool=1}
+    site && /^        kind: "app"$/ {tool=1}
     END {if(tool) printf "%s",row}' "$here/modules.lmx" >>"$body"
 if [ "$site_only" = 0 ]; then
 cmake -S third_party/lmx_c99_compact/portable -B "$work/portable" \
@@ -191,38 +192,64 @@ for file do
     [ -f "$file" ] && [ ! -L "$file" ] || fail "Missing release asset: $file"
     base=${file##*/}
     suffix=
-    case "$base" in
-        *-linux-x86_64.zip) system=linux-x86_64; platform=linux-x86_64-gnu ;;
-        *-linux-musl-x86_64.zip) system=linux-musl-x86_64; platform=linux-x86_64-musl ;;
-        *-linux-arm64-gnu.zip) system=linux-arm64-gnu; platform=linux-arm64-gnu ;;
-        *-linux-arm64.zip) system=linux-arm64; platform=linux-arm64-gnu ;;
-        *-windows-x64.zip) system=windows-x64; platform=windows-x86_64; suffix=.exe ;;
-        *-macos-arm64.zip) system=macos-arm64; platform=macos-arm64 ;;
-        *-macos-x86_64.zip) system=macos-x86_64; platform=macos-x86_64 ;;
-        *) fail "Unknown platform: $base" ;;
-    esac
-    stem=${base%-$system.zip}
-    case "$stem" in
-        LMX-[0-9]*) name=lmx; rev=${stem#LMX-}; entry=LMX/lmx ;;
-        LMX-Commander-Window-*) name=commander-window; rev=${stem#LMX-Commander-Window-}; entry=LMX-Commander/mix ;;
-        LMX-Commander-*) name=commander; rev=${stem#LMX-Commander-}; entry=LMX-Commander/mix ;;
-        LMX-Player-*) name=player; rev=${stem#LMX-Player-}; entry=lmx_player ;;
-        LMX-Compact-*) name=loader; rev=${stem#LMX-Compact-}; entry=LMX/lmx ;;
-        LMX-Loader-*) name=loader; rev=${stem#LMX-Loader-}; entry=LMX-Loader/lmx-loader ;;
-        LMX-Embedded-*) name=embedded; rev=${stem#LMX-Embedded-}; entry=LMX-Embedded/check ;;
-        LMX-Tool-*) name=lmx-tool; rev=${stem#LMX-Tool-}; entry=LMX-Tool/lmx ;;
-        *) fail "Unrecognised program: $base" ;;
-    esac
-    word "$rev" || fail "Invalid version: $rev"
+    word "$base" || fail "Bad release filename: $base"
     [ ! -e "$out/apps/$base" ] || fail "Duplicate asset: $base"
     cp "$file" "$out/apps/$base"
     unzip -tqq "$out/apps/$base"
     unzip -Z1 "$out/apps/$base" >"$work/entries"
+    system=
+    if grep -Fxq LMX/PACKAGE.LMX "$work/entries"; then
+        # A self-described ZIP does not need a platform-specific naming rule.
+        # Parse four data fields. Never evaluate a release as shell or LMX.
+        [ "$(grep -Fxc LMX/PACKAGE.LMX "$work/entries")" = 1 ] || fail "Duplicate descriptor: $base"
+        unzip -p "$out/apps/$base" LMX/PACKAGE.LMX | head -c 1025 >"$work/descriptor"
+        [ "$(wc -c <"$work/descriptor")" -le 1024 ] || fail "Oversized descriptor: $base"
+        awk -F '"' '
+            NR==1 && $0=="package:" { next }
+            NR==2 && $1=="    name: " && NF==3 && $3=="" { name=$2; next }
+            NR==3 && $1=="    version: " && NF==3 && $3=="" { rev=$2; next }
+            NR==4 && $1=="    platform: " && NF==3 && $3=="" { platform=$2; next }
+            NR==5 && $1=="    entry: " && NF==3 && $3=="" { entry=$2; next }
+            { bad=1 }
+            END {
+                if (bad || NR!=5 || name=="" || rev=="" || platform=="" || entry=="" ||
+                    name rev platform entry ~ /[^a-zA-Z0-9_+.\/-]/) exit 1
+                print name, rev, platform, entry
+            }' "$work/descriptor" >"$work/package" || fail "Invalid descriptor: $base"
+        read -r name rev platform entry <"$work/package"
+        word "$name" && word "$platform" || fail "Invalid package name or platform: $base"
+        case "$entry" in /*|*..*|*//*|*/|./*|*/./*) fail "Invalid entry: $entry" ;; esac
+    else
+        case "$base" in
+            *-linux-x86_64.zip) system=linux-x86_64; platform=linux-x86_64-gnu ;;
+            *-linux-musl-x86_64.zip) system=linux-musl-x86_64; platform=linux-x86_64-musl ;;
+            *-linux-arm64-gnu.zip) system=linux-arm64-gnu; platform=linux-arm64-gnu ;;
+            *-linux-arm64.zip) system=linux-arm64; platform=linux-arm64-gnu ;;
+            *-windows-x64.zip) system=windows-x64; platform=windows-x86_64; suffix=.exe ;;
+            *-macos-arm64.zip) system=macos-arm64; platform=macos-arm64 ;;
+            *-macos-x86_64.zip) system=macos-x86_64; platform=macos-x86_64 ;;
+            *) fail "Unknown platform: $base" ;;
+        esac
+        stem=${base%-$system.zip}
+        case "$stem" in
+            LMX-Terminal-[0-9]*) name=lmx-terminal; rev=${stem#LMX-Terminal-}; entry=LMX/lmx ;;
+            LMX-[0-9]*) name=lmx; rev=${stem#LMX-}; entry=LMX/lmx ;;
+            LMX-Commander-Window-*) name=commander-window; rev=${stem#LMX-Commander-Window-}; entry=LMX-Commander/mix ;;
+            LMX-Commander-*) name=commander; rev=${stem#LMX-Commander-}; entry=LMX-Commander/mix ;;
+            LMX-Player-*) name=player; rev=${stem#LMX-Player-}; entry=lmx_player ;;
+            LMX-Compact-*) name=loader; rev=${stem#LMX-Compact-}; entry=LMX/lmx ;;
+            LMX-Loader-*) name=loader; rev=${stem#LMX-Loader-}; entry=LMX-Loader/lmx-loader ;;
+            LMX-Embedded-*) name=embedded; rev=${stem#LMX-Embedded-}; entry=LMX-Embedded/check ;;
+            LMX-Tool-*) name=lmx-tool; rev=${stem#LMX-Tool-}; entry=LMX-Tool/lmx ;;
+            *) fail "Unrecognised program: $base" ;;
+        esac
+    fi
+    word "$rev" || fail "Invalid version: $rev"
     if grep -Eq '(^|/)TEST-ONLY[.]txt$' "$work/entries" && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then
         fail "Test archive in a production catalogue: $base"
     fi
-    grep -Fxq "$entry$suffix" "$work/entries" || fail "Missing $entry$suffix in $base"
-    if [ "$name" = lmx ]; then
+    [ "$(grep -Fxc -- "$entry$suffix" "$work/entries")" = 1 ] || fail "Missing or duplicate $entry$suffix in $base"
+    if [ -n "$system" ] && { [ "$name" = lmx ] || [ "$name" = lmx-terminal ]; }; then
         # Older Commander packages keep their own root, entry point and names.
         for component in terminal/lmx client/lmx tree/lmx pair/lmx-pair check/lmx; do
             grep -Fxq "LMX/$component$suffix" "$work/entries" || fail "Missing $component$suffix in $base"
@@ -233,7 +260,7 @@ for file do
             grep -Fxq "LMX/window/lmx.lmx" "$work/entries" || fail "Missing window/lmx.lmx in $base"
         fi
     fi
-    if [ "$name" = commander-window ]; then
+    if [ -n "$system" ] && [ "$name" = commander-window ]; then
         grep -Fxq "LMX-Commander/window/lmx_commander$suffix" "$work/entries" || fail "No window in $base"
     fi
     needs=-
@@ -254,7 +281,7 @@ for file do
     # with the same suffix may require glibc, so check the musl notice too.
     if [ "$system" = linux-x86_64 ] && grep -Fxq LMX/licenses/musl.txt "$work/entries"; then
         case "$name" in
-            lmx|loader) row "$name" "$rev" app linux-x86_64-musl - "apps/$base" "$entry$suffix" "MIT + notices" ;;
+            lmx|lmx-terminal|loader) row "$name" "$rev" app linux-x86_64-musl - "apps/$base" "$entry$suffix" "MIT + notices" ;;
         esac
     fi
     # The standalone ARM64 Commander is statically linked. Other ARM64

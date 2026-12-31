@@ -9,13 +9,16 @@
 7. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
 8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
 9. [Документы проекта LMX](index.html?lang=ru#project-documents)
-10. <a id="compact"></a>**Скачать LMX 233-r3 · компактная сборка**
-    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r14/SHA256SUMS)
+10. <a id="compact"></a>**Скачать LMX · компактная сборка**
+    - 233-r4 · [Linux x86-64](downloads/233-r15/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r15/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Без подписи · [SHA-256](downloads/233-r15/SHA256SUMS)
+    - FreeDOS x86 · 233-r15 · [Графическая](downloads/233-r15/LMX-Compact-233-r15-freedos-x86.zip) · [Терминальная](downloads/233-r15/LMX-Compact-Terminal-233-r15-freedos-x86.zip)
 11. [LMX Embedded и адаптеры для 19 языков](#embedded)
 
 Компактная сборка LMX — это [автоматический установщик](verify-downloads.ru.md#installer). В неё входят только загрузчик модулей и [libcurl](operators/net.ru.md), с помощью которой он скачивает файлы. Выберите архив для своей системы и [проверьте его контрольную сумму](verify-downloads.ru.md#commander). Распакуйте архив и откройте папку `LMX` в терминале. Чтобы увидеть список доступных модулей, выполните `./lmx install list` в Linux или macOS или `.\lmx.exe install list` в Windows PowerShell.
 
-В [полную сборку LMX](index.html?lang=ru#downloads) входят все модули LMX. При запуске открывается [LMX Commander](commander.ru.md).
+В **FreeDOS** нужен DPMI-хост, например CWSDPMI, чтобы запускать 32-битные программы. Команда `LMX` открывает графическое или текстовое меню загрузчика. Чтобы проверить подпись встроенного каталога, выполните `LMX check`. Команда `LMX install list` покажет доступные модули. Для FreeDOS в этом списке пока только учебный модуль `toy`.
+
+Чтобы запустить [LMX Commander](commander.ru.md), скачайте [полную сборку LMX](index.html?lang=ru#downloads). В неё входят все модули, доступные для вашей системы.
 
 Тот же установщик работает и в полной сборке. Он покажет, какие компиляторы Си и версии Python доступны для вашей системы, и с вашего согласия установит выбранную версию. Для [транслятора LMX](verify-downloads.ru.md#compiler) он сам подберёт подходящую версию GCC.
 
@@ -108,11 +111,11 @@ LMX совмещает выразительность динамических �
 **Модульность через C API.** Встраиваемое ядро LMX можно подключить к приложению на любом языке с поддержкой C ABI. При необходимости встроенный установщик развернёт полную рабочую среду.
 
 <a id="embedded"></a>
-## Скачать LMX Embedded 233-abi1-r3
+## Скачать LMX Embedded 233-abi1-r4
 
 Каждый архив содержит библиотеку LMX, адаптеры для всех языков из списка и примеры. В папке `compact/` уже есть [компактная сборка](#compact) для выбранной системы.
 
-[Linux x86-64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r3/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
+[Linux x86-64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Без подписи · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Как проверить архив](verify-downloads.ru.md#abi1)
 
 Распакуйте `LMX-Embedded`. В корне находятся `lmx.h` и пакет `lmx` для Python. Остальные адаптеры и примеры лежат в `bindings/`. [API встраиваемой библиотеки](read.html?doc=c-api&lang=ru)
 

@@ -1,0 +1,61 @@
+#ifndef LMX_DOS_MODULE_TAGS_H
+#define LMX_DOS_MODULE_TAGS_H
+
+/* Keep unambiguous lower-case short tags such as toy@1 in place.
+   No encoded directory ever contains '@'. Check the exact tag before
+   using any existing encoded directory, even for remove or install run. */
+static int li_dos_short_tag(const char *tag)
+{
+    return !strpbrk(tag,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") &&
+           li_dos_component(tag,strlen(tag));
+}
+
+static int li_dos_module(char *path,const char *root,const char *tag)
+{
+    if (li_dos_short_tag(tag)) return li_join(path,root,tag);
+    unsigned char digest[crypto_hash_sha256_BYTES];
+    char hex[11],name[13],mark[LI_CAP];
+    if (crypto_hash_sha256(digest,(const unsigned char *)tag,strlen(tag))) return 0;
+    sodium_bin2hex(hex,sizeof hex,digest,5);
+    snprintf(name,sizeof name,"M%.7s.%s",hex,hex+7);
+    if (!li_join(path,root,name)) return 0;
+    if (!li_kind(path)) return 1;
+    if (!li_folder(path) || !li_join(mark,path,"LMXTAG.DAT")) return 0;
+    char *saved=li_read(mark);
+    int match=saved && !strcmp(saved,tag);
+    free(saved);
+    if (!match) fputs("Module directory belongs to another tag or has no matching receipt.\n",stderr);
+    return match;
+}
+
+static int li_dos_mark(const char *dir,const char *name,const char *version)
+{
+    char tag[200],mark[LI_CAP];
+    int n=snprintf(tag,sizeof tag,"%s@%s",name,version);
+    if (n<0 || (size_t)n>=sizeof tag) return 0;
+    return li_dos_short_tag(tag) ||
+           (li_join(mark,dir,"LMXTAG.DAT") && li_save(mark,tag));
+}
+
+/* The publisher signs the original path and URLs. Only the offline copy
+   under --from has a short alias. Its signed byte count and digest still
+   have to match the exact release requested by the user. */
+static const char *li_dos_source(const char *folder,const char *name,const char *source)
+{
+    static const struct {const char *name,*short_path;} aliases[]={
+        {"lmx","apps/GUI.ZIP"}, {"lmx-terminal","apps/TERM.ZIP"},
+        {"loader","apps/CMPGUI.ZIP"}, {"loader-terminal","apps/CMPTERM.ZIP"}
+    };
+    if (strncmp(source,"apps/",5) || !strstr(source,"-freedos-")) return source;
+    for (size_t i=0;i<sizeof aliases/sizeof aliases[0];++i) {
+        if (strcmp(name,aliases[i].name)) continue;
+        const char *alias=aliases[i].short_path;
+        char path[LI_CAP];
+        if (folder && li_join(path,folder,alias) && li_kind(path)==0 &&
+            li_join(path,folder,source) && li_regular(path)) return source;
+        return alias;
+    }
+    return source;
+}
+
+#endif

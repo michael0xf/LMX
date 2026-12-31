@@ -25,7 +25,7 @@ compile -I"$here" -I"$here/session" -I"$here/screen" $(cat "$deps/data/cflags") 
     -I"$work/headers" $(cat "$deps/libs/cflags") -I"$native" \
     -I"$root/lmx-dev/libraries/install" -I"$vendor/libssh2/include" $(cat "$deps/net/cflags") \
     -DNC_TERM_KEYBOARD -DNC_EXTERNAL_PLAYER=0 -include "$dos/platform.h" \
-    -include "$here/fs.h" -include "$work/headers/port_local.h" \
+    -include "$here/fs.h" -include "$dos/compact/port.h" -include "$work/headers/port_local.h" \
     -include "$work/headers/port_links.h" -include "$here/screen/port_console.h" \
     -fsanitize-coverage=trace-pc -c "$stage/product/lmx.c" -o "$work/lmx.o"
 compile -c "$dos/threads/threads.c" -o "$work/threads.o"

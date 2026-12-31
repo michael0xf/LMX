@@ -30,6 +30,9 @@ sed -e 's/caption: "Applications"/caption: "Apps"/' \
     -e 's/caption: "RenMov"/caption: "Move"/' -e 's/caption: "Delete"/caption: "Del"/' \
     -e 's/caption: "PullDn"/caption: "Menu"/' "$docs/layout.lmx" > "$dir/layout.lmx"
 . "$dir/stage.inc"
+# Use the same FAT paths, archive reader and module receipts in Commander
+# and in both standalone Compact programs.
+python3 "$dos/../compact/stage.py" "$root/lmx-dev/libraries/install" "$dir"
 test -s "$dir/assets.h"
 test -s "$dir/src/modules/nav_data.lm2"
 printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2"

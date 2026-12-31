@@ -9,13 +9,16 @@
 7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
-10. <a id="compact"></a>**Download LMX 233-r3 · compact build**
-    - [Linux x86-64](downloads/233-r12/LMX-Compact-233-r3-linux-x86_64.zip) · [Windows x64](downloads/233-r12/LMX-Compact-233-r3-windows-x64.zip) · [macOS arm64](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Unsigned · [SHA-256](downloads/233-r14/SHA256SUMS)
+10. <a id="compact"></a>**Download LMX · compact build**
+    - 233-r4 · [Linux x86-64](downloads/233-r15/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r15/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-arm64.zip) · [macOS x86_64 · 233-r3](downloads/233-r12/LMX-Compact-233-r3-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Unsigned · [SHA-256](downloads/233-r15/SHA256SUMS)
+    - FreeDOS x86 · 233-r15 · [Graphical](downloads/233-r15/LMX-Compact-233-r15-freedos-x86.zip) · [Terminal](downloads/233-r15/LMX-Compact-Terminal-233-r15-freedos-x86.zip)
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
 The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
 
-The [full LMX build](index.html?lang=en#downloads) includes all LMX modules and opens [LMX Commander](commander.en.md) on startup.
+On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Run `LMX` to open the loader’s graphical or text menu. Use `LMX check` to verify the signature of the built-in catalog and `LMX install list` to list available modules. The current FreeDOS list contains only the sample module `toy`.
+
+To run [LMX Commander](commander.en.md), download the [full LMX build](index.html?lang=en#downloads). It includes all modules available for your system.
 
 The same installer runs in the full build. It lists the C compilers and Python versions available for your system and installs your choice after you confirm. For the [LMX translator](verify-downloads.en.md#compiler), it selects a compatible version of GCC for you.
 
@@ -108,11 +111,11 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 **Modularity through the C API.** The embedded LMX kernel can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
 <a id="embedded"></a>
-## Download LMX Embedded 233-abi1-r3
+## Download LMX Embedded 233-abi1-r4
 
 Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build](#compact) for the selected system.
 
-[Linux x86-64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r3/LMX-Embedded-233-abi1-r3-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r3/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
+[Linux x86-64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64 · 233-abi1-r2](downloads/233-abi1-r2/LMX-Embedded-233-abi1-r2-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
 
 Extract `LMX-Embedded`. The root contains `lmx.h` and the Python package `lmx`. The other adapters and their examples are in `bindings/`. [Embeddable library API](read.html?doc=c-api&lang=en)
 

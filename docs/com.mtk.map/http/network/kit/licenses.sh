@@ -15,6 +15,9 @@ kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
+if [ "${LMX_KIT_TARGET:-}" != dos ]; then
+    cp "$root/third_party/sljit/LICENSE" "$dest/sljit.txt"
+fi
 if [ -d "$kit/window" ]; then
     cp "$root/docs/com.mtk.map/lmx_commander/native/gui/GLYPHS-LICENSE.txt" "$dest/GLYPHS-LICENSE.txt"
 fi

@@ -75,7 +75,8 @@ signed() {
         row toy 1 any "$path" 225
         row elsewhere 1 unknown-platform "$path" 225
         row newkernel 1 any "$path" 999999
-        if [ "$1" != 1 ]; then row toy "$1" any toy2.lm2 225; fi
+        # A newer catalogue need not include the legacy lmx field.
+        if [ "$1" != 1 ]; then row toy "$1" any toy2.lm2 225 | sed '/^        lmx:/d'; fi
     } >unsigned
     openssl pkeyutl -sign -inkey signing.pem -rawin -in unsigned -out signature
     { printf '# ed25519 '; hex <signature; printf '\n'; cat unsigned; } >"$3"

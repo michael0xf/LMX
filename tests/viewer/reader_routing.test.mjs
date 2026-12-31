@@ -106,6 +106,7 @@ test("old LMX Tools bookmarks open the corresponding guide and keep their trail"
 });
 
 test("both editions render a stable project list and the language page links back to its anchor", () => {
+  const { createHash } = createRequire(import.meta.url)("node:crypto");
   const { htmlDir } = routing();
   const render = documentRenderer();
   const links = list => Array.from(list.matchAll(/<li><a href="([^"]+)"/g),
@@ -124,9 +125,13 @@ test("both editions render a stable project list and the language page links bac
     // After the builds only links to the corresponding application pages
     // belong here. Introduce the applications in Contents and LMX Tools.
     const release = download.split("</ul>")[0];
-    const builds = [...release.matchAll(/<li>[^<]*<a href="downloads\/[^"]*LMX-Commander-Window-[^"]+\.zip"[^>]*>.*?<\/li>/g)];
-    assert.ok(builds.some(([li]) => li.includes("-linux-x86_64.zip")));
-    assert.ok(builds.some(([li]) => li.includes("-windows-x64.zip")));
+    const builds = [...release.matchAll(/<li>[^<]*<a href="downloads\/[^"]+\.zip">.*?<\/li>/g)];
+    const full = builds.map(([row]) => row).join("\n");
+    for (const target of ["linux-x86_64", "windows-x64"]) {
+      assert.match(full, new RegExp(`href="downloads/([^/"]+)/LMX-\\1-${target}\\.zip"`), lang);
+    }
+    assert.match(full, /href="downloads\/([^/"]+)\/LMX-Terminal-\1-linux-x86_64\.zip"/, lang);
+    assert.doesNotMatch(full, /LMX-Commander-Window-|LMX-Compact-/);
     const shortcuts = release.slice(builds.at(-1).index + builds.at(-1)[0].length);
     assert.match(shortcuts, /<li><a /);
     assert.equal(shortcuts.replace(/<a href="[^"]+">[^<]+<\/a>|<\/?li>|[\s·]/g, ""), "");
@@ -182,45 +187,65 @@ test("both editions render a stable project list and the language page links bac
     }
     assert.ok(!contents.some(link => route(link) === "c-api"));
     const page = render("language", lang);
-    const language = links(page.split("<ol>")[1].split("</ol>")[0]);
+    const contentsList = page.split("<ol>")[1].split("</ol>")[0];
+    const compact = contentsList.split('id="md-compact"')[1].split("</ul>")[0];
+    const dos = release.match(/href="downloads\/(\d+-r\d+)\/LMX-\1-freedos-x86\.zip"/);
+    assert.ok(dos, lang + " FreeDOS release");
+    const version = dos[1];
+    const checksumLink = release.match(/href="(downloads\/[^/"]+\/SHA256SUMS)"/);
+    assert.ok(checksumLink, lang + " shared checksums");
+    const sums = readFileSync(new URL("../../html/" + checksumLink[1], import.meta.url), "utf8").split(/\r?\n/);
+    for (const [section, prefix] of [[release, "LMX-"], [compact, "LMX-Compact-"]]) {
+      const archives = Array.from(section.matchAll(/href="([^"]*freedos-x86\.zip)"/g), match => match[1]);
+      const folder = `downloads/${version}/`;
+      assert.deepEqual(archives, ["", "Terminal-"].map(mode =>
+        `${folder}${prefix}${mode}${version}-freedos-x86.zip`), lang + " " + prefix);
+      assert.ok(section.includes(`href="${checksumLink[1]}"`), lang + " FreeDOS checksums");
+      for (const archive of archives) {
+        const file = readFileSync(new URL("../../html/" + archive, import.meta.url));
+        assert.equal(file.readUInt32BE(0), 0x504b0304, archive);
+        const digest = createHash("sha256").update(file).digest("hex");
+        assert.ok(sums.includes(`${digest}  ${archive.slice(folder.length)}`), archive);
+      }
+    }
+    const language = links(contentsList.replace(/<ul>[\s\S]*?<\/ul>/g, ""));
+    assert.equal(language.pop().hash, "#embedded");
     assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",
       `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     const apiLink = `href="read.html?doc=c-api&amp;lang=${lang}"`;
     assert.equal(page.split(apiLink).length - 1, 1);
-    assert.ok(page.includes(`<p><a ${apiLink}>`));
+    const embedded = page.split('id="md-embedded"')[1].split('id="md-adapters"')[0];
+    assert.ok(embedded.includes(`<a ${apiLink}>`), lang + " Embedded API link");
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang
     for (const link of [...contents.slice(0, 10), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
   }
 });
 
-test("both C API guides show native LMX tables before optional modules", () => {
+test("both C API guides introduce optional modules before the native API and tables", () => {
   const render = documentRenderer();
   for (const lang of ["ru", "en"]) {
     const page = render("c-api", lang);
     const anchor = name => page.indexOf(`id="md-${name}"`);
-    const start = anchor("tables"), end = anchor("mix"), optional = anchor("optional");
-    assert.ok(anchor("messages") >= 0 && anchor("messages") < anchor("direct"), lang);
-    assert.ok(anchor("direct") < anchor("fields") && anchor("fields") < start, lang);
-    const intro = page.slice(0, anchor("direct"));
+    let previous = -1;
+    for (const id of ["optional", "sqlite", "methods", "lmx_bind", "lmx_invoke", "service",
+      "usage", "availability", "messages", "direct", "fields", "tables", "python-client",
+      "abi", "lmx_do", "loader-api", "mix", "catalog", "python"]) {
+      const position = anchor(id);
+      assert.ok(position > previous, lang + " #" + id);
+      previous = position;
+    }
+    const intro = page.slice(anchor("messages"), anchor("direct"));
     for (const word of ["lmx_message", "tools/list", "tools/call", "actors.c"]) {
       assert.ok(intro.includes(word), lang + " " + word);
     }
-    assert.ok(page.slice(optional).includes("AgentAccess"), lang);
-    assert.ok(start >= 0 && start < end && end < optional, lang);
-    const tables = page.slice(start, end);
+    assert.ok(page.slice(anchor("optional"), anchor("usage")).includes("AgentAccess"), lang);
+    const tables = page.slice(anchor("tables"), anchor("python-client"));
     for (const fragment of ["columns:", "rows:", "lmx_at", "table.open", "table.sum", "lmx_write"]) {
       assert.ok(tables.includes(fragment), `${lang} #tables ${fragment}`);
     }
     // Include filenames and link targets in this check, not only visible text.
-    assert.doesNotMatch(page.slice(0, optional), /mp3|csv|json|sqlite|\btoy\b/i, lang);
-    for (const id of ["fields", "python-client", "abi", "lmx_do", "loader-api"]) {
-      assert.ok(anchor(id) >= 0 && anchor(id) < optional, lang + " #" + id);
-    }
-    for (const id of ["sqlite", "lmx_bind", "lmx_invoke", "service", "python"]) {
-      assert.ok(anchor(id) > optional, lang + " #" + id);
-    }
-    assert.ok(anchor("methods") > optional && anchor("catalog") > optional, lang);
+    assert.doesNotMatch(page.slice(anchor("usage"), anchor("mix")), /mp3|csv|json|sqlite|\btoy\b/i, lang);
   }
 });
 
@@ -231,12 +256,12 @@ test("each C API function has a link, a target and its header signature in both 
   assert.equal(entries.length, 32);
   for (const lang of ["ru", "en"]) {
     const page = render("c-api", lang);
-    const reference = page.slice(page.indexOf('id="md-abi"'));
-    const index = reference.split("</table>")[0];
+    const index = page.split('id="md-abi"')[1].split("</table>")[0];
     for (const [, declaration, name] of entries) {
       const signature = declaration.replace("LMX_CALL ", "").replace(/\s+/g, " ");
       assert.ok(index.includes('href="#' + name + '"'), lang + " link to " + name);
-      const sections = reference.split('id="md-' + name + '"');
+      // Module methods are documented above the ABI table, other functions below it.
+      const sections = page.split('id="md-' + name + '"');
       assert.equal(sections.length, 2, lang + " anchor for " + name);
       const detail = sections[1].split('<span id="md-')[0];
       assert.ok(detail.includes("<code>" + signature + "</code>"), lang + " " + signature);

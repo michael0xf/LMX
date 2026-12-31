@@ -4,16 +4,23 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It includes all LMX modules, including the loader, network services and database drivers.
+1. [Download the full LMX build](https://michael0xf.github.io/LMX/html/index.html?lang=en#downloads) for your system. It comes with the LMX modules for your system, including the loader, network services and database drivers. For [FreeDOS](#freedos), choose the graphical or terminal build.
 2. [Verify the ZIP checksum](https://michael0xf.github.io/LMX/html/read.html?doc=html/verify-downloads.en.md&lang=en#commander). The archives are unsigned.
 3. Extract the entire archive into a folder where you can create files. On **macOS**, open `LMX Commander.app`. On Linux and Windows, open a terminal in the `LMX` folder, run the file check and choose how to start Commander.
 
-| System | Check files | Open a window | Run in a terminal |
+| System | Check files | Graphical mode | Run in a terminal |
 | --- | --- | --- | --- |
 | Linux x86-64 | `./lmx check` | `./lmx` | `./lmx terminal` |
 | Linux Terminal x86-64 | `./lmx check` | — | `./lmx` |
 | Windows x64 (PowerShell) | `.\lmx.exe check` | `.\lmx.exe` | `.\lmx.exe terminal` |
 | macOS arm64 | `./lmx check` | `LMX Commander.app` or `./lmx` | `./lmx terminal` |
+| FreeDOS x86 VGA/VESA | — | `LMX` | — |
+| FreeDOS Terminal x86 | — | — | `LMX` |
+
+<a id="freedos"></a>
+On **FreeDOS**, install a DPMI host such as CWSDPMI to run 32-bit programs. Extract the archive to a writable FAT drive. Keep `LMX.EXE`, `LMX.LMX` and `LMX.DB` together and run `LMX` in that directory. Use short filenames (8.3). In a virtual machine, start with 256 MiB of RAM. The first launch may take several minutes.
+
+For viewing images and drawing, choose the graphical build (VGA 640×480 or VESA 800×600). The terminal build uses 80×25 text mode. Mouse support requires a DOS driver. Both builds support SQLite. Neither includes clients for PostgreSQL, MySQL or MongoDB.
 
 On Linux and Windows, `lmx` returns control to your terminal or file manager as soon as it starts the window. Closing the terminal leaves the window open. Set `LMX_KIT_FOREGROUND=1` to wait for the window to close. The `lmx terminal` command and scripts stay attached to the terminal.
 

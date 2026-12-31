@@ -7,9 +7,9 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 The [full LMX build](index.html?lang=en#downloads) opens LMX Commander. The [compact LMX build](read.html?doc=language&lang=en#compact) includes only the module loader and libcurl.
 
-The full build is 233-r14 on Linux (graphical and terminal) and Windows, 233-r13 on macOS and 233-r12 on Android. The compact build is 233-r3 on Linux, Windows and macOS, and 233-r12 on Android. The checksum file covers all ten downloads.
+The full build is 233-r15 on Linux (graphical and terminal) and Windows, 233-r13 on macOS and 233-r12 on Android. The compact build is 233-r4 on Linux and Windows, 233-r3 on macOS and 233-r12 on Android. Both FreeDOS x86 builds are 233-r15, each with a graphical and a terminal edition. The shared checksum file covers all 14 downloads.
 
-Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r14/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
+Save the ZIP or APK and the shared [SHA-256 checksum file](downloads/233-r15/SHA256SUMS) in the same folder. The archives are unsigned. A matching checksum verifies download integrity. It cannot authenticate the publisher.
 
 **Linux** · In the download folder, run this command and look for `OK` next to your filename.
 
@@ -26,21 +26,21 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 **Windows PowerShell** · Run this command in the download folder. Compare the `Hash` value with the entry for the same filename in `SHA256SUMS`. Uppercase and lowercase letters are equivalent.
 
 ```powershell
-$archives = 'LMX-233-r14-windows-x64.zip', 'LMX-Compact-233-r3-windows-x64.zip', 'LMX-233-r12-android.apk', 'LMX-Compact-233-r12-android.apk'
+$archives = (Get-Content .\SHA256SUMS) -replace '^\S+\s+', ''
 Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-After checking an APK, transfer it to the Android device. For a ZIP archive, extract the entire `LMX` folder. If you downloaded both builds, unpack them in separate directories.
+After checking an APK, transfer it to the Android device. Verify a FreeDOS archive before copying it to a DOS disk, where the filename may be shortened. Extract each ZIP in full into a separate directory.
 
 [Start the full build](commander-download.en.md) · [Start the compact build](read.html?doc=language&lang=en#compact)
 
 <a id="abi1"></a>
 ## Embeddable library
 
-On [The LMX language](read.html?doc=language&lang=en#embedded), download the LMX Embedded archive for your system and the [Embedded checksums](downloads/233-abi1-r3/SHA256SUMS). This list covers the three library archives. All three archives are unsigned.
+On [The LMX language](read.html?doc=language&lang=en#embedded), download the LMX Embedded archive for your system and the [Embedded checksums](downloads/233-abi1-r4/SHA256SUMS). This list covers the three library archives. All three archives are unsigned.
 
-On Linux, run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, run `shasum -a 256 --ignore-missing -c SHA256SUMS`. In Windows PowerShell, run `Get-FileHash .\LMX-Embedded-233-abi1-r3-windows-x64.zip -Algorithm SHA256` and compare the result with the matching entry in `SHA256SUMS`.
+On Linux, run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, run `shasum -a 256 --ignore-missing -c SHA256SUMS`. In Windows PowerShell, run `Get-FileHash .\LMX-Embedded-233-abi1-r4-windows-x64.zip -Algorithm SHA256` and compare the result with the matching entry in `SHA256SUMS`.
 
 Extract the archive. In `LMX-Embedded`, run `./check` on Linux or macOS, or `.\check.exe` on Windows. To check the loader, run `./compact/lmx check` on Linux or macOS, or `.\compact\lmx.exe check` on Windows.
 
@@ -61,9 +61,11 @@ For example, if Python version `3.14.11+20261215` appears in the list, preview t
 
 To install Python, repeat the command with `--yes` at the end. On macOS, replace `.\lmx.exe` with `./lmx`. To install a compiler, use its name and version from the list instead.
 
-**Linux x86-64.** The [installer in the LMX Embedded library](c-api.en.md#lmx_loader_apply) offers Python and compiler packages built for glibc. The full and compact Linux builds of LMX 233 use musl. The catalog has no matching packages for those builds yet.
+**Linux x86-64.** Run `./lmx install list`. If the system has the x86-64 GNU dynamic loader, the full and compact builds offer Python, GCC, Clang and TinyCC. LMX itself runs without glibc. You can also install packages for glibc through [LMX Embedded](c-api.en.md#lmx_loader_apply).
 
 For example, `lmx_loader_apply("add", "python", "3.14.11+20261215", NULL, 1, 0)` previews the Python installation without downloading the archive. After the user confirms, change the last argument to `1`.
+
+**FreeDOS x86.** Run `LMX check` in the compact build to verify the signature of the built-in catalog. The catalog does not yet offer C compilers or Python for FreeDOS. To run Commander, choose the [full build](index.html?lang=en#downloads).
 
 <a id="compiler"></a>
 ## Translator and GCC

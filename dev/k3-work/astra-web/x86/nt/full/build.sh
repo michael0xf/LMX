@@ -62,3 +62,4 @@ else
     python3 "$full/check.py" "$out"
 fi
 python3 "$full/package.py" "$out"
+sh "$full/../../guest-tool.sh" nt "$tool" "$out/tool"

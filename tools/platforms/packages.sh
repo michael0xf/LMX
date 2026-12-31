@@ -30,7 +30,8 @@ if [[ $target == nt4 ]]; then
     sh "$x/core.sh" "$work"
     bash "$x/nt/full/build.sh" "$work/host/lmx" "$work/full"
     bash "$x/nt/compact/build.sh" "$work/host/lmx" "$work/full" "$work/compact"
-    python3 "$x/nt/downloads.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
+    python3 -B "$x/nt/downloads.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
+    python3 -B "$x/verify-kit.py" "$out" nt
     python3 -B tools/platforms/check-desktop.py "$out"/*.zip
     (cd "$out" && sha256sum -c SHA256SUMS)
     exit
@@ -53,7 +54,8 @@ if [[ $target == freedos ]]; then
     sh "$dos/downloads/build.sh" "$deps" "$work/compact"
     DOS_STANDALONE=1 sh "$dos/compact/check.sh" "$work/compact/terminal/LMX.EXE"
     sh "$dos/compact/test-tags.sh" "$deps" "$work/compact"
-    python3 "$dos/downloads/package.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
+    python3 -B "$dos/downloads/package.py" "$version" "$work/full" "$work/compact" "$out" > "$out/SHA256SUMS"
+    python3 -B "$x/verify-kit.py" "$out" dos
     (cd "$out" && sha256sum -c SHA256SUMS)
     exit
 fi

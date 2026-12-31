@@ -27,6 +27,7 @@ for row in args.sums.read_text().splitlines():
 if len(sums) != 4:
     sys.exit("Expected four nt32 ZIPs")
 versions = set()
+full_kits = {}
 for key, suffix in variants.items():
     pattern = rf"LMX{suffix}-([0-9]+-r[0-9]+)-windows-nt4-x86.zip"
     [filename] = [s for s in sums if re.fullmatch(pattern, s)]
@@ -48,10 +49,30 @@ for key, suffix in variants.items():
                 sys.exit("Missing Compact API or bindings")
             if archive.testzip():
                 sys.exit("Damaged SDK payload")
-        if key in "gt" and sorted(archive.namelist()) != sorted("LMX/" + name for name in names):
-            sys.exit("Unexpected ZIP layout: " + filename)
-        for name in names:
-            (folder / name).write_bytes(archive.read("LMX/" + name))
+        members = set(archive.namelist())
+        if not {"LMX/SRC/recipe.lm2", "LMX/SRC/FILES.TSV"} <= members:
+            sys.exit("Missing kernel sources: " + filename)
+        if key in "gt":
+            if not {"LMX/TOOL/LMX.EXE", "LMX/TOOL/LMX.LMX", "LMX/abi/lmx.dll",
+                    "LMX/MODULES/FILES.TSV", "LMX/SOURCE.ZIP"} <= members:
+                sys.exit("Incomplete Full layout: " + filename)
+            full_kits[key] = {n[8:]: hashlib.sha256(archive.read(n)).digest()
+                              for n in members if n.startswith("LMX/abi/")}
+        else:
+            included = full_kits["g" if key == "w" else "t"]
+            expected = {n[4:]: hashlib.sha256(archive.read(n)).digest()
+                        for n in members if not n.startswith("LMX/SRC/")}
+            if included != expected:
+                sys.exit("Different ABI kits: " + filename)
+        if not {"LMX/" + name for name in names} <= members:
+            sys.exit("Missing files: " + filename)
+        for name in members:
+            if (not name.startswith("LMX/") or "\\" in name or ":" in name or
+                    set(name.split("/")) & {"", ".", ".."}):
+                sys.exit("Invalid member " + name)
+            target = folder / name[4:]
+            target.parent.mkdir(exist_ok=True, parents=True)
+            target.write_bytes(archive.read(name))
 if len(versions) != 1:
     sys.exit("Mixed versions")
 for name in ["lmx.lmx", "lmx.sqlite"]:
@@ -91,6 +112,11 @@ prep = ["d:", "cd \\", "if exist nt32\\probe.exe goto busy", "md nt32", "cd nt32
         "copy e:\\probe.exe .", "ver > system.txt"]
 for key in variants:
     prep += [f"md {key}", f"copy e:\\{key}\\*.* {key}"]
+    for directory in sorted(p for p in (out/key).rglob("*") if p.is_dir()):
+        rel = str(directory.relative_to(out)).replace("/", "\\")
+        prep.append(f'md "{rel}"')
+        if any(p.is_file() for p in directory.iterdir()):
+            prep.append(f'copy "e:\\{rel}\\*.*" "{rel}" >nul')
     if key in "gt":
         prep += [f"md {key}\\left", f"md {key}\\right", f"md {key}\\left\\tree",
                  f"md {key}\\left\\tree\\empty", f'md "{key}\\left\\tree\\sub dir"',

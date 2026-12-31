@@ -48,11 +48,13 @@ def imports(file, pe):
     return re.findall(r"DLL Name:\s+(\S+)" if pe else r"\(NEEDED\).*\[([^\]]+)\]", output)
 
 
-def check_kit(path, archive):
+def check_kit(path, archive, *, nt_full=False):
     """Require a working host interface, even when the loader runs by itself."""
     nt32 = path.name.endswith("-windows-nt4-x86.zip")
     win = "-windows-" in path.name
     root = "LMX/" if nt32 or "LMX/lmx-cli" in archive.namelist() or "LMX/lmx-cli.exe" in archive.namelist() else "LMX-Embedded/"
+    if nt_full:
+        root = "LMX/abi/"
     dll = "lmx.dll" if win else "liblmx.dylib" if "-macos-" in path.name else "liblmx.so"
     exe = ".exe" if win else ""
     launcher = ("lmx" if nt32 else "compact/lmx") + exe
@@ -72,7 +74,7 @@ def check_kit(path, archive):
     if not required <= names:
         sys.exit(f"{path.name}: incomplete Compact kit, missing {sorted(required - names)}")
     if any(PurePosixPath(i).name.lower() in ("lmx.lmx", "lmx.sqlite", "lmx_commander.exe",
-                                             "lmx_commander") for i in archive.namelist()):
+                                             "lmx_commander") for i in archive.namelist() if i.startswith(root)):
         sys.exit(f"{path.name}: Commander payload in Compact kit")
     files = archive.read(root + "bindings/files.txt").decode().splitlines()
     reference = Path(__file__).resolve().parents[2] / "lmx-dev/libraries/api/bindings/files.txt"
@@ -97,7 +99,10 @@ def check(path):
     with ZipFile(path) as archive, TemporaryDirectory() as work:
         members = set(archive.namelist())
         kit = path.name.startswith(("LMX-Embedded-", "LMX-Compact-"))
-        library, clients = check_kit(path, archive) if kit else (None, set())
+        nt_full = not kit and path.name.endswith("-windows-nt4-x86.zip")
+        if nt_full and not {"LMX/SRC/FILES.TSV", "LMX/TOOL/LMX.EXE", "LMX/MODULES/FILES.TSV"} <= members:
+            sys.exit(f"{path.name}: missing kernel, Tool or modules")
+        library, clients = check_kit(path, archive, nt_full=nt_full) if kit or nt_full else (None, set())
         binaries = set()
         for item in archive.infolist():
             with archive.open(item) as source:
@@ -141,7 +146,7 @@ def check(path):
                       or (name.startswith("@loader_path/") and local in members)):
                     continue
                 missing.append(f"{item.filename} requires {name}")
-        if kit and not ({library} | clients) <= binaries:
+        if (kit or nt_full) and not ({library} | clients) <= binaries:
             missing.append("invalid Compact library or client image")
     if missing or not count:
         raise SystemExit(f"{path.name}: " + ("\n".join(missing) or "no desktop binaries"))

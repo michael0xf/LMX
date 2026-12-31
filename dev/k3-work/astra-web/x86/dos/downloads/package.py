@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import re
+import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 here = Path(__file__).resolve().parent
@@ -11,7 +12,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("version")
 for arg in ("full", "compact", "output"):
     parser.add_argument(arg, type=Path)
+parser.add_argument("--tool", type=Path, help="native Tool build from guest-tool.sh")
 args = parser.parse_args()
+sys.path.insert(0, str(root/"dev/k3-work/astra-web/x86"))
+from distribution import guide, include_kit, payloads
+shared, extras = payloads(args.tool or args.full/"tool", dos=True)
+clients = {}
 version = args.version
 if not re.fullmatch(r"[0-9]+-r[0-9]+", version):
     parser.error("Expected a release version such as 233-r15")
@@ -52,7 +58,7 @@ See MPY/README.TXT to embed MicroPython and access LMX documents.
 See ../LICENSE.TXT and ../NOTICES.TXT for licenses.
 """.replace("\n", "\r\n").encode("ascii")
 
-for compact, build in ((False, args.full), (True, args.compact)):
+for compact, build in ((True, args.compact), (False, args.full)):
     kind = "loader" if compact else "lmx"
     title = "LMX Compact" if compact else "LMX Commander"
     notices = (args.full/"NOTICES.TXT").read_bytes()
@@ -116,6 +122,13 @@ require the VGA/VESA edition. See the port notes for device support.
             for f in ("LMX.LMX", "LMX.DB"):
                 files[f] = (build/mode/f).read_bytes()
             files["FONT.TXT"] = (here.parent/"full/screen/FONT.TXT").read_bytes()
+        files["README.TXT"] += guide(not compact, dos=True)
+        if compact:
+            files.update(shared)
+            clients[mode] = files
+        else:
+            files.update(extras)
+            include_kit(files, clients[mode], dos=True)
         exe = files["LMX.EXE"]
         if (not exe.startswith(b"MZ") or b"-----BEGIN CERTIFICATE-----" not in exe
                 or b"freedos-i386" not in exe or not all(files.values())):

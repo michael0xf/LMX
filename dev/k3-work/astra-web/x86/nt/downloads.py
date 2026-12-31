@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[5]
@@ -10,7 +11,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("version")
 for arg in ("full", "compact", "output"):
     parser.add_argument(arg, type=Path)
+parser.add_argument("--tool", type=Path, help="native Tool build from guest-tool.sh")
 args = parser.parse_args()
+sys.path.insert(0, str(root/"dev/k3-work/astra-web/x86"))
+from distribution import guide, include_kit, payloads
+shared, extras = payloads(args.tool or args.full/"tool", dos=False)
+clients = {}
 if not re.fullmatch(r"[0-9]+-r[0-9]+", args.version):
     parser.error("Expected a release version such as 233-r18")
 args.output.mkdir(parents=True, exist_ok=True)
@@ -75,7 +81,7 @@ def compact_notices(data):
                     for name in sorted(names))
 
 
-for compact, build in ((False, args.full), (True, args.compact)):
+for compact, build in ((True, args.compact), (False, args.full)):
     title = "Compact" if compact else "Commander Full"
     kind = "compact" if compact else "lmx"
     for mode, display in (("gdi", "GDI"), ("console", "Win32 Console")):
@@ -158,6 +164,13 @@ F6 moves and F10 exits. Graphical canvases require the GDI edition.
         else:
             for leaf in ("lmx.lmx", "lmx.sqlite"):
                 files[leaf] = (build/mode/leaf).read_bytes()
+        files["README.TXT"] += guide(not compact, dos=False)
+        if compact:
+            files.update(shared)
+            clients[mode] = files
+        else:
+            files.update(extras)
+            include_kit(files, clients[mode])
         if not all(files.values()) or not notices:
             raise SystemExit(f"Empty release component in {outfile}")
         with ZipFile(outfile, "x") as archive:

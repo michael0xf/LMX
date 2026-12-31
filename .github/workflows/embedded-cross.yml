@@ -47,12 +47,37 @@ jobs:
           if [[ ! -d "$ANDROID_NDK" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358'
           fi
-          dest="$RUNNER_TEMP/LMX-Embedded"
-          bash tools/embedded/android/build.sh "$dest"
           request=.github/android-publication.json
           version=$(jq -er .version "$request")
           id=$(jq -er .run "$request")
           [[ "$version" =~ ^[0-9]+-r[0-9]+$ && "$id" =~ ^[0-9]+$ ]]
+          # Rebuild with the exact signed snapshot in the APK even when a different
+          # platform has published a newer catalogue since the native build.
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "$RUNNER_TEMP/apk-run.json"
+          sha=$(jq -er 'select(.head_branch=="main" and .conclusion=="success" and
+            .path==".github/workflows/android-release.yml" and
+            .repository.id==.head_repository.id) | .head_sha' "$RUNNER_TEMP/apk-run.json")
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          file=lmx-dev/libraries/install/modules.v2.lmx
+          gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$sha" --jq .content | base64 -d > "$RUNNER_TEMP/apk-catalogue"
+          python3 - "$RUNNER_TEMP/apk-catalogue" "$file" <<'PYTHON'
+          from pathlib import Path
+          import subprocess,sys
+          source, target = map(Path, sys.argv[1:])
+          header, body = source.read_bytes().split(b'\n', 1)
+          if not header.startswith(b'# ed25519 '):
+              raise ValueError('Missing publisher signature')
+          key = bytes.fromhex(target.with_suffix('.pub').read_text().strip())
+          source.with_suffix('.der').write_bytes(bytes.fromhex('302a300506032b6570032100') + key)
+          source.with_suffix('.sig').write_bytes(bytes.fromhex(header[10:].decode('ascii')))
+          source.with_suffix('.body').write_bytes(body)
+          subprocess.run(['openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-keyform', 'DER',
+                          '-inkey', source.with_suffix('.der'), '-sigfile', source.with_suffix('.sig'),
+                          '-in', source.with_suffix('.body')], check=True)
+          target.write_bytes(source.read_bytes())
+          PYTHON
+          dest="$RUNNER_TEMP/LMX-Embedded"
+          bash tools/embedded/android/build.sh "$dest"
           gradle=docs/com.mtk.map/lmx_commander/native/android/app/build.gradle
           [[ "$version" == "$(awk -F'"' '/^ *versionName / {print $2}' "$gradle")" ]] || {
             echo "The approved Compact APK does not match this checkout" >&2

@@ -33,7 +33,19 @@ def inventory():
     for doc in ['index.html','html/index.html','html/index.en.md','html/index.ru.md',
                 'html/language.en.md','html/language.ru.md']:
         text = (ROOT/doc).read_text()
-        links.update(re.findall(re.escape(BASE) + r'(LMX-[\w.-]+\.(?:zip|apk))', text))
+        url = re.escape(BASE) + r'(?P<file>LMX-[\w.-]+\.(?:zip|apk))'
+        pattern = (r'\[(?P<label>[^\]\n]+)\]\(' + url + r'\)' if doc.endswith('.md')
+                   else r'<a\b[^>]*href="' + url + r'"[^>]*>(?P<label>[^<]+)</a>')
+        matches = list(re.finditer(pattern, text))
+        if not matches or len(matches) != len(re.findall(url, text)):
+            raise SystemExit(f'{doc}: missing or unrecognized package link')
+        for match in matches:
+            filename = match['file']
+            version = re.search(r'-(\d+(?:-abi\d+)?-r\d+)-', filename)
+            labels = re.findall(r'\b\d+(?:-abi\d+)?-r\d+\b', match['label'])
+            if not version or labels != [version[1]]:
+                raise SystemExit(f"{doc}: check label '{match['label']}' for {filename}")
+            links.add(filename)
     if not links or links != set(expected):
         raise SystemExit(f'Fix links or checksums first: {links ^ set(expected)}')
     return expected

@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Check download labels and checksum inventory
+        run: python3 -B -c 'from tools.release_packages import inventory; inventory()'
       - name: Stage committed site tree
         run: python3 tools/build_site_index.py --publish-to _site --publish-committed
       - name: Report staged size

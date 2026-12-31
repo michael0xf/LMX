@@ -36,11 +36,12 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /LICENSE
-            /html/downloads/${{ matrix.version }}/
+            /tools/fetch_windows_fixture.py
             /lmx-dev/libraries/install/modules.pub
             /lmx-dev/libraries/api/python/tests/
             /docs/com.mtk.map/http/network/kit/check_window.py
 
+      - run: python tools/fetch_windows_fixture.py "${{ matrix.version }}"
       - name: Verify publisher, signed SHA256SUMS and ZIP before unpacking
         id: unpack
         shell: python

@@ -65,3 +65,30 @@ jobs:
         with:
           # Max allowed by the action is 600000ms; larger values are clamped.
           timeout: 600000
+
+  retire-packages:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/release_packages.py
+            /html/downloads/*/SHA256SUMS
+            /index.html
+            /html/index.html
+            /html/index.*.md
+            /html/language.*.md
+      - name: Retire only replaced installers after a successful deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet HEAD^ HEAD -- html/downloads; then exit 0; fi
+          test "$(git rev-parse HEAD^{tree})" = "$(gh api repos/michael0xf/LMX/commits/main --jq .commit.tree.sha)" || exit 0
+          python3 tools/release_packages.py --retire

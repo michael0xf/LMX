@@ -45,3 +45,10 @@ build/vm_jvm/
 
 # fable_chat: сохранённые разговоры --session
 fable_chat/profiles/
+
+# LMX installers and test bundles belong in the rolling GitHub Release.
+# Only the active checksum lists are tracked under html/downloads.
+/html/downloads/**
+!/html/downloads/**/
+!/html/downloads/233-r16/SHA256SUMS
+!/html/downloads/233-abi1-r4/SHA256SUMS

@@ -76,6 +76,7 @@ jobs:
           runtime="$RUNNER_TEMP/runtime"
           mkdir "$runtime"
           (
+            python3 tools/fetch_windows_fixture.py 229-r3
             cd html/downloads/229-r3
             zip=LMX-Commander-Window-229-r3-windows-x64.zip
             echo 'f6363a62204fa62f4ef58b4391039c03dd81d933a0f39860517f8ce23a234bba  LMX-Ed25519.pem' | sha256sum -c -

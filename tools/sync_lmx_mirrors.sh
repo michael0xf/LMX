@@ -100,8 +100,8 @@ downloads = site / "html" / "downloads"
 kept = sorted(p.relative_to(site).as_posix() for p in downloads.rglob("*") if p.is_file()) if downloads.is_dir() else []
 source_downloads = source / "html" / "downloads"
 source_files = [p for p in source_downloads.rglob("*") if p.is_file()] if source_downloads.is_dir() else []
-if source_files and len(kept) == len(source_files):
-    raise SystemExit("publisher staged every html/downloads file; refusing to copy the full download folder")
+if any(Path(name).name != "SHA256SUMS" for name in kept):
+    raise SystemExit("only SHA256SUMS may be staged under html/downloads")
 dest.write_text("".join(path + "\n" for path in kept), encoding="utf-8")
 site_files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
 (dest.parent / "keep-site-files").write_text("".join(path + "\n" for path in site_files), encoding="utf-8")

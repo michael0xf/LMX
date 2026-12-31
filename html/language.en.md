@@ -10,8 +10,8 @@
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
 10. <a id="compact"></a>**Download LMX · compact build**
-    - 233-r4 · [Linux x86-64](downloads/233-r16/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](downloads/233-r16/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64](downloads/233-r16/LMX-Compact-233-r4-macos-arm64.zip) · [macOS x86_64](downloads/233-r16/LMX-Compact-233-r4-macos-x86_64.zip) · [Android · 233-r12](downloads/233-r12/LMX-Compact-233-r12-android.apk) · Unsigned · [SHA-256](downloads/233-r16/SHA256SUMS)
-    - FreeDOS x86 · 233-r16 · [Graphical](downloads/233-r16/LMX-Compact-233-r16-freedos-x86.zip) · [Terminal](downloads/233-r16/LMX-Compact-Terminal-233-r16-freedos-x86.zip)
+    - 233-r4 · [Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-linux-x86_64.zip) · [Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-windows-x64.zip) · [macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-arm64.zip) · [macOS x86_64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r4-macos-x86_64.zip) · [Android · 233-r12](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r12-android.apk) · Unsigned · [SHA-256](downloads/233-r16/SHA256SUMS)
+    - FreeDOS x86 · 233-r16 · [Graphical](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-233-r16-freedos-x86.zip) · [Terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Compact-Terminal-233-r16-freedos-x86.zip)
 11. [LMX Embedded and adapters for 19 languages](#embedded)
 
 The compact LMX build is the [automatic installer](verify-downloads.en.md#installer). It contains just the module loader and [libcurl](operators/net.en.md), which the loader uses to download files. Choose the archive for your system and [check its checksum](verify-downloads.en.md#commander). Extract the archive and open a terminal in the `LMX` folder. To list available modules, run `./lmx install list` on Linux or macOS, or `.\lmx.exe install list` in Windows PowerShell.
@@ -115,7 +115,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 Each archive includes the LMX library, adapters for every language below and examples. The `compact/` folder contains the [compact build](#compact) for the selected system.
 
-[Linux x86-64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64](downloads/233-abi1-r4/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
+[Linux x86-64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-linux-x86_64.zip) · [Windows x64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-windows-x64.zip) · [macOS arm64](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Embedded-233-abi1-r4-macos-arm64.zip) · Unsigned · [SHA-256](downloads/233-abi1-r4/SHA256SUMS) · [Verify the archive](verify-downloads.en.md#abi1)
 
 Extract `LMX-Embedded`. The root contains `lmx.h` and the Python package `lmx`. The other adapters and their examples are in `bindings/`. [Embeddable library API](read.html?doc=c-api&lang=en)
 

@@ -1,0 +1,40 @@
+name: Keep installers out of Git history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'html/downloads/**'
+      - '.github/workflows/package-history.yml'
+permissions:
+  contents: write
+concurrency:
+  group: clean-package-history
+  cancel-in-progress: false
+jobs:
+  clean:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /dev/history_rewrite/drop_packages.py
+      - name: Remove only package binaries and preserve the commit graph
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo 'main moved. Re-run on its new head.'
+            exit 1
+          fi
+          clean=$(python3 dev/history_rewrite/drop_packages.py "$GITHUB_SHA")
+          if [[ "$clean" == "$GITHUB_SHA" ]]; then exit 0; fi
+          echo "Candidate: $clean"
+          git diff-tree -r --no-renames --name-status "$GITHUB_SHA" "$clean"
+          test "$(python3 dev/history_rewrite/drop_packages.py "$clean")" = "$clean"
+          git push --force-with-lease="refs/heads/main:$GITHUB_SHA" origin "$clean:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$clean"

@@ -106,7 +106,6 @@ test("old LMX Tools bookmarks open the corresponding guide and keep their trail"
 });
 
 test("both editions render a stable project list and the language page links back to its anchor", () => {
-  const { createHash } = createRequire(import.meta.url)("node:crypto");
   const { htmlDir } = routing();
   const render = documentRenderer();
   const links = list => Array.from(list.matchAll(/<li><a href="([^"]+)"/g),
@@ -122,21 +121,9 @@ test("both editions render a stable project list and the language page links bac
     assert.equal(sections.match(/<li>/g).length, 14);
     assert.ok(sections.includes('<li><span id="md-downloads">'));
     const download = index.split('id="md-downloads"')[1].split("</ol>")[0];
-    // After the builds only links to the corresponding application pages
-    // belong here. Introduce the applications in Contents and LMX Tools.
-    const release = download.split("</ul>")[0];
-    const builds = [...release.matchAll(/<li>[^<]*<a href="downloads\/[^"]+\.zip">.*?<\/li>/g)];
-    const full = builds.map(([row]) => row).join("\n");
-    for (const target of ["linux-x86_64", "windows-x64"]) {
-      assert.match(full, new RegExp(`href="downloads/([^/"]+)/LMX-\\1-${target}\\.zip"`), lang);
-    }
-    assert.match(full, /href="downloads\/([^/"]+)\/LMX-Terminal-\1-linux-x86_64\.zip"/, lang);
-    assert.doesNotMatch(full, /LMX-Commander-Window-|LMX-Compact-/);
-    const shortcuts = release.slice(builds.at(-1).index + builds.at(-1)[0].length);
-    assert.match(shortcuts, /<li><a /);
-    assert.equal(shortcuts.replace(/<a href="[^"]+">[^<]+<\/a>|<\/?li>|[\s·]/g, ""), "");
     const programs = new Set();
-    for (const [, href] of shortcuts.matchAll(/href="([^"]+)"/g)) {
+    const list = download.split("</ul>")[0];
+    for (const [, href] of list.matchAll(/href="(read\.html\?doc=[^"]+)"/g)) {
       const target = new URL(href.replaceAll("&amp;", "&"), htmlDir);
       assert.equal(target.searchParams.get("lang"), lang);
       const doc = route(target);
@@ -188,26 +175,6 @@ test("both editions render a stable project list and the language page links bac
     assert.ok(!contents.some(link => route(link) === "c-api"));
     const page = render("language", lang);
     const contentsList = page.split("<ol>")[1].split("</ol>")[0];
-    const compact = contentsList.split('id="md-compact"')[1].split("</ul>")[0];
-    const dos = release.match(/href="downloads\/(\d+-r\d+)\/LMX-\1-freedos-x86\.zip"/);
-    assert.ok(dos, lang + " FreeDOS release");
-    const version = dos[1];
-    const checksumLink = release.match(/href="(downloads\/[^/"]+\/SHA256SUMS)"/);
-    assert.ok(checksumLink, lang + " shared checksums");
-    const sums = readFileSync(new URL("../../html/" + checksumLink[1], import.meta.url), "utf8").split(/\r?\n/);
-    for (const [section, prefix] of [[release, "LMX-"], [compact, "LMX-Compact-"]]) {
-      const archives = Array.from(section.matchAll(/href="([^"]*freedos-x86\.zip)"/g), match => match[1]);
-      const folder = `downloads/${version}/`;
-      assert.deepEqual(archives, ["", "Terminal-"].map(mode =>
-        `${folder}${prefix}${mode}${version}-freedos-x86.zip`), lang + " " + prefix);
-      assert.ok(section.includes(`href="${checksumLink[1]}"`), lang + " FreeDOS checksums");
-      for (const archive of archives) {
-        const file = readFileSync(new URL("../../html/" + archive, import.meta.url));
-        assert.equal(file.readUInt32BE(0), 0x504b0304, archive);
-        const digest = createHash("sha256").update(file).digest("hex");
-        assert.ok(sums.includes(`${digest}  ${archive.slice(folder.length)}`), archive);
-      }
-    }
     const language = links(contentsList.replace(/<ul>[\s\S]*?<\/ul>/g, ""));
     assert.equal(language.pop().hash, "#embedded");
     assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",

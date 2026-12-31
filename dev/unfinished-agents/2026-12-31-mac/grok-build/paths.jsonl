@@ -1,0 +1,5 @@
+["LMX-mac-release/build-x86_64-gcc.sh", "grok-build/build-x86_64-gcc.sh--a0836246d8a285900568bbcf2bc35919aa655754.txt", "0o755"]
+["LMX-mac-release/clang-x86_64", "grok-build/clang-x86_64--7fef41281a334b65107d7e5c32e4dbeda57e037d.txt", "0o755"]
+["LMX-mac-release/g++-14", "grok-build/g++-14--af78d09f879af3b4fc107f97899502e889b8d026.txt", "0o755"]
+["LMX-mac-release/gcc-14", "grok-build/gcc-14--83a5b1dc9d6362bccb83ad785d4aaecef11e402d.txt", "0o755"]
+["LMX-mac-release/gcc-14-x86_64", "grok-build/gcc-14-x86_64--32221f4cc3e6f59b63b342551202f0ff64066825.txt", "0o755"]

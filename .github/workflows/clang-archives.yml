@@ -1,0 +1,40 @@
+name: Prepare Clang tool archives for LMX
+on:
+  push:
+    branches: [main]
+    paths: ['tools/platforms/clang/repack.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clang:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [darwin-arm64, darwin-x64, linux-arm64, linux-x64]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/platforms/clang/repack.sh
+      - name: Verify the upstream digest and remove the dangling assembler alias
+        run: bash tools/platforms/clang/repack.sh "${{ matrix.system }}"
+      - name: Publish the versioned tool and verify the downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r digest file < SHA256SUMS
+          [[ "$file" = xpack-clang-21.1.8-1-${{ matrix.system }}-lmx1.tar.gz ]]
+          old=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/lmx-downloads" | jq -r --arg name "$file" '.assets[] | select(.name==$name) | .digest')
+          if [[ -z "$old" ]]; then
+            gh release upload lmx-downloads "$file"
+          else
+            [[ "$old" = "sha256:$digest" ]]
+          fi
+          gh release download lmx-downloads -p "$file" -D verify
+          (cd verify && sha256sum -c ../SHA256SUMS)

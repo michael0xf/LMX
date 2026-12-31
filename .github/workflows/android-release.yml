@@ -41,7 +41,7 @@ jobs:
             docs/com.mtk.map
             lmx-dev/libraries
             third_party/lmx_c99_compact
-      - name: Compile both editions from fresh translations
+      - name: Compile both Commander editions and the Embedded loader from fresh translations
         run: |
           set -euo pipefail
           export ANDROID_NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
@@ -49,7 +49,7 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
           fi
           bash "$APP/ci-native.sh" "${{ matrix.abi }}"
-      - name: Check the v2 catalogue and public key in both native loaders
+      - name: Check the v2 catalogue and public key in every native loader
         run: |
           python3 - "$RUNNER_TEMP/native" "${{ matrix.abi }}" <<'PY'
           import sys
@@ -58,7 +58,7 @@ jobs:
           install = Path('lmx-dev/libraries/install')
           catalogue = (install / 'modules.v2.lmx').read_bytes()
           key = (install / 'modules.v2.pub').read_bytes().strip()
-          for flavor in ('full', 'compact'):
+          for flavor in ('full', 'compact', 'loader'):
               lib = root / flavor / 'jniLibs' / abi / 'libmain.so'
               data = lib.read_bytes()
               if not catalogue or len(key) != 64 or catalogue not in data or key not in data:
@@ -92,9 +92,9 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
           cd "$APP"
-          sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
+          sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease :app:assembleLoaderRelease
           mkdir "$RUNNER_TEMP/unsigned"
-          for flavor in full compact; do
+          for flavor in full compact loader; do
             cp "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "$RUNNER_TEMP/unsigned/$flavor.apk"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -124,15 +124,16 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS"
           fi
           mkdir signed
-          for flavor in full compact; do
+          for flavor in full compact loader; do
             apk="unsigned/$flavor.apk"
             "$tools/zipalign" -c 4 "$apk"
             "$tools/aapt" dump badging "$apk" > "$flavor.info"
             head -1 "$flavor.info"
             pkg=com.mtk.lmx.compact
             libs=(libmain.so)
-            if [[ $flavor == full ]]; then
+            if [[ $flavor != loader ]]; then
               pkg=com.mtk.lmx.commander
+              if [[ $flavor == compact ]]; then pkg+=.compact; fi
               libs+=(libSDL3.so libnc_image.so libc++_shared.so)
               unzip -Z1 "$apk" | grep -Fx 'assets/lmx.lmx'
             fi
@@ -165,9 +166,10 @@ jobs:
           unset ANDROID_KEYSTORE_BASE64
           signer="$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner"
           expected=963330939bd2082576d91b7a7c4023b73e94adcd4e9b1e717d2f65ac218ed57b
-          for flavor in full compact; do
+          for flavor in full compact loader; do
             prefix=LMX
             if [[ $flavor == compact ]]; then prefix=LMX-Compact; fi
+            if [[ $flavor == loader ]]; then prefix=LMX-Loader; fi
             apk="signed/$prefix-$VERSION-android.apk"
             "$signer" sign --ks "$ks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
               --ks-pass env:ANDROID_STORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
@@ -178,7 +180,7 @@ jobs:
           cd signed
           sha256sum *.apk > SHA256SUMS
           sha256sum -c SHA256SUMS
-      - name: Record the signed pair for a later approval commit
+      - name: Record the signed packages for a later approval commit
         env:
           VERSION: ${{ steps.inspect.outputs.version }}
         run: |
@@ -186,9 +188,11 @@ jobs:
           cd signed
           jq -n --arg version "$VERSION" --argjson run "$GITHUB_RUN_ID" \
             --arg full "LMX-$VERSION-android.apk" --arg compact "LMX-Compact-$VERSION-android.apk" \
+            --arg loader "LMX-Loader-$VERSION-android.apk" \
+            --arg loader_hash "$(sha256sum "LMX-Loader-$VERSION-android.apk" | cut -d' ' -f1)" \
             --arg full_hash "$(sha256sum "LMX-$VERSION-android.apk" | cut -d' ' -f1)" \
             --arg compact_hash "$(sha256sum "LMX-Compact-$VERSION-android.apk" | cut -d' ' -f1)" \
-            '{version: $version, run: $run, sha256: {($full): $full_hash, ($compact): $compact_hash}}' \
+            '{version: $version, run: $run, sha256: {($full): $full_hash, ($compact): $compact_hash, ($loader): $loader_hash}}' \
             | tee android-publication.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

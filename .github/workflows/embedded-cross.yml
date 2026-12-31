@@ -55,6 +55,10 @@ jobs:
             exit 1
           }
           apk="LMX-Compact-$version-android.apk"
+          # Older approvals called the SDK loader Compact. Never bundle the graphical Commander instead.
+          if jq -e --arg file "LMX-Loader-$version-android.apk" '.sha256[$file]' "$request" >/dev/null; then
+            apk="LMX-Loader-$version-android.apk"
+          fi
           digest=$(jq -er --arg apk "$apk" '.sha256[$apk]' "$request")
           [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
           mkdir "$dest/compact"
@@ -97,7 +101,7 @@ jobs:
                   raise SystemExit(f'Missing v2 catalogue or key in {label}')
               print(f'Checked v2 catalogue and key in {label}')
           if target == 'android':
-              apk, = (root / 'compact').glob('LMX-Compact-*-android.apk')
+              apk, = (root / 'compact').glob('LMX-*-android.apk')
               with ZipFile(apk) as package:
                   for abi in ('arm64-v8a', 'x86_64'):
                       lib = root / 'jniLibs' / abi / 'liblmx.so'

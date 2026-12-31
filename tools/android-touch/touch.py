@@ -9,6 +9,7 @@ from pathlib import Path
 
 ADB = ["adb", "-s", "emulator-5582"]
 COMMANDER = "com.mtk.lmx.commander"
+COMPACT = "com.mtk.lmx.commander.compact"
 CLEAR = "com.mtk.shell"
 
 
@@ -352,19 +353,19 @@ def check_items(folder, record, check_alive):
     check_alive()
 
 
-def check_exit(folder, record):
+def check_exit(folder, record, package, pid):
     # The application can finish before a second adb command reaches it.
     # onDraw also records the first actual frame on fast shutdown.
     shot = adb("exec-out", "input keyevent KEYCODE_F10 && sleep 0.04 && screencap -p", binary=True)
     if shot.startswith(b"\x89PNG"):
         (folder / "21-exit.png").write_bytes(shot)
     for _ in range(25):
-        if COMMANDER + "/" not in focus():
+        if package + "/" not in focus():
             break
         time.sleep(0.25)
     else:
         raise RuntimeError("Commander remained in front after Exit")
-    if "Exit overlay: first frame" not in shell("logcat", "-d", "-s", "LMX:I"):
+    if "Exit overlay: first frame" not in shell("logcat", "-d", f"--pid={pid}", "-s", "LMX:I"):
         raise RuntimeError("No Android exit frame drawn")
     record("Android exit overlay drawn, Commander left foreground")
 
@@ -381,7 +382,9 @@ def launch(folder, package, activity):
     # Only satisfy the two startup runtime prompts on this empty emulator.
     for permission in ("CAMERA", "READ_CONTACTS"):
         shell("pm", "grant", package, f"android.permission.{permission}")
-    shell("am", "start", "-W", "-n", f"{package}/.{activity}",
+    # The Compact application ID differs from the Java activity namespace.
+    namespace = COMMANDER if package == COMPACT else package
+    shell("am", "start", "-W", "-n", f"{package}/{namespace}.{activity}",
           "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER")
     time.sleep(2)
     dismissed = False
@@ -396,6 +399,49 @@ def launch(folder, package, activity):
                 return
         time.sleep(1)
     raise RuntimeError(f"Expected {activity} in foreground, saw {current}")
+
+
+def check_compact(folder, record, check_alive):
+    """Check the two stacked Commander panes and transfer focus between them."""
+    def panes():
+        w, h, frame = screen()
+        return [frame[4*w*top:4*w*bottom] for top, bottom in
+                ((h//36, h*9//20), (h*9//20, h*5//6))]
+
+    def drawn(pane):
+        # Sample cyan text on the dark blue background, allowing colour conversion.
+        cyan = blue = 0
+        for i in range(0, len(pane), 12):
+            r, g, b = pane[i:i+3]
+            if 80 <= r <= 90 and min(g, b) >= 250:
+                cyan += 1
+            if max(r, g) <= 6 and 123 <= b <= 133:
+                blue += 1
+            if cyan >= 30 and blue >= 1000:
+                return True
+        return False
+
+    for _ in range(12):
+        before = panes()
+        if all(map(drawn, before)):
+            break
+        time.sleep(0.3)
+    else:
+        raise RuntimeError("Compact did not draw two Commander panes")
+    check_alive()
+    shell("input", "keyevent", "KEYCODE_TAB")
+    for _ in range(12):
+        time.sleep(0.25)
+        after = panes()
+        changed = [sum(a != b for a, b in zip(old[1::16], new[1::16], strict=True))
+                   for old, new in zip(before, after, strict=True)]
+        if min(changed) >= 30:
+            break
+    else:
+        raise RuntimeError(f"Compact did not switch panes on Tab: {changed}")
+    check_alive()
+    snapshot(folder, "02-tab")
+    record(f"Compact pane samples changed after Tab: {changed}")
 
 
 def exercise(folder, package, activity):
@@ -418,6 +464,10 @@ def exercise(folder, package, activity):
 
     record(f"{package} {w}x{h}")
     check_alive()
+    if package == COMPACT:
+        check_compact(folder, record, check_alive)
+        check_exit(folder, record, package, pid)
+        return
     if package == COMMANDER:
         check_items(folder, record, check_alive)
         # The two panels are stacked on this portrait display. Enter home
@@ -486,7 +536,7 @@ def exercise(folder, package, activity):
         else:
             hold_and_modifiers(folder, record, check_alive)
             check_engineering(folder, record, check_alive)
-        check_exit(folder, record)
+        check_exit(folder, record, package, pid)
 
 
 def main():
@@ -505,6 +555,10 @@ def main():
         raise RuntimeError(f"Failed to create synthetic files: {fixture}")
     try:
         exercise(results / "commander", COMMANDER, "LmxCommanderActivity")
+        if (private / "compact.apk").is_file():
+            # Install after Full so its launcher catalogue and fixture are unchanged.
+            adb("install", "-t", str(private / "compact.apk"))
+            exercise(results / "compact", COMPACT, "LmxCommanderActivity")
     except Exception:
         snapshot(results, "failure")
         raise

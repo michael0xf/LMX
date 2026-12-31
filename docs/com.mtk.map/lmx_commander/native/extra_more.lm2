@@ -115,7 +115,8 @@ NcMore:
                 peer :@NcWindow.Page NcWindow.side\get(p = NcWindow\State\left)
                 # The ClearShell file and folder commands stay together.
                 if: folder = 0
-                    command\add("systemOpen")
+                    if: c.nc_item_system
+                        command\add("systemOpen")
                     command\add("textEdit")
                 if: parent = 0
                     command\add("rename")
@@ -139,7 +140,7 @@ NcMore:
                     if: NcTable.file\kind(p)
                         command\add("edit")
                 else:
-                    if: c.nc_apps_android = 0
+                    if: c.nc_item_system && c.nc_apps_android = 0
                         command\add("systemFolder")
                     if: peer\mode = 0 && peer\menu = 0 && peer\terminalId = 0 && NcOpen.page\active(peer) = 0
                         command\add("otherPane")

@@ -24,8 +24,8 @@ android {
     defaultConfig {
         minSdk 30
         targetSdk 34
-        versionCode 17
-        versionName "233-r17"
+        versionCode 18
+        versionName "233-r18"
         ndk {
             abiFilters "x86_64", "arm64-v8a"
         }
@@ -35,8 +35,14 @@ android {
         full {
             dimension "edition"
             applicationId "com.mtk.lmx.commander"
+            manifestPlaceholders = [commanderLabel: "LMX Commander"]
         }
         compact {
+            dimension "edition"
+            applicationId "com.mtk.lmx.commander.compact"
+            manifestPlaceholders = [commanderLabel: "LMX Commander Compact"]
+        }
+        loader {
             dimension "edition"
             applicationId "com.mtk.lmx.compact"
         }
@@ -54,9 +60,15 @@ android {
             jniLibs.srcDirs = ["src/full/jniLibs"]
         }
         compact {
+            manifest.srcFile "src/main/AndroidManifest.xml"
+            java.srcDirs = ["src/main/java"]
+            assets.srcDirs = ["src/compact/assets"]
+            jniLibs.srcDirs = ["src/compact/jniLibs"]
+        }
+        loader {
             manifest.srcFile "src/compact/AndroidManifest.xml"
             java.srcDirs = ["src/compact/java"]
-            jniLibs.srcDirs = ["src/compact/jniLibs"]
+            jniLibs.srcDirs = ["src/loader/jniLibs"]
         }
     }
     lint {

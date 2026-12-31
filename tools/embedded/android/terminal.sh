@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Experimental, unsigned Commander for a native Android terminal (no APK).
-# Usage: ANDROID_NDK=... bash tools/embedded/android/terminal.sh arm64-v8a NEW_DIR
+# Usage: LMX_START=compact ANDROID_NDK=... bash tools/embedded/android/terminal.sh arm64-v8a NEW_DIR
 set -eo pipefail
 export LC_ALL=C
+export LMX_START=${LMX_START:-full}
+case $LMX_START in
+    full|compact) ;;
+    *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
+esac
 abi=${1:?expected arm64-v8a or x86_64}
 out=$(realpath -m "${2:?expected a new output directory}")
 case $abi in
@@ -37,16 +42,16 @@ for file in lmx-dev third_party tools seed LICENSE "$doc/http"; do
     ln -s "$root/$file" "$src/$file"
 done
 cp -as "$root/$doc/lmx_commander" "$src/$doc/"
-# Replace only the two private links with target-specific copies.
-rm "$src/$native/sessions.lm2" "$src/$native/port_apps.h"
+# The terminal uses the Android shell and no Java Activity.
+rm "$src/$native/sessions.lm2"
 sed 's|"/bin/sh"|"/system/bin/sh"|g' "$native/sessions.lm2" > "$src/$native/sessions.lm2"
-sed -e 's/^#ifdef __ANDROID__$/#if defined(__ANDROID__) \&\& defined(NC_GUI)/' \
-    -e 's/^#if defined(NC_SDL_TEST)$/#if defined(NC_SDL_TEST) || defined(__ANDROID__)/' \
-    "$native/port_apps.h" > "$src/$native/port_apps.h"
 grep -q '"/system/bin/sh"' "$src/$native/sessions.lm2"
+# Neither the app catalogue nor nc_item_action can use SDL/JNI in a terminal.
+"$ANDROID_REAL_CC" -std=c99 -x c -fsyntax-only "$src/$native/port_apps.h"
 
-# Avoid the host libatomic path auto-detected by the Linux builder.
-export ATOMIC=-latomic HOSTCC=gcc TARGET=linux LMX_DB_CLIENTS=0 LMX_START=full
+# Both profiles use the full kernel graph. The native builder selects
+# script_compact.lm2 and links SQLite as needed for the local navigator.
+export ATOMIC=-latomic HOSTCC=gcc TARGET=linux LMX_DB_CLIENTS=0
 export CC=$work/android-cc
 cat > "$CC" <<'CC'
 #!/bin/sh
@@ -69,5 +74,13 @@ readelf -d "$exe" | awk '
     /[(]NEEDED[)]/ { print; if ($NF !~ /^\[lib(c|dl|m)\.so\]$/) exit 1 }'
 for file in lmx.sqlite lmx_commander.sqlite lmx_commander.lmx; do test -s "$out/$file"; done
 sh "$doc/http/network/kit/licenses.sh" "$out" linux
-cp "$root/tools/embedded/android/TERMINAL.md" "$out/README.md"
-echo "Experimental Android Terminal ($abi). Run on a device with LMX_APP_DIR set."
+guide=$root/tools/embedded/android/TERMINAL.md
+if [ "$LMX_START" = compact ]; then
+    # Compact still opens the panels, but has no script dispatcher.
+    sed -e 's/Включены панели Commander, интерпретатор LMX и загрузчик модулей\./В Compact включены панели Commander и загрузчик модулей. Интерпретатор LMX и сетевой MCP отключены./' \
+        -e 's/^bash tools\/embedded\/android\/terminal.sh /LMX_START=compact &/' \
+        -e '/\.\/lmx_commander --run help/d' "$guide" > "$out/README.md"
+else
+    cp "$guide" "$out/README.md"
+fi
+echo "Experimental Android Terminal ($abi, $LMX_START). Run on a device with LMX_APP_DIR set."

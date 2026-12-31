@@ -43,7 +43,13 @@ static int nc_apps_folder(int index,char *out,int cap) {
 #define nc_apps_mac 0
 #endif
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(NC_GUI)
+#define nc_item_system 0
+#else
+#define nc_item_system 1
+#endif
+
+#if defined(__ANDROID__) && defined(NC_GUI)
 #define nc_apps_android 1
 #include "port_android_apps.h"
 #else
@@ -59,7 +65,7 @@ static int nc_apps_folder(int index,char *out,int cap) {
 /* Launch the selected installed item through its system handler. Never
  * pass desktop-file contents to an interpreter, or look up a helper in PATH.
  * The test GUI and explicit fixture catalogues are display-only. */
-#if defined(NC_SDL_TEST)
+#if defined(NC_SDL_TEST) || !nc_item_system
 #define nc_apps_can_start() 0
 #define nc_apps_start(path) 0
 #elif defined(_WIN32)
@@ -130,7 +136,7 @@ static int nc_apps_start(const char *path) { return nc_apps_handler(path,0); }
    is one argument, not a command. Package actions are Android-only. */
 static int nc_item_action(const char *path,int action) {
     if (!path || !*path || !nc_apps_can_start()) return 0;
-#if defined(NC_SDL_TEST)
+#if defined(NC_SDL_TEST) || !nc_item_system
     (void)action;
     return 0;
 #elif defined(__ANDROID__)

@@ -9,7 +9,8 @@ tools=$ANDROID_HOME/build-tools/35.0.0
 jar=$ANDROID_HOME/platforms/android-34/android.jar
 image='system-images;android-34;default;x86_64'
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-apk=$RUNNER_TEMP/unsigned/full.apk
+full=$RUNNER_TEMP/unsigned/full.apk
+compact=$RUNNER_TEMP/unsigned/compact.apk
 private=$(mktemp -d "$RUNNER_TEMP/touch.XXXXXXXX")
 cleanup() {
     if [[ -n ${pid:-} ]]; then
@@ -22,11 +23,24 @@ trap cleanup EXIT
 [[ -c /dev/kvm ]] || { echo 'The Android touch test requires KVM.' >&2; exit 1; }
 if [[ ! -w /dev/kvm ]]; then sudo chown "$(id -u)" /dev/kvm; fi
 sdkmanager 'platform-tools' 'platforms;android-34' 'build-tools;35.0.0' emulator "$image"
-"$tools/aapt" dump badging "$apk" > "$private/badging"
-grep -F "package: name='com.mtk.lmx.commander'" "$private/badging" > "$EVIDENCE/package.txt"
-for entry in assets/lmx.lmx lib/x86_64/{libmain,libSDL3,libnc_image,libc++_shared}.so; do
-    unzip -Z1 "$apk" | grep -Fx "$entry"
-done
+check_commander() {
+    "$tools/aapt" dump badging "$1" > "$private/badging"
+    grep -F "package: name='$2'" "$private/badging" >> "$EVIDENCE/package.txt"
+    grep -F "launchable-activity: name='com.mtk.lmx.commander.LmxCommanderActivity'" "$private/badging"
+    for entry in assets/lmx.lmx lib/x86_64/{libmain,libSDL3,libnc_image,libc++_shared}.so; do
+        unzip -Z1 "$1" | grep -Fx "$entry"
+    done
+}
+check_commander "$full" com.mtk.lmx.commander
+"$tools/aapt" dump badging "$compact" > "$private/compact.info"
+if grep -Eq "^package: name='com.mtk.lmx.compact' versionCode='([1-9]|1[0-7])'" "$private/compact.info"; then
+    # Older manual reruns include the module loader in this slot.
+    grep -F "launchable-activity: name='com.mtk.lmx.compact.LmxCompactActivity'" "$private/compact.info"
+    echo "Legacy Compact loader, skipping Commander panels" | tee -a "$EVIDENCE/package.txt"
+    compact=
+else
+    check_commander "$compact" com.mtk.lmx.commander.compact
+fi
 
 # A small test-only instrumentation can populate files/data in a release
 # build without run-as, changing the program, or accessing shared storage.
@@ -37,7 +51,7 @@ javac -source 8 -target 8 -classpath "$jar" -d "$private/classes" Seed.java
 zip -qj "$private/seed-raw.apk" "$private/dex/classes.dex"
 "$tools/zipalign" -f 4 "$private/seed-raw.apk" "$private/seed.apk"
 
-# This key exists for only the two local installation signatures.
+# One disposable signer for the local installations.
 keytool -genkeypair -keystore "$private/test.p12" -alias touch -dname CN=Emulator \
     -keyalg RSA -keysize 2048 -validity 1 -storepass android -keypass android
 sign() {
@@ -45,7 +59,8 @@ sign() {
         --v4-signing-enabled false --out "$2" "$1"
     "$tools/apksigner" verify "$2"
 }
-sign "$apk" "$private/commander.apk"
+sign "$full" "$private/commander.apk"
+if [[ -n "$compact" ]]; then sign "$compact" "$private/compact.apk"; fi
 sign "$private/seed.apk" "$private/fixture.apk"
 rm "$private/test.p12"
 

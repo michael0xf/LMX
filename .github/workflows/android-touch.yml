@@ -58,8 +58,10 @@ jobs:
           echo "sha=$(jq -r .head_sha "$RUNNER_TEMP/run.json")" >> "$GITHUB_OUTPUT"
           gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name unsigned-apks --dir "$RUNNER_TEMP/unsigned"
           cd "$RUNNER_TEMP/unsigned"
-          test -s full.apk && test ! -L full.apk || exit 1
-          sha256sum full.apk > "$EVIDENCE/SHA256SUMS"
+          for apk in full.apk compact.apk; do
+            [[ -f "$apk" && -s "$apk" && ! -L "$apk" ]]
+          done
+          sha256sum full.apk compact.apk > "$EVIDENCE/SHA256SUMS"
       - name: Check out optional ClearShell source at the tested revision
         if: env.REFERENCE == 'true'
         continue-on-error: true
@@ -79,7 +81,7 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           sh gradlew --no-daemon :app:assembleStandardDebug
           cp app/build/outputs/apk/standard/debug/app-standard-debug.apk "$RUNNER_TEMP/reference.apk"
-      - name: Exercise Commander on a fresh Android 14 x86_64 emulator
+      - name: Exercise both Commander editions on a fresh Android 14 x86_64 emulator
         run: bash tools/android-touch/run.sh
       - name: Upload only the screenshots and diagnostic text
         if: always() && steps.source.outcome == 'success'

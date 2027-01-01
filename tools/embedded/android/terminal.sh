@@ -22,6 +22,8 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 ulimit -s 65536
 mkdir "$out" "$work/tool"
+sh lmx-dev/libraries/install/https/release-ca.sh "$work/ca"
+export INSTALL_CA_FILE="$work/ca/mozilla.pem" INSTALL_CA_NOTICE="$work/ca/ca-roots.txt"
 tool=$work/tool/lmx
 cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
 sh tools/lmx_dev/about.sh "$work/tool/lmx_about.h"
@@ -83,6 +85,7 @@ readelf -d "$exe" | awk '
     END { if (!full || !runtime) exit 1 }'
 for file in lmx.sqlite lmx_commander.sqlite lmx_commander.lmx; do test -s "$out/$file"; done
 sh "$doc/http/network/kit/licenses.sh" "$out" linux
+cmp "$INSTALL_CA_NOTICE" "$out/licenses/ca-roots.txt"
 cd "$root"
 install -m 755 tools/embedded/android/cc.sh "$work/sdk-cc"
 CC="$work/sdk-cc" sh lmx-dev/libraries/install/build.sh "$tool" "$work/sdk" compact-sdk

@@ -66,6 +66,11 @@ def probe(root, result):
         run(cc, '-std=c99', '-Os', '-DSODIUM_STATIC', '-Icollection/libsodium-stage/include',
             '-Icollection/extensions/storage_extra/fatfs_profile', '-c', HERE / (port+'.c'), '-o', obj)
         objects.append(obj)
+    clients = root / 'win-clients.txt'
+    include_clients = clients.is_file() and {'liblmx_db_trilogy.a', 'liblmx_pq.a'} <= selected.keys()
+    if include_clients:
+        run(ninja, '-j', '4', 'win_clients')
+        objects.extend(clients.read_text().splitlines())
     binary = 'dll/unstripped/lmx_full.dll'
     implib = 'dll/liblmx_full.dll.a'
     run(cc, '-shared', *objects, '-Wl,--whole-archive', *selected.values(),
@@ -97,6 +102,8 @@ def probe(root, result):
         break
     run(strip, '--strip-unneeded', '-o', 'dll/lmx_full.dll', binary)
     required = CALLS | {'bson_new', 'XML_ParserCreate', 'sodium_init', 'zlibVersion', 'lmx_ea_memset'}
+    if include_clients:
+        required.update(('lmx_mysql_open', 'lmx_postgresql_open', 'lmx_mongodb_open', 'lmx_remote_open'))
     for name, symbol in [('libxml2.a', 'xmlReadMemory'), ('libssl.a', 'SSL_new'),
                          ('libcrypto.a', 'OpenSSL_version'), ('liblmx_klib_threads.a', 'kt_for'),
                          ('libevent_pthreads.a', 'evthread_use_pthreads')]:

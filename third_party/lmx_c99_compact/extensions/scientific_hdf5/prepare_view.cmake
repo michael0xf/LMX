@@ -67,4 +67,16 @@ struct H5RT_t {
 struct H5RT_t {
 ]====] _text "${_text}")
   file(WRITE "${destination}/src/H5RTpkg.h" "${_text}")
+  if(ANDROID)
+    # Bionic provides pthreads but no cancellation API. Reuse HDF5's own
+    # no-cancellation branch while preserving locks and worker threads.
+    file(READ "${original}/src/H5private.h" _text)
+    set(_cancel "/* Thread cancellation is only possible w/pthreads */\n#if defined(H5_HAVE_PTHREAD_H)")
+    string(FIND "${_text}" "${_cancel}" _offset)
+    if(_offset EQUAL -1)
+      message(FATAL_ERROR "Review HDF5 thread cancellation feature detection")
+    endif()
+    string(REPLACE "${_cancel}" "${_cancel} && defined(PTHREAD_CANCEL_DISABLE)" _text "${_text}")
+    file(WRITE "${destination}/src/H5private.h" "${_text}")
+  endif()
 endfunction()

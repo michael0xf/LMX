@@ -11,6 +11,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export ANDROID_API=30
+# Android does not expose the desktop PEM locations used by libcurl.
+# Both flavours use the same verified public roots as the desktop loader.
+sh lmx-dev/libraries/install/https/release-ca.sh "$work/ca"
+export INSTALL_CA_FILE="$work/ca/mozilla.pem" INSTALL_CA_NOTICE="$work/ca/ca-roots.txt"
 # Stage the shared sources once, before this checkout acquires generated
 # files. The two runners supply distinct native Tools to the merged APK.
 assets=$RUNNER_TEMP/native/full/assets

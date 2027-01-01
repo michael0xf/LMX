@@ -52,11 +52,17 @@ def collect():
             libs[path.name] = path
     errors = {}
     unit = ''
+    external = ''
     for line in Path('build.log').read_text(errors='replace').splitlines():
         if line.startswith('FAILED:'):
-            unit = line.split('] ')[-1].replace('FAILED: ', '').strip().split(' ')[0]
+            unit = re.sub(r'^FAILED: (?:\[code=\d+\] )?', '', line).split()[0]
+            if 'lmx_' in unit and '_build-prefix/' in unit:
+                external = unit
         if unit and re.search(r'error:|CMake Error|FAILED|Error [12]\b', line) and not line.startswith('FAILED:'):
             errors[unit] = line.replace(str(root), '$BUILD')[:350]
+            if external:
+                errors.setdefault(external, errors[unit])
+                external = ''
             unit = ''
     missing = {}
     for line in Path('build.ninja').read_text().splitlines():
@@ -74,7 +80,8 @@ def collect():
                 missing.update(dict.fromkeys(names, cause))
                 break
     if 'libhdf5.a' in missing:
-        missing.setdefault('libnetcdf.a', 'HDF5 dependency failed: ' + missing['libhdf5.a'])
+        for name in ('libnetcdf.a', 'liblmx_matio.a'):
+            missing.setdefault(name, 'HDF5 dependency failed: ' + missing['libhdf5.a'])
     return libs, missing, ''
 
 libs, errors, failure = collect()

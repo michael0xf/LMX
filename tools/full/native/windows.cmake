@@ -129,3 +129,7 @@ endif()
 if(LMX_PORT_NT4)
     include("${CMAKE_CURRENT_LIST_DIR}/nt4.cmake")
 endif()
+
+if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND TARGET LMX::DBSSL)
+    include("${CMAKE_CURRENT_LIST_DIR}/win-db.cmake")
+endif()

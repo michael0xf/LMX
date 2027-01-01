@@ -30,6 +30,7 @@ for image in "$out/lmx" "$out/liblmx.so"; do
 done
 readelf -l "$out/lmx" | grep -F '/system/bin/linker64'
 sh docs/com.mtk.map/http/network/kit/licenses.sh "$target" linux
+if [[ -f "$target/licenses/ca-roots.txt" ]]; then cp "$target/licenses/ca-roots.txt" "$out/licenses/"; fi
 for license in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
     cp "$target/licenses/$license.txt" "$out/licenses/"
 done

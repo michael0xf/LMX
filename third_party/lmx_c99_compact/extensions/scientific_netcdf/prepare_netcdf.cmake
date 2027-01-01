@@ -655,3 +655,15 @@ target_sources(netcdfp PRIVATE ncpdispatch.c)
 ]====])
 string(REPLACE "${before}" "${after}" content "${content}")
 file(WRITE "${NETCDF_VIEW}/libsrcp/CMakeLists.txt" "${content}")
+
+# A target build must not embed the build host's clock in the version
+# string. This also satisfies Zig's reproducible-build checks on RV64.
+if(CMAKE_CROSSCOMPILING)
+  file(SHA256 "${NETCDF_VENDOR}/libdispatch/derror.c" input_sha)
+  if(NOT input_sha STREQUAL "5194ae87d847fe099af0b9de546b287110a63964a3b04d69fe3ea4fd4c8804aa")
+    message(FATAL_ERROR "Review netCDF version formatting: libdispatch/derror.c")
+  endif()
+  file(READ "${NETCDF_VENDOR}/libdispatch/derror.c" content)
+  string(REPLACE [=[PACKAGE_VERSION " of "__DATE__" "__TIME__" $"]=] "PACKAGE_VERSION" content "${content}")
+  file(WRITE "${NETCDF_VIEW}/libdispatch/derror.c" "${content}")
+endif()

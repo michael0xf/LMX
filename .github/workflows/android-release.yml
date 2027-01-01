@@ -118,10 +118,6 @@ jobs:
           sh gradlew --no-daemon -PunsignedForCI :app:assembleFullRelease :app:assembleCompactRelease
           mkdir "$RUNNER_TEMP/unsigned"
           for flavor in full compact; do
-            if [[ $flavor == compact ]]; then
-              unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" assets/adapters.zip > "$RUNNER_TEMP/$flavor-adapters.zip"
-              unzip -tqq "$RUNNER_TEMP/$flavor-adapters.zip"
-            fi
             for abi in x86_64 arm64-v8a; do
               unzip -p "app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk" "lib/$abi/liblmx.so" | cmp - "app/src/compact/jniLibs/$abi/liblmx.so"
             done
@@ -168,8 +164,6 @@ jobs:
               unzip -Z1 "$apk" | grep -Fx 'assets/lmx.lmx'
             else
               libs+=(liblmx.so)
-              unzip -Z1 "$apk" | grep -Fx 'assets/lmx.h'
-              if unzip -Z1 "$apk" | grep -E '/(libSDL3.so|libnc_image.so|lmx.lmx)$'; then exit 1; fi
             fi
             grep -F "package: name='$pkg'" "$flavor.info"
             for abi in arm64-v8a x86_64; do

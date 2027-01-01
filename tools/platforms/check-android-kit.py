@@ -31,33 +31,34 @@ with ZipFile(apk) as package:
         "lmx-dev/kernel-3/kernel/arena.lm2", "lmx-dev/kernel-3/recipe.lm2",
         "lmx-dev/kernel-3/tool-program.lm2",
     }
+    required.update({"lmx-dev/libraries/install/install.lm2",
+                     "lmx-dev/libraries/install/compact/sdk.lm2",
+                     "lmx-dev/libraries/api/table.lm2", "lmx-dev/libraries/crypto/crypto.lm2"})
     if flavor == "full":
-        required.update({"lmx-dev/libraries/install/install.lm2",
-                         "docs/com.mtk.map/lmx_commander/native/window.lm2",
-                         "docs/runtime_server/native/program.lm2"})
-        bundled = {name.removeprefix("assets/core/") for name in package.namelist()
-                   if name.startswith("assets/core/") and not name.endswith("/")}
-        if bundled != paths | {"README.md", "FILES.TSV", "LICENSE"}:
-            raise SystemExit("Full APK source tree differs from its manifest")
-        for name in package.namelist():
-            if (name == "assets/adapters.zip" or name.startswith("assets/LMX-Libraries-")
-                    or name.startswith("assets/LMX-Tool/") and name.endswith(".c")):
-                raise SystemExit(f"Unexpected source payload in Full: {name}")
-        for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
-            tool = "LMX-Tool/" + abi + "/"
-            elf = read(tool + "lmx")
-            if elf[:6] != b"\x7fELF\x02\x01" or int.from_bytes(elf[18:20], "little") != machine:
-                raise SystemExit(f"Wrong Tool architecture: {abi}")
-            for item in ("lmx.lmx", "lmx.build"):
-                read(tool + item)
+        required.update({"docs/com.mtk.map/lmx_commander/native/window.lm2",
+                         "docs/com.mtk.map/lmx_commander/example.lmx",
+                         "lmx-dev/libraries/db/clients/check.lm2", "docs/runtime_server/native/program.lm2"})
+        read("lmx.lmx")
+    bundled = {name.removeprefix("assets/core/") for name in package.namelist()
+               if name.startswith("assets/core/") and not name.endswith("/")}
+    if bundled != paths | {"README.md", "FILES.TSV", "LICENSE"}:
+        raise SystemExit(f"{flavor} APK source tree differs from its manifest")
+    for abi, machine in (("arm64-v8a", 183), ("x86_64", 62)):
+        tool = "LMX-Tool/" + abi + "/"
+        elf = read(tool + "lmx")
+        if elf[:6] != b"\x7fELF\x02\x01" or int.from_bytes(elf[18:20], "little") != machine:
+            raise SystemExit(f"Wrong Tool architecture: {abi}")
+        for item in ("lmx.lmx", "lmx.build", "check.lmx", "rebuild", "rebuild.lmx"):
+            read(tool + item)
+        graph = read(f"loader/{abi}/lmx.lmx")
+        if graph not in package.read(f"lib/{abi}/liblmx.so"):
+            raise SystemExit(f"Loader graph and native image differ: {abi}")
+        if flavor == "full":
             image = package.read(f"lib/{abi}/liblmx_full.so")
             report = json.loads(read(f"full/{abi}/inventory.json"))
             if hashlib.sha256(image).hexdigest() != report["sha256"]:
                 raise SystemExit(f"Changed Full library: {abi}")
             print(f"{abi}: {report['built']}/{report['expected']} libraries")
-    elif any(name.startswith(("assets/LMX-Tool/", "assets/core/seed/",
-                              "assets/core/lmx-dev/libraries/")) for name in package.namelist()):
-        raise SystemExit("Full-only content found in Compact")
     if required - paths:
         raise SystemExit(f"Missing sources: {sorted(required - paths)}")
     print(f"{flavor}: verified {len(paths)} readable source files")

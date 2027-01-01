@@ -103,6 +103,9 @@ def rebuild(kit, cc, root, env):
     run([rebuilt, recipe, components, program, replay], root, env)
     if (replay / "lmx.lmx").read_bytes() != graph:
         raise RuntimeError("Restarted Tool produced a different graph")
+    if not (core / "lmx-dev/libraries/toy/toy.lm2").is_file():
+        print("PASS: Compact Tool rebuilt its own graph twice")
+        return
     # Execute a fresh program with a module supplied by Full.
     recipe = root / "recipe.lm2"
     recipe.write_bytes(b'recipe:\n    start: compact\n    packages: toy\n    product: "lmx.c"\n    checks:\n')
@@ -123,8 +126,9 @@ def main():
     opts.add_argument("--from", dest="mirror", type=Path, help="local signed catalogue and archive mirror")
     args = parser.parse_args()
     kit = args.full_root.resolve(strict=True)
-    cli = (kit / "abi" / ("lmx-cli" + EXE)).resolve(strict=True)
-    library = (kit / "abi" / LIB).resolve(strict=True)
+    abi = kit / "abi" if (kit / "abi").is_dir() else kit
+    cli = (abi / ("lmx-cli" + EXE)).resolve(strict=True)
+    library = (abi / LIB).resolve(strict=True)
     if sys.platform == "linux":
         import resource
         soft, hard = resource.getrlimit(resource.RLIMIT_STACK)

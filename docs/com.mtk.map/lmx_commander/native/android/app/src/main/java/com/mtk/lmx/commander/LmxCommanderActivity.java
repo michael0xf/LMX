@@ -173,7 +173,7 @@ public class LmxCommanderActivity extends SDLActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        copyProgramGraph();
+        installProgramGraph();
         super.onCreate(savedInstanceState);
         ExportSourcesActivity.addShortcut(this);
         hideSystemKeyboard();
@@ -195,23 +195,35 @@ public class LmxCommanderActivity extends SDLActivity {
         }
     }
 
-    private void copyProgramGraph() {
+    // An edited graph is program state. Seed only on first use and replace
+    // an earlier factory graph on upgrade only if it has never been edited.
+    private void installProgramGraph() {
         File data = new File(getFilesDir(), "data");
-        AtomicFile graph = new AtomicFile(new File(data, "lmx.lmx"));
+        File file = new File(data, "lmx.lmx");
+        AtomicFile graph = new AtomicFile(file);
+        android.content.SharedPreferences installed =
+                getSharedPreferences("lmx-program", MODE_PRIVATE);
         FileOutputStream out = null;
-        try (InputStream in = getAssets().open("lmx.lmx")) {
+        try {
             if (!data.mkdir() && !Files.isDirectory(data.toPath(), LinkOption.NOFOLLOW_LINKS)) {
                 throw new IOException("Cannot open the LMX data directory");
             }
-            out = graph.startWrite();
-            byte[] buffer = new byte[65536];
-            int n;
-            while ((n = in.read(buffer)) > 0) {
-                out.write(buffer, 0, n);
+            long version = getPackageManager().getPackageInfo(getPackageName(), 0)
+                    .getLongVersionCode();
+            if (!ProgramGraph.seed(file.toPath(), version,
+                    installed.getLong("version", -1), installed.getString("factory", null))) {
+                installed.edit().putLong("version", version).apply();
+                return;
+            }
+            String factory;
+            try (InputStream in = getAssets().open("lmx.lmx")) {
+                out = graph.startWrite();
+                factory = ProgramGraph.copy(in, out);
             }
             graph.finishWrite(out);
             out = null;
-        } catch (IOException e) {
+            installed.edit().putLong("version", version).putString("factory", factory).apply();
+        } catch (IOException | PackageManager.NameNotFoundException e) {
             if (out != null) graph.failWrite(out);
             Log.e("LMX", "Cannot install the Commander program graph", e);
         }

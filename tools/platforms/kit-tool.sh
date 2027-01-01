@@ -36,6 +36,29 @@ Keep `lmx` (or `lmx.exe`), `lmx.lmx` and `lmx.build` together. Run
 `./lmx about` for the license. Run `./check` in a writable directory
 to translate a sample with the installed Tool.
 
+Keep `rebuild` (or `rebuild.exe`) beside its graph `rebuild.lmx`. From
+the extracted kit root containing `core` and `LMX-Tool`, run
+`./LMX-Tool/rebuild /path/to/gcc` or `LMX-Tool\rebuild.exe C:\path\to\gcc.exe`.
+On macOS pass the path to Clang with the Apple SDK installed. In an exported
+Android kit use `./LMX-Tool/<abi>/rebuild` and the path to Clang in Termux.
+After Android export, extract under your Termux home directory, then use
+`chmod +x LMX-Tool/<abi>/lmx LMX-Tool/<abi>/rebuild LMX-Tool/<abi>/check`.
+Replace `<abi>` with `arm64-v8a` or `x86_64` as appropriate.
+
+On Alpine or in Termux, run the same rebuild executable with `install-cc`
+or `install-python` in place of the compiler path to install just that
+tool. These explicit requests change system packages on Alpine (requires
+permission for `apk add build-base` or `apk add python3`) or the Termux
+environment (`pkg install -y clang` or `pkg install -y python`). The program
+runs the installed tool with `--version`. On desktop, use the signed list
+from `lmx-cli install list --online --yes` followed by
+`lmx-cli install add NAME VERSION --online --yes`. Choose `gcc`, `clang`
+on macOS, or `python` from the list. Look in the kit root or `abi` for
+`lmx-cli` and use `lmx-cli.exe` on Windows.
+
+With a compiler path the command translates the kernel in a new `rebuilt` folder,
+then starts the new translator and compares the two generated graphs.
+
 Create an empty folder called `output`, then translate a program with
 `./lmx recipe.lm2 src program.lm2 output`. The translator writes the C
 source into that folder. Compile it with your target's C compiler.
@@ -44,6 +67,23 @@ On Windows use `lmx.exe` and `check.exe`.
 Для проверки перевода запустите `./check` в доступном для записи каталоге.
 Создайте каталог `output` и выполните `./lmx recipe.lm2 src program.lm2 output`.
 Полученный файл C можно собрать компилятором целевой платформы.
+
+Для самосборки из корня распакованного комплекта запустите
+`./LMX-Tool/rebuild /путь/к/gcc` или `LMX-Tool\rebuild.exe C:\путь\к\gcc.exe`.
+На macOS укажите Clang и установите Apple SDK. В экспортированном комплекте
+Android укажите путь `./LMX-Tool/<abi>/rebuild` и компилятор Clang из Termux.
+После экспорта из APK распакуйте ZIP в домашнем каталоге Termux. Для
+`arm64-v8a` или `x86_64` сделайте `lmx`, `check` и `rebuild` исполняемыми.
+
+На Alpine или в Termux передайте вместо пути к компилятору `install-cc`
+или `install-python` для отдельной установки инструмента. Команда изменит
+пакеты Alpine через `apk add` (нужны соответствующие права) или пакеты
+Termux через `pkg install -y`, затем проверит версию. На настольной
+системе используйте `lmx-cli install list --online --yes`, затем
+`lmx-cli install add ИМЯ ВЕРСИЯ --online --yes` для выбранного пакета.
+
+Храните рядом с программой её граф `rebuild.lmx`. Самосборка создаст каталог
+`rebuilt`, соберёт переводчик из ядра и проверит повторное построение графа.
 DOC
 cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
 sh tools/lmx_dev/about.sh "$work/tool/lmx_about.h"
@@ -142,7 +182,8 @@ chmod +x "$work/target-cc"
 CC="$work/target-cc" sh "$compact/tool.sh" "$tool" "$dest" "$work/check"
 for ext in c lmx build; do cmp "$tool.$ext" "$dest/lmx.$ext"; done
 rm "$dest/lmx.c"
-for exe in "$dest/lmx$suffix" "$dest/check$suffix"; do
+test -s "$dest/rebuild.lmx"
+for exe in "$dest/lmx$suffix" "$dest/check$suffix" "$dest/rebuild$suffix"; do
     [[ -x $exe && -s $exe ]]
     case "$target" in
         linux-*)

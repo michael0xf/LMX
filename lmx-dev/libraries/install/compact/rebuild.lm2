@@ -1,0 +1,289 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<tool_port.h>"
+include: "<cJSON.h>"
+
+# From the extracted kit root, run LMX-Tool/rebuild with a C compiler path.
+# The compiler receives individual arguments. No command goes through a shell.
+Rebuild:
+    import: @layout
+    os:
+        win:
+            host:
+                return: @char
+                row:
+                    return: "win"
+                ---
+        mac:
+            host:
+                return: @char
+                row:
+                    return: "mac"
+                ---
+        default:
+            host:
+                return: @char
+                row:
+                    return: "default"
+                ---
+    argument:
+        args :@c.cJSON
+        word :@char
+        put:
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(word))
+    command:
+        args :@c.cJSON
+        return: int
+        execute:
+            reply :@char check.command\run(args 0 0U 0)
+            c.cJSON_Delete(args)
+            if: reply = 0
+                return: 0
+            c.fputs(reply c.stdout)
+            c.free(reply)
+            return: 1
+    translation:
+        tool :@char
+        folder :@char
+        return: int
+        run:
+            args :@c.cJSON c.cJSON_CreateArray()
+            argument\put(args tool)
+            if: c.strcmp(host\row() "mac") = 0
+                argument\put(args "core/lmx-dev/kernel-3/recipe.lm2")
+                argument\put(args "core/lmx-dev/kernel-3")
+                argument\put(args "core/lmx-dev/kernel-3/tool-program.lm2")
+            else:
+                argument\put(args "core/src/tool/recipe.lm2")
+                argument\put(args "core/src/kernel")
+                argument\put(args "core/src/tool/tool-program.lm2")
+            argument\put(args folder)
+            return: command\execute(args)
+    # Read the switches and libraries emitted by this translation.
+    settings:
+        args :@c.cJSON
+        field :@char
+        library :int
+        return: int
+        add:
+            stream :@c.FILE c.fopen("rebuilt/lmx.build" "rb")
+            if: stream = 0
+                return: 0
+            prefix :[128]char
+            c.snprintf(@prefix[0] 128U "%s.%s=" host\row() field)
+            size :size_t c.strlen(@prefix[0])
+            row :[4096]char
+            found :int 0
+            while: c.fgets(@row[0] 4096 stream) != 0
+                if: c.strncmp(@row[0] @prefix[0] size) = 0
+                    found := 1
+                    word :@char c.strtok(@row[size] " \r\n\t")
+                    while: word != 0
+                        if: library
+                            argument\put(args "-l")
+                        if: c.strcmp(word "-Werror") != 0
+                            argument\put(args word)
+                        word := c.strtok(0 " \r\n\t")
+                    break
+            return: c.fclose(stream) = 0 && found
+    mac:
+        args :@c.cJSON
+        return: int
+        sdk:
+            request :@c.cJSON c.cJSON_CreateArray()
+            argument\put(request "/usr/bin/xcrun")
+            argument\put(request "--sdk")
+            argument\put(request "macosx")
+            argument\put(request "--show-sdk-path")
+            path :@char check.command\run(request 0 0U 0)
+            c.cJSON_Delete(request)
+            if: path = 0
+                return: 0
+            end :size_t c.strcspn(path "\r\n")
+            path[end] := 0
+            argument\put(args "-isysroot")
+            argument\put(args path)
+            c.free(path)
+            argument\put(args "-D_DARWIN_C_SOURCE")
+            argument\put(args "-Wl,-stack_size,0x4000000")
+            return: 1
+    native:
+        compiler :@char
+        output :@char
+        return: int
+        build:
+            args :@c.cJSON c.cJSON_CreateArray()
+            argument\put(args compiler)
+            argument\put(args "-std=gnu11")
+            argument\put(args "-O0")
+            if: settings\add(args "switches" 0) = 0 || (c.strcmp(host\row() "mac") = 0 && mac\sdk(args) = 0)
+                c.cJSON_Delete(args)
+                return: 0
+            argument\put(args "rebuilt/lmx.c")
+            argument\put(args "-o")
+            argument\put(args output)
+            if: settings\add(args "libraries" 1) = 0
+                c.cJSON_Delete(args)
+                return: 0
+            return: command\execute(args)
+    graphs:
+        left :@char
+        right :@char
+        return: int
+        same:
+            a :@c.FILE c.fopen(left "rb")
+            if: a = 0
+                return: 0
+            b :@c.FILE c.fopen(right "rb")
+            if: b = 0
+                c.fclose(a)
+                return: 0
+            x :[8192]char
+            y :[8192]char
+            ok :int 1
+            seen :int 0
+            while: ok
+                n :size_t c.fread(@x[0] 1U 8192U a)
+                m :size_t c.fread(@y[0] 1U 8192U b)
+                if: n != m || c.memcmp(@x[0] @y[0] n) != 0
+                    ok := 0
+                if: n = 0U
+                    break
+                seen := 1
+            ok := ok && seen && c.ferror(a) = 0 && c.ferror(b) = 0
+            c.fclose(a)
+            c.fclose(b)
+            return: ok
+    build:
+        compiler :@char
+        return: int
+        run:
+            tool :[4096]char
+            rebuilt :[4096]char
+            if: sys.platform\buffer_size\binary(@tool[0] 4096U) = 0 || c.lc_tool(@tool[0]) = 0
+                c.fputs("Cannot find the translator beside this program.\n" c.stderr)
+                return: 1
+            c.snprintf(@rebuilt[0] 4096U "./rebuilt/%s" c.LC_TOOL)
+            if: c.LC_MK("rebuilt") != 0
+                c.perror("Use a fresh rebuilt directory")
+                return: 1
+            if: translation\run(@tool[0] "rebuilt") = 0 || native\build(compiler @rebuilt[0]) = 0
+                return: 1
+            if: c.LC_MK("rebuilt/replay") != 0 || translation\run(@rebuilt[0] "rebuilt/replay") = 0
+                return: 1
+            if: graphs\same("rebuilt/lmx.lmx" "rebuilt/replay/lmx.lmx") = 0
+                c.fputs("The restarted Tool did not reproduce its graph.\n" c.stderr)
+                return: 1
+            end :size_t c.strlen(@tool[0]) - c.strlen(c.LC_TOOL)
+            c.snprintf(@tool[end] 4096U - end "%s" "lmx.lmx")
+            if: graphs\same(@tool[0] "rebuilt/lmx.lmx")
+                c.puts("The rebuilt graph matches the supplied Tool.")
+            else:
+                c.puts("The rebuilt graph differs from the supplied Tool.")
+            c.printf("Rebuilt %s and rebuilt/lmx.lmx. The new Tool reproduced its graph.\n" @rebuilt[0])
+            return: 0
+    installed:
+        program :@char
+        return: int
+        verify:
+            args :@c.cJSON c.cJSON_CreateArray()
+            argument\put(args program)
+            argument\put(args "--version")
+            return: command\execute(args)
+    system:
+        path :@char
+        return: int
+        present:
+            file :@c.FILE c.fopen(path "rb")
+            if: file = 0
+                return: 0
+            return: c.fclose(file) = 0
+    # These two commands are explicit requests. The compiler path used for
+    # a normal rebuild never passes through a package manager or shell.
+    install:
+        python :int
+        return: int
+        run:
+            args :@c.cJSON c.cJSON_CreateArray()
+            program :@char 0
+            prefix :@char c.getenv("PREFIX")
+            if: prefix != 0 && c.strcmp(prefix "/data/data/com.termux/files/usr") = 0 && system\present("/data/data/com.termux/files/usr/bin/pkg")
+                argument\put(args "/data/data/com.termux/files/usr/bin/pkg")
+                argument\put(args "install")
+                argument\put(args "-y")
+                if: python
+                    c.puts("Installing Python in Termux using pkg install -y python.")
+                    argument\put(args "python")
+                    program := "/data/data/com.termux/files/usr/bin/python"
+                else:
+                    c.puts("Installing Clang in Termux using pkg install -y clang.")
+                    argument\put(args "clang")
+                    program := "/data/data/com.termux/files/usr/bin/clang"
+            else:
+                if: system\present("/etc/alpine-release") && system\present("/sbin/apk")
+                    argument\put(args "/sbin/apk")
+                    argument\put(args "add")
+                    if: python
+                        c.puts("Installing Python on Alpine using apk add python3.")
+                        argument\put(args "python3")
+                        program := "/usr/bin/python3"
+                    else:
+                        c.puts("Installing the Alpine C toolchain using apk add build-base.")
+                        argument\put(args "build-base")
+                        program := "/usr/bin/gcc"
+            if: program = 0
+                c.cJSON_Delete(args)
+                c.puts("On Alpine or in Termux, run this command inside that environment.")
+                c.puts("For desktop kits use lmx-cli in the kit root or abi directory.")
+                c.puts("Refresh the signed catalogue with lmx-cli install list --online --yes")
+                if: python
+                    c.puts("Then run lmx-cli install add python VERSION --online --yes")
+                else:
+                    if: c.strcmp(host\row() "mac") = 0
+                        c.puts("Then run lmx-cli install add clang VERSION --online --yes")
+                    else:
+                        c.puts("Then run lmx-cli install add gcc VERSION --online --yes")
+                c.puts("Replace VERSION with the matching entry from the list.")
+                return: 2
+            c.fflush(c.stdout)
+            if: command\execute(args) = 0 || installed\verify(program) = 0
+                c.fputs("Installation or verification failed. Check the package manager output and permissions.\n" c.stderr)
+                return: 1
+            c.printf("Verified %s\n" program)
+            return: 0
+    guide:
+        return: int
+        show:
+            c.puts("From the kit root, run LMX-Tool/rebuild PATH_TO_C_COMPILER.")
+            c.puts("On Alpine and in Termux, use install-cc or install-python instead of a path to install one tool.")
+            c.puts("This changes the system packages or Termux environment. Alpine needs permission to run apk add.")
+            return: 2
+    run:
+        return: int
+        start:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch = 0
+                return: 2
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            given :@KernelLmx settings\mainArgs
+            if: given = 0 || length(given) != 2U
+                return: guide\show()
+            words :@@ (cast: (@@) given\storage)
+            arg :@KernelLmx (cast: (@KernelLmx) words[1])
+            if: length(arg) = 10U && c.memcmp(arg\storage "install-cc" 10U) = 0
+                return: install\run(0)
+            if: length(arg) = 14U && c.memcmp(arg\storage "install-python" 14U) = 0
+                return: install\run(1)
+            if: length(arg) = 6U && c.memcmp(arg\storage "--help" 6U) = 0
+                guide\show()
+                return: 0
+            compiler :@char (cast: (@char) c.malloc(length(arg) + 1U))
+            if: compiler = 0
+                return: 2
+            c.memcpy(compiler arg\storage length(arg))
+            compiler[length(arg)] := 0
+            code :int build\run(compiler)
+            c.free(compiler)
+            return: code
+

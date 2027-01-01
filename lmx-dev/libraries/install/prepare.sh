@@ -233,7 +233,6 @@ for file do
         name=
         kind=lmx
         case "$base" in
-            LMX-Libraries-*.tar.gz) name=lmx-libraries; kind=c99; stem=${base#LMX-Libraries-} ;;
             LMX-Compact-*-android.apk) name=lmx-compact-apk; stem=${base#LMX-Compact-} ;;
             LMX-*-android.apk) name=lmx-apk; stem=${base#LMX-} ;;
             LMX-Compact-Terminal-*.zip) name=lmx-compact-terminal; stem=${base#LMX-Compact-Terminal-} ;;
@@ -243,24 +242,18 @@ for file do
             LMX-Preview-*.zip) name=lmx-preview; stem=${base#LMX-Preview-} ;;
         esac
         if [ -n "$name" ]; then
-            if [ "$kind" = c99 ]; then
-                rev=${stem%.tar.gz}
-                platform=any
-                gzip -t "$out/apps/$base"
-            else
-                stem=${stem%.*}
-                rev=$(printf '%s\n' "$stem" | sed -nE 's/^([0-9]+(-abi1)?-r[0-9]+)-.+$/\1/p')
-                platform=${stem#"$rev"-}
-                case "$platform" in
-                    linux-x86_64) platform=linux-x86_64-gnu ;;
-                    windows-x64) platform=windows-x86_64 ;;
-                    windows-nt4-x86) platform=windows-i686 ;;
-                    freedos-x86) platform=freedos-i386 ;;
-                esac
-                unzip -tqq "$out/apps/$base"
-                if unzip -Z1 "$out/apps/$base" | grep -Eq '(^|/)TEST-ONLY[.]txt$' && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then
-                    fail "Test archive in a production catalogue: $base"
-                fi
+            stem=${stem%.*}
+            rev=$(printf '%s\n' "$stem" | sed -nE 's/^([0-9]+(-abi1)?-r[0-9]+)-.+$/\1/p')
+            platform=${stem#"$rev"-}
+            case "$platform" in
+                linux-x86_64) platform=linux-x86_64-gnu ;;
+                windows-x64) platform=windows-x86_64 ;;
+                windows-nt4-x86) platform=windows-i686 ;;
+                freedos-x86) platform=freedos-i386 ;;
+            esac
+            unzip -tqq "$out/apps/$base"
+            if unzip -Z1 "$out/apps/$base" | grep -Eq '(^|/)TEST-ONLY[.]txt$' && [ "${LMX_TEST_RELEASE:-0}" != 1 ]; then
+                fail "Test archive in a production catalogue: $base"
             fi
             word "$rev" && word "$platform" || fail "Invalid package version or platform: $base"
             row "$name" "$rev" "$kind" "$platform" - "apps/$base" "$base" "MIT + notices" file

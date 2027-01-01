@@ -10,7 +10,6 @@ LMX_SERIAL=$(awk '$1=="serial:" {print $2+1;exit}' "$here/modules.v2.lmx")
 export LMX_SERIAL
 cd "$work"
 python3 - <<'PY'
-import tarfile
 from zipfile import ZipFile
 description = '''package:
     name: "lmx"
@@ -36,8 +35,6 @@ for name in ('LMX-233-r4-android.apk', 'LMX-Compact-233-r4-android.apk',
              'LMX-Preview-233-r4-wasm-wasi-node.zip', 'LMX-Embedded-233-abi1-r4-macos-arm64.zip'):
     with ZipFile(name,'w') as z:
         z.writestr('fixture',b'fixture')
-with tarfile.open('LMX-Libraries-233-r4.tar.gz','w:gz') as archive:
-    archive.add('custom.zip')
 
 # macos_launch.sh places the CLI outside the application, while older kits
 # used a single LMX directory. Keep both layouts in the same release.
@@ -57,15 +54,15 @@ for revision, missing in [('r15',None), ('nostub','lmx'),
             if f != missing:
                 z.writestr(f,b'fixture')
 PY
-sh "$here/prepare.sh" published custom.zip LMX-233-r15-macos-*.zip LMX-Compact-*.zip LMX-*.apk LMX-Embedded-*.zip LMX-Preview-*.zip LMX-*.tar.gz
+sh "$here/prepare.sh" published custom.zip LMX-233-r15-macos-*.zip LMX-Compact-*.zip LMX-*.apk LMX-Embedded-*.zip LMX-Preview-*.zip
 grep -Fxq '        platform: "freedos-i386"' published/modules.unsigned
 grep -Fxq '        entry: "LMX/LMX.EXE"' published/modules.unsigned
 grep -Fxq '        path: "apps/custom.zip"' published/modules.unsigned
 grep -Fxq '        entry: "LMX-Compact-233-r4-windows-x64.zip"' published/modules.unsigned
-for module in lmx-compact-terminal lmx-apk lmx-compact-apk lmx-embedded lmx-preview lmx-libraries; do
+for module in lmx-compact-terminal lmx-apk lmx-compact-apk lmx-embedded lmx-preview; do
     grep -Fxq "        name: \"$module\"" published/modules.unsigned
 done
-test "$(grep -Fxc '        archive: "file"' published/modules.unsigned)" -ge 8
+test "$(grep -Fxc '        archive: "file"' published/modules.unsigned)" -ge 7
 awk -F '"' '
     /^        path:/ { path=$2 }
     /^        entry:/ {

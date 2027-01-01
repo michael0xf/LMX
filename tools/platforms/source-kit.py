@@ -11,13 +11,9 @@ KERNEL = (
     "LICENSE", "src/README.md", "src/kernel", "src/tool", K3 + "/kernel",
     K3 + "/recipe.lm2", K3 + "/tool-program.lm2",
 )
-TEXT = set("""
-.lm1 .lm2 .lm3 .lmx .build .rows .defines .sources .pub .h .c .cpp .hpp
-.inc .def .map .modulemap .m .in .sh .cmd .bat .awk .sed .patch .py .md
-.txt .tsv .sql .toml .yaml .json .jsonl .xml .gradle .properties .pas .f90
-.js .mjs .ts .java .kt .rs .go .mod .php .rb .lua .cs .vb .csproj .vbproj
-.ps1 .jl .zig .swift .dart .asm .s .mk .cmake
-""".split())
+EXPORT = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
+STARTER = tuple(EXPORT["starter"]())
+TEXT = set(EXPORT["SUFFIXES"]) | {".md"}
 
 
 def sources(roots):
@@ -46,6 +42,7 @@ def check(paths, full):
     required = {s for s in KERNEL if Path(s).suffix or s == "LICENSE"}
     if full:
         required.discard("src/README.md")
+    required.update(STARTER)
     required.update({"src/tool/recipe.lm2", "src/tool/tool-program.lm2"})
     flat = {p.name for p in paths if p.parent == Path(K3, "kernel")}
     tree = {p.name for p in paths if p.parent.parent == Path("src/kernel")}
@@ -81,25 +78,16 @@ its own recipe. Keep the two layouts separate. File hashes are in `FILES.TSV`.
 Сборка macOS использует рабочую версию ядра из `lmx-dev/kernel-3`.
 The macOS build uses the development tree in `lmx-dev/kernel-3`.
 """
-    if full:
-        text += """
-## Tool
+    text += """
+Файлы LMX задают граф программы. Оставляйте их вместе с исполняемыми
+файлами и библиотеками. Проверки `test` входят в тот же граф.
+Загрузчик и его модули лежат в `lmx-dev/libraries`. В Full там же
+находятся остальные модули, а в `docs` — приложения.
 
-Исходники ядра, библиотек и приложений сохраняют пути из Git. Встроенные
-проверки `test` находятся в тех же файлах. Для пересборки настольного Tool
-запустите из корня репозитория `python3 tools/platforms/rebuild-kit.py /путь/к/комплекту`.
-В указанной папке должны находиться `LMX-Tool`, `abi` и `core`.
-
-Kernel, library and application sources retain their Git paths and inline
-`test` declarations. To rebuild the desktop Tool from the packaged sources,
-run `python3 tools/platforms/rebuild-kit.py /path/to/kit` from the root of
-https://github.com/michael0xf/LMX. Choose the folder containing `LMX-Tool`,
-`abi` and `core`.
-"""
-    else:
-        text += """
-Материалы для пересборки Tool входят в Full.
-Full includes the bootstrap files and scripts for rebuilding Tool.
+LMX files describe the program graph. Keep them together with the native
+images. Inline `test` declarations are part of the same graph. Both kits
+provide the loader modules in `lmx-dev/libraries`. Full adds the other
+modules there and the applications under `docs`.
 """
     return text.encode("utf-8")
 
@@ -116,13 +104,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows = ["SHA256\tfile"]
     if args.full:
-        exporter = runpy.run_path(str(Path(__file__).with_name("lmx-sources.py")))
-        exporter["export"](out)
+        EXPORT["export"](out)
         (out / "LICENSE").write_bytes(Path("LICENSE").read_bytes())
         paths = sorted((p.relative_to(out) for p in out.rglob("*") if p.is_file()),
                        key=Path.as_posix)
     else:
-        paths = sources(KERNEL)
+        paths = sources(KERNEL + STARTER)
         for path in paths:
             data = path.read_bytes()
             if b"\0" in data:

@@ -95,9 +95,15 @@ public final class ExportSourcesActivity extends Activity {
                     if (file.isDirectory() || !(path.startsWith("assets/core/")
                             || path.startsWith("assets/LMX-Tool/")
                             || path.startsWith("assets/licenses/")
-                            || path.equals("assets/adapters.zip"))) continue;
+                            || path.startsWith("assets/loader/")
+                            || path.equals("assets/lmx.lmx"))) continue;
                     zip.putNextEntry(new ZipEntry(path.substring("assets/".length())));
-                    try (InputStream in = apk.getInputStream(file)) {
+                    java.nio.file.Path working = new java.io.File(getFilesDir(), "data/lmx.lmx").toPath();
+                    boolean current = path.equals("assets/lmx.lmx") && java.nio.file.Files.isRegularFile(
+                            working, java.nio.file.LinkOption.NOFOLLOW_LINKS);
+                    try (InputStream in = current
+                            ? java.nio.file.Files.newInputStream(working, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                            : apk.getInputStream(file)) {
                         int n;
                         while ((n = in.read(buffer)) != -1) zip.write(buffer, 0, n);
                     }

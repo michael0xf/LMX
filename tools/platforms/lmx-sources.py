@@ -27,18 +27,24 @@ def is_source(name):
         return False
     if name.startswith(("src/kernel/", "src/tool/", "lmx-dev/kernel-3/kernel/")):
         return True
-    if name in {"lmx-dev/libraries/check/check.lm2", "lmx-dev/libraries/check/pty/loopback.lm2",
-                "lmx-dev/libraries/check/pty/transcript.lm2", "lmx-dev/libraries/check/pty/terminal_set.lm2"}:
+    if name.startswith("lmx-dev/libraries/check/"):
         return True
-    if set(path.parts[:-1]) & {"tests", "test", "checks", "check", "selfcheck", "fixtures",
-                               "examples", "drafts", "old", "snapshots"}:
+    if set(path.parts[:-1]) & {"tests", "fixtures", "drafts", "old", "snapshots"}:
         return False
-    return (path.stem not in {"test", "tests", "check", "checks", "example", "start-example"}
-            and not path.stem.startswith(("check_", "test_"))
-            and not path.name.endswith(".help.lm2")
-            and not (name.startswith("docs/") and path.name.endswith("_check.lm2"))
+    return (not path.name.endswith(".help.lm2")
             and not name.startswith("docs/core_catalog/bindings/source/")
             and path.name != "_help_index.lmx")
+
+
+def starter():
+    """LMX units read by install/build.sh (compact-sdk) and compact/tool.sh."""
+    lib = ROOT / "lmx-dev/libraries"
+    for folder in ("crypto", "install", "install/compact", "process"):
+        for path in sorted((lib / folder).glob("*.lm2")):
+            yield path.relative_to(ROOT).as_posix()
+    for path in ("api/table.lm2", "check/check.lm2", "check/pty/files.lm2",
+                 "install/modules.v2.lmx"):
+        yield (lib / path).relative_to(ROOT).as_posix()
 
 
 def tracked():

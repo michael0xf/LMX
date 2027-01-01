@@ -23,6 +23,8 @@ if [ "$abi" = arm64-v8a ]; then
   python3 tools/platforms/source-kit.py "$RUNNER_TEMP/native/compact/assets/core"
 fi
 bash tools/platforms/kit-tool.sh "android-$arch" "$assets/LMX-Tool/$abi"
+mkdir -p "$RUNNER_TEMP/native/compact/assets/LMX-Tool"
+cp -R "$assets/LMX-Tool/$abi" "$RUNNER_TEMP/native/compact/assets/LMX-Tool/"
 export TOOL="$work/tool/lmx"
 mkdir -p "$work/tool"
 cp seed/linux/lmx.{c,lmx,build} "$work/tool/"
@@ -47,16 +49,19 @@ cp "$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$triple/l
 sh "$here/build-native.sh" full "$abi" "$work/native"
 sh "$here/build-native.sh" compact "$abi" "$work/native"
 bash tools/embedded/android/pack-compact.sh "$abi" "$work/native/compact-$abi" "$RUNNER_TEMP/cli"
+for flavor in compact full; do
+  loader="$RUNNER_TEMP/native/$flavor/assets/loader/$abi"
+  mkdir -p "$loader"
+  cp "$work/native/compact-$abi/sdk/product/lmx.lmx" "$loader/"
+done
 cd "$here/app/src"
 mkdir -p "$RUNNER_TEMP/native"
 cp --parents full/assets/full/"$abi"/inventory.json "$RUNNER_TEMP/native/"
 cp --parents full/jniLibs/"$abi"/*.so compact/jniLibs/"$abi"/*.so "$RUNNER_TEMP/native/"
 cp "compact/jniLibs/$abi/liblmx.so" "$RUNNER_TEMP/native/full/jniLibs/$abi/"
 if [ "$abi" = arm64-v8a ]; then
-  # A nested source archive preserves .gitignore and language-specific filenames.
-  (cd "$RUNNER_TEMP/cli/LMX"; find bindings python licenses -type f | LC_ALL=C sort | zip -q -X -9 "$RUNNER_TEMP/adapters.zip" -@
-   zip -q -X -9 "$RUNNER_TEMP/adapters.zip" *.h *.c *.py ABI.md exports.txt)
-  cp "$RUNNER_TEMP/adapters.zip" "$RUNNER_TEMP/native/compact/assets/"
-  cp -R "$RUNNER_TEMP/cli/licenses" "$assets/"
-  cp --parents full/assets/{lmx.lmx,GLYPHS-LICENSE.txt} compact/assets/{lmx*.h,exports.txt} "$RUNNER_TEMP/native/"
+  for flavor in compact full; do
+    cp -R "$RUNNER_TEMP/cli/licenses" "$RUNNER_TEMP/native/$flavor/assets/"
+  done
+  cp --parents full/assets/{lmx.lmx,GLYPHS-LICENSE.txt} "$RUNNER_TEMP/native/"
 fi

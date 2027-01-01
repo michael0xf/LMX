@@ -158,6 +158,8 @@ On **Android 11 or later**, select `jniLibs/arm64-v8a/liblmx.so` or `jniLibs/x86
 
 The **Linux RISC-V 64** library `liblmx.so` requires an application built for RV64GC, LP64D and musl. The build runs the C example under QEMU. [Build and test instructions](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/README.md).
 
+In **WASI for Node.js 24**, the C libraries use separate linear memory. The `openLibraries()` function in `abi/full/libraries.mjs` loads `libraries.wasm`. From the extracted ZIP root, run `node abi/full/libraries.mjs --sql "SELECT 6*7 AS answer"` to test SQLite. It returns one row with the value 42. See `abi/full/README.md` for JavaScript examples.
+
 The library is `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. In C, use `#include "lmx.h"` with the header from the same kit. The Linux x86-64 library requires glibc. To build and run the example, open a terminal in the `LMX-Embedded` folder. On macOS, use `@loader_path` in place of `$ORIGIN`.
 
 ```sh

@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 import catalog
 from measure import measure
@@ -63,8 +64,23 @@ def pins(names, version):
     return expected
 
 
+def wasi_counts(path):
+    with ZipFile(path) as archive:
+        inventory = json.loads(archive.read('abi/full/contents.json'))
+        reactor = json.loads(archive.read('abi/full/reactor.json'))
+        built, missing = set(inventory['present']), set(inventory['missing'])
+        linked, unlinked, partial = (set(reactor[k]) for k in ('linked', 'unlinked', 'partial'))
+        require({n.removeprefix('abi/full/') for n in archive.namelist()
+                 if n.startswith('abi/full/') and n.endswith('.a')} == built and not built & missing,
+                'Check WASI library inventory')
+        require(linked | unlinked == built and not linked & unlinked and partial <= linked,
+                'Check WASI linked libraries')
+        return len(built), len(built | missing), len(linked), len(partial)
+
+
 def measure_all(folder, digests):
     sizes = {}
+    wasi = None
     # Discard each verified file before fetching the next.
     for i, (name, digest) in enumerate(sorted(digests.items()), 1):
         print(f'Verifying {i}/{len(digests)} {name}')
@@ -76,11 +92,14 @@ def measure_all(folder, digests):
         require(subprocess.check_output(['sha256sum', path], text=True).split()[0] == digest,
                 f'Published SHA-256 differs from approval for {name}')
         sizes[name] = measure(path)
+        if name.endswith('-wasm-wasi-node-full.zip'):
+            wasi = wasi_counts(path)
         path.unlink()
-    return sizes
+    require(wasi is not None, 'Missing WASI Full kit')
+    return sizes, wasi
 
 
-def render_guides(previous, old_sdk, version, sdk):
+def render_guides(previous, old_sdk, version, sdk, wasi):
     edits = load('tools/platforms/site-text.json')
     require(set(edits['changes']) == GUIDES, 'Unexpected guide in release text')
 
@@ -96,6 +115,17 @@ def render_guides(previous, old_sdk, version, sdk):
                 before, after = expand(old), expand(new)
                 require(text.count(before) == 1, f'Review changed release paragraph in {name}')
                 text = text.replace(before, after)
+        if name.startswith('html/commander-download.'):
+            marker = (r'Для WASI собрано \d+ из \d+ статических библиотек\. '
+                      r'В `abi/full/libraries\.wasm` подключено \d+, из них частично — \d+\.'
+                      if name.endswith('.ru.md') else
+                      r'WASI includes \d+ of \d+ static libraries\. '
+                      r'The `abi/full/libraries\.wasm` module links \d+, including \d+ with partial support\.')
+            def counts(match):
+                values = iter(wasi)
+                return re.sub(r'\d+', lambda _: str(next(values)), match[0])
+            text, n = re.subn(marker, counts, text)
+            require(n == 1, f'Review WASI inventory in {name}')
         page.write_text(text, encoding='utf8')
 
 
@@ -144,13 +174,13 @@ def main():
             'Unexpected symlink in site output')
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        sizes = measure_all(folder, digests)
+        sizes, wasi = measure_all(folder, digests)
         data = folder / 'sizes.json'
         data.write_text(json.dumps(sizes), encoding='utf8')
         registry = Path(REGISTRY)
         text = registry.read_text(encoding='utf8').replace(old_sdk, sdk).replace(previous, version)
         registry.write_text(text, encoding='utf8')
-        render_guides(previous, old_sdk, version, sdk)
+        render_guides(previous, old_sdk, version, sdk, wasi)
         for name in manifests:
             Path(name).unlink()
         for tag in (version, sdk):

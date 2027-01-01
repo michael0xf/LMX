@@ -130,9 +130,10 @@ LMX совмещает выразительность динамических �
 | Linux x86-64, Windows x64, macOS arm64 и Intel | В SDK есть адаптеры для 21 языка, включая Free Pascal (`pascal/lmx.pas`) и Fortran 2008 (`fortran/lmx.f90`). Подключите `liblmx.so` для glibc, `lmx.dll` или `liblmx.dylib` соответственно. |
 | Android 11+ | В SDK есть исходники адаптеров для 21 языка. В SDK выберите библиотеку из `jniLibs/` для своей архитектуры. Для Java и Kotlin нужна JNA под Android. |
 | Linux RISC-V 64 с musl | В SDK есть исходники адаптеров для 21 языка, включая Fortran. Соберите клиент для RV64GC с ABI LP64D. Для JVM нужна JNA под musl. |
-| MIR и WASI · Preview | В MIR библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. В WASI запускайте `lmx.wasm` через Node.js командой `node commander.mjs`. |
+| MIR · Preview | Библиотека `abi/liblmx.so` предназначена для хоста Linux x86-64 с glibc. |
+| WASI · Node.js 24 | В одном ZIP находятся Commander, переводчик `LMX-Tool`, всё дерево `core/src` и библиотеки WASI. Для запуска панелей выполните `node commander.mjs`, для проверки перевода ядра — `node LMX-Tool/lmx.mjs --check`. В JavaScript импортируйте `openLibraries` из `./abi/full/libraries.mjs`. |
 
-JavaScript и TypeScript используют Node.js с Koffi, Java и Kotlin — JVM с JNA, C#, Visual Basic и PowerShell — .NET 8. Для Dart нужен нативный FFI, для Go — cgo. Для проверки Compact запустите пример счётчика на [C](c-api/example.c) или [Python](c-api/example.py). [Примеры для Compact](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) показывают, как изменить поле документа и проверить код `LMX_UNAVAILABLE` при вызове `tools/list` без обработчика приложения. Для получения списка методов через `lmx_message` нужен обработчик приложения.
+В нативных SDK JavaScript и TypeScript используют Node.js с Koffi, Java и Kotlin — JVM с JNA, C#, Visual Basic и PowerShell — .NET 8. Для Dart нужен нативный FFI, для Go — cgo. Для проверки Compact запустите пример счётчика на [C](c-api/example.c) или [Python](c-api/example.py). [Примеры для Compact](https://github.com/michael0xf/LMX/tree/main/tools/embedded/test-compact/clients) показывают, как изменить поле документа и проверить код `LMX_UNAVAILABLE` при вызове `tools/list` без обработчика приложения. Для получения списка методов через `lmx_message` нужен обработчик приложения.
 
 В репозитории есть исходники адаптеров для 21 языка. Пять адаптеров проверены в NT 4.0 SP6a, 19 — в 32-разрядных процессах Windows 11. Для Free Pascal на NT 4.0 нужна совместимая RTL, см. `pascal/README.md`.
 

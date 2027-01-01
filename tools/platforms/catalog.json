@@ -91,8 +91,8 @@
       "name": "WASM · WASI · Node.js", "loader": [],
       "terminal": "missing", "port": "missing",
       "previewNote": "commander-wasi",
-      "previews": {"terminal": "LMX-Preview-233-r34-wasm-wasi-node.zip",
-                   "window": "LMX-Preview-233-r34-wasm-wasi-node.zip"}
+      "previews": {"terminal": "LMX-Preview-233-r34-wasm-wasi-node-full.zip",
+                   "window": "LMX-Preview-233-r34-wasm-wasi-node-full.zip"}
     }
   ],
   "sizes": {
@@ -129,7 +129,7 @@
     "LMX-Preview-233-r34-linux-riscv64-musl-graphics.zip": {"size": 63767709, "unpacked": 203251581},
     "LMX-Preview-233-r34-mir-linux-x86_64-graphics.zip": {"size": 66239872, "unpacked": 201887945},
     "LMX-Preview-233-r34-mir-linux-x86_64-terminal.zip": {"size": 58791456, "unpacked": 185048470},
-    "LMX-Preview-233-r34-wasm-wasi-node.zip": {"size": 10517231, "unpacked": 38104440},
+    "LMX-Preview-233-r34-wasm-wasi-node-full.zip": {"size": 16555212, "unpacked": 58514150},
     "LMX-Terminal-233-r34-android-arm64.zip": {"size": 107808107, "unpacked": 408437240},
     "LMX-Terminal-233-r34-android-x86_64.zip": {"size": 108004964, "unpacked": 397499379},
     "LMX-Terminal-233-r34-freedos-x86.zip": {"size": 26802661, "unpacked": 84416182},

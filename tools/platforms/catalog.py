@@ -1,4 +1,4 @@
-"""Generate the two download lists without making the UI part of a loader target."""
+"""Generate download lists and the size comparison in the library API guide."""
 import argparse
 import html
 import json
@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from release_packages import BASE, inventory
 
-catalog = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf8'))
+registry = Path(__file__).with_suffix('.json')
+catalog = json.loads(registry.read_text(encoding='utf8'))
+sizes = catalog.get('sizes')
 targets, adapters = catalog['targets'], catalog['adapters']
 libraries = catalog.get('libraries')
 views = ('window', 'terminal')
@@ -89,13 +91,61 @@ def validate():
     if libraries:
         check(re.fullmatch(r'LMX-Libraries-\d+-r\d+\.tar\.gz', libraries), libraries)
         files.add(libraries)
+    if sizes is not None:
+        check(isinstance(sizes, dict), 'Expected sizes keyed by archive filename')
+        check(set(sizes) == files, f'Check archive sizes for {sorted(files ^ sizes.keys())}')
+        for name, pair in sizes.items():
+            check(isinstance(pair, dict) and set(pair) == {'size', 'unpacked'} and
+                  all(type(n) is int and n > 0 for n in pair.values()), f'Invalid byte counts for {name}')
     return files
 
+def store_sizes():
+    # Preserve the hand-formatted target definitions. Sparse checkout jobs
+    # already include this registry, so --check needs no extra data file.
+    text = registry.read_text(encoding='utf8')
+    block = '{\n' + ',\n'.join(f'    "{k}": {json.dumps(sizes[k], sort_keys=True)}'
+                               for k in sorted(sizes)) + '\n  }'
+    if 'sizes' in catalog:
+        start = re.search(r'"sizes"\s*:\s*', text).end()
+        _, length = json.JSONDecoder().raw_decode(text[start:])
+        text = text[:start] + block + text[start+length:]
+    else:
+        text = text.rstrip()[:-1].rstrip() + ',\n  "sizes": ' + block + '\n}\n'
+    check(json.loads(text) == {**catalog, 'sizes': sizes}, 'Check the size table in catalog.json')
+    registry.write_text(text, encoding='utf8')
+
+def amount(n, lang):
+    value = f'{n / 1_000_000:.2f}'
+    return value.replace('.', ',') + ' МБ' if lang == 'ru' else value + ' MB'
+
+def size_label(file, lang):
+    if sizes is None:
+        return ''
+    download = amount(sizes[file]['size'], lang)
+    unpacked = amount(sizes[file]['unpacked'], lang)
+    return (f' ({download} для скачивания, {unpacked} после распаковки)' if lang == 'ru'
+            else f' ({download} download, {unpacked} unpacked)')
+
+def library_note(lang):
+    package = sizes[libraries]
+    extra = amount(package['unpacked'], lang)
+    delta = amount(package['unpacked'] - package['size'], lang)
+    if lang == 'ru':
+        return ('Размер после распаковки — сумма размеров файлов без раскрытия вложенных архивов '
+                '(1 МБ = 1 000 000 байт). Для APK это размер содержимого пакета. '
+                'В каждый Full, включая Terminal и Preview, уже входит общий архив библиотек. '
+                f'Если распаковать и его, файлы займут ещё {extra}. '
+                f'Если затем удалить вложенный архив, прибавка составит {delta}.')
+    return ('Unpacked size counts files after one extraction, with nested archives intact '
+            '(1 MB = 1,000,000 bytes). For APKs this measures the package contents. '
+            'Every Full build, including Terminal and Preview, contains the same library archive. '
+            f'Extracting it adds {extra}. If you then delete the nested archive, the net increase is {delta}.')
+
 def libraries_link(lang, fallback=False):
-    title = 'Исходники библиотек и адаптеры для всех платформ' if lang == 'ru' else 'Library sources and adapters for all platforms'
+    title = 'Библиотеки для всех платформ, исходники и адаптеры' if lang == 'ru' else 'Libraries for all platforms, sources and adapters'
     label = version(libraries) + ' · ' + title + ' (tar.gz)'
     return (f'<a download href="{BASE}{libraries}">{label}</a>' if fallback
-            else f'[{label}]({BASE}{libraries})')
+            else f'[{label}]({BASE}{libraries})') + size_label(libraries, lang)
 
 def rows(lang, compact, fallback=False, *, interface=None):
     ru = lang == 'ru'
@@ -129,7 +179,7 @@ def rows(lang, compact, fallback=False, *, interface=None):
             else:
                 label = version(file) + ' · ' + title
                 row = (f'<a download href="{BASE}{file}">{html.escape(label)}</a>' if fallback
-                       else f'[{label}]({BASE}{file})')
+                       else f'[{label}]({BASE}{file})') + size_label(file, lang)
             yield row + ''.join(' · '+n for n in notes)
 
 def groups(lang, compact):
@@ -140,6 +190,8 @@ def groups(lang, compact):
 def download_list(lang, compact, indent=''):
     if libraries and not compact:
         yield f'{indent}- {libraries_link(lang)}'
+        if sizes:
+            yield f'{indent}- {library_note(lang)}'
     for view, anchor, title in groups(lang, compact):
         yield f'{indent}- <a id="{anchor}"></a>**{title}**'
         for item in rows(lang, compact, interface=view):
@@ -192,6 +244,8 @@ def render(path, text):
         lines = ['      <h3 id="downloads">Full</h3>']
         if libraries:
             lines.append(f'      <p>{libraries_link("en", True)}</p>')
+            if sizes:
+                lines.append(f'      <p>{library_note("en")}</p>')
         for view, anchor, title in groups('en', False):
             lines.append(f'      <h4 id="{anchor}">{title}</h4>')
             lines.append('      <ul>')
@@ -203,6 +257,20 @@ def render(path, text):
         return section(text, '    <section><h2>Download LMX</h2>', '      <p><a href="'+prefix+'read.html?doc=commander', ['    <section><h2>Download LMX</h2>']+lines)
     lang = path.name.split('.')[1]
     ru = lang=='ru'
+    if path.name.startswith('c-api.'):
+        # The opening example compares these two Linux x86-64 downloads.
+        linux = next(t for t in targets if 'linux-x86_64-gnu' in t['loader'])
+        intro, rest = text.split('<a id="sqlite"></a>', 1)
+        for file, url in ((linux['sdk'], f'read.html?doc=language&lang={lang}#compact'),
+                          (linux['window'], f'index.html?lang={lang}#downloads')):
+            link = r'\[[^\]\n]+\]\(' + re.escape(url) + r'\)'
+            pattern = '(' + link + r')(?: \([\d.,]+ (?:МБ|MB) [^()\n]+\))?'
+            def current(match):
+                label = re.sub(r'\d+(?:-abi1)?-r\d+', version(file), match[1])
+                return label + size_label(file, lang)
+            intro, count = re.subn(pattern, current, intro)
+            check(count == 1, f'Check Linux download example in {path}')
+        return intro + '<a id="sqlite"></a>' + rest
     if path.name.startswith('index.'):
         title = ('**Скачать LMX · полные сборки** · [Как проверить архив]' if ru else '**Download LMX · full builds** · [Verify downloads]')
         block = re.search(r'^(\d+)\. <a id="downloads"></a>.*\n(?:    (?:    )?- .*\n)*'
@@ -226,7 +294,7 @@ def render(path, text):
     for file in dict.fromkeys(t['sdk'] for t in targets if 'sdk' in t):
         labels = [t['name'] for t in targets if t.get('sdk') == file]
         label = version(file) + ' · ' + ' / '.join(labels)
-        compact.append(f'- [{label}]({BASE}{file})')
+        compact.append(f'- [{label}]({BASE}{file})' + size_label(file, lang))
     for t in targets:
         if 'standalone' not in t:
             continue
@@ -235,7 +303,7 @@ def render(path, text):
         for view in views:
             file = t['standalone'][view]
             label = ' · '.join([version(file), t['name'], words[view][0 if ru else 1], t['display'][view]])
-            compact.append(f'- [{label}]({BASE}{file})')
+            compact.append(f'- [{label}]({BASE}{file})' + size_label(file, lang))
     text = section(text, '<a id="compact"></a>', '<a id="author"></a>', compact + [''])
     adapter_list = text.split('<a id="adapters"></a>')[1].split('<a id="compact"></a>')[0]
     labels = re.findall(r'^- \*\*(.+?)\*\* · ', adapter_list, re.M)
@@ -248,9 +316,19 @@ if __name__ == '__main__':
     mode = args.add_mutually_exclusive_group(required=True)
     mode.add_argument('--write',action='store_true')
     mode.add_argument('--check',action='store_true')
+    args.add_argument('--sizes', type=Path, help='with --write, import byte counts by archive name into catalog.json')
     opts = args.parse_args()
+    if opts.sizes:
+        check(opts.write, 'Import sizes with --write')
+        sizes = json.loads(opts.sizes.read_text(encoding='utf8'))
+        check(isinstance(sizes, dict), 'Expected a JSON object of archive sizes')
     files = validate()
-    for name in ('index.html','html/index.html','html/index.ru.md','html/index.en.md','html/language.ru.md','html/language.en.md'):
+    names = ['index.html','html/index.html','html/index.ru.md','html/index.en.md','html/language.ru.md','html/language.en.md']
+    if sizes:
+        names += ['html/c-api.ru.md', 'html/c-api.en.md']
+    if opts.sizes:
+        store_sizes()
+    for name in names:
         path = ROOT / name
         old = path.read_text(encoding='utf8')
         new = render(path,old)

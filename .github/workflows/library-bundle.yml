@@ -26,3 +26,4 @@ jobs:
           gh release upload lmx-downloads "$name"
           gh release download lmx-downloads -p "$name" -D check
           (cd check && sha256sum -c ../SHA256SUMS)
+          python3 -B tools/platforms/measure.py "check/$name"

@@ -76,18 +76,30 @@ static const char *li_dos_source(const char *folder,const char *name,const char 
 {
     static const struct {const char *name,*short_path;} aliases[]={
         {"lmx","apps/GUI.ZIP"}, {"lmx-terminal","apps/TERM.ZIP"},
-        {"loader","apps/CMPGUI.ZIP"}, {"loader-terminal","apps/CMPTERM.ZIP"}
+        {"loader","apps/CMPGUI.ZIP"}, {"loader-terminal","apps/CMPTERM.ZIP"},
+        {"lmx-compact","apps/CMPGUI.ZIP"}, {"lmx-compact-terminal","apps/CMPTERM.ZIP"}
     };
-    if (strncmp(source,"apps/",5) || !strstr(source,"-freedos-")) return source;
-    for (size_t i=0;i<sizeof aliases/sizeof aliases[0];++i) {
-        if (strcmp(name,aliases[i].name)) continue;
-        const char *alias=aliases[i].short_path;
-        char path[LI_CAP];
-        if (folder && li_join(path,folder,alias) && li_kind(path)==0 &&
-            li_join(path,folder,source) && li_regular(path)) return source;
-        return alias;
+    const char *alias=NULL;
+    int app=!strncmp(source,"apps/",5);
+    if (!app && strncmp(source,"tools/",6)) return source;
+    const char *leaf=source+(app ? 5 : 6);
+    if (strchr(leaf,'/') || li_dos_component(leaf,strlen(leaf))) return source;
+    if (app && strstr(source,"-freedos-")) {
+        for (size_t i=0;i<sizeof aliases/sizeof aliases[0];++i) {
+            if (!strcmp(name,aliases[i].name)) alias=aliases[i].short_path;
+        }
     }
-    return source;
+    if (!alias) {
+        const char *file=li_dos_payload(leaf);
+        if (!strcmp(file,"PACK.ZIP")) alias=app ? "apps/PACK.ZIP" : "tools/PACK.ZIP";
+        else if (!strcmp(file,"PACK.TGZ")) alias=app ? "apps/PACK.TGZ" : "tools/PACK.TGZ";
+        else if (!strcmp(file,"PACK.APK")) alias=app ? "apps/PACK.APK" : "tools/PACK.APK";
+        else alias=app ? "apps/PACK.BIN" : "tools/PACK.BIN";
+    }
+    char path[LI_CAP];
+    if (folder && li_join(path,folder,alias) && li_kind(path)==0 &&
+        li_join(path,folder,source) && li_regular(path)) return source;
+    return alias;
 }
 
 #endif

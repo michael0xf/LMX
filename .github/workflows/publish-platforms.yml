@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tools/platforms/measure.py
             /.github/platform-publication.json
             /.github/kit-publication.json
             /tools/verify_platform_run.py
@@ -78,5 +79,6 @@ jobs:
           while read -r file id digest; do
             gh release download lmx-downloads -p "$file" -D verified
             echo "$digest  verified/$file" | sha256sum -c -
+            python3 -B tools/platforms/measure.py "verified/$file"
             rm "verified/$file"
           done < requested

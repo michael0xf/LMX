@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from zipfile import ZipFile
 
 ROOTS = (
     "LICENSE", "third_party", "lmx-dev/libraries", "lmx-dev/kernel-3", "src",
@@ -23,11 +24,35 @@ PIN = Path(".github/library-payload.json")
 
 def digest(path):
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
 
 
 def run(*args):
     subprocess.run(args, check=True)
+
+
+def native_examples(folder, target, artifact, run_id):
+    """Reuse the adapter tests for the exact same native image."""
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp)
+        run("gh", "run", "download", str(run_id), "-n", artifact, "-D", source)
+        if artifact.startswith("Full-test-"):
+            kit, = source.glob("*.zip")
+            with ZipFile(kit) as archive:
+                for entry in archive.infolist():
+                    if entry.filename.startswith(("abi/full/", "LMX/abi/full/")):
+                        archive.extract(entry, source)
+            if (source/"LMX").is_dir():
+                source = source/"LMX"
+            source = source/"abi/full"
+        image = "liblmx_full." + ("dylib" if target.startswith("macos-") else "so")
+        if not (folder/image).is_file() or digest(source/image) != digest(folder/image):
+            print(target, "test kit used another image, retaining its separate diagnostics")
+            return
+        shutil.copytree(source, folder, dirs_exist_ok=True)
 
 
 def fetch_code(sources, dest):
@@ -40,6 +65,9 @@ def fetch_code(sources, dest):
                 meta["event"] not in ("push", "workflow_dispatch") or
                 meta["path"] != ".github/workflows/full-inventory.yml" or meta["head_sha"] != item["commit"]):
             raise ValueError("Unexpected library producer")
+        listing = json.loads(subprocess.check_output([
+            "gh", "api", f"repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100"]))
+        artifacts = {a["name"] for a in listing["artifacts"] if not a["expired"]}
         for target in item["targets"]:
             if not re.fullmatch("[a-z0-9_-]+", target):
                 raise ValueError(target)
@@ -49,6 +77,13 @@ def fetch_code(sources, dest):
             manifest = json.loads((folder/"contents.json").read_text())
             if manifest["target"] != target or set(manifest["files"]) != {p.name for p in folder.iterdir()} - {"contents.json"}:
                 raise ValueError(f"Inconsistent archive transfer for {target}")
+            for prefix in ("Full-test-196-", "libraries-"):
+                if prefix + target in artifacts:
+                    native_examples(folder, target, prefix + target, run_id)
+                    break
+            manifest["files"] = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*")
+                                       if p.is_file() and p != folder/"contents.json")
+            (folder/"contents.json").write_text(json.dumps(manifest, indent=2) + "\n")
             print(target, len(manifest["present"]), "built", manifest["missing"], flush=True)
 
 
@@ -102,13 +137,15 @@ def deliver(folder, target=None):
                 if not item.isfile() or not item.name.startswith(prefix):
                     continue
                 leaf = item.name[len(prefix):]
-                if Path(leaf).name != leaf:
+                if Path(leaf).is_absolute() or ".." in Path(leaf).parts or "\\" in leaf:
                     raise ValueError(leaf)
                 # Make this ABI directly accessible as well as retaining the
                 # complete all-platform set for recompilation and cross builds.
-                if leaf.endswith((".dll", ".so", ".dylib", ".json", ".dll.a")):
-                    with src.extractfile(item) as rd, (out / leaf).open("wb") as wr:
-                        shutil.copyfileobj(rd, wr)
+                (out/leaf).parent.mkdir(parents=True, exist_ok=True)
+                with src.extractfile(item) as rd, (out / leaf).open("wb") as wr:
+                    shutil.copyfileobj(rd, wr)
+                if leaf.endswith(".sh"):
+                    (out / leaf).chmod(0o755)
         bindings = out/"bindings"
         bindings.mkdir(exist_ok=True)
         for p in Path("docs/core_catalog/bindings").glob("*.lm2"):

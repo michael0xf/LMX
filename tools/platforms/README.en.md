@@ -96,9 +96,20 @@ Android signing stays in the separate protected android-release environment.
 ## Release inventory
 
 The [registry](catalog.json) separates display modes from the loader target.
-Update it and SHA256SUMS, then run `python3 -B tools/platforms/catalog.py --write`
-followed by `--check`. Publish packages to GitHub Releases before updating
-the website. Keep binaries out of Git.
+Its `libraries` field names the common tar.gz archive. Publish the ZIPs,
+APKs and tar.gz to GitHub Releases before updating the website. Keep
+binaries out of Git.
+
+Update the filenames in the registry and the SHA256SUMS files. Measure
+the final packages with [measure.py](measure.py). Merge the JSON objects
+from the `MEASURED` lines into one object keyed by filename. Use integer
+byte counts for `size` (download) and `unpacked` (sum of file sizes after
+one extraction, leaving nested archives intact).
+
+Run `python3 -B tools/platforms/catalog.py --write --sizes /path/to/sizes.json`
+to record the measurements in the registry and refresh the links and
+library API example. Omit `--sizes` to regenerate from the registry.
+Stage the new SHA256SUMS files and run `python3 -B tools/platforms/catalog.py --check`.
 
 - [Signing setup](SIGN.md) · [Android](../embedded/android/README.md) · [Android Terminal](../embedded/android/TERMINAL.md) · [RISC-V](../embedded/rv64/README.md) · [Experimental ports](../../dev/k3-work/astra-web/port-checks/README.md).
 - To build Windows and Mac terminals on Linux with Zig 0.15.2, run `python3 tools/platforms/terminal-desktop.py FULL.zip OUT`. Use the original release filename and keep SHA256SUMS next to it.

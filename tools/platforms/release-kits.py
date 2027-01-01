@@ -74,6 +74,14 @@ def package(target, src, compact, work, out):
     folder.mkdir(parents=True, exist_ok=False)
     dest = folder / src.name
     tree = work / ("full" if full else "compact")
+    if src.name.endswith("-wasm-wasi-node.zip"):
+        tree = work / "wasm"
+        if not tree.exists():
+            tree.mkdir()
+            for path in (work / "full").iterdir():
+                if path.name != "abi":
+                    (shutil.copytree if path.is_dir() else shutil.copy2)(path, tree/path.name)
+            universal.deliver(tree, "wasm-wasi-node")
     expected = {}
     with ZipFile(src) as old, ZipFile(dest, "x") as new:
         names = old.namelist()

@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tools/platforms/measure.py
             /.github/android-publication.json
             /.github/android-full-publication.json
       - name: Match the approved hashes to the successful main build
@@ -143,6 +144,7 @@ jobs:
             gh release download lmx-downloads -p "${path##*/}" -D downloaded
           done < standalone
           sed 's|  packages/|  downloaded/|' standalone | sha256sum -c -
+          python3 -B tools/platforms/measure.py downloaded/*.apk
           if [[ -n "${next:-}" ]]; then
             check_asset "$next" "$file" "$replacement"
             check_asset "$original" "$retired" "$old"

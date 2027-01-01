@@ -32,6 +32,13 @@ int main(int argc,char **argv)
     REQUIRE(li_dos_target(dir,root,"android-x86_64",1) && strcmp(dir,test));
     REQUIRE(!strcmp(li_dos_payload("apps/LMX-Libraries-233-r32.tar.gz"),"PACK.TGZ"));
     REQUIRE(!strcmp(li_dos_payload("apps/LMX-233-r32-android.apk"),"PACK.APK"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"lmx-libraries","apps/LMX-Libraries-233-r32.tar.gz"),"apps/PACK.TGZ"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"lmx-apk","apps/LMX-233-r32-android.apk"),"apps/PACK.APK"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"lmx","apps/LMX-233-r32-windows-x64.zip"),"apps/PACK.ZIP"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"lmx-compact","apps/LMX-Compact-233-r32-freedos-x86.zip"),"apps/CMPGUI.ZIP"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"lmx-compact-terminal","apps/LMX-Compact-Terminal-233-r32-freedos-x86.zip"),"apps/CMPTERM.ZIP"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"python","tools/cpython-foreign.tar.gz"),"tools/PACK.TGZ"));
+    REQUIRE(!strcmp(li_dos_source(NULL,"python","tools/py1241d1.zip"),"tools/py1241d1.zip"));
     for (int i=0;i<4;++i) {
         char tag[200];
         snprintf(tag,sizeof tag,"%s@233-r15",apps[i]);

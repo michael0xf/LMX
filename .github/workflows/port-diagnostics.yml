@@ -1,0 +1,33 @@
+name: Show library build diagnostics
+on:
+  push:
+    branches: [main]
+    paths: ['.github/port-diagnostics.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  logs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Show the first target errors and archive lists from selected inventory jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r run target; do
+            [[ "$run" =~ ^[0-9]+$ && "$target" =~ ^[a-z0-9_-]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .path | grep -Fx .github/workflows/full-inventory.yml
+            tmp=$(mktemp -d)
+            gh run download "$run" -n "port-$target" -D "$tmp"
+            echo "$run $target"
+            find "$tmp" -name '*.log' -type f | while read -r file; do
+              echo "  ${file#"$tmp"/}"
+              grep -E -i 'error:|undefined reference|duplicate symbol|multiple definition|cannot find|failed:|undefined symbol|unresolved external' "$file" | head -35 | cut -c1-320 | sed 's/^/    /' || true
+            done
+            rm -rf "$tmp"
+          done < <(jq -r '.[] | @tsv' .github/port-diagnostics.json)

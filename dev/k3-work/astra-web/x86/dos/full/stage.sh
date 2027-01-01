@@ -8,6 +8,7 @@ here=$root/docs/com.mtk.map/lmx_commander/native
 docs=$here/..
 mkdir -p "$1"
 dir=$(cd "$1" && pwd)
+# The common library builder uses the DJGPP alignment for XXH3.
 export LMX_START=full NC_SDL=0
 # Only run the platform-independent staging steps, stopping before HTTPS.
 awk '

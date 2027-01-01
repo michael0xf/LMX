@@ -79,7 +79,17 @@ for src in "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/
 done
 for src in "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c"; do build "$src" -DDECNUMDIGITS=34; done
 build "$vendor/geodesic/src/geodesic.c" $geo_flags
-build "$vendor/xxhash/xxhash.c"
+# DJGPP COFF permits at most 16-byte alignment for static data.
+# Only adjust the optional cache-line alignment in a private source copy.
+if "$cc" $abi_flags -dM -E -x c /dev/null | grep -q '^#define __DJGPP__ '; then
+    mkdir "$dir/xxhash"
+    cp "$vendor/xxhash/xxhash.c" "$dir/xxhash/"
+    sed 's/^XXH_ALIGN(64) static const xxh_u8 XXH3_kSecret/XXH_ALIGN(16) static const xxh_u8 XXH3_kSecret/' \
+        "$vendor/xxhash/xxhash.h" > "$dir/xxhash/xxhash.h"
+    build "$dir/xxhash/xxhash.c"
+else
+    build "$vendor/xxhash/xxhash.c"
+fi
 for src in "$vendor/md4c/src/md4c.c" "$vendor/qrcodegen/c/qrcodegen.c" \
            "$vendor"/quirc/lib/*.c "$vendor/cjson/cJSON.c"; do build "$src"; done
 build_platform

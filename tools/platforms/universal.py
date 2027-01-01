@@ -14,7 +14,7 @@ from zipfile import ZipFile
 
 ROOTS = (
     "LICENSE", "third_party", "lmx-dev/libraries", "lmx-dev/kernel-3", "src",
-    "seed", "tools", "docs/core_catalog/bindings", "docs/com.mtk.map",
+    "seed", "tools", "include_languages", "docs/core_catalog", "docs/com.mtk.map",
     "docs/runtime_server", "html/c-api", "dev/k3-work/astra-web/x86",
     "dev/k3-work/astra-web/wasm", "dev/k3-work/astra-web/port-checks", ".github/workflows",
 )
@@ -101,12 +101,14 @@ def assemble(dest, binaries):
         return info
     with tarfile.open(source, "a") as tar:
         tar.add(binaries, arcname="LMX/prebuilt", filter=stable)
+        tar.add("tools/full/CONTENTS.md", arcname="LMX/CONTENTS.md", filter=stable)
     with source.open("rb") as raw, dest.open("xb") as dst:
         with gzip.GzipFile(filename="", mode="wb", fileobj=dst, mtime=0, compresslevel=5) as stream:
             shutil.copyfileobj(raw, stream, 1024*1024)
     source.unlink()
     tracked = subprocess.check_output(["git", "ls-files", "-z", "--", *ROOTS])
     expect = {"LMX/"+p for p in tracked.decode().split("\0") if p}
+    expect.add("LMX/CONTENTS.md")
     expect.update("LMX/prebuilt/"+p.relative_to(binaries).as_posix() for p in binaries.rglob("*") if p.is_file())
     with tarfile.open(dest, "r|gz") as tar:
         for info in tar:
@@ -160,6 +162,7 @@ if __name__ == "__main__":
             binaries = Path(tmp)
             fetch_code(request["sources"], binaries)
             shutil.copyfile(".github/library-inputs.json", binaries/"inputs.json")
+            (binaries/"source-commit.txt").write_bytes(subprocess.check_output(["git", "rev-parse", "HEAD"]))
             assemble(Path(request["name"]), binaries)
     elif sys.argv[1] == "deliver":
         deliver(Path(sys.argv[2]), *sys.argv[3:])

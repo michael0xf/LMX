@@ -71,13 +71,15 @@ def compile_object(row, obj, log):
     # Keep the collection's local include paths and feature definitions,
     # never host system paths, compiler, linker or architecture switches.
     args = [cc, *flags]
-    for part in shlex.split(row['command'])[1:]:
+    fields = iter(shlex.split(row['command'])[1:])
+    for part in fields:
         if part.startswith(('-D', '-U')):
             args.append(part)
-        elif part.startswith('-I'):
-            inc = Path(part[2:]).resolve()
+        elif part.startswith('-I') or part == '-isystem':
+            system = part == '-isystem'
+            inc = Path(next(fields) if system else part[2:]).resolve()
             if inc == build or build in inc.parents or Path.cwd() in inc.parents:
-                args.append(part)
+                args.extend(['-isystem', str(inc)] if system else [part])
     run([*args, '-c', row['file'], '-o', obj], log)
     with obj.open('rb') as stream:
         if stream.read(len(expected)) != expected:

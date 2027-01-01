@@ -82,3 +82,48 @@ foreach(unit IN ITEMS string/memset.c string/memmove.c stdlib/rand.c)
     list(APPEND _ea_sources "${_win}/${_name}")
 endforeach()
 set_property(TARGET lmx_ea_libc PROPERTY SOURCES "${_ea_sources}")
+
+include("${CMAKE_CURRENT_LIST_DIR}/cross-xml.cmake")
+
+# MinGW's POSIX flavor provides both the native Win32 thread API and
+# Winpthreads. Test the exact ABI and compiler operations used by kthread.
+include(CheckCSourceCompiles)
+include(CMakePushCheckState)
+cmake_push_check_state(RESET)
+set(CMAKE_REQUIRED_LIBRARIES winpthread)
+set(CMAKE_REQUIRED_FLAGS "-std=c99 -pedantic-errors")
+check_c_source_compiles([=[
+    #include <pthread.h>
+    typedef char thread_id_fits_pointer[sizeof(pthread_t) == sizeof(void *) ? 1 : -1];
+    int main(void) {
+        volatile long n = 0;
+        long *v = (long *)__builtin_alloca(sizeof(long));
+        pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+        *v = __sync_fetch_and_add(&n, 1);
+        pthread_mutex_lock(&lock);
+        pthread_mutex_unlock(&lock);
+        pthread_mutex_destroy(&lock);
+        return (int)*v;
+    }
+]=] FULL_HAVE_WINPTHREAD)
+cmake_pop_check_state()
+if(FULL_HAVE_WINPTHREAD)
+    get_target_property(_collection lmx_c99_all SOURCE_DIR)
+    add_library(lmx_klib_threads STATIC "${_collection}/vendor/klib/lmx/kthread_posix.c")
+    lmx_c99_target(lmx_klib_threads)
+    target_link_libraries(lmx_klib_threads PUBLIC lmx_klib_headers winpthread)
+    # Upstream leaves the thread ID size empty on Windows. The probe
+    # verified the size for this toolchain. Keep the native backend too.
+    file(WRITE "${_win}/event_pthreads.c"
+        "#include <event2/event-config.h>\n"
+        "#undef EVENT__SIZEOF_PTHREAD_T\n"
+        "#define EVENT__SIZEOF_PTHREAD_T ${CMAKE_SIZEOF_VOID_P}\n"
+        "#include \"evthread_pthread.c\"\n")
+    add_library(event_pthreads STATIC "${_win}/event_pthreads.c")
+    lmx_c99_target(event_pthreads)
+    target_include_directories(event_pthreads PRIVATE
+        "$<TARGET_PROPERTY:event_core_static,INCLUDE_DIRECTORIES>")
+    target_compile_definitions(event_pthreads PRIVATE HAVE_CONFIG_H PUBLIC EVENT__HAVE_PTHREADS=1)
+    target_link_libraries(event_pthreads PUBLIC event_core_static winpthread)
+    target_link_libraries(lmx_c99_all INTERFACE lmx_klib_threads event_pthreads)
+endif()

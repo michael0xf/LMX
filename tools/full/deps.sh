@@ -2,6 +2,17 @@
 # Prerequisites on GitHub-hosted runners.
 set -euo pipefail
 if [[ $(uname -s) == Darwin ]]; then
+    export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+    if [[ $(uname -m) == x86_64 && -x ${CONDA:-/nonexistent}/bin/conda ]]; then
+        # Avoid compiling GCC from source on Intel runners.
+        prefix="$RUNNER_TEMP/mpi-tools"
+        "$CONDA/bin/conda" create --yes --override-channels --channel conda-forge --prefix "$prefix" \
+            mpich bison m4 flex autoconf automake libtool pkg-config ninja
+        echo "$prefix/bin" >> "$GITHUB_PATH"
+        echo "CMAKE_PREFIX_PATH=$prefix" >> "$GITHUB_ENV"
+        echo "MPICH_CC=clang" >> "$GITHUB_ENV"
+        exit 0
+    fi
     brew install open-mpi ninja autoconf automake libtool pkgconf bison flex m4
     for p in bison flex m4; do echo "$(brew --prefix "$p")/bin" >> "$GITHUB_PATH"; done
 else

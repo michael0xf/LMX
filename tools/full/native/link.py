@@ -27,7 +27,15 @@ def link_inputs(build, cache):
     tokens = iter(shlex.split(command))
     for token in tokens:
         if token in ('-arch', '-isysroot', '-framework', '-weak_framework'):
-            system.extend([token, next(tokens)])
+            value = next(tokens)
+            if value == '-Xlinker':
+                # CMake emits -Xlinker -weak_framework -Xlinker Name for
+                # optional Cocoa frameworks. Preserve both forwarded args.
+                system.extend(['-Xlinker', token, '-Xlinker', next(tokens)])
+            else:
+                system.extend([token, value])
+        elif token.startswith(('-framework ', '-weak_framework ')):
+            system.extend(shlex.split(token))
         elif token in ('-lz', '-lzstd') or Path(token).name in (
                 'libz.so', 'libzstd.so', 'libz.dylib', 'libzstd.dylib'):
             # The collection supplies both implementations.

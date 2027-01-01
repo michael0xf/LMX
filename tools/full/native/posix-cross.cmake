@@ -21,26 +21,84 @@ if(CMAKE_C_COMPILER_ID MATCHES "Clang")
     endforeach()
 endif()
 
-# libxml2 is independent of the MPI implementation required by netCDF.
-# Reuse the same C99 source preparation and bundled ZLIB target.
-function(full_cross_xml)
+include("${CMAKE_CURRENT_LIST_DIR}/cross-xml.cmake")
+
+# The native Sodium.cmake rejects cross compilation before configuring.
+# Supply the target triplet and toolchain explicitly to the same offline
+# Autoconf release. No target executables run on the build host.
+function(full_cross_sodium)
+    include(ExternalProject)
     get_target_property(_compact lmx_c99_all SOURCE_DIR)
-    set(LIBXML_VENDOR "${_compact}/vendor/libxml2")
-    set(LIBXML_VIEW "${CMAKE_CURRENT_BINARY_DIR}/xml2-source")
-    include("${_compact}/extensions/scientific_netcdf/prepare_libxml2.cmake")
-    set(BUILD_SHARED_LIBS OFF)
-    set(ZLIB_LIBRARY LMX::zlib)
-    set(ZLIB_INCLUDE_DIR "${_compact}/vendor/zlib")
-    set(LIBXML2_WITH_PROGRAMS OFF)
-    set(LIBXML2_WITH_TESTS OFF)
-    set(LIBXML2_WITH_LEGACY ON)
-    set(LIBXML2_WITH_SCHEMATRON ON)
-    set(LIBXML2_WITH_TLS OFF)
-    add_subdirectory("${LIBXML_VIEW}" xml2 EXCLUDE_FROM_ALL)
-    target_compile_definitions(LibXml2 PRIVATE _DEFAULT_SOURCE=1)
-    target_link_libraries(lmx_c99_all INTERFACE LibXml2)
+    find_program(_make NAMES gmake make REQUIRED)
+    set(_source "${_compact}/vendor/libsodium")
+    set(_out "${CMAKE_CURRENT_BINARY_DIR}/sodium")
+    set(_lib "${_out}/src/libsodium/.libs/libsodium.a")
+    set(_cc "${CMAKE_C_COMPILER}")
+    if(ANDROID)
+        if(ANDROID_ABI STREQUAL "arm64-v8a")
+            set(_host aarch64-linux-android)
+        elseif(ANDROID_ABI STREQUAL "x86_64")
+            set(_host x86_64-linux-android)
+        else()
+            message(FATAL_ERROR "Unsupported Android ABI: ${ANDROID_ABI}")
+        endif()
+        get_filename_component(_bin "${_cc}" DIRECTORY)
+        set(_cc "${_bin}/${_host}${CMAKE_SYSTEM_VERSION}-clang")
+    else()
+        set(_host riscv64-linux-musl)
+    endif()
+    ExternalProject_Add(full_sodium_build
+        SOURCE_DIR "${_source}" BINARY_DIR "${_out}"
+        DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
+        CONFIGURE_COMMAND "${CMAKE_COMMAND}" -E env --unset=CFLAGS --unset=CPPFLAGS
+            --unset=LDFLAGS --unset=LIBS "CC=${_cc} -std=c99" "AR=${CMAKE_AR}"
+            "RANLIB=${CMAKE_RANLIB}" ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=no
+            sh "${_source}/configure" "--host=${_host}"
+            --disable-shared --enable-static --with-pic --disable-maintainer-mode
+            --disable-dependency-tracking --disable-opt
+        BUILD_COMMAND "${_make}" -j4
+        INSTALL_COMMAND "" BUILD_BYPRODUCTS "${_lib}")
+    add_library(lmx_sodium STATIC IMPORTED GLOBAL)
+    file(MAKE_DIRECTORY "${_out}/src/libsodium/include")
+    set_target_properties(lmx_sodium PROPERTIES
+        IMPORTED_LOCATION "${_lib}"
+        INTERFACE_INCLUDE_DIRECTORIES "${_out}/src/libsodium/include;${_source}/src/libsodium/include;${_source}/src/libsodium/include/sodium"
+        INTERFACE_COMPILE_DEFINITIONS SODIUM_STATIC)
+    add_dependencies(lmx_sodium full_sodium_build)
+    add_library(LMX::sodium ALIAS lmx_sodium)
+    target_link_libraries(lmx_c99_all INTERFACE LMX::sodium)
 endfunction()
-full_cross_xml()
+full_cross_sodium()
+
+# Build a diagnostic shared image only after ports.py has created partial.o.
+# Reuse the same storage, clock and header implementation objects as native.
+get_target_property(_compact lmx_c99_all SOURCE_DIR)
+add_library(lmx_partial_ports OBJECT EXCLUDE_FROM_ALL
+    "${CMAKE_CURRENT_LIST_DIR}/fatfs.c" "${CMAKE_CURRENT_LIST_DIR}/lwip.c"
+    "${CMAKE_CURRENT_LIST_DIR}/mint.c" "${CMAKE_CURRENT_LIST_DIR}/utensil.c"
+    "${_compact}/src/stb/stb_leakcheck.c")
+set_target_properties(lmx_partial_ports PROPERTIES
+    POSITION_INDEPENDENT_CODE ON C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+target_compile_definitions(lmx_partial_ports PRIVATE _DEFAULT_SOURCE=1)
+target_link_libraries(lmx_partial_ports PRIVATE LMX::fatfs LMX::sodium
+    LMX::mint LMX::utensil LMX::stb_headers)
+
+set(_partial "${CMAKE_BINARY_DIR}/partial.o")
+set_source_files_properties("${_partial}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+add_library(lmx_partial SHARED EXCLUDE_FROM_ALL "${_partial}" $<TARGET_OBJECTS:lmx_partial_ports>)
+set_target_properties(lmx_partial PROPERTIES LINKER_LANGUAGE C)
+# Zig otherwise strips local names during a MinSizeRel shared link.
+target_link_options(lmx_partial PRIVATE -g -Wl,--no-gc-sections -Wl,-z,defs)
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/partial-ports.txt"
+    CONTENT "$<JOIN:$<TARGET_OBJECTS:lmx_partial_ports>,\n>\n")
+target_link_libraries(lmx_partial PRIVATE m dl)
+if(ANDROID)
+    target_link_options(lmx_partial PRIVATE -Wl,-z,max-page-size=16384)
+    # SDL's Android backend includes C++ objects in an otherwise C-only graph.
+    # Use the same shared NDK runtime shipped by Commander.
+    target_link_libraries(lmx_c99_all INTERFACE c++_shared)
+    target_link_libraries(lmx_partial PRIVATE c++_shared android log EGL GLESv1_CM GLESv2 GLESv3 OpenSLES jnigraphics)
+endif()
 
 if(ANDROID)
     # WebP's portable build adds -mno-sse2. SSE2 is part of the x86_64

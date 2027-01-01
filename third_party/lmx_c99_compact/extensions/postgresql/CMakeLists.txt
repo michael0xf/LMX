@@ -63,10 +63,19 @@ if(LMX_DB_POSIX_HOST)
 endif()
 set(_pq_platform_build_args)
 if(LMX_DB_OPENSSL)
-  include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
-  get_target_property(_pq_ssl_include LMX::DBSSL INTERFACE_INCLUDE_DIRECTORIES)
-  get_target_property(_pq_ssl_archive LMX::DBSSL IMPORTED_LOCATION)
-  get_filename_component(_pq_ssl_libdir "${_pq_ssl_archive}" DIRECTORY)
+  if(LMX_PORT_DIAGNOSTIC AND TARGET lmx_ssl AND TARGET lmx_crypto)
+    # configure needs the actual target archives and a single header root.
+    get_target_property(_pq_ssl_libdir lmx_ssl BINARY_DIR)
+    set(_pq_ssl_include "${_pq_root}/tls-include")
+    file(COPY "${LMX_VENDOR_DIR}/openssl/include/openssl" DESTINATION "${_pq_ssl_include}")
+    configure_file("${_pq_ssl_libdir}/include/openssl/configuration.h"
+                   "${_pq_ssl_include}/openssl/configuration.h" COPYONLY)
+  else()
+    include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
+    get_target_property(_pq_ssl_include LMX::DBSSL INTERFACE_INCLUDE_DIRECTORIES)
+    get_target_property(_pq_ssl_archive LMX::DBSSL IMPORTED_LOCATION)
+    get_filename_component(_pq_ssl_libdir "${_pq_ssl_archive}" DIRECTORY)
+  endif()
   list(APPEND _pq_platform_configure_args
        --openssl-include "${_pq_ssl_include}" --openssl-libdir "${_pq_ssl_libdir}")
 endif()
@@ -168,6 +177,9 @@ ExternalProject_Add(lmx_pq_build
   INSTALL_COMMAND ""
   BUILD_BYPRODUCTS ${_pq_byproducts}
   LOG_CONFIGURE ON LOG_BUILD ON LOG_OUTPUT_ON_FAILURE ON)
+if(LMX_PORT_DIAGNOSTIC AND TARGET lmx_ssl AND TARGET lmx_crypto)
+  ExternalProject_Add_StepDependencies(lmx_pq_build configure lmx_ssl lmx_crypto)
+endif()
 if(WIN32)
   # Upstream libpq.a is an import library on MinGW, not a static implementation.
   # Keep the upstream DLL contract and never feed import stubs to object closure.

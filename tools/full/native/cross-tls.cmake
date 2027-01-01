@@ -1,0 +1,22 @@
+# Only the two ABI profiles actually prepared in vendor/openssl are
+# available here. The Android NDK cannot use glibc's generated headers.
+if((MINGW AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")
+        OR (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR STREQUAL "riscv64"))
+    set(BUILD_TESTING OFF)
+    get_target_property(_collection lmx_c99_all SOURCE_DIR)
+    add_subdirectory("${_collection}/vendor/openssl" openssl EXCLUDE_FROM_ALL)
+    target_link_libraries(lmx_c99_all INTERFACE lmx_ssl lmx_crypto)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        # Reuse the original list, flags and headers for the POSIX client.
+        add_library(LMX::DBSSL ALIAS lmx_ssl)
+        add_library(LMX::DBCrypto ALIAS lmx_crypto)
+        set(LMX_VENDOR_DIR "${_collection}/vendor")
+        set(LMX_WITH_MYSQL ON)
+        set(LMX_DB_POSIX_HOST riscv64-linux-musl)
+        add_subdirectory("${_collection}/extensions/mysql" trilogy)
+        target_link_libraries(lmx_c99_all INTERFACE LMX::mysql)
+        set(LMX_DB_OPENSSL ON)
+        add_subdirectory("${_collection}/extensions/postgresql" pq)
+        target_link_libraries(lmx_c99_all INTERFACE LMX::pq)
+    endif()
+endif()

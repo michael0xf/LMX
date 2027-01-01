@@ -35,7 +35,9 @@ if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" OR (CMAKE_CROSSCOMPILING AND
     return()
 endif()
 
-include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
+if(NOT TARGET LMX::DBSSL OR NOT TARGET LMX::DBCrypto)
+    include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
+endif()
 
 set(_trilogy "${LMX_VENDOR_DIR}/trilogy")
 set(_sources blocking.c buffer.c builder.c charset.c client.c error.c

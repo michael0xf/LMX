@@ -27,7 +27,8 @@ case $target in
         # Commander minSdk and ci-native.sh both target API 30. This exposes
         # Bionic's iconv, getrandom and aligned_alloc without compatibility stubs.
         flags+=("-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake"
-            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30 -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
+            "-DANDROID_ABI=$abi" -DANDROID_PLATFORM=android-30
+            -DANDROID_STL=c++_shared -DLMX_GRAPHICS_SOKOL_BACKEND=GLES3)
         ndkbin=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin
         export NM=$ndkbin/llvm-nm AR=$ndkbin/llvm-ar LD=$ndkbin/ld.lld
         ;;
@@ -55,3 +56,8 @@ else
     grep -A5 'CMake Error' "$build/config.log" | head -40 || true
 fi
 python3 -B tools/full/ports.py "$target" "$build"
+case "$target" in
+    android-arm64|android-x86_64|linux-riscv64-musl)
+        python3 -B tools/full/native/posix-link.py "$build"
+        ;;
+esac

@@ -287,6 +287,10 @@ def audit(args):
         objects = run(args.ar, 't', path) if archive else ['']
         if archive:
             report['archiveObjects'] += len(objects)
+        if archive and fmt == 'Mach-O':
+            # BSD ar may include its own index in the listing.
+            objects = [o for o in objects if o not in ('__.SYMDEF', '__.SYMDEF SORTED',
+                                                       '__.SYMDEF_64', '__.SYMDEF_64 SORTED')]
         expected = Counter((canonical(path), obj) for obj in objects)
         missing = [name or path for _, name in (expected-loaded).elements()]
         lost = [f'{name} {sec}' for (base, name), sec in discarded if base == canonical(path)]

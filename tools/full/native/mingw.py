@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Diagnostic DLL, never a package. Run after ports.sh windows-x64."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
 import shlex
 import subprocess
 import sys
+from types import SimpleNamespace
+import zipfile
 
 from link import cache_entries
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import audit as binary_audit
 VENDOR = HERE.parents[2] / 'third_party/lmx_c99_compact/vendor'
 # The same native calls as the L2 smoke client. This probe checks actual
 # import-library linkage on a cross host, not runtime behavior.
@@ -73,8 +78,30 @@ def probe(root, result):
         return sorted(set(re.findall(r'DLL Name:\s+(\S+)', rows))), rows
 
     result['imports'], _ = imports(binary)
+    # Check the separately supplied PostgreSQL client against its import
+    # library. That import library cannot provide any static core members.
+    for token in tokens:
+        if Path(token).name != 'libpq.dll.a':
+            continue
+        implib_path = (root / token).resolve(strict=True)
+        pq = implib_path.parents[1] / 'bin/libpq.dll'
+        exported = binary_audit.exports(SimpleNamespace(objdump=objdump), pq, 'PE')
+        declared = {s[6:] for s in binary_audit.symbols(nm, implib_path, 'PE', inputs=True)
+                    if s.startswith('__imp_')}
+        result['prebuiltLibpq'] = dict(sha256=hashlib.sha256(pq.read_bytes()).hexdigest(),
+                                        namedExports=len(exported), importStubs=len(declared),
+                                        imports=imports(pq)[0], missing=sorted(declared-exported),
+                                        extra=sorted(exported-declared))
+        if not declared or exported != declared:
+            raise ValueError('Prebuilt libpq ABI mismatch')
+        break
     run(strip, '--strip-unneeded', '-o', 'dll/stripped.dll', binary)
     required = CALLS | {'bson_new', 'XML_ParserCreate', 'sodium_init', 'zlibVersion', 'lmx_ea_memset'}
+    for name, symbol in [('libxml2.a', 'xmlReadMemory'), ('libssl.a', 'SSL_new'),
+                         ('libcrypto.a', 'OpenSSL_version'), ('liblmx_klib_threads.a', 'kt_for'),
+                         ('libevent_pthreads.a', 'evthread_use_pthreads')]:
+        if name in selected:
+            required.add(symbol)
     (output / 'api.txt').write_text(''.join(s+'\n' for s in sorted(required)))
     (output / 'inputs.txt').write_text(''.join(s+'\n' for s in [*selected.values(), *objects]))
     run(sys.executable, '-B', HERE.parent / 'audit.py', '--binary', binary, '--after',
@@ -90,6 +117,8 @@ def probe(root, result):
     dlls, text = imports('dll/client.exe')
     if 'diagnostic.dll' not in dlls or not all(re.search(r'\b'+name+r'\b', text) for name in CALLS):
         raise ValueError('Missing linked client imports')
+    with zipfile.ZipFile(output / 'sample.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr('sample.txt', b'LMX Full native import check.')
     result.update(linkedClientImports=sorted(CALLS), ok=True)
 
 

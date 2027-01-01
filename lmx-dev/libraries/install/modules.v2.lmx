@@ -1,7 +1,7 @@
-# ed25519 6e86016239d4d4c1b38f90e84caa0c6c82ae3418f944dd16ab5c4b9941974b1ce973c9481a9d89b4f455513763a0a1ad6dc576fbadb81c2b768a3c80a9eba30f
+# ed25519 294a878c36f1cd4d542a42280e5189d442d95bcee0891ca8a01e0b9d81002a0c487effe5033ee5a52271c3d394254adc8d2db99ddc4964945f55ea7e3f97900a
 catalogue:
     format: 1
-    serial: 32
+    serial: 33
     date: "2027-01-01"
     module:
         name: "toy"
@@ -969,15 +969,15 @@ catalogue:
         kind: "lmx"
         platform: "wasm-wasi-node"
         needs: "-"
-        bytes: 10517231
-        path: "apps/LMX-Preview-233-r34-wasm-wasi-node.zip"
-        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node.zip"
+        bytes: 16555212
+        path: "apps/LMX-Preview-233-r34-wasm-wasi-node-full.zip"
+        primary: "https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node-full.zip"
         mirror: "-"
-        sha256: "0ac014199028dfee9209a47c3caf8f3de5cffdf4e1bfa72c19d428733b19d268"
+        sha256: "546c1981aedc1d46a068b8fe032f3c94219561188db4d91667d76be80b9f87c2"
         license: "MIT + notices"
         lmx: 226
         archive: "file"
-        entry: "LMX-Preview-233-r34-wasm-wasi-node.zip"
+        entry: "LMX-Preview-233-r34-wasm-wasi-node-full.zip"
     module:
         name: "lmx-terminal"
         version: "233-r34"

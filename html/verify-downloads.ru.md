@@ -7,10 +7,10 @@ Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) ·
 
 Скачайте контрольные суммы для выбранной сборки. У списков одинаковое имя `SHA256SUMS`, поэтому сохраните каждый в отдельной папке рядом с соответствующими файлами.
 
-- [Full, Compact и Preview](index.html?lang=ru#downloads) для всех платформ — [контрольные суммы 233-r33](downloads/233-r33/SHA256SUMS).
-- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r33](downloads/233-abi1-r33/SHA256SUMS).
+- [Full, Compact и Preview](index.html?lang=ru#downloads) для всех платформ — [контрольные суммы 233-r34](downloads/233-r34/SHA256SUMS).
+- [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) — [контрольные суммы 233-abi1-r34](downloads/233-abi1-r34/SHA256SUMS).
 
-У всех пакетов один выпуск **233-r33**. В имени SDK пометка `abi1` указывает версию двоичного интерфейса библиотеки.
+У всех пакетов один выпуск **233-r34**. В имени SDK пометка `abi1` указывает версию двоичного интерфейса библиотеки.
 
 Перед распаковкой ZIP или установкой APK проверьте файл целиком.
 
@@ -36,7 +36,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
     Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
 ```
 
-Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r33 после проверки можно перенести на устройство и установить.
+Архив для FreeDOS проверьте до переноса на диск DOS, где длинное имя файла может сократиться. Распакуйте каждый ZIP целиком в отдельный каталог. Полный APK Android 233-r34 после проверки можно перенести на устройство и установить.
 
 [Запуск полной сборки](commander-download.ru.md) · [Выбор компактной сборки](read.html?doc=language&lang=ru#compact)
 
@@ -45,12 +45,12 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 В **Windows NT x86** подключите `lmx.dll` из Compact к 32-разрядной программе. Заголовки и примеры есть в [репозитории](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Проверьте библиотеку запуском `check.exe`. Для работы с модулями запустите `lmx.exe`.
 
-В Compact входят библиотека языка LMX с ядром, загрузчиком модулей, libcurl и их зависимостями, заголовки, адаптеры и клиенты библиотеки. В отдельном архиве Compact откройте папку `LMX`. В [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk) откройте `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.
+В архиве Compact откройте папку `LMX`. В ней находятся библиотека LMX с ядром и загрузчиком модулей и клиенты для выбранной платформы. Заголовки, адаптеры и примеры для встраивания входят в [SDK LMX Embedded](read.html?doc=language&lang=ru#compact-sdk). В нём откройте папку `LMX-Embedded`. Оконный клиент есть в графическом архиве и SDK.
 
 - **Linux x86-64 и macOS arm64 или Intel.** Выполните `./check`, затем `./lmx-cli check`. Для отчёта в окне запустите `./lmx-gui`. В Linux библиотеке нужна glibc, для окна установите Zenity или xmessage. В macOS можно открыть `LMX-Compact.command`.
 - **Windows x64.** В PowerShell выполните `.\check.exe`, затем `.\lmx-cli.exe check`. Чтобы увидеть результат в окне, запустите `.\lmx-gui.exe`.
 - **Linux RISC-V 64 с musl.** Выполните `./check` и `./compact/lmx check`. Оба клиента используют одну `liblmx.so` для RV64GC с ABI LP64D. Для окна запустите `./lmx-gui` с установленным Zenity или xmessage. Перед сетевой установкой выполните `./compact/lmx install list --online --yes`.
-- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r33-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
+- **Android.** Используйте отдельный APK Compact или подписанный файл из SDK `compact/LMX-Compact-233-r34-android.apk`. Для [проверки библиотеки через adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/README.md) выберите `tests/arm64-v8a/check` или `tests/x86_64/check` и соответствующую библиотеку из `jniLibs/`.
 - **Android Compact Terminal.** Выберите ZIP для arm64 или x86-64. [Подготовьте каталог и пути к библиотеке](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md), затем выполните `./lmx check`. Перед сетевой установкой обновите каталог командой `./lmx install list --online --yes`.
 
 [Как подключить библиотеку](c-api.ru.md#availability) · [Примеры по языкам](read.html?doc=language&lang=ru#adapters)
@@ -69,7 +69,7 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 После обновления каталога следующая команда покажет план загрузки Compact для Windows x64. Добавьте `--yes` в конце команды, чтобы скачать ZIP.
 
 ```sh
-./lmx-cli install add lmx-compact@windows-x86_64 233-r33 --online
+./lmx-cli install add lmx-compact@windows-x86_64 233-r34 --online
 ```
 
 <a id="installer"></a>
@@ -94,11 +94,9 @@ Get-ChildItem -File | Where-Object { $_.Name -in $archives } |
 
 **FreeDOS x86.** Команда `LMX check` в загрузчике проверяет подпись встроенного каталога. В обновлённом каталоге для FreeDOS доступны DJGPP GCC 9.3.0 и MicroPython 1.24.1. Для запуска Commander выберите [полную сборку](index.html?lang=ru#downloads).
 
-В каждом ZIP Windows NT x86 и FreeDOS лежат два дерева исходников ядра. В `SRC/kernel/` находится рабочая версия, в `SRC/verified/` — исходники проверенной самосборки с рецептом и программой Tool. В `SRC/FILES.TSV` указаны исходные имена и SHA-256. В обеих сборках переводчик и его граф находятся в `TOOL/`.
+В Windows NT x86 и FreeDOS команда `REBUILD` собирает ядро из `SRC/kernel/`. В Full и Compact архив `SOURCE.ZIP` содержит всю папку `src/` с исходными именами файлов, рецептами сборки и тестами.
 
-В Full для Windows NT x86 и FreeDOS файлы LMX с полными именами находятся в `SOURCE.ZIP`. Распакуйте его на диске с поддержкой длинных имён. Библиотеки для целевой системы находятся в `ABI/FULL/`. В FreeDOS соответствие коротких имён исходным указано в `ABI/FULL/FILES.TXT`. Загрузчик находится в `abi/` на Windows NT x86 и в `COMPACT/` на FreeDOS.
-
-**Установка по требованию в Full и Compact 233-r33.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
+**Установка по требованию в Full и Compact 233-r34.** На FreeDOS распакуйте ZIP в корень диска, например в `C:\LMX`. Из папки `LMX` запустите `GET GCC` для установки компилятора или `GET PYTHON` для установки Python. Пакеты загружаются отдельно. Загрузчик проверяет [подписанный каталог](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) и SHA-256 архива. На NT 4.0 он устанавливает MinGW GCC 4.7.2 и CPython 2.4.4, на FreeDOS — DJGPP GCC 9.3.0 и MicroPython 1.24.1. Команда `PYTEST` проверяет работу адаптера на документе LMX. Для ВМ без сети используйте [локальную папку с пакетами](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). Отдельно доступны [исходники и лицензии](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip).
 
 В обеих сборках после установки GCC запустите `REBUILD` из `LMX`. В Windows NT достаточно одного запуска. В FreeDOS перезагрузитесь, вернитесь в `LMX` и повторите `REBUILD`. После второй перезагрузки вернитесь в `LMX` и выполните `GCCENV` перед запуском `OUT\LMX`. Пересобранное ядро и его граф находятся в `OUT/`.
 

@@ -2,7 +2,7 @@
 
 Open two folders side by side, copy a file or invite someone to work on a document with you. Native builds of Commander run LMX files without an external compiler, Python, Node.js or a browser. If your project needs a C compiler or Python, pick an available version and confirm. The [automatic installer in LMX](verify-downloads.en.md#installer) takes care of the rest.
 
-In graphical release 233-r33 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
+In graphical release 233-r34 for Android, Linux, Windows x64 and Macs with Apple silicon or Intel processors, a normal window defaults to 80 columns. Fullscreen and maximized windows use the entire available width. If fewer than 80 columns fit, the canvas extends to 80 columns or 1.9 times the window width, whichever comes first. Switching focus scrolls smoothly to the selected pane. The ⇄ key moves the keyboard and focus together. The filename at the bottom travels between the icon and the size, showing the end first and then the beginning.
 
 ## Download and start
 
@@ -27,9 +27,9 @@ These desktop Terminal archives include the module loader, shared document servi
 Full includes the ABI 1 library in `abi/`. Embedding on Linux x86-64 requires glibc. Commander itself uses musl.
 
 
-The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full is Compact with all modules and applications included. LMX Commander is the language shell.
+The kernel creates the initial graph. LMX files extend it and contain inline `test` declarations. Keep them with the native code. Compact starts with the loader and an initial set of modules. Full also includes LMX Commander, applications and libraries for the target platform. LMX Commander is the language shell.
 
-Both editions for Linux, Windows x64 and macOS keep the LMX files in `core/` and the translator in `LMX-Tool/`. Full includes precompiled C libraries for the target in `abi/full/`. Headers and examples for other languages are in the [SDK](read.html?doc=language&lang=en#compact-sdk) and the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Use the loader to install a C compiler and Python independently.
+Full and Compact for Linux, Windows x64 and macOS include the complete kernel sources, build recipes and tests in `core/src/`. The translator is in `LMX-Tool/`. Full includes precompiled C libraries for the target in `abi/full/`. Headers and examples for other languages are in the [SDK](read.html?doc=language&lang=en#compact-sdk) and the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api). Use the loader to install a C compiler and Python independently.
 
 ### Verify a rebuild from Full
 
@@ -37,17 +37,17 @@ In Compact and Full, open the folder containing `core` and `LMX-Tool` and run `.
 
 On Alpine or Termux pass `install-cc` or `install-python` to `rebuild` to install the selected tool through the system package manager. On Android extract the exported ZIP into your Termux home, select your ABI under `LMX-Tool/` and make `rebuild`, `lmx` and `check` executable.
 
-Both APKs include LMX files under `assets/core/`. Long-press the app icon and choose **Save sources** to export them with the translator and graphs. Commander exports its working graph and preserves local edits on upgrade.
+Both APKs include LMX files under `assets/core/`. The kernel sources, build recipes and tests are in `assets/core/src/`. Long-press the app icon and choose **Save sources** to export them with the translator and graphs. Commander exports its working graph and preserves local edits on upgrade.
 
 **Android and Linux RISC-V**
 
-- **Android graphical app.** Install `LMX-233-r33-android.apk` for Commander or `LMX-Compact-233-r33-android.apk` to check the library and download modules. Both APKs support arm64-v8a and x86_64.
+- **Android graphical app.** Install `LMX-233-r34-android.apk` for Commander or `LMX-Compact-233-r34-android.apk` to check the library and download modules. Both APKs support arm64-v8a and x86_64.
 - **Android Terminal.** Choose one of four ZIPs for Android 11 or later by edition (Full or Compact) and architecture (arm64 or x86-64). Extract it to a folder with write and execute permissions. In the Full `LMX` folder, run `chmod +x lmx_commander`, then `LMX_APP_DIR="$PWD" ./lmx_commander`. The ABI 1 library is in `abi/`. In Compact, the `lmx` client and `liblmx.so` are in the same folder. [Compact commands](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/COMPACT.md) · [Test Full with adb](https://github.com/michael0xf/LMX/blob/main/tools/embedded/android/TERMINAL.md).
 - **Linux RISC-V 64 Terminal.** On RV64GC with the LP64D ABI, run `./lmx_commander` in the `LMX` folder. Commander is statically linked with musl. [QEMU test](https://github.com/michael0xf/LMX/blob/main/tools/embedded/rv64/TERMINAL.md).
 
 The Android and RISC-V terminal builds of Commander include MySQL, PostgreSQL and MongoDB clients. Audio playback is unavailable in the terminal. On Android keep the `abi/full/` directory with the program. Keep all `.lmx` and `.sqlite` files beside `lmx_commander`.
 
-**Experimental builds for 233-r33**
+**Experimental builds for 233-r34**
 
 - **Linux RISC-V 64 musl with graphics.** Run `./lmx` in the `LMX` directory. Use an X11 or XWayland session. The ZIP includes the musl loader, SDL3, Fontconfig, FreeType and HarfBuzz. Commander uses its embedded DejaVu Sans Mono if the desktop has no monospaced font. The X11 window was tested under QEMU.
 - **MIR · mir-run · Linux x86-64.** The terminal and window have separate ZIPs. In `LMX-MIR`, run `./terminal/lmx_commander` or `./window/lmx_commander`. Both include a musl loader, mir-run and XCB. They run without Bash or system glibc. The window uses an X11 or XWayland session. The ZIP includes the X11 clients, SDL3, ALSA and PulseAudio.
@@ -66,11 +66,9 @@ Use an i686 CPU (Pentium Pro or later) and allow 256 MiB in a VM. Choose GDI for
 
 On **Windows NT x86**, load `lmx.dll` from Compact into a 32-bit program. See the [repository](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api) for headers and examples. Run `check.exe` to test the library. Use `lmx.exe` for modules.
 
-Every Windows NT x86 and FreeDOS ZIP includes two readable kernel trees. The working kernel is in `SRC/kernel/`. The verified bootstrap sources, recipe and Tool program are in `SRC/verified/`. See `SRC/FILES.TSV` for original paths and SHA-256. Both editions include the translator and its graph under `TOOL/`.
+On Windows NT x86 and FreeDOS, `REBUILD` builds the kernel from `SRC/kernel/`. Both Full and Compact include the complete `src/` tree in `SOURCE.ZIP`, with the original filenames, build recipes and tests.
 
-Full for Windows NT x86 and FreeDOS includes the LMX files with their original names in `SOURCE.ZIP`. Extract this archive on a volume that supports long filenames. The target libraries are in `ABI/FULL/`. On FreeDOS, `ABI/FULL/FILES.TXT` maps the short names to the original filenames. The loader is in `abi/` on Windows NT x86 and `COMPACT/` on FreeDOS.
-
-**On-demand installation in Full and Compact 233-r33.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
+**On-demand installation in Full and Compact 233-r34.** On FreeDOS extract the ZIP at the drive root, for example in `C:\LMX`. Run `GET GCC` or `GET PYTHON` from the `LMX` directory. The loader checks the [signed catalogue](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/modules.v2.lmx) and the SHA-256 digest of each separate download. NT 4.0 uses MinGW GCC 4.7.2 and CPython 2.4.4. FreeDOS uses DJGPP GCC 9.3.0 and MicroPython 1.24.1. Run `PYTEST` to check the adapter on an LMX document. In an isolated VM use a [local package folder](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/TOOLS.md). The [sources and licences](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-x86-tool-sources-r1.zip) are available separately.
 
 To rebuild in either edition, install GCC and run `REBUILD` in `LMX`. On Windows NT this takes one run. On FreeDOS, reboot, return to `LMX` and run `REBUILD` again. After the second reboot, return to `LMX` and run `GCCENV` before starting `OUT\LMX`. The rebuilt kernel and graph are in `OUT/`.
 

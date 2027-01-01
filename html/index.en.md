@@ -32,29 +32,29 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - Full is Compact with all modules. It includes the kernel, library and application graphs with native code built for the selected platform. Get headers and examples for other languages from the SDK or repository.
     - Unpacked size is the sum of file sizes inside the ZIP or APK (1 MB = 1,000,000 bytes).
     - <a id="full-window"></a>**Graphical builds**
-        - [233-r33 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-linux-x86_64.zip) (85.54 MB download, 366.08 MB unpacked)
-        - [233-r33 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-windows-x64.zip) (74.85 MB download, 360.27 MB unpacked)
-        - [233-r33 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-macos-arm64.zip) (80.75 MB download, 352.54 MB unpacked)
-        - [233-r33 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-macos-x86_64.zip) (81.04 MB download, 352.18 MB unpacked)
-        - [233-r33 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-android.apk) (82.59 MB download, 348.64 MB unpacked)
-        - [233-r33 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-android.apk) (82.59 MB download, 348.64 MB unpacked)
-        - [233-r33 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-freedos-x86.zip) (39.12 MB download, 103.50 MB unpacked)
-        - [233-r33 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r33-linux-riscv64-musl-graphics.zip) (74.49 MB download, 331.50 MB unpacked) · includes musl and SDL3
-        - [233-r33 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r33-windows-nt4-x86.zip) (43.75 MB download, 120.24 MB unpacked) · XP SP3 and Windows 7 SP1 have not been tested in VMs
-        - [233-r33 · MIR · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r33-mir-linux-x86_64-graphics.zip) (76.95 MB download, 330.14 MB unpacked) · bundled musl and libraries
-        - [233-r33 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r33-wasm-wasi-node.zip) (21.25 MB download, 166.36 MB unpacked) · Commander panels · shared ZIP
+        - [233-r34 · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-linux-x86_64.zip) (74.82 MB download, 237.84 MB unpacked)
+        - [233-r34 · Windows x64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-windows-x64.zip) (64.13 MB download, 232.02 MB unpacked)
+        - [233-r34 · macOS arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-macos-arm64.zip) (70.00 MB download, 224.33 MB unpacked)
+        - [233-r34 · macOS Intel · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-macos-x86_64.zip) (70.29 MB download, 223.97 MB unpacked)
+        - [233-r34 · Android 11+ arm64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-android.apk) (71.96 MB download, 220.62 MB unpacked)
+        - [233-r34 · Android 11+ x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-android.apk) (71.96 MB download, 220.62 MB unpacked)
+        - [233-r34 · FreeDOS x86 · graphics VGA/VESA](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-freedos-x86.zip) (26.81 MB download, 84.42 MB unpacked)
+        - [233-r34 · Linux RISC-V 64 musl · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-linux-riscv64-musl-graphics.zip) (63.77 MB download, 203.25 MB unpacked) · includes musl and SDL3
+        - [233-r34 · Windows NT x86 · graphics GDI · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-233-r34-windows-nt4-x86.zip) (31.44 MB download, 101.17 MB unpacked) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r34 · MIR · Linux x86-64 · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-mir-linux-x86_64-graphics.zip) (66.24 MB download, 201.89 MB unpacked) · bundled musl and libraries
+        - [233-r34 · WASM · WASI · Node.js · graphics](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node.zip) (10.52 MB download, 38.10 MB unpacked) · Commander panels · shared ZIP
     - <a id="full-terminal"></a>**Terminal builds**
-        - [233-r33 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-linux-x86_64.zip) (68.95 MB download, 320.52 MB unpacked)
-        - [233-r33 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-windows-x64.zip) (65.70 MB download, 332.09 MB unpacked)
-        - [233-r33 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-macos-arm64.zip) (69.60 MB download, 316.42 MB unpacked)
-        - [233-r33 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-macos-x86_64.zip) (70.02 MB download, 316.42 MB unpacked)
-        - [233-r33 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-android-arm64.zip) (118.53 MB download, 536.68 MB unpacked) · requires a shell
-        - [233-r33 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-android-x86_64.zip) (118.73 MB download, 525.74 MB unpacked) · requires a shell
-        - [233-r33 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-freedos-x86.zip) (39.11 MB download, 103.49 MB unpacked)
-        - [233-r33 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-linux-riscv64-musl.zip) (79.70 MB download, 367.10 MB unpacked)
-        - [233-r33 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r33-windows-nt4-x86.zip) (43.73 MB download, 120.20 MB unpacked) · XP SP3 and Windows 7 SP1 have not been tested in VMs
-        - [233-r33 · MIR · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r33-mir-linux-x86_64-terminal.zip) (69.50 MB download, 313.30 MB unpacked) · bundled musl and libraries
-        - [233-r33 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r33-wasm-wasi-node.zip) (21.25 MB download, 166.36 MB unpacked) · Commander panels · shared ZIP
+        - [233-r34 · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-linux-x86_64.zip) (58.23 MB download, 192.28 MB unpacked)
+        - [233-r34 · Windows x64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-x64.zip) (54.98 MB download, 203.84 MB unpacked)
+        - [233-r34 · macOS arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-macos-arm64.zip) (58.86 MB download, 188.21 MB unpacked)
+        - [233-r34 · macOS Intel · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-macos-x86_64.zip) (59.28 MB download, 188.21 MB unpacked)
+        - [233-r34 · Android 11+ arm64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-android-arm64.zip) (107.81 MB download, 408.44 MB unpacked) · requires a shell
+        - [233-r34 · Android 11+ x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-android-x86_64.zip) (108.00 MB download, 397.50 MB unpacked) · requires a shell
+        - [233-r34 · FreeDOS x86 · terminal 80×25](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-freedos-x86.zip) (26.80 MB download, 84.42 MB unpacked)
+        - [233-r34 · Linux RISC-V 64 musl · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-linux-riscv64-musl.zip) (68.98 MB download, 238.85 MB unpacked)
+        - [233-r34 · Windows NT x86 · terminal Win32 Console · NT 4.0 SP6a · i686](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Terminal-233-r34-windows-nt4-x86.zip) (31.42 MB download, 101.13 MB unpacked) · XP SP3 and Windows 7 SP1 have not been tested in VMs
+        - [233-r34 · MIR · Linux x86-64 · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-mir-linux-x86_64-terminal.zip) (58.79 MB download, 185.05 MB unpacked) · bundled musl and libraries
+        - [233-r34 · WASM · WASI · Node.js · terminal](https://github.com/michael0xf/LMX/releases/download/lmx-downloads/LMX-Preview-233-r34-wasm-wasi-node.zip) (10.52 MB download, 38.10 MB unpacked) · Commander panels · shared ZIP
 12. <a id="compact"></a>[Download LMX Compact for embedding](read.html?doc=language&lang=en#compact)
 13. **Commander features**
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [Shared editing](read.html?doc=commander&lang=en#wwm)
